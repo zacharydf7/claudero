@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Applies what changed since <old-commit> (deploy/release.sh pulls first, then runs this):
+# recompiles when server code changed and restarts the game servers only when they need it.
+#   deploy/update.sh <old-commit> [--rebuild] [--restart]
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$repo"
+old="${1:?Usage: deploy/update.sh <old-commit> [--rebuild] [--restart]}"
+shift
+rebuild=0
+restart=0
+for flag in "$@"; do
+    case "$flag" in
+        --rebuild) rebuild=1; restart=1 ;;
+        --restart) restart=1 ;;
+        *) echo "Unknown flag: $flag" >&2; exit 1 ;;
+    esac
+done
+dc() { deploy/compose.sh "$@"; }
+
+changed="$(git diff --name-only "$old" HEAD)"
+if grep -qE '^(src/|3rdparty/|configure|Makefile\.in|tools/docker/)' <<<"$changed"; then rebuild=1; restart=1; fi
+if grep -qE '^(conf/|db/|npc/|deploy/conf/|deploy/docker-compose\.prod\.yml)' <<<"$changed"; then restart=1; fi
+
+before="$(cat deploy/generated/*.txt 2>/dev/null | sha256sum)"
+deploy/render-config.sh
+[ "$before" = "$(cat deploy/generated/*.txt | sha256sum)" ] || restart=1
+
+dc build --quiet
+if [ "$rebuild" = 1 ]; then
+    echo ">> Compiling the servers"
+    dc run --rm -T builder bash /rathena/deploy/build.sh
+fi
+dc up -d --remove-orphans
+if [ "$restart" = 1 ]; then
+    echo ">> Restarting the game servers"
+    dc restart login char map
+fi
+echo ">> Deployed $(git log -1 --format='%h %s')"

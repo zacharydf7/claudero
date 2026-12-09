@@ -1,0 +1,7 @@
+// Production login-server overrides (mounted over conf/import/login_conf.txt).
+
+// Accounts are created with deploy/board.sh account create, not by typing a new name with _M/_F.
+new_account: no
+
+// Store passwords as MD5 hashes instead of plain text. The portal checks and sets them the same way.
+use_MD5_passwords: yes

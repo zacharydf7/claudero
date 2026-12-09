@@ -1,0 +1,146 @@
+import { Hono, type Context } from "hono";
+import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
+import { csrf } from "hono/csrf";
+import {
+  decodeSession, encodeSession, FailedLoginLimiter, md5Hex, passwordMatches, passwordProblem, sessionIsValid,
+  SESSION_MAX_AGE_SECONDS,
+} from "./auth.ts";
+import { parseNewComment, parseNewIssue } from "./issues.ts";
+import type { Probe } from "./probe.ts";
+import type { Account, Store } from "./store.ts";
+import { accountPage, boardPage, issuePage, layout, loginPage, messagePage, newIssuePage } from "./views.ts";
+
+export interface AppOptions {
+  store: Store;
+  probe: Probe;
+  serverName: string;
+  /** Signs the session cookie. */
+  secret: string;
+  /** The address browsers use (e.g. https://1-2-3-4.sslip.io); form posts from any other origin are refused. */
+  publicOrigin?: string;
+  /** Seconds since the epoch; injectable for tests. */
+  now?: () => number;
+  limiter?: FailedLoginLimiter;
+}
+
+type Env = { Variables: { account: Account } };
+
+const SESSION_COOKIE = "session";
+
+export function createApp(options: AppOptions): Hono<Env> {
+  const { store, probe, serverName, secret } = options;
+  const now = options.now ?? (() => Math.floor(Date.now() / 1000));
+  const limiter = options.limiter ?? new FailedLoginLimiter();
+  const app = new Hono<Env>();
+
+  const page = (c: Context, title: string, content: unknown, status: 200 | 400 | 404 | 429 = 200) =>
+    c.html(layout(serverName, title, c.get("account")?.userid ?? null, content), status);
+
+  // Caddy is the only client of this app and sets X-Forwarded-For to the real client address.
+  const clientAddress = (c: Context) => c.req.header("x-forwarded-for")?.split(",")[0].trim() || "local";
+
+  const startSession = (c: Context, accountId: number, passwordHash: string) =>
+    setSignedCookie(c, SESSION_COOKIE, encodeSession(accountId, passwordHash, now()), secret, {
+      httpOnly: true, secure: true, sameSite: "Lax", path: "/", maxAge: SESSION_MAX_AGE_SECONDS,
+    });
+
+  app.use(csrf(options.publicOrigin ? { origin: options.publicOrigin } : undefined));
+
+  app.get("/healthz", (c) => c.text("ok"));
+
+  app.get("/login", (c) => page(c, "Sign in", loginPage(null)));
+
+  app.post("/login", async (c) => {
+    const form = await c.req.parseBody();
+    const userid = typeof form.userid === "string" ? form.userid.trim() : "";
+    const password = typeof form.password === "string" ? form.password : "";
+    const address = clientAddress(c);
+    if (limiter.isBlocked(address, Date.now())) {
+      return page(c, "Sign in", loginPage("Too many failed attempts. Try again in 15 minutes.", userid), 429);
+    }
+    const account = userid ? await store.findAccountByUserid(userid) : null;
+    if (!account || account.state !== 0 || !passwordMatches(password, account.passwordHash)) {
+      limiter.recordFailure(address, Date.now());
+      return page(c, "Sign in", loginPage("Wrong username or password.", userid), 400);
+    }
+    limiter.clear(address);
+    await startSession(c, account.accountId, account.passwordHash);
+    return c.redirect("/");
+  });
+
+  app.post("/logout", (c) => {
+    deleteCookie(c, SESSION_COOKIE, { path: "/", secure: true });
+    return c.redirect("/login");
+  });
+
+  // Everything below requires a signed-in account.
+  app.use(async (c, next) => {
+    const cookie = await getSignedCookie(c, secret, SESSION_COOKIE);
+    const session = typeof cookie === "string" ? decodeSession(cookie) : null;
+    const account = session ? await store.findAccountById(session.accountId) : null;
+    if (!session || !account || account.state !== 0 || !sessionIsValid(session, account.passwordHash, now())) {
+      return c.redirect("/login");
+    }
+    c.set("account", account);
+    await next();
+  });
+
+  app.get("/", async (c) => {
+    const [issues, servers, online] = await Promise.all([store.listIssues(), probe(), store.onlineCharacters()]);
+    return page(c, "Board", boardPage(issues, c.req.query("closed") === "1", servers, online));
+  });
+
+  app.get("/issues/new", (c) => page(c, "New", newIssuePage(null)));
+
+  app.post("/issues", async (c) => {
+    const form = await c.req.parseBody();
+    const input = parseNewIssue(form);
+    if ("error" in input) return page(c, "New", newIssuePage(input.error, form as Record<string, string>), 400);
+    const account = c.get("account");
+    const id = await store.createIssue(input.kind, input.title, input.body,
+      { accountId: account.accountId, name: account.userid });
+    return c.redirect(`/issues/${id}`);
+  });
+
+  const issueId = (c: Context) => {
+    const id = Number(c.req.param("id"));
+    return Number.isInteger(id) && id > 0 ? id : null;
+  };
+
+  app.get("/issues/:id", async (c) => {
+    const id = issueId(c);
+    const item = id ? await store.getIssue(id) : null;
+    if (!item) return page(c, "Not found", messagePage("Not found", "That item doesn't exist."), 404);
+    return page(c, `#${item.issue.id} ${item.issue.title}`, issuePage(item, null));
+  });
+
+  app.post("/issues/:id/comments", async (c) => {
+    const id = issueId(c);
+    const item = id ? await store.getIssue(id) : null;
+    if (!item) return page(c, "Not found", messagePage("Not found", "That item doesn't exist."), 404);
+    const input = parseNewComment(await c.req.parseBody(), item.issue.status);
+    if ("error" in input) return page(c, `#${item.issue.id} ${item.issue.title}`, issuePage(item, input.error), 400);
+    const account = c.get("account");
+    await store.addComment(item.issue.id, { accountId: account.accountId, name: account.userid }, input.body, input.status);
+    return c.redirect(`/issues/${item.issue.id}`);
+  });
+
+  app.get("/account", (c) => page(c, "Account", accountPage(c.get("account").userid, null, null)));
+
+  app.post("/account/password", async (c) => {
+    const account = c.get("account");
+    const form = await c.req.parseBody();
+    const field = (name: string) => (typeof form[name] === "string" ? (form[name] as string) : "");
+    const fail = (message: string) => page(c, "Account", accountPage(account.userid, message, null), 400);
+    if (!passwordMatches(field("current"), account.passwordHash)) return fail("Your current password is wrong.");
+    const problem = passwordProblem(field("next"));
+    if (problem) return fail(problem);
+    if (field("next") !== field("confirm")) return fail("The new passwords don't match.");
+    const hash = md5Hex(field("next"));
+    await store.setPasswordHash(account.accountId, hash);
+    await startSession(c, account.accountId, hash);
+    return page(c, "Account", accountPage(account.userid, null, "Password changed. Use the new one in the game too."));
+  });
+
+  return app;
+}

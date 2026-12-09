@@ -1,0 +1,76 @@
+# Hosting the server
+
+The production server is one small Linux VPS running the same Docker stack as local play, plus:
+
+- **portal**: a small website where players sign in with their game account to see server status, who's online,
+  and a board of bug reports and feature requests ([portal/](../portal/)).
+- **caddy**: HTTPS in front of the portal, with a free certificate for `<ip-with-dashes>.sslip.io`.
+
+Secrets, the public IP and the server name live in `/opt/claudero/deploy/.env` on the server, which is created by
+[setup.sh](setup.sh) and never committed.
+
+## 1. Create the server (Hetzner Cloud)
+
+1. Sign up at [hetzner.com/cloud](https://www.hetzner.com/cloud) and create a project.
+2. **Security → SSH keys → Add SSH key**, and paste the contents of `C:\Users\<you>\.ssh\id_ed25519.pub`.
+3. **Add Server**:
+   - Location: **Ashburn** (US East) or **Hillsboro** (US West), whichever is closer to both players.
+   - Image: **Ubuntu 24.04**.
+   - Type: shared vCPU, **x86**, with **4 GB RAM** (the map server alone uses 1–2 GB).
+   - SSH key: the one you added. Leave the rest at defaults.
+4. Copy the server's public IPv4 address.
+
+## 2. Provision it
+
+From the repo root in Git Bash:
+
+```bash
+deploy/provision.sh <server-ip>
+```
+
+This installs Docker, adds swap, enables the firewall (SSH, 80/443 and the game ports 6900/6121/5121 only),
+gives the server a read-only deploy key for the GitHub repo, then runs [setup.sh](setup.sh): it generates
+secrets, compiles the servers, replaces rAthena's default `s1`/`p1` server-link login and starts everything. The first
+compile takes several minutes.
+
+Then create the player accounts (self-registration is off in production):
+
+```bash
+deploy/board.sh account create <name> M --gm     # prints a generated password
+```
+
+Each player can change their password on the portal's account page; it's also their game password.
+
+## 3. Point the client at it
+
+In the client's `data\clientinfo.xml`, set `<address>` to the server's IP (port stays `6900`). Share the whole
+client folder with the other player the same way.
+
+## Day to day
+
+| Task | From your PC |
+|---|---|
+| Deploy what's pushed to `master` | `deploy/release.sh` |
+| Force a recompile / game-server restart | `deploy/release.sh --rebuild` / `--restart` |
+| Save the board to `ISSUES.local.md` | `deploy/board.sh pull` |
+| Comment on or move an item | `echo "Fixed" \| deploy/board.sh comment 3 --status awaiting_feedback` |
+| Accounts | `deploy/board.sh account list`, `account reset-password <name>` |
+| Shell on the server | `ssh root@$(cat deploy/.server)` |
+
+`release.sh` recompiles only when server code changed, and restarts the game servers (disconnecting players) only
+when code, config, scripts or the database files changed.
+
+On the server, `deploy/compose.sh` is `docker compose` with the production settings, so for example
+`/opt/claudero/deploy/compose.sh logs -f map` follows the map-server log.
+
+To rename the server, change `SERVER_NAME` in `deploy/.env` on the server, then run `deploy/release.sh`.
+
+## Backups
+
+A nightly cron job dumps the database to `/var/backups/claudero` and keeps 14 days. Those copies live on the
+same server, so also turn on Hetzner's server backups (about 20% of the server price) or copy a dump down now and
+then:
+
+```bash
+scp "root@$(cat deploy/.server):/var/backups/claudero/*.sql.gz" .
+```

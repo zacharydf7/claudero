@@ -1,0 +1,60 @@
+# Production overrides, layered on tools/docker/docker-compose.yml by deploy/compose.sh.
+# Relative paths resolve from tools/docker (the base file's folder). Secrets come from deploy/.env.
+
+x-rathena-conf: &rathena-conf
+    - "../../deploy/generated/inter_conf.txt:/rathena/conf/import/inter_conf.txt"
+    - "../../deploy/generated/char_conf.txt:/rathena/conf/import/char_conf.txt"
+    - "../../deploy/generated/map_conf.txt:/rathena/conf/import/map_conf.txt"
+    - "../../deploy/conf/login_conf.txt:/rathena/conf/import/login_conf.txt"
+
+services:
+    db:
+        ports: !override
+            - "127.0.0.1:3306:3306" # never expose MariaDB publicly
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+            MYSQL_PASSWORD: ${DB_PASSWORD:?}
+        restart: unless-stopped
+
+    login:
+        volumes: *rathena-conf
+        restart: unless-stopped
+    char:
+        volumes: *rathena-conf
+        restart: unless-stopped
+    map:
+        volumes: *rathena-conf
+        restart: unless-stopped
+
+    portal:
+        build: ../../portal
+        image: "claudero-portal:local"
+        environment:
+            DB_HOST: db
+            DB_PASSWORD: ${DB_PASSWORD:?}
+            PORTAL_SECRET: ${PORTAL_SECRET:?}
+            SERVER_NAME: ${SERVER_NAME:?}
+            PUBLIC_ORIGIN: "https://${PORTAL_HOST:?}"
+        depends_on:
+            - db
+        restart: unless-stopped
+
+    caddy:
+        image: "caddy:2"
+        ports:
+            - "80:80"
+            - "443:443"
+            - "443:443/udp"
+        environment:
+            PORTAL_HOST: ${PORTAL_HOST:?}
+        volumes:
+            - "../../deploy/Caddyfile:/etc/caddy/Caddyfile:ro"
+            - "caddy_data:/data"
+            - "caddy_config:/config"
+        depends_on:
+            - portal
+        restart: unless-stopped
+
+volumes:
+    caddy_data:
+    caddy_config:

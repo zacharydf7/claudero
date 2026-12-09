@@ -1,0 +1,200 @@
+import { html, raw } from "hono/html";
+import type { IssueWithComments } from "./digest.ts";
+import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
+import { jobName } from "./jobs.ts";
+import type { ServerState } from "./probe.ts";
+import type { OnlineCharacter } from "./store.ts";
+
+const STYLE = `
+  :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e3e6eb;
+    --accent: #3b6fd8; --bug: #c2410c; --feature: #6d28d9; --up: #15803d; --down: #b91c1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14171c; --card: #1d2128; --text: #e6e8ec; --muted: #98a2b3;
+    --line: #2d333d; --accent: #7aa2f7; --bug: #fb923c; --feature: #c4b5fd; --up: #4ade80; --down: #f87171; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line);
+    background: var(--card); }
+  header .name { font-weight: 700; margin-right: auto; color: inherit; text-decoration: none; }
+  header form { margin: 0; }
+  main { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; }
+  a { color: var(--accent); }
+  h1 { font-size: 1.35rem; margin: 0 0 1rem; }
+  h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .row { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+  .muted { color: var(--muted); font-size: .875rem; }
+  .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
+  .bug { color: var(--bug); } .feature { color: var(--feature); }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .error { color: var(--down); font-weight: 600; } .notice { color: var(--up); font-weight: 600; }
+  ul.issues { list-style: none; margin: 0; padding: 0; }
+  ul.issues li { padding: .6rem 0; border-top: 1px solid var(--line); }
+  ul.issues li:first-child { border-top: 0; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  label { display: block; font-weight: 600; margin: .75rem 0 .25rem; }
+  input, textarea, select { width: 100%; font: inherit; padding: .45rem .6rem; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--bg); color: inherit; }
+  textarea { min-height: 8rem; resize: vertical; }
+  button, .button { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 6px; border: 0; cursor: pointer;
+    background: var(--accent); color: #fff; text-decoration: none; display: inline-block; }
+  button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; }
+  .actions { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; }
+  .timeline > div { border-top: 1px solid var(--line); padding: .75rem 0; }
+`;
+
+// Dates are rendered in UTC on the server and converted to the reader's local time in the browser.
+const LOCAL_TIME_SCRIPT = `document.querySelectorAll("time").forEach(t => {
+  t.textContent = new Date(t.dateTime).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); });`;
+
+function time(date: Date) {
+  return html`<time datetime="${date.toISOString()}">${date.toISOString().slice(0, 16).replace("T", " ")} UTC</time>`;
+}
+
+function kindPill(kind: Kind) {
+  return html`<span class="pill ${kind}">${kind === "bug" ? "Bug" : "Feature"}</span>`;
+}
+
+export function layout(serverName: string, title: string, userid: string | null, content: unknown) {
+  return html`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} · ${serverName}</title>
+  <style>${raw(STYLE)}</style>
+</head>
+<body>
+  <header>
+    <a class="name" href="/">${serverName}</a>
+    ${userid
+      ? html`<a href="/account">${userid}</a>
+        <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
+      : ""}
+  </header>
+  <main>${content}</main>
+  <script>${raw(LOCAL_TIME_SCRIPT)}</script>
+</body>
+</html>`;
+}
+
+export function loginPage(error: string | null, userid = "") {
+  return html`<div class="card" style="max-width: 380px; margin: 3rem auto;">
+    <h1>Sign in</h1>
+    <p class="muted">Use your game account.</p>
+    ${error ? html`<p class="error">${error}</p>` : ""}
+    <form method="post" action="/login">
+      <label for="userid">Username</label>
+      <input id="userid" name="userid" value="${userid}" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div class="actions"><button type="submit">Sign in</button></div>
+    </form>
+  </div>`;
+}
+
+export function boardPage(issues: Issue[], showClosed: boolean, servers: ServerState[], online: OnlineCharacter[]) {
+  const shown = issues.filter((issue) => showClosed || !isClosed(issue.status));
+  const closedCount = issues.filter((issue) => isClosed(issue.status)).length;
+  return html`<div class="card">
+      <h2>Server</h2>
+      <div class="row">
+        ${servers.map((s) => html`<span><span class="${s.up ? "up" : "down"}">●</span> ${s.name} ${s.up ? "up" : "down"}</span>`)}
+      </div>
+      <p class="muted" style="margin-bottom: 0;">
+        ${online.length
+          ? html`Online: ${online.map((c, i) => html`${i ? ", " : ""}<strong>${c.name}</strong>
+              (${jobName(c.classId)} ${c.baseLevel}/${c.jobLevel}, ${c.map})`)}`
+          : "Nobody is online."}
+      </p>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom: .5rem;">
+        <h2 style="margin-right: auto;">Bugs and requests</h2>
+        <a href="${showClosed ? "/" : "/?closed=1"}">${showClosed ? "Hide closed" : `Show closed (${closedCount})`}</a>
+        <a class="button" href="/issues/new">New</a>
+      </div>
+      ${shown.length
+        ? html`<ul class="issues">${shown.map((issue) => html`<li>
+            <div class="row">
+              ${kindPill(issue.kind)}
+              <a href="/issues/${issue.id}">${issue.title}</a>
+            </div>
+            <div class="muted">#${issue.id} · ${statusLabel(issue.status)} · ${issue.authorName} · updated ${time(issue.updatedAt)}</div>
+          </li>`)}</ul>`
+        : html`<p class="muted">Nothing here yet.</p>`}
+    </div>`;
+}
+
+export function newIssuePage(error: string | null, values: { kind?: string; title?: string; body?: string } = {}) {
+  return html`<div class="card">
+    <h1>New bug or request</h1>
+    ${error ? html`<p class="error">${error}</p>` : ""}
+    <form method="post" action="/issues">
+      <label for="kind">Type</label>
+      <select id="kind" name="kind">
+        <option value="bug" ${values.kind === "feature" ? "" : "selected"}>Bug: something is broken</option>
+        <option value="feature" ${values.kind === "feature" ? "selected" : ""}>Feature: something to add or change</option>
+      </select>
+      <label for="title">Title</label>
+      <input id="title" name="title" maxlength="200" value="${values.title ?? ""}" required>
+      <label for="body">Details</label>
+      <textarea id="body" name="body" placeholder="What happened, where (map, NPC, skill), and what you expected.">${values.body ?? ""}</textarea>
+      <div class="actions"><button type="submit">Submit</button><a href="/">Cancel</a></div>
+    </form>
+  </div>`;
+}
+
+export function issuePage({ issue, comments }: IssueWithComments, error: string | null) {
+  return html`<p><a href="/">← Board</a></p>
+  <div class="card">
+    <div class="row">${kindPill(issue.kind)}<h1 style="margin: 0;">${issue.title}</h1></div>
+    <p class="muted">#${issue.id} · <strong>${statusLabel(issue.status)}</strong> · opened by ${issue.authorName} ${time(issue.createdAt)}</p>
+    <div class="text">${issue.body || html`<span class="muted">No details.</span>`}</div>
+  </div>
+  ${comments.length
+    ? html`<div class="card timeline">${comments.map((comment) => html`<div>
+        <div class="muted">
+          <strong>${comment.authorName}</strong>
+          ${comment.statusTo ? html` moved this to <strong>${statusLabel(comment.statusTo)}</strong>` : ""}
+          · ${time(comment.createdAt)}
+        </div>
+        ${comment.body ? html`<div class="text">${comment.body}</div>` : ""}
+      </div>`)}</div>`
+    : ""}
+  <div class="card">
+    <h2>Add a comment</h2>
+    ${error ? html`<p class="error">${error}</p>` : ""}
+    <form method="post" action="/issues/${issue.id}/comments">
+      <textarea name="body" aria-label="Comment"></textarea>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        ${STATUSES.map((status: Status) =>
+          html`<option value="${status}" ${status === issue.status ? "selected" : ""}>${statusLabel(status)}</option>`)}
+      </select>
+      <div class="actions"><button type="submit">Post</button></div>
+    </form>
+  </div>`;
+}
+
+export function accountPage(userid: string, error: string | null, notice: string | null) {
+  return html`<div class="card" style="max-width: 420px;">
+    <h1>${userid}</h1>
+    <h2>Change password</h2>
+    <p class="muted">This is also your game password. Other signed-in browsers will be signed out.</p>
+    ${error ? html`<p class="error">${error}</p>` : ""}
+    ${notice ? html`<p class="notice">${notice}</p>` : ""}
+    <form method="post" action="/account/password">
+      <label for="current">Current password</label>
+      <input id="current" name="current" type="password" autocomplete="current-password" required>
+      <label for="next">New password</label>
+      <input id="next" name="next" type="password" autocomplete="new-password" required>
+      <label for="confirm">New password again</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+      <div class="actions"><button type="submit">Change password</button></div>
+    </form>
+  </div>`;
+}
+
+export function messagePage(title: string, message: string) {
+  return html`<div class="card"><h1>${title}</h1><p>${message}</p><p><a href="/">Back to the board</a></p></div>`;
+}

@@ -1,0 +1,179 @@
+import mysql, { type Pool, type RowDataPacket } from "mysql2/promise";
+import type { Comment, Issue, Kind, Status } from "./issues.ts";
+import type { Account, Author, OnlineCharacter, Store } from "./store.ts";
+
+// The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS portal_issue (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    kind ENUM('bug', 'feature') NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    body TEXT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'open',
+    author_account_id INT UNSIGNED NULL,
+    author_name VARCHAR(23) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY status_idx (status)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS portal_comment (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    issue_id INT UNSIGNED NOT NULL,
+    author_account_id INT UNSIGNED NULL,
+    author_name VARCHAR(23) NOT NULL,
+    body TEXT NOT NULL,
+    status_from VARCHAR(20) NULL,
+    status_to VARCHAR(20) NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY issue_idx (issue_id, id),
+    CONSTRAINT portal_comment_issue_fk FOREIGN KEY (issue_id) REFERENCES portal_issue (id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+];
+
+export interface DbConfig {
+  host: string;
+  port: number;
+  user: string;
+  password: string;
+  database: string;
+}
+
+export function dbConfigFromEnv(env: NodeJS.ProcessEnv): DbConfig {
+  return {
+    host: env.DB_HOST ?? "127.0.0.1",
+    port: Number(env.DB_PORT ?? 3306),
+    user: env.DB_USER ?? "ragnarok",
+    password: env.DB_PASSWORD ?? "ragnarok",
+    database: env.DB_NAME ?? "ragnarok",
+  };
+}
+
+const toAccount = (row: RowDataPacket): Account => ({
+  accountId: row.account_id,
+  userid: row.userid,
+  passwordHash: row.user_pass,
+  sex: row.sex,
+  groupId: row.group_id,
+  state: row.state,
+});
+
+const toIssue = (row: RowDataPacket): Issue => ({
+  id: row.id,
+  kind: row.kind,
+  title: row.title,
+  body: row.body,
+  status: row.status,
+  authorName: row.author_name,
+  createdAt: row.created_at,
+  updatedAt: row.updated_at,
+});
+
+const toComment = (row: RowDataPacket): Comment => ({
+  id: row.id,
+  issueId: row.issue_id,
+  authorName: row.author_name,
+  body: row.body,
+  statusFrom: row.status_from,
+  statusTo: row.status_to,
+  createdAt: row.created_at,
+});
+
+const ACCOUNT_COLUMNS = "account_id, userid, user_pass, sex, group_id, state";
+
+export class MariaDbStore implements Store {
+  private readonly pool: Pool;
+
+  constructor(config: DbConfig) {
+    // timezone 'Z' with the database container on UTC keeps DATETIME values in UTC end to end.
+    this.pool = mysql.createPool({ ...config, charset: "utf8mb4", timezone: "Z", connectionLimit: 5 });
+  }
+
+  async migrate(): Promise<void> {
+    for (const statement of SCHEMA) await this.pool.query(statement);
+  }
+
+  async close(): Promise<void> {
+    await this.pool.end();
+  }
+
+  async findAccountByUserid(userid: string): Promise<Account | null> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      `SELECT ${ACCOUNT_COLUMNS} FROM login WHERE userid = ? AND sex <> 'S'`, [userid]);
+    return rows[0] ? toAccount(rows[0]) : null;
+  }
+
+  async findAccountById(accountId: number): Promise<Account | null> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      `SELECT ${ACCOUNT_COLUMNS} FROM login WHERE account_id = ? AND sex <> 'S'`, [accountId]);
+    return rows[0] ? toAccount(rows[0]) : null;
+  }
+
+  async listPlayerAccounts(): Promise<Account[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      `SELECT ${ACCOUNT_COLUMNS} FROM login WHERE sex <> 'S' ORDER BY account_id`);
+    return rows.map(toAccount);
+  }
+
+  async createAccount(userid: string, passwordHash: string, sex: "M" | "F", groupId: number): Promise<number> {
+    const [result] = await this.pool.execute<mysql.ResultSetHeader>(
+      "INSERT INTO login (userid, user_pass, sex, group_id) VALUES (?, ?, ?, ?)", [userid, passwordHash, sex, groupId]);
+    return result.insertId;
+  }
+
+  async setPasswordHash(accountId: number, passwordHash: string): Promise<void> {
+    await this.pool.execute("UPDATE login SET user_pass = ? WHERE account_id = ?", [passwordHash, accountId]);
+  }
+
+  async listIssues(): Promise<Issue[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT * FROM portal_issue ORDER BY updated_at DESC, id DESC");
+    return rows.map(toIssue);
+  }
+
+  async getIssue(id: number): Promise<{ issue: Issue; comments: Comment[] } | null> {
+    const [issues] = await this.pool.query<RowDataPacket[]>("SELECT * FROM portal_issue WHERE id = ?", [id]);
+    if (!issues[0]) return null;
+    const [comments] = await this.pool.query<RowDataPacket[]>(
+      "SELECT * FROM portal_comment WHERE issue_id = ? ORDER BY id", [id]);
+    return { issue: toIssue(issues[0]), comments: comments.map(toComment) };
+  }
+
+  async createIssue(kind: Kind, title: string, body: string, author: Author): Promise<number> {
+    const [result] = await this.pool.execute<mysql.ResultSetHeader>(
+      "INSERT INTO portal_issue (kind, title, body, author_account_id, author_name) VALUES (?, ?, ?, ?, ?)",
+      [kind, title, body, author.accountId, author.name]);
+    return result.insertId;
+  }
+
+  async addComment(issueId: number, author: Author, body: string, statusTo: Status | null): Promise<void> {
+    const connection = await this.pool.getConnection();
+    try {
+      await connection.beginTransaction();
+      const [rows] = await connection.query<RowDataPacket[]>(
+        "SELECT status FROM portal_issue WHERE id = ? FOR UPDATE", [issueId]);
+      if (!rows[0]) throw new Error(`Issue #${issueId} does not exist.`);
+      const statusFrom: Status = rows[0].status;
+      const moved = statusTo !== null && statusTo !== statusFrom;
+      await connection.execute(
+        `INSERT INTO portal_comment (issue_id, author_account_id, author_name, body, status_from, status_to)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [issueId, author.accountId, author.name, body, moved ? statusFrom : null, moved ? statusTo : null]);
+      await connection.execute(
+        "UPDATE portal_issue SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+        [moved ? statusTo : statusFrom, issueId]);
+      await connection.commit();
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async onlineCharacters(): Promise<OnlineCharacter[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT name, class, base_level, job_level, last_map FROM `char` WHERE online = 1 ORDER BY name");
+    return rows.map((row) => ({
+      name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level, map: row.last_map,
+    }));
+  }
+}

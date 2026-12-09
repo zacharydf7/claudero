@@ -1,0 +1,33 @@
+import { serve } from "@hono/node-server";
+import { setTimeout as sleep } from "node:timers/promises";
+import { createApp } from "./app.ts";
+import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
+import { tcpProbe } from "./probe.ts";
+
+const secret = process.env.PORTAL_SECRET ?? "";
+if (secret.length < 32) throw new Error("Set PORTAL_SECRET to a random string of at least 32 characters.");
+
+const store = new MariaDbStore(dbConfigFromEnv(process.env));
+
+// The database may still be starting when the stack comes up.
+for (let attempt = 1; ; attempt++) {
+  try {
+    await store.migrate();
+    break;
+  } catch (error) {
+    if (attempt === 30) throw error;
+    console.log(`Waiting for the database (${(error as Error).message})`);
+    await sleep(2000);
+  }
+}
+
+const app = createApp({
+  store,
+  probe: tcpProbe(process.env),
+  serverName: process.env.SERVER_NAME || "ClaudeRO",
+  secret,
+  publicOrigin: process.env.PUBLIC_ORIGIN || undefined,
+});
+
+const port = Number(process.env.PORT ?? 3000);
+serve({ fetch: app.fetch, port }, () => console.log(`Portal listening on port ${port}`));
