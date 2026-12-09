@@ -16,6 +16,10 @@ services:
             MYSQL_PASSWORD: ${DB_PASSWORD:?}
         restart: unless-stopped
 
+    # One-off compiler (deploy/compose.sh run --rm builder ...); the profile keeps `up` from starting it.
+    builder:
+        profiles: ["build"]
+
     login:
         volumes: *rathena-conf
         restart: unless-stopped

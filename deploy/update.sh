@@ -28,7 +28,10 @@ deploy/render-config.sh
 (set -a; . deploy/.env; set +a; python3 -I deploy/build-patch.py)
 mkdir -p /srv/claudero/downloads
 
-dc build --quiet
+# Rebuilding an image gives it a new ID even when nothing changed, and `up` then recreates every container using
+# it (disconnecting players), so only rebuild the images whose inputs changed.
+if grep -qE '^portal/' <<<"$changed"; then dc build --quiet portal; fi
+if grep -qE '^tools/docker/Dockerfile' <<<"$changed"; then dc build --quiet builder; fi
 if [ "$rebuild" = 1 ]; then
     echo ">> Compiling the servers"
     dc run --rm -T builder bash /rathena/deploy/build.sh
