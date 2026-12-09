@@ -30,6 +30,21 @@ services:
         volumes: *rathena-conf
         restart: unless-stopped
 
+    # rAthena's HTTP API, which the client calls for settings saved to the account and for guild emblems.
+    web:
+        image: "rathena:local"
+        container_name: "rathena-web"
+        command: sh -c "/bin/wait-for db:3306 -- /rathena/web-server"
+        ports:
+            - "8888:8888"
+        volumes:
+            - "../..:/rathena"
+            - "../../deploy/generated/inter_conf.txt:/rathena/conf/import/inter_conf.txt"
+        init: true
+        depends_on:
+            - db
+        restart: unless-stopped
+
     portal:
         build: ../../portal
         image: "claudero-portal:local"

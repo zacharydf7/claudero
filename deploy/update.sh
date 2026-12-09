@@ -39,6 +39,6 @@ fi
 dc up -d --remove-orphans
 if [ "$restart" = 1 ]; then
     echo ">> Restarting the game servers"
-    dc restart login char map
+    dc restart login char map web
 fi
 echo ">> Deployed $(git log -1 --format='%h %s')"

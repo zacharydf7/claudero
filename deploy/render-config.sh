@@ -30,7 +30,7 @@ CONF
 
 {
     echo "$header"
-    for prefix in login_server ipban_db char_server map_server log_db; do
+    for prefix in login_server ipban_db char_server map_server log_db web_server; do
         echo "${prefix}_ip: db"
         echo "${prefix}_pw: $DB_PASSWORD"
     done

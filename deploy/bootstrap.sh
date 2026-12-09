@@ -30,7 +30,7 @@ fi
 
 # Docker publishes its own ports past ufw; this covers everything else (SSH, and the host itself).
 ufw allow OpenSSH
-for port in 80/tcp 443/tcp 443/udp 6900/tcp 6121/tcp 5121/tcp; do ufw allow "$port"; done
+for port in 80/tcp 443/tcp 443/udp 6900/tcp 6121/tcp 5121/tcp 8888/tcp; do ufw allow "$port"; done
 ufw --force enable
 
 key=/root/.ssh/claudero_deploy

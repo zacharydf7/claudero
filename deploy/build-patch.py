@@ -1,9 +1,10 @@
 """Builds the client patch served at https://<PORTAL_HOST>/patch/ and the manifest.json the launcher reads.
 
 This client reads data\\ files from its GRF archives before loose files, and new.grf carries its own
-clientinfo.xml pointing at 127.0.0.1. So everything under client-patch/data/, plus clientinfo.xml rendered from
-deploy/client/clientinfo.xml, is packed into patch.grf, and deploy/client/DATA.INI makes the client load patch.grf
-before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship loose.
+clientinfo.xml pointing at 127.0.0.1. So everything under client-patch/data/, plus clientinfo.xml and
+ExternalSettings_kr.lub rendered from deploy/client/, is packed into patch.grf, and deploy/client/DATA.INI makes the
+client load patch.grf before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship
+loose.
 
 The English translation's System/ and SystemEN/ files (see translation.py) ship too, unless client-patch/ has a file
 at the same path.
@@ -26,15 +27,16 @@ source = repo / "client-patch"
 client_config = repo / "deploy" / "client"
 output = repo / "deploy" / "generated" / "patch"
 files_dir = output / "files"
-GENERATED = {"patch.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml"}
+EXTERNAL_SETTINGS = "data/luafiles514/lua files/service_korea/ExternalSettings_kr.lub"
+GENERATED = {"patch.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml", EXTERNAL_SETTINGS.lower()}
 
 
-def render_clientinfo() -> bytes:
-    template = (client_config / "clientinfo.xml").read_text(encoding="utf-8")
+def render(name: str) -> str:
+    # Read as bytes so that the template's line endings are kept.
+    template = (client_config / name).read_bytes().decode("utf-8")
     for key in ("SERVER_NAME", "PUBLIC_IP", "PORTAL_HOST"):
         template = template.replace("{" + key + "}", os.environ[key])
-    # The client reads clientinfo.xml as EUC-KR, as its XML declaration says.
-    return template.encode("euc-kr")
+    return template
 
 
 def wanted_files() -> dict[str, bytes]:
@@ -51,10 +53,13 @@ def wanted_files() -> dict[str, bytes]:
             else:
                 loose[relative] = path.read_bytes()
 
-    clientinfo = render_clientinfo()
+    # The client reads clientinfo.xml as EUC-KR, as its XML declaration says.
+    clientinfo = render("clientinfo.xml").encode("euc-kr")
     # The client picks clientinfo.xml or sclientinfo.xml depending on how it was built; ship both.
     packed["data\\clientinfo.xml"] = clientinfo
     packed["data\\sclientinfo.xml"] = clientinfo
+    # Its AssistAddr is where the client finds rAthena's web server, which keeps account settings and guild emblems.
+    packed[EXTERNAL_SETTINGS.replace("/", "\\")] = render("ExternalSettings_kr.lub").encode("ascii")
     loose["patch.grf"] = build_grf(packed)
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()
     return loose

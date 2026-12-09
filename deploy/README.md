@@ -29,7 +29,7 @@ From the repo root in Git Bash:
 deploy/provision.sh <server-ip>
 ```
 
-This installs Docker, adds swap, enables the firewall (SSH, 80/443 and the game ports 6900/6121/5121 only),
+This installs Docker, adds swap, enables the firewall (SSH, 80/443 and the game ports 6900/6121/5121/8888 only),
 gives the server a read-only deploy key for the GitHub repo, then runs [setup.sh](setup.sh): it generates
 secrets, compiles the servers, replaces rAthena's default `s1`/`p1` server-link login and starts everything. The first
 compile takes several minutes.
