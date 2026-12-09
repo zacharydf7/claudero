@@ -28,6 +28,9 @@ and exciting to see.
 - A small set of chase items (uniques, top-tier rolls, the rarest cards) stays very rare on purpose. They give a
   reason to farm specific monsters and maps, and finding one should be memorable.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
+- Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
+  shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
+  come from any monster strong enough to roll them.
 
 ## Direction
 
