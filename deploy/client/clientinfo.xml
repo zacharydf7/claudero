@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="euc-kr" ?>
-<!-- Template: deploy/build-patch.py fills in the server address and name and ships it to every client. -->
 <clientinfo>
 	<desc>{SERVER_NAME}</desc>
 	<servicetype>america</servicetype>

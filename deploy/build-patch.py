@@ -1,5 +1,6 @@
 """Builds the client patch served at https://<PORTAL_HOST>/patch/: every file under client-patch/, plus
-data/clientinfo.xml rendered from deploy/client/clientinfo.xml, and a manifest.json the launcher reads.
+data/clientinfo.xml rendered from deploy/client/clientinfo.xml (which must stay comment-free before its root
+element: the game client's XML parser rejects that), and a manifest.json the launcher reads.
 
 Run by setup.sh and update.sh with deploy/.env loaded into the environment. Files are synced in place
 (never by replacing the output folder) because Caddy bind-mounts it, and manifest.json is written last.
