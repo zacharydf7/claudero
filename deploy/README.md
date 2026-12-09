@@ -16,7 +16,8 @@ Secrets, the public IP and the server name live in `/opt/claudero/deploy/.env` o
 3. **Add Server**:
    - Location: **Ashburn** (US East) or **Hillsboro** (US West), whichever is closer to both players.
    - Image: **Ubuntu 24.04**.
-   - Type: shared vCPU, **x86**, with **4 GB RAM** (the map server alone uses 1–2 GB).
+   - Type: shared vCPU, **x86**. 2 GB of RAM (CPX11) is enough for a couple of players; setup adds 2 GB of swap,
+     and you can rescale to a bigger type later ("CPU and RAM only" keeps the option to scale back down).
    - SSH key: the one you added. Leave the rest at defaults.
 4. Copy the server's public IPv4 address.
 
