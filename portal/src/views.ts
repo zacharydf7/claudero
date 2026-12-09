@@ -243,6 +243,16 @@ export function downloadPage(serverName: string, files: DownloadFile[]) {
     <p>If the game won't start and Windows says the operation was canceled, without asking you anything, right-click
       the <code>_Ragexe_….exe</code> file → <em>Properties</em> → tick <em>Unblock</em> → <em>OK</em>. The launcher
       does this for you, so this only matters when starting the game some other way.</p>
+  </div>
+  <div class="card">
+    <h2>Small text on high-resolution screens</h2>
+    <p>The game draws its interface at a fixed pixel size, so it can look tiny on a laptop or 4K screen. To have
+      Windows scale the game window up: right-click the <code>_Ragexe_….exe</code> file → <em>Properties</em> →
+      <em>Compatibility</em> → <em>Change high DPI settings</em>, tick <em>Override high DPI scaling behavior</em>,
+      and set <em>Scaling performed by</em> to <em>System</em>. It's slightly blurry but much easier to read.</p>
+    <p>Alternatively, run <strong>Setup.exe</strong> and play full screen at a lower resolution. Setup is in Korean:
+      해상도 is the resolution, the first checkbox under it is full screen, and the leftmost button at the bottom is
+      OK.</p>
   </div>`;
 }
 

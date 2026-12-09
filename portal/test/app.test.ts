@@ -147,4 +147,5 @@ test("downloadPage_ShouldListFilesAndInstructions_WhenSignedIn", async () => {
   assert.match(body, /C:\\Games\\TestRO/);
   assert.match(body, /Add an exclusion/);
   assert.match(body, /Fixing a missing game/);
+  assert.match(body, /Override high DPI scaling behavior/);
 });
