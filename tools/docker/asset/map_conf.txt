@@ -1,2 +1,10 @@
+// ClaudeRO map-server overrides (mounted into conf/import/map_conf.txt)
+
+// How the map-server reaches the char-server (docker service name)
 char_ip: char
+
+// IP the client is told to use to reach the MAP server.
+//  - Local play on this PC only:        127.0.0.1
+//  - LAN / friends over the internet:   put your machine's LAN IP or public IP here
+//    (must match char_ip in char_conf.txt)
 map_ip: 127.0.0.1

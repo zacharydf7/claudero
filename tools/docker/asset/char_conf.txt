@@ -1,2 +1,12 @@
+// ClaudeRO char-server overrides (mounted into conf/import/char_conf.txt)
+
+// Name shown in the client's server-select screen
+server_name: ClaudeRO
+
+// How the char-server reaches the login-server (docker service name)
 login_ip: login
+
+// IP the client is told to use to reach the CHAR server.
+//  - Local play on this PC only:        127.0.0.1
+//  - LAN / friends over the internet:   put your machine's LAN IP or public IP here
 char_ip: 127.0.0.1

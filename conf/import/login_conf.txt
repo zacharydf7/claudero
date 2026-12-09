@@ -1,0 +1,10 @@
+// ClaudeRO login-server overrides (conf/import/login_conf.txt)
+
+// Allow players to self-register from the login screen.
+// To create an account, type a NEW username, then a password ending in "_M"
+// (male) or "_F" (female). Example: user "bob", pass "secret_M".
+new_account: yes
+
+// Require the client to send a valid client hash/date. Keep "no" for a
+// private server so any matching-packetver client can connect.
+use_MD5_passwords: no

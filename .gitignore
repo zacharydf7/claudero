@@ -67,7 +67,10 @@ Thumbs.db
 /db/import
 
 # /conf/
-/conf/import
+/conf/import/*
+# Customized for this server, so tracked:
+!/conf/import/battle_conf.txt
+!/conf/import/login_conf.txt
 /conf/msg_conf/import
 
 # /lib
@@ -152,3 +155,17 @@ Thumbs.db
 
 # generated files
 generated
+
+# This server's additions
+/.claude/
+CLAUDE.md
+CLAUDE.local.md
+/.configure-args
+/client/*
+!/client/CLIENT_SETUP.md
+!/client/clientinfo.xml
+/deploy/.env
+/deploy/.server
+/deploy/generated/
+/portal/node_modules/
+ISSUES.local.md

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="euc-kr" ?>
+<clientinfo>
+	<desc>ClaudeRO - Pre-Renewal</desc>
+	<servicetype>america</servicetype>
+	<servertype>primary</servertype>
+	<usetls>false</usetls>
+	<connection>
+		<display>ClaudeRO</display>
+		<!-- Local play on this PC. For friends, change to your LAN/public IP
+		     AND set the same IP in tools/docker/asset/char_conf.txt + map_conf.txt -->
+		<address>127.0.0.1</address>
+		<port>6900</port>
+		<version>55</version>
+		<langtype>1</langtype>
+		<registrationweb>http://127.0.0.1/</registrationweb>
+		<loading>
+			<image>loading00.jpg</image>
+			<image>loading01.jpg</image>
+		</loading>
+		<yellow>
+			<font>Arial</font>
+		</yellow>
+		<aid>
+			<admin>2000000</admin>
+		</aid>
+	</connection>
+</clientinfo>

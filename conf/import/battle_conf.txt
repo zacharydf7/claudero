@@ -1,0 +1,27 @@
+// ClaudeRO battle/rate overrides (conf/import/battle_conf.txt)
+// Values are in percent: 100 = 1x (official), 500 = 5x, etc.
+// This file overrides the defaults in conf/battle/*.conf.
+
+// --- Experience rates ---
+base_exp_rate: 500
+job_exp_rate: 500
+mvp_exp_rate: 500
+quest_exp_rate: 100
+
+// --- Drop rates ---
+// Common/usable/equip items
+item_rate_common: 300
+item_rate_heal: 300
+item_rate_use: 300
+item_rate_equip: 200
+// Card drop rate (keep modest; cards are very rare by design)
+item_rate_card: 100
+// Boss/MVP-specific drops (leave near official to preserve value)
+item_rate_common_boss: 200
+item_rate_common_mvp: 100
+item_rate_card_boss: 100
+item_rate_card_mvp: 100
+
+// --- Quality of life ---
+// Max characters that drop is calculated against; leave defaults otherwise.
+// Tweak any of the above and restart the map-server to apply.
