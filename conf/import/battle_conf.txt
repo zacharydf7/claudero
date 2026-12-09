@@ -3,9 +3,9 @@
 // This file overrides the defaults in conf/battle/*.conf.
 
 // --- Experience rates ---
-base_exp_rate: 500
-job_exp_rate: 500
-mvp_exp_rate: 500
+base_exp_rate: 1000
+job_exp_rate: 1000
+mvp_exp_rate: 1000
 quest_exp_rate: 100
 
 // --- Drop rates ---
