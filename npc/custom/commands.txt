@@ -1,0 +1,18 @@
+//===== Player commands ======================================
+//= Custom @commands any player can use.
+//============================================================
+
+-	script	Player Commands	-1,{
+	end;
+
+OnInit:
+	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
+	end;
+
+// @arealoot: turns area loot (area_loot_range in conf/import/battle_conf.txt) off or back on for this character.
+// src/map/pc.cpp reads AreaLootOff.
+OnAreaLoot:
+	AreaLootOff = !AreaLootOff;
+	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
+	end;
+}

@@ -6289,12 +6289,13 @@ static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)
 /*==========================================
  * Area loot: picks up the items within area_loot_range cells of an item the player just picked up at (x, y).
  * Items the player may not take yet, such as another player's loot, stay on the floor.
+ * Players turn it off with @arealoot (npc/custom/commands.txt), which sets AreaLootOff.
  *------------------------------------------*/
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
 {
 	int32 range = battle_config.area_loot_range;
 
-	if (range > 0)
+	if (range > 0 && pc_readglobalreg(sd, add_str("AreaLootOff")) == 0)
 		map_foreachinallarea(pc_takeitem_area_sub, m, x - range, y - range, x + range, y + range, BL_ITEM, sd);
 }
 
