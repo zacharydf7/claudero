@@ -10,3 +10,6 @@ login_ip: login
 //  - Local play on this PC only:        127.0.0.1
 //  - LAN / friends over the internet:   put your machine's LAN IP or public IP here
 char_ip: 127.0.0.1
+
+// No 4-digit PIN window before character select.
+pincode_enabled: no

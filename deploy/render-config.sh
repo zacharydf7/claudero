@@ -16,6 +16,8 @@ login_ip: login
 char_ip: $PUBLIC_IP
 userid: $INTER_SERVER_USER
 passwd: $INTER_SERVER_PASSWORD
+// No 4-digit PIN window before character select.
+pincode_enabled: no
 CONF
 
 cat > "$out/map_conf.txt" <<CONF
