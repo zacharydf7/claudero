@@ -12,10 +12,12 @@ OnNPCKillEvent:
 	if (getmonsterinfo(killedrid, MOB_BASEEXP) <= 0)
 		end;
 	.@level = getmonsterinfo(killedrid, MOB_LV);
-	if (getunitdata(killedgid, .@unit) == -1)
-		end;
+	// getunitdata returns nothing when it finds the monster, so check the cell it filled in instead.
+	getunitdata killedgid, .@unit;
 	.@x = .@unit[UMOB_X];
 	.@y = .@unit[UMOB_Y];
+	if (.@x == 0 && .@y == 0)
+		end;
 
 	if (rand(100) < .ZenyChance)
 		makeitem .ZenyItem, rand(.@level * 3, .@level * 6) + 5, "this", .@x, .@y;
