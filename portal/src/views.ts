@@ -216,13 +216,27 @@ export function downloadPage(serverName: string, files: DownloadFile[]) {
   <div class="card">
     <h2>Installing</h2>
     <ol>
-      <li>Download <strong>client.zip</strong> and extract it to a folder of its own, such as
-        <code>C:\\Games\\${serverName}</code>. Avoid Program Files, which Windows protects from updates.</li>
+      <li>Create an empty folder for the game, such as <code>C:\\Games\\${serverName}</code>. Avoid Program Files,
+        which Windows protects from updates.</li>
+      <li><strong>Before extracting</strong>, exclude that folder from Windows Security. Windows flags the game's
+        modified client (usually as "Trojan:Win32/Malgent", a generic detection that's common for these clients) and
+        deletes it. Open <em>Windows Security</em> → <em>Virus &amp; threat protection</em> → <em>Manage settings</em>
+        (under Virus &amp; threat protection settings) → <em>Add or remove exclusions</em> → <em>Add an exclusion</em>
+        → <em>Folder</em>, and pick the folder.</li>
+      <li>Download <strong>client.zip</strong> and extract it <strong>straight into that folder</strong>. Extracting
+        into Downloads first lets Windows delete the game there.</li>
       <li>Run <strong>Launcher.exe</strong> from that folder. The first time, Windows may say
         "Windows protected your PC" because the launcher isn't code-signed: choose <em>More info</em>, then
         <em>Run anyway</em>.</li>
       <li>Always start the game with <strong>Launcher.exe</strong>. It downloads any updates, then opens the game.</li>
     </ol>
+  </div>
+  <div class="card">
+    <h2>Fixing a missing game</h2>
+    <p>If the launcher says the game is missing, Windows Security removed it. Add the exclusion from step 2, then open
+      client.zip again and copy the file ending in <code>_Ragexe_….exe</code> into the game folder. Alternatively, in
+      Windows Security → <em>Protection history</em>, open the item and choose <em>Restore</em>, though it may restore
+      to wherever you first extracted the zip.</p>
   </div>`;
 }
 

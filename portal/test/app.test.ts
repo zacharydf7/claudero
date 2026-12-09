@@ -145,4 +145,6 @@ test("downloadPage_ShouldListFilesAndInstructions_WhenSignedIn", async () => {
   assert.match(body, /<a href="\/downloads\/client\.zip">client\.zip<\/a>/);
   assert.match(body, /4\.6 GB/);
   assert.match(body, /C:\\Games\\TestRO/);
+  assert.match(body, /Add an exclusion/);
+  assert.match(body, /Fixing a missing game/);
 });
