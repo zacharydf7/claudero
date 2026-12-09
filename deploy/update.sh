@@ -19,7 +19,7 @@ done
 dc() { deploy/compose.sh "$@"; }
 
 changed="$(git diff --name-only "$old" HEAD)"
-if grep -qE '^(src/|3rdparty/|configure|Makefile\.in|tools/docker/)' <<<"$changed"; then rebuild=1; restart=1; fi
+if grep -qE '^(src/|3rdparty/|configure|Makefile\.in|tools/docker/(Dockerfile|docker-compose\.yml))' <<<"$changed"; then rebuild=1; restart=1; fi
 if grep -qE '^(conf/|db/|npc/|deploy/conf/|deploy/docker-compose\.prod\.yml)' <<<"$changed"; then restart=1; fi
 
 before="$(cat deploy/generated/*.txt 2>/dev/null | sha256sum)"
