@@ -18,6 +18,12 @@ userid: $INTER_SERVER_USER
 passwd: $INTER_SERVER_PASSWORD
 // No 4-digit PIN window before character select.
 pincode_enabled: no
+
+// New characters start in the middle of Prontera, next to the starter camp (npc/custom/starter_camp.txt), with a
+// few pieces of novice gear equipped, potions and wings.
+start_point_pre: prontera,156,187
+start_point_doram: prontera,156,187
+start_items_pre: 1201,1,2:2301,1,16:2101,1,32:2401,1,64:2501,1,4:501,30,0:601,10,0:602,2,0
 CONF
 
 cat > "$out/map_conf.txt" <<CONF
