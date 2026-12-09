@@ -67,7 +67,7 @@ restarting the game servers.
 The patch also carries the Lua files of the English fan translation
 [ROenglishRE](https://github.com/llchrisll/ROenglishRE), at the commit pinned in [translation.py](translation.py);
 the client's `new.grf` already has its `data\` files. To take a newer translation, change `COMMIT` there and release.
-[client-patch/System/itemInfo_true.lub](../client-patch/System/itemInfo_true.lub) is the translation's item loader with
+[client-patch/SystemEN/itemInfo.lua](../client-patch/SystemEN/itemInfo.lua) is the translation's item loader with
 custom items' server tag turned off (`DisplayCustomServer = 0`); copy it again from the new commit when you do.
 
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace

@@ -1,7 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import unittest
 
-from translation import SYSTEM_NAMES, client_files, layer
+from translation import SYSTEM_NAMES, add_system_copies, client_files, layer
 
 
 class LayerTests(unittest.TestCase):
@@ -47,17 +47,18 @@ class LayerTests(unittest.TestCase):
 
 
 class ClientFilesTests(unittest.TestCase):
-    def test_client_files_should_drop_data_and_copy_lua_files_to_system_names_when_given_layered_files(self):
-        layered = {source: source.encode() for source in SYSTEM_NAMES}
-        layered["data/msgstringtable.txt"] = b"msg"
-        layered["tipoftheday.txt"] = b"tip"
+    def test_client_files_should_drop_data_and_rename_loose_files_when_given_layered_files(self):
+        loose = client_files({"data/msgstringtable.txt": b"msg", "tipoftheday.txt": b"tip", "SystemEN/a.lub": b"a"})
 
-        loose = client_files(layered)
+        self.assertEqual(loose, {"tipOfTheDay.txt": b"tip", "SystemEN/a.lub": b"a"})
 
-        self.assertNotIn("data/msgstringtable.txt", loose)
+    def test_add_system_copies_should_copy_each_systemen_file_to_its_system_name_when_called(self):
+        loose = {source: source.encode() for source in SYSTEM_NAMES}
+
+        add_system_copies(loose)
+
         self.assertEqual(loose["System/mapInfo_true.lub"], b"SystemEN/mapInfo.lub")
         self.assertEqual(loose["SystemEN/mapInfo.lub"], b"SystemEN/mapInfo.lub")
-        self.assertEqual(loose["tipOfTheDay.txt"], b"tip")
 
 
 if __name__ == "__main__":

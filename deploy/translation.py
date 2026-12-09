@@ -5,9 +5,9 @@ files over them, then each Compatibility/<date> folder up to the client's date (
 has one). translation_files() does the same for this client from the pinned commit, which is downloaded once into a
 cache folder.
 
-The translation keeps its Lua files in SystemEN/ and expects a Ragexe patched to load them from there, but this
-Ragexe is packed and can't be patched, so the files it loads from System/ are also shipped under their System/
-names. Lua loads source text as readily as the compiled .lub files they replace.
+The translation keeps its Lua files in SystemEN/. This Ragexe is packed and can't be patched, and it loads some of
+them from SystemEN/ (itemInfo.lua) and others from their kRO System/ names, so each file ships under both. Lua loads
+source text as readily as the compiled .lub files they replace.
 
 Only those loose files ship. The client's new.grf already holds the translation's data/ files, from an older commit
 that matches the client's content; the current ones name items and monsters this client doesn't have, and the
@@ -74,13 +74,16 @@ def layer(translation: dict[str, bytes]) -> dict[str, bytes]:
 
 def client_files(layered: dict[str, bytes]) -> dict[str, bytes]:
     """Returns the loose files to ship, by client path."""
-    loose = {
+    return {
         LOOSE_NAMES.get(path.lower(), path): content
         for path, content in layered.items() if not path.lower().startswith("data/")
     }
+
+
+def add_system_copies(loose: dict[str, bytes]) -> None:
+    """Copies each SystemEN file to its System name. Run it after client-patch/ overrides, so they reach both."""
     for source, target in SYSTEM_NAMES.items():
         loose[target] = loose[source]
-    return loose
 
 
 def download(cache: Path) -> Path:

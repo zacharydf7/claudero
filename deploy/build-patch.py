@@ -6,8 +6,8 @@ ExternalSettings_kr.lub rendered from deploy/client/, is packed into patch.grf, 
 client load patch.grf before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship
 loose.
 
-The English translation's System/ and SystemEN/ files (see translation.py) ship too, unless client-patch/ has a file
-at the same path.
+The English translation's SystemEN/ files (see translation.py) ship too, unless client-patch/ has a file at the same
+path, and then each is copied to the System/ name this Ragexe loads.
 
 Run by setup.sh and update.sh with deploy/.env loaded into the environment. Files are synced in place
 (never by replacing the output folder) because Caddy bind-mounts it, and manifest.json is written last.
@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grf import build_grf  # noqa: E402
-from translation import translation_files  # noqa: E402
+from translation import add_system_copies, translation_files  # noqa: E402
 
 repo = Path(__file__).resolve().parent.parent
 source = repo / "client-patch"
@@ -60,6 +60,7 @@ def wanted_files() -> dict[str, bytes]:
     packed["data\\sclientinfo.xml"] = clientinfo
     # Its AssistAddr is where the client finds rAthena's web server, which keeps account settings and guild emblems.
     packed[EXTERNAL_SETTINGS.replace("/", "\\")] = render("ExternalSettings_kr.lub").encode("ascii")
+    add_system_copies(loose)
     loose["patch.grf"] = build_grf(packed)
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()
     return loose
