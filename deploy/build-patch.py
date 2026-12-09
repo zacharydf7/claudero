@@ -5,6 +5,10 @@ clientinfo.xml pointing at 127.0.0.1. So everything under client-patch/data/, pl
 deploy/client/clientinfo.xml, is packed into patch.grf, and deploy/client/DATA.INI makes the client load patch.grf
 before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship loose.
 
+The English translation (see translation.py) goes into translation.grf, which DATA.INI loads after patch.grf so
+that client-patch/ overrides it, and in its own file so that players don't download it again when patch.grf changes.
+Its loose files ship too, unless client-patch/ has a file at the same path.
+
 Run by setup.sh and update.sh with deploy/.env loaded into the environment. Files are synced in place
 (never by replacing the output folder) because Caddy bind-mounts it, and manifest.json is written last.
 """
@@ -16,13 +20,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grf import build_grf  # noqa: E402
+from translation import translation_files  # noqa: E402
 
 repo = Path(__file__).resolve().parent.parent
 source = repo / "client-patch"
 client_config = repo / "deploy" / "client"
 output = repo / "deploy" / "generated" / "patch"
 files_dir = output / "files"
-GENERATED = {"patch.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml"}
+GENERATED = {"patch.grf", "translation.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml"}
 
 
 def render_clientinfo() -> bytes:
@@ -34,7 +39,8 @@ def render_clientinfo() -> bytes:
 
 
 def wanted_files() -> dict[str, bytes]:
-    loose, packed = {}, {}
+    loose, translation = translation_files(repo / "deploy" / "generated" / "translation")
+    packed = {}
     if source.is_dir():
         for path in sorted(source.rglob("*")):
             if not path.is_file():
@@ -52,6 +58,7 @@ def wanted_files() -> dict[str, bytes]:
     packed["data\\clientinfo.xml"] = clientinfo
     packed["data\\sclientinfo.xml"] = clientinfo
     loose["patch.grf"] = build_grf(packed)
+    loose["translation.grf"] = build_grf(translation)
     loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()
     return loose
 

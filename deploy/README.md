@@ -64,6 +64,10 @@ archives before loose files, so anything under `client-patch/data/` is packed in
 [client/client.json](client/client.json). Patches go live with `deploy/release.sh`, like server changes, without
 restarting the game servers.
 
+The patch also carries the English fan translation [ROenglishRE](https://github.com/llchrisll/ROenglishRE), at the
+commit pinned in [translation.py](translation.py): its `data\` files go into `translation.grf`, loaded after
+`patch.grf` so that `client-patch/` overrides it. To take a newer translation, change `COMMIT` there and release.
+
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
 their `Launcher.exe` with the one on the Download page.
 
