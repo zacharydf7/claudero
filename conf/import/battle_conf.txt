@@ -29,3 +29,5 @@ item_rate_card_mvp: 100
 // --- Loot ---
 // Coins dropped by npc/custom/loot.txt (item 60000 in db/import/item_db.yml) go straight into zeny when picked up.
 zeny_item_id: 60000
+// Picking up an item also picks up the loot within this many cells of it.
+area_loot_range: 3

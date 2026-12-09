@@ -647,6 +647,7 @@ struct Battle_Config
 	int32 feature_roulette;
 	int32 feature_roulette_bonus_reward;
 	int32 zeny_item_id;
+	int32 area_loot_range;
 	int32 monster_hp_bars_info;
 	int32 save_body_style;
 	int32 mob_eye_range_bonus; //Vulture's Eye and Snake's Eye range bonus

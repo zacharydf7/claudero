@@ -6197,7 +6197,7 @@ bool pc_dropitem(map_session_data *sd,int32 n,int32 amount)
  * @param fitem Item that will be picked
  * @return False = fail; True = success
  *------------------------------------------*/
-bool pc_takeitem(map_session_data *sd,flooritem_data *fitem)
+bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 {
 	int32 flag = 0;
 	t_tick tick = gettick();
@@ -6205,7 +6205,7 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem)
 	nullpo_ret(sd);
 	nullpo_ret(fitem);
 
-	if (!check_distance_bl(fitem, sd, 2) && sd->ud.skill_id!=BS_GREED)
+	if (!any_distance && !check_distance_bl(fitem, sd, 2) && sd->ud.skill_id!=BS_GREED)
 		return false;	// Distance is too far
 
 	if (sd->sc.cant.pickup)
@@ -6276,6 +6276,26 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem)
 
 	map_clearflooritem(fitem);
 	return true;
+}
+
+static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)
+{
+	map_session_data *sd = va_arg(ap, map_session_data *);
+
+	pc_takeitem(sd, reinterpret_cast<flooritem_data *>(bl), true);
+	return 0;
+}
+
+/*==========================================
+ * Area loot: picks up the items within area_loot_range cells of an item the player just picked up at (x, y).
+ * Items the player may not take yet, such as another player's loot, stay on the floor.
+ *------------------------------------------*/
+void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
+{
+	int32 range = battle_config.area_loot_range;
+
+	if (range > 0)
+		map_foreachinallarea(pc_takeitem_area_sub, m, x - range, y - range, x + range, y + range, BL_ITEM, sd);
 }
 
 /*==========================================
