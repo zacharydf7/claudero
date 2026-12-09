@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Text.Json;
 using Launcher;
@@ -23,11 +24,17 @@ try
     return 0;
 }
 catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or IOException
-    or InvalidDataException or JsonException or UnauthorizedAccessException)
+    or InvalidDataException or JsonException or UnauthorizedAccessException or Win32Exception)
 {
     Console.WriteLine();
-    Console.WriteLine($"Couldn't update the game: {exception.Message}");
-    Console.WriteLine("Check your internet connection and try again. Press any key to close.");
-    Console.ReadKey(intercept: true);
+    Console.WriteLine(exception is Win32Exception
+        ? $"Couldn't start the game: {exception.Message}"
+        : $"Couldn't update the game: {exception.Message}");
+    Console.WriteLine("Press any key to close.");
+    if (!Console.IsInputRedirected)
+    {
+        Console.ReadKey(intercept: true);
+    }
+
     return 1;
 }
