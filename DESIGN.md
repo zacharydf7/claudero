@@ -18,6 +18,17 @@ A private server for a few friends, built for solo and small-party play rather t
 - Classic content isn't sacred. Official quests, NPCs and systems can be changed, replaced or dropped when they
   don't serve the pillars, and there's no need to keep them up to date with official servers.
 
+## Loot
+
+Loot should feel like Diablo 2: enough drops to gear up steadily, plus a few very rare finds that are worth farming for
+and exciting to see.
+
+- Common and affixed gear drops often enough that characters keep improving without trading.
+- Better tiers get steeply rarer, so a good roll or a named item stands out.
+- A small set of chase items (uniques, top-tier rolls, the rarest cards) stays very rare on purpose. They give a
+  reason to farm specific monsters and maps, and finding one should be memorable.
+- Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
+
 ## Direction
 
 - ARPG ideas in the spirit of Diablo 2 are welcome: random affixes on drops, elite and champion monsters, uniques
