@@ -8,8 +8,8 @@
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
-	// Accounts that may use @qamode: thebigbadhippo_gm and thebigbadhippo.
-	setarray .QAAccounts, 2000000, 2000002;
+	// Accounts that may use @qamode: thebigbadhippo_gm, digitalsora_gm and thebigbadhippo.
+	setarray .QAAccounts, 2000000, 2000001, 2000002;
 	.QADefault = 5;
 	end;
 
