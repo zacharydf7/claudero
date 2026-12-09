@@ -8,6 +8,10 @@ cache folder.
 The translation keeps its Lua files in SystemEN/ and expects a Ragexe patched to load them from there, but this
 Ragexe is packed and can't be patched, so the files it loads from System/ are also shipped under their System/
 names. Lua loads source text as readily as the compiled .lub files they replace.
+
+Only those loose files ship. The client's new.grf already holds the translation's data/ files, from an older commit
+that matches the client's content; the current ones name items and monsters this client doesn't have, and the
+client stops at each one with an error.
 """
 import tarfile
 import urllib.request
@@ -23,13 +27,8 @@ COMPATIBILITY = [
     "2022-06-02", "2022-08-31", "2022-09-28", "2022-12-07", "2023-01-18", "2023-08-02", "2023-09-20", "2024-03-11",
     "2024-04-03", "2024-05-02", "2024-08-07", "2024-10-16", "2025-01-22", "2025-06-18", "2025-09-02", "2025-12-17",
 ]
-# Removed by the bat for clients this new.
-REMOVED = (
-    "data/luafiles514/lua files/hateffectinfo/", "data/luafiles514/lua files/selectpackage/selectpackageitem.lub",
-)
-# Translation files this client doesn't need: we render clientinfo.xml and DATA.INI ourselves, and cps.dll is a
-# replacement for older clients.
-SKIPPED = {"data.ini", "cps.dll", "data/clientinfo.xml", "data/sclientinfo.xml"}
+# Translation files this client doesn't need: we render DATA.INI ourselves, and cps.dll is for older clients.
+SKIPPED = {"data.ini", "cps.dll"}
 LOOSE_NAMES = {"tipoftheday.txt": "tipOfTheDay.txt"}
 # SystemEN file -> the System file this Ragexe loads instead.
 SYSTEM_NAMES = {
@@ -70,40 +69,18 @@ def layer(translation: dict[str, bytes]) -> dict[str, bytes]:
         for path, content in overlay.items():
             name = result.get(path.lower(), (path, b""))[0]
             result[path.lower()] = (name, content)
-    return {
-        name: content for key, (name, content) in result.items()
-        if key not in SKIPPED and not key.startswith(REMOVED)
+    return {name: content for key, (name, content) in result.items() if key not in SKIPPED}
+
+
+def client_files(layered: dict[str, bytes]) -> dict[str, bytes]:
+    """Returns the loose files to ship, by client path."""
+    loose = {
+        LOOSE_NAMES.get(path.lower(), path): content
+        for path, content in layered.items() if not path.lower().startswith("data/")
     }
-
-
-def korean_name(segment: str) -> str:
-    """Repairs a name whose EUC-KR bytes were read as Windows-1252, as the translation's texture folders are."""
-    raw = bytearray()
-    for character in segment:
-        try:
-            raw += character.encode("cp1252")
-        except UnicodeEncodeError:
-            # Windows maps the bytes cp1252 leaves undefined (0x81, 0x8D, ...) to the same code points.
-            if ord(character) > 0xFF:
-                return segment
-            raw.append(ord(character))
-    try:
-        return raw.decode("cp949")
-    except UnicodeDecodeError:
-        return segment
-
-
-def client_files(layered: dict[str, bytes]) -> tuple[dict[str, bytes], dict[str, bytes]]:
-    """Splits layered files into (loose files by client path, GRF files by data\\ path)."""
-    loose, packed = {}, {}
-    for path, content in layered.items():
-        if path.lower().startswith("data/"):
-            packed["\\".join(korean_name(segment) for segment in path.split("/"))] = content
-        else:
-            loose[LOOSE_NAMES.get(path.lower(), path)] = content
     for source, target in SYSTEM_NAMES.items():
         loose[target] = loose[source]
-    return loose, packed
+    return loose
 
 
 def download(cache: Path) -> Path:
@@ -131,6 +108,6 @@ def read_translation(archive: Path) -> dict[str, bytes]:
     return files
 
 
-def translation_files(cache: Path) -> tuple[dict[str, bytes], dict[str, bytes]]:
-    """Returns (loose files, GRF files) of the translation, downloading it into cache the first time."""
+def translation_files(cache: Path) -> dict[str, bytes]:
+    """Returns the translation's loose files, downloading it into cache the first time."""
     return client_files(layer(read_translation(download(cache))))

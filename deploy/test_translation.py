@@ -1,7 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import unittest
 
-from translation import SYSTEM_NAMES, client_files, korean_name, layer
+from translation import SYSTEM_NAMES, client_files, layer
 
 
 class LayerTests(unittest.TestCase):
@@ -34,13 +34,10 @@ class LayerTests(unittest.TestCase):
 
         self.assertEqual(layered, {"data/b.txt": b"shared"})
 
-    def test_layer_should_leave_out_unused_and_removed_files_when_given_them(self):
+    def test_layer_should_leave_out_unused_files_when_given_them(self):
         layered = layer({
             "Renewal/DATA.ini": b"",
             "Renewal/cps.dll": b"",
-            "Renewal/data/clientinfo.xml": b"",
-            "Renewal/data/luafiles514/lua files/hateffectinfo/hateffectinfo.lub": b"",
-            "Renewal/data/luafiles514/lua files/selectpackage/selectpackageitem.lub": b"",
             "Compatibility/2015-05-13/data/old.txt": b"",
             "Compatibility/2020-01-22/data/unused.txt": b"",
             "Renewal/data/kept.txt": b"kept",
@@ -49,24 +46,15 @@ class LayerTests(unittest.TestCase):
         self.assertEqual(layered, {"data/kept.txt": b"kept"})
 
 
-class KoreanNameTests(unittest.TestCase):
-    def test_korean_name_should_restore_hangul_when_given_euc_kr_read_as_windows_1252(self):
-        self.assertEqual(korean_name("À¯ÀúÀÎÅÍÆäÀÌ½º"), "유저인터페이스")
-
-    def test_korean_name_should_keep_the_name_when_given_ascii_or_hangul(self):
-        self.assertEqual(korean_name("basic_interface"), "basic_interface")
-        self.assertEqual(korean_name("유저인터페이스"), "유저인터페이스")
-
-
 class ClientFilesTests(unittest.TestCase):
-    def test_client_files_should_pack_data_and_copy_lua_files_to_system_names_when_given_layered_files(self):
+    def test_client_files_should_drop_data_and_copy_lua_files_to_system_names_when_given_layered_files(self):
         layered = {source: source.encode() for source in SYSTEM_NAMES}
-        layered["data/texture/À¯ÀúÀÎÅÍÆäÀÌ½º/a.bmp"] = b"bmp"
+        layered["data/msgstringtable.txt"] = b"msg"
         layered["tipoftheday.txt"] = b"tip"
 
-        loose, packed = client_files(layered)
+        loose = client_files(layered)
 
-        self.assertEqual(packed, {"data\\texture\\유저인터페이스\\a.bmp": b"bmp"})
+        self.assertNotIn("data/msgstringtable.txt", loose)
         self.assertEqual(loose["System/mapInfo_true.lub"], b"SystemEN/mapInfo.lub")
         self.assertEqual(loose["SystemEN/mapInfo.lub"], b"SystemEN/mapInfo.lub")
         self.assertEqual(loose["tipOfTheDay.txt"], b"tip")
