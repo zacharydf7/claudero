@@ -19,15 +19,18 @@ OnNPCKillEvent:
 	if (.@x == 0 && .@y == 0)
 		end;
 
-	if (rand(100) < .ZenyChance)
+	// @qamode (npc/custom/commands.txt) multiplies every chance below.
+	.@boost = max(1, QAMode);
+
+	if (rand(100) < .ZenyChance * .@boost)
 		makeitem .ZenyItem, rand(.@level * 3, .@level * 6) + 5, "this", .@x, .@y;
 
 	for (.@i = 0; .@i < getarraysize(.Potions); .@i++) {
-		if (.@level >= .PotionMinLevel[.@i] && .@level <= .PotionMaxLevel[.@i] && rand(10000) < .PotionChance[.@i])
+		if (.@level >= .PotionMinLevel[.@i] && .@level <= .PotionMaxLevel[.@i] && rand(10000) < .PotionChance[.@i] * .@boost)
 			makeitem .Potions[.@i], 1, "this", .@x, .@y;
 	}
 
-	if (.@level <= .GearMaxLevel && rand(10000) < .GearChance) {
+	if (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@boost) {
 		.@item = .Gear[rand(getarraysize(.Gear))];
 		.@roll = rand(100);
 		.@count = 0;

@@ -7,6 +7,10 @@
 
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
+	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
+	// Accounts that may use @qamode: thebigbadhippo_gm and thebigbadhippo.
+	setarray .QAAccounts, 2000000, 2000002;
+	.QADefault = 5;
 	end;
 
 // @arealoot: turns area loot (area_loot_range in conf/import/battle_conf.txt) off or back on for this character.
@@ -15,4 +19,33 @@ OnAreaLoot:
 	AreaLootOff = !AreaLootOff;
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
 	end;
+
+// @qamode [multiplier]: multiplies this character's experience and drops (official drops and npc/custom/loot.txt),
+// for testing. Without a multiplier it turns .QADefault on or turns it off; 0 or 1 turns it off. QAMode keeps the
+// multiplier, 0 when off.
+OnQAMode:
+	if (inarray(.QAAccounts, getcharid(3)) < 0) {
+		dispbottom "@qamode is only for test accounts.";
+		end;
+	}
+	if (.@atcmd_numparameters)
+		QAMode = cap_value(atoi(.@atcmd_parameters$[0]), 0, 100);
+	else
+		QAMode = QAMode ? 0 : .QADefault;
+	if (QAMode == 1)
+		QAMode = 0;
+	callsub S_ApplyQAMode;
+	dispbottom QAMode ? "QA mode is on: " + QAMode + "x experience and drops." : "QA mode is off.";
+	end;
+
+// The boosts show as the Battle Manual and Bubble Gum icons and last, through deaths and logins, until QA mode is
+// turned off. They're ended first, since a weaker boost can't replace a stronger one.
+S_ApplyQAMode:
+	sc_end SC_EXPBOOST;
+	sc_end SC_ITEMBOOST;
+	if (QAMode) {
+		sc_start SC_EXPBOOST, INFINITE_TICK, (QAMode - 1) * 100;
+		sc_start SC_ITEMBOOST, INFINITE_TICK, (QAMode - 1) * 100;
+	}
+	return;
 }
