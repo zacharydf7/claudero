@@ -74,6 +74,7 @@ Thumbs.db
 # Customized for this server, so tracked:
 !/conf/import/battle_conf.txt
 !/conf/import/login_conf.txt
+!/conf/import/groups.yml
 /conf/msg_conf/import
 
 # /lib
