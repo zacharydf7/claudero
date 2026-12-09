@@ -218,13 +218,16 @@ export function downloadPage(serverName: string, files: DownloadFile[]) {
     <ol>
       <li>Create an empty folder for the game, such as <code>C:\\Games\\${serverName}</code>. Avoid Program Files,
         which Windows protects from updates.</li>
-      <li><strong>Before extracting</strong>, exclude that folder from Windows Security. Windows flags the game's
+      <li><strong>Before downloading</strong>, exclude that folder from Windows Security. Windows flags the game's
         modified client (usually as "Trojan:Win32/Malgent", a generic detection that's common for these clients) and
         deletes it. Open <em>Windows Security</em> → <em>Virus &amp; threat protection</em> → <em>Manage settings</em>
         (under Virus &amp; threat protection settings) → <em>Add or remove exclusions</em> → <em>Add an exclusion</em>
         → <em>Folder</em>, and pick the folder.</li>
-      <li>Download <strong>client.zip</strong> and extract it <strong>straight into that folder</strong>. Extracting
-        into Downloads first lets Windows delete the game there.</li>
+      <li>Download <strong>client.zip</strong>. Before opening it, right-click it → <em>Properties</em>, tick
+        <em>Unblock</em> at the bottom, and click <em>OK</em>. Otherwise Windows marks every extracted file as
+        downloaded from the internet, and can refuse to start the game without saying why.</li>
+      <li>Extract client.zip <strong>straight into the game folder</strong>. Extracting into Downloads first lets
+        Windows delete the game there.</li>
       <li>Run <strong>Launcher.exe</strong> from that folder. The first time, Windows may say
         "Windows protected your PC" because the launcher isn't code-signed: choose <em>More info</em>, then
         <em>Run anyway</em>.</li>
@@ -237,6 +240,9 @@ export function downloadPage(serverName: string, files: DownloadFile[]) {
       client.zip again and copy the file ending in <code>_Ragexe_….exe</code> into the game folder. Alternatively, in
       Windows Security → <em>Protection history</em>, open the item and choose <em>Restore</em>, though it may restore
       to wherever you first extracted the zip.</p>
+    <p>If the game won't start and Windows says the operation was canceled, without asking you anything, right-click
+      the <code>_Ragexe_….exe</code> file → <em>Properties</em> → tick <em>Unblock</em> → <em>OK</em>. The launcher
+      does this for you, so this only matters when starting the game some other way.</p>
   </div>`;
 }
 

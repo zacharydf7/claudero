@@ -38,6 +38,22 @@ public sealed class ClientFilesTests
     }
 
     [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    public void Unblock_ShouldRemoveInternetMarkAndKeepContent_WhenFileWasDownloaded()
+    {
+        string file = Path.Combine(Directory.CreateTempSubdirectory("unblock-").FullName, "game.exe");
+        File.WriteAllText(file, "game");
+        File.WriteAllText(file + ":Zone.Identifier", "[ZoneTransfer]\r\nZoneId=3\r\n");
+        Assert.IsTrue(File.Exists(file + ":Zone.Identifier"));
+
+        ClientFiles.Unblock(file);
+
+        Assert.IsFalse(File.Exists(file + ":Zone.Identifier"));
+        Assert.AreEqual("game", File.ReadAllText(file));
+        Directory.Delete(Path.GetDirectoryName(file)!, recursive: true);
+    }
+
+    [TestMethod]
     public void Sha256OrNull_ShouldReturnNull_WhenFileDoesNotExist()
     {
         Assert.IsNull(ClientFiles.Sha256OrNull(Path.Combine(Root, Guid.NewGuid().ToString())));

@@ -38,6 +38,19 @@ internal static class ClientFiles
         return Convert.ToHexStringLower(SHA256.HashData(stream));
     }
 
+    /// <summary>
+    /// Removes Windows' "downloaded from the internet" mark, as Properties → Unblock does. Files extracted from a
+    /// downloaded zip carry it, and Windows silently refuses to start a marked program that asks for admin rights,
+    /// as the game client does.
+    /// </summary>
+    public static void Unblock(string fullPath)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            File.Delete(fullPath + ":Zone.Identifier");
+        }
+    }
+
     /// <summary>The URL of a patch file: each path segment escaped, under files/ beside the manifest.</summary>
     public static Uri FileUrl(Uri manifestUrl, string relativePath)
     {

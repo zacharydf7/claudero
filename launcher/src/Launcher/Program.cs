@@ -26,6 +26,7 @@ try
         return Fail();
     }
 
+    ClientFiles.Unblock(executable);
     Console.WriteLine("Starting the game...");
     Process.Start(new ProcessStartInfo(executable) { WorkingDirectory = clientRoot, UseShellExecute = true });
     return 0;
