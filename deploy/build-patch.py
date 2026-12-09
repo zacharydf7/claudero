@@ -1,6 +1,9 @@
-"""Builds the client patch served at https://<PORTAL_HOST>/patch/: every file under client-patch/, plus
-data/clientinfo.xml rendered from deploy/client/clientinfo.xml (which must stay comment-free before its root
-element: the game client's XML parser rejects that), and a manifest.json the launcher reads.
+"""Builds the client patch served at https://<PORTAL_HOST>/patch/ and the manifest.json the launcher reads.
+
+This client reads data\\ files from its GRF archives before loose files, and new.grf carries its own
+clientinfo.xml pointing at 127.0.0.1. So everything under client-patch/data/, plus clientinfo.xml rendered from
+deploy/client/clientinfo.xml, is packed into patch.grf, and deploy/client/DATA.INI makes the client load patch.grf
+before its other GRFs. Other files under client-patch/ (System/ Lua files, for example) ship loose.
 
 Run by setup.sh and update.sh with deploy/.env loaded into the environment. Files are synced in place
 (never by replacing the output folder) because Caddy bind-mounts it, and manifest.json is written last.
@@ -11,14 +14,19 @@ import os
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from grf import build_grf  # noqa: E402
+
 repo = Path(__file__).resolve().parent.parent
 source = repo / "client-patch"
+client_config = repo / "deploy" / "client"
 output = repo / "deploy" / "generated" / "patch"
 files_dir = output / "files"
+GENERATED = {"patch.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml"}
 
 
 def render_clientinfo() -> bytes:
-    template = (repo / "deploy" / "client" / "clientinfo.xml").read_text(encoding="utf-8")
+    template = (client_config / "clientinfo.xml").read_text(encoding="utf-8")
     for key in ("SERVER_NAME", "PUBLIC_IP", "PORTAL_HOST"):
         template = template.replace("{" + key + "}", os.environ[key])
     # The client reads clientinfo.xml as EUC-KR, as its XML declaration says.
@@ -26,15 +34,26 @@ def render_clientinfo() -> bytes:
 
 
 def wanted_files() -> dict[str, bytes]:
-    wanted = {}
+    loose, packed = {}, {}
     if source.is_dir():
         for path in sorted(source.rglob("*")):
-            if path.is_file():
-                wanted[path.relative_to(source).as_posix()] = path.read_bytes()
-    if "data/clientinfo.xml" in wanted:
-        sys.exit("client-patch/data/clientinfo.xml is generated; edit deploy/client/clientinfo.xml instead.")
-    wanted["data/clientinfo.xml"] = render_clientinfo()
-    return wanted
+            if not path.is_file():
+                continue
+            relative = path.relative_to(source).as_posix()
+            if relative.lower() in GENERATED:
+                sys.exit(f"client-patch/{relative} is generated; see deploy/client/ instead.")
+            if relative.lower().startswith("data/"):
+                packed[relative.replace("/", "\\")] = path.read_bytes()
+            else:
+                loose[relative] = path.read_bytes()
+
+    clientinfo = render_clientinfo()
+    # The client picks clientinfo.xml or sclientinfo.xml depending on how it was built; ship both.
+    packed["data\\clientinfo.xml"] = clientinfo
+    packed["data\\sclientinfo.xml"] = clientinfo
+    loose["patch.grf"] = build_grf(packed)
+    loose["DATA.INI"] = (client_config / "DATA.INI").read_bytes()
+    return loose
 
 
 def main() -> None:
@@ -54,7 +73,7 @@ def main() -> None:
         elif path.is_dir() and not any(path.iterdir()):
             path.rmdir()
 
-    executable = json.loads((repo / "deploy" / "client" / "client.json").read_text(encoding="utf-8"))["executable"]
+    executable = json.loads((client_config / "client.json").read_text(encoding="utf-8"))["executable"]
     manifest = {
         "executable": executable,
         "files": [

@@ -55,11 +55,14 @@ starts the game. Rerun this only when the base client changes (a new Ragexe or G
 
 ## Client patches
 
-Everything under [client-patch/](../client-patch/) ships to every player's client folder at the same relative path
-(for example `client-patch/System/LuaFiles514/...`) the next time they start the launcher. `data/clientinfo.xml`
-is generated from [client/clientinfo.xml](client/clientinfo.xml); the Ragexe to start is set in
-[client/client.json](client/client.json). Files removed from `client-patch/` are removed from clients too.
-Patches go live with `deploy/release.sh`, like server changes, without restarting the game servers.
+Everything under [client-patch/](../client-patch/) ships to every player's client the next time they start the
+launcher, and files removed from it are removed from clients too. This client reads `data\` files from its GRF
+archives before loose files, so anything under `client-patch/data/` is packed into a generated `patch.grf`, which
+[client/DATA.INI](client/DATA.INI) loads ahead of `new.grf` and `data.grf`. Other files (such as
+`client-patch/System/LuaFiles514/...`) ship loose at the same relative path. `patch.grf` also carries
+`clientinfo.xml`, rendered from [client/clientinfo.xml](client/clientinfo.xml); the Ragexe to start is set in
+[client/client.json](client/client.json). Patches go live with `deploy/release.sh`, like server changes, without
+restarting the game servers.
 
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
 their `Launcher.exe` with the one on the Download page.

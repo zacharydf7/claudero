@@ -13,3 +13,6 @@ Makefile text eol=lf
 Makefile.in text eol=lf
 *.sh text eol=lf
 *.sql text eol=lf
+
+# Shipped byte-for-byte to the Windows game client
+deploy/client/DATA.INI -text
