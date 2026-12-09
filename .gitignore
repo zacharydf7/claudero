@@ -64,7 +64,9 @@ Thumbs.db
 /3rdparty/httplib/obj
 
 # /db/
-/db/import
+/db/import/*
+# Customized for this server, so tracked:
+!/db/import/item_db.yml
 
 # /conf/
 /conf/import/*

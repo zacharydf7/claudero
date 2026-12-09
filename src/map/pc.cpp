@@ -6001,6 +6001,17 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
 	if( amount > MAX_AMOUNT )
 		return ADDITEM_OVERAMOUNT;
 
+	// Coins dropped by monsters go straight into the character's zeny, one zeny per coin, like gold in an ARPG.
+	if( battle_config.zeny_item_id != 0 && item->nameid == static_cast<t_itemid>( battle_config.zeny_item_id ) ){
+		if( !sd->state.showzeny ){ // pc_getzeny already says so when it's on
+			char output[CHAT_SIZE_MAX];
+			safesnprintf( output, sizeof( output ), "Picked up %d zeny.", amount );
+			clif_messagecolor( sd, color_table[COLOR_LIGHT_GREEN], output, false, SELF );
+		}
+		pc_getzeny( sd, amount, log_type );
+		return ADDITEM_SUCCESS;
+	}
+
 	id = itemdb_search(item->nameid);
 
 	if( id->stack.inventory && amount > id->stack.amount )

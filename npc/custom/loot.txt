@@ -1,0 +1,36 @@
+//===== Loot =================================================
+//= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
+//= zeny coins (item 60000, which goes straight into zeny on pickup) and potions. Tune the settings under OnInit.
+//============================================================
+
+-	script	Loot	-1,{
+OnNPCKillEvent:
+	// Monsters that give no experience, such as plants and eggs, drop nothing extra.
+	if (getmonsterinfo(killedrid, MOB_BASEEXP) <= 0)
+		end;
+	.@level = getmonsterinfo(killedrid, MOB_LV);
+	if (getunitdata(killedgid, .@unit) == -1)
+		end;
+	.@x = .@unit[UMOB_X];
+	.@y = .@unit[UMOB_Y];
+
+	if (rand(100) < .ZenyChance)
+		makeitem .ZenyItem, rand(.@level * 3, .@level * 6) + 5, "this", .@x, .@y;
+
+	for (.@i = 0; .@i < getarraysize(.Potions); .@i++) {
+		if (.@level >= .PotionMinLevel[.@i] && .@level <= .PotionMaxLevel[.@i] && rand(10000) < .PotionChance[.@i])
+			makeitem .Potions[.@i], 1, "this", .@x, .@y;
+	}
+	end;
+
+OnInit:
+	.ZenyItem = 60000;		// zeny_item_id in conf/import/battle_conf.txt
+	.ZenyChance = 35;		// percent of kills that drop coins, worth 3-6 zeny per monster level, plus 5
+
+	// Red, Orange, Yellow, White and Blue Potions, each dropped by monsters in a level range.
+	setarray .Potions,        501, 502, 503, 504, 505;
+	setarray .PotionMinLevel,   1,  15,  35,  55,  40;
+	setarray .PotionMaxLevel,  35,  55,  80, 999, 999;
+	setarray .PotionChance,   500, 400, 300, 250, 100;	// out of 10000
+	end;
+}

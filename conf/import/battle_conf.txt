@@ -25,3 +25,7 @@ item_rate_card_mvp: 100
 // --- Quality of life ---
 // Max characters that drop is calculated against; leave defaults otherwise.
 // Tweak any of the above and restart the map-server to apply.
+
+// --- Loot ---
+// Coins dropped by npc/custom/loot.txt (item 60000 in db/import/item_db.yml) go straight into zeny when picked up.
+zeny_item_id: 60000
