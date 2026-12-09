@@ -2,13 +2,14 @@
 import { text } from "node:stream/consumers";
 import { generatePassword, md5Hex } from "./auth.ts";
 import { formatDigest, formatIssue } from "./digest.ts";
-import { isStatus, STATUSES } from "./issues.ts";
+import { isStatus, parseNewIssue, STATUSES } from "./issues.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 
 const USAGE = `Usage:
   help                           this list
   board                          every active item in full, then closed titles (Markdown)
   show <id>                      one item with its history
+  new <bug|feature> <title>      file an item, with its description read from stdin
   comment <id> [--status <s>]    add a comment read from stdin, optionally moving the item
   status <id> <s>                move an item without a comment
   account list
@@ -17,7 +18,7 @@ const USAGE = `Usage:
 
 Statuses: ${STATUSES.join(", ")}`;
 
-// The name shown on comments and status changes made from here.
+// The name shown on items, comments and status changes made from here.
 const CLI_AUTHOR = { accountId: null, name: process.env.CLI_AUTHOR || "Claude" };
 
 class UsageError extends Error {}
@@ -46,6 +47,14 @@ async function run(store: MariaDbStore, args: string[]): Promise<void> {
       const item = await store.getIssue(parseId(rest[0]));
       if (!item) throw new UsageError(`No item #${rest[0]}`);
       process.stdout.write(formatIssue(item) + "\n");
+      return;
+    }
+    case "new": {
+      const [kind, ...title] = rest;
+      const parsed = parseNewIssue({ kind, title: title.join(" "), body: await text(process.stdin) });
+      if ("error" in parsed) throw new UsageError(parsed.error);
+      const id = await store.createIssue(parsed.kind, parsed.title, parsed.body, CLI_AUTHOR);
+      console.log(`Created #${id}`);
       return;
     }
     case "comment": {
