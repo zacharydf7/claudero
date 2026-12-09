@@ -42,10 +42,27 @@ deploy/board.sh account create <name> M --gm     # prints a generated password
 
 Each player can change their password on the portal's account page; it's also their game password.
 
-## 3. Point the client at it
+## 3. Publish the client
 
-In the client's `data\clientinfo.xml`, set `<address>` to the server's IP (port stays `6900`). Share the whole
-client folder with the other player the same way.
+```bash
+deploy/publish-client.sh "C:/Games/ClaudeRO"
+```
+
+This zips your working client (minus screenshots, replays and other personal files) with `Launcher.exe`, and
+uploads it as `client.zip` to the site's **Download** page, which only signed-in players can use. Players run
+`Launcher.exe`: it downloads the current patch, including a `clientinfo.xml` that points at this server, then
+starts the game. Rerun this only when the base client changes (a new Ragexe or GRF).
+
+## Client patches
+
+Everything under [client-patch/](../client-patch/) ships to every player's client folder at the same relative path
+(for example `client-patch/System/LuaFiles514/...`) the next time they start the launcher. `data/clientinfo.xml`
+is generated from [client/clientinfo.xml](client/clientinfo.xml); the Ragexe to start is set in
+[client/client.json](client/client.json). Files removed from `client-patch/` are removed from clients too.
+Patches go live with `deploy/release.sh`, like server changes, without restarting the game servers.
+
+After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
+their `Launcher.exe` with the one on the Download page.
 
 ## Day to day
 

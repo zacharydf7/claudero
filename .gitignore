@@ -169,3 +169,6 @@ CLAUDE.local.md
 /deploy/generated/
 /portal/node_modules/
 ISSUES.local.md
+/launcher/**/bin/
+/launcher/**/obj/
+/launcher/publish/

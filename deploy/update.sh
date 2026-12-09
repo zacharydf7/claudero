@@ -25,6 +25,8 @@ if grep -qE '^(conf/|db/|npc/|deploy/conf/|deploy/docker-compose\.prod\.yml)' <<
 before="$(cat deploy/generated/*.txt 2>/dev/null | sha256sum)"
 deploy/render-config.sh
 [ "$before" = "$(cat deploy/generated/*.txt | sha256sum)" ] || restart=1
+(set -a; . deploy/.env; set +a; python3 -I deploy/build-patch.py)
+mkdir -p /srv/claudero/downloads
 
 dc build --quiet
 if [ "$rebuild" = 1 ]; then

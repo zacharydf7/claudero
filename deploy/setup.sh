@@ -29,6 +29,8 @@ set -a
 set +a
 
 deploy/render-config.sh
+python3 -I deploy/build-patch.py
+mkdir -p /srv/claudero/downloads
 dc() { deploy/compose.sh "$@"; }
 
 echo ">> Building images and compiling the servers (the first build takes a while)"

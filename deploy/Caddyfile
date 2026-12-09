@@ -1,5 +1,22 @@
 # HTTPS for the portal; Caddy gets and renews the certificate for PORTAL_HOST automatically.
 {$PORTAL_HOST} {
-	encode
-	reverse_proxy portal:3000
+	# Client patch files for the launcher (public: only files from client-patch/ and the server address).
+	handle_path /patch/* {
+		root * /srv/patch
+		file_server
+	}
+
+	# The client download: Caddy serves it (with resumable range requests) once the portal confirms a sign-in.
+	handle /downloads/* {
+		forward_auth portal:3000 {
+			uri /auth/check
+		}
+		root * /srv
+		file_server
+	}
+
+	handle {
+		encode
+		reverse_proxy portal:3000
+	}
 }

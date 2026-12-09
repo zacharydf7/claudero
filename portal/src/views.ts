@@ -1,5 +1,6 @@
 import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
+import { formatSize, type DownloadFile } from "./downloads.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
 import type { ServerState } from "./probe.ts";
@@ -67,7 +68,8 @@ export function layout(serverName: string, title: string, userid: string | null,
   <header>
     <a class="name" href="/">${serverName}</a>
     ${userid
-      ? html`<a href="/account">${userid}</a>
+      ? html`<a href="/download">Download</a>
+        <a href="/account">${userid}</a>
         <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
       : ""}
   </header>
@@ -192,6 +194,35 @@ export function accountPage(userid: string, error: string | null, notice: string
       <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
       <div class="actions"><button type="submit">Change password</button></div>
     </form>
+  </div>`;
+}
+
+const DOWNLOAD_DESCRIPTIONS: Record<string, string> = {
+  "client.zip": "The full game client with the launcher. Start here.",
+  "Launcher.exe": "Just the launcher, if it gets updated. Replace the one in your client folder.",
+};
+
+export function downloadPage(serverName: string, files: DownloadFile[]) {
+  return html`<div class="card">
+    <h1>Download</h1>
+    ${files.length
+      ? html`<ul class="issues">${files.map((file) => html`<li>
+          <div class="row"><a href="/downloads/${encodeURIComponent(file.name)}">${file.name}</a>
+            <span class="muted">${formatSize(file.size)} · updated ${time(file.modifiedAt)}</span></div>
+          ${DOWNLOAD_DESCRIPTIONS[file.name] ? html`<div class="muted">${DOWNLOAD_DESCRIPTIONS[file.name]}</div>` : ""}
+        </li>`)}</ul>`
+      : html`<p class="muted">Nothing to download yet.</p>`}
+  </div>
+  <div class="card">
+    <h2>Installing</h2>
+    <ol>
+      <li>Download <strong>client.zip</strong> and extract it to a folder of its own, such as
+        <code>C:\\Games\\${serverName}</code>. Avoid Program Files, which Windows protects from updates.</li>
+      <li>Run <strong>Launcher.exe</strong> from that folder. The first time, Windows may say
+        "Windows protected your PC" because the launcher isn't code-signed: choose <em>More info</em>, then
+        <em>Run anyway</em>.</li>
+      <li>Always start the game with <strong>Launcher.exe</strong>. It downloads any updates, then opens the game.</li>
+    </ol>
   </div>`;
 }
 

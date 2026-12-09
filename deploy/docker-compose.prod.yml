@@ -35,6 +35,9 @@ services:
             PORTAL_SECRET: ${PORTAL_SECRET:?}
             SERVER_NAME: ${SERVER_NAME:?}
             PUBLIC_ORIGIN: "https://${PORTAL_HOST:?}"
+            DOWNLOADS_DIR: /downloads
+        volumes:
+            - "/srv/claudero/downloads:/downloads:ro"
         depends_on:
             - db
         restart: unless-stopped
@@ -49,6 +52,8 @@ services:
             PORTAL_HOST: ${PORTAL_HOST:?}
         volumes:
             - "../../deploy/Caddyfile:/etc/caddy/Caddyfile:ro"
+            - "../../deploy/generated/patch:/srv/patch:ro"
+            - "/srv/claudero/downloads:/srv/downloads:ro"
             - "caddy_data:/data"
             - "caddy_config:/config"
         depends_on:

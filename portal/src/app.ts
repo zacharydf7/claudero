@@ -5,14 +5,19 @@ import {
   decodeSession, encodeSession, FailedLoginLimiter, md5Hex, passwordMatches, passwordProblem, sessionIsValid,
   SESSION_MAX_AGE_SECONDS,
 } from "./auth.ts";
+import type { ListDownloads } from "./downloads.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
-import { accountPage, boardPage, issuePage, layout, loginPage, messagePage, newIssuePage } from "./views.ts";
+import {
+  accountPage, boardPage, downloadPage, issuePage, layout, loginPage, messagePage, newIssuePage,
+} from "./views.ts";
 
 export interface AppOptions {
   store: Store;
   probe: Probe;
+  /** The files Caddy serves under /downloads/ to signed-in players. */
+  listDownloads: ListDownloads;
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -28,7 +33,7 @@ type Env = { Variables: { account: Account } };
 const SESSION_COOKIE = "session";
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, serverName, secret } = options;
+  const { store, probe, listDownloads, serverName, secret } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -84,6 +89,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     c.set("account", account);
     await next();
   });
+
+  // Caddy asks this before serving /downloads/*; reaching it means the session above was valid.
+  app.get("/auth/check", (c) => c.body(null, 204));
+
+  app.get("/download", async (c) => page(c, "Download", downloadPage(serverName, await listDownloads())));
 
   app.get("/", async (c) => {
     const [issues, servers, online] = await Promise.all([store.listIssues(), probe(), store.onlineCharacters()]);

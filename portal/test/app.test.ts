@@ -12,6 +12,7 @@ function setup() {
   const app = createApp({
     store,
     probe: async () => [{ name: "Login", up: true }, { name: "Map", up: false }],
+    listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -130,4 +131,18 @@ test("changePassword_ShouldRefuse_WhenCurrentPasswordWrongOrConfirmationDiffers"
     { current: "correct-horse", next: "battery-staple", confirm: "battery-stapler" }, cookie);
   assert.match(await mismatch.text(), /don&#39;t match|don't match/);
   assert.equal(store.accounts[0].passwordHash, original);
+});
+
+test("authCheck_ShouldAllowOnlySignedInPlayers_WhenCaddyAsksBeforeServingDownloads", async () => {
+  const { get, signIn } = setup();
+  assert.equal((await get("/auth/check")).status, 302);
+  assert.equal((await get("/auth/check", await signIn())).status, 204);
+});
+
+test("downloadPage_ShouldListFilesAndInstructions_WhenSignedIn", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/download", await signIn())).text();
+  assert.match(body, /<a href="\/downloads\/client\.zip">client\.zip<\/a>/);
+  assert.match(body, /4\.6 GB/);
+  assert.match(body, /C:\\Games\\TestRO/);
 });

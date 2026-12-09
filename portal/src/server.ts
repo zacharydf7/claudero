@@ -1,6 +1,7 @@
 import { serve } from "@hono/node-server";
 import { setTimeout as sleep } from "node:timers/promises";
 import { createApp } from "./app.ts";
+import { directoryListing } from "./downloads.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 import { tcpProbe } from "./probe.ts";
 
@@ -24,6 +25,7 @@ for (let attempt = 1; ; attempt++) {
 const app = createApp({
   store,
   probe: tcpProbe(process.env),
+  listDownloads: directoryListing(process.env.DOWNLOADS_DIR ?? "/downloads"),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,
