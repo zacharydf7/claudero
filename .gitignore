@@ -67,6 +67,7 @@ Thumbs.db
 /db/import/*
 # Customized for this server, so tracked:
 !/db/import/item_db.yml
+!/db/import/item_randomopt_db.yml
 
 # /conf/
 /conf/import/*
