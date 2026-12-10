@@ -12,8 +12,8 @@ OnInit:
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
 	bindatcmd "setdroprate", strnpcinfo(3) + "::OnSetRate";
 	bindatcmd "resetrates", strnpcinfo(3) + "::OnResetRates";
-	// Accounts that may use @qamode: thebigbadhippo_gm, digitalsora_gm and thebigbadhippo.
-	setarray .QAAccounts, 2000000, 2000001, 2000002;
+	// Accounts that may use @qamode: thebigbadhippo_gm, digitalsora_gm, thebigbadhippo and digitalsora.
+	setarray .QAAccounts, 2000000, 2000001, 2000002, 2000003;
 	// GM commands that QA mode lends these accounts, with their aliases, which have to be bound separately.
 	setarray .QACommands$,
 		"go", "warp", "rura", "mapmove", "jump", "load", "return",	// travel
