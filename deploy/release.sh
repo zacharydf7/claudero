@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Deploys the pushed master branch to the server, from your PC: deploy/release.sh [--rebuild] [--restart]
+# Deploys the pushed master branch to the server, from your PC: deploy/release.sh [--rebuild] [--restart] [--now]
+# (--now restarts without warning players first; see deploy/update.sh)
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 host="$(cat "$repo/deploy/.server")"

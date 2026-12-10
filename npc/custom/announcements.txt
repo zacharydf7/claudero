@@ -1,0 +1,27 @@
+//===== Announcements ========================================
+//= Broadcasts messages posted from outside the game, such as deploy/update.sh's warning before a restart, to everyone
+//= online. deploy/announce.sh adds a row to server_announce, and this NPC announces each new row within a few seconds.
+//============================================================
+
+-	script	Announcements	-1,{
+	end;
+
+OnInit:
+	query_sql "CREATE TABLE IF NOT EXISTS `server_announce` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, " +
+		"`message` VARCHAR(255) NOT NULL, `created` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)";
+	query_sql "DELETE FROM `server_announce` WHERE `created` < NOW() - INTERVAL 1 DAY";
+	// Messages posted before the server started, such as the restart warning itself, aren't repeated.
+	query_sql "SELECT COALESCE(MAX(`id`), 0) FROM `server_announce`", .Last;
+	initnpctimer;
+	end;
+
+OnTimer3000:
+	.@n = query_sql("SELECT `id`, `message` FROM `server_announce` WHERE `id` > " + .Last + " ORDER BY `id`", .@id,
+		.@message$);
+	for (.@i = 0; .@i < .@n; .@i++)
+		announce .@message$[.@i], bc_all, 0xFFE070;
+	if (.@n)
+		.Last = .@id[.@n - 1];
+	initnpctimer;
+	end;
+}

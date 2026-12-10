@@ -96,13 +96,16 @@ their `Launcher.exe` with the one on the Download page.
 |---|---|
 | Deploy what's pushed to `master` | `deploy/release.sh` |
 | Force a recompile / game-server restart | `deploy/release.sh --rebuild` / `--restart` |
+| Restart without warning players first | `deploy/release.sh --now` |
+| Announce something to everyone in game | `deploy/board.sh announce "Double EXP this weekend!"` |
 | Save the board to `ISSUES.local.md` | `deploy/board.sh pull` |
 | Comment on or move an item | `echo "Fixed" \| deploy/board.sh comment 3 --status awaiting_feedback` |
 | Accounts | `deploy/board.sh account list`, `account reset-password <name>` |
 | Shell on the server | `ssh root@$(cat deploy/.server)` |
 
 `release.sh` recompiles only when server code changed, and restarts the game servers (disconnecting players) only
-when code, config, scripts or the database files changed.
+when code, config, scripts or the database files changed. Before a restart it announces it in game and waits 30
+seconds, if anyone is online.
 
 On the server, `deploy/compose.sh` is `docker compose` with the production settings, so for example
 `/opt/claudero/deploy/compose.sh logs -f map` follows the map-server log.
