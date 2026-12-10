@@ -48,7 +48,9 @@ and exciting to see.
   bonuses, like Diablo 2's item levels. Monsters drop gear of the tier their level reaches, and elites one tier
   higher, so loot keeps pace with the character.
 - Set items drop like uniques: each piece has a small bonus of its own, and wearing more pieces of a set adds bigger
-  ones, like Diablo 2's sets.
+  ones, like Diablo 2's sets. A full set should be worth chasing next to uniques, so it adds a mechanic too: a
+  skill, an effect on kill or on being hit, or a class's playstyle (Cloaking for the Nightstalker's Garb, a second
+  Double Strafe for the Sharpshooter's Kit).
 - Charms, like Diablo 2's, are small items that only carry bonuses. They go in the six shadow gear slots, which
   pre-renewal leaves empty, so they add power without replacing gear: Fang (weapon, offense), Ward (shield, defense),
   Heart (armor, life), Stride (shoes, speed), Whisper (earring, spellcasting) and Star (pendant, fortune). Each has

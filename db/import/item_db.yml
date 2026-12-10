@@ -2329,11 +2329,439 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  # Batch 6: more classes and mechanics, monster levels 1 to 70.
+  - Id: 61080
+    AegisName: Stormstep_Wraps
+    Name: Stormstep Wraps
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"TK_STORMKICK",7,80;
+      bonus3 bAutoSpell,"TK_DOWNKICK",7,50;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61081
+    AegisName: Volatile_Pestle
+    Name: Volatile Pestle
+    Type: Weapon
+    SubType: Mace
+    Buy: 1600
+    Weight: 800
+    Attack: 37
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Novice: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 2
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"AM_ACIDTERROR",5,80;
+      bonus3 bAutoSpell,"AM_DEMONSTRATION",5,50;
+      bonus2 bSkillAtk,"AM_ACIDTERROR",50;
+      bonus2 bSkillAtk,"AM_DEMONSTRATION",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61082
+    AegisName: Beekeepers_Veil
+    Name: Beekeeper's Veil
+    Type: Armor
+    Buy: 23000
+    Weight: 100
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus2 bAddRace,RC_Insect,20;
+      bonus2 bResEff,Eff_Poison,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61083
+    AegisName: Splitshot_Bow
+    Name: Splitshot Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 29
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 4
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSplashRange,1;
+      skill "AC_SHOWER",10;
+      bonus2 bSkillAtk,"AC_SHOWER",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61084
+    AegisName: Shatterfrost
+    Name: Shatterfrost
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 115
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Freeze,500;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",10,50;
+      bonus2 bAddEle,Ele_Water,40;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61085
+    AegisName: Deadeyes_Revolver
+    Name: Deadeye's Revolver
+    Type: Weapon
+    SubType: Revolver
+    Buy: 20000
+    Weight: 450
+    Attack: 45
+    Range: 7
+    Slots: 1
+    Jobs:
+      Gunslinger: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 35
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,-10;
+      autobonus "{}",1000,100,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61085; }";
+      bonus2 bSkillAtk,"GS_TRACKING",40;
+      bonus bCritical,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61086
+    AegisName: Kasumis_Tanto
+    Name: Kasumi's Tanto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 3000
+    Weight: 600
+    Attack: 50
+    Range: 1
+    Slots: 2
+    Jobs:
+      Ninja: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,10;
+      bonus3 bAutoSpell,"NJ_KOUENKA",5,100;
+      bonus3 bAutoSpell,"NJ_KASUMIKIRI",5,30;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61087
+    AegisName: Berserkers_Visage
+    Name: Berserker's Visage
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Silence,1500;
+      if (Hp * 4 < MaxHp) bonus2 bAddRace,RC_All,35; else if (Hp * 2 < MaxHp) bonus2 bAddRace,RC_All,20; else if (Hp * 4 < MaxHp * 3) bonus2 bAddRace,RC_All,10;
+      autobonus "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC;
+      autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC;
+      bonus bNoRegen,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61088
+    AegisName: Shattered_Prism
+    Name: Shattered Prism
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_All,25;
+      bonus bMatkRate,25;
+      bonus bMaxHPrate,-30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61089
+    AegisName: Lichs_Phylactery
+    Name: Lich's Phylactery
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,20;
+      bonus bSPrecovRate,50;
+      bonus bMaxHPrate,-10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61090
+    AegisName: Tome_of_Quakes
+    Name: Tome of Quakes
+    Type: Weapon
+    SubType: Book
+    Buy: 51000
+    Weight: 800
+    Attack: 125
+    Range: 1
+    Slots: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "WZ_EARTHSPIKE",5;
+      skill "WZ_HEAVENDRIVE",5;
+      bonus2 bSkillAtk,"WZ_EARTHSPIKE",40;
+      bonus2 bSkillAtk,"WZ_HEAVENDRIVE",40;
+      bonus4 bAutoSpellOnSkill,"WZ_EARTHSPIKE","WZ_HEAVENDRIVE",5,250;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61091
+    AegisName: Anvilheart
+    Name: Anvilheart
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 110
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "BS_ADRENALINE",5;
+      bonus2 bAddRace,RC_All,2*@charge61091;
+      bonus bAspdRate,2*@charge61091;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61092
+    AegisName: Thunderhead_Crown
+    Name: Thunderhead Crown
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      skill "WZ_JUPITEL",5;
+      bonus2 bSkillAtk,"WZ_JUPITEL",50;
+      bonus4 bAutoSpellOnSkill,"WZ_JUPITEL","WZ_VERMILION",3,200;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61093
+    AegisName: Martyrs_Cross
+    Name: Martyr's Cross
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"CR_GRANDCROSS",50;
+      bonus3 bAutoSpellWhenHit,"CR_GRANDCROSS",5,50;
+      bonus2 bSubRace,RC_Undead,20;
+      bonus2 bSubRace,RC_Demon,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61094
+    AegisName: Ghostweave_Mantle
+    Name: Ghostweave Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDefEle,Ele_Ghost;
+      bonus bSpeedRate,10;
+      bonus bMaxHPrate,-15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61095
+    AegisName: Kingslayer
+    Name: Kingslayer
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 180
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bIgnoreDefClassRate,Class_Boss,100;
+      bonus2 bAddClass,Class_Boss,30;
+      bonus2 bSubClass,Class_Normal,-15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
 
-  # Sets: pieces with small bonuses of their own and bigger ones for wearing several (db/import/item_combos.yml).
-  # They use IDs 62000-62999 (crafting.txt refuses that range), drop unidentified from npc/custom/loot.txt with a
-  # server announcement, and show a green pillar. Client names, sprites and descriptions are in
-  # client-patch/SystemEN/itemInfo_C.lua.
+  # Sets: pieces with small bonuses of their own and bigger ones for wearing several. Each piece's script counts the
+  # set's pieces worn, and the worn piece with the lowest ID adds the set bonuses, so they count once; full sets' effects
+  # on kill are in npc/custom/uniques.txt. They use IDs 62000-62999 (crafting.txt refuses that range), drop
+  # unidentified from npc/custom/loot.txt with a server announcement, and show a green pillar. Client names, sprites
+  # and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 62001
     AegisName: Wanderers_Hat
     Name: Wanderer's Hat
@@ -2350,6 +2778,9 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,1;
+      .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
+      if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
+      if (.@n >= 3) { bonus bAllStats,2; }
   - Id: 62002
     AegisName: Wanderers_Hood
     Name: Wanderer's Hood
@@ -2365,6 +2796,8 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bFlee,3;
+      .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
+      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 62003
     AegisName: Wanderers_Shoes
     Name: Wanderer's Shoes
@@ -2384,6 +2817,8 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHP,50;
+      .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
+      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
   - Id: 62004
     AegisName: Fang_Of_Dusk
     Name: Fang of Dusk
@@ -2422,6 +2857,8 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bCritical,5;
+      .@n = isequipped(62004) + isequipped(62005);
+      if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
   - Id: 62005
     AegisName: Fang_Of_Dawn
     Name: Fang of Dawn
@@ -2458,6 +2895,8 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+      .@n = isequipped(62004) + isequipped(62005);
+      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
   - Id: 61044
     AegisName: Oathbreaker
     Name: Oathbreaker
@@ -3028,6 +3467,9 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bMaxHPrate,5;
+      .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
+      if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
   - Id: 62007
     AegisName: Stormwatch_Cloak
     Name: Stormwatch Cloak
@@ -3047,6 +3489,8 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus2 bSubEle,Ele_Wind,20;
+      .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
   - Id: 62008
     AegisName: Stormwatch_Boots
     Name: Stormwatch Boots
@@ -3066,6 +3510,308 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+      .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+  - Id: 62009
+    AegisName: Gravewardens_Cowl
+    Name: Gravewarden's Cowl
+    Type: Armor
+    Buy: 4500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 7
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Undead,5;
+      .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
+      if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
+      if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
+  - Id: 62010
+    AegisName: Gravewardens_Lantern
+    Name: Gravewarden's Lantern
+    Type: Armor
+    Buy: 1500
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      skill "AL_RUWACH",1;
+      .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
+      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+  - Id: 62011
+    AegisName: Gravewardens_Shroud
+    Name: Gravewarden's Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,10;
+      .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
+      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+  - Id: 62012
+    AegisName: Sharpshooters_Monocle
+    Name: Sharpshooter's Monocle
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 23
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bHit,5;
+      .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
+      if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
+      if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
+  - Id: 62013
+    AegisName: Sharpshooters_Quiver
+    Name: Sharpshooter's Quiver
+    Type: Armor
+    Buy: 1500
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,3;
+      .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
+      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+  - Id: 62014
+    AegisName: Sharpshooters_Boots
+    Name: Sharpshooter's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2;
+      .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
+      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+  - Id: 62015
+    AegisName: Nightstalkers_Patch
+    Name: Nightstalker's Patch
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 50
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,3;
+      .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
+      if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
+      if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
+  - Id: 62016
+    AegisName: Nightstalkers_Coat
+    Name: Nightstalker's Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,5;
+      .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
+      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+  - Id: 62017
+    AegisName: Nightstalkers_Boots
+    Name: Nightstalker's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2;
+      .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
+      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+  - Id: 62018
+    AegisName: Tidebreakers_Helm
+    Name: Tidebreaker's Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+      .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      if (.@n >= 2) { bonus bMaxHPrate,8; }
+      if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
+      if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",50,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; }
+  - Id: 62019
+    AegisName: Tidebreakers_Plate
+    Name: Tidebreaker's Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",50,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+  - Id: 62020
+    AegisName: Tidebreakers_Shield
+    Name: Tidebreaker's Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDef,2;
+      .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",50,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+  - Id: 62021
+    AegisName: Tidebreakers_Greaves
+    Name: Tidebreaker's Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,2;
+      .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",50,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
 
   # Fusion cards: twelve common cards that also fit any equipment, so they can match card fusion recipes. loot.txt
   # drops them from monsters of their level and up, and the Card Fuser (npc/custom/fusion.txt) fuses weapons.

@@ -6,8 +6,8 @@
 //= unique that has none rolls them when it's first equipped: its OnEquipScript starts OnRollEquipped.
 //=
 //= The uniques' signature mechanics that item bonuses can't do are here too: effects on kill, charges (an item
-//= script reads @charge<unique>), party auras, effects called by an item's autobonus (F_UniqueEvent) and the Mantle
-//= of Ash's rebirth. uniquecast (src/map/script.cpp) casts their skills.
+//= script reads @charge<unique>), party auras, summons, effects called by an item's autobonus (F_UniqueEvent) and the
+//= Mantle of Ash's rebirth, plus the full sets' effects on kill. uniquecast (src/map/script.cpp) casts their skills.
 //============================================================
 
 -	script	Uniques	-1,{
@@ -28,8 +28,8 @@ OnRollEquipped:
 		for (.@i = 0; .@i < getarraysize(.@id); .@i++)
 			setrandomoption(.@slots[.@s], .@i, .@id[.@i], .@value[.@i], 0);
 	}
-	// Featherweight Bandana, Choirmaster's Lute and Warlord's Ring
-	if (!@uniqueaura && (isequipped(61012) || isequipped(61069) || isequipped(61077))) {
+	// Featherweight Bandana, Choirmaster's Lute, Warlord's Ring and Lich's Phylactery
+	if (!@uniqueaura && (isequipped(61012) || isequipped(61069) || isequipped(61077) || isequipped(61089))) {
 		@uniqueaura = 1;
 		addtimer 100, "Uniques::OnAura";
 	}
@@ -68,10 +68,13 @@ OnAura:
 	.@feather = isequipped(61012);
 	.@lute = isequipped(61069);
 	.@banner = isequipped(61077);
-	if (!.@feather && !.@lute && !.@banner)
+	.@lich = isequipped(61089);
+	if (!.@feather && !.@lute && !.@banner && !.@lich)
 		end;
 	if (.@feather && !isdead())
 		sc_start SC_INCREASEAGI, 10000, 10;
+	if (.@lich && !isdead())
+		sc_start SC_ENERGYCOAT, 10000, 1;
 	if (.@lute) {
 		.@n = callfunc("F_UniqueAllies", 7, .@ally);
 		for (.@i = 0; .@i < .@n; .@i++)
@@ -102,6 +105,8 @@ OnNPCKillEvent:
 		callfunc "F_UniqueCharge", 61068, 10, 12, "Carnage";	// Butcher's Cleaver
 	if (isequipped(61075))
 		callfunc "F_UniqueCharge", 61075, 5, 8, "Stride";	// Boots of the Hundred Steps
+	if (isequipped(61091))
+		callfunc "F_UniqueCharge", 61091, 10, 10, "Heat";	// Anvilheart
 
 	// Emberfang: the corpse explodes
 	if (isequipped(61005) && rand(100) < 30) {
@@ -136,23 +141,30 @@ OnNPCKillEvent:
 		percentheal 0, 5;
 	}
 	// Gravedigger's Chain: up to three skeletons, stronger as the wearer levels
-	if (isequipped(61063) && rand(100) < 15) {
-		for (.@i = 0; .@i < getarraysize(@raised); .@i++) {
-			if (unitexists(@raised[.@i]))
-				.@alive[getarraysize(.@alive)] = @raised[.@i];
-		}
-		deletearray @raised;
-		if (getarraysize(.@alive))
-			copyarray @raised, .@alive, getarraysize(.@alive);
-		if (getarraysize(@raised) < 3) {
-			.@mob = BaseLevel < 30 ? 1076 : (BaseLevel < 50 ? 1028 : (BaseLevel < 70 ? 1196 : 1132));
-			@raised[getarraysize(@raised)] = summon("--ja--", .@mob, 30000);
-		}
-	}
+	if (isequipped(61063) && rand(100) < 15)
+		callfunc "F_UniqueSummon", "@raised", 3,
+			BaseLevel < 30 ? 1076 : (BaseLevel < 50 ? 1028 : (BaseLevel < 70 ? 1196 : 1132)), 30000;
+	// Beekeeper's Veil: up to four insects (Hornet, Mantis, Argiope, Giant Hornet)
+	if (isequipped(61082) && rand(100) < 20)
+		callfunc "F_UniqueSummon", "@swarm", 4,
+			BaseLevel < 30 ? 1004 : (BaseLevel < 50 ? 1139 : (BaseLevel < 70 ? 1099 : 1303)), 20000;
 	// Cartographer's Coat
 	if (isequipped(61019) && getmonsterinfo(killedrid, MOB_LV) > BaseLevel)
 		getexp getmonsterinfo(killedrid, MOB_BASEEXP) * getbattleflag("base_exp_rate") * 30 / 10000,
 			getmonsterinfo(killedrid, MOB_JOBEXP) * getbattleflag("job_exp_rate") * 30 / 10000;
+
+	// Full sets (db/import/item_db.yml, IDs 62000-62999)
+	// Wanderer's Kit: Wanderlust
+	if (isequipped(62001, 62002, 62003) && rand(100) < 20) {
+		bonus_script "{ bonus bAspdRate,10; bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;
+		specialeffect2 EF_HASTEUP;
+	}
+	// Gravewarden's Vigil
+	if (isequipped(62009, 62010, 62011) && getmonsterinfo(killedrid, MOB_RACE) == RC_UNDEAD)
+		percentheal 3, 3;
+	// Nightstalker's Garb
+	if (isequipped(62015, 62016, 62017) && rand(100) < 20 && !getstatus(SC_CLOAKING))
+		uniquecast "AS_CLOAKING", 10, getcharid(3);
 	end;
 
 // Charges run out when their time is up, checked twice a second while any are left.
@@ -205,7 +217,7 @@ OnRebirth:
 	end;
 
 OnInit:
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075;
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 3 5 22 8 15 1 100 250";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 4 7";
@@ -286,6 +298,22 @@ OnInit:
 	.Rolls$[61077] = "3 4 7 17 15 30 18 8 15";
 	.Rolls$[61078] = "6 4 7 7 3 6 2 60 120";
 	.Rolls$[61079] = "5 4 7 9 6 10 220 4 8";
+	.Rolls$[61080] = "4 3 5 3 3 5 22 8 15";
+	.Rolls$[61081] = "3 3 6 7 3 6 1 100 250";
+	.Rolls$[61082] = "8 3 6 4 3 5 242 3 6";
+	.Rolls$[61083] = "7 4 7 4 3 6 166 4 8";
+	.Rolls$[61084] = "3 4 7 6 3 6 17 15 30";
+	.Rolls$[61085] = "7 5 8 8 4 7 164 10 20";
+	.Rolls$[61086] = "6 4 7 4 4 7 14 5 8";
+	.Rolls$[61087] = "3 5 8 5 4 7 16 4 8";
+	.Rolls$[61088] = "8 4 7 7 4 7 24 4 8";
+	.Rolls$[61089] = "6 5 8 2 80 150 12 15 25";
+	.Rolls$[61090] = "6 5 8 14 5 10 170 5 10";
+	.Rolls$[61091] = "3 5 8 7 4 7 17 20 35";
+	.Rolls$[61092] = "6 5 8 7 4 7 14 5 10";
+	.Rolls$[61093] = "5 5 8 9 6 10 21 3 6";
+	.Rolls$[61094] = "4 4 7 23 3 6 22 10 18";
+	.Rolls$[61095] = "3 6 9 17 25 40 159 8 15";
 	end;
 }
 
@@ -326,6 +354,23 @@ function	script	F_UniqueCharge	{
 		@chargetick = 1;
 		addtimer 500, "Uniques::OnChargeTick";
 	}
+	return;
+}
+
+// F_UniqueSummon "<list>", <max>, <monster>, <milliseconds>: summons the monster to fight for the attached player for
+// <milliseconds>, unless <max> of the ones listed in the player array variable <list> are still alive.
+function	script	F_UniqueSummon	{
+	.@list$ = getarg(0);
+	for (.@i = 0; .@i < getarraysize(getd(.@list$)); .@i++) {
+		.@gid = getelementofarray(getd(.@list$), .@i);
+		if (unitexists(.@gid))
+			.@alive[getarraysize(.@alive)] = .@gid;
+	}
+	deletearray getd(.@list$);
+	for (.@i = 0; .@i < getarraysize(.@alive); .@i++)
+		setd .@list$ + "[" + .@i + "]", .@alive[.@i];
+	if (getarraysize(.@alive) < getarg(1))
+		setd .@list$ + "[" + getarraysize(.@alive) + "]", summon("--ja--", getarg(2), getarg(3));
 	return;
 }
 
@@ -395,6 +440,13 @@ function	script	F_UniqueEvent	{
 		if (@ninefold >= 9) {
 			@ninefold = 0;
 			uniquecast "AS_SONICBLOW", 10;
+		}
+		break;
+	case 61085:	// Deadeye's Revolver
+		@deadeye++;
+		if (@deadeye >= 6) {
+			@deadeye = 0;
+			uniquecast "GS_TRACKING", 10;
 		}
 		break;
 	}

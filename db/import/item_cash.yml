@@ -53,9 +53,13 @@ Body:
         Price: 100
       - Item: Muggers_Gauche
         Price: 100
+      - Item: Splitshot_Bow
+        Price: 100
       - Item: Taunting_Falchion
         Price: 100
       - Item: Twinspark_Rod
+        Price: 100
+      - Item: Volatile_Pestle
         Price: 100
       - Item: Coinsplitter
         Price: 150
@@ -73,6 +77,8 @@ Body:
         Price: 200
       - Item: Prismatic_Codex
         Price: 200
+      - Item: Shatterfrost
+        Price: 200
       - Item: Wardens_Glaive
         Price: 200
       - Item: Wyrmspine_Pike
@@ -81,18 +87,26 @@ Body:
         Price: 250
       - Item: Choirmasters_Lute
         Price: 250
+      - Item: Deadeyes_Revolver
+        Price: 250
       - Item: Falconers_Gakkung
         Price: 250
       - Item: Gale_Dancers_Ribbon
         Price: 250
       - Item: Hunters_Moon
         Price: 250
+      - Item: Kasumis_Tanto
+        Price: 250
       - Item: Nightfang
         Price: 250
       - Item: Stonefist
         Price: 250
+      - Item: Tome_of_Quakes
+        Price: 250
       - Item: Whispering_Grimoire
         Price: 250
+      - Item: Anvilheart
+        Price: 300
       - Item: Ruinous_Claymore
         Price: 300
       - Item: Stormcaller
@@ -115,12 +129,16 @@ Body:
         Price: 375
       - Item: Asuras_Grip
         Price: 400
+      - Item: Kingslayer
+        Price: 400
       - Item: Last_Survivors_Rod
         Price: 400
   # Armor (uniques)
   - Tab: Hot
     Items:
       - Item: Appraisers_Monocle
+        Price: 100
+      - Item: Beekeepers_Veil
         Price: 100
       - Item: Cartographers_Coat
         Price: 100
@@ -148,6 +166,8 @@ Body:
         Price: 100
       - Item: Stepless_Sandals
         Price: 100
+      - Item: Stormstep_Wraps
+        Price: 100
       - Item: Thornhide_Jacket
         Price: 100
       - Item: Owl_Eye_Shades
@@ -156,6 +176,8 @@ Body:
         Price: 150
       - Item: Silent_Order_Cowl
         Price: 200
+      - Item: Berserkers_Visage
+        Price: 250
       - Item: Hundred_Steps_Boots
         Price: 250
       - Item: Bulwark_Of_Dawn
@@ -164,13 +186,19 @@ Body:
         Price: 250
       - Item: Mitre_Of_Absolution
         Price: 300
+      - Item: Ghostweave_Mantle
+        Price: 350
       - Item: Ironbound_Mail
         Price: 350
       - Item: Mantle_Of_Ash
         Price: 350
+      - Item: Martyrs_Cross
+        Price: 350
       - Item: Pilgrim_Saint_Robe
         Price: 350
       - Item: Shadowstitched_Garb
+        Price: 350
+      - Item: Thunderhead_Crown
         Price: 350
       - Item: Windrunner_Tights
         Price: 375
@@ -195,7 +223,11 @@ Body:
         Price: 150
       - Item: Rosary_Of_Mercy
         Price: 200
+      - Item: Shattered_Prism
+        Price: 250
       - Item: Bloodthirst_Band
+        Price: 300
+      - Item: Lichs_Phylactery
         Price: 300
       - Item: Starlight_Pendant
         Price: 300
@@ -222,6 +254,32 @@ Body:
         Price: 350
       - Item: Stormwatch_Boots
         Price: 350
+      - Item: Gravewardens_Cowl
+        Price: 200
+      - Item: Gravewardens_Lantern
+        Price: 200
+      - Item: Gravewardens_Shroud
+        Price: 200
+      - Item: Sharpshooters_Monocle
+        Price: 200
+      - Item: Sharpshooters_Quiver
+        Price: 200
+      - Item: Sharpshooters_Boots
+        Price: 200
+      - Item: Nightstalkers_Patch
+        Price: 250
+      - Item: Nightstalkers_Coat
+        Price: 250
+      - Item: Nightstalkers_Boots
+        Price: 250
+      - Item: Tidebreakers_Helm
+        Price: 275
+      - Item: Tidebreakers_Plate
+        Price: 275
+      - Item: Tidebreakers_Shield
+        Price: 275
+      - Item: Tidebreakers_Greaves
+        Price: 275
   # Shards
   - Tab: Permanent
     Items:
