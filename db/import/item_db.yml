@@ -4345,6 +4345,11 @@ Body:
       bonus bDefEle,Ele_Wind;
       bonus bDef,4;
       bonus bMaxHPrate,10;
+  - Id: 4099
+    Script: |
+      bonus bDefEle,Ele_Fire;
+      bonus bDef,4;
+      bonus bMaxHPrate,10;
   - Id: 4100
     Script: |
       bonus bMaxSPrate,25;
@@ -4433,10 +4438,24 @@ Body:
     Script: |
       bonus2 bSubRace,RC_Dragon,35;
       bonus bMaxHP,300;
+  - Id: 4121
+    Script: |
+      bonus bHit,100;
+      bonus bCritical,10;
+      bonus bBaseAtk,20;
   - Id: 4122
     Script: |
       bonus bStr,4;
       bonus2 bResEff,Eff_Blind,10000;
+  - Id: 4123
+    Script: |
+      bonus bNoWalkDelay;
+      bonus bMaxHPrate,10;
+  - Id: 4124
+    Script: |
+      bonus2 bSubRace,RC_Demon,20;
+      bonus2 bResEff,Eff_Stone,10000;
+      bonus bMdef,5;
   - Id: 4125
     Script: |
       bonus2 bAddRace,RC_DemiHuman,12;
@@ -4453,6 +4472,10 @@ Body:
     Script: |
       bonus bAgi,4;
       bonus2 bResEff,Eff_Sleep,10000;
+  - Id: 4128
+    Script: |
+      bonus bNoMagicDamage,100;
+      bonus bDef,5;
   - Id: 4129
     Script: |
       bonus bAgi,7;
@@ -4464,25 +4487,74 @@ Body:
       bonus bAgi,8;
       bonus bFlee,20;
       bonus4 bAutoSpellWhenHit,"AL_INCAGI",10,50,0;
+  - Id: 4132
+    Script: |
+      bonus bNoGemStone;
+      bonus bInt,3;
   - Id: 4133
     Script: |
       bonus2 bSubEle,Ele_Neutral,30;
       bonus bFlee,10;
+  - Id: 4135
+    Script: |
+      bonus bShortWeaponDamageReturn,40;
+      bonus bDef,5;
+  - Id: 4136
+    Script: |
+      bonus2 bSubRace,RC_Demon,35;
+      bonus bMaxHPrate,5;
+  - Id: 4137
+    Script: |
+      bonus bNoSizeFix;
+      bonus bAtkRate,10;
+  - Id: 4138
+    Script: |
+      bonus2 bSubRace,RC_Angel,35;
+      bonus bMaxHP,300;
   - Id: 4139
     Script: |
       skill "TF_STEAL",10;
       bonus bLuk,3;
       bonus bDex,2;
+  - Id: 4140
+    Script: |
+      bonus2 bAddClass,Class_Boss,30;
   - Id: 4141
     Script: |
       bonus bDefEle,Ele_Undead;
       bonus bInt,3;
       bonus bDef,4;
       bonus bMaxHPrate,10;
+  - Id: 4142
+    Script: |
+      bonus bAspdRate,20;
+      bonus bDoubleRate,10;
+  - Id: 4143
+    Script: |
+      bonus bVit,6;
+      bonus2 bResEff,Eff_Stun,10000;
+      bonus bMaxHPrate,10;
+  - Id: 4144
+    Script: |
+      bonus bRestartFullRecover;
+      bonus bMaxHPrate,10;
+      bonus bVit,4;
   - Id: 4149
     Script: |
       bonus bDex,4;
       bonus bAgi,3;
+  - Id: 4150
+    Script: |
+      bonus bDef,5;
+      bonus bMdef,6;
+  - Id: 4151
+    Script: |
+      bonus2 bExpAddRace,RC_Plant,15;
+      bonus bInt,3;
+  - Id: 4152
+    Script: |
+      bonus bAddItemHealRate,20;
+      bonus bVit,3;
   - Id: 4153
     Script: |
       bonus bBaseAtk,25;
@@ -4491,6 +4563,10 @@ Body:
     Script: |
       bonus bAddItemHealRate,25;
       bonus bVit,2;
+  - Id: 4155
+    Script: |
+      bonus bAtkRate,5;
+      bonus bBaseAtk,20;
   - Id: 4156
     Script: |
       bonus bCritAtkRate,15;
@@ -4500,6 +4576,10 @@ Body:
       bonus bCritical,10;
       bonus bCritAtkRate,15;
       bonus bLongAtkRate,10;
+  - Id: 4158
+    Script: |
+      bonus bHPGainValue,150;
+      bonus bMaxHPrate,5;
   - Id: 4159
     Script: |
       bonus bAgi,5;
@@ -4514,18 +4594,47 @@ Body:
     Script: |
       bonus4 bAutoSpellWhenHit,"PR_GLORIA",5,100,0;
       bonus bLuk,3;
+  - Id: 4162
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Blind,1500;
+      bonus bMaxHPrate,10;
+  - Id: 4163
+    Script: |
+      bonus bCritical,15;
+      bonus bFlee,10;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+  - Id: 4164
+    Script: |
+      bonus2 bExpAddRace,RC_Fish,15;
+      bonus bStr,3;
   - Id: 4165
     Script: |
       bonus bBaseAtk,20;
       bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
+  - Id: 4166
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Sleep,1500;
+      bonus2 bResEff,Eff_Sleep,10000;
   - Id: 4167
     Script: |
       bonus bMatkRate,5;
       bonus bSPGainValue,10;
+  - Id: 4168
+    Script: |
+      bonus3 bAutoSpellWhenHit,"WZ_METEOR",10,100;
+      bonus bInt,5;
+  - Id: 4169
+    Script: |
+      bonus bCastrate,-15;
+      bonus bMatkRate,5;
   - Id: 4170
     Script: |
       bonus2 bAddEffWhenHit,Eff_Stone,1500;
       bonus bDef,3;
+  - Id: 4171
+    Script: |
+      bonus3 bAutoSpell,"MG_SOULSTRIKE",10,100;
+      bonus2 bAddEff,Eff_Curse,1000;
   - Id: 4172
     Script: |
       bonus bCritAtkRate,30;
@@ -4541,10 +4650,21 @@ Body:
     Script: |
       bonus2 bAddEff,Eff_Poison,1000;
       bonus3 bAutoSpell,"TF_POISON",10,100;
+  - Id: 4176
+    Script: |
+      bonus bCritAtkRate,25;
+      bonus bCritical,5;
+      bonus bBaseAtk,15;
   - Id: 4177
     Script: |
       bonus2 bSubEle,Ele_Earth,20;
       bonus bVit,3;
+  - Id: 4178
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,15;
+      bonus2 bSkillAtk,"AC_DOUBLE",25;
+      bonus2 bSkillAtk,"AC_SHOWER",25;
   - Id: 4179
     Script: |
       bonus bAgi,8;
@@ -4557,10 +4677,18 @@ Body:
     Script: |
       bonus2 bAddEffWhenHit,Eff_Curse,1500;
       bonus bMaxHPrate,5;
+  - Id: 4182
+    Script: |
+      bonus bBaseAtk,40;
+      bonus2 bAddEff,Eff_Curse,1000;
   - Id: 4183
     Script: |
       bonus bStr,8;
       bonus2 bAddRace,RC_Brute,25;
+  - Id: 4184
+    Script: |
+      bonus bBaseAtk,30;
+      bonus2 bAddRace,RC_Formless,20;
   - Id: 4185
     Script: |
       bonus bInt,5;
@@ -4577,10 +4705,18 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Fire,20;
       bonus bStr,3;
+  - Id: 4189
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Curse,1500;
+      bonus bMaxHPrate,10;
   - Id: 4190
     Script: |
       bonus2 bHPDrainRate,80,5;
       bonus2 bSPDrainRate,50,3;
+  - Id: 4191
+    Script: |
+      bonus4 bAutoSpellWhenHit,"AL_HEAL",10,100,0;
+      bonus bMaxHPrate,10;
   - Id: 4192
     Script: |
       bonus bCritAtkRate,20;
@@ -4590,6 +4726,10 @@ Body:
     Script: |
       bonus bFlee,10;
       bonus4 bAutoSpellWhenHit,"SM_ENDURE",10,50,0;
+  - Id: 4194
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Stun,1500;
+      bonus bDex,3;
   - Id: 4195
     Script: |
       bonus2 bSubEle,Ele_Water,20;
@@ -4613,6 +4753,21 @@ Body:
     Script: |
       bonus bMdef,8;
       bonus bDef,5;
+  - Id: 4201
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Stun,1500;
+      bonus bStr,4;
+  - Id: 4202
+    Script: |
+      bonus2 bAddEle,Ele_Ghost,30;
+  - Id: 4203
+    Script: |
+      bonus bBaseAtk,30;
+      bonus3 bAutoSpell,"MG_FIREBALL",10,150;
+  - Id: 4204
+    Script: |
+      bonus2 bExpAddRace,RC_Brute,15;
+      bonus bAgi,3;
   - Id: 4205
     Script: |
       bonus2 bAddMonsterDropItem,603,50;
@@ -4621,11 +4776,23 @@ Body:
     Script: |
       bonus bLuk,4;
       bonus2 bAddMonsterDropItem,644,100;
+  - Id: 4207
+    Script: |
+      bonus2 bSubSize,Size_Small,35;
+      bonus bDef,4;
   - Id: 4208
     Script: |
       bonus bMaxSPrate,15;
       bonus2 bSkillAtk,"MG_FROSTDIVER",25;
       bonus bCastrate,-5;
+  - Id: 4209
+    Script: |
+      bonus3 bAutoSpell,"BA_FROSTJOKER",5,100;
+      bonus bDex,3;
+  - Id: 4210
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,20;
   - Id: 4211
     Script: |
       bonus bMdef,8;
@@ -4639,6 +4806,10 @@ Body:
     Script: |
       bonus2 bAddEffWhenHit,Eff_Silence,1500;
       bonus bMdef,3;
+  - Id: 4214
+    Script: |
+      bonus bCritAtkRate,30;
+      bonus2 bAddEff,Eff_Bleeding,1000;
   - Id: 4215
     Script: |
       bonus bInt,2;
@@ -4654,6 +4825,14 @@ Body:
     Script: |
       bonus bInt,4;
       bonus bCastrate,-5;
+  - Id: 4220
+    Script: |
+      bonus bDef,6;
+      bonus bMdef,6;
+  - Id: 4221
+    Script: |
+      bonus2 bExpAddRace,RC_Insect,15;
+      bonus bDex,3;
   - Id: 4222
     Script: |
       bonus2 bAddEffWhenHit,Eff_Sleep,1500;
@@ -4671,10 +4850,28 @@ Body:
     Script: |
       bonus bBaseAtk,20;
       bonus bHit,20;
+  - Id: 4226
+    Script: |
+      bonus bDef,5;
+      bonus bMdef,5;
+      bonus bMaxHPrate,5;
   - Id: 4227
     Script: |
       bonus bAgi,3;
       bonus bAddItemHealRate,15;
+  - Id: 4228
+    Script: |
+      bonus bInt,4;
+      bonus2 bSubEle,Ele_Earth,15;
+  - Id: 4229
+    Script: |
+      bonus bInt,3;
+      bonus bCastrate,-10;
+  - Id: 4230
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee2,3;
+      bonus4 bAutoSpellWhenHit,"AS_CLOAKING",10,50,0;
   - Id: 4231
     Script: |
       bonus bMaxHPrate,12;
@@ -4687,10 +4884,22 @@ Body:
     Script: |
       bonus bLuk,7;
       bonus bCritical,5;
+  - Id: 4234
+    Script: |
+      bonus4 bAutoSpellWhenHit,"AC_CONCENTRATION",10,100,0;
+      bonus bDex,3;
   - Id: 4235
     Script: |
       bonus bMaxHP,500;
       bonus bMaxSP,100;
+  - Id: 4237
+    Script: |
+      bonus4 bAutoSpell,"PR_IMPOSITIO",5,50,0;
+      bonus bStr,3;
+  - Id: 4238
+    Script: |
+      bonus3 bAutoSpell,"PR_LEXAETERNA",1,100;
+      bonus bInt,3;
   - Id: 4239
     Script: |
       bonus2 bExpAddRace,RC_Formless,15;
@@ -4706,6 +4915,10 @@ Body:
       bonus bHPrecovRate,100;
       bonus bSPrecovRate,100;
       bonus bHealPower,20;
+  - Id: 4242
+    Script: |
+      bonus bVit,6;
+      bonus bMaxHP,1000;
   - Id: 4243
     Script: |
       bonus bMaxHP,500;
@@ -4714,14 +4927,45 @@ Body:
     Script: |
       bonus bMaxHP,800;
       bonus bVit,4;
+  - Id: 4245
+    Script: |
+      bonus2 bExpAddRace,RC_DemiHuman,15;
+      bonus bLuk,3;
+  - Id: 4246
+    Script: |
+      bonus bCritAtkRate,25;
+      bonus bCritical,8;
   - Id: 4247
     Script: |
       bonus bBaseAtk,20;
       bonus bCritical,8;
+  - Id: 4248
+    Script: |
+      bonus3 bAutoSpellWhenHit,"AL_CRUCIS",10,100;
+      bonus2 bSubRace,RC_Undead,15;
+  - Id: 4249
+    Script: |
+      bonus2 bExpAddRace,RC_Demon,15;
+      bonus bVit,3;
+  - Id: 4250
+    Script: |
+      bonus2 bSubSize,Size_Large,35;
+      bonus bDef,4;
+  - Id: 4251
+    Script: |
+      bonus bMatkRate,10;
+      bonus bInt,3;
   - Id: 4252
     Script: |
       bonus bLongAtkDef,15;
       bonus bVit,3;
+  - Id: 4253
+    Script: |
+      bonus2 bSubClass,Class_Boss,40;
+  - Id: 4254
+    Script: |
+      bonus2 bSubSize,Size_Medium,35;
+      bonus bDef,4;
   - Id: 4255
     Script: |
       bonus bBaseAtk,20;
@@ -4735,6 +4979,10 @@ Body:
     Script: |
       bonus bAgi,5;
       bonus bFlee2,5;
+  - Id: 4258
+    Script: |
+      bonus bInt,5;
+      bonus bMaxSP,150;
   - Id: 4259
     Script: |
       bonus bDef,5;
@@ -4754,6 +5002,10 @@ Body:
     Script: |
       bonus bInt,4;
       bonus bSPrecovRate,30;
+  - Id: 4263
+    Script: |
+      bonus bIgnoreDefClass,Class_Normal;
+      bonus bBaseAtk,10;
   - Id: 4264
     Script: |
       bonus3 bAutoSpell,"WZ_JUPITEL",5,100;
@@ -4773,6 +5025,10 @@ Body:
   - Id: 4268
     Script: |
       bonus3 bAutoSpell,"AS_SONICBLOW",5,100;
+  - Id: 4269
+    Script: |
+      bonus bMaxSP,250;
+      bonus bInt,3;
   - Id: 4270
     Script: |
       bonus2 bAddEffWhenHit,Eff_Poison,2000;
@@ -4789,14 +5045,27 @@ Body:
     Script: |
       bonus bBaseAtk,25;
       bonus2 bAddEle,Ele_Water,15;
+  - Id: 4274
+    Script: |
+      bonus bBaseAtk,20;
+      bonus bHPGainValue,80;
   - Id: 4275
     Script: |
       bonus2 bExpAddRace,RC_Undead,15;
       bonus bMaxHPrate,5;
+  - Id: 4277
+    Script: |
+      bonus bLuk,5;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",40;
+      bonus2 bSkillAtk,"DC_THROWARROW",40;
   - Id: 4278
     Script: |
       bonus bMdef,6;
       bonus bMaxHPrate,5;
+  - Id: 4279
+    Script: |
+      bonus bSPGainValue,15;
+      bonus bMaxSPrate,10;
   - Id: 4280
     Script: |
       bonus4 bAutoSpellWhenHit,"AL_HEAL",7,100,0;
@@ -4804,6 +5073,11 @@ Body:
   - Id: 4281
     Script: |
       bonus bBaseAtk,45;
+  - Id: 4282
+    Script: |
+      bonus2 bAddMonsterDropItemGroup,IG_Recovery,10000;
+      bonus bStr,3;
+      bonus bVit,3;
   - Id: 4283
     Script: |
       bonus bStr,2;
@@ -4827,6 +5101,18 @@ Body:
     Script: |
       bonus bInt,5;
       bonus bMaxSP,150;
+  - Id: 4289
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bSPGainValue,10;
+  - Id: 4290
+    Script: |
+      bonus bMdef,8;
+      bonus bMagicDamageReturn,15;
+  - Id: 4291
+    Script: |
+      bonus bCritical,10;
+      bonus bAtkRate,4;
   - Id: 4292
     Script: |
       bonus bLongAtkRate,15;
@@ -4851,14 +5137,26 @@ Body:
     Script: |
       bonus bCritAtkRate,20;
       bonus bCritical,10;
+  - Id: 4298
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Confusion,1500;
+      bonus bAgi,3;
   - Id: 4299
     Script: |
       bonus4 bAutoSpellWhenHit,"CR_AUTOGUARD",10,100,0;
       bonus bMaxHPrate,5;
+  - Id: 4300
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Poison,2500;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus bMaxHPrate,10;
   - Id: 4301
     Script: |
       bonus2 bAddEffWhenHit,Eff_Bleeding,1500;
       bonus bStr,3;
+  - Id: 4302
+    Script: |
+      bonus bMaxHPrate,100;
   - Id: 4303
     Script: |
       bonus bFlee,25;
@@ -4891,6 +5189,16 @@ Body:
       bonus bCritAtkRate,20;
       bonus bCritical,10;
       bonus bBaseAtk,10;
+  - Id: 4311
+    Script: |
+      bonus2 bSubEle,Ele_Dark,25;
+      bonus2 bSubEle,Ele_Undead,25;
+      bonus bDef,2;
+  - Id: 4312
+    Script: |
+      bonus bHit,20;
+      bonus bFlee,10;
+      bonus bCritical,5;
   - Id: 4313
     Script: |
       bonus bAgi,4;
@@ -4903,6 +5211,22 @@ Body:
     Script: |
       bonus2 bAddEffWhenHit,Eff_Stone,1500;
       bonus bInt,3;
+  - Id: 4316
+    Script: |
+      bonus bMatkRate,8;
+      bonus bSPGainValue,10;
+  - Id: 4317
+    Script: |
+      bonus bCritAtkRate,25;
+      bonus bCritical,10;
+  - Id: 4318
+    Script: |
+      bonus3 bAutoSpell,"WZ_STORMGUST",10,80;
+      bonus2 bAddEff,Eff_Freeze,2000;
+  - Id: 4319
+    Script: |
+      bonus bMaxHP,800;
+      bonus2 bSkillAtk,"SM_BASH",30;
   - Id: 4321
     Script: |
       bonus bClassChange,300;
@@ -4911,6 +5235,19 @@ Body:
     Script: |
       bonus bShortWeaponDamageReturn,15;
       bonus bDef,4;
+  - Id: 4323
+    Script: |
+      bonus bBaseAtk,20;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",10,100;
+  - Id: 4324
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Freeze,5000;
+      bonus2 bResEff,Eff_Freeze,10000;
+      bonus2 bSubEle,Ele_Water,20;
+  - Id: 4325
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,20;
+      bonus bFlee,15;
   - Id: 4326
     Script: |
       bonus bVit,3;
@@ -4925,6 +5262,24 @@ Body:
     Script: |
       bonus bFlee,25;
       bonus bCritical,5;
+  - Id: 4329
+    Script: |
+      bonus bSPGainValue,15;
+      bonus bInt,3;
+  - Id: 4330
+    Script: |
+      bonus bInt,5;
+      bonus2 bResEff,Eff_Blind,10000;
+      bonus2 bResEff,Eff_Curse,10000;
+      bonus bMdef,5;
+  - Id: 4331
+    Script: |
+      bonus bCritical,8;
+      bonus bStr,2;
+  - Id: 4332
+    Script: |
+      bonus bBaseAtk,25;
+      bonus bInt,4;
   - Id: 4333
     Script: |
       bonus2 bAddEffWhenHit,Eff_Poison,2000;
@@ -4937,6 +5292,11 @@ Body:
     Script: |
       bonus2 bSkillAtk,"WZ_EARTHSPIKE",20;
       bonus2 bSkillAtk,"WZ_HEAVENDRIVE",20;
+  - Id: 4336
+    Script: |
+      bonus2 bResEff,Eff_Bleeding,10000;
+      bonus bHPrecovRate,40;
+      bonus bVit,3;
   - Id: 4337
     Script: |
       bonus bBaseAtk,40;
@@ -4948,6 +5308,10 @@ Body:
     Script: |
       bonus bDef,8;
       bonus bNearAtkDef,10;
+  - Id: 4340
+    Script: |
+      bonus2 bSubRace,RC_Undead,35;
+      bonus bMaxHP,300;
   - Id: 4341
     Script: |
       bonus bBaseAtk,15;
@@ -4969,18 +5333,44 @@ Body:
     Script: |
       bonus bStr,readparam(bInt)/10;
       bonus bBaseAtk,10;
+  - Id: 4347
+    Script: |
+      bonus bStr,4;
+      bonus bCritical,5;
+  - Id: 4348
+    Script: |
+      bonus3 bAutoSpell,"RG_STRIPWEAPON",5,100;
+      bonus bAgi,3;
   - Id: 4349
     Script: |
       bonus4 bAutoSpellWhenHit,"AL_PNEUMA",1,100,0;
       bonus bMaxHP,300;
+  - Id: 4350
+    Script: |
+      bonus2 bSkillAtk,"WZ_FROSTNOVA",25;
+      bonus2 bSkillAtk,"WZ_STORMGUST",25;
   - Id: 4351
     Script: |
       bonus bFlee,25;
       bonus bFlee2,5;
+  - Id: 4352
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus2 bHPRegenRate,200,5000;
+      bonus2 bSPRegenRate,20,5000;
   - Id: 4353
     Script: |
       bonus bMaxHP,1600;
       bonus bHPrecovRate,30;
+  - Id: 4354
+    Script: |
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus2 bResEff,Eff_Stun,5000;
+      bonus2 bResEff,Eff_Stone,5000;
+      bonus2 bResEff,Eff_Sleep,5000;
+      bonus bAgi,3;
+      bonus bVit,3;
   - Id: 4355
     Script: |
       bonus bAgi,2;
@@ -4990,6 +5380,17 @@ Body:
       skill "SA_CASTCANCEL",1;
       bonus bMaxSPrate,10;
       bonus bCastrate,-5;
+  - Id: 4369
+    Script: |
+      bonus bLuk,readparam(bAgi)/10;
+      bonus bAgi,3;
+  - Id: 4370
+    Script: |
+      bonus bVit,4+getrefine();
+  - Id: 4371
+    Script: |
+      bonus bBaseAtk,40;
+      bonus bDef,5;
   - Id: 4373
     Script: |
       bonus bLuk,4+getrefine();
@@ -5002,6 +5403,24 @@ Body:
     Script: |
       bonus bVit,4;
       bonus bHPrecovRate,30;
+  - Id: 4378
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bMaxSPrate,12;
+      bonus bHPrecovRate,30;
+      bonus bSPrecovRate,30;
+  - Id: 4379
+    Script: |
+      bonus bMaxSPrate,12;
+      bonus bSPrecovRate,30;
+  - Id: 4380
+    Script: |
+      bonus2 bSkillAtk,"WZ_FIREPILLAR",25;
+      bonus2 bSkillAtk,"WZ_METEOR",25;
+  - Id: 4381
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,15;
   - Id: 4382
     Script: |
       bonus bMaxHP,1500;
@@ -5020,6 +5439,11 @@ Body:
     Script: |
       bonus bAgi,readparam(bLuk)/10;
       bonus bLuk,3;
+  - Id: 4388
+    Script: |
+      bonus2 bSkillAtk,"MG_NAPALMBEAT",25;
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",25;
+      bonus2 bSkillAtk,"HW_NAPALMVULCAN",25;
   - Id: 4389
     Script: |
       bonus bMatkRate,5;
@@ -5028,10 +5452,63 @@ Body:
     Script: |
       bonus bBaseAtk,25;
       bonus2 bAddEff,Eff_Bleeding,1500;
+  - Id: 4391
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+  - Id: 4393
+    Script: |
+      bonus bInt,readparam(bStr)/10;
+      bonus bMatkRate,5;
+  - Id: 4394
+    Script: |
+      bonus3 bAutoSpell,"CR_GRANDCROSS",5,80;
+      bonus bInt,3;
+  - Id: 4400
+    Script: |
+      bonus4 bAutoSpellWhenHit,"DC_WINKCHARM",1,100,1;
+      bonus bLuk,3;
+  - Id: 4401
+    Script: |
+      bonus bFlee,20;
+      bonus bDef,3;
+  - Id: 4402
+    Script: |
+      bonus bAllStats,2;
+      bonus bMaxHPrate,5;
+  - Id: 4404
+    Script: |
+      bonus2 bAddEffWhenHit,Eff_Bleeding,2000;
+      bonus bAgi,3;
+  - Id: 4405
+    Script: |
+      bonus bMagicDamageReturn,10+getrefine()*2;
+      bonus bMdef,3;
+  - Id: 4409
+    Script: |
+      bonus bMatkRate,10;
+      bonus bMaxSP,100;
+  - Id: 4410
+    Script: |
+      bonus bBaseAtk,40;
+      bonus bMaxHP,500;
   - Id: 4411
     Script: |
       bonus bStr,4;
       autobonus "{ bonus bCritical,100; }",30,5000,BF_WEAPON,"{ specialeffect2 EF_ENHANCE; }";
+  - Id: 4412
+    Script: |
+      bonus bInt,4;
+      autobonus "{ bonus bCastrate,-50; bonus bFlee,30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+  - Id: 4413
+    Script: |
+      bonus2 bSubSize,Size_All,15;
+      autobonus2 "{ bonus bFlee2,30; }",50,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
+  - Id: 4414
+    Script: |
+      skill "MG_STONECURSE",5;
+      bonus2 bResEff,Eff_Stone,10000;
+      bonus bMdef,10;
   - Id: 4415
     Script: |
       bonus bInt,3;
@@ -5073,15 +5550,38 @@ Body:
       skill "TF_THROWSTONE",1;
       bonus bVit,3;
       bonus bMaxHP,300;
+  - Id: 4428
+    Script: |
+      bonus bLongAtkRate,20;
+      bonus2 bSkillAtk,"AC_DOUBLE",50;
+      bonus bHit,10;
   - Id: 4432
     Script: |
       bonus bBaseAtk,20;
       bonus bCritical,8;
       bonus2 bSubEle,Ele_Fire,15;
+  - Id: 4433
+    Script: |
+      bonus2 bSkillAtk,"MG_FIREBOLT",50;
+      bonus2 bCastrate,"MG_FIREBOLT",-50;
+      bonus bInt,2;
   - Id: 4434
     Script: |
       bonus2 bAddRace,RC_Formless,15;
       bonus bDef,2;
+  - Id: 4435
+    Script: |
+      bonus bHPGainValue,150;
+      bonus bMaxHPrate,5;
+  - Id: 4436
+    Script: |
+      bonus bCritical,8;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddRace,RC_Player_Human,10;
+  - Id: 4437
+    Script: |
+      bonus bHit,10;
+      bonus3 bAddEff,Eff_Bleeding,1000,ATF_SHORT;
   - Id: 4439
     Script: |
       bonus2 bResEff,Eff_Blind,6000;
@@ -5089,6 +5589,16 @@ Body:
       bonus2 bResEff,Eff_Curse,6000;
       bonus2 bResEff,Eff_Stone,6000;
       bonus2 bSubEle,Ele_Fire,15;
+  - Id: 4441
+    Script: |
+      bonus bMatkRate,15;
+      bonus2 bMagicAddRace,RC_Angel,50;
+      bonus2 bMagicAddRace,RC_DemiHuman,50;
+      bonus2 bMagicAddRace,RC_Player_Human,50;
+  - Id: 4452
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,8;
 
   # Fused weapons: the Card Fuser (npc/custom/fusion.txt) makes one from a plain weapon of its family with its cards
   # in order in the first slots. Each has its own base's stats and sprite, its cards' bonuses and its own. IDs

@@ -28,7 +28,7 @@ in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top.
 
 ## Reworked cards
 
-Every card from monsters up to level 60, and the Moonlight Flower Card, which the Moonlit Lady (level 36) drops. Level
+Every card from monsters up to level 80, and the Moonlight Flower Card, which the Moonlit Lady (level 36) drops. Level
 is the lowest level of a monster that drops it.
 
 | Card | Level | Slot | Was | Now |
@@ -292,6 +292,126 @@ is the lowest level of a monster that drops it.
 | Kavach Icarus | 60 | Garment | FLEE +20 below refine +5, else +10 | FLEE +25; Perfect Dodge +5 |
 | Snowier | 60 | Accessory | Monsters drop Ice Cream | INT +3; 8% chance to cast Frost Diver level 5 on attack |
 | Stalactic Golem | 60 | Headgear | DEF +1, 20% Stun resistance | Resistance to Stun +60%; DEF +4; VIT +2 |
+| Am Mut | 61 | Footgear | +20% Demi-Human damage taken, +10% experience from Demi-Human | Experience from Demi-Human monsters +15%; LUK +3 |
+| Anolian | 61 | Armor | When hit, 3% chance to cast Improve Concentration | When hit, 10% chance to cast Improve Concentration level 10 on yourself; DEX +3 |
+| Dragon Tail | 61 | Garment | AGI +1, FLEE +10, Double Strafe and Arrow Shower +5% | AGI +4; FLEE +15; Double Strafe and Arrow Shower damage +25% |
+| Galapago | 61 | Accessory | Juice heals more, Insects drop juice | Potions and food heal 20% more; VIT +3 |
+| Hatii Babe | 61 | Weapon | 5% chance to cast Frost Diver 3 | ATK +20; 10% chance to cast Frost Diver level 10 on attack |
+| Hodremlin | 61 | Shield | -15% damage from every size, rarely Perfect Dodge +30 when hit | Damage taken from monsters of every size -15%; When hit, 5% chance to gain Perfect Dodge +30 for 10 seconds |
+| Laurell Weinder | 61 | Weapon | Frost Nova and Storm Gust +3% | Frost Nova and Storm Gust damage +25% |
+| Mobster | 61 | Weapon | Critical damage +15% | Critical damage +25%; Critical +10 |
+| Pasana | 61 | Armor | Fire armor, DEF +1 | Armor becomes Fire element; DEF +4; Max HP +10% |
+| Sting | 61 | Shield | DEF +2, MDEF +5 at refine +9 | DEF +5; MDEF +5; Max HP +5% |
+| Alice | 62 | Shield | -40% boss damage taken, +40% from normal monsters | Damage taken from boss monsters -40% |
+| Creamy Fear | 62 | Armor | When hit, 6% chance to Confuse the attacker | When hit, 15% chance to Confuse the attacker; AGI +3 |
+| Dullahan | 62 | Weapon | Critical damage +10%, Critical +7 against Dragons | Critical damage +25%; Critical +5; ATK +15 |
+| Gullinbursti | 62 | Footgear | +20% Fish damage taken, +10% experience from Fish | Experience from Fish monsters +15%; STR +3 |
+| Isilla | 62 | Headgear | INT +2, rarely cast time -50% and FLEE +30 on magic attacks | INT +4; 10% chance on magic attacks to gain cast time -50% and FLEE +30 for 5 seconds |
+| Mao Guai | 62 | Weapon | +20% against Ghost | Damage against Ghost monsters +30% |
+| Wickebine Tres | 62 | Accessory | 5% chance to cast Strip Armor 1 | 10% chance to cast Strip Weapon level 5 on attack; AGI +3 |
+| Zombie Master | 62 | Weapon | SP from killing Undead | ATK +20; Gain 80 HP for each monster you kill |
+| Evil Nymph | 63 | Headgear | INT +1, Max SP +50 | INT +5; Max SP +150 |
+| Gajomart | 63 | Footgear | +20% Plant damage taken, +10% experience from Plant | Experience from Plant monsters +15%; INT +3 |
+| Khalitzburg | 63 | Shield | -30% Demon damage taken | Damage taken from Demon monsters -35%; Max HP +5% |
+| Permeter | 63 | Headgear | -15% Shadow and Undead damage taken | Damage taken from Shadow and Undead attacks -25%; DEF +2 |
+| Seal | 63 | Weapon | FLEE +3, HIT +10 | HIT +20; FLEE +10; Critical +5 |
+| Tower Keeper | 63 | Headgear | INT +1, cast time -5% | INT +3; Cast time -10% |
+| Zealotus | 63 | Shield | LUK +2, Musical Strike and Slinging Arrow +10% | LUK +5; Musical Strike and Slinging Arrow damage +40% |
+| Ancient Mummy | 64 | Shield | When hit, 3% chance to cast Signum Crucis | When hit, 10% chance to cast Signum Crucis level 10; Damage taken from Undead monsters -15% |
+| Caterpillar | 64 | Weapon | SP from killing Plants | ATK +30; Gain 10 SP for each monster you kill |
+| Elder | 64 | Weapon | +40% against a few monsters | MATK +10%; INT +3 |
+| Goblin Leader | 64 | Weapon | +30% against Goblins | ATK +5%; ATK +20 |
+| Golden Thief Bug | 64 | Shield | Immune to magic, SP costs +100% | Immune to magic, including healing and support; DEF +5 |
+| Death Word | 65 | Weapon | Napalm Beat, Soul Strike and Napalm Vulcan +5% | Napalm Beat, Soul Strike and Napalm Vulcan damage +25% |
+| Earth Deleter | 65 | Armor | No natural SP recovery, 10 SP per kill | Gain 15 SP for each monster you kill; Max SP +10% |
+| Eddga | 65 | Footgear | Endure, Max HP -25% | Never flinches when hit, as with Endure; Max HP +10% |
+| Executioner | 65 | Shield | -25% damage from Large, DEF +1 | Damage taken from large monsters -35%; DEF +4 |
+| False Angel | 65 | Weapon | SP from killing Angels | MATK +8%; Gain 10 SP for each monster you kill |
+| Kobold Leader | 65 | Weapon | +30% against Kobolds | Critical +10; ATK +4% |
+| Mutant Dragonoid | 65 | Weapon | ATK +15, 5% chance to cast Fire Ball | ATK +30; 15% chance to cast Fire Ball level 10 on attack |
+| Seeker | 65 | Shield | Stone Curse 1, 30% Stone Curse resistance, MDEF +10 | Enables Stone Curse level 5; Immune to Stone Curse; MDEF +10 |
+| Tengu | 65 | Accessory | Monsters drop recovery items | Monsters drop recovery items; STR +3; VIT +3 |
+| Apocalipse | 66 | Armor | VIT +2, Max HP +800 at refine +9 | VIT +6; Max HP +1000 |
+| Armeyer Dinze | 66 | Accessory | Fish drop Armeyer Dinze items | STR +4; Critical +5 |
+| Majoruros | 66 | Armor | When hit, 6% chance to Stun the attacker | When hit, 15% chance to Stun the attacker; STR +4 |
+| Sky Deleter | 66 | Armor | No natural HP recovery, 100 HP per kill | Gain 150 HP for each monster you kill; Max HP +5% |
+| Ancient Worm | 67 | Footgear | +20% Demon damage taken, +10% experience from Demon | Experience from Demon monsters +15%; VIT +3 |
+| Diabolic | 67 | Weapon | SP from killing Demons | ATK +40; 10% chance to Curse the target on attack |
+| Sleeper | 67 | Accessory | Fish drop Sleeper items | INT +4; Damage taken from Earth attacks -15% |
+| Grizzly | 68 | Armor | When hit, 3% chance to Blind the attacker | When hit, 15% chance to Blind the attacker; Max HP +10% |
+| Heater | 68 | Accessory | Critical +3 | Critical +8; STR +2 |
+| Mini Demon | 68 | Footgear | +20% Brute damage taken, +10% experience from Brute | Experience from Brute monsters +15%; AGI +3 |
+| Waste Stove | 68 | Armor | ATK +5, INT +1 | ATK +25; INT +4 |
+| Aliza | 69 | Armor | When hit, 5% chance to cast Charming Wink | When hit, 10% chance to cast Charming Wink on the attacker; LUK +3 |
+| Echio | 69 | Armor | ATK +15 (Max HP +500 for Swordmen) | ATK +40; Max HP +500 |
+| Frus | 69 | Armor | Reflects 2% of magic damage per refine | Reflects 10% of magic damage taken, plus 2% for each refine level; MDEF +3 |
+| Goat | 69 | Armor | DEF +2, MDEF +5 below refine +6 | DEF +5; MDEF +6 |
+| Green Ferus | 69 | Footgear | VIT +1, Max HP +10% | VIT +5; Max HP +15% |
+| Phreeoni | 69 | Weapon | HIT +100 | HIT +100; Critical +10; ATK +20 |
+| Shinobi | 69 | Accessory | AGI +1, Cloaking when hit | AGI +5; Perfect Dodge +3; When hit, 5% chance to cast Cloaking level 10 on yourself |
+| Ungoliant | 69 | Headgear | HP recovery +10%, immune to Bleeding | Immune to Bleeding; Natural HP recovery +40%; VIT +3 |
+| Chimera | 70 | Armor | When hit, 3% chance to Poison the attacker | When hit, 25% chance to Poison the attacker; Immune to Poison; Max HP +10% |
+| Drake | 70 | Weapon | No size penalty | Full damage against monsters of every size; ATK +10% |
+| Harpy | 70 | Garment | -15% Neutral damage taken, Napalm Beat +5% | Damage taken from Neutral attacks -20%; FLEE +15 |
+| Red Ferus | 70 | Weapon | Fire Pillar and Meteor Storm +5% | Fire Pillar and Meteor Storm damage +25% |
+| Skogul | 70 | Armor | When hit, 30% chance to make both sides Bleed | When hit, 20% chance to make the attacker Bleed; AGI +3 |
+| Solider | 70 | Armor | DEF +2, MDEF +2 | DEF +6; MDEF +6 |
+| Tao Gunka | 70 | Armor | Max HP +100%, DEF and MDEF -50 | Max HP +100% |
+| Assaulter | 71 | Weapon | Critical damage +10%, Critical +7 against Demi-Humans | Critical damage +25%; Critical +8 |
+| Hell Poodle | 71 | Accessory | HIT +1, meat heals more, rarely Bleed | HIT +10; 10% chance to make the target Bleed with melee attacks |
+| Loli Ruri | 71 | Armor | When hit, 5% chance to cast Heal 3 | When hit, 10% chance to cast Heal level 10 on yourself; Max HP +10% |
+| Ogretooth | 71 | Shield | -25% damage from Medium, DEF +1 | Damage taken from medium monsters -35%; DEF +4 |
+| Rybio | 71 | Armor | When hit, 3% chance to Stun the attacker | When hit, 15% chance to Stun the attacker; DEX +3 |
+| Samurai Spector | 71 | Weapon | Ignores normal monsters' DEF, no HP recovery, loses HP | Ignores the DEF of normal monsters; ATK +10 |
+| Teddy Bear | 71 | Shield | -30% Undead damage taken | Damage taken from Undead monsters -35%; Max HP +300 |
+| Bloody Murderer | 72 | Weapon | Critical damage +10%, Critical +7 against Insects | Critical damage +30%; 10% chance to make the target Bleed on attack |
+| Doppelganger | 72 | Weapon | ASPD +10% | ASPD +20%; 10% chance to attack twice, with any weapon |
+| Freezer | 72 | Footgear | Max HP +300, Bash +10% at refine +9 | Max HP +800; Bash damage +30% |
+| Gemini-S58 | 72 | Headgear | Status resistances at 80 VIT or 90 AGI | Resistance to Silence, Stun, Stone Curse and Sleep +50%; AGI +3; VIT +3 |
+| Gryphon | 72 | Weapon | FLEE +2, Critical +7 (Bowling Bash for Swordmen) | Critical +15; FLEE +10; 10% chance to cast Bowling Bash level 5 on attack |
+| Venatu | 72 | Armor | LUK +1 for every 18 AGI | LUK +1 for every 10 base AGI; AGI +3 |
+| Agav | 73 | Armor | MATK +5%, DEF -10 | MATK +10%; Max SP +100 |
+| Evil Snake Lord | 73 | Headgear | INT +3, immune to Blind and Curse | INT +5; Immune to Blind and Curse; MDEF +5 |
+| Hatii | 73 | Armor | When hit, 50% chance to Freeze the attacker | When hit, 50% chance to Freeze the attacker; Immune to Freeze; Damage taken from Water attacks -20% |
+| Phendark | 73 | Weapon | SP from killing Demi-Humans | Gain 15 SP for each monster you kill; INT +3 |
+| Skeleton General | 73 | Footgear | +20% Insect damage taken, +10% experience from Insect | Experience from Insect monsters +15%; DEX +3 |
+| Mistress | 74 | Headgear | No gemstones, SP costs +25% | Skills need no gemstones; INT +3 |
+| Orc Lord | 74 | Armor | Reflects 30% of melee damage | Reflects 40% of melee physical damage taken; DEF +5 |
+| Wanderer | 74 | Garment | Intimidate on attack (FLEE +20 for Thieves) | AGI +5; FLEE +20 |
+| Wraith Dead | 74 | Armor | When hit, 6% chance to Curse the attacker | When hit, 15% chance to Curse the attacker; Max HP +10% |
+| Alicel | 75 | Armor | FLEE +10, DEF -5 | FLEE +20; DEF +3 |
+| Aliot | 75 | Garment | Small bonuses by class | All stats +2; Max HP +5% |
+| Anubis | 75 | Shield | -30% Angel damage taken | Damage taken from Angel monsters -35%; Max HP +300 |
+| Incubus | 75 | Headgear | Max SP +150, INT -3, SP recovery -20% | Max SP +250; INT +3 |
+| Owl Baron | 75 | Accessory | 3% chance to cast Lex Aeterna | 10% chance to cast Lex Aeterna on attack; INT +3 |
+| Owl Duke | 75 | Accessory | 0.3% chance to cast Impositio Manus | 5% chance on attack to cast Impositio Manus level 5 on yourself; STR +3 |
+| Ragged Zombie | 75 | Accessory | Small bonuses against Demi-Humans | Critical +8; Damage against Demi-Human monsters +10% |
+| Violy | 75 | Accessory | 2% chance to cast Frost Joker | 10% chance to cast Frost Joker level 5 on attack; DEX +3 |
+| Blue Acidus | 76 | Headgear | Max SP +80 below refine +5 | Max SP +12%; Natural SP recovery +30% |
+| Cat O' Nine Tails | 76 | Footgear | MDEF +3, reflects 5% of magic damage | MDEF +8; Reflects 15% of magic damage taken |
+| Imp | 76 | Accessory | Fire Bolt +25%, its cast time -25% | Fire Bolt damage +50%; Fire Bolt cast time -50%; INT +2 |
+| Mysteltainn | 76 | Shield | -25% damage from Small, DEF +1 | Damage taken from small monsters -35%; DEF +4 |
+| Dark Illusion | 77 | Headgear | Cast time -10%, Max HP and SP -10% | Cast time -15%; MATK +5% |
+| Dimik | 77 | Armor | VIT from refine | VIT +4; VIT +1 more for each refine level |
+| Lady Solace | 77 | Weapon | Grand Cross on attack, for Priests | 8% chance to cast Grand Cross level 5 on attack; INT +3 |
+| Lava Golem | 77 | Weapon | +30% against Golems | ATK +30; Damage against Formless monsters +20% |
+| Orc Hero | 77 | Headgear | VIT +3, immune to Stun | VIT +6; Immune to Stun; Max HP +10% |
+| Stormy Knight | 77 | Weapon | 2% chance to cast Storm Gust 2, 20% Freeze | 8% chance to cast Storm Gust level 10 on attack; 20% chance to Freeze the target on attack |
+| Zombie Slaughter | 77 | Footgear | 50 HP per kill, +1% against Demi-Humans | Gain 150 HP for each monster you kill; Max HP +5% |
+| Nightmare Terror | 78 | Armor | When hit, 3% chance to Curse the attacker | When hit, 15% chance to put the attacker to Sleep; Immune to Sleep |
+| Osiris | 78 | Accessory | Full HP and SP on respawn | Respawn with full HP and SP; Max HP +10%; VIT +4 |
+| Abysmal Knight | 79 | Weapon | +25% against bosses | Damage against boss monsters +30% |
+| Archdam | 79 | Armor | ATK +10, cast time +20% | ATK +40; DEF +5 |
+| Baroness of Retribution | 79 | Accessory | Angels drop Baroness items | ATK +5%; MATK +5% |
+| Dark Priest | 79 | Weapon | 5% chance to burn 10% of the target's SP | 10% chance to cast Soul Strike level 10 on attack; 10% chance to Curse the target on attack |
+| General Egnigem Cenia | 79 | Footgear | Max HP and SP +10%, a little HP and SP every 10 seconds | Max HP and Max SP +15%; Recover 200 HP and 20 SP every 5 seconds |
+| Medusa | 79 | Shield | -15% Demon damage taken, immune to Stone Curse | Damage taken from Demon monsters -20%; Immune to Stone Curse; MDEF +5 |
+| Bow Guardian | 80 | Weapon | With a bow: HIT +5, Critical +5, Double Strafe +50% | Ranged physical damage +20%; Double Strafe damage +50%; HIT +10 |
+| Centipede Larva | 80 | Weapon | INT +1, MATK +3 | INT +5; MATK +8% |
+| Dark Lord | 80 | Footgear | When hit, 10% chance to cast Meteor Storm 5 | When hit, 10% chance to cast Meteor Storm level 10; INT +5 |
+| Fallen Bishop Hibram | 80 | Footgear | MATK +10%, Max SP -50%, magic +50% against Angels and Demi-Humans | MATK +15%; Magic damage against Angel and Demi-Human monsters +50% |
+| Gold Acidus | 80 | Footgear | Max HP and SP +8% below refine +5 | Max HP and Max SP +12%; Natural HP and SP recovery +30% |
+| Mistress of Shelter | 80 | Armor | INT +1 for every 18 STR | INT +1 for every 10 base STR; MATK +5% |
 
 ## Fusion cards
 
@@ -315,4 +435,4 @@ copies its cards' bonuses, so all thirteen grew with them; their own bonuses did
 
 ## Next
 
-- Monsters 61 to 80, then 81 and up, MVPs last.
+- Monsters 81 and up, MVPs included.
