@@ -157,6 +157,9 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 The early game should play like Diablo 2's acts: a camp with every service, then connected areas that lead from one
 to the next, so a new player always knows where to go and never has to look up a leveling guide.
 
+- Five acts are planned, taking a character from level 1 to 99: Act 1 to about 30, Act 2 to 56, Act 3 to 72, Act 4
+  to 86 and Act 5 to 99. Each level takes longer than the last, so the later acts cover fewer levels in about as much
+  play.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops, crafting and the Card Fuser around one plaza, and leads out through Greenwood
   Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows. Every exit a minimap marks leads
@@ -166,7 +169,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - Each area shows its name and level range when a player walks in.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the discovered ones, listing the areas that suit the player's level first.
-  `@go camp` returns to Hunter's Rest, and `@go dune` to Dunewatch.
+  `@go camp` returns to Hunter's Rest, `@go dune` to Dunewatch and `@go vine` to Vinehaven.
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward
   worth the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the
   Wolfrun Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest
@@ -178,6 +181,14 @@ to the next, so a new player always knows where to go and never has to look up a
   the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its maps are clones of less familiar ones, so the
   act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
   Embalmer for a skill point, the Hive Mother for a unique, Old Sawtooth for a set item, and the Sun King.
+- Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
+  travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
+  Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the
+  Drowned Isle and its temple. To the sides are the Rootdeep under the village, the Webwood and the Spider Grotto
+  west of the jungle, and Smugglers' Cove off the coast. Most of its monsters are official ones of the right level,
+  and a few from lower levels are scaled up: the Wootan tribe, the grotto's spiders, the cove's drowned pirates and
+  mermen. The Shaman's quests send players after its four bosses, each dropping a unique of its own: the Rotheart for
+  a skill point, Chief Ironhide for a unique, Captain Saltbones for a set item, and the Drowned Tyrant.
 
 ## Direction
 

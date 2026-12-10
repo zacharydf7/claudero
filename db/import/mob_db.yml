@@ -1721,3 +1721,420 @@ Body:
       - Item: Dragon_Fly_Card
         Rate: 1
         StealProtected: true
+  # Act 3's own monsters (npc/custom/act3.txt): monsters from lower levels scaled up to about level 60-67,
+  # each borrowing an official sprite (mob_avail.yml) and drops. The Wootans are the Deep Jungle's tribe.
+  - Id: 31013
+    AegisName: A3_WOOTAN_WARRIOR
+    Name: Wootan Warrior
+    Level: 61
+    Hp: 8800
+    BaseExp: 4100
+    JobExp: 2200
+    Attack: 560
+    Attack2: 700
+    Defense: 30
+    MagicDefense: 25
+    Str: 60
+    Agi: 55
+    Vit: 45
+    Int: 10
+    Dex: 65
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 912
+    AttackMotion: 1344
+    ClientAttackMotion: 420
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Meat
+        Rate: 4500
+      - Item: Shoulder_Protection
+        Rate: 4000
+      - Item: Waghnakh
+        Rate: 3
+      - Item: Finger_
+        Rate: 1
+      - Item: Banana
+        Rate: 1000
+      - Item: Great_Leaf
+        Rate: 1000
+      - Item: Banana_Hat
+        Rate: 5
+      - Item: Wootan_Fighter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31014
+    AegisName: A3_WOOTAN_HUNTER
+    Name: Wootan Hunter
+    Level: 60
+    Hp: 7200
+    BaseExp: 3800
+    JobExp: 2000
+    Attack: 380
+    Attack2: 480
+    Defense: 15
+    MagicDefense: 30
+    Str: 30
+    Agi: 50
+    Vit: 35
+    Int: 15
+    Dex: 110
+    Luk: 42
+    AttackRange: 10
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 857
+    AttackMotion: 1056
+    ClientAttackMotion: 420
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Air_Rifle
+        Rate: 4500
+      - Item: Flexible_String
+        Rate: 3500
+      - Item: Banana
+        Rate: 1000
+      - Item: Stone
+        Rate: 1000
+      - Item: Apple
+        Rate: 100
+      - Item: Cacao
+        Rate: 100
+      - Item: Banana_Hat
+        Rate: 10
+      - Item: Wootan_Shooter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31015
+    AegisName: A3_GROTTO_SPIDER
+    Name: Grotto Spider
+    Level: 64
+    Hp: 14500
+    BaseExp: 6400
+    JobExp: 2600
+    Attack: 720
+    Attack2: 920
+    Defense: 42
+    MagicDefense: 30
+    Str: 30
+    Agi: 45
+    Vit: 50
+    Int: 5
+    Dex: 85
+    Luk: 69
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 165
+    AttackDelay: 1468
+    AttackMotion: 468
+    ClientAttackMotion: 216
+    DamageMotion: 768
+    Ai: 21
+    Drops:
+      - Item: Spiderweb
+        Rate: 4550
+      - Item: Short_Leg
+        Rate: 1200
+      - Item: Elunium_Stone
+        Rate: 140
+      - Item: Panacea
+        Rate: 450
+      - Item: Solid_Shell
+        Rate: 1200
+      - Item: Round_Shell
+        Rate: 680
+      - Item: Cyfar
+        Rate: 800
+      - Item: Giant_Spider_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31016
+    AegisName: A3_DROWNED_PIRATE
+    Name: Drowned Pirate
+    Level: 67
+    Hp: 11000
+    BaseExp: 4200
+    JobExp: 2300
+    Attack: 760
+    Attack2: 960
+    Defense: 35
+    MagicDefense: 25
+    Str: 70
+    Agi: 45
+    Vit: 50
+    Int: 10
+    Dex: 70
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1754
+    AttackMotion: 554
+    ClientAttackMotion: 360
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 3000
+      - Item: Pirate_Bandana
+        Rate: 15
+      - Item: Cookbook06
+        Rate: 5
+      - Item: Bandana
+        Rate: 250
+      - Item: Falchion
+        Rate: 250
+      - Item: Oridecon_Stone
+        Rate: 43
+      - Item: Well_Dried_Bone
+        Rate: 20
+      - Item: Pirate_Skel_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31017
+    AegisName: A3_REEF_MERMAN
+    Name: Reef Merman
+    Level: 66
+    Hp: 16500
+    BaseExp: 5200
+    JobExp: 3400
+    Attack: 560
+    Attack2: 1100
+    Defense: 15
+    MagicDefense: 38
+    Str: 80
+    Agi: 50
+    Vit: 52
+    Int: 40
+    Dex: 70
+    Luk: 55
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 220
+    AttackDelay: 916
+    AttackMotion: 816
+    ClientAttackMotion: 384
+    DamageMotion: 336
+    Ai: 21
+    Drops:
+      - Item: Lip_Of_Ancient_Fish
+        Rate: 1300
+      - Item: Holy_Water
+        Rate: 300
+      - Item: Lemon
+        Rate: 400
+      - Item: Skyblue_Jewel
+        Rate: 40
+      - Item: Mistic_Frozen
+        Rate: 35
+      - Item: Trident
+        Rate: 3
+      - Item: Oridecon_Stone
+        Rate: 203
+      - Item: Merman_Card
+        Rate: 1
+        StealProtected: true
+  # Act 3's bosses (npc/custom/act3.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
+  # The Rotheart, a Wooden Golem gone rotten at the far end of the Rootdeep: grows Muscipulars (mob_skill_db.txt).
+  - Id: 31018
+    AegisName: A3_ROTHEART
+    Name: Rotheart
+    Level: 63
+    Hp: 30000
+    BaseExp: 9000
+    JobExp: 6000
+    Attack: 700
+    Attack2: 900
+    Defense: 35
+    MagicDefense: 40
+    Str: 70
+    Agi: 40
+    Vit: 70
+    Int: 40
+    Dex: 80
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1543
+    AttackMotion: 1632
+    ClientAttackMotion: 384
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Rothearts_Bark
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 600
+  # Chief Ironhide, the Wootan war chief a player on his quest calls out at the Deep Jungle's war fire.
+  - Id: 31019
+    AegisName: A3_IRONHIDE
+    Name: Chief Ironhide
+    Level: 63
+    Hp: 32000
+    BaseExp: 9500
+    JobExp: 6300
+    Attack: 800
+    Attack2: 1000
+    Defense: 40
+    MagicDefense: 25
+    Str: 85
+    Agi: 60
+    Vit: 60
+    Int: 20
+    Dex: 80
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 912
+    AttackMotion: 1344
+    ClientAttackMotion: 420
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Ironhides_War_Mask
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 600
+  # Captain Saltbones, the Drake scaled down to the cove off the Wreckers' Coast: calls his drowned crew.
+  - Id: 31020
+    AegisName: A3_SALTBONES
+    Name: Captain Saltbones
+    Level: 68
+    Hp: 40000
+    BaseExp: 12000
+    JobExp: 8000
+    Attack: 900
+    Attack2: 1200
+    Defense: 25
+    MagicDefense: 35
+    Str: 80
+    Agi: 70
+    Vit: 50
+    Int: 50
+    Dex: 80
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 620
+    AttackMotion: 420
+    ClientAttackMotion: 108
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Saltbones_Cutlass
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2500
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 800
+  # Act 3's boss, the Turtle General scaled down to the end of the act: Water Ball, stunning blows and his Assaulters.
+  - Id: 31021
+    AegisName: A3_DROWNED_TYRANT
+    Name: Drowned Tyrant
+    Level: 72
+    Hp: 120000
+    BaseExp: 30000
+    JobExp: 20000
+    MvpExp: 15000
+    Attack: 1100
+    Attack2: 1600
+    Defense: 50
+    MagicDefense: 50
+    Str: 90
+    Agi: 50
+    Vit: 60
+    Int: 60
+    Dex: 95
+    Luk: 80
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 900
+    AttackMotion: 1000
+    ClientAttackMotion: 624
+    DamageMotion: 500
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 4000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Drowned_Tyrants_Shell
+        Rate: 2500
+      - Item: Elunium
+        Rate: 3500
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 2500
+      - Item: Old_Card_Album
+        Rate: 75

@@ -78,6 +78,7 @@ BASE_TEXT = [
      % (int(m[2]) // 100, m[1].lower())),
     (r'bonus3 bAutoSpell,"(\w+)",(\d+),(\d+);', lambda m: '%s%% chance to cast %s Lv %s when attacking'
      % ('%g' % (int(m[3]) / 10), skill_names()[m[1]], m[2])),
+    (r'skill "(\w+)",(\d+);', lambda m: 'Enables %s Lv %s' % (skill_names()[m[1]], m[2])),
 ]
 # Description lines of the base worth keeping, by their label.
 STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon Level:')
@@ -159,7 +160,7 @@ def item_db_block(equip):
         base = equip[u.base]
         item = {'Id': u.id, 'AegisName': aegis(u.name), 'Name': u.name}
         for key, value in base.items():
-            if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags', 'EquipLevelMin'):
+            if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags', 'EquipLevelMin', 'Trade'):
                 item[key] = value
         item['EquipLevelMin'] = u.level
         item.update(u.stats)

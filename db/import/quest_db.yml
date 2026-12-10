@@ -96,3 +96,23 @@ Body:
     Targets:
       - Mob: A2_SUN_KING
         Count: 1
+  - Id: 90201
+    Title: The Rotheart
+    Targets:
+      - Mob: A3_ROTHEART
+        Count: 1
+  - Id: 90202
+    Title: Chief Ironhide
+    Targets:
+      - Mob: A3_IRONHIDE
+        Count: 1
+  - Id: 90203
+    Title: Captain Saltbones
+    Targets:
+      - Mob: A3_SALTBONES
+        Count: 1
+  - Id: 90204
+    Title: The Drowned Tyrant
+    Targets:
+      - Mob: A3_DROWNED_TYRANT
+        Count: 1

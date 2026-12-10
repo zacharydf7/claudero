@@ -1514,4 +1514,18 @@ a2_dun01.rsw#bgm\\106.mp3#
 a2_dun02.rsw#bgm\\106.mp3#
 a2_dun03.rsw#bgm\\106.mp3#
 a2_dun04.rsw#bgm\\82.mp3#
+a3_camp.rsw#bgm\\68.mp3#
+a3_fild01.rsw#bgm\\78.mp3#
+a3_root01.rsw#bgm\\69.mp3#
+a3_root02.rsw#bgm\\69.mp3#
+a3_fild02.rsw#bgm\\78.mp3#
+a3_fild03.rsw#bgm\\63.mp3#
+a3_nest.rsw#bgm\\41.mp3#
+a3_fild04.rsw#bgm\\63.mp3#
+a3_fild05.rsw#bgm\\63.mp3#
+a3_cove.rsw#bgm\\41.mp3#
+a3_isle.rsw#bgm\\65.mp3#
+a3_dun01.rsw#bgm\\65.mp3#
+a3_dun02.rsw#bgm\\65.mp3#
+a3_dun03.rsw#bgm\\65.mp3#
 // --- End of custom maps ---

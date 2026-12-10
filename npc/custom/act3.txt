@@ -1,0 +1,274 @@
+//===== Act 3 ================================================
+//= The third act, a jungle coast, for about levels 57 to 72. The Caravan Masters travel to Vinehaven, the Act 3 camp,
+//= once the account has beaten the Sun King. As in the other acts, every map is a clone of an official one
+//= (deploy/maps.py), and the camp has every service Hunter's Rest has.
+//=
+//= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
+//= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
+//= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), Smugglers' Cove off the coast, and
+//= the coast's east road back to camp.
+//============================================================
+
+a3_camp	mapflag	town
+a3_camp	mapflag	nobranch
+a3_camp	mapflag	loadevent
+a3_fild01	mapflag	loadevent
+a3_root01	mapflag	loadevent
+a3_root02	mapflag	loadevent
+a3_fild02	mapflag	loadevent
+a3_fild03	mapflag	loadevent
+a3_nest	mapflag	loadevent
+a3_fild04	mapflag	loadevent
+a3_fild05	mapflag	loadevent
+a3_cove	mapflag	loadevent
+a3_isle	mapflag	loadevent
+a3_dun01	mapflag	loadevent
+a3_dun02	mapflag	loadevent
+a3_dun03	mapflag	loadevent
+
+//===== Warps ================================================
+// As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
+// aren't part of the act are paired across the act. The Drowned Isle, which has no way in on the original, is reached
+// by the ferry below.
+
+// The camp's south gate also takes back those who came by the coast's east road (F_ActSharedExit in acts.txt).
+a3_camp,130,79,0	script	a3_camp_fild01	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActSharedExit", "a3_fild01", 215, 336;
+	end;
+}
+a3_fild01,215,339,0	warp	a3_fild01_camp	1,1,a3_camp,130,82
+a3_fild01,182,13,0	warp	a3_fild01_fild02	1,1,a3_fild02,190,371
+a3_fild02,188,374,0	warp	a3_fild02_fild01	1,1,a3_fild01,182,16
+a3_fild02,373,148,0	warp	a3_fild02_fild04	1,1,a3_fild04,36,145
+a3_fild04,32,145,0	warp	a3_fild04_fild02	1,1,a3_fild02,370,148
+a3_fild02,373,329,0	warp	a3_fild02_fild04b	1,1,a3_fild04,23,334
+a3_fild04,19,334,0	warp	a3_fild04_fild02b	1,1,a3_fild02,370,329
+a3_fild04,114,50,0	warp	a3_fild04_fild05	1,1,a3_fild05,74,363
+a3_fild05,77,366,0	warp	a3_fild05_fild04	1,1,a3_fild04,114,53
+a3_fild04,243,26,0	warp	a3_fild04_fild05b	1,1,a3_fild05,176,367
+a3_fild05,178,370,0	warp	a3_fild05_fild04b	1,1,a3_fild04,243,29
+
+// The Rootdeep: down from the north end of Vinehaven, with the second floor's tunnels as on the original. Its far
+// end, where the original's roots lead on to Yggdrasil, is a dead end for now.
+a3_camp,106,285,0	warp	a3_camp_root01	1,1,a3_root01,42,30
+a3_root01,42,27,0	warp	a3_root01_camp	1,1,a3_camp,109,284
+a3_root01,149,198,0	warp	a3_root01_root02	1,1,a3_root02,52,22
+a3_root02,55,19,0	warp	a3_root02_root01	1,1,a3_root01,152,198
+a3_root02,103,208,0	warp	a3_root02_1	1,1,a3_root02,180,38
+a3_root02,177,38,0	warp	a3_root02_2	1,1,a3_root02,100,208
+a3_root02,113,208,0	warp	a3_root02_3	1,1,a3_root02,35,252
+a3_root02,32,249,0	warp	a3_root02_4	1,1,a3_root02,117,208
+a3_root02,169,38,0	warp	a3_root02_5	1,1,a3_root02,215,88
+a3_root02,215,85,0	warp	a3_root02_6	1,1,a3_root02,166,38
+a3_root02,215,77,0	warp	a3_root02_7	1,1,a3_root02,60,92
+a3_root02,60,89,0	warp	a3_root02_8	1,1,a3_root02,215,74
+a3_root02,222,259,0	warp	a3_root02_9	1,1,a3_root02,67,77
+a3_root02,64,79,0	warp	a3_root02_10	1,1,a3_root02,219,261
+a3_root02,231,255,0	warp	a3_root02_11	1,1,a3_root02,25,241
+a3_root02,26,244,0	warp	a3_root02_12	1,1,a3_root02,233,253
+
+// The Webwood and the Spider Grotto, west of the Deep Jungle. The grotto's south mouth comes out on the coast's south
+// road.
+a3_fild02,22,272,0	warp	a3_fild02_fild03	1,1,a3_fild03,366,277
+a3_fild03,369,277,0	warp	a3_fild03_fild02	1,1,a3_fild02,25,272
+a3_fild03,31,274,0	warp	a3_fild03_nest	1,1,a3_nest,254,244
+a3_nest,258,244,0	warp	a3_nest_fild03	1,1,a3_fild03,35,276
+a3_nest,154,13,0	warp	a3_nest_fild05	2,1,a3_fild05,222,30
+a3_fild05,222,24,0	warp	a3_fild05_nest	1,1,a3_nest,154,25
+
+// Smugglers' Cove has two mouths on the coast, by its west end and by its northeast road.
+a3_fild05,26,318,0	warp	a3_fild05_cove	1,1,a3_cove,281,56
+a3_cove,286,57,0	warp	a3_cove_fild05	1,1,a3_fild05,30,317
+a3_fild05,362,263,0	warp	a3_fild05_coveb	1,1,a3_cove,23,260
+a3_cove,17,265,0	warp	a3_cove_fild05b	1,1,a3_fild05,359,260
+
+// The coast's east road leads back to camp, whose south gate brings the player back here.
+a3_fild05,362,73,0	script	a3_fild05_camp	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a3_camp", 130, 82, "a3_fild05", 359, 76;
+	end;
+}
+
+// The Drowned Temple, down from the isle to the Tyrant's throne.
+a3_isle,154,241,0	warp	a3_isle_dun01	1,1,a3_dun01,148,264
+a3_dun01,148,268,0	warp	a3_dun01_isle	1,1,a3_isle,154,237
+a3_dun01,167,19,0	warp	a3_dun01_dun02	1,1,a3_dun02,132,189
+a3_dun02,132,193,0	warp	a3_dun02_dun01	1,1,a3_dun01,167,23
+a3_dun02,217,71,0	warp	a3_dun02_dun03	1,1,a3_dun03,100,192
+a3_dun03,100,196,0	warp	a3_dun03_dun02	1,1,a3_dun02,215,75
+
+// The ferry between the coast and the isle.
+-	script	Ferryman	-1,{
+	.@coast = strcharinfo(3) == "a3_fild05";
+	mes "[Ferryman]";
+	if (.@coast)
+		mes "The Drowned Isle's out past the reef. Nobody fishes those waters anymore, but I'll row you out.";
+	else
+		mes "Had enough of the isle? I'll row you back to the coast.";
+	if (select((.@coast ? "Row to the Drowned Isle" : "Row back to the coast") + ":Cancel") == 2)
+		close;
+	close2;
+	if (.@coast)
+		warp "a3_isle", 157, 39;
+	else
+		warp "a3_fild05", 36, 314;
+	end;
+}
+a3_fild05,38,312,4	duplicate(Ferryman)	Ferryman#a3coast	4_M_SEAMAN
+a3_isle,160,36,4	duplicate(Ferryman)	Ferryman#a3isle	4_M_SEAMAN
+
+//===== Spawns ===============================================
+// The act's own monsters and bosses are in db/import/mob_db.yml. Chief Ironhide also comes out for a player on his
+// quest (act3_quests.txt).
+
+// Strangler's Path (57-60)
+a3_fild01,0,0	monster	Green Iguana	1687,30
+a3_fild01,0,0	monster	Killer Mantis	1294,25
+a3_fild01,0,0	monster	Muscipular	1780,25
+a3_fild01,0,0	monster	Giant Hornet	1303,20
+
+// The Rootdeep (58-64), with the Rotheart every 5 to 8 minutes at the far end of the second floor.
+a3_root01,0,0	monster	Geographer	1368,30
+a3_root01,0,0	monster	Muscipular	1780,25
+a3_root01,0,0	monster	Wicked Nymph	1416,15
+a3_root02,0,0	monster	Mavka	1884,25
+a3_root02,0,0	monster	Wicked Nymph	1416,25
+a3_root02,0,0	monster	Geographer	1368,20
+a3_root02,125,160,10,10	monster	Rotheart	31018,1,300000,180000
+
+// Deep Jungle (59-63), with Chief Ironhide every 30 to 40 minutes.
+a3_fild02,0,0	monster	Wootan Warrior	31013,30
+a3_fild02,0,0	monster	Wootan Hunter	31014,25
+a3_fild02,0,0	monster	Giant Hornet	1303,15
+a3_fild02,0,0	monster	Muscipular	1780,15
+a3_fild02,0,0	monster	Chief Ironhide	31019,1,1800000,600000
+
+// Webwood (61-64)
+a3_fild03,0,0	monster	Cremy Fear	1293,25
+a3_fild03,0,0	monster	Caterpillar	1300,25
+a3_fild03,0,0	monster	Giant Spider	1304,20
+a3_fild03,0,0	monster	Killer Mantis	1294,15
+
+// Spider Grotto (63-66)
+a3_nest,0,0	monster	Grotto Spider	31015,30
+a3_nest,0,0	monster	Caterpillar	1300,20
+a3_nest,0,0	monster	Ancient Worm	1305,15
+a3_nest,0,0	monster	Ungoliant	1618,3
+
+// Overgrown Ruins (64-68)
+a3_fild04,0,0	monster	Tengu	1405,25
+a3_fild04,0,0	monster	Curupira	2074,25
+a3_fild04,0,0	monster	Toucan	2073,20
+a3_fild04,0,0	monster	Jaguar	2072,15
+
+// Wreckers' Coast (63-67)
+a3_fild05,0,0	monster	Fur Seal	1317,25
+a3_fild05,0,0	monster	Anolian	1206,20
+a3_fild05,0,0	monster	Permeter	1314,20
+a3_fild05,0,0	monster	Galapago	1391,15
+a3_fild05,0,0	monster	Heater	1318,10
+
+// Smugglers' Cove (66-69), with Captain Saltbones every 10 to 15 minutes in the wide cave at its southwest end.
+a3_cove,0,0	monster	Drowned Pirate	31016,30
+a3_cove,0,0	monster	Reef Merman	31017,25
+a3_cove,0,0	monster	Anolian	1206,15
+a3_cove,80,70,15,8	monster	Captain Saltbones	31020,1,600000,300000
+
+// Drowned Isle (67-70)
+a3_isle,0,0	monster	Dragon Tail	1321,25
+a3_isle,0,0	monster	Permeter	1314,25
+a3_isle,0,0	monster	Heater	1318,15
+a3_isle,0,0	monster	Solider	1316,15
+
+// Drowned Temple (68-72)
+a3_dun01,0,0	monster	Solider	1316,35
+a3_dun01,0,0	monster	Permeter	1314,20
+a3_dun01,0,0	monster	Freezer	1319,20
+a3_dun01,0,0	monster	Heater	1318,10
+a3_dun02,0,0	monster	Freezer	1319,35
+a3_dun02,0,0	monster	Assaulter	1315,30
+a3_dun02,0,0	monster	Solider	1316,15
+a3_dun02,0,0	monster	Heater	1318,10
+
+// The Tyrant's Throne (70-72): the act's boss every 10 to 15 minutes, in the great hall.
+a3_dun03,0,0	monster	Assaulter	1315,20
+a3_dun03,0,0	monster	Freezer	1319,15
+a3_dun03,0,0	monster	Heater	1318,10
+a3_dun03,99,93,20,20	boss_monster	Drowned Tyrant	31021,1,600000,300000
+
+//===== Areas ================================================
+// Act 3's areas and waypoints, for the area banners and waypoints in acts.txt.
+
+-	script	Act 3	-1,{
+	end;
+
+OnInit:
+	setarray $@A3Maps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
+		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03";
+	setarray $@A3Names$, "Vinehaven", "Strangler's Path", "The Rootdeep F1", "The Rootdeep F2", "Deep Jungle",
+		"Webwood", "Spider Grotto", "Overgrown Ruins", "Wreckers' Coast", "Smugglers' Cove", "Drowned Isle",
+		"Drowned Temple F1", "Drowned Temple F2", "Tyrant's Throne";
+	setarray $@A3MinLevel, 0, 57, 58, 60, 59, 61, 63, 64, 63, 66, 67, 68, 69, 70;
+	setarray $@A3MaxLevel, 0, 60, 62, 64, 63, 64, 66, 68, 67, 69, 70, 71, 72, 72;
+	setarray $@A3WaypointMaps$, "a3_camp", "a3_fild01", "a3_root01", "a3_root02", "a3_fild02", "a3_fild03", "a3_nest",
+		"a3_fild04", "a3_fild05", "a3_cove", "a3_isle", "a3_dun01", "a3_dun02", "a3_dun03";
+	setarray $@A3WaypointX, 132, 215, 42, 52, 190, 366, 254, 36, 74, 281, 157, 148, 132, 100;
+	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192;
+	end;
+
+// Beating the Sun King opens the caravan to Vinehaven for the whole account.
+OnNPCKillEvent:
+	if (killedrid == 31006 && !#A3Open) {
+		#A3Open = 1;
+		dispbottom "The way to Vinehaven is open: the Caravan Master in Dunewatch can take you there.";
+	}
+	end;
+}
+
+//===== Waypoints ============================================
+// The name after # is 200 plus the waypoint's bit in #A3Waypoints.
+a3_camp,137,82,4	duplicate(Waypoint)	Waypoint#200	1_JOURNEY_STONE_F,3,3
+a3_fild01,216,332,4	duplicate(Waypoint)	Waypoint#201	1_JOURNEY_STONE_F,3,3
+a3_root01,46,32,4	duplicate(Waypoint)	Waypoint#202	1_JOURNEY_STONE_D,3,3
+a3_root02,53,25,4	duplicate(Waypoint)	Waypoint#203	1_JOURNEY_STONE_D,3,3
+a3_fild02,194,368,4	duplicate(Waypoint)	Waypoint#204	1_JOURNEY_STONE_F,3,3
+a3_fild03,362,280,4	duplicate(Waypoint)	Waypoint#205	1_JOURNEY_STONE_F,3,3
+a3_nest,250,241,4	duplicate(Waypoint)	Waypoint#206	1_JOURNEY_STONE_D,3,3
+a3_fild04,40,148,4	duplicate(Waypoint)	Waypoint#207	1_JOURNEY_STONE_F,3,3
+a3_fild05,77,361,4	duplicate(Waypoint)	Waypoint#208	1_JOURNEY_STONE_F,3,3
+a3_cove,277,59,4	duplicate(Waypoint)	Waypoint#209	1_JOURNEY_STONE_D,3,3
+a3_isle,159,42,4	duplicate(Waypoint)	Waypoint#210	1_JOURNEY_STONE_F,3,3
+a3_dun01,150,261,4	duplicate(Waypoint)	Waypoint#211	1_JOURNEY_STONE_D,3,3
+a3_dun02,136,186,4	duplicate(Waypoint)	Waypoint#212	1_JOURNEY_STONE_D,3,3
+a3_dun03,104,189,4	duplicate(Waypoint)	Waypoint#213	1_JOURNEY_STONE_D,3,3
+
+//===== Vinehaven ============================================
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), along the north and south sides of the
+// square, and the Caravan Master (act2.txt) by the south gate.
+
+a3_camp,87,160,4	script	Kafra Employee::kaf_a3_camp	112,{
+	cutin "kafra_06",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to Vinehaven!";
+	mes "The Kafra Services are";
+	mes "always here to support";
+	mes "you. So how can I be";
+	mes "of service today?";
+	callfunc "F_Kafra",5,0,0,40,800;
+	savepoint "a3_camp",132,83,1,1;
+	callfunc "F_KafEnd",0,1,"at Vinehaven";
+}
+a3_camp,84,158,4	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a3	105
+a3_camp,91,158,4	duplicate(Healer)	Healer#a3	909
+a3_camp,95,158,4	duplicate(Job Master)	Job Master#a3	123
+a3_camp,99,158,4	duplicate(Mastery Keeper)	Mastery Keeper#a3	4_M_SAGE_A
+a3_camp,103,158,4	duplicate(Collector)	Collector#a3	4_M_EINOLD
+a3_camp,86,152,0	duplicate(Gambler#camp)	Gambler#a3	4_M_ROGUE
+a3_camp,90,151,0	duplicate(Tool Dealer#camp)	Tool Dealer#a3	53
+a3_camp,94,150,0	duplicate(Artificer#camp)	Artificer#a3	63
+a3_camp,98,150,0	duplicate(Salvager#camp)	Salvager#a3	4_M_DWARF
+a3_camp,102,150,0	duplicate(Card Fuser#camp)	Card Fuser#a3	4_M_JOB_BLACKSMITH
+a3_camp,106,150,0	duplicate(Shard Broker#camp)	Shard Broker#a3	4_M_HUMERCHANT
+a3_camp,127,90,4	duplicate(Caravan Master)	Caravan Master#a3	4_M_DESERT

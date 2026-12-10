@@ -5165,6 +5165,113 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61179
+    AegisName: Rothearts_Bark
+    Name: Rotheart's Bark
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bHPrecovRate,30;
+      bonus2 bSubRace,RC_Plant,15; bonus2 bSubRace,RC_Insect,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61180
+    AegisName: Ironhides_War_Mask
+    Name: Ironhide's War Mask
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 2
+    Locations:
+      Head_Mid: true
+      Head_Top: true
+    ArmorLevel: 1
+    View: 181
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3;
+      bonus bMaxHP,100;
+      bonus bAtkRate,5;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_DemiHuman,10;
+      autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",30,8000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61181
+    AegisName: Saltbones_Cutlass
+    Name: Saltbones' Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bAtkEle,Ele_Water;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Fish,10;
+      bonus3 bAutoSpell,"MG_COLDBOLT",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61182
+    AegisName: Drowned_Tyrants_Shell
+    Name: Drowned Tyrant's Shell
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 72
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubSize,Size_Large,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61178
     AegisName: Moonlit_Ladys_Veil
     Name: Moonlit Lady's Veil

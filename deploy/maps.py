@@ -41,6 +41,22 @@ CLONES = [
     ("a2_dun02", "thor_v02", "Sun King's Descent F2", None),
     ("a2_dun03", "thor_v03", "Sun King's Descent F3", None),
     ("a2_dun04", "ayo_dun02", "Sun King's Sanctum", None),
+    # Act 3, on a jungle coast: a treehouse village, jungle fields with caves and roots below, and a turtle temple out
+    # at sea.
+    ("a3_camp", "umbala", "Vinehaven", None),
+    ("a3_fild01", "um_fild04", "Strangler's Path", None),
+    ("a3_root01", "um_dun01", "The Rootdeep F1", None),
+    ("a3_root02", "um_dun02", "The Rootdeep F2", None),
+    ("a3_fild02", "um_fild02", "Deep Jungle", None),
+    ("a3_fild03", "um_fild01", "Webwood", None),
+    ("a3_nest", "beach_dun2", "Spider Grotto", None),
+    ("a3_fild04", "um_fild03", "Overgrown Ruins", None),
+    ("a3_fild05", "cmd_fild01", "Wreckers' Coast", None),
+    ("a3_cove", "beach_dun3", "Smugglers' Cove", None),
+    ("a3_isle", "tur_dun01", "Drowned Isle", None),
+    ("a3_dun01", "tur_dun02", "Drowned Temple F1", None),
+    ("a3_dun02", "tur_dun03", "Drowned Temple F2", None),
+    ("a3_dun03", "tur_dun04", "Tyrant's Throne", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

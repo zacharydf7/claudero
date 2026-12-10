@@ -1899,6 +1899,50 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61179] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "아머",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rotheart's Bark",
+		identifiedResourceName = "우든메일",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Sap still weeps from it, and it smells of rain.", "^C47A00Max HP +10%^000000", "^C47A00Natural HP recovery +30%^000000", "^C47A00Damage taken from Plant and Insect monsters -15%^000000", "^C47A00Kills have a 15% chance to grow a Muscipular that fights for you for 30 seconds (up to 2)^000000", "^C47A00VIT +3~6^000000", "^C47A00Max HP +300~600^000000", "^C47A00Natural HP recovery +15~25%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 5^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61180] = {
+		unidentifiedDisplayName = "Unique Mask",
+		unidentifiedResourceName = "스마일",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ironhide's War Mask",
+		identifiedResourceName = "타이거마스크",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Painted fresh before every raid, in colors that never fade.", "^C47A00ATK +5%^000000", "^C47A00Damage against Demihuman monsters +10%^000000", "^C47A00Attacks have a 3% chance to bring on a War Cry for 8 seconds: ATK +10% and ASPD +10%^000000", "^C47A00Kills have a 10% chance to call a Wootan Warrior that fights for you for 20 seconds (up to 2)^000000", "^C47A00STR +2~4^000000", "^C47A00ATK +3~5%^000000", "^C47A00ASPD +3~5%^000000", "STR +3", "Max HP +100", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 61^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 181,
+		costume = false
+	},
+	[61181] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Saltbones' Cutlass",
+		identifiedResourceName = "커틀러스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Years in salt water, and not a speck of rust.", "^C47A00Attacks are Water element^000000", "^C47A00Damage against Brute and Fish monsters +10%^000000", "^C47A00Attacks have a 5% chance to cast Cold Bolt Lv 3 on the target^000000", "^C47A00Kills have a 15% chance to raise a Drowned Pirate that fights for you for 30 seconds (up to 2)^000000", "^C47A00STR +2~4^000000", "^C47A00ATK +10~20^000000", "^C47A00Critical +3~6^000000", "Enables Bash Lv 5", "STR +2", "DEF +1", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 150^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61182] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Drowned Tyrant's Shell",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Barnacles crust it, and the sea roars inside.", "^C47A00Max HP +10%^000000", "^C47A00Damage taken from large monsters -15%^000000", "^C47A00When hit, 5% chance to cast Frost Diver Lv 3 at the attacker^000000", "^C47A00Kills have a 20% chance to shake the ground, casting Heaven's Drive Lv 3 on up to 5 monsters nearby^000000", "^C47A00Max HP +3~6%^000000", "^C47A00DEF +3~6^000000", "^C47A00Melee physical damage taken -3~6%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 72^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
 	[61178] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "캡",

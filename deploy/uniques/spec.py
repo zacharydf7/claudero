@@ -845,6 +845,43 @@ OnLastBreath:
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;',
         exclusive=True),
 
+    # Act 3's bosses (npc/custom/act3.txt and act3_quests.txt), the only monsters that drop them.
+    # The Coat, with the Wooden Mail's look.
+    Unique(61179, "Rotheart's Bark", 2309, 63, [], 'Sap still weeps from it, and it smells of rain.', [
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Natural HP recovery +30%', 'bonus bHPrecovRate,30;'),
+        ('Damage taken from Plant and Insect monsters -15%',
+         'bonus2 bSubRace,RC_Plant,15; bonus2 bSubRace,RC_Insect,15;'),
+        ('Kills have a 15% chance to grow a Muscipular that fights for you for 30 seconds (up to 2)', None),
+    ], [(5, 3, 6), (1, 300, 600), (11, 15, 25)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@muscipulars", 2, 1780, 30000;', exclusive=True,
+        look=2328),
+    Unique(61180, "Ironhide's War Mask", 5098, 61, [], 'Painted fresh before every raid, in colors that never fade.', [
+        ('ATK +5%', 'bonus bAtkRate,5;'),
+        ('Damage against Demihuman monsters +10%',
+         'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_DemiHuman,10;'),
+        ('Attacks have a 3% chance to bring on a War Cry for 8 seconds: ATK +10% and ASPD +10%',
+         'autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",30,8000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
+        ('Kills have a 10% chance to call a Wootan Warrior that fights for you for 20 seconds (up to 2)', None),
+    ], [(3, 2, 4), (13, 3, 5), (16, 3, 5)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@wootans", 2, 31013, 20000;', exclusive=True),
+    Unique(61181, "Saltbones' Cutlass", 1135, 68, [], 'Years in salt water, and not a speck of rust.', [
+        ('Attacks are Water element', 'bonus bAtkEle,Ele_Water;'),
+        ('Damage against Brute and Fish monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Fish,10;'),
+        ('Attacks have a 5% chance to cast Cold Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_COLDBOLT",3,50;'),
+        ('Kills have a 15% chance to raise a Drowned Pirate that fights for you for 30 seconds (up to 2)', None),
+    ], [(3, 2, 4), (17, 10, 20), (24, 3, 6)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@pirates", 2, 31016, 30000;', exclusive=True),
+    Unique(61182, "Drowned Tyrant's Shell", 2101, 72, [], 'Barnacles crust it, and the sea roars inside.', [
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Damage taken from large monsters -15%', 'bonus2 bSubSize,Size_Large,15;'),
+        ('When hit, 5% chance to cast Frost Diver Lv 3 at the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",3,50;'),
+        ("Kills have a 20% chance to shake the ground, casting Heaven's Drive Lv 3 on up to 5 monsters nearby", None),
+    ], [(9, 3, 6), (20, 3, 6), (220, 3, 6)],
+        kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 3, .@x, .@y, 5, 5, killedgid;',
+        exclusive=True),
+
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
         ('Max SP +10%', 'bonus bMaxSPrate,10;'),

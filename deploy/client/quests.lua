@@ -59,3 +59,31 @@ QuestInfoList[90104] = {
 	},
 	Summary = "Sun King's Sanctum"
 }
+QuestInfoList[90201] = {
+	Title = "The Rotheart",
+	Description = {
+		"Something has rotted in the great tree's roots below Vinehaven. Go down through the Rootdeep and defeat the Rotheart at the far end of its second level, then return to the Shaman of Vinehaven."
+	},
+	Summary = "The Rootdeep F2"
+}
+QuestInfoList[90202] = {
+	Title = "Chief Ironhide",
+	Description = {
+		"The Wootan tribes of the Deep Jungle follow a war chief called Ironhide. Feed their war fire at the jungle's south end to call him out. Defeat him, then return to the Shaman of Vinehaven."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[90203] = {
+	Title = "Captain Saltbones",
+	Description = {
+		"Smugglers led by Captain Saltbones, who drowned years ago and kept sailing, have taken the cove at the west end of the Wreckers' Coast. Defeat him, then return to the Shaman of Vinehaven."
+	},
+	Summary = "Smugglers' Cove"
+}
+QuestInfoList[90204] = {
+	Title = "The Drowned Tyrant",
+	Description = {
+		"The Drowned Tyrant has woken in the deepest hall of the temple on the Drowned Isle. Take the ferry from the Wreckers' Coast, go down through the temple and defeat him, then return to the Shaman of Vinehaven."
+	},
+	Summary = "Tyrant's Throne"
+}

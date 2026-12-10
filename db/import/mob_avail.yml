@@ -150,3 +150,22 @@ Body:
     Sprite: ARCLOUSE
   - Mob: A1_GIANT_DRAGONFLY
     Sprite: DRAGON_FLY
+  # Act 3's own monsters and bosses (mob_db.yml).
+  - Mob: A3_WOOTAN_WARRIOR
+    Sprite: WOOTAN_FIGHTER
+  - Mob: A3_WOOTAN_HUNTER
+    Sprite: WOOTAN_SHOOTER
+  - Mob: A3_GROTTO_SPIDER
+    Sprite: GIANT_SPIDER
+  - Mob: A3_DROWNED_PIRATE
+    Sprite: PIRATE_SKEL
+  - Mob: A3_REEF_MERMAN
+    Sprite: MERMAN
+  - Mob: A3_ROTHEART
+    Sprite: WOODEN_GOLEM
+  - Mob: A3_IRONHIDE
+    Sprite: WOOTAN_FIGHTER
+  - Mob: A3_SALTBONES
+    Sprite: DRAKE
+  - Mob: A3_DROWNED_TYRANT
+    Sprite: TURTLE_GENERAL

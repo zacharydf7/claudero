@@ -1,0 +1,190 @@
+//===== Act 3 quests =========================================
+//= The Shaman of Vinehaven gives Act 3's quests, one after another, as the Sheriff does Act 2's (act2_quests.txt).
+//= The quests are in db/import/quest_db.yml and their text in deploy/client/quests.lua.
+//=
+//= The Rotheart (a skill point) > Chief Ironhide (a unique) > Captain Saltbones (a set item) > The Drowned Tyrant (the
+//= act boss)
+//============================================================
+
+a3_camp,124,152,2	script	Shaman	4_M_UMOLDMAN,{
+	setarray .@quests, 90201, 90202, 90203, 90204;
+	setarray .@names$, "The Rotheart", "Chief Ironhide", "Captain Saltbones", "The Drowned Tyrant";
+	mes "[Shaman]";
+	// A finished quest is handed in first.
+	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			callsub S_Reward, .@q;
+			completequest .@quests[.@q];
+			close;
+		}
+	}
+	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
+	// checked on its own.
+	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
+		if (checkquest(.@quests[.@next]) != 2)
+			break;
+	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
+		mes "The one who laid the Sun King to rest. The spirits said you would come. Welcome to Vinehaven, " +
+			strcharinfo(0) + ".";
+		next;
+		mes "[Shaman]";
+		mes "We live in the trees, as our grandparents did. But the jungle has been sick since the sea began to rot, " +
+			"and the sickness is spreading inland. We need your help.";
+		next;
+	} else
+		mes "The spirits are glad to see you, " + strcharinfo(0) + ".";
+	while (1) {
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
+		switch (select(.@task$ + ":About Vinehaven:Getting around:Leave")) {
+		case 1:
+			callsub S_Task, .@next;
+			close;
+		case 2:
+			mes "[Shaman]";
+			mes "You will find everything the other camps have. The Kafra, Healer, Job Master, Mastery Keeper, " +
+				"Collector and Bestiary Keeper are on the north side of the square, and the Artificer, Salvager, " +
+				"Card Fuser, Shard Broker and Gambler on the south side. The Caravan Master by the south gate can " +
+				"take you to the other camps.";
+			next;
+			break;
+		case 3:
+			mes "[Shaman]";
+			mes "The south gate opens onto Strangler's Path. The trail goes on through the Deep Jungle and the old " +
+				"ruins down to the Wreckers' Coast, and the coast's east road comes straight back here. The ferryman " +
+				"on the coast rows out to the Drowned Isle.";
+			next;
+			mes "[Shaman]";
+			mes "The great tree's roots go down from the north end of the village. There are waypoint stones out " +
+				"there too, one in every area, and any of them can take you back to the ones you found before.";
+			next;
+			break;
+		default:
+			close;
+		}
+		mes "[Shaman]";
+		mes "What else?";
+	}
+	end;
+
+// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
+// quest's ID comes from its index: the act's quests are numbered from 90201 in order.
+S_Task:
+	.@q = getarg(0);
+	.@quest = 90201 + .@q;
+	.@started = checkquest(.@quest) == 1;
+	mes "[Shaman]";
+	switch (.@q) {
+	case 0:
+		mes "The great tree's roots run deep under the village, and something down there has rotted. The Rotheart " +
+			"is poisoning the roots, and us with them. Go down from the north end of the village, find it at the far " +
+			"end of the second level, and cut it out. I will teach you what the elders taught me.";
+		mes "^777777(Suits about level 60 to 64.)^000000";
+		break;
+	case 1:
+		mes "The Wootan tribes of the Deep Jungle have joined under a war chief they call Ironhide, and their raids " +
+			"come closer every moon. Their war fire burns at the jungle's south end. Feed it, and he will come to " +
+			"answer the challenge. Defeat him, and the village's stores are yours.";
+		mes "^777777(Suits about level 60 to 63.)^000000";
+		break;
+	case 2:
+		mes "Smugglers have taken the cove at the coast's west end. Their captain, Saltbones, drowned years ago and " +
+			"kept sailing anyway, and he sinks our fishing boats. Send him to the bottom for good, and you may keep " +
+			"what he stole.";
+		mes "^777777(Suits about level 66 to 69.)^000000";
+		break;
+	case 3:
+		mes "All of it rots from the sea. Out on the Drowned Isle, in the temple's deepest hall, the Drowned Tyrant " +
+			"has woken, and the jungle sickens with him. The ferryman on the coast will row you out. End him.";
+		mes "^777777(Suits about level 70 to 72. Bring friends.)^000000";
+		break;
+	}
+	if (.@started) {
+		next;
+		mes "[Shaman]";
+		mes "Come back to me when it is done. The quest window (Alt+U) shows how far you have come.";
+		return;
+	}
+	next;
+	if (select("I'll do it:Not yet") == 2)
+		return;
+	setquest .@quest;
+	mes "[Shaman]";
+	mes "Good. Come back to me when it is done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Reward <index>: rewards the player for finishing quest <index>.
+S_Reward:
+	switch (getarg(0)) {
+	case 0:
+		mes "The roots are clean? Then here is what the elders taught me.";
+		mes "^0000FF(You gain a skill point.)^000000";
+		SkillPoint += 1;
+		getexp 60000, 40000;
+		getitem 60002, 1;	// Growth Shard
+		break;
+	case 1:
+		mes "Ironhide is beaten, and his tribes will think twice before raiding us again. Take the best of the " +
+			"village's stores.";
+		getexp 90000, 60000;
+		callfunc "F_QuestReward", 50, 66;
+		break;
+	case 2:
+		mes "Saltbones is at the bottom of the sea for good. He hoarded this for years, and now it is yours.";
+		getexp 120000, 80000;
+		callfunc "F_QuestReward", 50, 72, true;
+		break;
+	case 3:
+		mes "The Tyrant has gone back to the deep? Then the coast is ours again, and the jungle will heal. Take the " +
+			"best Vinehaven has.";
+		getexp 200000, 140000;
+		callfunc "F_QuestReward", 60, 75;
+		getitem 60003, 1;	// Ascension Shard
+		getitem 60004, 1;	// Turmoil Shard
+		getitem 60005, 1;	// Radiant Shard
+		announce strcharinfo(0) + " has sent the Drowned Tyrant back to the deep and freed the jungle coast around " +
+			"Vinehaven!", bc_all, 0xFFE070;
+		break;
+	}
+	return;
+
+// A "?" over the Shaman when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
+// up, as over the Sheriff.
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(90201) == 1 && checkquest(90201, HUNTING) == 2) || " +
+		"(checkquest(90202) == 1 && checkquest(90202, HUNTING) == 2) || " +
+		"(checkquest(90203) == 1 && checkquest(90203, HUNTING) == 2) || " +
+		"(checkquest(90204) == 1 && checkquest(90204, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(90201) == -1 || (checkquest(90201) == 2 && checkquest(90202) == -1) || " +
+		"(checkquest(90202) == 2 && checkquest(90203) == -1) || (checkquest(90203) == 2 && checkquest(90204) == -1)";
+	end;
+}
+
+// Chief Ironhide: at the Wootan war fire, a player on the quest can call out the war chief with his warriors.
+a3_fild02,150,80,4	script	Wootan War Fire	4_BONFIRE,{
+	if (checkquest(90202) != 1 || checkquest(90202, HUNTING) == 2) {
+		mes "A Wootan war fire, ringed with skulls and painted stones.";
+		close;
+	}
+	if (.Ironhide && unitexists(.Ironhide)) {
+		mes "War drums are already pounding in the trees.";
+		close;
+	}
+	mes "A Wootan war fire, ringed with skulls and painted stones. Feeding it would be a challenge no war chief " +
+		"could ignore.";
+	next;
+	if (select("Feed the fire:Leave") == 2)
+		close;
+	close2;
+	// He brings his own warriors (db/import/mob_skill_db.txt).
+	monster "a3_fild02", 150, 76, "--ja--", 31019, 1;
+	.Ironhide = $@mobid[0];
+	unittalk .Ironhide, "Chief Ironhide : Who dares!";
+	end;
+
+// A "!" and a minimap dot lead a player on the quest to the war fire until Chief Ironhide is dead.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90202) == 1 && checkquest(90202, HUNTING) != 2";
+	end;
+}

@@ -1367,4 +1367,18 @@ a2_dun01.rsw#Sun King's Descent F1#
 a2_dun02.rsw#Sun King's Descent F2#
 a2_dun03.rsw#Sun King's Descent F3#
 a2_dun04.rsw#Sun King's Sanctum#
+a3_camp.rsw#Vinehaven#
+a3_fild01.rsw#Strangler's Path#
+a3_root01.rsw#The Rootdeep F1#
+a3_root02.rsw#The Rootdeep F2#
+a3_fild02.rsw#Deep Jungle#
+a3_fild03.rsw#Webwood#
+a3_nest.rsw#Spider Grotto#
+a3_fild04.rsw#Overgrown Ruins#
+a3_fild05.rsw#Wreckers' Coast#
+a3_cove.rsw#Smugglers' Cove#
+a3_isle.rsw#Drowned Isle#
+a3_dun01.rsw#Drowned Temple F1#
+a3_dun02.rsw#Drowned Temple F2#
+a3_dun03.rsw#Tyrant's Throne#
 // --- End of custom maps ---
