@@ -1,45 +1,70 @@
 # Affixes
 
 Every bonus gear can roll, and ideas for more. Rolled bonuses are random options: each is an ID in
-[db/import/item_randomopt_db.yml](db/import/item_randomopt_db.yml) with a value range per item tier in
-[npc/custom/bonuses.txt](npc/custom/bonuses.txt), which also sets the weapon and armor pools. An item's tier, 1 to 4,
-comes from its base item's shop price (under 5,000, under 20,000, under 45,000, and above). The client names each
-ID from its random option name table; IDs the official table doesn't name get a name in
+[db/import/item_randomopt_db.yml](db/import/item_randomopt_db.yml), and the client names it from
 [addrandomoptionnametable.lub](client-patch/data/luafiles514/lua%20files/datainfo/addrandomoptionnametable.lub).
+[npc/custom/bonuses.txt](npc/custom/bonuses.txt) groups them into families, each with a value range per item tier and a
+weight in each of four pools: melee weapons, ranged weapons (bows, instruments, whips and guns), magic weapons (staves
+and books) and armor (everything else). A roll picks a family by weight, then one of its options the item doesn't have
+yet. An item's tier, 1 to 4, comes from its base item's shop price (under 5,000, under 20,000, under 45,000, and above).
 
 ## In the game
 
-| ID | Bonus | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Weapons | Armor |
-|---|---|---|---|---|---|---|---|
-| 1 | Max HP | +10 to +50 | +40 to +120 | +100 to +250 | +200 to +450 | | yes |
-| 2 | Max SP | +5 to +20 | +15 to +40 | +30 to +70 | +50 to +110 | | yes |
-| 3-8 | STR, AGI, VIT, INT, DEX, LUK | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | yes | yes |
-| 17 | ATK | +2 to +10 | +6 to +16 | +12 to +25 | +20 to +35 | yes | |
-| 18 | HIT | +2 to +8 | +5 to +12 | +8 to +16 | +12 to +22 | yes | |
-| 19 | MATK | +2 to +10 | +6 to +16 | +12 to +25 | +20 to +35 | yes | |
-| 20 | DEF | +1 to +3 | +1 to +4 | +2 to +5 | +3 to +7 | | yes |
-| 21 | MDEF | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | | yes |
-| 22 | FLEE | +2 to +8 | +5 to +12 | +8 to +16 | +12 to +22 | | yes |
-| 24 | CRIT | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | yes | |
-| 103 | Zeny Find (coins are worth more) | +10% to +40% | +20% to +55% | +30% to +70% | +40% to +90% | yes | yes |
-| 104 | Item Find (better drop chances) | +5% to +20% | +8% to +24% | +12% to +28% | +15% to +35% | yes | yes |
-| 105 | Experience | +3% to +10% | +4% to +12% | +5% to +14% | +6% to +16% | yes | yes |
-| 172 | SP Consumption reduction | -2% to -6% | -3% to -6% | -3% to -7% | -4% to -8% | yes | yes |
+Weights are relative within a pool; a blank means the family isn't in that pool.
+
+| Bonus | IDs | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Melee weapons | Ranged weapons | Magic weapons | Armor |
+|---|---|---|---|---|---|---|---|---|---|
+| STR, AGI, VIT, INT, DEX, LUK | 3-8 | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | 30 | 30 | 30 | 30 |
+| Max HP | 1 | +10 to +50 | +40 to +120 | +100 to +250 | +200 to +450 |  |  |  | 10 |
+| Max SP | 2 | +5 to +20 | +15 to +40 | +30 to +70 | +50 to +110 |  |  |  | 6 |
+| Max HP | 9 | +1% to +3% | +2% to +4% | +3% to +6% | +4% to +8% |  |  |  | 5 |
+| Max SP | 10 | +1% to +3% | +2% to +5% | +3% to +7% | +4% to +9% |  |  | 5 | 4 |
+| HP recovery | 11 | +5% to +10% | +8% to +15% | +10% to +20% | +15% to +30% |  |  |  | 3 |
+| SP recovery | 12 | +5% to +10% | +8% to +15% | +10% to +20% | +15% to +30% |  |  | 3 | 3 |
+| ATK | 17 | +2 to +10 | +6 to +16 | +12 to +25 | +20 to +35 | 10 | 10 |  |  |
+| ATK | 13 | +1% to +3% | +2% to +4% | +3% to +6% | +4% to +8% | 5 | 5 |  |  |
+| MATK | 19 | +2 to +10 | +6 to +16 | +12 to +25 | +20 to +35 |  |  | 10 |  |
+| MATK | 14 | +1% to +3% | +2% to +4% | +3% to +6% | +4% to +8% |  |  | 6 |  |
+| HIT | 18 | +2 to +8 | +5 to +12 | +8 to +16 | +12 to +22 | 6 | 6 |  |  |
+| CRIT | 24 | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | 6 | 6 |  | 2 |
+| Critical damage | 164 | +3% to +8% | +5% to +12% | +8% to +16% | +10% to +20% | 4 | 4 |  |  |
+| Attack speed | 16 | +1% to +3% | +2% to +5% | +3% to +6% | +4% to +8% | 5 | 5 |  | 2 |
+| Melee physical damage | 219 | +1% to +3% | +2% to +5% | +3% to +7% | +4% to +9% | 4 |  |  |  |
+| Ranged physical damage | 166 | +1% to +3% | +2% to +5% | +3% to +7% | +4% to +9% |  | 4 |  |  |
+| Damage against a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 97-106 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% | 10 | 10 |  |  |
+| Damage against a size (Small, Medium, Large) | 157-159 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% | 6 | 6 |  |  |
+| Damage against an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 37, 39, 41, 43, 45, 47, 49, 51, 53, 55 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% | 6 | 6 |  |  |
+| Damage against bosses | 148 | +2% to +5% | +3% to +7% | +5% to +9% | +6% to +12% | 3 | 3 |  |  |
+| Weapon element (Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead), one at most | 176-184 | yes | yes | yes | yes | 2 | 2 |  |  |
+| HP drain: chance to drain 5% of damage dealt as HP | 173 | 1% to 2% | 2% to 3% | 2% to 4% | 3% to 5% | 3 | 3 |  |  |
+| SP drain: chance to drain 2% of damage dealt as SP | 174 | 1% to 2% | 2% to 3% | 2% to 4% | 3% to 5% | 2 | 2 |  |  |
+| Magic damage against a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 107-116 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 8 |  |
+| Magic damage against a size (Small, Medium, Large) | 187-189 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 4 |  |
+| Magic damage against an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 57, 59, 61, 63, 65, 67, 69, 71, 73, 75 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 5 |  |
+| Magic skill damage of an element (Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 222-230 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 5 |  |
+| Magic damage against bosses | 152 | +2% to +5% | +3% to +7% | +5% to +9% | +6% to +12% |  |  | 2 |  |
+| Cast time | 170 | -2% to -4% | -3% to -6% | -4% to -8% | -5% to -10% |  |  | 4 | 2 |
+| After-cast delay | 171 | -2% to -4% | -3% to -6% | -4% to -8% | -5% to -10% |  |  | 3 | 2 |
+| SP consumption | 172 | -2% to -6% | -3% to -6% | -3% to -7% | -4% to -8% | 3 | 3 | 4 | 3 |
+| Healing skills | 168 | +2% to +5% | +4% to +8% | +6% to +12% | +8% to +15% |  |  | 3 | 2 |
+| DEF | 20 | +1 to +3 | +1 to +4 | +2 to +5 | +3 to +7 |  |  |  | 6 |
+| MDEF | 21 | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 |  |  |  | 5 |
+| FLEE | 22 | +2 to +8 | +5 to +12 | +8 to +16 | +12 to +22 |  |  |  | 6 |
+| Perfect Dodge | 23 | +1 to +2 | +1 to +3 | +2 to +4 | +3 to +5 |  |  |  | 3 |
+| Resistance to an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 25-34 | +3% to +8% | +5% to +12% | +8% to +16% | +10% to +20% |  |  |  | 8 |
+| Resistance to a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 87-96 | +2% to +5% | +3% to +7% | +5% to +10% | +6% to +12% |  |  |  | 6 |
+| Resistance to bosses | 150 | +2% to +4% | +3% to +6% | +4% to +8% | +5% to +10% |  |  |  | 2 |
+| Resistance to ranged physical damage | 167 | +2% to +4% | +3% to +6% | +4% to +8% | +5% to +10% |  |  |  | 3 |
+| Resistance to melee physical damage | 220 | +2% to +4% | +3% to +6% | +4% to +8% | +5% to +10% |  |  |  | 3 |
+| Zeny Find (coins are worth more) | 243 | +10% to +40% | +20% to +55% | +30% to +70% | +40% to +90% | 3 | 3 | 3 | 3 |
+| Item Find (better drop chances) | 244 | +5% to +20% | +8% to +24% | +12% to +28% | +15% to +35% | 3 | 3 | 3 | 3 |
+| Experience | 242 | +3% to +10% | +4% to +12% | +5% to +14% | +6% to +16% | 3 | 3 | 3 | 3 |
 
 ## Ideas
 
-Not built yet. The official renewal options marked "named" already have client names, so they need only a server
-entry and a range.
+Not built yet.
 
-- Cast time reduction (official 170, named)
-- After-cast delay reduction (official 171, named)
-- HP or SP drain on hit (official 173 and 174, named)
-- Elemental weapon: fire, water, wind, earth, holy, shadow and so on (official 175-184, named)
-- Damage against a race, size or element (named)
-- Resistance to a race or element (named)
-- Max HP or Max SP percent, HP or SP regeneration (named)
-- Attack speed percent (named)
-- Healing received or given (official HEAL_VALUE, HEAL_MODIFY_PERCENT, named)
+- Armor element (official 76-85, named): makes the wearer that element, which can be very strong
 - Movement speed
 - Autocast a skill on attack or when hit (as some uniques do)
 - Plus levels to one skill, or plus damage to one skill (as some uniques do)

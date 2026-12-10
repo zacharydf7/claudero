@@ -27,10 +27,10 @@ OnNPCKillEvent:
 		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
 	else if (.@elite == 2)
 		.@boost = .@boost * getbattleflag("elite_minion_drop_rate") / 100;
-	// Zeny Find (bonus 103) raises the coins' worth, and Item Find (104) the chance of shards, uniques and gear, by
+	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Prospector's Hood (a unique) adds 100 and 50.
-	.@zenyfind = callfunc("F_EquippedBonus", 103);
-	.@itemfind = callfunc("F_EquippedBonus", 104);
+	.@zenyfind = callfunc("F_EquippedBonus", 243);
+	.@itemfind = callfunc("F_EquippedBonus", 244);
 	if (isequipped(61002)) {
 		.@zenyfind += 100;
 		.@itemfind += 50;

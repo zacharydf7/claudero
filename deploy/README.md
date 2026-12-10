@@ -73,8 +73,9 @@ custom items' server tag turned off (`DisplayCustomServer = 0`); copy it again f
 `new.grf`, with the random-option tag in item names (`MSI_EA5`, `MSI_EA6`) reworded to `[Bonus x%d]` and the Cash
 Shop's tabs, currency (Marks) and charge button (a link to the portal) renamed. Each line is a base64 key and string.
 [addrandomoptionnametable.lub](../client-patch/data/luafiles514/lua%20files/datainfo/addrandomoptionnametable.lub) is
-the translation's random option name table (also in `new.grf`) with names added for the custom bonuses in
-[db/import/item_randomopt_db.yml](../db/import/item_randomopt_db.yml).
+the translation's random option name table (also in `new.grf`), changed to match
+[db/import/item_randomopt_db.yml](../db/import/item_randomopt_db.yml): Experience, Zeny Find and Item Find on the IDs of
+all-race experience and renewal's POW and SPL, names for HP and SP drain, and attack speed and cast time reworded.
 [client-patch/SystemEN/Sign_Data.lub](../client-patch/SystemEN/Sign_Data.lub) is the translation's signboard file with
 the client's floating map labels turned off (`DisableSignboards = true`), since most point at NPCs this server doesn't
 have; copy it again from the new commit too.
