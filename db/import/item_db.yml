@@ -1794,3 +1794,554 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bBaseAtk,10;
+  - Id: 61044
+    AegisName: Oathbreaker
+    Name: Oathbreaker
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 65000
+    Weight: 2000
+    Attack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,5;
+      bonus bUnbreakableWeapon;
+      bonus bStr,4;
+      bonus bBaseAtk,25;
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bSubRace,RC_All,-10;
+  - Id: 61045
+    AegisName: Tempest_Halberd
+    Name: Tempest Halberd
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 54000
+    Weight: 2500
+    Attack: 165
+    Range: 3
+    Slots: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3;
+      bonus2 bSkillAtk,"KN_BRANDISHSPEAR",40;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",5,50;
+  - Id: 61046
+    AegisName: Veilpiercer
+    Name: Veilpiercer
+    Type: Weapon
+    SubType: Dagger
+    Buy: 49000
+    Weight: 800
+    Attack: 118
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 24
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bAgi,4;
+      bonus2 bSkillAtk,"RG_BACKSTAP",50;
+      bonus bDoubleRate,10;
+  - Id: 61047
+    AegisName: Skypiercer
+    Name: Skypiercer
+    Type: Weapon
+    SubType: Bow
+    Buy: 48000
+    Weight: 1000
+    Attack: 90
+    Range: 5
+    Slots: 1
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,4;
+      bonus2 bSkillAtk,"AC_DOUBLE",40;
+      bonus bLongAtkRate,10;
+  - Id: 61048
+    AegisName: Lullaby_Harp
+    Name: Lullaby Harp
+    Type: Weapon
+    SubType: Musical
+    Buy: 62000
+    Weight: 900
+    Attack: 114
+    Range: 1
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",50;
+      bonus2 bAddEff,Eff_Sleep,500;
+  - Id: 61049
+    AegisName: Sirens_Lash
+    Name: Siren's Lash
+    Type: Weapon
+    SubType: Whip
+    Buy: 41000
+    Weight: 700
+    Attack: 105
+    Range: 2
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 30
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,3;
+      bonus bAgi,3;
+      bonus2 bSkillAtk,"DC_THROWARROW",50;
+      bonus2 bAddEff,Eff_Confusion,500;
+  - Id: 61050
+    AegisName: Last_Survivors_Rod
+    Name: Last Survivor's Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 50
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 24
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,4;
+      bonus bMatkRate,10;
+      bonus bCastrate,-10;
+  - Id: 61051
+    AegisName: Gospel_Of_Embers
+    Name: Gospel of Embers
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 115
+    Range: 1
+    Slots: 2
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3;
+      bonus bHealPower,15;
+      bonus2 bSkillAtk,"PR_MAGNUS",30;
+  - Id: 61052
+    AegisName: Asuras_Grip
+    Name: Asura's Grip
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 67000
+    Weight: 500
+    Attack: 86
+    Range: 1
+    Slots: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 24
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bMaxSP,150;
+      bonus bSPrecovRate,20;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",30;
+  - Id: 61053
+    AegisName: Forgefathers_Axe
+    Name: Forgefather's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 185
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 30
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
+      bonus3 bAutoSpell,"BS_HAMMERFALL",3,50;
+  - Id: 61054
+    AegisName: Ironbound_Mail
+    Name: Ironbound Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 8
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubClass,Class_Boss,10;
+  - Id: 61055
+    AegisName: Pilgrim_Saint_Robe
+    Name: Robe of the Pilgrim Saint
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Merchant: true
+      Monk: true
+      Priest: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bInt,2;
+      bonus bHealPower,10;
+      bonus bSPrecovRate,20;
+      bonus bCastrate,-5;
+  - Id: 61056
+    AegisName: Shadowstitched_Garb
+    Name: Shadowstitched Garb
+    Type: Armor
+    Buy: 74000
+    Weight: 100
+    Defense: 6
+    Jobs:
+      Assassin: true
+      Ninja: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAgi,3;
+      bonus bFlee,10;
+      bonus bFlee2,3;
+  - Id: 61057
+    AegisName: Windrunner_Tights
+    Name: Windrunner Tights
+    Type: Armor
+    Buy: 71000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bAgi,2;
+      bonus bDex,2;
+      bonus bSpeedRate,10;
+  - Id: 61058
+    AegisName: Thornward_Sallet
+    Name: Thornward Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,3;
+      bonus bShortWeaponDamageReturn,10;
+  - Id: 61059
+    AegisName: Aegis_Of_Echoes
+    Name: Aegis of Echoes
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 4
+    Jobs:
+      Crusader: true
+      Knight: true
+      StarGladiator: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bMdef,5;
+      bonus bMagicDamageReturn,10;
+  - Id: 61060
+    AegisName: Rootbound_Greaves
+    Name: Rootbound Greaves
+    Type: Armor
+    Buy: 48000
+    Weight: 750
+    Defense: 5
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 65
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHP,300;
+      bonus bVit,2;
+      bonus bNoKnockback;
+  - Id: 61061
+    AegisName: Heart_Of_Mountain
+    Name: Heart of the Mountain
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,2;
+      bonus bMaxHPrate,5;
+  - Id: 61062
+    AegisName: Mantle_Of_Ash
+    Name: Mantle of Ash
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,5;
+      bonus2 bSubEle,Ele_Fire,25;
+      bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 62006
+    AegisName: Stormwatch_Coat
+    Name: Stormwatch Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+  - Id: 62007
+    AegisName: Stormwatch_Cloak
+    Name: Stormwatch Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+  - Id: 62008
+    AegisName: Stormwatch_Boots
+    Name: Stormwatch Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2;

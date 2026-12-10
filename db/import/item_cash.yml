@@ -75,6 +75,26 @@ Body:
         Price: 300
       - Item: Stormcaller
         Price: 300
+      - Item: Forgefathers_Axe
+        Price: 350
+      - Item: Gospel_Of_Embers
+        Price: 350
+      - Item: Lullaby_Harp
+        Price: 350
+      - Item: Oathbreaker
+        Price: 350
+      - Item: Sirens_Lash
+        Price: 350
+      - Item: Skypiercer
+        Price: 350
+      - Item: Veilpiercer
+        Price: 350
+      - Item: Tempest_Halberd
+        Price: 375
+      - Item: Asuras_Grip
+        Price: 400
+      - Item: Last_Survivors_Rod
+        Price: 400
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -114,6 +134,22 @@ Body:
         Price: 150
       - Item: Bulwark_Of_Dawn
         Price: 250
+      - Item: Ironbound_Mail
+        Price: 350
+      - Item: Mantle_Of_Ash
+        Price: 350
+      - Item: Pilgrim_Saint_Robe
+        Price: 350
+      - Item: Shadowstitched_Garb
+        Price: 350
+      - Item: Windrunner_Tights
+        Price: 375
+      - Item: Aegis_Of_Echoes
+        Price: 400
+      - Item: Rootbound_Greaves
+        Price: 400
+      - Item: Thornward_Sallet
+        Price: 400
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -131,6 +167,8 @@ Body:
         Price: 200
       - Item: Bloodthirst_Band
         Price: 300
+      - Item: Heart_Of_Mountain
+        Price: 450
   # Set items
   - Tab: Rental
     Items:
@@ -144,6 +182,12 @@ Body:
         Price: 150
       - Item: Fang_Of_Dawn
         Price: 200
+      - Item: Stormwatch_Coat
+        Price: 350
+      - Item: Stormwatch_Cloak
+        Price: 350
+      - Item: Stormwatch_Boots
+        Price: 350
   # Shards
   - Tab: Permanent
     Items:

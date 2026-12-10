@@ -114,16 +114,20 @@ OnInit:
 	.UniqueChance = 20;	// out of 10000
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029,
-		61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043;
+		61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043, 61044,
+		61045, 61046, 61047, 61048, 61049, 61050, 61051, 61052, 61053, 61054, 61055, 61056, 61057, 61058, 61059,
+		61060, 61061, 61062;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,     1,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,    20,
-		    1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1;
+		    1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1,    60,
+		   65,    60,    60,    60,    60,    70,    60,    70,    60,    60,    60,    60,    65,    70,    70,
+		   70,    80,    60;
 
 	// Set items (IDs 62000-62999, bonuses for wearing several in db/import/item_combos.yml), dropped unidentified and
 	// announced like uniques, with their own chance and minimum monster levels.
 	.SetChance = 20;	// out of 10000
-	setarray .SetItems,        62001, 62002, 62003, 62004, 62005;
-	setarray .SetItemMinLevel,     1,     1,     1,    20,    30;
+	setarray .SetItems,        62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008;
+	setarray .SetItemMinLevel,     1,     1,     1,    20,    30,    60,    60,    60;
 
 	// Gear, dropped unidentified (a Magnifier reveals its bonuses). Each base item has a tier from its shop price
 	// (F_ItemTier in bonuses.txt) that sizes its bonuses. Monsters drop bases of the tier their level reaches, and
