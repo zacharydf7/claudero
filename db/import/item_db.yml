@@ -565,7 +565,7 @@ Body:
     Buy: 100
     Weight: 1
     Flags:
-      DropEffect: BLUE
+      DropEffect: BLUE_PILLAR
   - Id: 60002
     AegisName: Growth_Shard
     Name: Growth Shard
