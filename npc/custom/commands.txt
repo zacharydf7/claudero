@@ -7,6 +7,7 @@
 
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
+	bindatcmd "rates", strnpcinfo(3) + "::OnRates";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
 	bindatcmd "setdroprate", strnpcinfo(3) + "::OnSetRate";
@@ -27,6 +28,13 @@ OnInit:
 OnAreaLoot:
 	AreaLootOff = !AreaLootOff;
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
+	end;
+
+// @rates: the server's rates (the GM command, lent to everyone), then this character's own multipliers in QA mode.
+OnRates:
+	atcommand "@rates";
+	if (QAMode || QAExpRate || QADropRate)
+		dispbottom "Your QA rates: Experience " + max(1, QAExpRate) + "x / Drops " + max(1, QADropRate) + "x";
 	end;
 
 // @qamode: turns QA mode on or off for this character, on test accounts only. QA mode lends the .QACommands$ GM
