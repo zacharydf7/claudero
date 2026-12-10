@@ -1199,3 +1199,598 @@ Body:
     Script: |
       bonus bDoubleRate,25;
       bonus3 bAutoSpell,"TF_POISON",3,50;
+  - Id: 61022
+    AegisName: Homeward_Band
+    Name: Band of the Homeward Path
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "AL_WARP",1;
+      bonus bMaxSP,20;
+  - Id: 61023
+    AegisName: Packmules_Clip
+    Name: Packmule's Clip
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bAddMaxWeight,5000;
+      bonus bVit,1;
+  - Id: 61024
+    AegisName: Light_Fingers_Glove
+    Name: Light Fingers Glove
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      skill "TF_STEAL",5;
+      bonus bAddStealRate,1000;
+  - Id: 61025
+    AegisName: Bloodthirst_Band
+    Name: Bloodthirst Band
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,10;
+      bonus2 bHPDrainRate,50,5;
+  - Id: 61026
+    AegisName: Rosary_Of_Mercy
+    Name: Rosary of Mercy
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bHealPower,20;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,100;
+  - Id: 61027
+    AegisName: Squeaky_Brooch
+    Name: Squeaky Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee,3;
+  - Id: 61028
+    AegisName: Rusted_Signet
+    Name: Rusted Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,1;
+      bonus bMaxHP,10;
+  - Id: 61029
+    AegisName: Owl_Eye_Shades
+    Name: Owl-Eye Shades
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Blind,500;
+      bonus bIntravision;
+      bonus2 bResEff,Eff_Blind,10000;
+      bonus bHit,5;
+  - Id: 61030
+    AegisName: Appraisers_Monocle
+    Name: Appraiser's Monocle
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 23
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "MC_IDENTIFY",1;
+      bonus bDex,2;
+  - Id: 61031
+    AegisName: Smoldering_Pipe
+    Name: Smoldering Pipe
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 55
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Insect,3;
+      bonus bInt,1;
+      bonus3 bAutoSpell,"MG_FIREBOLT",1,30;
+  - Id: 61032
+    AegisName: Plague_Doctors_Mask
+    Name: Plague Doctor's Mask
+    Type: Armor
+    Buy: 300
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Silence,1000;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus bVit,1;
+  - Id: 61033
+    AegisName: Stormcaller
+    Name: Stormcaller
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 24
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3;
+      bonus2 bSkillAtk,"WZ_STORMGUST",50;
+      bonus2 bCastrate,"WZ_STORMGUST",-30;
+  - Id: 61034
+    AegisName: Prismatic_Codex
+    Name: Prismatic Codex
+    Type: Weapon
+    SubType: Book
+    Buy: 30000
+    Weight: 600
+    Attack: 85
+    Range: 1
+    Slots: 3
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 14
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_COLDBOLT",3,200;
+      bonus4 bAutoSpellOnSkill,"MG_COLDBOLT","MG_LIGHTNINGBOLT",3,200;
+      bonus4 bAutoSpellOnSkill,"MG_LIGHTNINGBOLT","MG_FIREBOLT",3,200;
+  - Id: 61035
+    AegisName: Nightfang
+    Name: Nightfang
+    Type: Weapon
+    SubType: Katar
+    Buy: 41000
+    Weight: 1200
+    Attack: 148
+    Range: 1
+    Slots: 1
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus2 bSkillAtk,"AS_SONICBLOW",40;
+      bonus bCritical,5;
+      bonus2 bAddEff,Eff_Poison,500;
+  - Id: 61036
+    AegisName: Ruinous_Claymore
+    Name: Ruinous Claymore
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 180
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",40;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",3,50;
+  - Id: 61037
+    AegisName: Wyrmspine_Pike
+    Name: Wyrmspine Pike
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 60
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 4
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"KN_PIERCE",50;
+      bonus2 bAddSize,Size_Large,15;
+  - Id: 61038
+    AegisName: Bulwark_Of_Dawn
+    Name: Bulwark of Dawn
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",60;
+      bonus2 bSubEle,Ele_Dark,15;
+  - Id: 61039
+    AegisName: Censer_Of_Faithful
+    Name: Censer of the Faithful
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 110
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddRace,RC_Demon,20;
+      bonus3 bAutoSpell,"AL_HOLYLIGHT",1,50;
+  - Id: 61040
+    AegisName: Hundred_Palm_Waghnak
+    Name: Hundred-Palm Waghnak
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 8000
+    Weight: 400
+    Attack: 30
+    Range: 1
+    Slots: 3
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",50;
+      bonus bAspdRate,5;
+  - Id: 61041
+    AegisName: Falconers_Gakkung
+    Name: Falconer's Gakkung
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 100
+    Range: 5
+    Slots: 1
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,5;
+      bonus2 bSkillAtk,"HT_BLITZBEAT",50;
+  - Id: 61042
+    AegisName: Coinsplitter
+    Name: Coinsplitter
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 5400
+    Weight: 1500
+    Attack: 80
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 3
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,3;
+      bonus2 bSkillAtk,"MC_MAMMONITE",50;
+  - Id: 61043
+    AegisName: Dented_Helm
+    Name: Dented Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHP,20;
+      bonus bHit,-2;
+
+  # Sets: pieces with small bonuses of their own and bigger ones for wearing several (db/import/item_combos.yml).
+  # They use IDs 62000-62999 (crafting.txt refuses that range), drop unidentified from npc/custom/loot.txt with a
+  # server announcement, and show a green pillar. Client names, sprites and descriptions are in
+  # client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 62001
+    AegisName: Wanderers_Hat
+    Name: Wanderer's Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,1;
+  - Id: 62002
+    AegisName: Wanderers_Hood
+    Name: Wanderer's Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,3;
+  - Id: 62003
+    AegisName: Wanderers_Shoes
+    Name: Wanderer's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,50;
+  - Id: 62004
+    AegisName: Fang_Of_Dusk
+    Name: Fang of Dusk
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 87
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,5;
+  - Id: 62005
+    AegisName: Fang_Of_Dawn
+    Name: Fang of Dawn
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 105
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 24
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,10;

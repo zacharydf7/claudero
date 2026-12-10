@@ -1,10 +1,10 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
-//= uniques, and gear with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the pillar of light
-//= the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Elites and their
-//= minions (the elite_* battle settings) raise every chance here by their drop rate, and an elite always drops gear
-//= with a bonus. Tune the settings under OnInit.
+//= uniques, set items, and gear with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the
+//= pillar of light the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Elites
+//= and their minions (the elite_* battle settings) raise every chance here by their drop rate, and an elite always
+//= drops gear with a bonus. Tune the settings under OnInit.
 //============================================================
 
 -	script	Loot	-1,{
@@ -60,6 +60,18 @@ OnNPCKillEvent:
 		}
 	}
 
+	if (rand(10000) < .SetChance * .@findboost / 100) {
+		for (.@i = 0; .@i < getarraysize(.SetItems); .@i++) {
+			if (.@level >= .SetItemMinLevel[.@i])
+				.@eligibleset[getarraysize(.@eligibleset)] = .SetItems[.@i];
+		}
+		if (getarraysize(.@eligibleset) > 0) {
+			.@setitem = .@eligibleset[rand(getarraysize(.@eligibleset))];
+			makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
+			announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
+		}
+	}
+
 	if (.@elite == 1 || (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@findboost / 100)) {
 		.@item = .Gear[rand(getarraysize(.Gear))];
 		.@roll = rand(100);
@@ -96,9 +108,17 @@ OnInit:
 	// one with .UniqueChance, picked at random among those whose minimum monster level it meets.
 	.UniqueChance = 20;	// out of 10000
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
-		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021;
+		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029,
+		61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
-		1,     1,     1,     1,     1,     1,     1,     1;
+		    1,     1,     1,     1,     1,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,    20,
+		    1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1;
+
+	// Set items (IDs 62000-62999, bonuses for wearing several in db/import/item_combos.yml), dropped unidentified and
+	// announced like uniques, with their own chance and minimum monster levels.
+	.SetChance = 20;	// out of 10000
+	setarray .SetItems,        62001, 62002, 62003, 62004, 62005;
+	setarray .SetItemMinLevel,     1,     1,     1,    20,    30;
 
 	// Starter gear, dropped unidentified (a Magnifier reveals its bonuses) by monsters up to .GearMaxLevel.
 	.GearMaxLevel = 30;
