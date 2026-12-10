@@ -55,6 +55,9 @@ function	script	F_ActLevels	{
 // level come first, from every act; each act's others are on a page of their own.
 
 -	script	Waypoint	-1,{
+	// Listing every act's waypoints loops over each act's areas, which takes more jumps than the engine allows in one
+	// script run (check_gotocount in conf/script_athena.conf).
+	freeloop(1);
 	.@id = atoi(strnpcinfo(2));
 	callsub S_Discover, .@id;
 	.@n = 0;
