@@ -100,6 +100,11 @@ OnQACommand:
 		dispbottom .@atcmd_command$ + " is only available in QA mode.";
 		end;
 	}
+	// The GM command won't open storage during an NPC conversation, which this script counts as.
+	if (strtolower(.@atcmd_command$) == "@storage") {
+		openstorage;
+		end;
+	}
 	if (.@atcmd_numparameters)
 		atcommand .@atcmd_command$ + " " + implode(.@atcmd_parameters$, " ");
 	else
