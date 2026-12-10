@@ -63,7 +63,7 @@ prontera,156,181,0	script	Field Guide#camp	105,{
 	mes "Ready to head out?";
 	mes "I can take you straight";
 	mes "to a hunting ground.";
-	if (select("South Field: Porings and Lunatics (Lv 1-10):Cancel") == 1) {
+	if (select("South Field - Porings and Lunatics (Lv 1-10):Cancel") == 1) {
 		close2;
 		warp "prt_fild08",170,370;
 		end;

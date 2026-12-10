@@ -10,7 +10,7 @@ prontera,165,197,3	script	Shard Broker#camp	4_M_HUMERCHANT,{
 	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
 	next;
 	for (.@i = 0; .@i < getarraysize(.Shards); .@i++)
-		.@menu$ += getitemname(.Shards[.@i]) + ": " + .Marks[.@i] + " Marks each (you have " + countitem(.Shards[.@i]) + "):";
+		.@menu$ += getitemname(.Shards[.@i]) + " - " + .Marks[.@i] + " Marks each (you have " + countitem(.Shards[.@i]) + "):";
 	.@choice = select(.@menu$ + "Never mind") - 1;
 	if (.@choice == getarraysize(.Shards))
 		close;
