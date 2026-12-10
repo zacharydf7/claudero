@@ -70,8 +70,8 @@ the client's `new.grf` already has its `data\` files. To take a newer translatio
 [client-patch/SystemEN/itemInfo.lua](../client-patch/SystemEN/itemInfo.lua) is the translation's item loader with
 custom items' server tag turned off (`DisplayCustomServer = 0`); copy it again from the new commit when you do.
 [client-patch/data/msgstringtable.csv](../client-patch/data/msgstringtable.csv) is the client's string table from
-`new.grf`, with the random-option tag in item names (`MSI_EA5`, `MSI_EA6`) reworded to `[Bonus x%d]`. Each line
-is a base64 key and string.
+`new.grf`, with the random-option tag in item names (`MSI_EA5`, `MSI_EA6`) reworded to `[Bonus x%d]` and the Cash
+Shop's tabs, currency (Marks) and charge button (a link to the portal) renamed. Each line is a base64 key and string.
 [addrandomoptionnametable.lub](../client-patch/data/luafiles514/lua%20files/datainfo/addrandomoptionnametable.lub) is
 the translation's random option name table (also in `new.grf`) with names added for the custom bonuses in
 [db/import/item_randomopt_db.yml](../db/import/item_randomopt_db.yml).

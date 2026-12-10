@@ -1,0 +1,159 @@
+# This file is a part of rAthena.
+#   Copyright(C) 2022 rAthena Development Team
+#   https://rathena.org - https://github.com/rathena
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+###########################################################################
+# Item Cash Database
+###########################################################################
+#
+# Item Cash Settings
+#
+###########################################################################
+# - Tab                     Cash shop tab. Available tabs are New, Hot, Limited, Rental, Permanent, Scrolls, Consumables, Other, Sale.
+#   Items:                  List of possible items.
+#     - Item                Item name.
+#       Price               Item cost in cash points (#CASHPOINTS).
+###########################################################################
+
+Header:
+  Type: ITEM_CASH_DB
+  Version: 1
+
+# The Cash Shop's stock, priced in Marks (#CASHPOINTS, see npc/custom/marks.txt). The client shows the tabs under
+# the names in client-patch/data/msgstringtable.csv. Uniques and set items cost more the higher their minimum
+# monster level in npc/custom/loot.txt; shards cost more than the Shard Broker pays for them.
+Body:
+  # Weapons (uniques)
+  - Tab: New
+    Items:
+      - Item: Brawlers_Club
+        Price: 100
+      - Item: Cutthroats_Cutter
+        Price: 100
+      - Item: Echo_Bow
+        Price: 100
+      - Item: Emberfang
+        Price: 100
+      - Item: Paring_Knife
+        Price: 100
+      - Item: Headsmans_Axe
+        Price: 100
+      - Item: Muggers_Gauche
+        Price: 100
+      - Item: Taunting_Falchion
+        Price: 100
+      - Item: Twinspark_Rod
+        Price: 100
+      - Item: Coinsplitter
+        Price: 150
+      - Item: Hundred_Palm_Waghnak
+        Price: 150
+      - Item: Censer_Of_Faithful
+        Price: 200
+      - Item: Prismatic_Codex
+        Price: 200
+      - Item: Wyrmspine_Pike
+        Price: 200
+      - Item: Falconers_Gakkung
+        Price: 250
+      - Item: Nightfang
+        Price: 250
+      - Item: Ruinous_Claymore
+        Price: 300
+      - Item: Stormcaller
+        Price: 300
+  # Armor (uniques)
+  - Tab: Hot
+    Items:
+      - Item: Appraisers_Monocle
+        Price: 100
+      - Item: Cartographers_Coat
+        Price: 100
+      - Item: Dented_Helm
+        Price: 100
+      - Item: Featherweight_Bandana
+        Price: 100
+      - Item: Gamblers_Brim
+        Price: 100
+      - Item: Jellyheart_Ribbon
+        Price: 100
+      - Item: Mirror_Buckler
+        Price: 100
+      - Item: Pilgrims_Muffler
+        Price: 100
+      - Item: Prospectors_Hood
+        Price: 100
+      - Item: Sentinels_Guard
+        Price: 100
+      - Item: Many_Washes_Shirt
+        Price: 100
+      - Item: Long_Road_Shoes
+        Price: 100
+      - Item: Smoldering_Pipe
+        Price: 100
+      - Item: Stepless_Sandals
+        Price: 100
+      - Item: Thornhide_Jacket
+        Price: 100
+      - Item: Owl_Eye_Shades
+        Price: 150
+      - Item: Plague_Doctors_Mask
+        Price: 150
+      - Item: Bulwark_Of_Dawn
+        Price: 250
+  # Accessories (uniques)
+  - Tab: Limited
+    Items:
+      - Item: Packmules_Clip
+        Price: 100
+      - Item: Rusted_Signet
+        Price: 100
+      - Item: Squeaky_Brooch
+        Price: 100
+      - Item: Homeward_Band
+        Price: 150
+      - Item: Light_Fingers_Glove
+        Price: 150
+      - Item: Rosary_Of_Mercy
+        Price: 200
+      - Item: Bloodthirst_Band
+        Price: 300
+  # Set items
+  - Tab: Rental
+    Items:
+      - Item: Wanderers_Hat
+        Price: 100
+      - Item: Wanderers_Hood
+        Price: 100
+      - Item: Wanderers_Shoes
+        Price: 100
+      - Item: Fang_Of_Dusk
+        Price: 150
+      - Item: Fang_Of_Dawn
+        Price: 200
+  # Shards
+  - Tab: Permanent
+    Items:
+      - Item: Awakening_Shard
+        Price: 3
+      - Item: Growth_Shard
+        Price: 8
+      - Item: Turmoil_Shard
+        Price: 10
+      - Item: Ascension_Shard
+        Price: 20
+      - Item: Radiant_Shard
+        Price: 60

@@ -17,7 +17,7 @@ OnInit:
 	// GM commands that QA mode lends these accounts, with their aliases, which have to be bound separately.
 	setarray .QACommands$,
 		"go", "warp", "rura", "mapmove", "jump", "load", "return",	// travel
-		"heal", "alive", "item", "monster", "spawn", "identify", "identifyall", "storage",
+		"heal", "alive", "item", "monster", "spawn", "identify", "identifyall", "storage", "cash",
 		"baselevelup", "baselevel", "baselvl", "baselvup", "baselvlup", "blevel", "blvl", "lvup",
 		"joblevelup", "jlevel", "jlvl", "joblevel", "joblvl", "joblvlup", "joblvup";
 	for (.@i = 0; .@i < getarraysize(.QACommands$); .@i++)

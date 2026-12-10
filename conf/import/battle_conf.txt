@@ -48,3 +48,7 @@ elite_minion_max: 4
 elite_minion_hp_rate: 150
 elite_minion_exp_rate: 200
 elite_minion_drop_rate: 150
+
+// --- Cash Shop ---
+// Tell players when they gain or spend Marks, the Cash Shop's currency (npc/custom/marks.txt).
+cashshop_show_points: yes

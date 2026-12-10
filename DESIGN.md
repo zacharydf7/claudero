@@ -50,6 +50,15 @@ Elites should feel like Diablo 2's champion and unique packs: a rare, tougher gr
   bonus.
 - Later, elites can roll modifiers shown in their names (swift, stoneskin, fire enchanted and so on).
 
+## Marks
+
+Marks give players agency over rare finds: a lucky shard can be traded toward something they choose.
+
+- Marks are the Cash Shop's currency, shared by an account's characters. The Shard Broker pays them for crafting
+  shards, one way, by rarity.
+- The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items.
+- The Gambler sells a random unidentified unique or set item of a kind the player picks, like Diablo 2's gambling.
+
 ## Crafting
 
 Crafting should feel like Path of Exile 2's currencies: shards that drop as loot and change an item's bonuses at

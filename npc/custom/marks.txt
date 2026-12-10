@@ -1,0 +1,100 @@
+//===== Marks ================================================
+//= Marks are the Cash Shop's currency (#CASHPOINTS, shared by an account's characters). The Shard Broker trades them
+//= for crafting shards, one way, and they buy uniques, set items and shards in the Cash Shop (db/import/item_cash.yml)
+//= or a gamble with the Gambler: a random unidentified unique or set item of the kind the player picks.
+//============================================================
+
+prontera,165,197,3	script	Shard Broker#camp	4_M_HUMERCHANT,{
+	mes "[Shard Broker]";
+	mes "I pay Marks for crafting shards. Spend them in the Cash Shop or with the Gambler.";
+	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
+	next;
+	for (.@i = 0; .@i < getarraysize(.Shards); .@i++)
+		.@menu$ += getitemname(.Shards[.@i]) + ": " + .Marks[.@i] + " Marks each (you have " + countitem(.Shards[.@i]) + "):";
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.Shards))
+		close;
+	.@shard = .Shards[.@choice];
+	.@have = countitem(.@shard);
+	mes "[Shard Broker]";
+	if (.@have == 0) {
+		mes "You don't have any " + getitemname(.@shard) + "s.";
+		close;
+	}
+	mes "How many " + getitemname(.@shard) + "s will you trade? You have " + .@have + ".";
+	next;
+	if (input(.@amount, 1, .@have) != 0) {
+		mes "[Shard Broker]";
+		mes "Come back when you've made up your mind.";
+		close;
+	}
+	delitem .@shard, .@amount;
+	#CASHPOINTS += .@amount * .Marks[.@choice];
+	mes "[Shard Broker]";
+	mes "A pleasure. Here are " + (.@amount * .Marks[.@choice]) + " Marks.";
+	mes "You now have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
+	close;
+
+OnInit:
+	// Awakening, Growth, Ascension, Turmoil and Radiant Shards (npc/custom/crafting.txt), by rarity. The Cash Shop sells
+	// them for more, so trading back and forth loses Marks.
+	setarray .Shards, 60001, 60002, 60003, 60004, 60005;
+	setarray .Marks,      1,     3,     8,     4,    25;
+	end;
+}
+
+prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
+	mes "[Gambler]";
+	mes "Pick a kind of item and pay " + .Price + " Marks. You get a random unique or set item of that kind, still unidentified. No refunds.";
+	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
+	next;
+	.@kind = select("Weapon:Headgear:Armor, shield, garment or shoes:Accessory:Never mind");
+	if (.@kind == 5)
+		close;
+
+	// The uniques and set items npc/custom/loot.txt drops, of that kind, that monsters of the player's level can drop.
+	.@count = getarraysize(getvariableofnpc(.Uniques, "Loot"));
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@items[.@i] = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
+		.@levels[.@i] = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
+	}
+	for (.@i = 0; .@i < getarraysize(getvariableofnpc(.SetItems, "Loot")); .@i++) {
+		.@items[.@count + .@i] = getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i);
+		.@levels[.@count + .@i] = getelementofarray(getvariableofnpc(.SetItemMinLevel, "Loot"), .@i);
+	}
+	for (.@i = 0; .@i < getarraysize(.@items); .@i++) {
+		if (.@levels[.@i] <= BaseLevel && callsub(S_Kind, .@items[.@i]) == .@kind)
+			.@pool[getarraysize(.@pool)] = .@items[.@i];
+	}
+
+	mes "[Gambler]";
+	if (getarraysize(.@pool) == 0) {
+		mes "I've got nothing of that kind for someone at your level yet.";
+		close;
+	}
+	if (#CASHPOINTS < .Price) {
+		mes "That's " + .Price + " Marks, friend. Come back when you have them.";
+		close;
+	}
+	#CASHPOINTS -= .Price;
+	getitem2 .@pool[rand(getarraysize(.@pool))], 1, 0, 0, 0, 0, 0, 0, 0;
+	specialeffect2 EF_COIN;
+	mes "Done. Take it to a Magnifier and see what luck you have.";
+	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks left.";
+	close;
+
+// callsub(S_Kind, <item>): 1 weapon, 2 headgear, 3 other armor, 4 accessory.
+S_Kind:
+	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_WEAPON)
+		return 1;
+	.@locations = getiteminfo(getarg(0), ITEMINFO_LOCATIONS);
+	if (.@locations & (EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW))
+		return 2;
+	if (.@locations & (EQP_ACC_L | EQP_ACC_R))
+		return 4;
+	return 3;
+
+OnInit:
+	.Price = 40;
+	end;
+}
