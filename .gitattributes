@@ -17,3 +17,4 @@ Makefile.in text eol=lf
 # Shipped byte-for-byte to the Windows game client
 deploy/client/DATA.INI -text
 deploy/client/ExternalSettings_kr.lub -text
+client-patch/data/msgstringtable.csv -text
