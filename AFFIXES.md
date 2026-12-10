@@ -73,8 +73,9 @@ Not built yet.
 
 Each elite rolls one modifier, with a 25% chance at a second and then a third (`elite_extra_modifier_chance`). Its
 minions share them, and its name shows as many as fit in 23 characters ("Swift Vampiric Orc Warrior" is too long, so
-that one shows as "Swift Orc Warrior"), or "Elite <name>" when none fits. The code is `e_elite_modifier` in
-src/map/mob.hpp.
+that one shows as "Swift Orc Warrior"), or "Elite <name>" when none fits. Each modifier past the first raises the
+pack's experience and drop rates by half again (`elite_modifier_reward_rate`), and the elite's gear drop has at least
+one bonus per modifier. The code is `e_elite_modifier` in src/map/mob.hpp.
 
 | Modifier | Effect |
 | --- | --- |
@@ -92,4 +93,4 @@ src/map/mob.hpp.
 Only one of Burning, Frigid, Shocking and Venomous can roll. Their element replaces the monster's own (at level 1), so
 an undead or ghost monster loses its usual weaknesses and immunities.
 
-Ideas: extra minions, aura modifiers that buff minions, an explosion on death, more rewards per extra modifier.
+Ideas: extra minions, aura modifiers that buff minions, an explosion on death.

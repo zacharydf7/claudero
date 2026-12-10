@@ -19153,6 +19153,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_MRES, md->status.mres);
 			getunitdata_sub(UMOB_DAMAGETAKEN, md->damagetaken);
 			getunitdata_sub(UMOB_ELITE, md->elite);
+			getunitdata_sub(UMOB_ELITEMODS, mob_elite_modifier_count(*md));
 			} break;
 
 		case BL_HOM: {

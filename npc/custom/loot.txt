@@ -3,8 +3,9 @@
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
 //= uniques, set items, and gear of the monster's tier with 0-4 random bonuses (bonuses.txt). The number of bonuses sets
 //= the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or
-//= purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here by their drop rate, and
-//= an elite always drops gear with a bonus, one tier higher. Tune the settings under OnInit.
+//= purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here by their drop rate, more
+//= for each modifier past the first, and an elite always drops gear one tier higher, with at least one bonus per
+//= modifier. Tune the settings under OnInit.
 //============================================================
 
 -	script	Loot	-1,{
@@ -20,13 +21,17 @@ OnNPCKillEvent:
 	if (.@x == 0 && .@y == 0)
 		end;
 
-	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below.
+	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
+	// with elite_modifier_reward_rate more for each of its modifiers past the first, as for its own drops (mob.cpp).
 	.@elite = .@unit[UMOB_ELITE];
+	.@mods = .@unit[UMOB_ELITEMODS];
 	.@boost = max(1, QADropRate) * 100;	// percent
 	if (.@elite == 1)
 		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
 	else if (.@elite == 2)
 		.@boost = .@boost * getbattleflag("elite_minion_drop_rate") / 100;
+	if (.@mods > 1)
+		.@boost = .@boost * (100 + getbattleflag("elite_modifier_reward_rate") * (.@mods - 1)) / 100;
 	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Prospector's Hood (a unique) adds 100 and 50.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
@@ -87,7 +92,7 @@ OnNPCKillEvent:
 			.@count++;
 		}
 		if (.@elite == 1)
-			.@count = max(1, .@count);
+			.@count = max(.@mods, .@count);
 		if (.@count == 0) {
 			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
 			end;

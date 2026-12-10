@@ -1176,6 +1176,24 @@ static void mob_roll_elite(mob_data& md)
 	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
 }
 
+/// The number of modifiers an elite or minion has (0 for anything else).
+int32 mob_elite_modifier_count(const mob_data& md)
+{
+	int32 count = 0;
+
+	for (uint16 mods = md.elite_mods; mods != 0; mods &= mods - 1)
+		count++;
+
+	return count;
+}
+
+/// The percent an elite's or minion's experience and drop chances are multiplied by on top of its elite rates:
+/// elite_modifier_reward_rate more for each modifier past the first.
+int32 mob_elite_reward_rate(const mob_data& md)
+{
+	return 100 + battle_config.elite_modifier_reward_rate * max(mob_elite_modifier_count(md) - 1, 0);
+}
+
 /// An elite's or minion's attack or skill hit target for damage. Vampiric heals it, and the element modifiers' effects
 /// trigger on its normal attacks.
 void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_id, t_tick tick)
@@ -2975,9 +2993,9 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 	}
 
 	if (md && md->elite == MOBELITE_LEADER)
-		drop_rate = drop_rate * battle_config.elite_drop_rate / 100;
+		drop_rate = drop_rate * battle_config.elite_drop_rate / 100 * mob_elite_reward_rate(*md) / 100;
 	else if (md && md->elite == MOBELITE_MINION)
-		drop_rate = drop_rate * battle_config.elite_minion_drop_rate / 100;
+		drop_rate = drop_rate * battle_config.elite_minion_drop_rate / 100 * mob_elite_reward_rate(*md) / 100;
 
 	if (src) {
 		if (battle_config.drops_by_luk) // Drops affected by luk as a fixed increase [Valaris]
@@ -3295,9 +3313,9 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			}
 
 			if (md->elite == MOBELITE_LEADER)
-				per *= battle_config.elite_exp_rate / 100.;
+				per *= battle_config.elite_exp_rate / 100. * mob_elite_reward_rate(*md) / 100.;
 			else if (md->elite == MOBELITE_MINION)
-				per *= battle_config.elite_minion_exp_rate / 100.;
+				per *= battle_config.elite_minion_exp_rate / 100. * mob_elite_reward_rate(*md) / 100.;
 
 			if( entry.flag == MDLF_PET )
 				per *= battle_config.pet_attack_exp_rate/100.;

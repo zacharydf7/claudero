@@ -559,6 +559,8 @@ int32 mob_setdelayspawn(mob_data *md);
 int32 mob_parse_dataset(struct spawn_data *data);
 void mob_log_damage(mob_data* md, block_list* src, int64 damage, int64 damage_tanked = 0);
 void mob_damage(mob_data *md, block_list *src, int32 damage);
+int32 mob_elite_modifier_count(const mob_data& md);
+int32 mob_elite_reward_rate(const mob_data& md);
 void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_id, t_tick tick);
 void mob_elite_struck(mob_data& md, block_list& src, t_tick tick);
 int32 mob_dead(mob_data *md, block_list *src, int32 type);

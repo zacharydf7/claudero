@@ -83,6 +83,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60006] = {
+		unidentifiedDisplayName = "Shard Dust",
+		unidentifiedResourceName = "별의가루",
+		unidentifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in the Prontera camp trades it for crafting shards.", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Shard Dust",
+		identifiedResourceName = "별의가루",
+		identifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in the Prontera camp trades it for crafting shards.", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60010] = {
 		unidentifiedDisplayName = "Health Potion",
 		unidentifiedResourceName = "HP증가포션_소",

@@ -1,7 +1,8 @@
 //===== Crafting =============================================
 //= The Artificer in the starter camp spends crafting shards (db/import/item_db.yml, dropped by loot.txt) to add random
 //= bonuses (bonuses.txt) to an equipped item, in the spirit of Path of Exile 2's currencies (see DESIGN.md). An item is
-//= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more.
+//= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more. The Salvager, below, breaks gear into Shard Dust
+//= that buys shards.
 //============================================================
 
 prontera,165,193,3	script	Artificer#camp	63,{
@@ -109,4 +110,172 @@ prontera,165,193,3	script	Artificer#camp	63,{
 	mes "[Artificer]";
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
 	close;
+}
+
+// The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
+// up. It only takes the loot's own gear (Loot's .Bases in loot.txt), never uniques or set items, and leaves anything
+// worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its bonuses.
+prontera,168,196,3	script	Salvager#camp	4_M_DWARF,{
+	// Salvaging a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
+	mes "[Salvager]";
+	mes "I break gear down into Shard Dust, and trade dust for shards.";
+	mes "I leave alone anything you're wearing, have marked as a favorite, refined or put cards in.";
+	next;
+	switch (select("Salvage all plain gear:Salvage all plain and Magic gear (up to 2 bonuses):Salvage one item:"
+		+ "Trade Shard Dust for shards:Never mind")) {
+	case 1:
+		.@max = 0;
+		break;
+	case 2:
+		.@max = 2;
+		break;
+	case 3:
+		goto L_One;
+	case 4:
+		goto L_Trade;
+	default:
+		close;
+	}
+
+	// The first pass counts, the second salvages what still qualifies after the player agrees.
+	for (.@pass = 0; .@pass < 2; .@pass++) {
+		getinventorylist;
+		.@items = 0;
+		.@dust = 0;
+		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+			.@yield = callsub(S_Yield, .@i);
+			if (.@yield == 0 || callsub(S_Bonuses, .@i) > .@max)
+				continue;
+			if (.@pass == 1)
+				delitemidx @inventorylist_idx[.@i];
+			.@items++;
+			.@dust += .@yield;
+		}
+		if (.@pass == 1)
+			break;
+		mes "[Salvager]";
+		if (.@items == 0) {
+			mes "You aren't carrying anything like that I can salvage.";
+			close;
+		}
+		mes "That's " + .@items + (.@items == 1 ? " item" : " items") + ", worth " + .@dust + " Shard Dust. Shall I?";
+		next;
+		if (select("Salvage them:Never mind") == 2)
+			close;
+	}
+	callsub S_Give, .@items, .@dust;
+	close;
+
+L_One:
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@yield = callsub(S_Yield, .@i);
+		if (.@yield == 0)
+			continue;
+		.@pick[getarraysize(.@pick)] = .@i;
+		.@bonuses = callsub(S_Bonuses, .@i);
+		.@menu$ += getitemname(@inventorylist_id[.@i]) + " (" + .@bonuses + (.@bonuses == 1 ? " bonus" : " bonuses")
+			+ ", " + .@yield + " dust):";
+	}
+	if (getarraysize(.@pick) == 0) {
+		mes "[Salvager]";
+		mes "You aren't carrying anything I can salvage.";
+		close;
+	}
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.@pick))
+		close;
+	.@id = @inventorylist_id[.@pick[.@choice]];
+	.@idx = @inventorylist_idx[.@pick[.@choice]];
+	.@dust = callsub(S_Yield, .@pick[.@choice]);
+	mes "[Salvager]";
+	mes "Salvage your " + getitemname(.@id) + " for " + .@dust + " Shard Dust? There's no getting it back.";
+	next;
+	if (select("Salvage it:Never mind") == 2)
+		close;
+	// Check the item is still there and still qualifies.
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@id && callsub(S_Yield, .@i) == .@dust) {
+			delitemidx .@idx;
+			callsub S_Give, 1, .@dust;
+			close;
+		}
+	}
+	mes "[Salvager]";
+	mes "Where did it go? Bring it back and we'll try again.";
+	close;
+
+L_Trade:
+	mes "[Salvager]";
+	mes "You have " + countitem(.Dust) + " Shard Dust. Which shard do you want?";
+	next;
+	for (.@i = 0; .@i < getarraysize(.Shards); .@i++)
+		.@menu$ += getitemname(.Shards[.@i]) + " - " + .ShardPrice[.@i] + " dust:";
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.Shards))
+		close;
+	.@most = countitem(.Dust) / .ShardPrice[.@choice];
+	if (.@most == 0) {
+		mes "[Salvager]";
+		mes "A " + getitemname(.Shards[.@choice]) + " costs " + .ShardPrice[.@choice] + " Shard Dust, and you have "
+			+ countitem(.Dust) + ".";
+		close;
+	}
+	mes "[Salvager]";
+	mes "How many? You have dust for up to " + .@most + ".";
+	next;
+	if (input(.@amount, 1, .@most) != 0)
+		close;
+	if (!checkweight(.Shards[.@choice], .@amount)) {
+		mes "[Salvager]";
+		mes "You can't carry that many.";
+		close;
+	}
+	delitem .Dust, .@amount * .ShardPrice[.@choice];
+	getitem .Shards[.@choice], .@amount;
+	mes "[Salvager]";
+	mes "Here you go.";
+	close;
+
+// Shard Dust that inventory entry <getarg(0)> (from getinventorylist) gives, or 0 if it can't be salvaged.
+S_Yield:
+	.@e = getarg(0);
+	if (!.Base[@inventorylist_id[.@e]] || @inventorylist_equip[.@e] || @inventorylist_favorite[.@e]
+		|| @inventorylist_refine[.@e] || @inventorylist_card1[.@e] || @inventorylist_card2[.@e]
+		|| @inventorylist_card3[.@e] || @inventorylist_card4[.@e] || @inventorylist_expire[.@e])
+		return 0;
+	return callfunc("F_ItemTier", @inventorylist_id[.@e]) * (1 + callsub(S_Bonuses, .@e));
+
+// The number of bonuses on inventory entry <getarg(0)>.
+S_Bonuses:
+	.@e = getarg(0);
+	.@n = 0;
+	for (.@k = 1; .@k <= 5; .@k++) {
+		if (getd("@inventorylist_option_id" + .@k + "[" + .@e + "]"))
+			.@n++;
+	}
+	return .@n;
+
+S_Give:
+	getitem .Dust, getarg(1);
+	specialeffect2 EF_REFINEOK;
+	mes "[Salvager]";
+	mes "Done: " + getarg(0) + (getarg(0) == 1 ? " item" : " items") + " into " + getarg(1) + " Shard Dust. You have "
+		+ countitem(.Dust) + " now.";
+	return;
+
+OnInit:
+	.Dust = 60006;
+	// Awakening, Growth, Ascension, Turmoil and Radiant Shards, at 10 dust per Mark the Shard Broker pays for them.
+	setarray .Shards,     60001, 60002, 60003, 60004, 60005;
+	setarray .ShardPrice,    10,    30,    80,    40,   250;
+	// Loot (loot.txt) loads first, so its gear list is ready.
+	freeloop(1);
+	.@bases = getarraysize(getvariableofnpc(.Bases, "Loot"));
+	for (.@i = 0; .@i < .@bases; .@i++)
+		.Base[getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i)] = 1;
+	freeloop(0);
+	end;
 }

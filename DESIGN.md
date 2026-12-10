@@ -52,7 +52,8 @@ Elites should feel like Diablo 2's champion and unique packs: a rare, tougher gr
 - Elites and minions give more experience and better chances at every drop, and an elite always drops gear with a
   bonus.
 - Each elite rolls one to three modifiers (Swift, Vampiric, Burning, Blinking and so on, listed in AFFIXES.md), shared
-  with its minions and shown in its name.
+  with its minions and shown in its name. Each modifier past the first raises the pack's experience and drop rates by
+  half again, and the elite's gear drop has at least one bonus per modifier.
 
 ## Marks
 
@@ -78,6 +79,8 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
   gear with 1 bonus), green for rarer ones and red for the rarest.
 - For now the Artificer in the starter camp works on equipped items. A proper item window can come later.
+- The Salvager breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the dust
+  for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
 
 ## Direction
 
@@ -89,6 +92,9 @@ random, so gear keeps improving between drops and there's a reason to keep every
 
 Not built yet; noted so they aren't lost.
 
+- Itemization plans, in this order: runewords (specific cards in order in a plain slotted base turn it into a named
+  item), charms in the shadow gear slots if pre-renewal supports them, uniques whose bonuses roll within a range, and
+  a corruption shard that either pushes an item past the normal limits or locks it.
 - Map juicing, like Path of Exile's map device or Diablo 2 Resurrected's Terror Zones: an NPC where players spend
   Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
   one monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could

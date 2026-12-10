@@ -4051,6 +4051,7 @@
 	export_constant(UMOB_MRES);
 	export_constant(UMOB_DAMAGETAKEN);
 	export_constant(UMOB_ELITE);
+	export_constant(UMOB_ELITEMODS);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

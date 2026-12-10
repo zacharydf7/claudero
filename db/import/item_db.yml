@@ -598,6 +598,13 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+  # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards.
+  - Id: 60006
+    AegisName: Shard_Dust
+    Name: Shard Dust
+    Type: Etc
+    Buy: 10
+    Weight: 0
 
   # Health and Mana Potions, dropped by npc/custom/loot.txt in sizes that grow with the monster's level, in place of the
   # official potions (Blue Potions especially), so drops don't flood the market. NPCs pay little for them. Client names
