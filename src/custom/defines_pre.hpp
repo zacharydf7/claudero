@@ -13,5 +13,9 @@
 // without them it reads the item list misaligned.
 #define ENABLE_CASHSHOP_PREVIEW_PATCH
 
+// 18 character slots, one for every final class: the 13 transcendent classes (Clown and Gypsy apart), Star Gladiator,
+// Soul Linker, Gunslinger, Ninja and Super Novice. The default for this client is 15.
+#define MAX_CHARS 18
+
 
 #endif /* CONFIG_CUSTOM_DEFINES_PRE_HPP */
