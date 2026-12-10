@@ -1,0 +1,217 @@
+//===== Act 5 ================================================
+//= The fifth act, the climb to the gods, for about levels 87 to 99. The Caravan Masters travel to Skyreach, the Act 5
+//= camp, once the account has beaten the Pale King. As in the other acts, every map is a clone of an official one
+//= (deploy/maps.py), and the camp has every service Hunter's Rest has.
+//=
+//= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
+//= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door out to camp.
+//============================================================
+
+a5_camp	mapflag	town
+a5_camp	mapflag	nobranch
+a5_camp	mapflag	loadevent
+a5_fild01	mapflag	loadevent
+a5_fild02	mapflag	loadevent
+a5_wyrm01	mapflag	loadevent
+a5_wyrm02	mapflag	loadevent
+a5_ice01	mapflag	loadevent
+a5_ice02	mapflag	loadevent
+a5_ice03	mapflag	loadevent
+a5_tem01	mapflag	loadevent
+a5_tem02	mapflag	loadevent
+a5_tem03	mapflag	loadevent
+a5_forge	mapflag	loadevent
+a5_dun04	mapflag	loadevent
+
+//===== Warps ================================================
+// As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
+// aren't part of the act are paired across the act. The original reaches the temple by boat and the forge and hall
+// through quests, so warps at dead ends of the maps before the temple and forge lead in instead, and the hall is
+// reached through the forge's door to a quest map.
+
+// The camp's south gate also takes back those who came out the Hall of the Slain's back door (F_ActSharedExit in
+// acts.txt).
+a5_camp,95,33,0	script	a5_camp_fild01	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActSharedExit", "a5_fild01", 200, 367;
+	end;
+}
+a5_fild01,200,372,0	warp	a5_fild01_camp	1,1,a5_camp,95,37
+a5_fild01,28,119,0	warp	a5_fild01_fild02	1,1,a5_fild02,347,130
+a5_fild02,353,126,0	warp	a5_fild02_fild01	1,1,a5_fild01,34,119
+
+// The Wyrm's Roost, down from the stone column on Cloudbreak Ridge that leads to the original's dragon cave.
+a5_fild02,168,301,0	warp	a5_fild02_wyrm01	1,1,a5_wyrm01,271,270
+a5_wyrm01,277,270,0	warp	a5_wyrm01_fild02	1,1,a5_fild02,172,298
+a5_wyrm01,145,280,0	warp	a5_wyrm01_wyrm02	1,1,a5_wyrm02,115,30
+a5_wyrm02,115,25,0	warp	a5_wyrm02_wyrm01	1,1,a5_wyrm01,145,275
+
+// Rimeholt, up from the ridge's north end, with the original's stairs between floors.
+a5_fild02,284,356,0	warp	a5_fild02_ice01	1,1,a5_ice01,157,15
+a5_ice01,157,10,0	warp	a5_ice01_fild02	1,1,a5_fild02,276,346
+a5_ice01,146,161,0	warp	a5_ice01_ice02	1,1,a5_ice02,151,139
+a5_ice02,151,145,0	warp	a5_ice02_ice01	1,1,a5_ice01,146,157
+a5_ice02,150,285,0	warp	a5_ice02_ice03	1,1,a5_ice03,149,24
+a5_ice03,149,19,0	warp	a5_ice03_ice02	1,1,a5_ice02,150,280
+
+// The Allfather's Temple, up from the narrow end of Rimeholt's third floor to the original's landing, with its paired
+// doors between floors.
+a5_ice03,150,137,0	warp	a5_ice03_tem01	1,1,a5_tem01,100,146
+a5_tem01,89,146,0	warp	a5_tem01_ice03	1,1,a5_ice03,149,130
+a5_tem01,378,182,0	warp	a5_tem01_tem02	1,1,a5_tem02,28,180
+a5_tem02,21,180,0	warp	a5_tem02_tem01	1,1,a5_tem01,373,182
+a5_tem01,383,334,0	warp	a5_tem01_tem02b	1,1,a5_tem02,27,334
+a5_tem02,21,334,0	warp	a5_tem02_tem01b	1,1,a5_tem01,379,334
+a5_tem02,153,349,0	warp	a5_tem02_tem03	1,1,a5_tem03,120,54
+a5_tem03,121,49,0	warp	a5_tem03_tem02	1,1,a5_tem02,154,345
+a5_tem02,261,377,0	warp	a5_tem02_tem03b	1,1,a5_tem03,247,40
+a5_tem03,247,34,0	warp	a5_tem03_tem02b	1,1,a5_tem02,263,372
+
+// The Einherjar Forge, from the temple's north end to the middle of the forge, and on through its east door to the
+// Hall of the Slain.
+a5_tem03,117,358,0	warp	a5_tem03_forge	1,1,a5_forge,140,133
+a5_forge,139,137,0	warp	a5_forge_tem03	1,1,a5_tem03,117,353
+a5_forge,239,78,0	warp	a5_forge_dun04	1,1,a5_dun04,48,11
+a5_dun04,48,7,0	warp	a5_dun04_forge	1,1,a5_forge,240,75
+a5_dun04,48,73,0	warp	a5_dun04_1	1,1,a5_dun04,48,64
+a5_dun04,48,66,0	warp	a5_dun04_2	1,1,a5_dun04,48,75
+
+// The Hall of the Slain's back door, at the top of the upper room, leads out to camp, whose south gate brings the
+// player back here.
+a5_dun04,48,86,0	script	a5_dun04_camp	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a5_camp", 95, 37, "a5_dun04", 48, 83;
+	end;
+}
+
+//===== Spawns ===============================================
+// The act's own monsters and bosses are in db/import/mob_db.yml. Stormwing also comes down for a player on her quest
+// (act5_quests.txt).
+
+// Windscar Heights (87-89)
+a5_fild01,0,0	monster	Storm Harpy	31034,35
+a5_fild01,0,0	monster	Thundergoat	31035,30
+a5_fild01,0,0	monster	Gale Spirit	31036,20
+
+// Cloudbreak Ridge (88-90), with Stormwing every 30 to 40 minutes.
+a5_fild02,0,0	monster	Thundergoat	31035,30
+a5_fild02,0,0	monster	Gale Spirit	31036,25
+a5_fild02,0,0	monster	Storm Harpy	31034,20
+a5_fild02,0,0	monster	Stormwing	31052,1,1800000,600000
+
+// Wyrm's Roost (91-95), with the Elder Wyrm every 10 to 15 minutes in the second floor's great cave at its north end.
+a5_wyrm01,0,0	monster	Roost Drake	31040,45
+a5_wyrm01,0,0	monster	Venom Wyrm	31041,30
+a5_wyrm02,0,0	monster	Venom Wyrm	31041,35
+a5_wyrm02,0,0	monster	Roost Drake	31040,25
+a5_wyrm02,100,150,15,10	monster	Elder Wyrm	31054,1,600000,300000
+
+// Rimeholt (89-93), with Rimefang every 5 to 8 minutes in the third floor's great hall.
+a5_ice01,0,0	monster	Frost Troll	31037,40
+a5_ice01,0,0	monster	Hoarfrost Wraith	31038,30
+a5_ice02,0,0	monster	Hoarfrost Wraith	31038,35
+a5_ice02,0,0	monster	Frost Troll	31037,30
+a5_ice02,0,0	monster	Rime Giant	31039,15
+a5_ice03,0,0	monster	Rime Giant	31039,40
+a5_ice03,0,0	monster	Hoarfrost Wraith	31038,25
+a5_ice03,0,0	monster	Frost Troll	31037,15
+a5_ice03,145,181,15,4	monster	Rimefang	31053,1,300000,180000
+
+// The Allfather's Temple (92-96)
+a5_tem01,0,0	monster	Einherjar Thrall	31042,35
+a5_tem01,0,0	monster	Shieldmaiden	31043,25
+a5_tem01,0,0	monster	Gale Spirit	31036,15
+a5_tem02,0,0	monster	Einherjar Thrall	31042,30
+a5_tem02,0,0	monster	Shieldmaiden	31043,30
+a5_tem02,0,0	monster	Storm Spirit	31044,20
+a5_tem03,0,0	monster	Shieldmaiden	31043,30
+a5_tem03,0,0	monster	Storm Spirit	31044,30
+a5_tem03,0,0	monster	Valkyrie Sentinel	31045,15
+
+// The Einherjar Forge (96-98)
+a5_forge,0,0	monster	Einherjar Knight	31046,25
+a5_forge,0,0	monster	Einherjar Assassin	31047,20
+a5_forge,0,0	monster	Einherjar Smith	31048,20
+a5_forge,0,0	monster	Einherjar Archer	31050,20
+a5_forge,0,0	monster	Einherjar Priestess	31049,15
+a5_forge,0,0	monster	Einherjar Sorceress	31051,15
+
+// The Hall of the Slain (98-99): the act's boss every 10 to 15 minutes, in the long hall below the upper room.
+a5_dun04,0,0	monster	Valkyrie Sentinel	31045,8
+a5_dun04,0,0	monster	Einherjar Knight	31046,6
+a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,600000,300000
+
+//===== Areas ================================================
+// Act 5's areas and waypoints, for the area banners and waypoints in acts.txt.
+
+-	script	Act 5	-1,{
+	end;
+
+OnInit:
+	setarray $@A5Maps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
+		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04";
+	setarray $@A5Names$, "Skyreach", "Windscar Heights", "Cloudbreak Ridge", "Wyrm's Roost F1", "Wyrm's Roost F2",
+		"Rimeholt F1", "Rimeholt F2", "Rimeholt F3", "Allfather's Temple F1", "Allfather's Temple F2",
+		"Allfather's Temple F3", "Einherjar Forge", "Hall of the Slain";
+	setarray $@A5MinLevel, 0, 87, 88, 91, 93, 89, 90, 91, 92, 93, 94, 96, 98;
+	setarray $@A5MaxLevel, 0, 89, 90, 93, 95, 91, 92, 93, 94, 95, 96, 98, 99;
+	setarray $@A5WaypointMaps$, "a5_camp", "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01",
+		"a5_ice02", "a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge", "a5_dun04";
+	setarray $@A5WaypointX, 100, 200, 347, 271, 115, 157, 151, 149, 100, 28, 120, 140, 48;
+	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11;
+	end;
+
+// Beating the Pale King opens the caravan to Skyreach for the whole account.
+OnNPCKillEvent:
+	if (killedrid == 31033 && !#A5Open) {
+		#A5Open = 1;
+		dispbottom "The way to Skyreach is open: the Caravan Master in Lanternhold can take you there.";
+	}
+	end;
+}
+
+//===== Waypoints ============================================
+// The name after # is 400 plus the waypoint's bit in #A5Waypoints.
+a5_camp,98,163,4	duplicate(Waypoint)	Waypoint#400	1_JOURNEY_STONE_F,3,3
+a5_fild01,197,367,4	duplicate(Waypoint)	Waypoint#401	1_JOURNEY_STONE_F,3,3
+a5_fild02,344,130,4	duplicate(Waypoint)	Waypoint#402	1_JOURNEY_STONE_F,3,3
+a5_wyrm01,268,270,4	duplicate(Waypoint)	Waypoint#403	1_JOURNEY_STONE_D,3,3
+a5_wyrm02,117,31,4	duplicate(Waypoint)	Waypoint#404	1_JOURNEY_STONE_D,3,3
+a5_ice01,160,16,4	duplicate(Waypoint)	Waypoint#405	1_JOURNEY_STONE_D,3,3
+a5_ice02,154,139,4	duplicate(Waypoint)	Waypoint#406	1_JOURNEY_STONE_D,3,3
+a5_ice03,152,24,4	duplicate(Waypoint)	Waypoint#407	1_JOURNEY_STONE_D,3,3
+a5_tem01,103,146,4	duplicate(Waypoint)	Waypoint#408	1_JOURNEY_STONE_D,3,3
+a5_tem02,31,180,4	duplicate(Waypoint)	Waypoint#409	1_JOURNEY_STONE_D,3,3
+a5_tem03,123,53,4	duplicate(Waypoint)	Waypoint#410	1_JOURNEY_STONE_D,3,3
+a5_forge,141,129,4	duplicate(Waypoint)	Waypoint#411	1_JOURNEY_STONE_D,3,3
+a5_dun04,50,13,4	duplicate(Waypoint)	Waypoint#412	1_JOURNEY_STONE_D,3,3
+
+//===== Skyreach =============================================
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), along the north and south sides of the
+// square, and the Caravan Master (act2.txt) by the waypoint.
+
+a5_camp,88,166,4	script	Kafra Employee::kaf_a5_camp	112,{
+	cutin "kafra_06",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to Skyreach!";
+	mes "The Kafra Services are";
+	mes "always here to support";
+	mes "you. So how can I be";
+	mes "of service today?";
+	callfunc "F_Kafra",5,0,0,40,800;
+	savepoint "a5_camp",100,157,1,1;
+	callfunc "F_KafEnd",0,1,"at Skyreach";
+}
+a5_camp,92,166,4	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a5	105
+a5_camp,96,166,4	duplicate(Healer)	Healer#a5	909
+a5_camp,100,166,4	duplicate(Job Master)	Job Master#a5	123
+a5_camp,104,166,4	duplicate(Mastery Keeper)	Mastery Keeper#a5	4_M_SAGE_A
+a5_camp,108,166,4	duplicate(Collector)	Collector#a5	4_M_EINOLD
+a5_camp,92,153,0	duplicate(Gambler#camp)	Gambler#a5	4_M_ROGUE
+a5_camp,96,153,0	duplicate(Tool Dealer#camp)	Tool Dealer#a5	53
+a5_camp,100,153,0	duplicate(Artificer#camp)	Artificer#a5	63
+a5_camp,104,153,0	duplicate(Salvager#camp)	Salvager#a5	4_M_DWARF
+a5_camp,108,153,0	duplicate(Card Fuser#camp)	Card Fuser#a5	4_M_JOB_BLACKSMITH
+a5_camp,112,153,0	duplicate(Shard Broker#camp)	Shard Broker#a5	4_M_HUMERCHANT
+a5_camp,94,160,4	duplicate(Caravan Master)	Caravan Master#a5	4_M_DESERT

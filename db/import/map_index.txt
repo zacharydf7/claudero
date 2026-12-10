@@ -48,3 +48,16 @@ a4_fire02
 a4_dun02
 a4_dun03
 a4_dun04
+a5_camp
+a5_fild01
+a5_fild02
+a5_wyrm01
+a5_wyrm02
+a5_ice01
+a5_ice02
+a5_ice03
+a5_tem01
+a5_tem02
+a5_tem03
+a5_forge
+a5_dun04

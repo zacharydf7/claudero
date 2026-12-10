@@ -1987,6 +1987,50 @@ tbl_custom = {
 		ClassNum = 56,
 		costume = false
 	},
+	[61187] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stormwing's Plume",
+		identifiedResourceName = "±êÅÐ¸ðÀÚ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The wind follows it, even indoors.", "^C47A00ASPD +5%^000000", "^C47A00Movement speed +10%^000000", "^C47A00Damage taken from the Wind element -15%^000000", "^C47A00Kills have a 20% chance to call down lightning, casting Jupitel Thunder Lv 5 on up to 5 monsters nearby^000000", "^C47A00AGI +2~4^000000", "^C47A00ASPD +3~6%^000000", "^C47A00FLEE +5~10^000000", "AGI +1", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 89^000000", "Jobs:^6666CC Archer^000000" },
+		slotCount = 0,
+		ClassNum = 104,
+		costume = false
+	},
+	[61188] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rimefang's Pelt",
+		identifiedResourceName = "¹ÖÅ©ÄÚÆ®",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Frost never melts from its fur.", "^C47A00Max HP +10%^000000", "^C47A00Damage taken from the Water element -20%^000000", "^C47A00Immunity to Freeze^000000", "^C47A00Kills have a 15% chance to call a Frost Troll that fights for you for 30 seconds (up to 2)^000000", "^C47A00Max HP +4~8%^000000", "^C47A00VIT +2~4^000000", "^C47A00Melee physical damage taken -3~6%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 6^000000", "Weight:^009900 230^000000", "Level Requirement:^009900 92^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61189] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Elder Wyrm's Scale",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Older than the mountain it slept under.", "^C47A00DEF +5 and MDEF +5^000000", "^C47A00Damage taken from Dragon monsters -15%^000000", "^C47A00Damage against Dragon monsters +15%^000000", "^C47A00Kills have a 10% chance to call a Roost Drake that fights for you for 30 seconds (up to 2)^000000", "^C47A00DEF +3~6^000000", "^C47A00MDEF +3~6^000000", "^C47A00Damage against large monsters +5~10%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 95^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[61190] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "¹Ù½ºÅ¸µå¼Òµå",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Valkyrie Queen's Brand",
+		identifiedResourceName = "Å©·¹ÀÌ¸ð¾î",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It chose who fell, and it never chose wrong.", "^C47A00ATK +10%^000000", "^C47A00Damage against Boss monsters +10%^000000", "^C47A00Attacks have a 5% chance to cast Bowling Bash Lv 5 on the target^000000", "^C47A00Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 2)^000000", "^C47A00STR +3~6^000000", "^C47A00ATK +3~6%^000000", "^C47A00Critical damage +5~10%^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 180^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Knight, Crusader^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
 	[61178] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "Ä¸",

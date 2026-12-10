@@ -5392,6 +5392,111 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61187
+    AegisName: Stormwings_Plume
+    Name: Stormwing's Plume
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 4
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 104
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAspdRate,5;
+      bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Wind,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61188
+    AegisName: Rimefangs_Pelt
+    Name: Rimefang's Pelt
+    Type: Armor
+    Buy: 20
+    Weight: 2300
+    Defense: 6
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bResEff,Eff_Freeze,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61189
+    AegisName: Elder_Wyrms_Scale
+    Name: Elder Wyrm's Scale
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,5; bonus bMdef,5;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61190
+    AegisName: Valkyrie_Queens_Brand
+    Name: Valkyrie Queen's Brand
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 180
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,10;
+      bonus2 bAddClass,Class_Boss,10;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61178
     AegisName: Moonlit_Ladys_Veil
     Name: Moonlit Lady's Veil

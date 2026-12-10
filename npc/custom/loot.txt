@@ -195,7 +195,7 @@ OnInit:
 		61134, 61135, 61136, 61137, 61138, 61139, 61140, 61141, 61142, 61143, 61144, 61145, 61146, 61147, 61148,
 		61149, 61150, 61151, 61152, 61153, 61154, 61155, 61156, 61157, 61158, 61159, 61160, 61161, 61162, 61163,
 		61164, 61165, 61166, 61167, 61168, 61169, 61170, 61171, 61172, 61173, 61174, 61175, 61179, 61180, 61181,
-		61182, 61183, 61184, 61185, 61186, 61178, 61176, 61177;
+		61182, 61183, 61184, 61185, 61186, 61187, 61188, 61189, 61190, 61178, 61176, 61177;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,     1,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1,
@@ -208,7 +208,7 @@ OnInit:
 		   40,    40,    40,    40,    40,    45,    40,    40,    40,    40,    40,    75,    75,    75,    75,
 		   75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    15,    15,    45,
 		   45,    45,    30,    40,    30,    40,    30,    45,    40,    40,    48,    56,    63,    61,    68,
-		   72,    76,    80,    84,    86,    32,    25,    15;
+		   72,    76,    80,    84,    86,    89,    92,    95,    98,    32,    25,    15;
 
 	// Uniques that drop only from their own monsters, never in the rolls below, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -223,6 +223,10 @@ OnInit:
 	.Exclusive[61184] = 1;	// Ash Bishop's Crozier
 	.Exclusive[61185] = 1;	// Emberlord's Heart
 	.Exclusive[61186] = 1;	// Pale King's Reaper
+	.Exclusive[61187] = 1;	// Stormwing's Plume
+	.Exclusive[61188] = 1;	// Rimefang's Pelt
+	.Exclusive[61189] = 1;	// Elder Wyrm's Scale
+	.Exclusive[61190] = 1;	// Valkyrie Queen's Brand
 	.Exclusive[61178] = 1;	// Moonlit Lady's Veil
 	.Exclusive[61176] = 1;	// Ulle's Cap
 	.Exclusive[61177] = 1;	// Forest Hunter's Recurve

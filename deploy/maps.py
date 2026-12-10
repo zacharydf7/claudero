@@ -71,6 +71,21 @@ CLONES = [
     ("a4_dun02", "gefenia02", "Damned City F2", None),
     ("a4_dun03", "gefenia03", "Damned City F3", None),
     ("a4_dun04", "gefenia04", "Pale Throne", None),
+    # Act 5, the climb to the gods: a mountain town and its heights, a dragon cave to the side, ice caves up to the
+    # Allfather's Temple, the forge where the living are remade, and the hall at the top.
+    ("a5_camp", "hugel", "Skyreach", None),
+    ("a5_fild01", "hu_fild06", "Windscar Heights", None),
+    ("a5_fild02", "hu_fild05", "Cloudbreak Ridge", None),
+    ("a5_wyrm01", "abyss_02", "Wyrm's Roost F1", None),
+    ("a5_wyrm02", "abyss_03", "Wyrm's Roost F2", None),
+    ("a5_ice01", "ice_dun01", "Rimeholt F1", None),
+    ("a5_ice02", "ice_dun02", "Rimeholt F2", None),
+    ("a5_ice03", "ice_dun03", "Rimeholt F3", None),
+    ("a5_tem01", "odin_tem01", "Allfather's Temple F1", None),
+    ("a5_tem02", "odin_tem02", "Allfather's Temple F2", None),
+    ("a5_tem03", "odin_tem03", "Allfather's Temple F3", None),
+    ("a5_forge", "lhz_dun03", "Einherjar Forge", None),
+    ("a5_dun04", "valkyrie", "Hall of the Slain", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

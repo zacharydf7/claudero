@@ -1540,4 +1540,17 @@ a4_fire02.rsw#bgm\\06.mp3#
 a4_dun02.rsw#bgm\\44.mp3#
 a4_dun03.rsw#bgm\\44.mp3#
 a4_dun04.rsw#bgm\\44.mp3#
+a5_camp.rsw#bgm\\93.mp3#
+a5_fild01.rsw#bgm\\109.mp3#
+a5_fild02.rsw#bgm\\99.mp3#
+a5_wyrm01.rsw#bgm\\100.mp3#
+a5_wyrm02.rsw#bgm\\100.mp3#
+a5_ice01.rsw#bgm\\96.mp3#
+a5_ice02.rsw#bgm\\96.mp3#
+a5_ice03.rsw#bgm\\96.mp3#
+a5_tem01.rsw#bgm\\110.mp3#
+a5_tem02.rsw#bgm\\110.mp3#
+a5_tem03.rsw#bgm\\110.mp3#
+a5_forge.rsw#bgm\\92.mp3#
+a5_dun04.rsw#bgm\\09.mp3#
 // --- End of custom maps ---

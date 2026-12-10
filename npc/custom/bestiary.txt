@@ -375,3 +375,4 @@ a1_camp,82,145,4	script	Bestiary Keeper	4_M_SAGE_C,{
 a2_camp,350,222,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a2	4_M_SAGE_C
 a3_camp,106,156,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a3	4_M_SAGE_C
 a4_camp,216,195,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a4	4_M_SAGE_C
+a5_camp,80,166,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a5	4_M_SAGE_C

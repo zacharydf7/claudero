@@ -136,3 +136,23 @@ Body:
     Targets:
       - Mob: A4_PALE_KING
         Count: 1
+  - Id: 90401
+    Title: Stormwing
+    Targets:
+      - Mob: A5_STORMWING
+        Count: 1
+  - Id: 90402
+    Title: Rimefang
+    Targets:
+      - Mob: A5_RIMEFANG
+        Count: 1
+  - Id: 90403
+    Title: The Elder Wyrm
+    Targets:
+      - Mob: A5_ELDER_WYRM
+        Count: 1
+  - Id: 90404
+    Title: The Valkyrie Queen
+    Targets:
+      - Mob: A5_VALKYRIE_QUEEN
+        Count: 1

@@ -194,3 +194,48 @@ Body:
     Sprite: IFRIT
   - Mob: A4_PALE_KING
     Sprite: LORD_OF_DEATH
+  # Act 5's own monsters and bosses (mob_db.yml).
+  - Mob: A5_STORM_HARPY
+    Sprite: HARPY
+  - Mob: A5_THUNDERGOAT
+    Sprite: GOAT
+  - Mob: A5_GALE_SPIRIT
+    Sprite: BREEZE
+  - Mob: A5_FROST_TROLL
+    Sprite: SNOWIER
+  - Mob: A5_HOARFROST_WRAITH
+    Sprite: GAZETI
+  - Mob: A5_RIME_GIANT
+    Sprite: ICE_TITAN
+  - Mob: A5_ROOST_DRAKE
+    Sprite: FERUS
+  - Mob: A5_VENOM_WYRM
+    Sprite: ACIDUS_
+  - Mob: A5_EINHERJAR_THRALL
+    Sprite: FRUS
+  - Mob: A5_SHIELDMAIDEN
+    Sprite: SKOGUL
+  - Mob: A5_STORM_SPIRIT
+    Sprite: SKEGGIOLD
+  - Mob: A5_VALKYRIE_SENTINEL
+    Sprite: G_RANDGRIS
+  - Mob: A5_EINHERJAR_KNIGHT
+    Sprite: SEYREN
+  - Mob: A5_EINHERJAR_ASSASSIN
+    Sprite: EREMES
+  - Mob: A5_EINHERJAR_SMITH
+    Sprite: HARWORD
+  - Mob: A5_EINHERJAR_PRIESTESS
+    Sprite: MAGALETA
+  - Mob: A5_EINHERJAR_ARCHER
+    Sprite: SHECIL
+  - Mob: A5_EINHERJAR_SORCERESS
+    Sprite: KATRINN
+  - Mob: A5_STORMWING
+    Sprite: GRYPHON
+  - Mob: A5_RIMEFANG
+    Sprite: KTULLANUX
+  - Mob: A5_ELDER_WYRM
+    Sprite: DETALE
+  - Mob: A5_VALKYRIE_QUEEN
+    Sprite: RANDGRIS

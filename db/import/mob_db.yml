@@ -2501,7 +2501,7 @@ Body:
         Rate: 1
         StealProtected: true
   # Act 4's bosses (npc/custom/act4.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
-  # The Headless Rider, a Dullahan who rides Gallows Heath and answers the gallows bell: brings Headless Knights.
+  # The Headless Rider, a Dullahan who rides Gallows Heath and comes when his coffin is closed: brings his knights.
   - Id: 31030
     AegisName: A4_HEADLESS_RIDER
     Name: Headless Rider
@@ -2675,3 +2675,1021 @@ Body:
         Rate: 2500
       - Item: Old_Card_Album
         Rate: 75
+  # Act 5's own monsters (npc/custom/act5.txt): monsters from lower levels scaled up to about level 87-97,
+  # each borrowing an official sprite (mob_avail.yml) and drops. The Einherjar are the heroes of the Einherjar Forge.
+  - Id: 31034
+    AegisName: A5_STORM_HARPY
+    Name: Storm Harpy
+    Level: 87
+    Hp: 40000
+    BaseExp: 22000
+    JobExp: 14300
+    Attack: 1700
+    Attack2: 2300
+    Defense: 45
+    MagicDefense: 45
+    Str: 75
+    Agi: 95
+    Vit: 60
+    Int: 50
+    Dex: 100
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 155
+    AttackDelay: 972
+    AttackMotion: 672
+    ClientAttackMotion: 384
+    DamageMotion: 470
+    Ai: 04
+    Drops:
+      - Item: Harpy's_Feather
+        Rate: 4850
+      - Item: Harpy's_Claw
+        Rate: 2500
+      - Item: Yellow_Herb
+        Rate: 1500
+      - Item: Yellow_Herb
+        Rate: 800
+      - Item: Izidor
+        Rate: 20
+      - Item: Electric_Fist
+        Rate: 20
+      - Item: Harpy_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31035
+    AegisName: A5_THUNDERGOAT
+    Name: Thundergoat
+    Level: 88
+    Hp: 46000
+    BaseExp: 25000
+    JobExp: 16250
+    Attack: 1750
+    Attack2: 2350
+    Defense: 55
+    MagicDefense: 35
+    Str: 90
+    Agi: 70
+    Vit: 80
+    Int: 40
+    Dex: 95
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1380
+    AttackMotion: 1080
+    ClientAttackMotion: 720
+    DamageMotion: 336
+    Ai: 03
+    Drops:
+      - Item: Goat's_Horn
+        Rate: 4559
+      - Item: Gaoat's_Skin
+        Rate: 2500
+      - Item: Empty_Bottle
+        Rate: 5000
+      - Item: Red_Herb
+        Rate: 500
+      - Item: Blue_Herb
+        Rate: 1000
+      - Item: Yellow_Herb
+        Rate: 2500
+      - Item: Green_Herb
+        Rate: 5500
+      - Item: Goat_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31036
+    AegisName: A5_GALE_SPIRIT
+    Name: Gale Spirit
+    Level: 88
+    Hp: 38000
+    BaseExp: 25000
+    JobExp: 16250
+    Attack: 1500
+    Attack2: 2400
+    Defense: 30
+    MagicDefense: 60
+    Str: 60
+    Agi: 100
+    Vit: 55
+    Int: 90
+    Dex: 105
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 100
+    AttackDelay: 140
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Raccoon_Leaf
+        Rate: 500
+      - Item: Four_Leaf_Clover
+        Rate: 10
+      - Item: Centimental_Leaf
+        Rate: 10
+      - Item: Gust_Bow
+        Rate: 10
+      - Item: Branch_Of_Dead_Tree
+        Rate: 10
+      - Item: Centimental_Flower
+        Rate: 10
+      - Item: Rough_Wind
+        Rate: 10
+      - Item: Breeze_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31037
+    AegisName: A5_FROST_TROLL
+    Name: Frost Troll
+    Level: 89
+    Hp: 52000
+    BaseExp: 29000
+    JobExp: 18850
+    Attack: 1850
+    Attack2: 2450
+    Defense: 50
+    MagicDefense: 35
+    Str: 100
+    Agi: 60
+    Vit: 90
+    Int: 40
+    Dex: 100
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 936
+    AttackMotion: 1020
+    ClientAttackMotion: 660
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Ice_Heart
+        Rate: 3000
+      - Item: Ice_Piece
+        Rate: 1000
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Blue_Herb
+        Rate: 50
+      - Item: White_Herb
+        Rate: 500
+      - Item: Icicle_Fist
+        Rate: 3
+      - Item: Crystal_Blue
+        Rate: 100
+      - Item: Snowier_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31038
+    AegisName: A5_HOARFROST_WRAITH
+    Name: Hoarfrost Wraith
+    Level: 90
+    Hp: 46000
+    BaseExp: 33000
+    JobExp: 21450
+    Attack: 1700
+    Attack2: 2500
+    Defense: 60
+    MagicDefense: 55
+    Str: 70
+    Agi: 100
+    Vit: 60
+    Int: 80
+    Dex: 110
+    Luk: 60
+    AttackRange: 10
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 576
+    AttackMotion: 370
+    ClientAttackMotion: 300
+    DamageMotion: 270
+    Ai: 20
+    Drops:
+      - Item: Ice_Heart
+        Rate: 3000
+      - Item: Ice_Piece
+        Rate: 3000
+      - Item: Elunium
+        Rate: 20
+      - Item: Frozen_Bow
+        Rate: 1
+      - Item: Gazeti_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31039
+    AegisName: A5_RIME_GIANT
+    Name: Rime Giant
+    Level: 91
+    Hp: 64000
+    BaseExp: 38000
+    JobExp: 24700
+    Attack: 2000
+    Attack2: 2700
+    Defense: 75
+    MagicDefense: 40
+    Str: 110
+    Agi: 60
+    Vit: 100
+    Int: 50
+    Dex: 110
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 861
+    AttackMotion: 660
+    ClientAttackMotion: 600
+    DamageMotion: 144
+    Ai: 04
+    Drops:
+      - Item: Ice_Heart
+        Rate: 5000
+      - Item: Ice_Piece
+        Rate: 3000
+      - Item: Frozen_Rose
+        Rate: 100
+      - Item: Oridecon
+        Rate: 10
+      - Item: Elunium
+        Rate: 30
+      - Item: Mistic_Frozen
+        Rate: 100
+      - Item: Ice_Titan_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31040
+    AegisName: A5_ROOST_DRAKE
+    Name: Roost Drake
+    Level: 92
+    Hp: 66000
+    BaseExp: 44000
+    JobExp: 28600
+    Attack: 2050
+    Attack2: 2750
+    Defense: 45
+    MagicDefense: 55
+    Str: 105
+    Agi: 80
+    Vit: 85
+    Int: 70
+    Dex: 115
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 100
+    AttackDelay: 108
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 432
+    Ai: 09
+    Drops:
+      - Item: Strawberry
+        Rate: 2200
+      - Item: Dragon_Canine
+        Rate: 1000
+      - Item: Dragon's_Skin
+        Rate: 1000
+      - Item: Dragon_Scale
+        Rate: 2000
+      - Item: Dragonball_Red
+        Rate: 800
+      - Item: Flame_Heart
+        Rate: 20
+      - Item: Magni_Cap
+        Rate: 50
+      - Item: Ferus_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31041
+    AegisName: A5_VENOM_WYRM
+    Name: Venom Wyrm
+    Level: 93
+    Hp: 70000
+    BaseExp: 50000
+    JobExp: 32500
+    Attack: 2100
+    Attack2: 2850
+    Defense: 45
+    MagicDefense: 70
+    Str: 100
+    Agi: 85
+    Vit: 80
+    Int: 90
+    Dex: 120
+    Luk: 55
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 168
+    AttackMotion: 768
+    ClientAttackMotion: 528
+    DamageMotion: 360
+    Ai: 09
+    Drops:
+      - Item: Blue_Potion
+        Rate: 150
+      - Item: Dragon_Canine
+        Rate: 4000
+      - Item: Blue_Herb
+        Rate: 150
+      - Item: Dragon_Scale
+        Rate: 3589
+      - Item: Dragonball_Blue
+        Rate: 800
+      - Item: Rough_Wind
+        Rate: 20
+      - Item: Dragonball_Blue
+        Rate: 100
+      - Item: Acidus__Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31042
+    AegisName: A5_EINHERJAR_THRALL
+    Name: Einherjar Thrall
+    Level: 93
+    Hp: 68000
+    BaseExp: 50000
+    JobExp: 32500
+    Attack: 2150
+    Attack2: 2850
+    Defense: 40
+    MagicDefense: 35
+    Str: 110
+    Agi: 90
+    Vit: 80
+    Int: 50
+    Dex: 120
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 480
+    AttackMotion: 576
+    ClientAttackMotion: 192
+    DamageMotion: 432
+    Ai: 20
+    Drops:
+      - Item: Rune_Of_Darkness
+        Rate: 3500
+      - Item: Brigan
+        Rate: 1000
+      - Item: Red_Gemstone
+        Rate: 1000
+      - Item: Earring_
+        Rate: 3
+      - Item: Mantle_
+        Rate: 10
+      - Item: Elunium_Stone
+        Rate: 500
+      - Item: Frus_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31043
+    AegisName: A5_SHIELDMAIDEN
+    Name: Shieldmaiden
+    Level: 94
+    Hp: 72000
+    BaseExp: 57000
+    JobExp: 37050
+    Attack: 2200
+    Attack2: 2900
+    Defense: 60
+    MagicDefense: 40
+    Str: 105
+    Agi: 95
+    Vit: 90
+    Int: 60
+    Dex: 125
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 720
+    AttackMotion: 384
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 20
+    Drops:
+      - Item: Rune_Of_Darkness
+        Rate: 3500
+      - Item: Brigan
+        Rate: 1000
+      - Item: Red_Gemstone
+        Rate: 1000
+      - Item: Rouge
+        Rate: 500
+      - Item: Skul_Ring
+        Rate: 100
+      - Item: Elunium_Stone
+        Rate: 500
+      - Item: Blood_Tears
+        Rate: 5
+      - Item: Skogul_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31044
+    AegisName: A5_STORM_SPIRIT
+    Name: Storm Spirit
+    Level: 95
+    Hp: 70000
+    BaseExp: 65000
+    JobExp: 42250
+    Attack: 2100
+    Attack2: 3000
+    Defense: 35
+    MagicDefense: 60
+    Str: 90
+    Agi: 120
+    Vit: 70
+    Int: 100
+    Dex: 130
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Angel
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 672
+    AttackMotion: 780
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Rune_Of_Darkness
+        Rate: 6000
+      - Item: Angelic_Chain
+        Rate: 1
+      - Item: Soft_Feather
+        Rate: 1000
+      - Item: Divine_Cross
+        Rate: 25
+      - Item: Rune_Of_Darkness
+        Rate: 1000
+      - Item: Silk_Robe_
+        Rate: 100
+      - Item: Odin's_Blessing
+        Rate: 100
+      - Item: Skeggiold_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31045
+    AegisName: A5_VALKYRIE_SENTINEL
+    Name: Valkyrie Sentinel
+    Level: 96
+    Hp: 88000
+    BaseExp: 74000
+    JobExp: 48100
+    Attack: 2400
+    Attack2: 3100
+    Defense: 55
+    MagicDefense: 55
+    Str: 120
+    Agi: 100
+    Vit: 95
+    Int: 90
+    Dex: 135
+    Luk: 70
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 576
+    AttackMotion: 576
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Valhalla_Flower
+        Rate: 500
+      - Item: Old_Violet_Box
+        Rate: 50
+      - Item: Valkyrja's_Shield
+        Rate: 100
+  - Id: 31046
+    AegisName: A5_EINHERJAR_KNIGHT
+    Name: Einherjar Knight
+    Level: 97
+    Hp: 98000
+    BaseExp: 85000
+    JobExp: 55250
+    Attack: 2500
+    Attack2: 3200
+    Defense: 70
+    MagicDefense: 30
+    Str: 130
+    Agi: 95
+    Vit: 110
+    Int: 50
+    Dex: 130
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 76
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Armlet_Of_Prisoner
+        Rate: 3000
+      - Item: Dragon_Killer
+        Rate: 2
+      - Item: Claymore
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 30
+      - Item: Helm_
+        Rate: 12
+      - Item: Plate_Armor_
+        Rate: 1
+      - Item: Ruber
+        Rate: 1
+      - Item: Seyren_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31047
+    AegisName: A5_EINHERJAR_ASSASSIN
+    Name: Einherjar Assassin
+    Level: 96
+    Hp: 80000
+    BaseExp: 74000
+    JobExp: 48100
+    Attack: 2450
+    Attack2: 3150
+    Defense: 40
+    MagicDefense: 30
+    Str: 120
+    Agi: 150
+    Vit: 70
+    Int: 50
+    Dex: 140
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Poison
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 76
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Lab_Staff_Record
+        Rate: 2000
+      - Item: Krishna
+        Rate: 1
+      - Item: Pauldron
+        Rate: 1
+      - Item: Nail_Of_Loki
+        Rate: 3
+      - Item: Various_Jur
+        Rate: 30
+      - Item: Poison_Bottle
+        Rate: 110
+      - Item: Thief_Clothes_
+        Rate: 2
+      - Item: Eremes_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31048
+    AegisName: A5_EINHERJAR_SMITH
+    Name: Einherjar Smith
+    Level: 96
+    Hp: 92000
+    BaseExp: 74000
+    JobExp: 48100
+    Attack: 2400
+    Attack2: 3200
+    Defense: 65
+    MagicDefense: 30
+    Str: 130
+    Agi: 85
+    Vit: 105
+    Int: 50
+    Dex: 125
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 76
+    AttackMotion: 384
+    ClientAttackMotion: 240
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Armlet_Of_Prisoner
+        Rate: 3000
+      - Item: Pauldron
+        Rate: 1
+      - Item: Vecer_Axe
+        Rate: 1
+      - Item: Two_Handed_Axe_
+        Rate: 110
+      - Item: Buckler_
+        Rate: 10
+      - Item: Clothes_Of_The_Lord
+        Rate: 1
+      - Item: Old_Blue_Box
+        Rate: 50
+      - Item: Harword_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31049
+    AegisName: A5_EINHERJAR_PRIESTESS
+    Name: Einherjar Priestess
+    Level: 97
+    Hp: 78000
+    BaseExp: 85000
+    JobExp: 55250
+    Attack: 1900
+    Attack2: 2700
+    Defense: 45
+    MagicDefense: 75
+    Str: 90
+    Agi: 100
+    Vit: 80
+    Int: 140
+    Dex: 130
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1152
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 20
+    Drops:
+      - Item: Lab_Staff_Record
+        Rate: 2000
+      - Item: Croce_Staff
+        Rate: 2
+      - Item: Rod_
+        Rate: 200
+      - Item: Hardback
+        Rate: 10
+      - Item: Holy_Robe
+        Rate: 1
+      - Item: Old_Blue_Box
+        Rate: 50
+      - Item: Muffler_
+        Rate: 10
+      - Item: Magaleta_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31050
+    AegisName: A5_EINHERJAR_ARCHER
+    Name: Einherjar Archer
+    Level: 96
+    Hp: 76000
+    BaseExp: 74000
+    JobExp: 48100
+    Attack: 2200
+    Attack2: 3000
+    Defense: 35
+    MagicDefense: 35
+    Str: 100
+    Agi: 130
+    Vit: 70
+    Int: 60
+    Dex: 160
+    Luk: 70
+    AttackRange: 14
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 76
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Armlet_Of_Prisoner
+        Rate: 3000
+      - Item: Imma_Arrow_Container
+        Rate: 110
+      - Item: Tights_
+        Rate: 10
+      - Item: CrossBow_
+        Rate: 100
+      - Item: Ori_Arrow_Container
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 50
+      - Item: Falken_Blitz
+        Rate: 1
+      - Item: Shecil_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31051
+    AegisName: A5_EINHERJAR_SORCERESS
+    Name: Einherjar Sorceress
+    Level: 97
+    Hp: 70000
+    BaseExp: 85000
+    JobExp: 55250
+    Attack: 1400
+    Attack2: 3000
+    Defense: 25
+    MagicDefense: 85
+    Str: 70
+    Agi: 110
+    Vit: 60
+    Int: 160
+    Dex: 140
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1152
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 20
+    Drops:
+      - Item: Armlet_Of_Prisoner
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 50
+      - Item: La'cryma_Stick
+        Rate: 1
+      - Item: Survival_Rod2_
+        Rate: 5
+      - Item: Guard_
+        Rate: 30
+      - Item: Pair_Of_Red_Ribbon
+        Rate: 1
+      - Item: Shoes_
+        Rate: 20
+      - Item: Katrinn_Card
+        Rate: 1
+        StealProtected: true
+  # Act 5's bosses (npc/custom/act5.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
+  # Stormwing, a Gryphon grown huge over Cloudbreak Ridge, who comes when her egg is lifted: brings Storm Harpies.
+  - Id: 31052
+    AegisName: A5_STORMWING
+    Name: Stormwing
+    Level: 90
+    Hp: 150000
+    BaseExp: 60000
+    JobExp: 40000
+    Attack: 2000
+    Attack2: 2800
+    Defense: 55
+    MagicDefense: 50
+    Str: 110
+    Agi: 110
+    Vit: 80
+    Int: 60
+    Dex: 130
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 100
+    AttackDelay: 704
+    AttackMotion: 504
+    ClientAttackMotion: 288
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Stormwings_Plume
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2500
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Old_Blue_Box
+        Rate: 800
+  # Rimefang, Ktullanux scaled down to the top of Rimeholt: calls Frost Trolls.
+  - Id: 31053
+    AegisName: A5_RIMEFANG
+    Name: Rimefang
+    Level: 93
+    Hp: 180000
+    BaseExp: 75000
+    JobExp: 50000
+    Attack: 2200
+    Attack2: 3100
+    Defense: 60
+    MagicDefense: 50
+    Str: 120
+    Agi: 90
+    Vit: 100
+    Int: 70
+    Dex: 130
+    Luk: 50
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 400
+    AttackDelay: 432
+    AttackMotion: 840
+    ClientAttackMotion: 660
+    DamageMotion: 216
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Rimefangs_Pelt
+        Rate: 2000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 1000
+  # The Elder Wyrm, Detardeurus scaled down to the bottom of the Wyrm's Roost: calls Roost Drakes.
+  - Id: 31054
+    AegisName: A5_ELDER_WYRM
+    Name: Elder Wyrm
+    Level: 95
+    Hp: 220000
+    BaseExp: 90000
+    JobExp: 60000
+    Attack: 2400
+    Attack2: 3400
+    Defense: 65
+    MagicDefense: 60
+    Str: 120
+    Agi: 90
+    Vit: 100
+    Int: 110
+    Dex: 140
+    Luk: 60
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 432
+    AttackMotion: 936
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elder_Wyrms_Scale
+        Rate: 2000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 3500
+      - Item: Old_Blue_Box
+        Rate: 1200
+  # The Valkyrie Queen, the act boss: Valkyrie Randgris scaled down to the Hall of the Slain, with her sentinels.
+  - Id: 31055
+    AegisName: A5_VALKYRIE_QUEEN
+    Name: Valkyrie Queen
+    Level: 99
+    Hp: 600000
+    BaseExp: 200000
+    JobExp: 140000
+    MvpExp: 100000
+    Attack: 2800
+    Attack2: 4000
+    Defense: 70
+    MagicDefense: 70
+    Str: 130
+    Agi: 110
+    Vit: 110
+    Int: 120
+    Dex: 160
+    Luk: 100
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Angel
+    Element: Holy
+    ElementLevel: 4
+    WalkSpeed: 100
+    AttackDelay: 576
+    AttackMotion: 576
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 4000
+    Drops:
+      - Item: Valkyrie_Queens_Brand
+        Rate: 2500
+      - Item: Elunium
+        Rate: 4000
+      - Item: Oridecon
+        Rate: 4000
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 100

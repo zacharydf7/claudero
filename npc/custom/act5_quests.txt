@@ -1,0 +1,187 @@
+//===== Act 5 quests =========================================
+//= The Skyward Seer of Skyreach gives Act 5's quests, one after another, as the Lantern Warden does Act 4's
+//= (act4_quests.txt). The quests are in db/import/quest_db.yml and their text in deploy/client/quests.lua.
+//=
+//= Stormwing (a unique) > Rimefang (a skill point) > The Elder Wyrm (a set item) > The Valkyrie Queen (the act boss)
+//============================================================
+
+a5_camp,114,160,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
+	setarray .@quests, 90401, 90402, 90403, 90404;
+	setarray .@names$, "Stormwing", "Rimefang", "The Elder Wyrm", "The Valkyrie Queen";
+	mes "[Skyward Seer]";
+	// A finished quest is handed in first.
+	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			callsub S_Reward, .@q;
+			completequest .@quests[.@q];
+			close;
+		}
+	}
+	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
+	// checked on its own.
+	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
+		if (checkquest(.@quests[.@next]) != 2)
+			break;
+	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
+		mes "There you are. I saw you coming three winters ago: the one who walked out of the land of the dead. " +
+			"Welcome to Skyreach, " + strcharinfo(0) + ".";
+		next;
+		mes "[Skyward Seer]";
+		mes "Up the mountain, the Valkyrie Queen chooses who dies in battle, and lately she has stopped waiting for " +
+			"the battles. She takes the living now, and remakes them in her forge for a war of her own. Someone has " +
+			"to climb up there and stop her.";
+		next;
+	} else
+		mes "The wind is in your favor today, " + strcharinfo(0) + ".";
+	while (1) {
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
+		switch (select(.@task$ + ":About Skyreach:Getting around:Leave")) {
+		case 1:
+			callsub S_Task, .@next;
+			close;
+		case 2:
+			mes "[Skyward Seer]";
+			mes "You will find everything the other camps have. The Kafra, Healer, Job Master, Mastery Keeper, " +
+				"Collector, Bestiary Keeper and Album Keeper are on the north side of the square, and the Gambler, " +
+				"Artificer, Salvager, Card Fuser and Shard Broker on the south side. The Caravan Master by the " +
+				"waypoint can take you to the other camps.";
+			next;
+			break;
+		case 3:
+			mes "[Skyward Seer]";
+			mes "The south gate opens onto Windscar Heights, and Cloudbreak Ridge lies beyond. At the ridge's " +
+				"north end, Rimeholt's ice caves climb to the Allfather's Temple. Past the temple's far end is the " +
+				"Einherjar Forge, and the Hall of the Slain beyond it. The hall's back door comes straight home.";
+			next;
+			mes "[Skyward Seer]";
+			mes "A stone column on the ridge leads down to the Wyrm's Roost, where the dragons sleep. There are " +
+				"waypoint stones in every area, and any of them can take you back to the ones you found before.";
+			next;
+			break;
+		default:
+			close;
+		}
+		mes "[Skyward Seer]";
+		mes "What else?";
+	}
+	end;
+
+// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
+// quest's ID comes from its index: the act's quests are numbered from 90401 in order.
+S_Task:
+	.@q = getarg(0);
+	.@quest = 90401 + .@q;
+	.@started = checkquest(.@quest) == 1;
+	mes "[Skyward Seer]";
+	switch (.@q) {
+	case 0:
+		mes "A roc the size of a house nests on Cloudbreak Ridge. Her name is Stormwing, and she takes travelers " +
+			"off the path like a hawk takes mice. Lift the egg from her eyrie on the ridge's high ground, and she " +
+			"will come down for you. Make sure she does not go back up.";
+		mes "^777777(Suits about level 88 to 90.)^000000";
+		break;
+	case 1:
+		mes "The way to the temple goes up through Rimeholt, and something old guards the top of it. Rimefang, " +
+			"the hunters call it, for the frost on its teeth. Kill it, and I will teach you something the mountain " +
+			"taught me.";
+		mes "^777777(Suits about level 91 to 93.)^000000";
+		break;
+	case 2:
+		mes "Below the ridge, the Wyrm's Roost goes down to where the oldest dragon on the mountain sleeps. The " +
+			"Queen wants it awake for her war. Make sure it never wakes for anyone again.";
+		mes "^777777(Suits about level 93 to 95.)^000000";
+		break;
+	case 3:
+		mes "This is what I saw you coming for. Climb through the temple, cross the forge, and face the Valkyrie " +
+			"Queen in the Hall of the Slain. End her choosing.";
+		mes "^777777(Suits about level 97 to 99. Bring friends.)^000000";
+		break;
+	}
+	if (.@started) {
+		next;
+		mes "[Skyward Seer]";
+		mes "Come back to me when it is done. The quest window (Alt+U) shows how far you have come.";
+		return;
+	}
+	next;
+	if (select("I'll do it:Not yet") == 2)
+		return;
+	setquest .@quest;
+	mes "[Skyward Seer]";
+	mes "Good. Come back to me when it is done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Reward <index>: rewards the player for finishing quest <index>.
+S_Reward:
+	switch (getarg(0)) {
+	case 0:
+		mes "The sky over the ridge is empty again. I saw that you would bring something back. Here.";
+		getexp 400000, 280000;
+		callfunc "F_QuestReward", 75, 99;
+		break;
+	case 1:
+		mes "Rimefang is dead? Then the way up is open. Here is what the mountain taught me, as I promised.";
+		mes "^0000FF(You gain a skill point.)^000000";
+		SkillPoint += 1;
+		getexp 500000, 350000;
+		getitem 60002, 1;	// Growth Shard
+		break;
+	case 2:
+		mes "The wyrm will not wake now. It kept this in its hoard for a thousand years, and now it is yours.";
+		getexp 650000, 450000;
+		callfunc "F_QuestReward", 70, 99, true;
+		break;
+	case 3:
+		mes "The Queen has stopped choosing. I saw this day, and I still did not believe it. Take the best Skyreach " +
+			"has, " + strcharinfo(0) + ". You have earned it.";
+		getexp 1000000, 700000;
+		callfunc "F_QuestReward", 75, 99;
+		getitem 60003, 1;	// Ascension Shard
+		getitem 60004, 1;	// Turmoil Shard
+		getitem 60005, 1;	// Radiant Shard
+		announce strcharinfo(0) + " has cast down the Valkyrie Queen and climbed to the top of the world!", bc_all,
+			0xFFE070;
+		break;
+	}
+	return;
+
+// A "?" over the Seer when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
+// up, as over the Lantern Warden.
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(90401) == 1 && checkquest(90401, HUNTING) == 2) || " +
+		"(checkquest(90402) == 1 && checkquest(90402, HUNTING) == 2) || " +
+		"(checkquest(90403) == 1 && checkquest(90403, HUNTING) == 2) || " +
+		"(checkquest(90404) == 1 && checkquest(90404, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(90401) == -1 || (checkquest(90401) == 2 && checkquest(90402) == -1) || " +
+		"(checkquest(90402) == 2 && checkquest(90403) == -1) || (checkquest(90403) == 2 && checkquest(90404) == -1)";
+	end;
+}
+
+// Stormwing: lifting an egg from her eyrie brings her down, with her harpies, for a player on the quest.
+a5_fild02,200,330,4	script	Roc's Eyrie	4_DRAGON_EGG,{
+	if (checkquest(90401) != 1 || checkquest(90401, HUNTING) == 2) {
+		mes "A nest of woven branches holds an egg as big as a barrel. Something with very long talons built it.";
+		close;
+	}
+	if (.Roc && unitexists(.Roc)) {
+		mes "A shadow is already circling over the ridge.";
+		close;
+	}
+	mes "A nest of woven branches holds an egg as big as a barrel. Lifting it would be an invitation.";
+	next;
+	if (select("Lift the egg:Leave") == 2)
+		close;
+	close2;
+	// She brings her own harpies (db/import/mob_skill_db.txt).
+	monster "a5_fild02", 200, 325, "--ja--", 31052, 1;
+	.Roc = $@mobid[0];
+	unittalk .Roc, "Stormwing : SKREEEE!";
+	end;
+
+// A "!" and a minimap dot lead a player on the quest to the eyrie until Stormwing is dead.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90401) == 1 && checkquest(90401, HUNTING) != 2";
+	end;
+}

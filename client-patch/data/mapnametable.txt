@@ -1393,4 +1393,17 @@ a4_fire02.rsw#Burning Deep F2#
 a4_dun02.rsw#Damned City F2#
 a4_dun03.rsw#Damned City F3#
 a4_dun04.rsw#Pale Throne#
+a5_camp.rsw#Skyreach#
+a5_fild01.rsw#Windscar Heights#
+a5_fild02.rsw#Cloudbreak Ridge#
+a5_wyrm01.rsw#Wyrm's Roost F1#
+a5_wyrm02.rsw#Wyrm's Roost F2#
+a5_ice01.rsw#Rimeholt F1#
+a5_ice02.rsw#Rimeholt F2#
+a5_ice03.rsw#Rimeholt F3#
+a5_tem01.rsw#Allfather's Temple F1#
+a5_tem02.rsw#Allfather's Temple F2#
+a5_tem03.rsw#Allfather's Temple F3#
+a5_forge.rsw#Einherjar Forge#
+a5_dun04.rsw#Hall of the Slain#
 // --- End of custom maps ---

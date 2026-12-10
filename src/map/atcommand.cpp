@@ -2155,6 +2155,7 @@ ACMD_FUNC(go)
 		{ "a2_camp",      334, 204 }, // 38=Dunewatch, the Act 2 camp
 		{ "a3_camp",      132,  83 }, // 39=Vinehaven, the Act 3 camp
 		{ "a4_camp",      192, 183 }, // 40=Lanternhold, the Act 4 camp
+		{ "a5_camp",      100, 160 }, // 41=Skyreach, the Act 5 camp
 	};
 
 	nullpo_retr(-1, sd);
@@ -2283,6 +2284,8 @@ ACMD_FUNC(go)
 		town = 38;
 	} else if (strncmp(map_name, "camp3", 5) == 0 || strncmp(map_name, "vine", 4) == 0) {
 		town = 39;
+	} else if (strncmp(map_name, "camp5", 5) == 0 || strncmp(map_name, "sky", 3) == 0) {
+		town = 41;
 	} else if (strncmp(map_name, "camp", 4) == 0 || strncmp(map_name, "hunter", 4) == 0 || strncmp(map_name, "rest", 4) == 0) {
 		town = 37;
 	}

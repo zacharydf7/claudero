@@ -169,8 +169,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Each area shows its name and level range when a player walks in.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the discovered ones, listing the areas that suit the player's level first.
-  `@go camp` returns to Hunter's Rest, `@go dune` to Dunewatch, `@go vine` to Vinehaven and `@go lantern` to
-  Lanternhold.
+  `@go camp` returns to Hunter's Rest, `@go dune` to Dunewatch, `@go vine` to Vinehaven, `@go lantern` to
+  Lanternhold and `@go sky` to Skyreach.
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward
   worth the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the
   Wolfrun Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest
@@ -199,6 +199,15 @@ to the next, so a new player always knows where to go and never has to look up a
   skulls, fallen seraphs, pit imps, hellhounds and cinder fiends. The Lantern Warden's quests send players after its
   four bosses, each dropping a unique of its own: the Headless Rider for a unique, the Ash Bishop for a skill point, the
   Emberlord for a set item, and the Pale King.
+- Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
+  also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
+  Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,
+  where the Valkyrie Queen remakes the living into her warriors, to the Hall of the Slain, whose back door leads out
+  to camp. The Wyrm's Roost lies below the ridge. Few official monsters reach these levels, so all of the act's
+  monsters are scaled-up clones: storm harpies, thundergoats, frost trolls, rime giants, drakes and wyrms, valkyrie
+  sentinels and the Einherjar, heroes remade in the forge. The Skyward Seer's quests send players after its four
+  bosses, each dropping a unique of its own: Stormwing for a unique, Rimefang for a skill point, the Elder Wyrm for a
+  set item, and the Valkyrie Queen.
 
 ## Direction
 
@@ -278,7 +287,7 @@ in depth; a few starting points:
   Marks); bosses at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks (50, 100 and 250
   discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
-  Album Keeper in each camp registers each card once per account and keeps it. Thirteen themed sets (Toy Factory, Poring
+  Album Keeper in each camp registers each card once per account and keeps it. Fourteen themed sets (Toy Factory, Poring
   Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim and one for each act) give
   a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's boss cards
   are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Toy Factory's bonuses double in

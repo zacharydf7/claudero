@@ -115,3 +115,31 @@ QuestInfoList[90304] = {
 	},
 	Summary = "Pale Throne"
 }
+QuestInfoList[90401] = {
+	Title = "Stormwing",
+	Description = {
+		"A giant roc rules the skies over Cloudbreak Ridge, past Windscar Heights. Lift the egg from her eyrie on the ridge's high ground to call her down. Defeat her, then return to the Skyward Seer of Skyreach."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[90402] = {
+	Title = "Rimefang",
+	Description = {
+		"A frost beast guards the way up through Rimeholt, the ice caves north of Cloudbreak Ridge. Climb to the third floor and defeat Rimefang in its great hall, then return to the Skyward Seer of Skyreach."
+	},
+	Summary = "Rimeholt F3"
+}
+QuestInfoList[90403] = {
+	Title = "The Elder Wyrm",
+	Description = {
+		"The oldest dragon on the mountain sleeps in the Wyrm's Roost, the cave below Cloudbreak Ridge. Go down to the second floor and defeat the Elder Wyrm, then return to the Skyward Seer of Skyreach."
+	},
+	Summary = "Wyrm's Roost F2"
+}
+QuestInfoList[90404] = {
+	Title = "The Valkyrie Queen",
+	Description = {
+		"The Valkyrie Queen chooses the slain from her hall at the top of the mountain. Climb through Rimeholt and the Allfather's Temple, cross the Einherjar Forge and defeat her in the Hall of the Slain, then return to the Skyward Seer of Skyreach."
+	},
+	Summary = "Hall of the Slain"
+}

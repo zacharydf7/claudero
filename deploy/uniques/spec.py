@@ -915,6 +915,39 @@ OnLastBreath:
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_SOULSTRIKE", 7, .@x, .@y, 5, 5, killedgid;',
         exclusive=True),
 
+    # Act 5's bosses (npc/custom/act5.txt and act5_quests.txt), the only monsters that drop them.
+    Unique(61187, "Stormwing's Plume", 5018, 89, [], 'The wind follows it, even indoors.', [
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Damage taken from the Wind element -15%', 'bonus2 bSubEle,Ele_Wind,15;'),
+        ('Kills have a 20% chance to call down lightning, casting Jupitel Thunder Lv 5 on up to 5 monsters nearby',
+         None),
+    ], [(4, 2, 4), (16, 3, 6), (22, 5, 10)],
+        kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "WZ_JUPITEL", 5, .@x, .@y, 5, 5, killedgid;',
+        exclusive=True),
+    Unique(61188, "Rimefang's Pelt", 2311, 92, [], 'Frost never melts from its fur.', [
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Damage taken from the Water element -20%', 'bonus2 bSubEle,Ele_Water,20;'),
+        ('Immunity to Freeze', 'bonus2 bResEff,Eff_Freeze,10000;'),
+        ('Kills have a 15% chance to call a Frost Troll that fights for you for 30 seconds (up to 2)', None),
+    ], [(9, 4, 8), (5, 2, 4), (220, 3, 6)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@trolls", 2, 31037, 30000;', exclusive=True),
+    Unique(61189, "Elder Wyrm's Scale", 2105, 95, [], 'Older than the mountain it slept under.', [
+        ('DEF +5 and MDEF +5', 'bonus bDef,5; bonus bMdef,5;'),
+        ('Damage taken from Dragon monsters -15%', 'bonus2 bSubRace,RC_Dragon,15;'),
+        ('Damage against Dragon monsters +15%', 'bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;'),
+        ('Kills have a 10% chance to call a Roost Drake that fights for you for 30 seconds (up to 2)', None),
+    ], [(20, 3, 6), (21, 3, 6), (159, 5, 10)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@drakes", 2, 31040, 30000;', exclusive=True),
+    Unique(61190, "Valkyrie Queen's Brand", 1163, 98, [], 'It chose who fell, and it never chose wrong.', [
+        ('ATK +10%', 'bonus bAtkRate,10;'),
+        ('Damage against Boss monsters +10%', 'bonus2 bAddClass,Class_Boss,10;'),
+        ('Attacks have a 5% chance to cast Bowling Bash Lv 5 on the target',
+         'bonus3 bAutoSpell,"KN_BOWLINGBASH",5,50;'),
+        ('Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 2)', None),
+    ], [(3, 3, 6), (13, 3, 6), (164, 5, 10)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@einherjar", 2, 31046, 30000;', exclusive=True),
+
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
         ('Max SP +10%', 'bonus bMaxSPrate,10;'),
