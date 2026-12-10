@@ -84,7 +84,7 @@ OnNPCKillEvent:
 			copyarray .@eligible, .@wearable, getarraysize(.@wearable);
 		}
 		if (getarraysize(.@eligible) > 0) {
-			.@unique = .@eligible[rand(getarraysize(.@eligible))];
+			.@unique = .@eligible[rand(0, getarraysize(.@eligible) - 1)];
 			// Its rolled bonuses (uniques.txt)
 			callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
 			makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true;
@@ -99,7 +99,7 @@ OnNPCKillEvent:
 				.@eligibleset[getarraysize(.@eligibleset)] = .SetItems[.@i];
 		}
 		if (getarraysize(.@eligibleset) > 0) {
-			.@setitem = .@eligibleset[rand(getarraysize(.@eligibleset))];
+			.@setitem = .@eligibleset[rand(0, getarraysize(.@eligibleset) - 1)];
 			makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
 			announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
 		}
@@ -120,7 +120,7 @@ OnNPCKillEvent:
 			.@tier++;
 		if (.@elite == 1)
 			.@tier = min(.@tier + 1, getarraysize(.TierMinLevel));
-		.@item = .TierBases[.TierFirst[.@tier] + rand(.TierCount[.@tier])];
+		.@item = .TierBases[.TierFirst[.@tier] + rand(0, .TierCount[.@tier] - 1)];
 		.@roll = rand(100);
 		.@count = 0;
 		for (.@i = 0; .@i < getarraysize(.BonusCountOdds); .@i++) {
@@ -150,7 +150,7 @@ OnNPCKillEvent:
 			.@tier++;
 		if (.@elite == 1)
 			.@tier = min(.@tier + 1, getarraysize(.TierMinLevel));
-		.@item = .CharmFirst + (.@tier - 1) * 10 + rand(.CharmSlots);
+		.@item = .CharmFirst + (.@tier - 1) * 10 + rand(0, .CharmSlots - 1);
 		.@roll = rand(100);
 		.@count = 1;
 		for (.@i = 0; .@i < getarraysize(.CharmBonusOdds); .@i++) {

@@ -172,14 +172,14 @@ function	script	F_AddBonuses	{
 		if (.@total == 0)
 			break;
 
-		.@roll = rand(.@total);
+		.@roll = rand(0, .@total - 1);
 		.@f = 0;
 		while (.@roll >= .@weight[.@f]) {
 			.@roll -= .@weight[.@f];
 			.@f++;
 		}
 		// One of the family's options the item doesn't have yet.
-		.@pick = rand(.@free[.@f]);
+		.@pick = rand(0, .@free[.@f] - 1);
 		.@m = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
 		while (true) {
 			.@id = getelementofarray(getvariableofnpc(.Members, "Affixes"), .@m);

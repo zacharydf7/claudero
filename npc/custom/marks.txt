@@ -70,7 +70,7 @@ a1_camp,52,122,7	script	Gambler#camp	4_M_ROGUE,{
 			mes "That's " + .MarksPrice + " Marks, friend. Come back when you have them.";
 			close;
 		}
-		.@item = .@pool[rand(getarraysize(.@pool))];
+		.@item = .@pool[rand(0, getarraysize(.@pool) - 1)];
 		if (!checkweight(.@item, 1)) {
 			mes "You can't carry any more. Make some room first.";
 			close;
@@ -111,12 +111,12 @@ a1_camp,52,122,7	script	Gambler#camp	4_M_ROGUE,{
 		mes "That's " + callfunc("F_InsertComma", .@price) + " zeny, friend. Come back when you have it.";
 		close;
 	}
-	.@item = .@pool[rand(getarraysize(.@pool))];
+	.@item = .@pool[rand(0, getarraysize(.@pool) - 1)];
 	.@rare = false;
 	if (rand(10000) < .RareChance) {
 		callsub S_Rares, .@category, 0, .@rares;
 		if (getarraysize(.@rares) > 0) {
-			.@item = .@rares[rand(getarraysize(.@rares))];
+			.@item = .@rares[rand(0, getarraysize(.@rares) - 1)];
 			.@rare = true;
 		}
 	}

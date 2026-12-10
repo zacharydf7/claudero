@@ -220,9 +220,9 @@ function	script	F_A1Unique	{
 			.@wearable[getarraysize(.@wearable)] = .@item;
 	}
 	if (getarraysize(.@wearable))
-		.@unique = .@wearable[rand(getarraysize(.@wearable))];
+		.@unique = .@wearable[rand(0, getarraysize(.@wearable) - 1)];
 	else
-		.@unique = .@eligible[rand(getarraysize(.@eligible))];
+		.@unique = .@eligible[rand(0, getarraysize(.@eligible) - 1)];
 	if (callfunc("F_RollUnique", .@unique, .@id, .@value))
 		getitem3 .@unique, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	else

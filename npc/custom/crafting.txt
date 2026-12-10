@@ -95,7 +95,7 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 	}
 
 	if (.@shard == 60004) {
-		.@removed = rand(.@count);
+		.@removed = rand(0, .@count - 1);
 		deletearray .@id[.@removed], 1;
 		deletearray .@value[.@removed], 1;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
