@@ -398,7 +398,25 @@ Body:
         Price: 100
       - Item: Wanderers_Shoes
         Price: 100
+      - Item: Brawlers_Bandana
+        Price: 100
+      - Item: Brawlers_Shirt
+        Price: 100
+      - Item: Brawlers_Sandals
+        Price: 100
+      - Item: Apprentices_Hat
+        Price: 100
+      - Item: Apprentices_Hood
+        Price: 100
+      - Item: Apprentices_Sandals
+        Price: 100
       - Item: Fang_Of_Dusk
+        Price: 150
+      - Item: Pathfinders_Cap
+        Price: 150
+      - Item: Pathfinders_Jacket
+        Price: 150
+      - Item: Pathfinders_Boots
         Price: 150
       - Item: Fang_Of_Dawn
         Price: 200
@@ -434,6 +452,38 @@ Body:
         Price: 275
       - Item: Tidebreakers_Greaves
         Price: 275
+      - Item: Bloodsworn_Helm
+        Price: 300
+      - Item: Bloodsworn_Mail
+        Price: 300
+      - Item: Bloodsworn_Mantle
+        Price: 300
+      - Item: Bloodsworn_Signet
+        Price: 300
+      - Item: Conclave_Circlet
+        Price: 300
+      - Item: Conclave_Robe
+        Price: 300
+      - Item: Conclave_Mantle
+        Price: 300
+      - Item: Conclave_Sigil
+        Price: 300
+      - Item: Dragonslayers_Helm
+        Price: 425
+      - Item: Dragonslayers_Plate
+        Price: 425
+      - Item: Dragonslayers_Manteau
+        Price: 425
+      - Item: Dragonslayers_Greaves
+        Price: 425
+      - Item: Wraithwalkers_Hood
+        Price: 425
+      - Item: Wraithwalkers_Coat
+        Price: 425
+      - Item: Wraithwalkers_Boots
+        Price: 425
+      - Item: Wraithwalkers_Brooch
+        Price: 425
   # Shards
   - Tab: Permanent
     Items:

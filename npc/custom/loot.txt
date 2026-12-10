@@ -210,9 +210,13 @@ OnInit:
 	// with its own chance and minimum monster level. Act 1 has few pieces to roll, so it drops few.
 	.SetChance = 500;	// out of 1000000, for each piece
 	setarray .SetItems,        62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013,
-		62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021;
+		62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62027, 62028,
+		62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043,
+		62044, 62045, 62046;
 	setarray .SetItemMinLevel,     1,     1,     1,    20,    30,    60,    60,    60,    30,    30,    30,    30,    30,
-		   30,    40,    40,    40,    45,    45,    45,    45;
+		   30,    40,    40,    40,    45,    45,    45,    45,     1,     1,     1,     1,     1,     1,    20,
+		   20,    20,    50,    50,    50,    50,    50,    50,    50,    50,    75,    75,    75,    75,    75,
+		   75,    75,    75;
 
 	// Gear, dropped unidentified (a Magnifier reveals its bonuses). Each base item has a tier from its shop price
 	// (F_ItemTier in bonuses.txt) that sizes its bonuses. Monsters drop bases of the tier their level reaches, and

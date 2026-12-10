@@ -6137,6 +6137,578 @@ Body:
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",50,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
 
+  # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.
+  - Id: 62022
+    AegisName: Brawlers_Bandana
+    Name: Brawler's Bandana
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,10;
+      .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
+      if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
+      if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
+  - Id: 62023
+    AegisName: Brawlers_Shirt
+    Name: Brawler's Shirt
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Defense: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,100;
+      .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
+      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+  - Id: 62024
+    AegisName: Brawlers_Sandals
+    Name: Brawler's Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2;
+      .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
+      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+  - Id: 62025
+    AegisName: Apprentices_Hat
+    Name: Apprentice's Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,2;
+      .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
+      if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
+      if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
+  - Id: 62026
+    AegisName: Apprentices_Hood
+    Name: Apprentice's Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSP,40;
+      .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
+      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+  - Id: 62027
+    AegisName: Apprentices_Sandals
+    Name: Apprentice's Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,2;
+      .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
+      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+  - Id: 62028
+    AegisName: Pathfinders_Cap
+    Name: Pathfinder's Cap
+    Type: Armor
+    Buy: 12000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 14
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,2;
+      .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
+      if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
+      if (.@n >= 3) { bonus bSpeedAddRate,10; }
+  - Id: 62029
+    AegisName: Pathfinders_Jacket
+    Name: Pathfinder's Jacket
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,5;
+      .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
+      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+  - Id: 62030
+    AegisName: Pathfinders_Boots
+    Name: Pathfinder's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2;
+      .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
+      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+  - Id: 62031
+    AegisName: Bloodsworn_Helm
+    Name: Bloodsworn Helm
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 5
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 86
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3;
+      .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      if (.@n >= 2) { bonus bAtkRate,8; }
+      if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
+      if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; }
+  - Id: 62032
+    AegisName: Bloodsworn_Mail
+    Name: Bloodsworn Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 8
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,20;
+      .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+  - Id: 62033
+    AegisName: Bloodsworn_Mantle
+    Name: Bloodsworn Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,5;
+      .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+  - Id: 62034
+    AegisName: Bloodsworn_Signet
+    Name: Bloodsworn Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bCritAtkRate,10;
+      .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+  - Id: 62035
+    AegisName: Conclave_Circlet
+    Name: Conclave Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3;
+      .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      if (.@n >= 2) { bonus bMatkRate,8; }
+      if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
+      if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; }
+  - Id: 62036
+    AegisName: Conclave_Robe
+    Name: Conclave Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,10;
+      .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+  - Id: 62037
+    AegisName: Conclave_Mantle
+    Name: Conclave Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMdef,5;
+      .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+  - Id: 62038
+    AegisName: Conclave_Sigil
+    Name: Conclave Sigil
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,2; bonus bDex,2;
+      .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+  - Id: 62039
+    AegisName: Dragonslayers_Helm
+    Name: Dragonslayer's Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
+      if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
+      if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,50,BF_WEAPON|BF_MAGIC,1; }
+  - Id: 62040
+    AegisName: Dragonslayers_Plate
+    Name: Dragonslayer's Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,50,BF_WEAPON|BF_MAGIC,1; } }
+  - Id: 62041
+    AegisName: Dragonslayers_Manteau
+    Name: Dragonslayer's Manteau
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,5;
+      .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,50,BF_WEAPON|BF_MAGIC,1; } }
+  - Id: 62042
+    AegisName: Dragonslayers_Greaves
+    Name: Dragonslayer's Greaves
+    Type: Armor
+    Buy: 48000
+    Weight: 750
+    Defense: 5
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 65
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3;
+      .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,50,BF_WEAPON|BF_MAGIC,1; } }
+  - Id: 62043
+    AegisName: Wraithwalkers_Hood
+    Name: Wraithwalker's Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,10;
+      .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
+      if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
+      if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; }
+  - Id: 62044
+    AegisName: Wraithwalkers_Coat
+    Name: Wraithwalker's Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3;
+      .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+  - Id: 62045
+    AegisName: Wraithwalkers_Boots
+    Name: Wraithwalker's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee2,3;
+      .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+  - Id: 62046
+    AegisName: Wraithwalkers_Brooch
+    Name: Wraithwalker's Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bLuk,3;
+      .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+  # End of sets.
   # Fusion cards: twelve common cards that also fit any equipment, so they can match card fusion recipes. loot.txt
   # drops them from monsters of their level and up, and the Card Fuser (npc/custom/fusion.txt) fuses weapons.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.

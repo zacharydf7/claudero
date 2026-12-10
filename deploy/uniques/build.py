@@ -7,6 +7,8 @@
 - npc/custom/loot.txt: their IDs and minimum monster levels at the end of .Uniques and .UniqueMinLevel;
 - db/import/item_cash.yml: each in the Cash Shop's weapon, armor or accessory tab, among the items of its price;
 - UNIQUES.md: the skills each class can build around and the uniques that support them.
+Its sets go to the same files: after the hand-written sets in item_db.yml and itemInfo_C.lua, their full-set kills
+and timer labels in uniques.txt, their IDs in loot.txt's .SetItems and their entries in the Cash Shop's set tab.
 
 Rerunning it replaces what it wrote before. Run it from anywhere after changing the spec:
 python deploy/uniques/build.py
@@ -21,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
 sys.path.insert(0, str(ROOT / 'deploy/uniques'))
 from translation import translation_files  # noqa: E402
-from spec import HAND_WRITTEN, TARGETS, UNIQUES  # noqa: E402
+from spec import HAND_WRITTEN, SETS, TARGETS, UNIQUES  # noqa: E402
 
 EQUIP_DB = ROOT / 'db/pre-re/item_db_equip.yml'
 SKILL_DB = ROOT / 'db/pre-re/skill_db.yml'
@@ -38,7 +40,13 @@ DB_BEFORE = '\n  # Sets: pieces with small bonuses of their own'
 INFO_START = '\t-- Skill uniques, written by deploy/uniques/build.py.\r\n'
 INFO_END = '\t-- End of skill uniques.\r\n'
 INFO_BEFORE = '\t[62001] = {\r\n'
-U, E = '^C47A00', '^000000'
+SET_DB_START = '  # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.\n'
+SET_DB_END = '  # End of sets.\n'
+SET_DB_BEFORE = '\n  # Fusion cards:'
+SET_INFO_START = '\t-- Sets, written by deploy/uniques/build.py.\r\n'
+SET_INFO_END = '\t-- End of sets.\r\n'
+SET_INFO_BEFORE = '\t[63001] = {\r\n'
+U, G, GRAY, E = '^C47A00', '^2E8B57', '^777777', '^000000'
 
 # Random options (db/import/item_randomopt_db.yml) as description lines.
 OPTIONS = {1: 'Max HP +%s', 2: 'Max SP +%s', 3: 'STR +%s', 4: 'AGI +%s', 5: 'VIT +%s', 6: 'INT +%s', 7: 'DEX +%s',
@@ -84,13 +92,38 @@ def event_call(item_id, arg):
     return '"{ callfunc \\"F_UniqueEvent\\",%d%s; }"' % (item_id, ',' + arg if arg else '')
 
 
+def with_events(script, item_id):
+    return re.sub(r'\bEVENT(?::(\d+))?', lambda m: event_call(item_id, m[1]), script)
+
+
 def script_lines(u, base):
     lines = [line for line in base.get('Script', '').splitlines() if line.strip()]
     for _, script in u.effects:
         if script:
-            lines += re.sub(r'\bEVENT(?::(\d+))?', lambda m: event_call(u.id, m[1]), script).split('\n')
+            lines += with_events(script, u.id).split('\n')
     assert ('F_UniqueEvent' in '\n'.join(lines)) == bool(u.event), '%s: EVENT and event go together' % u.name
     return lines
+
+
+def set_script_lines(s, i):
+    """The script of the set's piece i: its own bonuses, then the set's, which only the lowest worn piece adds."""
+    piece = s.pieces[i]
+    lines = [script for _, script in piece.effects]
+    ids = [p.id for p in s.pieces]
+    lines.append('.@n = %s;' % ' + '.join('isequipped(%d)' % n for n in ids))
+    tiers = ['if (.@n >= %d) { %s }' % (n, ' '.join(script for _, script in bonuses if script))
+             for n, bonuses in sorted(s.bonuses.items())]
+    tiers = [with_events(tier, ids[0]) for tier in tiers]
+    if i == 0:
+        lines += tiers
+    else:
+        lines.append('if (%s) { %s }' % (' && '.join('!isequipped(%d)' % n for n in ids[:i]), ' '.join(tiers)))
+    assert ('F_UniqueEvent' in '\n'.join(lines)) == bool(s.event), '%s: EVENT and event go together' % s.name
+    return lines
+
+
+JOBS = {'all': None, 'nonovice': {'All': True, 'Novice': False, 'SuperNovice': False}}
+JOBS_TEXT = {'all': 'Jobs:^6666CC All^000000', 'nonovice': 'Jobs:^6666CC All except Novice^000000'}
 
 
 class Literal(str):
@@ -118,6 +151,24 @@ def item_db_block(equip):
     return DB_START + '\n'.join(out) + '\n' + DB_END
 
 
+def set_db_block(equip):
+    out = []
+    for s in SETS:
+        for i, piece in enumerate(s.pieces):
+            base = equip[piece.base]
+            item = {'Id': piece.id, 'AegisName': aegis(piece.name), 'Name': piece.name}
+            for key, value in base.items():
+                if key == 'Locations' and s.jobs and JOBS[s.jobs]:
+                    item['Jobs'] = JOBS[s.jobs]
+                if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags') and not (key == 'Jobs' and s.jobs):
+                    item[key] = value
+            item['Flags'] = {'DropEffect': 'GREEN_PILLAR'}
+            item['Script'] = Literal('\n'.join(set_script_lines(s, i)) + '\n')
+            dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
+            out += ['  ' + line for line in dumped.rstrip('\n').split('\n')]
+    return SET_DB_START + '\n'.join(out) + '\n' + SET_DB_END
+
+
 def base_text(u, base):
     lines = []
     for statement in (s.strip() for s in base.get('Script', '').splitlines() if s.strip()):
@@ -136,34 +187,65 @@ def lua_string(text):
     return '"%s"' % text
 
 
+class Official:
+    """An item's entry in the official translation's itemInfo.lua: its fields, stat lines and Jobs line."""
+
+    def __init__(self, official, item_id):
+        self.entry = re.search(r'\n\t?\[%d\] = \{\r?\n(.*?)\r?\n\t\},' % item_id, official, re.S).group(1)
+        description = re.search(r'identifiedDescriptionName = \{(.*?)\}',
+                                self.entry.split('\tidentifiedDisplayName')[1], re.S).group(1)
+        lines = [line.strip().rstrip(',').strip('"') for line in description.splitlines() if line.strip()]
+        self.stats = [line for line in lines if line.startswith(STAT_LINES)]
+        self.jobs = [line for line in lines if line.startswith('Jobs:')]
+
+    def get(self, key):
+        return re.search(r'\t%s = ("[^"]*"|\d+)' % key, self.entry).group(1)
+
+
+def info_entry(item_id, name, kind, color, lines, base):
+    return ['\t[%d] = {' % item_id,
+            '\t\tunidentifiedDisplayName = "%s",' % kind,
+            '\t\tunidentifiedResourceName = %s,' % base.get('unidentifiedResourceName'),
+            '\t\tunidentifiedDescriptionName = { "An unidentified %s item.", '
+            '"Use a ^6666CCMagnifier^000000 to reveal it." },' % color,
+            '\t\tidentifiedDisplayName = %s,' % lua_string(name),
+            '\t\tidentifiedResourceName = %s,' % base.get('identifiedResourceName'),
+            '\t\tidentifiedDescriptionName = { %s },' % ', '.join(lua_string(line) for line in lines),
+            '\t\tslotCount = %s,' % base.get('slotCount'),
+            '\t\tClassNum = %s,' % base.get('ClassNum'),
+            '\t\tcostume = false',
+            '\t},']
+
+
+def set_info_block(official):
+    out = []
+    for s in SETS:
+        for piece in s.pieces:
+            base = Official(official, piece.base)
+            lines = [G + 'Set item: %s' % s.name + E, piece.flavor] + [G + text + E for text, _ in piece.effects]
+            lines += [GRAY + p.name + E for p in s.pieces]
+            lines += [G + '%d pieces: %s' % (n, ', '.join(text for text, _ in bonuses if text)) + E
+                      for n, bonuses in sorted(s.bonuses.items())]
+            lines += base.stats
+            level = equip_db()[piece.base].get('EquipLevelMin')
+            lines += ['Level Requirement:^009900 %d^000000' % level] if level else []
+            lines += [JOBS_TEXT[s.jobs]] if s.jobs else base.jobs
+            kind = 'Set %s' % base.get('unidentifiedDisplayName').strip('"')
+            out += info_entry(piece.id, piece.name, kind, G + 'set' + E, lines, base)
+    return SET_INFO_START + '\r\n'.join(out) + '\r\n' + SET_INFO_END
+
+
 def item_info_block(official):
     out = []
     for u in UNIQUES:
-        entry = re.search(r'\n\t?\[%d\] = \{\r?\n(.*?)\r?\n\t\},' % u.base, official, re.S).group(1)
-        get = lambda key: re.search(r'\t%s = ("[^"]*"|\d+)' % key, entry).group(1)
-        description = re.search(r'identifiedDescriptionName = \{(.*?)\}', entry.split('\tidentifiedDisplayName')[1],
-                                re.S).group(1)
-        stats = [line.strip().rstrip(',').strip('"') for line in description.splitlines() if line.strip()]
-        stats = [line for line in stats if line.startswith(STAT_LINES)]
-        jobs = [line for line in description.splitlines() if line.strip().startswith('"Jobs:')]
+        base = Official(official, u.base)
         lines = [U + 'Unique' + E, u.flavor]
         lines += [U + text + E for text, _ in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
-        lines += base_text(u, equip_db()[u.base]) + stats + ['Level Requirement:^009900 %d^000000' % u.level]
-        lines += [line.strip().rstrip(',').strip('"') for line in jobs]
-        kind = get('unidentifiedDisplayName').strip('"')
-        out += ['\t[%d] = {' % u.id,
-                '\t\tunidentifiedDisplayName = "Unique %s",' % kind,
-                '\t\tunidentifiedResourceName = %s,' % get('unidentifiedResourceName'),
-                '\t\tunidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", '
-                '"Use a ^6666CCMagnifier^000000 to reveal it." },',
-                '\t\tidentifiedDisplayName = %s,' % lua_string(u.name),
-                '\t\tidentifiedResourceName = %s,' % get('identifiedResourceName'),
-                '\t\tidentifiedDescriptionName = { %s },' % ', '.join(lua_string(line) for line in lines),
-                '\t\tslotCount = %s,' % get('slotCount'),
-                '\t\tClassNum = %s,' % get('ClassNum'),
-                '\t\tcostume = false',
-                '\t},']
+        lines += base_text(u, equip_db()[u.base]) + base.stats + ['Level Requirement:^009900 %d^000000' % u.level]
+        lines += base.jobs
+        kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"')
+        out += info_entry(u.id, u.name, kind, U + 'unique' + E, lines, base)
     return INFO_START + '\r\n'.join(out) + '\r\n' + INFO_END
 
 
@@ -196,13 +278,20 @@ def write_npc():
                     for u in UNIQUES if u.kill)
     text = replace_between(text, '\t// Skill uniques\' kills, written by deploy/uniques/build.py.\n',
                            '\t// End of skill uniques\' kills.\n', kills)
+    # (F_UniqueEvent case, name, event, labels) of the uniques and sets
+    scripted = [(u.id, u.name, u.event, u.labels) for u in UNIQUES]
+    scripted += [(s.pieces[0].id, s.name, s.event, s.labels) for s in SETS]
     events = ''.join('\tcase %d:\t// %s\n\t\tif (@uniquecast)\n\t\t\tbreak;\n%s\t\tbreak;\n'
-                     % (u.id, u.name, indent(u.event, 2)) for u in UNIQUES if u.event)
+                     % (case, name, indent(event, 2)) for case, name, event, _ in scripted if event)
     text = replace_between(text, '\t// Skill uniques\' events, written by deploy/uniques/build.py.\n',
                            '\t// End of skill uniques\' events.\n', events)
-    labels = ''.join(u.labels + '\n\n' for u in UNIQUES if u.labels)
+    labels = ''.join(labels + '\n\n' for _, _, _, labels in scripted if labels)
     text = replace_between(text, '// Skill uniques\' labels, written by deploy/uniques/build.py.\n',
                            '// End of skill uniques\' labels.\n', labels)
+    kills = ''.join('\t// %s\n\tif (isequipped(%s)) {\n%s\t}\n'
+                    % (s.name, ', '.join(str(p.id) for p in s.pieces), indent(s.kill, 2)) for s in SETS if s.kill)
+    text = replace_between(text, '\t// Sets\' kills, written by deploy/uniques/build.py.\n',
+                           '\t// End of sets\' kills.\n', kills)
     UNIQUES_NPC.write_text(text, encoding='utf-8', newline='\n')
 
 
@@ -214,37 +303,49 @@ def rows(values, first, rest, width):
     return ',\n\t\t'.join(lines)
 
 
-def write_loot():
-    text = LOOT.read_text(encoding='utf-8')
-    ids = re.search(r'setarray \.Uniques,\s*(.*?);', text, re.S)
-    levels = re.search(r'setarray \.UniqueMinLevel,\s*(.*?);', text, re.S)
+def set_drops(text, ids_array, levels_array, drops):
+    """Rewrites the two setarrays of item IDs and minimum monster levels, with drops [(id, level)] at the end."""
+    ids = re.search(r'setarray \.%s,\s*(.*?);' % ids_array, text, re.S)
+    levels = re.search(r'setarray \.%s,\s*(.*?);' % levels_array, text, re.S)
     pairs = list(zip([int(n) for n in re.findall(r'\d+', ids.group(1))],
                      [int(n) for n in re.findall(r'\d+', levels.group(1))]))
-    ours = {u.id for u in UNIQUES}
-    pairs = [p for p in pairs if p[0] not in ours] + [(u.id, u.level) for u in UNIQUES]
-    text = text.replace(ids.group(0), 'setarray .Uniques,        ' + rows([p[0] for p in pairs], 13, 15, 5) + ';')
-    levels = re.search(r'setarray \.UniqueMinLevel,\s*(.*?);', text, re.S)
-    text = text.replace(levels.group(0), 'setarray .UniqueMinLevel, ' + rows([p[1] for p in pairs], 13, 15, 5) + ';')
+    ours = {n for n, _ in drops}
+    pairs = [p for p in pairs if p[0] not in ours] + drops
+    # The IDs line up under the levels: "setarray .Uniques,        " is as long as "setarray .UniqueMinLevel, ".
+    label = 'setarray .%-*s ' % (len(levels_array) + 1, ids_array + ',')
+    text = text.replace(ids.group(0), label + rows([p[0] for p in pairs], 13, 15, 5) + ';')
+    levels = re.search(r'setarray \.%s,\s*(.*?);' % levels_array, text, re.S)
+    return text.replace(levels.group(0), 'setarray .%s, ' % levels_array + rows([p[1] for p in pairs], 13, 15, 5) + ';')
+
+
+def write_loot():
+    text = LOOT.read_text(encoding='utf-8')
+    text = set_drops(text, 'Uniques', 'UniqueMinLevel', [(u.id, u.level) for u in UNIQUES])
+    text = set_drops(text, 'SetItems', 'SetItemMinLevel', [(p.id, s.level) for s in SETS for p in s.pieces])
     LOOT.write_text(text, encoding='utf-8', newline='\n')
 
 
 def write_cash():
     text = CASH.read_text(encoding='utf-8')
     tabs = {'weapon': '  # Weapons (uniques)\n', 'armor': '  # Armor (uniques)\n',
-            'accessory': '  # Accessories (uniques)\n'}
-    names = {aegis(u.name) for u in UNIQUES}
-    text = re.sub(r'      - Item: (\w+)\n        Price: \d+\n',
-                  lambda m: '' if m[1] in names else m[0], text)
+            'accessory': '  # Accessories (uniques)\n', 'set': '  # Set items\n'}
+    items = []
     for u in UNIQUES:
         base = equip_db()[u.base]
         tab = 'weapon' if base['Type'] == 'Weapon' else (
             'accessory' if 'Accessory' in ''.join(base['Locations']) else 'armor')
+        items.append((aegis(u.name), tab, price(u.level)))
+    items += [(aegis(p.name), 'set', price(s.level)) for s in SETS for p in s.pieces]
+    names = {name for name, _, _ in items}
+    text = re.sub(r'      - Item: (\w+)\n        Price: \d+\n',
+                  lambda m: '' if m[1] in names else m[0], text)
+    for name, tab, cost in items:
         start = text.index(tabs[tab])
         end = text.index('\n  # ', start + 1) + 1
         section = text[start:end]
         entries = list(re.finditer(r'      - Item: \w+\n        Price: (\d+)\n', section))
-        at = max((m.end() for m in entries if int(m[1]) <= price(u.level)), default=entries[0].start())
-        entry = '      - Item: %s\n        Price: %d\n' % (aegis(u.name), price(u.level))
+        at = max((m.end() for m in entries if int(m[1]) <= cost), default=entries[0].start())
+        entry = '      - Item: %s\n        Price: %d\n' % (name, cost)
         text = text[:start + at] + entry + text[start + at:]
     CASH.write_text(text, encoding='utf-8', newline='\n')
 
@@ -286,6 +387,8 @@ def write_doc():
 def main():
     ids = [u.id for u in UNIQUES]
     assert len(set(ids)) == len(ids) and len({u.name for u in UNIQUES}) == len(ids)
+    pieces = [p for s in SETS for p in s.pieces]
+    assert len({p.id for p in pieces}) == len({p.name for p in pieces}) == len(pieces)
     equip = equip_db()
 
     text = ITEM_DB.read_text(encoding='utf-8')
@@ -293,6 +396,10 @@ def main():
         text = text[:text.index(DB_START)] + text[text.index(DB_END) + len(DB_END):]
     at = text.index(DB_BEFORE)
     text = text[:at] + item_db_block(equip) + text[at:]
+    if SET_DB_START in text:
+        text = text[:text.index(SET_DB_START)] + text[text.index(SET_DB_END) + len(SET_DB_END):]
+    at = text.index(SET_DB_BEFORE) + 1
+    text = text[:at] + set_db_block(equip) + text[at:]
     ITEM_DB.write_text(text, encoding='utf-8', newline='')
 
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
@@ -301,13 +408,18 @@ def main():
         info = info[:info.index(INFO_START)] + info[info.index(INFO_END) + len(INFO_END):]
     at = info.index(INFO_BEFORE)
     info = info[:at] + item_info_block(official.decode('cp949')) + info[at:]
+    if SET_INFO_START in info:
+        info = info[:info.index(SET_INFO_START)] + info[info.index(SET_INFO_END) + len(SET_INFO_END):]
+    at = info.index(SET_INFO_BEFORE)
+    info = info[:at] + set_info_block(official.decode('cp949')) + info[at:]
     ITEM_INFO.write_bytes(info.encode('cp949'))
 
     write_npc()
     write_loot()
     write_cash()
     missing = write_doc()
-    print('%d skill uniques written; %d tracked skills have none yet' % (len(UNIQUES), missing))
+    print('%d skill uniques and %d sets written; %d tracked skills have no unique yet'
+          % (len(UNIQUES), len(SETS), missing))
 
 
 if __name__ == '__main__':

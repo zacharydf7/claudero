@@ -240,6 +240,32 @@ OnNPCKillEvent:
 	// Nightstalker's Garb
 	if (isequipped(62015, 62016, 62017) && rand(100) < 20 && !getstatus(SC_CLOAKING))
 		uniquecast "AS_CLOAKING", 10, getcharid(3);
+	// Sets' kills, written by deploy/uniques/build.py.
+	// Brawler's Kit
+	if (isequipped(62022, 62023, 62024)) {
+		percentheal 3, 0;
+	}
+	// Apprentice's Regalia
+	if (isequipped(62025, 62026, 62027)) {
+		percentheal 0, 3;
+	}
+	// Pathfinder's Gear
+	if (isequipped(62028, 62029, 62030)) {
+		if (rand(100) < 25) {
+			bonus_script "{ bonus bLongAtkRate,15; bonus bAspdRate,10; }", 5, 1|8|1024, 1;
+			specialeffect2 EF_HASTEUP;
+		}
+	}
+	// Bloodsworn Regalia
+	if (isequipped(62031, 62032, 62033, 62034)) {
+		percentheal 2, 0;
+	}
+	// Dragonslayer's Panoply
+	if (isequipped(62039, 62040, 62041, 62042)) {
+		if (rand(100) < 25)
+			uniquecast "SM_MAGNUM", 10, getcharid(3);
+	}
+	// End of sets' kills.
 	end;
 
 // Charges run out when their time is up, checked twice a second while any are left.
@@ -361,6 +387,23 @@ OnHuumaReturn:
 OnLastBreath:
 	if (!isdead())
 		percentheal 50, 0;
+	end;
+
+// Wraithwalker's Shroud: blinks to a free cell nearby.
+OnWraithBlink:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || getmapflag(.@map$, MF_NOTELEPORT) || !isequipped(62043, 62044, 62045, 62046))
+		end;
+	for (.@i = 0; .@i < 10; .@i++) {
+		.@nx = .@x + rand(-4, 4);
+		.@ny = .@y + rand(-4, 4);
+		if ((.@nx != .@x || .@ny != .@y) && checkcell(.@map$, .@nx, .@ny, cell_chkpass)) {
+			specialeffect2 EF_TELEPORTATION;
+			unitwarp getcharid(3), .@map$, .@nx, .@ny;
+			bonus_script "{ bonus bFlee,50; }", 3, 1|8|1024, 1;
+			end;
+		}
+	}
 	end;
 
 // End of skill uniques' labels.
@@ -1175,6 +1218,12 @@ function	script	F_UniqueEvent	{
 			break;
 		deltimer "Uniques::OnLastBreath";
 		addtimer 100, "Uniques::OnLastBreath";
+		break;
+	case 62043:	// Wraithwalker's Shroud
+		if (@uniquecast)
+			break;
+		deltimer "Uniques::OnWraithBlink";
+		addtimer 1, "Uniques::OnWraithBlink";
 		break;
 	// End of skill uniques' events.
 	}

@@ -876,3 +876,159 @@ TARGETS = {
     'Ninja': ['NJ_KASUMIKIRI', 'NJ_KOUENKA', 'NJ_HUUMA', 'NJ_BAKUENRYU', 'NJ_HYOUSYOURAKU', 'NJ_RAIGEKISAI',
               'NJ_ISSEN', 'NJ_UTSUSEMI', 'NJ_BUNSINJYUTSU'],
 }
+
+
+@dataclass
+class Piece:
+    """A set piece: its id (62022 up), name, base item, flavor line and own (description line, script line) bonuses."""
+    id: int
+    name: str
+    base: int
+    flavor: str
+    effects: list
+
+
+@dataclass
+class Set:
+    """A set: its pieces and, by how many are worn, its (description line, script line) bonuses, either of which can
+    be None. It drops from monsters of its level up. jobs is None for its bases' jobs, 'all' for every job or 'nonovice'
+    for every job but Novice and Super Novice. kill runs when a wearer of the full set kills a monster; event and labels
+    are as for a Unique, with EVENT calling the case of the set's first piece."""
+    name: str
+    level: int
+    pieces: list
+    bonuses: dict
+    jobs: str = None
+    kill: str = ''
+    event: str = ''
+    labels: str = ''
+
+
+SETS = [
+    Set("Brawler's Kit", 1, [
+        Piece(62022, "Brawler's Bandana", 2211, 'Tied tight enough to keep the blood out of your eyes.',
+              [('ATK +10', 'bonus bBaseAtk,10;')]),
+        Piece(62023, "Brawler's Shirt", 2301, 'Patched more times than it was washed.',
+              [('Max HP +100', 'bonus bMaxHP,100;')]),
+        Piece(62024, "Brawler's Sandals", 2401, 'Good for kicking, better for running.',
+              [('AGI +2', 'bonus bAgi,2;')]),
+    ], {
+        2: [('ATK +5%, Max HP +5%', 'bonus bAtkRate,5; bonus bMaxHPrate,5;')],
+        3: [('8% chance to cast Magnum Break Lv 5 when attacking', 'bonus3 bAutoSpell,"SM_MAGNUM",5,80;'),
+            ('Kills restore 3% HP', None)],
+    }, jobs='all', kill='percentheal 3, 0;'),
+    Set("Apprentice's Regalia", 1, [
+        Piece(62025, "Apprentice's Hat", 2220, 'A size too big, to grow into.',
+              [('INT +2', 'bonus bInt,2;')]),
+        Piece(62026, "Apprentice's Hood", 2501, 'Singed at the hem from the first lesson.',
+              [('Max SP +40', 'bonus bMaxSP,40;')]),
+        Piece(62027, "Apprentice's Sandals", 2401, 'Worn thin pacing the library.',
+              [('DEX +2', 'bonus bDex,2;')]),
+    ], {
+        2: [('MATK +5%, SP recovery +15%', 'bonus bMatkRate,5; bonus bSPrecovRate,15;')],
+        3: [('Cast time -10%', 'bonus bCastrate,-10;'),
+            ('Magic attacks have a 10% chance to cast Soul Strike Lv 3 at the target',
+             'bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1;'),
+            ('Kills restore 3% SP', None)],
+    }, jobs='all', kill='percentheal 0, 3;'),
+    Set("Pathfinder's Gear", 20, [
+        Piece(62028, "Pathfinder's Cap", 2226, 'The brim is cut to keep the sun off the sights.',
+              [('DEX +2', 'bonus bDex,2;')]),
+        Piece(62029, "Pathfinder's Jacket", 2303, 'Every pocket holds something that was useful once.',
+              [('FLEE +5', 'bonus bFlee,5;')]),
+        Piece(62030, "Pathfinder's Boots", 2405, 'They know the way back even when you don\'t.',
+              [('AGI +2', 'bonus bAgi,2;')]),
+    ], {
+        2: [('ASPD +5%, HIT +10', 'bonus bAspdRate,5; bonus bHit,10;')],
+        3: [('Movement speed +10%', 'bonus bSpeedAddRate,10;'),
+            ('Kills have a 25% chance to give Momentum: ranged physical damage +15% and ASPD +10% for 5 seconds',
+             None)],
+    }, kill='''if (rand(100) < 25) {
+	bonus_script "{ bonus bLongAtkRate,15; bonus bAspdRate,10; }", 5, 1|8|1024, 1;
+	specialeffect2 EF_HASTEUP;
+}'''),
+    Set('Bloodsworn Regalia', 50, [
+        Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
+              [('STR +3', 'bonus bStr,3;')]),
+        Piece(62032, 'Bloodsworn Mail', 2314, 'Rust-red, and not from rust.',
+              [('ATK +20', 'bonus bBaseAtk,20;')]),
+        Piece(62033, 'Bloodsworn Mantle', 2503, 'It drinks what spills on it.',
+              [('Critical +5', 'bonus bCritical,5;')]),
+        Piece(62034, 'Bloodsworn Signet', 2601, 'Pressed into wax, and once into a throat.',
+              [('STR +2', 'bonus bStr,2;'), ('Critical damage +10%', 'bonus bCritAtkRate,10;')]),
+    ], {
+        2: [('ATK +8%', 'bonus bAtkRate,8;')],
+        3: [('Critical +10, Critical damage +15%', 'bonus bCritical,10; bonus bCritAtkRate,15;')],
+        4: [('Physical attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
+            ('When hit, 10% chance to give Blood Frenzy: ATK +20% and ASPD +10% for 6 seconds',
+             'autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,'
+             '"{ specialeffect2 EF_TWOHANDQUICKEN; }";'),
+            ('Kills restore 2% HP', None)],
+    }, kill='percentheal 2, 0;'),
+    Set('Arcane Conclave', 50, [
+        Piece(62035, 'Conclave Circlet', 2232, 'Each stone was a vote, and each vote was cast in fire.',
+              [('INT +3', 'bonus bInt,3;')]),
+        Piece(62036, 'Conclave Robe', 2322, 'The sleeves are long enough to hide what the hands are doing.',
+              [('Max SP +10%', 'bonus bMaxSPrate,10;')]),
+        Piece(62037, 'Conclave Mantle', 2504, 'Embroidered with the names of members who left in a hurry.',
+              [('MDEF +5', 'bonus bMdef,5;')]),
+        Piece(62038, 'Conclave Sigil', 2602, 'It opens doors that have no locks.',
+              [('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;')]),
+    ], {
+        2: [('MATK +8%', 'bonus bMatkRate,8;')],
+        3: [('Cast time -10%, SP cost -10%', 'bonus bCastrate,-10; bonus bUseSPrate,-10;')],
+        4: [('Magic attacks have a 10% chance to give Arcane Surge: MATK +20% and cast time -30% for 5 seconds',
+             'autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,'
+             '"{ specialeffect2 EF_GLORIA; }";')],
+    }),
+    Set("Dragonslayer's Panoply", 75, [
+        Piece(62039, "Dragonslayer's Helm", 2228, 'Its crest is a tooth longer than a sword.',
+              [('VIT +3', 'bonus bVit,3;')]),
+        Piece(62040, "Dragonslayer's Plate", 2316, 'Scaled with what it killed.',
+              [('Max HP +8%', 'bonus bMaxHPrate,8;')]),
+        Piece(62041, "Dragonslayer's Manteau", 2505, 'Cut from a wing that no longer flies.',
+              [('Neutral damage taken -5%', 'bonus2 bSubEle,Ele_Neutral,5;')]),
+        Piece(62042, "Dragonslayer's Greaves", 2411, 'Made to stand where the fire is thickest.',
+              [('STR +3', 'bonus bStr,3;')]),
+    ], {
+        2: [('Damage against dragons +20%, Damage taken from dragons -20%',
+             'bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20;')],
+        3: [('Max HP +15%, ATK +10%', 'bonus bMaxHPrate,15; bonus bAtkRate,10;')],
+        4: [("Can't be knocked back", 'bonus bNoKnockback;'),
+            ('When hit, 5% chance to cast Bowling Bash Lv 10 at the attacker',
+             'bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,50,BF_WEAPON|BF_MAGIC,1;'),
+            ('Kills have a 25% chance to cast Magnum Break Lv 10', None)],
+    }, kill='''if (rand(100) < 25)
+	uniquecast "SM_MAGNUM", 10, getcharid(3);'''),
+    Set("Wraithwalker's Shroud", 75, [
+        Piece(62043, "Wraithwalker's Hood", 2501, 'Nobody remembers who wore it last, which is the point.',
+              [('FLEE +10', 'bonus bFlee,10;')]),
+        Piece(62044, "Wraithwalker's Coat", 2309, 'It casts no shadow, and neither do you.',
+              [('AGI +3', 'bonus bAgi,3;')]),
+        Piece(62045, "Wraithwalker's Boots", 2405, 'The prints they leave fade before the dust settles.',
+              [('Perfect Dodge +3', 'bonus bFlee2,3;')]),
+        Piece(62046, "Wraithwalker's Brooch", 2605, 'Cold to the touch, even in summer.',
+              [('AGI +2, LUK +3', 'bonus bAgi,2; bonus bLuk,3;')]),
+    ], {
+        2: [('FLEE +15, Critical +5', 'bonus bFlee,15; bonus bCritical,5;')],
+        3: [('ASPD +10%, Perfect Dodge +5', 'bonus bAspdRate,10; bonus bFlee2,5;')],
+        4: [('When hit, 10% chance to blink up to 4 cells away and gain FLEE +50 for 3 seconds',
+             'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;')],
+    }, jobs='nonovice', event='''deltimer "Uniques::OnWraithBlink";
+addtimer 1, "Uniques::OnWraithBlink";''', labels='''// Wraithwalker's Shroud: blinks to a free cell nearby.
+OnWraithBlink:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || getmapflag(.@map$, MF_NOTELEPORT) || !isequipped(62043, 62044, 62045, 62046))
+		end;
+	for (.@i = 0; .@i < 10; .@i++) {
+		.@nx = .@x + rand(-4, 4);
+		.@ny = .@y + rand(-4, 4);
+		if ((.@nx != .@x || .@ny != .@y) && checkcell(.@map$, .@nx, .@ny, cell_chkpass)) {
+			specialeffect2 EF_TELEPORTATION;
+			unitwarp getcharid(3), .@map$, .@nx, .@ny;
+			bonus_script "{ bonus bFlee,50; }", 3, 1|8|1024, 1;
+			end;
+		}
+	}
+	end;'''),
+]
