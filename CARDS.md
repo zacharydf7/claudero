@@ -12,7 +12,8 @@ goes in batches, by act and monster level.
 - Not every card just gets bigger numbers. A dull card gets a mechanic that fits its monster: a spell on attack, a
   status, immunity, reflection or a stat threshold.
 - Boss and MVP cards come closer to a unique.
-- Cards a weapon can stack four of, like damage against a race or element, grow less than the rest.
+- When in doubt, take the stronger version (see the power fantasy pillar in [DESIGN.md](DESIGN.md)). Cards a
+  weapon can stack four of, like damage against a race or element, still grow, just less than the rest.
 - The fusion cards (1 to 12) change together with the fused weapons that copy their bonuses.
 
 ## Drop rates

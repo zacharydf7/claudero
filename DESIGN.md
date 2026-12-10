@@ -10,6 +10,12 @@ A private server for a few friends, built for solo and small-party play rather t
 - Parties can earn a bonus (more experience or better drops per extra member), but the solo rate is the baseline:
   playing alone should never feel like a penalty.
 
+## Power fantasy
+
+Characters should get strong and feel strong. RO's balance was built for a crowded MMO, and this server doesn't need
+to keep it. When a choice is between power and balance, lean toward power: harder content or slower pacing can come
+later if things get too easy.
+
 ## Pacing
 
 - Leveling should feel steady: faster than classic RO's long grinds, slow enough that levels still mean something.
