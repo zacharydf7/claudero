@@ -7,6 +7,8 @@ Every bonus gear can roll, and ideas for more. Rolled bonuses are random options
 weight in each of four pools: melee weapons, ranged weapons (bows, instruments, whips and guns), magic weapons (staves
 and books) and armor (everything else). A roll picks a family by weight, then one of its options the item doesn't have
 yet. An item's tier, 1 to 4, comes from its base item's shop price (under 5,000, under 20,000, under 45,000, and above).
+A Rare item (3 or 4 bonuses) rolls each value twice and keeps the better, so its bonuses lean toward the top of the
+ranges. Even the lowest roll should be worth having: no tier rolls a stat below +3.
 
 ## In the game
 
@@ -14,51 +16,51 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 
 | Bonus | IDs | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Melee weapons | Ranged weapons | Magic weapons | Armor |
 |---|---|---|---|---|---|---|---|---|---|
-| STR, AGI, VIT, INT, DEX, LUK | 3-8 | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | 30 | 30 | 30 | 30 |
-| Max HP | 1 | +10 to +50 | +40 to +120 | +100 to +250 | +200 to +450 |  |  |  | 10 |
-| Max SP | 2 | +5 to +20 | +15 to +40 | +30 to +70 | +50 to +110 |  |  |  | 6 |
-| Max HP | 9 | +1% to +3% | +2% to +4% | +3% to +6% | +4% to +8% |  |  |  | 5 |
-| Max SP | 10 | +1% to +3% | +2% to +5% | +3% to +7% | +4% to +9% |  |  | 5 | 4 |
-| HP recovery | 11 | +5% to +10% | +8% to +15% | +10% to +20% | +15% to +30% |  |  |  | 3 |
-| SP recovery | 12 | +5% to +10% | +8% to +15% | +10% to +20% | +15% to +30% |  |  | 3 | 3 |
-| ATK | 17 | +2 to +10 | +6 to +16 | +12 to +25 | +20 to +35 | 10 | 10 |  |  |
-| ATK | 13 | +1% to +3% | +2% to +4% | +3% to +6% | +4% to +8% | 5 | 5 |  |  |
-| MATK | 19 | +2 to +10 | +6 to +16 | +12 to +25 | +20 to +35 |  |  | 10 |  |
-| MATK | 14 | +1% to +3% | +2% to +4% | +3% to +6% | +4% to +8% |  |  | 6 |  |
-| HIT | 18 | +2 to +8 | +5 to +12 | +8 to +16 | +12 to +22 | 6 | 6 |  |  |
-| CRIT | 24 | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 | 6 | 6 |  | 2 |
-| Critical damage | 164 | +3% to +8% | +5% to +12% | +8% to +16% | +10% to +20% | 4 | 4 |  |  |
-| Attack speed | 16 | +1% to +3% | +2% to +5% | +3% to +6% | +4% to +8% | 5 | 5 |  | 2 |
-| Melee physical damage | 219 | +1% to +3% | +2% to +5% | +3% to +7% | +4% to +9% | 4 |  |  |  |
-| Ranged physical damage | 166 | +1% to +3% | +2% to +5% | +3% to +7% | +4% to +9% |  | 4 |  |  |
-| Damage against a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 97-106 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% | 10 | 10 |  |  |
-| Damage against a size (Small, Medium, Large) | 157-159 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% | 6 | 6 |  |  |
-| Damage against an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 37, 39, 41, 43, 45, 47, 49, 51, 53, 55 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% | 6 | 6 |  |  |
-| Damage against bosses | 148 | +2% to +5% | +3% to +7% | +5% to +9% | +6% to +12% | 3 | 3 |  |  |
+| STR, AGI, VIT, INT, DEX, LUK | 3-8 | +3 to +5 | +4 to +7 | +6 to +9 | +8 to +12 | 30 | 30 | 30 | 30 |
+| Max HP | 1 | +40 to +90 | +90 to +180 | +180 to +350 | +350 to +600 |  |  |  | 10 |
+| Max SP | 2 | +15 to +35 | +30 to +60 | +60 to +100 | +100 to +160 |  |  |  | 6 |
+| Max HP | 9 | +3% to +5% | +4% to +7% | +6% to +9% | +8% to +12% |  |  |  | 5 |
+| Max SP | 10 | +3% to +5% | +4% to +7% | +6% to +10% | +8% to +13% |  |  | 5 | 4 |
+| HP recovery | 11 | +10% to +20% | +15% to +30% | +25% to +40% | +35% to +55% |  |  |  | 3 |
+| SP recovery | 12 | +10% to +20% | +15% to +30% | +25% to +40% | +35% to +55% |  |  | 3 | 3 |
+| ATK | 17 | +8 to +15 | +15 to +25 | +25 to +40 | +40 to +60 | 10 | 10 |  |  |
+| ATK | 13 | +2% to +4% | +3% to +6% | +5% to +8% | +7% to +11% | 5 | 5 |  |  |
+| MATK | 19 | +8 to +15 | +15 to +25 | +25 to +40 | +40 to +60 |  |  | 10 |  |
+| MATK | 14 | +2% to +4% | +3% to +6% | +5% to +8% | +7% to +11% |  |  | 6 |  |
+| HIT | 18 | +5 to +10 | +8 to +15 | +12 to +22 | +18 to +30 | 6 | 6 |  |  |
+| CRIT | 24 | +2 to +4 | +3 to +6 | +5 to +8 | +7 to +11 | 6 | 6 |  | 2 |
+| Critical damage | 164 | +8% to +15% | +12% to +20% | +16% to +28% | +22% to +35% | 4 | 4 |  |  |
+| Attack speed | 16 | +2% to +4% | +3% to +6% | +5% to +8% | +7% to +10% | 5 | 5 |  | 2 |
+| Melee physical damage | 219 | +3% to +5% | +4% to +7% | +6% to +10% | +8% to +13% | 4 |  |  |  |
+| Ranged physical damage | 166 | +3% to +5% | +4% to +7% | +6% to +10% | +8% to +13% |  | 4 |  |  |
+| Damage against a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 97-106 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% | 10 | 10 |  |  |
+| Damage against a size (Small, Medium, Large) | 157-159 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% | 6 | 6 |  |  |
+| Damage against an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 37, 39, 41, 43, 45, 47, 49, 51, 53, 55 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% | 6 | 6 |  |  |
+| Damage against bosses | 148 | +4% to +7% | +6% to +10% | +8% to +14% | +12% to +18% | 3 | 3 |  |  |
 | Weapon element (Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead), one at most | 176-184 | yes | yes | yes | yes | 2 | 2 |  |  |
-| HP drain: chance to drain 5% of damage dealt as HP | 173 | 1% to 2% | 2% to 3% | 2% to 4% | 3% to 5% | 3 | 3 |  |  |
-| SP drain: chance to drain 2% of damage dealt as SP | 174 | 1% to 2% | 2% to 3% | 2% to 4% | 3% to 5% | 2 | 2 |  |  |
-| Magic damage against a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 107-116 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 8 |  |
-| Magic damage against a size (Small, Medium, Large) | 187-189 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 4 |  |
-| Magic damage against an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 57, 59, 61, 63, 65, 67, 69, 71, 73, 75 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 5 |  |
-| Magic skill damage of an element (Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 222-230 | +3% to +6% | +4% to +9% | +6% to +12% | +8% to +15% |  |  | 5 |  |
-| Magic damage against bosses | 152 | +2% to +5% | +3% to +7% | +5% to +9% | +6% to +12% |  |  | 2 |  |
-| Cast time | 170 | -2% to -4% | -3% to -6% | -4% to -8% | -5% to -10% |  |  | 4 | 2 |
-| After-cast delay | 171 | -2% to -4% | -3% to -6% | -4% to -8% | -5% to -10% |  |  | 3 | 2 |
-| SP consumption | 172 | -2% to -6% | -3% to -6% | -3% to -7% | -4% to -8% | 3 | 3 | 4 | 3 |
-| Healing skills | 168 | +2% to +5% | +4% to +8% | +6% to +12% | +8% to +15% |  |  | 3 | 2 |
-| DEF | 20 | +1 to +3 | +1 to +4 | +2 to +5 | +3 to +7 |  |  |  | 6 |
-| MDEF | 21 | +1 to +3 | +2 to +4 | +3 to +6 | +4 to +8 |  |  |  | 5 |
-| FLEE | 22 | +2 to +8 | +5 to +12 | +8 to +16 | +12 to +22 |  |  |  | 6 |
-| Perfect Dodge | 23 | +1 to +2 | +1 to +3 | +2 to +4 | +3 to +5 |  |  |  | 3 |
-| Resistance to an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 25-34 | +3% to +8% | +5% to +12% | +8% to +16% | +10% to +20% |  |  |  | 8 |
-| Resistance to a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 87-96 | +2% to +5% | +3% to +7% | +5% to +10% | +6% to +12% |  |  |  | 6 |
-| Resistance to bosses | 150 | +2% to +4% | +3% to +6% | +4% to +8% | +5% to +10% |  |  |  | 2 |
-| Resistance to ranged physical damage | 167 | +2% to +4% | +3% to +6% | +4% to +8% | +5% to +10% |  |  |  | 3 |
-| Resistance to melee physical damage | 220 | +2% to +4% | +3% to +6% | +4% to +8% | +5% to +10% |  |  |  | 3 |
-| Zeny Find (coins are worth more) | 243 | +10% to +40% | +20% to +55% | +30% to +70% | +40% to +90% | 3 | 3 | 3 | 3 |
-| Item Find (better drop chances) | 244 | +5% to +20% | +8% to +24% | +12% to +28% | +15% to +35% | 3 | 3 | 3 | 3 |
-| Experience | 242 | +3% to +10% | +4% to +12% | +5% to +14% | +6% to +16% | 3 | 3 | 3 | 3 |
+| HP drain: chance to drain 5% of damage dealt as HP | 173 | 1% to 3% | 2% to 4% | 3% to 5% | 4% to 7% | 3 | 3 |  |  |
+| SP drain: chance to drain 2% of damage dealt as SP | 174 | 1% to 3% | 2% to 4% | 3% to 5% | 4% to 7% | 2 | 2 |  |  |
+| Magic damage against a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 107-116 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% |  |  | 8 |  |
+| Magic damage against a size (Small, Medium, Large) | 187-189 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% |  |  | 4 |  |
+| Magic damage against an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 57, 59, 61, 63, 65, 67, 69, 71, 73, 75 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% |  |  | 5 |  |
+| Magic skill damage of an element (Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 222-230 | +5% to +10% | +8% to +14% | +12% to +18% | +15% to +25% |  |  | 5 |  |
+| Magic damage against bosses | 152 | +4% to +7% | +6% to +10% | +8% to +14% | +12% to +18% |  |  | 2 |  |
+| Cast time | 170 | -3% to -6% | -5% to -8% | -7% to -11% | -9% to -14% |  |  | 4 | 2 |
+| After-cast delay | 171 | -3% to -6% | -5% to -8% | -7% to -11% | -9% to -14% |  |  | 3 | 2 |
+| SP consumption | 172 | -3% to -7% | -5% to -9% | -7% to -11% | -9% to -14% | 3 | 3 | 4 | 3 |
+| Healing skills | 168 | +4% to +8% | +7% to +12% | +10% to +16% | +14% to +22% |  |  | 3 | 2 |
+| DEF | 20 | +2 to +3 | +2 to +4 | +3 to +6 | +4 to +8 |  |  |  | 6 |
+| MDEF | 21 | +2 to +3 | +2 to +4 | +3 to +6 | +4 to +8 |  |  |  | 5 |
+| FLEE | 22 | +5 to +10 | +8 to +15 | +12 to +22 | +18 to +30 |  |  |  | 6 |
+| Perfect Dodge | 23 | +2 to +3 | +2 to +4 | +3 to +6 | +4 to +8 |  |  |  | 3 |
+| Resistance to an element (Neutral, Water, Earth, Fire, Wind, Poison, Holy, Shadow, Ghost, Undead) | 25-34 | +5% to +12% | +8% to +16% | +12% to +20% | +15% to +25% |  |  |  | 8 |
+| Resistance to a race (Formless, Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon) | 87-96 | +4% to +8% | +6% to +10% | +8% to +14% | +10% to +18% |  |  |  | 6 |
+| Resistance to bosses | 150 | +3% to +6% | +5% to +8% | +6% to +10% | +8% to +13% |  |  |  | 2 |
+| Resistance to ranged physical damage | 167 | +3% to +6% | +5% to +8% | +6% to +10% | +8% to +13% |  |  |  | 3 |
+| Resistance to melee physical damage | 220 | +3% to +6% | +5% to +8% | +6% to +10% | +8% to +13% |  |  |  | 3 |
+| Zeny Find (coins are worth more) | 243 | +20% to +50% | +30% to +65% | +40% to +80% | +50% to +100% | 3 | 3 | 3 | 3 |
+| Item Find (better drop chances) | 244 | +8% to +20% | +12% to +26% | +16% to +32% | +20% to +40% | 3 | 3 | 3 | 3 |
+| Experience | 242 | +4% to +10% | +5% to +12% | +6% to +14% | +8% to +16% | 3 | 3 | 3 | 3 |
 
 ## Charms
 

@@ -115,7 +115,7 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 	} else if (.@shard == 60005) {
 		.@tier = callfunc("F_ItemTier", .@item);
 		for (.@i = 0; .@i < .@count; .@i++)
-			.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier);
+			.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3);
 	} else
 		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
 	delitem .@shard, 1;

@@ -109,7 +109,9 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 Crafting should feel like Path of Exile 2's currencies: shards that drop as loot and change an item's bonuses at
 random, so gear keeps improving between drops and there's a reason to keep every plain item.
 
-- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or 4, matching its drop pillar.
+- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or 4, matching its drop pillar. Every bonus
+  should be worth having, even at the bottom of its range (no stat below +3), and a Rare rolls each value twice and
+  keeps the better.
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
   Results are random to start with; guaranteed options (choosing a bonus, locking one) can come later.
 - Shards are also the currency between players, so NPCs pay little for them.
