@@ -555,3 +555,20 @@ Body:
 #    Gender: Female
 #  - Id: 5735
 #    Gender: Female
+  # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
+  # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Rarer shards show a
+  # pillar of light when dropped, in colors that bonus gear doesn't use: green, then red for the rarest.
+  - Id: 60001
+    AegisName: Awakening_Shard
+    Name: Awakening Shard
+    Type: Etc
+    Buy: 100
+    Weight: 1
+  - Id: 60002
+    AegisName: Growth_Shard
+    Name: Growth Shard
+    Type: Etc
+    Buy: 400
+    Weight: 1
+    Flags:
+      DropEffect: GREEN_PILLAR

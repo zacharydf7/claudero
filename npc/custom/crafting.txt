@@ -1,0 +1,78 @@
+//===== Crafting =============================================
+//= The Artificer in the starter camp spends crafting shards (db/import/item_db.yml, dropped by loot.txt) to add random
+//= bonuses (bonuses.txt) to an equipped item, in the spirit of Path of Exile 2's currencies (see DESIGN.md). An item is
+//= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more.
+//============================================================
+
+prontera,165,193,3	script	Artificer#camp	63,{
+	mes "[Artificer]";
+	mes "Shards wake the power sleeping in gear. Wear the piece you want me to work on, and bring the shards to spend.";
+	next;
+	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
+		EQI_HEAD_MID, EQI_HEAD_LOW;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		if (getequipisequiped(.@slots[.@i])) {
+			.@menu$ += F_getpositionname(.@slots[.@i]) + " - " + getequipname(.@slots[.@i]);
+			.@equipped = 1;
+		}
+		.@menu$ += ":";
+	}
+	if (!.@equipped) {
+		mes "[Artificer]";
+		mes "You aren't wearing anything I can work on.";
+		close;
+	}
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.@slots))
+		close;
+	.@slot = .@slots[.@choice];
+	.@item = getequipid(.@slot);
+
+	// Bonuses fill the item's random option slots from the first.
+	for (.@i = 0; .@i < 5; .@i++) {
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == 0)
+			break;
+		.@id[.@i] = getequiprandomoption(.@slot, .@i, ROA_ID);
+		.@value[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
+	}
+	.@count = getarraysize(.@id);
+	.@rarity$ = .@count == 0 ? "Normal" : (.@count <= 2 ? "Magic" : "Rare");
+
+	mes "[Artificer]";
+	mes "Your " + getequipname(.@slot) + " is " + .@rarity$ + ", with " + .@count + (.@count == 1 ? " bonus." : " bonuses.");
+	mes "Which shard should I use?";
+	next;
+	setarray .@shards, 60001, 60002;
+	for (.@i = 0; .@i < getarraysize(.@shards); .@i++)
+		.@shardmenu$ += getitemname(.@shards[.@i]) + " (you have " + countitem(.@shards[.@i]) + "):";
+	.@pick = select(.@shardmenu$ + "Never mind") - 1;
+	if (.@pick == getarraysize(.@shards))
+		close;
+	.@shard = .@shards[.@pick];
+
+	// Awakening Shard: Normal to Magic. Growth Shard: a second bonus on a Magic item.
+	if (.@shard == 60001 && .@count != 0 || .@shard == 60002 && .@count != 1) {
+		mes "[Artificer]";
+		mes .@shard == 60001 ? "An Awakening Shard only works on an item with no bonuses."
+			: "A Growth Shard only works on an item with exactly 1 bonus.";
+		close;
+	}
+	if (countitem(.@shard) < 1) {
+		mes "[Artificer]";
+		mes "You don't have a " + getitemname(.@shard) + ".";
+		close;
+	}
+	if (getequipid(.@slot) != .@item) {
+		mes "[Artificer]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+
+	callfunc "F_AddBonuses", getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON, .@id, .@value, 1;
+	delitem .@shard, 1;
+	setrandomoption(.@slot, .@count, .@id[.@count], .@value[.@count], 0);
+	specialeffect2 EF_REFINEOK;
+	mes "[Artificer]";
+	mes "Done. It has " + (.@count + 1) + (.@count == 0 ? " bonus" : " bonuses") + " now. Take a look.";
+	close;
+}

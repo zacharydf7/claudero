@@ -28,6 +28,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60001] = {
+		unidentifiedDisplayName = "Awakening Shard",
+		unidentifiedResourceName = "크리스탈블루",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to give an item with no bonuses 1 random bonus." },
+		identifiedDisplayName = "Awakening Shard",
+		identifiedResourceName = "크리스탈블루",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to give an item with no bonuses 1 random bonus." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60002] = {
+		unidentifiedDisplayName = "Growth Shard",
+		unidentifiedResourceName = "옐로우라이브",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a second random bonus to an item with 1 bonus." },
+		identifiedDisplayName = "Growth Shard",
+		identifiedResourceName = "옐로우라이브",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a second random bonus to an item with 1 bonus." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 }
 
 -- Table for Official Overrides

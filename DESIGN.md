@@ -36,6 +36,19 @@ and exciting to see.
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
   come from any monster strong enough to roll them.
 
+## Crafting
+
+Crafting should feel like Path of Exile 2's currencies: shards that drop as loot and change an item's bonuses at
+random, so gear keeps improving between drops and there's a reason to keep every plain item.
+
+- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, matching its drop pillar.
+- Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
+  Results are random to start with; guaranteed options (choosing a bonus, locking one) can come later.
+- Shards are also the currency between players, so NPCs pay little for them.
+- Rarer shards drop less often and show a pillar of light in a color bonus gear doesn't use (green, then red for
+  the rarest).
+- For now the Artificer in the starter camp works on equipped items. A proper item window can come later.
+
 ## Direction
 
 - ARPG ideas in the spirit of Diablo 2 are welcome: random affixes on drops, elite and champion monsters, uniques

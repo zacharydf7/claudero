@@ -1,9 +1,8 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
-//= zeny coins (item 60000, which goes straight into zeny on pickup), potions, wings, and starter gear with 0-4 random
-//= bonuses (options from db/import/item_randomopt_db.yml). The number of bonuses sets the color of the pillar of light
-//= the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Tune the settings
-//= under OnInit.
+//= zeny coins (item 60000, which goes straight into zeny on pickup), potions, wings, crafting shards, and starter gear
+//= with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the pillar of light the client shows
+//= on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Tune the settings under OnInit.
 //============================================================
 
 -	script	Loot	-1,{
@@ -43,18 +42,7 @@ OnNPCKillEvent:
 			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
 			end;
 		}
-		if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON)
-			copyarray .@bonuses[0], .WeaponBonuses[0], getarraysize(.WeaponBonuses);
-		else
-			copyarray .@bonuses[0], .ArmorBonuses[0], getarraysize(.ArmorBonuses);
-		// Different bonuses, each with a random value in its range.
-		for (.@i = 0; .@i < .@count; .@i++) {
-			.@pick = rand(getarraysize(.@bonuses));
-			.@id[.@i] = .@bonuses[.@pick];
-			.@value[.@i] = rand(.BonusMin[.@id[.@i]], .BonusMax[.@id[.@i]]);
-			.@param[.@i] = 0;
-			deletearray .@bonuses[.@pick], 1;
-		}
+		callfunc "F_AddBonuses", getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON, .@id, .@value, .@count;
 		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
 	}
 	end;
@@ -63,11 +51,12 @@ OnInit:
 	.ZenyItem = 60000;		// zeny_item_id in conf/import/battle_conf.txt
 	.ZenyChance = 35;		// percent of kills that drop coins, worth 3-6 zeny per monster level, plus 5
 
-	// Red, Orange, Yellow, White and Blue Potions, Fly Wing and Butterfly Wing, each dropped by monsters in a level range.
-	setarray .Supplies,       501, 502, 503, 504, 505, 601, 602;
-	setarray .SupplyMinLevel,   1,  15,  35,  55,  40,   1,   1;
-	setarray .SupplyMaxLevel,  35,  55,  80, 999, 999, 999, 999;
-	setarray .SupplyChance,   500, 400, 300, 250, 100, 300, 100;	// out of 10000
+	// Red, Orange, Yellow, White and Blue Potions, Fly Wing, Butterfly Wing, and the crafting shards (crafting.txt):
+	// Awakening and Growth. Each drops from monsters in a level range.
+	setarray .Supplies,       501, 502, 503, 504, 505, 601, 602, 60001, 60002;
+	setarray .SupplyMinLevel,   1,  15,  35,  55,  40,   1,   1,     1,     1;
+	setarray .SupplyMaxLevel,  35,  55,  80, 999, 999, 999, 999,   999,   999;
+	setarray .SupplyChance,   500, 400, 300, 250, 100, 300, 100,   100,    40;	// out of 10000
 
 	// Starter gear, dropped unidentified (a Magnifier reveals its bonuses) by monsters up to .GearMaxLevel.
 	.GearMaxLevel = 30;
@@ -79,14 +68,5 @@ OnInit:
 
 	// Cumulative percent odds of rolling 0, 1, 2 and 3 bonuses; the rest roll 4.
 	setarray .BonusCountOdds, 55, 83, 95, 99;
-
-	// Random option IDs (db/import/item_randomopt_db.yml) and their value ranges, indexed by ID.
-	// 1 MaxHP, 2 MaxSP, 3-8 STR/AGI/VIT/INT/DEX/LUK, 17 ATK, 18 HIT, 19 MATK, 20 DEF, 21 MDEF, 22 FLEE, 24 CRIT.
-	setarray .WeaponBonuses, 3, 4, 5, 6, 7, 8, 17, 18, 19, 24;
-	setarray .ArmorBonuses, 1, 2, 3, 4, 5, 6, 7, 8, 20, 21, 22;
-	setarray .BonusMin[1], 10, 5, 1, 1, 1, 1, 1, 1;
-	setarray .BonusMax[1], 50, 20, 3, 3, 3, 3, 3, 3;
-	setarray .BonusMin[17], 2, 2, 2, 1, 1, 2, 0, 1;
-	setarray .BonusMax[17], 10, 8, 10, 3, 3, 8, 0, 3;
 	end;
 }
