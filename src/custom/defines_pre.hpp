@@ -9,6 +9,9 @@
  * For detailed guidance on these check http://rathena.org/wiki/SRC/config/
  **/
 
+// This client's Cash Shop expects each item's view sprite and equip location (for its preview) after the price;
+// without them it reads the item list misaligned.
+#define ENABLE_CASHSHOP_PREVIEW_PATCH
 
 
 #endif /* CONFIG_CUSTOM_DEFINES_PRE_HPP */
