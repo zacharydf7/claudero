@@ -610,6 +610,7 @@ Body:
     Weight: 50
     Script: |
       itemheal rand(45,65),0;
+      specialeffect2 EF_POTION1;
   - Id: 60011
     AegisName: Medium_Health_Potion
     Name: Medium Health Potion
@@ -618,6 +619,7 @@ Body:
     Weight: 80
     Script: |
       itemheal rand(175,235),0;
+      specialeffect2 EF_POTION1;
   - Id: 60012
     AegisName: Large_Health_Potion
     Name: Large Health Potion
@@ -626,6 +628,7 @@ Body:
     Weight: 100
     Script: |
       itemheal rand(325,405),0;
+      specialeffect2 EF_POTION1;
   - Id: 60013
     AegisName: Mana_Potion
     Name: Mana Potion
@@ -634,6 +637,7 @@ Body:
     Weight: 50
     Script: |
       itemheal 0,rand(20,30);
+      specialeffect2 EF_POTION5;
   - Id: 60014
     AegisName: Medium_Mana_Potion
     Name: Medium Mana Potion
@@ -642,6 +646,7 @@ Body:
     Weight: 80
     Script: |
       itemheal 0,rand(40,60);
+      specialeffect2 EF_POTION5;
   - Id: 60015
     AegisName: Large_Mana_Potion
     Name: Large Mana Potion
@@ -650,6 +655,7 @@ Body:
     Weight: 100
     Script: |
       itemheal 0,rand(70,100);
+      specialeffect2 EF_POTION5;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
