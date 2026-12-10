@@ -111,23 +111,24 @@ Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
 
 ## Card fusion
 
-Fusion cards are cards that fit any equipment (db/import/item_db.yml); npc/custom/loot.txt drops them and
-npc/custom/fusion.txt fuses weapons with them. Chances are per kill, before elite and Item Find boosts.
+Fusion cards are cards that fit any equipment (db/import/item_db.yml). Only their own monsters drop them, but
+npc/custom/loot.txt gives those monsters an extra roll, and npc/custom/fusion.txt fuses weapons with them. Chances are
+per kill of one of the card's monsters, before elite and Item Find boosts and on top of its usual 1 in 10,000.
 
-| Fusion card | Card | Monster level | Chance |
-| --- | --- | --- | --- |
-| 1 | Poring | 1+ | 1 in 1,000 |
-| 2 | Fabre | 1+ | 1 in 1,100 |
-| 3 | Drops | 1+ | 1 in 1,250 |
-| 4 | Lunatic | 10+ | 1 in 1,700 |
-| 5 | Chonchon | 15+ | 1 in 2,000 |
-| 6 | Picky | 20+ | 1 in 2,500 |
-| 7 | Willow | 30+ | 1 in 3,300 |
-| 8 | Thief Bug | 40+ | 1 in 5,000 |
-| 9 | Rocker | 50+ | 1 in 8,300 |
-| 10 | Hornet | 60+ | 1 in 12,500 |
-| 11 | Baby Desert Wolf | 70+ | 1 in 25,000 |
-| 12 | Roda Frog | 80+ | 1 in 50,000 |
+| Fusion card | Card | Chance |
+| --- | --- | --- |
+| 1 | Poring | 1 in 200 |
+| 2 | Fabre | 1 in 220 |
+| 3 | Drops | 1 in 250 |
+| 4 | Lunatic | 1 in 290 |
+| 5 | Chonchon | 1 in 330 |
+| 6 | Picky | 1 in 400 |
+| 7 | Willow | 1 in 500 |
+| 8 | Thief Bug | 1 in 670 |
+| 9 | Rocker | 1 in 830 |
+| 10 | Hornet | 1 in 1,000 |
+| 11 | Baby Desert Wolf | 1 in 1,250 |
+| 12 | Roda Frog | 1 in 2,000 |
 
 | Fused weapon | Weapon | Cards | Base | Own bonus (on top of the cards') |
 | --- | --- | --- | --- | --- |

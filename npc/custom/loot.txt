@@ -51,9 +51,16 @@ OnNPCKillEvent:
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true;
 	}
 
-	// Fusion cards: higher ones need stronger monsters and are rarer. The top four are announced.
+	// Fusion cards: an extra roll for each one on the monster's own drop list, so a card only comes from its own
+	// monsters. Higher ones are rarer, and the top four are announced.
+	getmobdrops(killedrid);
 	for (.@i = 0; .@i < getarraysize(.FusionCards); .@i++) {
-		if (.@level >= .FusionCardMinLevel[.@i] && rand(100000) < .FusionCardChance[.@i] * .@findboost / 100) {
+		.@own = 0;
+		for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+			if ($@MobDrop_item[.@d] == .FusionCards[.@i])
+				.@own = 1;
+		}
+		if (.@own && rand(10000) < .FusionCardChance[.@i] * .@findboost / 100) {
 			makeitem .FusionCards[.@i], 1, "this", .@x, .@y;
 			if (.@i >= 8)
 				announce strcharinfo(0) + " found a fusion card: " + getitemname(.FusionCards[.@i]) + " (" + (.@i + 1)
@@ -170,11 +177,9 @@ OnInit:
 	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999,   999,   999,   999,   999,   999;
 	setarray .SupplyChance,     600,   450,   350,   250,   200,   150, 300, 100,   100,    40,    15,    30,     5;	// out of 10000
 
-	// Fusion cards 1 to 12 (fusion.txt), each dropping from monsters of its minimum level and up, with a chance out
-	// of 100000.
-	setarray .FusionCards,        4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;
-	setarray .FusionCardMinLevel,    1,    1,    1,   10,   15,   20,   30,   40,   50,   60,   70,   80;
-	setarray .FusionCardChance,    100,   90,   80,   60,   50,   40,   30,   20,   12,    8,    4,    2;
+	// Fusion cards 1 to 12 (fusion.txt), each with a chance out of 10000 on top of its own monsters' usual card drop.
+	setarray .FusionCards,      4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;
+	setarray .FusionCardChance,   50,   45,   40,   35,   30,   25,   20,   15,   12,   10,    8,    5;
 
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
 	// one with .UniqueChance, picked at random among those whose minimum monster level it meets, and usually among those

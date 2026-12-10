@@ -2,7 +2,7 @@
 //= The Card Fuser in the starter camp fuses weapons with cards, in the spirit of Diablo 2's runewords (see
 //= DESIGN.md). A plain weapon (no bonuses) of a recipe's family, with the recipe's cards in order in its first slots
 //= and the rest empty, becomes the recipe's fused weapon (IDs 63000-63999 in db/import/item_db.yml), keeping its
-//= refine. The fusion cards are twelve common cards that fit any equipment, also dropped by npc/custom/loot.txt.
+//= refine. The fusion cards are twelve common cards that fit any equipment; npc/custom/loot.txt makes them drop more.
 //= Recipes are under OnInit.
 //============================================================
 

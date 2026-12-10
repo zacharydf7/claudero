@@ -101,8 +101,8 @@ Card fusion gives common cards a purpose and gives players recipes to work towar
 uses its own names, since not every player knows Diablo 2, and calls cards cards, as RO players know them.
 
 - Twelve common cards are fusion cards, numbered 1 to 12. They fit any equipment and still give their usual bonuses.
-  Besides their own monsters, any monster of a fusion card's level or higher can drop it, rarely: card 1 about once in
-  1,000 kills, card 12 once in 50,000, so they don't drop like candy. The top four are announced.
+  Only their own monsters drop them, as RO players expect, but more often than other cards: card 1 about once in
+  200 kills, card 12 once in 2,000, so they don't drop like candy. The top four are announced.
 - The Card Fuser turns a plain weapon of a recipe's family with its cards in order from the first slot into a named
   fused weapon: its own item with a stronger base's stats and sprite, the cards' bonuses and a bigger one of its own.
   It keeps the weapon's refine. Fused weapons never drop, and the Artificer won't change them.
