@@ -119,20 +119,82 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 
 ## Ideas
 
-Not built yet; noted so they aren't lost.
+Not built yet; noted so they aren't lost, and to be fleshed out over time.
 
-- Itemization plans, in this order: a corruption shard that either pushes an item past the normal limits or locks
-  it, and fused armor (a socketing service first). Unique charms with mechanics of their own could follow.
-- Map juicing, like Path of Exile's map device or Diablo 2 Resurrected's Terror Zones: an NPC where players spend
-  Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
-  one monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could
-  rotate a boosted map every hour.
+### Itemization
+
+- In this order: a corruption shard that either pushes an item past the normal limits or locks it, and fused armor
+  (a socketing service first). Unique charms with mechanics of their own could follow.
+- A reliquary, like Diablo 3's Kanai's Cube: sacrificing a unique teaches its mechanic for good, and a player keeps
+  up to three active, one each from a weapon, an armor piece and an accessory (Emberfang's explosions with
+  Gravedigger's skeletons and the Featherweight Bandana's Increase AGI, say). It gives duplicate uniques a use and
+  plays to their mechanics. The uniques generator could write each mechanic into a callable function as well as the
+  item script.
+
+### Nightmare and Hell maps
+
+Difficulty as places rather than a game-wide setting: harder versions of familiar maps, such as Prontera Field
+(Nightmare) or Payon Dungeon (Hell), so maps players outgrew become worth revisiting, as in Diablo 2.
+
+- Permanent copies, shared and always open with normal respawns. The client needs files for every map name, so the
+  client patch would ship copies of the chosen maps' files (and minimaps and display names) under new names. Private
+  instances need no client files but suit timed runs better (see Waystones).
+- Stronger monsters, in three ways that combine: new spawn lists with higher-level monsters from elsewhere; a custom
+  map setting (a server change) that multiplies the HP, damage and DEF of everything on the map; and more elites with
+  more modifiers.
+- New spawns are the fun part:
+  - Themed corruption: an overgrown Prontera Field (Nightmare) with Mandragoras, Floras and Hunter Flies among buffed
+    Porings, or Payon Dungeon (Hell) as a necropolis whose undead bring their own spellcasters.
+  - Corrupted versions of monsters (a Nightmare Poring) as new monster entries that reuse existing sprites, with
+    their own stats, element and skills; the client patch adds their names and sprites.
+  - Immunities like Diablo 2's Hell, which RO already has: monsters with level 4 elements (Ghost 4 shrugs off
+    Neutral, Fire 4 ignores Fire), forcing a second damage type or a weapon swap. Card fusion and elemental bonuses
+    matter more.
+  - A named champion roaming the map, rare MVP spawns, and invasions: an announced pack from another region.
+- Experience and loot scale with the difficulty: the per-map bexp and jexp settings for experience (say 150% in
+  Nightmare and 250% in Hell); loot.txt reading the map's difficulty for higher chances, a higher gear tier (a fifth
+  tier with bigger ranges in Hell), more bonuses per item and uniques and sets that drop only there; and a server
+  change to scale monsters' own drop lists, cards included, on those maps.
+- Hell versions of low-level maps scaled to levels 85 to 99, so Prontera Field (Hell) is endgame content.
+- Reached through a rift NPC or portal on the normal map, unlocked or just labeled with a recommended level.
+- A start: five or six iconic maps along the leveling path (Prontera Field, Payon Dungeon, the Orc Village or Geffen
+  fields, Glast Heim), each with Nightmare and Hell versions, with hand-made spawn lists before any automatic
+  scaling.
+- Open questions: open at any level or unlocked; whether death in Hell costs more; a few showcase maps or eventually
+  every major one.
+
+### Endgame
+
+- Waystones and a map device, like Path of Exile's maps: waystones of a map and a tier drop from elites and MVPs, and
+  the device opens a private instance of that map with modifiers (more elites, extra packs, elites with three or more
+  modifiers, casting monsters, no regeneration), each adding item find and experience. Clearing enough of it calls a
+  boss that drops a higher waystone. Shards could work on waystones, and corrupted waystones would fit the corruption
+  shard.
+- Pinnacle bosses, like Diablo 2's Uber Tristram: fragments from specific MVPs combine into a key for a fight against
+  buffed MVPs together (Baphomet with Dark Lord, say) that drops exclusive chase uniques.
+- Timed rifts, like Diablo 3's Greater Rifts or Diablo 4's Pit: a timed instance where a kill bar fills and calls a
+  guardian; each clear raises the next tier, with personal best times. Reuses the waystones' instances.
+- Map juicing, like Diablo 2 Resurrected's Terror Zones or Diablo 4's Helltide: an NPC where players spend Marks or
+  shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or one
+  monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could
+  rotate a boosted map every hour, with monsters scaled to the players and a currency that buys from a chest there.
+- Seasons and ladders don't pay off with two players.
+
+### Progression
+
+- Paragon levels after 99, like Diablo 4's Paragon board or Path of Exile's Atlas tree: experience past the cap keeps
+  filling a bar, and each fill gives a point to spend at an NPC on small permanent bonuses in branches that build to
+  keystones (Critical damage, more Critical damage, then crits restore SP).
+- Permanent progression outside gear: ranked perks bought with points, such as weight capacity, NPC shop discounts,
+  Max HP or SP, movement speed and extra storage. Points could come from a bestiary (kill milestones per monster
+  species, or per race for damage against that race) and from very rare tome drops. Combat perks should stay small
+  and capped since they stack with everything (movement speed at about +10%); quality-of-life perks can be generous.
+  They could apply in OnPCStatCalcEvent, which takes the same bonuses as gear. Quality-of-life perks might be shared
+  across an account and combat perks kept per character.
+- Mercenaries like Diablo 2's hirelings: pre-renewal's Mercenary scrolls with auras of their own, or one charm each.
+
+### Other
+
 - More storage from the Cash Shop. Storage already holds 600 items; rAthena can add whole extra storages
   (conf/inter_server.yml, opened with openstorage2), which a Cash Shop item could unlock for the account. Growing
   one storage's size per account would need a server change.
-- Permanent progression outside gear: ranked perks bought with points, such as weight capacity, NPC shop discounts,
-  Max HP or SP, movement speed and extra storage. Points could come from a bestiary (kill milestones per monster
-  species) and from very rare tome drops. Combat perks should stay small and capped since they stack with everything
-  (movement speed at about +10%); quality-of-life perks can be generous. They could apply in OnPCStatCalcEvent, which
-  takes the same bonuses as gear. Quality-of-life perks might be shared across an account and combat perks kept per
-  character.
