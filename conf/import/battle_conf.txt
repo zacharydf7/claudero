@@ -14,13 +14,13 @@ item_rate_common: 300
 item_rate_heal: 300
 item_rate_use: 300
 item_rate_equip: 200
-// Card drop rate (keep modest; cards are very rare by design)
-item_rate_card: 100
+// Cards drop at 0.1% from normal monsters, 0.5% from minibosses and 1% from MVPs (CARDS.md)
+item_rate_card: 1000
 // Boss/MVP-specific drops (leave near official to preserve value)
 item_rate_common_boss: 200
 item_rate_common_mvp: 100
-item_rate_card_boss: 100
-item_rate_card_mvp: 100
+item_rate_card_boss: 5000
+item_rate_card_mvp: 10000
 
 // --- Quality of life ---
 // Max characters that drop is calculated against; leave defaults otherwise.

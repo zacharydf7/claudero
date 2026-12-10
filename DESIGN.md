@@ -101,14 +101,21 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - The Salvager breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the dust
   for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
 
+## Cards
+
+Cards should stay worth wanting next to uniques and rolled gear. Every card drops at 0.1% from normal monsters, 0.5%
+from minibosses and 1% from MVPs, ten to a hundred times the official rate. A pass over every card, tracked in
+[CARDS.md](CARDS.md), makes each worth about two or three top rolls of its monster's tier, often with a new mechanic
+instead of bigger numbers, and brings boss and MVP cards closer to a unique.
+
 ## Card Fusion
 
 Card fusion gives common cards a purpose and gives players recipes to work toward, like Diablo 2's runewords. It
 uses its own names, since not every player knows Diablo 2, and calls cards cards, as RO players know them.
 
 - Twelve common cards are fusion cards, numbered 1 to 12. They fit any equipment and still give their usual bonuses.
-  Only their own monsters drop them, as RO players expect, but more often than other cards: card 1 about once in
-  200 kills, card 12 once in 2,000, so they don't drop like candy. The top four are announced.
+  Only their own monsters drop them, as RO players expect, but more often than other cards: an extra chance on top
+  of every card's 0.1% makes card 1 drop about once in 170 kills and card 12 once in 670. The top four are announced.
 - The Card Fuser turns a plain weapon of a recipe's family with its cards in order from the first slot into a named
   fused weapon: its own item with a stronger base's stats and sprite, the cards' bonuses and a bigger one of its own.
   It keeps the weapon's refine. Fused weapons never drop, and the Artificer won't change them.

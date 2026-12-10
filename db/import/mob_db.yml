@@ -1199,3 +1199,6 @@ Body:
         Rate: 100
       - Item: Elunium
         Rate: 2600
+      - Item: Moonlight_Flower_Card
+        Rate: 1
+        StealProtected: true

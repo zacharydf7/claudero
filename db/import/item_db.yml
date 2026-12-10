@@ -3957,6 +3957,132 @@ Body:
       Shoes: true
       Both_Accessory: true
 
+  # Cards reworked in the card pass (CARDS.md). Their client descriptions are in tbl_override in
+  # client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 4020
+    Script: |
+      bonus2 bAddEff,Eff_Blind,1000;
+      bonus2 bHPDrainRate,100,5;
+  - Id: 4022
+    Script: |
+      bonus bVit,4;
+      bonus2 bResEff,Eff_Poison,5000;
+  - Id: 4025
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddEff,Eff_Stun,500;
+  - Id: 4029
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bCritical,10;
+  - Id: 4030
+    Script: |
+      bonus2 bAddEle,Ele_Wind,25;
+      bonus3 bAutoSpell,"WZ_EARTHSPIKE",3,50;
+  - Id: 4033
+    Script: |
+      skill "TF_DETOXIFY",1;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus2 bSubEle,Ele_Poison,20;
+  - Id: 4034
+    Script: |
+      bonus bDex,4;
+      bonus bHit,5;
+  - Id: 4037
+    Script: |
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,1000;
+      bonus3 bAutoSpell,"TF_POISON",5,50;
+  - Id: 4038
+    Script: |
+      bonus bHPrecovRate,100;
+      bonus bMaxHP,400;
+  - Id: 4040
+    Script: |
+      skill "AL_TELEPORT",1;
+      bonus bAgi,2;
+      bonus bFlee,5;
+  - Id: 4042
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bDef,4;
+      bonus bShortWeaponDamageReturn,5;
+  - Id: 4043
+    Script: |
+      bonus bBaseAtk,40;
+  - Id: 4044
+    Script: |
+      skill "TF_HIDING",1;
+      bonus bAgi,2;
+      bonus bFlee2,3;
+  - Id: 4048
+    Script: |
+      skill "TF_POISON",5;
+      bonus2 bAddEff,Eff_Poison,300;
+  - Id: 4052
+    Script: |
+      bonus bInt,4;
+      bonus bMaxSP,80;
+  - Id: 4074
+    Script: |
+      bonus2 bSubRace,RC_Insect,30;
+      bonus bMaxHP,300;
+  - Id: 4079
+    Script: |
+      bonus bStr,5;
+      bonus bBaseAtk,10;
+  - Id: 4080
+    Script: |
+      bonus2 bAddRace,RC_Fish,30;
+      bonus2 bAddEle,Ele_Water,15;
+  - Id: 4086
+    Script: |
+      bonus bCritical,15;
+      bonus bCritAtkRate,10;
+  - Id: 4090
+    Script: |
+      bonus2 bResEff,Eff_Stone,10000;
+      bonus2 bResEff,Eff_Freeze,5000;
+      bonus2 bSubRace,RC_Undead,15;
+      bonus bDef,2;
+  - Id: 4094
+    Script: |
+      bonus bLongAtkRate,20;
+      bonus bHit,10;
+  - Id: 4098
+    Script: |
+      bonus bDefEle,Ele_Wind;
+      bonus bDef,2;
+      bonus bMaxHPrate,5;
+  - Id: 4100
+    Script: |
+      bonus bMaxSPrate,20;
+      bonus bSPrecovRate,30;
+  - Id: 4103
+    Script: |
+      skill "MG_SIGHT",1;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+  - Id: 4131
+    Script: |
+      bonus bSpeedRate,25;
+      bonus bAgi,5;
+      bonus bFlee,10;
+  - Id: 4183
+    Script: |
+      bonus bStr,6;
+      bonus2 bAddRace,RC_Brute,20;
+  - Id: 4212
+    Script: |
+      bonus bStr,2;
+      bonus3 bAutoSpell,"SM_BASH",5,50;
+      bonus2 bAddSkillBlow,"SM_BASH",5;
+  - Id: 4303
+    Script: |
+      bonus bFlee,20;
+      if (readparam(bStr) >= 60) bonus bBaseAtk,40;
+      if (readparam(bVit) >= 60) bonus bMaxHPrate,6;
+      if (readparam(bLuk) >= 60) bonus bCritical,6;
+
   # Fused weapons: the Card Fuser (npc/custom/fusion.txt) makes one from a plain weapon of its family with its cards
   # in order in the first slots. Each has its own base's stats and sprite, its cards' bonuses and its own. IDs
   # 63000-63999 (crafting.txt refuses that range); they never drop.
