@@ -86,3 +86,6 @@ Not built yet; noted so they aren't lost.
   Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
   one monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could
   rotate a boosted map every hour.
+- More storage from the Cash Shop. Storage already holds 600 items; rAthena can add whole extra storages
+  (conf/inter_server.yml, opened with openstorage2), which a Cash Shop item could unlock for the account. Growing
+  one storage's size per account would need a server change.
