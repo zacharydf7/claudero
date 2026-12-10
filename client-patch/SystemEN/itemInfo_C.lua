@@ -50,6 +50,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60003] = {
+		unidentifiedDisplayName = "Ascension Shard",
+		unidentifiedResourceName = "그레이트네이쳐",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a random bonus to an item with 2 to 4 bonuses." },
+		identifiedDisplayName = "Ascension Shard",
+		identifiedResourceName = "그레이트네이쳐",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a random bonus to an item with 2 to 4 bonuses." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60004] = {
+		unidentifiedDisplayName = "Turmoil Shard",
+		unidentifiedResourceName = "미스틱프로즌",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to remove a random bonus from an item and roll a new one." },
+		identifiedDisplayName = "Turmoil Shard",
+		identifiedResourceName = "미스틱프로즌",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to remove a random bonus from an item and roll a new one." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60005] = {
+		unidentifiedDisplayName = "Radiant Shard",
+		unidentifiedResourceName = "프레임하트",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to reroll the values of all of an item's bonuses." },
+		identifiedDisplayName = "Radiant Shard",
+		identifiedResourceName = "프레임하트",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to reroll the values of all of an item's bonuses." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 }
 
 -- Table for Official Overrides

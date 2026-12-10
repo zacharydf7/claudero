@@ -42,7 +42,7 @@ prontera,165,193,3	script	Artificer#camp	63,{
 	mes "Your " + getequipname(.@slot) + " is " + .@rarity$ + ", with " + .@count + (.@count == 1 ? " bonus." : " bonuses.");
 	mes "Which shard should I use?";
 	next;
-	setarray .@shards, 60001, 60002;
+	setarray .@shards, 60001, 60002, 60003, 60004, 60005;
 	for (.@i = 0; .@i < getarraysize(.@shards); .@i++)
 		.@shardmenu$ += getitemname(.@shards[.@i]) + " (you have " + countitem(.@shards[.@i]) + "):";
 	.@pick = select(.@shardmenu$ + "Never mind") - 1;
@@ -50,11 +50,27 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		close;
 	.@shard = .@shards[.@pick];
 
-	// Awakening Shard: Normal to Magic. Growth Shard: a second bonus on a Magic item.
-	if (.@shard == 60001 && .@count != 0 || .@shard == 60002 && .@count != 1) {
+	// Items hold up to 5 bonuses, one per random option slot.
+	switch (.@shard) {
+	case 60001: // Awakening: Normal to Magic
+		.@usable = .@count == 0;
+		.@rule$ = "an item with no bonuses";
+		break;
+	case 60002: // Growth: a second bonus on a Magic item
+		.@usable = .@count == 1;
+		.@rule$ = "an item with exactly 1 bonus";
+		break;
+	case 60003: // Ascension: another bonus, Magic to Rare and beyond
+		.@usable = .@count >= 2 && .@count < 5;
+		.@rule$ = "an item with 2 to 4 bonuses";
+		break;
+	default: // Turmoil: reroll one bonus; Radiant: reroll every bonus's value
+		.@usable = .@count >= 1;
+		.@rule$ = "an item with bonuses";
+	}
+	if (!.@usable) {
 		mes "[Artificer]";
-		mes .@shard == 60001 ? "An Awakening Shard only works on an item with no bonuses."
-			: "A Growth Shard only works on an item with exactly 1 bonus.";
+		mes "A " + getitemname(.@shard) + " only works on " + .@rule$ + ".";
 		close;
 	}
 	if (countitem(.@shard) < 1) {
@@ -68,11 +84,24 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		close;
 	}
 
-	callfunc "F_AddBonuses", getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON, .@id, .@value, 1;
+	.@weapon = getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON;
+	if (.@shard == 60004) {
+		.@removed = rand(.@count);
+		deletearray .@id[.@removed], 1;
+		deletearray .@value[.@removed], 1;
+		callfunc "F_AddBonuses", .@weapon, .@id, .@value, 1;
+	} else if (.@shard == 60005) {
+		for (.@i = 0; .@i < .@count; .@i++)
+			.@value[.@i] = callfunc("F_BonusValue", .@id[.@i]);
+	} else
+		callfunc "F_AddBonuses", .@weapon, .@id, .@value, 1;
 	delitem .@shard, 1;
-	setrandomoption(.@slot, .@count, .@id[.@count], .@value[.@count], 0);
+	// No shard lowers the number of bonuses, so rewriting the slots in use leaves no stale ones.
+	.@count = getarraysize(.@id);
+	for (.@i = 0; .@i < .@count; .@i++)
+		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artificer]";
-	mes "Done. It has " + (.@count + 1) + (.@count == 0 ? " bonus" : " bonuses") + " now. Take a look.";
+	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
 	close;
 }

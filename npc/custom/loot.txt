@@ -52,11 +52,11 @@ OnInit:
 	.ZenyChance = 35;		// percent of kills that drop coins, worth 3-6 zeny per monster level, plus 5
 
 	// Red, Orange, Yellow, White and Blue Potions, Fly Wing, Butterfly Wing, and the crafting shards (crafting.txt):
-	// Awakening and Growth. Each drops from monsters in a level range.
-	setarray .Supplies,       501, 502, 503, 504, 505, 601, 602, 60001, 60002;
-	setarray .SupplyMinLevel,   1,  15,  35,  55,  40,   1,   1,     1,     1;
-	setarray .SupplyMaxLevel,  35,  55,  80, 999, 999, 999, 999,   999,   999;
-	setarray .SupplyChance,   500, 400, 300, 250, 100, 300, 100,   100,    40;	// out of 10000
+	// Awakening, Growth, Ascension, Turmoil and Radiant. Each drops from monsters in a level range.
+	setarray .Supplies,       501, 502, 503, 504, 505, 601, 602, 60001, 60002, 60003, 60004, 60005;
+	setarray .SupplyMinLevel,   1,  15,  35,  55,  40,   1,   1,     1,     1,     1,     1,     1;
+	setarray .SupplyMaxLevel,  35,  55,  80, 999, 999, 999, 999,   999,   999,   999,   999,   999;
+	setarray .SupplyChance,   500, 400, 300, 250, 100, 300, 100,   100,    40,    15,    30,     5;	// out of 10000
 
 	// Starter gear, dropped unidentified (a Magnifier reveals its bonuses) by monsters up to .GearMaxLevel.
 	.GearMaxLevel = 30;
