@@ -62,7 +62,8 @@ and exciting to see.
   Heart (armor, life), Stride (shoes, speed), Whisper (earring, spellcasting) and Star (pendant, fortune). Each has
   its own bonus pool, drops in the monster's tier with 1 to 3 bonuses, and works with the Artificer and Salvager.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
-  potions, so loot doesn't flood the market with valuable ones like Blue Potions.
+  potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions drop often enough to carry
+  a hunt early on, and Magnifiers nearly as often as gear, so finds can be identified in the field.
 
 ## Elites
 
