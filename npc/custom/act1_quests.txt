@@ -126,10 +126,11 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 	}
 	end;
 
-// S_Task <index>: starts quest <index> or reminds the player of it.
+// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
+// quest's ID comes from its index: the act's quests are numbered from 90001 in order.
 S_Task:
 	.@q = getarg(0);
-	.@quest = .@quests[.@q];
+	.@quest = 90001 + .@q;
 	.@started = checkquest(.@quest) == 1;
 	mes "[Camp Elder]";
 	switch (.@q) {
