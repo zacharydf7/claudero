@@ -1253,3 +1253,179 @@ Body:
       - Item: Vagabond_Wolf_Card
         Rate: 1
         StealProtected: true
+  # Act 2's bosses (npc/custom/act2.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
+  # The Embalmer, the Ancient Mummy in charge of the crypt off Sunscorch Flats: raises Mummies (mob_skill_db.txt).
+  - Id: 31003
+    AegisName: A2_EMBALMER
+    Name: Embalmer
+    Level: 40
+    Hp: 9000
+    BaseExp: 1200
+    JobExp: 800
+    Attack: 280
+    Attack2: 360
+    Defense: 15
+    MagicDefense: 15
+    Str: 40
+    Agi: 25
+    Vit: 40
+    Int: 20
+    Dex: 60
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 1772
+    AttackMotion: 120
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Embalmers_Wrappings
+        Rate: 2000
+      - Item: Rotten_Bandage
+        Rate: 5000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 300
+  # The Hive Mother, a Maya at the bottom of the Burrow: hatches Porcellios and drops Heaven's Drive on those who keep
+  # their distance.
+  - Id: 31004
+    AegisName: A2_HIVE_MOTHER
+    Name: Hive Mother
+    Level: 48
+    Hp: 16000
+    BaseExp: 2400
+    JobExp: 1600
+    Attack: 380
+    Attack2: 480
+    Defense: 30
+    MagicDefense: 20
+    Str: 60
+    Agi: 50
+    Vit: 50
+    Int: 50
+    Dex: 70
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 864
+    AttackMotion: 1000
+    ClientAttackMotion: 624
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Hive_Mothers_Carapace
+        Rate: 2000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 800
+      - Item: Old_Blue_Box
+        Rate: 400
+  # Old Sawtooth, the Alligator a player on the Poisoned Spring quest draws out at the Mirage Oasis.
+  - Id: 31005
+    AegisName: A2_SAWTOOTH
+    Name: Old Sawtooth
+    Level: 50
+    Hp: 14000
+    BaseExp: 2600
+    JobExp: 1800
+    Attack: 450
+    Attack2: 560
+    Defense: 15
+    MagicDefense: 10
+    Str: 60
+    Agi: 45
+    Vit: 60
+    Int: 10
+    Dex: 69
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 540
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 500
+  # Act 2's boss, the Osiris scaled down to the end of the act and burning: fire spells, Meteor Storm and Mummies.
+  - Id: 31006
+    AegisName: A2_SUN_KING
+    Name: Sun King
+    Level: 56
+    Hp: 60000
+    BaseExp: 6000
+    JobExp: 4000
+    MvpExp: 3000
+    Attack: 500
+    Attack2: 800
+    Defense: 20
+    MagicDefense: 30
+    Str: 60
+    Agi: 60
+    Vit: 50
+    Int: 70
+    Dex: 80
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 192
+    DamageMotion: 384
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 3000
+      - Item: Yggdrasilberry
+        Rate: 2000
+    Drops:
+      - Item: Sun_Kings_Crown
+        Rate: 2500
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Old_Blue_Box
+        Rate: 2000
+      - Item: Old_Card_Album
+        Rate: 50

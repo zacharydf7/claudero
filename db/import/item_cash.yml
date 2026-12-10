@@ -286,10 +286,16 @@ Body:
         Price: 250
       - Item: Desperados_Spurs
         Price: 250
+      - Item: Embalmers_Wrappings
+        Price: 250
       - Item: Starforged_Mantle
         Price: 275
+      - Item: Hive_Mothers_Carapace
+        Price: 290
       - Item: Mitre_Of_Absolution
         Price: 300
+      - Item: Sun_Kings_Crown
+        Price: 330
       - Item: Ghostweave_Mantle
         Price: 350
       - Item: Ironbound_Mail

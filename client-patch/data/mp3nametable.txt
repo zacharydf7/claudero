@@ -1501,4 +1501,17 @@ a1_dun01.rsw#bgm\\135.mp3#
 a1_dun02.rsw#bgm\\80.mp3#
 a1_dun03.rsw#bgm\\80.mp3#
 a1_dun04.rsw#bgm\\166.mp3#
+a2_camp.rsw#bgm\\171.mp3#
+a2_fild01.rsw#bgm\\172.mp3#
+a2_crypt.rsw#bgm\\113.mp3#
+a2_fild02.rsw#bgm\\105.mp3#
+a2_hive01.rsw#bgm\\136.mp3#
+a2_hive02.rsw#bgm\\136.mp3#
+a2_fild03.rsw#bgm\\105.mp3#
+a2_fild04.rsw#bgm\\105.mp3#
+a2_fild05.rsw#bgm\\105.mp3#
+a2_dun01.rsw#bgm\\106.mp3#
+a2_dun02.rsw#bgm\\106.mp3#
+a2_dun03.rsw#bgm\\106.mp3#
+a2_dun04.rsw#bgm\\82.mp3#
 // --- End of custom maps ---

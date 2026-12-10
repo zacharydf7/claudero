@@ -26,10 +26,10 @@ a1_dun04	mapflag	loadevent
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
 // somewhere. Where the originals' neighbors aren't part of the act, exits are paired across the act instead.
 
-// The camp's south gate also takes back those who came by Spore Hollow's north road (F_A1SharedExit below).
+// The camp's south gate also takes back those who came by Spore Hollow's north road (F_ActSharedExit in acts.txt).
 a1_camp,81,18,0	script	a1_camp_fild01	HIDDEN_WARP_NPC,5,2,{
 OnTouch:
-	callfunc "F_A1SharedExit", "a1_fild01", 22, 75;
+	callfunc "F_ActSharedExit", "a1_fild01", 22, 75;
 	end;
 }
 a1_fild01,17,75,0	warp	a1_fild01_camp	1,1,a1_camp,81,22
@@ -42,7 +42,7 @@ a1_fild03,16,175,0	warp	a1_fild03_den	2,4,a1_den,183,11
 // The road north, to Payon on the original, leads back to camp, whose south gate brings the player back here.
 a1_fild02,333,360,0	script	a1_fild02_camp	HIDDEN_WARP_NPC,5,3,{
 OnTouch:
-	callfunc "F_A1Door", "a1_camp", 81, 22, "a1_fild02", 333, 356;
+	callfunc "F_ActDoor", "a1_camp", 81, 22, "a1_fild02", 333, 356;
 	end;
 }
 a1_fild02,278,14,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
@@ -59,7 +59,7 @@ a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
 // Also the way back to the camp's cave for those who came through it.
 a1_dun01,40,14,0	script	a1_dun01_fild04	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
-	callfunc "F_A1SharedExit", "a1_fild04", 376, 290;
+	callfunc "F_ActSharedExit", "a1_fild04", 376, 290;
 	end;
 }
 // The cave's only marked exit leads down into the tomb. Its way out is where players arrive from the Haunted Woods.
@@ -75,36 +75,15 @@ a1_dun04,165,35,0	warp	a1_dun04_dun03	1,1,a1_dun03,165,266
 a1_camp,36,131,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
 	if (#A1Hollows)
-		callfunc "F_A1Door", "a1_dun01", 40, 20, "a1_camp", 39, 131;
+		callfunc "F_ActDoor", "a1_dun01", 40, 20, "a1_camp", 39, 131;
 	else
 		dispbottom "Something stirs deep in the cave. Find the Moonlit Hollows through the Haunted Woods first.";
 	end;
 }
 
 // Two exits are shared by two ways in: the camp's south gate (Greenwood Road and Spore Hollow's north road) and the
-// Moonlit Hollows' entrance (the Haunted Woods and the camp's cave). The second way in is a door that remembers where
-// the player came from, and the shared exit takes them back there, so every way leads back the way it came. Arriving
-// on any other Act 1 map forgets it (Act 1's OnPCLoadMapEvent).
-
-// Warps to map getarg(0) at getarg(1), getarg(2), and keeps getarg(3) at getarg(4), getarg(5) as the way back.
-function	script	F_A1Door	{
-	@a1_backmap$ = getarg(0);
-	@a1_back$ = getarg(3) + " " + getarg(4) + " " + getarg(5);
-	warp getarg(0), getarg(1), getarg(2);
-	return;
-}
-
-// Warps back the way the player came in through a door, or else to map getarg(0) at getarg(1), getarg(2).
-function	script	F_A1SharedExit	{
-	if (@a1_backmap$ != strcharinfo(3)) {
-		warp getarg(0), getarg(1), getarg(2);
-		return;
-	}
-	explode(.@back$, @a1_back$, " ");
-	@a1_backmap$ = "";
-	warp .@back$[0], atoi(.@back$[1]), atoi(.@back$[2]);
-	return;
-}
+// Moonlit Hollows' entrance (the Haunted Woods and the camp's cave). The second way in is a door (F_ActDoor in
+// acts.txt) that remembers where the player came from, and the shared exit (F_ActSharedExit) takes them back there.
 
 //===== Spawns ===============================================
 
@@ -171,7 +150,7 @@ a1_dun04,0,0	monster	Bon Gun	1188,15
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
 
 //===== Areas ================================================
-// Shows an area's name and level range when a player enters it. The $@A1 arrays are shared with the waypoints.
+// Act 1's areas and waypoints, for the area banners and waypoints in acts.txt.
 
 -	script	Act 1	-1,{
 	end;
@@ -192,72 +171,14 @@ OnInit:
 	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38;
 	end;
 
+// The camp's cave opens once the account has been in the Moonlit Hollows.
 OnPCLoadMapEvent:
-	.@map$ = strcharinfo(3);
-	if (.@map$ != @a1_backmap$)
-		@a1_backmap$ = "";
-	if (.@map$ == @a1_area$)
-		end;
-	@a1_area$ = .@map$;
-	if (.@map$ == "a1_dun01")
+	if (strcharinfo(3) == "a1_dun01")
 		#A1Hollows = 1;
-	.@i = inarray($@A1Maps$, .@map$);
-	if (.@i < 0)
-		end;
-	announce $@A1Names$[.@i] + callfunc("F_A1Levels", .@i), bc_self, 0xFFE070;
 	end;
-}
-
-// The level range shown after area .@i's name, or nothing for the camp.
-function	script	F_A1Levels	{
-	.@i = getarg(0);
-	return $@A1MinLevel[.@i] ? "  (Level " + $@A1MinLevel[.@i] + "-" + $@A1MaxLevel[.@i] + ")" : "";
 }
 
 //===== Waypoints ============================================
-// Like Diablo 2's: walking up to a waypoint stone discovers it for the whole account (#A1Waypoints; the camp's is
-// known from the start), and clicking any stone travels to any discovered one, or to Prontera. Areas that suit the
-// player's level are listed first.
-
--	script	Waypoint	-1,{
-	.@here = atoi(strnpcinfo(2));
-	#A1Waypoints |= 1 | 1 << .@here;
-	// Two passes: waypoints whose area suits BaseLevel first, then the rest, each in the act's order.
-	for (.@pass = 0; .@pass < 2; .@pass++) {
-		for (.@a = 0; .@a < getarraysize($@A1Maps$); .@a++) {
-			.@w = inarray($@A1WaypointMaps$, $@A1Maps$[.@a]);
-			if (.@w < 0 || !(#A1Waypoints & 1 << .@w) || .@w == .@here)
-				continue;
-			.@suits = $@A1MinLevel[.@a] && BaseLevel >= $@A1MinLevel[.@a] && BaseLevel <= $@A1MaxLevel[.@a];
-			if (.@suits == .@pass)
-				continue;
-			.@choice[.@n] = .@w;
-			.@menu$[.@n] = $@A1Names$[.@a] + callfunc("F_A1Levels", .@a);
-			.@n++;
-		}
-	}
-	.@menu$[.@n] = "Prontera";
-	.@menu$[.@n + 1] = "Cancel";
-	mes "[Waypoint]";
-	mes "Where to?";
-	.@pick = select(implode(.@menu$, ":")) - 1;
-	close2;
-	if (.@pick < .@n)
-		warp $@A1WaypointMaps$[.@choice[.@pick]], $@A1WaypointX[.@choice[.@pick]], $@A1WaypointY[.@choice[.@pick]];
-	else if (.@pick == .@n)
-		warp "prontera", 156, 187;
-	end;
-
-OnTouch:
-	.@here = atoi(strnpcinfo(2));
-	if (#A1Waypoints & 1 << .@here)
-		end;
-	#A1Waypoints |= 1 | 1 << .@here;
-	dispbottom "Waypoint discovered: you can now travel here from any waypoint.";
-	specialeffect2 EF_ANGEL2;
-	end;
-}
-
 // The name after # is the waypoint's bit in #A1Waypoints.
 a1_camp,66,132,4	duplicate(Waypoint)	Waypoint#0	1_JOURNEY_STONE_F,3,3
 a1_fild02,375,204,4	duplicate(Waypoint)	Waypoint#1	1_JOURNEY_STONE_F,3,3

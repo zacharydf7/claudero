@@ -1866,6 +1866,39 @@ tbl_custom = {
 		ClassNum = 1,
 		costume = false
 	},
+	[61173] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Embalmer's Wrappings",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Still damp with the oils he kept for his own burial.", "^C47A00Max HP +8%^000000", "^C47A00Damage taken from Undead monsters -15%^000000", "^C47A00Kills have a 15% chance to raise a Mummy that fights for you for 30 seconds (up to 3)^000000", "^C47A00VIT +3~6^000000", "^C47A00Max HP +200~400^000000", "^C47A00Natural HP recovery +15~25%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61174] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hive Mother's Carapace",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Something still scratches at it from the inside.", "^C47A00DEF +3^000000", "^C47A00Damage taken from Insect monsters -20%^000000", "^C47A00When hit, 10% chance to cast Heaven's Drive Lv 3 at the attacker^000000", "^C47A00Kills have a 10% chance to hatch a Giant Hornet that fights for you for 20 seconds (up to 2)^000000", "^C47A00VIT +3~6^000000", "^C47A00DEF +3~6^000000", "^C47A00Melee physical damage taken -3~6%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 48^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61175] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sun King's Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It is warm, and it never cools.", "^C47A00All stats +3^000000", "^C47A00Attacks have a 3% chance to cast Meteor Storm Lv 3 at the target^000000", "^C47A00Kills have a 20% chance to burst into sunfire, casting Fire Ball Lv 5 on up to 5 monsters nearby^000000", "^C47A00ATK +3~6%^000000", "^C47A00MATK +3~6%^000000", "^C47A00Experience from monsters +5~10%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC Male Only" },
+		slotCount = 0,
+		ClassNum = 45,
+		costume = false
+	},
 	-- End of skill uniques.
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",

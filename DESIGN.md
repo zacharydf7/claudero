@@ -166,12 +166,18 @@ to the next, so a new player always knows where to go and never has to look up a
 - Each area shows its name and level range when a player walks in.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the discovered ones, listing the areas that suit the player's level first.
-  `@go camp` returns to Hunter's Rest.
+  `@go camp` returns to Hunter's Rest, and `@go dune` to Dunewatch.
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward
   worth the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the
   Wolfrun Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest
   window counts their kills. A "!" over an NPC, with a yellow dot on the minimap, marks a quest to pick up or a
   place to act on one, and a "?" marks a finished quest to hand in.
+- Act 2 is a desert for levels 33 to 56. Once an account has beaten the Moonlit Lady, the Caravan Masters travel
+  between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
+  Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with
+  the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its maps are clones of less familiar ones, so the
+  act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
+  Embalmer for a skill point, the Hive Mother for a unique, Old Sawtooth for a set item, and the Sun King.
 
 ## Direction
 

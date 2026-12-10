@@ -226,6 +226,21 @@ OnNPCKillEvent:
 		if (countspiritball() < 10)
 			addspiritball 1, 600000;
 	}
+	// Embalmer's Wrappings
+	if (isequipped(61173)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueSummon", "@mummies", 3, 1041, 30000;
+	}
+	// Hive Mother's Carapace
+	if (isequipped(61174)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueSummon", "@hornets", 2, 1303, 20000;
+	}
+	// Sun King's Crown
+	if (isequipped(61175)) {
+		if (rand(100) < 20)
+			callfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;
+	}
 	// End of skill uniques' kills.
 
 	// Full sets (db/import/item_db.yml, IDs 62000-62999)
@@ -584,6 +599,9 @@ OnInit:
 	.Rolls$[61170] = "4 4 6 22 6 12 23 2 4";
 	.Rolls$[61171] = "6 5 8 14 6 10 2 60 100";
 	.Rolls$[61172] = "5 4 7 1 300 500 17 15 25";
+	.Rolls$[61173] = "5 3 6 1 200 400 11 15 25";
+	.Rolls$[61174] = "5 3 6 20 3 6 220 3 6";
+	.Rolls$[61175] = "13 3 6 14 3 6 242 5 10";
 	// End of skill uniques' rolls.
 	end;
 }

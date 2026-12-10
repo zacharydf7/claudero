@@ -2152,6 +2152,7 @@ ACMD_FUNC(go)
 		{ MAP_ECLAGE,      110,  39 }, // 35=Eclage
 		{ MAP_LASAGNA,     193, 182 }, // 36=Lasagna
 		{ "a1_camp",       66, 128 }, // 37=Hunter's Rest, the Act 1 camp
+		{ "a2_camp",      334, 204 }, // 38=Dunewatch, the Act 2 camp
 	};
 
 	nullpo_retr(-1, sd);
@@ -2273,6 +2274,8 @@ ACMD_FUNC(go)
 		town = 35;
 	} else if (strncmp(map_name, "lasagna", 2) == 0) {
 		town = 36;
+	} else if (strncmp(map_name, "camp2", 5) == 0 || strncmp(map_name, "dune", 4) == 0) {
+		town = 38;
 	} else if (strncmp(map_name, "camp", 4) == 0 || strncmp(map_name, "hunter", 4) == 0 || strncmp(map_name, "rest", 4) == 0) {
 		town = 37;
 	}

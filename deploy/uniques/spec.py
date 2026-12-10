@@ -814,6 +814,28 @@ OnLastBreath:
 	if (!isdead())
 		percentheal 50, 0;
 	end;'''),
+
+    # Act 2's bosses (npc/custom/act2.txt), which drop them far more often than other monsters do.
+    Unique(61173, "Embalmer's Wrappings", 2503, 40, [], 'Still damp with the oils he kept for his own burial.', [
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Undead monsters -15%', 'bonus2 bSubRace,RC_Undead,15;'),
+        ('Kills have a 15% chance to raise a Mummy that fights for you for 30 seconds (up to 3)', None),
+    ], [(5, 3, 6), (1, 200, 400), (11, 15, 25)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@mummies", 3, 1041, 30000;'),
+    Unique(61174, "Hive Mother's Carapace", 2103, 48, [], 'Something still scratches at it from the inside.', [
+        ('DEF +3', 'bonus bDef,3;'),
+        ('Damage taken from Insect monsters -20%', 'bonus2 bSubRace,RC_Insect,20;'),
+        ("When hit, 10% chance to cast Heaven's Drive Lv 3 at the attacker",
+         'bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",3,100;'),
+        ('Kills have a 10% chance to hatch a Giant Hornet that fights for you for 20 seconds (up to 2)', None),
+    ], [(5, 3, 6), (20, 3, 6), (220, 3, 6)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@hornets", 2, 1303, 20000;'),
+    Unique(61175, "Sun King's Crown", 2235, 56, [], 'It is warm, and it never cools.', [
+        ('All stats +3', 'bonus bAllStats,3;'),
+        ('Attacks have a 3% chance to cast Meteor Storm Lv 3 at the target', 'bonus3 bAutoSpell,"WZ_METEOR",3,30;'),
+        ('Kills have a 20% chance to burst into sunfire, casting Fire Ball Lv 5 on up to 5 monsters nearby', None),
+    ], [(13, 3, 6), (14, 3, 6), (242, 5, 10)],
+        kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;'),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.

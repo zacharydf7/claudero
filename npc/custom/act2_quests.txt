@@ -1,0 +1,186 @@
+//===== Act 2 quests =========================================
+//= The Sheriff of Dunewatch gives Act 2's quests, one after another, as the Camp Elder does Act 1's
+//= (act1_quests.txt). The quests are in db/import/quest_db.yml and their text in deploy/client/quests.lua.
+//=
+//= The Embalmer (a skill point) > The Hive Mother (a unique) > Old Sawtooth (a set item) > The Sun King (the act boss)
+//============================================================
+
+a2_camp,352,216,4	script	Sheriff	4_M_COWRAIDERS1,{
+	setarray .@quests, 90101, 90102, 90103, 90104;
+	setarray .@names$, "The Embalmer", "The Hive Mother", "Old Sawtooth", "The Sun King";
+	mes "[Sheriff]";
+	// A finished quest is handed in first.
+	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			callsub S_Reward, .@q;
+			completequest .@quests[.@q];
+			close;
+		}
+	}
+	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
+	// checked on its own.
+	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
+		if (checkquest(.@quests[.@next]) != 2)
+			break;
+	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
+		mes "So you're the one who put the Moonlit Lady down. Welcome to Dunewatch, " + strcharinfo(0) + ". It's " +
+			"the last town standing between the caravan road and the Valley of Kings, and I keep it that way.";
+		next;
+		mes "[Sheriff]";
+		mes "The dead are walking out here too, and something's stirring them. I could use someone like you.";
+		next;
+	} else
+		mes "Good to see you, " + strcharinfo(0) + ".";
+	while (1) {
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task: " + .@names$[.@next] : "";
+		switch (select(.@task$ + ":About Dunewatch:Getting around:Leave")) {
+		case 1:
+			callsub S_Task, .@next;
+			close;
+		case 2:
+			mes "[Sheriff]";
+			mes "We've got everything Hunter's Rest has. The Kafra, Healer, Job Master, Mastery Keeper and " +
+				"Collector are on the square here, and the Artificer, Salvager, Card Fuser, Shard Broker and Gambler " +
+				"across the street. The Caravan Master takes you back west.";
+			next;
+			break;
+		case 3:
+			mes "[Sheriff]";
+			mes "The east gate opens onto Sunscorch Flats, and the road goes on through the canyon and the wastes to " +
+				"the Valley of Kings. The Valley's south road brings you straight back here.";
+			next;
+			mes "[Sheriff]";
+			mes "There are waypoint stones out here too, one in every area. Any of them can take you back to the " +
+				"ones you found in the woods.";
+			next;
+			break;
+		default:
+			close;
+		}
+		mes "[Sheriff]";
+		mes "Anything else?";
+	}
+	end;
+
+// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
+// quest's ID comes from its index: the act's quests are numbered from 90101 in order.
+S_Task:
+	.@q = getarg(0);
+	.@quest = 90101 + .@q;
+	.@started = checkquest(.@quest) == 1;
+	mes "[Sheriff]";
+	switch (.@q) {
+	case 0:
+		mes "There's a crypt under Sunscorch Flats, just south of the road. Somebody down there keeps wrapping the " +
+			"dead and sending them out at us. Find the Embalmer at the far end and finish it, and I'll teach you a " +
+			"thing or two.";
+		mes "^777777(Suits about level 35 to 40.)^000000";
+		break;
+	case 1:
+		mes "The bugs in Chittering Canyon come out of a burrow at its south end, and there are more every week. " +
+			"Down on its second floor there's a Hive Mother laying them. Kill her, and I'll open the town's stores " +
+			"to you.";
+		mes "^777777(Suits about level 45 to 48.)^000000";
+		break;
+	case 2:
+		mes "Our water carrier went out to the Mirage Oasis and never came back. The traders say an alligator as old " +
+			"as the town lives in that water. Find where he fell, by the water's west side, and the beast won't be " +
+			"far.";
+		mes "^777777(Suits about level 45 to 50.)^000000";
+		break;
+	case 3:
+		mes "All of it comes back to the Valley of Kings. Under it, down through the three floors of the Sun King's " +
+			"Descent, the Sun King has risen in his sanctum, and every dead thing in this desert answers to him. " +
+			"End him.";
+		mes "^777777(Suits about level 53 to 56. Bring friends.)^000000";
+		break;
+	}
+	if (.@started) {
+		next;
+		mes "[Sheriff]";
+		mes "Come back to me when it's done. The quest window (Alt+U) shows how far you've got.";
+		return;
+	}
+	next;
+	if (select("I'll do it:Not yet") == 2)
+		return;
+	setquest .@quest;
+	mes "[Sheriff]";
+	mes "Good. Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Reward <index>: rewards the player for finishing quest <index>.
+S_Reward:
+	switch (getarg(0)) {
+	case 0:
+		mes "The crypt's quiet? Then here's something the old desert scouts taught me.";
+		mes "^0000FF(You gain a skill point.)^000000";
+		SkillPoint += 1;
+		getexp 15000, 10000;
+		getitem 60002, 1;	// Growth Shard
+		break;
+	case 1:
+		mes "No more bugs pouring out of that canyon. Here, the best of the town's stores.";
+		getexp 30000, 20000;
+		callfunc "F_QuestReward", 30, 50;
+		break;
+	case 2:
+		mes "So the old beast is dead, and our water carrier can rest. He was keeping this for himself, but you've " +
+			"earned it.";
+		getexp 40000, 27000;
+		callfunc "F_QuestReward", 30, 50, true;
+		break;
+	case 3:
+		mes "The Sun King, gone back to dust? Then the desert's ours again. Take the best Dunewatch has.";
+		getexp 80000, 55000;
+		callfunc "F_QuestReward", 40, 56;
+		getitem 60003, 1;	// Ascension Shard
+		getitem 60004, 1;	// Turmoil Shard
+		getitem 60005, 1;	// Radiant Shard
+		announce strcharinfo(0) + " has laid the Sun King to rest and freed the desert around Dunewatch!", bc_all,
+			0xFFE070;
+		break;
+	}
+	return;
+
+// A "?" over the Sheriff when a finished quest waits to be handed in, else a "!" when the next quest waits to be
+// picked up, as over the Camp Elder.
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(90101) == 1 && checkquest(90101, HUNTING) == 2) || " +
+		"(checkquest(90102) == 1 && checkquest(90102, HUNTING) == 2) || " +
+		"(checkquest(90103) == 1 && checkquest(90103, HUNTING) == 2) || " +
+		"(checkquest(90104) == 1 && checkquest(90104, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(90101) == -1 || (checkquest(90101) == 2 && checkquest(90102) == -1) || " +
+		"(checkquest(90102) == 2 && checkquest(90103) == -1) || (checkquest(90103) == 2 && checkquest(90104) == -1)";
+	end;
+}
+
+// Old Sawtooth: where the water carrier fell, a player on the quest can draw out the alligator with its brood.
+a2_fild04,60,100,4	script	Drowned Water Carrier	4_M_DSTMANDEAD,{
+	if (checkquest(90103) != 1 || checkquest(90103, HUNTING) == 2) {
+		mes "A water carrier from Dunewatch lies here, half in the water.";
+		close;
+	}
+	if (.Sawtooth && unitexists(.Sawtooth)) {
+		mes "Something huge is already moving under the water.";
+		close;
+	}
+	mes "A water carrier from Dunewatch lies here, half in the water. His buckets are crushed, and the bank is torn " +
+		"up by something with a lot of teeth.";
+	next;
+	if (select("Wait by the water:Leave") == 2)
+		close;
+	close2;
+	// It brings its own brood (db/import/mob_skill_db.txt).
+	monster "a2_fild04", 60, 95, "--ja--", 31005, 1;
+	.Sawtooth = $@mobid[0];
+	unittalk .Sawtooth, "Old Sawtooth : Hsssss!";
+	end;
+
+// A "!" and a minimap dot lead a player on the quest to the water carrier until Old Sawtooth is dead.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90103) == 1 && checkquest(90103, HUNTING) != 2";
+	end;
+}

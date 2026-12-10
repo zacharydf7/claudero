@@ -27,6 +27,20 @@ CLONES = [
     ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", None),
     ("a1_dun03", "lou_dun02", "Moonlit Hollows F3", None),
     ("a1_dun04", "lou_dun03", "Moonlit Hollows F4", 166),  # Brutal Ritual
+    # Act 2, in the desert: a frontier town, canyon fields and a buried sun temple reached through volcanic caves.
+    ("a2_camp", "harboro1", "Dunewatch", None),
+    ("a2_fild01", "rockrdg1", "Sunscorch Flats", None),
+    ("a2_crypt", "abbey03", "Embalmer's Crypt", None),
+    ("a2_fild02", "ve_fild04", "Chittering Canyon", None),
+    ("a2_hive01", "dic_dun01", "The Burrow F1", None),
+    ("a2_hive02", "dic_dun02", "The Burrow F2", None),
+    ("a2_fild03", "ve_fild01", "Windswept Wastes", None),
+    ("a2_fild04", "ve_fild07", "Mirage Oasis", None),
+    ("a2_fild05", "ve_fild02", "Valley of Kings", None),
+    ("a2_dun01", "thor_v01", "Sun King's Descent F1", None),
+    ("a2_dun02", "thor_v02", "Sun King's Descent F2", None),
+    ("a2_dun03", "thor_v03", "Sun King's Descent F3", None),
+    ("a2_dun04", "ayo_dun02", "Sun King's Sanctum", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

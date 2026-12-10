@@ -1,0 +1,272 @@
+//===== Act 2 ================================================
+//= The second act, a desert, for about levels 33 to 56. The Caravan Masters in both camps travel between Hunter's Rest
+//= and Dunewatch, the Act 2 camp, once the account has beaten the Moonlit Lady. Like Act 1's, every map is a clone of
+//= an official one (deploy/maps.py), and the camp has every service Hunter's Rest has.
+//=
+//= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
+//= Sun King's Sanctum, with side ways: the Embalmer's Crypt below Sunscorch Flats, the Burrow below Chittering Canyon,
+//= the Mirage Oasis between the Windswept Wastes and the Valley of Kings, and the Valley's south road back to camp.
+//============================================================
+
+a2_camp	mapflag	town
+a2_camp	mapflag	nobranch
+a2_camp	mapflag	loadevent
+a2_fild01	mapflag	loadevent
+a2_crypt	mapflag	loadevent
+a2_fild02	mapflag	loadevent
+a2_hive01	mapflag	loadevent
+a2_hive02	mapflag	loadevent
+a2_fild03	mapflag	loadevent
+a2_fild04	mapflag	loadevent
+a2_fild05	mapflag	loadevent
+a2_dun01	mapflag	loadevent
+a2_dun02	mapflag	loadevent
+a2_dun03	mapflag	loadevent
+a2_dun04	mapflag	loadevent
+
+//===== Warps ================================================
+// As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
+// of the act are paired across the act. The crypt and the sanctum, which have no way in on the originals, get portals.
+
+// The camp's east gate also takes back those who came by the Valley of Kings' south road (F_ActSharedExit in acts.txt).
+a2_camp,362,206,0	script	a2_camp_fild01	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActSharedExit", "a2_fild01", 37, 246;
+	end;
+}
+a2_fild01,33,246,0	warp	a2_fild01_camp	1,1,a2_camp,358,206
+a2_fild01,371,206,0	warp	a2_fild01_fild02	1,1,a2_fild02,49,249
+a2_fild02,44,249,0	warp	a2_fild02_fild01	1,1,a2_fild01,367,206
+a2_fild01,196,56,0	warp	a2_fild01_crypt	1,1,a2_crypt,119,8
+a2_crypt,119,5,0	warp	a2_crypt_fild01	1,1,a2_fild01,205,58
+a2_fild02,174,339,0	warp	a2_fild02_fild03	1,1,a2_fild03,183,24
+a2_fild03,184,20,0	warp	a2_fild03_fild02	1,1,a2_fild02,174,334
+a2_fild03,366,267,0	warp	a2_fild03_fild05	1,1,a2_fild05,36,263
+a2_fild05,31,263,0	warp	a2_fild05_fild03	1,1,a2_fild03,361,267
+a2_fild03,243,368,0	warp	a2_fild03_fild05b	1,1,a2_fild05,380,308
+a2_fild05,385,308,0	warp	a2_fild05_fild03b	1,1,a2_fild03,243,363
+
+// The Burrow: down from Chittering Canyon, with the first floor's tunnels as on the original, and two ways down.
+a2_fild02,115,50,0	warp	a2_fild02_hive01	1,1,a2_hive01,367,44
+a2_hive01,371,44,0	warp	a2_hive01_fild02	1,1,a2_fild02,115,55
+a2_hive01,87,212,0	warp	a2_hive01_1	1,1,a2_hive01,169,227
+a2_hive01,165,227,0	warp	a2_hive01_2	1,1,a2_hive01,83,212
+a2_hive01,371,228,0	warp	a2_hive01_3	1,1,a2_hive01,32,156
+a2_hive01,28,156,0	warp	a2_hive01_4	1,1,a2_hive01,367,228
+a2_hive01,371,172,0	warp	a2_hive01_5	1,1,a2_hive01,32,100
+a2_hive01,28,100,0	warp	a2_hive01_6	1,1,a2_hive01,367,172
+a2_hive01,371,100,0	warp	a2_hive01_8	1,1,a2_hive01,33,43
+a2_hive01,29,43,0	warp	a2_hive01_9	1,1,a2_hive01,367,100
+a2_hive01,290,105,0	warp	a2_hive01_hive02	1,1,a2_hive02,102,144
+a2_hive01,31,211,0	warp	a2_hive01_hive02b	1,1,a2_hive02,102,144
+a2_hive02,102,148,0	warp	a2_hive02_hive01	1,1,a2_hive01,290,99
+
+// The Mirage Oasis has one exit, shared by its two ways in: from the Windswept Wastes and from the Valley of Kings.
+// Both are doors, and the exit takes the player back the way they came, or to the Wastes.
+a2_fild03,350,92,0	script	a2_fild03_fild04	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a2_fild04", 147, 366, "a2_fild03", 345, 92;
+	end;
+}
+a2_fild05,73,133,0	script	a2_fild05_fild04	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a2_fild04", 147, 366, "a2_fild05", 78, 133;
+	end;
+}
+a2_fild04,147,371,0	script	a2_fild04_out	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActSharedExit", "a2_fild03", 345, 92;
+	end;
+}
+// The Valley's south road leads back to camp, whose east gate brings the player back here.
+a2_fild05,191,21,0	script	a2_fild05_camp	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a2_camp", 358, 206, "a2_fild05", 191, 26;
+	end;
+}
+
+// The Sun King's Descent, from the Valley's north road, and the portal down to his sanctum.
+a2_fild05,195,382,0	warp	a2_fild05_dun01	1,1,a2_dun01,21,229
+a2_dun01,21,224,0	warp	a2_dun01_fild05	1,1,a2_fild05,195,377
+a2_dun01,201,37,0	warp	a2_dun01_dun02	1,1,a2_dun02,78,203
+a2_dun02,73,203,0	warp	a2_dun02_dun01	1,1,a2_dun01,196,37
+a2_dun02,192,60,0	warp	a2_dun02_dun03	1,1,a2_dun03,35,262
+a2_dun03,30,262,0	warp	a2_dun03_dun02	1,1,a2_dun02,187,58
+a2_dun03,240,60,0	warp	a2_dun03_dun04	1,1,a2_dun04,24,27
+a2_dun04,24,22,0	warp	a2_dun04_dun03	1,1,a2_dun03,240,64
+a2_dun04,276,22,0	warp	a2_dun04_dun03b	1,1,a2_dun03,240,64
+
+//===== Spawns ===============================================
+// The act's bosses are in db/import/mob_db.yml, and Old Sawtooth comes out only for a player on its quest
+// (act2_quests.txt).
+
+// Sunscorch Flats (33-38)
+a2_fild01,0,0	monster	Sandman	1165,40
+a2_fild01,0,0	monster	Frilldora	1119,25
+a2_fild01,0,0	monster	Kobold	1133,20
+a2_fild01,0,0	monster	Kobold Archer	1282,20
+a2_fild01,0,0	monster	Kobold	1134,15
+
+// Embalmer's Crypt (35-40), with the Embalmer every 5 to 8 minutes at the far end.
+a2_crypt,0,0	monster	Requiem	1164,25
+a2_crypt,0,0	monster	Mummy	1041,25
+a2_crypt,0,0	monster	Verit	1032,20
+a2_crypt,0,0	monster	Ghoul	1036,15
+a2_crypt,119,213,40,3	monster	Embalmer	31003,1,300000,180000
+
+// Chittering Canyon (38-43)
+a2_fild02,0,0	monster	Argiope	1099,30
+a2_fild02,0,0	monster	Hunter Fly	1035,20
+a2_fild02,0,0	monster	Side Winder	1037,25
+a2_fild02,0,0	monster	Stem Worm	1215,25
+
+// The Burrow (43-48), with the Hive Mother every 10 to 15 minutes on the second floor.
+a2_hive01,0,0	monster	Porcellio	1625,35
+a2_hive01,0,0	monster	Brilight	1211,20
+a2_hive01,0,0	monster	Argiope	1099,20
+a2_hive01,0,0	monster	Hunter Fly	1035,10
+a2_hive02,0,0	monster	Porcellio	1625,25
+a2_hive02,0,0	monster	Iron Fist	1212,25
+a2_hive02,0,0	monster	Brilight	1211,20
+a2_hive02,219,34,10,6	monster	Hive Mother	31004,1,600000,300000
+
+// Windswept Wastes (41-46)
+a2_fild03,0,0	monster	Hill Wind	1629,35
+a2_fild03,0,0	monster	Side Winder	1037,25
+a2_fild03,0,0	monster	Petite	1155,20
+a2_fild03,0,0	monster	Petite	1156,20
+
+// Mirage Oasis (45-50)
+a2_fild04,0,0	monster	Alligator	1271,30
+a2_fild04,0,0	monster	Poison Toad	1402,25
+a2_fild04,0,0	monster	Drosera	1781,25
+a2_fild04,0,0	monster	Parasite	1500,20
+
+// Valley of Kings (47-52)
+a2_fild05,0,0	monster	Isis	1029,30
+a2_fild05,0,0	monster	Minorous	1149,20
+a2_fild05,0,0	monster	Nightmare	1061,20
+a2_fild05,0,0	monster	Wraith	1192,20
+
+// Sun King's Descent (49-54)
+a2_dun01,0,0	monster	Blazer	1367,25
+a2_dun01,0,0	monster	Explosion	1383,25
+a2_dun01,0,0	monster	Magmaring	1836,20
+a2_dun01,0,0	monster	Minorous	1149,15
+a2_dun02,0,0	monster	Explosion	1383,25
+a2_dun02,0,0	monster	Blazer	1367,20
+a2_dun02,0,0	monster	Minorous	1149,20
+a2_dun02,0,0	monster	Kaho	1072,10
+a2_dun03,0,0	monster	Kaho	1072,20
+a2_dun03,0,0	monster	Explosion	1383,20
+a2_dun03,0,0	monster	Minorous	1149,20
+a2_dun03,0,0	monster	Gig	1387,10
+
+// The Sun King's Sanctum (53-56): the act's boss every 10 to 15 minutes, at the top of the hall.
+a2_dun04,0,0	monster	Isis	1029,20
+a2_dun04,0,0	monster	Wraith	1192,20
+a2_dun04,0,0	monster	Mimic	1191,15
+a2_dun04,0,0	monster	Ancient Mummy	1297,10
+a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,600000,300000
+
+//===== Areas ================================================
+// Act 2's areas and waypoints, for the area banners and waypoints in acts.txt.
+
+-	script	Act 2	-1,{
+	end;
+
+OnInit:
+	setarray $@A2Maps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
+		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04";
+	setarray $@A2Names$, "Dunewatch", "Sunscorch Flats", "Embalmer's Crypt", "Chittering Canyon", "The Burrow F1",
+		"The Burrow F2", "Windswept Wastes", "Mirage Oasis", "Valley of Kings", "Sun King's Descent F1",
+		"Sun King's Descent F2", "Sun King's Descent F3", "Sun King's Sanctum";
+	setarray $@A2MinLevel, 0, 33, 35, 38, 43, 45, 41, 45, 47, 49, 50, 51, 53;
+	setarray $@A2MaxLevel, 0, 38, 40, 43, 46, 48, 46, 50, 52, 52, 53, 54, 56;
+	setarray $@A2WaypointMaps$, "a2_camp", "a2_fild01", "a2_crypt", "a2_fild02", "a2_hive01", "a2_hive02", "a2_fild03",
+		"a2_fild04", "a2_fild05", "a2_dun01", "a2_dun02", "a2_dun03", "a2_dun04";
+	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24;
+	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27;
+	end;
+
+// Beating the Moonlit Lady opens the caravan to Dunewatch for the whole account.
+OnNPCKillEvent:
+	if (killedrid == 31001 && !#A2Open) {
+		#A2Open = 1;
+		dispbottom "The way to Dunewatch is open: the Caravan Master in Hunter's Rest can take you there.";
+	}
+	end;
+}
+
+//===== Waypoints ============================================
+// The name after # is 100 plus the waypoint's bit in #A2Waypoints.
+a2_camp,335,206,4	duplicate(Waypoint)	Waypoint#100	1_JOURNEY_STONE_F,3,3
+a2_fild01,42,250,4	duplicate(Waypoint)	Waypoint#101	1_JOURNEY_STONE_F,3,3
+a2_crypt,122,12,4	duplicate(Waypoint)	Waypoint#102	1_JOURNEY_STONE_D,3,3
+a2_fild02,53,251,4	duplicate(Waypoint)	Waypoint#103	1_JOURNEY_STONE_F,3,3
+a2_hive01,360,47,4	duplicate(Waypoint)	Waypoint#104	1_JOURNEY_STONE_D,3,3
+a2_hive02,105,142,4	duplicate(Waypoint)	Waypoint#105	1_JOURNEY_STONE_D,3,3
+a2_fild03,187,29,4	duplicate(Waypoint)	Waypoint#106	1_JOURNEY_STONE_F,3,3
+a2_fild04,151,362,4	duplicate(Waypoint)	Waypoint#107	1_JOURNEY_STONE_F,3,3
+a2_fild05,39,264,4	duplicate(Waypoint)	Waypoint#108	1_JOURNEY_STONE_F,3,3
+a2_dun01,25,231,4	duplicate(Waypoint)	Waypoint#109	1_JOURNEY_STONE_D,3,3
+a2_dun02,81,200,4	duplicate(Waypoint)	Waypoint#110	1_JOURNEY_STONE_D,3,3
+a2_dun03,40,258,4	duplicate(Waypoint)	Waypoint#111	1_JOURNEY_STONE_D,3,3
+a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
+
+//===== Caravan ==============================================
+// The Caravan Masters travel between the camps once the account has beaten the Moonlit Lady (#A2Open, set by Act 2
+// above), or a character finished its quest before that was counted.
+
+-	script	Caravan Master	-1,{
+	if (checkquest(90004) == 2)
+		#A2Open = 1;
+	.@a1 = strcharinfo(3) == "a1_camp";
+	mes "[Caravan Master]";
+	if (!#A2Open) {
+		mes "The caravan runs east across the desert to Dunewatch, but not while the Moonlit Lady's dead walk the " +
+			"roads. Put her down, and I'll take you.";
+		close;
+	}
+	mes .@a1 ? "The caravan's ready to cross the desert to Dunewatch." : "The caravan's ready to head back west to " +
+		"Hunter's Rest.";
+	if (select((.@a1 ? "Ride to Dunewatch" : "Ride to Hunter's Rest") + ":Cancel") == 2)
+		close;
+	close2;
+	if (.@a1)
+		warp "a2_camp", 334, 204;
+	else
+		warp "a1_camp", 66, 128;
+	end;
+}
+a1_camp,72,124,4	duplicate(Caravan Master)	Caravan Master#a1	4_M_DESERT
+a2_camp,350,200,0	duplicate(Caravan Master)	Caravan Master#a2	4_M_DESERT
+
+//===== Dunewatch ============================================
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), around the north square and along the
+// south side of the street.
+
+a2_camp,324,216,4	script	Kafra Employee::kaf_a2_camp	112,{
+	cutin "kafra_06",2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to Dunewatch!";
+	mes "The Kafra Services are";
+	mes "always here to support";
+	mes "you. So how can I be";
+	mes "of service today?";
+	callfunc "F_Kafra",5,0,0,40,800;
+	savepoint "a2_camp",335,205,1,1;
+	callfunc "F_KafEnd",0,1,"at Dunewatch";
+}
+a2_camp,320,216,4	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a2	105
+a2_camp,326,220,4	duplicate(Healer)	Healer#a2	909
+a2_camp,332,221,4	duplicate(Job Master)	Job Master#a2	123
+a2_camp,338,221,4	duplicate(Mastery Keeper)	Mastery Keeper#a2	4_M_SAGE_A
+a2_camp,344,222,4	duplicate(Collector)	Collector#a2	4_M_EINOLD
+a2_camp,358,216,4	duplicate(Tool Dealer#camp)	Tool Dealer#a2	53
+a2_camp,300,200,0	duplicate(Artificer#camp)	Artificer#a2	63
+a2_camp,306,200,0	duplicate(Salvager#camp)	Salvager#a2	4_M_DWARF
+a2_camp,312,200,0	duplicate(Card Fuser#camp)	Card Fuser#a2	4_M_JOB_BLACKSMITH
+a2_camp,322,200,0	duplicate(Shard Broker#camp)	Shard Broker#a2	4_M_HUMERCHANT
+a2_camp,328,200,0	duplicate(Gambler#camp)	Gambler#a2	4_M_ROGUE

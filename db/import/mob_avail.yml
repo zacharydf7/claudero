@@ -129,3 +129,11 @@ Body:
     Sprite: MOONLIGHT
   - Mob: A1_PACK_LEADER
     Sprite: VAGABOND_WOLF
+  - Mob: A2_EMBALMER
+    Sprite: ANCIENT_MUMMY
+  - Mob: A2_HIVE_MOTHER
+    Sprite: MAYA
+  - Mob: A2_SAWTOOTH
+    Sprite: ALLIGATOR
+  - Mob: A2_SUN_KING
+    Sprite: OSIRIS

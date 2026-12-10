@@ -76,3 +76,23 @@ Body:
     Targets:
       - Mob: A1_MOONLIT_LADY
         Count: 1
+  - Id: 90101
+    Title: The Embalmer
+    Targets:
+      - Mob: A2_EMBALMER
+        Count: 1
+  - Id: 90102
+    Title: The Hive Mother
+    Targets:
+      - Mob: A2_HIVE_MOTHER
+        Count: 1
+  - Id: 90103
+    Title: Old Sawtooth
+    Targets:
+      - Mob: A2_SAWTOOTH
+        Count: 1
+  - Id: 90104
+    Title: The Sun King
+    Targets:
+      - Mob: A2_SUN_KING
+        Count: 1
