@@ -154,6 +154,8 @@ OnInit:
 		2401, 2403, 2405, 2411,	// shoes
 		2601, 2602, 2603, 2604, 2605, 2607, 2608, 2609, 2612, 2613, 2627;	// accessories
 	// .TierBases holds .Bases grouped by tier: tier t's are the .TierCount[t] starting at .TierFirst[t].
+	// The sort takes more loop steps than the script engine's runaway-loop guard allows, so lift the guard for it.
+	freeloop(1);
 	deletearray .TierBases;
 	for (.@tier = 1; .@tier <= getarraysize(.TierMinLevel); .@tier++) {
 		.TierFirst[.@tier] = getarraysize(.TierBases);
@@ -163,6 +165,7 @@ OnInit:
 		}
 		.TierCount[.@tier] = getarraysize(.TierBases) - .TierFirst[.@tier];
 	}
+	freeloop(0);
 
 	// Cumulative percent odds of rolling 0, 1, 2 and 3 bonuses; the rest roll 4.
 	setarray .BonusCountOdds, 55, 83, 95, 99;

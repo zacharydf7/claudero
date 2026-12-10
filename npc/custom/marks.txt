@@ -45,6 +45,8 @@ OnInit:
 }
 
 prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
+	// Picking from every base item takes more loop steps than the script engine's runaway-loop guard allows.
+	freeloop(1);
 	.@price = .ZenyPrice + .ZenyPerLevel * BaseLevel;
 	mes "[Gambler]";
 	mes "Pick a kind of item and I'll hand you one at random, still unidentified. No refunds.";
