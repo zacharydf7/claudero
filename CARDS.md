@@ -28,7 +28,7 @@ in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top.
 
 ## Reworked cards
 
-Every card from monsters up to level 45, and the Moonlight Flower Card, which the Moonlit Lady (level 36) drops. Level
+Every card from monsters up to level 60, and the Moonlight Flower Card, which the Moonlit Lady (level 36) drops. Level
 is the lowest level of a monster that drops it.
 
 | Card | Level | Slot | Was | Now |
@@ -205,6 +205,93 @@ is the lowest level of a monster that drops it.
 | Galion | 44 | Accessory | HIT +5, +5% against Water | ATK +5%; ASPD +5%; HIT +10 |
 | Megalith | 45 | Footgear | MDEF +7 below refine +6 | MDEF +8; DEF +5 |
 | Sky Petite | 45 | Shield | -30% Dragon damage taken | Damage taken from Dragon monsters -35%; Max HP +300 |
+| Brilight | 46 | Armor | When hit, 6% chance to Silence the attacker | When hit, 15% chance to Silence the attacker; MDEF +3 |
+| Deviruchi | 46 | Headgear | STR +1, immune to Blind | STR +4; Immune to Blind |
+| Drosera | 46 | Weapon | Critical +15 with ranged attacks | Critical +20 with ranged attacks; Ranged physical damage +10% |
+| Explosion | 46 | Footgear | +20% Dragon damage taken, +10% experience from Dragons | Experience from Dragon monsters +15%; STR +3 |
+| Hermit Plant | 46 | Accessory | Herbs heal more, Plants drop herbs | Potions and food heal 20% more; Natural HP recovery +30% |
+| Poisonous Toad | 46 | Accessory | 2% chance to cast Envenom 1 | 10% chance to Poison the target on attack; 10% chance to cast Envenom level 10 on attack |
+| Deviace | 47 | Weapon | +7% against Demi-Human, Brute, Plant and Insect | Damage against Demi-Human, Brute, Plant and Insect monsters +12% |
+| Firelock Soldier | 47 | Footgear | STR +2; at refine +9, Max HP and SP +10% | STR +4; Max HP +10%; Max SP +10% |
+| Iron Fist | 47 | Footgear | +20% Formless damage taken, +10% experience from Formless | Experience from Formless monsters +15%; VIT +3 |
+| Isis | 47 | Garment | -30% Shadow damage taken, FLEE +5 | Damage taken from Shadow attacks -40%; FLEE +15 |
+| Gargoyle | 48 | Accessory | Insects drop Gargoyle items | DEX +4; AGI +3 |
+| Jing Guai | 48 | Accessory | Angels drop Jing Guai items | STR +3; ATK +3% |
+| Strouf | 48 | Weapon | +20% against Demon | Damage against Demon monsters +30% |
+| Nightmare | 49 | Headgear | Immune to Sleep, AGI +1 | AGI +4; Immune to Sleep |
+| Orc Archer | 49 | Accessory | Demi-Humans drop Orc Archer items | HIT +15; Critical +5 |
+| Parasite | 49 | Shield | DEF +1, -5% Formless damage taken | Damage taken from Plant monsters -30%; DEF +4 |
+| Bapho Jr. | 50 | Garment | AGI +3, Critical +1 | AGI +7; Critical +5; FLEE +10 |
+| Dryad | 50 | Headgear | -10% Earth damage taken, Plants drop Green Live | Damage taken from Earth attacks -20%; VIT +3 |
+| Knocker | 50 | Headgear | +5% against Formless, Formless drop ores | Damage against Formless monsters +15%; DEF +2 |
+| Kraben | 50 | Armor | When hit, 6% chance to Blind the attacker | When hit, 15% chance to Blind the attacker; FLEE +10 |
+| Obsidian | 50 | Armor | VIT +1 for every 18 DEX | VIT +1 for every 10 base DEX; DEF +3 |
+| Carat | 51 | Headgear | INT +2, Max SP +150 at refine +9 | INT +5; Max SP +150 |
+| Hylozoist | 51 | Accessory | 1% chance to transform a monster | 3% chance on attack to transform the target into another monster; LUK +3 |
+| Injustice | 51 | Weapon | 5% chance to cast Sonic Blow 1 | 10% chance to cast Sonic Blow level 5 on attack |
+| Mi Gao | 51 | Shield | Defense against a few monsters | Max HP +12%; DEF +3 |
+| Mimic | 51 | Accessory | Monsters rarely drop an Old Blue Box | Monsters drop an Old Blue Box 0.5% of the time; LUK +3 |
+| Nine Tail | 51 | Garment | AGI +2, FLEE +20 at refine +9 | AGI +5; FLEE +15; At refine +9 or higher: FLEE +20 more |
+| Wind Ghost | 51 | Accessory | 2% chance to cast Jupitel Thunder | 10% chance to cast Jupitel Thunder level 5 on attack; INT +2 |
+| Wooden Golem | 51 | Armor | DEF +1, HP recovery +30% | DEF +5; Natural HP recovery +60%; Max HP +5% |
+| Driller | 52 | Weapon | SP from killing Dragons | ATK +30; Gain 5 SP for each monster you kill |
+| High Orc | 52 | Shield | DEF +1, reflects 5% of melee damage | Reflects 15% of melee physical damage taken; DEF +4 |
+| Minorous | 52 | Weapon | +15% against Large, ATK +5 | Damage against large monsters +25%; ATK +10 |
+| Raydric | 52 | Garment | -20% Neutral damage taken | Damage taken from Neutral attacks -30%; FLEE +10 |
+| Raydric Archer | 52 | Accessory | Demons drop Raydric Archer items | DEX +4; Ranged physical damage +8% |
+| Skeleton Prisoner | 52 | Armor | When hit, 3% chance to put the attacker to Sleep | When hit, 15% chance to put the attacker to Sleep; Max HP +500 |
+| Tamruan | 52 | Shield | DEF +2, Shield Charge and Shield Boomerang +10% | DEF +4; Shield Charge and Shield Boomerang damage +40% |
+| Enchanted Peach Tree | 53 | Shield | 2% chance to cast Heal on attack | 10% chance to cast Heal level 10 on yourself on attack |
+| Gremlin | 53 | Accessory | Brutes drop Gremlin items | AGI +2; ASPD +5% |
+| Merman | 53 | Footgear | HP and SP recovery +10% | Natural HP and SP recovery +50%; Max HP +5% |
+| Wraith | 53 | Accessory | Undead drop Wraith items | 8% chance to drain 5% of damage dealt as HP; 5% chance to drain 3% of damage dealt as SP |
+| Zombie Prisoner | 53 | Footgear | +20% Undead damage taken, +10% experience from Undead | Experience from Undead monsters +15%; Max HP +5% |
+| Grove | 54 | Accessory | Formless drop Grove items | VIT +4; Natural HP recovery +30% |
+| Zhu Po Long | 54 | Accessory | AGI +1, Critical +3 | AGI +4; Critical +6 |
+| Bloody Butterfly | 55 | Accessory | Casting is never interrupted, cast time +30%, Fire Wall +5% | Casting is never interrupted; Fire Wall damage +40%; INT +2 |
+| Disguise | 55 | Armor | When hit, 3% chance to Silence the attacker | When hit, 15% chance to Curse the attacker; Max HP +5% |
+| Gazeti | 55 | Accessory | 10% chance to cast Cold Bolt 2 | 10% chance to cast Cold Bolt level 5 on attack; INT +2 |
+| Giant Spider | 55 | Armor | When hit, 6% chance to Poison the attacker | When hit, 20% chance to Poison the attacker; DEF +3 |
+| Remover | 55 | Armor | Max HP +800, less with refine, HP recovery +10% | Max HP +1600; Natural HP recovery +30% |
+| Beholder | 56 | Accessory | Cast Cancel | Enables Cast Cancel; Max SP +10%; Cast time -5% |
+| Breeze | 56 | Weapon | 5% Bleeding, ATK +5 | ATK +25; 15% chance to make the target Bleed on attack |
+| Cloud Hermit | 56 | Accessory | Plants drop Cloud Hermit items | INT +4; Natural SP recovery +30% |
+| Cramp | 56 | Headgear | 1% chance to gain zeny on kill | 10% chance to gain up to 1000 zeny for each monster you kill; LUK +2 |
+| Demon Pungus | 56 | Armor | When hit, 6% chance to put the attacker to Sleep | When hit, 15% chance to put the attacker to Sleep; DEF +3 |
+| Geographer | 56 | Armor | When hit, 3% chance to cast Blessing | When hit, 10% chance to cast Heal level 7 on yourself; Max HP +5% |
+| Giant Hornet | 56 | Headgear | -10% Wind damage taken, Insects drop Wind of Verdure | Damage taken from Wind attacks -20%; AGI +3 |
+| Killer Mantis | 56 | Armor | When hit, 6% chance to make the attacker Bleed | When hit, 15% chance to make the attacker Bleed; STR +3 |
+| Mineral | 56 | Armor | ATK -25, DEF +3 | DEF +8; Damage taken from melee physical attacks -10% |
+| The Paper | 56 | Weapon | Critical damage +20%, drains 1 SP per hit | Critical damage +30% |
+| Yao Jun | 56 | Garment | FLEE +15, Critical +1 | FLEE +25; Critical +5 |
+| Joker | 57 | Accessory | Steal 1 | Enables Steal level 10; LUK +3; DEX +2 |
+| Muscipular | 57 | Shield | When hit, 10% chance to cast Heal 1 and Increase AGI 1 | When hit, 10% chance to cast Heal level 5 on yourself; When hit, 10% chance to cast Increase AGI level 5 on yourself |
+| Penomena | 57 | Shield | -30% Formless damage taken | Damage taken from Formless monsters -35%; Max HP +300 |
+| Alarm | 58 | Footgear | Max HP +300, VIT +1, Sight when hit | Max HP +800; VIT +4 |
+| Egnigem Cenia | 58 | Armor | STR +1 for every 18 INT | STR +1 for every 10 base INT; ATK +10 |
+| Evil Druid | 58 | Armor | Undead armor, INT +1, DEF +1 | Armor becomes Undead element; INT +3; DEF +4; Max HP +10% |
+| Gibbet | 58 | Headgear | MDEF +5 below refine +6 | MDEF +6; Max HP +5% |
+| Grand Peco | 58 | Headgear | When hit, 5% chance to cast Gloria 1 | When hit, 10% chance to cast Gloria level 5 on yourself; LUK +3 |
+| Leib Olmai | 58 | Headgear | -10% Fire damage taken, Brutes drop Red Blood | Damage taken from Fire attacks -20%; STR +3 |
+| Spring Rabbit | 58 | Accessory | Meat heals more, Brutes drop meat | AGI +3; Potions and food heal 15% more |
+| Arclouze | 59 | Shield | DEF +2, MDEF +3 below refine +6 | DEF +4; MDEF +5; Max HP +5% |
+| Dark Frame | 59 | Armor | When hit, 6% chance to Stone Curse the attacker | When hit, 15% chance to Stone Curse the attacker; DEF +3 |
+| Errende Ebecee | 59 | Accessory | When hit, 5% chance to cast Pneuma | When hit, 10% chance to cast Pneuma on yourself; Max HP +300 |
+| Green Maiden | 59 | Garment | LUK and Critical from refine | LUK +4; Critical +5; LUK and Critical +1 more for each refine level |
+| Panzer Goblin | 59 | Weapon | Critical damage +10%, Critical +7 against Demon | Critical damage +20%; Critical +10; ATK +10 |
+| Rideword | 59 | Headgear | INT +1 (more for Acolytes) | INT +5; MDEF +3 |
+| Sea-Otter | 59 | Accessory | Fish heals more, Fish drop fish | VIT +3; Damage taken from Water attacks -10%; Potions and food heal 10% more |
+| Vanberk | 59 | Headgear | STR +2, 0.5% chance on attack of Critical +100 for 5 seconds | STR +4; 3% chance on attack to gain Critical +100 for 5 seconds |
+| Ancient Mimic | 60 | Armor | AGI +1 for every 18 LUK | AGI +1 for every 10 base LUK; LUK +3 |
+| Arc Angeling | 60 | Headgear | Max HP +300; at 77 LUK, HP and SP recovery +100% | Max HP +10%; Natural HP and SP recovery +100%; Healing skills heal 20% more |
+| Clock | 60 | Armor | When hit, 3% chance to cast Auto Guard | When hit, 10% chance to cast Auto Guard level 10 on yourself; Max HP +5% |
+| Flame Skull | 60 | Shield | 30% resistance to four statuses, may inflict them when hit | Resistance to Blind, Stun, Curse and Stone Curse +60%; Damage taken from Fire attacks -15% |
+| Gig | 60 | Weapon | SP from killing Insects | ATK +20; 10% chance to cast Fire Bolt level 5 on attack |
+| Ice Titan | 60 | Footgear | VIT +2, rarely DEF +10 when hit | VIT +5; When hit, 5% chance to gain DEF +20 for 10 seconds |
+| Kaho | 60 | Weapon | +20% against Earth | Damage against Earth monsters +30% |
+| Kavach Icarus | 60 | Garment | FLEE +20 below refine +5, else +10 | FLEE +25; Perfect Dodge +5 |
+| Snowier | 60 | Accessory | Monsters drop Ice Cream | INT +3; 8% chance to cast Frost Diver level 5 on attack |
+| Stalactic Golem | 60 | Headgear | DEF +1, 20% Stun resistance | Resistance to Stun +60%; DEF +4; VIT +2 |
 
 ## Fusion cards
 
@@ -228,4 +315,4 @@ copies its cards' bonuses, so all thirteen grew with them; their own bonuses did
 
 ## Next
 
-- Monsters 46 to 60, then 61 to 80, then 81 and up, MVPs last.
+- Monsters 61 to 80, then 81 and up, MVPs last.
