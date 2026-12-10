@@ -11,6 +11,7 @@ OnInit:
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
 	bindatcmd "setdroprate", strnpcinfo(3) + "::OnSetRate";
+	bindatcmd "resetrates", strnpcinfo(3) + "::OnResetRates";
 	// Accounts that may use @qamode: thebigbadhippo_gm, digitalsora_gm and thebigbadhippo.
 	setarray .QAAccounts, 2000000, 2000001, 2000002;
 	// GM commands that QA mode lends these accounts, with their aliases, which have to be bound separately.
@@ -34,11 +35,11 @@ OnAreaLoot:
 OnRates:
 	atcommand "@rates";
 	if (QAMode || QAExpRate || QADropRate)
-		dispbottom "Your QA rates: Experience " + max(1, QAExpRate) + "x / Drops " + max(1, QADropRate) + "x";
+		dispbottom "Your QA multipliers, on top of these: Experience " + max(1, QAExpRate) + "x / Drops " + max(1, QADropRate) + "x";
 	end;
 
 // @qamode: turns QA mode on or off for this character, on test accounts only. QA mode lends the .QACommands$ GM
-// commands, @setexprate and @setdroprate; turning it off puts experience and drops back to normal.
+// commands, @setexprate, @setdroprate and @resetrates; turning it off puts experience and drops back to normal.
 OnQAMode:
 	if (inarray(.QAAccounts, getcharid(3)) < 0) {
 		dispbottom "@qamode is only for test accounts.";
@@ -50,12 +51,13 @@ OnQAMode:
 		QADropRate = 0;
 		callsub S_ApplyRates;
 	}
-	dispbottom QAMode ? "QA mode is on: GM commands such as @go, @return and @storage, plus @setexprate and @setdroprate."
+	dispbottom QAMode ? "QA mode is on: GM commands such as @go, @return and @storage, plus @setexprate, @setdroprate and @resetrates."
 		: "QA mode is off.";
 	end;
 
 // @setexprate and @setdroprate <multiplier>, in QA mode: multiply this character's experience, or its drops (official
-// drops and npc/custom/loot.txt), by 2 to 100; 1 is normal. QAExpRate and QADropRate keep them, 0 when normal.
+// drops and npc/custom/loot.txt), by 2 to 100, on top of the server's rates; 1 is normal. QAExpRate and QADropRate
+// keep them, 0 when normal.
 OnSetRate:
 	if (!callsub(S_HasQAAccess)) {
 		dispbottom .@atcmd_command$ + " is only available in QA mode.";
@@ -63,15 +65,28 @@ OnSetRate:
 	}
 	.@exp = strtolower(.@atcmd_command$) == "@setexprate";
 	.@var$ = .@exp ? "QAExpRate" : "QADropRate";
-	.@name$ = .@exp ? "Experience rate" : "Drop rate";
+	.@name$ = .@exp ? "Your experience multiplier" : "Your drop multiplier";
 	if (.@atcmd_numparameters == 0 || atoi(.@atcmd_parameters$[0]) < 1) {
-		dispbottom .@name$ + " is " + max(1, getd(.@var$)) + "x. Usage: " + .@atcmd_command$ + " <1-100>, where 1 is normal.";
+		dispbottom .@name$ + " is " + max(1, getd(.@var$)) + "x, on top of the server's rates. Usage: " + .@atcmd_command$
+			+ " <1-100>, where 1 is the server's rates.";
 		end;
 	}
 	.@rate = min(atoi(.@atcmd_parameters$[0]), 100);
 	setd .@var$, .@rate > 1 ? .@rate : 0;
 	callsub S_ApplyRates;
-	dispbottom .@name$ + " is now " + .@rate + "x.";
+	dispbottom .@name$ + " is now " + .@rate + "x, on top of the server's rates.";
+	end;
+
+// @resetrates, in QA mode: puts this character's experience and drops back to the server's rates.
+OnResetRates:
+	if (!callsub(S_HasQAAccess)) {
+		dispbottom .@atcmd_command$ + " is only available in QA mode.";
+		end;
+	}
+	QAExpRate = 0;
+	QADropRate = 0;
+	callsub S_ApplyRates;
+	dispbottom "Your experience and drops are back to the server's rates.";
 	end;
 
 // The boosts are saved only when a character quits cleanly (not after a crash), so they're reapplied from the rates.
