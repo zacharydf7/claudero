@@ -56,3 +56,7 @@ elite_modifier_reward_rate: 50
 // --- Cash Shop ---
 // Tell players when they gain or spend Marks, the Cash Shop's currency (npc/custom/marks.txt).
 cashshop_show_points: yes
+
+// --- Skills ---
+// Teleport Lv 1 teleports at once, like a Fly Wing, instead of asking "Random Area" or "Cancel".
+skip_teleport_lv1_menu: yes
