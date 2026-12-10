@@ -31,3 +31,6 @@ item_rate_card_mvp: 100
 zeny_item_id: 60000
 // Picking up an item also picks up the loot within this many cells of it.
 area_loot_range: 3
+// Each bonus on an item adds 50% of its sell value, plus 50 zeny, to what NPCs pay for it.
+option_sell_rate: 50
+option_sell_zeny: 50

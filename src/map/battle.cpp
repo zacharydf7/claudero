@@ -8760,6 +8760,8 @@ static const struct _battle_data {
 	{ "feature.roulette_bonus_reward",      &battle_config.feature_roulette_bonus_reward,   1,      0,      1,              },
 	{ "zeny_item_id",                       &battle_config.zeny_item_id,                    0,      0,      INT_MAX,        },
 	{ "area_loot_range",                    &battle_config.area_loot_range,                 0,      0,      14,             },
+	{ "option_sell_rate",                   &battle_config.option_sell_rate,                0,      0,      10000,          },
+	{ "option_sell_zeny",                   &battle_config.option_sell_zeny,                0,      0,      MAX_ZENY,       },
 	{ "monster_hp_bars_info",               &battle_config.monster_hp_bars_info,            1,      0,      1,              },
 	{ "save_body_style",                    &battle_config.save_body_style,                 1,      0,      1,              },
 	{ "monster_eye_range_bonus",            &battle_config.mob_eye_range_bonus,             0,      0,      10,             },

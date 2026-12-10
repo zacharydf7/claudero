@@ -5703,6 +5703,22 @@ int32 pc_modifybuyvalue(const map_session_data* sd, int32 orig_value )
 }
 
 /*==========================================
+ * What an NPC pays for an item before skills: its sell value, plus option_sell_rate percent of that and
+ * option_sell_zeny for each random option (bonus) on it.
+ *------------------------------------------*/
+int32 pc_itemsellvalue( const struct item& it, const struct item_data& data )
+{
+	int64 value = data.value_sell;
+
+	for( const auto& option : it.option ){
+		if( option.id != 0 )
+			value += static_cast<int64>( data.value_sell ) * battle_config.option_sell_rate / 100 + battle_config.option_sell_zeny;
+	}
+
+	return static_cast<int32>( std::min<int64>( value, MAX_ZENY ) );
+}
+
+/*==========================================
  * Update selling value by skills
  *------------------------------------------*/
 int32 pc_modifysellvalue( const map_session_data* sd, int32 orig_value )
