@@ -32,7 +32,7 @@ a2_camp,352,216,4	script	Sheriff	4_M_COWRAIDERS1,{
 	} else
 		mes "Good to see you, " + strcharinfo(0) + ".";
 	while (1) {
-		.@task$ = .@next < getarraysize(.@quests) ? "Your task: " + .@names$[.@next] : "";
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
 		switch (select(.@task$ + ":About Dunewatch:Getting around:Leave")) {
 		case 1:
 			callsub S_Task, .@next;

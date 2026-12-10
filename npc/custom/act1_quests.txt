@@ -35,7 +35,7 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 	} else
 		mes "Good to see you, " + strcharinfo(0) + ".";
 	while (1) {
-		.@task$ = .@next < getarraysize(.@quests) ? "Your task: " + .@names$[.@next] : "";
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
 		switch (select(.@task$ + ":About the camp:Getting around:Loot:Elites:Crafting and charms:Card fusion:Marks:Leave")) {
 		case 1:
 			callsub S_Task, .@next;

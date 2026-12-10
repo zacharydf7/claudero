@@ -64,7 +64,7 @@ function	script	F_ActLevels	{
 	for (.@act = 1; .@act <= $@Acts; .@act++) {
 		if (getd("#A" + .@act + "Waypoints")) {
 			.@page[.@acts] = .@act;
-			.@menu$[.@n + .@acts] = "Act " + .@act + ": " + getd("$@A" + .@act + "Names$[0]") + " and beyond";
+			.@menu$[.@n + .@acts] = "Act " + .@act + " (" + getd("$@A" + .@act + "Names$[0]") + " and beyond)";
 			.@acts++;
 		}
 	}
