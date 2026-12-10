@@ -210,6 +210,19 @@ S_Reward:
 		break;
 	}
 	return;
+
+// Each player sees a "?" over the Elder when a finished quest waits to be handed in, else a "!" when the next quest
+// waits to be picked up, with a yellow dot on the minimap. The first condition that holds is shown.
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(90001) == 1 && checkquest(90001, HUNTING) == 2) || " +
+		"(checkquest(90002) == 1 && checkquest(90002, HUNTING) == 2) || " +
+		"(checkquest(90003) == 1 && checkquest(90003, HUNTING) == 2) || " +
+		"(checkquest(90004) == 1 && checkquest(90004, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(90001) == -1 || (checkquest(90001) == 2 && checkquest(90002) == -1) || " +
+		"(checkquest(90002) == 2 && checkquest(90003) == -1) || (checkquest(90003) == 2 && checkquest(90004) == -1)";
+	end;
 }
 
 // F_A1Unique <max level>: gives the attached player a random unique, identified and rolled, from those that drop from
@@ -255,5 +268,10 @@ a1_fild03,140,215,4	script	Fallen Hunter	4_M_DSTMANDEAD,{
 	.Leader = $@mobid[0];
 	monster "a1_fild03", 140, 220, "--ja--", 1013, 4;
 	unittalk .Leader, "Pack Leader : Awoooo!";
+	end;
+
+// A "!" and a minimap dot lead a player on the quest to the hunter until the Pack Leader is dead.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90003) == 1 && checkquest(90003, HUNTING) != 2";
 	end;
 }

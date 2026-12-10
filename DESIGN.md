@@ -132,7 +132,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward
   worth the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the
   Wolfrun Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest
-  window counts their kills.
+  window counts their kills. A "!" over an NPC, with a yellow dot on the minimap, marks a quest to pick up or a
+  place to act on one, and a "?" marks a finished quest to hand in.
 
 ## Direction
 
