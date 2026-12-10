@@ -51,8 +51,8 @@ function	script	F_ActLevels	{
 
 //===== Waypoints ============================================
 // Like Diablo 2's: walking up to a waypoint stone discovers it for the whole account (each act's camp is known once
-// the act is), and clicking any stone travels to any discovered one, or to Prontera. Areas that suit the player's
-// level come first, from every act; each act's others are on a page of their own.
+// the act is), and clicking any stone travels to any discovered one. Areas that suit the player's level come first,
+// from every act; each act's others are on a page of their own.
 
 -	script	Waypoint	-1,{
 	// Listing every act's waypoints loops over each act's areas, which takes more jumps than the engine allows in one
@@ -71,8 +71,7 @@ function	script	F_ActLevels	{
 			.@acts++;
 		}
 	}
-	.@menu$[.@n + .@acts] = "Prontera";
-	.@menu$[.@n + .@acts + 1] = "Cancel";
+	.@menu$[.@n + .@acts] = "Cancel";
 	mes "[Waypoint]";
 	mes "Where to?";
 	.@pick = select(implode(.@menu$, ":")) - 1;
@@ -92,8 +91,7 @@ function	script	F_ActLevels	{
 		.@w = .@to[.@pick] % 100;
 		warp getd(.@p$ + "WaypointMaps$[" + .@w + "]"), getd(.@p$ + "WaypointX[" + .@w + "]"),
 			getd(.@p$ + "WaypointY[" + .@w + "]");
-	} else if (.@pick == .@n + .@acts)
-		warp "prontera", 156, 187;
+	}
 	end;
 
 OnTouch:

@@ -59,8 +59,8 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 			next;
 			mes "[Camp Elder]";
 			mes "Stones like the one by the fire are waypoints. Walk up to one and you'll remember it, on every " +
-				"character you have, and any waypoint takes you to the others you've found, or to Prontera. The ones " +
-				"that suit your level are listed first.";
+				"character you have, and any waypoint takes you to the others you've found. The ones that suit your " +
+				"level are listed first.";
 			next;
 			break;
 		case 4:
