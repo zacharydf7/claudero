@@ -1,7 +1,7 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
-//= runes (runewords.txt), uniques, set items, and gear of the monster's tier with 0-4 random bonuses (bonuses.txt). The
+//= runes (runeforging.txt), uniques, set items, and gear of the monster's tier with 0-4 random bonuses (bonuses.txt). The
 //= number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
 //= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
 //= by their drop rate, more for each modifier past the first, and an elite always drops gear one tier higher, with at
@@ -146,7 +146,7 @@ OnInit:
 	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999,   999,   999,   999,   999,   999;
 	setarray .SupplyChance,     600,   450,   350,   250,   200,   150, 300, 100,   100,    40,    15,    30,     5;	// out of 10000
 
-	// Runes 1 to 12 (runewords.txt), each dropping from monsters of its minimum level and up.
+	// Runes 1 to 12 (runeforging.txt), each dropping from monsters of its minimum level and up.
 	setarray .Runes,        4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;
 	setarray .RuneMinLevel,    1,    1,    1,   10,   15,   20,   30,   40,   50,   60,   70,   80;
 	setarray .RuneChance,    100,   90,   80,   60,   50,   40,   30,   20,   12,    8,    4,    2;	// out of 100000

@@ -32,7 +32,7 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		goto L_Unique;
 	if (.@item >= 61000 && .@item < 64000) {
 		mes "[Artificer]";
-		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "runeword"))
+		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "runeforged weapon"))
 			+ ". Its power is already set, and my shards won't take to it.";
 		close;
 	}
@@ -149,6 +149,13 @@ L_Unique:
 prontera,168,196,3	script	Salvager#camp	4_M_DWARF,{
 	// Salvaging a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
+	// Loot's gear list, read here rather than in OnInit, since NPCs don't run OnInit in file order.
+	if (!.BasesRead) {
+		.@bases = getarraysize(getvariableofnpc(.Bases, "Loot"));
+		for (.@i = 0; .@i < .@bases; .@i++)
+			.Base[getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i)] = 1;
+		.BasesRead = .@bases > 0;
+	}
 	mes "[Salvager]";
 	mes "I break gear down into Shard Dust, and trade dust for shards.";
 	mes "I leave alone anything you're wearing, have marked as a favorite, refined or put cards in.";
@@ -302,11 +309,5 @@ OnInit:
 	// Awakening, Growth, Ascension, Turmoil and Radiant Shards, at 10 dust per Mark the Shard Broker pays for them.
 	setarray .Shards,     60001, 60002, 60003, 60004, 60005;
 	setarray .ShardPrice,    10,    30,    80,    40,   250;
-	// Loot (loot.txt) loads first, so its gear list is ready.
-	freeloop(1);
-	.@bases = getarraysize(getvariableofnpc(.Bases, "Loot"));
-	for (.@i = 0; .@i < .@bases; .@i++)
-		.Base[getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i)] = 1;
-	freeloop(0);
 	end;
 }

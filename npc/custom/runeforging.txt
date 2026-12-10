@@ -1,16 +1,17 @@
-//===== Runewords ============================================
-//= The Runesmith in the starter camp forges runewords, in the spirit of Diablo 2's (see DESIGN.md). A plain weapon (no
-//= bonuses) of a recipe's family, with the recipe's runes in order in its first slots and the rest empty, becomes the
-//= runeword item (IDs 63000-63999 in db/import/item_db.yml), keeping its refine. Runes are twelve common cards that
+//===== Runeforging ==========================================
+//= The Runesmith in the starter camp runeforges weapons, in the spirit of Diablo 2's runewords (see DESIGN.md). A plain
+//= weapon (no bonuses) of a recipe's family, with the recipe's runes in order in its first slots and the rest empty,
+//= becomes the recipe's runeforged weapon (IDs 63000-63999 in db/import/item_db.yml), keeping its refine. Runes are twelve common cards that
 //= fit any equipment, dropped by npc/custom/loot.txt. Recipes are under OnInit.
 //============================================================
 
 prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 	mes "[Runesmith]";
-	mes "Set runes in a plain weapon, in the right order from its first slot, and I'll forge them into a runeword.";
+	mes "Socket runes into a plain weapon in the order one of my recipes calls for, starting from its first slot.";
+	mes "I'll forge the weapon and its runes into a runeforged weapon, stronger than the runes alone.";
 	mes "Take the weapon off first.";
 	next;
-	switch (select("Forge a runeword:Show me the runewords:Never mind")) {
+	switch (select("Runeforge a weapon:Show me the recipes:Never mind")) {
 	case 1:
 		break;
 	case 2:
@@ -36,7 +37,7 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 	}
 	if (getarraysize(.@pick) == 0) {
 		mes "[Runesmith]";
-		mes "None of the weapons you're carrying spell a runeword.";
+		mes "None of the weapons you're carrying match a recipe.";
 		mes "The weapon has to be plain, of the right kind, with the runes in order from its first slot.";
 		close;
 	}
@@ -51,7 +52,7 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 	next;
 	if (select("Forge it:Never mind") == 2)
 		close;
-	// Check the weapon is still there and still spells the same runeword.
+	// Check the weapon is still there and still matches the same recipe.
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@id && callsub(S_Match, .@i) == .@w) {
@@ -59,7 +60,7 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 			delitemidx .@idx;
 			getitem2 .Words[.@w], 1, 1, .@refine, 0, 0, 0, 0, 0;
 			specialeffect2 EF_REFINEOK;
-			announce strcharinfo(0) + " forged the runeword " + getitemname(.Words[.@w]) + "!", bc_all, 0xD07A20;
+			announce strcharinfo(0) + " runeforged " + getitemname(.Words[.@w]) + "!", bc_all, 0xD07A20;
 			mes "[Runesmith]";
 			mes "It's done. " + getitemname(.Words[.@w]) + " is yours.";
 			close;
@@ -69,7 +70,7 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 	mes "Where did it go? Bring it back and we'll try again.";
 	close;
 
-// The recipe (index into .Words) that inventory entry <getarg(0)> (from getinventorylist) spells, or -1.
+// The recipe (index into .Words) that inventory entry <getarg(0)> (from getinventorylist) matches, or -1.
 S_Match:
 	.@e = getarg(0);
 	.@id = @inventorylist_id[.@e];
@@ -84,7 +85,7 @@ S_Match:
 	}
 	return -1;
 
-// Adds a recipe: runeword item, weapon types (a bit per W_* constant), family name, and two or three runes in order.
+// Adds a recipe: runeforged item, weapon types (a bit per W_* constant), family name, and two or three runes in order.
 S_Word:
 	.@n = getarraysize(.Words);
 	.Words[.@n] = getarg(0);
