@@ -555,6 +555,217 @@ Body:
 #    Gender: Female
 #  - Id: 5735
 #    Gender: Female
+  # Starter kit: official novice gear, reworked for new characters (start_items_pre in deploy/render-config.sh) and
+  # the first-job weapons the Job Master (npc/custom/jobmaster.txt) gives. Low prices keep it tier 1 for the
+  # Artificer, and it can be stored and traded like other gear. Client text is in tbl_override in itemInfo_C.lua.
+  - Id: 13041
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bHit,10;
+      bonus bCritical,5;
+  - Id: 2393
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bMaxHP,100;
+      bonus bHPrecovRate,25;
+  - Id: 2113
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+  - Id: 2416
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bSpeedRate,10;
+  - Id: 2512
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,10;
+      bonus bFlee,5;
+  - Id: 5119
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAllStats,2;
+  - Id: 2628
+    Buy: 20
+    Jobs:
+      All: true
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bMaxSPrate,5;
+  - Id: 13415
+    Buy: 20
+    Attack: 80
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bMaxHPrate,5;
+  - Id: 1639
+    Buy: 20
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bMatkRate,16;
+      bonus bCastrate,-5;
+      bonus bMaxSPrate,5;
+  - Id: 1742
+    Buy: 20
+    Attack: 65
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bLongAtkRate,5;
+      bonus bHit,10;
+  - Id: 1545
+    Buy: 20
+    Attack: 70
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bHealPower,10;
+  - Id: 1381
+    Buy: 20
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAddMaxWeight,1000;
+  - Id: 13040
+    Buy: 20
+    Attack: 75
+    EquipLevelMin: 1
+    Refineable: true
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bCritical,10;
+      bonus bAspdRate,5;
+      bonus bFlee,10;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
   # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar of
   # light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.

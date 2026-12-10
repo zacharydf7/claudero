@@ -11854,4 +11854,147 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[13041] = {
+		unidentifiedDisplayName = "Dagger",
+		unidentifiedResourceName = "³ªÀÌÇÁ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Main Gauche",
+		identifiedResourceName = "¸Á°í½´",
+		identifiedDescriptionName = { "A light parrying dagger handed to every new arrival at Hunter's Rest.", "HIT +10", "Critical +5", "Class:^6666CC Dagger^000000", "Attack:^CC0000 63^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[2393] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Adventurer's Suit",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "Sturdy traveling clothes, patched by every novice who wore them before.", "Max HP +100", "HP recovery +25%", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 0^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[2113] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Shield",
+		identifiedResourceName = "ÃÊº¸ÀÚ¿ë½¯µå",
+		identifiedDescriptionName = { "A small shield, warded against the elements.", "Damage taken from Water, Earth, Fire, Wind, Poison, Ghost and Undead -20%", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[2416] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Shoes",
+		identifiedResourceName = "ÃÊº¸ÀÚ¿ë½´Áî",
+		identifiedDescriptionName = { "Light shoes for covering a lot of ground.", "Max HP +5%", "Movement speed +10%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[2512] = {
+		unidentifiedDisplayName = "Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Manteau",
+		identifiedResourceName = "ÃÊº¸ÀÚ¿ë¸ÁÅä",
+		identifiedDescriptionName = { "A plain manteau that turns aside a careless blow.", "Damage taken from Neutral -10%", "FLEE +5", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[5119] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Super Novice Hat",
+		identifiedResourceName = "½´³ë¸ðÀÚ",
+		identifiedDescriptionName = { "A novice's hat, worn with more pride than it deserves.", "All stats +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 193,
+		costume = false
+	},
+	[2628] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Armlet",
+		identifiedResourceName = "³ëºñ½º¾Ï¸´",
+		identifiedDescriptionName = { "A simple band of leather given to new adventurers.", "Max HP +5%", "Max SP +5%", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[13415] = {
+		unidentifiedDisplayName = "Sword",
+		unidentifiedResourceName = "¼Òµå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Falchion",
+		identifiedResourceName = "ÆúÃÅ",
+		identifiedDescriptionName = { "A Swordman's first blade, from the Job Master.", "Max HP +5%", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 80^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 2,
+		costume = false
+	},
+	[1639] = {
+		unidentifiedDisplayName = "Staff",
+		unidentifiedResourceName = "·Ôµå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Rod",
+		identifiedResourceName = "·Ôµå",
+		identifiedDescriptionName = { "A Mage's first rod, from the Job Master.", "MATK +16%", "Cast time -5%", "Max SP +5%", "Class:^6666CC Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Mage and Acolyte Classes, Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
+	[1742] = {
+		unidentifiedDisplayName = "Bow",
+		unidentifiedResourceName = "º¸¿ì",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Composite Bow",
+		identifiedResourceName = "ÄÄÆ÷ÁöÆ®º¸¿ì",
+		identifiedDescriptionName = { "An Archer's first bow, from the Job Master.", "Ranged physical damage +5%", "HIT +10", "Class:^6666CC Bow^000000", "Attack:^CC0000 65^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Archer Classes, Thief and Rogue^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[1545] = {
+		unidentifiedDisplayName = "Mace",
+		unidentifiedResourceName = "Å¬·´",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Mace",
+		identifiedResourceName = "¸ÞÀÌ½º",
+		identifiedDescriptionName = { "An Acolyte's first mace, from the Job Master.", "Healing +10%", "Class:^6666CC Mace^000000", "Attack:^CC0000 70^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Acolyte, Swordman and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 62,
+		costume = false
+	},
+	[1381] = {
+		unidentifiedDisplayName = "Axe",
+		unidentifiedResourceName = "¹èÆ²¾×½º",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Battle Axe",
+		identifiedResourceName = "¹èÆ²¾×½º",
+		identifiedDescriptionName = { "A Merchant's first axe, from the Job Master.", "Weight limit +100", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 100^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Swordman and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 7,
+		costume = false
+	},
+	[13040] = {
+		unidentifiedDisplayName = "Dagger",
+		unidentifiedResourceName = "³ªÀÌÇÁ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Novice Cutter",
+		identifiedResourceName = "Ä¿ÅÍ",
+		identifiedDescriptionName = { "A Thief's first knife, from the Job Master.", "Critical +10", "ASPD +5%", "FLEE +10", "Class:^6666CC Dagger^000000", "Attack:^CC0000 75^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC All except Acolyte Classes^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
 }

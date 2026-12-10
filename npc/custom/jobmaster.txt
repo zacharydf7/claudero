@@ -477,18 +477,19 @@ function	Get_Job_Equip	{
 		// => First Cls or not covered by the switch
 		switch(BaseClass) {
 			// First Class
+			// The starter kit's first-job weapons (db/import/item_db.yml).
 			case Job_Swordman:
-				getitem 1108,1;	break;	//	Blade [4]
+				getitem 13415,1; break;	//	Novice Falchion [3]
 			case Job_Mage:
-				getitem 1602,1;	break;	//	Rod [4]
+				getitem 1639,1;	break;	//	Novice Rod [3]
 			case Job_Archer:
-				getitem 1705,1;	break;	//	Composite Bow [4]
+				getitem 1742,1;	break;	//	Novice Composite Bow [3]
 			case Job_Acolyte:
-				getitem 1505,1;	break;	//	Mace [4]
+				getitem 1545,1;	break;	//	Novice Mace [3]
 			case Job_Merchant:
-				getitem 1302,1;	break;	//	Axe [4]
+				getitem 1381,1;	break;	//	Novice Battle Axe [3]
 			case Job_Thief:
-				getitem 1208,1;	break;	//	Main Gauche [4]
+				getitem 13040,1; break;	//	Novice Cutter [3]
 			case Job_Gunslinger:
 				getitem 13101,1; break;	//	Six Shooter [2]
 			case Job_Ninja:
@@ -516,7 +517,7 @@ OnInit:
 	.LastJob = true;					// Enforce linear class changes?
 	.SkillPointCheck = true;			// Force player to use up all skill points?
 	.Platinum = true;					// Get platinum skills automatically?
-	.GetJobEquip = false;				// Get job equipment (mostly weapons) on job change?
+	.GetJobEquip = true;				// Get job equipment (mostly weapons) on job change?
 
 	// Level Requirements
 	setarray .Req_First[0],1,10; 		// Minimum base level, job level to turn into 1st class
