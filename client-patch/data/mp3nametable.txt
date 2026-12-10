@@ -1497,8 +1497,8 @@ a1_fild02.rsw#bgm\\143.mp3#
 a1_den.rsw#bgm\\127.mp3#
 a1_fild03.rsw#bgm\\179.mp3#
 a1_fild04.rsw#bgm\\161.mp3#
-a1_dun01.rsw#bgm\\20.mp3#
-a1_dun02.rsw#bgm\\20.mp3#
-a1_dun03.rsw#bgm\\20.mp3#
+a1_dun01.rsw#bgm\\135.mp3#
+a1_dun02.rsw#bgm\\80.mp3#
+a1_dun03.rsw#bgm\\80.mp3#
 a1_dun04.rsw#bgm\\166.mp3#
 // --- End of custom maps ---

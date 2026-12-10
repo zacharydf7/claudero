@@ -55,26 +55,27 @@ a1_fild03,134,16,0	warp	a1_fild03_fild04b	5,2,a1_fild04,164,20
 a1_fild04,163,17,0	warp	a1_fild04_fild03b	5,2,a1_fild03,134,19
 a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
-a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,21,183
+a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
 // Also the way back to the camp's cave for those who came through it.
-a1_dun01,21,186,0	script	a1_dun01_fild04	HIDDEN_WARP_NPC,2,2,{
+a1_dun01,40,14,0	script	a1_dun01_fild04	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
 	callfunc "F_A1SharedExit", "a1_fild04", 376, 290;
 	end;
 }
-a1_dun01,184,33,0	warp	a1_dun01_dun02	2,7,a1_dun02,19,33
-a1_dun02,15,33,0	warp	a1_dun02_dun01	2,6,a1_dun01,181,33
-a1_dun02,286,25,0	warp	a1_dun02_dun03	2,7,a1_dun03,19,63
-a1_dun03,16,63,0	warp	a1_dun03_dun02	2,7,a1_dun02,283,28
-a1_dun03,137,128,0	warp	a1_dun03_dun04	4,1,a1_dun04,155,159
-a1_dun04,155,161,0	warp	a1_dun04_dun03	2,1,a1_dun03,137,126
+// The cave's only marked exit leads down into the tomb. Its way out is where players arrive from the Haunted Woods.
+a1_dun01,261,265,0	warp	a1_dun01_dun02	1,1,a1_dun02,218,195
+a1_dun02,221,195,0	warp	a1_dun02_dun01	1,1,a1_dun01,261,262
+a1_dun02,40,201,0	warp	a1_dun02_dun03	1,1,a1_dun03,285,18
+a1_dun03,288,18,0	warp	a1_dun03_dun02	1,1,a1_dun02,38,203
+a1_dun03,165,269,0	warp	a1_dun03_dun04	1,1,a1_dun04,165,38
+a1_dun04,165,35,0	warp	a1_dun04_dun03	1,1,a1_dun03,165,266
 
 // The camp's cave, the way into the Moonlit Hollows on the original map, opens once the account has been there
 // (#A1Hollows, set by Act 1 below), as a shortcut back.
 a1_camp,36,131,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
 	if (#A1Hollows)
-		callfunc "F_A1Door", "a1_dun01", 21, 183, "a1_camp", 39, 131;
+		callfunc "F_A1Door", "a1_dun01", 40, 20, "a1_camp", 39, 131;
 	else
 		dispbottom "Something stirs deep in the cave. Find the Moonlit Hollows through the Haunted Woods first.";
 	end;
@@ -148,10 +149,10 @@ a1_fild04,0,0	monster	Mantis	1139,20
 a1_fild04,0,0	monster	Smokie	1056,15
 
 // Moonlit Hollows
-a1_dun01,0,0	monster	Zombie	1015,35
-a1_dun01,0,0	monster	Familiar	1005,15
-a1_dun01,0,0	monster	Soldier Skeleton	1028,15
-a1_dun01,0,0	monster	Skeleton	1076,15
+a1_dun01,0,0	monster	Zombie	1015,50
+a1_dun01,0,0	monster	Familiar	1005,20
+a1_dun01,0,0	monster	Soldier Skeleton	1028,20
+a1_dun01,0,0	monster	Skeleton	1076,20
 a1_dun02,0,0	monster	Soldier Skeleton	1028,30
 a1_dun02,0,0	monster	Archer Skeleton	1016,20
 a1_dun02,0,0	monster	Munak	1026,25
@@ -167,7 +168,7 @@ a1_dun04,0,0	monster	Dokebi	1110,20
 a1_dun04,0,0	monster	Horong	1129,15
 a1_dun04,0,0	monster	Sohee	1170,15
 a1_dun04,0,0	monster	Bon Gun	1188,15
-a1_dun04,70,50,15,15	boss_monster	Moonlit Lady	31001,1,600000,300000
+a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
 
 //===== Areas ================================================
 // Shows an area's name and level range when a player enters it. The $@A1 arrays are shared with the waypoints.
@@ -187,8 +188,8 @@ OnInit:
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 24, 28, 36, 21, 24, 158;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 30, 70, 162, 174, 63, 152;
+	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38;
 	end;
 
 OnPCLoadMapEvent:
@@ -262,12 +263,12 @@ a1_camp,66,132,4	duplicate(Waypoint)	Waypoint#0	1_JOURNEY_STONE_F,3,3
 a1_fild02,375,204,4	duplicate(Waypoint)	Waypoint#1	1_JOURNEY_STONE_F,3,3
 a1_fild03,90,374,4	duplicate(Waypoint)	Waypoint#2	1_JOURNEY_STONE_F,3,3
 a1_fild04,22,205,4	duplicate(Waypoint)	Waypoint#3	1_JOURNEY_STONE_F,3,3
-a1_dun02,24,33,4	duplicate(Waypoint)	Waypoint#4	1_JOURNEY_STONE_D,3,3
+a1_dun02,214,198,4	duplicate(Waypoint)	Waypoint#4	1_JOURNEY_STONE_D,3,3
 a1_fild01,28,73,4	duplicate(Waypoint)	Waypoint#5	1_JOURNEY_STONE_F,3,3
 a1_den,36,165,4	duplicate(Waypoint)	Waypoint#6	1_JOURNEY_STONE_D,3,3
-a1_dun01,20,177,4	duplicate(Waypoint)	Waypoint#7	1_JOURNEY_STONE_D,3,3
-a1_dun03,24,66,4	duplicate(Waypoint)	Waypoint#8	1_JOURNEY_STONE_D,3,3
-a1_dun04,158,155,4	duplicate(Waypoint)	Waypoint#9	1_JOURNEY_STONE_D,3,3
+a1_dun01,44,22,4	duplicate(Waypoint)	Waypoint#7	1_JOURNEY_STONE_D,3,3
+a1_dun03,281,22,4	duplicate(Waypoint)	Waypoint#8	1_JOURNEY_STONE_D,3,3
+a1_dun04,160,41,4	duplicate(Waypoint)	Waypoint#9	1_JOURNEY_STONE_D,3,3
 
 //===== Prontera =============================================
 

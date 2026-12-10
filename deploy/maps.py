@@ -22,10 +22,11 @@ CLONES = [
     ("a1_den", "orcsdun01", "Rotwood Den", 127),  # Mystic Haze (Manuk's fields)
     ("a1_fild03", "pay_fild02", "Wolfrun Hills", 179),  # Echoes of Nature
     ("a1_fild04", "pay_fild07", "Haunted Woods", 161),  # Forest of Despair (Verus)
-    ("a1_dun01", "pay_dun00", "Moonlit Hollows F1", None),
-    ("a1_dun02", "pay_dun01", "Moonlit Hollows F2", None),
-    ("a1_dun03", "pay_dun02", "Moonlit Hollows F3", None),
-    ("a1_dun04", "pay_dun03", "Moonlit Hollows F4", 166),  # Brutal Ritual
+    # The Moonlit Hollows: a cave (Brasilis' waterfall caves) that leads down into a royal tomb (Luoyang's).
+    ("a1_dun01", "bra_dun02", "Moonlit Hollows F1", None),
+    ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", None),
+    ("a1_dun03", "lou_dun02", "Moonlit Hollows F3", None),
+    ("a1_dun04", "lou_dun03", "Moonlit Hollows F4", 166),  # Brutal Ritual
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
