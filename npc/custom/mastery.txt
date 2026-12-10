@@ -1,9 +1,10 @@
 //===== Class mastery ========================================
 //= Taking a class to a milestone gives every character on the account a bonus in that class's flavor, so playing
-//= each class adds up (DESIGN.md, "Alts and account progression"). Each of the 17 job lines has three ranks, kept in
-//= the account variable #Mastery[<line>]: rank 1 for reaching its second job (job level 50 for Gunslinger, Ninja and
-//= Super Novice), rank 2 for base level 99, and rank 3 for base level 99 as its transcendent class (base 99 at the
-//= highest job level for lines that can't transcend). Ranks 1 and 2 each give the line's bonus, and rank 3 its perk.
+//= each class adds up (DESIGN.md, "Alts and account progression"). Each of the 18 job lines (Bard and Dancer apart,
+//= though they share a job line in the game) has three ranks, kept in the account variable #Mastery[<line>]: rank 1
+//= for reaching its second job (job level 50 for Gunslinger, Ninja and Super Novice), rank 2 for base level 99, and
+//= rank 3 for base level 99 as its transcendent class (base 99 at the highest job level for lines that can't
+//= transcend). Ranks 1 and 2 each give the line's bonus, and rank 3 its perk.
 //=
 //= OnPCStatCalcEvent (src/map/status.cpp) adds the bonuses the way an item script does. It runs without an NPC, so it
 //= reads only #Mastery and its own .@ variables. The perks that act on a kill or a death are labels below. loot.txt
@@ -15,6 +16,7 @@
 a1_camp,74,145,4	script	Mastery Keeper	4_M_SAGE_A,{
 	.@lines = getarraysize(getvariableofnpc(.Name$, "Mastery"));
 	for (.@i = 0; .@i < .@lines; .@i++) {
+		.@order[.@i] = getelementofarray(getvariableofnpc(.Order, "Mastery"), .@i);
 		.@name$[.@i] = getelementofarray(getvariableofnpc(.Name$, "Mastery"), .@i);
 		.@bonus$[.@i] = getelementofarray(getvariableofnpc(.Bonus$, "Mastery"), .@i);
 		.@per[.@i] = getelementofarray(getvariableofnpc(.Per, "Mastery"), .@i);
@@ -30,10 +32,11 @@ a1_camp,74,145,4	script	Mastery Keeper	4_M_SAGE_A,{
 	while (true) {
 		.@menu$ = "";
 		for (.@i = 0; .@i < .@lines; .@i++)
-			.@menu$ += .@name$[.@i] + " (" + #Mastery[.@i] + "/3):";
-		.@line = select(.@menu$ + "Leave") - 1;
-		if (.@line == .@lines)
+			.@menu$ += .@name$[.@order[.@i]] + " (" + #Mastery[.@order[.@i]] + "/3):";
+		.@pick = select(.@menu$ + "Leave") - 1;
+		if (.@pick == .@lines)
 			close;
+		.@line = .@order[.@pick];
 		.@rank = #Mastery[.@line];
 		mes "[Mastery Keeper]";
 		mes "^0000FF" + .@name$[.@line] + "^000000 mastery: rank " + .@rank + " of 3.";
@@ -49,14 +52,16 @@ a1_camp,74,145,4	script	Mastery Keeper	4_M_SAGE_A,{
 	end;
 
 OnInit:
-	setarray .Name$, "Knight", "Crusader", "Wizard", "Sage", "Hunter", "Bard and Dancer", "Priest", "Monk",
-		"Blacksmith", "Alchemist", "Assassin", "Rogue", "Star Gladiator", "Soul Linker", "Gunslinger", "Ninja",
-		"Super Novice";
+	// Lines are in the order of their #Mastery index, so Dancer, added later, is last. .Order is the Keeper's order.
+	setarray .Name$, "Knight", "Crusader", "Wizard", "Sage", "Hunter", "Bard", "Priest", "Monk", "Blacksmith",
+		"Alchemist", "Assassin", "Rogue", "Star Gladiator", "Soul Linker", "Gunslinger", "Ninja", "Super Novice",
+		"Dancer";
+	setarray .Order, 0, 1, 2, 3, 4, 5, 17, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16;
 	setarray .Bonus$, "Max HP +%d%%", "Damage taken -%d%%", "MATK +%d%%", "Cast time -%d%%",
 		"Ranged physical damage +%d%%", "After-cast delay -%d%%", "Healing received from skills +%d%%", "ASPD +%d%%",
 		"ATK +%d%%", "HP from healing items +%d%%", "Critical +%d", "Item Find +%d%%", "Damage against bosses +%d%%",
-		"Max SP +%d%%", "Critical damage +%d%%", "FLEE +%d", "All stats +%d";
-	setarray .Per, 3, 3, 3, 3, 3, 3, 5, 3, 3, 5, 3, 5, 3, 3, 5, 5, 2;
+		"Max SP +%d%%", "Critical damage +%d%%", "FLEE +%d", "All stats +%d", "SP cost of skills -%d%%";
+	setarray .Per, 3, 3, 3, 3, 3, 3, 5, 3, 3, 5, 3, 5, 3, 3, 5, 5, 2, 3;
 	setarray .Perk$, "movement speed +10%", "can't be knocked back", "the Energy Coat skill",
 		"normal attacks have a 2% chance each to cast Fire, Cold and Lightning Bolt Lv 3",
 		"the Improve Concentration skill at Lv 5",
@@ -66,7 +71,8 @@ OnInit:
 		"the Gank and Steal skills at Lv 10", "the Leap skill at Lv 5",
 		"once every 10 minutes, rise again where you fell with half your HP and SP",
 		"kills have a 10% chance to give Critical +20 and critical damage +20% for 8 seconds",
-		"the Cicada Skin Shed skill at Lv 5", "experience from monsters +10%";
+		"the Cicada Skin Shed skill at Lv 5", "experience from monsters +10%",
+		"kills have a 10% chance to give FLEE +20 and ASPD +10% for 10 seconds";
 	for (.@i = 0; .@i < 14; .@i++)
 		.Earn$[.@i] = "a character of this class, at base level 99, and at 99 again as its transcendent class";
 	.Earn$[12] = "a character of this class, at base level 99, and at base 99 with job level 50";
@@ -74,6 +80,8 @@ OnInit:
 	.Earn$[14] = "a character of this class at job level 50, at base level 99, and at base 99 with job level 70";
 	.Earn$[15] = .Earn$[14];
 	.Earn$[16] = "a character of this class at job level 50, at base level 99, and at base 99 with job level 99";
+	.Earn$[17] = .Earn$[0];
+	// Each job line's class; Bard's is the Dancer's too, and S_Check tells them apart.
 	setarray .Class, EAJ_KNIGHT, EAJ_CRUSADER, EAJ_WIZARD, EAJ_SAGE, EAJ_HUNTER, EAJ_BARDDANCER, EAJ_PRIEST, EAJ_MONK,
 		EAJ_BLACKSMITH, EAJ_ALCHEMIST, EAJ_ASSASSIN, EAJ_ROGUE, EAJ_STAR_GLADIATOR, EAJ_SOUL_LINKER, EAJ_GUNSLINGER,
 		EAJ_NINJA, EAJ_SUPER_NOVICE;
@@ -108,6 +116,8 @@ S_Check:
 		.@rank = 2 + (JobLevel >= 50);
 	else
 		.@rank = 2 + ((eaclass() & EAJL_UPPER) != 0);
+	if (.@line == 5 && BaseJob == Job_Dancer)
+		.@line = 17;
 	if (.@rank <= #Mastery[.@line])
 		return;
 	#Mastery[.@line] = .@rank;
@@ -145,7 +155,7 @@ OnPCStatCalcEvent:
 		if (#Mastery[4] >= 3)
 			skill "AC_CONCENTRATION", 5;
 	}
-	if (#Mastery[5])	// Bard and Dancer; the perk is on kill
+	if (#Mastery[5])	// Bard; the perk is on kill
 		bonus bDelayrate, -3 * min(#Mastery[5], 2);
 	if (#Mastery[6]) {	// Priest
 		bonus bHealPower2, 5 * min(#Mastery[6], 2);
@@ -194,12 +204,18 @@ OnPCStatCalcEvent:
 		if (#Mastery[16] >= 3)
 			bonus2 bExpAddRace, RC_All, 10;
 	}
+	if (#Mastery[17])	// Dancer; the perk is on kill
+		bonus bUseSPrate, -3 * min(#Mastery[17], 2);
 	end;
 
 OnNPCKillEvent:
-	if (#Mastery[5] >= 3 && rand(100) < 10) {	// Bard and Dancer
+	if (#Mastery[5] >= 3 && rand(100) < 10) {	// Bard
 		bonus_script "{ bonus bCastrate,-20; bonus bDelayrate,-20; }", 10, 1|8|1024, 1;
 		specialeffect2 EF_BOTTOM_POEMBRAGI;
+	}
+	if (#Mastery[17] >= 3 && rand(100) < 10) {	// Dancer
+		bonus_script "{ bonus bFlee,20; bonus bAspdRate,10; }", 10, 1|8|1024, 1;
+		specialeffect2 EF_BOTTOM_HUMMING;
 	}
 	if (#Mastery[7] >= 3 && countspiritball() < 5 && rand(100) < 20)	// Monk
 		addspiritball 1, 600000;
