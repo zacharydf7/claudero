@@ -6980,6 +6980,21 @@ bool pc_steal_item(map_session_data *sd,block_list *bl, uint16 skill_lv)
  *			SETPOS_NO_MAPSERVER	Map not in this map-server, and failed to locate alternate map-server.
  *			SETPOS_AUTOTRADE	Player is in autotrade state
  *------------------------------------------*/
+/// Moves a monster a script summoned for the player (the summon command) next to the player's new position, so it
+/// follows them through warps and teleports.
+static int32 pc_warpsummon_sub(block_list *bl, va_list ap)
+{
+	mob_data *md = reinterpret_cast<mob_data *>(bl);
+	map_session_data *sd = va_arg(ap, map_session_data *);
+
+	if (md->master_id != sd->id || md->special_state.ai != AI_ATTACK || status_isdead(*md))
+		return 0;
+	int16 x = sd->x, y = sd->y;
+	map_search_freecell(nullptr, sd->m, &x, &y, 2, 2, 1);
+	unit_warp(md, sd->m, x, y, CLR_TELEPORT);
+	return 1;
+}
+
 enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y, clr_type clrtype)
 {
 	nullpo_retr(SETPOS_OK,sd);
@@ -7166,6 +7181,7 @@ enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y,
 		buyingstore_close(sd);
 	}
 
+	int16 old_m = sd->prev != nullptr ? sd->m : -1;
 	if(sd->prev != nullptr){
 		unit_remove_map_pc(sd,clrtype);
 		clif_changemap( *sd, m, x, y );
@@ -7223,6 +7239,9 @@ enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y,
 		sd->ed->y = sd->ed->ud.to_y = y;
 		sd->ed->ud.dir = sd->ud.dir;
 	}
+
+	if (old_m >= 0)
+		map_foreachinmap(pc_warpsummon_sub, old_m, BL_MOB, sd);
 
 	pc_cell_basilica(sd);
 

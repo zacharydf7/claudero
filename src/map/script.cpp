@@ -16681,8 +16681,6 @@ BUILDIN_FUNC(summon)
 		return SCRIPT_CMD_FAILURE;
 	}
 
-	clif_skill_poseffect( *sd, AM_CALLHOMUN, 1, sd->x, sd->y, tick );
-
 	md->master_id = sd->id;
 	md->special_state.ai = AI_ATTACK;
 	if( md->deletetimer != INVALID_TIMER ){
