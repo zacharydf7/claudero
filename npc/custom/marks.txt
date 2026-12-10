@@ -93,8 +93,9 @@ prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
 	if (.@category > .@last)
 		close;
 
-	for (.@i = 0; .@i < getarraysize(.Bases); .@i++) {
-		.@base = .Bases[.@i];
+	.@bases = getarraysize(getvariableofnpc(.Bases, "Loot"));
+	for (.@i = 0; .@i < .@bases; .@i++) {
+		.@base = getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i);
 		if (callsub(S_Category, .@base) == .@category && getiteminfo(.@base, ITEMINFO_EQUIPLEVELMIN) <= BaseLevel
 			&& getiteminfo(.@base, ITEMINFO_BUY) <= .@price)
 			.@pool[getarraysize(.@pool)] = .@base;
@@ -205,9 +206,9 @@ OnInit:
 	// Marks buy a unique or set item of the kind the player picks.
 	.MarksPrice = 40;
 
-	// Zeny buys a random base item from .Bases of the type the player picks, for .ZenyPrice plus .ZenyPerLevel per base
-	// level. Only bases whose shop price is at most that are offered: NPCs pay half the shop price (62% with Overcharge),
-	// so selling plain gear back never makes a profit.
+	// Zeny buys a random base item that monsters drop (.Bases in loot.txt) of the type the player picks, for .ZenyPrice
+	// plus .ZenyPerLevel per base level. Only bases whose shop price is at most that are offered: NPCs pay half the shop
+	// price (62% with Overcharge), so selling plain gear back never makes a profit.
 	.ZenyPrice = 5000;
 	.ZenyPerLevel = 1000;
 	.RareChance = 100;	// out of 10000: a unique or set item of the type instead, if one fits the player's level
@@ -221,29 +222,5 @@ OnInit:
 	setarray .WeaponTypes, W_DAGGER, W_1HSWORD, W_2HSWORD, W_1HSPEAR, W_2HSPEAR, W_1HAXE, W_2HAXE, W_MACE, W_STAFF,
 		W_2HSTAFF, W_BOW, W_KNUCKLE, W_MUSICAL, W_WHIP, W_BOOK, W_KATAR, W_REVOLVER, W_RIFLE, W_GATLING, W_SHOTGUN, W_GRENADE;
 	setarray .WeaponTypeCategory, 1, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13, 14, 14, 14, 14, 14;
-
-	// Mostly gear sold in NPC shops, plus the plain accessories.
-	setarray .Bases,
-		1201, 1204, 1207, 1210, 1213, 1216, 1219, 1222, 1247, 1248, 1249, 13000, 13003,	// daggers
-		1101, 1104, 1107, 1110, 1113, 1119, 1122, 1123, 1126, 1129,	// one-handed swords
-		1116, 1151, 1154, 1157, 1160,	// two-handed swords
-		1401, 1404, 1407, 1410, 1451, 1454, 1457, 1460, 1463,	// spears
-		1301, 1351, 1354, 1357, 1360,	// axes
-		1501, 1504, 1507, 1510, 1513, 1516, 1519, 1522,	// maces
-		1601, 1604, 1607, 1610, 1617,	// staves
-		1701, 1704, 1707, 1710, 1713, 1714, 1718, 1721,	// bows
-		1801, 1803, 1805, 1807, 1809, 1811,	// knuckles
-		1901, 1903, 1905, 1907, 1909, 1911,	// instruments
-		1950, 1952, 1954, 1956, 1958, 1960,	// whips
-		1550, 1551, 1552,	// books
-		1250, 1252, 1254,	// katars
-		13102, 13150, 13151, 13154, 13155, 13163, 13165, 13168,	// guns
-		2201, 2203, 2205, 2206, 2208, 2211, 2212, 2216, 2218, 2220, 2222, 2224, 2226, 2228, 2230, 2232, 2239, 2241, 2242,
-		2243, 5092, 5114,	// headgear
-		2301, 2303, 2305, 2307, 2309, 2312, 2314, 2316, 2321, 2323, 2325, 2328, 2330, 2332, 2335, 2341,	// body armor
-		2101, 2103, 2105, 2107, 2117,	// shields
-		2501, 2503, 2505,	// garments
-		2401, 2403, 2405, 2411,	// shoes
-		2601, 2602, 2603, 2604, 2605, 2607, 2608, 2609, 2612, 2613, 2627;	// accessories
 	end;
 }

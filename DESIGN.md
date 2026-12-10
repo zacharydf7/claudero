@@ -35,6 +35,9 @@ and exciting to see.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
   come from any monster strong enough to roll them.
+- Gear comes in four tiers by base item (a Knife is tier 1, a Damascus tier 4), and a higher tier rolls bigger
+  bonuses, like Diablo 2's item levels. Monsters drop gear of the tier their level reaches, and elites one tier
+  higher, so loot keeps pace with the character.
 - Set items drop like uniques: each piece has a small bonus of its own, and wearing more pieces of a set adds bigger
   ones, like Diablo 2's sets.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official

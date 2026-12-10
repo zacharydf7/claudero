@@ -89,17 +89,17 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		close;
 	}
 
-	.@weapon = getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON;
 	if (.@shard == 60004) {
 		.@removed = rand(.@count);
 		deletearray .@id[.@removed], 1;
 		deletearray .@value[.@removed], 1;
-		callfunc "F_AddBonuses", .@weapon, .@id, .@value, 1;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
 	} else if (.@shard == 60005) {
+		.@tier = callfunc("F_ItemTier", .@item);
 		for (.@i = 0; .@i < .@count; .@i++)
-			.@value[.@i] = callfunc("F_BonusValue", .@id[.@i]);
+			.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier);
 	} else
-		callfunc "F_AddBonuses", .@weapon, .@id, .@value, 1;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
 	delitem .@shard, 1;
 	// No shard lowers the number of bonuses, so rewriting the slots in use leaves no stale ones.
 	.@count = getarraysize(.@id);

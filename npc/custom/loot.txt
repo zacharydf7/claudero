@@ -1,10 +1,10 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
-//= uniques, set items, and gear with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the
-//= pillar of light the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Elites
-//= and their minions (the elite_* battle settings) raise every chance here by their drop rate, and an elite always
-//= drops gear with a bonus. Tune the settings under OnInit.
+//= uniques, set items, and gear of the monster's tier with 0-4 random bonuses (bonuses.txt). The number of bonuses sets
+//= the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or
+//= purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here by their drop rate, and
+//= an elite always drops gear with a bonus, one tier higher. Tune the settings under OnInit.
 //============================================================
 
 -	script	Loot	-1,{
@@ -72,8 +72,13 @@ OnNPCKillEvent:
 		}
 	}
 
-	if (.@elite == 1 || (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@findboost / 100)) {
-		.@item = .Gear[rand(getarraysize(.Gear))];
+	if (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100) {
+		.@tier = 1;
+		while (.@tier < getarraysize(.TierMinLevel) && .@level >= .TierMinLevel[.@tier])
+			.@tier++;
+		if (.@elite == 1)
+			.@tier = min(.@tier + 1, getarraysize(.TierMinLevel));
+		.@item = .TierBases[.TierFirst[.@tier] + rand(.TierCount[.@tier])];
 		.@roll = rand(100);
 		.@count = 0;
 		for (.@i = 0; .@i < getarraysize(.BonusCountOdds); .@i++) {
@@ -87,7 +92,7 @@ OnNPCKillEvent:
 			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
 			end;
 		}
-		callfunc "F_AddBonuses", getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON, .@id, .@value, .@count;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
 		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
 	}
 	end;
@@ -120,13 +125,44 @@ OnInit:
 	setarray .SetItems,        62001, 62002, 62003, 62004, 62005;
 	setarray .SetItemMinLevel,     1,     1,     1,    20,    30;
 
-	// Starter gear, dropped unidentified (a Magnifier reveals its bonuses) by monsters up to .GearMaxLevel.
-	.GearMaxLevel = 30;
+	// Gear, dropped unidentified (a Magnifier reveals its bonuses). Each base item has a tier from its shop price
+	// (F_ItemTier in bonuses.txt) that sizes its bonuses. Monsters drop bases of the tier their level reaches, and
+	// elites one tier higher. Mostly gear sold in NPC shops, plus the plain accessories; the Gambler (marks.txt) sells
+	// from them too.
 	.GearChance = 400;	// out of 10000
-	// Knife, Cutter, Main Gauche, Sword, Falchion, Axe, Club, Rod, Bow; Cotton Shirt, Jacket, Adventurer's Suit,
-	// Guard, Buckler, Sandals, Shoes, Hood, Muffler, Hat, Ribbon, Bandana.
-	setarray .Gear, 1201, 1204, 1207, 1101, 1104, 1301, 1501, 1601, 1701,
-		2301, 2303, 2305, 2101, 2103, 2401, 2403, 2501, 2503, 2220, 2208, 2211;
+	setarray .TierMinLevel, 1, 25, 45, 65;	// the lowest monster level of tiers 1, 2, 3 and 4
+	setarray .Bases,
+		1201, 1204, 1207, 1210, 1213, 1216, 1219, 1222, 1247, 1248, 1249, 13000, 13003,	// daggers
+		1101, 1104, 1107, 1110, 1113, 1119, 1122, 1123, 1126, 1129,	// one-handed swords
+		1116, 1151, 1154, 1157, 1160,	// two-handed swords
+		1401, 1404, 1407, 1410, 1451, 1454, 1457, 1460, 1463,	// spears
+		1301, 1351, 1354, 1357, 1360,	// axes
+		1501, 1504, 1507, 1510, 1513, 1516, 1519, 1522,	// maces
+		1601, 1604, 1607, 1610, 1617,	// staves
+		1701, 1704, 1707, 1710, 1713, 1714, 1718, 1721,	// bows
+		1801, 1803, 1805, 1807, 1809, 1811,	// knuckles
+		1901, 1903, 1905, 1907, 1909, 1911,	// instruments
+		1950, 1952, 1954, 1956, 1958, 1960,	// whips
+		1550, 1551, 1552,	// books
+		1250, 1252, 1254,	// katars
+		13102, 13150, 13151, 13154, 13155, 13163, 13165, 13168,	// guns
+		2201, 2203, 2205, 2206, 2208, 2211, 2212, 2216, 2218, 2220, 2222, 2224, 2226, 2228, 2230, 2232, 2239, 2241, 2242,
+		2243, 5092, 5114,	// headgear
+		2301, 2303, 2305, 2307, 2309, 2312, 2314, 2316, 2321, 2323, 2325, 2328, 2330, 2332, 2335, 2341,	// body armor
+		2101, 2103, 2105, 2107, 2117,	// shields
+		2501, 2503, 2505,	// garments
+		2401, 2403, 2405, 2411,	// shoes
+		2601, 2602, 2603, 2604, 2605, 2607, 2608, 2609, 2612, 2613, 2627;	// accessories
+	// .TierBases holds .Bases grouped by tier: tier t's are the .TierCount[t] starting at .TierFirst[t].
+	deletearray .TierBases;
+	for (.@tier = 1; .@tier <= getarraysize(.TierMinLevel); .@tier++) {
+		.TierFirst[.@tier] = getarraysize(.TierBases);
+		for (.@i = 0; .@i < getarraysize(.Bases); .@i++) {
+			if (callfunc("F_ItemTier", .Bases[.@i]) == .@tier)
+				.TierBases[getarraysize(.TierBases)] = .Bases[.@i];
+		}
+		.TierCount[.@tier] = getarraysize(.TierBases) - .TierFirst[.@tier];
+	}
 
 	// Cumulative percent odds of rolling 0, 1, 2 and 3 bonuses; the rest roll 4.
 	setarray .BonusCountOdds, 55, 83, 95, 99;
