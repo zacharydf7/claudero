@@ -3067,8 +3067,8 @@ Body:
     Script: |
       bonus bAgi,2;
 
-  # Runes: twelve common cards that also fit any equipment, so they can match runeforging recipes. loot.txt drops
-  # them from monsters of their level and up, and the Runesmith (npc/custom/runeforging.txt) runeforges weapons.
+  # Fusion cards: twelve common cards that also fit any equipment, so they can match card fusion recipes. loot.txt
+  # drops them from monsters of their level and up, and the Card Fuser (npc/custom/fusion.txt) fuses weapons.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 4001
     Locations:
@@ -3203,8 +3203,8 @@ Body:
       Shoes: true
       Both_Accessory: true
 
-  # Runeforged weapons: the Runesmith (npc/custom/runeforging.txt) makes one from a plain weapon of its family with its runes
-  # in order in the first slots. Each has its own base's stats and sprite, its runes' bonuses and its own. IDs
+  # Fused weapons: the Card Fuser (npc/custom/fusion.txt) makes one from a plain weapon of its family with its cards
+  # in order in the first slots. Each has its own base's stats and sprite, its cards' bonuses and its own. IDs
   # 63000-63999 (crafting.txt refuses that range); they never drop.
   - Id: 63001
     AegisName: RW_Whisper

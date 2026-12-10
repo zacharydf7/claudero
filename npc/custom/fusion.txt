@@ -1,26 +1,27 @@
-//===== Runeforging ==========================================
-//= The Runesmith in the starter camp runeforges weapons, in the spirit of Diablo 2's runewords (see DESIGN.md). A plain
-//= weapon (no bonuses) of a recipe's family, with the recipe's runes in order in its first slots and the rest empty,
-//= becomes the recipe's runeforged weapon (IDs 63000-63999 in db/import/item_db.yml), keeping its refine. Runes are twelve common cards that
-//= fit any equipment, dropped by npc/custom/loot.txt. Recipes are under OnInit.
+//===== Card Fusion ==========================================
+//= The Card Fuser in the starter camp fuses weapons with cards, in the spirit of Diablo 2's runewords (see
+//= DESIGN.md). A plain weapon (no bonuses) of a recipe's family, with the recipe's cards in order in its first slots
+//= and the rest empty, becomes the recipe's fused weapon (IDs 63000-63999 in db/import/item_db.yml), keeping its
+//= refine. The fusion cards are twelve common cards that fit any equipment, also dropped by npc/custom/loot.txt.
+//= Recipes are under OnInit.
 //============================================================
 
-prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
-	mes "[Runesmith]";
-	mes "Socket runes into a plain weapon in the order one of my recipes calls for, starting from its first slot.";
-	mes "I'll forge the weapon and its runes into a runeforged weapon, stronger than the runes alone.";
+prontera,171,193,3	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
+	mes "[Card Fuser]";
+	mes "Socket cards into a plain weapon in the order one of my recipes calls for, starting from its first slot.";
+	mes "I'll fuse the weapon and its cards into a fused weapon, stronger than the cards alone.";
 	mes "Take the weapon off first.";
 	next;
-	switch (select("Runeforge a weapon:Show me the recipes:Never mind")) {
+	switch (select("Fuse a weapon:Show me the recipes:Never mind")) {
 	case 1:
 		break;
 	case 2:
-		mes "[Runesmith]";
+		mes "[Card Fuser]";
 		for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
-			.@runes$ = getitemname(.Rune1[.@w]) + ", " + getitemname(.Rune2[.@w]);
-			if (.Rune3[.@w])
-				.@runes$ += ", " + getitemname(.Rune3[.@w]);
-			mes "^B05A00" + getitemname(.Words[.@w]) + "^000000: " + .@runes$ + " in a " + .Family$[.@w] + ".";
+			.@cards$ = getitemname(.Card1[.@w]) + ", " + getitemname(.Card2[.@w]);
+			if (.Card3[.@w])
+				.@cards$ += ", " + getitemname(.Card3[.@w]);
+			mes "^B05A00" + getitemname(.Words[.@w]) + "^000000: " + .@cards$ + " in a " + .Family$[.@w] + ".";
 		}
 		close;
 	default:
@@ -36,9 +37,9 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 		.@menu$ += getitemname(.Words[.@w]) + " from your " + getitemname(@inventorylist_id[.@i]) + ":";
 	}
 	if (getarraysize(.@pick) == 0) {
-		mes "[Runesmith]";
+		mes "[Card Fuser]";
 		mes "None of the weapons you're carrying match a recipe.";
-		mes "The weapon has to be plain, of the right kind, with the runes in order from its first slot.";
+		mes "The weapon has to be plain, of the right kind, with the cards in order from its first slot.";
 		close;
 	}
 	.@choice = select(.@menu$ + "Never mind") - 1;
@@ -47,8 +48,8 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 	.@id = @inventorylist_id[.@pick[.@choice]];
 	.@idx = @inventorylist_idx[.@pick[.@choice]];
 	.@w = callsub(S_Match, .@pick[.@choice]);
-	mes "[Runesmith]";
-	mes "Your " + getitemname(.@id) + " and its runes will become " + getitemname(.Words[.@w]) + ". Shall I?";
+	mes "[Card Fuser]";
+	mes "Your " + getitemname(.@id) + " and its cards will become " + getitemname(.Words[.@w]) + ". Shall I?";
 	next;
 	if (select("Forge it:Never mind") == 2)
 		close;
@@ -60,13 +61,13 @@ prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
 			delitemidx .@idx;
 			getitem2 .Words[.@w], 1, 1, .@refine, 0, 0, 0, 0, 0;
 			specialeffect2 EF_REFINEOK;
-			announce strcharinfo(0) + " runeforged " + getitemname(.Words[.@w]) + "!", bc_all, 0xD07A20;
-			mes "[Runesmith]";
+			announce strcharinfo(0) + " fused " + getitemname(.Words[.@w]) + "!", bc_all, 0xD07A20;
+			mes "[Card Fuser]";
 			mes "It's done. " + getitemname(.Words[.@w]) + " is yours.";
 			close;
 		}
 	}
-	mes "[Runesmith]";
+	mes "[Card Fuser]";
 	mes "Where did it go? Bring it back and we'll try again.";
 	close;
 
@@ -79,26 +80,26 @@ S_Match:
 		return -1;
 	.@type = getiteminfo(.@id, ITEMINFO_SUBTYPE);
 	for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
-		if ((.Types[.@w] & (1 << .@type)) && @inventorylist_card1[.@e] == .Rune1[.@w]
-			&& @inventorylist_card2[.@e] == .Rune2[.@w] && @inventorylist_card3[.@e] == .Rune3[.@w])
+		if ((.Types[.@w] & (1 << .@type)) && @inventorylist_card1[.@e] == .Card1[.@w]
+			&& @inventorylist_card2[.@e] == .Card2[.@w] && @inventorylist_card3[.@e] == .Card3[.@w])
 			return .@w;
 	}
 	return -1;
 
-// Adds a recipe: runeforged item, weapon types (a bit per W_* constant), family name, and two or three runes in order.
+// Adds a recipe: fused item, weapon types (a bit per W_* constant), family name, and two or three cards in order.
 S_Word:
 	.@n = getarraysize(.Words);
 	.Words[.@n] = getarg(0);
 	.Types[.@n] = getarg(1);
 	.Family$[.@n] = getarg(2);
-	.Rune1[.@n] = getarg(3);
-	.Rune2[.@n] = getarg(4);
-	.Rune3[.@n] = getarg(5);
+	.Card1[.@n] = getarg(3);
+	.Card2[.@n] = getarg(4);
+	.Card3[.@n] = getarg(5);
 	return;
 
 OnInit:
-	// Runes, from 1 to 12: the Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker, Hornet, Baby
-	// Desert Wolf and Roda Frog Cards (4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014).
+	// Fusion cards, from 1 to 12: the Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker,
+	// Hornet, Baby Desert Wolf and Roda Frog Cards (4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014).
 	deletearray .Words;
 	callsub S_Word, 63001, 1 << W_DAGGER, "dagger", 4001, 4004, 4006;	// Whisper
 	callsub S_Word, 63002, 1 << W_1HSWORD, "one-handed sword", 4002, 4004, 4002;	// Valor

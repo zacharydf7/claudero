@@ -95,12 +95,12 @@ an undead or ghost monster loses its usual weaknesses and immunities.
 
 Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
 
-## Runes and runeforging
+## Card fusion
 
-Runes are cards that fit any equipment (db/import/item_db.yml); npc/custom/loot.txt drops them and
-npc/custom/runeforging.txt runeforges weapons with them. Chances are per kill, before elite and Item Find boosts.
+Fusion cards are cards that fit any equipment (db/import/item_db.yml); npc/custom/loot.txt drops them and
+npc/custom/fusion.txt fuses weapons with them. Chances are per kill, before elite and Item Find boosts.
 
-| Rune | Card | Monster level | Chance |
+| Fusion card | Card | Monster level | Chance |
 | --- | --- | --- | --- |
 | 1 | Poring | 1+ | 1 in 1,000 |
 | 2 | Fabre | 1+ | 1 in 1,100 |
@@ -115,7 +115,7 @@ npc/custom/runeforging.txt runeforges weapons with them. Chances are per kill, b
 | 11 | Baby Desert Wolf | 70+ | 1 in 25,000 |
 | 12 | Roda Frog | 80+ | 1 in 50,000 |
 
-| Runeforged weapon | Weapon | Runes | Base | Own bonus (on top of the runes') |
+| Fused weapon | Weapon | Cards | Base | Own bonus (on top of the cards') |
 | --- | --- | --- | --- | --- |
 | Whisper | Dagger | Poring, Drops, Lunatic | Stiletto | AGI +3, Critical +5, ASPD +5% |
 | Valor | One-handed sword | Fabre, Drops, Fabre | Scimitar | VIT +2, Max HP +5%, ATK +15, Bash +20% |

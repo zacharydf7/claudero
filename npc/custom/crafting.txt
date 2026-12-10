@@ -32,7 +32,7 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		goto L_Unique;
 	if (.@item >= 61000 && .@item < 64000) {
 		mes "[Artificer]";
-		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "runeforged weapon"))
+		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "fused weapon"))
 			+ ". Its power is already set, and my shards won't take to it.";
 		close;
 	}
