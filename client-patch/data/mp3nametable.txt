@@ -1500,4 +1500,5 @@ a1_fild04.rsw#bgm\\161.mp3#
 a1_dun01.rsw#bgm\\20.mp3#
 a1_dun02.rsw#bgm\\20.mp3#
 a1_dun03.rsw#bgm\\20.mp3#
+a1_dun04.rsw#bgm\\166.mp3#
 // --- End of custom maps ---

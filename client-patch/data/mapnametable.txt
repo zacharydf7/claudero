@@ -1353,4 +1353,5 @@ a1_fild04.rsw#Haunted Woods#
 a1_dun01.rsw#Moonlit Hollows F1#
 a1_dun02.rsw#Moonlit Hollows F2#
 a1_dun03.rsw#Moonlit Hollows F3#
+a1_dun04.rsw#Moonlit Hollows F4#
 // --- End of custom maps ---

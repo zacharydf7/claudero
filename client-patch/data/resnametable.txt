@@ -2467,4 +2467,8 @@ a1_dun03.rsw#pay_dun02.rsw#
 a1_dun03.gat#pay_dun02.gat#
 a1_dun03.gnd#pay_dun02.gnd#
 유저인터페이스\map\a1_dun03.bmp#유저인터페이스\map\pay_dun02.bmp#
+a1_dun04.rsw#pay_dun03.rsw#
+a1_dun04.gat#pay_dun03.gat#
+a1_dun04.gnd#pay_dun03.gnd#
+유저인터페이스\map\a1_dun04.bmp#유저인터페이스\map\pay_dun03.bmp#
 // --- End of custom maps ---

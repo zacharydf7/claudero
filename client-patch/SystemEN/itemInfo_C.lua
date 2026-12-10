@@ -31,10 +31,10 @@ tbl_custom = {
 	[60001] = {
 		unidentifiedDisplayName = "Awakening Shard",
 		unidentifiedResourceName = "인디고포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to give an item with no bonuses 1 random bonus." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to give an item with no bonuses 1 random bonus." },
 		identifiedDisplayName = "Awakening Shard",
 		identifiedResourceName = "인디고포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to give an item with no bonuses 1 random bonus." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to give an item with no bonuses 1 random bonus." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -42,10 +42,10 @@ tbl_custom = {
 	[60002] = {
 		unidentifiedDisplayName = "Growth Shard",
 		unidentifiedResourceName = "라임그린포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a second random bonus to an item with 1 bonus." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a second random bonus to an item with 1 bonus." },
 		identifiedDisplayName = "Growth Shard",
 		identifiedResourceName = "라임그린포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a second random bonus to an item with 1 bonus." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a second random bonus to an item with 1 bonus." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -53,10 +53,10 @@ tbl_custom = {
 	[60003] = {
 		unidentifiedDisplayName = "Ascension Shard",
 		unidentifiedResourceName = "옐로우위시포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a random bonus to an item with 2 to 4 bonuses." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 to 4 bonuses." },
 		identifiedDisplayName = "Ascension Shard",
 		identifiedResourceName = "옐로우위시포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to add a random bonus to an item with 2 to 4 bonuses." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 to 4 bonuses." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -64,10 +64,10 @@ tbl_custom = {
 	[60004] = {
 		unidentifiedDisplayName = "Turmoil Shard",
 		unidentifiedResourceName = "어스름한별빛",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to remove a random bonus from an item and roll a new one." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to remove a random bonus from an item and roll a new one." },
 		identifiedDisplayName = "Turmoil Shard",
 		identifiedResourceName = "어스름한별빛",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to remove a random bonus from an item and roll a new one." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to remove a random bonus from an item and roll a new one." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -75,10 +75,10 @@ tbl_custom = {
 	[60005] = {
 		unidentifiedDisplayName = "Radiant Shard",
 		unidentifiedResourceName = "축복의별",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to reroll the values of all of an item's bonuses." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to reroll the values of all of an item's bonuses." },
 		identifiedDisplayName = "Radiant Shard",
 		identifiedResourceName = "축복의별",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in the Prontera camp uses it to reroll the values of all of an item's bonuses." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to reroll the values of all of an item's bonuses." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -86,10 +86,10 @@ tbl_custom = {
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
 		unidentifiedResourceName = "별의가루",
-		unidentifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in the Prontera camp trades it for crafting shards.", "Weight:^009900 0^000000" },
+		unidentifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in Hunter's Rest trades it for crafting shards.", "Weight:^009900 0^000000" },
 		identifiedDisplayName = "Shard Dust",
 		identifiedResourceName = "별의가루",
-		identifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in the Prontera camp trades it for crafting shards.", "Weight:^009900 0^000000" },
+		identifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in Hunter's Rest trades it for crafting shards.", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -1869,7 +1869,7 @@ tbl_override = {
 			"Perfect Dodge +1",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -1888,7 +1888,7 @@ tbl_override = {
 			"MaxHP +100",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -1907,7 +1907,7 @@ tbl_override = {
 			"Hit +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -1927,7 +1927,7 @@ tbl_override = {
 			"Perfect Dodge +1",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -1946,7 +1946,7 @@ tbl_override = {
 			"Flee +2",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -1965,7 +1965,7 @@ tbl_override = {
 			"Atk +10",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -1983,7 +1983,7 @@ tbl_override = {
 			"MaxSP +80",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -2001,7 +2001,7 @@ tbl_override = {
 			"Agi +1",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -2020,7 +2020,7 @@ tbl_override = {
 			"Atk +5",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -2039,7 +2039,7 @@ tbl_override = {
 			"Atk +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -2057,7 +2057,7 @@ tbl_override = {
 			"Int +1",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -2076,7 +2076,7 @@ tbl_override = {
 			"MaxSP +50",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Prontera camp) to fuse it.",
+			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,

@@ -25,6 +25,7 @@ CLONES = [
     ("a1_dun01", "pay_dun00", "Moonlit Hollows F1", None),
     ("a1_dun02", "pay_dun01", "Moonlit Hollows F2", None),
     ("a1_dun03", "pay_dun02", "Moonlit Hollows F3", None),
+    ("a1_dun04", "pay_dun03", "Moonlit Hollows F4", 166),  # Brutal Ritual
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

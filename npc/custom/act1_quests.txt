@@ -1,0 +1,253 @@
+//===== Act 1 quests =========================================
+//= The Camp Elder in Hunter's Rest explains the basics and gives Act 1's quests, one after another, like Diablo 2's
+//= act quests: each leads further from camp and has a reward worth the walk. The quests are in
+//= db/import/quest_db.yml, so the quest window counts their kills, and their text is in deploy/client/quests.lua.
+//=
+//= The Road Out (Greenwood Road) > The Rotwood Den (a skill point) > The Pack Leader (a unique) > Beneath the Woods
+//= (the act boss, the Moonlit Lady)
+//============================================================
+
+a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
+	setarray .@quests, 90001, 90002, 90003, 90004;
+	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Beneath the Woods";
+	mes "[Camp Elder]";
+	// A finished quest is handed in first.
+	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			callsub S_Reward, .@q;
+			completequest .@quests[.@q];
+			close;
+		}
+	}
+	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
+	// checked on its own.
+	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
+		if (checkquest(.@quests[.@next]) != 2)
+			break;
+	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
+		mes "Welcome to Hunter's Rest, " + strcharinfo(0) + ". Hunters, traders and a few stubborn old folks like me " +
+			"keep this camp, and you'll find everything you need around the fire.";
+		next;
+		mes "[Camp Elder]";
+		mes "The woods around us have gone bad. Ask me about anything you don't know, and when you're ready, I'll " +
+			"have work for you.";
+		next;
+	} else
+		mes "Good to see you, " + strcharinfo(0) + ".";
+	while (1) {
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task: " + .@names$[.@next] : "";
+		switch (select(.@task$ + ":About the camp:Getting around:Loot:Elites:Crafting and charms:Card fusion:Marks:Leave")) {
+		case 1:
+			callsub S_Task, .@next;
+			close;
+		case 2:
+			mes "[Camp Elder]";
+			mes "Everything you need is around this plaza:";
+			mes "^0000FFKafra^000000: storage, and she'll make this camp your return point.";
+			mes "^0000FFHealer^000000: free healing.";
+			mes "^0000FFJob Master^000000: changes your job when you're ready.";
+			mes "^0000FFTool Dealer^000000: potions, wings and Magnifiers.";
+			mes "^0000FFArtificer^000000 and ^0000FFSalvager^000000: crafting with shards.";
+			mes "^0000FFCard Fuser^000000: turns a weapon and its cards into something better.";
+			mes "^0000FFShard Broker^000000 and ^0000FFGambler^000000: Marks, and a gamble on rare gear.";
+			next;
+			break;
+		case 3:
+			mes "[Camp Elder]";
+			mes "The road south of camp leads on through every area around us, and each one tells you its level " +
+				"range as you walk in. Wherever the paths lead off a map, they go somewhere.";
+			next;
+			mes "[Camp Elder]";
+			mes "Stones like the one by the fire are waypoints. Walk up to one and you'll remember it, on every " +
+				"character you have, and any waypoint takes you to the others you've found, or to Prontera. The ones " +
+				"that suit your level are listed first.";
+			next;
+			break;
+		case 4:
+			mes "[Camp Elder]";
+			mes "Gear often drops with bonuses, and a pillar of light shows how many: ^0000FFblue^000000 for one, " +
+				"^CCAA00yellow^000000 for two and ^AA00FFpurple^000000 for three or more.";
+			next;
+			mes "[Camp Elder]";
+			mes "Now and then something rarer drops: a ^FF8800unique^000000, with a power no other item has, or a " +
+				"^00AA00set item^000000, which grows stronger with each other piece of its set you wear. The whole " +
+				"server hears when someone finds one. They drop unidentified, so carry a Magnifier.";
+			next;
+			mes "[Camp Elder]";
+			mes "Picking up an item picks up everything else lying close by too. If you'd rather it didn't, " +
+				"@arealoot turns that off and back on.";
+			next;
+			break;
+		case 5:
+			mes "[Camp Elder]";
+			mes "Sometimes a monster comes out huge, with a few followers. That's an elite, and its name shows its " +
+				"gifts: Swift, Vampiric, Burning and worse. Elites hit hard, but they give far more experience, " +
+				"always drop gear with a bonus, and the more gifts they have, the better their loot.";
+			next;
+			break;
+		case 6:
+			mes "[Camp Elder]";
+			mes "Shards drop as loot, and the Artificer spends them on the gear you're wearing. An Awakening Shard " +
+				"gives plain gear a bonus, a Growth or Ascension Shard adds another, a Turmoil Shard rerolls one and " +
+				"a Radiant Shard rerolls their values.";
+			next;
+			mes "[Camp Elder]";
+			mes "The Salvager breaks gear you don't need into Shard Dust and trades the dust for shards, so every " +
+				"drop is worth something.";
+			next;
+			mes "[Camp Elder]";
+			mes "Charms are small items with nothing but bonuses. They go in your six shadow gear slots, so they " +
+				"never take the place of your gear.";
+			next;
+			break;
+		case 7:
+			mes "[Camp Elder]";
+			mes "Twelve common cards are fusion cards, numbered 1 to 12 in their descriptions. Only their own " +
+				"monsters drop them, and the higher the number, the rarer. Greenwood Road has every monster that " +
+				"drops one.";
+			next;
+			mes "[Camp Elder]";
+			mes "Socket the right cards into a plain weapon, in order, and the Card Fuser turns it into a named " +
+				"weapon far stronger than the one you started with. He'll tell you his recipes.";
+			next;
+			break;
+		case 8:
+			mes "[Camp Elder]";
+			mes "Marks are the Cash Shop's coin, shared by all your characters. The Shard Broker pays them for " +
+				"shards. Spend them in the Cash Shop on uniques, set items and shards, or with the Gambler, whose " +
+				"gambles for Marks always win a unique or set item.";
+			next;
+			break;
+		default:
+			close;
+		}
+		mes "[Camp Elder]";
+		mes "Anything else?";
+	}
+	end;
+
+// S_Task <index>: starts quest <index> or reminds the player of it.
+S_Task:
+	.@q = getarg(0);
+	.@quest = .@quests[.@q];
+	.@started = checkquest(.@quest) == 1;
+	mes "[Camp Elder]";
+	switch (.@q) {
+	case 0:
+		mes "The road south of camp, Greenwood Road, is crawling with pests. Nothing that will kill you, but they've " +
+			"cut us off from the rest of the woods. Thin them out: 20 of them should do.";
+		break;
+	case 1:
+		mes "There's a cave west of Spore Hollow, the Rotwood Den, where something has been nesting, and more poison " +
+			"comes out of it every week. Clear it out, 50 of them, and I'll teach you something you can't learn " +
+			"anywhere else.";
+		mes "^777777(Suits about level 15 to 20.)^000000";
+		break;
+	case 2:
+		mes "The wolves of Wolfrun Hills follow a leader, a Vagabond Wolf bigger than any I've seen. One of our " +
+			"hunters went after it and didn't come back. Find where he fell, in the middle of the hills, and the " +
+			"beast won't be far. Bring it down and I'll give you something from our stores you'll want to keep.";
+		mes "^777777(Suits about level 20 to 25.)^000000";
+		break;
+	case 3:
+		mes "The dead in the Moonlit Hollows, past the Haunted Woods, answer to someone: the Moonlit Lady, deep " +
+			"below the third floor. Until she falls, this camp will never be safe.";
+		mes "^777777(Suits about level 30 to 35. Bring friends.)^000000";
+		break;
+	}
+	if (.@started) {
+		next;
+		mes "[Camp Elder]";
+		mes "Come back to me when it's done. The quest window (Alt+U) shows how far you've got.";
+		return;
+	}
+	next;
+	if (select("I'll do it:Not yet") == 2)
+		return;
+	setquest .@quest;
+	mes "[Camp Elder]";
+	mes "Good. Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Reward <index>: rewards the player for finishing quest <index>.
+S_Reward:
+	switch (getarg(0)) {
+	case 0:
+		mes "The road's quieter already. Take these, you'll need them further out.";
+		getexp 600, 400;
+		getitem 60010, 10;	// Health Potion
+		getitem 601, 5;	// Fly Wing
+		getitem 602, 2;	// Butterfly Wing
+		getitem 60001, 2;	// Awakening Shard
+		break;
+	case 1:
+		mes "The den is quiet? Then listen closely. There's a trick to how you fight that most people never " +
+			"learn.";
+		mes "^0000FF(You gain a skill point.)^000000";
+		SkillPoint += 1;
+		getexp 3000, 2000;
+		getitem 60002, 1;	// Growth Shard
+		break;
+	case 2:
+		mes "So the beast is dead, and our hunter can rest. He'd want you to have this.";
+		getexp 5000, 3500;
+		callfunc "F_A1Unique", 20;
+		break;
+	case 3:
+		mes "The Moonlit Lady, gone? Then the woods are ours again, thanks to you. Take the best of what we " +
+			"have.";
+		getexp 10000, 6000;
+		callfunc "F_A1Unique", 40;
+		getitem 60003, 1;	// Ascension Shard
+		getitem 60004, 1;	// Turmoil Shard
+		announce strcharinfo(0) + " has freed the woods of Hunter's Rest from the Moonlit Lady!", bc_all, 0xFFE070;
+		break;
+	}
+	return;
+}
+
+// F_A1Unique <max level>: gives the attached player a random unique, identified and rolled, from those that drop from
+// monsters up to <max level> (npc/custom/loot.txt), and one its job can wear when there is one.
+function	script	F_A1Unique	{
+	.@uniques = getarraysize(getvariableofnpc(.Uniques, "Loot"));
+	for (.@i = 0; .@i < .@uniques; .@i++) {
+		.@item = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
+		if (getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i) > getarg(0))
+			continue;
+		.@eligible[getarraysize(.@eligible)] = .@item;
+		if (canwear(.@item))
+			.@wearable[getarraysize(.@wearable)] = .@item;
+	}
+	if (getarraysize(.@wearable))
+		.@unique = .@wearable[rand(getarraysize(.@wearable))];
+	else
+		.@unique = .@eligible[rand(getarraysize(.@eligible))];
+	if (callfunc("F_RollUnique", .@unique, .@id, .@value))
+		getitem3 .@unique, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+	else
+		getitem2 .@unique, 1, 1, 0, 0, 0, 0, 0, 0;
+	announce strcharinfo(0) + " was given a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
+	return;
+}
+
+// The Pack Leader: where the camp's hunter fell, a player on the quest can draw out a Vagabond Wolf with its pack.
+a1_fild03,140,215,4	script	Fallen Hunter	4_M_DSTMANDEAD,{
+	if (checkquest(90003) != 1 || checkquest(90003, HUNTING) == 2) {
+		mes "A hunter from the camp lies here, torn by wolves.";
+		close;
+	}
+	if (.Leader && unitexists(.Leader)) {
+		mes "The pack leader is already close. You can hear it.";
+		close;
+	}
+	mes "A hunter from the camp lies here, torn by wolves. The tracks around him are fresh, and huge.";
+	next;
+	if (select("Wait for the wolves:Leave") == 2)
+		close;
+	close2;
+	monster "a1_fild03", 140, 220, "Pack Leader", 1092, 1;
+	.Leader = $@mobid[0];
+	monster "a1_fild03", 140, 220, "--ja--", 1013, 4;
+	unittalk .Leader, "Pack Leader : Awoooo!";
+	end;
+}

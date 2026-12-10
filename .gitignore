@@ -72,6 +72,10 @@ Thumbs.db
 !/db/import/item_cash.yml
 !/db/import/map_cache.dat
 !/db/import/map_index.txt
+!/db/import/quest_db.yml
+!/db/import/mob_db.yml
+!/db/import/mob_avail.yml
+!/db/import/mob_skill_db.txt
 
 # /conf/
 /conf/import/*

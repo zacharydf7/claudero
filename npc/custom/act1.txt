@@ -20,6 +20,7 @@ a1_fild04	mapflag	loadevent
 a1_dun01	mapflag	loadevent
 a1_dun02	mapflag	loadevent
 a1_dun03	mapflag	loadevent
+a1_dun04	mapflag	loadevent
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
@@ -51,6 +52,8 @@ a1_dun01,184,33,0	warp	a1_dun01_dun02	2,7,a1_dun02,19,33
 a1_dun02,15,33,0	warp	a1_dun02_dun01	2,6,a1_dun01,181,33
 a1_dun02,286,25,0	warp	a1_dun02_dun03	2,7,a1_dun03,19,63
 a1_dun03,16,63,0	warp	a1_dun03_dun02	2,7,a1_dun02,283,28
+a1_dun03,137,128,0	warp	a1_dun03_dun04	4,1,a1_dun04,155,159
+a1_dun04,155,161,0	warp	a1_dun04_dun03	2,1,a1_dun03,137,126
 
 // The camp's cave, the way into the Moonlit Hollows on the original map, opens once the account has been there
 // (#A1Hollows, set by Act 1 below), as a shortcut back.
@@ -120,6 +123,13 @@ a1_dun03,0,0	monster	Soldier Skeleton	1028,20
 a1_dun03,0,0	monster	Sohee	1170,10
 a1_dun03,0,0	monster	Giant Whisper	1186,5
 
+// The Moonlit Lady's floor (32-36): the act's boss (db/import/mob_db.yml) every 10 to 15 minutes, in the far corner.
+a1_dun04,0,0	monster	Dokebi	1110,20
+a1_dun04,0,0	monster	Horong	1129,15
+a1_dun04,0,0	monster	Sohee	1170,15
+a1_dun04,0,0	monster	Bon Gun	1188,15
+a1_dun04,70,50,15,15	boss_monster	Moonlit Lady	31001,1,600000,300000
+
 //===== Areas ================================================
 // Shows an area's name and level range when a player enters it. The $@A1 arrays are shared with the waypoints.
 
@@ -128,12 +138,12 @@ a1_dun03,0,0	monster	Giant Whisper	1186,5
 
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
-		"a1_dun03";
+		"a1_dun03", "a1_dun04";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
-		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3";
+		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 15, 29, 29;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 29, 31, 34;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 15, 29, 29, 32;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 29, 31, 34, 36;
 	// Waypoints, in the order of their bits in #A1Waypoints: the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02";
 	setarray $@A1WaypointX, 66, 375, 90, 22, 24;
