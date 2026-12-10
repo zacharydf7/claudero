@@ -35,6 +35,8 @@ and exciting to see.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
   come from any monster strong enough to roll them.
+- The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
+  potions, so loot doesn't flood the market with valuable ones like Blue Potions.
 
 ## Elites
 

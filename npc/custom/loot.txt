@@ -1,10 +1,10 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
-//= zeny coins (item 60000, which goes straight into zeny on pickup), potions, wings, crafting shards, uniques, and gear
-//= with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the pillar of light the client shows
-//= on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_*
-//= battle settings) raise every chance here by their drop rate, and an elite always drops gear with a bonus. Tune the
-//= settings under OnInit.
+//= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
+//= uniques, and gear with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the pillar of light
+//= the client shows on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Elites and their
+//= minions (the elite_* battle settings) raise every chance here by their drop rate, and an elite always drops gear
+//= with a bonus. Tune the settings under OnInit.
 //============================================================
 
 -	script	Loot	-1,{
@@ -84,12 +84,13 @@ OnInit:
 	.ZenyItem = 60000;		// zeny_item_id in conf/import/battle_conf.txt
 	.ZenyChance = 35;		// percent of kills that drop coins, worth 3-6 zeny per monster level, plus 5
 
-	// Red, Orange, Yellow, White and Blue Potions, Fly Wing, Butterfly Wing, and the crafting shards (crafting.txt):
-	// Awakening, Growth, Ascension, Turmoil and Radiant. Each drops from monsters in a level range.
-	setarray .Supplies,       501, 502, 503, 504, 505, 601, 602, 60001, 60002, 60003, 60004, 60005;
-	setarray .SupplyMinLevel,   1,  15,  35,  55,  40,   1,   1,     1,     1,     1,     1,     1;
-	setarray .SupplyMaxLevel,  35,  55,  80, 999, 999, 999, 999,   999,   999,   999,   999,   999;
-	setarray .SupplyChance,   500, 400, 300, 250, 100, 300, 100,   100,    40,    15,    30,     5;	// out of 10000
+	// Health Potion, Medium and Large Health Potion, the same three Mana Potions, Fly Wing, Butterfly Wing, and the
+	// crafting shards (crafting.txt): Awakening, Growth, Ascension, Turmoil and Radiant. Each drops from monsters in a
+	// level range.
+	setarray .Supplies,       60010, 60011, 60012, 60013, 60014, 60015, 601, 602, 60001, 60002, 60003, 60004, 60005;
+	setarray .SupplyMinLevel,     1,    30,    60,     1,    30,    60,   1,   1,     1,     1,     1,     1,     1;
+	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999,   999,   999,   999,   999,   999;
+	setarray .SupplyChance,     600,   450,   350,   250,   200,   150, 300, 100,   100,    40,    15,    30,     5;	// out of 10000
 
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
 	// one with .UniqueChance, picked at random among those whose minimum monster level it meets.

@@ -83,6 +83,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60010] = {
+		unidentifiedDisplayName = "Health Potion",
+		unidentifiedResourceName = "HP증가포션_소",
+		unidentifiedDescriptionName = { "A small vial of red healing potion.", "Recovers ^00008845 - 65^000000 HP.", "Weight:^009900 5^000000" },
+		identifiedDisplayName = "Health Potion",
+		identifiedResourceName = "HP증가포션_소",
+		identifiedDescriptionName = { "A small vial of red healing potion.", "Recovers ^00008845 - 65^000000 HP.", "Weight:^009900 5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60011] = {
+		unidentifiedDisplayName = "Medium Health Potion",
+		unidentifiedResourceName = "HP증가포션_중",
+		unidentifiedDescriptionName = { "A flask of red healing potion.", "Recovers ^000088175 - 235^000000 HP.", "Weight:^009900 8^000000" },
+		identifiedDisplayName = "Medium Health Potion",
+		identifiedResourceName = "HP증가포션_중",
+		identifiedDescriptionName = { "A flask of red healing potion.", "Recovers ^000088175 - 235^000000 HP.", "Weight:^009900 8^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60012] = {
+		unidentifiedDisplayName = "Large Health Potion",
+		unidentifiedResourceName = "HP증가포션_대",
+		unidentifiedDescriptionName = { "A large flask of red healing potion.", "Recovers ^000088325 - 405^000000 HP.", "Weight:^009900 10^000000" },
+		identifiedDisplayName = "Large Health Potion",
+		identifiedResourceName = "HP증가포션_대",
+		identifiedDescriptionName = { "A large flask of red healing potion.", "Recovers ^000088325 - 405^000000 HP.", "Weight:^009900 10^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60013] = {
+		unidentifiedDisplayName = "Mana Potion",
+		unidentifiedResourceName = "SP증가포션_소",
+		unidentifiedDescriptionName = { "A small vial of blue mana potion.", "Recovers ^00008820 - 30^000000 SP.", "Weight:^009900 5^000000" },
+		identifiedDisplayName = "Mana Potion",
+		identifiedResourceName = "SP증가포션_소",
+		identifiedDescriptionName = { "A small vial of blue mana potion.", "Recovers ^00008820 - 30^000000 SP.", "Weight:^009900 5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60014] = {
+		unidentifiedDisplayName = "Medium Mana Potion",
+		unidentifiedResourceName = "SP증가포션_중",
+		unidentifiedDescriptionName = { "A flask of blue mana potion.", "Recovers ^00008840 - 60^000000 SP.", "Weight:^009900 8^000000" },
+		identifiedDisplayName = "Medium Mana Potion",
+		identifiedResourceName = "SP증가포션_중",
+		identifiedDescriptionName = { "A flask of blue mana potion.", "Recovers ^00008840 - 60^000000 SP.", "Weight:^009900 8^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60015] = {
+		unidentifiedDisplayName = "Large Mana Potion",
+		unidentifiedResourceName = "SP증가포션_대",
+		unidentifiedDescriptionName = { "A large flask of blue mana potion.", "Recovers ^00008870 - 100^000000 SP.", "Weight:^009900 10^000000" },
+		identifiedDisplayName = "Large Mana Potion",
+		identifiedResourceName = "SP증가포션_대",
+		identifiedDescriptionName = { "A large flask of blue mana potion.", "Recovers ^00008870 - 100^000000 SP.", "Weight:^009900 10^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61001] = {
 		unidentifiedDisplayName = "Unique Shoes",
 		unidentifiedResourceName = "슈즈",

@@ -556,8 +556,8 @@ Body:
 #  - Id: 5735
 #    Gender: Female
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
-  # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Rarer shards show a
-  # pillar of light when dropped, in colors that bonus gear doesn't use: green, then red for the rarest.
+  # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar of
+  # light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
   - Id: 60001
     AegisName: Awakening_Shard
     Name: Awakening Shard
@@ -598,6 +598,58 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+
+  # Health and Mana Potions, dropped by npc/custom/loot.txt in sizes that grow with the monster's level, in place of the
+  # official potions (Blue Potions especially), so drops don't flood the market. NPCs pay little for them. Client names
+  # and sprites are in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 60010
+    AegisName: Health_Potion
+    Name: Health Potion
+    Type: Healing
+    Buy: 20
+    Weight: 50
+    Script: |
+      itemheal rand(45,65),0;
+  - Id: 60011
+    AegisName: Medium_Health_Potion
+    Name: Medium Health Potion
+    Type: Healing
+    Buy: 60
+    Weight: 80
+    Script: |
+      itemheal rand(175,235),0;
+  - Id: 60012
+    AegisName: Large_Health_Potion
+    Name: Large Health Potion
+    Type: Healing
+    Buy: 120
+    Weight: 100
+    Script: |
+      itemheal rand(325,405),0;
+  - Id: 60013
+    AegisName: Mana_Potion
+    Name: Mana Potion
+    Type: Healing
+    Buy: 20
+    Weight: 50
+    Script: |
+      itemheal 0,rand(20,30);
+  - Id: 60014
+    AegisName: Medium_Mana_Potion
+    Name: Medium Mana Potion
+    Type: Healing
+    Buy: 60
+    Weight: 80
+    Script: |
+      itemheal 0,rand(40,60);
+  - Id: 60015
+    AegisName: Large_Mana_Potion
+    Name: Large Mana Potion
+    Type: Healing
+    Buy: 120
+    Weight: 100
+    Script: |
+      itemheal 0,rand(70,100);
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
