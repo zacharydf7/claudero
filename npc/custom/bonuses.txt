@@ -173,14 +173,14 @@ function	script	F_AddBonuses	{
 		if (.@total == 0)
 			break;
 
-		.@roll = rand(0, .@total - 1);
+		.@roll = callfunc("F_RandIndex", .@total);
 		.@f = 0;
 		while (.@roll >= .@weight[.@f]) {
 			.@roll -= .@weight[.@f];
 			.@f++;
 		}
 		// One of the family's options the item doesn't have yet.
-		.@pick = rand(0, .@free[.@f] - 1);
+		.@pick = callfunc("F_RandIndex", .@free[.@f]);
 		.@m = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
 		while (true) {
 			.@id = getelementofarray(getvariableofnpc(.Members, "Affixes"), .@m);
@@ -211,6 +211,14 @@ function	script	F_ItemTier	{
 	return 1;
 }
 
+// callfunc("F_RandIndex", <count>): a random index from 0 to <count> - 1. rand ends the script when there's only one
+// value to pick from, so with one choice this skips the roll and returns 0.
+function	script	F_RandIndex	{
+	if (getarg(0) > 1)
+		return rand(getarg(0));
+	return 0;
+}
+
 // callfunc("F_BonusValue", <id>, <tier>{, <rare>}): a random value for the option <id> on an item of tier <tier>, in
 // its family's range, or 0 for an option in no family. A Rare item (3 or more bonuses) rolls twice and keeps the
 // better.
@@ -221,6 +229,9 @@ function	script	F_BonusValue	{
 	.@i = .@family * 8 + getarg(1) * 2 - 2;
 	.@low = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i);
 	.@high = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i + 1);
+	// rand ends the script when its bounds are equal, as for the Weapon element family, whose options have no value.
+	if (.@low == .@high)
+		return .@low;
 	.@value = rand(.@low, .@high);
 	if (getarg(2, 0))
 		.@value = max(.@value, rand(.@low, .@high));
