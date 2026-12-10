@@ -274,6 +274,7 @@ static bool clif_ally_only = false;
 int32 map_fd;
 
 static int32 clif_parse (int32 fd);
+void clif_parse_cashshop_list_request( int32 fd, map_session_data* sd );
 
 /*==========================================
  * Ip setting of map-server
@@ -10764,6 +10765,13 @@ void clif_parse_LoadEndAck(int32 fd,map_session_data *sd)
 	}
 
 	sd->state.warping = 0;
+
+	// The client asks for the Cash Shop's items while the map loads, and clif_parse drops that request when it arrives
+	// before the character is on the map, which would leave the shop empty until the next login. Answer it now.
+	if( sd->state.cashshop_list_dropped ){
+		sd->state.cashshop_list_dropped = 0;
+		clif_parse_cashshop_list_request( fd, sd );
+	}
 
 	// look
 #if PACKETVER < 4
@@ -25785,9 +25793,11 @@ static int32 clif_parse(int32 fd)
 		if( !sd && packet_db[cmd].func != clif_parse_WantToConnection )
 			; //Only valid packet when there is no session
 		else
-		if( sd && sd->prev == nullptr && packet_db[cmd].func != clif_parse_LoadEndAck )
-			; //Only valid packet when player is not on a map
-		else
+		if( sd && sd->prev == nullptr && packet_db[cmd].func != clif_parse_LoadEndAck ){
+			//Only valid packet when player is not on a map
+			if( packet_db[cmd].func == clif_parse_cashshop_list_request )
+				sd->state.cashshop_list_dropped = 1; // Answered by clif_parse_LoadEndAck
+		}else
 			packet_db[cmd].func(fd, sd);
 	}
 #ifdef DUMP_UNKNOWN_PACKET

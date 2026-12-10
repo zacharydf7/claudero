@@ -394,6 +394,7 @@ public:
 		uint32 dead_sit : 2;
 		e_lr_flag lr_flag;
 		uint32 connect_new : 1;
+		uint32 cashshop_list_dropped : 1; // Asked for the Cash Shop's items before it was on the map
 		uint32 arrow_atk : 1;
 		uint32 gangsterparadise : 1;
 		uint32 rest : 1;
