@@ -16768,6 +16768,20 @@ BUILDIN_FUNC(isequippedcnt)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// canwear(<item id>): whether the attached player's job can equip the item, whatever their level.
+BUILDIN_FUNC(canwear)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd)) {
+		script_pushint(st, false);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	std::shared_ptr<item_data> item = item_db.find(script_getnum(st, 2));
+	script_pushint(st, item != nullptr && pc_job_can_equip(sd, item.get()));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /*================================================
  * Check whether another card has been
  * equipped - used for 2/15's cards patch [celest]
@@ -28301,6 +28315,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(isnight,""), // check whether it is night time [Celest]
 	BUILDIN_DEF(isday,""), // check whether it is day time [Celest]
 	BUILDIN_DEF(isequipped,"i*"), // check whether another item/card has been equipped [Celest]
+	BUILDIN_DEF(canwear,"i"),
 	BUILDIN_DEF(isequippedcnt,"i*"), // check how many items/cards are being equipped [Celest]
 	BUILDIN_DEF(cardscnt,"i*"), // check how many items/cards are being equipped in the same arm [Lupus]
 	BUILDIN_DEF(getrefine,""), // returns the refined number of the current item, or an item with index specified [celest]

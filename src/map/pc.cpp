@@ -1841,6 +1841,11 @@ static bool pc_isItemClass ( const map_session_data* sd, const item_data* item )
 	return true;
 }
 
+/// Whether the player's job lets them equip the item, whatever their level (the canwear script command).
+bool pc_job_can_equip( const map_session_data* sd, const item_data* item ){
+	return pc_isItemClass( sd, item ) && pc_job_can_use_item( sd, item );
+}
+
 /*=================================================
  * Checks if the player can equip the item at index n in inventory.
  * @param sd

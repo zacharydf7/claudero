@@ -60,10 +60,19 @@ OnNPCKillEvent:
 		}
 	}
 
-	if (rand(10000) < .UniqueChance * .@findboost / 100) {
+	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyBoost : 1);
+	if (rand(10000) < .@uniquechance * .@findboost / 100) {
 		for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
-			if (.@level >= .UniqueMinLevel[.@i])
+			if (.@level >= .UniqueMinLevel[.@i]) {
 				.@eligible[getarraysize(.@eligible)] = .Uniques[.@i];
+				if (canwear(.Uniques[.@i]))
+					.@wearable[getarraysize(.@wearable)] = .Uniques[.@i];
+			}
+		}
+		// Most of the time, one the killer's job can wear.
+		if (getarraysize(.@wearable) > 0 && rand(100) < .UniqueWearableChance) {
+			deletearray .@eligible;
+			copyarray .@eligible, .@wearable, getarraysize(.@wearable);
 		}
 		if (getarraysize(.@eligible) > 0) {
 			.@unique = .@eligible[rand(getarraysize(.@eligible))];
@@ -143,8 +152,13 @@ OnInit:
 	setarray .RuneChance,    100,   90,   80,   60,   50,   40,   30,   20,   12,    8,    4,    2;	// out of 100000
 
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
-	// one with .UniqueChance, picked at random among those whose minimum monster level it meets.
+	// one with .UniqueChance, picked at random among those whose minimum monster level it meets, and usually among those
+	// the killer's job can wear. Monsters below .UniqueEarlyLevel drop them more often, since the level 1 uniques are
+	// meant to make leveling a new character faster and more fun.
 	.UniqueChance = 20;	// out of 10000
+	.UniqueEarlyLevel = 30;
+	.UniqueEarlyBoost = 3;	// times .UniqueChance
+	.UniqueWearableChance = 75;	// percent
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029,
 		61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043, 61044,

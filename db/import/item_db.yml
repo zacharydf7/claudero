@@ -683,6 +683,7 @@ Body:
     Script: |
       bonus bSpeedRate,25;
       skill "AL_TELEPORT",1;
+      bonus2 bSkillUseSPrate,"AL_TELEPORT",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -718,7 +719,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMdef,3;
-      bonus bAddItemHealRate,50;
+      bonus bAddItemHealRate,100;
       autobonus2 "{ bonus2 bSubRace,RC_All,50; }",50,3000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -798,6 +799,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAtkEle,Ele_Fire;
+      skill "MG_FIREBOLT",5;
       bonus3 bAutoSpell,"MG_FIREBOLT",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -832,6 +834,8 @@ Body:
     Script: |
       bonus bMatkRate,15;
       bonus2 bSkillAtk,"MG_FIREBOLT",40;
+      bonus2 bSkillUseSPrate,"MG_FIREBOLT",50;
+      bonus2 bCastrate,"MG_FIREBOLT",-25;
       bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_FIREBOLT",5,300;
       bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_FIREBALL",5,200;
     OnEquipScript: |
@@ -867,8 +871,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      skill "SM_BASH",10;
+      skill "SM_MAGNUM",10;
       bonus2 bSkillAtk,"SM_BASH",100;
-      bonus4 bAutoSpellOnSkill,"SM_BASH","SM_MAGNUM",5,200;
+      bonus4 bAutoSpellOnSkill,"SM_BASH","SM_MAGNUM",10,250;
       bonus3 bHPVanishRate,50,20,BF_WEAPON|BF_SKILL;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -897,8 +903,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      skill "AC_DOUBLE",10;
+      skill "AC_SHOWER",10;
       bonus2 bSkillAtk,"AC_DOUBLE",50;
-      bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_SHOWER",5,250;
+      bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_SHOWER",10,250;
       bonus3 bAutoSpell,"AC_DOUBLE",10,200;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -941,9 +949,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bIgnoreDefClassRate,Class_Normal,50;
+      bonus2 bExpAddRace,RC_Plant,50;
+      bonus2 bExpAddRace,RC_Insect,50;
       bonus2 bAddRace,RC_Plant,40;
       bonus2 bAddRace,RC_Insect,40;
+      bonus2 bIgnoreDefClassRate,Class_Normal,50;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -964,6 +974,7 @@ Body:
       bonus bHPrecovRate,100;
       bonus bSPrecovRate,100;
       bonus2 bRegenPercentHP,2,4000;
+      bonus2 bRegenPercentSP,1,4000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -1004,10 +1015,6 @@ Body:
     View: 6
     Flags:
       DropEffect: RED_PILLAR
-    Script: |
-      if (Weight * 2 < MaxWeight) { bonus bAspdRate,12; bonus bSpeedAddRate,10; }
-      autobonus "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC;
-      autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -1088,8 +1095,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      skill "TF_DOUBLE",10;
       bonus bCritical,10;
-      bonus bDoubleRate,15;
       bonus bCritical,10*@charge61015;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -1124,6 +1131,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      skill "SM_PROVOKE",10;
+      skill "SM_ENDURE",10;
       bonus3 bAutoSpell,"SM_PROVOKE",5,100;
       if (getmapxy(.@m$, .@x, .@y) == 0) .@n = min(6, getareaunits(BL_MOB, .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2));
       bonus2 bAddRace,RC_All,5*.@n;
@@ -1151,7 +1160,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      skill "AL_HEAL",3;
+      skill "AL_HEAL",10;
       bonus2 bSkillUseSPrate,"AL_HEAL",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -1175,6 +1184,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bSpeedRate,10;
+      skill "SM_MOVINGRECOVERY",1;
       bonus2 bResEff,Eff_Freeze,10000;
       bonus2 bResEff,Eff_Stone,10000;
       bonus2 bResEff,Eff_Curse,10000;
@@ -1226,8 +1236,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
+      skill "AL_HOLYLIGHT",1;
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",100;
+      bonus2 bSkillUseSPrate,"AL_HOLYLIGHT",50;
       bonus bMagicDamageReturn,20;
-      bonus5 bAutoSpellWhenHit,"PR_LEXDIVINA",5,100,BF_MAGIC,AUTOSPELL_FORCE_TARGET;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -1307,6 +1319,8 @@ Body:
     Script: |
       bonus bMaxSP,10;
       bonus bAddMaxWeight,20000;
+      skill "MC_PUSHCART",10;
+      skill "MC_CARTREVOLUTION",1;
       skill "MC_DISCOUNT",5;
       skill "MC_OVERCHARGE",5;
     OnEquipScript: |
@@ -1478,8 +1492,13 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Insect,3;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
-      bonus2 bAddEffWhenHit,Eff_Blind,800;
+      skill "MG_FIREBOLT",5;
+      skill "MG_COLDBOLT",5;
+      skill "MG_LIGHTNINGBOLT",5;
+      bonus2 bSkillUseSPrate,"MG_FIREBOLT",50;
+      bonus2 bSkillUseSPrate,"MG_COLDBOLT",50;
+      bonus2 bSkillUseSPrate,"MG_LIGHTNINGBOLT",50;
+      bonus2 bRegenPercentSP,1,3000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

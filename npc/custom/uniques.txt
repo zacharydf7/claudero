@@ -25,10 +25,10 @@ OnRollEquipped:
 		for (.@i = 0; .@i < getarraysize(.@id); .@i++)
 			setrandomoption(.@slots[.@s], .@i, .@id[.@i], .@value[.@i], 0);
 	}
-	// Choirmaster's Lute and Warlord's Ring
-	if (!@uniqueaura && (isequipped(61069) || isequipped(61077))) {
+	// Featherweight Bandana, Choirmaster's Lute and Warlord's Ring
+	if (!@uniqueaura && (isequipped(61012) || isequipped(61069) || isequipped(61077))) {
 		@uniqueaura = 1;
-		addtimer 5000, "Uniques::OnAura";
+		addtimer 100, "Uniques::OnAura";
 	}
 	end;
 
@@ -39,10 +39,13 @@ OnPCLoginEvent:
 
 OnAura:
 	@uniqueaura = 0;
+	.@feather = isequipped(61012);
 	.@lute = isequipped(61069);
 	.@banner = isequipped(61077);
-	if (!.@lute && !.@banner)
+	if (!.@feather && !.@lute && !.@banner)
 		end;
+	if (.@feather && !isdead())
+		sc_start SC_INCREASEAGI, 10000, 10;
 	if (.@lute) {
 		.@n = callfunc("F_UniqueAllies", 7, .@ally);
 		for (.@i = 0; .@i < .@n; .@i++)
@@ -65,6 +68,8 @@ OnNPCKillEvent:
 
 	if (isequipped(61004))
 		callfunc "F_UniqueCharge", 61004, 5, 10, "Brawl";	// Brawler's Club
+	if (isequipped(61004) || isequipped(61016))
+		percentheal 2, 0;	// Brawler's Club and Taunting Falchion
 	if (isequipped(61015))
 		callfunc "F_UniqueCharge", 61015, 3, 8, "Bloodied";	// Cutthroat's Cutter
 	if (isequipped(61068))
