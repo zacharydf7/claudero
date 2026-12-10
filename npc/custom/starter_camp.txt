@@ -1,8 +1,8 @@
 //===== Starter camp =========================================
 //= New characters start in the middle of Prontera (start_point_pre in char_conf.txt), with what they need close by,
 //= like a Diablo 2 town: the Job Master (npc/custom/jobmaster.txt) and Healer (npc/custom/healer.txt) to the north,
-//= this Kafra and Tool Dealer to the west and east, and a Field Guide to the south who sends players straight to
-//= their first hunting ground and back, like walking out of a Diablo 2 camp.
+//= this Kafra and Tool Dealer to the west and east, a Peco Peco Breeder by the Kafra, and a Field Guide to the south
+//= who sends players straight to their first hunting ground and back, like walking out of a Diablo 2 camp.
 //============================================================
 
 prontera,147,188,6	script	Kafra Employee::kaf_prontera_camp	112,{
@@ -17,6 +17,40 @@ prontera,147,188,6	script	Kafra Employee::kaf_prontera_camp	112,{
 	callfunc "F_Kafra",5,0,0,40,800;
 	savepoint "prontera",156,187,1,1;
 	callfunc "F_KafEnd",0,1,"in the city of Prontera";
+}
+
+// Rents Peco Pecos to Knights and Crusaders at the prices of the two breeders in the city's corners
+// (npc/merchants/renters.txt).
+prontera,147,184,6	script	Peco Peco Breeder#camp	105,{
+	mes "[Peco Peco Breeder]";
+	if (Class >= Job_Rune_Knight || (BaseJob != Job_Knight && BaseJob != Job_Crusader)) {
+		mes "Sorry, my Peco Pecos";
+		mes "are only for Knights";
+		mes "and Crusaders.";
+		close;
+	}
+	.@price = BaseJob == Job_Knight ? 2500 : 3500;
+	mes "Would you like to rent";
+	mes "a Peco Peco? The rental";
+	mes "fee is " + .@price + " zeny.";
+	next;
+	if (select("Rent a Peco Peco:Cancel") == 2)
+		close;
+	mes "[Peco Peco Breeder]";
+	if (getskilllv("KN_RIDING") == 0)
+		mes "Please learn the Peco Peco Ride skill first.";
+	else if (checkriding())
+		mes "You're already riding a Peco Peco.";
+	else if (ismounting())
+		mes "Please remove your cash mount first.";
+	else if (Zeny < .@price)
+		mes "You don't have enough zeny.";
+	else {
+		Zeny -= .@price;
+		setriding;
+		mes "Here you go. Ride safely!";
+	}
+	close;
 }
 
 // Stocks what Prontera's indoor Tool Dealer (npc/merchants/shops.txt) does.
