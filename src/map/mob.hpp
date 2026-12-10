@@ -154,6 +154,21 @@ enum e_mob_elite : uint8 {
 	MOBELITE_MINION
 };
 
+/// Modifiers an elite rolls (elite_extra_modifier_chance), shared with its minions and shown in its name.
+/// Burning, Frigid, Shocking and Venomous set its element and exclude each other.
+enum e_elite_modifier : uint16 {
+	ELITEMOD_SWIFT = 0x001, // Moves 50% and attacks 33% faster
+	ELITEMOD_STONESKIN = 0x002, // DEF and MDEF a third of the way to 99
+	ELITEMOD_MIGHTY = 0x004, // Attack +50%
+	ELITEMOD_VAMPIRIC = 0x008, // Heals 20% of the damage it deals
+	ELITEMOD_THORNED = 0x010, // Returns 20% of melee damage
+	ELITEMOD_BURNING = 0x020, // Fire; its hits have a 10% chance to cast Fire Bolt 3
+	ELITEMOD_FRIGID = 0x040, // Water; its hits have a 5% chance to freeze
+	ELITEMOD_SHOCKING = 0x080, // Wind; its hits have a 10% chance to cast Lightning Bolt 3
+	ELITEMOD_VENOMOUS = 0x100, // Poison; its hits have a 15% chance to poison
+	ELITEMOD_BLINKING = 0x200, // Teleports next to whoever hits it from 4 or more cells away, every 4 seconds at most
+};
+
 /// Monster Aegis AI types
 enum e_aegis_monstertype : uint16 {
 	MONSTER_TYPE_01 = 0x81,
@@ -355,6 +370,8 @@ struct mob_data : public block_list {
 		uint32 clone : 1;/* is clone? 1:0 */
 	} special_state; //Special mob information that does not needs to be zero'ed on mob respawn.
 	e_mob_elite elite; // Rolled again at each respawn
+	uint16 elite_mods; // e_elite_modifier flags, rolled with elite
+	t_tick elite_blink_tick; // When Blinking can teleport again
 	struct s_MobState {
 		uint32 aggressive : 1; //Signals whether the mob AI is in aggressive mode or reactive mode. [Skotlex]
 		uint32 steal_coin_flag : 1;
@@ -542,6 +559,8 @@ int32 mob_setdelayspawn(mob_data *md);
 int32 mob_parse_dataset(struct spawn_data *data);
 void mob_log_damage(mob_data* md, block_list* src, int64 damage, int64 damage_tanked = 0);
 void mob_damage(mob_data *md, block_list *src, int32 damage);
+void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_id, t_tick tick);
+void mob_elite_struck(mob_data& md, block_list& src, t_tick tick);
 int32 mob_dead(mob_data *md, block_list *src, int32 type);
 void mob_revive(mob_data *md, uint32 hp);
 void mob_heal(mob_data *md,uint32 heal);

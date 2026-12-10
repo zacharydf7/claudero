@@ -71,10 +71,25 @@ Not built yet.
 
 ## Elite modifiers
 
-Planned modifiers for elite monsters (see DESIGN.md), shown in their names:
+Each elite rolls one modifier, with a 25% chance at a second and then a third (`elite_extra_modifier_chance`). Its
+minions share them, and its name shows as many as fit in 23 characters ("Swift Vampiric Orc Warrior" is too long, so
+that one shows as "Swift Orc Warrior"), or "Elite <name>" when none fits. The code is `e_elite_modifier` in
+src/map/mob.hpp.
 
-- Swift: faster movement and attacks
-- Stoneskin: higher defense
-- Fire Enchanted: fire element attacks
-- Vampiric: life steal
-- Teleporting
+| Modifier | Effect |
+| --- | --- |
+| Swift | Moves 50% faster and attacks 33% faster |
+| Stoneskin | DEF and MDEF a third of the way to 99, about a third less damage taken |
+| Mighty | Attack +50% |
+| Vampiric | Heals 20% of the damage it deals |
+| Thorned | Returns 20% of melee damage to the attacker |
+| Burning | Fire element (attacks and armor); 10% chance on hit to cast Fire Bolt 3 |
+| Frigid | Water element; 5% chance on hit to freeze for 3 seconds |
+| Shocking | Wind element; 10% chance on hit to cast Lightning Bolt 3 |
+| Venomous | Poison element; 15% chance on hit to poison |
+| Blinking | Teleports next to whoever hits it from 4 or more cells away, at most every 4 seconds |
+
+Only one of Burning, Frigid, Shocking and Venomous can roll. Their element replaces the monster's own (at level 1), so
+an undead or ghost monster loses its usual weaknesses and immunities.
+
+Ideas: extra minions, aura modifiers that buff minions, an explosion on death, more rewards per extra modifier.

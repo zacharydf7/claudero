@@ -37,7 +37,8 @@ option_sell_zeny: 50
 
 // --- Elites ---
 // 1.5% of normal monster spawns are elites: giant, 4x HP, 1.5x attack, 5x experience and 4x drop chances (also for
-// npc/custom/loot.txt's drops), with 2-4 minions at 1.5x HP, 2x experience and 1.5x drop chances.
+// npc/custom/loot.txt's drops), with 2-4 minions at 1.5x HP, 2x experience and 1.5x drop chances. Each has one
+// modifier, a 25% chance at a second and then at a third.
 elite_chance: 150
 elite_hp_rate: 400
 elite_atk_rate: 150
@@ -48,6 +49,7 @@ elite_minion_max: 4
 elite_minion_hp_rate: 150
 elite_minion_exp_rate: 200
 elite_minion_drop_rate: 150
+elite_extra_modifier_chance: 2500
 
 // --- Cash Shop ---
 // Tell players when they gain or spend Marks, the Cash Shop's currency (npc/custom/marks.txt).

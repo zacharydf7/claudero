@@ -1109,11 +1109,27 @@ int32 mob_count_sub(block_list *bl, va_list ap) {
     return 1; //backward compatibility
 }
 
-/// Makes a normal monster from a map's spawn list an elite (elite_chance in 10000): giant, renamed and, through
+struct s_elite_modifier {
+	e_elite_modifier flag;
+	const char* name;
+};
+
+static const s_elite_modifier elite_modifiers[] = {
+	{ ELITEMOD_SWIFT, "Swift" }, { ELITEMOD_STONESKIN, "Stoneskin" }, { ELITEMOD_MIGHTY, "Mighty" },
+	{ ELITEMOD_VAMPIRIC, "Vampiric" }, { ELITEMOD_THORNED, "Thorned" }, { ELITEMOD_BURNING, "Burning" },
+	{ ELITEMOD_FRIGID, "Frigid" }, { ELITEMOD_SHOCKING, "Shocking" }, { ELITEMOD_VENOMOUS, "Venomous" },
+	{ ELITEMOD_BLINKING, "Blinking" },
+};
+
+static constexpr uint16 ELITEMOD_ELEMENTS = ELITEMOD_BURNING | ELITEMOD_FRIGID | ELITEMOD_SHOCKING | ELITEMOD_VENOMOUS;
+static constexpr int32 ELITE_MAX_MODIFIERS = 3;
+
+/// Makes a normal monster from a map's spawn list an elite (elite_chance in 10000): giant, with modifiers and, through
 /// status_calc_mob_, tougher. A former elite turns back into a normal monster.
 static void mob_roll_elite(mob_data& md)
 {
 	md.elite = MOBELITE_NONE;
+	md.elite_mods = 0;
 	md.special_state.size = md.spawn->state.size;
 	memcpy(md.name, md.spawn->name, NAME_LENGTH);
 
@@ -1123,7 +1139,81 @@ static void mob_roll_elite(mob_data& md)
 
 	md.elite = MOBELITE_LEADER;
 	md.special_state.size = SZ_BIG;
+
+	// One modifier, then each extra one at elite_extra_modifier_chance in 10000
+	const char* names[ELITE_MAX_MODIFIERS];
+	int32 count = 0;
+
+	do {
+		const s_elite_modifier* choices[ARRAYLENGTH(elite_modifiers)];
+		int32 choice_count = 0;
+
+		for (const s_elite_modifier& mod : elite_modifiers) {
+			if (!(md.elite_mods & mod.flag) && !(mod.flag & ELITEMOD_ELEMENTS && md.elite_mods & ELITEMOD_ELEMENTS))
+				choices[choice_count++] = &mod;
+		}
+
+		const s_elite_modifier& mod = *choices[rnd_value(0, choice_count - 1)];
+
+		md.elite_mods |= mod.flag;
+		names[count++] = mod.name;
+	} while (count < ELITE_MAX_MODIFIERS && rnd_chance(battle_config.elite_extra_modifier_chance, 10000));
+
+	// Names it after as many of its modifiers as fit, or "Elite <name>" when none does
+	for (; count > 0; count--) {
+		std::string name;
+
+		for (int32 i = 0; i < count; i++)
+			name.append(names[i]).append(" ");
+		name.append(md.spawn->name);
+
+		if (name.size() < NAME_LENGTH) {
+			safestrncpy(md.name, name.c_str(), NAME_LENGTH);
+			return;
+		}
+	}
+
 	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
+}
+
+/// An elite's or minion's attack or skill hit target for damage. Vampiric heals it, and the element modifiers' effects
+/// trigger on its normal attacks.
+void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_id, t_tick tick)
+{
+	if (md.elite_mods & ELITEMOD_VAMPIRIC && damage > 0 && !status_isdead(md))
+		status_heal(&md, damage * 20 / 100, 0, 0);
+
+	if (skill_id != 0 || status_isdead(target) || status_isdead(md))
+		return;
+
+	if (md.elite_mods & ELITEMOD_BURNING && rnd_chance(10, 100))
+		skill_castend_damage_id(&md, &target, MG_FIREBOLT, 3, tick, 0);
+	else if (md.elite_mods & ELITEMOD_SHOCKING && rnd_chance(10, 100))
+		skill_castend_damage_id(&md, &target, MG_LIGHTNINGBOLT, 3, tick, 0);
+	else if (md.elite_mods & ELITEMOD_FRIGID)
+		sc_start(&md, &target, SC_FREEZE, 5, 1, 3000);
+	else if (md.elite_mods & ELITEMOD_VENOMOUS)
+		sc_start2(&md, &target, SC_POISON, 15, 1, md.id, 15000);
+}
+
+/// src hit an elite or minion. If src is 4 or more cells away, Blinking teleports it next to src.
+void mob_elite_struck(mob_data& md, block_list& src, t_tick tick)
+{
+	if (!(md.elite_mods & ELITEMOD_BLINKING) || DIFF_TICK(tick, md.elite_blink_tick) < 0 || src.m != md.m
+		|| check_distance_bl(&md, &src, 3) || !status_has_mode(&md.status, MD_CANMOVE) || status_isdead(md))
+		return;
+
+	int16 x, y;
+
+	if (!map_search_freecell(&src, 0, &x, &y, 1, 1, 0))
+		return;
+
+	clif_specialeffect(&md, EF_TELEPORTATION, AREA);
+
+	if (unit_movepos(&md, x, y, 0, false)) {
+		clif_slide(md, x, y);
+		md.elite_blink_tick = tick + 4000;
+	}
 }
 
 /// Spawns elite_minion_min to elite_minion_max copies of an elite around it, as its slaves.
@@ -1152,6 +1242,7 @@ static void mob_spawn_minions(mob_data& leader)
 
 		md->master_id = leader.id;
 		md->elite = MOBELITE_MINION;
+		md->elite_mods = leader.elite_mods;
 		mob_spawn(md);
 	}
 }

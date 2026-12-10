@@ -340,6 +340,9 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 		skill_additional_effect(src, target, skill_id, skill_lv, attack_type, dmg_lv, tick);
 	if (dmg_lv > ATK_BLOCK && attack_type && additional_effects)
 		skill_counter_additional_effect(src, target, skill_id, skill_lv, attack_type, tick);
+	if (mob_data* smd = BL_CAST(BL_MOB, src); smd != nullptr && smd->elite_mods != 0 && src != target
+		&& dmg_lv > ATK_BLOCK)
+		mob_elite_hit(*smd, *target, damage, skill_id, tick);
 	// This is the last place where we have access to the actual damage type, so any monster events depending on type must be placed here
 	// These events trigger when the attack connects
 	if (src != nullptr && target->type == BL_MOB && dmg_lv > ATK_BLOCK) {
@@ -351,6 +354,8 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 				mobskill_event(&md, src, tick, attack_type, damage);
 			if (skill_id > 0)
 				mobskill_event(&md, src, tick, MSC_SKILLUSED | (skill_id << 16), damage);
+			if (md.elite_mods != 0)
+				mob_elite_struck(md, *src, tick);
 		}
 
 		// Prepare corresponding attacked event that occurs at the end of the calculated walk delay
@@ -6859,6 +6864,10 @@ int64 battle_calc_return_damage(block_list* tbl, block_list *src, int64 *dmg, in
 				}
 			}
 		}
+
+		// Elites' and minions' Thorned modifier
+		if (mob_data* tmd = BL_CAST(BL_MOB, tbl); status_reflect && tmd != nullptr && tmd->elite_mods & ELITEMOD_THORNED)
+			rdamage += damage * 20 / 100;
 	} else {
 		if (!status_reflect && tsd && tsd->bonus.long_weapon_damage_return) {
 			rdamage += damage * tsd->bonus.long_weapon_damage_return / 100;
@@ -8772,6 +8781,7 @@ static const struct _battle_data {
 	{ "elite_minion_hp_rate",               &battle_config.elite_minion_hp_rate,            100,    1,      10000,          },
 	{ "elite_minion_exp_rate",              &battle_config.elite_minion_exp_rate,           100,    0,      10000,          },
 	{ "elite_minion_drop_rate",             &battle_config.elite_minion_drop_rate,          100,    0,      10000,          },
+	{ "elite_extra_modifier_chance",        &battle_config.elite_extra_modifier_chance,     0,      0,      10000,          },
 	{ "monster_hp_bars_info",               &battle_config.monster_hp_bars_info,            1,      0,      1,              },
 	{ "save_body_style",                    &battle_config.save_body_style,                 1,      0,      1,              },
 	{ "monster_eye_range_bonus",            &battle_config.mob_eye_range_bonus,             0,      0,      10,             },

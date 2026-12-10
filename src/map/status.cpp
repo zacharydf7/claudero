@@ -3063,6 +3063,42 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		status->batk = (int32)cap_value((int64)status->batk * atk_rate / 100, 0, INT32_MAX);
 		status->rhw.atk = (uint16)cap_value(status->rhw.atk * atk_rate / 100, 0, UINT16_MAX);
 		status->rhw.atk2 = (uint16)cap_value(status->rhw.atk2 * atk_rate / 100, 0, UINT16_MAX);
+
+		// Modifiers (e_elite_modifier). Swift's speed reaches minions through their leader's when they inherit it.
+		if (md->elite_mods & ELITEMOD_SWIFT) {
+			if (!(flag&8))
+				status->speed = cap_value(status->speed * 2 / 3, MIN_WALK_SPEED, MAX_WALK_SPEED);
+			status->adelay = status->adelay * 3 / 4;
+			status->amotion = status->amotion * 3 / 4;
+		}
+		if (md->elite_mods & ELITEMOD_STONESKIN) {
+			if (status->def < 99)
+				status->def += (99 - status->def) / 3;
+			if (status->mdef < 99)
+				status->mdef += (99 - status->mdef) / 3;
+		}
+		if (md->elite_mods & ELITEMOD_MIGHTY) {
+			status->batk = (int32)cap_value((int64)status->batk * 3 / 2, 0, INT32_MAX);
+			status->rhw.atk = (uint16)cap_value(status->rhw.atk * 3 / 2, 0, UINT16_MAX);
+			status->rhw.atk2 = (uint16)cap_value(status->rhw.atk2 * 3 / 2, 0, UINT16_MAX);
+		}
+
+		e_element element = ELE_NONE;
+
+		if (md->elite_mods & ELITEMOD_BURNING)
+			element = ELE_FIRE;
+		else if (md->elite_mods & ELITEMOD_FRIGID)
+			element = ELE_WATER;
+		else if (md->elite_mods & ELITEMOD_SHOCKING)
+			element = ELE_WIND;
+		else if (md->elite_mods & ELITEMOD_VENOMOUS)
+			element = ELE_POISON;
+
+		if (element != ELE_NONE) {
+			status->def_ele = element;
+			status->ele_lv = 1;
+			status->rhw.ele = element;
+		}
 	}
 
 	if (opt&SCO_FIRST) // Initial battle status

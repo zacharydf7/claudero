@@ -47,11 +47,12 @@ and exciting to see.
 
 Elites should feel like Diablo 2's champion and unique packs: a rare, tougher group that's worth stopping for.
 
-- Any normal monster on any map can spawn as an elite: giant, named "Elite <name>" and much tougher, with a few
-  minions that follow it. Bosses and MVPs never do.
+- Any normal monster on any map can spawn as an elite: giant and much tougher, with a few minions that follow it.
+  Bosses and MVPs never do.
 - Elites and minions give more experience and better chances at every drop, and an elite always drops gear with a
   bonus.
-- Later, elites can roll modifiers shown in their names (swift, stoneskin, fire enchanted and so on).
+- Each elite rolls one to three modifiers (Swift, Vampiric, Burning, Blinking and so on, listed in AFFIXES.md), shared
+  with its minions and shown in its name.
 
 ## Marks
 
