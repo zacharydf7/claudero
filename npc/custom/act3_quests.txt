@@ -6,7 +6,7 @@
 //= act boss)
 //============================================================
 
-a3_camp,124,152,2	script	Shaman	4_M_UMOLDMAN,{
+a3_camp,124,152,2	script	Shaman#a3	4_M_UMOLDMAN,{
 	setarray .@quests, 90201, 90202, 90203, 90204;
 	setarray .@names$, "The Rotheart", "Chief Ironhide", "Captain Saltbones", "The Drowned Tyrant";
 	mes "[Shaman]";
