@@ -109,3 +109,8 @@ Body:
     Option: VAR_EXPFIND
     Script: |
       bonus2 bExpAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  # Renewal options the client already names, on their official IDs.
+  - Id: 172
+    Option: DEC_SP_CONSUMPTION
+    Script: |
+      bonus bUseSPrate,-(getrandomoptinfo(ROA_VALUE));
