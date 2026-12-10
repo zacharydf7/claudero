@@ -91,18 +91,19 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - The Salvager breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the dust
   for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
 
-## Runewords
+## Runeforging
 
-Runewords give common cards a purpose and give players recipes to work toward, like Diablo 2's runes.
+Runeforging gives common cards a purpose and gives players recipes to work toward, like Diablo 2's runewords. It
+uses its own name, since not every player knows Diablo 2.
 
 - Twelve common cards are runes, numbered 1 to 12. They fit any equipment and still give their usual bonuses. Besides
   their own monsters, any monster of a rune's level or higher can drop it, rarely: rune 1 about once in 1,000 kills,
   rune 12 once in 50,000, so they don't drop like candy. The top four are announced.
 - The Runesmith turns a plain weapon of a recipe's family with its runes in order from the first slot into a named
-  runeword: its own item with a stronger base's stats and sprite, the runes' bonuses and a bigger one of its own. It
-  keeps the weapon's refine. Runewords never drop, and the Artificer won't change them.
-- Cheap weapons have the most slots, so runewords turn plain early bases into endgame-worthy weapons. Armor
-  runewords need a way to add slots first, since the loot's armor has none.
+  runeforged weapon: its own item with a stronger base's stats and sprite, the runes' bonuses and a bigger one of its own. It
+  keeps the weapon's refine. Runeforged weapons never drop, and the Artificer won't change them.
+- Cheap weapons have the most slots, so runeforging turns plain early bases into endgame-worthy weapons. Runeforged
+  armor needs a way to add slots first, since the loot's armor has none.
 
 ## Direction
 
@@ -115,7 +116,7 @@ Runewords give common cards a purpose and give players recipes to work toward, l
 Not built yet; noted so they aren't lost.
 
 - Itemization plans, in this order: charms in the shadow gear slots (the server supports them; the client needs a
-  test), a corruption shard that either pushes an item past the normal limits or locks it, and armor runewords (a
+  test), a corruption shard that either pushes an item past the normal limits or locks it, and runeforged armor (a
   socketing service first).
 - Map juicing, like Path of Exile's map device or Diablo 2 Resurrected's Terror Zones: an NPC where players spend
   Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
