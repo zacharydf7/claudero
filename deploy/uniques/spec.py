@@ -845,6 +845,15 @@ OnLastBreath:
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;',
         exclusive=True),
 
+    # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
+    Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
+        ('Max SP +10%', 'bonus bMaxSPrate,10;'),
+        ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Kills have a 15% chance to call a Dokebi that fights for you for 20 seconds (up to 2)', None),
+    ], [(7, 1, 3), (10, 3, 6), (22, 3, 6)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@dokebis", 2, 1110, 20000;', exclusive=True),
+
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [
         ('AGI +1', 'bonus bAgi,1;'),

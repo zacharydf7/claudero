@@ -1899,6 +1899,17 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61178] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Moonlit Lady's Veil",
+		identifiedResourceName = "¿ù¾ßÈ­¸ðÀÚ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Moonlight pools in its folds, even at noon.", "^C47A00Max SP +10%^000000", "^C47A00Damage against Demon monsters +10%^000000", "^C47A00Movement speed +10%^000000", "^C47A00Kills have a 15% chance to call a Dokebi that fights for you for 20 seconds (up to 2)^000000", "^C47A00DEX +1~3^000000", "^C47A00Max SP +3~6%^000000", "^C47A00FLEE +3~6^000000", "DEX +2", "5% chance to cast Increase AGI Lv 1 when attacking", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 32^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 268,
+		costume = false
+	},
 	[61176] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "Ä¸",

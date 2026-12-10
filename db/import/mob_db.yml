@@ -1202,6 +1202,8 @@ Body:
       - Item: Moonlight_Flower_Card
         Rate: 1
         StealProtected: true
+      - Item: Moonlit_Ladys_Veil
+        Rate: 2000
   # The Pack Leader (npc/custom/act1.txt and act1_quests.txt): the Vagabond Wolf made fit for one player in the middle
   # of the act. It has about half the HP, comes with four Wolves and howls for two more at half HP, and never teleports
   # away or keeps refilling its pack (mob_skill_db.txt).

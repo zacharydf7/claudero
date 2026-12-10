@@ -5165,6 +5165,30 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61178
+    AegisName: Moonlit_Ladys_Veil
+    Name: Moonlit Lady's Veil
+    Type: Armor
+    Weight: 200
+    Defense: 3
+    Locations:
+      Head_Mid: true
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 268
+    EquipLevelMin: 32
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus3 bAutoSpell,"AL_INCAGI",1,50;
+      bonus bMaxSPrate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61176
     AegisName: Ulles_Cap
     Name: Ulle's Cap

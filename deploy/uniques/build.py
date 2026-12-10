@@ -76,12 +76,26 @@ BASE_TEXT = [
     (r'bonus bUnbreakableWeapon;', lambda m: 'Indestructible'),
     (r'bonus2 bAddEff,Eff_(\w+),(\d+);', lambda m: '%d%% chance to cause %s when attacking'
      % (int(m[2]) // 100, m[1].lower())),
+    (r'bonus3 bAutoSpell,"(\w+)",(\d+),(\d+);', lambda m: '%s%% chance to cast %s Lv %s when attacking'
+     % ('%g' % (int(m[3]) / 10), skill_names()[m[1]], m[2])),
 ]
 # Description lines of the base worth keeping, by their label.
 STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon Level:')
 # Stat lines for the item_db fields a unique's stats can replace.
 STAT_TEXT = {'Attack': lambda v: 'Attack:^CC0000 %d^000000' % v, 'Defense': lambda v: 'Defense:^0000FF %d^000000' % v,
              'WeaponLevel': lambda v: 'Weapon Level:^009900 %d^000000' % v}
+
+
+_skills = None
+
+
+def skill_names():
+    """Each skill's name as the game shows it, by its constant."""
+    global _skills
+    if _skills is None:
+        _skills = {s['Name']: s.get('Description', s['Name'])
+                   for s in yaml.safe_load(SKILL_DB.read_text(encoding='utf-8'))['Body']}
+    return _skills
 
 
 def aegis(name):
@@ -204,7 +218,7 @@ class Official:
                                 self.entry.split('\tidentifiedDisplayName')[1], re.S).group(1)
         lines = [line.strip().rstrip(',').strip('"') for line in description.splitlines() if line.strip()]
         self.stats = [line for line in lines if line.startswith(STAT_LINES)]
-        self.jobs = [line for line in lines if line.startswith('Jobs:')]
+        self.jobs = [line for line in lines if line.startswith('Jobs:')][:1]  # 5214's description lists the Jobs line twice
 
     def get(self, key):
         return re.search(r'\t%s = ("[^"]*"|\d+)' % key, self.entry).group(1)
@@ -375,8 +389,7 @@ def write_cash():
 
 
 def write_doc():
-    skills = {s['Name']: s.get('Description', s['Name'])
-              for s in yaml.safe_load(SKILL_DB.read_text(encoding='utf-8'))['Body']}
+    skills = skill_names()
     db = ITEM_DB.read_text(encoding='utf-8')
     support = {}
     # Hand-written uniques count for the skills their scripts name.
