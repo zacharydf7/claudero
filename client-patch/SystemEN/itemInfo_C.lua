@@ -1915,10 +1915,10 @@ tbl_custom = {
 		unidentifiedResourceName = "보우",
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Forest Hunter's Recurve",
-		identifiedResourceName = "그레이트보우",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "Strung with wolf gut, and it never slackens.", "^C47A00DEX +2, HIT +10^000000", "^C47A00Damage against Brute, Plant and Insect monsters +10%^000000", "^C47A00Attacks have a 5% chance to make the target bleed, and a 5% chance to cast Decrease AGI Lv 3 on it^000000", "^C47A00With Ulle's Cap: Double Strafe damage +15% and SP cost -2^000000", "^C47A00DEX +1~3^000000", "^C47A00HIT +5~10^000000", "^C47A00Ranged physical damage +3~6%^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 50^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC Archer Class; Thief and Rogue Jobs^000000" },
+		identifiedResourceName = "헌터보우",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Strung with wolf gut, and it never slackens.", "^C47A00DEX +2, HIT +10^000000", "^C47A00Damage against Brute, Plant and Insect monsters +10%^000000", "^C47A00Attacks have a 5% chance to make the target bleed, and a 5% chance to cast Decrease AGI Lv 3 on it^000000", "^C47A00With Ulle's Cap: Double Strafe damage +15% and SP cost -2^000000", "^C47A00DEX +1~3^000000", "^C47A00HIT +5~10^000000", "^C47A00Ranged physical damage +3~6%^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 55^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC Archer Class; Thief and Rogue Jobs^000000" },
 		slotCount = 2,
-		ClassNum = 11,
+		ClassNum = 76,
 		costume = false
 	},
 	-- End of skill uniques.

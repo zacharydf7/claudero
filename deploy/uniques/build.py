@@ -4,8 +4,10 @@
   from "Class:" on copied from the translation's;
 - npc/custom/uniques.txt: their rolled bonuses (.Rolls$), on-kill code, F_UniqueEvent cases and timer labels, each
   between "<what> written by deploy/uniques/build.py" and "End of <what>" comments;
-- npc/custom/loot.txt: their IDs and minimum monster levels at the end of .Uniques and .UniqueMinLevel;
-- db/import/item_cash.yml: each in the Cash Shop's weapon, armor or accessory tab, among the items of its price;
+- npc/custom/loot.txt: their IDs and minimum monster levels at the end of .Uniques and .UniqueMinLevel, and the
+  exclusive ones in .Exclusive;
+- db/import/item_cash.yml: each but the exclusive ones in the Cash Shop's weapon, armor or accessory tab, among the
+  items of its price;
 - UNIQUES.md: the skills each class can build around and the uniques that support them.
 Its sets go to the same files: after the hand-written sets in item_db.yml and itemInfo_C.lua, their full-set kills
 and timer labels in uniques.txt, their IDs in loot.txt's .SetItems and their entries in the Cash Shop's set tab.
@@ -77,6 +79,9 @@ BASE_TEXT = [
 ]
 # Description lines of the base worth keeping, by their label.
 STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon Level:')
+# Stat lines for the item_db fields a unique's stats can replace.
+STAT_TEXT = {'Attack': lambda v: 'Attack:^CC0000 %d^000000' % v, 'Defense': lambda v: 'Defense:^0000FF %d^000000' % v,
+             'WeaponLevel': lambda v: 'Weapon Level:^009900 %d^000000' % v}
 
 
 def aegis(name):
@@ -143,6 +148,9 @@ def item_db_block(equip):
             if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags', 'EquipLevelMin'):
                 item[key] = value
         item['EquipLevelMin'] = u.level
+        item.update(u.stats)
+        if u.look and 'View' in equip[u.look]:
+            item['View'] = equip[u.look]['View']
         item['Flags'] = {'DropEffect': 'RED_PILLAR'}
         item['Script'] = Literal('\n'.join(script_lines(u, base)) + '\n')
         item['OnEquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
@@ -202,17 +210,19 @@ class Official:
         return re.search(r'\t%s = ("[^"]*"|\d+)' % key, self.entry).group(1)
 
 
-def info_entry(item_id, name, kind, color, lines, base):
+def info_entry(item_id, name, kind, color, lines, base, look=None):
+    """look, an Official whose sprite and icon the item takes, defaults to base."""
+    look = look or base
     return ['\t[%d] = {' % item_id,
             '\t\tunidentifiedDisplayName = "%s",' % kind,
-            '\t\tunidentifiedResourceName = %s,' % base.get('unidentifiedResourceName'),
+            '\t\tunidentifiedResourceName = %s,' % look.get('unidentifiedResourceName'),
             '\t\tunidentifiedDescriptionName = { "An unidentified %s item.", '
             '"Use a ^6666CCMagnifier^000000 to reveal it." },' % color,
             '\t\tidentifiedDisplayName = %s,' % lua_string(name),
-            '\t\tidentifiedResourceName = %s,' % base.get('identifiedResourceName'),
+            '\t\tidentifiedResourceName = %s,' % look.get('identifiedResourceName'),
             '\t\tidentifiedDescriptionName = { %s },' % ', '.join(lua_string(line) for line in lines),
             '\t\tslotCount = %s,' % base.get('slotCount'),
-            '\t\tClassNum = %s,' % base.get('ClassNum'),
+            '\t\tClassNum = %s,' % look.get('ClassNum'),
             '\t\tcostume = false',
             '\t},']
 
@@ -235,6 +245,12 @@ def set_info_block(official):
     return SET_INFO_START + '\r\n'.join(out) + '\r\n' + SET_INFO_END
 
 
+def stat_line(line, stats):
+    """The base's stat line, or its replacement when stats changes its field."""
+    key = line.split(':')[0].replace(' ', '')
+    return STAT_TEXT[key](stats[key]) if key in stats and key in STAT_TEXT else line
+
+
 def item_info_block(official):
     out = []
     for u in UNIQUES:
@@ -242,10 +258,12 @@ def item_info_block(official):
         lines = [U + 'Unique' + E, u.flavor]
         lines += [U + text + E for text, _ in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
-        lines += base_text(u, equip_db()[u.base]) + base.stats + ['Level Requirement:^009900 %d^000000' % u.level]
+        lines += base_text(u, equip_db()[u.base]) + [stat_line(line, u.stats) for line in base.stats]
+        lines += ['Level Requirement:^009900 %d^000000' % u.level]
         lines += base.jobs
         kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"')
-        out += info_entry(u.id, u.name, kind, U + 'unique' + E, lines, base)
+        look = Official(official, u.look) if u.look else None
+        out += info_entry(u.id, u.name, kind, U + 'unique' + E, lines, base, look)
     return INFO_START + '\r\n'.join(out) + '\r\n' + INFO_END
 
 
@@ -322,6 +340,9 @@ def write_loot():
     text = LOOT.read_text(encoding='utf-8')
     text = set_drops(text, 'Uniques', 'UniqueMinLevel', [(u.id, u.level) for u in UNIQUES])
     text = set_drops(text, 'SetItems', 'SetItemMinLevel', [(p.id, s.level) for s in SETS for p in s.pieces])
+    exclusive = ''.join('\t.Exclusive[%d] = 1;\t// %s\n' % (u.id, u.name) for u in UNIQUES if u.exclusive)
+    text = replace_between(text, '\t// Exclusive uniques, written by deploy/uniques/build.py.\n',
+                           '\t// End of exclusive uniques.\n', exclusive)
     LOOT.write_text(text, encoding='utf-8', newline='\n')
 
 
@@ -331,12 +352,15 @@ def write_cash():
             'accessory': '  # Accessories (uniques)\n', 'set': '  # Set items\n'}
     items = []
     for u in UNIQUES:
+        if u.exclusive:
+            continue
         base = equip_db()[u.base]
         tab = 'weapon' if base['Type'] == 'Weapon' else (
             'accessory' if 'Accessory' in ''.join(base['Locations']) else 'armor')
         items.append((aegis(u.name), tab, price(u.level)))
     items += [(aegis(p.name), 'set', price(s.level)) for s in SETS for p in s.pieces]
-    names = {name for name, _, _ in items}
+    # Every unique's entry goes, so one made exclusive leaves the shop.
+    names = {name for name, _, _ in items} | {aegis(u.name) for u in UNIQUES}
     text = re.sub(r'      - Item: (\w+)\n        Price: \d+\n',
                   lambda m: '' if m[1] in names else m[0], text)
     for name, tab, cost in items:

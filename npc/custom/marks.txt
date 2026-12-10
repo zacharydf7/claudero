@@ -165,7 +165,8 @@ S_Rares:
 	}
 	.@found = 0;
 	for (.@i = 0; .@i < getarraysize(.@items); .@i++) {
-		if (.@levels[.@i] > BaseLevel)
+		// Exclusive uniques drop only from their own monsters.
+		if (.@levels[.@i] > BaseLevel || getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@items[.@i]))
 			continue;
 		if (getarg(0) ? callsub(S_Category, .@items[.@i]) == getarg(0) : callsub(S_Kind, .@items[.@i]) == getarg(1)) {
 			set getelementofarray(getarg(2), .@found), .@items[.@i];

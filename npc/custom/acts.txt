@@ -181,7 +181,9 @@ function	script	F_QuestReward	{
 			.@item = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
 			.@level = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
 		}
-		if (.@level < getarg(0) || .@level > getarg(1))
+		// Exclusive uniques drop only from their own monsters.
+		if (.@level < getarg(0) || .@level > getarg(1)
+			|| getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@item))
 			continue;
 		.@eligible[getarraysize(.@eligible)] = .@item;
 		if (canwear(.@item))

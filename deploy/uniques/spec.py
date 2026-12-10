@@ -14,7 +14,11 @@ Each Unique has:
 - event: the body of its case in F_UniqueEvent (npc/custom/uniques.txt). An on-skill trigger (autobonus3) sets
   @skilltarget, @skillx and @skilly to where the skill landed;
 - kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$;
-- labels: more labels for the Uniques NPC, for effects that run on a timer.
+- labels: more labels for the Uniques NPC, for effects that run on a timer;
+- exclusive: True for one that drops only from the monsters that list it (db/import/mob_db.yml or a script), never at
+  random, from the Cash Shop or the Gambler, or as a quest reward;
+- look: an official item whose look (sprite and icon) it takes in place of its base's;
+- stats: item_db fields that replace its base's, such as {'Attack': 55}.
 """
 from dataclasses import dataclass, field
 
@@ -32,6 +36,9 @@ class Unique:
     event: str = ''
     kill: str = ''
     labels: str = ''
+    exclusive: bool = False
+    look: int = 0
+    stats: dict = field(default_factory=dict)
 
 
 def lv(skill, least=1):
@@ -852,7 +859,8 @@ OnLastBreath:
          '"{ specialeffect2 EF_INCAGILITY; }";'),
         ('Kills restore 20 HP and 3 SP', None),
     ], [(4, 1, 3), (7, 1, 3), (22, 3, 6)],
-        kill='heal 20, 3;'),
+        kill='heal 20, 3;', exclusive=True),
+    # The Great Bow's stats with ATK 55, in the Hunter Bow's look.
     Unique(61177, "Forest Hunter's Recurve", 1707, 15, ['AC_DOUBLE'], 'Strung with wolf gut, and it never slackens.', [
         ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
         ('Damage against Brute, Plant and Insect monsters +10%',
@@ -861,7 +869,7 @@ OnLastBreath:
          'bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,50;'),
         ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
          'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
-    ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)]),
+    ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)], exclusive=True, look=1718, stats={'Attack': 55}),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.

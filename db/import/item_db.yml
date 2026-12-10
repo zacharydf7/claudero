@@ -5204,7 +5204,7 @@ Body:
     SubType: Bow
     Buy: 10000
     Weight: 1000
-    Attack: 50
+    Attack: 55
     Range: 5
     Slots: 2
     Jobs:

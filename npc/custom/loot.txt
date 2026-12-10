@@ -75,7 +75,7 @@ OnNPCKillEvent:
 	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyRate : 100) / 100 * .@findboost / 100;
 	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
 		.@unique = .Uniques[.@i];
-		if (.@level < .UniqueMinLevel[.@i] || rand(1000000) >= .@uniquechance
+		if (.Exclusive[.@unique] || .@level < .UniqueMinLevel[.@i] || rand(1000000) >= .@uniquechance
 			|| (!canwear(.@unique) && rand(100) >= .OtherJobRate))
 			continue;
 		// Its rolled bonuses (uniques.txt)
@@ -206,6 +206,12 @@ OnInit:
 		   40,    40,    40,    40,    40,    45,    40,    40,    40,    40,    40,    75,    75,    75,    75,
 		   75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    15,    15,    45,
 		   45,    45,    30,    40,    30,    40,    30,    45,    40,    40,    48,    56,    25,    15;
+
+	// Uniques that drop only from their own monsters, never in the rolls below, from the Gambler or as quest rewards.
+	// Exclusive uniques, written by deploy/uniques/build.py.
+	.Exclusive[61176] = 1;	// Ulle's Cap
+	.Exclusive[61177] = 1;	// Forest Hunter's Recurve
+	// End of exclusive uniques.
 
 	// Set items (IDs 62000-62999 in db/import/item_db.yml), dropped unidentified and announced like uniques, each piece
 	// with its own chance and minimum monster level. Act 1 has few pieces to roll, so it drops few.
