@@ -20,21 +20,28 @@ OnNPCKillEvent:
 
 	// @setdroprate (npc/custom/commands.txt) multiplies every chance below.
 	.@boost = max(1, QADropRate);
-	// Prospector's Hood (a unique): coins are worth double, and shards drop half again as often.
-	.@prospector = isequipped(61002);
+	// Gold Find (bonus 103) raises the coins' worth, and Magic Find (104) the chance of shards, uniques and gear, by
+	// their percent summed over equipped items. Prospector's Hood (a unique) adds 100 and 50.
+	.@goldfind = callfunc("F_EquippedBonus", 103);
+	.@magicfind = callfunc("F_EquippedBonus", 104);
+	if (isequipped(61002)) {
+		.@goldfind += 100;
+		.@magicfind += 50;
+	}
+	.@findboost = .@boost * (100 + .@magicfind);	// percent
 
 	if (rand(100) < .ZenyChance * .@boost)
-		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (.@prospector ? 2 : 1), "this", .@x, .@y;
+		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@goldfind) / 100, "this", .@x, .@y;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
 		.@chance = .SupplyChance[.@i] * .@boost;
-		if (.@prospector && .Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60005)
-			.@chance = .@chance * 3 / 2;
+		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60005)
+			.@chance = .SupplyChance[.@i] * .@findboost / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y;
 	}
 
-	if (rand(10000) < .UniqueChance * .@boost) {
+	if (rand(10000) < .UniqueChance * .@findboost / 100) {
 		for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
 			if (.@level >= .UniqueMinLevel[.@i])
 				.@eligible[getarraysize(.@eligible)] = .Uniques[.@i];
@@ -46,7 +53,7 @@ OnNPCKillEvent:
 		}
 	}
 
-	if (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@boost) {
+	if (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@findboost / 100) {
 		.@item = .Gear[rand(getarraysize(.Gear))];
 		.@roll = rand(100);
 		.@count = 0;
@@ -78,8 +85,10 @@ OnInit:
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
 	// one with .UniqueChance, picked at random among those whose minimum monster level it meets.
 	.UniqueChance = 20;	// out of 10000
-	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008;
-	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1;
+	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
+		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021;
+	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
+		1,     1,     1,     1,     1,     1,     1,     1;
 
 	// Starter gear, dropped unidentified (a Magnifier reveals its bonuses) by monsters up to .GearMaxLevel.
 	.GearMaxLevel = 30;

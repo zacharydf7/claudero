@@ -72,6 +72,9 @@ custom items' server tag turned off (`DisplayCustomServer = 0`); copy it again f
 [client-patch/data/msgstringtable.csv](../client-patch/data/msgstringtable.csv) is the client's string table from
 `new.grf`, with the random-option tag in item names (`MSI_EA5`, `MSI_EA6`) reworded to `[Bonus x%d]`. Each line
 is a base64 key and string.
+[addrandomoptionnametable.lub](../client-patch/data/luafiles514/lua%20files/datainfo/addrandomoptionnametable.lub) is
+the translation's random option name table (also in `new.grf`) with names added for the custom bonuses in
+[db/import/item_randomopt_db.yml](../db/import/item_randomopt_db.yml).
 
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
 their `Launcher.exe` with the one on the Download page.

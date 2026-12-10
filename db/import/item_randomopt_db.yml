@@ -95,3 +95,17 @@ Body:
     Option: VAR_CRITICALSUCCESSVALUE
     Script: |
       bonus bCritical,getrandomoptinfo(ROA_VALUE);
+  # Custom bonuses, on IDs the client leaves free (their names are in client-patch/data/luafiles514/lua files/datainfo/
+  # addrandomoptionnametable.lub). npc/custom/loot.txt adds up Gold Find and Magic Find on equipped items at each kill.
+  - Id: 103
+    Option: VAR_GOLDFIND
+    Script: |
+      end;
+  - Id: 104
+    Option: VAR_MAGICFIND
+    Script: |
+      bonus2 bDropAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  - Id: 105
+    Option: VAR_EXPFIND
+    Script: |
+      bonus2 bExpAddRace,RC_All,getrandomoptinfo(ROA_VALUE);

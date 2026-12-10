@@ -630,9 +630,10 @@ Body:
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
-    # Doubles coins and adds half again to shard drops, in npc/custom/loot.txt.
+    # Also +100% Gold Find and +50% Magic Find for npc/custom/loot.txt's drops, which it adds there.
     Script: |
       bonus bLuk,3;
+      bonus2 bDropAddRace,RC_All,50;
   - Id: 61003
     AegisName: Jellyheart_Ribbon
     Name: Jellyheart Ribbon
@@ -813,3 +814,328 @@ Body:
     Script: |
       bonus2 bSkillAtk,"AC_DOUBLE",30;
       bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_SHOWER",5,250;
+  - Id: 61009
+    AegisName: Paring_Knife
+    Name: Grandmother's Paring Knife
+    Type: Weapon
+    SubType: Dagger
+    Buy: 50
+    Weight: 400
+    Attack: 17
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,5;
+      bonus2 bAddRace,RC_Plant,20;
+  - Id: 61010
+    AegisName: Many_Washes_Shirt
+    Name: Shirt of Many Washes
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Defense: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,1;
+      bonus bMaxHP,30;
+  - Id: 61011
+    AegisName: Gamblers_Brim
+    Name: Gambler's Brim
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,7;
+      bonus bCritical,5;
+      bonus bHit,-5;
+  - Id: 61012
+    AegisName: Featherweight_Bandana
+    Name: Featherweight Bandana
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3;
+      bonus bAspdRate,5;
+  - Id: 61013
+    AegisName: Thornhide_Jacket
+    Name: Thornhide Jacket
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bShortWeaponDamageReturn,10;
+  - Id: 61014
+    AegisName: Sentinels_Guard
+    Name: Sentinel's Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_All,10;
+      bonus3 bAutoSpellWhenHit,"SM_ENDURE",1,30;
+  - Id: 61015
+    AegisName: Cutthroats_Cutter
+    Name: Cutthroat's Cutter
+    Type: Weapon
+    SubType: Dagger
+    Buy: 1250
+    Weight: 500
+    Attack: 30
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,10;
+      bonus bDoubleRate,10;
+  - Id: 61016
+    AegisName: Taunting_Falchion
+    Name: Taunting Falchion
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 1500
+    Weight: 600
+    Attack: 39
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 2
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,10;
+      bonus3 bAutoSpell,"SM_PROVOKE",5,50;
+  - Id: 61017
+    AegisName: Pilgrims_Muffler
+    Name: Pilgrim's Muffler
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,10;
+      bonus bSPrecovRate,20;
+      skill "AL_HEAL",1;
+  - Id: 61018
+    AegisName: Long_Road_Shoes
+    Name: Shoes of the Long Road
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bMaxSPrate,5;
+      bonus bHPrecovRate,20;
+  - Id: 61019
+    AegisName: Cartographers_Coat
+    Name: Cartographer's Coat
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bExpAddRace,RC_All,5;
+      bonus2 bDropAddRace,RC_All,5;
+  - Id: 61020
+    AegisName: Mirror_Buckler
+    Name: Mirror Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMagicDamageReturn,10;
+      bonus bMdef,3;
+  - Id: 61021
+    AegisName: Muggers_Gauche
+    Name: Mugger's Gauche
+    Type: Weapon
+    SubType: Dagger
+    Buy: 2400
+    Weight: 600
+    Attack: 43
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDoubleRate,25;
+      bonus3 bAutoSpell,"TF_POISON",3,50;
