@@ -26,7 +26,12 @@ a1_dun04	mapflag	loadevent
 // Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
 // somewhere. Where the originals' neighbors aren't part of the act, exits are paired across the act instead.
 
-a1_camp,81,18,0	warp	a1_camp_fild01	5,2,a1_fild01,22,75
+// The camp's south gate also takes back those who came by Spore Hollow's north road (F_A1SharedExit below).
+a1_camp,81,18,0	script	a1_camp_fild01	HIDDEN_WARP_NPC,5,2,{
+OnTouch:
+	callfunc "F_A1SharedExit", "a1_fild01", 22, 75;
+	end;
+}
 a1_fild01,17,75,0	warp	a1_fild01_camp	1,1,a1_camp,81,22
 a1_fild01,262,91,0	warp	a1_fild01_fild02	2,4,a1_fild02,373,201
 a1_fild02,379,201,0	warp	a1_fild02_fild01	2,6,a1_fild01,256,91
@@ -34,8 +39,12 @@ a1_fild02,13,152,0	warp	a1_fild02_den	2,7,a1_den,32,168
 a1_den,32,172,0	warp	a1_den_fild02	3,1,a1_fild02,19,152
 a1_den,183,8,0	warp	a1_den_fild03	4,2,a1_fild03,19,175
 a1_fild03,16,175,0	warp	a1_fild03_den	2,4,a1_den,183,11
-// The road north, to Payon on the original, leads back to camp.
-a1_fild02,333,360,0	warp	a1_fild02_camp	5,3,a1_camp,81,22
+// The road north, to Payon on the original, leads back to camp, whose south gate brings the player back here.
+a1_fild02,333,360,0	script	a1_fild02_camp	HIDDEN_WARP_NPC,5,3,{
+OnTouch:
+	callfunc "F_A1Door", "a1_camp", 81, 22, "a1_fild02", 333, 356;
+	end;
+}
 a1_fild02,278,14,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
 a1_fild03,83,386,0	warp	a1_fild03_fild02	13,2,a1_fild02,278,18
 a1_fild02,353,14,0	warp	a1_fild02_fild03b	20,3,a1_fild03,160,381
@@ -47,7 +56,12 @@ a1_fild04,163,17,0	warp	a1_fild04_fild03b	5,2,a1_fild03,134,19
 a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,21,183
-a1_dun01,21,186,0	warp	a1_dun01_fild04	2,2,a1_fild04,376,290
+// Also the way back to the camp's cave for those who came through it.
+a1_dun01,21,186,0	script	a1_dun01_fild04	HIDDEN_WARP_NPC,2,2,{
+OnTouch:
+	callfunc "F_A1SharedExit", "a1_fild04", 376, 290;
+	end;
+}
 a1_dun01,184,33,0	warp	a1_dun01_dun02	2,7,a1_dun02,19,33
 a1_dun02,15,33,0	warp	a1_dun02_dun01	2,6,a1_dun01,181,33
 a1_dun02,286,25,0	warp	a1_dun02_dun03	2,7,a1_dun03,19,63
@@ -60,10 +74,35 @@ a1_dun04,155,161,0	warp	a1_dun04_dun03	2,1,a1_dun03,137,126
 a1_camp,36,131,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
 	if (#A1Hollows)
-		warp "a1_dun01", 21, 183;
+		callfunc "F_A1Door", "a1_dun01", 21, 183, "a1_camp", 39, 131;
 	else
 		dispbottom "Something stirs deep in the cave. Find the Moonlit Hollows through the Haunted Woods first.";
 	end;
+}
+
+// Two exits are shared by two ways in: the camp's south gate (Greenwood Road and Spore Hollow's north road) and the
+// Moonlit Hollows' entrance (the Haunted Woods and the camp's cave). The second way in is a door that remembers where
+// the player came from, and the shared exit takes them back there, so every way leads back the way it came. Arriving
+// on any other Act 1 map forgets it (Act 1's OnPCLoadMapEvent).
+
+// Warps to map getarg(0) at getarg(1), getarg(2), and keeps getarg(3) at getarg(4), getarg(5) as the way back.
+function	script	F_A1Door	{
+	@a1_backmap$ = getarg(0);
+	@a1_back$ = getarg(3) + " " + getarg(4) + " " + getarg(5);
+	warp getarg(0), getarg(1), getarg(2);
+	return;
+}
+
+// Warps back the way the player came in through a door, or else to map getarg(0) at getarg(1), getarg(2).
+function	script	F_A1SharedExit	{
+	if (@a1_backmap$ != strcharinfo(3)) {
+		warp getarg(0), getarg(1), getarg(2);
+		return;
+	}
+	explode(.@back$, @a1_back$, " ");
+	@a1_backmap$ = "";
+	warp .@back$[0], atoi(.@back$[1]), atoi(.@back$[2]);
+	return;
 }
 
 //===== Spawns ===============================================
@@ -154,6 +193,8 @@ OnInit:
 
 OnPCLoadMapEvent:
 	.@map$ = strcharinfo(3);
+	if (.@map$ != @a1_backmap$)
+		@a1_backmap$ = "";
 	if (.@map$ == @a1_area$)
 		end;
 	@a1_area$ = .@map$;
