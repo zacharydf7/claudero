@@ -50,6 +50,8 @@ and exciting to see.
   progress faster or more fun (a key skill at max level, AoE, sustain without sitting, speed, experience), or make you
   want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few, monsters below
   level 30 drop uniques half again as often, and most drops are ones the killer's job can wear.
+- Every unique and set piece rolls on its own each kill, so a lucky kill can drop several, and each new unique adds
+  to the drops rather than diluting the rest. Ones the killer's job can't wear roll at a third of the chance.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can

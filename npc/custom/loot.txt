@@ -69,40 +69,30 @@ OnNPCKillEvent:
 		}
 	}
 
-	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyRate : 100) / 100;
-	if (rand(10000) < .@uniquechance * .@findboost / 100) {
-		for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
-			if (.@level >= .UniqueMinLevel[.@i]) {
-				.@eligible[getarraysize(.@eligible)] = .Uniques[.@i];
-				if (canwear(.Uniques[.@i]))
-					.@wearable[getarraysize(.@wearable)] = .Uniques[.@i];
-			}
-		}
-		// Most of the time, one the killer's job can wear.
-		if (getarraysize(.@wearable) > 0 && rand(100) < .UniqueWearableChance) {
-			deletearray .@eligible;
-			copyarray .@eligible, .@wearable, getarraysize(.@wearable);
-		}
-		if (getarraysize(.@eligible) > 0) {
-			.@unique = .@eligible[rand(0, getarraysize(.@eligible) - 1)];
-			// Its rolled bonuses (uniques.txt)
-			callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
-			makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true;
-			announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
-		}
+	// Uniques and set items: each one whose minimum monster level the kill meets rolls on its own, so a kill can drop
+	// several. One the killer's job can't wear rolls at .OtherJobRate of the chance.
+	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyRate : 100) / 100 * .@findboost / 100;
+	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
+		.@unique = .Uniques[.@i];
+		if (.@level < .UniqueMinLevel[.@i] || rand(1000000) >= .@uniquechance
+			|| (!canwear(.@unique) && rand(100) >= .OtherJobRate))
+			continue;
+		// Its rolled bonuses (uniques.txt)
+		deletearray .@uid;
+		deletearray .@uvalue;
+		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true;
+		announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
 	}
 
-	.@setchance = .SetChance * (.@level < .UniqueEarlyLevel ? .SetEarlyRate : 100) / 100;
-	if (rand(10000) < .@setchance * .@findboost / 100) {
-		for (.@i = 0; .@i < getarraysize(.SetItems); .@i++) {
-			if (.@level >= .SetItemMinLevel[.@i])
-				.@eligibleset[getarraysize(.@eligibleset)] = .SetItems[.@i];
-		}
-		if (getarraysize(.@eligibleset) > 0) {
-			.@setitem = .@eligibleset[rand(0, getarraysize(.@eligibleset) - 1)];
-			makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
-			announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
-		}
+	.@setchance = .SetChance * .@findboost / 100;
+	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++) {
+		.@setitem = .SetItems[.@i];
+		if (.@level < .SetItemMinLevel[.@i] || rand(1000000) >= .@setchance
+			|| (!canwear(.@setitem) && rand(100) >= .OtherJobRate))
+			continue;
+		makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
+		announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
 	}
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, and 2% of the time one with at least
@@ -182,15 +172,15 @@ OnInit:
 	setarray .FusionCards,      4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;
 	setarray .FusionCardChance,   50,   45,   40,   35,   30,   25,   20,   15,   12,   10,    8,    5;
 
-	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
-	// one with .UniqueChance, picked at random among those whose minimum monster level it meets, and usually among those
-	// the killer's job can wear. Monsters below .UniqueEarlyLevel drop them a little more often, since the level 1
-	// uniques are meant to make leveling a new character faster and more fun, but not so often that Act 1 (act1.txt)
-	// hands out a dozen.
-	.UniqueChance = 20;	// out of 10000
+	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. Every unique
+	// whose minimum monster level a kill meets has its own .UniqueChance, so more uniques in the game means more drops.
+	// Monsters below .UniqueEarlyLevel drop them a little more often, since the level 1 uniques are meant to make
+	// leveling a new character faster and more fun, but not so often that Act 1 (act1.txt) hands out a dozen. With
+	// about 15 of the 33 level 1 uniques wearable by a first job, Act 1 drops one in about 300 kills.
+	.UniqueChance = 100;	// out of 1000000, for each unique
 	.UniqueEarlyLevel = 30;
 	.UniqueEarlyRate = 150;	// percent of .UniqueChance
-	.UniqueWearableChance = 75;	// percent
+	.OtherJobRate = 33;	// percent of the chance, for a unique or set item the killer's job can't wear
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029,
 		61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043, 61044,
@@ -206,11 +196,9 @@ OnInit:
 		   40,    50,    50,    50,    40,     1,     1,     1,     1,    30,    40,    40,    40,    40,    50,
 		   40,    50,    60,    60,    60,    70,    40,    50,    30,    20,    50,    40,     1,     1;
 
-	// Set items (IDs 62000-62999 in db/import/item_db.yml), dropped unidentified and announced like uniques, with their
-	// own chance and minimum monster levels. Monsters below .UniqueEarlyLevel drop them less often, so Act 1 doesn't
-	// hand out a set's worth of pieces.
-	.SetChance = 40;	// out of 10000
-	.SetEarlyRate = 50;	// percent of .SetChance
+	// Set items (IDs 62000-62999 in db/import/item_db.yml), dropped unidentified and announced like uniques, each piece
+	// with its own chance and minimum monster level. Act 1 has few pieces to roll, so it drops few.
+	.SetChance = 500;	// out of 1000000, for each piece
 	setarray .SetItems,        62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013,
 		62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021;
 	setarray .SetItemMinLevel,     1,     1,     1,    20,    30,    60,    60,    60,    30,    30,    30,    30,    30,
