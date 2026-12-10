@@ -18,7 +18,7 @@ QuestInfoList[90002] = {
 QuestInfoList[90003] = {
 	Title = "The Pack Leader",
 	Description = {
-		"A huge Vagabond Wolf leads the packs of Wolfrun Hills. Find its kill near the middle of the hills to draw it out, defeat it, then return to the Camp Elder."
+		"A huge Vagabond Wolf leads the packs of Wolfrun Hills. Find the camp hunter it killed, near the middle of the hills, to draw it out. Defeat it, then return to the Camp Elder."
 	},
 	Summary = "Wolfrun Hills"
 }
