@@ -267,6 +267,14 @@ in depth; a few starting points:
   25 (stats, the HIT and FLEE it takes, drops over 1%) and mastered at 100 (every drop, +2% damage against it and 2
   Marks); bosses at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks (50, 100 and 250
   discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters.
+- Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
+  Album Keeper in each camp registers each card once per account and keeps it. Twelve themed sets (Toy Factory, Poring
+  Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim and one for each act) give
+  a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's boss cards
+  are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Toy Factory's bonuses double in
+  December. Every card also counts toward +3% damage against each element the album has a card of, +5% against a
+  size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item Find +1% for every 100 cards. The
+  titles show only in the album and its announcements for now: showing them over characters needs a client patch.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

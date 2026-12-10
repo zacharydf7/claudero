@@ -1,0 +1,58 @@
+"""Writes npc/custom/album_cards.txt, the cards the card album (npc/custom/album.txt) takes: every monster card that a
+monster in the bestiary (npc/custom/bestiary_spawns.txt) drops, with the element and size of the lowest-level such
+monster and whether any is an MVP, for the album's element, size and MVP bonuses. It also checks that every card in
+the album's sets is one of them.
+
+Rerun it after deploy/bestiary/build.py, from anywhere:
+python deploy/album/build.py
+"""
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'npc/custom/album_cards.txt'
+ELEMENTS = ['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead']
+SIZES = ['Small', 'Medium', 'Large']
+
+
+def load(path):
+    return yaml.safe_load((ROOT / path).read_text(encoding='utf-8'))['Body'] or []
+
+
+def main():
+    mobs = {mob['Id']: mob for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml') for mob in load(db)}
+    cards = {item['AegisName']: item['Id'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+             for item in load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
+    spawns = (ROOT / 'npc/custom/bestiary_spawns.txt').read_text(encoding='utf-8')
+    listed = [int(i) for i in re.findall(r'\d+', spawns.split('setarray $@BestMobs,')[1].split(';')[0])]
+    found = {}
+    for mob_id in listed:   # bestiary_spawns.txt lists them by level, lowest first
+        mob = mobs[mob_id]
+        for drop in mob.get('Drops') or []:
+            card = cards.get(drop['Item'])
+            if card is None or not 4001 <= card <= 4999:
+                continue
+            element, size, mvp = found.get(card, (ELEMENTS.index(mob.get('Element', 'Neutral')),
+                                                  SIZES.index(mob.get('Size', 'Small')), 0))
+            found[card] = (element, size, mvp or int(mob.get('MvpExp', 0) > 0))
+    lines = ['//===== Album cards =========================================',
+             '//= Written by deploy/album/build.py: the cards the card album (album.txt) takes, each as 1 + its',
+             "//= monster's element + 10 * its size + 30 if an MVP drops it. Don't edit it; rerun the script after the",
+             "//= bestiary's.",
+             '//============================================================', '',
+             '-\tscript\tAlbum Cards\t-1,{', '\tend;', '', 'OnInit:']
+    lines += ['\t$@AlbCard[%d] = %d;' % (card, 1 + e + 10 * s + 30 * m) for card, (e, s, m) in sorted(found.items())]
+    lines += ['\tend;', '}', '']
+    OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    print('%d cards written' % len(found))
+    album = (ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+    for name, args in re.findall(r'callsub S_Set, "([^"]+)", "[^"]+", ((?:[^;])+);', album):
+        missing = [int(card) for card in re.findall(r'\d+', args)[3:] if int(card) not in found]
+        if missing:
+            raise SystemExit('%s has cards no monster in the bestiary drops: %s' % (name, missing))
+
+
+if __name__ == '__main__':
+    main()

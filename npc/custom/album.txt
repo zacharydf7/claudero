@@ -1,0 +1,453 @@
+//===== Card album ===========================================
+//= Monster cards turned in for good to fill themed sets (DESIGN.md, "Alts and account progression"). An account can
+//= register each card the album takes (album_cards.txt) once, which uses the card up. A set gives a bonus at half its
+//= regular cards and a bigger one and a title at all of them, and a set with boss cards a third bonus once those are in
+//= too. Each new tier pays Marks. Every card registered also counts toward the element, size, MVP and completion
+//= bonuses, and every character on the account gets all of them.
+//=
+//= The album is the account bit field #AlbC (31 cards a word, numbered from 4001). F_AlbRecount works out the rest from
+//= it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each set's
+//= regular and boss cards #AlbSet[<set>] and #AlbBoss[<set>], the elements #AlbEle (a bit each), #AlbSize[<size>] and
+//= #AlbMvp. OnPCStatCalcEvent runs without an NPC, so it reads only these and the $@Alb arrays the Album NPC fills.
+//= Item Find from the album is added in loot.txt (F_AlbumFind).
+//=
+//= Titles show in the album and in the completion announcement, not over the character: the client's title table
+//= would need its own patch.
+//============================================================
+
+a1_camp,86,144,4	script	Album Keeper	1_F_LIBRARYGIRL,{
+	mes "[Album Keeper]";
+	mes "Bring me monster cards and I'll bind them into your album for good.";
+	mes "Fill half a set, then all of it, and everyone on your account grows stronger.";
+	next;
+	while (true) {
+		mes "[Album Keeper]";
+		mes "Cards in your album: ^0000FF" + #AlbN + "^000000.";
+		switch (select("Register my cards:The sets:Other bonuses:How it works:Leave")) {
+		case 1:
+			callsub S_Register;
+			break;
+		case 2:
+			callsub S_Sets;
+			break;
+		case 3:
+			callsub S_Other;
+			break;
+		case 4:
+			mes "[Album Keeper]";
+			mes "Each card can go into your album once, and I keep it: a duplicate stays with you.";
+			mes "Half a set's cards give its first bonus and " + $@AlbMarks[0] + " Marks.";
+			mes "All of them give a bigger bonus, its title and " + $@AlbMarks[1] + " Marks.";
+			mes "Some sets also have boss cards. With those in too, the set gives a third bonus and " + $@AlbMarks[2]
+				+ " Marks more.";
+			mes "Every card also counts toward the other bonuses, whatever its set.";
+			next;
+			break;
+		default:
+			close;
+		}
+	}
+
+S_Register:
+	// The Collector logs a card before it's used up here.
+	callfunc "F_CollScan", true;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = @inventorylist_id[.@i];
+		if ($@AlbCard[.@id] && !callfunc("F_AlbHas", .@id) && inarray(.@new[0], .@id) < 0)
+			.@new[getarraysize(.@new)] = .@id;
+	}
+	mes "[Album Keeper]";
+	if (!getarraysize(.@new)) {
+		mes "You aren't carrying any card your album is missing.";
+		next;
+		return;
+	}
+	mes "You're carrying these cards your album is missing:";
+	for (.@i = 0; .@i < getarraysize(.@new); .@i++)
+		mes "- " + getitemname(.@new[.@i]) + callfunc("F_AlbSetOf", .@new[.@i]);
+	mes "Register them? I keep one of each.";
+	next;
+	if (select("Register them:Not now") == 2)
+		return;
+	callfunc "F_AlbRecount";
+	for (.@s = 0; .@s < $@AlbSets; .@s++)
+		.@before[.@s] = callfunc("F_AlbTier", .@s);
+	.@mvp = #AlbMvp;
+	.@count = #AlbN;
+	for (.@i = 0; .@i < getarraysize(.@new); .@i++) {
+		if (countitem(.@new[.@i])) {
+			delitem .@new[.@i], 1;
+			.@b = .@new[.@i] - 4001;
+			#AlbC[.@b / 31] = #AlbC[.@b / 31] | (1 << (.@b % 31));
+			.@done++;
+		}
+	}
+	callfunc "F_AlbRecount";
+	recalculatestat;
+	mes "[Album Keeper]";
+	mes .@done + (.@done == 1 ? " card" : " cards") + " bound into your album.";
+	if (#AlbMvp / $@AlbMvpCards > .@mvp / $@AlbMvpCards)
+		announce strcharinfo(0) + "'s album holds " + #AlbMvp + " MVP cards: All stats +"
+			+ (#AlbMvp / $@AlbMvpCards) + "!", bc_all, 0x66CCFF;
+	if (#AlbN / $@AlbStep > .@count / $@AlbStep)
+		announce strcharinfo(0) + "'s album holds " + #AlbN + " cards: EXP and Item Find +" + (#AlbN / $@AlbStep)
+			+ "%!", bc_all, 0x66CCFF;
+	// Pays for each tier a set reached with this registration. A set that gains cards in an update can drop back a
+	// tier, and reaching it again pays again.
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		.@after = callfunc("F_AlbTier", .@s);
+		for (.@t = .@before[.@s] + 1; .@t <= .@after; .@t++) {
+			#CASHPOINTS += $@AlbMarks[.@t - 1];
+			.@item = .@t == 2 ? $@AlbFullItem[.@s] : .@t == 3 ? $@AlbCompleteItem[.@s] : 0;
+			if (.@item)
+				getitem .@item, 1;
+			if (.@t == 1)
+				mes $@AlbName$[.@s] + " set is half full: " + $@AlbHalf$[.@s] + " +" + $@AlbMarks[0] + " Marks.";
+			else if (.@t == 2)
+				announce strcharinfo(0) + " has filled the " + $@AlbName$[.@s] + " album set and earned the title "
+					+ $@AlbTitle$[.@s] + "!", bc_all, 0x66CCFF;
+			else
+				announce strcharinfo(0) + " has added every boss card to the " + $@AlbName$[.@s] + " album set!",
+					bc_all, 0x66CCFF;
+		}
+	}
+	next;
+	return;
+
+S_Sets:
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		.@menu$[.@s] = $@AlbName$[.@s] + " (" + #AlbSet[.@s] + "/" + $@AlbRegular[.@s] + ")";
+		.@tier = callfunc("F_AlbTier", .@s);
+		if (.@tier)
+			.@menu$[.@s] += " - " + $@AlbTierName$[.@tier];
+	}
+	.@menu$[$@AlbSets] = "Back";
+	.@s = select(implode(.@menu$, ":")) - 1;
+	if (.@s == $@AlbSets)
+		return;
+	mes "[" + $@AlbName$[.@s] + "]";
+	for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s + 1]; .@i++) {
+		.@card = $@AlbCards[.@i];
+		mes (callfunc("F_AlbHas", .@card) ? "^008800" : "^999999") + getitemname(.@card) + "^000000"
+			+ (.@i - $@AlbFirst[.@s] >= $@AlbRegular[.@s] ? " (boss)" : "");
+	}
+	next;
+	mes "[" + $@AlbName$[.@s] + "]";
+	mes "Half: " + $@AlbHalf$[.@s];
+	mes "All: ^0000FF" + $@AlbTitle$[.@s] + "^000000, " + $@AlbFull$[.@s];
+	if ($@AlbComplete$[.@s] != "")
+		mes "With the boss cards: " + $@AlbComplete$[.@s];
+	if (.@s == 0)
+		mes "Every number doubles in December.";
+	next;
+	return;
+
+S_Other:
+	mes "[Album Keeper]";
+	for (.@e = 0; .@e < 10; .@e++)
+		if (#AlbEle & (1 << .@e))
+			.@elements$[getarraysize(.@elements$)] = $@AlbElement$[.@e];
+	mes "Elements, +" + $@AlbElementBonus + "% damage against each element you have a card of: "
+		+ (getarraysize(.@elements$) ? implode(.@elements$, ", ") : "none yet") + ".";
+	mes "Sizes, +" + $@AlbSizeBonus + "% damage against a size once " + $@AlbSizeCards + " of its cards are in: small "
+		+ #AlbSize[0] + ", medium " + #AlbSize[1] + ", large " + #AlbSize[2] + ".";
+	mes "MVP cards, All stats +1 for every " + $@AlbMvpCards + ": you have " + #AlbMvp + ".";
+	mes "Every " + $@AlbStep + " cards, EXP and Item Find +1%: " + #AlbN + " so far, +" + (#AlbN / $@AlbStep) + "%.";
+	next;
+	return;
+}
+a2_camp,356,222,4	duplicate(Album Keeper)	Album Keeper#a2	1_F_LIBRARYGIRL
+a3_camp,107,158,4	duplicate(Album Keeper)	Album Keeper#a3	1_F_LIBRARYGIRL
+
+-	script	Album	-1,{
+	end;
+
+OnInit:
+	// Each set: its name, title, regular card count, the items its full and complete tiers give (0 for none), then its
+	// regular cards and its boss cards. Its bonuses are in OnPCStatCalcEvent below, in the same order, and described
+	// in the S_Text calls after these.
+	callsub S_Set, "Toy Factory", "Santa's Helper", 4, 2236, 2257, 4293, 4235, 4297, 4206, 4318;
+	callsub S_Set, "Poring Family", "Poring Whisperer", 8, 5035, 0, 4001, 4004, 4033, 4196, 4341, 4054, 4174, 4047;
+	callsub S_Set, "Orc Legion", "Orc Slayer", 7, 0, 0, 4066, 4255, 4256, 4071, 4085, 4322, 4375, 4143, 4135;
+	callsub S_Set, "Payon Cave", "Exorcist", 8, 0, 0, 4025, 4038, 4094, 4086, 4090, 4212, 4100, 4103, 4131;
+	callsub S_Set, "Ant Hell", "Hive Mind", 4, 0, 0, 4043, 4053, 4087, 4013, 4146;
+	callsub S_Set, "Clock Tower", "Timekeeper", 9, 0, 0, 4244, 4299, 4313, 4185, 4205, 4119, 4139, 4238, 4237;
+	callsub S_Set, "Pyramid", "Tomb Raider", 7, 0, 0, 4106, 4116, 4107, 4097, 4112, 4099, 4248, 4144, 4148;
+	callsub S_Set, "Sunken Ship", "Seafarer", 7, 0, 0, 4035, 4095, 4027, 4024, 4055, 4093, 4314, 4137;
+	callsub S_Set, "Glast Heim", "Knight of the Abyss", 6, 0, 0, 4133, 4136, 4140, 4190, 4141, 4110, 4168;
+	callsub S_Set, "Greenwood", "Warden of the Wilds", 8, 0, 0, 4022, 4029, 4030, 4052, 4074, 4080, 4079, 4044, 4183;
+	callsub S_Set, "Dunes", "Dune Strider", 9, 0, 0, 4101, 4088, 4091, 4292, 4104, 4115, 4239, 4126, 4065;
+	callsub S_Set, "Jungle Coast", "Jungle Stalker", 10, 0, 0, 4377, 4301, 4420, 4280, 4261, 4260, 4270, 4282, 4073,
+		4220, 4336;
+	callsub S_Text, "+10% damage against Demi-Human and Formless.",
+		"a 1% chance on each kill of a Gift Box, and +20% healing from items.", "immunity to Freezing.";
+	callsub S_Text, "Item Find +3%.", "Item Find +5% more.", "";
+	callsub S_Text, "+10% damage against Orcs.", "ATK +5% and Max HP +500.",
+		"+10% more damage against Orcs, and Max HP +500 more.";
+	callsub S_Text, "-15% damage from Undead.", "+10% damage against the Undead element, and Heal +10%.",
+		"+10% Holy magic.";
+	callsub S_Text, "+10% damage against Insects.", "+10% more against Insects, and weight limit +500.",
+		"-15% damage from Insects.";
+	callsub S_Text, "ASPD +3%.", "ASPD +5% more and cast delay -10%.", "";
+	callsub S_Text, "+25% resistance to Curse and Stun.", "+25% more against both, and SP recovery +30%.", "MATK +5%.";
+	callsub S_Text, "-15% damage from the Water element.",
+		"+15% Water magic and +10% damage against the Fire element.", "ATK +5%.";
+	callsub S_Text, "CRIT +5.", "+10% damage against bosses.", "CRIT +5 more and +5% more damage against bosses.";
+	callsub S_Text, "Max HP +5%.", "EXP +5% and +10% damage against Brutes and Plants.", "movement speed +5%.";
+	callsub S_Text, "Max SP +5%.", "EXP +5% and +10% damage against the Undead and Insects.", "";
+	callsub S_Text, "FLEE +10.", "EXP +5% and +10% damage against Insects and Brutes.", "immunity to Poison.";
+	setarray $@AlbTierName$, "", "half", "full", "complete";
+	setarray $@AlbMarks, 25, 100, 50;
+	setarray $@AlbElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead";
+	$@AlbElementBonus = 3;
+	$@AlbSizeBonus = 5;
+	$@AlbSizeCards = 10;
+	$@AlbMvpCards = 5;
+	$@AlbStep = 100;
+	end;
+
+OnPCLoginEvent:
+	callfunc "F_AlbRecount";
+	recalculatestat;
+	end;
+
+// getarg: name, title, regular cards, full item, complete item, then the cards.
+S_Set:
+	.@s = $@AlbSets;
+	$@AlbName$[.@s] = getarg(0);
+	$@AlbTitle$[.@s] = getarg(1);
+	$@AlbRegular[.@s] = getarg(2);
+	$@AlbFullItem[.@s] = getarg(3);
+	$@AlbCompleteItem[.@s] = getarg(4);
+	$@AlbFirst[.@s] = getarraysize($@AlbCards);
+	for (.@i = 5; .@i < getargcount(); .@i++) {
+		.@card = getarg(.@i);
+		if ($@AlbIn[.@card])
+			debugmes "Album: card " + .@card + " is in two sets.";
+		$@AlbIn[.@card] = .@s + 1;
+		$@AlbBossCard[.@card] = .@i - 5 >= getarg(2);
+		$@AlbCards[getarraysize($@AlbCards)] = .@card;
+	}
+	$@AlbFirst[.@s + 1] = getarraysize($@AlbCards);
+	$@AlbSets = .@s + 1;
+	return;
+
+// getarg: the half, full and complete bonuses' descriptions, for the next set without them.
+S_Text:
+	.@s = getarraysize($@AlbHalf$);
+	$@AlbHalf$[.@s] = getarg(0);
+	$@AlbFull$[.@s] = getarg(1);
+	$@AlbComplete$[.@s] = getarg(2);
+	return;
+
+OnPCStatCalcEvent:
+	for (.@s = 0; .@s < $@AlbSets; .@s++)
+		.@t[.@s] = callfunc("F_AlbTier", .@s);
+	// Toy Factory, doubled in December
+	.@x = gettime(DT_MONTH) == DECEMBER ? 2 : 1;
+	if (.@t[0] >= 1) {
+		bonus2 bAddRace, RC_DemiHuman, 10 * .@x;
+		bonus2 bMagicAddRace, RC_DemiHuman, 10 * .@x;
+		bonus2 bAddRace, RC_Formless, 10 * .@x;
+		bonus2 bMagicAddRace, RC_Formless, 10 * .@x;
+	}
+	if (.@t[0] >= 2) {
+		bonus2 bAddMonsterDropItem, 644, 100 * .@x;
+		bonus bAddItemHealRate, 20 * .@x;
+	}
+	if (.@t[0] >= 3)
+		bonus2 bResEff, Eff_Freeze, 10000;
+	// Poring Family: its Item Find is in F_AlbumFind.
+	// Orc Legion
+	if (.@t[2] >= 1) {
+		bonus2 bAddRace2, RC2_Orc, 10;
+		bonus2 bMagicAddRace2, RC2_Orc, 10;
+	}
+	if (.@t[2] >= 2) {
+		bonus bAtkRate, 5;
+		bonus bMaxHP, 500;
+	}
+	if (.@t[2] >= 3) {
+		bonus2 bAddRace2, RC2_Orc, 10;
+		bonus2 bMagicAddRace2, RC2_Orc, 10;
+		bonus bMaxHP, 500;
+	}
+	// Payon Cave
+	if (.@t[3] >= 1)
+		bonus2 bSubRace, RC_Undead, 15;
+	if (.@t[3] >= 2) {
+		bonus2 bAddEle, Ele_Undead, 10;
+		bonus2 bMagicAddEle, Ele_Undead, 10;
+		bonus2 bSkillAtk, "AL_HEAL", 10;
+		bonus2 bSkillHeal, "AL_HEAL", 10;
+	}
+	if (.@t[3] >= 3)
+		bonus2 bMagicAtkEle, Ele_Holy, 10;
+	// Ant Hell
+	if (.@t[4] >= 1) {
+		bonus2 bAddRace, RC_Insect, 10;
+		bonus2 bMagicAddRace, RC_Insect, 10;
+	}
+	if (.@t[4] >= 2) {
+		bonus2 bAddRace, RC_Insect, 10;
+		bonus2 bMagicAddRace, RC_Insect, 10;
+		bonus bAddMaxWeight, 5000;
+	}
+	if (.@t[4] >= 3)
+		bonus2 bSubRace, RC_Insect, 15;
+	// Clock Tower
+	if (.@t[5] >= 1)
+		bonus bAspdRate, 3;
+	if (.@t[5] >= 2) {
+		bonus bAspdRate, 5;
+		bonus bDelayrate, -10;
+	}
+	// Pyramid
+	if (.@t[6] >= 1) {
+		bonus2 bResEff, Eff_Curse, 2500;
+		bonus2 bResEff, Eff_Stun, 2500;
+	}
+	if (.@t[6] >= 2) {
+		bonus2 bResEff, Eff_Curse, 2500;
+		bonus2 bResEff, Eff_Stun, 2500;
+		bonus bSPrecovRate, 30;
+	}
+	if (.@t[6] >= 3)
+		bonus bMatkRate, 5;
+	// Sunken Ship
+	if (.@t[7] >= 1)
+		bonus2 bSubEle, Ele_Water, 15;
+	if (.@t[7] >= 2) {
+		bonus2 bMagicAtkEle, Ele_Water, 15;
+		bonus2 bAddEle, Ele_Fire, 10;
+		bonus2 bMagicAddEle, Ele_Fire, 10;
+	}
+	if (.@t[7] >= 3)
+		bonus bAtkRate, 5;
+	// Glast Heim
+	if (.@t[8] >= 1)
+		bonus bCritical, 5;
+	if (.@t[8] >= 2) {
+		bonus2 bAddClass, Class_Boss, 10;
+		bonus2 bMagicAddClass, Class_Boss, 10;
+	}
+	if (.@t[8] >= 3) {
+		bonus bCritical, 5;
+		bonus2 bAddClass, Class_Boss, 5;
+		bonus2 bMagicAddClass, Class_Boss, 5;
+	}
+	// Greenwood (Act 1)
+	if (.@t[9] >= 1)
+		bonus bMaxHPrate, 5;
+	if (.@t[9] >= 2) {
+		bonus2 bExpAddRace, RC_All, 5;
+		bonus2 bAddRace, RC_Brute, 10;
+		bonus2 bMagicAddRace, RC_Brute, 10;
+		bonus2 bAddRace, RC_Plant, 10;
+		bonus2 bMagicAddRace, RC_Plant, 10;
+	}
+	if (.@t[9] >= 3)
+		bonus bSpeedAddRate, 5;
+	// Dunes (Act 2)
+	if (.@t[10] >= 1)
+		bonus bMaxSPrate, 5;
+	if (.@t[10] >= 2) {
+		bonus2 bExpAddRace, RC_All, 5;
+		bonus2 bAddRace, RC_Undead, 10;
+		bonus2 bMagicAddRace, RC_Undead, 10;
+		bonus2 bAddRace, RC_Insect, 10;
+		bonus2 bMagicAddRace, RC_Insect, 10;
+	}
+	// Jungle Coast (Act 3)
+	if (.@t[11] >= 1)
+		bonus bFlee, 10;
+	if (.@t[11] >= 2) {
+		bonus2 bExpAddRace, RC_All, 5;
+		bonus2 bAddRace, RC_Insect, 10;
+		bonus2 bMagicAddRace, RC_Insect, 10;
+		bonus2 bAddRace, RC_Brute, 10;
+		bonus2 bMagicAddRace, RC_Brute, 10;
+	}
+	if (.@t[11] >= 3)
+		bonus2 bResEff, Eff_Poison, 10000;
+	// Every card: elements, sizes, MVPs and the count
+	for (.@e = 0; .@e < 10; .@e++) {
+		if (#AlbEle & (1 << .@e)) {
+			bonus2 bAddEle, .@e, $@AlbElementBonus;
+			bonus2 bMagicAddEle, .@e, $@AlbElementBonus;
+		}
+	}
+	for (.@z = 0; .@z < 3; .@z++) {
+		if (#AlbSize[.@z] >= $@AlbSizeCards) {
+			bonus2 bAddSize, .@z, $@AlbSizeBonus;
+			bonus2 bMagicAddSize, .@z, $@AlbSizeBonus;
+		}
+	}
+	if (#AlbMvp >= $@AlbMvpCards)
+		bonus bAllStats, #AlbMvp / $@AlbMvpCards;
+	if (#AlbN >= $@AlbStep)
+		bonus2 bExpAddRace, RC_All, #AlbN / $@AlbStep;
+	end;
+}
+
+// Whether the account's album has a card. getarg(0): its ID.
+function	script	F_AlbHas	{
+	.@i = getarg(0) - 4001;
+	return (#AlbC[.@i / 31] & (1 << (.@i % 31))) != 0;
+}
+
+// A set's tier: 0, 1 at half its regular cards, 2 at all of them, 3 with its boss cards too. getarg(0): the set.
+function	script	F_AlbTier	{
+	.@s = getarg(0);
+	.@regular = $@AlbRegular[.@s];
+	.@bosses = $@AlbFirst[.@s + 1] - $@AlbFirst[.@s] - .@regular;
+	if (#AlbSet[.@s] < .@regular)
+		return #AlbSet[.@s] >= (.@regular + 1) / 2;
+	return .@bosses && #AlbBoss[.@s] == .@bosses ? 3 : 2;
+}
+
+// " (<set>)" for a card in a set, or "" for one that counts only toward the other bonuses. getarg(0): the card.
+function	script	F_AlbSetOf	{
+	return $@AlbIn[getarg(0)] ? " (" + $@AlbName$[$@AlbIn[getarg(0)] - 1] + ")" : "";
+}
+
+// The Item Find the album gives, in percent, for loot.txt.
+function	script	F_AlbumFind	{
+	.@tier = callfunc("F_AlbTier", 1);
+	return (.@tier >= 1 ? 3 : 0) + (.@tier >= 2 ? 5 : 0) + #AlbN / $@AlbStep;
+}
+
+// Works out the album's counts (see the header) from #AlbC and the current sets and card list. A card the album no
+// longer takes stays registered but counts for nothing.
+function	script	F_AlbRecount	{
+	#AlbN = 0;
+	#AlbEle = 0;
+	#AlbMvp = 0;
+	setarray #AlbSize, 0, 0, 0;
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		#AlbSet[.@s] = 0;
+		#AlbBoss[.@s] = 0;
+	}
+	for (.@w = 0; .@w * 31 < 999; .@w++) {
+		if (!#AlbC[.@w])
+			continue;
+		for (.@b = 0; .@b < 31; .@b++) {
+			.@card = 4001 + .@w * 31 + .@b;
+			if (!(#AlbC[.@w] & (1 << .@b)) || !$@AlbCard[.@card])
+				continue;
+			#AlbN++;
+			.@v = $@AlbCard[.@card] - 1;
+			#AlbEle = #AlbEle | (1 << (.@v % 10));
+			#AlbSize[.@v / 10 % 3]++;
+			if (.@v >= 30)
+				#AlbMvp++;
+			.@s = $@AlbIn[.@card] - 1;
+			if (.@s >= 0 && $@AlbBossCard[.@card])
+				#AlbBoss[.@s]++;
+			else if (.@s >= 0)
+				#AlbSet[.@s]++;
+		}
+	}
+	return;
+}
