@@ -45,8 +45,8 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
   Results are random to start with; guaranteed options (choosing a bonus, locking one) can come later.
 - Shards are also the currency between players, so NPCs pay little for them.
-- Rarer shards drop less often and show a pillar of light in a color bonus gear doesn't use (green, then red for
-  the rarest).
+- Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
+  gear with 1 bonus), green for rarer ones and red for the rarest.
 - For now the Artificer in the starter camp works on equipped items. A proper item window can come later.
 
 ## Direction
