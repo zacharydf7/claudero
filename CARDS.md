@@ -57,7 +57,26 @@ The cards of Act 1's monsters, fusion cards excepted, and the Moonlight Flower C
 | Horong | 34 | Accessory | Sight | Sight, 5% chance to cast Fire Bolt 3 |
 | Moonlight Flower | 36 (MVP) | Footgear | Movement speed +25% | Movement speed +25%, AGI +5, FLEE +10 |
 
+## Batch 2: fusion cards
+
+The twelve fusion cards fit any equipment and are the commonest cards, so they stay mostly stats. Each fused weapon
+copies its cards' bonuses, so all thirteen grew with them; their own bonuses didn't change.
+
+| Card | Fusion card | Was | Now |
+|---|---|---|---|
+| Poring | 1 | LUK +2, Perfect Dodge +1 | LUK +6, Perfect Dodge +6 |
+| Fabre | 2 | VIT +1, Max HP +100 | VIT +3, Max HP +300 |
+| Drops | 3 | DEX +1, HIT +3 | DEX +3, HIT +10 |
+| Lunatic | 4 | LUK +1, Critical +1, Perfect Dodge +1 | LUK +3, Critical +5, Perfect Dodge +2 |
+| Chonchon | 5 | AGI +1, FLEE +2 | AGI +4, FLEE +10 |
+| Picky | 6 | STR +1, ATK +10 | STR +3, ATK +25 |
+| Willow | 7 | Max SP +80 | Max SP +150, SP recovery +25% |
+| Thief Bug | 8 | AGI +1 | AGI +6, FLEE +10 |
+| Rocker | 9 | DEX +1, ATK +5 | DEX +3, ATK +15 |
+| Hornet | 10 | STR +1, ATK +3 | STR +3, ATK +10, 5% Poison |
+| Baby Desert Wolf | 11 | INT +1 | INT +4, MATK +5% |
+| Roda Frog | 12 | Max HP +400, Max SP +50 | Max HP +800, Max SP +100 |
+
 ## Next
 
-- The twelve fusion cards and their fused weapons.
-- Act 2's monsters once Act 2 exists, or the next level band (31 to 60) before that.
+- The next level band, monsters 31 to 60, starting with the ones Act 2 will likely use.

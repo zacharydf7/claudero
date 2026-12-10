@@ -1453,7 +1453,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Whisper",
 		identifiedResourceName = "스틸레토",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Said once, close to the ear.", "^777777Cards: Poring, Drops, Lunatic, in order, in a plain dagger with 3 or more slots^000000", "^B05A00AGI +3^000000", "^B05A00DEX +1^000000", "^B05A00LUK +3^000000", "^B05A00Perfect Dodge +2^000000", "^B05A00HIT +3^000000", "^B05A00Critical +6^000000", "^B05A00ASPD +5%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Said once, close to the ear.", "^777777Cards: Poring, Drops, Lunatic, in order, in a plain dagger with 3 or more slots^000000", "^B05A00AGI +3^000000", "^B05A00DEX +3^000000", "^B05A00LUK +9^000000", "^B05A00Perfect Dodge +8^000000", "^B05A00HIT +10^000000", "^B05A00Critical +10^000000", "^B05A00ASPD +5%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
 		slotCount = 0,
 		ClassNum = 32,
 		costume = false
@@ -1464,7 +1464,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Valor",
 		identifiedResourceName = "시미터",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "It was never the sword that was brave.", "^777777Cards: Fabre, Drops, Fabre, in order, in a plain one-handed sword with 3 or more slots^000000", "^B05A00VIT +4^000000", "^B05A00DEX +1^000000", "^B05A00Max HP +200^000000", "^B05A00HIT +3^000000", "^B05A00Max HP +5%^000000", "^B05A00ATK +15^000000", "^B05A00Bash damage +20%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 85^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 14^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "It was never the sword that was brave.", "^777777Cards: Fabre, Drops, Fabre, in order, in a plain one-handed sword with 3 or more slots^000000", "^B05A00VIT +8^000000", "^B05A00DEX +3^000000", "^B05A00Max HP +600^000000", "^B05A00HIT +10^000000", "^B05A00Max HP +5%^000000", "^B05A00ATK +15^000000", "^B05A00Bash damage +20%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 85^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 14^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
 		slotCount = 0,
 		ClassNum = 2,
 		costume = false
@@ -1475,7 +1475,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Kindling",
 		identifiedResourceName = "스태프",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Every fire starts small.", "^777777Cards: Drops, Poring, Lunatic, in order, in a plain staff with 3 or more slots^000000", "^B05A00INT +3^000000", "^B05A00DEX +1^000000", "^B05A00LUK +3^000000", "^B05A00HIT +3^000000", "^B05A00Perfect Dodge +2^000000", "^B05A00Critical +1^000000", "^B05A00MATK +10%^000000", "^B05A00Cast time -5%^000000", "INT +2", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 40^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Every fire starts small.", "^777777Cards: Drops, Poring, Lunatic, in order, in a plain staff with 3 or more slots^000000", "^B05A00INT +3^000000", "^B05A00DEX +3^000000", "^B05A00LUK +9^000000", "^B05A00HIT +10^000000", "^B05A00Perfect Dodge +8^000000", "^B05A00Critical +5^000000", "^B05A00MATK +10%^000000", "^B05A00Cast time -5%^000000", "INT +2", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 40^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
 		slotCount = 0,
 		ClassNum = 10,
 		costume = false
@@ -1486,7 +1486,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Gale",
 		identifiedResourceName = "크로스보우",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "The arrows leave before the wind does.", "^777777Cards: Drops, Drops, Lunatic, in order, in a plain bow with 3 or more slots^000000", "^B05A00DEX +5^000000", "^B05A00LUK +1^000000", "^B05A00HIT +6^000000", "^B05A00Critical +1^000000", "^B05A00Perfect Dodge +1^000000", "^B05A00Ranged physical damage +5%^000000", "^B05A00ASPD +5%^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 65^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "The arrows leave before the wind does.", "^777777Cards: Drops, Drops, Lunatic, in order, in a plain bow with 3 or more slots^000000", "^B05A00DEX +9^000000", "^B05A00LUK +3^000000", "^B05A00HIT +20^000000", "^B05A00Critical +5^000000", "^B05A00Perfect Dodge +2^000000", "^B05A00Ranged physical damage +5%^000000", "^B05A00ASPD +5%^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 65^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
 		slotCount = 0,
 		ClassNum = 73,
 		costume = false
@@ -1497,7 +1497,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Penance",
 		identifiedResourceName = "모닝스타",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Struck with love, mostly.", "^777777Cards: Picky, Willow, Chonchon, in order, in a plain mace with 3 or more slots^000000", "^B05A00STR +4^000000", "^B05A00AGI +1^000000", "^B05A00INT +3^000000", "^B05A00ATK +10^000000", "^B05A00Max SP +80^000000", "^B05A00FLEE +2^000000", "^B05A00Healing skills heal 10% more^000000", "^B05A00Damage against Undead monsters +15%^000000", "^B05A00Damage against Demon monsters +15%^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 110^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Struck with love, mostly.", "^777777Cards: Picky, Willow, Chonchon, in order, in a plain mace with 3 or more slots^000000", "^B05A00STR +6^000000", "^B05A00AGI +4^000000", "^B05A00INT +3^000000", "^B05A00ATK +25^000000", "^B05A00Max SP +150^000000", "^B05A00Natural SP recovery +25%^000000", "^B05A00FLEE +10^000000", "^B05A00Healing skills heal 10% more^000000", "^B05A00Damage against Undead monsters +15%^000000", "^B05A00Damage against Demon monsters +15%^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 110^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
 		slotCount = 0,
 		ClassNum = 8,
 		costume = false
@@ -1508,7 +1508,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Lancefall",
 		identifiedResourceName = "트라이던트",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Big things fall the hardest.", "^777777Cards: Chonchon, Picky, Thief Bug, in order, in a plain spear with 3 or more slots^000000", "^B05A00STR +5^000000", "^B05A00AGI +2^000000", "^B05A00FLEE +2^000000", "^B05A00ATK +35^000000", "^B05A00Damage against large monsters +15%^000000", "^B05A00Pierce damage +25%^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC Swordman^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Big things fall the hardest.", "^777777Cards: Chonchon, Picky, Thief Bug, in order, in a plain spear with 3 or more slots^000000", "^B05A00STR +7^000000", "^B05A00AGI +10^000000", "^B05A00FLEE +20^000000", "^B05A00ATK +50^000000", "^B05A00Damage against large monsters +15%^000000", "^B05A00Pierce damage +25%^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC Swordman^000000" },
 		slotCount = 0,
 		ClassNum = 54,
 		costume = false
@@ -1519,7 +1519,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Ironpalm",
 		identifiedResourceName = "핑거",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Open hand, closed argument.", "^777777Cards: Lunatic, Picky, Thief Bug, in order, in a plain knuckle with 3 or more slots^000000", "^B05A00STR +4^000000", "^B05A00AGI +4^000000", "^B05A00LUK +1^000000", "^B05A00Critical +1^000000", "^B05A00Perfect Dodge +1^000000", "^B05A00ATK +10^000000", "^B05A00ASPD +8%^000000", "^B05A00Max SP +60^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 97^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Open hand, closed argument.", "^777777Cards: Lunatic, Picky, Thief Bug, in order, in a plain knuckle with 3 or more slots^000000", "^B05A00STR +6^000000", "^B05A00AGI +9^000000", "^B05A00LUK +3^000000", "^B05A00Critical +5^000000", "^B05A00Perfect Dodge +2^000000", "^B05A00ATK +25^000000", "^B05A00FLEE +10^000000", "^B05A00ASPD +8%^000000", "^B05A00Max SP +60^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 97^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
 		slotCount = 0,
 		ClassNum = 83,
 		costume = false
@@ -1530,7 +1530,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Encore",
 		identifiedResourceName = "거문고",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Nobody asked for one. It plays one anyway.", "^777777Cards: Willow, Lunatic, Chonchon, in order, in a plain instrument with 3 or more slots^000000", "^B05A00AGI +3^000000", "^B05A00DEX +3^000000", "^B05A00LUK +1^000000", "^B05A00Max SP +80^000000", "^B05A00Critical +1^000000", "^B05A00Perfect Dodge +1^000000", "^B05A00FLEE +2^000000", "^B05A00Max SP +10%^000000", "^B05A00Musical Strike damage +30%^000000", "Class:^6666CC Musical Instrument^000000", "Attack:^CC0000 126^000000", "Weight:^009900 130^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC Bard^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Nobody asked for one. It plays one anyway.", "^777777Cards: Willow, Lunatic, Chonchon, in order, in a plain instrument with 3 or more slots^000000", "^B05A00AGI +6^000000", "^B05A00DEX +3^000000", "^B05A00LUK +3^000000", "^B05A00Max SP +150^000000", "^B05A00Natural SP recovery +25%^000000", "^B05A00Critical +5^000000", "^B05A00Perfect Dodge +2^000000", "^B05A00FLEE +10^000000", "^B05A00Musical Strike damage +30%^000000", "^B05A00Max SP +10%^000000", "Class:^6666CC Musical Instrument^000000", "Attack:^CC0000 126^000000", "Weight:^009900 130^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC Bard^000000" },
 		slotCount = 0,
 		ClassNum = 13,
 		costume = false
@@ -1541,7 +1541,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Snarecord",
 		identifiedResourceName = "휩",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "It finds ankles on its own.", "^777777Cards: Willow, Chonchon, Lunatic, in order, in a plain whip with 3 or more slots^000000", "^B05A00AGI +3^000000", "^B05A00DEX +3^000000", "^B05A00LUK +1^000000", "^B05A00Max SP +80^000000", "^B05A00FLEE +2^000000", "^B05A00Critical +1^000000", "^B05A00Perfect Dodge +1^000000", "^B05A00Max SP +10%^000000", "^B05A00Slinging Arrow damage +30%^000000", "Class:^6666CC Whip^000000", "Attack:^CC0000 120^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Dancer^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "It finds ankles on its own.", "^777777Cards: Willow, Chonchon, Lunatic, in order, in a plain whip with 3 or more slots^000000", "^B05A00AGI +6^000000", "^B05A00DEX +3^000000", "^B05A00LUK +3^000000", "^B05A00Max SP +150^000000", "^B05A00Natural SP recovery +25%^000000", "^B05A00FLEE +10^000000", "^B05A00Critical +5^000000", "^B05A00Perfect Dodge +2^000000", "^B05A00Slinging Arrow damage +30%^000000", "^B05A00Max SP +10%^000000", "Class:^6666CC Whip^000000", "Attack:^CC0000 120^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Dancer^000000" },
 		slotCount = 0,
 		ClassNum = 88,
 		costume = false
@@ -1552,7 +1552,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Anvilsong",
 		identifiedResourceName = "버스터",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "It rings like a forge when it lands.", "^777777Cards: Picky, Thief Bug, Picky, in order, in a plain axe with 3 or more slots^000000", "^B05A00STR +6^000000", "^B05A00AGI +1^000000", "^B05A00ATK +50^000000", "^B05A00Cart Revolution damage +30%^000000", "^B05A00Indestructible^000000", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 155^000000", "Weight:^009900 220^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Swordman and Merchant^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "It rings like a forge when it lands.", "^777777Cards: Picky, Thief Bug, Picky, in order, in a plain axe with 3 or more slots^000000", "^B05A00STR +10^000000", "^B05A00AGI +6^000000", "^B05A00ATK +80^000000", "^B05A00FLEE +10^000000", "^B05A00Cart Revolution damage +30%^000000", "^B05A00Indestructible^000000", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 155^000000", "Weight:^009900 220^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Swordman and Merchant^000000" },
 		slotCount = 0,
 		ClassNum = 59,
 		costume = false
@@ -1563,7 +1563,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Kingsbane",
 		identifiedResourceName = "투핸드소드",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Forged for one throne. It kept going.", "^777777Cards: Rocker, Hornet, Thief Bug, in order, in a plain two-handed sword with 3 or more slots^000000", "^B05A00STR +6^000000", "^B05A00AGI +1^000000", "^B05A00DEX +1^000000", "^B05A00ATK +48^000000", "^B05A00Damage against all monsters +12%^000000", "^B05A00Bowling Bash damage +30%^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 160^000000", "Weight:^009900 220^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC Swordman^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Forged for one throne. It kept going.", "^777777Cards: Rocker, Hornet, Thief Bug, in order, in a plain two-handed sword with 3 or more slots^000000", "^B05A00STR +8^000000", "^B05A00AGI +6^000000", "^B05A00DEX +3^000000", "^B05A00ATK +65^000000", "^B05A005% chance to Poison the target on attack^000000", "^B05A00FLEE +10^000000", "^B05A00Damage against all monsters +12%^000000", "^B05A00Bowling Bash damage +30%^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 160^000000", "Weight:^009900 220^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC Swordman^000000" },
 		slotCount = 0,
 		ClassNum = 3,
 		costume = false
@@ -1574,7 +1574,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Silent Verdict",
 		identifiedResourceName = "자마다르",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "No appeal.", "^777777Cards: Hornet, Rocker, in order, in a plain katar with 2 or more slots^000000", "^B05A00STR +1^000000", "^B05A00AGI +4^000000", "^B05A00DEX +1^000000", "^B05A00ATK +8^000000", "^B05A00Critical +10^000000", "^B05A00Critical damage +20%^000000", "^B05A00Sonic Blow damage +20%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 165^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC Assassin^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "No appeal.", "^777777Cards: Hornet, Rocker, in order, in a plain katar with 2 or more slots^000000", "^B05A00STR +3^000000", "^B05A00AGI +4^000000", "^B05A00DEX +3^000000", "^B05A00ATK +25^000000", "^B05A005% chance to Poison the target on attack^000000", "^B05A00Critical +10^000000", "^B05A00Critical damage +20%^000000", "^B05A00Sonic Blow damage +20%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 165^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC Assassin^000000" },
 		slotCount = 0,
 		ClassNum = 16,
 		costume = false
@@ -1585,7 +1585,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Grand Treatise",
 		identifiedResourceName = "타블렛",
-		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Its footnotes have footnotes.", "^777777Cards: Baby Desert Wolf, Willow, Roda Frog, in order, in a plain book with 3 or more slots^000000", "^B05A00INT +6^000000", "^B05A00Max SP +130^000000", "^B05A00Max HP +400^000000", "^B05A00MATK +15%^000000", "^B05A00Cast time -10%^000000", "^B05A00Max SP +10%^000000", "Class:^6666CC Book^000000", "Attack:^CC0000 125^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC Priest, Sage and Taekwon Master^000000" },
+		identifiedDescriptionName = { "^B05A00Fused weapon^000000", "Its footnotes have footnotes.", "^777777Cards: Baby Desert Wolf, Willow, Roda Frog, in order, in a plain book with 3 or more slots^000000", "^B05A00INT +9^000000", "^B05A00MATK +20%^000000", "^B05A00Max SP +250^000000", "^B05A00Natural SP recovery +25%^000000", "^B05A00Max HP +800^000000", "^B05A00Cast time -10%^000000", "^B05A00Max SP +10%^000000", "Class:^6666CC Book^000000", "Attack:^CC0000 125^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC Priest, Sage and Taekwon Master^000000" },
 		slotCount = 0,
 		ClassNum = 15,
 		costume = false
@@ -1876,8 +1876,8 @@ tbl_override = {
 		identifiedDisplayName = "Poring Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Luk +2",
-			"Perfect Dodge +1",
+			"LUK +6",
+			"Perfect Dodge +6",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -1895,8 +1895,8 @@ tbl_override = {
 		identifiedDisplayName = "Fabre Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Vit +1",
-			"MaxHP +100",
+			"VIT +3",
+			"Max HP +300",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -1914,8 +1914,8 @@ tbl_override = {
 		identifiedDisplayName = "Drops Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Dex +1",
-			"Hit +3",
+			"DEX +3",
+			"HIT +10",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -1933,9 +1933,9 @@ tbl_override = {
 		identifiedDisplayName = "Lunatic Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Luk +1",
-			"Critical +1",
-			"Perfect Dodge +1",
+			"LUK +3",
+			"Critical +5",
+			"Perfect Dodge +2",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -1953,8 +1953,8 @@ tbl_override = {
 		identifiedDisplayName = "Chonchon Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Agi +1",
-			"Flee +2",
+			"AGI +4",
+			"FLEE +10",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -1972,8 +1972,8 @@ tbl_override = {
 		identifiedDisplayName = "Picky Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Str +1",
-			"Atk +10",
+			"STR +3",
+			"ATK +25",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -1991,7 +1991,8 @@ tbl_override = {
 		identifiedDisplayName = "Willow Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"MaxSP +80",
+			"Max SP +150",
+			"Natural SP recovery +25%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -2009,7 +2010,8 @@ tbl_override = {
 		identifiedDisplayName = "Thief Bug Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Agi +1",
+			"AGI +6",
+			"FLEE +10",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -2027,8 +2029,8 @@ tbl_override = {
 		identifiedDisplayName = "Rocker Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Dex +1",
-			"Atk +5",
+			"DEX +3",
+			"ATK +15",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -2046,8 +2048,9 @@ tbl_override = {
 		identifiedDisplayName = "Hornet Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Str +1",
-			"Atk +3",
+			"STR +3",
+			"ATK +10",
+			"5% chance to Poison the target on attack",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -2065,7 +2068,8 @@ tbl_override = {
 		identifiedDisplayName = "Baby Desert Wolf Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Int +1",
+			"INT +4",
+			"MATK +5%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
@@ -2083,8 +2087,8 @@ tbl_override = {
 		identifiedDisplayName = "Roda Frog Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"MaxHP +400",
-			"MaxSP +50",
+			"Max HP +800",
+			"Max SP +100",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
 			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",

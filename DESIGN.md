@@ -119,7 +119,7 @@ instead of bigger numbers, and brings boss and MVP cards closer to a unique.
 Card fusion gives common cards a purpose and gives players recipes to work toward, like Diablo 2's runewords. It
 uses its own names, since not every player knows Diablo 2, and calls cards cards, as RO players know them.
 
-- Twelve common cards are fusion cards, numbered 1 to 12. They fit any equipment and still give their usual bonuses.
+- Twelve common cards are fusion cards, numbered 1 to 12. They fit any equipment and still give their own bonuses.
   Only their own monsters drop them, as RO players expect, but more often than other cards: an extra chance on top
   of every card's 0.1% makes card 1 drop about once in 170 kills and card 12 once in 670. The top four are announced.
 - The Card Fuser turns a plain weapon of a recipe's family with its cards in order from the first slot into a named

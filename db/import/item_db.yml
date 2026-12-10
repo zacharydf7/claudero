@@ -3825,6 +3825,9 @@ Body:
   # drops them from monsters of their level and up, and the Card Fuser (npc/custom/fusion.txt) fuses weapons.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 4001
+    Script: |
+      bonus bLuk,6;
+      bonus bFlee2,6;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3836,6 +3839,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4002
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHP,300;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3847,6 +3853,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4004
+    Script: |
+      bonus bDex,3;
+      bonus bHit,10;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3858,6 +3867,10 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4006
+    Script: |
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3869,6 +3882,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4009
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3880,6 +3896,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4008
+    Script: |
+      bonus bStr,3;
+      bonus bBaseAtk,25;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3891,6 +3910,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4010
+    Script: |
+      bonus bMaxSP,150;
+      bonus bSPrecovRate,25;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3902,6 +3924,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4016
+    Script: |
+      bonus bAgi,6;
+      bonus bFlee,10;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3913,6 +3938,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4021
+    Script: |
+      bonus bDex,3;
+      bonus bBaseAtk,15;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3924,6 +3952,10 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4019
+    Script: |
+      bonus bStr,3;
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3935,6 +3967,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4023
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,5;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -3946,6 +3981,9 @@ Body:
       Shoes: true
       Both_Accessory: true
   - Id: 4014
+    Script: |
+      bonus bMaxHP,800;
+      bonus bMaxSP,100;
     Locations:
       Head_Top: true
       Head_Mid: true
@@ -4121,13 +4159,13 @@ Body:
     EquipLevelMin: 12
     Refineable: true
     Script: |
-      bonus bLuk,2;
-      bonus bFlee2,1;
-      bonus bDex,1;
-      bonus bHit,3;
-      bonus bLuk,1;
-      bonus bCritical,1;
-      bonus bFlee2,1;
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bDex,3;
+      bonus bHit,10;
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
       bonus bAgi,3;
       bonus bCritical,5;
       bonus bAspdRate,5;
@@ -4158,12 +4196,12 @@ Body:
     EquipLevelMin: 14
     Refineable: true
     Script: |
-      bonus bVit,1;
-      bonus bMaxHP,100;
-      bonus bDex,1;
-      bonus bHit,3;
-      bonus bVit,1;
-      bonus bMaxHP,100;
+      bonus bVit,3;
+      bonus bMaxHP,300;
+      bonus bDex,3;
+      bonus bHit,10;
+      bonus bVit,3;
+      bonus bMaxHP,300;
       bonus bVit,2;
       bonus bMaxHPrate,5;
       bonus bBaseAtk,15;
@@ -4193,13 +4231,13 @@ Body:
     Script: |
       bonus bInt,2;
       bonus bMatkRate,15;
-      bonus bDex,1;
-      bonus bHit,3;
-      bonus bLuk,2;
-      bonus bFlee2,1;
-      bonus bLuk,1;
-      bonus bCritical,1;
-      bonus bFlee2,1;
+      bonus bDex,3;
+      bonus bHit,10;
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
       bonus bInt,3;
       bonus bMatkRate,10;
       bonus bCastrate,-5;
@@ -4224,13 +4262,13 @@ Body:
     EquipLevelMin: 18
     Refineable: true
     Script: |
-      bonus bDex,1;
-      bonus bHit,3;
-      bonus bDex,1;
-      bonus bHit,3;
-      bonus bLuk,1;
-      bonus bCritical,1;
-      bonus bFlee2,1;
+      bonus bDex,3;
+      bonus bHit,10;
+      bonus bDex,3;
+      bonus bHit,10;
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
       bonus bDex,3;
       bonus bLongAtkRate,5;
       bonus bAspdRate,5;
@@ -4259,11 +4297,12 @@ Body:
     EquipLevelMin: 27
     Refineable: true
     Script: |
-      bonus bStr,1;
-      bonus bBaseAtk,10;
-      bonus bMaxSP,80;
-      bonus bAgi,1;
-      bonus bFlee,2;
+      bonus bStr,3;
+      bonus bBaseAtk,25;
+      bonus bMaxSP,150;
+      bonus bSPrecovRate,25;
+      bonus bAgi,4;
+      bonus bFlee,10;
       bonus bStr,3;
       bonus bInt,3;
       bonus bHealPower,10;
@@ -4288,11 +4327,12 @@ Body:
     EquipLevelMin: 33
     Refineable: true
     Script: |
-      bonus bAgi,1;
-      bonus bFlee,2;
-      bonus bStr,1;
-      bonus bBaseAtk,10;
-      bonus bAgi,1;
+      bonus bAgi,4;
+      bonus bFlee,10;
+      bonus bStr,3;
+      bonus bBaseAtk,25;
+      bonus bAgi,6;
+      bonus bFlee,10;
       bonus bStr,4;
       bonus bBaseAtk,25;
       bonus2 bAddSize,Size_Large,15;
@@ -4315,12 +4355,13 @@ Body:
     EquipLevelMin: 24
     Refineable: true
     Script: |
-      bonus bLuk,1;
-      bonus bCritical,1;
-      bonus bFlee2,1;
-      bonus bStr,1;
-      bonus bBaseAtk,10;
-      bonus bAgi,1;
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
+      bonus bStr,3;
+      bonus bBaseAtk,25;
+      bonus bAgi,6;
+      bonus bFlee,10;
       bonus bStr,3;
       bonus bAgi,3;
       bonus bAspdRate,8;
@@ -4343,12 +4384,13 @@ Body:
     EquipLevelMin: 27
     Refineable: true
     Script: |
-      bonus bMaxSP,80;
-      bonus bLuk,1;
-      bonus bCritical,1;
-      bonus bFlee2,1;
-      bonus bAgi,1;
-      bonus bFlee,2;
+      bonus bMaxSP,150;
+      bonus bSPrecovRate,25;
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
+      bonus bAgi,4;
+      bonus bFlee,10;
       bonus bDex,3;
       bonus bAgi,2;
       bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;
@@ -4371,12 +4413,13 @@ Body:
     EquipLevelMin: 30
     Refineable: true
     Script: |
-      bonus bMaxSP,80;
-      bonus bAgi,1;
-      bonus bFlee,2;
-      bonus bLuk,1;
-      bonus bCritical,1;
-      bonus bFlee2,1;
+      bonus bMaxSP,150;
+      bonus bSPrecovRate,25;
+      bonus bAgi,4;
+      bonus bFlee,10;
+      bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bFlee2,2;
       bonus bDex,3;
       bonus bAgi,2;
       bonus2 bSkillAtk,"DC_THROWARROW",30;
@@ -4403,11 +4446,12 @@ Body:
     EquipLevelMin: 30
     Refineable: true
     Script: |
-      bonus bStr,1;
-      bonus bBaseAtk,10;
-      bonus bAgi,1;
-      bonus bStr,1;
-      bonus bBaseAtk,10;
+      bonus bStr,3;
+      bonus bBaseAtk,25;
+      bonus bAgi,6;
+      bonus bFlee,10;
+      bonus bStr,3;
+      bonus bBaseAtk,25;
       bonus bStr,4;
       bonus bBaseAtk,30;
       bonus2 bSkillAtk,"MC_CARTREVOLUTION",30;
@@ -4431,11 +4475,13 @@ Body:
     EquipLevelMin: 33
     Refineable: true
     Script: |
-      bonus bDex,1;
-      bonus bBaseAtk,5;
-      bonus bStr,1;
-      bonus bBaseAtk,3;
-      bonus bAgi,1;
+      bonus bDex,3;
+      bonus bBaseAtk,15;
+      bonus bStr,3;
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus bAgi,6;
+      bonus bFlee,10;
       bonus bStr,5;
       bonus bBaseAtk,40;
       bonus2 bAddSize,Size_All,12;
@@ -4457,10 +4503,11 @@ Body:
     EquipLevelMin: 33
     Refineable: true
     Script: |
-      bonus bStr,1;
-      bonus bBaseAtk,3;
-      bonus bDex,1;
-      bonus bBaseAtk,5;
+      bonus bStr,3;
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus bDex,3;
+      bonus bBaseAtk,15;
       bonus bAgi,4;
       bonus bCritical,10;
       bonus bCritAtkRate,20;
@@ -4484,10 +4531,12 @@ Body:
     EquipLevelMin: 27
     Refineable: true
     Script: |
-      bonus bInt,1;
-      bonus bMaxSP,80;
-      bonus bMaxHP,400;
-      bonus bMaxSP,50;
+      bonus bInt,4;
+      bonus bMatkRate,5;
+      bonus bMaxSP,150;
+      bonus bSPrecovRate,25;
+      bonus bMaxHP,800;
+      bonus bMaxSP,100;
       bonus bInt,5;
       bonus bMatkRate,15;
       bonus bCastrate,-10;
