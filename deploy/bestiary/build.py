@@ -1,0 +1,72 @@
+"""Writes npc/custom/bestiary_spawns.txt, the bestiary's list of monsters (npc/custom/bestiary.txt): every monster that
+spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml), that gives experience, ordered by
+level, with the maps each spawns on and whether it's a boss. A script can't list spawns itself, since monsters on maps
+nobody is on aren't spawned (dynamic_mobs).
+
+Rerun it after adding spawns or monsters, from anywhere:
+python deploy/bestiary/build.py
+"""
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
+SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),')
+
+
+def loaded_files(conf, seen):
+    """The NPC files a scripts .conf loads, following its imports."""
+    for line in (ROOT / conf).read_text(encoding='utf-8', errors='replace').splitlines():
+        m = re.match(r'\s*(npc|import):\s*(\S+)', line)
+        if not m or m[2] in seen:
+            continue
+        seen.add(m[2])
+        if m[1] == 'import':
+            yield from loaded_files(m[2], seen)
+        elif (ROOT / m[2]).exists():
+            yield m[2]
+
+
+def monsters():
+    mobs = {}
+    for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml'):
+        for mob in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body']:
+            mobs[mob['Id']] = mob
+    return mobs
+
+
+def main():
+    mobs = monsters()
+    ours = {mob['Id'] for mob in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
+    maps = {}
+    for path in loaded_files('npc/pre-re/scripts_main.conf', set()):
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            m = SPAWN.match(line)
+            if m and int(m[2]) in mobs:
+                maps.setdefault(int(m[2]), []).append(m[1])
+    listed = [i for i in set(maps) | ours if mobs[i].get('BaseExp', 0) > 0]
+    listed.sort(key=lambda i: (mobs[i].get('Level', 1), i))
+    lines = ['//===== Bestiary spawns ======================================',
+             '//= Written by deploy/bestiary/build.py: the monsters the bestiary (bestiary.txt) lists, by level, with the',
+             "//= maps each spawns on and the bosses. Don't edit it; rerun the script after adding spawns or monsters.",
+             '//============================================================', '',
+             '-\tscript\tBestiary Spawns\t-1,{', '\tend;', '', 'OnInit:']
+    ids = [str(i) for i in listed]
+    rows = [', '.join(ids[i:i + 14]) for i in range(0, len(ids), 14)]
+    lines.append('\tsetarray $@BestMobs, ' + ',\n\t\t'.join(rows) + ';')
+    for i in listed:
+        on = list(dict.fromkeys(maps.get(i, [])))
+        if on:
+            # Spaces around every name, so a script can look for " <map> ".
+            lines.append('\t$@BestMaps$[%d] = " %s ";' % (i, ' '.join(on)))
+        if mobs[i].get('Class') in ('Boss', 'Guardian') or mobs[i].get('MvpExp', 0) > 0:
+            lines.append('\t$@BestBoss[%d] = 1;' % i)
+    lines += ['\tend;', '}', '']
+    OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    print('%d monsters written' % len(listed))
+
+
+if __name__ == '__main__':
+    main()

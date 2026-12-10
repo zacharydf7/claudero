@@ -251,6 +251,11 @@ in depth; a few starting points:
   3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for
   every 10 uniques, Item Find +3% for each full set and ATK and MATK +1% for every 25 cards. The Collector in the camp
   shows the log. The reliquary could later keep learned mechanics account-wide.
+- Bestiary (npc/custom/bestiary.txt): an account-wide record of the monsters hunted, opened with @bestiary or from the
+  Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps), studied at
+  25 (stats, the HIT and FLEE it takes, drops over 1%) and mastered at 100 (every drop, +2% damage against it and 2
+  Marks); bosses at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks (50, 100 and 250
+  discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

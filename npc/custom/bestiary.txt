@@ -1,0 +1,375 @@
+//===== Bestiary =============================================
+//= An account-wide record of the monsters killed, which fills in as they're hunted, like an Adventure Guide's monster
+//= tab. Each monster has three tiers, by kills (1, 25 and 100; 1, 3 and 10 for bosses), counted for everyone in the
+//= killer's party on the same map:
+//= - Discovered: name, level, race, size, element and the maps it spawns on
+//= - Studied: HP, DEF and MDEF, the HIT that always lands and the FLEE that dodges 95%, and its drops over 1%
+//= - Mastered: every drop, card included, and +2% physical and magic damage against it, and 2 Marks
+//= Milestones pay Marks: 50, 100 and 250 monsters discovered, and every monster of an act's area mastered. Every 50
+//= monsters mastered give +1% damage against all monsters.
+//=
+//= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
+//= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
+//= monsters in #BestMastered, for the stat bonus.
+//============================================================
+
+-	script	Bestiary	-1,{
+	end;
+
+OnInit:
+	bindatcmd "bestiary", strnpcinfo(3) + "::OnCommand";
+	setarray $@BestTier, 1, 25, 100;
+	setarray $@BestBossTier, 1, 3, 10;
+	setarray $@BestFoundAt, 50, 100, 250;
+	setarray $@BestFoundMarks, 25, 50, 100;
+	$@BestMasterMarks = 2;
+	$@BestAreaMarks = 30;
+	setarray $@BestRace$, "Formless", "Undead", "Brute", "Plant", "Insect", "Fish", "Demon", "Demihuman", "Angel",
+		"Dragon";
+	setarray $@BestElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Shadow", "Ghost",
+		"Undead";
+	setarray $@BestSize$, "Small", "Medium", "Large";
+	end;
+
+OnCommand:
+	callfunc "F_Bestiary";
+	end;
+
+// Counts the kill for the killer and every party member on the same map.
+OnNPCKillEvent:
+	.@mob = killedrid;
+	if (getmonsterinfo(.@mob, MOB_BASEEXP) <= 0)
+		end;
+	.@map$ = strcharinfo(3);
+	.@killer = getcharid(3);
+	.@party = getcharid(1);
+	if (!.@party) {
+		callfunc "F_BestCount", .@mob;
+		end;
+	}
+	getpartymember .@party, 2;
+	copyarray .@members, $@partymemberaid, $@partymembercount;
+	.@n = $@partymembercount;
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (attachrid(.@members[.@i]) && strcharinfo(3) == .@map$)
+			callfunc "F_BestCount", .@mob;
+	attachrid .@killer;
+	end;
+
+// Like an item script: +2% damage against each mastered monster, and +1% against all for every 50 mastered.
+OnPCStatCalcEvent:
+	.@n = getarraysize(#BestMastered);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		bonus2 bAddDamageClass, #BestMastered[.@i], 2;
+		bonus2 bAddMagicDamageClass, #BestMastered[.@i], 2;
+	}
+	if (.@n >= 50) {
+		bonus2 bAddRace, RC_All, .@n / 50;
+		bonus2 bMagicAddRace, RC_All, .@n / 50;
+	}
+	end;
+}
+
+// F_BestCount <monster>: counts a kill of it for the attached player's account, and reports each new tier.
+function	script	F_BestCount	{
+	.@mob = getarg(0);
+	.@kills = #BestKill[.@mob];
+	.@tier = callfunc("F_BestTier", .@mob, .@kills);
+	if (.@tier >= 3)
+		return;
+	.@kills++;
+	#BestKill[.@mob] = .@kills;
+	.@name$ = getmonsterinfo(.@mob, MOB_NAME);
+	.@new = callfunc("F_BestTier", .@mob, .@kills);
+	if (.@new == .@tier)
+		return;
+	if (.@new == 1) {
+		#BestFound++;
+		dispbottom "Bestiary: " + .@name$ + " discovered. (@bestiary)";
+		for (.@i = 0; .@i < getarraysize($@BestFoundAt); .@i++) {
+			if (#BestFound == $@BestFoundAt[.@i]) {
+				#CASHPOINTS += $@BestFoundMarks[.@i];
+				announce strcharinfo(0) + " has discovered " + #BestFound + " monsters for the bestiary, +"
+					+ $@BestFoundMarks[.@i] + " Marks!", bc_all, 0x66CCFF;
+			}
+		}
+	} else if (.@new == 2)
+		dispbottom "Bestiary: " + .@name$ + " studied: its stats and common drops are in your bestiary.";
+	if (.@new < 3)
+		return;
+	#BestMastered[getarraysize(#BestMastered)] = .@mob;
+	#CASHPOINTS += $@BestMasterMarks;
+	dispbottom "Bestiary: " + .@name$ + " mastered: +2% damage against it, and +" + $@BestMasterMarks + " Marks.";
+	specialeffect2 EF_ANGEL2;
+	.@mastered = getarraysize(#BestMastered);
+	if (.@mastered % 50 == 0)
+		announce strcharinfo(0) + " has mastered " + .@mastered + " monsters: +" + (.@mastered / 50)
+			+ "% damage against all monsters!", bc_all, 0x66CCFF;
+	callfunc "F_BestAreas", .@mob;
+	recalculatestat;
+	return;
+}
+
+// F_BestTier <monster>, <kills>: the tier those kills reach, from 0 (undiscovered) to 3 (mastered).
+function	script	F_BestTier	{
+	.@at$ = $@BestBoss[getarg(0)] ? "$@BestBossTier" : "$@BestTier";
+	for (.@tier = 0; .@tier < 3; .@tier++)
+		if (getarg(1) < getd(.@at$ + "[" + .@tier + "]"))
+			break;
+	return .@tier;
+}
+
+// F_BestAreas <monster>: pays for each act area the monster spawns in whose every monster the account has now
+// mastered.
+function	script	F_BestAreas	{
+	freeloop(1);
+	for (.@act = 1; .@act <= $@Acts; .@act++) {
+		.@maps$ = "$@A" + .@act + "Maps$";
+		for (.@a = 0; .@a < getarraysize(getd(.@maps$)); .@a++) {
+			.@map$ = getd(.@maps$ + "[" + .@a + "]");
+			if (!getd("$@A" + .@act + "MinLevel[" + .@a + "]") || getd("#BestArea_" + .@map$)
+				|| !compare($@BestMaps$[getarg(0)], " " + .@map$ + " "))
+				continue;
+			.@all = 1;
+			for (.@i = 0; .@i < getarraysize($@BestMobs) && .@all; .@i++) {
+				.@mob = $@BestMobs[.@i];
+				if (compare($@BestMaps$[.@mob], " " + .@map$ + " ")
+					&& callfunc("F_BestTier", .@mob, #BestKill[.@mob]) < 3)
+					.@all = 0;
+			}
+			if (!.@all)
+				continue;
+			setd "#BestArea_" + .@map$, 1;
+			#CASHPOINTS += $@BestAreaMarks;
+			announce strcharinfo(0) + " has mastered every monster of " + getd("$@A" + .@act + "Names$[" + .@a + "]")
+				+ ", +" + $@BestAreaMarks + " Marks!", bc_all, 0x66CCFF;
+		}
+	}
+	return;
+}
+
+// F_BestArea "<map>": the act area's name for a map, or the map's own name.
+function	script	F_BestArea	{
+	for (.@act = 1; .@act <= $@Acts; .@act++) {
+		.@i = callfunc("F_ActArea", .@act, getarg(0));
+		if (.@i >= 0)
+			return getd("$@A" + .@act + "Names$[" + .@i + "]");
+	}
+	return getarg(0);
+}
+
+//===== The book =============================================
+
+// F_Bestiary: the bestiary's dialog, for the attached player.
+function	script	F_Bestiary	{
+	freeloop(1);
+	.@total = getarraysize($@BestMobs);
+	while (true) {
+		mes "[Bestiary]";
+		mes "Discovered: ^0000FF" + #BestFound + "^000000 of " + .@total + ". Mastered: ^0000FF"
+			+ getarraysize(#BestMastered) + "^000000.";
+		mes "Each mastered monster takes +2% damage from you, and every 50 mastered add +1% against all.";
+		deletearray .@list;
+		.@n = 0;
+		.@choice = select("Search by name:Browse an area:Browse by race:Browse by element:Search by drop:"
+			+ "My mastered monsters:Close");
+		switch (.@choice) {
+		case 1:
+			input .@q$;
+			for (.@i = 0; .@i < .@total; .@i++) {
+				.@mob = $@BestMobs[.@i];
+				if (#BestKill[.@mob] && compare(getmonsterinfo(.@mob, MOB_NAME), .@q$)) {
+					.@list[.@n] = .@mob;
+					.@n++;
+				}
+			}
+			.@title$ = "Monsters named \"" + .@q$ + "\"";
+			break;
+		case 2:
+			// The act areas with monsters, then any other map by name.
+			deletearray .@area$;
+			deletearray .@menu$;
+			for (.@act = 1; .@act <= $@Acts; .@act++) {
+				for (.@a = 0; .@a < getarraysize(getd("$@A" + .@act + "Maps$")); .@a++) {
+					if (!getd("$@A" + .@act + "MinLevel[" + .@a + "]"))
+						continue;
+					.@area$[getarraysize(.@area$)] = getd("$@A" + .@act + "Maps$[" + .@a + "]");
+					.@menu$[getarraysize(.@menu$)] = "Act " + .@act + " - " + getd("$@A" + .@act + "Names$[" + .@a
+						+ "]");
+				}
+			}
+			.@menu$[getarraysize(.@menu$)] = "Another map (type its name)";
+			.@pick = select(implode(.@menu$, ":")) - 1;
+			if (.@pick < getarraysize(.@area$))
+				.@map$ = .@area$[.@pick];
+			else
+				input .@map$;
+			for (.@i = 0; .@i < .@total; .@i++) {
+				if (compare($@BestMaps$[$@BestMobs[.@i]], " " + .@map$ + " ")) {
+					.@list[.@n] = $@BestMobs[.@i];
+					.@n++;
+				}
+			}
+			.@title$ = callfunc("F_BestArea", .@map$);
+			break;
+		case 3:
+		case 4:
+			.@info = .@choice == 3 ? MOB_RACE : MOB_ELEMENT;
+			.@names$ = .@choice == 3 ? "$@BestRace$" : "$@BestElement$";
+			deletearray .@menu$;
+			for (.@i = 0; .@i < getarraysize(getd(.@names$)); .@i++)
+				.@menu$[.@i] = getd(.@names$ + "[" + .@i + "]");
+			.@pick = select(implode(.@menu$, ":")) - 1;
+			for (.@i = 0; .@i < .@total; .@i++) {
+				.@mob = $@BestMobs[.@i];
+				if (getmonsterinfo(.@mob, .@info) != .@pick)
+					continue;
+				if (#BestKill[.@mob]) {
+					.@list[.@n] = .@mob;
+					.@n++;
+				} else
+					.@hidden++;
+			}
+			.@title$ = .@menu$[.@pick] + " monsters";
+			break;
+		case 5:
+			// Only drops the player has revealed: over 1% once studied, all once mastered.
+			input .@q$;
+			for (.@i = 0; .@i < .@total; .@i++) {
+				.@mob = $@BestMobs[.@i];
+				.@tier = callfunc("F_BestTier", .@mob, #BestKill[.@mob]);
+				if (.@tier < 2 || !getmobdrops(.@mob))
+					continue;
+				for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+					if ((.@tier == 3 || $@MobDrop_rate[.@d] > 100)
+						&& compare(getitemname($@MobDrop_item[.@d]), .@q$)) {
+						.@list[.@n] = .@mob;
+						.@n++;
+						break;
+					}
+				}
+			}
+			.@title$ = "Monsters that drop \"" + .@q$ + "\"";
+			break;
+		case 6:
+			copyarray .@list, #BestMastered, getarraysize(#BestMastered);
+			.@n = getarraysize(.@list);
+			.@title$ = "Mastered monsters";
+			break;
+		default:
+			close;
+		}
+		next;
+		callfunc "F_BestList", .@title$, .@list, .@n, .@hidden;
+		.@hidden = 0;
+	}
+}
+
+// F_BestList "<title>", <monsters>, <count>, <undiscovered>: pages through the monsters, 15 at a time, and shows the
+// one picked. Undiscovered ones show as ???, and <undiscovered> more are only counted.
+function	script	F_BestList	{
+	.@n = getarg(2);
+	if (!.@n) {
+		mes "[Bestiary]";
+		mes getarg(0) + ": none " + (getarg(3) ? "discovered yet, " + getarg(3) + " to find." : "found.");
+		next;
+		return;
+	}
+	.@page = 0;
+	while (true) {
+		deletearray .@menu$;
+		.@first = .@page * 15;
+		.@last = min(.@first + 15, .@n);
+		for (.@i = .@first; .@i < .@last; .@i++) {
+			.@mob = getelementofarray(getarg(1), .@i);
+			.@tier = callfunc("F_BestTier", .@mob, #BestKill[.@mob]);
+			.@label$ = "???";
+			if (.@tier)
+				.@label$ = replacestr(getmonsterinfo(.@mob, MOB_NAME), ":", "") + " (Lv "
+					+ getmonsterinfo(.@mob, MOB_LV) + ")"
+					+ (.@tier == 3 ? " - mastered" : (.@tier == 2 ? " - studied" : ""));
+			.@menu$[.@i - .@first] = .@label$;
+		}
+		.@shown = getarraysize(.@menu$);
+		.@menu$[.@shown] = .@last < .@n ? "Next page" : "";
+		.@menu$[.@shown + 1] = "Back";
+		mes "[Bestiary]";
+		mes getarg(0) + ": " + .@n + (getarg(3) ? ", and " + getarg(3) + " undiscovered" : "") + ".";
+		.@pick = select(implode(.@menu$, ":")) - 1;
+		if (.@pick == .@shown)
+			.@page++;
+		else if (.@pick > .@shown)
+			return;
+		else {
+			next;
+			callfunc "F_BestEntry", getelementofarray(getarg(1), .@first + .@pick);
+		}
+	}
+}
+
+// F_BestEntry <monster>: shows what the account has learned about the monster.
+function	script	F_BestEntry	{
+	.@mob = getarg(0);
+	.@kills = #BestKill[.@mob];
+	.@tier = callfunc("F_BestTier", .@mob, .@kills);
+	.@at$ = $@BestBoss[.@mob] ? "$@BestBossTier" : "$@BestTier";
+	mes "[Bestiary]";
+	if (!.@tier) {
+		mes "???";
+		mes "Kill one to learn about it.";
+		next;
+		return;
+	}
+	.@lv = getmonsterinfo(.@mob, MOB_LV);
+	mes "^0000FF" + getmonsterinfo(.@mob, MOB_NAME) + "^000000" + ($@BestBoss[.@mob] ? " (boss)" : "");
+	mes "Level " + .@lv + ", " + $@BestSize$[getmonsterinfo(.@mob, MOB_SIZE)] + " "
+		+ $@BestRace$[getmonsterinfo(.@mob, MOB_RACE)] + ", " + $@BestElement$[getmonsterinfo(.@mob, MOB_ELEMENT)]
+		+ " " + getmonsterinfo(.@mob, MOB_ELEMENTLV);
+	explode(.@maps$, $@BestMaps$[.@mob], " ");
+	.@where$ = "";
+	.@count = 0;
+	for (.@i = 0; .@i < getarraysize(.@maps$); .@i++) {
+		if (.@maps$[.@i] == "")
+			continue;
+		if (.@count < 6)
+			.@where$ += (.@count ? ", " : "") + callfunc("F_BestArea", .@maps$[.@i]);
+		.@count++;
+	}
+	mes "Found in: " + (.@count ? .@where$ + (.@count > 6 ? " and " + (.@count - 6) + " more" : "") : "no fixed place");
+	if (.@tier >= 2) {
+		mes "HP " + getmonsterinfo(.@mob, MOB_MAXHP) + ", DEF " + getmonsterinfo(.@mob, MOB_DEF) + ", MDEF "
+			+ getmonsterinfo(.@mob, MOB_MDEF);
+		// Hit chance is 80% + HIT - the monster's FLEE (level + AGI), and dodge chance 80% + FLEE - its HIT (level +
+		// DEX), at most 95%.
+		mes "HIT for 100%: " + (.@lv + getmonsterinfo(.@mob, MOB_AGI) + 20) + ", FLEE for 95%: "
+			+ (.@lv + getmonsterinfo(.@mob, MOB_DEX) + 15);
+		if (getmobdrops(.@mob)) {
+			.@drops$ = "";
+			for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+				.@rate = $@MobDrop_rate[.@d];
+				if (.@tier == 3 || .@rate > 100)
+					.@drops$ += (.@drops$ == "" ? "" : ", ") + getitemname($@MobDrop_item[.@d]) + " " + (.@rate / 100)
+						+ "." + (.@rate % 100 / 10) + (.@rate % 10) + "%";
+			}
+			mes "Drops: " + (.@drops$ == "" ? "none over 1%" : .@drops$)
+				+ (.@tier < 3 ? " (rarer ones once mastered)" : "");
+		}
+	}
+	if (.@tier == 3)
+		mes "^009900Mastered: +2% damage against it.^000000";
+	else
+		mes "Kills: " + .@kills + " of " + getd(.@at$ + "[" + .@tier + "]") + " for "
+			+ (.@tier == 1 ? "studied" : "mastered") + ".";
+	next;
+	return;
+}
+
+a1_camp,82,145,4	script	Bestiary Keeper	4_M_SAGE_C,{
+	mes "[Bestiary Keeper]";
+	mes "Every monster you and yours hunt goes in the book. Hunt enough of one and you'll learn how to hurt it.";
+	mes "You can open it anywhere with @bestiary, too.";
+	next;
+	callfunc "F_Bestiary";
+	end;
+}
+a2_camp,350,222,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a2	4_M_SAGE_C
