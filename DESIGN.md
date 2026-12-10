@@ -95,3 +95,9 @@ Not built yet; noted so they aren't lost.
 - More storage from the Cash Shop. Storage already holds 600 items; rAthena can add whole extra storages
   (conf/inter_server.yml, opened with openstorage2), which a Cash Shop item could unlock for the account. Growing
   one storage's size per account would need a server change.
+- Permanent progression outside gear: ranked perks bought with points, such as weight capacity, NPC shop discounts,
+  Max HP or SP, movement speed and extra storage. Points could come from a bestiary (kill milestones per monster
+  species) and from very rare tome drops. Combat perks should stay small and capped since they stack with everything
+  (movement speed at about +10%); quality-of-life perks can be generous. They could apply in OnPCStatCalcEvent, which
+  takes the same bonuses as gear. Quality-of-life perks might be shared across an account and combat perks kept per
+  character.
