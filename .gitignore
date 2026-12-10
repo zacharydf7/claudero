@@ -185,3 +185,4 @@ ISSUES.local.md
 /launcher/**/obj/
 /launcher/publish/
 /deploy/__pycache__/
+/deploy/cards/__pycache__/
