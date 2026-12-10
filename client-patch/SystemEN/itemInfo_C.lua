@@ -1073,6 +1073,17 @@ tbl_custom = {
 		ClassNum = 15,
 		costume = false
 	},
+	[64001] = {
+		unidentifiedDisplayName = "Test Charm",
+		unidentifiedResourceName = "嬴該膠紫辦",
+		unidentifiedDescriptionName = { "A test charm for the shadow armor slot.", "LUK +1", "Class:^6666CC Shadow Armor^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Test Charm",
+		identifiedResourceName = "嬴該膠紫辦",
+		identifiedDescriptionName = { "A test charm for the shadow armor slot.", "LUK +1", "Class:^6666CC Shadow Armor^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 }
 
 -- Table for Official Overrides

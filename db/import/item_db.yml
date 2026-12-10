@@ -2898,3 +2898,15 @@ Body:
       bonus bMatkRate,15;
       bonus bCastrate,-10;
       bonus bMaxSPrate,10;
+
+  # Test charm: checks that the client takes items in the shadow gear slots, the planned home for charms (DESIGN.md).
+  - Id: 64001
+    AegisName: Test_Charm
+    Name: Test Charm
+    Type: ShadowGear
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 1
+    Script: |
+      bonus bLuk,1;
