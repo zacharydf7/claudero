@@ -1018,6 +1018,16 @@ mapflag for it to work is because, otherwise, it'd be server-wide and trigger
 every time a player would change maps. Imagine the server load with 1,000 players
 (oh the pain...)
 
+OnPCStatCalcEvent:
+
+This special label runs each time a player's stats are calculated, after their equipment's scripts, so bonus
+commands in it add to the player's stats the way an item's script does. It runs at once with the player attached
+and no NPC, so it must not pause (mes, sleep and the like) or use NPC variables. Use recalculatestat to run it again.
+
+OnPCJobChangeEvent:
+
+This special label triggers after a player changes job, by any means.
+
 OnPCIdentifyEvent:
 
 This special label triggers when a player successfully identifies an item.

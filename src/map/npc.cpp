@@ -5835,6 +5835,16 @@ size_t npc_script_event( map_session_data& sd, enum npce_event type ){
 }
 
 /**
+ * Runs the OnPCStatCalcEvent labels during the player's status calculation, at once and without an NPC like an
+ * item's script, so their bonus commands add to the player's stats. They must not pause or use NPC variables.
+ */
+void npc_script_statcalc( map_session_data& sd ){
+	for( struct script_event_s& evt : script_event[NPCE_STATCALC] ){
+		run_script( evt.event->nd->u.scr.script, evt.event->pos, sd.id, 0 );
+	}
+}
+
+/**
  * Duplicates a NPC.
  * nd: Original NPC data
  * name: Duplicate NPC name
@@ -5995,6 +6005,10 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.kill_mob_event_name;
 	case NPCE_IDENTIFY:
 		return script_config.identify_event_name;
+	case NPCE_STATCALC:
+		return script_config.statcalc_event_name;
+	case NPCE_JOBCHANGE:
+		return script_config.jobchange_event_name;
 	default:
 		ShowError("npc_get_script_event_name: npce_index is outside the array limits: %d (max: %d).\n", npce_index, NPCE_MAX);
 		return nullptr;

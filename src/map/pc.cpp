@@ -11146,6 +11146,7 @@ bool pc_jobchange(map_session_data *sd,int32 job, char upper)
 	}
 
 	chrif_save(sd, CSAVE_NORMAL);
+	npc_script_event(*sd, NPCE_JOBCHANGE); // Custom: OnPCJobChangeEvent
 	//if you were previously famous, not anymore.
 	if (fame_flag)
 		chrif_buildfamelist();

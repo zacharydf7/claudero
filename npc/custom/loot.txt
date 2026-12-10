@@ -34,9 +34,10 @@ OnNPCKillEvent:
 	if (.@mods > 1)
 		.@boost = .@boost * (100 + getbattleflag("elite_modifier_reward_rate") * (.@mods - 1)) / 100;
 	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
-	// their percent summed over equipped items.
+	// their percent summed over equipped items. Rogue mastery (mastery.txt) adds 5% Item Find for each of its first two
+	// ranks.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
-	.@itemfind = callfunc("F_EquippedBonus", 244);
+	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2);
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
 	// Coinsplitter doubles the chance of coins.

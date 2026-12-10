@@ -1,0 +1,213 @@
+//===== Class mastery ========================================
+//= Taking a class to a milestone gives every character on the account a bonus in that class's flavor, so playing
+//= each class adds up (DESIGN.md, "Alts and account progression"). Each of the 17 job lines has three ranks, kept in
+//= the account variable #Mastery[<line>]: rank 1 for reaching its second job (job level 50 for Gunslinger, Ninja and
+//= Super Novice), rank 2 for base level 99, and rank 3 for base level 99 as its transcendent class (base 99 at the
+//= highest job level for lines that can't transcend). Ranks 1 and 2 each give the line's bonus, and rank 3 its perk.
+//=
+//= OnPCStatCalcEvent (src/map/status.cpp) adds the bonuses the way an item script does. It runs without an NPC, so it
+//= reads only #Mastery and its own .@ variables. The perks that act on a kill or a death are labels below. loot.txt
+//= adds the Rogue's Item Find to the equipment's.
+//============================================================
+
+a1_camp,74,145,4	script	Mastery Keeper	4_M_SAGE_A,{
+	mes "[Mastery Keeper]";
+	mes "Every class you master leaves something with all of your characters,";
+	mes "the ones you have and the ones you'll make.";
+	mes "Reach a second job, then base level 99, then 99 again as a transcendent class,";
+	mes "and the class's mastery ranks up.";
+	next;
+	while (true) {
+		.@menu$ = "";
+		for (.@i = 0; .@i < getarraysize(.Name$); .@i++)
+			.@menu$ += .Name$[.@i] + " (" + #Mastery[.@i] + "/3):";
+		.@line = select(.@menu$ + "Leave") - 1;
+		if (.@line == getarraysize(.Name$))
+			close;
+		.@rank = #Mastery[.@line];
+		mes "[Mastery Keeper]";
+		mes "^0000FF" + .Name$[.@line] + "^000000 mastery: rank " + .@rank + " of 3.";
+		mes "Ranks 1 and 2: " + sprintf(.Bonus$[.@line], .Per[.@line]) + " each" + (.@rank ? ", now "
+			+ sprintf(.Bonus$[.@line], .Per[.@line] * min(.@rank, 2)) : "") + ".";
+		mes "Rank 3: " + .Perk$[.@line] + (.@rank >= 3 ? " (earned)." : ".");
+		mes "Ranks come from " + .Earn$[.@line] + ".";
+		next;
+	}
+
+OnInit:
+	setarray .Name$, "Knight", "Crusader", "Wizard", "Sage", "Hunter", "Bard and Dancer", "Priest", "Monk",
+		"Blacksmith", "Alchemist", "Assassin", "Rogue", "Star Gladiator", "Soul Linker", "Gunslinger", "Ninja",
+		"Super Novice";
+	setarray .Bonus$, "Max HP +%d%%", "Damage taken -%d%%", "MATK +%d%%", "Cast time -%d%%",
+		"Ranged physical damage +%d%%", "After-cast delay -%d%%", "Healing received from skills +%d%%", "ASPD +%d%%",
+		"ATK +%d%%", "HP from healing items +%d%%", "Critical +%d", "Item Find +%d%%", "Damage against bosses +%d%%",
+		"Max SP +%d%%", "Critical damage +%d%%", "FLEE +%d", "All stats +%d";
+	setarray .Per, 3, 3, 3, 3, 3, 3, 5, 3, 3, 5, 3, 5, 3, 3, 5, 5, 2;
+	setarray .Perk$, "movement speed +10%", "can't be knocked back", "the Energy Coat skill",
+		"normal attacks have a 2% chance each to cast Fire, Cold and Lightning Bolt Lv 3",
+		"the Improve Concentration skill at Lv 5",
+		"kills have a 10% chance to give cast time and after-cast delay -20% for 10 seconds",
+		"the Heal skill at Lv 5", "kills have a 20% chance to summon a spirit sphere (up to 5), each worth ATK +3",
+		"attacks ignore size penalties", "the Discount and Overcharge skills at Lv 10", "the Cloaking skill at Lv 10",
+		"the Gank and Steal skills at Lv 10", "the Leap skill at Lv 5",
+		"once every 10 minutes, rise again where you fell with half your HP and SP",
+		"kills have a 10% chance to give Critical +20 and critical damage +20% for 8 seconds",
+		"the Cicada Skin Shed skill at Lv 5", "experience from monsters +10%";
+	for (.@i = 0; .@i < 14; .@i++)
+		.Earn$[.@i] = "a character of this class, at base level 99, and at 99 again as its transcendent class";
+	.Earn$[12] = "a character of this class, at base level 99, and at base 99 with job level 50";
+	.Earn$[13] = .Earn$[12];
+	.Earn$[14] = "a character of this class at job level 50, at base level 99, and at base 99 with job level 70";
+	.Earn$[15] = .Earn$[14];
+	.Earn$[16] = "a character of this class at job level 50, at base level 99, and at base 99 with job level 99";
+	setarray .Class, EAJ_KNIGHT, EAJ_CRUSADER, EAJ_WIZARD, EAJ_SAGE, EAJ_HUNTER, EAJ_BARDDANCER, EAJ_PRIEST, EAJ_MONK,
+		EAJ_BLACKSMITH, EAJ_ALCHEMIST, EAJ_ASSASSIN, EAJ_ROGUE, EAJ_STAR_GLADIATOR, EAJ_SOUL_LINKER, EAJ_GUNSLINGER,
+		EAJ_NINJA, EAJ_SUPER_NOVICE;
+	end;
+
+// The account variables only arrive at login, after the first stat calculation.
+OnPCLoginEvent:
+	callsub S_Check;
+	recalculatestat;
+	end;
+
+OnPCBaseLvUpEvent:
+OnPCJobLvUpEvent:
+OnPCJobChangeEvent:
+	callsub S_Check;
+	end;
+
+// Raises the mastery of this character's line to the rank it has reached.
+S_Check:
+	.@class = eaclass() & EAJ_UPPERMASK;
+	.@line = -1;
+	for (.@i = 0; .@i < getarraysize(.Class); .@i++)
+		if (.Class[.@i] == .@class)
+			.@line = .@i;
+	if (.@line < 0)
+		return;
+	if (.@line >= 14)	// Gunslinger, Ninja and Super Novice have no second job
+		.@rank = BaseLevel >= 99 ? 2 + (JobLevel >= (.@line == 16 ? 99 : 70)) : JobLevel >= 50;
+	else if (BaseLevel < 99)
+		.@rank = 1;
+	else if (.@line >= 12)	// Star Gladiator and Soul Linker can't transcend
+		.@rank = 2 + (JobLevel >= 50);
+	else
+		.@rank = 2 + ((eaclass() & EAJL_UPPER) != 0);
+	if (.@rank <= #Mastery[.@line])
+		return;
+	#Mastery[.@line] = .@rank;
+	announce strcharinfo(0) + " reached " + .Name$[.@line] + " mastery rank " + .@rank + "!", bc_all, 0xFFD700;
+	specialeffect2 EF_LEVEL99;
+	recalculatestat;
+	return;
+
+OnPCStatCalcEvent:
+	if (#Mastery[0]) {	// Knight
+		bonus bMaxHPrate, 3 * min(#Mastery[0], 2);
+		if (#Mastery[0] >= 3)
+			bonus bSpeedAddRate, 10;
+	}
+	if (#Mastery[1]) {	// Crusader
+		bonus2 bSubRace, RC_All, 3 * min(#Mastery[1], 2);
+		if (#Mastery[1] >= 3)
+			bonus bNoKnockback;
+	}
+	if (#Mastery[2]) {	// Wizard
+		bonus bMatkRate, 3 * min(#Mastery[2], 2);
+		if (#Mastery[2] >= 3)
+			skill "MG_ENERGYCOAT", 1;
+	}
+	if (#Mastery[3]) {	// Sage
+		bonus bCastrate, -3 * min(#Mastery[3], 2);
+		if (#Mastery[3] >= 3) {
+			bonus3 bAutoSpell, "MG_FIREBOLT", 3, 20;
+			bonus3 bAutoSpell, "MG_COLDBOLT", 3, 20;
+			bonus3 bAutoSpell, "MG_LIGHTNINGBOLT", 3, 20;
+		}
+	}
+	if (#Mastery[4]) {	// Hunter
+		bonus bLongAtkRate, 3 * min(#Mastery[4], 2);
+		if (#Mastery[4] >= 3)
+			skill "AC_CONCENTRATION", 5;
+	}
+	if (#Mastery[5])	// Bard and Dancer; the perk is on kill
+		bonus bDelayrate, -3 * min(#Mastery[5], 2);
+	if (#Mastery[6]) {	// Priest
+		bonus bHealPower2, 5 * min(#Mastery[6], 2);
+		if (#Mastery[6] >= 3)
+			skill "AL_HEAL", 5;
+	}
+	if (#Mastery[7])	// Monk; the perk is on kill
+		bonus bAspdRate, 3 * min(#Mastery[7], 2);
+	if (#Mastery[8]) {	// Blacksmith
+		bonus bAtkRate, 3 * min(#Mastery[8], 2);
+		if (#Mastery[8] >= 3)
+			bonus bNoSizeFix;
+	}
+	if (#Mastery[9]) {	// Alchemist
+		bonus bAddItemHealRate, 5 * min(#Mastery[9], 2);
+		if (#Mastery[9] >= 3) {
+			skill "MC_DISCOUNT", 10;
+			skill "MC_OVERCHARGE", 10;
+		}
+	}
+	if (#Mastery[10]) {	// Assassin
+		bonus bCritical, 3 * min(#Mastery[10], 2);
+		if (#Mastery[10] >= 3)
+			skill "AS_CLOAKING", 10;
+	}
+	if (#Mastery[11] >= 3) {	// Rogue; its Item Find is in loot.txt
+		skill "TF_STEAL", 10;
+		skill "RG_SNATCHER", 10;
+	}
+	if (#Mastery[12]) {	// Star Gladiator
+		bonus2 bAddClass, Class_Boss, 3 * min(#Mastery[12], 2);
+		if (#Mastery[12] >= 3)
+			skill "TK_HIGHJUMP", 5;
+	}
+	if (#Mastery[13])	// Soul Linker; the perk is on death
+		bonus bMaxSPrate, 3 * min(#Mastery[13], 2);
+	if (#Mastery[14])	// Gunslinger; the perk is on kill
+		bonus bCritAtkRate, 5 * min(#Mastery[14], 2);
+	if (#Mastery[15]) {	// Ninja
+		bonus bFlee, 5 * min(#Mastery[15], 2);
+		if (#Mastery[15] >= 3)
+			skill "NJ_UTSUSEMI", 5;
+	}
+	if (#Mastery[16]) {	// Super Novice
+		bonus bAllStats, 2 * min(#Mastery[16], 2);
+		if (#Mastery[16] >= 3)
+			bonus2 bExpAddRace, RC_All, 10;
+	}
+	end;
+
+OnNPCKillEvent:
+	if (#Mastery[5] >= 3 && rand(100) < 10) {	// Bard and Dancer
+		bonus_script "{ bonus bCastrate,-20; bonus bDelayrate,-20; }", 10, 1|8|1024, 1;
+		specialeffect2 EF_BOTTOM_POEMBRAGI;
+	}
+	if (#Mastery[7] >= 3 && countspiritball() < 5 && rand(100) < 20)	// Monk
+		addspiritball 1, 600000;
+	if (#Mastery[14] >= 3 && rand(100) < 10) {	// Gunslinger
+		bonus_script "{ bonus bCritical,20; bonus bCritAtkRate,20; }", 8, 1|8|1024, 1;
+		specialeffect2 EF_COIN;
+	}
+	end;
+
+// Soul Linker: Kaizel, once every 10 minutes.
+OnPCDieEvent:
+	if (#Mastery[13] < 3 || MasteryKaizelReady > gettimetick(2))
+		end;
+	MasteryKaizelReady = gettimetick(2) + 600;
+	addtimer 1500, strnpcinfo(3) + "::OnKaizel";
+	end;
+
+OnKaizel:
+	if (!isdead())
+		end;
+	recovery 0, getcharid(0);
+	percentheal -50, -50;
+	specialeffect2 EF_RESURRECTION;
+	end;
+}
