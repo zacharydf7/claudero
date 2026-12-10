@@ -28,8 +28,8 @@ in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top.
 
 ## Reworked cards
 
-Every card from monsters up to level 21, the rest of Act 1's, and the Moonlight Flower Card, which the Moonlit Lady
-(level 36) drops. Level is the lowest level of a monster that drops it.
+Every card from monsters up to level 45, and the Moonlight Flower Card, which the Moonlit Lady (level 36) drops. Level
+is the lowest level of a monster that drops it.
 
 | Card | Level | Slot | Was | Now |
 |---|---|---|---|---|
@@ -88,20 +88,123 @@ Every card from monsters up to level 21, the rest of Act 1's, and the Moonlight 
 | Marina | 21 | Weapon | 5% Freeze, ATK +5 | ATK +20; 15% chance to Freeze the target on attack |
 | Orc Baby | 21 | Garment | -10% Neutral damage taken, FLEE +10 (more at +9) | Damage taken from Neutral attacks -15%; FLEE +20; At refine +9 or higher: Neutral damage taken -20% and FLEE +25 instead |
 | Raggler | 21 | Footgear | STR +1, VIT +1 | STR +4; VIT +4 |
+| Goblin | 22 | Weapon | +20% against Brute | Damage against Brute monsters +30% |
+| Metaller | 22 | Weapon | 5% Silence, ATK +5 | ATK +20; 15% chance to Silence the target on attack |
+| Thara Frog | 22 | Shield | -30% Demi-Human damage taken | Damage taken from Demi-Human monsters and players -35%; Max HP +300 |
+| Anacondaq | 23 | Weapon | +20% against Poison | Damage against Poison monsters +30% |
+| Anopheles | 23 | Accessory | Insects drop Anopheles items | AGI +3; 10% chance to drain 3% of damage dealt as HP |
+| Caramel | 23 | Weapon | +20% against Insect | Damage against Insect monsters +30% |
+| Cornutus | 23 | Armor | Indestructible, DEF +1 | Armor is indestructible; DEF +6; Max HP +5% |
+| Stapo | 23 | Accessory | Find Stone and Stone Fling | Enables Find Stone and Stone Fling; VIT +3; Max HP +300 |
+| Zerom | 23 | Accessory | DEX +3 | DEX +6; HIT +5 |
+| Drainliar | 24 | Weapon | +20% against Water | Damage against Water monsters +30%; 10% chance to drain 5% of damage dealt as HP |
+| Eggyra | 24 | Footgear | SP recovery +15% | Natural SP recovery +50%; Max SP +100 |
+| Megalodon | 24 | Shield | 20% Freeze resistance, DEF +1 | Resistance to Freeze +60%; DEF +4; Damage taken from Water attacks -10% |
+| Orc Warrior | 24 | Shield | -30% Brute damage taken | Damage taken from Brute monsters -35%; Max HP +300 |
+| Orc Zombie | 24 | Garment | -30% Undead damage taken, FLEE +5 | Damage taken from Undead attacks -40%; FLEE +15 |
+| Scorpion | 24 | Weapon | +20% against Plant | Damage against Plant monsters +30% |
 | Vagabond Wolf | 24 | Garment | STR +1 | STR +8; Damage against Brute monsters +25% |
+| Argos | 25 | Shield | 20% Stone Curse resistance, DEF +1 | Resistance to Stone Curse and Poison +60%; DEF +4 |
 | Bigfoot | 25 | Shield | -30% Insect damage taken | Damage taken from Insect monsters -35%; Max HP +600 |
+| Cookie | 25 | Accessory | LUK +2, Holy Light +10% | LUK +5; Holy Light damage +30% |
+| Golem | 25 | Weapon | Indestructible, ATK +5 | Weapon is indestructible; ATK +35 |
+| Pirate Skeleton | 25 | Accessory | Discount 5 | Enables Discount level 10 and Overcharge level 10 |
+| Rotar Zairo | 25 | Weapon | Critical damage +10%, Critical +7 against Fish | Critical damage +20%; Critical +8; ASPD +5% |
 | Wolf | 25 | Weapon | ATK +15, Critical +1 | ATK +40; Critical +15 |
 | Flora | 26 | Weapon | +20% against Fish | Damage against Fish monsters +40%; Damage against Water monsters +20% |
+| Hode | 26 | Garment | -30% Earth damage taken, FLEE +5 | Damage taken from Earth attacks -40%; FLEE +15 |
+| Magnolia | 26 | Weapon | 5% Curse, ATK +5 | ATK +20; 15% chance to Curse the target on attack |
 | Mantis | 26 | Accessory | STR +3 | STR +6; ATK +15 |
+| Metaling | 26 | Weapon | 5% chance to cast Strip Weapon | ATK +15; 10% chance to cast Strip Armor level 5 on attack |
+| Phen | 26 | Accessory | Casting is never interrupted, cast time +25% | Casting is never interrupted; INT +2 |
+| Savage | 26 | Armor | VIT +3 | VIT +7; Max HP +5% |
+| Desert Wolf | 27 | Weapon | +15% against Small, ATK +5 | Damage against small monsters +25%; ATK +10 |
+| Dumpling Child | 27 | Accessory | Candy heals more, Demi-Humans drop Rice Cakes | Potions and food heal 25% more; VIT +2 |
+| Christmas Cookie | 28 | Footgear | +20% Angel damage taken, +10% experience from Angels | Max HP +500; Max SP +100 |
+| Goblin Archer | 28 | Weapon | Critical damage +10%, Critical +7 against Undead | Critical +10; Critical damage +15%; Ranged physical damage +10% |
+| Marine Sphere | 28 | Accessory | Magnum Break 3 | Enables Magnum Break level 5; 5% chance to cast Magnum Break level 5 on attack |
+| Orc Skeleton | 28 | Weapon | +20% against Holy | Damage against Holy monsters +30% |
+| Porcellio | 28 | Armor | ATK +25, DEF -5 | ATK +40 |
+| Giearth | 29 | Headgear | Immune to Confusion, -15% Earth damage taken | Immune to Confusion; Damage taken from Earth attacks -20%; VIT +2 |
 | Soldier Skeleton | 29 | Weapon | Critical +9 | Critical +20; Critical damage +20% |
+| Frilldora | 30 | Garment | Cloaking 1 | Enables Cloaking level 10; AGI +3; FLEE +10 |
+| Karakasa | 30 | Armor | When hit, 3% chance to Confuse the attacker | When hit, 15% chance to Confuse the attacker; FLEE +10 |
 | Munak | 30 | Shield | 15% Stone Curse resistance, -5% Earth damage taken, DEF +1 | Immune to Stone Curse and Freeze; Damage taken from Undead monsters -20%; DEF +3 |
+| Sasquatch | 30 | Armor | When hit, 6% chance to Freeze the attacker | When hit, 15% chance to Freeze the attacker; Max HP +500 |
+| Skeleton Worker | 30 | Weapon | +15% against Medium, ATK +5 | Damage against medium monsters +25%; ATK +10 |
+| Swordfish | 30 | Armor | Water armor, DEF +1 | Armor becomes Water element; DEF +4; Max HP +10% |
 | Archer Skeleton | 31 | Weapon | Ranged damage +10% | Ranged physical damage +25%; HIT +15 |
+| Deviling | 31 | Garment | -50% Neutral damage taken, +50% from every other element | Damage taken from Neutral attacks -40%; FLEE +15 |
+| Kobold | 31 | Accessory | STR +1, Critical +4 | STR +4; Critical +6 |
+| Marse | 31 | Garment | -30% Water damage taken, FLEE +5 | Damage taken from Water attacks -40%; FLEE +15 |
+| Matyr | 31 | Footgear | Max HP +10%, AGI +1 | Max HP +15%; AGI +4 |
+| Obeaune | 31 | Accessory | Cure | Enables Cure; Resistance to Silence and Blind +50% |
+| Orc Lady | 31 | Weapon | +30% against orcs | ATK +20; Damage against Demi-Human and Brute monsters +15% |
+| Roween | 31 | Garment | FLEE +5, Perfect Dodge +3, small water and fish bonuses | FLEE +15; Perfect Dodge +6; Critical +5 |
+| Zenorc | 31 | Weapon | 4% Poison, ATK +10 | ATK +25; 15% chance to Poison the target on attack |
+| Baby Leopard | 32 | Armor | LUK +3 | LUK +7; Critical +5 |
 | Bongun | 32 | Accessory | 2% chance to cast Bash 1, which knocks back | STR +3; 8% chance to cast Bash level 10 on attack; Bash pushes the target back 5 cells |
+| Tri Joint | 32 | Weapon | SP from killing Formless | ATK +15; Gain 8 SP for each monster you kill |
 | Dokebi | 33 | Armor | Wind armor, DEF +1 | Armor becomes Wind element; DEF +4; Max HP +10% |
+| Kobold Archer | 33 | Weapon | Critical damage +10%, Critical +7 against Plant | Ranged physical damage +15%; DEX +4 |
+| Miyabi Doll | 33 | Footgear | Max SP +10%, Frost Diver +5% | Max SP +15%; Frost Diver damage +25%; Cast time -5% |
 | Sohee | 33 | Footgear | Max SP +15%, SP recovery +3% | Max SP +25%; Natural SP recovery +50% |
+| Beetle King | 34 | Weapon | SP from killing Fish | ATK +20; Heals 10 HP with each normal attack |
 | Giant Whisper | 34 | Garment | FLEE +10; at 80 STR, VIT or LUK: ATK +20, Max HP +3%, Critical +3 | FLEE +25; With base STR 60 or more: ATK +50; With base VIT 60 or more: Max HP +10%; With base LUK 60 or more: Critical +10 |
 | Horong | 34 | Accessory | Sight | Enables Sight; 8% chance to cast Fire Bolt level 5 on attack |
+| Sandman | 34 | Armor | Earth armor, DEF +1 | Armor becomes Earth element; DEF +4; Max HP +10% |
+| Whisper | 34 | Garment | FLEE +20, +50% Ghost damage taken | FLEE +30; Perfect Dodge +3 |
+| Cruiser | 35 | Weapon | Critical damage +10%, Critical +7 against Brute | Critical damage +20%; Critical +10 |
+| Goblin Steamrider | 35 | Weapon | Critical damage +10%, Critical +7 against Formless | Critical damage +15%; ASPD +8% |
+| Noxious | 35 | Garment | -10% ranged and Neutral damage taken | Damage taken from ranged physical attacks -20%; Damage taken from Neutral attacks -10% |
+| Requiem | 35 | Weapon | 5% Confusion | ATK +20; 15% chance to Confuse the target on attack |
+| Zipper Bear | 35 | Weapon | ATK +30, drains 1 SP per hit | ATK +45 |
+| Holden | 36 | Headgear | LUK +2 | LUK +5; Perfect Dodge +3 |
+| Lude | 36 | Accessory | Endure when hit, for Novices | FLEE +10; When hit, 5% chance to cast Endure level 10 on yourself |
+| Marc | 36 | Armor | Immune to Freeze, -5% Water damage taken | Immune to Freeze; Damage taken from Water attacks -15%; Max HP +5% |
 | Moonlight Flower | 36 | Footgear | Movement speed +25% | Movement speed +25%; AGI +8; FLEE +20; When hit, 5% chance to cast Increase AGI level 10 on yourself |
+| Mummy | 37 | Weapon | HIT +20 | HIT +25; ATK +15 |
+| Jakk | 38 | Garment | -30% Fire damage taken, FLEE +5 | Damage taken from Fire attacks -40%; FLEE +15 |
+| Leaf Cat | 38 | Headgear | -10% Water damage taken, Fish drop Fish Tails | Damage taken from Water attacks -20%; AGI +3 |
+| Myst | 38 | Garment | -30% Poison damage taken, FLEE +5 | Damage taken from Poison attacks -40%; FLEE +15 |
+| Myst Case | 38 | Headgear | Monsters drop Gift Boxes | LUK +4; Monsters drop a Gift Box 1% of the time |
+| Verit | 38 | Footgear | Max HP +8%, Max SP +8% | Max HP +12%; Max SP +12% |
+| Wild Rose | 38 | Footgear | AGI +1 (Perfect Dodge +5 for Thieves) | AGI +5; Perfect Dodge +5 |
+| Wootan Shooter | 39 | Headgear | 20% Confusion resistance, DEF +1 | Resistance to Confusion +60%; DEF +3; HIT +8 |
+| Ghoul | 40 | Headgear | 20% Poison resistance, DEF +1 | Resistance to Poison +60%; DEF +3; Max HP +5% |
+| Greatest General | 40 | Accessory | Spirit Spheres on attack | STR +2; 5% chance on attack to gain ATK +15% for 10 seconds |
+| Magmaring | 40 | Garment | ATK +5, small earth and critical bonuses | ATK +20; Critical +8; Damage taken from Fire attacks -15% |
+| Marduk | 40 | Headgear | Immune to Silence | Immune to Silence; INT +3; MDEF +3 |
+| Nereid | 40 | Weapon | SP from killing Brute | MATK +5%; Gain 10 SP for each monster you kill |
+| Pest | 40 | Armor | When hit, 3% chance to Stone Curse the attacker | When hit, 15% chance to Stone Curse the attacker; INT +3 |
+| Quve | 40 | Accessory | Increase AGI when hit, for Novices | DEX +2; When hit, 10% chance to cast Blessing level 10 on yourself |
+| Stem Worm | 40 | Accessory | Brutes drop Stem Worm items | STR +3; DEX +3 |
+| Argiope | 41 | Armor | Poison armor, DEF +1 | Armor becomes Poison element; DEF +4; Max HP +10% |
+| Kapha | 41 | Garment | MDEF +8 below refine +6 | MDEF +10; Damage taken from Water attacks -15% |
+| Marionette | 41 | Garment | -30% Ghost damage taken, FLEE +5 | Damage taken from Ghost attacks -40%; FLEE +15 |
+| Wootan Fighter | 41 | Headgear | 20% Bleeding resistance, DEF +1 | Resistance to Bleeding +60%; DEF +3; STR +3 |
+| Alligator | 42 | Accessory | -5% ranged damage taken | Damage taken from ranged physical attacks -15%; VIT +3 |
+| Chepet | 42 | Weapon | 5% chance to cast Heal 5 on yourself on attack | 10% chance to cast Heal level 5 on yourself on attack |
+| Hunter Fly | 42 | Weapon | 3% chance to drain 15% of damage as HP | 8% chance to drain 15% of damage dealt as HP; ATK +10 |
+| Red Novus | 42 | Armor | When hit, 30% chance to Confuse both sides | Max HP +10%; Damage taken from Fire attacks -15%; Damage taken from Dragon monsters -15% |
+| Siroma | 42 | Accessory | Cold Bolt +25%, its cast time -25% | Cold Bolt damage +50%; Cold Bolt cast time -50%; INT +2 |
+| Stone Shooter | 42 | Weapon | ATK +10, HIT +10 | ATK +20; HIT +20 |
+| Venomous | 42 | Armor | When hit, 30% chance to Poison both sides | When hit, 20% chance to Poison the attacker; Immune to Poison |
+| Blazer | 43 | Accessory | Monsters drop food | INT +2; 8% chance to cast Fire Ball level 5 on attack |
+| Choco | 43 | Garment | Perfect Dodge +5, FLEE +10 | Perfect Dodge +8; FLEE +20 |
+| Dragon Egg | 43 | Accessory | Dragons drop eggs | VIT +4; Max HP +5%; DEF +2 |
+| Hill Wind | 43 | Weapon | Thunderstorm, Jupitel Thunder and Lord of Vermilion +5% | Thunderstorm, Jupitel Thunder and Lord of Vermilion damage +20% |
+| Pitman | 43 | Weapon | Earth Spike and Heaven's Drive +5% | Earth Spike and Heaven's Drive damage +20% |
+| Plasma | 43 | Accessory | Monsters drop elemental stones | MATK +5%; 8% chance to cast Soul Strike level 5 on attack |
+| Punk | 43 | Garment | When hit, 5% chance to cast Quagmire | AGI +4; When hit, 10% chance to cast Quagmire level 5 on the attacker |
+| Sage Worm | 43 | Accessory | Monsters drop gemstones | INT +4; Cast time -5% |
+| Sidewinder | 43 | Weapon | Double Attack 1 (daggers) | 10% chance to attack twice, with any weapon; ATK +10 |
+| Yellow Novus | 43 | Armor | Max HP +500, HP recovery +10% | Max HP +1500; Natural HP recovery +40% |
+| Bathory | 44 | Armor | Shadow armor | Armor becomes Shadow element; DEF +4; Max HP +10% |
+| Earth Petite | 44 | Weapon | +20% against Dragon | Damage against Dragon monsters +30% |
+| Galion | 44 | Accessory | HIT +5, +5% against Water | ATK +5%; ASPD +5%; HIT +10 |
+| Megalith | 45 | Footgear | MDEF +7 below refine +6 | MDEF +8; DEF +5 |
+| Sky Petite | 45 | Shield | -30% Dragon damage taken | Damage taken from Dragon monsters -35%; Max HP +300 |
 
 ## Fusion cards
 
@@ -125,4 +228,4 @@ copies its cards' bonuses, so all thirteen grew with them; their own bonuses did
 
 ## Next
 
-- Monsters 22 to 45, then the rest of the 31-60 band, with the ones Act 2 will likely use first.
+- Monsters 46 to 60, then 61 to 80, then 81 and up, MVPs last.
