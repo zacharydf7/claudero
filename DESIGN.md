@@ -49,6 +49,10 @@ and exciting to see.
   higher, so loot keeps pace with the character.
 - Set items drop like uniques: each piece has a small bonus of its own, and wearing more pieces of a set adds bigger
   ones, like Diablo 2's sets.
+- Charms, like Diablo 2's, are small items that only carry bonuses. They go in the six shadow gear slots, which
+  pre-renewal leaves empty, so they add power without replacing gear: Fang (weapon, offense), Ward (shield, defense),
+  Heart (armor, life), Stride (shoes, speed), Whisper (earring, spellcasting) and Star (pendant, fortune). Each has
+  its own bonus pool, drops in the monster's tier with 1 to 3 bonuses, and works with the Artificer and Salvager.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions.
 
@@ -115,9 +119,8 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 
 Not built yet; noted so they aren't lost.
 
-- Itemization plans, in this order: charms in the shadow gear slots (the server supports them; the client needs a
-  test), a corruption shard that either pushes an item past the normal limits or locks it, and fused armor (a
-  socketing service first).
+- Itemization plans, in this order: a corruption shard that either pushes an item past the normal limits or locks
+  it, and fused armor (a socketing service first). Unique charms with mechanics of their own could follow.
 - Map juicing, like Path of Exile's map device or Diablo 2 Resurrected's Terror Zones: an NPC where players spend
   Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
   one monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could

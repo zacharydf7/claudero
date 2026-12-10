@@ -10,7 +10,8 @@ prontera,165,193,3	script	Artificer#camp	63,{
 	mes "Shards wake the power sleeping in gear. Wear the piece you want me to work on, and bring the shards to spend.";
 	next;
 	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
-		EQI_HEAD_MID, EQI_HEAD_LOW;
+		EQI_HEAD_MID, EQI_HEAD_LOW, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES,
+		EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L;
 	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
 		if (getequipisequiped(.@slots[.@i])) {
 			.@menu$ += F_getpositionname(.@slots[.@i]) + " - " + getequipname(.@slots[.@i]);
@@ -149,11 +150,15 @@ L_Unique:
 prontera,168,196,3	script	Salvager#camp	4_M_DWARF,{
 	// Salvaging a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
-	// Loot's gear list, read here rather than in OnInit, since NPCs don't run OnInit in file order.
+	// Loot's gear list and charms, read here rather than in OnInit, since NPCs don't run OnInit in file order.
 	if (!.BasesRead) {
 		.@bases = getarraysize(getvariableofnpc(.Bases, "Loot"));
 		for (.@i = 0; .@i < .@bases; .@i++)
 			.Base[getelementofarray(getvariableofnpc(.Bases, "Loot"), .@i)] = 1;
+		for (.@t = 0; .@t < getarraysize(getvariableofnpc(.TierMinLevel, "Loot")); .@t++) {
+			for (.@s = 0; .@s < getvariableofnpc(.CharmSlots, "Loot"); .@s++)
+				.Base[getvariableofnpc(.CharmFirst, "Loot") + .@t * 10 + .@s] = 1;
+		}
 		.BasesRead = .@bases > 0;
 	}
 	mes "[Salvager]";

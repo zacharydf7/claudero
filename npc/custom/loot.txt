@@ -1,7 +1,8 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
-//= fusion cards (fusion.txt), uniques, set items, and gear of the monster's tier with 0-4 random bonuses (bonuses.txt).
+//= fusion cards (fusion.txt), uniques, set items, gear of the monster's tier with 0-4 random bonuses (bonuses.txt), and
+//= charms with 1-3.
 //= The number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
 //= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
 //= by their drop rate, more for each modifier past the first, and an elite always drops gear one tier higher, with at
@@ -133,6 +134,28 @@ OnNPCKillEvent:
 		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
 		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
 	}
+
+	// Charm: a random slot, of the monster's tier like gear (one higher from an elite), with 1-3 bonuses.
+	if (rand(10000) < .CharmChance * .@findboost / 100) {
+		.@tier = 1;
+		while (.@tier < getarraysize(.TierMinLevel) && .@level >= .TierMinLevel[.@tier])
+			.@tier++;
+		if (.@elite == 1)
+			.@tier = min(.@tier + 1, getarraysize(.TierMinLevel));
+		.@item = .CharmFirst + (.@tier - 1) * 10 + rand(.CharmSlots);
+		.@roll = rand(100);
+		.@count = 1;
+		for (.@i = 0; .@i < getarraysize(.CharmBonusOdds); .@i++) {
+			if (.@roll < .CharmBonusOdds[.@i])
+				break;
+			.@count++;
+		}
+		deletearray .@id;
+		deletearray .@value;
+		deletearray .@param;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
+		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
+	}
 	end;
 
 OnInit:
@@ -224,5 +247,12 @@ OnInit:
 
 	// Cumulative percent odds of rolling 0, 1, 2 and 3 bonuses; the rest roll 4.
 	setarray .BonusCountOdds, 55, 83, 95, 99;
+
+	// Charms (db/import/item_db.yml), dropped unidentified: six slots in each tier, tier t's starting at
+	// .CharmFirst + (t - 1) * 10. Each rolls from its slot's own pool (bonuses.txt).
+	.CharmChance = 60;	// out of 10000
+	.CharmFirst = 64101;
+	.CharmSlots = 6;
+	setarray .CharmBonusOdds, 60, 90;	// cumulative percent odds of 1 and 2 bonuses; the rest roll 3
 	end;
 }

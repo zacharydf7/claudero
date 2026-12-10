@@ -60,6 +60,20 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 | Item Find (better drop chances) | 244 | +5% to +20% | +8% to +24% | +12% to +28% | +15% to +35% | 3 | 3 | 3 | 3 |
 | Experience | 242 | +3% to +10% | +4% to +12% | +5% to +14% | +6% to +16% | 3 | 3 | 3 | 3 |
 
+## Charms
+
+Charms, the shadow gear in loot.txt, roll from six pools of their own instead, one per slot. Every family in a charm's
+pool has the same weight, and values use the table's ranges for the charm's tier.
+
+| Charm | Slot | Families |
+|---|---|---|
+| Fang | Shadow weapon | ATK, ATK %, MATK, MATK %, HIT, CRIT, critical damage, damage against a race, size or bosses, magic damage against a race |
+| Ward | Shadow shield | DEF, MDEF, Max HP, resistance to an element, race or bosses, resistance to ranged and melee physical damage |
+| Heart | Shadow armor | Max HP, Max HP %, Max SP, Max SP %, HP recovery, SP recovery, stats |
+| Stride | Shadow shoes | FLEE, Perfect Dodge, attack speed, HIT, stats |
+| Whisper | Shadow earring | MATK, MATK %, cast time, after-cast delay, SP consumption, healing skills, magic skill damage of an element, Max SP %, SP recovery |
+| Star | Shadow pendant | Zeny Find, Item Find, Experience, CRIT, Perfect Dodge, stats |
+
 ## Ideas
 
 Not built yet.

@@ -3,8 +3,9 @@
 //= Each bonus is a random option from db/import/item_randomopt_db.yml. They come in families (the six stats, damage
 //= against a race, resistance to an element and so on), listed in the Affixes NPC below. A family has a weight in each
 //= pool (melee weapons, ranged weapons, magic weapons and armor) and a value range at each item tier. Rolling a family
-//= first and then one of its options keeps big families, like the ten races, from crowding out the rest. AFFIXES.md
-//= lists them all.
+//= first and then one of its options keeps big families, like the ten races, from crowding out the rest. Charms (the
+//= shadow gear in loot.txt) have six pools of their own, one per slot, each a theme of families. AFFIXES.md lists them
+//= all.
 //============================================================
 
 -	script	Affixes	-1,{
@@ -14,6 +15,7 @@ OnInit:
 	// minimum and maximum value at tiers 1, 2, 3 and 4. An item rolls at most one option of an exclusive family.
 	// Setting up every family takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
+	.Pools = 10;	// the four gear pools and the six charm pools (F_AffixPool)
 	.Families = 0;
 	deletearray .Members;
 	deletearray .FamilyOf;
@@ -67,7 +69,28 @@ OnInit:
 	callsub S_Family, "243", "3 3 3 3", "10 40 20 55 30 70 40 90";	// Zeny Find (+n%)
 	callsub S_Family, "244", "3 3 3 3", "5 20 8 24 12 28 15 35";	// Item Find (+n%)
 	callsub S_Family, "242", "3 3 3 3", "3 10 4 12 5 14 6 16";	// Experience (+n%)
+
+	// callsub S_Charm, <pool>, <options>: puts the families of the option IDs <options> in charm pool <pool>, all
+	// with the same weight.
+	// Fang Charm (shadow weapon): offense
+	callsub S_Charm, 4, "17 13 19 14 18 24 164 97 157 148 107";
+	// Ward Charm (shadow shield): defense
+	callsub S_Charm, 5, "20 21 25 87 150 167 220 1";
+	// Heart Charm (shadow armor): life, stats and recovery
+	callsub S_Charm, 6, "1 9 2 10 11 12 3";
+	// Stride Charm (shadow shoes): speed and evasion
+	callsub S_Charm, 7, "22 23 16 18 3";
+	// Whisper Charm (shadow earring): spellcasting
+	callsub S_Charm, 8, "19 14 170 171 172 168 222 10 12";
+	// Star Charm (shadow pendant): fortune
+	callsub S_Charm, 9, "243 244 242 24 23 3";
 	end;
+
+S_Charm:
+	explode .@ids$, getarg(1), " ";
+	for (.@i = 0; .@i < getarraysize(.@ids$); .@i++)
+		.Weight[(.FamilyOf[atoi(.@ids$[.@i])] - 1) * .Pools + getarg(0)] = 10;
+	return;
 
 S_Family:
 	.@family = .Families;
@@ -80,7 +103,7 @@ S_Family:
 	}
 	explode .@weights$, getarg(1), " ";
 	for (.@i = 0; .@i < 4; .@i++)
-		.Weight[.@family * 4 + .@i] = atoi(.@weights$[.@i]);
+		.Weight[.@family * .Pools + .@i] = atoi(.@weights$[.@i]);
 	explode .@ranges$, getarg(2), " ";
 	for (.@i = 0; .@i < 8; .@i++)
 		.Range[.@family * 8 + .@i] = atoi(.@ranges$[.@i]);
@@ -90,8 +113,17 @@ S_Family:
 }
 
 // callfunc("F_AffixPool", <item>): the pool the item rolls from: 0 melee weapons, 1 ranged weapons (bows, instruments,
-// whips and guns), 2 magic weapons (staves and books) or 3 armor (everything else).
+// whips and guns), 2 magic weapons (staves and books), 3 armor (everything else), or 4 to 9 for a charm by its slot:
+// shadow weapon, shield, armor, shoes, earring and pendant.
 function	script	F_AffixPool	{
+	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_SHADOWGEAR) {
+		setarray .@slots, EQP_SHADOW_WEAPON, EQP_SHADOW_SHIELD, EQP_SHADOW_ARMOR, EQP_SHADOW_SHOES, EQP_SHADOW_ACC_R,
+			EQP_SHADOW_ACC_L;
+		for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+			if (getiteminfo(getarg(0), ITEMINFO_LOCATIONS) & .@slots[.@i])
+				return 4 + .@i;
+		}
+	}
 	if (getiteminfo(getarg(0), ITEMINFO_TYPE) != IT_WEAPON)
 		return 3;
 	switch (getiteminfo(getarg(0), ITEMINFO_SUBTYPE)) {
@@ -121,7 +153,8 @@ function	script	F_AddBonuses	{
 		// Each family's weight, left out when the item already has all of its options (or one, if it's exclusive).
 		.@total = 0;
 		for (.@f = 0; .@f < .@families; .@f++) {
-			.@weight[.@f] = getelementofarray(getvariableofnpc(.Weight, "Affixes"), .@f * 4 + .@pool);
+			.@weight[.@f] = getelementofarray(getvariableofnpc(.Weight, "Affixes"),
+				.@f * getvariableofnpc(.Pools, "Affixes") + .@pool);
 			if (.@weight[.@f] == 0)
 				continue;
 			.@first = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
@@ -191,7 +224,8 @@ function	script	F_BonusValue	{
 // callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items.
 function	script	F_EquippedBonus	{
 	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_HAND_R, EQI_HAND_L, EQI_ARMOR, EQI_GARMENT, EQI_SHOES,
-		EQI_ACC_L, EQI_ACC_R;
+		EQI_ACC_L, EQI_ACC_R, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R,
+		EQI_SHADOW_ACC_L;
 	for (.@s = 0; .@s < getarraysize(.@slots); .@s++) {
 		.@slot = .@slots[.@s];
 		if (!getequipisequiped(.@slot))

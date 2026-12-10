@@ -3613,7 +3613,7 @@ Body:
       bonus bCastrate,-10;
       bonus bMaxSPrate,10;
 
-  # Test charm: checks that the client takes items in the shadow gear slots, the planned home for charms (DESIGN.md).
+  # Test charm: checks that the client takes items in the shadow gear slots, where the charms below go.
   - Id: 64001
     AegisName: Test_Charm
     Name: Test Charm
@@ -3624,3 +3624,246 @@ Body:
     EquipLevelMin: 1
     Script: |
       bonus bLuk,1;
+
+  # Charms: shadow gear that drops with 1 to 3 random bonuses from its slot's pool (loot.txt, bonuses.txt).
+  # The Buy price sets the tier (F_ItemTier).
+  - Id: 64101
+    AegisName: Faint_Fang_Charm
+    Name: Faint Fang Charm
+    Type: ShadowGear
+    Buy: 1000
+    Sell: 50
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 1
+  - Id: 64102
+    AegisName: Faint_Ward_Charm
+    Name: Faint Ward Charm
+    Type: ShadowGear
+    Buy: 1000
+    Sell: 50
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 1
+  - Id: 64103
+    AegisName: Faint_Heart_Charm
+    Name: Faint Heart Charm
+    Type: ShadowGear
+    Buy: 1000
+    Sell: 50
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 1
+  - Id: 64104
+    AegisName: Faint_Stride_Charm
+    Name: Faint Stride Charm
+    Type: ShadowGear
+    Buy: 1000
+    Sell: 50
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 1
+  - Id: 64105
+    AegisName: Faint_Whisper_Charm
+    Name: Faint Whisper Charm
+    Type: ShadowGear
+    Buy: 1000
+    Sell: 50
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 1
+  - Id: 64106
+    AegisName: Faint_Star_Charm
+    Name: Faint Star Charm
+    Type: ShadowGear
+    Buy: 1000
+    Sell: 50
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 1
+  - Id: 64111
+    AegisName: Glowing_Fang_Charm
+    Name: Glowing Fang Charm
+    Type: ShadowGear
+    Buy: 10000
+    Sell: 500
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 25
+  - Id: 64112
+    AegisName: Glowing_Ward_Charm
+    Name: Glowing Ward Charm
+    Type: ShadowGear
+    Buy: 10000
+    Sell: 500
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 25
+  - Id: 64113
+    AegisName: Glowing_Heart_Charm
+    Name: Glowing Heart Charm
+    Type: ShadowGear
+    Buy: 10000
+    Sell: 500
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 25
+  - Id: 64114
+    AegisName: Glowing_Stride_Charm
+    Name: Glowing Stride Charm
+    Type: ShadowGear
+    Buy: 10000
+    Sell: 500
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 25
+  - Id: 64115
+    AegisName: Glowing_Whisper_Charm
+    Name: Glowing Whisper Charm
+    Type: ShadowGear
+    Buy: 10000
+    Sell: 500
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 25
+  - Id: 64116
+    AegisName: Glowing_Star_Charm
+    Name: Glowing Star Charm
+    Type: ShadowGear
+    Buy: 10000
+    Sell: 500
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 25
+  - Id: 64121
+    AegisName: Bright_Fang_Charm
+    Name: Bright Fang Charm
+    Type: ShadowGear
+    Buy: 30000
+    Sell: 1500
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 45
+  - Id: 64122
+    AegisName: Bright_Ward_Charm
+    Name: Bright Ward Charm
+    Type: ShadowGear
+    Buy: 30000
+    Sell: 1500
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 45
+  - Id: 64123
+    AegisName: Bright_Heart_Charm
+    Name: Bright Heart Charm
+    Type: ShadowGear
+    Buy: 30000
+    Sell: 1500
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 45
+  - Id: 64124
+    AegisName: Bright_Stride_Charm
+    Name: Bright Stride Charm
+    Type: ShadowGear
+    Buy: 30000
+    Sell: 1500
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 45
+  - Id: 64125
+    AegisName: Bright_Whisper_Charm
+    Name: Bright Whisper Charm
+    Type: ShadowGear
+    Buy: 30000
+    Sell: 1500
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 45
+  - Id: 64126
+    AegisName: Bright_Star_Charm
+    Name: Bright Star Charm
+    Type: ShadowGear
+    Buy: 30000
+    Sell: 1500
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 45
+  - Id: 64131
+    AegisName: Blazing_Fang_Charm
+    Name: Blazing Fang Charm
+    Type: ShadowGear
+    Buy: 60000
+    Sell: 3000
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 65
+  - Id: 64132
+    AegisName: Blazing_Ward_Charm
+    Name: Blazing Ward Charm
+    Type: ShadowGear
+    Buy: 60000
+    Sell: 3000
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 65
+  - Id: 64133
+    AegisName: Blazing_Heart_Charm
+    Name: Blazing Heart Charm
+    Type: ShadowGear
+    Buy: 60000
+    Sell: 3000
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 65
+  - Id: 64134
+    AegisName: Blazing_Stride_Charm
+    Name: Blazing Stride Charm
+    Type: ShadowGear
+    Buy: 60000
+    Sell: 3000
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 65
+  - Id: 64135
+    AegisName: Blazing_Whisper_Charm
+    Name: Blazing Whisper Charm
+    Type: ShadowGear
+    Buy: 60000
+    Sell: 3000
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 65
+  - Id: 64136
+    AegisName: Blazing_Star_Charm
+    Name: Blazing Star Charm
+    Type: ShadowGear
+    Buy: 60000
+    Sell: 3000
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 65
