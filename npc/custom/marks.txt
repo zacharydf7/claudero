@@ -1,7 +1,8 @@
 //===== Marks ================================================
 //= Marks are the Cash Shop's currency (#CASHPOINTS, shared by an account's characters). The Shard Broker trades them
 //= for crafting shards, one way, and they buy uniques, set items and shards in the Cash Shop (db/import/item_cash.yml)
-//= or a gamble with the Gambler: a random unidentified unique or set item of the kind the player picks.
+//= or a gamble with the Gambler. The Gambler also takes zeny: Marks always win a unique or set item, zeny usually
+//= wins plain gear.
 //============================================================
 
 prontera,165,197,3	script	Shard Broker#camp	4_M_HUMERCHANT,{
@@ -44,15 +45,112 @@ OnInit:
 }
 
 prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
+	.@price = .ZenyPrice + .ZenyPerLevel * BaseLevel;
 	mes "[Gambler]";
-	mes "Pick a kind of item and pay " + .Price + " Marks. You get a random unique or set item of that kind, still unidentified. No refunds.";
-	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
+	mes "Pick a kind of item and I'll hand you one at random, still unidentified. No refunds.";
+	mes "For zeny it's mostly plain gear, now and then with bonuses, and once in a long while a unique or set item. For Marks it's always a unique or set item.";
 	next;
-	.@kind = select("Weapon:Headgear:Armor, shield, garment or shoes:Accessory:Never mind");
-	if (.@kind == 5)
+	.@currency = select("Gamble " + callfunc("F_InsertComma", .@price) + " zeny:Gamble " + .MarksPrice + " Marks (you have " + #CASHPOINTS + "):Never mind");
+	if (.@currency == 3)
 		close;
 
-	// The uniques and set items npc/custom/loot.txt drops, of that kind, that monsters of the player's level can drop.
+	if (.@currency == 2) {
+		.@kind = select("Weapon:Headgear:Armor, shield, garment or shoes:Accessory:Never mind");
+		if (.@kind == 5)
+			close;
+		callsub S_Rares, 0, .@kind, .@pool;
+		mes "[Gambler]";
+		if (getarraysize(.@pool) == 0) {
+			mes "I've got nothing of that kind for someone at your level yet.";
+			close;
+		}
+		if (#CASHPOINTS < .MarksPrice) {
+			mes "That's " + .MarksPrice + " Marks, friend. Come back when you have them.";
+			close;
+		}
+		.@item = .@pool[rand(getarraysize(.@pool))];
+		if (!checkweight(.@item, 1)) {
+			mes "You can't carry any more. Make some room first.";
+			close;
+		}
+		#CASHPOINTS -= .MarksPrice;
+		getitem2 .@item, 1, 0, 0, 0, 0, 0, 0, 0;
+		specialeffect2 EF_COIN;
+		mes "Done. Take it to a Magnifier and see what luck you have.";
+		mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks left.";
+		close;
+	}
+
+	// Zeny buys a weapon type or an armor slot, rather than a broad kind, so the player can pick what their class uses.
+	.@group = select("A weapon:Armor or an accessory:Never mind");
+	if (.@group == 3)
+		close;
+	.@first = .@group == 1 ? 1 : .FirstArmor;
+	.@last = .@group == 1 ? .FirstArmor - 1 : getarraysize(.Categories$) - 1;
+	for (.@c = .@first; .@c <= .@last; .@c++)
+		.@menu$ += .Categories$[.@c] + ":";
+	.@category = .@first + select(.@menu$ + "Never mind") - 1;
+	if (.@category > .@last)
+		close;
+
+	for (.@i = 0; .@i < getarraysize(.Bases); .@i++) {
+		.@base = .Bases[.@i];
+		if (callsub(S_Category, .@base) == .@category && getiteminfo(.@base, ITEMINFO_EQUIPLEVELMIN) <= BaseLevel
+			&& getiteminfo(.@base, ITEMINFO_BUY) <= .@price)
+			.@pool[getarraysize(.@pool)] = .@base;
+	}
+	mes "[Gambler]";
+	if (getarraysize(.@pool) == 0) {
+		mes "I've got nothing of that kind for someone at your level yet.";
+		close;
+	}
+	if (Zeny < .@price) {
+		mes "That's " + callfunc("F_InsertComma", .@price) + " zeny, friend. Come back when you have it.";
+		close;
+	}
+	.@item = .@pool[rand(getarraysize(.@pool))];
+	.@rare = false;
+	if (rand(10000) < .RareChance) {
+		callsub S_Rares, .@category, 0, .@rares;
+		if (getarraysize(.@rares) > 0) {
+			.@item = .@rares[rand(getarraysize(.@rares))];
+			.@rare = true;
+		}
+	}
+	if (!checkweight(.@item, 1)) {
+		mes "You can't carry any more. Make some room first.";
+		close;
+	}
+	Zeny -= .@price;
+	if (.@rare) {
+		getitem2 .@item, 1, 0, 0, 0, 0, 0, 0, 0;
+		if (.@item >= 62000)
+			announce strcharinfo(0) + " won a set item from the Gambler: " + getitemname(.@item) + "!", bc_all, 0x40D080;
+		else
+			announce strcharinfo(0) + " won a unique item from the Gambler: " + getitemname(.@item) + "!", bc_all, 0xFFAA00;
+	} else {
+		.@roll = rand(100);
+		.@count = 0;
+		for (.@i = 0; .@i < getarraysize(.BonusCountOdds); .@i++) {
+			if (.@roll < .BonusCountOdds[.@i])
+				break;
+			.@count++;
+		}
+		if (.@count == 0)
+			getitem2 .@item, 1, 0, 0, 0, 0, 0, 0, 0;
+		else {
+			callfunc "F_AddBonuses", getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON, .@id, .@value, .@count;
+			getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+		}
+	}
+	specialeffect2 EF_COIN;
+	mes "Done. Take it to a Magnifier and see what luck you have.";
+	close;
+
+// callsub S_Rares, <category>, <kind>, <pool>: fills the array <pool> with the uniques and set items npc/custom/loot.txt
+// drops that monsters of the player's level can drop, of the category <category> (S_Category), or of the kind <kind>
+// (S_Kind) when <category> is 0.
+S_Rares:
 	.@count = getarraysize(getvariableofnpc(.Uniques, "Loot"));
 	for (.@i = 0; .@i < .@count; .@i++) {
 		.@items[.@i] = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
@@ -62,26 +160,16 @@ prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
 		.@items[.@count + .@i] = getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i);
 		.@levels[.@count + .@i] = getelementofarray(getvariableofnpc(.SetItemMinLevel, "Loot"), .@i);
 	}
+	.@found = 0;
 	for (.@i = 0; .@i < getarraysize(.@items); .@i++) {
-		if (.@levels[.@i] <= BaseLevel && callsub(S_Kind, .@items[.@i]) == .@kind)
-			.@pool[getarraysize(.@pool)] = .@items[.@i];
+		if (.@levels[.@i] > BaseLevel)
+			continue;
+		if (getarg(0) ? callsub(S_Category, .@items[.@i]) == getarg(0) : callsub(S_Kind, .@items[.@i]) == getarg(1)) {
+			set getelementofarray(getarg(2), .@found), .@items[.@i];
+			.@found++;
+		}
 	}
-
-	mes "[Gambler]";
-	if (getarraysize(.@pool) == 0) {
-		mes "I've got nothing of that kind for someone at your level yet.";
-		close;
-	}
-	if (#CASHPOINTS < .Price) {
-		mes "That's " + .Price + " Marks, friend. Come back when you have them.";
-		close;
-	}
-	#CASHPOINTS -= .Price;
-	getitem2 .@pool[rand(getarraysize(.@pool))], 1, 0, 0, 0, 0, 0, 0, 0;
-	specialeffect2 EF_COIN;
-	mes "Done. Take it to a Magnifier and see what luck you have.";
-	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks left.";
-	close;
+	return;
 
 // callsub(S_Kind, <item>): 1 weapon, 2 headgear, 3 other armor, 4 accessory.
 S_Kind:
@@ -94,7 +182,68 @@ S_Kind:
 		return 4;
 	return 3;
 
+// callsub(S_Category, <item>): its index in .Categories$, or 0 for a weapon type the zeny gamble doesn't offer.
+S_Category:
+	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_WEAPON) {
+		.@type = inarray(.WeaponTypes, getiteminfo(getarg(0), ITEMINFO_SUBTYPE));
+		return .@type < 0 ? 0 : .WeaponTypeCategory[.@type];
+	}
+	.@locations = getiteminfo(getarg(0), ITEMINFO_LOCATIONS);
+	if (.@locations & (EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW))
+		return .FirstArmor;
+	if (.@locations & EQP_ARMOR)
+		return .FirstArmor + 1;
+	if (.@locations & EQP_HAND_L)
+		return .FirstArmor + 2;
+	if (.@locations & EQP_GARMENT)
+		return .FirstArmor + 3;
+	if (.@locations & EQP_SHOES)
+		return .FirstArmor + 4;
+	return .FirstArmor + 5;
+
 OnInit:
-	.Price = 40;
+	// Marks buy a unique or set item of the kind the player picks.
+	.MarksPrice = 40;
+
+	// Zeny buys a random base item from .Bases of the type the player picks, for .ZenyPrice plus .ZenyPerLevel per base
+	// level. Only bases whose shop price is at most that are offered: NPCs pay half the shop price (62% with Overcharge),
+	// so selling plain gear back never makes a profit.
+	.ZenyPrice = 5000;
+	.ZenyPerLevel = 1000;
+	.RareChance = 100;	// out of 10000: a unique or set item of the type instead, if one fits the player's level
+	setarray .BonusCountOdds, 60, 85, 95, 99;	// cumulative percent odds of 0, 1, 2 and 3 bonuses; the rest roll 4
+
+	// The zeny gamble's types: weapons, then armor slots from .FirstArmor.
+	setarray .Categories$[1], "Dagger", "One-handed sword", "Two-handed sword", "Spear", "Axe", "Mace", "Staff", "Bow",
+		"Knuckle", "Instrument", "Whip", "Book", "Katar", "Gun", "Headgear", "Body armor", "Shield", "Garment", "Shoes",
+		"Accessory";
+	.FirstArmor = 15;
+	setarray .WeaponTypes, W_DAGGER, W_1HSWORD, W_2HSWORD, W_1HSPEAR, W_2HSPEAR, W_1HAXE, W_2HAXE, W_MACE, W_STAFF,
+		W_2HSTAFF, W_BOW, W_KNUCKLE, W_MUSICAL, W_WHIP, W_BOOK, W_KATAR, W_REVOLVER, W_RIFLE, W_GATLING, W_SHOTGUN, W_GRENADE;
+	setarray .WeaponTypeCategory, 1, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13, 14, 14, 14, 14, 14;
+
+	// Mostly gear sold in NPC shops, plus the plain accessories.
+	setarray .Bases,
+		1201, 1204, 1207, 1210, 1213, 1216, 1219, 1222, 1247, 1248, 1249, 13000, 13003,	// daggers
+		1101, 1104, 1107, 1110, 1113, 1119, 1122, 1123, 1126, 1129,	// one-handed swords
+		1116, 1151, 1154, 1157, 1160,	// two-handed swords
+		1401, 1404, 1407, 1410, 1451, 1454, 1457, 1460, 1463,	// spears
+		1301, 1351, 1354, 1357, 1360,	// axes
+		1501, 1504, 1507, 1510, 1513, 1516, 1519, 1522,	// maces
+		1601, 1604, 1607, 1610, 1617,	// staves
+		1701, 1704, 1707, 1710, 1713, 1714, 1718, 1721,	// bows
+		1801, 1803, 1805, 1807, 1809, 1811,	// knuckles
+		1901, 1903, 1905, 1907, 1909, 1911,	// instruments
+		1950, 1952, 1954, 1956, 1958, 1960,	// whips
+		1550, 1551, 1552,	// books
+		1250, 1252, 1254,	// katars
+		13102, 13150, 13151, 13154, 13155, 13163, 13165, 13168,	// guns
+		2201, 2203, 2205, 2206, 2208, 2211, 2212, 2216, 2218, 2220, 2222, 2224, 2226, 2228, 2230, 2232, 2239, 2241, 2242,
+		2243, 5092, 5114,	// headgear
+		2301, 2303, 2305, 2307, 2309, 2312, 2314, 2316, 2321, 2323, 2325, 2328, 2330, 2332, 2335, 2341,	// body armor
+		2101, 2103, 2105, 2107, 2117,	// shields
+		2501, 2503, 2505,	// garments
+		2401, 2403, 2405, 2411,	// shoes
+		2601, 2602, 2603, 2604, 2605, 2607, 2608, 2609, 2612, 2613, 2627;	// accessories
 	end;
 }

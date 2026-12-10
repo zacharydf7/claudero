@@ -57,7 +57,10 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 - Marks are the Cash Shop's currency, shared by an account's characters. The Shard Broker pays them for crafting
   shards, one way, by rarity.
 - The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items.
-- The Gambler sells a random unidentified unique or set item of a kind the player picks, like Diablo 2's gambling.
+- The Gambler, like Diablo 2's gambling, sells a random unidentified item of a type the player picks. For Marks it's
+  always a unique or set item. For zeny, a steep price that grows with level, it's usually plain gear, sometimes with
+  bonuses and rarely a unique or set item. The zeny gamble only offers gear whose shop price is at most its cost, so
+  selling the winnings to NPCs never turns a profit.
 
 ## Crafting
 
