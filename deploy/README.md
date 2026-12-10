@@ -78,6 +78,9 @@ the translation's random option name table (also in `new.grf`) with names added 
 [client-patch/SystemEN/Sign_Data.lub](../client-patch/SystemEN/Sign_Data.lub) is the translation's signboard file with
 the client's floating map labels turned off (`DisableSignboards = true`), since most point at NPCs this server doesn't
 have; copy it again from the new commit too.
+[tb_cashshop_banner.lub](../client-patch/data/luafiles514/lua%20files/datainfo/tb_cashshop_banner.lub) replaces
+the client's Cash Shop banners (Korean event ads) with our own, which are BMPs (551 by 51) in
+[client-patch/data/texture/유저인터페이스/cashshop/](../client-patch/data/texture/유저인터페이스/cashshop/); each links to the portal.
 
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
 their `Launcher.exe` with the one on the Download page.

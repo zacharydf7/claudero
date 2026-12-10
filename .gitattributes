@@ -19,4 +19,5 @@ deploy/client/DATA.INI -text
 deploy/client/ExternalSettings_kr.lub -text
 client-patch/data/msgstringtable.csv -text
 client-patch/data/luafiles514/lua?files/datainfo/addrandomoptionnametable.lub -text
+client-patch/data/luafiles514/lua?files/datainfo/tb_cashshop_banner.lub -text
 client-patch/SystemEN/Sign_Data.lub -text

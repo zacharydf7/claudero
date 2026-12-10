@@ -1,0 +1,14 @@
+-- The Cash Shop's rotating banners: each is an image in the client's cashshop texture folder and the page it opens.
+-- This replaces the client's own table, whose banners advertise Korean events.
+tb_cashshop_banner = {
+	{ "custom_banner_1.bmp", "https://87-99-129-87.sslip.io/" },
+	{ "custom_banner_2.bmp", "https://87-99-129-87.sslip.io/" },
+	{ "custom_banner_3.bmp", "https://87-99-129-87.sslip.io/" },
+	{ "custom_banner_4.bmp", "https://87-99-129-87.sslip.io/" }
+}
+
+function set_cashshop_banner()
+	for key, value in ipairs(tb_cashshop_banner) do
+		add_cashshop_banner(value[1], value[2])
+	end
+end
