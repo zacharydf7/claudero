@@ -34,3 +34,17 @@ area_loot_range: 3
 // Each bonus on an item adds 50% of its sell value, plus 50 zeny, to what NPCs pay for it.
 option_sell_rate: 50
 option_sell_zeny: 50
+
+// --- Elites ---
+// 1.5% of normal monster spawns are elites: giant, 4x HP, 1.5x attack, 5x experience and 4x drop chances (also for
+// npc/custom/loot.txt's drops), with 2-4 minions at 1.5x HP, 2x experience and 1.5x drop chances.
+elite_chance: 150
+elite_hp_rate: 400
+elite_atk_rate: 150
+elite_exp_rate: 500
+elite_drop_rate: 400
+elite_minion_min: 2
+elite_minion_max: 4
+elite_minion_hp_rate: 150
+elite_minion_exp_rate: 200
+elite_minion_drop_rate: 150

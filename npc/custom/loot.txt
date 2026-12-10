@@ -2,7 +2,9 @@
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), potions, wings, crafting shards, uniques, and gear
 //= with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the pillar of light the client shows
-//= on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Tune the settings under OnInit.
+//= on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_*
+//= battle settings) raise every chance here by their drop rate, and an elite always drops gear with a bonus. Tune the
+//= settings under OnInit.
 //============================================================
 
 -	script	Loot	-1,{
@@ -18,8 +20,13 @@ OnNPCKillEvent:
 	if (.@x == 0 && .@y == 0)
 		end;
 
-	// @setdroprate (npc/custom/commands.txt) multiplies every chance below.
-	.@boost = max(1, QADropRate);
+	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below.
+	.@elite = .@unit[UMOB_ELITE];
+	.@boost = max(1, QADropRate) * 100;	// percent
+	if (.@elite == 1)
+		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
+	else if (.@elite == 2)
+		.@boost = .@boost * getbattleflag("elite_minion_drop_rate") / 100;
 	// Zeny Find (bonus 103) raises the coins' worth, and Item Find (104) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Prospector's Hood (a unique) adds 100 and 50.
 	.@zenyfind = callfunc("F_EquippedBonus", 103);
@@ -28,13 +35,13 @@ OnNPCKillEvent:
 		.@zenyfind += 100;
 		.@itemfind += 50;
 	}
-	.@findboost = .@boost * (100 + .@itemfind);	// percent
+	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
-	if (rand(100) < .ZenyChance * .@boost)
+	if (rand(10000) < .ZenyChance * .@boost)
 		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
-		.@chance = .SupplyChance[.@i] * .@boost;
+		.@chance = .SupplyChance[.@i] * .@boost / 100;
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60005)
 			.@chance = .SupplyChance[.@i] * .@findboost / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
@@ -53,7 +60,7 @@ OnNPCKillEvent:
 		}
 	}
 
-	if (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@findboost / 100) {
+	if (.@elite == 1 || (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@findboost / 100)) {
 		.@item = .Gear[rand(getarraysize(.Gear))];
 		.@roll = rand(100);
 		.@count = 0;
@@ -62,6 +69,8 @@ OnNPCKillEvent:
 				break;
 			.@count++;
 		}
+		if (.@elite == 1)
+			.@count = max(1, .@count);
 		if (.@count == 0) {
 			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
 			end;

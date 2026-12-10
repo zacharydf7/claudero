@@ -2809,6 +2809,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->master_id && battle_config.slaves_inherit_mode)
 		flag |= 32;
 
+	if (md->elite != MOBELITE_NONE)
+		flag |= 64;
+
 	if (!flag) { // No special status required.
 		if (md->base_status) {
 			aFree(md->base_status);
@@ -3049,6 +3052,17 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 			}
 			status->hp = status->max_hp;
 		}
+	}
+
+	if (flag&64) { // Elites and their minions (mob.cpp)
+		int32 hp_rate = md->elite == MOBELITE_LEADER ? battle_config.elite_hp_rate : battle_config.elite_minion_hp_rate;
+		int32 atk_rate = md->elite == MOBELITE_LEADER ? battle_config.elite_atk_rate : 100;
+
+		status->max_hp = (uint32)cap_value((int64)status->max_hp * hp_rate / 100, 1, INT32_MAX);
+		status->hp = status->max_hp;
+		status->batk = (int32)cap_value((int64)status->batk * atk_rate / 100, 0, INT32_MAX);
+		status->rhw.atk = (uint16)cap_value(status->rhw.atk * atk_rate / 100, 0, UINT16_MAX);
+		status->rhw.atk2 = (uint16)cap_value(status->rhw.atk2 * atk_rate / 100, 0, UINT16_MAX);
 	}
 
 	if (opt&SCO_FIRST) // Initial battle status

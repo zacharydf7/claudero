@@ -650,6 +650,16 @@ struct Battle_Config
 	int32 area_loot_range;
 	int32 option_sell_rate;
 	int32 option_sell_zeny;
+	int32 elite_chance;
+	int32 elite_hp_rate;
+	int32 elite_atk_rate;
+	int32 elite_exp_rate;
+	int32 elite_drop_rate;
+	int32 elite_minion_min;
+	int32 elite_minion_max;
+	int32 elite_minion_hp_rate;
+	int32 elite_minion_exp_rate;
+	int32 elite_minion_drop_rate;
 	int32 monster_hp_bars_info;
 	int32 save_body_style;
 	int32 mob_eye_range_bonus; //Vulture's Eye and Snake's Eye range bonus

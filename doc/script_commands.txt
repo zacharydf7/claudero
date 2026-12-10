@@ -8953,6 +8953,7 @@ Parameters (indexes) for monsters are:
 	UMOB_RES
 	UMOB_MRES
 	UMOB_DAMAGETAKEN
+	UMOB_ELITE (read only: 0 normal, 1 elite, 2 elite's minion)
 
 -----
 

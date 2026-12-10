@@ -1109,6 +1109,53 @@ int32 mob_count_sub(block_list *bl, va_list ap) {
     return 1; //backward compatibility
 }
 
+/// Makes a normal monster from a map's spawn list an elite (elite_chance in 10000): giant, renamed and, through
+/// status_calc_mob_, tougher. A former elite turns back into a normal monster.
+static void mob_roll_elite(mob_data& md)
+{
+	md.elite = MOBELITE_NONE;
+	md.special_state.size = md.spawn->state.size;
+	memcpy(md.name, md.spawn->name, NAME_LENGTH);
+
+	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0
+		|| !rnd_chance(battle_config.elite_chance, 10000))
+		return;
+
+	md.elite = MOBELITE_LEADER;
+	md.special_state.size = SZ_BIG;
+	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
+}
+
+/// Spawns elite_minion_min to elite_minion_max copies of an elite around it, as its slaves.
+static void mob_spawn_minions(mob_data& leader)
+{
+	int32 amount = rnd_value(battle_config.elite_minion_min, max(battle_config.elite_minion_min, battle_config.elite_minion_max));
+	struct spawn_data data = {};
+
+	data.m = leader.m;
+	data.id = leader.mob_id;
+	data.num = 1;
+	memcpy(data.name, leader.spawn->name, NAME_LENGTH);
+
+	for (int32 i = 0; i < amount; i++) {
+		int16 x, y;
+
+		if (map_search_freecell(&leader, 0, &x, &y, MOB_SLAVEDISTANCE, MOB_SLAVEDISTANCE, 0)) {
+			data.x = x;
+			data.y = y;
+		} else {
+			data.x = leader.x;
+			data.y = leader.y;
+		}
+
+		mob_data* md = mob_spawn_dataset(&data);
+
+		md->master_id = leader.id;
+		md->elite = MOBELITE_MINION;
+		mob_spawn(md);
+	}
+}
+
 /**
  * Mob spawning. Initialization is also variously here. (Spawn a mob in a map)
  * @param md : mob data to spawn
@@ -1169,6 +1216,8 @@ int32 mob_spawn (mob_data *md)
 	}
 
 	memset(&md->state, 0, sizeof(md->state));
+	if (md->spawn)
+		mob_roll_elite(*md);
 	status_calc_mob(md, SCO_FIRST);
 	md->attacked_id = 0;
 	md->norm_attacked_id = 0;
@@ -1220,6 +1269,8 @@ int32 mob_spawn (mob_data *md)
 		clif_spawn(md);
 	skill_unit_move(md,tick,1);
 	mobskill_use(md, tick, MSC_SPAWN);
+	if (md->elite == MOBELITE_LEADER)
+		mob_spawn_minions(*md);
 	return 0;
 }
 
@@ -2645,8 +2696,13 @@ int32 mob_deleteslave_sub(block_list *bl,va_list ap)
 	nullpo_ret(md = (mob_data *)bl);
 
 	id=va_arg(ap,int32);
-	if(md->master_id > 0 && md->master_id == id )
-		status_kill(bl);
+	if (md->master_id > 0 && md->master_id == id) {
+		// An elite's minions stay and keep their rewards.
+		if (md->elite == MOBELITE_MINION)
+			md->master_id = 0;
+		else
+			status_kill(bl);
+	}
 	return 0;
 }
 
@@ -2826,6 +2882,11 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 		else if (mob_size == SZ_BIG)
 			drop_rate *= 2;
 	}
+
+	if (md && md->elite == MOBELITE_LEADER)
+		drop_rate = drop_rate * battle_config.elite_drop_rate / 100;
+	else if (md && md->elite == MOBELITE_MINION)
+		drop_rate = drop_rate * battle_config.elite_minion_drop_rate / 100;
 
 	if (src) {
 		if (battle_config.drops_by_luk) // Drops affected by luk as a fixed increase [Valaris]
@@ -3141,6 +3202,11 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 						break;
 				}
 			}
+
+			if (md->elite == MOBELITE_LEADER)
+				per *= battle_config.elite_exp_rate / 100.;
+			else if (md->elite == MOBELITE_MINION)
+				per *= battle_config.elite_minion_exp_rate / 100.;
 
 			if( entry.flag == MDLF_PET )
 				per *= battle_config.pet_attack_exp_rate/100.;
@@ -3616,7 +3682,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 	/**
 	 * Only loops if necessary (e.g. a poring would never need to loop)
 	 **/
-	if( md->can_summon )
+	if( md->can_summon || md->elite == MOBELITE_LEADER )
 		mob_deleteslave(md);
 
 	// TODO: Check if this is called to early. md is still used below.

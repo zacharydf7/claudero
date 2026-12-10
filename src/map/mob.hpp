@@ -147,6 +147,13 @@ enum e_mob_bosstype : uint8{
 	BOSSTYPE_MVP
 };
 
+/// Elites are tougher, giant versions of a map's monsters that spawn with minions (see the elite_* battle settings).
+enum e_mob_elite : uint8 {
+	MOBELITE_NONE,
+	MOBELITE_LEADER,
+	MOBELITE_MINION
+};
+
 /// Monster Aegis AI types
 enum e_aegis_monstertype : uint16 {
 	MONSTER_TYPE_01 = 0x81,
@@ -347,6 +354,7 @@ struct mob_data : public block_list {
 		enum mob_ai ai; //Special ai for summoned monsters.
 		uint32 clone : 1;/* is clone? 1:0 */
 	} special_state; //Special mob information that does not needs to be zero'ed on mob respawn.
+	e_mob_elite elite; // Rolled again at each respawn
 	struct s_MobState {
 		uint32 aggressive : 1; //Signals whether the mob AI is in aggressive mode or reactive mode. [Skotlex]
 		uint32 steal_coin_flag : 1;

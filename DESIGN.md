@@ -36,6 +36,16 @@ and exciting to see.
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
   come from any monster strong enough to roll them.
 
+## Elites
+
+Elites should feel like Diablo 2's champion and unique packs: a rare, tougher group that's worth stopping for.
+
+- Any normal monster on any map can spawn as an elite: giant, named "Elite <name>" and much tougher, with a few
+  minions that follow it. Bosses and MVPs never do.
+- Elites and minions give more experience and better chances at every drop, and an elite always drops gear with a
+  bonus.
+- Later, elites can roll modifiers shown in their names (swift, stoneskin, fire enchanted and so on).
+
 ## Crafting
 
 Crafting should feel like Path of Exile 2's currencies: shards that drop as loot and change an item's bonuses at
