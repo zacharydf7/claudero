@@ -13,17 +13,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FIRST_INDEX = 1500  # map IDs of the copies, past the official ones in db/map_index.txt
 
-# (map, copy of, name shown in the client)
+# (map, copy of, name shown in the client, music: a track in the client's BGM folder, or None for the original's).
+# The client has many tracks that pre-renewal never plays, from later episodes' maps.
 CLONES = [
-    ("a1_camp", "pay_arche", "Hunter's Rest"),
-    ("a1_fild01", "pay_fild08", "Greenwood Road"),
-    ("a1_fild02", "pay_fild01", "Spore Hollow"),
-    ("a1_den", "orcsdun01", "Rotwood Den"),
-    ("a1_fild03", "pay_fild02", "Wolfrun Hills"),
-    ("a1_fild04", "pay_fild07", "Haunted Woods"),
-    ("a1_dun01", "pay_dun00", "Moonlit Hollows F1"),
-    ("a1_dun02", "pay_dun01", "Moonlit Hollows F2"),
-    ("a1_dun03", "pay_dun02", "Moonlit Hollows F3"),
+    ("a1_camp", "pay_arche", "Hunter's Rest", 126),  # New World Order (Midgard expedition camp)
+    ("a1_fild01", "pay_fild08", "Greenwood Road", 205),  # Root and Root and Another Root (Yggdrasil roots)
+    ("a1_fild02", "pay_fild01", "Spore Hollow", 143),  # Mother Earth (Dewata's jungle)
+    ("a1_den", "orcsdun01", "Rotwood Den", 127),  # Mystic Haze (Manuk's fields)
+    ("a1_fild03", "pay_fild02", "Wolfrun Hills", 179),  # Echoes of Nature
+    ("a1_fild04", "pay_fild07", "Haunted Woods", 161),  # Forest of Despair (Verus)
+    ("a1_dun01", "pay_dun00", "Moonlit Hollows F1", None),
+    ("a1_dun02", "pay_dun01", "Moonlit Hollows F2", None),
+    ("a1_dun03", "pay_dun02", "Moonlit Hollows F3", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
@@ -63,15 +64,15 @@ def set_block(path, lines):
 
 def main():
     official = read_cache(REPO / "db/map_cache.dat") | read_cache(REPO / "db/pre-re/map_cache.dat")
-    for name, source, _ in CLONES:
+    for name, source, _, _ in CLONES:
         assert len(name) <= 11, f"{name}: map names have 11 characters at most"
         assert source in official, f"{source} isn't in the map cache"
-    write_cache(REPO / "db/import/map_cache.dat", [(name, *official[source]) for name, source, _ in CLONES])
+    write_cache(REPO / "db/import/map_cache.dat", [(name, *official[source]) for name, source, _, _ in CLONES])
 
     index = ["// Custom maps, written by deploy/maps.py.", f"{CLONES[0][0]}\t{FIRST_INDEX}"]
-    index += [name for name, _, _ in CLONES[1:]]
+    index += [name for name, *_ in CLONES[1:]]
     (REPO / "db/import/map_index.txt").write_text("\n".join(index) + "\n", encoding="utf-8", newline="\n")
-    conf = ["// Custom maps, written by deploy/maps.py."] + [f"map: {name}" for name, _, _ in CLONES]
+    conf = ["// Custom maps, written by deploy/maps.py."] + [f"map: {name}" for name, *_ in CLONES]
     (REPO / "conf/maps_custom.conf").write_text("\n".join(conf) + "\n", encoding="utf-8", newline="\n")
 
     tables = REPO / "client-patch/data"
@@ -81,12 +82,14 @@ def main():
             key, value = line.split("#")[:2]
             music.setdefault(key, value)
     resources, names, songs = [], [], []
-    for name, source, title in CLONES:
+    for name, source, title, track in CLONES:
         for ext in ("rsw", "gat", "gnd"):
             resources.append(f"{name}.{ext}#{source}.{ext}#")
         resources.append(f"{MINIMAP.format(name)}#{MINIMAP.format(source)}#")
         names.append(f"{name}.rsw#{title}#")
-        if f"{source}.rsw" in music:
+        if track is not None:
+            songs.append(f"{name}.rsw#bgm\\\\{track}.mp3#")
+        elif f"{source}.rsw" in music:
             songs.append(f"{name}.rsw#{music[source + '.rsw']}#")
     set_block(tables / "resnametable.txt", resources)
     set_block(tables / "mapnametable.txt", names)
