@@ -75,6 +75,9 @@ is a base64 key and string.
 [addrandomoptionnametable.lub](../client-patch/data/luafiles514/lua%20files/datainfo/addrandomoptionnametable.lub) is
 the translation's random option name table (also in `new.grf`) with names added for the custom bonuses in
 [db/import/item_randomopt_db.yml](../db/import/item_randomopt_db.yml).
+[client-patch/SystemEN/Sign_Data.lub](../client-patch/SystemEN/Sign_Data.lub) is the translation's signboard file with
+the client's floating map labels turned off (`DisableSignboards = true`), since most point at NPCs this server doesn't
+have; copy it again from the new commit too.
 
 After changing the launcher itself ([launcher/](../launcher/)), run `deploy/publish-launcher.sh`; players replace
 their `Launcher.exe` with the one on the Download page.
