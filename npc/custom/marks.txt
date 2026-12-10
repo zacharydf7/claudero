@@ -37,10 +37,10 @@ a1_camp,48,126,7	script	Shard Broker#camp	4_M_HUMERCHANT,{
 	close;
 
 OnInit:
-	// Awakening, Growth, Ascension, Turmoil, Radiant and Corruption Shards (npc/custom/crafting.txt), by rarity. The
-	// Cash Shop sells them for more, so trading back and forth loses Marks.
-	setarray .Shards, 60001, 60002, 60003, 60004, 60005, 60007;
-	setarray .Marks,      1,     3,     8,     4,    25,    30;
+	// Awakening, Growth, Ascension, Turmoil, Radiant, Corruption and Socket Shards (npc/custom/crafting.txt), by
+	// rarity. The Cash Shop sells them for more, so trading back and forth loses Marks.
+	setarray .Shards, 60001, 60002, 60003, 60004, 60005, 60007, 60008;
+	setarray .Marks,      1,     3,     8,     4,    25,    30,     6;
 	end;
 }
 

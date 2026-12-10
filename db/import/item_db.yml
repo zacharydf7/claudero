@@ -606,6 +606,14 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+  - Id: 60008
+    AegisName: Socket_Shard
+    Name: Socket Shard
+    Type: Etc
+    Buy: 1200
+    Weight: 1
+    Flags:
+      DropEffect: GREEN_PILLAR
   # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards.
   - Id: 60006
     AegisName: Shard_Dust
@@ -6528,3 +6536,1643 @@ Body:
     Locations:
       Shadow_Left_Accessory: true
     EquipLevelMin: 65
+
+  # Socketed armor: the loot's armor bases with more slots, for the Socket Shard (npc/custom/sockets.txt).
+  # Written by deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.
+  - Id: 65001
+    AegisName: Sunglasses_S2
+    Name: Sunglasses
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 12
+    Script: |
+      bonus2 bResEff,Eff_Blind,500;
+  - Id: 65002
+    AegisName: Glasses_S2
+    Name: Glasses
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+  - Id: 65003
+    AegisName: Diver's_Goggles_S1
+    Name: Diver Goggles
+    Type: Armor
+    Buy: 3500
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 10
+  - Id: 65004
+    AegisName: Diver's_Goggles_S2
+    Name: Diver Goggles
+    Type: Armor
+    Buy: 3500
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 10
+  - Id: 65005
+    AegisName: Wedding_Veil_S1
+    Name: Wedding Veil
+    Type: Armor
+    Buy: 23000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    Script: |
+      bonus bMdef,5;
+  - Id: 65006
+    AegisName: Wedding_Veil_S2
+    Name: Wedding Veil
+    Type: Armor
+    Buy: 23000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    Script: |
+      bonus bMdef,5;
+  - Id: 65007
+    AegisName: Ribbon_S2
+    Name: Ribbon
+    Type: Armor
+    Buy: 800
+    Weight: 100
+    Defense: 1
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 17
+    Script: |
+      bonus bMdef,3;
+  - Id: 65008
+    AegisName: Bandana_S1
+    Name: Bandana
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+  - Id: 65009
+    AegisName: Bandana_S2
+    Name: Bandana
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+  - Id: 65010
+    AegisName: Eye_Bandage_S1
+    Name: Eye Patch
+    Type: Armor
+    Buy: 1000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 13
+  - Id: 65011
+    AegisName: Eye_Bandage_S2
+    Name: Eye Patch
+    Type: Armor
+    Buy: 1000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 13
+  - Id: 65012
+    AegisName: Biretta_S2
+    Name: Biretta
+    Type: Armor
+    Buy: 9000
+    Weight: 100
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 11
+  - Id: 65013
+    AegisName: Flu_Mask_S1
+    Name: Flu Mask
+    Type: Armor
+    Buy: 300
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 8
+    Script: |
+      bonus2 bResEff,Eff_Silence,1000;
+  - Id: 65014
+    AegisName: Flu_Mask_S2
+    Name: Flu Mask
+    Type: Armor
+    Buy: 300
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 8
+    Script: |
+      bonus2 bResEff,Eff_Silence,1000;
+  - Id: 65015
+    AegisName: Hat_S2
+    Name: Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+  - Id: 65016
+    AegisName: Turban_S2
+    Name: Turban
+    Type: Armor
+    Buy: 4500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 7
+  - Id: 65017
+    AegisName: Goggle_S2
+    Name: Goggles
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 5
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Head_Mid: true
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+  - Id: 65018
+    AegisName: Cap_S2
+    Name: Cap
+    Type: Armor
+    Buy: 12000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 14
+  - Id: 65019
+    AegisName: Helm_S2
+    Name: Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+  - Id: 65020
+    AegisName: Gemmed_Sallet_S2
+    Name: Gemmed Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMdef,3;
+  - Id: 65021
+    AegisName: Circlet_S2
+    Name: Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    Script: |
+      bonus bMdef,3;
+  - Id: 65022
+    AegisName: One_Eyed_Glass_S1
+    Name: Monocle
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 23
+  - Id: 65023
+    AegisName: One_Eyed_Glass_S2
+    Name: Monocle
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 23
+  - Id: 65024
+    AegisName: Granpa_Beard_S1
+    Name: Grampa Beard
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 25
+  - Id: 65025
+    AegisName: Granpa_Beard_S2
+    Name: Grampa Beard
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 25
+  - Id: 65026
+    AegisName: Luxury_Sunglasses_S1
+    Name: Purple Glasses
+    Type: Armor
+    Buy: 24000
+    Weight: 100
+    Defense: 1
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 26
+    Script: |
+      bonus2 bResEff,Eff_Blind,1000;
+  - Id: 65027
+    AegisName: Luxury_Sunglasses_S2
+    Name: Purple Glasses
+    Type: Armor
+    Buy: 24000
+    Weight: 100
+    Defense: 1
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 26
+    Script: |
+      bonus2 bResEff,Eff_Blind,1000;
+  - Id: 65028
+    AegisName: Spinning_Eyes_S1
+    Name: Geek Glasses
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Defense: 1
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 27
+    Script: |
+      bonus2 bResEff,Eff_Blind,1500;
+  - Id: 65029
+    AegisName: Spinning_Eyes_S2
+    Name: Geek Glasses
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Defense: 1
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 27
+    Script: |
+      bonus2 bResEff,Eff_Blind,1500;
+  - Id: 65030
+    AegisName: Blue_Coif_S2
+    Name: Coif
+    Type: Armor
+    Buy: 150000
+    Weight: 300
+    Defense: 5
+    Jobs:
+      Assassin: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Head_Mid: true
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 65
+    Refineable: true
+    View: 176
+  - Id: 65031
+    AegisName: Fedora_S1
+    Name: Bucket Hat
+    Type: Armor
+    Buy: 6000
+    Weight: 300
+    Defense: 3
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 195
+  - Id: 65032
+    AegisName: Fedora_S2
+    Name: Bucket Hat
+    Type: Armor
+    Buy: 6000
+    Weight: 300
+    Defense: 3
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 195
+  - Id: 65033
+    AegisName: Cotton_Shirt_S2
+    Name: Cotton Shirt
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Defense: 1
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65034
+    AegisName: Cotton_Shirt_S3
+    Name: Cotton Shirt
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Defense: 1
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65035
+    AegisName: Leather_Jacket_S2
+    Name: Jacket
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 2
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65036
+    AegisName: Leather_Jacket_S3
+    Name: Jacket
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 2
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65037
+    AegisName: Adventure_Suit_S2
+    Name: Adventurer's Suit
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 3
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65038
+    AegisName: Adventure_Suit_S3
+    Name: Adventurer's Suit
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 3
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65039
+    AegisName: Mantle_S2
+    Name: Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65040
+    AegisName: Mantle_S3
+    Name: Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65041
+    AegisName: Coat_S2
+    Name: Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65042
+    AegisName: Coat_S3
+    Name: Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65043
+    AegisName: Padded_Armor_S2
+    Name: Padded Armor
+    Type: Armor
+    Buy: 48000
+    Weight: 2800
+    Defense: 7
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65044
+    AegisName: Padded_Armor_S3
+    Name: Padded Armor
+    Type: Armor
+    Buy: 48000
+    Weight: 2800
+    Defense: 7
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65045
+    AegisName: Chain_Mail_S2
+    Name: Chain Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 8
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65046
+    AegisName: Chain_Mail_S3
+    Name: Chain Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 8
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65047
+    AegisName: Plate_Armor_S2
+    Name: Full Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+  - Id: 65048
+    AegisName: Plate_Armor_S3
+    Name: Full Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+  - Id: 65049
+    AegisName: Silk_Robe_S2
+    Name: Silk Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMdef,10;
+  - Id: 65050
+    AegisName: Silk_Robe_S3
+    Name: Silk Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMdef,10;
+  - Id: 65051
+    AegisName: Scapulare_S2
+    Name: Scapulare
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65052
+    AegisName: Scapulare_S3
+    Name: Scapulare
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65053
+    AegisName: Saint_Robe_S2
+    Name: Saint's Robe
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Merchant: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMdef,5;
+  - Id: 65054
+    AegisName: Saint_Robe_S3
+    Name: Saint's Robe
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Merchant: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bMdef,5;
+  - Id: 65055
+    AegisName: Wooden_Mail_S2
+    Name: Wooden Mail
+    Type: Armor
+    Buy: 5500
+    Weight: 1000
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65056
+    AegisName: Wooden_Mail_S3
+    Name: Wooden Mail
+    Type: Armor
+    Buy: 5500
+    Weight: 1000
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65057
+    AegisName: Tights_S2
+    Name: Tights
+    Type: Armor
+    Buy: 71000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+  - Id: 65058
+    AegisName: Tights_S3
+    Name: Tights
+    Type: Armor
+    Buy: 71000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+  - Id: 65059
+    AegisName: Silver_Robe_S2
+    Name: Silver Robe
+    Type: Armor
+    Buy: 7000
+    Weight: 700
+    Defense: 4
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65060
+    AegisName: Silver_Robe_S3
+    Name: Silver Robe
+    Type: Armor
+    Buy: 7000
+    Weight: 700
+    Defense: 4
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65061
+    AegisName: Thief_Clothes_S2
+    Name: Thief Clothes
+    Type: Armor
+    Buy: 74000
+    Weight: 100
+    Defense: 6
+    Jobs:
+      Assassin: true
+      Ninja: true
+      Rogue: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+  - Id: 65062
+    AegisName: Thief_Clothes_S3
+    Name: Thief Clothes
+    Type: Armor
+    Buy: 74000
+    Weight: 100
+    Defense: 6
+    Jobs:
+      Assassin: true
+      Ninja: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+  - Id: 65063
+    AegisName: Full_Plate_Armor_S2
+    Name: Legion Plate Armor
+    Type: Armor
+    Buy: 94000
+    Weight: 5500
+    Defense: 11
+    Jobs:
+      Crusader: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Refineable: true
+  - Id: 65064
+    AegisName: Full_Plate_Armor_S3
+    Name: Legion Plate Armor
+    Type: Armor
+    Buy: 94000
+    Weight: 5500
+    Defense: 11
+    Jobs:
+      Crusader: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Refineable: true
+  - Id: 65065
+    AegisName: Guard_S2
+    Name: Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+  - Id: 65066
+    AegisName: Guard_S3
+    Name: Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+  - Id: 65067
+    AegisName: Buckler_S2
+    Name: Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+  - Id: 65068
+    AegisName: Buckler_S3
+    Name: Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+  - Id: 65069
+    AegisName: Shield_S2
+    Name: Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+  - Id: 65070
+    AegisName: Shield_S3
+    Name: Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+  - Id: 65071
+    AegisName: Mirror_Shield_S2
+    Name: Mirror Shield
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 4
+    Jobs:
+      Crusader: true
+      Knight: true
+      StarGladiator: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    Script: |
+      bonus bMdef,5;
+  - Id: 65072
+    AegisName: Mirror_Shield_S3
+    Name: Mirror Shield
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 4
+    Jobs:
+      Crusader: true
+      Knight: true
+      StarGladiator: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    Script: |
+      bonus bMdef,5;
+  - Id: 65073
+    AegisName: Arm_Guard_S2
+    Name: Arm Guard
+    Type: Armor
+    Buy: 10000
+    Weight: 150
+    Defense: 5
+    Jobs:
+      Ninja: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    View: 1
+  - Id: 65074
+    AegisName: Arm_Guard_S3
+    Name: Arm Guard
+    Type: Armor
+    Buy: 10000
+    Weight: 150
+    Defense: 5
+    Jobs:
+      Ninja: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    View: 1
+  - Id: 65075
+    AegisName: Hood_S2
+    Name: Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65076
+    AegisName: Muffler_S2
+    Name: Muffler
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65077
+    AegisName: Manteau_S2
+    Name: Manteau
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65078
+    AegisName: Sandals_S2
+    Name: Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65079
+    AegisName: Shoes_S2
+    Name: Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65080
+    AegisName: Boots_S2
+    Name: Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+  - Id: 65081
+    AegisName: Grave_S2
+    Name: Greaves
+    Type: Armor
+    Buy: 48000
+    Weight: 750
+    Defense: 5
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 65
+    Refineable: true
+  - Id: 65082
+    AegisName: Ring_S1
+    Name: Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bStr,2;
+  - Id: 65083
+    AegisName: Ring_S2
+    Name: Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bStr,2;
+  - Id: 65084
+    AegisName: Earring_S1
+    Name: Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bInt,2;
+  - Id: 65085
+    AegisName: Earring_S2
+    Name: Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bInt,2;
+  - Id: 65086
+    AegisName: Necklace_S1
+    Name: Necklace
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bVit,2;
+  - Id: 65087
+    AegisName: Necklace_S2
+    Name: Necklace
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bVit,2;
+  - Id: 65088
+    AegisName: Glove_S1
+    Name: Glove
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bDex,2;
+  - Id: 65089
+    AegisName: Glove_S2
+    Name: Glove
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bDex,2;
+  - Id: 65090
+    AegisName: Brooch_S1
+    Name: Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bAgi,2;
+  - Id: 65091
+    AegisName: Brooch_S2
+    Name: Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bAgi,2;
+  - Id: 65092
+    AegisName: Clip_S2
+    Name: Clip
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Script: |
+      bonus bMaxSP,10;
+  - Id: 65093
+    AegisName: Rosary_S1
+    Name: Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+  - Id: 65094
+    AegisName: Rosary_S2
+    Name: Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+  - Id: 65095
+    AegisName: Skul_Ring_S1
+    Name: Skull Ring
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 65096
+    AegisName: Skul_Ring_S2
+    Name: Skull Ring
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 65097
+    AegisName: Flower_Ring_S1
+    Name: Flower Ring
+    Type: Armor
+    Buy: 1500
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 65098
+    AegisName: Flower_Ring_S2
+    Name: Flower Ring
+    Type: Armor
+    Buy: 1500
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 65099
+    AegisName: Diamond_Ring_S1
+    Name: Diamond Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 65100
+    AegisName: Diamond_Ring_S2
+    Name: Diamond Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+  - Id: 65101
+    AegisName: Belt_S2
+    Name: Belt
+    Type: Armor
+    Buy: 20000
+    Weight: 1200
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 25
+  # End of socketed armor.

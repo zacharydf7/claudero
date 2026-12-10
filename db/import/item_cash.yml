@@ -295,3 +295,5 @@ Body:
         Price: 60
       - Item: Corruption_Shard
         Price: 75
+      - Item: Socket_Shard
+        Price: 15

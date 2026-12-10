@@ -4,7 +4,8 @@
 //= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, up to 4. The Corruption Shard, like Path of
 //= Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused weapons: it writes a corruption
 //= (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which nothing else uses, and no shard
-//= changes a corrupted item again (F_Corrupt). The Salvager, below, breaks gear into Shard Dust that buys shards.
+//= changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot in the loot's armor
+//= (sockets.txt). The Salvager, below, breaks gear into Shard Dust that buys shards.
 //============================================================
 
 a1_camp,84,136,2	script	Artificer#camp	63,{
@@ -53,13 +54,15 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 	mes "Your " + getequipname(.@slot) + " is " + .@rarity$ + ", with " + .@count + (.@count == 1 ? " bonus." : " bonuses.");
 	mes "Which shard should I use?";
 	next;
-	setarray .@shards, 60001, 60002, 60003, 60004, 60005, 60007;
+	setarray .@shards, 60001, 60002, 60003, 60004, 60005, 60007, 60008;
 	for (.@i = 0; .@i < getarraysize(.@shards); .@i++)
 		.@shardmenu$ += getitemname(.@shards[.@i]) + " (you have " + countitem(.@shards[.@i]) + "):";
 	.@pick = select(.@shardmenu$ + "Never mind") - 1;
 	if (.@pick == getarraysize(.@shards))
 		close;
 	.@shard = .@shards[.@pick];
+	if (.@shard == 60008)
+		goto L_Socket;
 
 	// Items hold up to 4 bonuses, in the first four random option slots; corruption takes the fifth. Items made before
 	// the cap was 4 can have a fifth bonus, and can't be corrupted.
@@ -123,6 +126,51 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 	specialeffect2 EF_REFINEOK;
 	mes "[Artificer]";
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
+	close;
+
+// The Socket Shard: the loot's armor gets one more slot (sockets.txt), keeping its refine, cards and bonuses.
+L_Socket:
+	.@next = callfunc("F_NextSocket", .@item);
+	if (!.@next) {
+		mes "[Artificer]";
+		mes "A " + getitemname(60008) + " opens a slot in armor that monsters drop, up to 3 in body armor and shields "
+			+ "and 2 in anything else. Your " + getequipname(.@slot) + " can't take another.";
+		close;
+	}
+	if (countitem(60008) < 1) {
+		mes "[Artificer]";
+		mes "You don't have a " + getitemname(60008) + ".";
+		close;
+	}
+	if (getequipid(.@slot) != .@item) {
+		mes "[Artificer]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+	.@refine = getequiprefinerycnt(.@slot);
+	for (.@i = 0; .@i < 4; .@i++)
+		.@card[.@i] = getequipcardid(.@slot, .@i);
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@option[.@i] = getequiprandomoption(.@slot, .@i, ROA_ID);
+		.@optionvalue[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
+		.@optionparam[.@i] = getequiprandomoption(.@slot, .@i, ROA_PARAM);
+	}
+	// equip takes an item ID, so it can only put the new piece on when there's no other piece like it to pick.
+	.@alone = countitem(.@next) == 0;
+	delitem 60008, 1;
+	delequip .@slot;
+	// getitem3 refuses an option array that was never set.
+	if (getarraysize(.@option))
+		getitem3 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3], .@option, .@optionvalue,
+			.@optionparam;
+	else
+		getitem2 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3];
+	if (.@alone)
+		equip .@next;
+	specialeffect2 EF_REFINEOK;
+	mes "[Artificer]";
+	mes "Done. It has " + getitemslots(.@next) + (getitemslots(.@next) == 1 ? " slot" : " slots") + " now"
+		+ (.@alone ? "." : ". Put it back on when you're ready.");
 	close;
 
 // A unique's, set item's or fused weapon's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
@@ -440,9 +488,9 @@ S_Give:
 
 OnInit:
 	.Dust = 60006;
-	// Awakening, Growth, Ascension, Turmoil, Radiant and Corruption Shards, at 10 dust per Mark the Shard Broker pays
-	// for them.
-	setarray .Shards,     60001, 60002, 60003, 60004, 60005, 60007;
-	setarray .ShardPrice,    10,    30,    80,    40,   250,   300;
+	// Awakening, Growth, Ascension, Turmoil, Radiant, Corruption and Socket Shards, at 10 dust per Mark the Shard
+	// Broker pays for them.
+	setarray .Shards,     60001, 60002, 60003, 60004, 60005, 60007, 60008;
+	setarray .ShardPrice,    10,    30,    80,    40,   250,   300,    60;
 	end;
 }

@@ -94,6 +94,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60008] = {
+		unidentifiedDisplayName = "Socket Shard",
+		unidentifiedResourceName = "°ÅÀÎÀÇ²ø",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to open another card slot in armor that monsters drop: up to 3 in body armor and shields, 2 in anything else." },
+		identifiedDisplayName = "Socket Shard",
+		identifiedResourceName = "°ÅÀÎÀÇ²ø",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to open another card slot in armor that monsters drop: up to 3 in body armor and shields, 2 in anything else." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
 		unidentifiedResourceName = "º°ÀÇ°¡·ç",
@@ -1865,6 +1876,1826 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	-- Socketed armor, written by deploy/sockets/build.py.
+	[65001] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Sunglasses",
+		identifiedResourceName = "¼±±Û·¡½º",
+		identifiedDescriptionName = {
+			"Glasses with special, darkened lenses that block ultraviolet light.",
+			"Increases resistance to Blind status by 5%.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 12,
+		costume = false
+	},
+	[65002] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Glasses",
+		identifiedResourceName = "±Û·¡½º",
+		identifiedDescriptionName = {
+			"Prescription glasses worn to compensate for defects in vision.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 3,
+		costume = false
+	},
+	[65003] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Diver Goggles",
+		identifiedResourceName = "¹°¾È°æ",
+		identifiedDescriptionName = {
+			"Sturdy goggles worn by ocean divers.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 10,
+		costume = false
+	},
+	[65004] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Diver Goggles",
+		identifiedResourceName = "¹°¾È°æ",
+		identifiedDescriptionName = {
+			"Sturdy goggles worn by ocean divers.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 10,
+		costume = false
+	},
+	[65005] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Wedding Veil",
+		identifiedResourceName = "¸é»çÆ÷",
+		identifiedDescriptionName = {
+			"A transparent veil worn by brides on the day of their wedding.",
+			"Mdef +5",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC Female Only",
+			"All jobs^000000"
+		},
+		slotCount = 1,
+		ClassNum = 44,
+		costume = false
+	},
+	[65006] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Wedding Veil",
+		identifiedResourceName = "¸é»çÆ÷",
+		identifiedDescriptionName = {
+			"A transparent veil worn by brides on the day of their wedding.",
+			"Mdef +5",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC Female Only",
+			"All jobs^000000"
+		},
+		slotCount = 2,
+		ClassNum = 44,
+		costume = false
+	},
+	[65007] = {
+		unidentifiedDisplayName = "Ribbon",
+		unidentifiedResourceName = "¸®º»",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Ribbon",
+		identifiedResourceName = "¸®º»",
+		identifiedDescriptionName = {
+			"A hairpin made from indigo blue satin that wards off harmful magic.",
+			"Mdef +3",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 17,
+		costume = false
+	},
+	[65008] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Bandana",
+		identifiedResourceName = "µÎ°Ç",
+		identifiedDescriptionName = {
+			"A common, ivory colored bandana.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 6,
+		costume = false
+	},
+	[65009] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Bandana",
+		identifiedResourceName = "µÎ°Ç",
+		identifiedDescriptionName = {
+			"A common, ivory colored bandana.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 6,
+		costume = false
+	},
+	[65010] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Eye Patch",
+		identifiedResourceName = "¾È´ë",
+		identifiedDescriptionName = {
+			"A patch used to cover one eye.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 13,
+		costume = false
+	},
+	[65011] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Eye Patch",
+		identifiedResourceName = "¾È´ë",
+		identifiedDescriptionName = {
+			"A patch used to cover one eye.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 13,
+		costume = false
+	},
+	[65012] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Biretta",
+		identifiedResourceName = "ºñ·¹Å¸",
+		identifiedDescriptionName = {
+			"A stiff, squarish formal hat usually worn by clerics.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 4^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC Acolyte^000000"
+		},
+		slotCount = 2,
+		ClassNum = 11,
+		costume = false
+	},
+	[65013] = {
+		unidentifiedDisplayName = "Mask",
+		unidentifiedResourceName = "¸¶½ºÅ©",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Flu Mask",
+		identifiedResourceName = "¸¶½ºÅ©",
+		identifiedDescriptionName = {
+			"A mask that is worn by people with the flu to prevent spreading sickness to others.",
+			"Adds 10% resistance to the Silence status.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Lower^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 8,
+		costume = false
+	},
+	[65014] = {
+		unidentifiedDisplayName = "Mask",
+		unidentifiedResourceName = "¸¶½ºÅ©",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Flu Mask",
+		identifiedResourceName = "¸¶½ºÅ©",
+		identifiedDescriptionName = {
+			"A mask that is worn by people with the flu to prevent spreading sickness to others.",
+			"Adds 10% resistance to the Silence status.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Lower^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 8,
+		costume = false
+	},
+	[65015] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Hat",
+		identifiedResourceName = "ÇÞ",
+		identifiedDescriptionName = {
+			"A simple, pink hat.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 2^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 20^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
+	[65016] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Turban",
+		identifiedResourceName = "µÕ±Ù¸ðÀÚ",
+		identifiedDescriptionName = {
+			"A small, tight fitting headdress made of fine silk.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 3^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 7,
+		costume = false
+	},
+	[65017] = {
+		unidentifiedDisplayName = "Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Goggles",
+		identifiedResourceName = "°í±Û",
+		identifiedDescriptionName = {
+			"A pair of goggles designed for pilots in order to reduce vision impairment when traveling at very high speeds.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 5^000000",
+			"Position:^6666CC Upper, Middle^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC Swordman, Archer, Merchant, and Thief Classes^000000"
+		},
+		slotCount = 2,
+		ClassNum = 1,
+		costume = false
+	},
+	[65018] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Cap",
+		identifiedResourceName = "Ä¸",
+		identifiedDescriptionName = {
+			"A brimless hat that offers very little in the way of fashion, but does provide decent defense.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 4^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC Swordman, Archer, Merchant, and Thief Classes^000000"
+		},
+		slotCount = 2,
+		ClassNum = 14,
+		costume = false
+	},
+	[65019] = {
+		unidentifiedDisplayName = "Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Helm",
+		identifiedResourceName = "Çï¸§",
+		identifiedDescriptionName = {
+			"This steel helmet, made in the style worn by roman soldiers, offers great protection, covering most of the head.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 6^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Swordman^000000"
+		},
+		slotCount = 2,
+		ClassNum = 40,
+		costume = false
+	},
+	[65020] = {
+		unidentifiedDisplayName = "Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Gemmed Sallet",
+		identifiedResourceName = "Áê¾óÇï¸§",
+		identifiedDescriptionName = {
+			"A jeweled headdress that wards off harmful magic.",
+			"Mdef +3",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 4^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 50^000000",
+			"Jobs:^6666CC Swordman, Merchant and Thief Classes^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65021] = {
+		unidentifiedDisplayName = "Hairband",
+		unidentifiedResourceName = "¸Ó¸®¶ì",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Circlet",
+		identifiedResourceName = "¼­Å¬¸´",
+		identifiedDescriptionName = {
+			"A jeweled, metal band worn on the head that wards off the effects of harmful magic.",
+			"Mdef +3",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 3^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000"
+		},
+		slotCount = 2,
+		ClassNum = 18,
+		costume = false
+	},
+	[65022] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Monocle",
+		identifiedResourceName = "¿Ü´«¾È°æ",
+		identifiedDescriptionName = {
+			"An aristrocratically stylish lense that is worn for only one eye.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 23,
+		costume = false
+	},
+	[65023] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Monocle",
+		identifiedResourceName = "¿Ü´«¾È°æ",
+		identifiedDescriptionName = {
+			"An aristrocratically stylish lense that is worn for only one eye.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 23,
+		costume = false
+	},
+	[65024] = {
+		unidentifiedDisplayName = "Mask",
+		unidentifiedResourceName = "¸¶½ºÅ©",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Grampa Beard",
+		identifiedResourceName = "Èò¼ö¿°",
+		identifiedDescriptionName = {
+			"A white colored moustache, symbol of experience and well aged sophistication.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Lower^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 25,
+		costume = false
+	},
+	[65025] = {
+		unidentifiedDisplayName = "Mask",
+		unidentifiedResourceName = "¸¶½ºÅ©",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Grampa Beard",
+		identifiedResourceName = "Èò¼ö¿°",
+		identifiedDescriptionName = {
+			"A white colored moustache, symbol of experience and well aged sophistication.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 0^000000",
+			"Position:^6666CC Lower^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 25,
+		costume = false
+	},
+	[65026] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Purple Glasses",
+		identifiedResourceName = "°í±Þ¼±±Û·¡½º",
+		identifiedDescriptionName = {
+			"High quality sunglasses that effectively block glare from the sun.",
+			"Adds 10% resistance to the ^663399Blind^000000 status.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 26,
+		costume = false
+	},
+	[65027] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Purple Glasses",
+		identifiedResourceName = "°í±Þ¼±±Û·¡½º",
+		identifiedDescriptionName = {
+			"High quality sunglasses that effectively block glare from the sun.",
+			"Adds 10% resistance to the ^663399Blind^000000 status.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 26,
+		costume = false
+	},
+	[65028] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Geek Glasses",
+		identifiedResourceName = "½ºÇÉ±Û·¡½º",
+		identifiedDescriptionName = {
+			"A pair of glasses that make the wearer's eyes look like they're spinning without focus.",
+			"Adds 15% resistance to the ^663399Blind^000000 status.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 27,
+		costume = false
+	},
+	[65029] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Geek Glasses",
+		identifiedResourceName = "½ºÇÉ±Û·¡½º",
+		identifiedDescriptionName = {
+			"A pair of glasses that make the wearer's eyes look like they're spinning without focus.",
+			"Adds 15% resistance to the ^663399Blind^000000 status.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Position:^6666CC Middle^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 27,
+		costume = false
+	},
+	[65030] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Coif",
+		identifiedResourceName = "¼ö³à¸ðÀÚ",
+		identifiedDescriptionName = {
+			"A tight-fitting cap worn under a veil, usually worn by nuns.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 5^000000",
+			"Position:^6666CC Upper, Middle^000000",
+			"Weight:^009900 30^000000",
+			"Level Requirement:^009900 65^000000",
+			"Jobs:^6666CC Priest and Assassin^000000"
+		},
+		slotCount = 2,
+		ClassNum = 176,
+		costume = false
+	},
+	[65031] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Bucket Hat",
+		identifiedResourceName = "º¡°ÅÁö¸ðÀÚ",
+		identifiedDescriptionName = {
+			"A trendy hat whose design is based on the old style hats that used to be worn by men enlisted in the military.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 3^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 30^000000",
+			"Level Requirement:^009900 1^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 195,
+		costume = false
+	},
+	[65032] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Bucket Hat",
+		identifiedResourceName = "º¡°ÅÁö¸ðÀÚ",
+		identifiedDescriptionName = {
+			"A trendy hat whose design is based on the old style hats that used to be worn by men enlisted in the military.",
+			"Class:^6666CC Headgear^000000",
+			"Defense:^0000FF 3^000000",
+			"Position:^6666CC Upper^000000",
+			"Weight:^009900 30^000000",
+			"Level Requirement:^009900 1^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 195,
+		costume = false
+	},
+	[65033] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Cotton Shirt",
+		identifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		identifiedDescriptionName = {
+			"A simple, sturdily made shirt of cotton.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 1^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65034] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Cotton Shirt",
+		identifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		identifiedDescriptionName = {
+			"A simple, sturdily made shirt of cotton.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 1^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65035] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Jacket",
+		identifiedResourceName = "°¡Á×ÀçÅ¶",
+		identifiedDescriptionName = {
+			"A jacket made out of mediocre leather.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 2^000000",
+			"Weight:^009900 20^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65036] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Jacket",
+		identifiedResourceName = "°¡Á×ÀçÅ¶",
+		identifiedDescriptionName = {
+			"A jacket made out of mediocre leather.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 2^000000",
+			"Weight:^009900 20^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65037] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Adventurer's Suit",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = {
+			"A light, comfortable suit made just for young adventurers.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 3^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65038] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Adventurer's Suit",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = {
+			"A light, comfortable suit made just for young adventurers.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 3^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65039] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Mantle",
+		identifiedResourceName = "¸ÇÆ²",
+		identifiedDescriptionName = {
+			"A cloak that is simple, yet elegant.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65040] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Mantle",
+		identifiedResourceName = "¸ÇÆ²",
+		identifiedDescriptionName = {
+			"A cloak that is simple, yet elegant.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65041] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Coat",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = {
+			"A long coat that provides remarkable warmth in cold weather.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 5^000000",
+			"Weight:^009900 120^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65042] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Coat",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = {
+			"A long coat that provides remarkable warmth in cold weather.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 5^000000",
+			"Weight:^009900 120^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65043] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Padded Armor",
+		identifiedResourceName = "¾Æ¸Ó",
+		identifiedDescriptionName = {
+			"Armor constructed of solid metal plates that have been padded on the inside for comfort.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 7^000000",
+			"Weight:^009900 280^000000",
+			"Jobs:^6666CC Swordman, Merchant and Thief Classes^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65044] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Padded Armor",
+		identifiedResourceName = "¾Æ¸Ó",
+		identifiedDescriptionName = {
+			"Armor constructed of solid metal plates that have been padded on the inside for comfort.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 7^000000",
+			"Weight:^009900 280^000000",
+			"Jobs:^6666CC Swordman, Merchant and Thief Classes^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65045] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Chain Mail",
+		identifiedResourceName = "¸ÞÀÏ",
+		identifiedDescriptionName = {
+			"Heavy mail made entirely of polished, metal chain links.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 8^000000",
+			"Weight:^009900 330^000000",
+			"Jobs:^6666CC Swordman, Merchant and Thief Classes^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65046] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Chain Mail",
+		identifiedResourceName = "¸ÞÀÏ",
+		identifiedDescriptionName = {
+			"Heavy mail made entirely of polished, metal chain links.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 8^000000",
+			"Weight:^009900 330^000000",
+			"Jobs:^6666CC Swordman, Merchant and Thief Classes^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65047] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Full Plate",
+		identifiedResourceName = "ÇÃ·¹ÀÌÆ®",
+		identifiedDescriptionName = {
+			"Heavy, solid armor made of durable plates of impenetrable metal.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 10^000000",
+			"Weight:^009900 450^000000",
+			"Level Requirement:^009900 40^000000",
+			"Jobs:^6666CC Swordman^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65048] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Full Plate",
+		identifiedResourceName = "ÇÃ·¹ÀÌÆ®",
+		identifiedDescriptionName = {
+			"Heavy, solid armor made of durable plates of impenetrable metal.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 10^000000",
+			"Weight:^009900 450^000000",
+			"Level Requirement:^009900 40^000000",
+			"Jobs:^6666CC Swordman^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65049] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Silk Robe",
+		identifiedResourceName = "½ÇÅ©·Îºê",
+		identifiedDescriptionName = {
+			"A finely woven, silk robe that has been enchanted with magic.",
+			"Mdef +10",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 3^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65050] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Silk Robe",
+		identifiedResourceName = "½ÇÅ©·Îºê",
+		identifiedDescriptionName = {
+			"A finely woven, silk robe that has been enchanted with magic.",
+			"Mdef +10",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 3^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65051] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Scapulare",
+		identifiedResourceName = "½ºÄ³Ç½·¯",
+		identifiedDescriptionName = {
+			"A blessed outer garment worn by clerics for religious ceremonies.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC Acolyte^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65052] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Scapulare",
+		identifiedResourceName = "½ºÄ³Ç½·¯",
+		identifiedDescriptionName = {
+			"A blessed outer garment worn by clerics for religious ceremonies.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC Acolyte^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65053] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Saint's Robe",
+		identifiedResourceName = "¼¼ÀÎÆ®·Îºê",
+		identifiedDescriptionName = {
+			"A robe that has been baptized with saintly power.",
+			"Mdef +5",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Acolyte and Merchant^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65054] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Saint's Robe",
+		identifiedResourceName = "¼¼ÀÎÆ®·Îºê",
+		identifiedDescriptionName = {
+			"A robe that has been baptized with saintly power.",
+			"Mdef +5",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Acolyte and Merchant^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65055] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Wooden Mail",
+		identifiedResourceName = "¿ìµç¸ÞÀÏ",
+		identifiedDescriptionName = {
+			"Armor constructed out of wood.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 100^000000",
+			"Jobs:^6666CC Swordman and Merchant^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65056] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Wooden Mail",
+		identifiedResourceName = "¿ìµç¸ÞÀÏ",
+		identifiedDescriptionName = {
+			"Armor constructed out of wood.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 100^000000",
+			"Jobs:^6666CC Swordman and Merchant^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65057] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Tights",
+		identifiedResourceName = "Å¸ÀÌÁî",
+		identifiedDescriptionName = {
+			"Skintight, form fitting clothing that allows easy movement.",
+			"Dex +1",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 50^000000",
+			"Level Requirement:^009900 45^000000",
+			"Jobs:^6666CC Archer^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65058] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Tights",
+		identifiedResourceName = "Å¸ÀÌÁî",
+		identifiedDescriptionName = {
+			"Skintight, form fitting clothing that allows easy movement.",
+			"Dex +1",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 50^000000",
+			"Level Requirement:^009900 45^000000",
+			"Jobs:^6666CC Archer^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65059] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Silver Robe",
+		identifiedResourceName = "½Ç¹ö·Îºê",
+		identifiedDescriptionName = {
+			"A robe knit out of silver thread.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 70^000000",
+			"Jobs:^6666CC Mage and Soul Linker^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65060] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Silver Robe",
+		identifiedResourceName = "½Ç¹ö·Îºê",
+		identifiedDescriptionName = {
+			"A robe knit out of silver thread.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 70^000000",
+			"Jobs:^6666CC Mage and Soul Linker^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65061] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Thief Clothes",
+		identifiedResourceName = "¾¾ÇÁÅ¬·Î½º",
+		identifiedDescriptionName = {
+			"Extremely light clothes outfitted with many pockets, making it handy for stashing stolen goods.",
+			"Agi +1",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC Thief and Ninja^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65062] = {
+		unidentifiedDisplayName = "Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Thief Clothes",
+		identifiedResourceName = "¾¾ÇÁÅ¬·Î½º",
+		identifiedDescriptionName = {
+			"Extremely light clothes outfitted with many pockets, making it handy for stashing stolen goods.",
+			"Agi +1",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC Thief and Ninja^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65063] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Full Plate Armor",
+		identifiedResourceName = "Ç®ÇÃ·¹ÀÌÆ®¾Æ¸Ó",
+		identifiedDescriptionName = {
+			"An extremely heavy piece of armor worn by members of the Legion.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 11^000000",
+			"Weight:^009900 550^000000",
+			"Level Requirement:^009900 70^000000",
+			"Jobs:^6666CC Crusader^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65064] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Full Plate Armor",
+		identifiedResourceName = "Ç®ÇÃ·¹ÀÌÆ®¾Æ¸Ó",
+		identifiedDescriptionName = {
+			"An extremely heavy piece of armor worn by members of the Legion.",
+			"Class:^6666CC Armor^000000",
+			"Defense:^0000FF 11^000000",
+			"Weight:^009900 550^000000",
+			"Level Requirement:^009900 70^000000",
+			"Jobs:^6666CC Crusader^000000"
+		},
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[65065] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Guard",
+		identifiedResourceName = "°¡µå",
+		identifiedDescriptionName = {
+			"A square shield that is small, yet effective in combat.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 3^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 1,
+		costume = false
+	},
+	[65066] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Guard",
+		identifiedResourceName = "°¡µå",
+		identifiedDescriptionName = {
+			"A square shield that is small, yet effective in combat.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 3^000000",
+			"Weight:^009900 30^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[65067] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Buckler",
+		identifiedResourceName = "¹öÅ¬·¯",
+		identifiedDescriptionName = {
+			"A rounded shield that readily absorbs impact from attacks.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000"
+		},
+		slotCount = 2,
+		ClassNum = 2,
+		costume = false
+	},
+	[65068] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Buckler",
+		identifiedResourceName = "¹öÅ¬·¯",
+		identifiedDescriptionName = {
+			"A rounded shield that readily absorbs impact from attacks.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000"
+		},
+		slotCount = 3,
+		ClassNum = 2,
+		costume = false
+	},
+	[65069] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Shield",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = {
+			"A well crafted shield which most kinds of attack cannot penetrate.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 130^000000",
+			"Jobs:^6666CC Swordman^000000"
+		},
+		slotCount = 2,
+		ClassNum = 3,
+		costume = false
+	},
+	[65070] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Shield",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = {
+			"A well crafted shield which most kinds of attack cannot penetrate.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 6^000000",
+			"Weight:^009900 130^000000",
+			"Jobs:^6666CC Swordman^000000"
+		},
+		slotCount = 3,
+		ClassNum = 3,
+		costume = false
+	},
+	[65071] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Mirror Shield",
+		identifiedResourceName = "¹Ì·¯½¯µå",
+		identifiedDescriptionName = {
+			"A shield with a surface constructed of mirror that might reflect harmful magic.",
+			"Mdef +5",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 100^000000",
+			"Jobs:^6666CC Swordman Class and Taekwon Master^000000"
+		},
+		slotCount = 2,
+		ClassNum = 4,
+		costume = false
+	},
+	[65072] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Mirror Shield",
+		identifiedResourceName = "¹Ì·¯½¯µå",
+		identifiedDescriptionName = {
+			"A shield with a surface constructed of mirror that might reflect harmful magic.",
+			"Mdef +5",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 100^000000",
+			"Jobs:^6666CC Swordman Class and Taekwon Master^000000"
+		},
+		slotCount = 3,
+		ClassNum = 4,
+		costume = false
+	},
+	[65073] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Arm Guard",
+		identifiedResourceName = "ÆÈ¸ñÅä½Ã",
+		identifiedDescriptionName = {
+			"A wrist protector, designed exclusively for the Ninja class, that is padded with a steel plate for increased defense and durability.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 5^000000",
+			"Weight:^009900 15^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC Ninja^000000"
+		},
+		slotCount = 2,
+		ClassNum = 1,
+		costume = false
+	},
+	[65074] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Arm Guard",
+		identifiedResourceName = "ÆÈ¸ñÅä½Ã",
+		identifiedDescriptionName = {
+			"A wrist protector, designed exclusively for the Ninja class, that is padded with a steel plate for increased defense and durability.",
+			"Class:^6666CC Shield^000000",
+			"Defense:^0000FF 5^000000",
+			"Weight:^009900 15^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC Ninja^000000"
+		},
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[65075] = {
+		unidentifiedDisplayName = "Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Hood",
+		identifiedResourceName = "ÈÄµå",
+		identifiedDescriptionName = {
+			"A simple, soft garment that covers the head and neck.",
+			"Class:^6666CC Garment^000000",
+			"Defense:^0000FF 1^000000",
+			"Weight:^009900 20^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65076] = {
+		unidentifiedDisplayName = "Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Muffler",
+		identifiedResourceName = "¸ÓÇÃ·¯",
+		identifiedDescriptionName = {
+			"A warm scarf that is worn around the neck and shoulders.",
+			"Class:^6666CC Garment^000000",
+			"Defense:^0000FF 2^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65077] = {
+		unidentifiedDisplayName = "Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Manteau",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = {
+			"A long, loose cape-like garment that protects its wearer from harsh weather.",
+			"Class:^6666CC Garment^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65078] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Sandals",
+		identifiedResourceName = "»÷µé",
+		identifiedDescriptionName = {
+			"Cute, feminine shoes that are a part of the standard schoolgirl's uniform.",
+			"Fortunately, these are unisex.",
+			"Class:^6666CC Footgear^000000",
+			"Defense:^0000FF 1^000000",
+			"Weight:^009900 20^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65079] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Shoes",
+		identifiedResourceName = "½´Áî",
+		identifiedDescriptionName = {
+			"A pair of shoes made of supple, high quality leather.",
+			"Class:^6666CC Footgear^000000",
+			"Defense:^0000FF 2^000000",
+			"Weight:^009900 40^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65080] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = {
+			"A pair of heavy leather boots, padded with Lunatic fur, that is suited to warriors.",
+			"Class:^6666CC Footgear^000000",
+			"Defense:^0000FF 4^000000",
+			"Weight:^009900 60^000000",
+			"Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65081] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Greaves",
+		identifiedResourceName = "±×¸®ºê",
+		identifiedDescriptionName = {
+			"Steel boots which offer dependable foot protection.",
+			"Class:^6666CC Footgear^000000",
+			"Defense:^0000FF 5^000000",
+			"Weight:^009900 75^000000",
+			"Level Requirement:^009900 65^000000",
+			"Jobs:^6666CC Knight and Crusader^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65082] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Ring",
+		identifiedResourceName = "¸µ",
+		identifiedDescriptionName = {
+			"A metal band worn on the finger which strangely increases its wearer's strength.",
+			"Str +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65083] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Ring",
+		identifiedResourceName = "¸µ",
+		identifiedDescriptionName = {
+			"A metal band worn on the finger which strangely increases its wearer's strength.",
+			"Str +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65084] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Earring",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = {
+			"Jewelry, worn on the earlobe, that increases its wearer's intelligence.",
+			"Int +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65085] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Earring",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = {
+			"Jewelry, worn on the earlobe, that increases its wearer's intelligence.",
+			"Int +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65086] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Necklace",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = {
+			"A necklace once worn by an ancient queen that enhances the vitality of whoever wears it.",
+			"Vit +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65087] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Necklace",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = {
+			"A necklace once worn by an ancient queen that enhances the vitality of whoever wears it.",
+			"Vit +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65088] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Glove",
+		identifiedResourceName = "±Û·¯ºê",
+		identifiedDescriptionName = {
+			"A specially made covering worn on the hands to improve one's grip on weapons.",
+			"Dex +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65089] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Glove",
+		identifiedResourceName = "±Û·¯ºê",
+		identifiedDescriptionName = {
+			"A specially made covering worn on the hands to improve one's grip on weapons.",
+			"Dex +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65090] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Brooch",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = {
+			"Mystic jewelry that attaches to clothing by means of a pin.",
+			"Agi +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65091] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Brooch",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = {
+			"Mystic jewelry that attaches to clothing by means of a pin.",
+			"Agi +2",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65092] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Clip",
+		identifiedResourceName = "Å¬¸³",
+		identifiedDescriptionName = {
+			"A versatile accessory that you can attach to pretty much anything.",
+			"MaxSP +10",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65093] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Rosary",
+		identifiedResourceName = "·ÎÀÚ¸®",
+		identifiedDescriptionName = {
+			"A string of beads used to count the number of repetitions that prayers are recited.",
+			"Luk +2",
+			"Mdef +5",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65094] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Rosary",
+		identifiedResourceName = "·ÎÀÚ¸®",
+		identifiedDescriptionName = {
+			"A string of beads used to count the number of repetitions that prayers are recited.",
+			"Luk +2",
+			"Mdef +5",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Level Requirement:^009900 20^000000",
+			"Jobs:^6666CC All except Novice^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65095] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Skull Ring",
+		identifiedResourceName = "ÇØ°ñ¹ÝÁö",
+		identifiedDescriptionName = {
+			"A weird ring adorned with a skull in which the words, ''^990000Forever, until death...^000000'' are engraved.",
+			"Giving this as a gift might send a mixed message.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65096] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Skull Ring",
+		identifiedResourceName = "ÇØ°ñ¹ÝÁö",
+		identifiedDescriptionName = {
+			"A weird ring adorned with a skull in which the words, ''^990000Forever, until death...^000000'' are engraved.",
+			"Giving this as a gift might send a mixed message.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65097] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Flower Ring",
+		identifiedResourceName = "²É¹ÝÁö",
+		identifiedDescriptionName = {
+			"A quaint, pretty ring made of wildflowers.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65098] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Flower Ring",
+		identifiedResourceName = "²É¹ÝÁö",
+		identifiedDescriptionName = {
+			"A quaint, pretty ring made of wildflowers.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65099] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Diamond Ring",
+		identifiedResourceName = "´ÙÀÌ¾Æ¹ÝÁö",
+		identifiedDescriptionName = {
+			"A ring adorned with a large ''diamond,'' the rock known to be a girl's best friend.",
+			"Sadly, these so-called diamonds fetch a hefty price.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[65100] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Diamond Ring",
+		identifiedResourceName = "´ÙÀÌ¾Æ¹ÝÁö",
+		identifiedDescriptionName = {
+			"A ring adorned with a large ''diamond,'' the rock known to be a girl's best friend.",
+			"Sadly, these so-called diamonds fetch a hefty price.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 10^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[65101] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "Unknown Item, can be identified by using a ^6666CCMagnifier^000000." },
+		identifiedDisplayName = "Belt",
+		identifiedResourceName = "º§Æ®",
+		identifiedDescriptionName = {
+			"A simple, very practical belt that has little fashion value.",
+			"Class:^6666CC Accessory^000000",
+			"Defense:^0000FF 0^000000",
+			"Weight:^009900 120^000000",
+			"Level Requirement:^009900 25^000000",
+			"Jobs:^6666CC All^000000"
+		},
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	-- End of socketed armor.
 }
 
 -- Table for Official Overrides

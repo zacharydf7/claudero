@@ -62,8 +62,9 @@ and exciting to see.
   Heart (armor, life), Stride (shoes, speed), Whisper (earring, spellcasting) and Star (pendant, fortune). Each has
   its own bonus pool, drops in the monster's tier with 1 to 3 bonuses, and works with the Artificer and Salvager.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
-  potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions drop often enough to carry
-  a hunt early on, and Magnifiers nearly as often as gear, so finds can be identified in the field.
+  potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
+  Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.
+  Magnifiers drop nearly as often as gear, so finds can be identified in the field.
 
 ## Elites
 
@@ -126,8 +127,11 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 - The Card Fuser turns a plain weapon of a recipe's family with its cards in order from the first slot into a named
   fused weapon: its own item with a stronger base's stats and sprite, the cards' bonuses and a bigger one of its own.
   It keeps the weapon's refine. Fused weapons never drop, and the Artificer won't change them.
-- Cheap weapons have the most slots, so card fusion turns plain early bases into endgame-worthy weapons. Fused armor
-  needs a way to add slots first, since the loot's armor has none.
+- Cheap weapons have the most slots, so card fusion turns plain early bases into endgame-worthy weapons.
+- The loot's armor has no slots, so the Socket Shard, like Path of Exile's Jeweller's Orb, opens one at a time at the
+  Artificer: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
+  bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per
+  slot count, using the official one-slot item where there is one. Socketed armor makes room for fused armor.
 
 ## Acts
 
@@ -161,7 +165,7 @@ Not built yet; noted so they aren't lost, and to be fleshed out over time.
 
 ### Itemization
 
-- Next: fused armor, with a socketing service first. Unique charms with mechanics of their own could follow.
+- Next: fused armor, now that the Socket Shard opens slots in armor. Unique charms with mechanics of their own could follow.
 - A reliquary, like Diablo 3's Kanai's Cube: sacrificing a unique teaches its mechanic for good, and a player keeps
   up to three active, one each from a weapon, an armor piece and an accessory (Emberfang's explosions with
   Gravedigger's skeletons and the Featherweight Bandana's Increase AGI, say). It gives duplicate uniques a use and
