@@ -1,0 +1,369 @@
+"""The skill uniques: one or more for every skill a build can grow around, each changing how the skill plays rather
+than only how hard it hits. deploy/uniques/build.py writes them into the game; see its docstring for where.
+
+Each Unique has:
+- id: from 61104 up, after the hand-written uniques;
+- name, and base: the official item whose stats, sprite, jobs and own bonuses it keeps;
+- level: the lowest monster level that drops it, which is also its level requirement. A skill's unique drops from
+  around the level the skill can be learned;
+- skills: the skills it builds around, for UNIQUES.md;
+- flavor: one line of text under its name;
+- effects: (description line, item script line) pairs, either of which can be None. In a script line, EVENT calls
+  its F_UniqueEvent case (event) and EVENT:<n> calls it with <n> as the second argument;
+- rolls: (random option, min, max) for its rolled bonuses (db/import/item_randomopt_db.yml);
+- event: the body of its case in F_UniqueEvent (npc/custom/uniques.txt). An on-skill trigger (autobonus3) sets
+  @skilltarget, @skillx and @skilly to where the skill landed;
+- kill: code run when its wearer kills a monster, with the corpse at .@x, .@y on .@map$;
+- labels: more labels for the Uniques NPC, for effects that run on a timer.
+"""
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Unique:
+    id: int
+    name: str
+    base: int
+    level: int
+    skills: list
+    flavor: str
+    effects: list
+    rolls: list
+    event: str = ''
+    kill: str = ''
+    labels: str = ''
+
+
+def lv(skill, least=1):
+    """Script for the wearer's level in a skill, at least <least>."""
+    return 'max(%d, getskilllv("%s"))' % (least, skill)
+
+
+def area(skill, level, cells, most):
+    """Event code casting the skill on up to <most> more monsters within <cells> of where the triggering skill hit."""
+    return ('callfunc "F_UniqueAreaCast", "%s", %s,\n\t@skillx, @skilly, %d, %d, @skilltarget;'
+            % (skill, level, cells, most))
+
+
+UNIQUES = [
+    # Mage
+    Unique(61104, "Emberwarden's Rod", 1601, 15, ['MG_FIREWALL'], 'The tip never quite stops smoldering.', [
+        ('Fire Wall cast time -50%', 'bonus2 bCastrate,"MG_FIREWALL",-50;'),
+        ('Fire Wall SP cost -30%', 'bonus2 bSkillUseSPrate,"MG_FIREWALL",30;'),
+        ('Monsters burned by your Fire Wall have a 10% chance to burst, casting Fire Ball Lv 5 on them',
+         'autobonus3 "{}",100,1,"MG_FIREWALL",EVENT;'),
+    ], [(6, 3, 6), (14, 4, 8), (170, 4, 8)],
+        event='uniquecast "MG_FIREBALL", 5, @skilltarget;'),
+    Unique(61105, 'Eye of the Storm', 2232, 20, ['MG_THUNDERSTORM'], 'It is always quiet right under it.', [
+        ('Thunderstorm follows you: after you cast it, it strikes around you twice more, a second apart',
+         'autobonus3 "{}",1000,1,"MG_THUNDERSTORM",EVENT;'),
+        ('Thunderstorm cast time -30%', 'bonus2 bCastrate,"MG_THUNDERSTORM",-30;'),
+    ], [(6, 3, 6), (7, 3, 6), (2, 40, 80)],
+        event='@stormfollow = 2;\ndeltimer "Uniques::OnStormFollow";\naddtimer 1000, "Uniques::OnStormFollow";',
+        labels='''// Eye of the Storm: Thunderstorm strikes around the wearer again, once a second.
+OnStormFollow:
+	if (isdead() || !isequipped(61105) || @stormfollow <= 0)
+		end;
+	@stormfollow--;
+	getmapxy(.@map$, .@x, .@y);
+	uniquecastpos "MG_THUNDERSTORM", %s, .@x, .@y;
+	if (@stormfollow > 0)
+		addtimer 1000, "Uniques::OnStormFollow";
+	end;''' % lv('MG_THUNDERSTORM')),
+    Unique(61106, "Gorgon's Earring", 2602, 20, ['MG_STONECURSE'], "Don't look at it too long.", [
+        ('Skills need no gemstones', 'bonus bNoGemStone;'),
+        ('Stone Curse spreads to every monster within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"MG_STONECURSE",EVENT;'),
+        ('Magic damage against Earth monsters +15%', 'bonus2 bMagicAddEle,Ele_Earth,15;'),
+    ], [(6, 3, 6), (7, 3, 6), (19, 8, 15)],
+        event=area('MG_STONECURSE', lv('MG_STONECURSE'), 2, 8)),
+    Unique(61107, 'Capacitor Robe', 2332, 20, ['MG_ENERGYCOAT'], "It hums when you're angry.", [
+        ('Max SP +10%', 'bonus bMaxSPrate,10;'),
+        ('Energy Coat costs no SP', 'bonus2 bSkillUseSPrate,"MG_ENERGYCOAT",100;'),
+        ('While Energy Coat is on, attacks against you have a 20% chance to discharge Lightning Bolt Lv 5 at a '
+         'nearby monster', 'autobonus2 "{}",200,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(6, 3, 6), (2, 50, 100), (12, 10, 20)],
+        event='''if (!getstatus(SC_ENERGYCOAT))
+	break;
+getmapxy(.@map$, .@x, .@y);
+.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 7);
+if (.@target)
+	uniquecast "MG_LIGHTNINGBOLT", 5, .@target;'''),
+
+    # Archer
+    Unique(61108, 'Ricochet Bow', 1704, 10, ['AC_CHARGEARROW'], 'Every arrow comes back with a friend.', [
+        ('Arrow Repel has no cast time', 'bonus2 bCastrate,"AC_CHARGEARROW",-100;'),
+        ('Arrow Repel rains an Arrow Shower where its target lands', 'autobonus3 "{}",1000,1,"AC_CHARGEARROW",EVENT;'),
+        ('When a monster hits you in melee, 10% chance to cast Arrow Repel on it',
+         'bonus5 bAutoSpellWhenHit,"AC_CHARGEARROW",1,100,BF_WEAPON|BF_SHORT,1;'),
+    ], [(7, 2, 4), (4, 2, 4), (166, 3, 6)],
+        event='uniquecastpos "AC_SHOWER", %s, @skillx, @skilly;' % lv('AC_SHOWER', 5)),
+    Unique(61109, "Falconer's Focus", 2604, 15, ['AC_CONCENTRATION'], 'Hold your breath. Hold it longer.', [
+        ('Improve Concentration costs no SP', 'bonus2 bSkillUseSPrate,"AC_CONCENTRATION",100;'),
+        ('Kills renew Improve Concentration', None),
+        ('While Improve Concentration is on, attacks have a 10% chance to cast Double Strafe at your level',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+    ], [(7, 2, 4), (4, 2, 4), (18, 5, 10)],
+        event='if (getstatus(SC_CONCENTRATE))\n\tuniquecast "AC_DOUBLE", %s;' % lv('AC_DOUBLE'),
+        kill='if (getstatus(SC_CONCENTRATE))\n\tuniquecast "AC_CONCENTRATION", getstatus(SC_CONCENTRATE, 1), '
+             'getcharid(3);'),
+
+    # Acolyte
+    Unique(61110, 'Benediction Bell', 1504, 10, ['AL_BLESSING', 'AL_INCAGI'],
+           'It rings once for every prayer answered.', [
+        ('Blessing also casts Kyrie Eleison Lv 5 on its target', 'autobonus3 "{}",1000,1,"AL_BLESSING",EVENT:1;'),
+        ('Increase AGI also casts Heal at your level on its target', 'autobonus3 "{}",1000,1,"AL_INCAGI",EVENT:2;'),
+        ('Blessing and Increase AGI SP cost -50%',
+         'bonus2 bSkillUseSPrate,"AL_BLESSING",50;\nbonus2 bSkillUseSPrate,"AL_INCAGI",50;'),
+    ], [(6, 2, 4), (5, 2, 4), (168, 4, 8)],
+        event='''if (getunittype(@skilltarget) != BL_PC)
+	break;
+if (getarg(1) == 1)
+	uniquecast "PR_KYRIE", 5, @skilltarget;
+else
+	uniquecast "AL_HEAL", %s, @skilltarget;''' % lv('AL_HEAL')),
+    Unique(61111, "Seraph's Vestment", 2325, 15, ['AL_ANGELUS'], 'It sings faintly when the wearer does.', [
+        ('Angelus also restores 10% of HP and 5% of SP to you and your party nearby, and raises their Max HP by 10% '
+         'for 60 seconds', 'autobonus3 "{}",1000,1,"AL_ANGELUS",EVENT;'),
+    ], [(5, 2, 4), (9, 3, 6), (6, 2, 4)],
+        event='''.@n = callfunc("F_UniqueAllies", 7, .@ally);
+for (.@i = 0; .@i < .@n; .@i++) {
+	percentheal 10, 5, .@ally[.@i];
+	bonus_script "{ bonus bMaxHPrate,10; }", 60, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+}'''),
+    Unique(61112, 'Sloth Censer', 1604, 15, ['AL_DECAGI'], 'Its smoke settles on everything and makes it tired.', [
+        ('Decrease AGI has no cast time', 'bonus2 bCastrate,"AL_DECAGI",-100;'),
+        ('Decrease AGI also slows every monster within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"AL_DECAGI",EVENT;'),
+    ], [(6, 2, 4), (7, 2, 4), (12, 10, 20)],
+        event=area('AL_DECAGI', lv('AL_DECAGI'), 3, 8)),
+    Unique(61113, 'Crucible Rosary', 2608, 15, ['AL_CRUCIS'], 'Hold it up and the dead remember they are dead.', [
+        ('Signum Crucis sears: every Undead or Demon monster within 7 cells is struck by Holy Light',
+         'autobonus3 "{}",1000,1,"AL_CRUCIS",EVENT;'),
+        ('Holy Light damage +50%', 'bonus2 bSkillAtk,"AL_HOLYLIGHT",50;'),
+        ('Damage against Undead and Demon monsters +10%',
+         'bonus2 bAddRace,RC_Undead,10;\nbonus2 bAddRace,RC_Demon,10;\nbonus2 bMagicAddRace,RC_Undead,10;\n'
+         'bonus2 bMagicAddRace,RC_Demon,10;'),
+    ], [(6, 2, 4), (8, 2, 4), (168, 4, 8)],
+        event='''getmapxy(.@map$, .@x, .@y);
+.@n = getareaunits(BL_MOB, .@map$, .@x - 7, .@y - 7, .@x + 7, .@y + 7, .@gid);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gid[.@i], .@unit;
+	.@race = getmonsterinfo(.@unit[UMOB_CLASS], MOB_RACE);
+	if (.@unit[UMOB_HP] > 0 && (.@race == RC_UNDEAD || .@race == RC_DEMON))
+		uniquecast "AL_HOLYLIGHT", 1, .@gid[.@i];
+}'''),
+    Unique(61114, 'Windward Cloak', 2501, 15, ['AL_PNEUMA'], 'Arrows bend around it like water around a stone.', [
+        ('When hit by a ranged attack, 15% chance to cast Pneuma on yourself',
+         'bonus5 bAutoSpellWhenHit,"AL_PNEUMA",1,150,BF_WEAPON|BF_LONG,0;'),
+        ('Pneuma costs no SP', 'bonus2 bSkillUseSPrate,"AL_PNEUMA",100;'),
+        ('Ranged physical damage taken -10%', 'bonus bLongAtkDef,10;'),
+    ], [(5, 2, 4), (22, 4, 8), (1, 80, 150)]),
+
+    # Thief
+    Unique(61115, 'Desert Wind Kerchief', 2211, 10, ['TF_SPRINKLESAND'],
+           'Still full of sand from somewhere far away.', [
+        ('Enables Sand Attack Lv 1', 'skill "TF_SPRINKLESAND",1;'),
+        ('Sand Attack sprays every monster within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"TF_SPRINKLESAND",EVENT;'),
+        ('Sand Attack always blinds', 'bonus3 bAddEffOnSkill,"TF_SPRINKLESAND",Eff_Blind,10000;'),
+        ('Sand Attack damage +100%', 'bonus2 bSkillAtk,"TF_SPRINKLESAND",100;'),
+    ], [(4, 2, 4), (7, 2, 4), (24, 2, 4)],
+        event=area('TF_SPRINKLESAND', 1, 2, 8)),
+
+    # Knight
+    Unique(61116, 'Homing Javelin', 1407, 35, ['KN_SPEARBOOMERANG'], 'Throw it hard enough and it remembers the way.', [
+        ('Spear Boomerang ricochets to up to 2 more monsters within 4 cells of its target',
+         'autobonus3 "{}",1000,1,"KN_SPEARBOOMERANG",EVENT;'),
+        ('Spear Boomerang SP cost -50%', 'bonus2 bSkillUseSPrate,"KN_SPEARBOOMERANG",50;'),
+    ], [(3, 4, 7), (7, 4, 7), (17, 15, 25)],
+        event=area('KN_SPEARBOOMERANG', lv('KN_SPEARBOOMERANG'), 4, 2)),
+    Unique(61117, 'Riposte Blade', 1126, 35, ['KN_AUTOCOUNTER'], 'It prefers to answer rather than ask.', [
+        ('When a monster hits you in melee, 10% chance to cast Counter Attack Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"KN_AUTOCOUNTER",5,100,BF_WEAPON|BF_SHORT,0;'),
+        ('Each counter follows through with Bowling Bash at your level (at least Lv 5)',
+         'autobonus3 "{}",1000,1,"KN_AUTOCOUNTER",EVENT;'),
+        ('Counter Attack costs no SP', 'bonus2 bSkillUseSPrate,"KN_AUTOCOUNTER",100;'),
+    ], [(3, 4, 7), (5, 4, 7), (24, 4, 8)],
+        event='if (@skilltarget != getcharid(3))\n\tuniquecast "KN_BOWLINGBASH", %s, @skilltarget;'
+              % lv('KN_BOWLINGBASH', 5)),
+    Unique(61118, 'Ramhorn Lance', 1410, 40, ['KN_CHARGEATK'],
+           'It was built for one thing, and that thing is forward.', [
+        ('Enables Charge Attack Lv 1', 'skill "KN_CHARGEATK",1;'),
+        ('Charge Attack has no cast time', 'bonus2 bCastrate,"KN_CHARGEATK",-100;'),
+        ('Charge Attack ends in a Magnum Break Lv 10 where you land', 'autobonus3 "{}",1000,1,"KN_CHARGEATK",EVENT;'),
+    ], [(3, 4, 7), (4, 4, 7), (17, 15, 30)],
+        event='uniquecast "SM_MAGNUM", 10, getcharid(3);'),
+
+    # Wizard
+    Unique(61119, 'Kindler Wand', 1610, 40, ['WZ_FIREPILLAR'],
+           'Wherever something dies near it, something else catches.', [
+        ('Skills need no gemstones', 'bonus bNoGemStone;'),
+        ('Fire Pillar cast time -50%', 'bonus2 bCastrate,"WZ_FIREPILLAR",-50;'),
+        ('Monsters you kill have a 30% chance to leave a Fire Pillar where they fall', None),
+    ], [(6, 4, 7), (7, 4, 7), (14, 5, 10)],
+        kill='if (rand(100) < 30)\n\tuniquecastpos "WZ_FIREPILLAR", %s, .@x, .@y;' % lv('WZ_FIREPILLAR', 5)),
+    Unique(61120, 'Sunflare Hat', 2220, 35, ['MG_SIGHT', 'WZ_SIGHTRASHER', 'WZ_SIGHTBLASTER'],
+           'It burns brighter the darker it gets.', [
+        ('Sightrasher lights Sight again, so it can be cast back to back',
+         'autobonus3 "{}",1000,1,"WZ_SIGHTRASHER",EVENT;'),
+        ('Sightrasher SP cost -30%', 'bonus2 bSkillUseSPrate,"WZ_SIGHTRASHER",30;'),
+        ('Sight Blaster has no cast time', 'bonus2 bCastrate,"WZ_SIGHTBLASTER",-100;'),
+        ('When a monster hits you in melee, 10% chance to cast Sightrasher Lv 5',
+         'bonus5 bAutoSpellWhenHit,"WZ_SIGHTRASHER",5,100,BF_WEAPON|BF_SHORT,0;'),
+    ], [(6, 4, 7), (7, 4, 7), (19, 15, 25)],
+        event='uniquecast "MG_SIGHT", 1, getcharid(3);'),
+    Unique(61121, "Tidecaller's Staff", 1607, 40, ['WZ_WATERBALL'], "Wherever it's carried, the ground gets damp.", [
+        ('Cold Bolt and Frost Diver flood the ground under you (Deluge Lv 3), so Water Ball always has water',
+         'autobonus3 "{}",1000,1,"MG_COLDBOLT",EVENT;\nautobonus3 "{}",1000,1,"MG_FROSTDIVER",EVENT;'),
+        ('Water Ball has no cast time', 'bonus2 bCastrate,"WZ_WATERBALL",-100;'),
+        ('Water magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Water,10;'),
+    ], [(6, 4, 7), (14, 5, 10), (222, 5, 10)],
+        event='getmapxy(.@map$, .@x, .@y);\nuniquecastpos "SA_DELUGE", 3, .@x, .@y;'),
+    Unique(61122, 'Rimeward Hood', 2503, 35, ['WZ_ICEWALL'], 'The cold comes off it in sheets.', [
+        ('When a monster hits you in melee, 10% chance to entomb it in an Ice Wall Lv 5',
+         'bonus5 bAutoSpellWhenHit,"WZ_ICEWALL",5,100,BF_WEAPON|BF_SHORT,1;'),
+        ('Ice Wall costs no SP', 'bonus2 bSkillUseSPrate,"WZ_ICEWALL",100;'),
+        ('Damage taken from Water attacks -20%', 'bonus2 bSubEle,Ele_Water,20;'),
+    ], [(5, 4, 7), (9, 5, 8), (21, 3, 6)]),
+    Unique(61123, 'Winterheart Amulet', 2603, 40, ['WZ_FROSTNOVA'],
+           "It's colder at the center than anything has a right to be.", [
+        ('Frost Nova has no cast time', 'bonus2 bCastrate,"WZ_FROSTNOVA",-100;'),
+        ('When a monster hits you in melee, 10% chance to cast Frost Nova Lv 5',
+         'bonus5 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,100,BF_WEAPON|BF_SHORT,0;'),
+        ('Magic damage against Water monsters (and frozen ones) +20%', 'bonus2 bMagicAddEle,Ele_Water,20;'),
+    ], [(6, 4, 7), (21, 3, 6), (10, 5, 10)]),
+
+    # Hunter
+    Unique(61124, "Sapper's Belt", 2627, 35, ['HT_LANDMINE', 'HT_BLASTMINE', 'HT_CLAYMORETRAP', 'HT_FREEZINGTRAP'],
+           'Every pocket clicks.', [
+        ('Placing a Land Mine, Blast Mine, Claymore Trap or Freezing Trap scatters 2 free Land Mines around it',
+         'autobonus3 "{}",1000,1,"HT_LANDMINE",EVENT;\nautobonus3 "{}",1000,1,"HT_BLASTMINE",EVENT;\n'
+         'autobonus3 "{}",1000,1,"HT_CLAYMORETRAP",EVENT;\nautobonus3 "{}",1000,1,"HT_FREEZINGTRAP",EVENT;'),
+    ], [(7, 4, 7), (6, 4, 7), (4, 4, 7)],
+        event='''getmapxy(.@map$, .@x, .@y);
+for (.@k = 0; .@k < 2; .@k++) {
+	.@mx = @skillx + rand(-2, 2);
+	.@my = @skilly + rand(-2, 2);
+	if (checkcell(.@map$, .@mx, .@my, cell_chkpass))
+		uniquecastpos "HT_LANDMINE", %s, .@mx, .@my;
+}''' % lv('HT_LANDMINE', 3)),
+    Unique(61125, 'Phantom Quiver', 2605, 35, ['HT_PHANTASMIC'], 'It is always full, and nobody has ever filled it.', [
+        ('Enables Phantasmic Arrow Lv 1', 'skill "HT_PHANTASMIC",1;'),
+        ('Phantasmic Arrow splits, also striking up to 2 more monsters within 5 cells of its target',
+         'autobonus3 "{}",1000,1,"HT_PHANTASMIC",EVENT;'),
+        ('Phantasmic Arrow damage +50%', 'bonus2 bSkillAtk,"HT_PHANTASMIC",50;'),
+    ], [(7, 4, 7), (4, 4, 7), (166, 5, 10)],
+        event=area('HT_PHANTASMIC', 1, 5, 2)),
+
+    # Priest
+    Unique(61126, 'Hymnal of Plenty', 1551, 40, ['PR_MAGNIFICAT', 'PR_GLORIA', 'PR_IMPOSITIO'],
+           'Every page is a different blessing, and all of them are for you.', [
+        ('Casting Magnificat, Gloria or Impositio Manus also casts the other two at Lv 5 on you',
+         'autobonus3 "{}",1000,1,"PR_MAGNIFICAT",EVENT:1;\nautobonus3 "{}",1000,1,"PR_GLORIA",EVENT:2;\n'
+         'autobonus3 "{}",1000,1,"PR_IMPOSITIO",EVENT:3;'),
+        ('Healing skills +10%', 'bonus bHealPower,10;'),
+    ], [(6, 4, 7), (168, 8, 15), (10, 5, 10)],
+        event='''if (getarg(1) != 1)
+	uniquecast "PR_MAGNIFICAT", 5, getcharid(3);
+if (getarg(1) != 2)
+	uniquecast "PR_GLORIA", 5, getcharid(3);
+if (getarg(1) != 3)
+	uniquecast "PR_IMPOSITIO", 5, getcharid(3);'''),
+    Unique(61127, 'Seal of Judgment', 2607, 40, ['PR_LEXAETERNA'], 'It writes the sentence before the trial.', [
+        ('Lex Aeterna has no cast time and costs 50% less SP',
+         'bonus2 bCastrate,"PR_LEXAETERNA",-100;\nbonus2 bSkillUseSPrate,"PR_LEXAETERNA",50;'),
+        ('Lex Aeterna also marks every monster within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"PR_LEXAETERNA",EVENT;'),
+    ], [(6, 4, 7), (7, 4, 7), (170, 5, 10)],
+        event=area('PR_LEXAETERNA', 1, 2, 8)),
+    Unique(61128, 'Font Mace', 1513, 40, ['PR_ASPERSIO'], "It's always wet, and it always smells of incense.", [
+        ('Aspersio also blesses the weapons of your party nearby',
+         'autobonus3 "{}",1000,1,"PR_ASPERSIO",EVENT;'),
+        ('Kills while Aspersio is on you make it last 10 seconds longer', None),
+        ('Damage against Undead and Demon monsters +15%',
+         'bonus2 bAddRace,RC_Undead,15;\nbonus2 bAddRace,RC_Demon,15;'),
+    ], [(3, 4, 7), (6, 4, 7), (17, 15, 25)],
+        event='''.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	if (.@gid[.@i] != getcharid(3))
+		uniquecast "PR_ASPERSIO", %s, .@gid[.@i];''' % lv('PR_ASPERSIO'),
+        kill='if (getstatus(SC_ASPERSIO))\n\tsc_start SC_ASPERSIO, getstatus(SC_ASPERSIO, 5) + 10000, '
+             'getstatus(SC_ASPERSIO, 1);'),
+
+    # Blacksmith
+    Unique(61129, "Smithlord's Apron", 2329, 35, ['BS_ADRENALINE', 'BS_WEAPONPERFECT', 'BS_OVERTHRUST'],
+           "It's been closer to the fire than most things survive.", [
+        ('Casting Adrenaline Rush, Weapon Perfection or Power-Thrust also casts the other two at Lv 5',
+         'autobonus3 "{}",1000,1,"BS_ADRENALINE",EVENT:1;\nautobonus3 "{}",1000,1,"BS_WEAPONPERFECT",EVENT:2;\n'
+         'autobonus3 "{}",1000,1,"BS_OVERTHRUST",EVENT:3;'),
+        ('Your weapon never breaks, even under Power-Thrust', 'bonus bUnbreakableWeapon;'),
+    ], [(3, 4, 7), (5, 4, 7), (17, 15, 30)],
+        event='''if (getarg(1) != 1)
+	uniquecast "BS_ADRENALINE", 5, getcharid(3);
+if (getarg(1) != 2)
+	uniquecast "BS_WEAPONPERFECT", 5, getcharid(3);
+if (getarg(1) != 3)
+	uniquecast "BS_OVERTHRUST", 5, getcharid(3);'''),
+
+    # Assassin
+    Unique(61130, "Plaguebearer's Katar", 1250, 40, ['AS_SPLASHER', 'AS_VENOMDUST'],
+           'Every edge sweats something green.', [
+        ('Skills need no gemstones', 'bonus bNoGemStone;'),
+        ('Venom Splasher also leaves a Venom Dust cloud under its target',
+         'autobonus3 "{}",1000,1,"AS_SPLASHER",EVENT;'),
+        ('10% chance to poison the target when attacking', 'bonus2 bAddEff,Eff_Poison,1000;'),
+    ], [(4, 4, 7), (3, 4, 7), (164, 8, 15)],
+        event='uniquecastpos "AS_VENOMDUST", %s, @skillx, @skilly;' % lv('AS_VENOMDUST')),
+
+    # Crusader
+    Unique(61131, 'Mirrorguard Buckler', 2103, 40, ['CR_REFLECTSHIELD'], 'It hits back harder than it was hit.', [
+        ('Shield Reflect costs no SP', 'bonus2 bSkillUseSPrate,"CR_REFLECTSHIELD",100;'),
+        ('While Shield Reflect is on, attacks against you have a 15% chance to throw Shield Boomerang at a monster '
+         'near you', 'autobonus2 "{}",150,1,BF_WEAPON,EVENT;'),
+    ], [(5, 4, 7), (20, 4, 8), (9, 5, 8)],
+        event='''if (!getstatus(SC_REFLECTSHIELD))
+	break;
+getmapxy(.@map$, .@x, .@y);
+.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 3);
+if (.@target)
+	uniquecast "CR_SHIELDBOOMERANG", %s, .@target;''' % lv('CR_SHIELDBOOMERANG', 3)),
+    Unique(61132, "Zealot's Partizan", 1457, 40, ['CR_SPEARQUICKEN'], 'It moves faster when it believes.', [
+        ('While Spear Quicken is on, attacks have a 10% chance to cast Holy Cross at your level',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+        ('Kills while Spear Quicken is on make it last 5 seconds longer', None),
+    ], [(3, 4, 7), (4, 4, 7), (17, 15, 30)],
+        event='if (getstatus(SC_SPEARQUICKEN))\n\tuniquecast "CR_HOLYCROSS", %s;' % lv('CR_HOLYCROSS'),
+        kill='if (getstatus(SC_SPEARQUICKEN))\n\tsc_start SC_SPEARQUICKEN, getstatus(SC_SPEARQUICKEN, 5) + 5000, '
+             'getstatus(SC_SPEARQUICKEN, 1);'),
+]
+
+# Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.
+HAND_WRITTEN = {'MG_SAFETYWALL': ['Ironwood Staff'], 'PR_SANCTUARY': ['Robe of the Pilgrim Saint'],
+                'KN_TWOHANDQUICKEN': ['Ruinous Claymore'], 'WZ_METEOR': ['Starlight Pendant'],
+                'AS_SONICBLOW': ['Ninefold Katar'], 'AL_HEAL': ['Rosary of Mercy'], 'SM_MAGNUM': ['Pulseheart Charm']}
+
+# The skills a build can grow around, by class, that UNIQUES.md tracks.
+TARGETS = {
+    'Swordman': ['SM_BASH', 'SM_PROVOKE', 'SM_MAGNUM', 'SM_ENDURE'],
+    'Mage': ['MG_NAPALMBEAT', 'MG_SOULSTRIKE', 'MG_COLDBOLT', 'MG_FIREBOLT', 'MG_LIGHTNINGBOLT', 'MG_FROSTDIVER',
+             'MG_FIREBALL', 'MG_FIREWALL', 'MG_THUNDERSTORM', 'MG_SAFETYWALL', 'MG_STONECURSE', 'MG_ENERGYCOAT'],
+    'Archer': ['AC_DOUBLE', 'AC_SHOWER', 'AC_CHARGEARROW', 'AC_CONCENTRATION'],
+    'Acolyte': ['AL_HEAL', 'AL_HOLYLIGHT', 'AL_BLESSING', 'AL_INCAGI', 'AL_DECAGI', 'AL_ANGELUS', 'AL_CRUCIS',
+                'AL_PNEUMA'],
+    'Merchant': ['MC_MAMMONITE', 'MC_CARTREVOLUTION'],
+    'Thief': ['TF_STEAL', 'TF_HIDING', 'TF_POISON', 'TF_BACKSLIDING', 'TF_SPRINKLESAND'],
+    'Knight': ['KN_PIERCE', 'KN_BRANDISHSPEAR', 'KN_SPEARSTAB', 'KN_SPEARBOOMERANG', 'KN_BOWLINGBASH',
+               'KN_TWOHANDQUICKEN', 'KN_AUTOCOUNTER', 'KN_CHARGEATK'],
+    'Wizard': ['WZ_FIREPILLAR', 'WZ_SIGHTRASHER', 'WZ_METEOR', 'WZ_JUPITEL', 'WZ_VERMILION', 'WZ_WATERBALL',
+               'WZ_ICEWALL', 'WZ_FROSTNOVA', 'WZ_STORMGUST', 'WZ_EARTHSPIKE', 'WZ_HEAVENDRIVE', 'WZ_QUAGMIRE',
+               'WZ_SIGHTBLASTER'],
+    'Hunter': ['HT_LANDMINE', 'HT_BLASTMINE', 'HT_CLAYMORETRAP', 'HT_FREEZINGTRAP', 'HT_BLITZBEAT',
+               'HT_PHANTASMIC'],
+    'Priest': ['PR_SANCTUARY', 'PR_KYRIE', 'PR_MAGNIFICAT', 'PR_GLORIA', 'PR_IMPOSITIO', 'PR_ASPERSIO',
+               'PR_LEXAETERNA', 'PR_LEXDIVINA', 'PR_TURNUNDEAD', 'PR_MAGNUS'],
+    'Blacksmith': ['BS_HAMMERFALL', 'BS_ADRENALINE', 'BS_WEAPONPERFECT', 'BS_OVERTHRUST'],
+    'Assassin': ['AS_CLOAKING', 'AS_SONICBLOW', 'AS_GRIMTOOTH', 'AS_VENOMDUST', 'AS_SPLASHER'],
+    'Crusader': ['CR_SHIELDCHARGE', 'CR_SHIELDBOOMERANG', 'CR_REFLECTSHIELD', 'CR_HOLYCROSS', 'CR_GRANDCROSS',
+                 'CR_SPEARQUICKEN'],
+}

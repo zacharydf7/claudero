@@ -20412,6 +20412,8 @@ BUILDIN_FUNC(uniquecast)
 	t_tick tick = gettick();
 	casting = true;
 	sd->state.autocast = 1;
+	// The uniques' on-skill effects (npc/custom/uniques.txt) read this to leave their own casts alone.
+	pc_setreg(sd, add_str("@uniquecast"), 1);
 #ifndef RENEWAL
 	skill_toggle_magicpower(sd, skill_id);
 #endif
@@ -20427,6 +20429,7 @@ BUILDIN_FUNC(uniquecast)
 			break;
 	}
 	sd->state.autocast = 0;
+	pc_setreg(sd, add_str("@uniquecast"), 0);
 	casting = false;
 	return SCRIPT_CMD_SUCCESS;
 }

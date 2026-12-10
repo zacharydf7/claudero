@@ -61,6 +61,14 @@ Body:
         Price: 100
       - Item: Volatile_Pestle
         Price: 100
+      - Item: Ricochet_Bow
+        Price: 100
+      - Item: Benediction_Bell
+        Price: 100
+      - Item: Emberwardens_Rod
+        Price: 125
+      - Item: Sloth_Censer
+        Price: 125
       - Item: Coinsplitter
         Price: 150
       - Item: Duelists_Rapier
@@ -83,6 +91,10 @@ Body:
         Price: 200
       - Item: Wyrmspine_Pike
         Price: 200
+      - Item: Homing_Javelin
+        Price: 225
+      - Item: Riposte_Blade
+        Price: 225
       - Item: Butchers_Cleaver
         Price: 250
       - Item: Choirmasters_Lute
@@ -104,6 +116,20 @@ Body:
       - Item: Tome_of_Quakes
         Price: 250
       - Item: Whispering_Grimoire
+        Price: 250
+      - Item: Ramhorn_Lance
+        Price: 250
+      - Item: Kindler_Wand
+        Price: 250
+      - Item: Tidecallers_Staff
+        Price: 250
+      - Item: Hymnal_of_Plenty
+        Price: 250
+      - Item: Font_Mace
+        Price: 250
+      - Item: Plaguebearers_Katar
+        Price: 250
+      - Item: Zealots_Partizan
         Price: 250
       - Item: Anvilheart
         Price: 300
@@ -170,12 +196,28 @@ Body:
         Price: 100
       - Item: Thornhide_Jacket
         Price: 100
+      - Item: Desert_Wind_Kerchief
+        Price: 100
+      - Item: Seraphs_Vestment
+        Price: 125
+      - Item: Windward_Cloak
+        Price: 125
       - Item: Owl_Eye_Shades
         Price: 150
       - Item: Plague_Doctors_Mask
         Price: 150
+      - Item: Eye_of_the_Storm
+        Price: 150
+      - Item: Capacitor_Robe
+        Price: 150
       - Item: Silent_Order_Cowl
         Price: 200
+      - Item: Sunflare_Hat
+        Price: 225
+      - Item: Rimeward_Hood
+        Price: 225
+      - Item: Smithlords_Apron
+        Price: 225
       - Item: Berserkers_Visage
         Price: 250
       - Item: Hundred_Steps_Boots
@@ -183,6 +225,8 @@ Body:
       - Item: Bulwark_Of_Dawn
         Price: 250
       - Item: Exiles_Plate
+        Price: 250
+      - Item: Mirrorguard_Buckler
         Price: 250
       - Item: Mitre_Of_Absolution
         Price: 300
@@ -251,6 +295,20 @@ Body:
         Price: 100
       - Item: Sparkfang_Charm
         Price: 100
+      - Item: Falconers_Focus
+        Price: 125
+      - Item: Crucible_Rosary
+        Price: 125
+      - Item: Gorgons_Earring
+        Price: 150
+      - Item: Sappers_Belt
+        Price: 225
+      - Item: Phantom_Quiver
+        Price: 225
+      - Item: Winterheart_Amulet
+        Price: 250
+      - Item: Seal_of_Judgment
+        Price: 250
   # Set items
   - Tab: Rental
     Items:

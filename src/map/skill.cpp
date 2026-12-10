@@ -1588,7 +1588,7 @@ int32 skill_additional_effect( block_list* src, block_list *bl, uint16 skill_id,
 	return 0;
 }
 
-int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, t_tick tick) {
+int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, t_tick tick, int16 x = -1, int16 y = -1) {
 	if( sd == nullptr || !skill_id )
 		return 0;
 
@@ -1656,6 +1656,11 @@ int32 skill_onskillusage(map_session_data *sd, block_list *bl, uint16 skill_id, 
 	if (sd != nullptr) {
 		// Player
 		if (!sd->autobonus3.empty()) {
+			// The autobonus scripts of uniques (npc/custom/uniques.txt) read where the skill landed: its target, or
+			// for a ground skill its cell.
+			pc_setreg(sd, add_str("@skilltarget"), bl ? bl->id : 0);
+			pc_setreg(sd, add_str("@skillx"), bl ? bl->x : x);
+			pc_setreg(sd, add_str("@skilly"), bl ? bl->y : y);
 			for (auto &it : sd->autobonus3) {
 				if (it == nullptr)
 					continue;
@@ -5460,7 +5465,7 @@ int32 skill_castend_pos2(block_list* src, int32 x, int32 y, uint16 skill_id, uin
 		{// consume arrow if this is a ground skill
 			battle_consume_ammo(sd, skill_id, skill_lv);
 		}
-		skill_onskillusage(sd, nullptr, skill_id, tick);
+		skill_onskillusage(sd, nullptr, skill_id, tick, x, y);
 		// perform skill requirement consumption
 		if (!(flag&SKILL_NOCONSUME_REQ))
 			skill_consume_requirement(sd,skill_id,skill_lv,2);

@@ -50,6 +50,10 @@ and exciting to see.
   progress faster or more fun (a key skill at max level, AoE, sustain without sitting, speed, experience), or make you
   want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few, monsters below
   level 30 drop uniques half again as often, and most drops are ones the killer's job can wear.
+- Every skill a build can grow around gets at least one unique that changes how it plays, not just how hard it
+  hits: Stone Curse that spreads, a Thunderstorm that follows you, Charge Attack that ends in Magnum Break, free Land
+  Mines around every trap. Each drops from around the level its skill can be learned. UNIQUES.md tracks the skills
+  and which uniques support them.
 - Every unique and set piece rolls on its own each kill, so a lucky kill can drop several, and each new unique adds
   to the drops rather than diluting the rest. Ones the killer's job can't wear roll at a third of the chance.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.

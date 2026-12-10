@@ -3110,6 +3110,823 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
 
+  # Skill uniques, written by deploy/uniques/build.py from deploy/uniques/spec.py.
+  - Id: 61104
+    AegisName: Emberwardens_Rod
+    Name: Emberwarden's Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,15;
+      bonus2 bCastrate,"MG_FIREWALL",-50;
+      bonus2 bSkillUseSPrate,"MG_FIREWALL",30;
+      autobonus3 "{}",100,1,"MG_FIREWALL","{ callfunc \"F_UniqueEvent\",61104; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61105
+    AegisName: Eye_of_the_Storm
+    Name: Eye of the Storm
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      autobonus3 "{}",1000,1,"MG_THUNDERSTORM","{ callfunc \"F_UniqueEvent\",61105; }";
+      bonus2 bCastrate,"MG_THUNDERSTORM",-30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61106
+    AegisName: Gorgons_Earring
+    Name: Gorgon's Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bNoGemStone;
+      autobonus3 "{}",1000,1,"MG_STONECURSE","{ callfunc \"F_UniqueEvent\",61106; }";
+      bonus2 bMagicAddEle,Ele_Earth,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61107
+    AegisName: Capacitor_Robe
+    Name: Capacitor Robe
+    Type: Armor
+    Buy: 7000
+    Weight: 700
+    Defense: 4
+    Jobs:
+      Mage: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,10;
+      bonus2 bSkillUseSPrate,"MG_ENERGYCOAT",100;
+      autobonus2 "{}",200,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61107; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61108
+    AegisName: Ricochet_Bow
+    Name: Ricochet Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 29
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bCastrate,"AC_CHARGEARROW",-100;
+      autobonus3 "{}",1000,1,"AC_CHARGEARROW","{ callfunc \"F_UniqueEvent\",61108; }";
+      bonus5 bAutoSpellWhenHit,"AC_CHARGEARROW",1,100,BF_WEAPON|BF_SHORT,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61109
+    AegisName: Falconers_Focus
+    Name: Falconer's Focus
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus2 bSkillUseSPrate,"AC_CONCENTRATION",100;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61109; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61110
+    AegisName: Benediction_Bell
+    Name: Benediction Bell
+    Type: Weapon
+    SubType: Mace
+    Buy: 1600
+    Weight: 800
+    Attack: 37
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Novice: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"AL_BLESSING","{ callfunc \"F_UniqueEvent\",61110,1; }";
+      autobonus3 "{}",1000,1,"AL_INCAGI","{ callfunc \"F_UniqueEvent\",61110,2; }";
+      bonus2 bSkillUseSPrate,"AL_BLESSING",50;
+      bonus2 bSkillUseSPrate,"AL_INCAGI",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61111
+    AegisName: Seraphs_Vestment
+    Name: Seraph's Vestment
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Merchant: true
+      Monk: true
+      Priest: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      autobonus3 "{}",1000,1,"AL_ANGELUS","{ callfunc \"F_UniqueEvent\",61111; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61112
+    AegisName: Sloth_Censer
+    Name: Sloth Censer
+    Type: Weapon
+    SubType: Staff
+    Buy: 2500
+    Weight: 400
+    Attack: 25
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,15;
+      bonus2 bCastrate,"AL_DECAGI",-100;
+      autobonus3 "{}",1000,1,"AL_DECAGI","{ callfunc \"F_UniqueEvent\",61112; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61113
+    AegisName: Crucible_Rosary
+    Name: Crucible Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      autobonus3 "{}",1000,1,"AL_CRUCIS","{ callfunc \"F_UniqueEvent\",61113; }";
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",50;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Demon,10;
+      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Demon,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61114
+    AegisName: Windward_Cloak
+    Name: Windward Cloak
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus5 bAutoSpellWhenHit,"AL_PNEUMA",1,150,BF_WEAPON|BF_LONG,0;
+      bonus2 bSkillUseSPrate,"AL_PNEUMA",100;
+      bonus bLongAtkDef,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61115
+    AegisName: Desert_Wind_Kerchief
+    Name: Desert Wind Kerchief
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "TF_SPRINKLESAND",1;
+      autobonus3 "{}",1000,1,"TF_SPRINKLESAND","{ callfunc \"F_UniqueEvent\",61115; }";
+      bonus3 bAddEffOnSkill,"TF_SPRINKLESAND",Eff_Blind,10000;
+      bonus2 bSkillAtk,"TF_SPRINKLESAND",100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61116
+    AegisName: Homing_Javelin
+    Name: Homing Javelin
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 60
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"KN_SPEARBOOMERANG","{ callfunc \"F_UniqueEvent\",61116; }";
+      bonus2 bSkillUseSPrate,"KN_SPEARBOOMERANG",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61117
+    AegisName: Riposte_Blade
+    Name: Riposte Blade
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 115
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus5 bAutoSpellWhenHit,"KN_AUTOCOUNTER",5,100,BF_WEAPON|BF_SHORT,0;
+      autobonus3 "{}",1000,1,"KN_AUTOCOUNTER","{ callfunc \"F_UniqueEvent\",61117; }";
+      bonus2 bSkillUseSPrate,"KN_AUTOCOUNTER",100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61118
+    AegisName: Ramhorn_Lance
+    Name: Ramhorn Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 185
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "KN_CHARGEATK",1;
+      bonus2 bCastrate,"KN_CHARGEATK",-100;
+      autobonus3 "{}",1000,1,"KN_CHARGEATK","{ callfunc \"F_UniqueEvent\",61118; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61119
+    AegisName: Kindler_Wand
+    Name: Kindler Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bNoGemStone;
+      bonus2 bCastrate,"WZ_FIREPILLAR",-50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61120
+    AegisName: Sunflare_Hat
+    Name: Sunflare Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"WZ_SIGHTRASHER","{ callfunc \"F_UniqueEvent\",61120; }";
+      bonus2 bSkillUseSPrate,"WZ_SIGHTRASHER",30;
+      bonus2 bCastrate,"WZ_SIGHTBLASTER",-100;
+      bonus5 bAutoSpellWhenHit,"WZ_SIGHTRASHER",5,100,BF_WEAPON|BF_SHORT,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61121
+    AegisName: Tidecallers_Staff
+    Name: Tidecaller's Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 9500
+    Weight: 400
+    Attack: 40
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61121; }";
+      autobonus3 "{}",1000,1,"MG_FROSTDIVER","{ callfunc \"F_UniqueEvent\",61121; }";
+      bonus2 bCastrate,"WZ_WATERBALL",-100;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61122
+    AegisName: Rimeward_Hood
+    Name: Rimeward Hood
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus5 bAutoSpellWhenHit,"WZ_ICEWALL",5,100,BF_WEAPON|BF_SHORT,1;
+      bonus2 bSkillUseSPrate,"WZ_ICEWALL",100;
+      bonus2 bSubEle,Ele_Water,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61123
+    AegisName: Winterheart_Amulet
+    Name: Winterheart Amulet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus2 bCastrate,"WZ_FROSTNOVA",-100;
+      bonus5 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,100,BF_WEAPON|BF_SHORT,0;
+      bonus2 bMagicAddEle,Ele_Water,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61124
+    AegisName: Sappers_Belt
+    Name: Sapper's Belt
+    Type: Armor
+    Buy: 20000
+    Weight: 1200
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"HT_LANDMINE","{ callfunc \"F_UniqueEvent\",61124; }";
+      autobonus3 "{}",1000,1,"HT_BLASTMINE","{ callfunc \"F_UniqueEvent\",61124; }";
+      autobonus3 "{}",1000,1,"HT_CLAYMORETRAP","{ callfunc \"F_UniqueEvent\",61124; }";
+      autobonus3 "{}",1000,1,"HT_FREEZINGTRAP","{ callfunc \"F_UniqueEvent\",61124; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61125
+    AegisName: Phantom_Quiver
+    Name: Phantom Quiver
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      skill "HT_PHANTASMIC",1;
+      autobonus3 "{}",1000,1,"HT_PHANTASMIC","{ callfunc \"F_UniqueEvent\",61125; }";
+      bonus2 bSkillAtk,"HT_PHANTASMIC",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61126
+    AegisName: Hymnal_of_Plenty
+    Name: Hymnal of Plenty
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 115
+    Range: 1
+    Slots: 2
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }";
+      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }";
+      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }";
+      bonus bHealPower,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61127
+    AegisName: Seal_of_Judgment
+    Name: Seal of Judgment
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus2 bCastrate,"PR_LEXAETERNA",-100;
+      bonus2 bSkillUseSPrate,"PR_LEXAETERNA",50;
+      autobonus3 "{}",1000,1,"PR_LEXAETERNA","{ callfunc \"F_UniqueEvent\",61127; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61128
+    AegisName: Font_Mace
+    Name: Font Mace
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 110
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"PR_ASPERSIO","{ callfunc \"F_UniqueEvent\",61128; }";
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bAddRace,RC_Demon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61129
+    AegisName: Smithlords_Apron
+    Name: Smithlord's Apron
+    Type: Armor
+    Buy: 5500
+    Weight: 1000
+    Defense: 4
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }";
+      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }";
+      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }";
+      bonus bUnbreakableWeapon;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61130
+    AegisName: Plaguebearers_Katar
+    Name: Plaguebearer's Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 125
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bNoGemStone;
+      autobonus3 "{}",1000,1,"AS_SPLASHER","{ callfunc \"F_UniqueEvent\",61130; }";
+      bonus2 bAddEff,Eff_Poison,1000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61131
+    AegisName: Mirrorguard_Buckler
+    Name: Mirrorguard Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillUseSPrate,"CR_REFLECTSHIELD",100;
+      autobonus2 "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61131; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61132
+    AegisName: Zealots_Partizan
+    Name: Zealot's Partizan
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 27000
+    Weight: 2000
+    Attack: 124
+    Range: 3
+    Slots: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61132; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  # End of skill uniques.
+
   # Sets: pieces with small bonuses of their own and bigger ones for wearing several. Each piece's script counts the
   # set's pieces worn, and the worn piece with the lowest ID adds the set bonuses, so they count once; full sets' effects
   # on kill are in npc/custom/uniques.txt. They use IDs 62000-62999 (crafting.txt refuses that range), drop

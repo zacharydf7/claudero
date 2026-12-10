@@ -172,6 +172,29 @@ OnNPCKillEvent:
 		getexp getmonsterinfo(killedrid, MOB_BASEEXP) * getbattleflag("base_exp_rate") * 30 / 10000,
 			getmonsterinfo(killedrid, MOB_JOBEXP) * getbattleflag("job_exp_rate") * 30 / 10000;
 
+	// Skill uniques' kills, written by deploy/uniques/build.py.
+	// Falconer's Focus
+	if (isequipped(61109)) {
+		if (getstatus(SC_CONCENTRATE))
+			uniquecast "AC_CONCENTRATION", getstatus(SC_CONCENTRATE, 1), getcharid(3);
+	}
+	// Kindler Wand
+	if (isequipped(61119)) {
+		if (rand(100) < 30)
+			uniquecastpos "WZ_FIREPILLAR", max(5, getskilllv("WZ_FIREPILLAR")), .@x, .@y;
+	}
+	// Font Mace
+	if (isequipped(61128)) {
+		if (getstatus(SC_ASPERSIO))
+			sc_start SC_ASPERSIO, getstatus(SC_ASPERSIO, 5) + 10000, getstatus(SC_ASPERSIO, 1);
+	}
+	// Zealot's Partizan
+	if (isequipped(61132)) {
+		if (getstatus(SC_SPEARQUICKEN))
+			sc_start SC_SPEARQUICKEN, getstatus(SC_SPEARQUICKEN, 5) + 5000, getstatus(SC_SPEARQUICKEN, 1);
+	}
+	// End of skill uniques' kills.
+
 	// Full sets (db/import/item_db.yml, IDs 62000-62999)
 	// Wanderer's Kit: Wanderlust
 	if (isequipped(62001, 62002, 62003) && rand(100) < 20) {
@@ -234,6 +257,20 @@ OnRebirth:
 	specialeffect2 EF_RESURRECTION;
 	uniquecast "SM_MAGNUM", 10, getcharid(3);
 	end;
+
+// Skill uniques' labels, written by deploy/uniques/build.py.
+// Eye of the Storm: Thunderstorm strikes around the wearer again, once a second.
+OnStormFollow:
+	if (isdead() || !isequipped(61105) || @stormfollow <= 0)
+		end;
+	@stormfollow--;
+	getmapxy(.@map$, .@x, .@y);
+	uniquecastpos "MG_THUNDERSTORM", max(1, getskilllv("MG_THUNDERSTORM")), .@x, .@y;
+	if (@stormfollow > 0)
+		addtimer 1000, "Uniques::OnStormFollow";
+	end;
+
+// End of skill uniques' labels.
 
 OnInit:
 	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096;
@@ -341,6 +378,37 @@ OnInit:
 	.Rolls$[61101] = "244 10 20 243 30 60 8 3 6";
 	.Rolls$[61102] = "242 4 8 1 50 100 5 1 3";
 	.Rolls$[61103] = "17 5 10 19 5 10 7 1 3";
+	// Skill uniques' rolls, written by deploy/uniques/build.py.
+	.Rolls$[61104] = "6 3 6 14 4 8 170 4 8";
+	.Rolls$[61105] = "6 3 6 7 3 6 2 40 80";
+	.Rolls$[61106] = "6 3 6 7 3 6 19 8 15";
+	.Rolls$[61107] = "6 3 6 2 50 100 12 10 20";
+	.Rolls$[61108] = "7 2 4 4 2 4 166 3 6";
+	.Rolls$[61109] = "7 2 4 4 2 4 18 5 10";
+	.Rolls$[61110] = "6 2 4 5 2 4 168 4 8";
+	.Rolls$[61111] = "5 2 4 9 3 6 6 2 4";
+	.Rolls$[61112] = "6 2 4 7 2 4 12 10 20";
+	.Rolls$[61113] = "6 2 4 8 2 4 168 4 8";
+	.Rolls$[61114] = "5 2 4 22 4 8 1 80 150";
+	.Rolls$[61115] = "4 2 4 7 2 4 24 2 4";
+	.Rolls$[61116] = "3 4 7 7 4 7 17 15 25";
+	.Rolls$[61117] = "3 4 7 5 4 7 24 4 8";
+	.Rolls$[61118] = "3 4 7 4 4 7 17 15 30";
+	.Rolls$[61119] = "6 4 7 7 4 7 14 5 10";
+	.Rolls$[61120] = "6 4 7 7 4 7 19 15 25";
+	.Rolls$[61121] = "6 4 7 14 5 10 222 5 10";
+	.Rolls$[61122] = "5 4 7 9 5 8 21 3 6";
+	.Rolls$[61123] = "6 4 7 21 3 6 10 5 10";
+	.Rolls$[61124] = "7 4 7 6 4 7 4 4 7";
+	.Rolls$[61125] = "7 4 7 4 4 7 166 5 10";
+	.Rolls$[61126] = "6 4 7 168 8 15 10 5 10";
+	.Rolls$[61127] = "6 4 7 7 4 7 170 5 10";
+	.Rolls$[61128] = "3 4 7 6 4 7 17 15 25";
+	.Rolls$[61129] = "3 4 7 5 4 7 17 15 30";
+	.Rolls$[61130] = "4 4 7 3 4 7 164 8 15";
+	.Rolls$[61131] = "5 4 7 20 4 8 9 5 8";
+	.Rolls$[61132] = "3 4 7 4 4 7 17 15 30";
+	// End of skill uniques' rolls.
 	end;
 }
 
@@ -401,8 +469,8 @@ function	script	F_UniqueSummon	{
 	return;
 }
 
-// F_UniqueAllies <range>, <char ids>: fills the array with the living attached player and party members within
-// <range> cells of them, and returns how many.
+// F_UniqueAllies <range>, <char ids>{, <game ids>}: fills the arrays with the living attached player and party members
+// within <range> cells of them, and returns how many.
 function	script	F_UniqueAllies	{
 	if (getmapxy(.@map$, .@x, .@y) != 0)
 		return 0;
@@ -417,6 +485,8 @@ function	script	F_UniqueAllies	{
 		if (readparam(Hp, .@cid) <= 0)
 			continue;
 		set getelementofarray(getarg(1), .@count), .@cid;
+		if (getargcount() > 2)
+			set getelementofarray(getarg(2), .@count), .@gid[.@i];
 		.@count++;
 	}
 	return .@count;
@@ -435,6 +505,24 @@ function	script	F_UniqueNearbyEnemy	{
 			return .@gid[.@i];
 	}
 	return 0;
+}
+
+// F_UniqueAreaCast "<skill>", <level>, <x>, <y>, <range>, <most>, <skip>: casts the skill on up to <most> living
+// monsters within <range> cells of the cell, other than <skip> and players' summons, and returns how many.
+function	script	F_UniqueAreaCast	{
+	getmapxy(.@map$, .@px, .@py);
+	.@r = getarg(4);
+	.@n = getareaunits(BL_MOB, .@map$, getarg(2) - .@r, getarg(3) - .@r, getarg(2) + .@r, getarg(3) + .@r, .@gid);
+	for (.@i = 0; .@i < .@n && .@count < getarg(5); .@i++) {
+		if (.@gid[.@i] == getarg(6))
+			continue;
+		getunitdata .@gid[.@i], .@unit;
+		if (.@unit[UMOB_HP] <= 0 || (.@unit[UMOB_MASTERAID] != 0 && getunittype(.@unit[UMOB_MASTERAID]) == BL_PC))
+			continue;
+		uniquecast getarg(0), getarg(1), .@gid[.@i];
+		.@count++;
+	}
+	return .@count;
 }
 
 // F_UniqueEvent <unique>{, <value>}: an effect a unique's autobonus calls, on attack or when hit.
@@ -484,6 +572,190 @@ function	script	F_UniqueEvent	{
 			uniquecast "GS_TRACKING", 10;
 		}
 		break;
+	// Skill uniques' events, written by deploy/uniques/build.py.
+	case 61104:	// Emberwarden's Rod
+		if (@uniquecast)
+			break;
+		uniquecast "MG_FIREBALL", 5, @skilltarget;
+		break;
+	case 61105:	// Eye of the Storm
+		if (@uniquecast)
+			break;
+		@stormfollow = 2;
+		deltimer "Uniques::OnStormFollow";
+		addtimer 1000, "Uniques::OnStormFollow";
+		break;
+	case 61106:	// Gorgon's Earring
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "MG_STONECURSE", max(1, getskilllv("MG_STONECURSE")),
+			@skillx, @skilly, 2, 8, @skilltarget;
+		break;
+	case 61107:	// Capacitor Robe
+		if (@uniquecast)
+			break;
+		if (!getstatus(SC_ENERGYCOAT))
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 7);
+		if (.@target)
+			uniquecast "MG_LIGHTNINGBOLT", 5, .@target;
+		break;
+	case 61108:	// Ricochet Bow
+		if (@uniquecast)
+			break;
+		uniquecastpos "AC_SHOWER", max(5, getskilllv("AC_SHOWER")), @skillx, @skilly;
+		break;
+	case 61109:	// Falconer's Focus
+		if (@uniquecast)
+			break;
+		if (getstatus(SC_CONCENTRATE))
+			uniquecast "AC_DOUBLE", max(1, getskilllv("AC_DOUBLE"));
+		break;
+	case 61110:	// Benediction Bell
+		if (@uniquecast)
+			break;
+		if (getunittype(@skilltarget) != BL_PC)
+			break;
+		if (getarg(1) == 1)
+			uniquecast "PR_KYRIE", 5, @skilltarget;
+		else
+			uniquecast "AL_HEAL", max(1, getskilllv("AL_HEAL")), @skilltarget;
+		break;
+	case 61111:	// Seraph's Vestment
+		if (@uniquecast)
+			break;
+		.@n = callfunc("F_UniqueAllies", 7, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			percentheal 10, 5, .@ally[.@i];
+			bonus_script "{ bonus bMaxHPrate,10; }", 60, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+		}
+		break;
+	case 61112:	// Sloth Censer
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "AL_DECAGI", max(1, getskilllv("AL_DECAGI")),
+			@skillx, @skilly, 3, 8, @skilltarget;
+		break;
+	case 61113:	// Crucible Rosary
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@n = getareaunits(BL_MOB, .@map$, .@x - 7, .@y - 7, .@x + 7, .@y + 7, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gid[.@i], .@unit;
+			.@race = getmonsterinfo(.@unit[UMOB_CLASS], MOB_RACE);
+			if (.@unit[UMOB_HP] > 0 && (.@race == RC_UNDEAD || .@race == RC_DEMON))
+				uniquecast "AL_HOLYLIGHT", 1, .@gid[.@i];
+		}
+		break;
+	case 61115:	// Desert Wind Kerchief
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "TF_SPRINKLESAND", 1,
+			@skillx, @skilly, 2, 8, @skilltarget;
+		break;
+	case 61116:	// Homing Javelin
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "KN_SPEARBOOMERANG", max(1, getskilllv("KN_SPEARBOOMERANG")),
+			@skillx, @skilly, 4, 2, @skilltarget;
+		break;
+	case 61117:	// Riposte Blade
+		if (@uniquecast)
+			break;
+		if (@skilltarget != getcharid(3))
+			uniquecast "KN_BOWLINGBASH", max(5, getskilllv("KN_BOWLINGBASH")), @skilltarget;
+		break;
+	case 61118:	// Ramhorn Lance
+		if (@uniquecast)
+			break;
+		uniquecast "SM_MAGNUM", 10, getcharid(3);
+		break;
+	case 61120:	// Sunflare Hat
+		if (@uniquecast)
+			break;
+		uniquecast "MG_SIGHT", 1, getcharid(3);
+		break;
+	case 61121:	// Tidecaller's Staff
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		uniquecastpos "SA_DELUGE", 3, .@x, .@y;
+		break;
+	case 61124:	// Sapper's Belt
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		for (.@k = 0; .@k < 2; .@k++) {
+			.@mx = @skillx + rand(-2, 2);
+			.@my = @skilly + rand(-2, 2);
+			if (checkcell(.@map$, .@mx, .@my, cell_chkpass))
+				uniquecastpos "HT_LANDMINE", max(3, getskilllv("HT_LANDMINE")), .@mx, .@my;
+		}
+		break;
+	case 61125:	// Phantom Quiver
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "HT_PHANTASMIC", 1,
+			@skillx, @skilly, 5, 2, @skilltarget;
+		break;
+	case 61126:	// Hymnal of Plenty
+		if (@uniquecast)
+			break;
+		if (getarg(1) != 1)
+			uniquecast "PR_MAGNIFICAT", 5, getcharid(3);
+		if (getarg(1) != 2)
+			uniquecast "PR_GLORIA", 5, getcharid(3);
+		if (getarg(1) != 3)
+			uniquecast "PR_IMPOSITIO", 5, getcharid(3);
+		break;
+	case 61127:	// Seal of Judgment
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "PR_LEXAETERNA", 1,
+			@skillx, @skilly, 2, 8, @skilltarget;
+		break;
+	case 61128:	// Font Mace
+		if (@uniquecast)
+			break;
+		.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (.@gid[.@i] != getcharid(3))
+				uniquecast "PR_ASPERSIO", max(1, getskilllv("PR_ASPERSIO")), .@gid[.@i];
+		break;
+	case 61129:	// Smithlord's Apron
+		if (@uniquecast)
+			break;
+		if (getarg(1) != 1)
+			uniquecast "BS_ADRENALINE", 5, getcharid(3);
+		if (getarg(1) != 2)
+			uniquecast "BS_WEAPONPERFECT", 5, getcharid(3);
+		if (getarg(1) != 3)
+			uniquecast "BS_OVERTHRUST", 5, getcharid(3);
+		break;
+	case 61130:	// Plaguebearer's Katar
+		if (@uniquecast)
+			break;
+		uniquecastpos "AS_VENOMDUST", max(1, getskilllv("AS_VENOMDUST")), @skillx, @skilly;
+		break;
+	case 61131:	// Mirrorguard Buckler
+		if (@uniquecast)
+			break;
+		if (!getstatus(SC_REFLECTSHIELD))
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 3);
+		if (.@target)
+			uniquecast "CR_SHIELDBOOMERANG", max(3, getskilllv("CR_SHIELDBOOMERANG")), .@target;
+		break;
+	case 61132:	// Zealot's Partizan
+		if (@uniquecast)
+			break;
+		if (getstatus(SC_SPEARQUICKEN))
+			uniquecast "CR_HOLYCROSS", max(1, getskilllv("CR_HOLYCROSS"));
+		break;
+	// End of skill uniques' events.
 	}
 	return;
 }
