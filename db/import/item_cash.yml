@@ -91,6 +91,10 @@ Body:
         Price: 200
       - Item: Wyrmspine_Pike
         Price: 200
+      - Item: Scattergun
+        Price: 200
+      - Item: Longshot_Rifle
+        Price: 200
       - Item: Homing_Javelin
         Price: 225
       - Item: Riposte_Blade
@@ -147,7 +151,15 @@ Body:
         Price: 250
       - Item: Exorcists_Staff
         Price: 250
+      - Item: Whirling_Huuma
+        Price: 250
+      - Item: Last_Breath_Blade
+        Price: 250
       - Item: Wayward_Almanac
+        Price: 275
+      - Item: Spiritbinders_Rod
+        Price: 275
+      - Item: Hailstorm_Gatling
         Price: 275
       - Item: Anvilheart
         Price: 300
@@ -238,6 +250,10 @@ Body:
         Price: 125
       - Item: Windward_Cloak
         Price: 125
+      - Item: Stormstep_Boots
+        Price: 125
+      - Item: Riposte_Sash
+        Price: 125
       - Item: Owl_Eye_Shades
         Price: 150
       - Item: Plague_Doctors_Mask
@@ -247,6 +263,8 @@ Body:
       - Item: Capacitor_Robe
         Price: 150
       - Item: Silent_Order_Cowl
+        Price: 200
+      - Item: Shadowveil_Mask
         Price: 200
       - Item: Sunflare_Hat
         Price: 225
@@ -266,6 +284,10 @@ Body:
         Price: 250
       - Item: Veil_of_the_Unseen
         Price: 250
+      - Item: Desperados_Spurs
+        Price: 250
+      - Item: Starforged_Mantle
+        Price: 275
       - Item: Mitre_Of_Absolution
         Price: 300
       - Item: Ghostweave_Mantle
@@ -359,6 +381,8 @@ Body:
         Price: 250
       - Item: Fleecers_Ring
         Price: 250
+      - Item: Scroll_of_Three_Storms
+        Price: 275
       - Item: Vulcans_Pendant
         Price: 425
       - Item: Talonmasters_Glove

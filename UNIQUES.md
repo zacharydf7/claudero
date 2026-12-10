@@ -311,3 +311,58 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Skill | Uniques |
 | --- | --- |
 | Divest All | Garb of Stolen Things |
+
+## Taekwon
+
+| Skill | Uniques |
+| --- | --- |
+| Tornado Kick | Stormstep Wraps |
+| Heel Drop | Stormstep Wraps |
+| Roundhouse Kick | Stormstep Boots |
+| Counter Kick | Riposte Sash |
+| Flying Kick | Stormstep Boots |
+
+## Star Gladiator
+
+| Skill | Uniques |
+| --- | --- |
+| Union of the Sun Moon and Stars | Starforged Mantle |
+| Warmth of the Sun | Starforged Mantle |
+| Warmth of the Moon | Starforged Mantle |
+| Warmth of the Stars | Starforged Mantle |
+
+## Soul Linker
+
+| Skill | Uniques |
+| --- | --- |
+| Estin | Spiritbinder's Rod |
+| Estun | Spiritbinder's Rod |
+| Esma | Spiritbinder's Rod |
+| Kaite | Spiritbinder's Rod |
+| Kaupe | Spiritbinder's Rod |
+| Kaahi | Spiritbinder's Rod |
+
+## Gunslinger
+
+| Skill | Uniques |
+| --- | --- |
+| Tracking | Deadeye's Revolver |
+| Desperado | Desperado's Spurs |
+| Rapid Shower | Hailstorm Gatling |
+| Gatling Fever | Hailstorm Gatling |
+| Spread Attack | Scattergun |
+| Piercing Shot | Longshot Rifle |
+
+## Ninja
+
+| Skill | Uniques |
+| --- | --- |
+| Vanishing Slash | Kasumi's Tanto |
+| Crimson Fire Petal | Kasumi's Tanto |
+| Throw Huuma Shuriken | Whirling Huuma |
+| Raging Fire Dragon | Scroll of Three Storms |
+| Ice Meteor | Scroll of Three Storms |
+| Lightning Strike of Destruction | Scroll of Three Storms |
+| Final Strike | Last Breath Blade |
+| Cicada Skin Sheeding | Shadowveil Mask |
+| Mirror Image | Shadowveil Mask |

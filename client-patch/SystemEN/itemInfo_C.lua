@@ -1734,6 +1734,138 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61161] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "Ω¥¡Ó",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stormstep Boots",
+		identifiedResourceName = "∫Œ√˜",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Nobody has ever seen them touch the ground.", "^C47A00Flying Kick lands with a Roundhouse Kick at your level (at least Lv 3), knocking back everything around the target^000000", "^C47A00Flying Kick SP cost -50%^000000", "^C47A00AGI +3~5^000000", "^C47A00STR +3~5^000000", "^C47A00FLEE +6~12^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61162] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "»ƒµÂ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Riposte Sash",
+		identifiedResourceName = "»ƒµÂ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Tied in a knot that undoes itself when struck.", "^C47A00When a monster hits you in melee, 15% chance to answer with Counter Kick at your level (at least Lv 3)^000000", "^C47A00Perfect Dodge +3^000000", "^C47A00AGI +3~5^000000", "^C47A00VIT +3~5^000000", "^C47A00Max HP +80~150^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61163] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "»ƒµÂ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Starforged Mantle",
+		identifiedResourceName = "∏¡≈‰",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Sun on one side, moon on the other, stars in the lining.", "^C47A00Kills while Union of the Sun, Moon and Stars is on make it last 10 seconds longer^000000", "^C47A00Kills while a Warmth is on restore 3% of SP^000000", "^C47A00Max SP +10%^000000", "^C47A00STR +5~8^000000", "^C47A00AGI +5~8^000000", "^C47A00ATK +20~30^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61164] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "∑‘µÂ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spiritbinder's Rod",
+		identifiedResourceName = "∑‘µÂ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Every spirit it has called still answers.", "^C47A00Casting Estin, Estun or Esma also casts the other two at your level on the same target^000000", "^C47A00Casting Kaite, Kaupe or Kaahi also casts the other two at your level on the same target^000000", "^C47A00INT +5~8^000000", "^C47A00MATK +6~10%^000000", "^C47A00Max SP +5~10%^000000", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Novice, Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
+	[61165] = {
+		unidentifiedDisplayName = "Unique Gatling Gun",
+		unidentifiedResourceName = "µÂ∏Æ«¡≈Õ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hailstorm Gatling",
+		identifiedResourceName = "µÂ∏Æ«¡≈Õ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It only knows one word.", "^C47A00Kills while Gatling Fever is on make it last 10 seconds longer^000000", "^C47A00While Gatling Fever is on, attacks have a 10% chance to cast Rapid Shower at your level (at least Lv 5)^000000", "^C47A00DEX +5~8^000000", "^C47A00AGI +5~8^000000", "^C47A00ASPD +3~6%^000000", "Class:^6666CC Gatling Gun^000000", "Attack:^CC0000 50^000000", "Weight:^009900 230^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 19,
+		costume = false
+	},
+	[61166] = {
+		unidentifiedDisplayName = "Unique Shotgun",
+		unidentifiedResourceName = "ΩÃ±€º¶∞«",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Scattergun",
+		identifiedResourceName = "ΩÃ±€º¶∞«",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It pays for its own shells.", "^C47A00Kills flip a coin for you (up to 10)^000000", "^C47A00Spread Attack SP cost -30%^000000", "^C47A00Spread Attack damage +30%^000000", "^C47A00DEX +4~7^000000", "^C47A00LUK +4~7^000000", "^C47A00Zeny Find +30~60%^000000", "Normal attacks splash 1 cell around the target", "Class:^6666CC Shotgun^000000", "Attack:^CC0000 135^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 20,
+		costume = false
+	},
+	[61167] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "Ω¥¡Ó",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Desperado's Spurs",
+		identifiedResourceName = "∫Œ√˜",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "They jingle a moment after you stop moving.", "^C47A00Each Desperado hit restores 1% of Max HP (up to 5 times a second)^000000", "^C47A00Desperado SP cost -20%^000000", "^C47A00DEX +4~7^000000", "^C47A00AGI +4~7^000000", "^C47A00FLEE +8~15^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61168] = {
+		unidentifiedDisplayName = "Unique Rifle",
+		unidentifiedResourceName = "∂Û¿Ã«√",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Longshot Rifle",
+		identifiedResourceName = "¥ıªÁ¿Ã≈¨∑–",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "What it hits, it hits all the way through.", "^C47A00Piercing Shot also strikes up to 2 more monsters within 2 cells of its target^000000", "^C47A00Piercing Shot always causes bleeding^000000", "^C47A00DEX +4~7^000000", "^C47A00LUK +4~7^000000", "^C47A00Ranged physical damage +5~10%^000000", "HIT +10", "Critical +10", "Class:^6666CC Rifle^000000", "Attack:^CC0000 120^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 18,
+		costume = false
+	},
+	[61169] = {
+		unidentifiedDisplayName = "Unique Huuma Shuriken",
+		unidentifiedResourceName = "«≥∏∂_∆Ì¿Õ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whirling Huuma",
+		identifiedResourceName = "«≥∏∂_¥Î¬˜∑˚",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Throw it and step aside.", "^C47A00Throw Huuma Shuriken comes back half a second later, striking its target again^000000", "^C47A00AGI +4~7^000000", "^C47A00STR +4~7^000000", "^C47A00ATK +15~25^000000", "Indestructible", "1% chance to cause bleeding when attacking", "Class:^6666CC Huuma^000000", "Attack:^CC0000 50^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Ninja^000000" },
+		slotCount = 3,
+		ClassNum = 22,
+		costume = false
+	},
+	[61170] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "ƒ∏",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shadowveil Mask",
+		identifiedResourceName = "µŒ∞«",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Which face is under it changes.", "^C47A00When hit, 5% chance to cast Cicada Skin Shedding Lv 5 on yourself^000000", "^C47A00When hit, 5% chance to cast Mirror Image Lv 5 on yourself^000000", "^C47A00Cicada Skin Shedding costs no SP^000000", "^C47A00AGI +4~6^000000", "^C47A00FLEE +6~12^000000", "^C47A00Perfect Dodge +2~4^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 6,
+		costume = false
+	},
+	[61171] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "∏µ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Scroll of Three Storms",
+		identifiedResourceName = "≥◊≈¨∏ÆΩ∫",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Fire calls water, water calls wind, wind calls fire.", "^C47A00Raging Fire Dragon, Ice Meteor and Lightning Strike of Destruction each have a 30% chance to cast the next one at your level: fire, then water, then wind, then fire again^000000", "^C47A00INT +5~8^000000", "^C47A00MATK +6~10%^000000", "^C47A00Max SP +60~100^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61172] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "≥™¿Ã«¡",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Last Breath Blade",
+		identifiedResourceName = "æ∆Ω¥∂Û",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It asks for everything and gives half back.", "^C47A00Final Strike restores half of your Max HP right after it lands^000000", "^C47A00Soul costs no SP^000000", "^C47A00VIT +4~7^000000", "^C47A00Max HP +300~500^000000", "^C47A00ATK +15~25^000000", "MATK +10%", "Class:^6666CC Dagger^000000", "Attack:^CC0000 50^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 1,
+		costume = false
+	},
 	-- End of skill uniques.
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",

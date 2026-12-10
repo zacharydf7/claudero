@@ -4743,6 +4743,342 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61161
+    AegisName: Stormstep_Boots
+    Name: Stormstep Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"TK_JUMPKICK","{ callfunc \"F_UniqueEvent\",61161; }";
+      bonus2 bSkillUseSPrate,"TK_JUMPKICK",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61162
+    AegisName: Riposte_Sash
+    Name: Riposte Sash
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus2 "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61162; }";
+      bonus bFlee2,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61163
+    AegisName: Starforged_Mantle
+    Name: Starforged Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61164
+    AegisName: Spiritbinders_Rod
+    Name: Spiritbinder's Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }";
+      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }";
+      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }";
+      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }";
+      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }";
+      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61165
+    AegisName: Hailstorm_Gatling
+    Name: Hailstorm Gatling
+    Type: Weapon
+    SubType: Gatling
+    Buy: 80000
+    Weight: 2300
+    Attack: 50
+    Range: 9
+    Slots: 1
+    Jobs:
+      Gunslinger: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61166
+    AegisName: Scattergun
+    Name: Scattergun
+    Type: Weapon
+    SubType: Shotgun
+    Buy: 12000
+    Weight: 900
+    Attack: 135
+    Range: 9
+    Slots: 1
+    Jobs:
+      Gunslinger: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSplashRange,1;
+      bonus2 bSkillUseSPrate,"GS_SPREADATTACK",30;
+      bonus2 bSkillAtk,"GS_SPREADATTACK",30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61167
+    AegisName: Desperados_Spurs
+    Name: Desperado's Spurs
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      autobonus3 "{}",1000,1,"GS_DESPERADO","{ callfunc \"F_UniqueEvent\",61167; }";
+      bonus2 bSkillUseSPrate,"GS_DESPERADO",20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61168
+    AegisName: Longshot_Rifle
+    Name: Longshot Rifle
+    Type: Weapon
+    SubType: Rifle
+    Buy: 17500
+    Weight: 700
+    Attack: 120
+    Range: 9
+    Slots: 1
+    Jobs:
+      Gunslinger: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,10;
+      bonus bCritical,10;
+      autobonus3 "{}",1000,1,"GS_PIERCINGSHOT","{ callfunc \"F_UniqueEvent\",61168; }";
+      bonus3 bAddEffOnSkill,"GS_PIERCINGSHOT",Eff_Bleeding,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61169
+    AegisName: Whirling_Huuma
+    Name: Whirling Huuma
+    Type: Weapon
+    SubType: Huuma
+    Buy: 40000
+    Weight: 2500
+    Attack: 50
+    Range: 1
+    Slots: 3
+    Jobs:
+      Ninja: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus2 bAddEff,Eff_Bleeding,100;
+      autobonus3 "{}",1000,1,"NJ_HUUMA","{ callfunc \"F_UniqueEvent\",61169; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61170
+    AegisName: Shadowveil_Mask
+    Name: Shadowveil Mask
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus5 bAutoSpellWhenHit,"NJ_UTSUSEMI",5,50,BF_WEAPON|BF_MAGIC,0;
+      bonus5 bAutoSpellWhenHit,"NJ_BUNSINJYUTSU",5,50,BF_WEAPON|BF_MAGIC,0;
+      bonus2 bSkillUseSPrate,"NJ_UTSUSEMI",100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61171
+    AegisName: Scroll_of_Three_Storms
+    Name: Scroll of Three Storms
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }";
+      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }";
+      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61172
+    AegisName: Last_Breath_Blade
+    Name: Last Breath Blade
+    Type: Weapon
+    SubType: Dagger
+    Buy: 3000
+    Weight: 600
+    Attack: 50
+    Range: 1
+    Slots: 2
+    Jobs:
+      Ninja: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,10;
+      autobonus3 "{}",1000,1,"NJ_ISSEN","{ callfunc \"F_UniqueEvent\",61172; }";
+      bonus2 bSkillUseSPrate,"NJ_NEN",100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   # End of skill uniques.
 
   # Sets: pieces with small bonuses of their own and bigger ones for wearing several. Each piece's script counts the

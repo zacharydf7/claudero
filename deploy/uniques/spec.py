@@ -687,6 +687,133 @@ else if (countspiritball() < 5)
         ('Your own gear can\'t be divested', 'bonus bUnstripable;'),
     ], [(4, 6, 9), (22, 15, 25), (23, 4, 8)],
         event=area('ST_FULLSTRIP', lv('ST_FULLSTRIP'), 2, 8)),
+    # Taekwon
+    Unique(61161, 'Stormstep Boots', 2405, 15, ['TK_JUMPKICK', 'TK_TURNKICK'],
+           'Nobody has ever seen them touch the ground.', [
+        ('Flying Kick lands with a Roundhouse Kick at your level (at least Lv 3), knocking back everything around the '
+         'target', 'autobonus3 "{}",1000,1,"TK_JUMPKICK",EVENT;'),
+        ('Flying Kick SP cost -50%', 'bonus2 bSkillUseSPrate,"TK_JUMPKICK",50;'),
+    ], [(4, 3, 5), (3, 3, 5), (22, 6, 12)],
+        event='uniquecast "TK_TURNKICK", %s, @skilltarget;' % lv('TK_TURNKICK', 3)),
+    Unique(61162, 'Riposte Sash', 2501, 15, ['TK_COUNTER'], 'Tied in a knot that undoes itself when struck.', [
+        ('When a monster hits you in melee, 15% chance to answer with Counter Kick at your level (at least Lv 3)',
+         'autobonus2 "{}",150,1,BF_WEAPON,EVENT;'),
+        ('Perfect Dodge +3', 'bonus bFlee2,3;'),
+    ], [(4, 3, 5), (5, 3, 5), (1, 80, 150)],
+        event='''getmapxy(.@map$, .@x, .@y);
+.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 2);
+if (.@target)
+	uniquecast "TK_COUNTER", %s, .@target;''' % lv('TK_COUNTER', 3)),
+
+    # Star Gladiator
+    Unique(61163, 'Starforged Mantle', 2505, 45, ['SG_FUSION', 'SG_SUN_WARM', 'SG_MOON_WARM', 'SG_STAR_WARM'],
+           'Sun on one side, moon on the other, stars in the lining.', [
+        ('Kills while Union of the Sun, Moon and Stars is on make it last 10 seconds longer', None),
+        ('Kills while a Warmth is on restore 3% of SP', None),
+        ('Max SP +10%', 'bonus bMaxSPrate,10;'),
+    ], [(3, 5, 8), (4, 5, 8), (17, 20, 30)],
+        kill='''if (getstatus(SC_FUSION))
+	sc_start SC_FUSION, getstatus(SC_FUSION, 5) + 10000, getstatus(SC_FUSION, 1);
+if (getstatus(SC_WARM))
+	percentheal 0, 3;'''),
+
+    # Soul Linker
+    Unique(61164, "Spiritbinder's Rod", 1601, 45, ['SL_STIN', 'SL_STUN', 'SL_SMA', 'SL_KAITE', 'SL_KAUPE', 'SL_KAAHI'],
+           'Every spirit it has called still answers.', [
+        ('Casting Estin, Estun or Esma also casts the other two at your level on the same target',
+         'autobonus3 "{}",1000,1,"SL_STIN",EVENT:1;\nautobonus3 "{}",1000,1,"SL_STUN",EVENT:2;\n'
+         'autobonus3 "{}",1000,1,"SL_SMA",EVENT:3;'),
+        ('Casting Kaite, Kaupe or Kaahi also casts the other two at your level on the same target',
+         'autobonus3 "{}",1000,1,"SL_KAITE",EVENT:4;\nautobonus3 "{}",1000,1,"SL_KAUPE",EVENT:5;\n'
+         'autobonus3 "{}",1000,1,"SL_KAAHI",EVENT:6;'),
+    ], [(6, 5, 8), (14, 6, 10), (10, 5, 10)],
+        event='''setarray .@spell$, "", "SL_STIN", "SL_STUN", "SL_SMA", "SL_KAITE", "SL_KAUPE", "SL_KAAHI";
+.@first = getarg(1) <= 3 ? 1 : 4;
+for (.@k = .@first; .@k < .@first + 3; .@k++)
+	if (.@k != getarg(1))
+		uniquecast .@spell$[.@k], max(1, getskilllv(.@spell$[.@k])), @skilltarget;'''),
+
+    # Gunslinger
+    Unique(61165, 'Hailstorm Gatling', 13157, 45, ['GS_GATLINGFEVER', 'GS_RAPIDSHOWER'], 'It only knows one word.', [
+        ('Kills while Gatling Fever is on make it last 10 seconds longer', None),
+        ('While Gatling Fever is on, attacks have a 10% chance to cast Rapid Shower at your level (at least Lv 5)',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+    ], [(7, 5, 8), (4, 5, 8), (16, 3, 6)],
+        event='if (getstatus(SC_GATLINGFEVER))\n\tuniquecast "GS_RAPIDSHOWER", %s;' % lv('GS_RAPIDSHOWER', 5),
+        kill='if (getstatus(SC_GATLINGFEVER))\n\tsc_start SC_GATLINGFEVER, getstatus(SC_GATLINGFEVER, 5) + 10000, '
+             'getstatus(SC_GATLINGFEVER, 1);'),
+    Unique(61166, 'Scattergun', 13154, 30, ['GS_SPREADATTACK', 'GS_GLITTERING'], 'It pays for its own shells.', [
+        ('Kills flip a coin for you (up to 10)', None),
+        ('Spread Attack SP cost -30%', 'bonus2 bSkillUseSPrate,"GS_SPREADATTACK",30;'),
+        ('Spread Attack damage +30%', 'bonus2 bSkillAtk,"GS_SPREADATTACK",30;'),
+    ], [(7, 4, 7), (8, 4, 7), (243, 30, 60)],
+        kill='if (countspiritball() < 10)\n\taddspiritball 1, 600000;'),
+    Unique(61167, "Desperado's Spurs", 2405, 40, ['GS_DESPERADO'], 'They jingle a moment after you stop moving.', [
+        ('Each Desperado hit restores 1% of Max HP (up to 5 times a second)',
+         'autobonus3 "{}",1000,1,"GS_DESPERADO",EVENT;'),
+        ('Desperado SP cost -20%', 'bonus2 bSkillUseSPrate,"GS_DESPERADO",20;'),
+    ], [(7, 4, 7), (4, 4, 7), (22, 8, 15)],
+        event='''if (@desperado > gettimetick(0))
+	break;
+@desperado = gettimetick(0) + 200;
+percentheal 1, 0;'''),
+    Unique(61168, 'Longshot Rifle', 13151, 30, ['GS_PIERCINGSHOT'], 'What it hits, it hits all the way through.', [
+        ('Piercing Shot also strikes up to 2 more monsters within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"GS_PIERCINGSHOT",EVENT;'),
+        ('Piercing Shot always causes bleeding', 'bonus3 bAddEffOnSkill,"GS_PIERCINGSHOT",Eff_Bleeding,10000;'),
+    ], [(7, 4, 7), (8, 4, 7), (166, 5, 10)],
+        event=area('GS_PIERCINGSHOT', lv('GS_PIERCINGSHOT'), 2, 2)),
+
+    # Ninja
+    Unique(61169, 'Whirling Huuma', 13301, 40, ['NJ_HUUMA'], 'Throw it and step aside.', [
+        ('Throw Huuma Shuriken comes back half a second later, striking its target again',
+         'autobonus3 "{}",1000,1,"NJ_HUUMA",EVENT;'),
+    ], [(4, 4, 7), (3, 4, 7), (17, 15, 25)],
+        event='@huumatarget = @skilltarget;\ndeltimer "Uniques::OnHuumaReturn";\n'
+              'addtimer 500, "Uniques::OnHuumaReturn";',
+        labels='''// Whirling Huuma: Throw Huuma Shuriken comes back.
+OnHuumaReturn:
+	if (!isdead() && isequipped(61169))
+		uniquecast "NJ_HUUMA", %s, @huumatarget;
+	end;''' % lv('NJ_HUUMA')),
+    Unique(61170, 'Shadowveil Mask', 2211, 30, ['NJ_UTSUSEMI', 'NJ_BUNSINJYUTSU'], 'Which face is under it changes.', [
+        ('When hit, 5% chance to cast Cicada Skin Shedding Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"NJ_UTSUSEMI",5,50,BF_WEAPON|BF_MAGIC,0;'),
+        ('When hit, 5% chance to cast Mirror Image Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"NJ_BUNSINJYUTSU",5,50,BF_WEAPON|BF_MAGIC,0;'),
+        ('Cicada Skin Shedding costs no SP', 'bonus2 bSkillUseSPrate,"NJ_UTSUSEMI",100;'),
+    ], [(4, 4, 6), (22, 6, 12), (23, 2, 4)]),
+    Unique(61171, 'Scroll of Three Storms', 2603, 45, ['NJ_BAKUENRYU', 'NJ_HYOUSYOURAKU', 'NJ_RAIGEKISAI'],
+           'Fire calls water, water calls wind, wind calls fire.', [
+        ('Raging Fire Dragon, Ice Meteor and Lightning Strike of Destruction each have a 30% chance to cast the next '
+         'one at your level: fire, then water, then wind, then fire again',
+         'autobonus3 "{}",300,1,"NJ_BAKUENRYU",EVENT:1;\nautobonus3 "{}",300,1,"NJ_HYOUSYOURAKU",EVENT:2;\n'
+         'autobonus3 "{}",300,1,"NJ_RAIGEKISAI",EVENT:3;'),
+    ], [(6, 5, 8), (14, 6, 10), (2, 60, 100)],
+        event='''if (@threestorms > gettimetick(0))
+	break;
+@threestorms = gettimetick(0) + 1000;
+if (getarg(1) == 1)
+	uniquecast "NJ_HYOUSYOURAKU", %s, getcharid(3);
+else if (getarg(1) == 2)
+	uniquecast "NJ_RAIGEKISAI", %s, getcharid(3);
+else {
+	getmapxy(.@map$, .@x, .@y);
+	.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 9);
+	if (.@target)
+		uniquecast "NJ_BAKUENRYU", %s, .@target;
+}''' % (lv('NJ_HYOUSYOURAKU'), lv('NJ_RAIGEKISAI'), lv('NJ_BAKUENRYU'))),
+    Unique(61172, 'Last Breath Blade', 13010, 40, ['NJ_ISSEN', 'NJ_NEN'],
+           'It asks for everything and gives half back.', [
+        ('Final Strike restores half of your Max HP right after it lands', 'autobonus3 "{}",1000,1,"NJ_ISSEN",EVENT;'),
+        ('Soul costs no SP', 'bonus2 bSkillUseSPrate,"NJ_NEN",100;'),
+    ], [(5, 4, 7), (1, 300, 500), (17, 15, 25)],
+        event='deltimer "Uniques::OnLastBreath";\naddtimer 100, "Uniques::OnLastBreath";',
+        labels='''// Last Breath Blade: Final Strike leaves the wearer at 1 HP, then this heals them.
+OnLastBreath:
+	if (!isdead())
+		percentheal 50, 0;
+	end;'''),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.
@@ -741,4 +868,11 @@ TARGETS = {
     'Champion': ['CH_TIGERFIST', 'CH_CHAINCRUSH'],
     'Creator': ['CR_ACIDDEMONSTRATION'],
     'Stalker': ['ST_FULLSTRIP'],
+    'Taekwon': ['TK_STORMKICK', 'TK_DOWNKICK', 'TK_TURNKICK', 'TK_COUNTER', 'TK_JUMPKICK'],
+    'Star_Gladiator': ['SG_FUSION', 'SG_SUN_WARM', 'SG_MOON_WARM', 'SG_STAR_WARM'],
+    'Soul_Linker': ['SL_STIN', 'SL_STUN', 'SL_SMA', 'SL_KAITE', 'SL_KAUPE', 'SL_KAAHI'],
+    'Gunslinger': ['GS_TRACKING', 'GS_DESPERADO', 'GS_RAPIDSHOWER', 'GS_GATLINGFEVER', 'GS_SPREADATTACK',
+                   'GS_PIERCINGSHOT'],
+    'Ninja': ['NJ_KASUMIKIRI', 'NJ_KOUENKA', 'NJ_HUUMA', 'NJ_BAKUENRYU', 'NJ_HYOUSYOURAKU', 'NJ_RAIGEKISAI',
+              'NJ_ISSEN', 'NJ_UTSUSEMI', 'NJ_BUNSINJYUTSU'],
 }

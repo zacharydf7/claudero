@@ -60,6 +60,12 @@ BASE_TEXT = [
     (r'bonus bDef,(\d+);', lambda m: 'DEF +%s' % m[1]),
     (r'bonus bAtkEle,Ele_(\w+);', lambda m: 'Attacks are %s element' % m[1]),
     (r'bonus bLongAtkRate,(\d+);', lambda m: 'Ranged physical damage +%s%%' % m[1]),
+    (r'bonus bSplashRange,(\d+);', lambda m: 'Normal attacks splash %s cell around the target' % m[1]),
+    (r'bonus bHit,(\d+);', lambda m: 'HIT +%s' % m[1]),
+    (r'bonus bCritical,(\d+);', lambda m: 'Critical +%s' % m[1]),
+    (r'bonus bUnbreakableWeapon;', lambda m: 'Indestructible'),
+    (r'bonus2 bAddEff,Eff_(\w+),(\d+);', lambda m: '%d%% chance to cause %s when attacking'
+     % (int(m[2]) // 100, m[1].lower())),
 ]
 # Description lines of the base worth keeping, by their label.
 STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon Level:')

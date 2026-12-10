@@ -209,6 +209,23 @@ OnNPCKillEvent:
 		if (getstatus(SC_EDP))
 			sc_start SC_EDP, getstatus(SC_EDP, 5) + 5000, getstatus(SC_EDP, 1);
 	}
+	// Starforged Mantle
+	if (isequipped(61163)) {
+		if (getstatus(SC_FUSION))
+			sc_start SC_FUSION, getstatus(SC_FUSION, 5) + 10000, getstatus(SC_FUSION, 1);
+		if (getstatus(SC_WARM))
+			percentheal 0, 3;
+	}
+	// Hailstorm Gatling
+	if (isequipped(61165)) {
+		if (getstatus(SC_GATLINGFEVER))
+			sc_start SC_GATLINGFEVER, getstatus(SC_GATLINGFEVER, 5) + 10000, getstatus(SC_GATLINGFEVER, 1);
+	}
+	// Scattergun
+	if (isequipped(61166)) {
+		if (countspiritball() < 10)
+			addspiritball 1, 600000;
+	}
 	// End of skill uniques' kills.
 
 	// Full sets (db/import/item_db.yml, IDs 62000-62999)
@@ -332,6 +349,18 @@ OnChanter:
 	for (.@i = 0; .@i < .@n; .@i++)
 		percentheal 3, 3, .@ally[.@i];
 	addtimer 2000, "Uniques::OnChanter";
+	end;
+
+// Whirling Huuma: Throw Huuma Shuriken comes back.
+OnHuumaReturn:
+	if (!isdead() && isequipped(61169))
+		uniquecast "NJ_HUUMA", max(1, getskilllv("NJ_HUUMA")), @huumatarget;
+	end;
+
+// Last Breath Blade: Final Strike leaves the wearer at 1 HP, then this heals them.
+OnLastBreath:
+	if (!isdead())
+		percentheal 50, 0;
 	end;
 
 // End of skill uniques' labels.
@@ -500,6 +529,18 @@ OnInit:
 	.Rolls$[61158] = "3 6 9 4 5 8 16 4 8";
 	.Rolls$[61159] = "6 5 8 5 6 9 2 80 150";
 	.Rolls$[61160] = "4 6 9 22 15 25 23 4 8";
+	.Rolls$[61161] = "4 3 5 3 3 5 22 6 12";
+	.Rolls$[61162] = "4 3 5 5 3 5 1 80 150";
+	.Rolls$[61163] = "3 5 8 4 5 8 17 20 30";
+	.Rolls$[61164] = "6 5 8 14 6 10 10 5 10";
+	.Rolls$[61165] = "7 5 8 4 5 8 16 3 6";
+	.Rolls$[61166] = "7 4 7 8 4 7 243 30 60";
+	.Rolls$[61167] = "7 4 7 4 4 7 22 8 15";
+	.Rolls$[61168] = "7 4 7 8 4 7 166 5 10";
+	.Rolls$[61169] = "4 4 7 3 4 7 17 15 25";
+	.Rolls$[61170] = "4 4 6 22 6 12 23 2 4";
+	.Rolls$[61171] = "6 5 8 14 6 10 2 60 100";
+	.Rolls$[61172] = "5 4 7 1 300 500 17 15 25";
 	// End of skill uniques' rolls.
 	end;
 }
@@ -1062,6 +1103,78 @@ function	script	F_UniqueEvent	{
 			break;
 		callfunc "F_UniqueAreaCast", "ST_FULLSTRIP", max(1, getskilllv("ST_FULLSTRIP")),
 			@skillx, @skilly, 2, 8, @skilltarget;
+		break;
+	case 61161:	// Stormstep Boots
+		if (@uniquecast)
+			break;
+		uniquecast "TK_TURNKICK", max(3, getskilllv("TK_TURNKICK")), @skilltarget;
+		break;
+	case 61162:	// Riposte Sash
+		if (@uniquecast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 2);
+		if (.@target)
+			uniquecast "TK_COUNTER", max(3, getskilllv("TK_COUNTER")), .@target;
+		break;
+	case 61164:	// Spiritbinder's Rod
+		if (@uniquecast)
+			break;
+		setarray .@spell$, "", "SL_STIN", "SL_STUN", "SL_SMA", "SL_KAITE", "SL_KAUPE", "SL_KAAHI";
+		.@first = getarg(1) <= 3 ? 1 : 4;
+		for (.@k = .@first; .@k < .@first + 3; .@k++)
+			if (.@k != getarg(1))
+				uniquecast .@spell$[.@k], max(1, getskilllv(.@spell$[.@k])), @skilltarget;
+		break;
+	case 61165:	// Hailstorm Gatling
+		if (@uniquecast)
+			break;
+		if (getstatus(SC_GATLINGFEVER))
+			uniquecast "GS_RAPIDSHOWER", max(5, getskilllv("GS_RAPIDSHOWER"));
+		break;
+	case 61167:	// Desperado's Spurs
+		if (@uniquecast)
+			break;
+		if (@desperado > gettimetick(0))
+			break;
+		@desperado = gettimetick(0) + 200;
+		percentheal 1, 0;
+		break;
+	case 61168:	// Longshot Rifle
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "GS_PIERCINGSHOT", max(1, getskilllv("GS_PIERCINGSHOT")),
+			@skillx, @skilly, 2, 2, @skilltarget;
+		break;
+	case 61169:	// Whirling Huuma
+		if (@uniquecast)
+			break;
+		@huumatarget = @skilltarget;
+		deltimer "Uniques::OnHuumaReturn";
+		addtimer 500, "Uniques::OnHuumaReturn";
+		break;
+	case 61171:	// Scroll of Three Storms
+		if (@uniquecast)
+			break;
+		if (@threestorms > gettimetick(0))
+			break;
+		@threestorms = gettimetick(0) + 1000;
+		if (getarg(1) == 1)
+			uniquecast "NJ_HYOUSYOURAKU", max(1, getskilllv("NJ_HYOUSYOURAKU")), getcharid(3);
+		else if (getarg(1) == 2)
+			uniquecast "NJ_RAIGEKISAI", max(1, getskilllv("NJ_RAIGEKISAI")), getcharid(3);
+		else {
+			getmapxy(.@map$, .@x, .@y);
+			.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 9);
+			if (.@target)
+				uniquecast "NJ_BAKUENRYU", max(1, getskilllv("NJ_BAKUENRYU")), .@target;
+		}
+		break;
+	case 61172:	// Last Breath Blade
+		if (@uniquecast)
+			break;
+		deltimer "Uniques::OnLastBreath";
+		addtimer 100, "Uniques::OnLastBreath";
 		break;
 	// End of skill uniques' events.
 	}
