@@ -882,6 +882,39 @@ OnLastBreath:
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 3, .@x, .@y, 5, 5, killedgid;',
         exclusive=True),
 
+    # Act 4's bosses (npc/custom/act4.txt and act4_quests.txt), the only monsters that drop them.
+    Unique(61183, "Headless Rider's Mantle", 2505, 76, [], 'It billows in a wind no one else can feel.', [
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('FLEE +10', 'bonus bFlee,10;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
+        ('Kills have a 10% chance to call a Headless Knight that fights for you for 30 seconds (up to 2)', None),
+    ], [(4, 2, 4), (22, 5, 10), (220, 3, 6)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@knights", 2, 31023, 30000;', exclusive=True),
+    Unique(61184, "Ash Bishop's Crozier", 1610, 80, [], 'Ash falls from its head, and the pile never grows.', [
+        ('MATK +10%', 'bonus bMatkRate,10;'),
+        ('Heal effectiveness +15%', 'bonus bHealPower,15;'),
+        ('Cast time -10%', 'bonus bCastrate,-10;'),
+        ('Kills have a 15% chance to raise an Ember Skull that fights for you for 30 seconds (up to 3)', None),
+    ], [(6, 2, 4), (14, 3, 5), (170, 3, 6)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@skulls", 3, 31025, 30000;', exclusive=True),
+    Unique(61185, "Emberlord's Heart", 2601, 84, [], 'It beats, slowly, against your finger.', [
+        ('ATK +5% and MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Damage taken from the Fire element -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
+        ('Attacks have a 3% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,30;'),
+        ('Kills have a 15% chance to call a Hellhound that fights for you for 30 seconds (up to 2)', None),
+    ], [(13, 2, 4), (14, 2, 4), (164, 5, 10)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@hellhounds", 2, 31027, 30000;', exclusive=True),
+    Unique(61186, "Pale King's Reaper", 1466, 86, [], 'Every soul it took is still inside, and they whisper.', [
+        ('ATK +8%', 'bonus bAtkRate,8;'),
+        ('Damage against Demon and Undead monsters +15%',
+         'bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;'),
+        ('Attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
+        ('Kills have a 20% chance to tear out souls, casting Soul Strike Lv 7 on up to 5 monsters nearby', None),
+    ], [(3, 3, 6), (17, 10, 20), (159, 5, 10)],
+        kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_SOULSTRIKE", 7, .@x, .@y, 5, 5, killedgid;',
+        exclusive=True),
+
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
         ('Max SP +10%', 'bonus bMaxSPrate,10;'),

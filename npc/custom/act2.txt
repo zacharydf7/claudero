@@ -216,14 +216,17 @@ a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
 
 //===== Caravan ==============================================
 // The Caravan Masters travel between the camps the account has opened: Dunewatch once it has beaten the Moonlit Lady
-// (#A2Open, set by Act 2 above), and Vinehaven once it has beaten the Sun King (#A3Open, set by Act 3 in act3.txt), or
-// once a character finished the act's last quest before that was counted.
+// (#A2Open, set by Act 2 above), Vinehaven once it has beaten the Sun King (#A3Open, set by Act 3 in act3.txt), and
+// Lanternhold once it has beaten the Drowned Tyrant (#A4Open, set by Act 4 in act4.txt). Each camp also opens once a
+// character has finished the previous act's last quest, for those who did so before the kill was counted.
 
 -	script	Caravan Master	-1,{
 	if (checkquest(90004) == 2)
 		#A2Open = 1;
 	if (checkquest(90104) == 2)
 		#A3Open = 1;
+	if (checkquest(90204) == 2)
+		#A4Open = 1;
 	mes "[Caravan Master]";
 	if (!#A2Open) {
 		mes "The caravan runs east across the desert to Dunewatch, but not while the Moonlit Lady's dead walk the " +

@@ -1,0 +1,190 @@
+//===== Act 4 quests =========================================
+//= The Lantern Warden of Lanternhold gives Act 4's quests, one after another, as the Shaman does Act 3's
+//= (act3_quests.txt). The quests are in db/import/quest_db.yml and their text in deploy/client/quests.lua.
+//=
+//= The Headless Rider (a unique) > The Ash Bishop (a skill point) > The Emberlord (a set item) > The Pale King (the
+//= act boss)
+//============================================================
+
+a4_camp,220,180,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
+	setarray .@quests, 90301, 90302, 90303, 90304;
+	setarray .@names$, "The Headless Rider", "The Ash Bishop", "The Emberlord", "The Pale King";
+	mes "[Lantern Warden]";
+	// A finished quest is handed in first.
+	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			callsub S_Reward, .@q;
+			completequest .@quests[.@q];
+			close;
+		}
+	}
+	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
+	// checked on its own.
+	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
+		if (checkquest(.@quests[.@next]) != 2)
+			break;
+	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
+		mes "A living one, and walking in on purpose. You must be the one who sank the Drowned Tyrant. Welcome to " +
+			"Lanternhold, " + strcharinfo(0) + ".";
+		next;
+		mes "[Lantern Warden]";
+		mes "We are all dead here, if you hadn't noticed. The lanterns keep us ourselves. Past them, the dead forget " +
+			"who they were and serve the Pale King, and lately he has been sending them up into the world. We need " +
+			"you.";
+		next;
+	} else
+		mes "The lanterns are still lit, " + strcharinfo(0) + ". Good.";
+	while (1) {
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
+		switch (select(.@task$ + ":About Lanternhold:Getting around:Leave")) {
+		case 1:
+			callsub S_Task, .@next;
+			close;
+		case 2:
+			mes "[Lantern Warden]";
+			mes "You will find everything the other camps have. The Kafra, Healer, Job Master, Mastery Keeper, " +
+				"Collector, Bestiary Keeper and Album Keeper are on the north side of the square, and the Gambler, " +
+				"Artificer, Salvager, Card Fuser and Shard Broker on the south side. The Caravan Master by the " +
+				"waypoint can take you to the other camps.";
+			next;
+			break;
+		case 3:
+			mes "[Lantern Warden]";
+			mes "The west gate opens onto Gallows Heath, and the Weeping Fields lie past it. A ferryman waits at " +
+				"the fields' south end to cross to the Nameless Shore, where the old cathedral stands. Its far door " +
+				"opens into the Damned City, and the Pale Throne is at the bottom. The Burning Deep lies below the " +
+				"city's first floor, and the throne's back door comes straight home.";
+			next;
+			mes "[Lantern Warden]";
+			mes "The fields' southern roots climb back up to the jungle, if you ever miss the sun. There are " +
+				"waypoint stones in every area, and any of them can take you back to the ones you found before.";
+			next;
+			break;
+		default:
+			close;
+		}
+		mes "[Lantern Warden]";
+		mes "What else?";
+	}
+	end;
+
+// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
+// quest's ID comes from its index: the act's quests are numbered from 90301 in order.
+S_Task:
+	.@q = getarg(0);
+	.@quest = 90301 + .@q;
+	.@started = checkquest(.@quest) == 1;
+	mes "[Lantern Warden]";
+	switch (.@q) {
+	case 0:
+		mes "A rider without a head hunts Gallows Heath, and he takes our dead before the lanterns can find them. " +
+			"There is an empty coffin under the old gallows that he keeps for himself. Close its lid, and he will " +
+			"come for whoever did it. Make sure he does not leave.";
+		mes "^777777(Suits about level 74 to 77.)^000000";
+		break;
+	case 1:
+		mes "The cathedral on the Nameless Shore had a bishop once. He still preaches up on its second floor, to a " +
+			"congregation of ash. Every soul he converts is one the Pale King keeps. Silence him, and I will teach " +
+			"you something the dead remember.";
+		mes "^777777(Suits about level 79 to 82.)^000000";
+		break;
+	case 2:
+		mes "Below the Damned City's first floor, the Burning Deep feeds the fires that keep the city warm for its " +
+			"demons. The Emberlord tends them, at the very bottom. Put him out.";
+		mes "^777777(Suits about level 82 to 85.)^000000";
+		break;
+	case 3:
+		mes "This is the one that matters. The Pale King sits on his throne past the Damned City, and every soul " +
+			"that forgets itself goes to him. Go through the city and end him.";
+		mes "^777777(Suits about level 84 to 86. Bring friends.)^000000";
+		break;
+	}
+	if (.@started) {
+		next;
+		mes "[Lantern Warden]";
+		mes "Come back to me when it is done. The quest window (Alt+U) shows how far you have come.";
+		return;
+	}
+	next;
+	if (select("I'll do it:Not yet") == 2)
+		return;
+	setquest .@quest;
+	mes "[Lantern Warden]";
+	mes "Good. Come back to me when it is done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Reward <index>: rewards the player for finishing quest <index>.
+S_Reward:
+	switch (getarg(0)) {
+	case 0:
+		mes "The Rider is gone? Then the dead on the heath will reach the lanterns again. Take this, with our thanks.";
+		getexp 150000, 100000;
+		callfunc "F_QuestReward", 65, 80;
+		break;
+	case 1:
+		mes "The bishop is quiet at last. Here is what the dead remember, as I promised.";
+		mes "^0000FF(You gain a skill point.)^000000";
+		SkillPoint += 1;
+		getexp 180000, 120000;
+		getitem 60002, 1;	// Growth Shard
+		break;
+	case 2:
+		mes "The fires are dying down already. The Emberlord kept this close, and now it is yours.";
+		getexp 220000, 150000;
+		callfunc "F_QuestReward", 60, 86, true;
+		break;
+	case 3:
+		mes "The Pale King is gone, and the dead will find their lanterns again. Take the best Lanternhold has, and " +
+			"go back to the sun.";
+		getexp 350000, 240000;
+		callfunc "F_QuestReward", 70, 86;
+		getitem 60003, 1;	// Ascension Shard
+		getitem 60004, 1;	// Turmoil Shard
+		getitem 60005, 1;	// Radiant Shard
+		announce strcharinfo(0) + " has cast down the Pale King and lit the way home for the dead of Lanternhold!",
+			bc_all, 0xFFE070;
+		break;
+	}
+	return;
+
+// A "?" over the Warden when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
+// up, as over the Shaman.
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(90301) == 1 && checkquest(90301, HUNTING) == 2) || " +
+		"(checkquest(90302) == 1 && checkquest(90302, HUNTING) == 2) || " +
+		"(checkquest(90303) == 1 && checkquest(90303, HUNTING) == 2) || " +
+		"(checkquest(90304) == 1 && checkquest(90304, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(90301) == -1 || (checkquest(90301) == 2 && checkquest(90302) == -1) || " +
+		"(checkquest(90302) == 2 && checkquest(90303) == -1) || (checkquest(90303) == 2 && checkquest(90304) == -1)";
+	end;
+}
+
+// The Headless Rider: closing the coffin under the gallows calls him out, with his knights, for a player on the quest.
+a4_fild01,120,140,4	script	Rider's Coffin	4_NFCOFFIN,{
+	if (checkquest(90301) != 1 || checkquest(90301, HUNTING) == 2) {
+		mes "An empty coffin lies open under the old gallows. Its lid is carved: FOR THE RIDER.";
+		close;
+	}
+	if (.Rider && unitexists(.Rider)) {
+		mes "Hoofbeats are already coming across the heath.";
+		close;
+	}
+	mes "An empty coffin lies open under the old gallows. Its lid is carved: FOR THE RIDER. Closing it would be an " +
+		"invitation.";
+	next;
+	if (select("Close the lid:Leave") == 2)
+		close;
+	close2;
+	// He brings his own knights (db/import/mob_skill_db.txt).
+	monster "a4_fild01", 120, 136, "--ja--", 31030, 1;
+	.Rider = $@mobid[0];
+	unittalk .Rider, "Headless Rider : Who closed my coffin?";
+	end;
+
+// A "!" and a minimap dot lead a player on the quest to the coffin until the Headless Rider is dead.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90301) == 1 && checkquest(90301, HUNTING) != 2";
+	end;
+}

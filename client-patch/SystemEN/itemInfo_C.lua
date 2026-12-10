@@ -1943,6 +1943,50 @@ tbl_custom = {
 		ClassNum = 1,
 		costume = false
 	},
+	[61183] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Headless Rider's Mantle",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It billows in a wind no one else can feel.", "^C47A00Max HP +8%^000000", "^C47A00FLEE +10^000000", "^C47A00Damage taken from Undead and Demon monsters -10%^000000", "^C47A00Kills have a 10% chance to call a Headless Knight that fights for you for 30 seconds (up to 2)^000000", "^C47A00AGI +2~4^000000", "^C47A00FLEE +5~10^000000", "^C47A00Melee physical damage taken -3~6%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 76^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61184] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ash Bishop's Crozier",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Ash falls from its head, and the pile never grows.", "^C47A00MATK +10%^000000", "^C47A00Heal effectiveness +15%^000000", "^C47A00Cast time -10%^000000", "^C47A00Kills have a 15% chance to raise an Ember Skull that fights for you for 30 seconds (up to 3)^000000", "^C47A00INT +2~4^000000", "^C47A00MATK +3~5%^000000", "^C47A00Cast time -3~6%^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 69,
+		costume = false
+	},
+	[61185] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Emberlord's Heart",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It beats, slowly, against your finger.", "^C47A00ATK +5% and MATK +5%^000000", "^C47A00Damage taken from the Fire element -20%^000000", "^C47A00Attacks have a 3% chance to cast Fire Bolt Lv 5 on the target^000000", "^C47A00Kills have a 15% chance to call a Hellhound that fights for you for 30 seconds (up to 2)^000000", "^C47A00ATK +2~4%^000000", "^C47A00MATK +2~4%^000000", "^C47A00Critical damage +5~10%^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 84^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61186] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pale King's Reaper",
+		identifiedResourceName = "크레센트사이더",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Every soul it took is still inside, and they whisper.", "^C47A00ATK +8%^000000", "^C47A00Damage against Demon and Undead monsters +15%^000000", "^C47A00Attacks have a 10% chance to drain 5% of their damage as HP^000000", "^C47A00Kills have a 20% chance to tear out souls, casting Soul Strike Lv 7 on up to 5 monsters nearby^000000", "^C47A00STR +3~6^000000", "^C47A00ATK +10~20^000000", "^C47A00Damage against large monsters +5~10%^000000", "Critical +30", "HIT +10", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 180^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 86^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 56,
+		costume = false
+	},
 	[61178] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "캡",

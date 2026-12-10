@@ -1,0 +1,262 @@
+//===== Act 4 ================================================
+//= The fourth act, the underworld, for about levels 73 to 86. The Caravan Masters travel to Lanternhold, the Act 4
+//= camp, once the account has beaten the Drowned Tyrant, and the far end of Act 3's Rootdeep opens onto the Weeping
+//= Fields. As in the other acts, every map is a clone of an official one (deploy/maps.py), and the camp has every
+//= service Hunter's Rest has.
+//=
+//= Lanternhold > Gallows Heath > Weeping Fields > (the ferry) > Nameless Shore > Ashen Cathedral F1 and F2 > Damned
+//= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first floor, the roots from the
+//= Weeping Fields up to the Rootdeep, and the throne's back door out to camp.
+//============================================================
+
+a4_camp	mapflag	town
+a4_camp	mapflag	nobranch
+a4_camp	mapflag	loadevent
+a4_fild01	mapflag	loadevent
+a4_fild02	mapflag	loadevent
+a4_shore	mapflag	loadevent
+a4_abbey01	mapflag	loadevent
+a4_abbey02	mapflag	loadevent
+a4_dun01	mapflag	loadevent
+a4_fire01	mapflag	loadevent
+a4_fire02	mapflag	loadevent
+a4_dun02	mapflag	loadevent
+a4_dun03	mapflag	loadevent
+a4_dun04	mapflag	loadevent
+
+//===== Warps ================================================
+// As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
+// aren't part of the act are paired across the act. The Nameless Shore, which has no way in on the original, is
+// reached by the ferry below.
+
+// The camp's west gate also takes back those who came out the Pale Throne's back door (F_ActSharedExit in acts.txt).
+a4_camp,18,151,0	script	a4_camp_fild01	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActSharedExit", "a4_fild01", 376, 235;
+	end;
+}
+a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,153
+a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
+a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
+
+// The roots at the Weeping Fields' south end climb to the far end of Act 3's Rootdeep, where the original's roots led
+// on to Yggdrasil. From the Rootdeep, the way down opens once the account has beaten the Drowned Tyrant.
+a4_fild02,312,56,0	warp	a4_fild02_root	1,1,a3_root02,125,159
+a3_root02,125,163,0	script	a3_root02_a4	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	if (checkquest(90204) == 2)
+		#A4Open = 1;
+	if (!#A4Open) {
+		dispbottom "The roots go on down into the dark, but something cold pushes you back. Not yet.";
+		end;
+	}
+	warp "a4_fild02", 315, 66;
+	end;
+}
+
+// The Ashen Cathedral, up from the shore, with the first floor's inner door as on the original. The second floor's
+// north door, which led on to the crypt that Act 2's Embalmer's Crypt was cloned from, opens into the Damned City.
+a4_shore,157,184,0	warp	a4_shore_abbey01	1,1,a4_abbey01,51,12
+a4_abbey01,51,9,0	warp	a4_abbey01_shore	1,1,a4_shore,160,184
+a4_abbey01,87,122,0	warp	a4_abbey01_1	1,1,a4_abbey01,13,201
+a4_abbey01,13,204,0	warp	a4_abbey01_2	1,1,a4_abbey01,88,118
+a4_abbey01,321,102,0	warp	a4_abbey01_abbey02	1,1,a4_abbey02,149,11
+a4_abbey02,149,8,0	warp	a4_abbey02_abbey01	1,1,a4_abbey01,321,99
+a4_abbey02,149,290,0	warp	a4_abbey02_dun01	1,1,a4_dun01,40,103
+a4_dun01,37,103,0	warp	a4_dun01_abbey02	1,1,a4_abbey02,149,287
+
+// The Damned City, down to the Pale Throne, with the original's paired doors between floors.
+a4_dun01,199,269,0	warp	a4_dun01_dun02	1,1,a4_dun02,203,34
+a4_dun02,203,31,0	warp	a4_dun02_dun01	1,1,a4_dun01,199,266
+a4_dun02,17,175,0	warp	a4_dun02_dun03	1,1,a4_dun03,266,168
+a4_dun03,269,168,0	warp	a4_dun03_dun02	1,1,a4_dun02,20,175
+a4_dun02,19,237,0	warp	a4_dun02_dun03b	1,1,a4_dun03,264,236
+a4_dun03,267,236,0	warp	a4_dun03_dun02b	1,1,a4_dun02,22,237
+a4_dun03,58,26,0	warp	a4_dun03_dun04	1,1,a4_dun04,33,270
+a4_dun04,33,273,0	warp	a4_dun04_dun03	1,1,a4_dun03,58,29
+a4_dun03,145,27,0	warp	a4_dun03_dun04b	1,1,a4_dun04,130,272
+a4_dun04,130,275,0	warp	a4_dun04_dun03b	1,1,a4_dun03,145,30
+
+// The Burning Deep, below the city's first floor. Its mouth is one of the first floor's two doors to the second, so
+// it also takes back those who came up through the second floor's matching door (F_ActSharedExit in acts.txt).
+a4_dun01,220,256,0	script	a4_dun01_fire01	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActSharedExit", "a4_fire01", 126, 68;
+	end;
+}
+a4_fire01,126,66,0	warp	a4_fire01_dun01	1,1,a4_dun01,223,256
+a4_dun02,240,20,0	script	a4_dun02_dun01b	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a4_dun01", 223, 256, "a4_dun02", 240, 23;
+	end;
+}
+a4_fire01,242,241,0	warp	a4_fire01_fire02	1,1,a4_fire02,47,30
+a4_fire02,47,28,0	warp	a4_fire02_fire01	1,1,a4_fire01,242,239
+
+// The Pale Throne's back door leads out to camp, whose west gate brings the player back here.
+a4_dun04,287,95,0	script	a4_dun04_camp	HIDDEN_WARP_NPC,1,1,{
+OnTouch:
+	callfunc "F_ActDoor", "a4_camp", 20, 153, "a4_dun04", 284, 95;
+	end;
+}
+
+// The ferry between the Weeping Fields and the Nameless Shore, over a river no one else can see.
+-	script	Ferryman of the Dead	-1,{
+	.@fields = strcharinfo(3) == "a4_fild02";
+	mes "[Ferryman of the Dead]";
+	if (.@fields)
+		mes "The living don't often ask to cross. The far shore has no name, and the cathedral there has no god. " +
+			"Still want to go?";
+	else
+		mes "Going back to the fields? Climb in. I don't charge the ones who come back.";
+	if (select((.@fields ? "Cross to the Nameless Shore" : "Cross back to the Weeping Fields") + ":Cancel") == 2)
+		close;
+	close2;
+	if (.@fields)
+		warp "a4_shore", 255, 215;
+	else
+		warp "a4_fild02", 182, 57;
+	end;
+}
+a4_fild02,184,53,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4fild	4_M_NFDEADMAN2
+a4_shore,259,213,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4shore	4_M_NFDEADMAN2
+
+//===== Spawns ===============================================
+// The act's own monsters and bosses are in db/import/mob_db.yml. The Headless Rider also comes out for a player on
+// his quest (act4_quests.txt).
+
+// Gallows Heath (73-76), with the Headless Rider every 30 to 40 minutes.
+a4_fild01,0,0	monster	Gallows Tree	31022,30
+a4_fild01,0,0	monster	Bloody Murderer	1507,20
+a4_fild01,0,0	monster	Loli Ruri	1505,20
+a4_fild01,0,0	monster	Headless Knight	31023,15
+a4_fild01,0,0	monster	Headless Rider	31030,1,1800000,600000
+
+// Weeping Fields (75-78)
+a4_fild02,0,0	monster	Veiled Mourner	31024,30
+a4_fild02,0,0	monster	Headless Knight	31023,25
+a4_fild02,0,0	monster	Ragged Zombie	1865,20
+a4_fild02,0,0	monster	Gallows Tree	31022,10
+
+// Nameless Shore (77-80)
+a4_shore,0,0	monster	Zombie Slaughter	1864,30
+a4_shore,0,0	monster	Ragged Zombie	1865,20
+a4_shore,0,0	monster	Veiled Mourner	31024,15
+a4_shore,0,0	monster	Banshee	1867,15
+
+// Ashen Cathedral (78-82), with a few Necromancers on the second floor and the Ash Bishop every 5 to 8 minutes in its
+// southeast hall.
+a4_abbey01,0,0	monster	Zombie Slaughter	1864,35
+a4_abbey01,0,0	monster	Banshee	1867,25
+a4_abbey01,0,0	monster	Ember Skull	31025,20
+a4_abbey01,0,0	monster	Ragged Zombie	1865,15
+a4_abbey02,0,0	monster	Banshee	1867,35
+a4_abbey02,0,0	monster	Zombie Slaughter	1864,30
+a4_abbey02,0,0	monster	Ember Skull	31025,20
+a4_abbey02,0,0	monster	Necromancer	1870,3
+a4_abbey02,236,78,15,12	monster	Ash Bishop	31031,1,300000,180000
+
+// Damned City (80-85)
+a4_dun01,0,0	monster	Fallen Seraph	31026,30
+a4_dun01,0,0	monster	Pit Imp	31028,25
+a4_dun01,0,0	monster	Incubus	1374,15
+a4_dun01,0,0	monster	Abysmal Knight	1219,15
+a4_dun02,0,0	monster	Pit Imp	31028,30
+a4_dun02,0,0	monster	Abysmal Knight	1219,20
+a4_dun02,0,0	monster	Fallen Seraph	31026,20
+a4_dun02,0,0	monster	Succubus	1370,15
+a4_dun02,0,0	monster	Incubus	1374,15
+a4_dun03,0,0	monster	Succubus	1370,25
+a4_dun03,0,0	monster	Abysmal Knight	1219,25
+a4_dun03,0,0	monster	Pit Imp	31028,20
+a4_dun03,0,0	monster	Bloody Knight	1268,10
+
+// Burning Deep (79-84), with the Emberlord every 10 to 15 minutes in the second floor's wide cave at its west end.
+a4_fire01,0,0	monster	Hellhound	31027,30
+a4_fire01,0,0	monster	Lava Golem	1366,25
+a4_fire01,0,0	monster	Nightmare Terror	1379,20
+a4_fire01,0,0	monster	Ember Skull	31025,15
+a4_fire02,0,0	monster	Cinder Fiend	31029,30
+a4_fire02,0,0	monster	Nightmare Terror	1379,20
+a4_fire02,0,0	monster	Lava Golem	1366,20
+a4_fire02,0,0	monster	Hellhound	31027,15
+a4_fire02,70,80,15,15	monster	Emberlord	31032,1,600000,300000
+
+// The Pale Throne (84-86): the act's boss every 10 to 15 minutes, in the hall past the throne room's north stair.
+a4_dun04,0,0	monster	Succubus	1370,20
+a4_dun04,0,0	monster	Bloody Knight	1268,15
+a4_dun04,0,0	monster	Abysmal Knight	1219,15
+a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,600000,300000
+
+//===== Areas ================================================
+// Act 4's areas and waypoints, for the area banners and waypoints in acts.txt.
+
+-	script	Act 4	-1,{
+	end;
+
+OnInit:
+	setarray $@A4Maps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01",
+		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04";
+	setarray $@A4Names$, "Lanternhold", "Gallows Heath", "Weeping Fields", "Nameless Shore", "Ashen Cathedral F1",
+		"Ashen Cathedral F2", "Damned City F1", "Burning Deep F1", "Burning Deep F2", "Damned City F2",
+		"Damned City F3", "Pale Throne";
+	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84;
+	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86;
+	setarray $@A4WaypointMaps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02",
+		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04";
+	setarray $@A4WaypointX, 192, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33;
+	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270;
+	end;
+
+// Beating the Drowned Tyrant opens the caravan to Lanternhold, and the Rootdeep's roots, for the whole account.
+OnNPCKillEvent:
+	if (killedrid == 31021 && !#A4Open) {
+		#A4Open = 1;
+		dispbottom "The way to Lanternhold is open: the Caravan Master in Vinehaven can take you there.";
+	}
+	end;
+}
+
+//===== Waypoints ============================================
+// The name after # is 300 plus the waypoint's bit in #A4Waypoints.
+a4_camp,190,186,4	duplicate(Waypoint)	Waypoint#300	1_JOURNEY_STONE_F,3,3
+a4_fild01,373,235,4	duplicate(Waypoint)	Waypoint#301	1_JOURNEY_STONE_F,3,3
+a4_fild02,340,322,4	duplicate(Waypoint)	Waypoint#302	1_JOURNEY_STONE_F,3,3
+a4_shore,250,216,4	duplicate(Waypoint)	Waypoint#303	1_JOURNEY_STONE_F,3,3
+a4_abbey01,54,12,4	duplicate(Waypoint)	Waypoint#304	1_JOURNEY_STONE_D,3,3
+a4_abbey02,152,11,4	duplicate(Waypoint)	Waypoint#305	1_JOURNEY_STONE_D,3,3
+a4_dun01,43,103,4	duplicate(Waypoint)	Waypoint#306	1_JOURNEY_STONE_D,3,3
+a4_fire01,123,68,4	duplicate(Waypoint)	Waypoint#307	1_JOURNEY_STONE_D,3,3
+a4_fire02,49,40,4	duplicate(Waypoint)	Waypoint#308	1_JOURNEY_STONE_D,3,3
+a4_dun02,206,34,4	duplicate(Waypoint)	Waypoint#309	1_JOURNEY_STONE_D,3,3
+a4_dun03,266,171,4	duplicate(Waypoint)	Waypoint#310	1_JOURNEY_STONE_D,3,3
+a4_dun04,36,270,4	duplicate(Waypoint)	Waypoint#311	1_JOURNEY_STONE_D,3,3
+
+//===== Lanternhold ==========================================
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), along the north and south sides of the
+// square, and the Caravan Master (act2.txt) by the waypoint.
+
+a4_camp,196,195,4	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Welcome to Lanternhold!";
+	mes "The Kafra Services are";
+	mes "always here to support";
+	mes "you. So how can I be";
+	mes "of service today?";
+	callfunc "F_Kafra",5,0,0,40,800;
+	savepoint "a4_camp",192,183,1,1;
+	callfunc "F_KafEnd",0,1,"at Lanternhold";
+}
+a4_camp,192,195,4	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a4	105
+a4_camp,200,195,4	duplicate(Healer)	Healer#a4	909
+a4_camp,204,195,4	duplicate(Job Master)	Job Master#a4	123
+a4_camp,208,195,4	duplicate(Mastery Keeper)	Mastery Keeper#a4	4_M_SAGE_A
+a4_camp,212,195,4	duplicate(Collector)	Collector#a4	4_M_EINOLD
+a4_camp,188,176,0	duplicate(Gambler#camp)	Gambler#a4	4_M_ROGUE
+a4_camp,192,176,0	duplicate(Tool Dealer#camp)	Tool Dealer#a4	53
+a4_camp,196,176,0	duplicate(Artificer#camp)	Artificer#a4	63
+a4_camp,200,176,0	duplicate(Salvager#camp)	Salvager#a4	4_M_DWARF
+a4_camp,204,176,0	duplicate(Card Fuser#camp)	Card Fuser#a4	4_M_JOB_BLACKSMITH
+a4_camp,208,176,0	duplicate(Shard Broker#camp)	Shard Broker#a4	4_M_HUMERCHANT
+a4_camp,186,182,4	duplicate(Caravan Master)	Caravan Master#a4	4_M_DESERT

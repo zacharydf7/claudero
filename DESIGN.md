@@ -169,7 +169,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Each area shows its name and level range when a player walks in.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the discovered ones, listing the areas that suit the player's level first.
-  `@go camp` returns to Hunter's Rest, `@go dune` to Dunewatch and `@go vine` to Vinehaven.
+  `@go camp` returns to Hunter's Rest, `@go dune` to Dunewatch, `@go vine` to Vinehaven and `@go lantern` to
+  Lanternhold.
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward
   worth the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the
   Wolfrun Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest
@@ -189,6 +190,15 @@ to the next, so a new player always knows where to go and never has to look up a
   and a few from lower levels are scaled up: the Wootan tribe, the grotto's spiders, the cove's drowned pirates and
   mermen. The Shaman's quests send players after its four bosses, each dropping a unique of its own: the Rotheart for
   a skill point, Chief Ironhide for a unique, Captain Saltbones for a set item, and the Drowned Tyrant.
+- Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
+  travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
+  comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
+  the dead crosses to the Nameless Shore, then up through the Ashen Cathedral into the Damned City and down to the Pale
+  Throne, whose back door leads out to camp. The Burning Deep lies below the city's first floor. Its monsters mix
+  official ones of the right level with scaled-up clones: gallows trees, headless knights, veiled mourners, ember
+  skulls, fallen seraphs, pit imps, hellhounds and cinder fiends. The Lantern Warden's quests send players after its
+  four bosses, each dropping a unique of its own: the Headless Rider for a unique, the Ash Bishop for a skill point, the
+  Emberlord for a set item, and the Pale King.
 
 ## Direction
 
@@ -268,7 +278,7 @@ in depth; a few starting points:
   Marks); bosses at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks (50, 100 and 250
   discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
-  Album Keeper in each camp registers each card once per account and keeps it. Twelve themed sets (Toy Factory, Poring
+  Album Keeper in each camp registers each card once per account and keeps it. Thirteen themed sets (Toy Factory, Poring
   Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim and one for each act) give
   a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's boss cards
   are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Toy Factory's bonuses double in

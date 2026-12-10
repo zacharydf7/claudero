@@ -1,6 +1,6 @@
 //===== Acts =================================================
-//= What the acts share (act1.txt, act2.txt, act3.txt): area names and level ranges shown on entering a map, the
-//= waypoints, and doors that remember the way back. Each act keeps its data in $@A<act> arrays, set by its own OnInit:
+//= What the acts share (act1.txt to act4.txt): area names and level ranges shown on entering a map, the waypoints,
+//= and doors that remember the way back. Each act keeps its data in $@A<act> arrays, set by its own OnInit:
 //= - $@A<act>Maps$, $@A<act>Names$, $@A<act>MinLevel and $@A<act>MaxLevel: its maps in order, with the name and level
 //=   range shown on entering each (a minimum of 0 for a camp, which has no monsters)
 //= - $@A<act>WaypointMaps$, $@A<act>WaypointX and $@A<act>WaypointY: its waypoints, in the order of their bits in
@@ -12,7 +12,7 @@
 	end;
 
 OnInit:
-	$@Acts = 3;
+	$@Acts = 4;
 	end;
 
 OnPCLoadMapEvent:

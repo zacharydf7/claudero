@@ -159,6 +159,7 @@ S_Other:
 }
 a2_camp,356,222,4	duplicate(Album Keeper)	Album Keeper#a2	1_F_LIBRARYGIRL
 a3_camp,107,158,4	duplicate(Album Keeper)	Album Keeper#a3	1_F_LIBRARYGIRL
+a4_camp,220,195,4	duplicate(Album Keeper)	Album Keeper#a4	1_F_LIBRARYGIRL
 
 -	script	Album	-1,{
 	end;
@@ -180,6 +181,8 @@ OnInit:
 	callsub S_Set, "Dunes", "Dune Strider", 9, 0, 0, 4101, 4088, 4091, 4292, 4104, 4115, 4239, 4126, 4065;
 	callsub S_Set, "Jungle Coast", "Jungle Stalker", 10, 0, 0, 4377, 4301, 4420, 4280, 4261, 4260, 4270, 4282, 4073,
 		4220, 4336;
+	callsub S_Set, "Underworld", "Lightbringer", 12, 0, 0, 4278, 4176, 4181, 4191, 4214, 4436, 4435, 4438,
+		4439, 4204, 4316, 4218, 4440;
 	callsub S_Text, "+10% damage against Demi-Human and Formless.",
 		"a 1% chance on each kill of a Gift Box, and +20% healing from items.", "immunity to Freezing.";
 	callsub S_Text, "Item Find +3%.", "Item Find +5% more.", "";
@@ -197,6 +200,8 @@ OnInit:
 	callsub S_Text, "Max HP +5%.", "EXP +5% and +10% damage against Brutes and Plants.", "movement speed +5%.";
 	callsub S_Text, "Max SP +5%.", "EXP +5% and +10% damage against the Undead and Insects.", "";
 	callsub S_Text, "FLEE +10.", "EXP +5% and +10% damage against Insects and Brutes.", "immunity to Poison.";
+	callsub S_Text, "-10% damage from the Dark element.", "EXP +5% and +10% damage against Demons and the Undead.",
+		"immunity to Curse.";
 	setarray $@AlbTierName$, "", "half", "full", "complete";
 	setarray $@AlbMarks, 25, 100, 50;
 	setarray $@AlbElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead";
@@ -371,6 +376,18 @@ OnPCStatCalcEvent:
 	}
 	if (.@t[11] >= 3)
 		bonus2 bResEff, Eff_Poison, 10000;
+	// Underworld (Act 4)
+	if (.@t[12] >= 1)
+		bonus2 bSubEle, Ele_Dark, 10;
+	if (.@t[12] >= 2) {
+		bonus2 bExpAddRace, RC_All, 5;
+		bonus2 bAddRace, RC_Demon, 10;
+		bonus2 bMagicAddRace, RC_Demon, 10;
+		bonus2 bAddRace, RC_Undead, 10;
+		bonus2 bMagicAddRace, RC_Undead, 10;
+	}
+	if (.@t[12] >= 3)
+		bonus2 bResEff, Eff_Curse, 10000;
 	// Every card: elements, sizes, MVPs and the count
 	for (.@e = 0; .@e < 10; .@e++) {
 		if (#AlbEle & (1 << .@e)) {

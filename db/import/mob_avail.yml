@@ -169,3 +169,28 @@ Body:
     Sprite: DRAKE
   - Mob: A3_DROWNED_TYRANT
     Sprite: TURTLE_GENERAL
+  # Act 4's own monsters and bosses (mob_db.yml).
+  - Mob: A4_GALLOWS_TREE
+    Sprite: GIBBET
+  - Mob: A4_HEADLESS_KNIGHT
+    Sprite: DULLAHAN
+  - Mob: A4_VEILED_MOURNER
+    Sprite: DISGUISE
+  - Mob: A4_EMBER_SKULL
+    Sprite: FLAME_SKULL
+  - Mob: A4_FALLEN_SERAPH
+    Sprite: FAKE_ANGEL
+  - Mob: A4_HELLHOUND
+    Sprite: EXPLOSION
+  - Mob: A4_PIT_IMP
+    Sprite: MINI_DEMON
+  - Mob: A4_CINDER_FIEND
+    Sprite: DIABOLIC
+  - Mob: A4_HEADLESS_RIDER
+    Sprite: DULLAHAN
+  - Mob: A4_ASH_BISHOP
+    Sprite: FALLINGBISHOP
+  - Mob: A4_EMBERLORD
+    Sprite: IFRIT
+  - Mob: A4_PALE_KING
+    Sprite: LORD_OF_DEATH

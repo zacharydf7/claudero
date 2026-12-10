@@ -5272,6 +5272,126 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61183
+    AegisName: Headless_Riders_Mantle
+    Name: Headless Rider's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bFlee,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61184
+    AegisName: Ash_Bishops_Crozier
+    Name: Ash Bishop's Crozier
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bMatkRate,10;
+      bonus bHealPower,15;
+      bonus bCastrate,-10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61185
+    AegisName: Emberlords_Heart
+    Name: Emberlord's Heart
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61186
+    AegisName: Pale_Kings_Reaper
+    Name: Pale King's Reaper
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 20
+    Weight: 2500
+    Attack: 180
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,30;
+      bonus bHit,10;
+      bonus bAtkRate,8;
+      bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;
+      bonus2 bHPDrainRate,100,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61178
     AegisName: Moonlit_Ladys_Veil
     Name: Moonlit Lady's Veil

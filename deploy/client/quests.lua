@@ -87,3 +87,31 @@ QuestInfoList[90204] = {
 	},
 	Summary = "Tyrant's Throne"
 }
+QuestInfoList[90301] = {
+	Title = "The Headless Rider",
+	Description = {
+		"A headless rider haunts Gallows Heath, outside Lanternhold. Close the empty coffin under the old gallows to call him out. Defeat him, then return to the Lantern Warden of Lanternhold."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[90302] = {
+	Title = "The Ash Bishop",
+	Description = {
+		"The bishop of the cathedral on the Nameless Shore still preaches to his dead congregation. Take the ferry from the Weeping Fields, go up to the cathedral's second floor and defeat the Ash Bishop, then return to the Lantern Warden of Lanternhold."
+	},
+	Summary = "Ashen Cathedral F2"
+}
+QuestInfoList[90303] = {
+	Title = "The Emberlord",
+	Description = {
+		"The Emberlord feeds the fires below the Damned City. Go down into the Burning Deep from the city's first floor and defeat him at the bottom, then return to the Lantern Warden of Lanternhold."
+	},
+	Summary = "Burning Deep F2"
+}
+QuestInfoList[90304] = {
+	Title = "The Pale King",
+	Description = {
+		"The Pale King rules the dead from his throne past the Damned City. Go through the city and defeat him on the Pale Throne, then return to the Lantern Warden of Lanternhold."
+	},
+	Summary = "Pale Throne"
+}

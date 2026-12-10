@@ -116,3 +116,23 @@ Body:
     Targets:
       - Mob: A3_DROWNED_TYRANT
         Count: 1
+  - Id: 90301
+    Title: The Headless Rider
+    Targets:
+      - Mob: A4_HEADLESS_RIDER
+        Count: 1
+  - Id: 90302
+    Title: The Ash Bishop
+    Targets:
+      - Mob: A4_ASH_BISHOP
+        Count: 1
+  - Id: 90303
+    Title: The Emberlord
+    Targets:
+      - Mob: A4_EMBERLORD
+        Count: 1
+  - Id: 90304
+    Title: The Pale King
+    Targets:
+      - Mob: A4_PALE_KING
+        Count: 1

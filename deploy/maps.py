@@ -57,6 +57,20 @@ CLONES = [
     ("a3_dun01", "tur_dun02", "Drowned Temple F1", None),
     ("a3_dun02", "tur_dun03", "Drowned Temple F2", None),
     ("a3_dun03", "tur_dun04", "Tyrant's Throne", None),
+    # Act 4, in the underworld: a town of the dead, its fields, a cursed island's abbey, and a sunken demon city with a
+    # fire pit to the side.
+    ("a4_camp", "niflheim", "Lanternhold", None),
+    ("a4_fild01", "nif_fild02", "Gallows Heath", None),
+    ("a4_fild02", "nif_fild01", "Weeping Fields", None),
+    ("a4_shore", "nameless_n", "Nameless Shore", None),
+    ("a4_abbey01", "abbey01", "Ashen Cathedral F1", None),
+    ("a4_abbey02", "abbey02", "Ashen Cathedral F2", None),
+    ("a4_dun01", "gefenia01", "Damned City F1", None),
+    ("a4_fire01", "mag_dun01", "Burning Deep F1", None),
+    ("a4_fire02", "mag_dun02", "Burning Deep F2", None),
+    ("a4_dun02", "gefenia02", "Damned City F2", None),
+    ("a4_dun03", "gefenia03", "Damned City F3", None),
+    ("a4_dun04", "gefenia04", "Pale Throne", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

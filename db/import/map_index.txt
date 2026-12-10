@@ -36,3 +36,15 @@ a3_isle
 a3_dun01
 a3_dun02
 a3_dun03
+a4_camp
+a4_fild01
+a4_fild02
+a4_shore
+a4_abbey01
+a4_abbey02
+a4_dun01
+a4_fire01
+a4_fire02
+a4_dun02
+a4_dun03
+a4_dun04

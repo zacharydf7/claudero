@@ -2138,3 +2138,540 @@ Body:
         Rate: 2500
       - Item: Old_Card_Album
         Rate: 75
+  # Act 4's own monsters (npc/custom/act4.txt): monsters from lower levels scaled up to about level 74-82,
+  # each borrowing an official sprite (mob_avail.yml) and drops.
+  - Id: 31022
+    AegisName: A4_GALLOWS_TREE
+    Name: Gallows Tree
+    Level: 74
+    Hp: 22000
+    BaseExp: 7000
+    JobExp: 4400
+    Attack: 1000
+    Attack2: 1400
+    Defense: 38
+    MagicDefense: 35
+    Str: 60
+    Agi: 50
+    Vit: 60
+    Int: 40
+    Dex: 70
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 917
+    AttackMotion: 1584
+    ClientAttackMotion: 480
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Hanging_Doll
+        Rate: 1800
+      - Item: Rotten_Rope
+        Rate: 5335
+      - Item: Tree_Knot
+        Rate: 4074
+      - Item: Cardinal_Jewel_
+        Rate: 300
+      - Item: Red_Gemstone
+        Rate: 100
+      - Item: Branch_Of_Dead_Tree
+        Rate: 10
+      - Item: Gibbet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31023
+    AegisName: A4_HEADLESS_KNIGHT
+    Name: Headless Knight
+    Level: 76
+    Hp: 26000
+    BaseExp: 8200
+    JobExp: 5200
+    Attack: 1150
+    Attack2: 1700
+    Defense: 50
+    MagicDefense: 40
+    Str: 70
+    Agi: 45
+    Vit: 50
+    Int: 45
+    Dex: 80
+    Luk: 30
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 155
+    AttackDelay: 847
+    AttackMotion: 1152
+    ClientAttackMotion: 384
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Dullahan's_Helm
+        Rate: 3200
+      - Item: Dullahan_Armor
+        Rate: 4850
+      - Item: An_Eye_Of_Dullahan
+        Rate: 1
+      - Item: Manteau
+        Rate: 13
+      - Item: Manteau_
+        Rate: 1
+      - Item: Dullahan_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31024
+    AegisName: A4_VEILED_MOURNER
+    Name: Veiled Mourner
+    Level: 77
+    Hp: 24000
+    BaseExp: 8500
+    JobExp: 5600
+    Attack: 1100
+    Attack2: 1600
+    Defense: 30
+    MagicDefense: 40
+    Str: 50
+    Agi: 90
+    Vit: 50
+    Int: 50
+    Dex: 85
+    Luk: 65
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Earth
+    ElementLevel: 4
+    WalkSpeed: 147
+    AttackDelay: 516
+    AttackMotion: 768
+    ClientAttackMotion: 360
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Red_Scarf
+        Rate: 4850
+      - Item: Tangled_Chain
+        Rate: 3686
+      - Item: Hood_
+        Rate: 50
+      - Item: Honey
+        Rate: 100
+      - Item: Ragamuffin_Cape
+        Rate: 50
+      - Item: Muffler_
+        Rate: 2
+      - Item: Rider_Insignia
+        Rate: 5
+      - Item: Disguise_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31025
+    AegisName: A4_EMBER_SKULL
+    Name: Ember Skull
+    Level: 78
+    Hp: 21000
+    BaseExp: 8800
+    JobExp: 6000
+    Attack: 600
+    Attack2: 1900
+    Defense: 25
+    MagicDefense: 45
+    Str: 60
+    Agi: 100
+    Vit: 40
+    Int: 50
+    Dex: 150
+    Luk: 110
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 972
+    AttackMotion: 648
+    ClientAttackMotion: 504
+    DamageMotion: 432
+    Ai: 09
+    Drops:
+      - Item: Skull
+        Rate: 5000
+      - Item: Black_Leather_Boots
+        Rate: 20
+      - Item: Lever_Action_Rifle
+        Rate: 20
+      - Item: Horrendous_Mouth
+        Rate: 6000
+      - Item: Flame_Skull_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31026
+    AegisName: A4_FALLEN_SERAPH
+    Name: Fallen Seraph
+    Level: 80
+    Hp: 33000
+    BaseExp: 11000
+    JobExp: 7000
+    Attack: 1300
+    Attack2: 1800
+    Defense: 55
+    MagicDefense: 45
+    Str: 60
+    Agi: 70
+    Vit: 60
+    Int: 80
+    Dex: 85
+    Luk: 88
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Angel
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 920
+    AttackMotion: 720
+    ClientAttackMotion: 420
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Blue_Gemstone
+        Rate: 1000
+      - Item: Yellow_Gemstone
+        Rate: 1000
+      - Item: Red_Gemstone
+        Rate: 1000
+      - Item: Water_Of_Darkness
+        Rate: 1000
+      - Item: Carrot_Whip
+        Rate: 20
+      - Item: Fake_Angel_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31027
+    AegisName: A4_HELLHOUND
+    Name: Hellhound
+    Level: 80
+    Hp: 28000
+    BaseExp: 10500
+    JobExp: 6800
+    Attack: 1400
+    Attack2: 1900
+    Defense: 45
+    MagicDefense: 30
+    Str: 70
+    Agi: 75
+    Vit: 60
+    Int: 50
+    Dex: 85
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1260
+    AttackMotion: 960
+    ClientAttackMotion: 480
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Wing_Of_Red_Bat
+        Rate: 5500
+      - Item: Burning_Heart
+        Rate: 2200
+      - Item: Hot_Hair
+        Rate: 3200
+      - Item: Oridecon_Stone
+        Rate: 800
+      - Item: Fruit_Of_Mastela
+        Rate: 400
+      - Item: Explosion_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31028
+    AegisName: A4_PIT_IMP
+    Name: Pit Imp
+    Level: 81
+    Hp: 36000
+    BaseExp: 12500
+    JobExp: 7500
+    Attack: 1500
+    Attack2: 2000
+    Defense: 40
+    MagicDefense: 35
+    Str: 60
+    Agi: 85
+    Vit: 50
+    Int: 60
+    Dex: 95
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 1728
+    DamageMotion: 384
+    Ai: 21
+    Drops:
+      - Item: Petite_DiablOfs_Horn
+        Rate: 4413
+      - Item: Petite_DiablOfs_Wing
+        Rate: 450
+      - Item: Satanic_Chain
+        Rate: 3
+      - Item: Elunium_Stone
+        Rate: 160
+      - Item: Zargon
+        Rate: 2500
+      - Item: Sacred_Marks
+        Rate: 10
+      - Item: Ahlspiess
+        Rate: 5
+      - Item: Mini_Demon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31029
+    AegisName: A4_CINDER_FIEND
+    Name: Cinder Fiend
+    Level: 82
+    Hp: 32000
+    BaseExp: 13000
+    JobExp: 8000
+    Attack: 1600
+    Attack2: 2100
+    Defense: 64
+    MagicDefense: 40
+    Str: 70
+    Agi: 90
+    Vit: 55
+    Int: 70
+    Dex: 90
+    Luk: 69
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1080
+    AttackMotion: 780
+    ClientAttackMotion: 864
+    DamageMotion: 180
+    Ai: 04
+    Drops:
+      - Item: Petite_DiablOfs_Horn
+        Rate: 5820
+      - Item: Petite_DiablOfs_Wing
+        Rate: 4850
+      - Item: Brooch
+        Rate: 3
+      - Item: Oridecon
+        Rate: 20
+      - Item: Unholy_Touch
+        Rate: 10
+      - Item: Diabolic_Card
+        Rate: 1
+        StealProtected: true
+  # Act 4's bosses (npc/custom/act4.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
+  # The Headless Rider, a Dullahan who rides Gallows Heath and answers the gallows bell: brings Headless Knights.
+  - Id: 31030
+    AegisName: A4_HEADLESS_RIDER
+    Name: Headless Rider
+    Level: 77
+    Hp: 70000
+    BaseExp: 20000
+    JobExp: 13000
+    Attack: 1400
+    Attack2: 1900
+    Defense: 50
+    MagicDefense: 40
+    Str: 85
+    Agi: 60
+    Vit: 70
+    Int: 40
+    Dex: 95
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 155
+    AttackDelay: 847
+    AttackMotion: 1152
+    ClientAttackMotion: 384
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Headless_Riders_Mantle
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 600
+  # The Ash Bishop, the Fallen Bishop scaled down to the Ashen Cathedral's second floor: raises Ember Skulls.
+  - Id: 31031
+    AegisName: A4_ASH_BISHOP
+    Name: Ash Bishop
+    Level: 80
+    Hp: 80000
+    BaseExp: 24000
+    JobExp: 16000
+    Attack: 1400
+    Attack2: 2200
+    Defense: 40
+    MagicDefense: 60
+    Str: 60
+    Agi: 70
+    Vit: 60
+    Int: 120
+    Dex: 110
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 432
+    AttackMotion: 1152
+    ClientAttackMotion: 288
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Ash_Bishops_Crozier
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 800
+  # The Emberlord, Ifrit scaled down to the bottom of the Burning Deep: calls Hellhounds.
+  - Id: 31032
+    AegisName: A4_EMBERLORD
+    Name: Emberlord
+    Level: 84
+    Hp: 100000
+    BaseExp: 30000
+    JobExp: 20000
+    Attack: 1700
+    Attack2: 2500
+    Defense: 50
+    MagicDefense: 45
+    Str: 100
+    Agi: 80
+    Vit: 60
+    Int: 90
+    Dex: 120
+    Luk: 50
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 768
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Emberlords_Heart
+        Rate: 2000
+      - Item: Elunium
+        Rate: 2500
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Old_Blue_Box
+        Rate: 800
+  # The Pale King, the act boss: the Lord of the Dead scaled down to the Pale Throne, with his knights.
+  - Id: 31033
+    AegisName: A4_PALE_KING
+    Name: Pale King
+    Level: 87
+    Hp: 250000
+    BaseExp: 70000
+    JobExp: 48000
+    MvpExp: 35000
+    Attack: 2000
+    Attack2: 3000
+    Defense: 70
+    MagicDefense: 65
+    Str: 100
+    Agi: 80
+    Vit: 80
+    Int: 100
+    Dex: 120
+    Luk: 80
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1446
+    AttackMotion: 1296
+    ClientAttackMotion: 768
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 4000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Pale_Kings_Reaper
+        Rate: 2500
+      - Item: Elunium
+        Rate: 3500
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 2500
+      - Item: Old_Card_Album
+        Rate: 75

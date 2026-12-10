@@ -50,7 +50,7 @@ a3_fild04,243,26,0	warp	a3_fild04_fild05b	1,1,a3_fild05,176,367
 a3_fild05,178,370,0	warp	a3_fild05_fild04b	1,1,a3_fild04,243,29
 
 // The Rootdeep: down from the north end of Vinehaven, with the second floor's tunnels as on the original. Its far
-// end, where the original's roots lead on to Yggdrasil, is a dead end for now.
+// end, where the original's roots lead on to Yggdrasil, goes down to Act 4's Weeping Fields (act4.txt).
 a3_camp,106,285,0	warp	a3_camp_root01	1,1,a3_root01,42,30
 a3_root01,42,27,0	warp	a3_root01_camp	1,1,a3_camp,109,284
 a3_root01,149,198,0	warp	a3_root01_root02	1,1,a3_root02,52,22

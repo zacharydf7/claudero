@@ -2154,6 +2154,7 @@ ACMD_FUNC(go)
 		{ "a1_camp",       66, 128 }, // 37=Hunter's Rest, the Act 1 camp
 		{ "a2_camp",      334, 204 }, // 38=Dunewatch, the Act 2 camp
 		{ "a3_camp",      132,  83 }, // 39=Vinehaven, the Act 3 camp
+		{ "a4_camp",      192, 183 }, // 40=Lanternhold, the Act 4 camp
 	};
 
 	nullpo_retr(-1, sd);
@@ -2273,6 +2274,9 @@ ACMD_FUNC(go)
 		town = 34;
 	} else if (strncmp(map_name, "eclage", 3) == 0) {
 		town = 35;
+	// Before Lasagna, whose two-letter match would take "lantern".
+	} else if (strncmp(map_name, "camp4", 5) == 0 || strncmp(map_name, "lantern", 4) == 0) {
+		town = 40;
 	} else if (strncmp(map_name, "lasagna", 2) == 0) {
 		town = 36;
 	} else if (strncmp(map_name, "camp2", 5) == 0 || strncmp(map_name, "dune", 4) == 0) {

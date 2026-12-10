@@ -1381,4 +1381,16 @@ a3_isle.rsw#Drowned Isle#
 a3_dun01.rsw#Drowned Temple F1#
 a3_dun02.rsw#Drowned Temple F2#
 a3_dun03.rsw#Tyrant's Throne#
+a4_camp.rsw#Lanternhold#
+a4_fild01.rsw#Gallows Heath#
+a4_fild02.rsw#Weeping Fields#
+a4_shore.rsw#Nameless Shore#
+a4_abbey01.rsw#Ashen Cathedral F1#
+a4_abbey02.rsw#Ashen Cathedral F2#
+a4_dun01.rsw#Damned City F1#
+a4_fire01.rsw#Burning Deep F1#
+a4_fire02.rsw#Burning Deep F2#
+a4_dun02.rsw#Damned City F2#
+a4_dun03.rsw#Damned City F3#
+a4_dun04.rsw#Pale Throne#
 // --- End of custom maps ---
