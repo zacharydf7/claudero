@@ -1431,3 +1431,291 @@ Body:
         Rate: 2000
       - Item: Old_Card_Album
         Rate: 50
+  # Moonlit Hollows F1, a swamp (npc/custom/act1.txt): swamp monsters scaled down to about level 20-24, each borrowing
+  # an official sprite (mob_avail.yml) and drops. The Giant Dragonfly is a mini-boss, like the Toad beside it.
+  - Id: 31007
+    AegisName: A1_SWAMP_ALLIGATOR
+    Name: Swamp Alligator
+    Level: 23
+    Hp: 2300
+    BaseExp: 280
+    JobExp: 170
+    Attack: 120
+    Attack2: 150
+    Defense: 2
+    MagicDefense: 5
+    Str: 20
+    Agi: 22
+    Vit: 30
+    Int: 5
+    Dex: 35
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 540
+    DamageMotion: 480
+    Ai: 17
+    Drops:
+      - Item: Zargon
+        Rate: 1000
+      - Item: Worn_Out_Prison_Uniform
+        Rate: 600
+      - Item: Anolian_Skin
+        Rate: 2000
+      - Item: Seed_Of_Yggdrasil
+        Rate: 50
+      - Item: Oridecon_Stone
+        Rate: 129
+      - Item: Alligator_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31008
+    AegisName: A1_SWAMP_VIPER
+    Name: Swamp Viper
+    Level: 21
+    Hp: 1300
+    BaseExp: 230
+    JobExp: 130
+    Attack: 110
+    Attack2: 140
+    Defense: 5
+    MagicDefense: 10
+    Str: 15
+    Agi: 25
+    Vit: 20
+    Int: 5
+    Dex: 40
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1576
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 09
+    Drops:
+      - Item: Shining_Scales
+        Rate: 5335
+      - Item: Zargon
+        Rate: 1400
+      - Item: Oridecon_Stone
+        Rate: 134
+      - Item: Tsurugi_
+        Rate: 2
+      - Item: Posionous_Canine
+        Rate: 2500
+      - Item: Scale_Of_Snakes
+        Rate: 5000
+      - Item: White_Herb
+        Rate: 1000
+      - Item: Side_Winder_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31009
+    AegisName: A1_SWAMP_PARASITE
+    Name: Swamp Parasite
+    Level: 22
+    Hp: 1500
+    BaseExp: 250
+    JobExp: 190
+    Attack: 90
+    Attack2: 130
+    Defense: 5
+    MagicDefense: 15
+    Agi: 20
+    Vit: 20
+    Int: 20
+    Dex: 45
+    Luk: 20
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 864
+    AttackMotion: 864
+    ClientAttackMotion: 288
+    DamageMotion: 672
+    Ai: 10
+    Drops:
+      - Item: Germinating_Sprout
+        Rate: 5500
+      - Item: Soft_Leaf
+        Rate: 2000
+      - Item: Thin_Stem
+        Rate: 3880
+      - Item: Great_Leaf
+        Rate: 500
+      - Item: Rante_
+        Rate: 1
+      - Item: Bladed_Whip
+        Rate: 1
+      - Item: Shoot
+        Rate: 500
+      - Item: Parasite_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31010
+    AegisName: A1_SWAMP_MERMAN
+    Name: Swamp Merman
+    Level: 24
+    Hp: 2600
+    BaseExp: 330
+    JobExp: 200
+    Attack: 130
+    Attack2: 200
+    Defense: 5
+    MagicDefense: 15
+    Str: 30
+    Agi: 25
+    Vit: 25
+    Int: 15
+    Dex: 35
+    Luk: 25
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 916
+    AttackMotion: 816
+    ClientAttackMotion: 384
+    DamageMotion: 336
+    Ai: 21
+    Drops:
+      - Item: Lip_Of_Ancient_Fish
+        Rate: 1300
+      - Item: Holy_Water
+        Rate: 300
+      - Item: Lemon
+        Rate: 400
+      - Item: Skyblue_Jewel
+        Rate: 40
+      - Item: Mistic_Frozen
+        Rate: 35
+      - Item: Trident
+        Rate: 3
+      - Item: Oridecon_Stone
+        Rate: 203
+      - Item: Merman_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31011
+    AegisName: A1_SWAMP_ARCLOUZE
+    Name: Swamp Arclouze
+    Level: 20
+    Hp: 1100
+    BaseExp: 200
+    JobExp: 120
+    Attack: 95
+    Attack2: 120
+    Defense: 15
+    MagicDefense: 5
+    Str: 10
+    Agi: 20
+    Vit: 20
+    Int: 5
+    Dex: 30
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 100
+    AttackDelay: 960
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 09
+    Modes:
+      Detector: true
+    Drops:
+      - Item: Round_Shell
+        Rate: 3500
+      - Item: Sticky_Mucus
+        Rate: 3000
+      - Item: Solid_Shell
+        Rate: 800
+      - Item: Zargon
+        Rate: 450
+      - Item: Red_Gemstone
+        Rate: 300
+      - Item: Great_Nature
+        Rate: 20
+      - Item: Zargon
+        Rate: 2500
+      - Item: Arclouse_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31012
+    AegisName: A1_GIANT_DRAGONFLY
+    Name: Giant Dragonfly
+    Level: 24
+    Hp: 6000
+    BaseExp: 900
+    JobExp: 600
+    Attack: 120
+    Attack2: 160
+    Defense: 20
+    MagicDefense: 10
+    Str: 20
+    Agi: 40
+    Vit: 25
+    Int: 15
+    Dex: 40
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 100
+    AttackDelay: 1076
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Sweet_Gents
+        Rate: 200
+      - Item: Red_Herb
+        Rate: 8000
+      - Item: Violet_Jewel
+        Rate: 1500
+      - Item: Chonchon_Doll
+        Rate: 2000
+      - Item: Clip
+        Rate: 3000
+      - Item: Lusty_Iron
+        Rate: 50
+      - Item: Grape_Juice
+        Rate: 3000
+      - Item: Dragon_Fly_Card
+        Rate: 1
+        StealProtected: true

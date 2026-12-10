@@ -137,3 +137,16 @@ Body:
     Sprite: ALLIGATOR
   - Mob: A2_SUN_KING
     Sprite: OSIRIS
+  # Moonlit Hollows F1's swamp monsters (mob_db.yml).
+  - Mob: A1_SWAMP_ALLIGATOR
+    Sprite: ALLIGATOR
+  - Mob: A1_SWAMP_VIPER
+    Sprite: SIDE_WINDER
+  - Mob: A1_SWAMP_PARASITE
+    Sprite: PARASITE
+  - Mob: A1_SWAMP_MERMAN
+    Sprite: MERMAN
+  - Mob: A1_SWAMP_ARCLOUZE
+    Sprite: ARCLOUSE
+  - Mob: A1_GIANT_DRAGONFLY
+    Sprite: DRAGON_FLY
