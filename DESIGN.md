@@ -207,8 +207,9 @@ different build should feed the account, and finishing a lot on a main should le
 who sticks to one character shouldn't feel punished, so the rewards add to play rather than gate it. To be discussed
 in depth; a few starting points:
 
-- Class mastery: taking a class to a milestone (job change, level 99) grants every character on the account a small
-  permanent bonus of that class's flavor, so having one of each class adds up.
+- Class mastery, the favorite so far and a likely backbone: taking a class to a milestone (job change, level 99)
+  grants every character on the account a small permanent bonus of that class's flavor, so having one of each class
+  adds up.
 - Legacy: account-wide points from milestones on any character (an act boss's first kill, a set completed, a unique
   found for the first time), spent on account perks such as storage space, experience for characters below the
   account's highest level, or a better start for new characters.
