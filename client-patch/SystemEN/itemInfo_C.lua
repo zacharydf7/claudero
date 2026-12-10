@@ -4236,6 +4236,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4134] = {
+		unidentifiedDisplayName = "Dracula Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Dracula Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"15% chance to drain 10% of damage dealt as SP",
+			"15% chance to drain 5% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4135] = {
 		unidentifiedDisplayName = "Orc Lord Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -4413,6 +4431,78 @@ tbl_override = {
 			"VIT +4",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4145] = {
+		unidentifiedDisplayName = "Berzebub Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Berzebub Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Cast time -40%",
+			"MATK +5%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4146] = {
+		unidentifiedDisplayName = "Maya Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Maya Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Reflects 50% of single-target magic damage taken",
+			"MDEF +10",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4147] = {
+		unidentifiedDisplayName = "Baphomet Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Baphomet Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Normal attacks also hit every enemy around the target",
+			"ATK +10%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4148] = {
+		unidentifiedDisplayName = "Pharaoh Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Pharaoh Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"SP costs -35%",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -5310,6 +5400,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4198] = {
+		unidentifiedDisplayName = "Maya Purple Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Maya Purple Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"See hidden enemies",
+			"DEX +4",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4199] = {
 		unidentifiedDisplayName = "Merman Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -5652,6 +5760,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4218] = {
+		unidentifiedDisplayName = "Succubus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Succubus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max HP +1500",
+			"10% chance to drain 5% of damage dealt as HP",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4219] = {
 		unidentifiedDisplayName = "Sage Worm Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -5952,6 +6078,24 @@ tbl_override = {
 		identifiedDescriptionName = {
 			"Max HP +500",
 			"Max SP +100",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4236] = {
+		unidentifiedDisplayName = "Amon Ra Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Amon Ra Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"All stats +4",
+			"When hit, 10% chance to cast Kyrie Eleison level 10 on yourself",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Footgear^000000",
 			"Weight:^009900 1^000000"
@@ -6666,6 +6810,25 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4276] = {
+		unidentifiedDisplayName = "Lord of the Dead Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Lord of the Dead Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"10% chance each to Stun, Curse, Silence, Poison and make the target Bleed with melee attacks",
+			"0.1% chance to drop a normal monster to 1 HP",
+			"ATK +5%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4277] = {
 		unidentifiedDisplayName = "Zealotus Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -7171,6 +7334,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4305] = {
+		unidentifiedDisplayName = "Turtle General Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Turtle General Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against every monster +25%",
+			"10% chance to cast Magnum Break level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4306] = {
 		unidentifiedDisplayName = "Toad Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -7418,6 +7599,24 @@ tbl_override = {
 			"Bash damage +30%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4320] = {
+		unidentifiedDisplayName = "Bloody Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Bloody Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +20",
+			"8% chance to cast Meteor Storm level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -7806,6 +8005,26 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4342] = {
+		unidentifiedDisplayName = "RSX-0806 Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "RSX-0806 Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"VIT +6",
+			"Armor is indestructible",
+			"Cannot be knocked back",
+			"Max HP +10%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4343] = {
 		unidentifiedDisplayName = "Holden Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8058,6 +8277,225 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4357] = {
+		unidentifiedDisplayName = "Lord Knight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Lord Knight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Frenzy",
+			"STR +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4358] = {
+		unidentifiedDisplayName = "Seyren Windsor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Seyren Windsor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"STR +5",
+			"STR +1 more for each refine level",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4359] = {
+		unidentifiedDisplayName = "Assassin Cross Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Assassin Cross Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Enables Cloaking level 10",
+			"AGI +6",
+			"Critical +10",
+			"Perfect Dodge +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4360] = {
+		unidentifiedDisplayName = "Eremes Guile Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Eremes Guile Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Critical +15",
+			"Critical damage +20%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4361] = {
+		unidentifiedDisplayName = "MasterSmith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "MasterSmith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Weapon is indestructible",
+			"ATK +10%",
+			"ATK +20",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4362] = {
+		unidentifiedDisplayName = "Howard Alt-Eisen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Howard Alt-Eisen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"HIT +40",
+			"ATK +30",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4363] = {
+		unidentifiedDisplayName = "High Priest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "High Priest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"When hit, 10% chance to cast Assumptio level 5 on yourself",
+			"Max HP +10%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4364] = {
+		unidentifiedDisplayName = "Margaretha Sorin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Margaretha Sorin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"When hit by magic, 15% chance to cast Lex Divina level 5 on the attacker",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4365] = {
+		unidentifiedDisplayName = "High Wizard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "High Wizard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Magic ignores normal monsters' MDEF",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4366] = {
+		unidentifiedDisplayName = "Kathryne Keyron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Kathryne Keyron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Cast time -5%, and -1% more for each refine level",
+			"MATK +5%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4367] = {
+		unidentifiedDisplayName = "Sniper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Sniper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"10% chance to drain 20% of damage dealt as HP",
+			"Ranged physical damage +10%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4368] = {
+		unidentifiedDisplayName = "Cecil Damon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Cecil Damon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ASPD +10%",
+			"Ranged physical damage +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4369] = {
 		unidentifiedDisplayName = "Venatu Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8112,6 +8550,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4372] = {
+		unidentifiedDisplayName = "White Lady Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "White Lady Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Healing skills heal 40% more",
+			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4373] = {
 		unidentifiedDisplayName = "Green Maiden Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8131,6 +8587,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4374] = {
+		unidentifiedDisplayName = "Vesper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Vesper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +5",
+			"Magic ignores 50% of boss monsters' MDEF and 20% of normal monsters'",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4375] = {
 		unidentifiedDisplayName = "Orc Baby Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8143,6 +8617,24 @@ tbl_override = {
 			"At refine +9 or higher: Neutral damage taken -20% and FLEE +25 instead",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4376] = {
+		unidentifiedDisplayName = "Lady Tanee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Lady Tanee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Max SP +50%",
+			"Potions and food heal 30% more",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -8276,6 +8768,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4384] = {
+		unidentifiedDisplayName = "Hydrolancer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Hydrolancer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"10% chance to cast Spell Breaker on attack",
+			"All stats +2",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4385] = {
 		unidentifiedDisplayName = "Dragon Egg Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8288,6 +8798,25 @@ tbl_override = {
 			"DEF +2",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4386] = {
+		unidentifiedDisplayName = "Detardeurus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Detardeurus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Immune to Freeze",
+			"When hit by magic, 10% chance to cast Land Protector level 5",
+			"MDEF +10",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -8384,6 +8913,24 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4392] = {
+		unidentifiedDisplayName = "Dame of Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Dame of Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"DEX +1 for every 10 base VIT",
+			"VIT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4393] = {
 		unidentifiedDisplayName = "Mistress of Shelter Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8411,6 +8958,96 @@ tbl_override = {
 		identifiedDescriptionName = {
 			"8% chance to cast Grand Cross level 5 on attack",
 			"INT +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4395] = {
+		unidentifiedDisplayName = "Maero of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Maero of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +30",
+			"10% chance to cast Decrease AGI level 10 on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4396] = {
+		unidentifiedDisplayName = "Odium of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Odium of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"AGI +5",
+			"AGI +1 more for each refine level",
+			"FLEE +10",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Footgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4397] = {
+		unidentifiedDisplayName = "Despero of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Despero of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"INT +1 more for each refine level",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4398] = {
+		unidentifiedDisplayName = "Dolor of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Dolor of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Magic damage against Angel monsters +30%",
+			"MATK +8%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4399] = {
+		unidentifiedDisplayName = "Memory of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Memory of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Deals more damage the higher the target's DEF",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
@@ -8474,6 +9111,23 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4403] = {
+		unidentifiedDisplayName = "Kiel-D-01 Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Kiel-D-01 Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"After-cast delay -35%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4404] = {
 		unidentifiedDisplayName = "Skogul Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8501,6 +9155,62 @@ tbl_override = {
 		identifiedDescriptionName = {
 			"Reflects 10% of magic damage taken, plus 2% for each refine level",
 			"MDEF +3",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4406] = {
+		unidentifiedDisplayName = "Skeggiold Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Skeggiold Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Magic damage against Demon monsters +30%",
+			"MATK +5%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4407] = {
+		unidentifiedDisplayName = "Randgris Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Randgris Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Weapon is indestructible",
+			"Damage against every monster +20%",
+			"5% chance to cast Dispell on attack",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4408] = {
+		unidentifiedDisplayName = "Gloom Under Night Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Gloom Under Night Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Holy and Shadow monsters +40%",
+			"Damage against Angel and Demon monsters +40%",
+			"Max HP +10%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Armor^000000",
 			"Weight:^009900 1^000000"
@@ -8692,6 +9402,25 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4419] = {
+		unidentifiedDisplayName = "Ktullanux Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Ktullanux Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against Fire monsters +50%",
+			"When hit, 5% chance to cast Frost Nova level 10",
+			"Immune to Freeze",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4420] = {
 		unidentifiedDisplayName = "Muscipular Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8785,6 +9514,61 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4425] = {
+		unidentifiedDisplayName = "Atroce Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Atroce Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +40",
+			"3% chance on attack to gain ASPD +100% for 10 seconds",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4426] = {
+		unidentifiedDisplayName = "Byorgue Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Byorgue Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage against every monster +10%",
+			"MATK +10%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4427] = {
+		unidentifiedDisplayName = "Sword Guardian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Sword Guardian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +5%",
+			"Critical +10",
+			"HIT +10",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4428] = {
 		unidentifiedDisplayName = "Bow Guardian Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8797,6 +9581,60 @@ tbl_override = {
 			"HIT +10",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4429] = {
+		unidentifiedDisplayName = "Salamander Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Salamander Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Fire Pillar and Meteor Storm damage +60%",
+			"Damage taken from Fire attacks -20%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4430] = {
+		unidentifiedDisplayName = "Ifrit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Ifrit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK, Critical and HIT +1 for every 5 job levels",
+			"When hit, 5% chance to cast Earthquake level 2",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Accessory^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4431] = {
+		unidentifiedDisplayName = "Kasa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Kasa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"10% chance each to cast Fire Ball level 10 and Fire Bolt level 10 on attack",
+			"Damage taken from Fire attacks -20%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Garment^000000",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -8914,6 +9752,25 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4438] = {
+		unidentifiedDisplayName = "Banshee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Banshee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"MATK +5%",
+			"Napalm Beat and Soul Strike damage +20%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Headgear^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4439] = {
 		unidentifiedDisplayName = "Flame Skull Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8925,6 +9782,24 @@ tbl_override = {
 			"Damage taken from Fire attacks -15%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4440] = {
+		unidentifiedDisplayName = "Necromancer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Necromancer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"Magic ignores 20% of every monster's MDEF",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -8950,6 +9825,168 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4442] = {
+		unidentifiedDisplayName = "Tatacho Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Tatacho Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Neutral attacks -30%",
+			"Damage against Neutral monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4443] = {
+		unidentifiedDisplayName = "Aqua Elemental Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Aqua Elemental Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Water attacks -30%",
+			"Damage against Water monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4444] = {
+		unidentifiedDisplayName = "Draco Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Draco Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Earth attacks -30%",
+			"Damage against Earth monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4445] = {
+		unidentifiedDisplayName = "Luciola Vespa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Luciola Vespa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Wind attacks -30%",
+			"Damage against Wind monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4447] = {
+		unidentifiedDisplayName = "Centipede Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Centipede Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Poison attacks -30%",
+			"Damage against Poison monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4448] = {
+		unidentifiedDisplayName = "Cornus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Cornus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Holy attacks -30%",
+			"Damage against Holy monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4449] = {
+		unidentifiedDisplayName = "Dark Shadow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Dark Shadow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"Damage taken from Shadow attacks -30%",
+			"Damage against Shadow monsters +15%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Shield^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4450] = {
+		unidentifiedDisplayName = "Banshee Master Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Banshee Master Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +5",
+			"MATK +8%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4451] = {
+		unidentifiedDisplayName = "Entweihen Crothen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Entweihen Crothen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"MATK +100",
+			"INT +5",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Armor^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[4452] = {
 		unidentifiedDisplayName = "Centipede Larva Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -8959,6 +9996,24 @@ tbl_override = {
 		identifiedDescriptionName = {
 			"INT +5",
 			"MATK +8%",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4453] = {
+		unidentifiedDisplayName = "Hillsrion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Hillsrion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"ATK +60",
+			"ASPD +5%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"

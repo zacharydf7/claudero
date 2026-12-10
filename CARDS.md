@@ -1,10 +1,11 @@
 # Cards
 
-A pass over every card that drops, so cards stay worth wanting next to uniques and rolled gear. New effects go in
-[db/import/item_db.yml](db/import/item_db.yml) as script overrides, and their client descriptions in `tbl_override` in
-[client-patch/SystemEN/itemInfo_C.lua](client-patch/SystemEN/itemInfo_C.lua). 449 cards drop in pre-renewal: 112
-from monsters up to level 30, 158 from 31 to 60, 121 from 61 to 80 and 58 above, 84 of them from bosses. The pass
-goes in batches, by act and monster level.
+A pass over every card that drops, so cards stay worth wanting next to uniques and rolled gear. The reworked cards are
+data in [deploy/cards/spec.py](deploy/cards/spec.py): after changing it, `python deploy/cards/build.py` writes their
+scripts into [db/import/item_db.yml](db/import/item_db.yml), their descriptions into `tbl_override` in
+[client-patch/SystemEN/itemInfo_C.lua](client-patch/SystemEN/itemInfo_C.lua) and the table below. 449 cards drop in pre-renewal: 112
+from monsters up to level 30, 158 from 31 to 60, 121 from 61 to 80 and 58 above, 84 of them from bosses. All 449
+have been reworked.
 
 ## Rules of thumb
 
@@ -28,8 +29,8 @@ in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top.
 
 ## Reworked cards
 
-Every card from monsters up to level 80, and the Moonlight Flower Card, which the Moonlit Lady (level 36) drops. Level
-is the lowest level of a monster that drops it.
+Every card that drops, 437 besides the fusion cards. Level is the lowest level of a monster that drops it; the Moonlight
+Flower Card's is the Moonlit Lady's.
 
 | Card | Level | Slot | Was | Now |
 |---|---|---|---|---|
@@ -412,6 +413,64 @@ is the lowest level of a monster that drops it.
 | Fallen Bishop Hibram | 80 | Footgear | MATK +10%, Max SP -50%, magic +50% against Angels and Demi-Humans | MATK +15%; Magic damage against Angel and Demi-Human monsters +50% |
 | Gold Acidus | 80 | Footgear | Max HP and SP +8% below refine +5 | Max HP and Max SP +12%; Natural HP and SP recovery +30% |
 | Mistress of Shelter | 80 | Armor | INT +1 for every 18 STR | INT +1 for every 10 base STR; MATK +5% |
+| Banshee | 81 | Headgear | For Mages: Max SP +100, Max HP -100, bolts +20% | INT +5; MATK +5%; Napalm Beat and Soul Strike damage +20% |
+| Baphomet | 81 | Weapon | Splash damage, HIT -10 | Normal attacks also hit every enemy around the target; ATK +10% |
+| Dame of Sentinel | 81 | Armor | DEX +1 for every 18 VIT | DEX +1 for every 10 base VIT; VIT +3 |
+| Maya | 81 | Shield | Reflects 50% of single-target magic | Reflects 50% of single-target magic damage taken; MDEF +10 |
+| Maya Purple | 81 | Headgear | See hidden enemies | See hidden enemies; DEX +4 |
+| Skeggiold | 81 | Weapon | Magic +2% against Demons | Magic damage against Demon monsters +30%; MATK +5% |
+| Atroce | 82 | Weapon | ATK +25, rarely ASPD +100% for 10 seconds | ATK +40; 3% chance on attack to gain ASPD +100% for 10 seconds |
+| Bloody Knight | 82 | Weapon | 2% chance to cast Meteor Storm 1 | ATK +20; 8% chance to cast Meteor Storm level 10 on attack |
+| Cecil Damon | 82 | Weapon | ASPD +5%, HIT -30 | ASPD +10%; Ranged physical damage +15% |
+| Draco | 82 | Shield | -20% Earth damage taken, +5% against Earth | Damage taken from Earth attacks -30%; Damage against Earth monsters +15% |
+| Aqua Elemental | 83 | Shield | -20% Water damage taken, +5% against Water | Damage taken from Water attacks -30%; Damage against Water monsters +15% |
+| Dolor of Thanatos | 83 | Weapon | Magic +10% against Angels | Magic damage against Angel monsters +30%; MATK +8% |
+| Howard Alt-Eisen | 83 | Weapon | HIT +30, ASPD -5% | HIT +40; ATK +30 |
+| Maero of Thanatos | 83 | Weapon | ATK +5, 5% chance to cast Decrease AGI 3 | ATK +30; 10% chance to cast Decrease AGI level 10 on attack |
+| Banshee Master | 84 | Armor | INT +1, MATK +10 | INT +5; MATK +8% |
+| Dracula | 85 | Weapon | 10% chance to drain 5% of damage as SP | 15% chance to drain 10% of damage dealt as SP; 15% chance to drain 5% of damage dealt as HP |
+| Kasa | 85 | Garment | 2% chance each to cast Fire Ball 5 and Fire Bolt 5 | 10% chance each to cast Fire Ball level 10 and Fire Bolt level 10 on attack; Damage taken from Fire attacks -20% |
+| Succubus | 85 | Armor | Max HP +1000, VIT -3, HP recovery -20% | Max HP +1500; 10% chance to drain 5% of damage dealt as HP |
+| White Lady | 85 | Headgear | Healing +30%, SP costs +15% | Healing skills heal 40% more; INT +3 |
+| Byorgue | 86 | Armor | For Rogues: MATK +10%, +10% against every monster | Damage against every monster +10%; MATK +10% |
+| RSX-0806 | 86 | Armor | VIT +3, indestructible, no knockback | VIT +6; Armor is indestructible; Cannot be knocked back; Max HP +10% |
+| Sword Guardian | 86 | Weapon | With a sword: HIT +5, Critical +5, Bowling Bash +25% | ATK +5%; Critical +10; HIT +10 |
+| Eremes Guile | 87 | Weapon | Critical +10 against Demi-Humans | Critical +15; Critical damage +20% |
+| Amon Ra | 88 | Footgear | All stats +1, Kyrie Eleison when hit | All stats +4; When hit, 10% chance to cast Kyrie Eleison level 10 on yourself |
+| Despero of Thanatos | 88 | Shield | INT from refine | INT +5; INT +1 more for each refine level |
+| Necromancer | 88 | Weapon | With a staff: INT +1, ignores 2% of MDEF | INT +5; Magic ignores 20% of every monster's MDEF |
+| Gloom Under Night | 89 | Armor | +40% against Holy, Shadow, Angel and Demon | Damage against Holy and Shadow monsters +40%; Damage against Angel and Demon monsters +40%; Max HP +10% |
+| Hydrolancer | 89 | Accessory | 10% chance to cast Spell Breaker | 10% chance to cast Spell Breaker on attack; All stats +2 |
+| Lady Tanee | 89 | Footgear | Max HP -40%, Max SP +50%, bananas | Max SP +50%; Potions and food heal 30% more |
+| Detardeurus | 90 | Armor | MDEF -20, immune to Freeze, Land Protector when hit by magic | Immune to Freeze; When hit by magic, 10% chance to cast Land Protector level 5; MDEF +10 |
+| Entweihen Crothen | 90 | Armor | MATK +100 | MATK +100; INT +5 |
+| Kiel-D-01 | 90 | Headgear | After-cast delay -30% | After-cast delay -35% |
+| Margaretha Sorin | 90 | Headgear | INT +1, Lex Divina when hit by magic | INT +5; When hit by magic, 15% chance to cast Lex Divina level 5 on the attacker |
+| Salamander | 91 | Garment | Fire Pillar and Meteor Storm +40% | Fire Pillar and Meteor Storm damage +60%; Damage taken from Fire attacks -20% |
+| Seyren Windsor | 91 | Headgear | STR from refine | STR +5; STR +1 more for each refine level |
+| Kathryne Keyron | 92 | Headgear | Cast time -1% per refine | Cast time -5%, and -1% more for each refine level; MATK +5% |
+| Odium of Thanatos | 92 | Footgear | AGI from refine | AGI +5; AGI +1 more for each refine level; FLEE +10 |
+| Pharaoh | 93 | Headgear | SP costs -30% | SP costs -35%; INT +3 |
+| Lord of the Dead | 94 | Weapon | 5% chance each of five statuses with melee attacks, rarely Coma | 10% chance each to Stun, Curse, Silence, Poison and make the target Bleed with melee attacks; 0.1% chance to drop a normal monster to 1 HP; ATK +5% |
+| Turtle General | 97 | Weapon | +20% against every monster, 3% chance to cast Magnum Break 10 | Damage against every monster +25%; 10% chance to cast Magnum Break level 10 on attack |
+| Vesper | 97 | Headgear | DEX +2, ignores 30% of boss MDEF | DEX +5; Magic ignores 50% of boss monsters' MDEF and 20% of normal monsters' |
+| Berzebub | 98 | Accessory | Cast time -30% | Cast time -40%; MATK +5% |
+| Ktullanux | 98 | Armor | +50% against Fire, 2% chance to cast Frost Nova when hit | Damage against Fire monsters +50%; When hit, 5% chance to cast Frost Nova level 10; Immune to Freeze |
+| Assassin Cross | 99 | Garment | Cloaking 3 | Enables Cloaking level 10; AGI +6; Critical +10; Perfect Dodge +5 |
+| High Priest | 99 | Armor | When hit, 5% chance to cast Assumptio | When hit, 10% chance to cast Assumptio level 5 on yourself; Max HP +10% |
+| High Wizard | 99 | Headgear | Ignores normal monsters' MDEF, cast time +100%, no SP recovery | Magic ignores normal monsters' MDEF; INT +3 |
+| Ifrit | 99 | Accessory | ATK, Critical and HIT from job level; Earthquake when hit | ATK, Critical and HIT +1 for every 5 job levels; When hit, 5% chance to cast Earthquake level 2 |
+| Lord Knight | 99 | Headgear | Frenzy, Max HP -50% | Enables Frenzy; STR +5 |
+| MasterSmith | 99 | Weapon | Breaks the target's weapon and armor | Weapon is indestructible; ATK +10%; ATK +20 |
+| Memory of Thanatos | 99 | Weapon | More damage against high DEF, DEF and FLEE -30, drains 1 SP per hit | Deals more damage the higher the target's DEF |
+| Randgris | 99 | Weapon | Indestructible, +10% against every monster, 5% chance to cast Dispell | Weapon is indestructible; Damage against every monster +20%; 5% chance to cast Dispell on attack |
+| Sniper | 99 | Weapon | 5% chance to drain 20% of damage as HP, HP recovery -10% | 10% chance to drain 20% of damage dealt as HP; Ranged physical damage +10% |
+| Luciola Vespa | 104 | Shield | -20% Wind damage taken, +5% against Wind | Damage taken from Wind attacks -30%; Damage against Wind monsters +15% |
+| Hillsrion | 105 | Weapon | ATK +25 | ATK +60; ASPD +5% |
+| Tatacho | 106 | Shield | -20% Neutral damage taken, +5% against Neutral | Damage taken from Neutral attacks -30%; Damage against Neutral monsters +15% |
+| Cornus | 108 | Shield | -20% Holy damage taken, +5% against Holy | Damage taken from Holy attacks -30%; Damage against Holy monsters +15% |
+| Centipede | 110 | Shield | -20% Poison damage taken, +5% against Poison | Damage taken from Poison attacks -30%; Damage against Poison monsters +15% |
+| Dark Shadow | 114 | Shield | -20% Shadow damage taken, +5% against Shadow | Damage taken from Shadow attacks -30%; Damage against Shadow monsters +15% |
 
 ## Fusion cards
 
@@ -435,4 +494,4 @@ copies its cards' bonuses, so all thirteen grew with them; their own bonuses did
 
 ## Next
 
-- Monsters 81 and up, MVPs included.
+- Playtesting, then tuning. Cards with no monster to drop them (89) are left as they are.
