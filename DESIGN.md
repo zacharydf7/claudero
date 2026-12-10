@@ -239,8 +239,11 @@ in depth; a few starting points:
 - Legacy: account-wide points from milestones on any character (an act boss's first kill, a set completed, a unique
   found for the first time), spent on account perks such as storage space, experience for characters below the
   account's highest level, or a better start for new characters.
-- Collections: an account-wide log of uniques, set pieces and cards found, with rewards for filling it in; the
-  reliquary could keep learned mechanics account-wide.
+- Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
+  each logged the first time a character carries or wears it. Each new entry pays Marks (10 for a unique or set item,
+  3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for
+  every 10 uniques, Item Find +3% for each full set and ATK and MATK +1% for every 25 cards. The Collector in the camp
+  shows the log. The reliquary could later keep learned mechanics account-wide.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

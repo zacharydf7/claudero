@@ -1,0 +1,166 @@
+//===== Collections ==========================================
+//= An account-wide log of the uniques, set items and monster cards found (DESIGN.md, "Alts and account progression").
+//= An item is logged the first time any character on the account carries or wears it identified; a card counts loose
+//= or slotted into gear. Characters are checked at login, on identifying an item, on entering an Act map and when they
+//= talk to the Collector, so a card left in storage counts once a character takes it out.
+//=
+//= Each new entry pays Marks, and the log gives every character on the account permanent bonuses:
+//= - uniques: 10 Marks each; All stats +1 for every 10
+//= - set items: 10 Marks each and 50 more for a set's last piece; Item Find +3% for each full set (loot.txt adds it)
+//= - cards: 3 Marks each; ATK and MATK +1% for every 25
+//=
+//= The log is kept in account variables: the bit fields #CollU, #CollS and #CollC (31 entries a word, numbered from
+//= the first unique, set item and card) and the counts #CollUN, #CollSN, #CollCN and #CollSets. OnPCStatCalcEvent
+//= (see mastery.txt) runs without an NPC, so it reads only the counts.
+//============================================================
+
+a1_camp,78,145,4	script	Collector	4_M_EINOLD,{
+	callsub S_Scan, true;
+	mes "[Collector]";
+	mes "I keep a record of every rare thing your people find: uniques, set items and monster cards.";
+	mes "Bring me something I haven't seen and I'll pay Marks for it, and the record itself makes all of you stronger.";
+	next;
+	while (true) {
+		mes "[Collector]";
+		mes "Uniques: ^0000FF" + #CollUN + "^000000 of " + getarraysize(getvariableofnpc(.Uniques, "Loot"))
+			+ ", All stats +" + (#CollUN / 10) + ".";
+		mes "Set items: ^0000FF" + #CollSN + "^000000 of " + (.SetFirst[.Sets] - .SetFirst[0]) + ", " + #CollSets
+			+ " full sets, Item Find +" + (3 * #CollSets) + "%.";
+		mes "Cards: ^0000FF" + #CollCN + "^000000, ATK and MATK +" + (#CollCN / 25) + "%.";
+		next;
+		switch (select("The sets:The rewards:Leave")) {
+		case 1:
+			mes "[Collector]";
+			for (.@s = 0; .@s < .Sets; .@s++)
+				mes .SetName$[.@s] + ": " + callsub(S_SetFound, .@s) + " of " + (.SetFirst[.@s + 1] - .SetFirst[.@s]);
+			next;
+			break;
+		case 2:
+			mes "[Collector]";
+			mes "Each new unique pays 10 Marks, and every 10 give All stats +1.";
+			mes "Each new set item pays 10 Marks, a set's last piece 50 more, and each full set gives Item Find +3%.";
+			mes "Each new card pays 3 Marks, and every 25 give ATK and MATK +1%.";
+			mes "Every character on your account shares the record and its bonuses. A card counts loose or slotted.";
+			next;
+			break;
+		default:
+			close;
+		}
+	}
+
+OnInit:
+	// Uniques, set items and cards: the first ID, the account variables and the Marks for a new one. Uniques run on
+	// from 61001 as Loot's .Uniques lists them, and cards are the monster cards from 4001 to 4999.
+	setarray .First, 61001, 62001, 4001;
+	setarray .Bits$, "#CollU", "#CollS", "#CollC";
+	setarray .Count$, "#CollUN", "#CollSN", "#CollCN";
+	setarray .Marks, 10, 10, 3;
+	.LastCard = 4999;
+	.SetMarks = 50;
+	// The sets' first pieces, in order, then the ID after the last set's last piece. Add a new set here.
+	setarray .SetFirst, 62001, 62004, 62006, 62009, 62012, 62015, 62018, 62022, 62025, 62028, 62031, 62035, 62039,
+		62043, 62047;
+	setarray .SetName$, "Wanderer's Kit", "Twin Fangs", "Stormwatch Regalia", "Gravewarden's Vigil",
+		"Sharpshooter's Kit", "Nightstalker's Garb", "Tidebreaker's Plate", "Brawler's Kit", "Apprentice's Regalia",
+		"Pathfinder's Gear", "Bloodsworn Regalia", "Arcane Conclave", "Dragonslayer's Panoply", "Wraithwalker's Shroud";
+	.Sets = getarraysize(.SetName$);
+	end;
+
+// The account variables only arrive at login, after the first stat calculation.
+OnPCLoginEvent:
+	callsub S_Scan, false;
+	recalculatestat;
+	end;
+
+OnPCIdentifyEvent:
+OnPCLoadMapEvent:
+	callsub S_Scan, true;
+	end;
+
+// Logs every unique, set item and card the character carries or wears that the account hasn't logged yet.
+// getarg(0): whether to report each new entry, or sum them up in one line.
+S_Scan:
+	.@uniques = getarraysize(getvariableofnpc(.Uniques, "Loot"));
+	.@marks = #CASHPOINTS;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = @inventorylist_id[.@i];
+		if (@inventorylist_identify[.@i] && .@id >= .First[0] && .@id < .First[0] + .@uniques)
+			.@new += callsub(S_Log, 0, .@id, getarg(0));
+		else if (@inventorylist_identify[.@i] && .@id >= .SetFirst[0] && .@id < .SetFirst[.Sets])
+			.@new += callsub(S_Log, 1, .@id, getarg(0));
+		// Forged, brewed and named items and pet eggs keep other data in their card slots.
+		.@check[0] = .@id;
+		.@checks = 1;
+		.@card1 = @inventorylist_card1[.@i];
+		if (.@card1 != 254 && .@card1 != 255 && .@card1 != 256) {
+			setarray .@check[1], .@card1, @inventorylist_card2[.@i], @inventorylist_card3[.@i],
+				@inventorylist_card4[.@i];
+			.@checks = 5;
+		}
+		for (.@c = 0; .@c < .@checks; .@c++) {
+			if (.@check[.@c] >= .First[2] && .@check[.@c] <= .LastCard
+				&& getiteminfo(.@check[.@c], ITEMINFO_TYPE) == IT_CARD)
+				.@new += callsub(S_Log, 2, .@check[.@c], getarg(0));
+		}
+	}
+	if (!.@new)
+		return;
+	if (!getarg(0))
+		dispbottom "Collection: " + .@new + " new entries logged, +" + (#CASHPOINTS - .@marks) + " Marks.";
+	recalculatestat;
+	return;
+
+// Logs an item if the account hasn't yet, pays for it and announces milestones. Returns 1 if it was new.
+// getarg(0): 0 for a unique, 1 for a set item, 2 for a card; getarg(1): its ID; getarg(2): whether to report it.
+S_Log:
+	.@kind = getarg(0);
+	if (callsub(S_Has, .@kind, getarg(1)))
+		return 0;
+	.@index = getarg(1) - .First[.@kind];
+	.@word$ = .Bits$[.@kind] + "[" + (.@index / 31) + "]";
+	setd .@word$, getd(.@word$) | (1 << (.@index % 31));
+	setd .Count$[.@kind], getd(.Count$[.@kind]) + 1;
+	.@count = getd(.Count$[.@kind]);
+	#CASHPOINTS += .Marks[.@kind];
+	if (getarg(2))
+		dispbottom "Collection: " + getitemname(getarg(1)) + " logged, +" + .Marks[.@kind] + " Marks.";
+	if (.@kind == 0 && .@count % 10 == 0)
+		announce strcharinfo(0) + " has logged " + .@count + " uniques: All stats +" + (.@count / 10) + "!", bc_all,
+			0x66CCFF;
+	if (.@kind == 2 && .@count % 25 == 0)
+		announce strcharinfo(0) + " has logged " + .@count + " cards: ATK and MATK +" + (.@count / 25) + "%!", bc_all,
+			0x66CCFF;
+	if (.@kind == 1) {
+		.@s = 0;
+		while (getarg(1) >= .SetFirst[.@s + 1])
+			.@s++;
+		if (callsub(S_SetFound, .@s) == .SetFirst[.@s + 1] - .SetFirst[.@s]) {
+			#CollSets++;
+			#CASHPOINTS += .SetMarks;
+			announce strcharinfo(0) + " has logged every piece of " + .SetName$[.@s] + ": Item Find +3%!", bc_all,
+				0x66CCFF;
+		}
+	}
+	return 1;
+
+// Whether the account has logged an item. getarg(0): its kind, as for S_Log; getarg(1): its ID.
+S_Has:
+	.@index = getarg(1) - .First[getarg(0)];
+	return (getd(.Bits$[getarg(0)] + "[" + (.@index / 31) + "]") & (1 << (.@index % 31))) != 0;
+
+// The number of a set's pieces the account has logged. getarg(0): the set's index.
+S_SetFound:
+	for (.@id = .SetFirst[getarg(0)]; .@id < .SetFirst[getarg(0) + 1]; .@id++)
+		.@found += callsub(S_Has, 1, .@id);
+	return .@found;
+
+OnPCStatCalcEvent:
+	if (#CollUN >= 10)
+		bonus bAllStats, #CollUN / 10;
+	if (#CollCN >= 25) {
+		bonus bAtkRate, #CollCN / 25;
+		bonus bMatkRate, #CollCN / 25;
+	}
+	end;
+}
