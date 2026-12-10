@@ -209,6 +209,9 @@ OnInit:
 
 	// Uniques that drop only from their own monsters, never in the rolls below, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
+	.Exclusive[61173] = 1;	// Embalmer's Wrappings
+	.Exclusive[61174] = 1;	// Hive Mother's Carapace
+	.Exclusive[61175] = 1;	// Sun King's Crown
 	.Exclusive[61176] = 1;	// Ulle's Cap
 	.Exclusive[61177] = 1;	// Forest Hunter's Recurve
 	// End of exclusive uniques.
