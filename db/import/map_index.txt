@@ -1,0 +1,10 @@
+// Custom maps, written by deploy/maps.py.
+a1_camp	1500
+a1_fild01
+a1_fild02
+a1_den
+a1_fild03
+a1_fild04
+a1_dun01
+a1_dun02
+a1_dun03

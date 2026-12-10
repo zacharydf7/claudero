@@ -111,6 +111,22 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 - Cheap weapons have the most slots, so card fusion turns plain early bases into endgame-worthy weapons. Fused armor
   needs a way to add slots first, since the loot's armor has none.
 
+## Acts
+
+The early game should play like Diablo 2's acts: a camp with every service, then connected areas that lead from one
+to the next, so a new player always knows where to go and never has to look up a leveling guide.
+
+- Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
+  the Kafra, Healer, Job Master, shops, crafting and the Card Fuser around one plaza, and leads out through Greenwood
+  Road, Spore Hollow (with Rotwood Den off it), Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
+- Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
+  it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
+- Each area shows its name and level range when a player walks in.
+- Waypoints work like Diablo 2's: touching one discovers it for the whole account, and any waypoint travels to the
+  discovered ones, listing the areas that suit the player's level first. `@go camp` returns to Hunter's Rest.
+- To come: quests that lead through the act (clearing Rotwood Den for a skill point, a pack leader with a guaranteed
+  unique, an act boss at the bottom of the Moonlit Hollows) and a Camp Elder who explains the basics.
+
 ## Direction
 
 - ARPG ideas in the spirit of Diablo 2 are welcome: random affixes on drops, elite and champion monsters, uniques

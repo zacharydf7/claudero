@@ -6,7 +6,7 @@
 //= Recipes are under OnInit.
 //============================================================
 
-prontera,171,193,3	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
+a1_camp,84,124,1	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	mes "[Card Fuser]";
 	mes "Socket cards into a plain weapon in the order one of my recipes calls for, starting from its first slot.";
 	mes "I'll fuse the weapon and its cards into a fused weapon, stronger than the cards alone.";

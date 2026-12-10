@@ -70,6 +70,8 @@ Thumbs.db
 !/db/import/item_randomopt_db.yml
 !/db/import/item_combos.yml
 !/db/import/item_cash.yml
+!/db/import/map_cache.dat
+!/db/import/map_index.txt
 
 # /conf/
 /conf/import/*

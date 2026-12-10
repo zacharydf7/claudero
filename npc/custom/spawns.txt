@@ -2,7 +2,7 @@
 //= Monsters added on top of the official spawns (npc/pre-re/mobs/), for denser hunting grounds (see DESIGN.md).
 //============================================================
 
-// South Field, next to the starter camp. Official: 70 Poring, 40 Lunatic, 20 Pupa, 10 Drops.
+// South Field, south of Prontera. Official: 70 Poring, 40 Lunatic, 20 Pupa, 10 Drops.
 prt_fild08,0,0	monster	Poring	1002,50
 prt_fild08,0,0	monster	Lunatic	1063,30
 prt_fild08,0,0	monster	Drops	1113,20

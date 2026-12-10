@@ -1,0 +1,98 @@
+"""Makes the server's custom maps: copies of existing maps under new names, for areas of our own (see DESIGN.md).
+
+A copy starts empty: no official NPCs, warps, monsters or quests are tied to its name. Run this after changing
+CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch/data/:
+- db/import/map_cache.dat and db/import/map_index.txt, the copies' walkable cells and map IDs on the server
+- conf/maps_custom.conf, the list of maps the map server loads (imported by conf/map_athena.conf)
+- the block between the markers in client-patch/data/resnametable.txt, which points the client at the original
+  map's files (ground, cells, minimap), mapnametable.txt (the name shown) and mp3nametable.txt (the music)
+"""
+import struct
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+FIRST_INDEX = 1500  # map IDs of the copies, past the official ones in db/map_index.txt
+
+# (map, copy of, name shown in the client)
+CLONES = [
+    ("a1_camp", "pay_arche", "Hunter's Rest"),
+    ("a1_fild01", "pay_fild08", "Greenwood Road"),
+    ("a1_fild02", "pay_fild01", "Spore Hollow"),
+    ("a1_den", "orcsdun01", "Rotwood Den"),
+    ("a1_fild03", "pay_fild02", "Wolfrun Hills"),
+    ("a1_fild04", "pay_fild07", "Haunted Woods"),
+    ("a1_dun01", "pay_dun00", "Moonlit Hollows F1"),
+    ("a1_dun02", "pay_dun01", "Moonlit Hollows F2"),
+    ("a1_dun03", "pay_dun02", "Moonlit Hollows F3"),
+]
+
+BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
+END = "// --- End of custom maps ---"
+MINIMAP = "유저인터페이스\\map\\{}.bmp"
+
+
+def read_cache(path):
+    data = path.read_bytes()
+    _, count = struct.unpack_from("<IH", data)
+    maps, offset = {}, 8
+    for _ in range(count):
+        name, xs, ys, length = struct.unpack_from("<12shhi", data, offset)
+        maps[name.rstrip(b"\0").decode()] = (xs, ys, data[offset + 20:offset + 20 + length])
+        offset += 20 + length
+    return maps
+
+
+def write_cache(path, maps):
+    body = b"".join(struct.pack("<12shhi", name.encode(), xs, ys, len(cells)) + cells for name, xs, ys, cells in maps)
+    path.write_bytes(struct.pack("<IH2x", 8 + len(body), len(maps)) + body)
+
+
+def set_block(path, lines):
+    """Replaces the block between the markers in a CP949 client table, or appends it."""
+    text = path.read_bytes().decode("cp949")
+    newline = "\r\n" if "\r\n" in text else "\n"
+    block = newline.join([BEGIN] + lines + [END]) + newline
+    if BEGIN in text:
+        start = text.index(BEGIN)
+        end = text.index(END, start) + len(END) + len(newline)
+        text = text[:start] + block + text[end:]
+    else:
+        text = text.rstrip(newline) + newline + block
+    path.write_bytes(text.encode("cp949"))
+
+
+def main():
+    official = read_cache(REPO / "db/map_cache.dat") | read_cache(REPO / "db/pre-re/map_cache.dat")
+    for name, source, _ in CLONES:
+        assert len(name) <= 11, f"{name}: map names have 11 characters at most"
+        assert source in official, f"{source} isn't in the map cache"
+    write_cache(REPO / "db/import/map_cache.dat", [(name, *official[source]) for name, source, _ in CLONES])
+
+    index = ["// Custom maps, written by deploy/maps.py.", f"{CLONES[0][0]}\t{FIRST_INDEX}"]
+    index += [name for name, _, _ in CLONES[1:]]
+    (REPO / "db/import/map_index.txt").write_text("\n".join(index) + "\n", encoding="utf-8", newline="\n")
+    conf = ["// Custom maps, written by deploy/maps.py."] + [f"map: {name}" for name, _, _ in CLONES]
+    (REPO / "conf/maps_custom.conf").write_text("\n".join(conf) + "\n", encoding="utf-8", newline="\n")
+
+    tables = REPO / "client-patch/data"
+    music = {}
+    for line in (tables / "mp3nametable.txt").read_bytes().decode("cp949").splitlines():
+        if "#" in line and not line.startswith("//"):
+            key, value = line.split("#")[:2]
+            music.setdefault(key, value)
+    resources, names, songs = [], [], []
+    for name, source, title in CLONES:
+        for ext in ("rsw", "gat", "gnd"):
+            resources.append(f"{name}.{ext}#{source}.{ext}#")
+        resources.append(f"{MINIMAP.format(name)}#{MINIMAP.format(source)}#")
+        names.append(f"{name}.rsw#{title}#")
+        if f"{source}.rsw" in music:
+            songs.append(f"{name}.rsw#{music[source + '.rsw']}#")
+    set_block(tables / "resnametable.txt", resources)
+    set_block(tables / "mapnametable.txt", names)
+    set_block(tables / "mp3nametable.txt", songs)
+    print(f"{len(CLONES)} maps")
+
+
+if __name__ == "__main__":
+    main()
