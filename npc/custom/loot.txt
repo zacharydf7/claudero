@@ -38,7 +38,7 @@ OnNPCKillEvent:
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60005)
 			.@chance = .SupplyChance[.@i] * .@findboost / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
-			makeitem .Supplies[.@i], 1, "this", .@x, .@y;
+			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true;
 	}
 
 	if (rand(10000) < .UniqueChance * .@findboost / 100) {
@@ -48,7 +48,7 @@ OnNPCKillEvent:
 		}
 		if (getarraysize(.@eligible) > 0) {
 			.@unique = .@eligible[rand(getarraysize(.@eligible))];
-			makeitem2 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
+			makeitem2 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
 			announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
 		}
 	}
