@@ -598,6 +598,14 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+  - Id: 60007
+    AegisName: Corruption_Shard
+    Name: Corruption Shard
+    Type: Etc
+    Buy: 2000
+    Weight: 1
+    Flags:
+      DropEffect: RED_PILLAR
   # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards.
   - Id: 60006
     AegisName: Shard_Dust

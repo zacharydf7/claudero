@@ -293,3 +293,5 @@ Body:
         Price: 20
       - Item: Radiant_Shard
         Price: 60
+      - Item: Corruption_Shard
+        Price: 75

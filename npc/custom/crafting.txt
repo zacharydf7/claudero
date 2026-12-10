@@ -1,8 +1,10 @@
 //===== Crafting =============================================
 //= The Artificer in the starter camp spends crafting shards (db/import/item_db.yml, dropped by loot.txt) to add random
 //= bonuses (bonuses.txt) to an equipped item, in the spirit of Path of Exile 2's currencies (see DESIGN.md). An item is
-//= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more. The Salvager, below, breaks gear into Shard Dust
-//= that buys shards.
+//= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, up to 4. The Corruption Shard, like Path of
+//= Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused weapons: it writes a corruption
+//= (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which nothing else uses, and no shard
+//= changes a corrupted item again (F_Corrupt). The Salvager, below, breaks gear into Shard Dust that buys shards.
 //============================================================
 
 a1_camp,84,136,2	script	Artificer#camp	63,{
@@ -29,14 +31,13 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 		close;
 	.@slot = .@slots[.@choice];
 	.@item = getequipid(.@slot);
-	if (.@item >= 61000 && .@item < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item) != "")
-		goto L_Unique;
-	if (.@item >= 61000 && .@item < 64000) {
+	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {
 		mes "[Artificer]";
-		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "fused weapon"))
-			+ ". Its power is already set, and my shards won't take to it.";
+		mes "That " + getequipname(.@slot) + " is corrupted. Nothing I do will change it now.";
 		close;
 	}
+	if (.@item >= 61000 && .@item < 64000)
+		goto L_Special;
 
 	// Bonuses fill the item's random option slots from the first.
 	for (.@i = 0; .@i < 5; .@i++) {
@@ -52,7 +53,7 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 	mes "Your " + getequipname(.@slot) + " is " + .@rarity$ + ", with " + .@count + (.@count == 1 ? " bonus." : " bonuses.");
 	mes "Which shard should I use?";
 	next;
-	setarray .@shards, 60001, 60002, 60003, 60004, 60005;
+	setarray .@shards, 60001, 60002, 60003, 60004, 60005, 60007;
 	for (.@i = 0; .@i < getarraysize(.@shards); .@i++)
 		.@shardmenu$ += getitemname(.@shards[.@i]) + " (you have " + countitem(.@shards[.@i]) + "):";
 	.@pick = select(.@shardmenu$ + "Never mind") - 1;
@@ -60,7 +61,16 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 		close;
 	.@shard = .@shards[.@pick];
 
-	// Items hold up to 5 bonuses, one per random option slot.
+	// Items hold up to 4 bonuses, in the first four random option slots; corruption takes the fifth. Items made before
+	// the cap was 4 can have a fifth bonus, and can't be corrupted.
+	if (.@shard == 60007) {
+		if (getequiprandomoption(.@slot, 4, ROA_ID)) {
+			mes "[Artificer]";
+			mes "That " + getequipname(.@slot) + " has no room left for corruption.";
+			close;
+		}
+		goto L_Corrupt;
+	}
 	switch (.@shard) {
 	case 60001: // Awakening: Normal to Magic
 		.@usable = .@count == 0;
@@ -70,9 +80,9 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 		.@usable = .@count == 1;
 		.@rule$ = "an item with exactly 1 bonus";
 		break;
-	case 60003: // Ascension: another bonus, Magic to Rare and beyond
-		.@usable = .@count >= 2 && .@count < 5;
-		.@rule$ = "an item with 2 to 4 bonuses";
+	case 60003: // Ascension: a third or fourth bonus, Magic to Rare
+		.@usable = .@count == 2 || .@count == 3;
+		.@rule$ = "an item with 2 or 3 bonuses";
 		break;
 	default: // Turmoil: reroll one bonus; Radiant: reroll every bonus's value
 		.@usable = .@count >= 1;
@@ -115,20 +125,28 @@ a1_camp,84,136,2	script	Artificer#camp	63,{
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
 	close;
 
-// A unique's fixed power can't change, but a Radiant Shard rerolls its rolled bonuses within their ranges
-// (uniques.txt).
-L_Unique:
+// A unique's, set item's or fused weapon's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
+// their ranges (uniques.txt), and a Corruption Shard takes to anything.
+L_Special:
+	.@kind$ = .@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "fused weapon");
+	.@rolled = .@item < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item) != "";
 	mes "[Artificer]";
-	mes "That's a unique. My shards won't change its power, but a " + getitemname(60005)
-		+ " can reroll its bonuses within their ranges.";
+	mes "That's a " + .@kind$ + ". Its power is set, and most of my shards won't take to it"
+		+ (.@rolled ? ", but a " + getitemname(60005) + " can reroll its bonuses within their ranges." : ".")
+		+ " A " + getitemname(60007) + " takes to anything, though.";
 	next;
-	if (select("Use a " + getitemname(60005) + " (you have " + countitem(60005) + "):Never mind") == 2)
+	.@shard = select((.@rolled ? "Use a " + getitemname(60005) + " (you have " + countitem(60005) + ")" : "")
+		+ ":Use a " + getitemname(60007) + " (you have " + countitem(60007) + "):Never mind");
+	if (.@shard == 3)
 		close;
-	if (countitem(60005) < 1) {
+	.@shard = .@shard == 1 ? 60005 : 60007;
+	if (countitem(.@shard) < 1) {
 		mes "[Artificer]";
-		mes "You don't have a " + getitemname(60005) + ".";
+		mes "You don't have a " + getitemname(.@shard) + ".";
 		close;
 	}
+	if (.@shard == 60007)
+		goto L_Corrupt;
 	if (getequipid(.@slot) != .@item) {
 		mes "[Artificer]";
 		mes "Keep the item on while I work on it.";
@@ -142,6 +160,117 @@ L_Unique:
 	mes "[Artificer]";
 	mes "Done. Take a look.";
 	close;
+
+// The Corruption Shard: a warning first, since there's no going back.
+L_Corrupt:
+	if (countitem(60007) < 1) {
+		mes "[Artificer]";
+		mes "You don't have a " + getitemname(60007) + ".";
+		close;
+	}
+	mes "[Artificer]";
+	mes "Corruption is a gamble. Your " + getequipname(.@slot) + " might come out stronger than any I could make, "
+		+ "come out cursed, or not change at all, and whatever happens, no shard will ever change it again.";
+	next;
+	if (select("Corrupt it:Never mind") == 2)
+		close;
+	if (getequipid(.@slot) != .@item) {
+		mes "[Artificer]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+	delitem 60007, 1;
+	.@outcome = callfunc("F_Corrupt", .@slot);
+	specialeffect2 .@outcome == 4 ? EF_CURSEATTACK : EF_REFINEOK;
+	mes "[Artificer]";
+	switch (.@outcome) {
+	case 0: mes "It's corrupted, and... nothing. Well, that's corruption for you."; break;
+	case 1: mes "It's corrupted, and something dark has woken in it. Take a look."; break;
+	case 2: mes "It's corrupted, and every bonus on it has grown past anything I could make!"; break;
+	case 3: mes "It's corrupted, and its bonuses have twisted into something else entirely."; break;
+	case 4: mes "It's corrupted... and cursed. I did warn you."; break;
+	}
+	close;
+}
+
+// callfunc("F_IsCorrupted", <option ID in an item's fifth slot>): whether the item is corrupted (F_Corrupt).
+function	script	F_IsCorrupted	{
+	return getarg(0) >= 245 && getarg(0) <= 256;
+}
+
+// callfunc("F_Corrupt", <equipment slot>): corrupts the item in it, writing a corruption in its fifth option slot, and
+// returns what happened. 0 (25%): nothing else. 1 (35%): a blessing, an extra bonus no shard gives. 2 (20%): every
+// bonus half again past its range. 3 (10%): every bonus rerolled into new ones (a unique's within their ranges).
+// 4 (10%): a curse. An item with no bonuses to grow or twist gets a blessing instead. Blessings and curses grow with
+// the item's tier: a unique's or set item's is the tier of the monster level it drops from.
+function	script	F_Corrupt	{
+	.@slot = getarg(0);
+	.@item = getequipid(.@slot);
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == 0)
+			break;
+		.@id[.@i] = getequiprandomoption(.@slot, .@i, ROA_ID);
+		.@value[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
+	}
+	.@count = getarraysize(.@id);
+	if (.@item >= 61000 && .@item < 64000) {
+		// Uniques, set items and fused weapons by the level they drop from; fused weapons never drop, so tier 4.
+		.@tier = 4;
+		.@level = 999;
+		.@uniques = getarraysize(getvariableofnpc(.Uniques, "Loot"));
+		for (.@i = 0; .@i < .@uniques; .@i++)
+			if (getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i) == .@item)
+				.@level = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
+		.@sets = getarraysize(getvariableofnpc(.SetItems, "Loot"));
+		for (.@i = 0; .@i < .@sets; .@i++)
+			if (getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i) == .@item)
+				.@level = getelementofarray(getvariableofnpc(.SetItemMinLevel, "Loot"), .@i);
+		if (.@level < 999) {
+			.@tier = 1;
+			while (.@tier < 4 && .@level >= getelementofarray(getvariableofnpc(.TierMinLevel, "Loot"), .@tier))
+				.@tier++;
+		}
+	} else
+		.@tier = callfunc("F_ItemTier", .@item);
+
+	.@roll = rand(100);
+	.@outcome = .@roll < 25 ? 0 : (.@roll < 60 ? 1 : (.@roll < 80 ? 2 : (.@roll < 90 ? 3 : 4)));
+	if ((.@outcome == 2 || .@outcome == 3) && .@count == 0)
+		.@outcome = 1;
+	.@mark = 245;
+	.@markvalue = 0;
+	switch (.@outcome) {
+	case 1:
+		// All Stats, MaxHP %, ASPD %, damage %, cast time -%, experience % and damage taken -%, by tier.
+		setarray .@blessing, 1, 2, 3, 4,  3, 5, 7, 10,  2, 3, 4, 5,  3, 5, 7, 10,  4, 6, 8, 10,  3, 5, 7, 10,  2, 3, 4, 5;
+		.@b = rand(0, 6);
+		.@mark = 246 + .@b;
+		.@markvalue = .@blessing[.@b * 4 + .@tier - 1];
+		break;
+	case 2:
+		for (.@i = 0; .@i < .@count; .@i++)
+			.@value[.@i] += max(1, .@value[.@i] / 2);
+		break;
+	case 3:
+		deletearray .@id;
+		deletearray .@value;
+		if (.@item >= 61000 && .@item < 62000)
+			callfunc "F_RollUnique", .@item, .@id, .@value;
+		else
+			callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
+		break;
+	case 4:
+		// MaxHP -% or damage taken +%, by tier.
+		setarray .@curse, 5, 8, 10, 12,  3, 5, 7, 10;
+		.@c = rand(0, 1);
+		.@mark = .@c ? 256 : 255;
+		.@markvalue = .@curse[.@c * 4 + .@tier - 1];
+		break;
+	}
+	for (.@i = 0; .@i < getarraysize(.@id); .@i++)
+		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
+	setrandomoption(.@slot, 4, .@mark, .@markvalue, 0);
+	return .@outcome;
 }
 
 // The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
@@ -311,8 +440,9 @@ S_Give:
 
 OnInit:
 	.Dust = 60006;
-	// Awakening, Growth, Ascension, Turmoil and Radiant Shards, at 10 dust per Mark the Shard Broker pays for them.
-	setarray .Shards,     60001, 60002, 60003, 60004, 60005;
-	setarray .ShardPrice,    10,    30,    80,    40,   250;
+	// Awakening, Growth, Ascension, Turmoil, Radiant and Corruption Shards, at 10 dust per Mark the Shard Broker pays
+	// for them.
+	setarray .Shards,     60001, 60002, 60003, 60004, 60005, 60007;
+	setarray .ShardPrice,    10,    30,    80,    40,   250,   300;
 	end;
 }

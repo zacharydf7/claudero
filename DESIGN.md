@@ -87,10 +87,14 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 Crafting should feel like Path of Exile 2's currencies: shards that drop as loot and change an item's bonuses at
 random, so gear keeps improving between drops and there's a reason to keep every plain item.
 
-- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, matching its drop pillar.
+- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or 4, matching its drop pillar.
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
   Results are random to start with; guaranteed options (choosing a bonus, locking one) can come later.
 - Shards are also the currency between players, so NPCs pay little for them.
+- The Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble on any item, uniques, set items and fused
+  weapons included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its
+  range (20%), every bonus rerolled (10%) or a curse (10%). Its line takes the item's fifth bonus slot, shows in the
+  item's bonuses as "Corrupted", and no shard changes a corrupted item again.
 - Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
   gear with 1 bonus), green for rarer ones and red for the rarest.
 - For now the Artificer in the starter camp works on equipped items. A proper item window can come later.
@@ -142,8 +146,7 @@ Not built yet; noted so they aren't lost, and to be fleshed out over time.
 
 ### Itemization
 
-- In this order: a corruption shard that either pushes an item past the normal limits or locks it, and fused armor
-  (a socketing service first). Unique charms with mechanics of their own could follow.
+- Next: fused armor, with a socketing service first. Unique charms with mechanics of their own could follow.
 - A reliquary, like Diablo 3's Kanai's Cube: sacrificing a unique teaches its mechanic for good, and a player keeps
   up to three active, one each from a weapon, an armor piece and an accessory (Emberfang's explosions with
   Gravedigger's skeletons and the Featherweight Bandana's Increase AGI, say). It gives duplicate uniques a use and

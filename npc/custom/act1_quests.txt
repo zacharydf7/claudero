@@ -92,6 +92,11 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 				"a Radiant Shard rerolls their values.";
 			next;
 			mes "[Camp Elder]";
+			mes "A Corruption Shard is a gamble, and the only shard that takes to uniques and set items. It can " +
+				"push an item past anything the others make, curse it, or do nothing at all, and nothing changes a " +
+				"corrupted item again.";
+			next;
+			mes "[Camp Elder]";
 			mes "The Salvager breaks gear you don't need into Shard Dust and trades the dust for shards, so every " +
 				"drop is worth something.";
 			next;

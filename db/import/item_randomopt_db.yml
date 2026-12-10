@@ -537,3 +537,46 @@ Body:
     Option: VAR_ITEMFIND
     Script: |
       bonus2 bDropAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  # Corruption (the Corruption Shard, npc/custom/crafting.txt) writes one of these in an item's fifth option slot, which
+  # nothing else uses, and they mark the item as corrupted. They take renewal-only IDs the client already knows.
+  - Id: 245
+    Option: VAR_CORRUPTED
+    Script: |
+      end;
+  - Id: 246
+    Option: VAR_CORRUPT_ALLSTATS
+    Script: |
+      bonus bAllStats,getrandomoptinfo(ROA_VALUE);
+  - Id: 247
+    Option: VAR_CORRUPT_MAXHPRATE
+    Script: |
+      bonus bMaxHPrate,getrandomoptinfo(ROA_VALUE);
+  - Id: 248
+    Option: VAR_CORRUPT_ASPDRATE
+    Script: |
+      bonus bAspdRate,getrandomoptinfo(ROA_VALUE);
+  - Id: 249
+    Option: VAR_CORRUPT_DAMAGE
+    Script: |
+      bonus2 bAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+      bonus2 bMagicAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  - Id: 250
+    Option: VAR_CORRUPT_CASTRATE
+    Script: |
+      bonus bVariableCastrate,-getrandomoptinfo(ROA_VALUE);
+  - Id: 251
+    Option: VAR_CORRUPT_EXP
+    Script: |
+      bonus2 bExpAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  - Id: 252
+    Option: VAR_CORRUPT_DEFENSE
+    Script: |
+      bonus2 bSubRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  - Id: 255
+    Option: VAR_CORRUPT_MAXHPLOSS
+    Script: |
+      bonus bMaxHPrate,-getrandomoptinfo(ROA_VALUE);
+  - Id: 256
+    Option: VAR_CORRUPT_FRAILTY
+    Script: |
+      bonus2 bSubRace,RC_All,-getrandomoptinfo(ROA_VALUE);

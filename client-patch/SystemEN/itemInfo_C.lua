@@ -83,6 +83,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60007] = {
+		unidentifiedDisplayName = "Corruption Shard",
+		unidentifiedResourceName = "저주받은파편",
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, or curse it. Either way, nothing can change a corrupted item again." },
+		identifiedDisplayName = "Corruption Shard",
+		identifiedResourceName = "저주받은파편",
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, or curse it. Either way, nothing can change a corrupted item again." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
 		unidentifiedResourceName = "별의가루",

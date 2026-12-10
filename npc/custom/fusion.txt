@@ -76,7 +76,7 @@ S_Match:
 	.@e = getarg(0);
 	.@id = @inventorylist_id[.@e];
 	if (@inventorylist_equip[.@e] || getiteminfo(.@id, ITEMINFO_TYPE) != IT_WEAPON || (.@id >= 61000 && .@id < 64000)
-		|| @inventorylist_option_id1[.@e] || @inventorylist_card4[.@e])
+		|| @inventorylist_option_id1[.@e] || @inventorylist_option_id5[.@e] || @inventorylist_card4[.@e])
 		return -1;
 	.@type = getiteminfo(.@id, ITEMINFO_SUBTYPE);
 	for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
