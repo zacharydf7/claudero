@@ -79,7 +79,7 @@ OnNPCKillEvent:
 
 	// Emberfang: the corpse explodes
 	if (isequipped(61005) && rand(100) < 30) {
-		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 3);
+		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 5);
 		if (.@target)
 			uniquecast "MG_FIREBALL", 5, .@target;
 	}
