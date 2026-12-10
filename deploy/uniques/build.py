@@ -59,6 +59,7 @@ BASE_TEXT = [
     (r'bonus bMdef,(\d+);', lambda m: 'MDEF +%s' % m[1]),
     (r'bonus bDef,(\d+);', lambda m: 'DEF +%s' % m[1]),
     (r'bonus bAtkEle,Ele_(\w+);', lambda m: 'Attacks are %s element' % m[1]),
+    (r'bonus bLongAtkRate,(\d+);', lambda m: 'Ranged physical damage +%s%%' % m[1]),
 ]
 # Description lines of the base worth keeping, by their label.
 STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon Level:')

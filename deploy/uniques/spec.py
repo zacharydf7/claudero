@@ -513,6 +513,180 @@ uniquecast "RG_STEALCOIN", %s, @skilltarget;''' % lv('RG_STEALCOIN', 5)),
 	break;
 if (!getstatus(SC_CLOAKING))
 	uniquecast "AS_CLOAKING", 10, getcharid(3);'''),
+    # Lord Knight
+    Unique(61145, 'Oath of the Frenzied', 1157, 75, ['LK_BERSERK', 'LK_AURABLADE', 'LK_CONCENTRATION'],
+           'Swear it once and you never stop swinging.', [
+        ('Frenzy also casts Aura Blade Lv 5, Concentration Lv 5 and Twohand Quicken Lv 10 on you',
+         'autobonus3 "{}",1000,1,"LK_BERSERK",EVENT:1;'),
+        ('While Frenzy is on, attacks have a 10% chance to cast Bowling Bash at your level (at least Lv 5)',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT:2;'),
+    ], [(3, 6, 9), (5, 5, 8), (17, 25, 40)],
+        event='''if (getarg(1) == 1) {
+	uniquecast "LK_AURABLADE", 5, getcharid(3);
+	uniquecast "LK_CONCENTRATION", 5, getcharid(3);
+	uniquecast "KN_TWOHANDQUICKEN", 10, getcharid(3);
+} else if (getstatus(SC_BERSERK))
+	uniquecast "KN_BOWLINGBASH", %s;''' % lv('KN_BOWLINGBASH', 5)),
+    Unique(61146, 'Skullsplitter Halberd', 1463, 75, ['LK_HEADCRUSH', 'LK_JOINTBEAT'],
+           'It finds the weak places, then makes more.', [
+        ('Traumatic Blow also casts Vital Strike at your level on its target, and Vital Strike casts Traumatic Blow',
+         'autobonus3 "{}",1000,1,"LK_HEADCRUSH",EVENT:1;\nautobonus3 "{}",1000,1,"LK_JOINTBEAT",EVENT:2;'),
+        ('Traumatic Blow and Vital Strike SP cost -30%',
+         'bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;\nbonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;'),
+    ], [(3, 6, 9), (7, 5, 8), (164, 10, 20)],
+        event='''if (getarg(1) == 1)
+	uniquecast "LK_JOINTBEAT", %s, @skilltarget;
+else
+	uniquecast "LK_HEADCRUSH", %s, @skilltarget;''' % (lv('LK_JOINTBEAT'), lv('LK_HEADCRUSH'))),
+
+    # High Wizard
+    Unique(61147, 'Singularity Wand', 1610, 75, ['HW_GRAVITATION'], 'Everything near it leans in a little.', [
+        ('Skills need no gemstones', 'bonus bNoGemStone;'),
+        ('Gravitation Field also casts Quagmire Lv 5 and Lord of Vermilion Lv 5 on the same spot',
+         'autobonus3 "{}",1000,1,"HW_GRAVITATION",EVENT;'),
+    ], [(6, 6, 9), (14, 8, 15), (170, 8, 15)],
+        event='uniquecastpos "WZ_QUAGMIRE", 5, @skillx, @skilly;\nuniquecastpos "WZ_VERMILION", 5, @skillx, @skilly;'),
+    Unique(61148, "Vulcan's Pendant", 2603, 75, ['HW_NAPALMVULCAN'], 'Warm to the touch, and getting warmer.', [
+        ('Napalm Vulcan echoes, also striking up to 3 more monsters within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"HW_NAPALMVULCAN",EVENT;'),
+        ('Napalm Vulcan cast time -30%', 'bonus2 bCastrate,"HW_NAPALMVULCAN",-30;'),
+    ], [(6, 5, 8), (19, 20, 35), (10, 6, 10)],
+        event=area('HW_NAPALMVULCAN', lv('HW_NAPALMVULCAN'), 3, 3)),
+    Unique(61149, "Arcanist's Silks", 2322, 75, ['HW_MAGICPOWER'], 'The embroidery rearranges itself between spells.', [
+        ('Every 5th magic hit casts Mystical Amplification Lv 10 on you',
+         'autobonus "{}",1000,1,BF_MAGIC,EVENT;'),
+        ('Mystical Amplification costs no SP', 'bonus2 bSkillUseSPrate,"HW_MAGICPOWER",100;'),
+    ], [(6, 5, 8), (10, 6, 10), (12, 15, 25)],
+        event='''@arcanist++;
+if (@arcanist >= 5 && !getstatus(SC_MAGICPOWER)) {
+	@arcanist = 0;
+	uniquecast "HW_MAGICPOWER", 10, getcharid(3);
+}'''),
+
+    # Sniper
+    Unique(61150, 'Windpiercer', 1714, 75, ['SN_SHARPSHOOTING'], 'The wind goes where it points.', [
+        ('Focused Arrow Strike cast time -50%', 'bonus2 bCastrate,"SN_SHARPSHOOTING",-50;'),
+        ('Focused Arrow Strike rains an Arrow Shower Lv 10 where it hits (once a second)',
+         'autobonus3 "{}",1000,1,"SN_SHARPSHOOTING",EVENT;'),
+    ], [(7, 6, 9), (4, 5, 8), (166, 8, 15)],
+        event='''if (@windpiercer > gettimetick(0))
+	break;
+@windpiercer = gettimetick(0) + 1000;
+uniquecastpos "AC_SHOWER", 10, @skillx, @skilly;'''),
+    Unique(61151, "Talonmaster's Glove", 2604, 75, ['SN_FALCONASSAULT', 'HT_BLITZBEAT'],
+           'The falcon lands on it before you call.', [
+        ('Blitz Beat has a 25% chance to also cast Falcon Assault at your level (at least Lv 3) on its target',
+         'autobonus3 "{}",250,1,"HT_BLITZBEAT",EVENT;'),
+        ('Falcon Assault cast time -50%', 'bonus2 bCastrate,"SN_FALCONASSAULT",-50;'),
+    ], [(7, 6, 9), (6, 5, 8), (8, 5, 8)],
+        event='uniquecast "SN_FALCONASSAULT", %s, @skilltarget;' % lv('SN_FALCONASSAULT', 3)),
+
+    # Whitesmith
+    Unique(61152, "Juggernaut's Axe", 1360, 75, ['WS_CARTTERMINATION', 'WS_CARTBOOST'],
+           'It was a cart wheel once, and it still wants to roll.', [
+        ('Cart Termination ends in a Hammer Fall Lv 5 around its target',
+         'autobonus3 "{}",1000,1,"WS_CARTTERMINATION",EVENT;'),
+        ('Kills while Cart Boost is on make it last 10 seconds longer', None),
+        ('Your weapon never breaks', 'bonus bUnbreakableWeapon;'),
+    ], [(3, 6, 9), (5, 5, 8), (17, 25, 40)],
+        event='uniquecastpos "BS_HAMMERFALL", 5, @skillx, @skilly;',
+        kill='if (getstatus(SC_CARTBOOST))\n\tsc_start SC_CARTBOOST, getstatus(SC_CARTBOOST, 5) + 10000, 1;'),
+
+    # Assassin Cross
+    Unique(61153, 'Soulreaver Katar', 1254, 75, ['ASC_EDP', 'ASC_BREAKER', 'ASC_METEORASSAULT'],
+           'What it cuts stays cut.', [
+        ('Kills while Enchant Deadly Poison is on make it last 5 seconds longer', None),
+        ('Soul Destroyer also strikes up to 2 more monsters within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"ASC_BREAKER",EVENT;'),
+        ('Meteor Assault cast time -50%', 'bonus2 bCastrate,"ASC_METEORASSAULT",-50;'),
+    ], [(4, 6, 9), (3, 5, 8), (164, 10, 20)],
+        event=area('ASC_BREAKER', lv('ASC_BREAKER'), 3, 2),
+        kill='if (getstatus(SC_EDP))\n\tsc_start SC_EDP, getstatus(SC_EDP, 5) + 5000, getstatus(SC_EDP, 1);'),
+
+    # Paladin
+    Unique(61154, "Chainwarden's Mirror", 2107, 75, ['PA_SHIELDCHAIN', 'PA_PRESSURE'], 'It never stops ringing.', [
+        ('Shield Chain also strikes up to 2 more monsters within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"PA_SHIELDCHAIN",EVENT:1;'),
+        ('Gloria Domini also strikes every monster within 2 cells of its target, and costs 30% less SP',
+         'autobonus3 "{}",1000,1,"PA_PRESSURE",EVENT:2;\nbonus2 bSkillUseSPrate,"PA_PRESSURE",30;'),
+    ], [(5, 6, 9), (20, 5, 8), (9, 6, 10)],
+        event='''if (getarg(1) == 1)
+	callfunc "F_UniqueAreaCast", "PA_SHIELDCHAIN", %s,
+		@skillx, @skilly, 3, 2, @skilltarget;
+else
+	callfunc "F_UniqueAreaCast", "PA_PRESSURE", %s,
+		@skillx, @skilly, 2, 8, @skilltarget;''' % (lv('PA_SHIELDCHAIN'), lv('PA_PRESSURE'))),
+    Unique(61155, "Chanter's Plate", 2316, 75, ['PA_GOSPEL'], 'The hymn is hammered into the steel.', [
+        ('While you chant Battle Chant, you and your party nearby recover 3% of HP and SP every 2 seconds',
+         'autobonus3 "{}",1000,1,"PA_GOSPEL",EVENT;'),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+    ], [(5, 6, 9), (1, 400, 700), (20, 5, 8)],
+        event='if (!@chanter) {\n\t@chanter = 1;\n\taddtimer 2000, "Uniques::OnChanter";\n}',
+        labels='''// Chanter's Plate: while the wearer chants Battle Chant, they and their party nearby recover.
+OnChanter:
+	if (isdead() || !isequipped(61155) || !getstatus(SC_GOSPEL)) {
+		@chanter = 0;
+		end;
+	}
+	.@n = callfunc("F_UniqueAllies", 7, .@ally);
+	for (.@i = 0; .@i < .@n; .@i++)
+		percentheal 3, 3, .@ally[.@i];
+	addtimer 2000, "Uniques::OnChanter";
+	end;'''),
+
+    # Professor
+    Unique(61156, 'Twinsoul Codex', 1551, 75, ['PF_DOUBLECASTING'], 'Two hands wrote it, not always agreeing.', [
+        ('While Double Casting is on, Fire Bolt also casts Cold Bolt, Cold Bolt casts Lightning Bolt and Lightning '
+         'Bolt casts Fire Bolt, at your level', 'autobonus3 "{}",1000,1,"MG_FIREBOLT",EVENT:1;\n'
+         'autobonus3 "{}",1000,1,"MG_COLDBOLT",EVENT:2;\nautobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT",EVENT:3;'),
+        ('Double Casting costs no SP', 'bonus2 bSkillUseSPrate,"PF_DOUBLECASTING",100;'),
+    ], [(6, 6, 9), (14, 8, 15), (170, 8, 15)],
+        event='''if (!getstatus(SC_DOUBLECAST))
+	break;
+setarray .@next$, "", "MG_COLDBOLT", "MG_LIGHTNINGBOLT", "MG_FIREBOLT";
+uniquecast .@next$[getarg(1)], max(1, getskilllv(.@next$[getarg(1)])), @skilltarget;'''),
+
+    # Clown and Gypsy
+    Unique(61157, 'Thimble of a Thousand Arrows', 2619, 75, ['CG_ARROWVULCAN', 'CG_TAROTCARD'],
+           'It has never once run out.', [
+        ('Arrow Vulcan also strikes up to 2 more monsters within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"CG_ARROWVULCAN",EVENT:1;'),
+        ('Tarot Card of Fate draws a second card', 'autobonus3 "{}",1000,1,"CG_TAROTCARD",EVENT:2;'),
+    ], [(7, 6, 9), (4, 5, 8), (166, 8, 15)],
+        event='''if (getarg(1) == 1)
+	callfunc "F_UniqueAreaCast", "CG_ARROWVULCAN", %s,
+		@skillx, @skilly, 3, 2, @skilltarget;
+else
+	uniquecast "CG_TAROTCARD", 5, @skilltarget;''' % lv('CG_ARROWVULCAN')),
+
+    # Champion
+    Unique(61158, 'Glacier Wraps', 1811, 75, ['CH_TIGERFIST', 'CH_CHAINCRUSH'],
+           'They leave frost on whatever they hit.', [
+        ('Glacier Fist also roots every monster within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"CH_TIGERFIST",EVENT:1;'),
+        ('Chain Crush Combo summons a spirit sphere (up to 5)', 'autobonus3 "{}",1000,1,"CH_CHAINCRUSH",EVENT:2;'),
+    ], [(3, 6, 9), (4, 5, 8), (16, 4, 8)],
+        event='''if (getarg(1) == 1)
+	callfunc "F_UniqueAreaCast", "CH_TIGERFIST", %s,
+		@skillx, @skilly, 2, 8, @skilltarget;
+else if (countspiritball() < 5)
+	addspiritball 1, 600000;''' % lv('CH_TIGERFIST')),
+
+    # Creator
+    Unique(61159, 'Alembic Axe', 1351, 75, ['CR_ACIDDEMONSTRATION'], 'It hisses where the blade has been.', [
+        ('Acid Demonstration splashes, also striking up to 3 more monsters within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION",EVENT;'),
+        ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
+    ], [(6, 5, 8), (5, 6, 9), (2, 80, 150)],
+        event=area('CR_ACIDDEMONSTRATION', lv('CR_ACIDDEMONSTRATION'), 2, 3)),
+
+    # Stalker
+    Unique(61160, 'Garb of Stolen Things', 2335, 75, ['ST_FULLSTRIP'], 'None of the pockets match.', [
+        ('Divest All also divests every monster within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"ST_FULLSTRIP",EVENT;'),
+        ('Your own gear can\'t be divested', 'bonus bUnstripable;'),
+    ], [(4, 6, 9), (22, 15, 25), (23, 4, 8)],
+        event=area('ST_FULLSTRIP', lv('ST_FULLSTRIP'), 2, 8)),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.
@@ -554,4 +728,17 @@ TARGETS = {
     'Alchemist': ['AM_DEMONSTRATION', 'AM_ACIDTERROR', 'AM_CANNIBALIZE', 'AM_POTIONPITCHER'],
     'Rogue': ['RG_BACKSTAP', 'RG_STEALCOIN', 'RG_RAID', 'RG_STRIPWEAPON', 'RG_STRIPSHIELD', 'RG_STRIPARMOR',
               'RG_STRIPHELM'],
+    'Lord_Knight': ['LK_SPIRALPIERCE', 'LK_BERSERK', 'LK_AURABLADE', 'LK_CONCENTRATION', 'LK_HEADCRUSH',
+                    'LK_JOINTBEAT'],
+    'High_Wizard': ['HW_GRAVITATION', 'HW_NAPALMVULCAN', 'HW_MAGICPOWER'],
+    'Sniper': ['SN_SHARPSHOOTING', 'SN_FALCONASSAULT'],
+    'High_Priest': ['HP_ASSUMPTIO'],
+    'Whitesmith': ['WS_CARTTERMINATION', 'WS_CARTBOOST'],
+    'Assassin_Cross': ['ASC_EDP', 'ASC_BREAKER', 'ASC_METEORASSAULT'],
+    'Paladin': ['PA_SHIELDCHAIN', 'PA_PRESSURE', 'PA_GOSPEL'],
+    'Professor': ['PF_DOUBLECASTING'],
+    'Clown_and_Gypsy': ['CG_ARROWVULCAN', 'CG_TAROTCARD'],
+    'Champion': ['CH_TIGERFIST', 'CH_CHAINCRUSH'],
+    'Creator': ['CR_ACIDDEMONSTRATION'],
+    'Stalker': ['ST_FULLSTRIP'],
 }

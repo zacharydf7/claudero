@@ -199,6 +199,16 @@ OnNPCKillEvent:
 			callfunc "F_UniqueSummon", "@sprouts", 4,
 				BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;
 	}
+	// Juggernaut's Axe
+	if (isequipped(61152)) {
+		if (getstatus(SC_CARTBOOST))
+			sc_start SC_CARTBOOST, getstatus(SC_CARTBOOST, 5) + 10000, 1;
+	}
+	// Soulreaver Katar
+	if (isequipped(61153)) {
+		if (getstatus(SC_EDP))
+			sc_start SC_EDP, getstatus(SC_EDP, 5) + 5000, getstatus(SC_EDP, 1);
+	}
 	// End of skill uniques' kills.
 
 	// Full sets (db/import/item_db.yml, IDs 62000-62999)
@@ -310,6 +320,18 @@ OnZoneFollow:
 	uniquecastpos @zoneskill$, max(1, getskilllv(@zoneskill$)), .@x, .@y;
 	if (@zonefollow > 0)
 		addtimer 4000, "Uniques::OnZoneFollow";
+	end;
+
+// Chanter's Plate: while the wearer chants Battle Chant, they and their party nearby recover.
+OnChanter:
+	if (isdead() || !isequipped(61155) || !getstatus(SC_GOSPEL)) {
+		@chanter = 0;
+		end;
+	}
+	.@n = callfunc("F_UniqueAllies", 7, .@ally);
+	for (.@i = 0; .@i < .@n; .@i++)
+		percentheal 3, 3, .@ally[.@i];
+	addtimer 2000, "Uniques::OnChanter";
 	end;
 
 // End of skill uniques' labels.
@@ -462,6 +484,22 @@ OnInit:
 	.Rolls$[61142] = "4 4 7 3 4 7 24 4 8";
 	.Rolls$[61143] = "6 4 7 8 4 7 168 8 15";
 	.Rolls$[61144] = "4 4 7 22 8 15 23 3 6";
+	.Rolls$[61145] = "3 6 9 5 5 8 17 25 40";
+	.Rolls$[61146] = "3 6 9 7 5 8 164 10 20";
+	.Rolls$[61147] = "6 6 9 14 8 15 170 8 15";
+	.Rolls$[61148] = "6 5 8 19 20 35 10 6 10";
+	.Rolls$[61149] = "6 5 8 10 6 10 12 15 25";
+	.Rolls$[61150] = "7 6 9 4 5 8 166 8 15";
+	.Rolls$[61151] = "7 6 9 6 5 8 8 5 8";
+	.Rolls$[61152] = "3 6 9 5 5 8 17 25 40";
+	.Rolls$[61153] = "4 6 9 3 5 8 164 10 20";
+	.Rolls$[61154] = "5 6 9 20 5 8 9 6 10";
+	.Rolls$[61155] = "5 6 9 1 400 700 20 5 8";
+	.Rolls$[61156] = "6 6 9 14 8 15 170 8 15";
+	.Rolls$[61157] = "7 6 9 4 5 8 166 8 15";
+	.Rolls$[61158] = "3 6 9 4 5 8 16 4 8";
+	.Rolls$[61159] = "6 5 8 5 6 9 2 80 150";
+	.Rolls$[61160] = "4 6 9 22 15 25 23 4 8";
 	// End of skill uniques' rolls.
 	end;
 }
@@ -905,6 +943,125 @@ function	script	F_UniqueEvent	{
 			break;
 		if (!getstatus(SC_CLOAKING))
 			uniquecast "AS_CLOAKING", 10, getcharid(3);
+		break;
+	case 61145:	// Oath of the Frenzied
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1) {
+			uniquecast "LK_AURABLADE", 5, getcharid(3);
+			uniquecast "LK_CONCENTRATION", 5, getcharid(3);
+			uniquecast "KN_TWOHANDQUICKEN", 10, getcharid(3);
+		} else if (getstatus(SC_BERSERK))
+			uniquecast "KN_BOWLINGBASH", max(5, getskilllv("KN_BOWLINGBASH"));
+		break;
+	case 61146:	// Skullsplitter Halberd
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1)
+			uniquecast "LK_JOINTBEAT", max(1, getskilllv("LK_JOINTBEAT")), @skilltarget;
+		else
+			uniquecast "LK_HEADCRUSH", max(1, getskilllv("LK_HEADCRUSH")), @skilltarget;
+		break;
+	case 61147:	// Singularity Wand
+		if (@uniquecast)
+			break;
+		uniquecastpos "WZ_QUAGMIRE", 5, @skillx, @skilly;
+		uniquecastpos "WZ_VERMILION", 5, @skillx, @skilly;
+		break;
+	case 61148:	// Vulcan's Pendant
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "HW_NAPALMVULCAN", max(1, getskilllv("HW_NAPALMVULCAN")),
+			@skillx, @skilly, 3, 3, @skilltarget;
+		break;
+	case 61149:	// Arcanist's Silks
+		if (@uniquecast)
+			break;
+		@arcanist++;
+		if (@arcanist >= 5 && !getstatus(SC_MAGICPOWER)) {
+			@arcanist = 0;
+			uniquecast "HW_MAGICPOWER", 10, getcharid(3);
+		}
+		break;
+	case 61150:	// Windpiercer
+		if (@uniquecast)
+			break;
+		if (@windpiercer > gettimetick(0))
+			break;
+		@windpiercer = gettimetick(0) + 1000;
+		uniquecastpos "AC_SHOWER", 10, @skillx, @skilly;
+		break;
+	case 61151:	// Talonmaster's Glove
+		if (@uniquecast)
+			break;
+		uniquecast "SN_FALCONASSAULT", max(3, getskilllv("SN_FALCONASSAULT")), @skilltarget;
+		break;
+	case 61152:	// Juggernaut's Axe
+		if (@uniquecast)
+			break;
+		uniquecastpos "BS_HAMMERFALL", 5, @skillx, @skilly;
+		break;
+	case 61153:	// Soulreaver Katar
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "ASC_BREAKER", max(1, getskilllv("ASC_BREAKER")),
+			@skillx, @skilly, 3, 2, @skilltarget;
+		break;
+	case 61154:	// Chainwarden's Mirror
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1)
+			callfunc "F_UniqueAreaCast", "PA_SHIELDCHAIN", max(1, getskilllv("PA_SHIELDCHAIN")),
+				@skillx, @skilly, 3, 2, @skilltarget;
+		else
+			callfunc "F_UniqueAreaCast", "PA_PRESSURE", max(1, getskilllv("PA_PRESSURE")),
+				@skillx, @skilly, 2, 8, @skilltarget;
+		break;
+	case 61155:	// Chanter's Plate
+		if (@uniquecast)
+			break;
+		if (!@chanter) {
+			@chanter = 1;
+			addtimer 2000, "Uniques::OnChanter";
+		}
+		break;
+	case 61156:	// Twinsoul Codex
+		if (@uniquecast)
+			break;
+		if (!getstatus(SC_DOUBLECAST))
+			break;
+		setarray .@next$, "", "MG_COLDBOLT", "MG_LIGHTNINGBOLT", "MG_FIREBOLT";
+		uniquecast .@next$[getarg(1)], max(1, getskilllv(.@next$[getarg(1)])), @skilltarget;
+		break;
+	case 61157:	// Thimble of a Thousand Arrows
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1)
+			callfunc "F_UniqueAreaCast", "CG_ARROWVULCAN", max(1, getskilllv("CG_ARROWVULCAN")),
+				@skillx, @skilly, 3, 2, @skilltarget;
+		else
+			uniquecast "CG_TAROTCARD", 5, @skilltarget;
+		break;
+	case 61158:	// Glacier Wraps
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1)
+			callfunc "F_UniqueAreaCast", "CH_TIGERFIST", max(1, getskilllv("CH_TIGERFIST")),
+				@skillx, @skilly, 2, 8, @skilltarget;
+		else if (countspiritball() < 5)
+			addspiritball 1, 600000;
+		break;
+	case 61159:	// Alembic Axe
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "CR_ACIDDEMONSTRATION", max(1, getskilllv("CR_ACIDDEMONSTRATION")),
+			@skillx, @skilly, 2, 3, @skilltarget;
+		break;
+	case 61160:	// Garb of Stolen Things
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "ST_FULLSTRIP", max(1, getskilllv("ST_FULLSTRIP")),
+			@skillx, @skilly, 2, 8, @skilltarget;
 		break;
 	// End of skill uniques' events.
 	}

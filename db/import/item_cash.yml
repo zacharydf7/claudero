@@ -177,6 +177,24 @@ Body:
         Price: 400
       - Item: Last_Survivors_Rod
         Price: 400
+      - Item: Oath_of_the_Frenzied
+        Price: 425
+      - Item: Skullsplitter_Halberd
+        Price: 425
+      - Item: Singularity_Wand
+        Price: 425
+      - Item: Windpiercer
+        Price: 425
+      - Item: Juggernauts_Axe
+        Price: 425
+      - Item: Soulreaver_Katar
+        Price: 425
+      - Item: Twinsoul_Codex
+        Price: 425
+      - Item: Glacier_Wraps
+        Price: 425
+      - Item: Alembic_Axe
+        Price: 425
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -272,6 +290,14 @@ Body:
         Price: 400
       - Item: Thornward_Sallet
         Price: 400
+      - Item: Arcanists_Silks
+        Price: 425
+      - Item: Chainwardens_Mirror
+        Price: 425
+      - Item: Chanters_Plate
+        Price: 425
+      - Item: Garb_of_Stolen_Things
+        Price: 425
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -333,6 +359,12 @@ Body:
         Price: 250
       - Item: Fleecers_Ring
         Price: 250
+      - Item: Vulcans_Pendant
+        Price: 425
+      - Item: Talonmasters_Glove
+        Price: 425
+      - Item: Thimble_of_a_Thousand_Arrows
+        Price: 425
   # Set items
   - Tab: Rental
     Items:

@@ -108,7 +108,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Blast Mine | Sapper's Belt |
 | Claymore Trap | Sapper's Belt |
 | Freezing Trap | Sapper's Belt |
-| Blitz Beat | Falconer's Gakkung |
+| Blitz Beat | Falconer's Gakkung, Talonmaster's Glove |
 | Phantasmic Arrow | Phantom Quiver |
 
 ## Priest
@@ -224,3 +224,90 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Divest Shield | Fleecer's Ring |
 | Divest Armor | Fleecer's Ring |
 | Divest Helm | Fleecer's Ring |
+
+## Lord Knight
+
+| Skill | Uniques |
+| --- | --- |
+| Spiral Pierce | Wyrmspine Pike |
+| Frenzy | Oath of the Frenzied |
+| Aura Blade | Oath of the Frenzied |
+| Concentration | Oath of the Frenzied |
+| Traumatic Blow | Skullsplitter Halberd |
+| Vital Strike | Skullsplitter Halberd |
+
+## High Wizard
+
+| Skill | Uniques |
+| --- | --- |
+| Gravitation Field | Singularity Wand |
+| Napalm Vulcan | Vulcan's Pendant |
+| Mystical Amplification | Arcanist's Silks |
+
+## Sniper
+
+| Skill | Uniques |
+| --- | --- |
+| Focused Arrow Strike | Windpiercer |
+| Falcon Assault | Talonmaster's Glove |
+
+## High Priest
+
+| Skill | Uniques |
+| --- | --- |
+| Assumptio | Kingsward Charm |
+
+## Whitesmith
+
+| Skill | Uniques |
+| --- | --- |
+| Cart Termination | Juggernaut's Axe |
+| Cart Boost | Juggernaut's Axe |
+
+## Assassin Cross
+
+| Skill | Uniques |
+| --- | --- |
+| Enchant Deadly Poison | Soulreaver Katar |
+| Soul Destroyer | Soulreaver Katar |
+| Meteor Assault | Soulreaver Katar |
+
+## Paladin
+
+| Skill | Uniques |
+| --- | --- |
+| Shield Chain | Chainwarden's Mirror |
+| Gloria Domini | Chainwarden's Mirror |
+| Battle Chant | Chanter's Plate |
+
+## Professor
+
+| Skill | Uniques |
+| --- | --- |
+| Double Casting | Twinsoul Codex |
+
+## Clown and Gypsy
+
+| Skill | Uniques |
+| --- | --- |
+| Vulcan Arrow | Thimble of a Thousand Arrows |
+| Tarot Card of Fate | Thimble of a Thousand Arrows |
+
+## Champion
+
+| Skill | Uniques |
+| --- | --- |
+| Glacier Fist | Glacier Wraps |
+| Chain Crush Combo | Glacier Wraps |
+
+## Creator
+
+| Skill | Uniques |
+| --- | --- |
+| Acid Demonstration | Alembic Axe |
+
+## Stalker
+
+| Skill | Uniques |
+| --- | --- |
+| Divest All | Garb of Stolen Things |

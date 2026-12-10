@@ -1558,6 +1558,182 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61145] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "바스타드소드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Oath of the Frenzied",
+		identifiedResourceName = "투핸드소드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Swear it once and you never stop swinging.", "^C47A00Frenzy also casts Aura Blade Lv 5, Concentration Lv 5 and Twohand Quicken Lv 10 on you^000000", "^C47A00While Frenzy is on, attacks have a 10% chance to cast Bowling Bash at your level (at least Lv 5)^000000", "^C47A00STR +6~9^000000", "^C47A00VIT +5~8^000000", "^C47A00ATK +25~40^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 160^000000", "Weight:^009900 220^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[61146] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Skullsplitter Halberd",
+		identifiedResourceName = "핼버드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It finds the weak places, then makes more.", "^C47A00Traumatic Blow also casts Vital Strike at your level on its target, and Vital Strike casts Traumatic Blow^000000", "^C47A00Traumatic Blow and Vital Strike SP cost -30%^000000", "^C47A00STR +6~9^000000", "^C47A00DEX +5~8^000000", "^C47A00Critical damage +10~20%^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 165^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 55,
+		costume = false
+	},
+	[61147] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Singularity Wand",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Everything near it leans in a little.", "^C47A00Skills need no gemstones^000000", "^C47A00Gravitation Field also casts Quagmire Lv 5 and Lord of Vermilion Lv 5 on the same spot^000000", "^C47A00INT +6~9^000000", "^C47A00MATK +8~15%^000000", "^C47A00Cast time -8~15%^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 69,
+		costume = false
+	},
+	[61148] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Vulcan's Pendant",
+		identifiedResourceName = "네클리스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Warm to the touch, and getting warmer.", "^C47A00Napalm Vulcan echoes, also striking up to 3 more monsters within 3 cells of its target^000000", "^C47A00Napalm Vulcan cast time -30%^000000", "^C47A00INT +5~8^000000", "^C47A00MATK +20~35^000000", "^C47A00Max SP +6~10%^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61149] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Arcanist's Silks",
+		identifiedResourceName = "실크로브",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The embroidery rearranges itself between spells.", "^C47A00Every 5th magic hit casts Mystical Amplification Lv 10 on you^000000", "^C47A00Mystical Amplification costs no SP^000000", "^C47A00INT +5~8^000000", "^C47A00Max SP +6~10%^000000", "^C47A00SP recovery +15~25%^000000", "MDEF +10", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61150] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Windpiercer",
+		identifiedResourceName = "각궁",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The wind goes where it points.", "^C47A00Focused Arrow Strike cast time -50%^000000", "^C47A00Focused Arrow Strike rains an Arrow Shower Lv 10 where it hits (once a second)^000000", "^C47A00DEX +6~9^000000", "^C47A00AGI +5~8^000000", "^C47A00Ranged physical damage +8~15%^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 100^000000", "Weight:^009900 110^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		slotCount = 1,
+		ClassNum = 75,
+		costume = false
+	},
+	[61151] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Talonmaster's Glove",
+		identifiedResourceName = "글러브",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The falcon lands on it before you call.", "^C47A00Blitz Beat has a 25% chance to also cast Falcon Assault at your level (at least Lv 3) on its target^000000", "^C47A00Falcon Assault cast time -50%^000000", "^C47A00DEX +6~9^000000", "^C47A00INT +5~8^000000", "^C47A00LUK +5~8^000000", "DEX +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61152] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "배틀액스",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Juggernaut's Axe",
+		identifiedResourceName = "투핸드액스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It was a cart wheel once, and it still wants to roll.", "^C47A00Cart Termination ends in a Hammer Fall Lv 5 around its target^000000", "^C47A00Kills while Cart Boost is on make it last 10 seconds longer^000000", "^C47A00Your weapon never breaks^000000", "^C47A00STR +6~9^000000", "^C47A00VIT +5~8^000000", "^C47A00ATK +25~40^000000", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 185^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman and Merchant^000000" },
+		slotCount = 1,
+		ClassNum = 7,
+		costume = false
+	},
+	[61153] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Soulreaver Katar",
+		identifiedResourceName = "자마다르",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "What it cuts stays cut.", "^C47A00Kills while Enchant Deadly Poison is on make it last 5 seconds longer^000000", "^C47A00Soul Destroyer also strikes up to 2 more monsters within 3 cells of its target^000000", "^C47A00Meteor Assault cast time -50%^000000", "^C47A00AGI +6~9^000000", "^C47A00STR +5~8^000000", "^C47A00Critical damage +10~20%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 165^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 0,
+		ClassNum = 16,
+		costume = false
+	},
+	[61154] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chainwarden's Mirror",
+		identifiedResourceName = "미러쉴드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It never stops ringing.", "^C47A00Shield Chain also strikes up to 2 more monsters within 3 cells of its target^000000", "^C47A00Gloria Domini also strikes every monster within 2 cells of its target, and costs 30% less SP^000000", "^C47A00VIT +6~9^000000", "^C47A00DEF +5~8^000000", "^C47A00Max HP +6~10%^000000", "MDEF +5", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 100^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman Class and Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 4,
+		costume = false
+	},
+	[61155] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "아머",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chanter's Plate",
+		identifiedResourceName = "플레이트",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The hymn is hammered into the steel.", "^C47A00While you chant Battle Chant, you and your party nearby recover 3% of HP and SP every 2 seconds^000000", "^C47A00Max HP +10%^000000", "^C47A00VIT +6~9^000000", "^C47A00Max HP +400~700^000000", "^C47A00DEF +5~8^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 450^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61156] = {
+		unidentifiedDisplayName = "Unique Book",
+		unidentifiedResourceName = "북",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Twinsoul Codex",
+		identifiedResourceName = "바이블",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Two hands wrote it, not always agreeing.", "^C47A00While Double Casting is on, Fire Bolt also casts Cold Bolt, Cold Bolt casts Lightning Bolt and Lightning Bolt casts Fire Bolt, at your level^000000", "^C47A00Double Casting costs no SP^000000", "^C47A00INT +6~9^000000", "^C47A00MATK +8~15%^000000", "^C47A00Cast time -8~15%^000000", "INT +2", "Class:^6666CC Book^000000", "Attack:^CC0000 115^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Priest, Sage and Taekwon Master^000000" },
+		slotCount = 2,
+		ClassNum = 89,
+		costume = false
+	},
+	[61157] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thimble of a Thousand Arrows",
+		identifiedResourceName = "활골무",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It has never once run out.", "^C47A00Arrow Vulcan also strikes up to 2 more monsters within 3 cells of its target^000000", "^C47A00Tarot Card of Fate draws a second card^000000", "^C47A00DEX +6~9^000000", "^C47A00AGI +5~8^000000", "^C47A00Ranged physical damage +8~15%^000000", "Ranged physical damage +3%", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Archer^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61158] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Glacier Wraps",
+		identifiedResourceName = "핑거",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "They leave frost on whatever they hit.", "^C47A00Glacier Fist also roots every monster within 2 cells of its target^000000", "^C47A00Chain Crush Combo summons a spirit sphere (up to 5)^000000", "^C47A00STR +6~9^000000", "^C47A00AGI +5~8^000000", "^C47A00ASPD +4~8%^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 97^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 1,
+		ClassNum = 83,
+		costume = false
+	},
+	[61159] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "배틀액스",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Alembic Axe",
+		identifiedResourceName = "배틀액스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It hisses where the blade has been.", "^C47A00Acid Demonstration splashes, also striking up to 3 more monsters within 2 cells of its target^000000", "^C47A00Damage against Demi-Human monsters +10%^000000", "^C47A00INT +5~8^000000", "^C47A00VIT +6~9^000000", "^C47A00Max SP +80~150^000000", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 80^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Swordman and Merchant^000000" },
+		slotCount = 3,
+		ClassNum = 7,
+		costume = false
+	},
+	[61160] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Garb of Stolen Things",
+		identifiedResourceName = "씨프클로스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "None of the pockets match.", "^C47A00Divest All also divests every monster within 2 cells of its target^000000", "^C47A00Your own gear can't be divested^000000", "^C47A00AGI +6~9^000000", "^C47A00FLEE +15~25^000000", "^C47A00Perfect Dodge +4~8^000000", "AGI +1", "Class:^6666CC Armor^000000", "Defense:^0000FF 6^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 75^000000", "Jobs:^6666CC Thief and Ninja^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of skill uniques.
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",
