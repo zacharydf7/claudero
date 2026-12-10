@@ -39,7 +39,7 @@ and exciting to see.
 - The level 1 uniques are for leveling, when a new character or an alt has no gear yet: each should make early
   progress faster or more fun (a key skill at max level, AoE, sustain without sitting, speed, experience), or make you
   want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few, monsters below
-  level 30 drop uniques three times as often, and most drops are ones the killer's job can wear.
+  level 30 drop uniques half again as often, and most drops are ones the killer's job can wear.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can

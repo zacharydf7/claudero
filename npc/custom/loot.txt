@@ -69,7 +69,7 @@ OnNPCKillEvent:
 		}
 	}
 
-	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyBoost : 1);
+	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyRate : 100) / 100;
 	if (rand(10000) < .@uniquechance * .@findboost / 100) {
 		for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
 			if (.@level >= .UniqueMinLevel[.@i]) {
@@ -92,7 +92,8 @@ OnNPCKillEvent:
 		}
 	}
 
-	if (rand(10000) < .SetChance * .@findboost / 100) {
+	.@setchance = .SetChance * (.@level < .UniqueEarlyLevel ? .SetEarlyRate : 100) / 100;
+	if (rand(10000) < .@setchance * .@findboost / 100) {
 		for (.@i = 0; .@i < getarraysize(.SetItems); .@i++) {
 			if (.@level >= .SetItemMinLevel[.@i])
 				.@eligibleset[getarraysize(.@eligibleset)] = .SetItems[.@i];
@@ -183,11 +184,12 @@ OnInit:
 
 	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
 	// one with .UniqueChance, picked at random among those whose minimum monster level it meets, and usually among those
-	// the killer's job can wear. Monsters below .UniqueEarlyLevel drop them more often, since the level 1 uniques are
-	// meant to make leveling a new character faster and more fun.
+	// the killer's job can wear. Monsters below .UniqueEarlyLevel drop them a little more often, since the level 1
+	// uniques are meant to make leveling a new character faster and more fun, but not so often that Act 1 (act1.txt)
+	// hands out a dozen.
 	.UniqueChance = 20;	// out of 10000
 	.UniqueEarlyLevel = 30;
-	.UniqueEarlyBoost = 3;	// times .UniqueChance
+	.UniqueEarlyRate = 150;	// percent of .UniqueChance
 	.UniqueWearableChance = 75;	// percent
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029,
@@ -205,8 +207,10 @@ OnInit:
 		   40,    50,    60,    60,    60,    70;
 
 	// Set items (IDs 62000-62999 in db/import/item_db.yml), dropped unidentified and announced like uniques, with their
-	// own chance and minimum monster levels.
+	// own chance and minimum monster levels. Monsters below .UniqueEarlyLevel drop them less often, so Act 1 doesn't
+	// hand out a set's worth of pieces.
 	.SetChance = 40;	// out of 10000
+	.SetEarlyRate = 50;	// percent of .SetChance
 	setarray .SetItems,        62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013,
 		62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021;
 	setarray .SetItemMinLevel,     1,     1,     1,    20,    30,    60,    60,    60,    30,    30,    30,    30,    30,
