@@ -39,6 +39,9 @@ fi
 dc up -d --remove-orphans
 if [ "$restart" = 1 ]; then
     echo ">> Restarting the game servers"
-    dc restart login char map web
+    # The map server saves everyone online as it stops, which needs the char server up, so it stops first.
+    dc stop map
+    dc restart login char web
+    dc start map
 fi
 echo ">> Deployed $(git log -1 --format='%h %s')"

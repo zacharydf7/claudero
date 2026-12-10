@@ -14,7 +14,7 @@ OnInit:
 	// GM commands that QA mode lends these accounts, with their aliases, which have to be bound separately.
 	setarray .QACommands$,
 		"go", "warp", "rura", "mapmove", "jump", "load", "return",	// travel
-		"heal", "alive", "item", "monster", "spawn",
+		"heal", "alive", "item", "monster", "spawn", "identify", "identifyall",
 		"baselevelup", "baselevel", "baselvl", "baselvup", "baselvlup", "blevel", "blvl", "lvup",
 		"joblevelup", "jlevel", "jlvl", "joblevel", "joblvl", "joblvlup", "joblvup";
 	for (.@i = 0; .@i < getarraysize(.QACommands$); .@i++)
@@ -46,8 +46,14 @@ OnQAMode:
 	dispbottom QAMode ? "QA mode is on: " + QAMode + "x experience and drops, and GM commands such as @go and @return." : "QA mode is off.";
 	end;
 
-// The boosts show as the Battle Manual and Bubble Gum icons and last, through deaths and logins, until QA mode is
-// turned off. They're ended first, since a weaker boost can't replace a stronger one.
+// The boosts are saved only when a character quits cleanly (not after a crash), so they're reapplied from QAMode.
+OnPCLoginEvent:
+	if (QAMode)
+		callsub S_ApplyQAMode;
+	end;
+
+// The boosts show as the Battle Manual and Bubble Gum icons and survive death. They're ended first, since a weaker
+// boost can't replace a stronger one.
 S_ApplyQAMode:
 	sc_end SC_EXPBOOST;
 	sc_end SC_ITEMBOOST;
