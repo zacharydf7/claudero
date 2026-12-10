@@ -596,3 +596,220 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+
+  # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
+  # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
+  # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 61001
+    AegisName: Stepless_Sandals
+    Name: Stepless Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSpeedRate,25;
+      bonus bFlee,5;
+      skill "AL_TELEPORT",1;
+  - Id: 61002
+    AegisName: Prospectors_Hood
+    Name: Prospector's Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    # Doubles coins and adds half again to shard drops, in npc/custom/loot.txt.
+    Script: |
+      bonus bLuk,3;
+  - Id: 61003
+    AegisName: Jellyheart_Ribbon
+    Name: Jellyheart Ribbon
+    Type: Armor
+    Buy: 800
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 17
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bMaxHPrate,10;
+      bonus bHPGainValue,15;
+      bonus bAddItemHealRate,50;
+  - Id: 61004
+    AegisName: Brawlers_Club
+    Name: Brawler's Club
+    Type: Weapon
+    SubType: Mace
+    Buy: 120
+    Weight: 700
+    Attack: 23
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Novice: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 2
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSplashRange,1;
+      bonus bStr,2;
+  - Id: 61005
+    AegisName: Emberfang
+    Name: Emberfang
+    Type: Weapon
+    SubType: Dagger
+    Buy: 50
+    Weight: 400
+    Attack: 17
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+  - Id: 61006
+    AegisName: Twinspark_Rod
+    Name: Twinspark Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,15;
+      bonus2 bSkillAtk,"MG_FIREBOLT",25;
+      bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_FIREBOLT",5,300;
+  - Id: 61007
+    AegisName: Headsmans_Axe
+    Name: Headsman's Axe
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 38
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 3
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"SM_BASH",100;
+      bonus4 bAutoSpellOnSkill,"SM_BASH","SM_MAGNUM",5,200;
+  - Id: 61008
+    AegisName: Echo_Bow
+    Name: Echo Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 1000
+    Weight: 500
+    Attack: 15
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    EquipLevelMin: 4
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"AC_DOUBLE",30;
+      bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_SHOWER",5,250;

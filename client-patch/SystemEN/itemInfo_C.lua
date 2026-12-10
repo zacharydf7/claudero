@@ -83,6 +83,94 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61001] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stepless Sandals",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Worn soles that never seem to touch the ground.", "^C47A00Movement speed +25%^000000", "^C47A00Flee +5^000000", "^C47A00Enables Teleport Lv 1^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61002] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Prospector's Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Its lining is stitched with tiny lucky coins.", "^C47A00Coins dropped by monsters are worth double^000000", "^C47A00Crafting shards drop 50% more often^000000", "^C47A00LUK +3^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61003] = {
+		unidentifiedDisplayName = "Unique Ribbon",
+		unidentifiedResourceName = "리본",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Jellyheart Ribbon",
+		identifiedResourceName = "리본",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "A ribbon that wobbles faintly, like something alive.", "^C47A00Max HP +10%^000000", "^C47A00Recover 15 HP for each monster killed with a melee attack^000000", "^C47A00Healing items heal 50% more^000000", "^C47A00MDEF +3^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 17,
+		costume = false
+	},
+	[61004] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Brawler's Club",
+		identifiedResourceName = "클럽",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Swing it hard enough and everyone nearby feels it.", "^C47A00Normal attacks also hit enemies around the target^000000", "^C47A00STR +2^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 23^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 2^000000", "Jobs:^6666CC Novice, Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 8,
+		costume = false
+	},
+	[61005] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Emberfang",
+		identifiedResourceName = "나이프",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The blade stays warm long after the forge has gone cold.", "^C47A005% chance to cast Fire Bolt Lv 3 when attacking^000000", "^C47A00INT +2^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 17^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 1^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[61006] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Twinspark Rod",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Every spark it throws seems to have a twin.", "^C47A00Fire Bolt damage +25%^000000", "^C47A00Casting Fire Bolt has a 30% chance to also cast Fire Bolt Lv 5^000000", "^C47A00MATK +15%^000000", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 1^000000", "Jobs:^6666CC Novice, Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
+	[61007] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Headsman's Axe",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Heavy, notched, and eager.", "^C47A00Bash damage +100%^000000", "^C47A00Bash has a 20% chance to also cast Magnum Break Lv 5^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 38^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 3^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 6,
+		costume = false
+	},
+	[61008] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Echo Bow",
+		identifiedResourceName = "보우",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Each arrow is followed by the memory of many more.", "^C47A00Double Strafe damage +30%^000000", "^C47A00Double Strafe has a 25% chance to also cast Arrow Shower Lv 5^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 15^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 4^000000", "Jobs:^6666CC Archer Class, Thief and Rogue jobs^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
 }
 
 -- Table for Official Overrides

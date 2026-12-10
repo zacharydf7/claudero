@@ -1,6 +1,6 @@
 //===== Loot =================================================
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
-//= zeny coins (item 60000, which goes straight into zeny on pickup), potions, wings, crafting shards, and starter gear
+//= zeny coins (item 60000, which goes straight into zeny on pickup), potions, wings, crafting shards, uniques, and gear
 //= with 0-4 random bonuses (bonuses.txt). The number of bonuses sets the color of the pillar of light the client shows
 //= on the drop (rndopt_drop_pillar): none, blue (1), yellow (2) or purple (3+). Tune the settings under OnInit.
 //============================================================
@@ -20,13 +20,30 @@ OnNPCKillEvent:
 
 	// @setdroprate (npc/custom/commands.txt) multiplies every chance below.
 	.@boost = max(1, QADropRate);
+	// Prospector's Hood (a unique): coins are worth double, and shards drop half again as often.
+	.@prospector = isequipped(61002);
 
 	if (rand(100) < .ZenyChance * .@boost)
-		makeitem .ZenyItem, rand(.@level * 3, .@level * 6) + 5, "this", .@x, .@y;
+		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (.@prospector ? 2 : 1), "this", .@x, .@y;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
-		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .SupplyChance[.@i] * .@boost)
+		.@chance = .SupplyChance[.@i] * .@boost;
+		if (.@prospector && .Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60005)
+			.@chance = .@chance * 3 / 2;
+		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y;
+	}
+
+	if (rand(10000) < .UniqueChance * .@boost) {
+		for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
+			if (.@level >= .UniqueMinLevel[.@i])
+				.@eligible[getarraysize(.@eligible)] = .Uniques[.@i];
+		}
+		if (getarraysize(.@eligible) > 0) {
+			.@unique = .@eligible[rand(getarraysize(.@eligible))];
+			makeitem2 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
+			announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
+		}
 	}
 
 	if (.@level <= .GearMaxLevel && rand(10000) < .GearChance * .@boost) {
@@ -57,6 +74,12 @@ OnInit:
 	setarray .SupplyMinLevel,   1,  15,  35,  55,  40,   1,   1,     1,     1,     1,     1,     1;
 	setarray .SupplyMaxLevel,  35,  55,  80, 999, 999, 999, 999,   999,   999,   999,   999,   999;
 	setarray .SupplyChance,   500, 400, 300, 250, 100, 300, 100,   100,    40,    15,    30,     5;	// out of 10000
+
+	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. A kill drops
+	// one with .UniqueChance, picked at random among those whose minimum monster level it meets.
+	.UniqueChance = 20;	// out of 10000
+	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008;
+	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1;
 
 	// Starter gear, dropped unidentified (a Magnifier reveals its bonuses) by monsters up to .GearMaxLevel.
 	.GearMaxLevel = 30;

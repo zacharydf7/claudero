@@ -27,6 +27,11 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		close;
 	.@slot = .@slots[.@choice];
 	.@item = getequipid(.@slot);
+	if (.@item >= 61000 && .@item < 62000) {
+		mes "[Artificer]";
+		mes "That's a unique. Its power is already set, and my shards won't take to it.";
+		close;
+	}
 
 	// Bonuses fill the item's random option slots from the first.
 	for (.@i = 0; .@i < 5; .@i++) {
