@@ -10,7 +10,17 @@
 //= adds the Rogue's Item Find to the equipment's.
 //============================================================
 
+// The Mastery Keeper in each camp shows the ranks; act2.txt duplicates this one. The data and the events are in the
+// Mastery NPC below, so that a duplicate doesn't run them twice.
 a1_camp,74,145,4	script	Mastery Keeper	4_M_SAGE_A,{
+	.@lines = getarraysize(getvariableofnpc(.Name$, "Mastery"));
+	for (.@i = 0; .@i < .@lines; .@i++) {
+		.@name$[.@i] = getelementofarray(getvariableofnpc(.Name$, "Mastery"), .@i);
+		.@bonus$[.@i] = getelementofarray(getvariableofnpc(.Bonus$, "Mastery"), .@i);
+		.@per[.@i] = getelementofarray(getvariableofnpc(.Per, "Mastery"), .@i);
+		.@perk$[.@i] = getelementofarray(getvariableofnpc(.Perk$, "Mastery"), .@i);
+		.@earn$[.@i] = getelementofarray(getvariableofnpc(.Earn$, "Mastery"), .@i);
+	}
 	mes "[Mastery Keeper]";
 	mes "Every class you master leaves something with all of your characters,";
 	mes "the ones you have and the ones you'll make.";
@@ -19,20 +29,24 @@ a1_camp,74,145,4	script	Mastery Keeper	4_M_SAGE_A,{
 	next;
 	while (true) {
 		.@menu$ = "";
-		for (.@i = 0; .@i < getarraysize(.Name$); .@i++)
-			.@menu$ += .Name$[.@i] + " (" + #Mastery[.@i] + "/3):";
+		for (.@i = 0; .@i < .@lines; .@i++)
+			.@menu$ += .@name$[.@i] + " (" + #Mastery[.@i] + "/3):";
 		.@line = select(.@menu$ + "Leave") - 1;
-		if (.@line == getarraysize(.Name$))
+		if (.@line == .@lines)
 			close;
 		.@rank = #Mastery[.@line];
 		mes "[Mastery Keeper]";
-		mes "^0000FF" + .Name$[.@line] + "^000000 mastery: rank " + .@rank + " of 3.";
-		mes "Ranks 1 and 2: " + sprintf(.Bonus$[.@line], .Per[.@line]) + " each" + (.@rank ? ", now "
-			+ sprintf(.Bonus$[.@line], .Per[.@line] * min(.@rank, 2)) : "") + ".";
-		mes "Rank 3: " + .Perk$[.@line] + (.@rank >= 3 ? " (earned)." : ".");
-		mes "Ranks come from " + .Earn$[.@line] + ".";
+		mes "^0000FF" + .@name$[.@line] + "^000000 mastery: rank " + .@rank + " of 3.";
+		mes "Ranks 1 and 2: " + sprintf(.@bonus$[.@line], .@per[.@line]) + " each" + (.@rank ? ", now "
+			+ sprintf(.@bonus$[.@line], .@per[.@line] * min(.@rank, 2)) : "") + ".";
+		mes "Rank 3: " + .@perk$[.@line] + (.@rank >= 3 ? " (earned)." : ".");
+		mes "Ranks come from " + .@earn$[.@line] + ".";
 		next;
 	}
+}
+
+-	script	Mastery	-1,{
+	end;
 
 OnInit:
 	setarray .Name$, "Knight", "Crusader", "Wizard", "Sage", "Hunter", "Bard and Dancer", "Priest", "Monk",
