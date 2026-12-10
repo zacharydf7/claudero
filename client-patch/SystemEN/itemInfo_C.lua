@@ -1899,6 +1899,28 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61176] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ulle's Cap",
+		identifiedResourceName = "울캡",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It still smells of pine and wet fur.", "^C47A00AGI +1^000000", "^C47A00Damage against Brute and Plant monsters +7%^000000", "^C47A00Resistance to Poison and Blind +20%^000000", "^C47A00Enables Improve Concentration Lv 1^000000", "^C47A00While in a party: ATK +6, MATK +6, FLEE +6^000000", "^C47A00Attacks and spells have a 3% chance to bring on a Feral Rush for 6 seconds: ASPD +10%, cast time -10% and movement speed +15%^000000", "^C47A00Kills restore 20 HP and 3 SP^000000", "^C47A00AGI +1~3^000000", "^C47A00DEX +1~3^000000", "^C47A00FLEE +3~6^000000", "DEX +2", "AGI +1", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 25^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 254,
+		costume = false
+	},
+	[61177] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Forest Hunter's Recurve",
+		identifiedResourceName = "그레이트보우",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Strung with wolf gut, and it never slackens.", "^C47A00DEX +2, HIT +10^000000", "^C47A00Damage against Brute, Plant and Insect monsters +10%^000000", "^C47A00Attacks have a 5% chance to make the target bleed, and a 5% chance to cast Decrease AGI Lv 3 on it^000000", "^C47A00With Ulle's Cap: Double Strafe damage +15% and SP cost -2^000000", "^C47A00DEX +1~3^000000", "^C47A00HIT +5~10^000000", "^C47A00Ranged physical damage +3~6%^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 50^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC Archer Class; Thief and Rogue Jobs^000000" },
+		slotCount = 2,
+		ClassNum = 11,
+		costume = false
+	},
 	-- End of skill uniques.
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",

@@ -34,10 +34,10 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Double Strafe | Echo Bow, Skypiercer |
+| Double Strafe | Echo Bow, Forest Hunter's Recurve, Skypiercer |
 | Arrow Shower | Echo Bow, Gale Dancer's Ribbon, Splitshot Bow |
 | Arrow Repel | Ricochet Bow |
-| Improve Concentration | Falconer's Focus |
+| Improve Concentration | Falconer's Focus, Ulle's Cap |
 
 ## Acolyte
 

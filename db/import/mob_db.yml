@@ -1253,6 +1253,8 @@ Body:
       - Item: Vagabond_Wolf_Card
         Rate: 1
         StealProtected: true
+      - Item: Ulles_Cap
+        Rate: 2000
   # Act 2's bosses (npc/custom/act2.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
   # The Embalmer, the Ancient Mummy in charge of the crypt off Sunscorch Flats: raises Mummies (mob_skill_db.txt).
   - Id: 31003

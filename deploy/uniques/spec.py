@@ -836,6 +836,32 @@ OnLastBreath:
         ('Kills have a 20% chance to burst into sunfire, casting Fire Ball Lv 5 on up to 5 monsters nearby', None),
     ], [(13, 3, 6), (14, 3, 6), (242, 5, 10)],
         kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 5, 5, killedgid;'),
+
+    # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
+    Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [
+        ('AGI +1', 'bonus bAgi,1;'),
+        ('Damage against Brute and Plant monsters +7%', 'bonus2 bAddRace,RC_Brute,7; bonus2 bAddRace,RC_Plant,7; '
+         'bonus2 bMagicAddRace,RC_Brute,7; bonus2 bMagicAddRace,RC_Plant,7;'),
+        ('Resistance to Poison and Blind +20%', 'bonus2 bResEff,Eff_Poison,2000; bonus2 bResEff,Eff_Blind,2000;'),
+        ('Enables Improve Concentration Lv 1', 'skill "AC_CONCENTRATION",1;'),
+        ('While in a party: ATK +6, MATK +6, FLEE +6',
+         'if (getcharid(1)) { bonus bBaseAtk,6; bonus bMatk,6; bonus bFlee,6; }'),
+        ('Attacks and spells have a 3% chance to bring on a Feral Rush for 6 seconds: ASPD +10%, cast time -10% and '
+         'movement speed +15%',
+         'autobonus "{ bonus bAspdRate,10; bonus bCastrate,-10; bonus bSpeedRate,15; }",30,6000,BF_WEAPON|BF_MAGIC,'
+         '"{ specialeffect2 EF_INCAGILITY; }";'),
+        ('Kills restore 20 HP and 3 SP', None),
+    ], [(4, 1, 3), (7, 1, 3), (22, 3, 6)],
+        kill='heal 20, 3;'),
+    Unique(61177, "Forest Hunter's Recurve", 1707, 15, ['AC_DOUBLE'], 'Strung with wolf gut, and it never slackens.', [
+        ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
+        ('Damage against Brute, Plant and Insect monsters +10%',
+         'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;'),
+        ('Attacks have a 5% chance to make the target bleed, and a 5% chance to cast Decrease AGI Lv 3 on it',
+         'bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,50;'),
+        ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
+         'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
+    ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)]),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.

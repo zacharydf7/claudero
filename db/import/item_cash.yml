@@ -69,6 +69,8 @@ Body:
         Price: 125
       - Item: Sloth_Censer
         Price: 125
+      - Item: Forest_Hunters_Recurve
+        Price: 125
       - Item: Coinsplitter
         Price: 150
       - Item: Duelists_Rapier
@@ -262,6 +264,8 @@ Body:
         Price: 150
       - Item: Capacitor_Robe
         Price: 150
+      - Item: Ulles_Cap
+        Price: 175
       - Item: Silent_Order_Cowl
         Price: 200
       - Item: Shadowveil_Mask

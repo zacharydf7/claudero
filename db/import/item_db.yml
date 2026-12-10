@@ -5165,6 +5165,69 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61176
+    AegisName: Ulles_Cap
+    Name: Ulle's Cap
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 3
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 254
+    EquipLevelMin: 25
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bAgi,1;
+      bonus bAgi,1;
+      bonus2 bAddRace,RC_Brute,7; bonus2 bAddRace,RC_Plant,7; bonus2 bMagicAddRace,RC_Brute,7; bonus2 bMagicAddRace,RC_Plant,7;
+      bonus2 bResEff,Eff_Poison,2000; bonus2 bResEff,Eff_Blind,2000;
+      skill "AC_CONCENTRATION",1;
+      if (getcharid(1)) { bonus bBaseAtk,6; bonus bMatk,6; bonus bFlee,6; }
+      autobonus "{ bonus bAspdRate,10; bonus bCastrate,-10; bonus bSpeedRate,15; }",30,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61177
+    AegisName: Forest_Hunters_Recurve
+    Name: Forest Hunter's Recurve
+    Type: Weapon
+    SubType: Bow
+    Buy: 10000
+    Weight: 1000
+    Attack: 50
+    Range: 5
+    Slots: 2
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bHit,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,50;
+      if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   # End of skill uniques.
 
   # Sets: pieces with small bonuses of their own and bigger ones for wearing several. Each piece's script counts the

@@ -127,11 +127,14 @@ a1_fild04,0,0	monster	Flora	1118,20
 a1_fild04,0,0	monster	Mantis	1139,20
 a1_fild04,0,0	monster	Smokie	1056,15
 
-// Moonlit Hollows
-a1_dun01,0,0	monster	Zombie	1015,50
-a1_dun01,0,0	monster	Familiar	1005,20
-a1_dun01,0,0	monster	Soldier Skeleton	1028,20
-a1_dun01,0,0	monster	Skeleton	1076,20
+// Moonlit Hollows. The first floor, a flooded cave, is a swamp (16-24), with a Toad every 10 to 15 minutes.
+a1_dun01,0,0	monster	Thara Frog	1034,25
+a1_dun01,0,0	monster	Poporing	1031,25
+a1_dun01,0,0	monster	Hydra	1068,20
+a1_dun01,0,0	monster	Anacondaq	1030,20
+a1_dun01,0,0	monster	Flora	1118,10
+a1_dun01,0,0	monster	Zombie	1015,10
+a1_dun01,0,0	monster	Toad	1089,1,600000,300000
 a1_dun02,0,0	monster	Soldier Skeleton	1028,30
 a1_dun02,0,0	monster	Archer Skeleton	1016,20
 a1_dun02,0,0	monster	Munak	1026,25
@@ -161,20 +164,32 @@ OnInit:
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 15, 29, 29, 32;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 29, 31, 34, 36;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 16, 29, 29, 32;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 24, 31, 34, 36;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
 		"a1_dun01", "a1_dun03", "a1_dun04";
 	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160;
 	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38;
+	.BowChance = 30;	// out of 10000
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
 OnPCLoadMapEvent:
 	if (strcharinfo(3) == "a1_dun01")
 		#A1Hollows = 1;
+	end;
+
+// The wolves of Wolfrun Hills now and then drop the Forest Hunter's Recurve, the bow that goes with the Pack Leader's
+// Ulle's Cap (deploy/uniques/spec.py).
+OnNPCKillEvent:
+	if (killedrid != 1013 || strcharinfo(3) != "a1_fild03" || rand(10000) >= .BowChance)
+		end;
+	getunitdata killedgid, .@unit;
+	callfunc "F_RollUnique", 61177, .@id, .@value;
+	makeitem3 61177, 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y], 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
+	announce strcharinfo(0) + " found a unique item: " + getitemname(61177) + "!", bc_all, 0xFFAA00;
 	end;
 }
 
