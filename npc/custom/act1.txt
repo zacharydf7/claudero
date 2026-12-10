@@ -144,10 +144,12 @@ OnInit:
 	// 0 for the camp, which has no monsters.
 	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 15, 29, 29, 32;
 	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 29, 31, 34, 36;
-	// Waypoints, in the order of their bits in #A1Waypoints: the map and where travel lands, next to its stone.
-	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02";
-	setarray $@A1WaypointX, 66, 375, 90, 22, 24;
-	setarray $@A1WaypointY, 129, 201, 371, 202, 30;
+	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
+	// keep the ones they found): the map and where travel lands, next to its stone.
+	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
+		"a1_dun01", "a1_dun03", "a1_dun04";
+	setarray $@A1WaypointX, 66, 375, 90, 22, 24, 28, 36, 21, 24, 158;
+	setarray $@A1WaypointY, 129, 201, 371, 202, 30, 70, 162, 174, 63, 152;
 	end;
 
 OnPCLoadMapEvent:
@@ -180,10 +182,10 @@ function	script	F_A1Levels	{
 	#A1Waypoints |= 1 | 1 << .@here;
 	// Two passes: waypoints whose area suits BaseLevel first, then the rest, each in the act's order.
 	for (.@pass = 0; .@pass < 2; .@pass++) {
-		for (.@w = 0; .@w < getarraysize($@A1WaypointMaps$); .@w++) {
-			if (!(#A1Waypoints & 1 << .@w) || .@w == .@here)
+		for (.@a = 0; .@a < getarraysize($@A1Maps$); .@a++) {
+			.@w = inarray($@A1WaypointMaps$, $@A1Maps$[.@a]);
+			if (.@w < 0 || !(#A1Waypoints & 1 << .@w) || .@w == .@here)
 				continue;
-			.@a = inarray($@A1Maps$, $@A1WaypointMaps$[.@w]);
 			.@suits = $@A1MinLevel[.@a] && BaseLevel >= $@A1MinLevel[.@a] && BaseLevel <= $@A1MaxLevel[.@a];
 			if (.@suits == .@pass)
 				continue;
@@ -220,6 +222,11 @@ a1_fild02,375,204,4	duplicate(Waypoint)	Waypoint#1	1_JOURNEY_STONE_F,3,3
 a1_fild03,90,374,4	duplicate(Waypoint)	Waypoint#2	1_JOURNEY_STONE_F,3,3
 a1_fild04,22,205,4	duplicate(Waypoint)	Waypoint#3	1_JOURNEY_STONE_F,3,3
 a1_dun02,24,33,4	duplicate(Waypoint)	Waypoint#4	1_JOURNEY_STONE_D,3,3
+a1_fild01,28,73,4	duplicate(Waypoint)	Waypoint#5	1_JOURNEY_STONE_F,3,3
+a1_den,36,165,4	duplicate(Waypoint)	Waypoint#6	1_JOURNEY_STONE_D,3,3
+a1_dun01,20,177,4	duplicate(Waypoint)	Waypoint#7	1_JOURNEY_STONE_D,3,3
+a1_dun03,24,66,4	duplicate(Waypoint)	Waypoint#8	1_JOURNEY_STONE_D,3,3
+a1_dun04,158,155,4	duplicate(Waypoint)	Waypoint#9	1_JOURNEY_STONE_D,3,3
 
 //===== Prontera =============================================
 

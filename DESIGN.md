@@ -152,8 +152,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
-- Waypoints work like Diablo 2's: touching one discovers it for the whole account, and any waypoint travels to the
-  discovered ones, listing the areas that suit the player's level first. `@go camp` returns to Hunter's Rest.
+- Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
+  account, and any waypoint travels to the discovered ones, listing the areas that suit the player's level first. `@go camp` returns to Hunter's Rest.
 - The Camp Elder explains the basics and gives the act's quests in order, each leading further out with a reward
   worth the walk: clearing Greenwood Road, the Rotwood Den for a skill point (like Diablo 2's Den of Evil), the
   Wolfrun Hills' pack leader for a unique and the act boss, the Moonlit Lady, below the Moonlit Hollows. The quest
