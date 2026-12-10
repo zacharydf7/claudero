@@ -11,6 +11,14 @@ OnInit:
 	// Accounts that may use @qamode: thebigbadhippo_gm, digitalsora_gm and thebigbadhippo.
 	setarray .QAAccounts, 2000000, 2000001, 2000002;
 	.QADefault = 5;
+	// GM commands that QA mode lends these accounts, with their aliases, which have to be bound separately.
+	setarray .QACommands$,
+		"go", "warp", "rura", "mapmove", "jump", "load", "return",	// travel
+		"heal", "alive", "item", "monster", "spawn",
+		"baselevelup", "baselevel", "baselvl", "baselvup", "baselvlup", "blevel", "blvl", "lvup",
+		"joblevelup", "jlevel", "jlvl", "joblevel", "joblvl", "joblvlup", "joblvup";
+	for (.@i = 0; .@i < getarraysize(.QACommands$); .@i++)
+		bindatcmd .QACommands$[.@i], strnpcinfo(3) + "::OnQACommand";
 	end;
 
 // @arealoot: turns area loot (area_loot_range in conf/import/battle_conf.txt) off or back on for this character.
@@ -21,8 +29,8 @@ OnAreaLoot:
 	end;
 
 // @qamode [multiplier]: multiplies this character's experience and drops (official drops and npc/custom/loot.txt),
-// for testing. Without a multiplier it turns .QADefault on or turns it off; 0 or 1 turns it off. QAMode keeps the
-// multiplier, 0 when off.
+// for testing, and lends the .QACommands$ GM commands. Without a multiplier it turns .QADefault on or turns it off;
+// 0 or 1 turns it off. QAMode keeps the multiplier, 0 when off.
 OnQAMode:
 	if (inarray(.QAAccounts, getcharid(3)) < 0) {
 		dispbottom "@qamode is only for test accounts.";
@@ -35,7 +43,7 @@ OnQAMode:
 	if (QAMode == 1)
 		QAMode = 0;
 	callsub S_ApplyQAMode;
-	dispbottom QAMode ? "QA mode is on: " + QAMode + "x experience and drops." : "QA mode is off.";
+	dispbottom QAMode ? "QA mode is on: " + QAMode + "x experience and drops, and GM commands such as @go and @return." : "QA mode is off.";
 	end;
 
 // The boosts show as the Battle Manual and Bubble Gum icons and last, through deaths and logins, until QA mode is
@@ -48,4 +56,16 @@ S_ApplyQAMode:
 		sc_start SC_ITEMBOOST, INFINITE_TICK, (QAMode - 1) * 100;
 	}
 	return;
+
+// A QA command: runs the real GM command for GMs, and for test accounts while QA mode is on.
+OnQACommand:
+	if (getgroupid() < 99 && !(QAMode && inarray(.QAAccounts, getcharid(3)) >= 0)) {
+		dispbottom .@atcmd_command$ + " is only available in QA mode.";
+		end;
+	}
+	if (.@atcmd_numparameters)
+		atcommand .@atcmd_command$ + " " + implode(.@atcmd_parameters$, " ");
+	else
+		atcommand .@atcmd_command$;
+	end;
 }
