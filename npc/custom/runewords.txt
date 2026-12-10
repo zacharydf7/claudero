@@ -1,0 +1,116 @@
+//===== Runewords ============================================
+//= The Runesmith in the starter camp forges runewords, in the spirit of Diablo 2's (see DESIGN.md). A plain weapon (no
+//= bonuses) of a recipe's family, with the recipe's runes in order in its first slots and the rest empty, becomes the
+//= runeword item (IDs 63000-63999 in db/import/item_db.yml), keeping its refine. Runes are twelve common cards that
+//= fit any equipment, dropped by npc/custom/loot.txt. Recipes are under OnInit.
+//============================================================
+
+prontera,171,193,3	script	Runesmith#camp	4_M_JOB_BLACKSMITH,{
+	mes "[Runesmith]";
+	mes "Set runes in a plain weapon, in the right order from its first slot, and I'll forge them into a runeword.";
+	mes "Take the weapon off first.";
+	next;
+	switch (select("Forge a runeword:Show me the runewords:Never mind")) {
+	case 1:
+		break;
+	case 2:
+		mes "[Runesmith]";
+		for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
+			.@runes$ = getitemname(.Rune1[.@w]) + ", " + getitemname(.Rune2[.@w]);
+			if (.Rune3[.@w])
+				.@runes$ += ", " + getitemname(.Rune3[.@w]);
+			mes "^B05A00" + getitemname(.Words[.@w]) + "^000000: " + .@runes$ + " in a " + .Family$[.@w] + ".";
+		}
+		close;
+	default:
+		close;
+	}
+
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@w = callsub(S_Match, .@i);
+		if (.@w < 0)
+			continue;
+		.@pick[getarraysize(.@pick)] = .@i;
+		.@menu$ += getitemname(.Words[.@w]) + " from your " + getitemname(@inventorylist_id[.@i]) + ":";
+	}
+	if (getarraysize(.@pick) == 0) {
+		mes "[Runesmith]";
+		mes "None of the weapons you're carrying spell a runeword.";
+		mes "The weapon has to be plain, of the right kind, with the runes in order from its first slot.";
+		close;
+	}
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.@pick))
+		close;
+	.@id = @inventorylist_id[.@pick[.@choice]];
+	.@idx = @inventorylist_idx[.@pick[.@choice]];
+	.@w = callsub(S_Match, .@pick[.@choice]);
+	mes "[Runesmith]";
+	mes "Your " + getitemname(.@id) + " and its runes will become " + getitemname(.Words[.@w]) + ". Shall I?";
+	next;
+	if (select("Forge it:Never mind") == 2)
+		close;
+	// Check the weapon is still there and still spells the same runeword.
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@id && callsub(S_Match, .@i) == .@w) {
+			.@refine = @inventorylist_refine[.@i];
+			delitemidx .@idx;
+			getitem2 .Words[.@w], 1, 1, .@refine, 0, 0, 0, 0, 0;
+			specialeffect2 EF_REFINEOK;
+			announce strcharinfo(0) + " forged the runeword " + getitemname(.Words[.@w]) + "!", bc_all, 0xD07A20;
+			mes "[Runesmith]";
+			mes "It's done. " + getitemname(.Words[.@w]) + " is yours.";
+			close;
+		}
+	}
+	mes "[Runesmith]";
+	mes "Where did it go? Bring it back and we'll try again.";
+	close;
+
+// The recipe (index into .Words) that inventory entry <getarg(0)> (from getinventorylist) spells, or -1.
+S_Match:
+	.@e = getarg(0);
+	.@id = @inventorylist_id[.@e];
+	if (@inventorylist_equip[.@e] || getiteminfo(.@id, ITEMINFO_TYPE) != IT_WEAPON || (.@id >= 61000 && .@id < 64000)
+		|| @inventorylist_option_id1[.@e] || @inventorylist_card4[.@e])
+		return -1;
+	.@type = getiteminfo(.@id, ITEMINFO_SUBTYPE);
+	for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
+		if ((.Types[.@w] & (1 << .@type)) && @inventorylist_card1[.@e] == .Rune1[.@w]
+			&& @inventorylist_card2[.@e] == .Rune2[.@w] && @inventorylist_card3[.@e] == .Rune3[.@w])
+			return .@w;
+	}
+	return -1;
+
+// Adds a recipe: runeword item, weapon types (a bit per W_* constant), family name, and two or three runes in order.
+S_Word:
+	.@n = getarraysize(.Words);
+	.Words[.@n] = getarg(0);
+	.Types[.@n] = getarg(1);
+	.Family$[.@n] = getarg(2);
+	.Rune1[.@n] = getarg(3);
+	.Rune2[.@n] = getarg(4);
+	.Rune3[.@n] = getarg(5);
+	return;
+
+OnInit:
+	// Runes, from 1 to 12: the Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker, Hornet, Baby
+	// Desert Wolf and Roda Frog Cards (4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014).
+	deletearray .Words;
+	callsub S_Word, 63001, 1 << W_DAGGER, "dagger", 4001, 4004, 4006;	// Whisper
+	callsub S_Word, 63002, 1 << W_1HSWORD, "one-handed sword", 4002, 4004, 4002;	// Valor
+	callsub S_Word, 63003, (1 << W_STAFF) | (1 << W_2HSTAFF), "staff", 4004, 4001, 4006;	// Kindling
+	callsub S_Word, 63004, 1 << W_BOW, "bow", 4004, 4004, 4006;	// Gale
+	callsub S_Word, 63005, 1 << W_MACE, "mace", 4008, 4010, 4009;	// Penance
+	callsub S_Word, 63006, (1 << W_1HSPEAR) | (1 << W_2HSPEAR), "spear", 4009, 4008, 4016;	// Lancefall
+	callsub S_Word, 63007, 1 << W_KNUCKLE, "knuckle", 4006, 4008, 4016;	// Ironpalm
+	callsub S_Word, 63008, 1 << W_MUSICAL, "instrument", 4010, 4006, 4009;	// Encore
+	callsub S_Word, 63009, 1 << W_WHIP, "whip", 4010, 4009, 4006;	// Snarecord
+	callsub S_Word, 63010, (1 << W_1HAXE) | (1 << W_2HAXE), "axe", 4008, 4016, 4008;	// Anvilsong
+	callsub S_Word, 63011, 1 << W_2HSWORD, "two-handed sword", 4021, 4019, 4016;	// Kingsbane
+	callsub S_Word, 63012, 1 << W_KATAR, "katar", 4019, 4021, 0;	// Silent Verdict
+	callsub S_Word, 63013, 1 << W_BOOK, "book", 4023, 4010, 4014;	// Grand Treatise
+	end;
+}

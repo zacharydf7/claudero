@@ -28,9 +28,10 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		close;
 	.@slot = .@slots[.@choice];
 	.@item = getequipid(.@slot);
-	if (.@item >= 61000 && .@item < 63000) {
+	if (.@item >= 61000 && .@item < 64000) {
 		mes "[Artificer]";
-		mes "That's a " + (.@item < 62000 ? "unique" : "set item") + ". Its power is already set, and my shards won't take to it.";
+		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "runeword"))
+			+ ". Its power is already set, and my shards won't take to it.";
 		close;
 	}
 

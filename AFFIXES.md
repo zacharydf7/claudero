@@ -94,3 +94,39 @@ Only one of Burning, Frigid, Shocking and Venomous can roll. Their element repla
 an undead or ghost monster loses its usual weaknesses and immunities.
 
 Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
+
+## Runes and runewords
+
+Runes are cards that fit any equipment (db/import/item_db.yml); npc/custom/loot.txt drops them and
+npc/custom/runewords.txt forges them. Chances are per kill, before elite and Item Find boosts.
+
+| Rune | Card | Monster level | Chance |
+| --- | --- | --- | --- |
+| 1 | Poring | 1+ | 1 in 1,000 |
+| 2 | Fabre | 1+ | 1 in 1,100 |
+| 3 | Drops | 1+ | 1 in 1,250 |
+| 4 | Lunatic | 10+ | 1 in 1,700 |
+| 5 | Chonchon | 15+ | 1 in 2,000 |
+| 6 | Picky | 20+ | 1 in 2,500 |
+| 7 | Willow | 30+ | 1 in 3,300 |
+| 8 | Thief Bug | 40+ | 1 in 5,000 |
+| 9 | Rocker | 50+ | 1 in 8,300 |
+| 10 | Hornet | 60+ | 1 in 12,500 |
+| 11 | Baby Desert Wolf | 70+ | 1 in 25,000 |
+| 12 | Roda Frog | 80+ | 1 in 50,000 |
+
+| Runeword | Weapon | Runes | Base | Own bonus (on top of the runes') |
+| --- | --- | --- | --- | --- |
+| Whisper | Dagger | Poring, Drops, Lunatic | Stiletto | AGI +3, Critical +5, ASPD +5% |
+| Valor | One-handed sword | Fabre, Drops, Fabre | Scimitar | VIT +2, Max HP +5%, ATK +15, Bash +20% |
+| Kindling | Staff | Drops, Poring, Lunatic | Staff | INT +3, MATK +10%, cast time -5% |
+| Gale | Bow | Drops, Drops, Lunatic | Crossbow | DEX +3, ranged damage +5%, ASPD +5% |
+| Penance | Mace | Picky, Willow, Chonchon | Morning Star | STR +3, INT +3, heals +10%, +15% vs Undead and Demon |
+| Lancefall | Spear | Chonchon, Picky, Thief Bug | Trident | STR +4, ATK +25, +15% vs large, Pierce +25% |
+| Ironpalm | Knuckle | Lunatic, Picky, Thief Bug | Finger | STR +3, AGI +3, ASPD +8%, Max SP +60 |
+| Encore | Instrument | Willow, Lunatic, Chonchon | Gumoongoh | DEX +3, AGI +2, Musical Strike +30%, Max SP +10% |
+| Snarecord | Whip | Willow, Chonchon, Lunatic | Whip (Lv 3) | DEX +3, AGI +2, Slinging Arrow +30%, Max SP +10% |
+| Anvilsong | Axe | Picky, Thief Bug, Picky | Buster | STR +4, ATK +30, Cart Revolution +30%, indestructible |
+| Kingsbane | Two-handed sword | Rocker, Hornet, Thief Bug | Two-Handed Sword | STR +5, ATK +40, +12% vs all, Bowling Bash +30% |
+| Silent Verdict | Katar | Hornet, Rocker | Jamadhar | AGI +4, Critical +10, critical damage +20%, Sonic Blow +20% |
+| Grand Treatise | Book | Baby Desert Wolf, Willow, Roda Frog | Tablet | INT +5, MATK +15%, cast time -10%, Max SP +10% |

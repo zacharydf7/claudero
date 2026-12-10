@@ -2352,3 +2352,549 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       bonus bAgi,2;
+
+  # Runes: twelve common cards that also fit any equipment, so they can spell runewords. loot.txt drops them
+  # from monsters of their level and up, and the Runesmith (npc/custom/runewords.txt) forges them into runewords.
+  # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 4001
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4002
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4004
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4006
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4009
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4008
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4010
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4016
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4021
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4019
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4023
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+  - Id: 4014
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+      Armor: true
+      Right_Hand: true
+      Left_Hand: true
+      Garment: true
+      Shoes: true
+      Both_Accessory: true
+
+  # Runewords: the Runesmith (npc/custom/runewords.txt) makes one from a plain weapon of its family with its runes
+  # in order in the first slots. Each has its own base's stats and sprite, its runes' bonuses and its own. IDs
+  # 63000-63999 (crafting.txt refuses that range); they never drop.
+  - Id: 63001
+    AegisName: RW_Whisper
+    Name: Whisper
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 87
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 12
+    Refineable: true
+    Script: |
+      bonus bLuk,2;
+      bonus bFlee2,1;
+      bonus bDex,1;
+      bonus bHit,3;
+      bonus bLuk,1;
+      bonus bCritical,1;
+      bonus bFlee2,1;
+      bonus bAgi,3;
+      bonus bCritical,5;
+      bonus bAspdRate,5;
+  - Id: 63002
+    AegisName: RW_Valor
+    Name: Valor
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 17000
+    Weight: 700
+    Attack: 85
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 14
+    Refineable: true
+    Script: |
+      bonus bVit,1;
+      bonus bMaxHP,100;
+      bonus bDex,1;
+      bonus bHit,3;
+      bonus bVit,1;
+      bonus bMaxHP,100;
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus bBaseAtk,15;
+      bonus2 bSkillAtk,"SM_BASH",20;
+  - Id: 63003
+    AegisName: RW_Kindling
+    Name: Kindling
+    Type: Weapon
+    SubType: Staff
+    Buy: 9500
+    Weight: 400
+    Attack: 40
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 12
+    Refineable: true
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,15;
+      bonus bDex,1;
+      bonus bHit,3;
+      bonus bLuk,2;
+      bonus bFlee2,1;
+      bonus bLuk,1;
+      bonus bCritical,1;
+      bonus bFlee2,1;
+      bonus bInt,3;
+      bonus bMatkRate,10;
+      bonus bCastrate,-5;
+  - Id: 63004
+    AegisName: RW_Gale
+    Name: Gale
+    Type: Weapon
+    SubType: Bow
+    Buy: 17000
+    Weight: 900
+    Attack: 65
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 18
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+      bonus bHit,3;
+      bonus bDex,1;
+      bonus bHit,3;
+      bonus bLuk,1;
+      bonus bCritical,1;
+      bonus bFlee2,1;
+      bonus bDex,3;
+      bonus bLongAtkRate,5;
+      bonus bAspdRate,5;
+  - Id: 63005
+    AegisName: RW_Penance
+    Name: Penance
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 110
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+      bonus bMaxSP,80;
+      bonus bAgi,1;
+      bonus bFlee,2;
+      bonus bStr,3;
+      bonus bInt,3;
+      bonus bHealPower,10;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bAddRace,RC_Demon,15;
+  - Id: 63006
+    AegisName: RW_Lancefall
+    Name: Lancefall
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,2;
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+      bonus bAgi,1;
+      bonus bStr,4;
+      bonus bBaseAtk,25;
+      bonus2 bAddSize,Size_Large,15;
+      bonus2 bSkillAtk,"KN_PIERCE",25;
+  - Id: 63007
+    AegisName: RW_Ironpalm
+    Name: Ironpalm
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 97
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 24
+    Refineable: true
+    Script: |
+      bonus bLuk,1;
+      bonus bCritical,1;
+      bonus bFlee2,1;
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+      bonus bAgi,1;
+      bonus bStr,3;
+      bonus bAgi,3;
+      bonus bAspdRate,8;
+      bonus bMaxSP,60;
+  - Id: 63008
+    AegisName: RW_Encore
+    Name: Encore
+    Type: Weapon
+    SubType: Musical
+    Buy: 54000
+    Weight: 1300
+    Attack: 126
+    Range: 1
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Script: |
+      bonus bMaxSP,80;
+      bonus bLuk,1;
+      bonus bCritical,1;
+      bonus bFlee2,1;
+      bonus bAgi,1;
+      bonus bFlee,2;
+      bonus bDex,3;
+      bonus bAgi,2;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;
+      bonus bMaxSPrate,10;
+  - Id: 63009
+    AegisName: RW_Snarecord
+    Name: Snarecord
+    Type: Weapon
+    SubType: Whip
+    Buy: 38000
+    Weight: 700
+    Attack: 120
+    Range: 2
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 30
+    Refineable: true
+    Script: |
+      bonus bMaxSP,80;
+      bonus bAgi,1;
+      bonus bFlee,2;
+      bonus bLuk,1;
+      bonus bCritical,1;
+      bonus bFlee2,1;
+      bonus bDex,3;
+      bonus bAgi,2;
+      bonus2 bSkillAtk,"DC_THROWARROW",30;
+      bonus bMaxSPrate,10;
+  - Id: 63010
+    AegisName: RW_Anvilsong
+    Name: Anvilsong
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 34000
+    Weight: 2200
+    Attack: 155
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 30
+    Refineable: true
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+      bonus bAgi,1;
+      bonus bStr,1;
+      bonus bBaseAtk,10;
+      bonus bStr,4;
+      bonus bBaseAtk,30;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",30;
+      bonus bUnbreakableWeapon;
+  - Id: 63011
+    AegisName: RW_Kingsbane
+    Name: Kingsbane
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 160
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+      bonus bBaseAtk,5;
+      bonus bStr,1;
+      bonus bBaseAtk,3;
+      bonus bAgi,1;
+      bonus bStr,5;
+      bonus bBaseAtk,40;
+      bonus2 bAddSize,Size_All,12;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",30;
+  - Id: 63012
+    AegisName: RW_Silent_Verdict
+    Name: Silent Verdict
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 165
+    Range: 1
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 33
+    Refineable: true
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,3;
+      bonus bDex,1;
+      bonus bBaseAtk,5;
+      bonus bAgi,4;
+      bonus bCritical,10;
+      bonus bCritAtkRate,20;
+      bonus2 bSkillAtk,"AS_SONICBLOW",20;
+  - Id: 63013
+    AegisName: RW_Grand_Treatise
+    Name: Grand Treatise
+    Type: Weapon
+    SubType: Book
+    Buy: 51000
+    Weight: 800
+    Attack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 27
+    Refineable: true
+    Script: |
+      bonus bInt,1;
+      bonus bMaxSP,80;
+      bonus bMaxHP,400;
+      bonus bMaxSP,50;
+      bonus bInt,5;
+      bonus bMatkRate,15;
+      bonus bCastrate,-10;
+      bonus bMaxSPrate,10;
