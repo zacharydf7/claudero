@@ -68,7 +68,7 @@ and exciting to see.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.
-  Magnifiers drop nearly as often as gear, so finds can be identified in the field.
+  Magnifiers drop more often than gear, so finds can be identified in the field.
 
 ## Elites
 

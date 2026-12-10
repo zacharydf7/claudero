@@ -171,12 +171,12 @@ OnInit:
 	.ZenyChance = 35;		// percent of kills that drop coins, worth 3-6 zeny per monster level, plus 5
 
 	// Health Potion, Medium and Large Health Potion, the same three Mana Potions, Fly Wing, Butterfly Wing, Magnifier
-	// (nearly one for every gear drop), and the crafting shards (crafting.txt): Awakening, Growth, Ascension, Turmoil,
+	// (more often than gear, so there are spares), and the crafting shards (crafting.txt): Awakening, Growth, Ascension, Turmoil,
 	// Radiant, Corruption and Socket. Each drops from monsters in a level range.
 	setarray .Supplies,       60010, 60011, 60012, 60013, 60014, 60015, 601, 602, 611, 60001, 60002, 60003, 60004, 60005, 60007, 60008;
 	setarray .SupplyMinLevel,     1,    30,    60,     1,    30,    60,   1,   1,   1,     1,     1,     1,     1,     1,    20,     1;
 	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999, 999,   999,   999,   999,   999,   999,   999,   999;
-	setarray .SupplyChance,    2500,  2000,  1600,  1200,  1000,   800, 300, 100, 350,   100,    40,    15,    30,     5,     3,    25;	// out of 10000
+	setarray .SupplyChance,    2500,  2000,  1600,  1200,  1000,   800, 300, 100, 600,   100,    40,    15,    30,     5,     3,    25;	// out of 10000
 
 	// Fusion cards 1 to 12 (fusion.txt), each with a chance out of 10000 on top of its own monsters' usual card drop.
 	setarray .FusionCards,      4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;
