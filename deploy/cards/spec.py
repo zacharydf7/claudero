@@ -3,7 +3,8 @@
 Each entry is (id, name, slot, level, was, script lines, description lines). Slots: w weapon, s shield, a armor,
 g garment, f footgear, c accessory, h headgear. Level is the lowest level of a monster that drops the card; was is the
 official effect, for CARDS.md. The fusion cards are in FUSION: the fused weapons in db/import/item_db.yml copy their
-scripts, so a change to one is made by hand in both places, with their client descriptions.
+scripts, so a change to one is made by hand in both places, with their client descriptions, and then
+deploy/fusion/build.py rewrites the fused armor.
 """
 
 SPEC = [

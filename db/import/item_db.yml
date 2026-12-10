@@ -6748,6 +6748,324 @@ Body:
       Shadow_Left_Accessory: true
     EquipLevelMin: 65
 
+  # Fused armor: the Card Fuser's armor recipes (npc/custom/fusion.txt), written by deploy/fusion/build.py.
+  # Their scripts are the fusion cards' (deploy/cards/spec.py) and then their own.
+  - Id: 63101
+    AegisName: FA_Bulwark
+    Name: Bulwark
+    Type: Armor
+    Buy: 60000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      All: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 30
+    Refineable: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHP,400;
+      bonus bMaxHP,1000;
+      bonus bMaxSP,150;
+      bonus bVit,4;
+      bonus bMaxHP,400;
+      bonus bMaxHPrate,10;
+      bonus2 bSubRace,RC_All,10;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
+  - Id: 63102
+    AegisName: FA_Mageweave
+    Name: Mageweave
+    Type: Armor
+    Buy: 60000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      All: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 27
+    Refineable: true
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,8;
+      bonus bMaxSP,200;
+      bonus bSPrecovRate,30;
+      bonus bInt,5;
+      bonus bMatkRate,8;
+      bonus bCastrate,-10;
+      bonus bUseSPrate,-15;
+      bonus bMagicSPGainValue,15;
+  - Id: 63103
+    AegisName: FA_Shadowhide
+    Name: Shadowhide
+    Type: Armor
+    Buy: 60000
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 27
+    Refineable: true
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,12;
+      bonus bAgi,6;
+      bonus bFlee,12;
+      bonus bLuk,4;
+      bonus bCritical,6;
+      bonus bFlee2,3;
+      bonus bAspdRate,5;
+      autobonus2 "{ bonus bFlee,30; bonus bFlee2,10; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
+  - Id: 63104
+    AegisName: FA_Thornwall
+    Name: Thornwall
+    Type: Armor
+    Buy: 60000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      All: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 30
+    Refineable: true
+    View: 3
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHP,400;
+      bonus bStr,4;
+      bonus bBaseAtk,30;
+      bonus bVit,4;
+      bonus bMaxHP,400;
+      bonus bShortWeaponDamageReturn,15;
+      bonus2 bSubRace,RC_All,5;
+  - Id: 63105
+    AegisName: FA_Spellward
+    Name: Spellward
+    Type: Armor
+    Buy: 60000
+    Weight: 1000
+    Defense: 4
+    Jobs:
+      All: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 30
+    Refineable: true
+    View: 4
+    Script: |
+      bonus bMaxSP,200;
+      bonus bSPrecovRate,30;
+      bonus bMaxHP,1000;
+      bonus bMaxSP,150;
+      bonus bMaxSP,200;
+      bonus bSPrecovRate,30;
+      bonus bMagicDamageReturn,20;
+      bonus bMdef,10;
+  - Id: 63106
+    AegisName: FA_Keen_Eye
+    Name: Keen Eye
+    Type: Armor
+    Buy: 60000
+    Weight: 200
+    Defense: 4
+    Jobs:
+      All: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    View: 1
+    Script: |
+      bonus bDex,4;
+      bonus bHit,12;
+      bonus bDex,4;
+      bonus bBaseAtk,20;
+      bonus bLongAtkRate,10;
+      bonus bCritical,5;
+  - Id: 63107
+    AegisName: FA_Scholars_Circlet
+    Name: Scholar's Circlet
+    Type: Armor
+    Buy: 60000
+    Weight: 300
+    Defense: 3
+    Jobs:
+      All: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    View: 18
+    Script: |
+      bonus bInt,5;
+      bonus bMatkRate,8;
+      bonus bMaxSP,200;
+      bonus bSPrecovRate,30;
+      bonus bCastrate,-8;
+      bonus bMatkRate,5;
+  - Id: 63108
+    AegisName: FA_Warcrest
+    Name: Warcrest
+    Type: Armor
+    Buy: 60000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      All: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 25
+    Refineable: true
+    View: 40
+    Script: |
+      bonus bStr,4;
+      bonus bBaseAtk,30;
+      bonus bStr,4;
+      bonus bBaseAtk,15;
+      bonus2 bAddEff,Eff_Poison,1000;
+      bonus2 bAddSize,Size_All,8;
+  - Id: 63109
+    AegisName: FA_Windcloak
+    Name: Windcloak
+    Type: Armor
+    Buy: 60000
+    Weight: 300
+    Defense: 2
+    Jobs:
+      All: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,12;
+      bonus bAgi,6;
+      bonus bFlee,12;
+      bonus bLongAtkDef,15;
+      bonus bFlee2,5;
+  - Id: 63110
+    AegisName: FA_Fortunes_Shawl
+    Name: Fortune's Shawl
+    Type: Armor
+    Buy: 60000
+    Weight: 600
+    Defense: 2
+    Jobs:
+      All: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    Script: |
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bLuk,4;
+      bonus bCritical,6;
+      bonus bFlee2,3;
+      bonus bCritAtkRate,15;
+      autobonus "{ bonus bCritical,30; }",30,8000,BF_WEAPON,"{ specialeffect2 EF_GLORIA; }";
+  - Id: 63111
+    AegisName: FA_Swiftstride
+    Name: Swiftstride
+    Type: Armor
+    Buy: 60000
+    Weight: 200
+    Defense: 4
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,12;
+      bonus bAgi,5;
+      bonus bFlee,12;
+      bonus bSpeedRate,15;
+      bonus bAspdRate,5;
+  - Id: 63112
+    AegisName: FA_Rootstep
+    Name: Rootstep
+    Type: Armor
+    Buy: 60000
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 25
+    Refineable: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHP,400;
+      bonus bMaxHP,1000;
+      bonus bMaxSP,150;
+      bonus bMaxHPrate,8;
+      bonus bHPrecovRate,50;
+      bonus bNoKnockback;
+  - Id: 63113
+    AegisName: FA_Marksmans_Glove
+    Name: Marksman's Glove
+    Type: Armor
+    Buy: 60000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Refineable: true
+    Script: |
+      bonus bDex,4;
+      bonus bBaseAtk,20;
+      bonus bDex,4;
+      bonus bHit,12;
+      bonus bLongAtkRate,5;
+      bonus bHit,10;
+  - Id: 63114
+    AegisName: FA_Clover_Ring
+    Name: Clover Ring
+    Type: Armor
+    Buy: 60000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 15
+    Refineable: true
+    Script: |
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bLuk,6;
+      bonus bFlee2,6;
+      bonus bCritical,8;
+      bonus bCritAtkRate,10;
+  # End of fused armor.
+
   # Socketed armor: the loot's armor bases with more slots, for the Socket Shard (npc/custom/sockets.txt).
   # Written by deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.
   - Id: 65001

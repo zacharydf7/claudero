@@ -19,7 +19,7 @@ when in doubt a card takes the stronger version.
 - Old downsides go, like Ghostring's slower HP recovery or Vitata's SP cost.
 - Boss and MVP cards come closer to a unique.
 - Damage against a race or element, which a weapon can stack four of, goes to about 30%.
-- The fusion cards (1 to 12) change together with the fused weapons that copy their bonuses.
+- The fusion cards (1 to 12) change together with the fused items that copy their bonuses.
 
 ## Drop rates
 

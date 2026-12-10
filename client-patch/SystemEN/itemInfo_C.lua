@@ -1876,6 +1876,162 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	-- Fused armor, written by deploy/fusion/build.py.
+	[63101] = {
+		unidentifiedDisplayName = "Bulwark",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Bulwark",
+		identifiedResourceName = "ÇÃ·¹ÀÌÆ®",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "The wall that walks.", "^777777Cards: Fabre, Roda Frog, Fabre, in order, in a plain piece of body armor with 3 slots^000000", "^B05A00VIT +8^000000", "^B05A00Max HP +1800^000000", "^B05A00Max SP +150^000000", "^B05A00Max HP +10%^000000", "^B05A00Damage taken from all monsters -10%^000000", "^B05A00When hit, 10% chance to cast Heal Lv 5 on yourself^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 450^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63102] = {
+		unidentifiedDisplayName = "Mageweave",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Mageweave",
+		identifiedResourceName = "½Ç¹ö·Îºê",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Every thread was spun from a spell.", "^777777Cards: Baby Desert Wolf, Willow, Baby Desert Wolf, in order, in a plain piece of body armor with 3 slots^000000", "^B05A00INT +10^000000", "^B05A00MATK +16%^000000", "^B05A00Max SP +200^000000", "^B05A00Natural SP recovery +30%^000000", "^B05A00Cast time -10%^000000", "^B05A00SP cost of skills -15%^000000", "^B05A00Magic kills restore 15 SP^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 6^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63103] = {
+		unidentifiedDisplayName = "Shadowhide",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Shadowhide",
+		identifiedResourceName = "¾¾ÇÁÅ¬·Î½º",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Hard to hit, harder to find.", "^777777Cards: Chonchon, Thief Bug, Lunatic, in order, in a plain piece of body armor with 3 slots^000000", "^B05A00AGI +11^000000", "^B05A00FLEE +24^000000", "^B05A00LUK +4^000000", "^B05A00Critical +6^000000", "^B05A00Perfect Dodge +3^000000", "^B05A00ASPD +5%^000000", "^B05A00When hit, 10% chance to gain FLEE +30 and Perfect Dodge +10 for 5 seconds^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 6^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63104] = {
+		unidentifiedDisplayName = "Thornwall",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Thornwall",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Every blow against it comes back.", "^777777Cards: Fabre, Picky, Fabre, in order, in a plain shield with 3 slots^000000", "^B05A00VIT +8^000000", "^B05A00Max HP +800^000000", "^B05A00STR +4^000000", "^B05A00ATK +30^000000", "^B05A00Reflects 15% of melee damage taken^000000", "^B05A00Damage taken from all monsters -5%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63105] = {
+		unidentifiedDisplayName = "Spellward",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Spellward",
+		identifiedResourceName = "¹Ì·¯½¯µå",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Spells look back at whoever cast them.", "^777777Cards: Willow, Roda Frog, Willow, in order, in a plain shield with 3 slots^000000", "^B05A00Max SP +550^000000", "^B05A00Natural SP recovery +60%^000000", "^B05A00Max HP +1000^000000", "^B05A0020% chance to reflect targeted spells back at the caster^000000", "^B05A00MDEF +10^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 100^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63106] = {
+		unidentifiedDisplayName = "Keen Eye",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Keen Eye",
+		identifiedResourceName = "°í±Û",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "It sees the gap before the arrow does.", "^777777Cards: Drops, Rocker, in order, in a plain piece of headgear with 2 slots^000000", "^B05A00DEX +8^000000", "^B05A00HIT +12^000000", "^B05A00ATK +20^000000", "^B05A00Ranged physical damage +10%^000000", "^B05A00Critical +5^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[63107] = {
+		unidentifiedDisplayName = "Scholar's Circlet",
+		unidentifiedResourceName = "¸Ó¸®¶ì",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Scholar's Circlet",
+		identifiedResourceName = "¼­Å¬¸´",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "It hums when its wearer is close to an answer.", "^777777Cards: Baby Desert Wolf, Willow, in order, in a plain piece of headgear with 2 slots^000000", "^B05A00INT +5^000000", "^B05A00MATK +13%^000000", "^B05A00Max SP +200^000000", "^B05A00Natural SP recovery +30%^000000", "^B05A00Cast time -8%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 18,
+		costume = false
+	},
+	[63108] = {
+		unidentifiedDisplayName = "Warcrest",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Warcrest",
+		identifiedResourceName = "Çï¸§",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Worn by whoever is in front.", "^777777Cards: Picky, Hornet, in order, in a plain piece of headgear with 2 slots^000000", "^B05A00STR +8^000000", "^B05A00ATK +45^000000", "^B05A0010% chance to Poison the target on attack^000000", "^B05A00Damage against monsters of all sizes +8%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 25^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 40,
+		costume = false
+	},
+	[63109] = {
+		unidentifiedDisplayName = "Windcloak",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Windcloak",
+		identifiedResourceName = "¸ÓÇÃ·¯",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Arrows lose interest in it.", "^777777Cards: Chonchon, Thief Bug, in order, in a plain garment with 2 slots^000000", "^B05A00AGI +11^000000", "^B05A00FLEE +24^000000", "^B05A00Damage taken from ranged attacks -15%^000000", "^B05A00Perfect Dodge +5^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63110] = {
+		unidentifiedDisplayName = "Fortune's Shawl",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Fortune's Shawl",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Luck is mostly knowing when to strike.", "^777777Cards: Poring, Lunatic, in order, in a plain garment with 2 slots^000000", "^B05A00LUK +10^000000", "^B05A00Perfect Dodge +9^000000", "^B05A00Critical +6^000000", "^B05A00Critical damage +15%^000000", "^B05A003% chance on attack to gain Critical +30 for 8 seconds^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63111] = {
+		unidentifiedDisplayName = "Swiftstride",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Swiftstride",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Already somewhere else.", "^777777Cards: Chonchon, Chonchon, in order, in a plain pair of shoes with 2 slots^000000", "^B05A00AGI +10^000000", "^B05A00FLEE +24^000000", "^B05A00Movement speed +15%^000000", "^B05A00ASPD +5%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63112] = {
+		unidentifiedDisplayName = "Rootstep",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Rootstep",
+		identifiedResourceName = "±×¸®ºê",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Nothing moves it that it doesn't want to.", "^777777Cards: Fabre, Roda Frog, in order, in a plain pair of shoes with 2 slots^000000", "^B05A00VIT +4^000000", "^B05A00Max HP +1400^000000", "^B05A00Max SP +150^000000", "^B05A00Max HP +8%^000000", "^B05A00Natural HP recovery +50%^000000", "^B05A00Can't be knocked back^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 6^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 25^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63113] = {
+		unidentifiedDisplayName = "Marksman's Glove",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Marksman's Glove",
+		identifiedResourceName = "±Û·¯ºê",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Steady, steady, gone.", "^777777Cards: Rocker, Drops, in order, in a plain accessory with 2 slots^000000", "^B05A00DEX +8^000000", "^B05A00ATK +20^000000", "^B05A00HIT +22^000000", "^B05A00Ranged physical damage +5%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63114] = {
+		unidentifiedDisplayName = "Clover Ring",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Clover Ring",
+		identifiedResourceName = "¸µ",
+		identifiedDescriptionName = { "^B05A00Fused armor^000000", "Four leaves, and every one of them lucky.", "^777777Cards: Poring, Poring, in order, in a plain accessory with 2 slots^000000", "^B05A00LUK +12^000000", "^B05A00Perfect Dodge +12^000000", "^B05A00Critical +8^000000", "^B05A00Critical damage +10%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	-- End of fused armor.
 	-- Socketed armor, written by deploy/sockets/build.py.
 	[65001] = {
 		unidentifiedDisplayName = "Glasses",
@@ -3711,7 +3867,7 @@ tbl_override = {
 			"Perfect Dodge +6",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3730,7 +3886,7 @@ tbl_override = {
 			"Max HP +400",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3749,7 +3905,7 @@ tbl_override = {
 			"HIT +12",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3769,7 +3925,7 @@ tbl_override = {
 			"Perfect Dodge +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3788,7 +3944,7 @@ tbl_override = {
 			"FLEE +12",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3807,7 +3963,7 @@ tbl_override = {
 			"ATK +30",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3826,7 +3982,7 @@ tbl_override = {
 			"Natural SP recovery +30%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3845,7 +4001,7 @@ tbl_override = {
 			"FLEE +12",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3864,7 +4020,7 @@ tbl_override = {
 			"ATK +20",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3884,7 +4040,7 @@ tbl_override = {
 			"10% chance to Poison the target on attack",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3903,7 +4059,7 @@ tbl_override = {
 			"MATK +8%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -3922,7 +4078,7 @@ tbl_override = {
 			"Max SP +150",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,

@@ -1,27 +1,34 @@
 //===== Card Fusion ==========================================
-//= The Card Fuser in the starter camp fuses weapons with cards, in the spirit of Diablo 2's runewords (see
-//= DESIGN.md). A plain weapon (no bonuses) of a recipe's family, with the recipe's cards in order in its first slots
-//= and the rest empty, becomes the recipe's fused weapon (IDs 63000-63999 in db/import/item_db.yml), keeping its
-//= refine. The fusion cards are twelve common cards that fit any equipment; npc/custom/loot.txt makes them drop more.
+//= The Card Fuser in the starter camp fuses weapons and armor with cards, in the spirit of Diablo 2's runewords (see
+//= DESIGN.md). A plain weapon or piece of armor (no bonuses) of a recipe's family, with the recipe's cards in order in
+//= its first slots and the rest empty, becomes the recipe's fused item (IDs 63000-63999 in db/import/item_db.yml),
+//= keeping its refine. Weapon families are weapon types; armor families are where it's worn, and the loot's armor
+//= gets its slots from the Socket Shard (sockets.txt). The fusion cards are twelve common cards that fit any equipment; npc/custom/loot.txt makes them drop more.
 //= Recipes are under OnInit.
 //============================================================
 
 a1_camp,84,124,1	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	mes "[Card Fuser]";
-	mes "Socket cards into a plain weapon in the order one of my recipes calls for, starting from its first slot.";
-	mes "I'll fuse the weapon and its cards into a fused weapon, stronger than the cards alone.";
-	mes "Take the weapon off first.";
+	mes "Socket cards into a plain weapon or piece of armor in the order one of my recipes calls for, starting from "
+		+ "its first slot.";
+	mes "I'll fuse the item and its cards into something stronger than the cards alone.";
+	mes "Take it off first.";
 	next;
-	switch (select("Fuse a weapon:Show me the recipes:Never mind")) {
+	switch (select("Fuse an item:Show me the weapon recipes:Show me the armor recipes:Never mind")) {
 	case 1:
 		break;
 	case 2:
+	case 3:
+		.@armor = @menu == 3;
 		mes "[Card Fuser]";
 		for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
+			if (.Armor[.@w] != .@armor)
+				continue;
 			.@cards$ = getitemname(.Card1[.@w]) + ", " + getitemname(.Card2[.@w]);
 			if (.Card3[.@w])
 				.@cards$ += ", " + getitemname(.Card3[.@w]);
-			mes "^B05A00" + getitemname(.Words[.@w]) + "^000000: " + .@cards$ + " in a " + .Family$[.@w] + ".";
+			.@article$ = compare("aeiou", charat(.Family$[.@w], 0)) ? " in an " : " in a ";
+			mes "^B05A00" + getitemname(.Words[.@w]) + "^000000: " + .@cards$ + .@article$ + .Family$[.@w] + ".";
 		}
 		close;
 	default:
@@ -38,8 +45,8 @@ a1_camp,84,124,1	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	}
 	if (getarraysize(.@pick) == 0) {
 		mes "[Card Fuser]";
-		mes "None of the weapons you're carrying match a recipe.";
-		mes "The weapon has to be plain, of the right kind, with the cards in order from its first slot.";
+		mes "Nothing you're carrying matches a recipe.";
+		mes "The item has to be plain, of the right kind, with the cards in order from its first slot.";
 		close;
 	}
 	.@choice = select(.@menu$ + "Never mind") - 1;
@@ -53,7 +60,7 @@ a1_camp,84,124,1	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	next;
 	if (select("Forge it:Never mind") == 2)
 		close;
-	// Check the weapon is still there and still matches the same recipe.
+	// Check the item is still there and still matches the same recipe.
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@id && callsub(S_Match, .@i) == .@w) {
@@ -75,18 +82,22 @@ a1_camp,84,124,1	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 S_Match:
 	.@e = getarg(0);
 	.@id = @inventorylist_id[.@e];
-	if (@inventorylist_equip[.@e] || getiteminfo(.@id, ITEMINFO_TYPE) != IT_WEAPON || (.@id >= 61000 && .@id < 64000)
+	.@type = getiteminfo(.@id, ITEMINFO_TYPE);
+	if (@inventorylist_equip[.@e] || (.@type != IT_WEAPON && .@type != IT_ARMOR) || (.@id >= 61000 && .@id < 64000)
 		|| @inventorylist_option_id1[.@e] || @inventorylist_option_id5[.@e] || @inventorylist_card4[.@e])
 		return -1;
-	.@type = getiteminfo(.@id, ITEMINFO_SUBTYPE);
+	.@armor = .@type == IT_ARMOR;
+	// A weapon's family is its type, as a bit; an armor piece's is where it's worn.
+	.@family = .@armor ? getiteminfo(.@id, ITEMINFO_LOCATIONS) : 1 << getiteminfo(.@id, ITEMINFO_SUBTYPE);
 	for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
-		if ((.Types[.@w] & (1 << .@type)) && @inventorylist_card1[.@e] == .Card1[.@w]
+		if (.Armor[.@w] == .@armor && (.Types[.@w] & .@family) && @inventorylist_card1[.@e] == .Card1[.@w]
 			&& @inventorylist_card2[.@e] == .Card2[.@w] && @inventorylist_card3[.@e] == .Card3[.@w])
 			return .@w;
 	}
 	return -1;
 
-// Adds a recipe: fused item, weapon types (a bit per W_* constant), family name, and two or three cards in order.
+// Adds a weapon recipe: fused item, weapon types (a bit per W_* constant), family name, and two or three cards in
+// order.
 S_Word:
 	.@n = getarraysize(.Words);
 	.Words[.@n] = getarg(0);
@@ -95,12 +106,20 @@ S_Word:
 	.Card1[.@n] = getarg(3);
 	.Card2[.@n] = getarg(4);
 	.Card3[.@n] = getarg(5);
+	.Armor[.@n] = 0;
+	return;
+
+// Adds an armor recipe: like S_Word, but with the places it's worn (EQP_* bits) for the weapon types.
+S_Armor:
+	callsub S_Word, getarg(0), getarg(1), getarg(2), getarg(3), getarg(4), getarg(5);
+	.Armor[getarraysize(.Words) - 1] = 1;
 	return;
 
 OnInit:
 	// Fusion cards, from 1 to 12: the Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker,
 	// Hornet, Baby Desert Wolf and Roda Frog Cards (4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014).
 	deletearray .Words;
+	deletearray .Armor;
 	callsub S_Word, 63001, 1 << W_DAGGER, "dagger", 4001, 4004, 4006;	// Whisper
 	callsub S_Word, 63002, 1 << W_1HSWORD, "one-handed sword", 4002, 4004, 4002;	// Valor
 	callsub S_Word, 63003, (1 << W_STAFF) | (1 << W_2HSTAFF), "staff", 4004, 4001, 4006;	// Kindling
@@ -114,5 +133,21 @@ OnInit:
 	callsub S_Word, 63011, 1 << W_2HSWORD, "two-handed sword", 4021, 4019, 4016;	// Kingsbane
 	callsub S_Word, 63012, 1 << W_KATAR, "katar", 4019, 4021, 0;	// Silent Verdict
 	callsub S_Word, 63013, 1 << W_BOOK, "book", 4023, 4010, 4014;	// Grand Treatise
+	// Fused armor, written by deploy/fusion/build.py.
+	callsub S_Armor, 63101, EQP_ARMOR, "piece of body armor", 4002, 4014, 4002;	// Bulwark
+	callsub S_Armor, 63102, EQP_ARMOR, "piece of body armor", 4023, 4010, 4023;	// Mageweave
+	callsub S_Armor, 63103, EQP_ARMOR, "piece of body armor", 4009, 4016, 4006;	// Shadowhide
+	callsub S_Armor, 63104, EQP_HAND_L, "shield", 4002, 4008, 4002;	// Thornwall
+	callsub S_Armor, 63105, EQP_HAND_L, "shield", 4010, 4014, 4010;	// Spellward
+	callsub S_Armor, 63106, EQP_HEAD_TOP|EQP_HEAD_MID|EQP_HEAD_LOW, "piece of headgear", 4004, 4021, 0;	// Keen Eye
+	callsub S_Armor, 63107, EQP_HEAD_TOP|EQP_HEAD_MID|EQP_HEAD_LOW, "piece of headgear", 4023, 4010, 0;	// Scholar's Circlet
+	callsub S_Armor, 63108, EQP_HEAD_TOP|EQP_HEAD_MID|EQP_HEAD_LOW, "piece of headgear", 4008, 4019, 0;	// Warcrest
+	callsub S_Armor, 63109, EQP_GARMENT, "garment", 4009, 4016, 0;	// Windcloak
+	callsub S_Armor, 63110, EQP_GARMENT, "garment", 4001, 4006, 0;	// Fortune's Shawl
+	callsub S_Armor, 63111, EQP_SHOES, "pair of shoes", 4009, 4009, 0;	// Swiftstride
+	callsub S_Armor, 63112, EQP_SHOES, "pair of shoes", 4002, 4014, 0;	// Rootstep
+	callsub S_Armor, 63113, EQP_ACC_L|EQP_ACC_R, "accessory", 4021, 4004, 0;	// Marksman's Glove
+	callsub S_Armor, 63114, EQP_ACC_L|EQP_ACC_R, "accessory", 4001, 4001, 0;	// Clover Ring
+	// End of fused armor.
 	end;
 }
