@@ -16,8 +16,11 @@ OnRollEquipped:
 		EQI_HEAD_MID, EQI_HEAD_LOW;
 	for (.@s = 0; .@s < getarraysize(.@slots); .@s++) {
 		.@item = getequipid(.@slots[.@s]);
-		if (.@item < 61000 || .@item >= 62000 || .Rolls$[.@item] == ""
-			|| getequiprandomoption(.@slots[.@s], 0, ROA_ID) != 0)
+		// The script engine evaluates both sides of ||, and an empty slot's -1 isn't a valid index, so check the
+		// range first.
+		if (.@item < 61000 || .@item >= 62000)
+			continue;
+		if (.Rolls$[.@item] == "" || getequiprandomoption(.@slots[.@s], 0, ROA_ID) != 0)
 			continue;
 		deletearray .@id;
 		deletearray .@value;
