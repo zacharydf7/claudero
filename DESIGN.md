@@ -31,9 +31,11 @@ and exciting to see.
 - Better tiers get steeply rarer, so a good roll or a named item stands out.
 - A small set of chase items (uniques, top-tier rolls, the rarest cards) stays very rare on purpose. They give a
   reason to farm specific monsters and maps, and finding one should be memorable.
-- A unique should be worth equipping when it drops: a signature power (a skill bonus, an autocast, an immunity) plus
-  stats big enough to matter, since a stat point or two does little in RO. Its stats roll within ranges, like Diablo
-  2's, so a second copy can still be an upgrade, and a Radiant Shard rerolls them.
+- Every unique has to earn its place with a mechanic that changes how you play, even a weak, low-level one: kills
+  that explode or raise skeletons, charges that build up as you kill, another class's skill, an aura for the party, a
+  trade-off like an element change or a drawback. A plain stat bonus isn't a unique; stats come on top, big enough to
+  matter, since a stat point or two does little in RO. They roll within ranges, like Diablo 2's, so a second copy can
+  still be an upgrade, and a Radiant Shard rerolls them.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can

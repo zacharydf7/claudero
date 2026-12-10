@@ -20355,6 +20355,70 @@ BUILDIN_FUNC(unitskillusepos)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Makes the attached player cast a skill at once, as an autocast: it needs no skill, SP, items or cast time. Used by
+/// uniques (npc/custom/uniques.txt). A skill cast from it can't start another.
+///
+/// uniquecast "<skill name>"|<skill id>,<level>{,<target id>};
+/// uniquecastpos "<skill name>"|<skill id>,<level>,<x>,<y>;
+///
+/// Target 0 (the default) is the player's attack target. A ground skill lands on the target's cell.
+BUILDIN_FUNC(uniquecast)
+{
+	static bool casting = false;
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd) || casting || pc_isdead(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	uint16 skill_id = script_isstring(st, 2) ? skill_name2id(script_getstr(st, 2)) : script_getnum(st, 2);
+	if (!skill_get_index(skill_id)) {
+		ShowError("buildin_uniquecast: Invalid skill %s.\n", script_isstring(st, 2) ? script_getstr(st, 2) : "ID");
+		return SCRIPT_CMD_FAILURE;
+	}
+	uint16 skill_lv = script_getnum(st, 3);
+	block_list *target = nullptr;
+	int16 x, y;
+
+	if (!strcmp(script_getfuncname(st), "uniquecastpos")) {
+		x = script_getnum(st, 4);
+		y = script_getnum(st, 5);
+	} else {
+		int32 target_id = script_hasdata(st, 4) ? script_getnum(st, 4) : 0;
+		target = map_id2bl(target_id ? target_id : sd->ud.target);
+		if (target == nullptr || target->m != sd->m || status_isdead(*target))
+			return SCRIPT_CMD_SUCCESS;
+		x = target->x;
+		y = target->y;
+	}
+
+	e_cast_type type = skill_get_casttype(skill_id);
+	if (target == nullptr && type != CAST_GROUND)
+		target = sd;
+	if (type == CAST_GROUND && !skill_pos_maxcount_check(sd, x, y, skill_id, skill_lv, BL_PC, false))
+		return SCRIPT_CMD_SUCCESS;
+
+	t_tick tick = gettick();
+	casting = true;
+	sd->state.autocast = 1;
+#ifndef RENEWAL
+	skill_toggle_magicpower(sd, skill_id);
+#endif
+	switch (type) {
+		case CAST_GROUND:
+			skill_castend_pos2(sd, x, y, skill_id, skill_lv, tick, 0);
+			break;
+		case CAST_NODAMAGE:
+			skill_castend_nodamage_id(sd, target, skill_id, skill_lv, tick, 0);
+			break;
+		case CAST_DAMAGE:
+			skill_castend_damage_id(sd, target, skill_id, skill_lv, tick, 0);
+			break;
+	}
+	sd->state.autocast = 0;
+	casting = false;
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // <--- [zBuffer] List of unit control commands
 
 /// Pauses the execution of the script, detaching the player
@@ -28349,6 +28413,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(unittalk,"is?"),
 	BUILDIN_DEF(unitskilluseid,"ivi?????"), // originally by Qamera [Celest]
 	BUILDIN_DEF(unitskillusepos,"iviii????"), // [Celest]
+	BUILDIN_DEF(uniquecast,"vi?"),
+	BUILDIN_DEF2(uniquecast,"uniquecastpos","viii"),
 // <--- [zBuffer] List of unit control commands
 	BUILDIN_DEF(sleep,"i"),
 	BUILDIN_DEF(sleep2,"i"),

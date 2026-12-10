@@ -90,8 +90,9 @@ Body:
       bonus bSPrecovRate,getrandomoptinfo(ROA_VALUE);
   - Id: 13
     Option: VAR_ATKPERCENT
+    # bAtkRate is renewal-only, so pre-renewal gets the same as a card's damage against every race.
     Script: |
-      bonus bAtkRate,getrandomoptinfo(ROA_VALUE);
+      bonus2 bAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
   - Id: 14
     Option: VAR_MAGICATKPERCENT
     Script: |

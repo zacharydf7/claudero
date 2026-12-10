@@ -38,7 +38,8 @@ OnNPCKillEvent:
 	.@itemfind = callfunc("F_EquippedBonus", 244);
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
-	if (rand(10000) < .ZenyChance * .@boost)
+	// Coinsplitter doubles the chance of coins.
+	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
 		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
@@ -85,7 +86,16 @@ OnNPCKillEvent:
 		}
 	}
 
-	if (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100) {
+	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, and 2% of the time one with at least
+	// one bonus for the Appraiser's Monocle.
+	.@pieces = (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100);
+	if (.@elite == 1 && isequipped(61002))
+		.@pieces++;
+	if (isequipped(61030) && rand(100) < 2) {
+		.@pieces++;
+		.@minbonus = 1;
+	}
+	for (.@p = 0; .@p < .@pieces; .@p++) {
 		.@tier = 1;
 		while (.@tier < getarraysize(.TierMinLevel) && .@level >= .TierMinLevel[.@tier])
 			.@tier++;
@@ -101,10 +111,15 @@ OnNPCKillEvent:
 		}
 		if (.@elite == 1)
 			.@count = max(.@mods, .@count);
+		if (.@p == .@pieces - 1)
+			.@count = max(.@minbonus, .@count);
 		if (.@count == 0) {
 			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
-			end;
+			continue;
 		}
+		deletearray .@id;
+		deletearray .@value;
+		deletearray .@param;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
 		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
 	}

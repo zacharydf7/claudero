@@ -4,6 +4,10 @@
 //= F_RollUnique, and the Artificer's Radiant Shard rerolls them. A unique that has none (from the Cash Shop or @item)
 //= rolls them when it's first equipped: its OnEquipScript starts OnRollEquipped, since changing an item's bonuses
 //= re-equips it.
+//=
+//= The uniques' signature mechanics that item bonuses can't do are here too: effects on kill, charges (an item
+//= script reads @charge<unique>), party auras, effects called by an item's autobonus (F_UniqueEvent) and the Mantle
+//= of Ash's rebirth. uniquecast (src/map/script.cpp) casts their skills.
 //============================================================
 
 -	script	Uniques	-1,{
@@ -21,9 +25,156 @@ OnRollEquipped:
 		for (.@i = 0; .@i < getarraysize(.@id); .@i++)
 			setrandomoption(.@slots[.@s], .@i, .@id[.@i], .@value[.@i], 0);
 	}
+	// Choirmaster's Lute and Warlord's Ring
+	if (!@uniqueaura && (isequipped(61069) || isequipped(61077))) {
+		@uniqueaura = 1;
+		addtimer 5000, "Uniques::OnAura";
+	}
+	end;
+
+// Equip scripts don't run on login, so check the equipment then too.
+OnPCLoginEvent:
+	addtimer 1000, "Uniques::OnRollEquipped";
+	end;
+
+OnAura:
+	@uniqueaura = 0;
+	.@lute = isequipped(61069);
+	.@banner = isequipped(61077);
+	if (!.@lute && !.@banner)
+		end;
+	if (.@lute) {
+		.@n = callfunc("F_UniqueAllies", 7, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++)
+			percentheal 3, 2, .@ally[.@i];
+	}
+	if (.@banner) {
+		.@n = callfunc("F_UniqueAllies", 9, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++)
+			bonus_script "{ bonus2 bAddRace,RC_All,8; bonus bHit,10; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+	}
+	@uniqueaura = 1;
+	addtimer 5000, "Uniques::OnAura";
+	end;
+
+OnNPCKillEvent:
+	getunitdata killedgid, .@unit;
+	.@x = .@unit[UMOB_X];
+	.@y = .@unit[UMOB_Y];
+	getmapxy(.@map$, .@px, .@py);
+
+	if (isequipped(61004))
+		callfunc "F_UniqueCharge", 61004, 5, 10, "Brawl";	// Brawler's Club
+	if (isequipped(61015))
+		callfunc "F_UniqueCharge", 61015, 3, 8, "Bloodied";	// Cutthroat's Cutter
+	if (isequipped(61068))
+		callfunc "F_UniqueCharge", 61068, 10, 12, "Carnage";	// Butcher's Cleaver
+	if (isequipped(61075))
+		callfunc "F_UniqueCharge", 61075, 5, 8, "Stride";	// Boots of the Hundred Steps
+
+	// Emberfang: the corpse explodes
+	if (isequipped(61005) && rand(100) < 30) {
+		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 3);
+		if (.@target)
+			uniquecast "MG_FIREBALL", 5, .@target;
+	}
+	// Starlight Pendant
+	if (isequipped(61078) && rand(100) < 15) {
+		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 5);
+		if (.@target)
+			uniquecast "WZ_METEOR", 3, .@target;
+	}
+	// Ruinous Claymore
+	if (isequipped(61036))
+		sc_start SC_TWOHANDQUICKEN, 10000, 10;
+	// Hunter's Moon
+	if (isequipped(61064) && rand(100) < 25) {
+		bonus_script "{ bonus bAspdRate,10; bonus bSpeedAddRate,25; }", 6, 1|8|1024, 1;
+		specialeffect2 EF_HASTEUP;
+	}
+	// Censer of the Faithful
+	if (isequipped(61039)) {
+		.@n = callfunc("F_UniqueAllies", 5, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++)
+			percentheal 3, 0, .@ally[.@i];
+	}
+	// Asura's Grip
+	if (isequipped(61052)) {
+		if (countspiritball() < 5)
+			addspiritball 1, 600000;
+		percentheal 0, 5;
+	}
+	// Gravedigger's Chain: up to three skeletons, stronger as the wearer levels
+	if (isequipped(61063) && rand(100) < 15) {
+		for (.@i = 0; .@i < getarraysize(@raised); .@i++) {
+			if (unitexists(@raised[.@i]))
+				.@alive[getarraysize(.@alive)] = @raised[.@i];
+		}
+		deletearray @raised;
+		if (getarraysize(.@alive))
+			copyarray @raised, .@alive, getarraysize(.@alive);
+		if (getarraysize(@raised) < 3) {
+			.@mob = BaseLevel < 30 ? 1076 : (BaseLevel < 50 ? 1028 : (BaseLevel < 70 ? 1196 : 1132));
+			@raised[getarraysize(@raised)] = summon("--ja--", .@mob, 30000);
+		}
+	}
+	// Cartographer's Coat
+	if (isequipped(61019) && getmonsterinfo(killedrid, MOB_LV) > BaseLevel)
+		getexp getmonsterinfo(killedrid, MOB_BASEEXP) * getbattleflag("base_exp_rate") * 30 / 10000,
+			getmonsterinfo(killedrid, MOB_JOBEXP) * getbattleflag("job_exp_rate") * 30 / 10000;
+	end;
+
+// Charges run out when their time is up, checked twice a second while any are left.
+OnChargeTick:
+	@chargetick = 0;
+	.@changed = 0;
+	.@left = 0;
+	for (.@i = 0; .@i < getarraysize(.ChargeIds); .@i++) {
+		.@id = .ChargeIds[.@i];
+		if (getd("@charge" + .@id) == 0)
+			continue;
+		if (gettimetick(0) >= getd("@chargeend" + .@id)) {
+			setd "@charge" + .@id, 0;
+			.@changed = 1;
+		} else
+			.@left = 1;
+	}
+	if (.@changed)
+		recalculatestat;
+	if (.@left) {
+		@chargetick = 1;
+		addtimer 500, "Uniques::OnChargeTick";
+	}
+	end;
+
+// Homeward Band
+OnEscape:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || getmapflag(.@map$, MF_NOTELEPORT))
+		end;
+	specialeffect2 EF_TELEPORTATION;
+	warp "Random", 0, 0;
+	end;
+
+// Mantle of Ash: once every 10 minutes, the wearer rises again after a moment.
+OnPCDieEvent:
+	if (!isequipped(61062) || UniqueAshReady > gettimetick(2))
+		end;
+	UniqueAshReady = gettimetick(2) + 600;
+	addtimer 1500, "Uniques::OnRebirth";
+	end;
+
+OnRebirth:
+	if (!isdead())
+		end;
+	recovery 0, getcharid(0);
+	percentheal -50, -50;
+	specialeffect2 EF_RESURRECTION;
+	uniquecast "SM_MAGNUM", 10, getcharid(3);
 	end;
 
 OnInit:
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 3 5 22 8 15 1 100 250";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 4 7";
@@ -128,5 +279,93 @@ function	script	F_GetUnique	{
 		getitem3 getarg(0), 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	else
 		getitem2 getarg(0), 1, 0, 0, 0, 0, 0, 0, 0;
+	return;
+}
+
+// F_UniqueCharge <unique>, <max>, <seconds>, "<name>": gives the attached player one more of the unique's charges, up
+// to <max>, and makes them all last <seconds> from now.
+function	script	F_UniqueCharge	{
+	.@id = getarg(0);
+	.@n = min(getarg(1), getd("@charge" + .@id) + 1);
+	setd "@charge" + .@id, .@n;
+	setd "@chargeend" + .@id, gettimetick(0) + getarg(2) * 1000;
+	showscript getarg(3) + " " + .@n, getcharid(3), SELF;
+	recalculatestat;
+	if (!@chargetick) {
+		@chargetick = 1;
+		addtimer 500, "Uniques::OnChargeTick";
+	}
+	return;
+}
+
+// F_UniqueAllies <range>, <char ids>: fills the array with the living attached player and party members within
+// <range> cells of them, and returns how many.
+function	script	F_UniqueAllies	{
+	if (getmapxy(.@map$, .@x, .@y) != 0)
+		return 0;
+	.@party = getcharid(1);
+	.@r = getarg(0);
+	.@n = getareaunits(BL_PC, .@map$, .@x - .@r, .@y - .@r, .@x + .@r, .@y + .@r, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@name$ = rid2name(.@gid[.@i]);
+		if (.@gid[.@i] != getcharid(3) && (.@party == 0 || getcharid(1, .@name$) != .@party))
+			continue;
+		.@cid = getcharid(0, .@name$);
+		if (readparam(Hp, .@cid) <= 0)
+			continue;
+		set getelementofarray(getarg(1), .@count), .@cid;
+		.@count++;
+	}
+	return .@count;
+}
+
+// F_UniqueNearbyEnemy "<map>", <x>, <y>, <range>: a living monster near the cell that isn't the one just killed or
+// a player's summon, or 0.
+function	script	F_UniqueNearbyEnemy	{
+	.@r = getarg(3);
+	.@n = getareaunits(BL_MOB, getarg(0), getarg(1) - .@r, getarg(2) - .@r, getarg(1) + .@r, getarg(2) + .@r, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gid[.@i] == killedgid)
+			continue;
+		getunitdata .@gid[.@i], .@unit;
+		if (.@unit[UMOB_HP] > 0 && (.@unit[UMOB_MASTERAID] == 0 || getunittype(.@unit[UMOB_MASTERAID]) != BL_PC))
+			return .@gid[.@i];
+	}
+	return 0;
+}
+
+// F_UniqueEvent <unique>{, <value>}: an effect a unique's autobonus calls, on attack or when hit.
+function	script	F_UniqueEvent	{
+	switch (getarg(0)) {
+	case 61011:	// Gambler's Brim
+		setarray .@roll$, "", "Jackpot!", "Lucky streak!", "Hot hand!", "Snake eyes...";
+		showscript .@roll$[getarg(1)], getcharid(3);
+		break;
+	case 61022:	// Homeward Band: below 25% HP, teleport once the attack is over
+		if (Hp * 4 < MaxHp && rand(100) < 20) {
+			deltimer "Uniques::OnEscape";
+			addtimer 1, "Uniques::OnEscape";
+		}
+		break;
+	case 61026:	// Rosary of Mercy
+		if (Hp * 100 < MaxHp * 35 && rand(100) < 25)
+			uniquecast "AL_HEAL", 10, getcharid(3);
+		break;
+	case 61034:	// Prismatic Codex
+		callfunc "F_UniqueCharge", 61034, 5, 10, "Prism";
+		break;
+	case 61055:	// Pilgrim Saint's Robe
+	case 61066:	// Ironwood Staff
+		getmapxy(.@map$, .@x, .@y);
+		uniquecastpos getarg(0) == 61055 ? "PR_SANCTUARY" : "MG_SAFETYWALL", 5, .@x, .@y;
+		break;
+	case 61072:	// Ninefold Katar
+		@ninefold++;
+		if (@ninefold >= 9) {
+			@ninefold = 0;
+			uniquecast "AS_SONICBLOW", 10;
+		}
+		break;
+	}
 	return;
 }
