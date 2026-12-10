@@ -620,6 +620,9 @@ bool cashshop_buylist( map_session_data* sd, uint32 kafrapoints, int32 n, const 
 		}
 	}
 
+	// Uniques get their rolled bonuses from a script (npc/custom/uniques.txt).
+	pc_addeventtimer( sd, 1, "Uniques::OnRollInventory" );
+
 	return true;
 }
 

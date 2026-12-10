@@ -1531,6 +1531,8 @@ ACMD_FUNC(item)
 		}
 	}
 
+	// Uniques get their rolled bonuses from a script (npc/custom/uniques.txt).
+	pc_addeventtimer(sd, 1, "Uniques::OnRollInventory");
 	if (flag == 0)
 		clif_displaymessage(fd, msg_txt(sd,18)); // Item created.
 	return 0;

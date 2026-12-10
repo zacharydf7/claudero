@@ -1,9 +1,9 @@
 //===== Uniques ==============================================
 //= Each unique's rolled bonuses: random options with a range per unique, on top of the fixed bonuses in its item
 //= script (db/import/item_db.yml), so no two copies are quite the same. Drops and the Gambler roll them with
-//= F_RollUnique, and the Artificer's Radiant Shard rerolls them. A unique that has none (from the Cash Shop or @item)
-//= rolls them when it's first equipped: its OnEquipScript starts OnRollEquipped, since changing an item's bonuses
-//= re-equips it.
+//= F_RollUnique, and the Artificer's Radiant Shard rerolls them. The Cash Shop and @item make uniques with none, so
+//= they start OnRollInventory (src/map/cashshop.cpp, atcommand.cpp), which swaps each for a rolled copy. Any other
+//= unique that has none rolls them when it's first equipped: its OnEquipScript starts OnRollEquipped.
 //=
 //= The uniques' signature mechanics that item bonuses can't do are here too: effects on kill, charges (an item
 //= script reads @charge<unique>), party auras, effects called by an item's autobonus (F_UniqueEvent) and the Mantle
@@ -35,9 +35,32 @@ OnRollEquipped:
 	}
 	end;
 
-// Equip scripts don't run on login, so check the equipment then too.
+// A script can only set the bonuses of an equipped item, so an unrolled unique in the inventory is swapped for a
+// rolled copy instead.
+OnRollInventory:
+	getinventorylist;
+	for (.@e = 0; .@e < @inventorylist_count; .@e++) {
+		.@item = @inventorylist_id[.@e];
+		if (.@item < 61000 || .@item >= 62000)
+			continue;
+		if (.Rolls$[.@item] == "" || @inventorylist_option_id1[.@e] || @inventorylist_equip[.@e]
+			|| @inventorylist_expire[.@e])
+			continue;
+		deletearray .@id;
+		deletearray .@value;
+		deletearray .@param;
+		callfunc "F_RollUnique", .@item, .@id, .@value;
+		delitemidx @inventorylist_idx[.@e], 1;
+		getitembound3 .@item, 1, @inventorylist_identify[.@e], @inventorylist_refine[.@e],
+			@inventorylist_attribute[.@e], @inventorylist_card1[.@e], @inventorylist_card2[.@e],
+			@inventorylist_card3[.@e], @inventorylist_card4[.@e], @inventorylist_bound[.@e], .@id, .@value, .@param;
+	}
+	end;
+
+// Equip scripts don't run on login, so check the equipment then too, and the inventory.
 OnPCLoginEvent:
 	addtimer 1000, "Uniques::OnRollEquipped";
+	addtimer 1000, "Uniques::OnRollInventory";
 	end;
 
 OnAura:
