@@ -259,8 +259,8 @@ NameTable_VAR = {
 	[EnumVAR.DAMAGE_HIT_TARGET[1]] = "Normal Physical Damage +%d%%",
 	[EnumVAR.DAMAGE_HIT_USER[1]] = "Received Normal Physical Damage -%d%%",
 	-- Custom bonuses on IDs EnumVar leaves free (db/import/item_randomopt_db.yml on the server).
-	[103] = "Gold Find +%d%%",
-	[104] = "Magic Find +%d%%",
+	[103] = "Zeny Find +%d%%",
+	[104] = "Item Find +%d%%",
 	[105] = "Experience +%d%%",
 	[EnumVAR.EnumVAR_LAST[1]] = "END"
 }

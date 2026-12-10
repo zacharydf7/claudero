@@ -630,7 +630,7 @@ Body:
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
-    # Also +100% Gold Find and +50% Magic Find for npc/custom/loot.txt's drops, which it adds there.
+    # Also +100% Zeny Find and +50% Item Find for npc/custom/loot.txt's drops, which it adds there.
     Script: |
       bonus bLuk,3;
       bonus2 bDropAddRace,RC_All,50;

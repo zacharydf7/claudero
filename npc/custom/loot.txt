@@ -20,18 +20,18 @@ OnNPCKillEvent:
 
 	// @setdroprate (npc/custom/commands.txt) multiplies every chance below.
 	.@boost = max(1, QADropRate);
-	// Gold Find (bonus 103) raises the coins' worth, and Magic Find (104) the chance of shards, uniques and gear, by
+	// Zeny Find (bonus 103) raises the coins' worth, and Item Find (104) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Prospector's Hood (a unique) adds 100 and 50.
-	.@goldfind = callfunc("F_EquippedBonus", 103);
-	.@magicfind = callfunc("F_EquippedBonus", 104);
+	.@zenyfind = callfunc("F_EquippedBonus", 103);
+	.@itemfind = callfunc("F_EquippedBonus", 104);
 	if (isequipped(61002)) {
-		.@goldfind += 100;
-		.@magicfind += 50;
+		.@zenyfind += 100;
+		.@itemfind += 50;
 	}
-	.@findboost = .@boost * (100 + .@magicfind);	// percent
+	.@findboost = .@boost * (100 + .@itemfind);	// percent
 
 	if (rand(100) < .ZenyChance * .@boost)
-		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@goldfind) / 100, "this", .@x, .@y;
+		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
 		.@chance = .SupplyChance[.@i] * .@boost;
