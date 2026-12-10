@@ -19,8 +19,8 @@ OnNPCKillEvent:
 	if (.@x == 0 && .@y == 0)
 		end;
 
-	// @qamode (npc/custom/commands.txt) multiplies every chance below.
-	.@boost = max(1, QAMode);
+	// @setdroprate (npc/custom/commands.txt) multiplies every chance below.
+	.@boost = max(1, QADropRate);
 
 	if (rand(100) < .ZenyChance * .@boost)
 		makeitem .ZenyItem, rand(.@level * 3, .@level * 6) + 5, "this", .@x, .@y;

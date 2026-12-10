@@ -8,13 +8,14 @@
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
+	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
+	bindatcmd "setdroprate", strnpcinfo(3) + "::OnSetRate";
 	// Accounts that may use @qamode: thebigbadhippo_gm, digitalsora_gm and thebigbadhippo.
 	setarray .QAAccounts, 2000000, 2000001, 2000002;
-	.QADefault = 5;
 	// GM commands that QA mode lends these accounts, with their aliases, which have to be bound separately.
 	setarray .QACommands$,
 		"go", "warp", "rura", "mapmove", "jump", "load", "return",	// travel
-		"heal", "alive", "item", "monster", "spawn", "identify", "identifyall",
+		"heal", "alive", "item", "monster", "spawn", "identify", "identifyall", "storage",
 		"baselevelup", "baselevel", "baselvl", "baselvup", "baselvlup", "blevel", "blvl", "lvup",
 		"joblevelup", "jlevel", "jlvl", "joblevel", "joblvl", "joblvlup", "joblvup";
 	for (.@i = 0; .@i < getarraysize(.QACommands$); .@i++)
@@ -28,44 +29,66 @@ OnAreaLoot:
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
 	end;
 
-// @qamode [multiplier]: multiplies this character's experience and drops (official drops and npc/custom/loot.txt),
-// for testing, and lends the .QACommands$ GM commands. Without a multiplier it turns .QADefault on or turns it off;
-// 0 or 1 turns it off. QAMode keeps the multiplier, 0 when off.
+// @qamode: turns QA mode on or off for this character, on test accounts only. QA mode lends the .QACommands$ GM
+// commands, @setexprate and @setdroprate; turning it off puts experience and drops back to normal.
 OnQAMode:
 	if (inarray(.QAAccounts, getcharid(3)) < 0) {
 		dispbottom "@qamode is only for test accounts.";
 		end;
 	}
-	if (.@atcmd_numparameters)
-		QAMode = cap_value(atoi(.@atcmd_parameters$[0]), 0, 100);
-	else
-		QAMode = QAMode ? 0 : .QADefault;
-	if (QAMode == 1)
-		QAMode = 0;
-	callsub S_ApplyQAMode;
-	dispbottom QAMode ? "QA mode is on: " + QAMode + "x experience and drops, and GM commands such as @go and @return." : "QA mode is off.";
+	QAMode = !QAMode;
+	if (!QAMode) {
+		QAExpRate = 0;
+		QADropRate = 0;
+		callsub S_ApplyRates;
+	}
+	dispbottom QAMode ? "QA mode is on: GM commands such as @go, @return and @storage, plus @setexprate and @setdroprate."
+		: "QA mode is off.";
 	end;
 
-// The boosts are saved only when a character quits cleanly (not after a crash), so they're reapplied from QAMode.
+// @setexprate and @setdroprate <multiplier>, in QA mode: multiply this character's experience, or its drops (official
+// drops and npc/custom/loot.txt), by 2 to 100; 1 is normal. QAExpRate and QADropRate keep them, 0 when normal.
+OnSetRate:
+	if (!callsub(S_HasQAAccess)) {
+		dispbottom .@atcmd_command$ + " is only available in QA mode.";
+		end;
+	}
+	.@exp = strtolower(.@atcmd_command$) == "@setexprate";
+	.@var$ = .@exp ? "QAExpRate" : "QADropRate";
+	.@name$ = .@exp ? "Experience rate" : "Drop rate";
+	if (.@atcmd_numparameters == 0 || atoi(.@atcmd_parameters$[0]) < 1) {
+		dispbottom .@name$ + " is " + max(1, getd(.@var$)) + "x. Usage: " + .@atcmd_command$ + " <1-100>, where 1 is normal.";
+		end;
+	}
+	.@rate = min(atoi(.@atcmd_parameters$[0]), 100);
+	setd .@var$, .@rate > 1 ? .@rate : 0;
+	callsub S_ApplyRates;
+	dispbottom .@name$ + " is now " + .@rate + "x.";
+	end;
+
+// The boosts are saved only when a character quits cleanly (not after a crash), so they're reapplied from the rates.
 OnPCLoginEvent:
 	if (QAMode)
-		callsub S_ApplyQAMode;
+		callsub S_ApplyRates;
 	end;
 
-// The boosts show as the Battle Manual and Bubble Gum icons and survive death. They're ended first, since a weaker
-// boost can't replace a stronger one.
-S_ApplyQAMode:
+// The boosts show as the Battle Manual and Bubble Gum icons, only while above normal, and survive death. They're
+// ended first, since a weaker boost can't replace a stronger one.
+S_ApplyRates:
 	sc_end SC_EXPBOOST;
 	sc_end SC_ITEMBOOST;
-	if (QAMode) {
-		sc_start SC_EXPBOOST, INFINITE_TICK, (QAMode - 1) * 100;
-		sc_start SC_ITEMBOOST, INFINITE_TICK, (QAMode - 1) * 100;
-	}
+	if (QAExpRate > 1)
+		sc_start SC_EXPBOOST, INFINITE_TICK, (QAExpRate - 1) * 100;
+	if (QADropRate > 1)
+		sc_start SC_ITEMBOOST, INFINITE_TICK, (QADropRate - 1) * 100;
 	return;
+
+S_HasQAAccess:
+	return getgroupid() >= 99 || (QAMode && inarray(.QAAccounts, getcharid(3)) >= 0);
 
 // A QA command: runs the real GM command for GMs, and for test accounts while QA mode is on.
 OnQACommand:
-	if (getgroupid() < 99 && !(QAMode && inarray(.QAAccounts, getcharid(3)) >= 0)) {
+	if (!callsub(S_HasQAAccess)) {
 		dispbottom .@atcmd_command$ + " is only available in QA mode.";
 		end;
 	}
