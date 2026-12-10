@@ -1426,6 +1426,138 @@ tbl_custom = {
 		ClassNum = 53,
 		costume = false
 	},
+	[61133] = {
+		unidentifiedDisplayName = "Unique Musical Instrument",
+		unidentifiedResourceName = "바이올린",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hearthsong Violin",
+		identifiedResourceName = "바이올린",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Everyone sits a little closer when it plays.", "^C47A00While you perform, you and your party nearby recover 3% of HP and 2% of SP every 2 seconds^000000", "^C47A00Unchained Serenade SP cost -30%^000000", "^C47A00DEX +4~7^000000", "^C47A00INT +4~7^000000", "^C47A00Max SP +5~10%^000000", "Class:^6666CC Musical Instrument^000000", "Attack:^CC0000 50^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Bard^000000" },
+		slotCount = 3,
+		ClassNum = 13,
+		costume = false
+	},
+	[61134] = {
+		unidentifiedDisplayName = "Unique Whip",
+		unidentifiedResourceName = "로프",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whirling Ribbon",
+		identifiedResourceName = "로프",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It never quite stops moving, even in the bag.", "^C47A00While you perform, a monster within 9 cells is struck by Slinging Arrow at your level (at least Lv 3) every 2 seconds^000000", "^C47A00Slinging Arrow damage +30%^000000", "^C47A00AGI +4~7^000000", "^C47A00DEX +4~7^000000", "^C47A00Ranged physical damage +5~10%^000000", "Class:^6666CC Whip^000000", "Attack:^CC0000 45^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Dancer^000000" },
+		slotCount = 3,
+		ClassNum = 14,
+		costume = false
+	},
+	[61135] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thousandfist Wraps",
+		identifiedResourceName = "호라",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The knuckles are worn smooth in a pattern of fours.", "^C47A00Raging Quadruple Blow summons a spirit sphere (up to 5)^000000", "^C47A00Raging Thrust ends in a Ki Explosion on its target, stunning the monsters around it^000000", "^C47A00Raging Thrust SP cost -30%^000000", "^C47A00STR +4~7^000000", "^C47A00AGI +4~7^000000", "^C47A00ASPD +3~6%^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 65^000000", "Weight:^009900 45^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 2,
+		ClassNum = 80,
+		costume = false
+	},
+	[61136] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Orbcaster's Ring",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Five dents around the band, one for each sphere.", "^C47A00Throw Spirit Sphere also strikes up to 3 more monsters within 3 cells of its target^000000", "^C47A00Summon Spirit Sphere summons two^000000", "^C47A00STR +4~7^000000", "^C47A00DEX +4~7^000000", "^C47A00ATK +15~25^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61137] = {
+		unidentifiedDisplayName = "Unique Book",
+		unidentifiedResourceName = "북",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tome of Hindsight",
+		identifiedResourceName = "북",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It reads ahead and casts what it finds.", "^C47A00Hindsight costs no SP^000000", "^C47A00While Hindsight is on, attacks have a 10% chance to cast Fire Bolt, Cold Bolt and Lightning Bolt Lv 3 on the target at once^000000", "^C47A00INT +4~7^000000", "^C47A00AGI +4~7^000000", "^C47A00MATK +5~10%^000000", "Class:^6666CC Book^000000", "Attack:^CC0000 85^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Priest, Sage and Taekwon Master^000000" },
+		slotCount = 3,
+		ClassNum = 15,
+		costume = false
+	},
+	[61138] = {
+		unidentifiedDisplayName = "Unique Book",
+		unidentifiedResourceName = "북",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Elemental Crucible",
+		identifiedResourceName = "타블렛",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Pour anything into it and it comes out angrier.", "^C47A00Endow Blaze, Tsunami, Tornado and Quake also endow the weapons of your party nearby^000000", "^C47A00Damage against monsters of every element +5%^000000", "^C47A00INT +4~7^000000", "^C47A00DEX +4~7^000000", "^C47A00SP recovery +10~20%^000000", "Class:^6666CC Book^000000", "Attack:^CC0000 125^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Priest, Sage and Taekwon Master^000000" },
+		slotCount = 1,
+		ClassNum = 15,
+		costume = false
+	},
+	[61139] = {
+		unidentifiedDisplayName = "Unique Book",
+		unidentifiedResourceName = "북",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wayward Almanac",
+		identifiedResourceName = "땅의책",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The weather in it changes when you turn the page.", "^C47A00Skills need no gemstones^000000", "^C47A00Volcano, Deluge and Whirlwind follow you: for 20 seconds after you cast one, it moves under you every 4 seconds^000000", "^C47A00INT +4~7^000000", "^C47A00VIT +4~7^000000", "^C47A00Max HP +5~8%^000000", "Attacks are Earth element", "Class:^6666CC Book^000000", "Attack:^CC0000 90^000000", "Weight:^009900 75^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Priest, Sage, and Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 91,
+		costume = false
+	},
+	[61140] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Greenthumb Axe",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Something always sprouts where it lands.", "^C47A00Kills have a 20% chance to sprout a plant that fights for you for 30 seconds (up to 4): a Mandragora, a Flora or a Geographer as you level^000000", "^C47A00Aid Potion splashes, also restoring 5% of Max HP to you and your party nearby^000000", "^C47A00STR +4~7^000000", "^C47A00INT +4~7^000000", "^C47A00Natural HP recovery +15~25%^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 38^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 6,
+		costume = false
+	},
+	[61141] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Fleecer's Ring",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It has belonged to a great many people, briefly.", "^C47A00Divest skills also divest every monster within 2 cells of the target, and Mug the target^000000", "^C47A00Your own gear can't be divested^000000", "^C47A00DEX +4~7^000000", "^C47A00AGI +4~7^000000", "^C47A00Zeny Find +30~60%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61142] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ambusher's Stiletto",
+		identifiedResourceName = "스틸레토",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Strike, vanish, strike again.", "^C47A00Sightless Mind puts you back into Hiding^000000", "^C47A00Sightless Mind SP cost -30%^000000", "^C47A00AGI +4~7^000000", "^C47A00STR +4~7^000000", "^C47A00Critical +4~8^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 32,
+		costume = false
+	},
+	[61143] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Exorcist's Staff",
+		identifiedResourceName = "생존의지팡이",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The dead hear it coming.", "^C47A00Turn Undead also strikes every monster within 3 cells of its target^000000", "^C47A00Turn Undead cast time -50%^000000", "^C47A00Magic damage against Undead monsters +15%^000000", "^C47A00INT +4~7^000000", "^C47A00LUK +4~7^000000", "^C47A00Healing skills +8~15%^000000", "DEX +2", "MATK +15%", "Max HP +300", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 50^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Mage, Acolyte and Soul Linker^000000" },
+		slotCount = 0,
+		ClassNum = 10,
+		costume = false
+	},
+	[61144] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Veil of the Unseen",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "You forget it is there, and so does everyone else.", "^C47A00Sonic Blow puts you back into Cloaking^000000", "^C47A00When hit below 50% HP, 15% chance to cast Cloaking Lv 10^000000", "^C47A00Cloaking costs no SP^000000", "^C47A00AGI +4~7^000000", "^C47A00FLEE +8~15^000000", "^C47A00Perfect Dodge +3~6^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of skill uniques.
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",

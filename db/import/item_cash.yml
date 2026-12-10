@@ -131,6 +131,24 @@ Body:
         Price: 250
       - Item: Zealots_Partizan
         Price: 250
+      - Item: Hearthsong_Violin
+        Price: 250
+      - Item: Whirling_Ribbon
+        Price: 250
+      - Item: Thousandfist_Wraps
+        Price: 250
+      - Item: Tome_of_Hindsight
+        Price: 250
+      - Item: Elemental_Crucible
+        Price: 250
+      - Item: Greenthumb_Axe
+        Price: 250
+      - Item: Ambushers_Stiletto
+        Price: 250
+      - Item: Exorcists_Staff
+        Price: 250
+      - Item: Wayward_Almanac
+        Price: 275
       - Item: Anvilheart
         Price: 300
       - Item: Ruinous_Claymore
@@ -228,6 +246,8 @@ Body:
         Price: 250
       - Item: Mirrorguard_Buckler
         Price: 250
+      - Item: Veil_of_the_Unseen
+        Price: 250
       - Item: Mitre_Of_Absolution
         Price: 300
       - Item: Ghostweave_Mantle
@@ -308,6 +328,10 @@ Body:
       - Item: Winterheart_Amulet
         Price: 250
       - Item: Seal_of_Judgment
+        Price: 250
+      - Item: Orbcasters_Ring
+        Price: 250
+      - Item: Fleecers_Ring
         Price: 250
   # Set items
   - Tab: Rental

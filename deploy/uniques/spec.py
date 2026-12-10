@@ -45,6 +45,30 @@ def area(skill, level, cells, most):
             % (skill, level, cells, most))
 
 
+BARD_SONGS = ['BA_WHISTLE', 'BA_ASSASSINCROSS', 'BA_POEMBRAGI', 'BA_APPLEIDUN', 'BA_DISSONANCE']
+DANCER_DANCES = ['DC_HUMMING', 'DC_DONTFORGETME', 'DC_FORTUNEKISS', 'DC_SERVICEFORYOU', 'DC_UGLYDANCE']
+# Ensembles a Bard and a Dancer perform together.
+ENSEMBLES = ['BD_LULLABY', 'BD_RICHMANKIM', 'BD_ETERNALCHAOS', 'BD_DRUMBATTLEFIELD', 'BD_RINGNIBELUNGEN',
+             'BD_ROKISWEIL', 'BD_INTOABYSS', 'BD_SIEGFRIED']
+
+
+def on_skills(skills):
+    """Item script lines calling the unique's event whenever one of the skills is used."""
+    return '\n'.join('autobonus3 "{}",1000,1,"%s",EVENT;' % skill for skill in skills)
+
+
+def performance(label, item, flag, comment, body):
+    """A timer label that runs body every 2 seconds while the wearer of item performs a song, dance or ensemble."""
+    return '''// %s
+%s:
+	if (isdead() || !isequipped(%d) || !getstatus(SC_DANCING)) {
+		%s = 0;
+		end;
+	}
+%s	addtimer 2000, "Uniques::%s";
+	end;''' % (comment, label, item, flag, ''.join('\t' + line + '\n' for line in body.split('\n')), label)
+
+
 UNIQUES = [
     # Mage
     Unique(61104, "Emberwarden's Rod", 1601, 15, ['MG_FIREWALL'], 'The tip never quite stops smoldering.', [
@@ -93,7 +117,8 @@ if (.@target)
     # Archer
     Unique(61108, 'Ricochet Bow', 1704, 10, ['AC_CHARGEARROW'], 'Every arrow comes back with a friend.', [
         ('Arrow Repel has no cast time', 'bonus2 bCastrate,"AC_CHARGEARROW",-100;'),
-        ('Arrow Repel rains an Arrow Shower where its target lands', 'autobonus3 "{}",1000,1,"AC_CHARGEARROW",EVENT;'),
+        ('Arrow Repel rains an Arrow Shower where its target lands',
+         'autobonus3 "{}",1000,1,"AC_CHARGEARROW",EVENT;'),
         ('When a monster hits you in melee, 10% chance to cast Arrow Repel on it',
          'bonus5 bAutoSpellWhenHit,"AC_CHARGEARROW",1,100,BF_WEAPON|BF_SHORT,1;'),
     ], [(7, 2, 4), (4, 2, 4), (166, 3, 6)],
@@ -172,7 +197,8 @@ for (.@i = 0; .@i < .@n; .@i++) {
         event=area('TF_SPRINKLESAND', 1, 2, 8)),
 
     # Knight
-    Unique(61116, 'Homing Javelin', 1407, 35, ['KN_SPEARBOOMERANG'], 'Throw it hard enough and it remembers the way.', [
+    Unique(61116, 'Homing Javelin', 1407, 35, ['KN_SPEARBOOMERANG'],
+           'Throw it hard enough and it remembers the way.', [
         ('Spear Boomerang ricochets to up to 2 more monsters within 4 cells of its target',
          'autobonus3 "{}",1000,1,"KN_SPEARBOOMERANG",EVENT;'),
         ('Spear Boomerang SP cost -50%', 'bonus2 bSkillUseSPrate,"KN_SPEARBOOMERANG",50;'),
@@ -248,7 +274,8 @@ for (.@k = 0; .@k < 2; .@k++) {
 	if (checkcell(.@map$, .@mx, .@my, cell_chkpass))
 		uniquecastpos "HT_LANDMINE", %s, .@mx, .@my;
 }''' % lv('HT_LANDMINE', 3)),
-    Unique(61125, 'Phantom Quiver', 2605, 35, ['HT_PHANTASMIC'], 'It is always full, and nobody has ever filled it.', [
+    Unique(61125, 'Phantom Quiver', 2605, 35, ['HT_PHANTASMIC'],
+           'It is always full, and nobody has ever filled it.', [
         ('Enables Phantasmic Arrow Lv 1', 'skill "HT_PHANTASMIC",1;'),
         ('Phantasmic Arrow splits, also striking up to 2 more monsters within 5 cells of its target',
          'autobonus3 "{}",1000,1,"HT_PHANTASMIC",EVENT;'),
@@ -336,6 +363,156 @@ if (.@target)
         event='if (getstatus(SC_SPEARQUICKEN))\n\tuniquecast "CR_HOLYCROSS", %s;' % lv('CR_HOLYCROSS'),
         kill='if (getstatus(SC_SPEARQUICKEN))\n\tsc_start SC_SPEARQUICKEN, getstatus(SC_SPEARQUICKEN, 5) + 5000, '
              'getstatus(SC_SPEARQUICKEN, 1);'),
+    # Bard
+    Unique(61133, 'Hearthsong Violin', 1901, 40, BARD_SONGS, 'Everyone sits a little closer when it plays.', [
+        ('While you perform, you and your party nearby recover 3% of HP and 2% of SP every 2 seconds',
+         on_skills(BARD_SONGS + ENSEMBLES)),
+        ('Unchained Serenade SP cost -30%', 'bonus2 bSkillUseSPrate,"BA_DISSONANCE",30;'),
+    ], [(7, 4, 7), (6, 4, 7), (10, 5, 10)],
+        event='if (!@hearthsong) {\n\t@hearthsong = 1;\n\taddtimer 2000, "Uniques::OnHearthsong";\n}',
+        labels=performance('OnHearthsong', 61133, '@hearthsong', 'Hearthsong Violin: while the wearer performs, they '
+                           'and their party nearby recover.', """.@n = callfunc("F_UniqueAllies", 7, .@ally);
+for (.@i = 0; .@i < .@n; .@i++)
+	percentheal 3, 2, .@ally[.@i];""")),
+
+    # Dancer
+    Unique(61134, 'Whirling Ribbon', 1950, 40, DANCER_DANCES, 'It never quite stops moving, even in the bag.', [
+        ('While you perform, a monster within 9 cells is struck by Slinging Arrow at your level (at least Lv 3) '
+         'every 2 seconds', on_skills(DANCER_DANCES + ENSEMBLES)),
+        ('Slinging Arrow damage +30%', 'bonus2 bSkillAtk,"DC_THROWARROW",30;'),
+    ], [(4, 4, 7), (7, 4, 7), (166, 5, 10)],
+        event='if (!@ribbondance) {\n\t@ribbondance = 1;\n\taddtimer 2000, "Uniques::OnRibbonDance";\n}',
+        labels=performance('OnRibbonDance', 61134, '@ribbondance', 'Whirling Ribbon: while the wearer performs, '
+                           'Slinging Arrow strikes a monster nearby.', """getmapxy(.@map$, .@x, .@y);
+.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 9);
+if (.@target)
+	uniquecast "DC_THROWARROW", %s, .@target;""" % lv('DC_THROWARROW', 3))),
+
+    # Monk
+    Unique(61135, 'Thousandfist Wraps', 1805, 40, ['MO_CHAINCOMBO', 'MO_COMBOFINISH'],
+           'The knuckles are worn smooth in a pattern of fours.', [
+        ('Raging Quadruple Blow summons a spirit sphere (up to 5)',
+         'autobonus3 "{}",1000,1,"MO_CHAINCOMBO",EVENT:1;'),
+        ('Raging Thrust ends in a Ki Explosion on its target, stunning the monsters around it',
+         'autobonus3 "{}",1000,1,"MO_COMBOFINISH",EVENT:2;'),
+        ('Raging Thrust SP cost -30%', 'bonus2 bSkillUseSPrate,"MO_COMBOFINISH",30;'),
+    ], [(3, 4, 7), (4, 4, 7), (16, 3, 6)],
+        event='''if (getarg(1) == 1) {
+	if (countspiritball() < 5)
+		addspiritball 1, 600000;
+} else
+	uniquecast "MO_BALKYOUNG", 1, @skilltarget;'''),
+    Unique(61136, "Orbcaster's Ring", 2601, 40, ['MO_FINGEROFFENSIVE', 'MO_CALLSPIRITS'],
+           'Five dents around the band, one for each sphere.', [
+        ('Throw Spirit Sphere also strikes up to 3 more monsters within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"MO_FINGEROFFENSIVE",EVENT:1;'),
+        ('Summon Spirit Sphere summons two', 'autobonus3 "{}",1000,1,"MO_CALLSPIRITS",EVENT:2;'),
+    ], [(3, 4, 7), (7, 4, 7), (17, 15, 25)],
+        event='''if (getarg(1) == 1)
+	callfunc "F_UniqueAreaCast", "MO_FINGEROFFENSIVE", %s,
+		@skillx, @skilly, 3, 3, @skilltarget;
+else if (countspiritball() < 5)
+	addspiritball 1, 600000;''' % lv('MO_FINGEROFFENSIVE')),
+
+    # Sage
+    Unique(61137, 'Tome of Hindsight', 1550, 40, ['SA_AUTOSPELL'], 'It reads ahead and casts what it finds.', [
+        ('Hindsight costs no SP', 'bonus2 bSkillUseSPrate,"SA_AUTOSPELL",100;'),
+        ('While Hindsight is on, attacks have a 10% chance to cast Fire Bolt, Cold Bolt and Lightning Bolt Lv 3 on '
+         'the target at once', 'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+    ], [(6, 4, 7), (4, 4, 7), (14, 5, 10)],
+        event='''if (!getstatus(SC_AUTOSPELL))
+	break;
+uniquecast "MG_FIREBOLT", 3;
+uniquecast "MG_COLDBOLT", 3;
+uniquecast "MG_LIGHTNINGBOLT", 3;'''),
+    Unique(61138, 'Elemental Crucible', 1552, 40, ['SA_FLAMELAUNCHER', 'SA_FROSTWEAPON', 'SA_LIGHTNINGLOADER',
+                                                  'SA_SEISMICWEAPON'],
+           'Pour anything into it and it comes out angrier.', [
+        ('Endow Blaze, Tsunami, Tornado and Quake also endow the weapons of your party nearby',
+         'autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER",EVENT:1;\nautobonus3 "{}",1000,1,"SA_FROSTWEAPON",EVENT:2;\n'
+         'autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER",EVENT:3;\nautobonus3 "{}",1000,1,"SA_SEISMICWEAPON",EVENT:4;'),
+        ('Damage against monsters of every element +5%', 'bonus2 bAddEle,Ele_All,5;'),
+    ], [(6, 4, 7), (7, 4, 7), (12, 10, 20)],
+        event='''setarray .@endow$, "", "SA_FLAMELAUNCHER", "SA_FROSTWEAPON", "SA_LIGHTNINGLOADER",
+	"SA_SEISMICWEAPON";
+.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	if (.@gid[.@i] != @skilltarget)
+		uniquecast .@endow$[getarg(1)], 5, .@gid[.@i];'''),
+    Unique(61139, 'Wayward Almanac', 1554, 45, ['SA_VOLCANO', 'SA_DELUGE', 'SA_VIOLENTGALE'],
+           'The weather in it changes when you turn the page.', [
+        ('Skills need no gemstones', 'bonus bNoGemStone;'),
+        ('Volcano, Deluge and Whirlwind follow you: for 20 seconds after you cast one, it moves under you every 4 '
+         'seconds', 'autobonus3 "{}",1000,1,"SA_VOLCANO",EVENT:1;\nautobonus3 "{}",1000,1,"SA_DELUGE",EVENT:2;\n'
+                    'autobonus3 "{}",1000,1,"SA_VIOLENTGALE",EVENT:3;'),
+    ], [(6, 4, 7), (5, 4, 7), (9, 5, 8)],
+        event='''setarray .@zone$, "", "SA_VOLCANO", "SA_DELUGE", "SA_VIOLENTGALE";
+@zoneskill$ = .@zone$[getarg(1)];
+@zonefollow = 5;
+deltimer "Uniques::OnZoneFollow";
+addtimer 4000, "Uniques::OnZoneFollow";''',
+        labels="""// Wayward Almanac: the wearer's Volcano, Deluge or Whirlwind moves under them.
+OnZoneFollow:
+	if (isdead() || !isequipped(61139) || @zonefollow <= 0)
+		end;
+	@zonefollow--;
+	getmapxy(.@map$, .@x, .@y);
+	uniquecastpos @zoneskill$, max(1, getskilllv(@zoneskill$)), .@x, .@y;
+	if (@zonefollow > 0)
+		addtimer 4000, "Uniques::OnZoneFollow";
+	end;"""),
+
+    # Alchemist
+    Unique(61140, 'Greenthumb Axe', 1301, 40, ['AM_CANNIBALIZE', 'AM_POTIONPITCHER'],
+           'Something always sprouts where it lands.', [
+        ('Kills have a 20% chance to sprout a plant that fights for you for 30 seconds (up to 4): a Mandragora, a '
+         'Flora or a Geographer as you level', None),
+        ('Aid Potion splashes, also restoring 5% of Max HP to you and your party nearby',
+         'autobonus3 "{}",1000,1,"AM_POTIONPITCHER",EVENT;'),
+    ], [(3, 4, 7), (6, 4, 7), (11, 15, 25)],
+        event='''.@n = callfunc("F_UniqueAllies", 7, .@ally);
+for (.@i = 0; .@i < .@n; .@i++)
+	percentheal 5, 0, .@ally[.@i];''',
+        kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueSummon", "@sprouts", 4,\n\t\t'
+             'BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;'),
+
+    # Rogue
+    Unique(61141, "Fleecer's Ring", 2611, 40, ['RG_STRIPWEAPON', 'RG_STRIPSHIELD', 'RG_STRIPARMOR', 'RG_STRIPHELM'],
+           'It has belonged to a great many people, briefly.', [
+        ('Divest skills also divest every monster within 2 cells of the target, and Mug the target',
+         'autobonus3 "{}",1000,1,"RG_STRIPWEAPON",EVENT:1;\nautobonus3 "{}",1000,1,"RG_STRIPSHIELD",EVENT:2;\n'
+         'autobonus3 "{}",1000,1,"RG_STRIPARMOR",EVENT:3;\nautobonus3 "{}",1000,1,"RG_STRIPHELM",EVENT:4;'),
+        ('Your own gear can\'t be divested', 'bonus bUnstripable;'),
+    ], [(7, 4, 7), (4, 4, 7), (243, 30, 60)],
+        event='''setarray .@divest$, "", "RG_STRIPWEAPON", "RG_STRIPSHIELD", "RG_STRIPARMOR", "RG_STRIPHELM";
+callfunc "F_UniqueAreaCast", .@divest$[getarg(1)], max(1, getskilllv(.@divest$[getarg(1)])),
+	@skillx, @skilly, 2, 8, @skilltarget;
+uniquecast "RG_STEALCOIN", %s, @skilltarget;''' % lv('RG_STEALCOIN', 5)),
+    Unique(61142, "Ambusher's Stiletto", 1216, 40, ['RG_RAID', 'TF_HIDING'], 'Strike, vanish, strike again.', [
+        ('Sightless Mind puts you back into Hiding', 'autobonus3 "{}",1000,1,"RG_RAID",EVENT;'),
+        ('Sightless Mind SP cost -30%', 'bonus2 bSkillUseSPrate,"RG_RAID",30;'),
+    ], [(4, 4, 7), (3, 4, 7), (24, 4, 8)],
+        event='if (!getstatus(SC_HIDING))\n\tuniquecast "TF_HIDING", 10, getcharid(3);'),
+
+    # Priest and Assassin skills only sets supported
+    Unique(61143, "Exorcist's Staff", 1617, 40, ['PR_TURNUNDEAD'], 'The dead hear it coming.', [
+        ('Turn Undead also strikes every monster within 3 cells of its target',
+         'autobonus3 "{}",1000,1,"PR_TURNUNDEAD",EVENT;'),
+        ('Turn Undead cast time -50%', 'bonus2 bCastrate,"PR_TURNUNDEAD",-50;'),
+        ('Magic damage against Undead monsters +15%', 'bonus2 bMagicAddRace,RC_Undead,15;'),
+    ], [(6, 4, 7), (8, 4, 7), (168, 8, 15)],
+        event=area('PR_TURNUNDEAD', lv('PR_TURNUNDEAD'), 3, 8)),
+    Unique(61144, 'Veil of the Unseen', 2505, 40, ['AS_CLOAKING'],
+           'You forget it is there, and so does everyone else.', [
+        ('Sonic Blow puts you back into Cloaking', 'autobonus3 "{}",1000,1,"AS_SONICBLOW",EVENT:1;'),
+        ('When hit below 50% HP, 15% chance to cast Cloaking Lv 10',
+         'autobonus2 "{}",150,1,BF_WEAPON|BF_MAGIC,EVENT:2;'),
+        ('Cloaking costs no SP', 'bonus2 bSkillUseSPrate,"AS_CLOAKING",100;'),
+    ], [(4, 4, 7), (22, 8, 15), (23, 3, 6)],
+        event='''if (getarg(1) == 2 && Hp * 2 >= MaxHp)
+	break;
+if (!getstatus(SC_CLOAKING))
+	uniquecast "AS_CLOAKING", 10, getcharid(3);'''),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.
@@ -366,4 +543,15 @@ TARGETS = {
     'Assassin': ['AS_CLOAKING', 'AS_SONICBLOW', 'AS_GRIMTOOTH', 'AS_VENOMDUST', 'AS_SPLASHER'],
     'Crusader': ['CR_SHIELDCHARGE', 'CR_SHIELDBOOMERANG', 'CR_REFLECTSHIELD', 'CR_HOLYCROSS', 'CR_GRANDCROSS',
                  'CR_SPEARQUICKEN'],
+    'Sage': ['SA_AUTOSPELL', 'SA_FLAMELAUNCHER', 'SA_FROSTWEAPON', 'SA_LIGHTNINGLOADER', 'SA_SEISMICWEAPON',
+             'SA_VOLCANO', 'SA_DELUGE', 'SA_VIOLENTGALE'],
+    'Bard': ['BA_MUSICALSTRIKE', 'BA_FROSTJOKER', 'BA_DISSONANCE', 'BA_WHISTLE', 'BA_ASSASSINCROSS', 'BA_POEMBRAGI',
+             'BA_APPLEIDUN'],
+    'Dancer': ['DC_THROWARROW', 'DC_SCREAM', 'DC_UGLYDANCE', 'DC_HUMMING', 'DC_DONTFORGETME', 'DC_FORTUNEKISS',
+               'DC_SERVICEFORYOU'],
+    'Monk': ['MO_INVESTIGATE', 'MO_FINGEROFFENSIVE', 'MO_EXTREMITYFIST', 'MO_CHAINCOMBO', 'MO_COMBOFINISH',
+             'MO_CALLSPIRITS'],
+    'Alchemist': ['AM_DEMONSTRATION', 'AM_ACIDTERROR', 'AM_CANNIBALIZE', 'AM_POTIONPITCHER'],
+    'Rogue': ['RG_BACKSTAP', 'RG_STEALCOIN', 'RG_RAID', 'RG_STRIPWEAPON', 'RG_STRIPSHIELD', 'RG_STRIPARMOR',
+              'RG_STRIPHELM'],
 }

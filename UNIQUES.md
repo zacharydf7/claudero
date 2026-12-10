@@ -64,7 +64,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Skill | Uniques |
 | --- | --- |
 | Steal | Light Fingers Glove |
-| Hiding | Shadowstitched Garb |
+| Hiding | Ambusher's Stiletto, Shadowstitched Garb |
 | Envenom | Mugger's Gauche |
 | Back Slide | Boots of the Hundred Steps |
 | Sand Attack | Desert Wind Kerchief |
@@ -123,7 +123,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Aspersio | Font Mace |
 | Lex Aeterna | Seal of Judgment |
 | Lex Divina | Cowl of the Silent Order |
-| Turn Undead | - |
+| Turn Undead | Exorcist's Staff |
 | Magnus Exorcismus | Gospel of Embers |
 
 ## Blacksmith
@@ -139,7 +139,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Cloaking | - |
+| Cloaking | Veil of the Unseen |
 | Sonic Blow | Nightfang, Ninefold Katar |
 | Grimtooth | Ninefold Katar |
 | Venom Dust | Plaguebearer's Katar |
@@ -155,3 +155,72 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Holy Cross | Bulwark of Dawn |
 | Grand Cross | Martyr's Cross |
 | Spear Quicken | Zealot's Partizan |
+
+## Sage
+
+| Skill | Uniques |
+| --- | --- |
+| Hindsight | Tome of Hindsight |
+| Endow Blaze | Elemental Crucible |
+| Endow Tsunami | Elemental Crucible |
+| Endow Tornado | Elemental Crucible |
+| Endow Quake | Elemental Crucible |
+| Volcano | Wayward Almanac |
+| Deluge | Wayward Almanac |
+| Whirlwind | Wayward Almanac |
+
+## Bard
+
+| Skill | Uniques |
+| --- | --- |
+| Melody Strike | Lullaby Harp |
+| Unbarring Octave | Lullaby Harp |
+| Unchained Serenade | Hearthsong Violin |
+| Perfect Tablature | Hearthsong Violin |
+| Impressive Riff | Hearthsong Violin |
+| Magic Strings | Hearthsong Violin |
+| Song of Lutie | Hearthsong Violin |
+
+## Dancer
+
+| Skill | Uniques |
+| --- | --- |
+| Slinging Arrow | Gale Dancer's Ribbon, Siren's Lash |
+| Dazzler | Siren's Lash |
+| Hip Shaker | Whirling Ribbon |
+| Focus Ballet | Whirling Ribbon |
+| Slow Grace | Whirling Ribbon |
+| Lady Luck | Whirling Ribbon |
+| Gypsy's Kiss | Whirling Ribbon |
+
+## Monk
+
+| Skill | Uniques |
+| --- | --- |
+| Occult Impaction | Stonefist |
+| Throw Spirit Sphere | Orbcaster's Ring |
+| Asura Strike | Asura's Grip |
+| Raging Quadruple Blow | Hundred-Palm Waghnak, Thousandfist Wraps |
+| Raging Thrust | Thousandfist Wraps |
+| Summon Spirit Sphere | Orbcaster's Ring |
+
+## Alchemist
+
+| Skill | Uniques |
+| --- | --- |
+| Bomb | Volatile Pestle |
+| Acid Terror | Volatile Pestle |
+| Summon Flora | Greenthumb Axe |
+| Aid Potion | Greenthumb Axe |
+
+## Rogue
+
+| Skill | Uniques |
+| --- | --- |
+| Back Stab | Veilpiercer |
+| Mug | Mugger's Gauche |
+| Sightless Mind | Ambusher's Stiletto |
+| Divest Weapon | Fleecer's Ring |
+| Divest Shield | Fleecer's Ring |
+| Divest Armor | Fleecer's Ring |
+| Divest Helm | Fleecer's Ring |

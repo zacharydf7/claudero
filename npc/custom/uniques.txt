@@ -193,6 +193,12 @@ OnNPCKillEvent:
 		if (getstatus(SC_SPEARQUICKEN))
 			sc_start SC_SPEARQUICKEN, getstatus(SC_SPEARQUICKEN, 5) + 5000, getstatus(SC_SPEARQUICKEN, 1);
 	}
+	// Greenthumb Axe
+	if (isequipped(61140)) {
+		if (rand(100) < 20)
+			callfunc "F_UniqueSummon", "@sprouts", 4,
+				BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;
+	}
 	// End of skill uniques' kills.
 
 	// Full sets (db/import/item_db.yml, IDs 62000-62999)
@@ -268,6 +274,42 @@ OnStormFollow:
 	uniquecastpos "MG_THUNDERSTORM", max(1, getskilllv("MG_THUNDERSTORM")), .@x, .@y;
 	if (@stormfollow > 0)
 		addtimer 1000, "Uniques::OnStormFollow";
+	end;
+
+// Hearthsong Violin: while the wearer performs, they and their party nearby recover.
+OnHearthsong:
+	if (isdead() || !isequipped(61133) || !getstatus(SC_DANCING)) {
+		@hearthsong = 0;
+		end;
+	}
+	.@n = callfunc("F_UniqueAllies", 7, .@ally);
+	for (.@i = 0; .@i < .@n; .@i++)
+		percentheal 3, 2, .@ally[.@i];
+	addtimer 2000, "Uniques::OnHearthsong";
+	end;
+
+// Whirling Ribbon: while the wearer performs, Slinging Arrow strikes a monster nearby.
+OnRibbonDance:
+	if (isdead() || !isequipped(61134) || !getstatus(SC_DANCING)) {
+		@ribbondance = 0;
+		end;
+	}
+	getmapxy(.@map$, .@x, .@y);
+	.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 9);
+	if (.@target)
+		uniquecast "DC_THROWARROW", max(3, getskilllv("DC_THROWARROW")), .@target;
+	addtimer 2000, "Uniques::OnRibbonDance";
+	end;
+
+// Wayward Almanac: the wearer's Volcano, Deluge or Whirlwind moves under them.
+OnZoneFollow:
+	if (isdead() || !isequipped(61139) || @zonefollow <= 0)
+		end;
+	@zonefollow--;
+	getmapxy(.@map$, .@x, .@y);
+	uniquecastpos @zoneskill$, max(1, getskilllv(@zoneskill$)), .@x, .@y;
+	if (@zonefollow > 0)
+		addtimer 4000, "Uniques::OnZoneFollow";
 	end;
 
 // End of skill uniques' labels.
@@ -408,6 +450,18 @@ OnInit:
 	.Rolls$[61130] = "4 4 7 3 4 7 164 8 15";
 	.Rolls$[61131] = "5 4 7 20 4 8 9 5 8";
 	.Rolls$[61132] = "3 4 7 4 4 7 17 15 30";
+	.Rolls$[61133] = "7 4 7 6 4 7 10 5 10";
+	.Rolls$[61134] = "4 4 7 7 4 7 166 5 10";
+	.Rolls$[61135] = "3 4 7 4 4 7 16 3 6";
+	.Rolls$[61136] = "3 4 7 7 4 7 17 15 25";
+	.Rolls$[61137] = "6 4 7 4 4 7 14 5 10";
+	.Rolls$[61138] = "6 4 7 7 4 7 12 10 20";
+	.Rolls$[61139] = "6 4 7 5 4 7 9 5 8";
+	.Rolls$[61140] = "3 4 7 6 4 7 11 15 25";
+	.Rolls$[61141] = "7 4 7 4 4 7 243 30 60";
+	.Rolls$[61142] = "4 4 7 3 4 7 24 4 8";
+	.Rolls$[61143] = "6 4 7 8 4 7 168 8 15";
+	.Rolls$[61144] = "4 4 7 22 8 15 23 3 6";
 	// End of skill uniques' rolls.
 	end;
 }
@@ -754,6 +808,103 @@ function	script	F_UniqueEvent	{
 			break;
 		if (getstatus(SC_SPEARQUICKEN))
 			uniquecast "CR_HOLYCROSS", max(1, getskilllv("CR_HOLYCROSS"));
+		break;
+	case 61133:	// Hearthsong Violin
+		if (@uniquecast)
+			break;
+		if (!@hearthsong) {
+			@hearthsong = 1;
+			addtimer 2000, "Uniques::OnHearthsong";
+		}
+		break;
+	case 61134:	// Whirling Ribbon
+		if (@uniquecast)
+			break;
+		if (!@ribbondance) {
+			@ribbondance = 1;
+			addtimer 2000, "Uniques::OnRibbonDance";
+		}
+		break;
+	case 61135:	// Thousandfist Wraps
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1) {
+			if (countspiritball() < 5)
+				addspiritball 1, 600000;
+		} else
+			uniquecast "MO_BALKYOUNG", 1, @skilltarget;
+		break;
+	case 61136:	// Orbcaster's Ring
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 1)
+			callfunc "F_UniqueAreaCast", "MO_FINGEROFFENSIVE", max(1, getskilllv("MO_FINGEROFFENSIVE")),
+				@skillx, @skilly, 3, 3, @skilltarget;
+		else if (countspiritball() < 5)
+			addspiritball 1, 600000;
+		break;
+	case 61137:	// Tome of Hindsight
+		if (@uniquecast)
+			break;
+		if (!getstatus(SC_AUTOSPELL))
+			break;
+		uniquecast "MG_FIREBOLT", 3;
+		uniquecast "MG_COLDBOLT", 3;
+		uniquecast "MG_LIGHTNINGBOLT", 3;
+		break;
+	case 61138:	// Elemental Crucible
+		if (@uniquecast)
+			break;
+		setarray .@endow$, "", "SA_FLAMELAUNCHER", "SA_FROSTWEAPON", "SA_LIGHTNINGLOADER",
+			"SA_SEISMICWEAPON";
+		.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (.@gid[.@i] != @skilltarget)
+				uniquecast .@endow$[getarg(1)], 5, .@gid[.@i];
+		break;
+	case 61139:	// Wayward Almanac
+		if (@uniquecast)
+			break;
+		setarray .@zone$, "", "SA_VOLCANO", "SA_DELUGE", "SA_VIOLENTGALE";
+		@zoneskill$ = .@zone$[getarg(1)];
+		@zonefollow = 5;
+		deltimer "Uniques::OnZoneFollow";
+		addtimer 4000, "Uniques::OnZoneFollow";
+		break;
+	case 61140:	// Greenthumb Axe
+		if (@uniquecast)
+			break;
+		.@n = callfunc("F_UniqueAllies", 7, .@ally);
+		for (.@i = 0; .@i < .@n; .@i++)
+			percentheal 5, 0, .@ally[.@i];
+		break;
+	case 61141:	// Fleecer's Ring
+		if (@uniquecast)
+			break;
+		setarray .@divest$, "", "RG_STRIPWEAPON", "RG_STRIPSHIELD", "RG_STRIPARMOR", "RG_STRIPHELM";
+		callfunc "F_UniqueAreaCast", .@divest$[getarg(1)], max(1, getskilllv(.@divest$[getarg(1)])),
+			@skillx, @skilly, 2, 8, @skilltarget;
+		uniquecast "RG_STEALCOIN", max(5, getskilllv("RG_STEALCOIN")), @skilltarget;
+		break;
+	case 61142:	// Ambusher's Stiletto
+		if (@uniquecast)
+			break;
+		if (!getstatus(SC_HIDING))
+			uniquecast "TF_HIDING", 10, getcharid(3);
+		break;
+	case 61143:	// Exorcist's Staff
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "PR_TURNUNDEAD", max(1, getskilllv("PR_TURNUNDEAD")),
+			@skillx, @skilly, 3, 8, @skilltarget;
+		break;
+	case 61144:	// Veil of the Unseen
+		if (@uniquecast)
+			break;
+		if (getarg(1) == 2 && Hp * 2 >= MaxHp)
+			break;
+		if (!getstatus(SC_CLOAKING))
+			uniquecast "AS_CLOAKING", 10, getcharid(3);
 		break;
 	// End of skill uniques' events.
 	}
