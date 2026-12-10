@@ -118,7 +118,8 @@ to the next, so a new player always knows where to go and never has to look up a
 
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops, crafting and the Card Fuser around one plaza, and leads out through Greenwood
-  Road, Spore Hollow (with Rotwood Den off it), Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
+  Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows. Every exit a minimap marks leads
+  somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.

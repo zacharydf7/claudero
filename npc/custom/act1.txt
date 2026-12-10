@@ -4,7 +4,9 @@
 //= (deploy/maps.py), so the official NPCs, warps and spawns of the original stay where they are. The camp's NPCs live
 //= in their own files (starter_camp.txt, jobmaster.txt, healer.txt, crafting.txt, fusion.txt and marks.txt).
 //=
-//= Hunter's Rest > Greenwood Road > Spore Hollow (> Rotwood Den) > Wolfrun Hills > Haunted Woods > Moonlit Hollows
+//= Hunter's Rest > Greenwood Road > Spore Hollow > Wolfrun Hills > Haunted Woods > Moonlit Hollows, with side ways:
+//= Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills, Greenwood Road's south edge leads into the
+//= Haunted Woods, and the camp's cave into the Moonlit Hollows once a player has found them.
 //============================================================
 
 a1_camp	mapflag	town
@@ -20,7 +22,8 @@ a1_dun02	mapflag	loadevent
 a1_dun03	mapflag	loadevent
 
 //===== Warps ================================================
-// Each pair sits where the original map's own warp to that side was, with the same size.
+// Each warp sits where the original map's own warp was, with the same size, so every exit the minimaps mark leads
+// somewhere. Where the originals' neighbors aren't part of the act, exits are paired across the act instead.
 
 a1_camp,81,18,0	warp	a1_camp_fild01	5,2,a1_fild01,22,75
 a1_fild01,17,75,0	warp	a1_fild01_camp	1,1,a1_camp,81,22
@@ -28,18 +31,37 @@ a1_fild01,262,91,0	warp	a1_fild01_fild02	2,4,a1_fild02,373,201
 a1_fild02,379,201,0	warp	a1_fild02_fild01	2,6,a1_fild01,256,91
 a1_fild02,13,152,0	warp	a1_fild02_den	2,7,a1_den,32,168
 a1_den,32,172,0	warp	a1_den_fild02	3,1,a1_fild02,19,152
+a1_den,183,8,0	warp	a1_den_fild03	4,2,a1_fild03,19,175
+a1_fild03,16,175,0	warp	a1_fild03_den	2,4,a1_den,183,11
+// The road north, to Payon on the original, leads back to camp.
+a1_fild02,333,360,0	warp	a1_fild02_camp	5,3,a1_camp,81,22
 a1_fild02,278,14,0	warp	a1_fild02_fild03	13,2,a1_fild03,83,382
 a1_fild03,83,386,0	warp	a1_fild03_fild02	13,2,a1_fild02,278,18
 a1_fild02,353,14,0	warp	a1_fild02_fild03b	20,3,a1_fild03,160,381
 a1_fild03,167,390,0	warp	a1_fild03_fild02b	20,3,a1_fild02,353,18
 a1_fild03,284,108,0	warp	a1_fild03_fild04	2,7,a1_fild04,22,200
 a1_fild04,16,200,0	warp	a1_fild04_fild03	3,3,a1_fild03,278,108
+a1_fild03,134,16,0	warp	a1_fild03_fild04b	5,2,a1_fild04,164,20
+a1_fild04,163,17,0	warp	a1_fild04_fild03b	5,2,a1_fild03,134,19
+a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
+a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,21,183
 a1_dun01,21,186,0	warp	a1_dun01_fild04	2,2,a1_fild04,376,290
 a1_dun01,184,33,0	warp	a1_dun01_dun02	2,7,a1_dun02,19,33
 a1_dun02,15,33,0	warp	a1_dun02_dun01	2,6,a1_dun01,181,33
 a1_dun02,286,25,0	warp	a1_dun02_dun03	2,7,a1_dun03,19,63
 a1_dun03,16,63,0	warp	a1_dun03_dun02	2,7,a1_dun02,283,28
+
+// The camp's cave, the way into the Moonlit Hollows on the original map, opens once the account has been there
+// (#A1Hollows, set by Act 1 below), as a shortcut back.
+a1_camp,36,131,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
+OnTouch:
+	if (#A1Hollows)
+		warp "a1_dun01", 21, 183;
+	else
+		dispbottom "Something stirs deep in the cave. Find the Moonlit Hollows through the Haunted Woods first.";
+	end;
+}
 
 //===== Spawns ===============================================
 
@@ -123,6 +145,8 @@ OnPCLoadMapEvent:
 	if (.@map$ == @a1_area$)
 		end;
 	@a1_area$ = .@map$;
+	if (.@map$ == "a1_dun01")
+		#A1Hollows = 1;
 	.@i = inarray($@A1Maps$, .@map$);
 	if (.@i < 0)
 		end;
