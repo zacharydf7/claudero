@@ -77,3 +77,12 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - ARPG ideas in the spirit of Diablo 2 are welcome: random affixes on drops, elite and champion monsters, uniques
   and sets, reusing existing sprites rather than needing new art.
 - Each such feature should be playable on its own, so it can be tried and tuned before the next one.
+
+## Ideas
+
+Not built yet; noted so they aren't lost.
+
+- Map juicing, like Path of Exile's map device or Diablo 2 Resurrected's Terror Zones: an NPC where players spend
+  Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
+  one monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could
+  rotate a boosted map every hour.
