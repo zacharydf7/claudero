@@ -134,12 +134,12 @@ a1_den,0,0	monster	Spore	1014,20
 a1_den,0,0	monster	Andre	1095,15
 a1_den,0,0	monster	Steel Chonchon	1042,10
 
-// Wolfrun Hills (15-25), with a Vagabond Wolf every 30 to 40 minutes.
+// Wolfrun Hills (15-25), with the Pack Leader (db/import/mob_db.yml) every 30 to 40 minutes.
 a1_fild03,0,0	monster	Wolf	1013,40
 a1_fild03,0,0	monster	Boa	1025,25
 a1_fild03,0,0	monster	Smokie	1056,25
 a1_fild03,0,0	monster	Bigfoot	1060,15
-a1_fild03,0,0	monster	Vagabond Wolf	1092,1,1800000,600000
+a1_fild03,0,0	monster	Pack Leader	31002,1,1800000,600000
 
 // Haunted Woods (18-26)
 a1_fild04,0,0	monster	Elder Willow	1033,30

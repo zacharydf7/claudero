@@ -1202,3 +1202,54 @@ Body:
       - Item: Moonlight_Flower_Card
         Rate: 1
         StealProtected: true
+  # The Pack Leader (npc/custom/act1.txt and act1_quests.txt): the Vagabond Wolf made fit for one player in the middle
+  # of the act. It has about half the HP, comes with four Wolves and howls for two more at half HP, and never teleports
+  # away or keeps refilling its pack (mob_skill_db.txt).
+  - Id: 31002
+    AegisName: A1_PACK_LEADER
+    Name: Pack Leader
+    Level: 24
+    Hp: 7000
+    BaseExp: 600
+    JobExp: 400
+    Attack: 135
+    Attack2: 159
+    Defense: 10
+    Str: 57
+    Agi: 45
+    Vit: 48
+    Int: 20
+    Dex: 50
+    Luk: 65
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1048
+    AttackMotion: 648
+    ClientAttackMotion: 216
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Western_Grace
+        Rate: 200
+      - Item: Claw_Of_Wolves
+        Rate: 8000
+      - Item: Golden_Jewel
+        Rate: 1500
+      - Item: Star_Dust_Blade
+        Rate: 100
+      - Item: Angel's_Warmth
+        Rate: 1000
+      - Item: Red_Jewel
+        Rate: 10
+      - Item: Monster_Juice
+        Rate: 50
+      - Item: Vagabond_Wolf_Card
+        Rate: 1
+        StealProtected: true

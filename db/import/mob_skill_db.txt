@@ -150,3 +150,11 @@
 31001,Moonlit Lady@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,1110,,,,,,
 31001,Moonlit Lady@NPC_SUMMONSLAVE,attack,196,2,10000,700,30000,no,self,slavele,1,1110,,,,,,
 31001,Moonlit Lady@NPC_CALLSLAVE,attack,352,1,10000,0,30000,yes,self,always,0,,,,,,,
+
+// Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, four Wolves on spawn and one howl for two
+// more at half HP. No teleport when it can't reach its attacker, and no refills.
+31002,Pack Leader@NPC_COMBOATTACK,attack,171,1,500,700,5000,no,target,always,0,,,,,,6,
+31002,Pack Leader@NPC_EMOTION,chase,197,1,2000,0,5000,yes,self,always,0,27,,,,,,
+31002,Pack Leader@NPC_GROUNDATTACK,attack,185,3,500,500,5000,no,target,always,0,,,,,,6,
+31002,Pack Leader@NPC_SUMMONSLAVE,idle,196,4,10000,0,0,no,self,onspawn,0,1013,,,,,27,
+31002,Pack Leader@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,1013,,,,,27,

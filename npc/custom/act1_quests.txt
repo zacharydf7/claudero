@@ -249,7 +249,7 @@ function	script	F_A1Unique	{
 	return;
 }
 
-// The Pack Leader: where the camp's hunter fell, a player on the quest can draw out a Vagabond Wolf with its pack.
+// The Pack Leader: where the camp's hunter fell, a player on the quest can draw out the Pack Leader with its pack.
 a1_fild03,140,215,4	script	Fallen Hunter	4_M_DSTMANDEAD,{
 	if (checkquest(90003) != 1 || checkquest(90003, HUNTING) == 2) {
 		mes "A hunter from the camp lies here, torn by wolves.";
@@ -264,9 +264,9 @@ a1_fild03,140,215,4	script	Fallen Hunter	4_M_DSTMANDEAD,{
 	if (select("Wait for the wolves:Leave") == 2)
 		close;
 	close2;
-	monster "a1_fild03", 140, 220, "Pack Leader", 1092, 1;
+	// It brings its own pack (db/import/mob_skill_db.txt).
+	monster "a1_fild03", 140, 220, "--ja--", 31002, 1;
 	.Leader = $@mobid[0];
-	monster "a1_fild03", 140, 220, "--ja--", 1013, 4;
 	unittalk .Leader, "Pack Leader : Awoooo!";
 	end;
 

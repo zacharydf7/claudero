@@ -69,7 +69,7 @@ Body:
   - Id: 90003
     Title: The Pack Leader
     Targets:
-      - Mob: VAGABOND_WOLF
+      - Mob: A1_PACK_LEADER
         Count: 1
   - Id: 90004
     Title: Beneath the Woods

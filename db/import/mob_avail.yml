@@ -127,3 +127,5 @@ Header:
 Body:
   - Mob: A1_MOONLIT_LADY
     Sprite: MOONLIGHT
+  - Mob: A1_PACK_LEADER
+    Sprite: VAGABOND_WOLF
