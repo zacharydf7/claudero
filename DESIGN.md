@@ -200,6 +200,26 @@ Difficulty as places rather than a game-wide setting: harder versions of familia
 - Open questions: open at any level or unlocked; whether death in Hell costs more; a few showcase maps or eventually
   every major one.
 
+### Alts and account progression
+
+Making another character should pay off: trying another class, gearing a second character separately or running a
+different build should feed the account, and finishing a lot on a main should leave reasons to start again. A player
+who sticks to one character shouldn't feel punished, so the rewards add to play rather than gate it. To be discussed
+in depth; a few starting points:
+
+- Class mastery: taking a class to a milestone (job change, level 99) grants every character on the account a small
+  permanent bonus of that class's flavor, so having one of each class adds up.
+- Legacy: account-wide points from milestones on any character (an act boss's first kill, a set completed, a unique
+  found for the first time), spent on account perks such as storage space, experience for characters below the
+  account's highest level, or a better start for new characters.
+- Collections: an account-wide log of uniques, set pieces and cards found, with rewards for filling it in; the
+  reliquary could keep learned mechanics account-wide.
+- Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
+- Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
+  done them.
+- Open questions: what is account-wide and what stays per character, how large account bonuses get, and whether loot
+  can move between characters freely (shared storage already allows it).
+
 ### Endgame
 
 - Waystones and a map device, like Path of Exile's maps: waystones of a map and a tier drop from elites and MVPs, and
