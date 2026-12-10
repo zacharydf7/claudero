@@ -1,0 +1,132 @@
+//===== Uniques ==============================================
+//= Each unique's rolled bonuses: random options with a range per unique, on top of the fixed bonuses in its item
+//= script (db/import/item_db.yml), so no two copies are quite the same. Drops and the Gambler roll them with
+//= F_RollUnique, and the Artificer's Radiant Shard rerolls them. A unique that has none (from the Cash Shop or @item)
+//= rolls them when it's first equipped: its OnEquipScript starts OnRollEquipped, since changing an item's bonuses
+//= re-equips it.
+//============================================================
+
+-	script	Uniques	-1,{
+OnRollEquipped:
+	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
+		EQI_HEAD_MID, EQI_HEAD_LOW;
+	for (.@s = 0; .@s < getarraysize(.@slots); .@s++) {
+		.@item = getequipid(.@slots[.@s]);
+		if (.@item < 61000 || .@item >= 62000 || .Rolls$[.@item] == ""
+			|| getequiprandomoption(.@slots[.@s], 0, ROA_ID) != 0)
+			continue;
+		deletearray .@id;
+		deletearray .@value;
+		callfunc "F_RollUnique", .@item, .@id, .@value;
+		for (.@i = 0; .@i < getarraysize(.@id); .@i++)
+			setrandomoption(.@slots[.@s], .@i, .@id[.@i], .@value[.@i], 0);
+	}
+	end;
+
+OnInit:
+	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
+	.Rolls$[61001] = "4 3 5 22 8 15 1 100 250";
+	.Rolls$[61002] = "244 40 60 243 80 120 8 4 7";
+	.Rolls$[61003] = "9 8 12 5 3 6 21 3 5";
+	.Rolls$[61004] = "3 4 7 17 15 25 16 3 6";
+	.Rolls$[61005] = "6 4 7 7 3 5 14 5 8";
+	.Rolls$[61006] = "6 4 7 14 5 10 170 5 8";
+	.Rolls$[61007] = "3 4 7 17 15 30 158 8 12";
+	.Rolls$[61008] = "7 4 7 166 5 10 18 10 20";
+	.Rolls$[61009] = "8 4 8 24 4 8 11 15 25";
+	.Rolls$[61010] = "1 150 300 11 15 25 20 2 4";
+	.Rolls$[61011] = "8 8 12 24 6 10 243 30 60";
+	.Rolls$[61012] = "4 4 7 22 8 15 23 2 4";
+	.Rolls$[61013] = "5 4 7 9 6 10 220 5 8";
+	.Rolls$[61014] = "5 3 6 1 200 400 20 2 4";
+	.Rolls$[61015] = "4 4 7 164 10 20 16 3 6";
+	.Rolls$[61016] = "3 4 7 17 15 25 9 5 8";
+	.Rolls$[61017] = "6 4 7 10 8 12 12 20 30";
+	.Rolls$[61018] = "9 6 10 10 6 10 11 20 35 5 3 5";
+	.Rolls$[61019] = "242 8 12 244 10 20 243 20 40 1 150 300";
+	.Rolls$[61020] = "21 4 7 6 3 5 10 5 8";
+	.Rolls$[61021] = "4 4 7 7 3 5 243 30 60";
+	.Rolls$[61022] = "6 3 6 2 60 120 12 15 25";
+	.Rolls$[61023] = "3 3 6 5 3 6 1 100 250";
+	.Rolls$[61024] = "7 4 7 4 3 5 243 30 60";
+	.Rolls$[61025] = "3 4 7 17 15 25 24 3 5";
+	.Rolls$[61026] = "6 3 6 8 3 6 168 8 15";
+	.Rolls$[61027] = "4 4 7 22 8 15 23 2 4";
+	.Rolls$[61028] = "8 3 6 1 100 200 244 8 15";
+	.Rolls$[61029] = "7 3 6 18 10 20 24 3 6";
+	.Rolls$[61030] = "7 3 6 6 3 6 243 20 50";
+	.Rolls$[61031] = "6 3 6 19 10 20 12 10 20";
+	.Rolls$[61032] = "5 3 6 9 4 8 30 15 25";
+	.Rolls$[61033] = "6 5 8 14 6 10 222 10 15";
+	.Rolls$[61034] = "6 4 7 14 5 10 170 5 10";
+	.Rolls$[61035] = "4 5 8 164 10 20 17 20 35";
+	.Rolls$[61036] = "3 5 8 17 20 35 159 8 15";
+	.Rolls$[61037] = "3 4 7 17 15 30 18 8 15";
+	.Rolls$[61038] = "5 4 7 9 5 10 20 2 5";
+	.Rolls$[61039] = "3 3 6 6 3 6 168 8 15";
+	.Rolls$[61040] = "3 4 7 4 4 7 17 15 25";
+	.Rolls$[61041] = "8 6 10 7 4 7 166 5 10";
+	.Rolls$[61042] = "8 4 7 243 50 100 3 4 7";
+	.Rolls$[61043] = "5 4 7 1 150 300 20 2 4";
+	.Rolls$[61044] = "3 6 10 17 25 40 24 4 8";
+	.Rolls$[61045] = "3 5 8 4 5 8 17 20 35";
+	.Rolls$[61046] = "4 5 9 7 4 7 164 10 20";
+	.Rolls$[61047] = "7 6 10 4 4 7 13 4 8";
+	.Rolls$[61048] = "6 4 7 7 4 7 16 4 8";
+	.Rolls$[61049] = "4 5 8 7 4 7 16 4 8";
+	.Rolls$[61050] = "6 6 10 10 6 10 19 20 35";
+	.Rolls$[61051] = "6 5 8 168 8 15 12 15 25";
+	.Rolls$[61052] = "3 5 8 10 8 12 12 20 30";
+	.Rolls$[61053] = "3 5 9 17 25 40 7 3 6";
+	.Rolls$[61054] = "5 5 8 9 8 12 220 5 10";
+	.Rolls$[61055] = "6 5 8 10 8 12 21 3 6";
+	.Rolls$[61056] = "4 6 9 22 15 25 24 3 6";
+	.Rolls$[61057] = "4 4 7 7 5 8 22 10 20";
+	.Rolls$[61058] = "5 5 8 1 300 600 20 3 6";
+	.Rolls$[61059] = "6 4 7 21 5 8 10 5 10";
+	.Rolls$[61060] = "5 5 8 1 400 700 20 3 6";
+	.Rolls$[61061] = "9 6 10 5 3 6";
+	.Rolls$[61062] = "22 10 20 9 5 8 5 3 6";
+	.Rolls$[61063] = "3 4 7 17 15 30 11 15 25";
+	.Rolls$[61064] = "7 5 8 8 4 7 166 5 10";
+	.Rolls$[61065] = "6 5 8 14 5 10 170 5 10";
+	.Rolls$[61066] = "6 4 7 9 5 8 14 4 8";
+	.Rolls$[61067] = "4 4 7 7 4 7 16 4 8";
+	.Rolls$[61068] = "3 5 8 17 20 35 11 15 25";
+	.Rolls$[61069] = "6 4 7 7 4 7 4 3 6";
+	.Rolls$[61070] = "4 4 7 7 4 7 22 8 15";
+	.Rolls$[61071] = "3 4 7 5 4 7 17 15 30";
+	.Rolls$[61072] = "4 4 7 3 4 7 164 8 15";
+	.Rolls$[61073] = "3 4 7 5 4 7 17 15 30";
+	.Rolls$[61074] = "6 4 7 21 3 6 2 60 120";
+	.Rolls$[61075] = "4 4 7 9 5 8 22 8 15";
+	.Rolls$[61076] = "6 5 8 10 6 10 168 8 15";
+	.Rolls$[61077] = "3 4 7 17 15 30 18 8 15";
+	.Rolls$[61078] = "6 4 7 7 3 6 2 60 120";
+	.Rolls$[61079] = "5 4 7 9 6 10 220 4 8";
+	end;
+}
+
+// F_RollUnique <unique>, <ids>, <values>: fills the arrays with the unique's rolled bonuses and returns how many.
+function	script	F_RollUnique	{
+	.@rolls$ = getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), getarg(0));
+	if (.@rolls$ == "")
+		return 0;
+	explode(.@part$, .@rolls$, " ");
+	.@count = getarraysize(.@part$) / 3;
+	for (.@i = 0; .@i < .@count; .@i++) {
+		set getelementofarray(getarg(1), .@i), atoi(.@part$[.@i * 3]);
+		set getelementofarray(getarg(2), .@i), rand(atoi(.@part$[.@i * 3 + 1]), atoi(.@part$[.@i * 3 + 2]));
+	}
+	return .@count;
+}
+
+// F_GetUnique <item>: gives the attached player a unique or set item, unidentified, with its rolled bonuses if it
+// has any.
+function	script	F_GetUnique	{
+	if (callfunc("F_RollUnique", getarg(0), .@id, .@value))
+		getitem3 getarg(0), 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+	else
+		getitem2 getarg(0), 1, 0, 0, 0, 0, 0, 0, 0;
+	return;
+}

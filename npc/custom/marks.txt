@@ -76,7 +76,7 @@ prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
 			close;
 		}
 		#CASHPOINTS -= .MarksPrice;
-		getitem2 .@item, 1, 0, 0, 0, 0, 0, 0, 0;
+		callfunc "F_GetUnique", .@item;
 		specialeffect2 EF_COIN;
 		mes "Done. Take it to a Magnifier and see what luck you have.";
 		mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks left.";
@@ -126,7 +126,7 @@ prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
 	}
 	Zeny -= .@price;
 	if (.@rare) {
-		getitem2 .@item, 1, 0, 0, 0, 0, 0, 0, 0;
+		callfunc "F_GetUnique", .@item;
 		if (.@item >= 62000)
 			announce strcharinfo(0) + " won a set item from the Gambler: " + getitemname(.@item) + "!", bc_all, 0x40D080;
 		else
@@ -142,7 +142,7 @@ prontera,168,190,3	script	Gambler#camp	4_M_ROGUE,{
 		if (.@count == 0)
 			getitem2 .@item, 1, 0, 0, 0, 0, 0, 0, 0;
 		else {
-			callfunc "F_AddBonuses", getiteminfo(.@item, ITEMINFO_TYPE) == IT_WEAPON, .@id, .@value, .@count;
+			callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
 			getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 		}
 	}

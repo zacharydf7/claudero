@@ -59,17 +59,39 @@ Body:
         Price: 100
       - Item: Coinsplitter
         Price: 150
+      - Item: Duelists_Rapier
+        Price: 150
       - Item: Hundred_Palm_Waghnak
+        Price: 150
+      - Item: Ironwood_Staff
         Price: 150
       - Item: Censer_Of_Faithful
         Price: 200
+      - Item: Gravediggers_Chain
+        Price: 200
+      - Item: Ninefold_Katar
+        Price: 200
       - Item: Prismatic_Codex
+        Price: 200
+      - Item: Wardens_Glaive
         Price: 200
       - Item: Wyrmspine_Pike
         Price: 200
+      - Item: Butchers_Cleaver
+        Price: 250
+      - Item: Choirmasters_Lute
+        Price: 250
       - Item: Falconers_Gakkung
         Price: 250
+      - Item: Gale_Dancers_Ribbon
+        Price: 250
+      - Item: Hunters_Moon
+        Price: 250
       - Item: Nightfang
+        Price: 250
+      - Item: Stonefist
+        Price: 250
+      - Item: Whispering_Grimoire
         Price: 250
       - Item: Ruinous_Claymore
         Price: 300
@@ -132,8 +154,16 @@ Body:
         Price: 150
       - Item: Plague_Doctors_Mask
         Price: 150
+      - Item: Silent_Order_Cowl
+        Price: 200
+      - Item: Hundred_Steps_Boots
+        Price: 250
       - Item: Bulwark_Of_Dawn
         Price: 250
+      - Item: Exiles_Plate
+        Price: 250
+      - Item: Mitre_Of_Absolution
+        Price: 300
       - Item: Ironbound_Mail
         Price: 350
       - Item: Mantle_Of_Ash
@@ -166,6 +196,10 @@ Body:
       - Item: Rosary_Of_Mercy
         Price: 200
       - Item: Bloodthirst_Band
+        Price: 300
+      - Item: Starlight_Pendant
+        Price: 300
+      - Item: Warlords_Ring
         Price: 300
       - Item: Heart_Of_Mountain
         Price: 450

@@ -31,6 +31,9 @@ and exciting to see.
 - Better tiers get steeply rarer, so a good roll or a named item stands out.
 - A small set of chase items (uniques, top-tier rolls, the rarest cards) stays very rare on purpose. They give a
   reason to farm specific monsters and maps, and finding one should be memorable.
+- A unique should be worth equipping when it drops: a signature power (a skill bonus, an autocast, an immunity) plus
+  stats big enough to matter, since a stat point or two does little in RO. Its stats roll within ranges, like Diablo
+  2's, so a second copy can still be an upgrade, and a Radiant Shard rerolls them.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
@@ -106,8 +109,8 @@ Runewords give common cards a purpose and give players recipes to work toward, l
 Not built yet; noted so they aren't lost.
 
 - Itemization plans, in this order: charms in the shadow gear slots (the server supports them; the client needs a
-  test), uniques whose bonuses roll within a range, a corruption shard that either pushes an item past the normal
-  limits or locks it, and armor runewords (a socketing service first).
+  test), a corruption shard that either pushes an item past the normal limits or locks it, and armor runewords (a
+  socketing service first).
 - Map juicing, like Path of Exile's map device or Diablo 2 Resurrected's Terror Zones: an NPC where players spend
   Marks or shards to boost a map for everyone for a while (experience, drops, elite chance, extra monster spawns, or
   one monster type), announced to the server. Personal boosts fit better as consumable scrolls. A free version could

@@ -682,8 +682,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bSpeedRate,25;
-      bonus bFlee,5;
       skill "AL_TELEPORT",1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61002
     AegisName: Prospectors_Hood
     Name: Prospector's Hood
@@ -697,10 +699,9 @@ Body:
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
-    # Also +100% Zeny Find and +50% Item Find for npc/custom/loot.txt's drops, which it adds there.
-    Script: |
-      bonus bLuk,3;
-      bonus2 bDropAddRace,RC_All,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61003
     AegisName: Jellyheart_Ribbon
     Name: Jellyheart Ribbon
@@ -717,9 +718,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMdef,3;
-      bonus bMaxHPrate,10;
-      bonus bHPGainValue,15;
       bonus bAddItemHealRate,50;
+      bonus bHPGainValue,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61004
     AegisName: Brawlers_Club
     Name: Brawler's Club
@@ -751,7 +754,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bSplashRange,1;
-      bonus bStr,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61005
     AegisName: Emberfang
     Name: Emberfang
@@ -790,8 +795,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,2;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61006
     AegisName: Twinspark_Rod
     Name: Twinspark Rod
@@ -821,8 +828,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMatkRate,15;
-      bonus2 bSkillAtk,"MG_FIREBOLT",25;
+      bonus2 bSkillAtk,"MG_FIREBOLT",40;
       bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_FIREBOLT",5,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61007
     AegisName: Headsmans_Axe
     Name: Headsman's Axe
@@ -855,6 +865,9 @@ Body:
     Script: |
       bonus2 bSkillAtk,"SM_BASH",100;
       bonus4 bAutoSpellOnSkill,"SM_BASH","SM_MAGNUM",5,200;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61008
     AegisName: Echo_Bow
     Name: Echo Bow
@@ -879,8 +892,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bSkillAtk,"AC_DOUBLE",30;
+      bonus2 bSkillAtk,"AC_DOUBLE",50;
       bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_SHOWER",5,250;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61009
     AegisName: Paring_Knife
     Name: Grandmother's Paring Knife
@@ -919,8 +935,12 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bBaseAtk,5;
-      bonus2 bAddRace,RC_Plant,20;
+      bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Plant,40;
+      bonus2 bAddRace,RC_Insect,40;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61010
     AegisName: Many_Washes_Shirt
     Name: Shirt of Many Washes
@@ -935,8 +955,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAllStats,1;
-      bonus bMaxHP,30;
+      bonus bAllStats,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61011
     AegisName: Gamblers_Brim
     Name: Gambler's Brim
@@ -952,9 +974,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,7;
-      bonus bCritical,5;
+      bonus bCritAtkRate,20;
       bonus bHit,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61012
     AegisName: Featherweight_Bandana
     Name: Featherweight Bandana
@@ -970,8 +994,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
-      bonus bAspdRate,5;
+      bonus bAspdRate,8;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61013
     AegisName: Thornhide_Jacket
     Name: Thornhide Jacket
@@ -986,8 +1012,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bVit,2;
-      bonus bShortWeaponDamageReturn,10;
+      bonus bShortWeaponDamageReturn,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61014
     AegisName: Sentinels_Guard
     Name: Sentinel's Guard
@@ -1004,7 +1032,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_All,10;
-      bonus3 bAutoSpellWhenHit,"SM_ENDURE",1,30;
+      bonus3 bAutoSpellWhenHit,"SM_ENDURE",1,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61015
     AegisName: Cutthroats_Cutter
     Name: Cutthroat's Cutter
@@ -1044,7 +1075,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bCritical,10;
-      bonus bDoubleRate,10;
+      bonus bDoubleRate,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61016
     AegisName: Taunting_Falchion
     Name: Taunting Falchion
@@ -1075,8 +1109,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bBaseAtk,10;
-      bonus3 bAutoSpell,"SM_PROVOKE",5,50;
+      bonus bBaseAtk,20;
+      bonus3 bAutoSpell,"SM_PROVOKE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61017
     AegisName: Pilgrims_Muffler
     Name: Pilgrim's Muffler
@@ -1095,9 +1132,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMaxSPrate,10;
-      bonus bSPrecovRate,20;
-      skill "AL_HEAL",1;
+      skill "AL_HEAL",3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61018
     AegisName: Long_Road_Shoes
     Name: Shoes of the Long Road
@@ -1116,9 +1154,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMaxHPrate,5;
-      bonus bMaxSPrate,5;
-      bonus bHPrecovRate,20;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61019
     AegisName: Cartographers_Coat
     Name: Cartographer's Coat
@@ -1132,9 +1171,9 @@ Body:
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
-    Script: |
-      bonus2 bExpAddRace,RC_All,5;
-      bonus2 bDropAddRace,RC_All,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61020
     AegisName: Mirror_Buckler
     Name: Mirror Buckler
@@ -1164,8 +1203,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMagicDamageReturn,10;
-      bonus bMdef,3;
+      bonus bMagicDamageReturn,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61021
     AegisName: Muggers_Gauche
     Name: Mugger's Gauche
@@ -1205,7 +1246,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDoubleRate,25;
-      bonus3 bAutoSpell,"TF_POISON",3,50;
+      bonus3 bAutoSpell,"TF_POISON",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61022
     AegisName: Homeward_Band
     Name: Band of the Homeward Path
@@ -1219,7 +1263,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       skill "AL_WARP",1;
-      bonus bMaxSP,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61023
     AegisName: Packmules_Clip
     Name: Packmule's Clip
@@ -1234,8 +1280,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxSP,10;
-      bonus bAddMaxWeight,5000;
-      bonus bVit,1;
+      bonus bAddMaxWeight,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61024
     AegisName: Light_Fingers_Glove
     Name: Light Fingers Glove
@@ -1254,8 +1302,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDex,2;
-      skill "TF_STEAL",5;
-      bonus bAddStealRate,1000;
+      skill "TF_STEAL",10;
+      bonus bAddStealRate,2000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61025
     AegisName: Bloodthirst_Band
     Name: Bloodthirst Band
@@ -1274,8 +1325,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2;
-      bonus bBaseAtk,10;
-      bonus2 bHPDrainRate,50,5;
+      bonus2 bHPDrainRate,50,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61026
     AegisName: Rosary_Of_Mercy
     Name: Rosary of Mercy
@@ -1295,8 +1348,11 @@ Body:
     Script: |
       bonus bMdef,5;
       bonus bLuk,2;
-      bonus bHealPower,20;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,100;
+      bonus bHealPower,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61027
     AegisName: Squeaky_Brooch
     Name: Squeaky Brooch
@@ -1315,7 +1371,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,2;
-      bonus bFlee,3;
+      bonus bFlee,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61028
     AegisName: Rusted_Signet
     Name: Rusted Signet
@@ -1328,8 +1387,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,1;
-      bonus bMaxHP,10;
+      bonus bAllStats,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61029
     AegisName: Owl_Eye_Shades
     Name: Owl-Eye Shades
@@ -1346,7 +1407,9 @@ Body:
       bonus2 bResEff,Eff_Blind,500;
       bonus bIntravision;
       bonus2 bResEff,Eff_Blind,10000;
-      bonus bHit,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61030
     AegisName: Appraisers_Monocle
     Name: Appraiser's Monocle
@@ -1361,7 +1424,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       skill "MC_IDENTIFY",1;
-      bonus bDex,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61031
     AegisName: Smoldering_Pipe
     Name: Smoldering Pipe
@@ -1380,8 +1445,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bSubRace,RC_Insect,3;
-      bonus bInt,1;
-      bonus3 bAutoSpell,"MG_FIREBOLT",1,30;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61032
     AegisName: Plague_Doctors_Mask
     Name: Plague Doctor's Mask
@@ -1398,7 +1465,9 @@ Body:
       bonus2 bResEff,Eff_Silence,1000;
       bonus2 bResEff,Eff_Poison,10000;
       bonus2 bResEff,Eff_Curse,5000;
-      bonus bVit,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61033
     AegisName: Stormcaller
     Name: Stormcaller
@@ -1426,9 +1495,11 @@ Body:
     Script: |
       bonus bInt,3;
       bonus bMatkRate,15;
-      bonus bInt,3;
-      bonus2 bSkillAtk,"WZ_STORMGUST",50;
-      bonus2 bCastrate,"WZ_STORMGUST",-30;
+      bonus2 bSkillAtk,"WZ_STORMGUST",60;
+      bonus2 bCastrate,"WZ_STORMGUST",-40;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61034
     AegisName: Prismatic_Codex
     Name: Prismatic Codex
@@ -1451,10 +1522,15 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bInt,2;
-      bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_COLDBOLT",3,200;
-      bonus4 bAutoSpellOnSkill,"MG_COLDBOLT","MG_LIGHTNINGBOLT",3,200;
-      bonus4 bAutoSpellOnSkill,"MG_LIGHTNINGBOLT","MG_FIREBOLT",3,200;
+      bonus2 bSkillAtk,"MG_FIREBOLT",20;
+      bonus2 bSkillAtk,"MG_COLDBOLT",20;
+      bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",20;
+      bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_COLDBOLT",5,250;
+      bonus4 bAutoSpellOnSkill,"MG_COLDBOLT","MG_LIGHTNINGBOLT",5,250;
+      bonus4 bAutoSpellOnSkill,"MG_LIGHTNINGBOLT","MG_FIREBOLT",5,250;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61035
     AegisName: Nightfang
     Name: Nightfang
@@ -1476,9 +1552,12 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDex,1;
-      bonus2 bSkillAtk,"AS_SONICBLOW",40;
-      bonus bCritical,5;
+      bonus2 bSkillAtk,"AS_SONICBLOW",60;
+      bonus bCritical,10;
       bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61036
     AegisName: Ruinous_Claymore
     Name: Ruinous Claymore
@@ -1499,8 +1578,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bSkillAtk,"KN_BOWLINGBASH",40;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",3,50;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",60;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61037
     AegisName: Wyrmspine_Pike
     Name: Wyrmspine Pike
@@ -1522,8 +1604,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bSkillAtk,"KN_PIERCE",50;
-      bonus2 bAddSize,Size_Large,15;
+      bonus2 bSkillAtk,"KN_PIERCE",70;
+      bonus2 bAddSize,Size_Large,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61038
     AegisName: Bulwark_Of_Dawn
     Name: Bulwark of Dawn
@@ -1543,8 +1628,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",60;
-      bonus2 bSubEle,Ele_Dark,15;
+      bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",80;
+      bonus2 bSubEle,Ele_Dark,25;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61039
     AegisName: Censer_Of_Faithful
     Name: Censer of the Faithful
@@ -1573,9 +1661,12 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bAddRace,RC_Undead,20;
-      bonus2 bAddRace,RC_Demon,20;
-      bonus3 bAutoSpell,"AL_HOLYLIGHT",1,50;
+      bonus2 bAddRace,RC_Undead,30;
+      bonus2 bAddRace,RC_Demon,30;
+      bonus3 bAutoSpell,"AL_HOLYLIGHT",1,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61040
     AegisName: Hundred_Palm_Waghnak
     Name: Hundred-Palm Waghnak
@@ -1597,8 +1688,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus2 bSkillAtk,"MO_TRIPLEATTACK",50;
-      bonus bAspdRate,5;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",70;
+      bonus bAspdRate,8;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61041
     AegisName: Falconers_Gakkung
     Name: Falconer's Gakkung
@@ -1623,8 +1717,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,5;
-      bonus2 bSkillAtk,"HT_BLITZBEAT",50;
+      bonus2 bSkillAtk,"HT_BLITZBEAT",80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61042
     AegisName: Coinsplitter
     Name: Coinsplitter
@@ -1649,8 +1745,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bLuk,3;
-      bonus2 bSkillAtk,"MC_MAMMONITE",50;
+      bonus2 bSkillAtk,"MC_MAMMONITE",80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61043
     AegisName: Dented_Helm
     Name: Dented Helm
@@ -1670,8 +1768,488 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMaxHP,20;
-      bonus bHit,-2;
+      bonus2 bSubEle,Ele_Neutral,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  # Batch 5: uniques for monster levels 20 to 50.
+  - Id: 61063
+    AegisName: Gravediggers_Chain
+    Name: Gravedigger's Chain
+    Type: Weapon
+    SubType: Mace
+    Buy: 23000
+    Weight: 800
+    Attack: 84
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 14
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Undead,40;
+      bonus2 bAddEle,Ele_Undead,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61064
+    AegisName: Hunters_Moon
+    Name: Hunter's Moon
+    Type: Weapon
+    SubType: Bow
+    Buy: 10000
+    Weight: 1000
+    Attack: 50
+    Range: 5
+    Slots: 2
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 18
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,15;
+      bonus bCritAtkRate,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61065
+    AegisName: Whispering_Grimoire
+    Name: Whispering Grimoire
+    Type: Weapon
+    SubType: Book
+    Buy: 30000
+    Weight: 600
+    Attack: 85
+    Range: 1
+    Slots: 3
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 14
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",40;
+      bonus3 bAutoSpell,"MG_SOULSTRIKE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61066
+    AegisName: Ironwood_Staff
+    Name: Ironwood Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 9500
+    Weight: 400
+    Attack: 40
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,15;
+      bonus bNoCastCancel;
+      bonus bMatkRate,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61067
+    AegisName: Duelists_Rapier
+    Name: Duelist's Rapier
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 10000
+    Weight: 500
+    Attack: 70
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 14
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,10;
+      bonus2 bAddRace,RC_DemiHuman,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61068
+    AegisName: Butchers_Cleaver
+    Name: Butcher's Cleaver
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 34000
+    Weight: 2200
+    Attack: 155
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 30
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Brute,30;
+      bonus2 bAddEff,Eff_Bleeding,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61069
+    AegisName: Choirmasters_Lute
+    Name: Choirmaster's Lute
+    Type: Weapon
+    SubType: Musical
+    Buy: 24500
+    Weight: 500
+    Attack: 105
+    Range: 1
+    Slots: 2
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 14
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSPrate,15;
+      bonus bUseSPrate,-15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61070
+    AegisName: Gale_Dancers_Ribbon
+    Name: Gale Dancer's Ribbon
+    Type: Weapon
+    SubType: Whip
+    Buy: 17500
+    Weight: 1000
+    Attack: 95
+    Range: 2
+    Slots: 2
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 16
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bSkillAtk,"DC_THROWARROW",40;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61071
+    AegisName: Stonefist
+    Name: Stonefist
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 32000
+    Weight: 450
+    Attack: 65
+    Range: 1
+    Slots: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"MO_INVESTIGATE",50;
+      bonus bDef,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61072
+    AegisName: Ninefold_Katar
+    Name: Ninefold Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 125
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 18
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"AS_GRIMTOOTH",50;
+      bonus bCritical,8;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61073
+    AegisName: Wardens_Glaive
+    Name: Warden's Glaive
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 20000
+    Weight: 1200
+    Attack: 104
+    Range: 3
+    Slots: 2
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    EquipLevelMin: 18
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSkillAtk,"KN_SPEARSTAB",50;
+      bonus bMaxHPrate,8;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61074
+    AegisName: Silent_Order_Cowl
+    Name: Cowl of the Silent Order
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Silence,10000;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61075
+    AegisName: Hundred_Steps_Boots
+    Name: Boots of the Hundred Steps
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSpeedRate,15;
+      bonus bFlee,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61076
+    AegisName: Mitre_Of_Absolution
+    Name: Mitre of Absolution
+    Type: Armor
+    Buy: 9000
+    Weight: 100
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 11
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHealPower,20;
+      bonus bMdef,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61077
+    AegisName: Warlords_Ring
+    Name: Warlord's Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAtkRate,5;
+      bonus bCritical,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61078
+    AegisName: Starlight_Pendant
+    Name: Starlight Pendant
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bMatkRate,8;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61079
+    AegisName: Exiles_Plate
+    Name: Exile's Plate
+    Type: Armor
+    Buy: 80000
+    Weight: 4500
+    Defense: 10
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,15;
+      bonus bDef,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
 
   # Sets: pieces with small bonuses of their own and bigger ones for wearing several (db/import/item_combos.yml).
   # They use IDs 62000-62999 (crafting.txt refuses that range), drop unidentified from npc/custom/loot.txt with a
@@ -1825,10 +2403,11 @@ Body:
     Script: |
       bonus bDef,5;
       bonus bUnbreakableWeapon;
-      bonus bStr,4;
-      bonus bBaseAtk,25;
-      bonus2 bAddSize,Size_All,10;
+      bonus2 bAddSize,Size_All,15;
       bonus2 bSubRace,RC_All,-10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61045
     AegisName: Tempest_Halberd
     Name: Tempest Halberd
@@ -1851,9 +2430,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,3;
-      bonus2 bSkillAtk,"KN_BRANDISHSPEAR",40;
-      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",5,50;
+      bonus2 bSkillAtk,"KN_BRANDISHSPEAR",60;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61046
     AegisName: Veilpiercer
     Name: Veilpiercer
@@ -1891,9 +2472,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bUnbreakableWeapon;
-      bonus bAgi,4;
-      bonus2 bSkillAtk,"RG_BACKSTAP",50;
-      bonus bDoubleRate,10;
+      bonus2 bSkillAtk,"RG_BACKSTAP",80;
+      bonus bDoubleRate,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61047
     AegisName: Skypiercer
     Name: Skypiercer
@@ -1919,9 +2502,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDex,2;
-      bonus bDex,4;
-      bonus2 bSkillAtk,"AC_DOUBLE",40;
+      bonus2 bSkillAtk,"AC_DOUBLE",60;
       bonus bLongAtkRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61048
     AegisName: Lullaby_Harp
     Name: Lullaby Harp
@@ -1944,9 +2529,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      bonus bInt,3;
-      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",50;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",80;
       bonus2 bAddEff,Eff_Sleep,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61049
     AegisName: Sirens_Lash
     Name: Siren's Lash
@@ -1969,9 +2556,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,3;
-      bonus bAgi,3;
-      bonus2 bSkillAtk,"DC_THROWARROW",50;
+      bonus2 bSkillAtk,"DC_THROWARROW",80;
       bonus2 bAddEff,Eff_Confusion,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61050
     AegisName: Last_Survivors_Rod
     Name: Last Survivor's Rod
@@ -2000,9 +2589,11 @@ Body:
       bonus bDex,2;
       bonus bMatkRate,15;
       bonus bMaxHP,300;
-      bonus bInt,4;
-      bonus bMatkRate,10;
-      bonus bCastrate,-10;
+      bonus bMatkRate,15;
+      bonus bCastrate,-15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61051
     AegisName: Gospel_Of_Embers
     Name: Gospel of Embers
@@ -2026,9 +2617,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      bonus bInt,3;
-      bonus bHealPower,15;
-      bonus2 bSkillAtk,"PR_MAGNUS",30;
+      bonus bHealPower,25;
+      bonus2 bSkillAtk,"PR_MAGNUS",50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61052
     AegisName: Asuras_Grip
     Name: Asura's Grip
@@ -2051,9 +2644,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2;
-      bonus bMaxSP,150;
-      bonus bSPrecovRate,20;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",30;
+      bonus bMaxSP,200;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61053
     AegisName: Forgefathers_Axe
     Name: Forgefather's Axe
@@ -2079,9 +2674,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,3;
-      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
-      bonus3 bAutoSpell,"BS_HAMMERFALL",3,50;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",80;
+      bonus3 bAutoSpell,"BS_HAMMERFALL",5,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61054
     AegisName: Ironbound_Mail
     Name: Ironbound Mail
@@ -2106,9 +2703,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMaxHPrate,8;
       bonus bDef,3;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus2 bSubClass,Class_Boss,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61055
     AegisName: Pilgrim_Saint_Robe
     Name: Robe of the Pilgrim Saint
@@ -2131,10 +2730,11 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMdef,5;
-      bonus bInt,2;
-      bonus bHealPower,10;
-      bonus bSPrecovRate,20;
-      bonus bCastrate,-5;
+      bonus bHealPower,15;
+      bonus bCastrate,-8;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61056
     AegisName: Shadowstitched_Garb
     Name: Shadowstitched Garb
@@ -2155,9 +2755,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,1;
-      bonus bAgi,3;
-      bonus bFlee,10;
-      bonus bFlee2,3;
+      bonus bFlee2,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61057
     AegisName: Windrunner_Tights
     Name: Windrunner Tights
@@ -2178,9 +2779,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bDex,1;
-      bonus bAgi,2;
-      bonus bDex,2;
       bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61058
     AegisName: Thornward_Sallet
     Name: Thornward Sallet
@@ -2206,8 +2808,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMdef,3;
-      bonus bVit,3;
-      bonus bShortWeaponDamageReturn,10;
+      bonus bShortWeaponDamageReturn,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61059
     AegisName: Aegis_Of_Echoes
     Name: Aegis of Echoes
@@ -2229,8 +2833,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMdef,5;
-      bonus bMdef,5;
-      bonus bMagicDamageReturn,10;
+      bonus bMagicDamageReturn,20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61060
     AegisName: Rootbound_Greaves
     Name: Rootbound Greaves
@@ -2249,9 +2855,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bMaxHP,300;
-      bonus bVit,2;
       bonus bNoKnockback;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61061
     AegisName: Heart_Of_Mountain
     Name: Heart of the Mountain
@@ -2264,8 +2871,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAllStats,2;
-      bonus bMaxHPrate,5;
+      bonus bAllStats,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61062
     AegisName: Mantle_Of_Ash
     Name: Mantle of Ash
@@ -2292,9 +2901,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bFlee,5;
-      bonus2 bSubEle,Ele_Fire,25;
-      bonus2 bSubEle,Ele_Neutral,5;
+      bonus2 bSubEle,Ele_Fire,30;
+      bonus2 bSubEle,Ele_Neutral,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 62006
     AegisName: Stormwatch_Coat
     Name: Stormwatch Coat

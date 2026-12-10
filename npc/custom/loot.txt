@@ -33,13 +33,9 @@ OnNPCKillEvent:
 	if (.@mods > 1)
 		.@boost = .@boost * (100 + getbattleflag("elite_modifier_reward_rate") * (.@mods - 1)) / 100;
 	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
-	// their percent summed over equipped items. Prospector's Hood (a unique) adds 100 and 50.
+	// their percent summed over equipped items.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
 	.@itemfind = callfunc("F_EquippedBonus", 244);
-	if (isequipped(61002)) {
-		.@zenyfind += 100;
-		.@itemfind += 50;
-	}
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
 	if (rand(10000) < .ZenyChance * .@boost)
@@ -70,7 +66,9 @@ OnNPCKillEvent:
 		}
 		if (getarraysize(.@eligible) > 0) {
 			.@unique = .@eligible[rand(getarraysize(.@eligible))];
-			makeitem2 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
+			// Its rolled bonuses (uniques.txt)
+			callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+			makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true;
 			announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
 		}
 	}
@@ -136,12 +134,14 @@ OnInit:
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028, 61029,
 		61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043, 61044,
 		61045, 61046, 61047, 61048, 61049, 61050, 61051, 61052, 61053, 61054, 61055, 61056, 61057, 61058, 61059,
-		61060, 61061, 61062;
+		61060, 61061, 61062, 61063, 61064, 61065, 61066, 61067, 61068, 61069, 61070, 61071, 61072, 61073, 61074,
+		61075, 61076, 61077, 61078, 61079;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,     1,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,    20,
 		    1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1,    60,
 		   65,    60,    60,    60,    60,    70,    60,    70,    60,    60,    60,    60,    65,    70,    70,
-		   70,    80,    60;
+		   70,    80,    60,    30,    40,    40,    20,    20,    40,    40,    40,    40,    30,    30,    30,
+		   40,    50,    50,    50,    40;
 
 	// Set items (IDs 62000-62999, bonuses for wearing several in db/import/item_combos.yml), dropped unidentified and
 	// announced like uniques, with their own chance and minimum monster levels.

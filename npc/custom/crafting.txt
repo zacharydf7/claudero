@@ -28,6 +28,8 @@ prontera,165,193,3	script	Artificer#camp	63,{
 		close;
 	.@slot = .@slots[.@choice];
 	.@item = getequipid(.@slot);
+	if (.@item >= 61000 && .@item < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item) != "")
+		goto L_Unique;
 	if (.@item >= 61000 && .@item < 64000) {
 		mes "[Artificer]";
 		mes "That's a " + (.@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "runeword"))
@@ -110,6 +112,34 @@ prontera,165,193,3	script	Artificer#camp	63,{
 	specialeffect2 EF_REFINEOK;
 	mes "[Artificer]";
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
+	close;
+
+// A unique's fixed power can't change, but a Radiant Shard rerolls its rolled bonuses within their ranges
+// (uniques.txt).
+L_Unique:
+	mes "[Artificer]";
+	mes "That's a unique. My shards won't change its power, but a " + getitemname(60005)
+		+ " can reroll its bonuses within their ranges.";
+	next;
+	if (select("Use a " + getitemname(60005) + " (you have " + countitem(60005) + "):Never mind") == 2)
+		close;
+	if (countitem(60005) < 1) {
+		mes "[Artificer]";
+		mes "You don't have a " + getitemname(60005) + ".";
+		close;
+	}
+	if (getequipid(.@slot) != .@item) {
+		mes "[Artificer]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+	delitem 60005, 1;
+	.@count = callfunc("F_RollUnique", .@item, .@id, .@value);
+	for (.@i = 0; .@i < .@count; .@i++)
+		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
+	specialeffect2 EF_REFINEOK;
+	mes "[Artificer]";
+	mes "Done. Take a look.";
 	close;
 }
 
