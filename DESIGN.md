@@ -65,6 +65,10 @@ and exciting to see.
   pre-renewal leaves empty, so they add power without replacing gear: Fang (weapon, offense), Ward (shield, defense),
   Heart (armor, life), Stride (shoes, speed), Whisper (earring, spellcasting) and Star (pendant, fortune). Each has
   its own bonus pool, drops in the monster's tier with 1 to 3 bonuses, and works with the Artificer and Salvager.
+- Unique charms, like Diablo 2's Annihilus or Gheed's Fortune, are uniques for the charm slots: a mechanic and
+  rolled bonuses that sit next to whatever gear a build wears. Bloodlust charges on kill, Assumptio when hit, a
+  Magnum Break pulse on kill, Second Wind at low HP, Lord of Vermilion off bolt spells and shards from kills, plus
+  two level 1 charms for leveling (healing on kill, Lightning Bolt on attack). They drop and roll like any unique.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.
@@ -173,7 +177,6 @@ Not built yet; noted so they aren't lost, and to be fleshed out over time.
 
 ### Itemization
 
-- Unique charms with mechanics of their own could follow fused armor.
 - A reliquary, like Diablo 3's Kanai's Cube: sacrificing a unique teaches its mechanic for good, and a player keeps
   up to three active, one each from a weapon, an armor piece and an accessory (Emberfang's explosions with
   Gravedigger's skeletons and the Featherweight Bandana's Increase AGI, say). It gives duplicate uniques a use and

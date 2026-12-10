@@ -1018,6 +1018,94 @@ tbl_custom = {
 		ClassNum = 49,
 		costume = false
 	},
+	[61096] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "¿þÆù½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bloodfang Charm",
+		identifiedResourceName = "¿þÆù½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It only stops dripping between fights.", "^C47A00Each kill gives a Bloodlust charge for 10 seconds, up to 5: damage and MATK +4% per charge^000000", "^C47A00STR +3~6^000000", "^C47A00ATK +15~30^000000", "^C47A00Critical +5~10^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Weapon^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 40^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61097] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "½¯µå½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Kingsward Charm",
+		identifiedResourceName = "½¯µå½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Sworn to a king nobody remembers.", "^C47A00When hit, 5% chance to cast Assumptio Lv 5 on yourself^000000", "^C47A00Max HP +5~10%^000000", "^C47A00DEF +5~10^000000", "^C47A00MDEF +5~10^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Shield^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 50^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61098] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pulseheart Charm",
+		identifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It beats a little faster after every kill.", "^C47A00Kills have a 20% chance to cast Magnum Break Lv 10 around you and restore 3% of Max HP^000000", "^C47A00Max HP +200~400^000000", "^C47A00VIT +3~6^000000", "^C47A00Natural HP recovery +15~30%^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Armor^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 30^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61099] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "½´Áî½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wanderstride Charm",
+		identifiedResourceName = "½´Áî½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Every road is a shortcut to somewhere.", "^C47A00Second Wind: when hit below 30% HP, gain movement speed +50% and FLEE +30 for 4 seconds, once every 20 seconds^000000", "^C47A00Movement speed +10%^000000", "^C47A00AGI +3~6^000000", "^C47A00FLEE +8~15^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Shoes^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 20^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61100] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "ÀÌ¾î¸µ½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stormwhisper Charm",
+		identifiedResourceName = "ÀÌ¾î¸µ½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Small spells, loud consequences.", "^C47A00Fire Bolt, Cold Bolt and Lightning Bolt have a 10% chance to cast Lord of Vermilion Lv 3 on the target^000000", "^C47A00INT +4~7^000000", "^C47A00MATK +5~10%^000000", "^C47A00Cast time -5~10%^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Earring^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 50^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61101] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "Ææ´øÆ®½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gilded Star Charm",
+		identifiedResourceName = "Ææ´øÆ®½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Monsters seem to carry more around it.", "^C47A00Kills have a 3% chance to drop a crafting shard^000000", "^C47A00Item Find +10~20%^000000", "^C47A00Zeny Find +30~60%^000000", "^C47A00LUK +3~6^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Pendant^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 40^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61102] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hearthfire Charm",
+		identifiedResourceName = "¾Æ¸Ó½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Warm, like the camp at night.", "^C47A00Each kill restores 2% of Max HP and 1% of Max SP^000000", "^C47A00Experience from monsters +4~8%^000000", "^C47A00Max HP +50~100^000000", "^C47A00VIT +1~3^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Armor^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61103] = {
+		unidentifiedDisplayName = "Unique Charm",
+		unidentifiedResourceName = "¿þÆù½¦µµ¿ì",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sparkfang Charm",
+		identifiedResourceName = "¿þÆù½¦µµ¿ì",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It crackles when you swing.", "^C47A0010% chance to cast Lightning Bolt Lv 3 on attack^000000", "^C47A00ATK +5~10^000000", "^C47A00MATK +5~10^000000", "^C47A00DEX +1~3^000000", "Class:^6666CC Charm^000000", "Slot:^6666CC Shadow Weapon^000000", "Weight:^009900 0^000000", "Level Requirement:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",
 		unidentifiedResourceName = "Ä¸",

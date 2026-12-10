@@ -2983,6 +2983,132 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61096
+    AegisName: Bloodfang_Charm
+    Name: Bloodfang Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_All,4*@charge61096;
+      bonus bMatkRate,4*@charge61096;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61097
+    AegisName: Kingsward_Charm
+    Name: Kingsward Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Shield: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpellWhenHit,"HP_ASSUMPTIO",5,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61098
+    AegisName: Pulseheart_Charm
+    Name: Pulseheart Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61099
+    AegisName: Wanderstride_Charm
+    Name: Wanderstride Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bSpeedRate,10;
+      autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61099; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61100
+    AegisName: Stormwhisper_Charm
+    Name: Stormwhisper Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","WZ_VERMILION",3,100;
+      bonus4 bAutoSpellOnSkill,"MG_COLDBOLT","WZ_VERMILION",3,100;
+      bonus4 bAutoSpellOnSkill,"MG_LIGHTNINGBOLT","WZ_VERMILION",3,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61101
+    AegisName: Gilded_Star_Charm
+    Name: Gilded Star Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61102
+    AegisName: Hearthfire_Charm
+    Name: Hearthfire Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61103
+    AegisName: Sparkfang_Charm
+    Name: Sparkfang Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 1
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
 
   # Sets: pieces with small bonuses of their own and bigger ones for wearing several. Each piece's script counts the
   # set's pieces worn, and the worn piece with the lowest ID adds the set bonuses, so they count once; full sets' effects

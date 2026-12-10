@@ -235,6 +235,22 @@ Body:
         Price: 300
       - Item: Heart_Of_Mountain
         Price: 450
+      - Item: Bloodfang_Charm
+        Price: 250
+      - Item: Kingsward_Charm
+        Price: 300
+      - Item: Pulseheart_Charm
+        Price: 200
+      - Item: Wanderstride_Charm
+        Price: 150
+      - Item: Stormwhisper_Charm
+        Price: 300
+      - Item: Gilded_Star_Charm
+        Price: 250
+      - Item: Hearthfire_Charm
+        Price: 100
+      - Item: Sparkfang_Charm
+        Price: 100
   # Set items
   - Tab: Rental
     Items:

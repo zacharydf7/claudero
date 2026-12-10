@@ -8,12 +8,15 @@
 //= The uniques' signature mechanics that item bonuses can't do are here too: effects on kill, charges (an item
 //= script reads @charge<unique>), party auras, summons, effects called by an item's autobonus (F_UniqueEvent) and the
 //= Mantle of Ash's rebirth, plus the full sets' effects on kill. uniquecast (src/map/script.cpp) casts their skills.
+//= Unique charms are uniques in the shadow gear slots, so they roll and work like the rest.
 //============================================================
 
 -	script	Uniques	-1,{
 OnRollEquipped:
+	// The shadow gear slots hold the unique charms.
 	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
-		EQI_HEAD_MID, EQI_HEAD_LOW;
+		EQI_HEAD_MID, EQI_HEAD_LOW, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES,
+		EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L;
 	for (.@s = 0; .@s < getarraysize(.@slots); .@s++) {
 		.@item = getequipid(.@slots[.@s]);
 		// The script engine evaluates both sides of ||, and an empty slot's -1 isn't a valid index, so check the
@@ -107,6 +110,22 @@ OnNPCKillEvent:
 		callfunc "F_UniqueCharge", 61075, 5, 8, "Stride";	// Boots of the Hundred Steps
 	if (isequipped(61091))
 		callfunc "F_UniqueCharge", 61091, 10, 10, "Heat";	// Anvilheart
+	if (isequipped(61096))
+		callfunc "F_UniqueCharge", 61096, 5, 10, "Bloodlust";	// Bloodfang Charm
+	// Hearthfire Charm
+	if (isequipped(61102))
+		percentheal 2, 1;
+	// Pulseheart Charm
+	if (isequipped(61098) && rand(100) < 20) {
+		uniquecast "SM_MAGNUM", 10, getcharid(3);
+		percentheal 3, 0;
+	}
+	// Gilded Star Charm: Awakening, Growth, Turmoil, Ascension or Radiant Shard, the rarer ones less often
+	if (isequipped(61101) && rand(100) < 3) {
+		.@r = rand(100);
+		.@shard = .@r < 50 ? 60001 : (.@r < 75 ? 60002 : (.@r < 90 ? 60004 : (.@r < 97 ? 60003 : 60005)));
+		makeitem .@shard, 1, .@map$, .@x, .@y, true;
+	}
 
 	// Emberfang: the corpse explodes
 	if (isequipped(61005) && rand(100) < 30) {
@@ -217,7 +236,7 @@ OnRebirth:
 	end;
 
 OnInit:
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091;
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 3 5 22 8 15 1 100 250";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 4 7";
@@ -314,6 +333,14 @@ OnInit:
 	.Rolls$[61093] = "5 5 8 9 6 10 21 3 6";
 	.Rolls$[61094] = "4 4 7 23 3 6 22 10 18";
 	.Rolls$[61095] = "3 6 9 17 25 40 159 8 15";
+	.Rolls$[61096] = "3 3 6 17 15 30 24 5 10";
+	.Rolls$[61097] = "9 5 10 20 5 10 21 5 10";
+	.Rolls$[61098] = "1 200 400 5 3 6 11 15 30";
+	.Rolls$[61099] = "4 3 6 22 8 15";
+	.Rolls$[61100] = "6 4 7 14 5 10 170 5 10";
+	.Rolls$[61101] = "244 10 20 243 30 60 8 3 6";
+	.Rolls$[61102] = "242 4 8 1 50 100 5 1 3";
+	.Rolls$[61103] = "17 5 10 19 5 10 7 1 3";
 	end;
 }
 
@@ -440,6 +467,14 @@ function	script	F_UniqueEvent	{
 		if (@ninefold >= 9) {
 			@ninefold = 0;
 			uniquecast "AS_SONICBLOW", 10;
+		}
+		break;
+	case 61099:	// Wanderstride Charm: Second Wind
+		if (Hp * 10 < MaxHp * 3 && @secondwind <= gettimetick(2)) {
+			@secondwind = gettimetick(2) + 20;
+			bonus_script "{ bonus bSpeedAddRate,50; bonus bFlee,30; }", 4, 1|8|1024, 1;
+			specialeffect2 EF_HASTEUP;
+			showscript "Second Wind", getcharid(3), SELF;
 		}
 		break;
 	case 61085:	// Deadeye's Revolver
