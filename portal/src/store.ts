@@ -1,4 +1,5 @@
 import type { IssueWithComments } from "./digest.ts";
+import type { NewImage } from "./images.ts";
 import type { Issue, Kind, Status } from "./issues.ts";
 
 /** A row of rAthena's `login` table. */
@@ -31,9 +32,10 @@ export interface Store {
 
   listIssues(): Promise<Issue[]>;
   getIssue(id: number): Promise<IssueWithComments | null>;
-  createIssue(kind: Kind, title: string, body: string, author: Author): Promise<number>;
+  createIssue(kind: Kind, title: string, body: string, author: Author, images: NewImage[]): Promise<number>;
   /** Adds a comment; when `statusTo` is given, also moves the issue and records the move. */
-  addComment(issueId: number, author: Author, body: string, statusTo: Status | null): Promise<void>;
+  addComment(issueId: number, author: Author, body: string, statusTo: Status | null, images: NewImage[]): Promise<void>;
+  getImage(id: number): Promise<{ contentType: string; data: Uint8Array } | null>;
 
   onlineCharacters(): Promise<OnlineCharacter[]>;
 }

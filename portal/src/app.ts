@@ -1,4 +1,5 @@
 import { Hono, type Context } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
@@ -6,6 +7,7 @@ import {
   SESSION_MAX_AGE_SECONDS,
 } from "./auth.ts";
 import type { ListDownloads } from "./downloads.ts";
+import { MAX_IMAGE_BYTES, MAX_IMAGE_MB, MAX_IMAGES, parseImages } from "./images.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
@@ -38,7 +40,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
 
-  const page = (c: Context, title: string, content: unknown, status: 200 | 400 | 404 | 429 = 200) =>
+  const page = (c: Context, title: string, content: unknown, status: 200 | 400 | 404 | 413 | 429 = 200) =>
     c.html(layout(serverName, title, c.get("account")?.userid ?? null, content), status);
 
   // Caddy is the only client of this app and sets X-Forwarded-For to the real client address.
@@ -102,37 +104,66 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/issues/new", (c) => page(c, "New", newIssuePage(null)));
 
-  app.post("/issues", async (c) => {
-    const form = await c.req.parseBody();
+  // Item and comment posts can carry images: allow the most full-size images a post can have, plus 1 MB for the text.
+  const uploadLimit = bodyLimit({
+    maxSize: MAX_IMAGES * MAX_IMAGE_BYTES + 1024 * 1024,
+    onError: (c) => page(c, "Too large", messagePage("Too large",
+      `Attach at most ${MAX_IMAGES} images of ${MAX_IMAGE_MB} MB each.`), 413),
+  });
+
+  app.post("/issues", uploadLimit, async (c) => {
+    const form = await c.req.parseBody({ all: true });
+    const fail = (error: string) => page(c, "New", newIssuePage(error, form as Record<string, string>), 400);
     const input = parseNewIssue(form);
-    if ("error" in input) return page(c, "New", newIssuePage(input.error, form as Record<string, string>), 400);
+    if ("error" in input) return fail(input.error);
+    const images = await parseImages(form.images);
+    if ("error" in images) return fail(images.error);
     const account = c.get("account");
     const id = await store.createIssue(input.kind, input.title, input.body,
-      { accountId: account.accountId, name: account.userid });
+      { accountId: account.accountId, name: account.userid }, images);
     return c.redirect(`/issues/${id}`);
   });
 
-  const issueId = (c: Context) => {
+  const idParam = (c: Context) => {
     const id = Number(c.req.param("id"));
     return Number.isInteger(id) && id > 0 ? id : null;
   };
 
   app.get("/issues/:id", async (c) => {
-    const id = issueId(c);
+    const id = idParam(c);
     const item = id ? await store.getIssue(id) : null;
     if (!item) return page(c, "Not found", messagePage("Not found", "That item doesn't exist."), 404);
     return page(c, `#${item.issue.id} ${item.issue.title}`, issuePage(item, null));
   });
 
-  app.post("/issues/:id/comments", async (c) => {
-    const id = issueId(c);
+  app.post("/issues/:id/comments", uploadLimit, async (c) => {
+    const id = idParam(c);
     const item = id ? await store.getIssue(id) : null;
     if (!item) return page(c, "Not found", messagePage("Not found", "That item doesn't exist."), 404);
-    const input = parseNewComment(await c.req.parseBody(), item.issue.status);
-    if ("error" in input) return page(c, `#${item.issue.id} ${item.issue.title}`, issuePage(item, input.error), 400);
+    const form = await c.req.parseBody({ all: true });
+    const fail = (error: string) => page(c, `#${item.issue.id} ${item.issue.title}`, issuePage(item, error), 400);
+    const images = await parseImages(form.images);
+    if ("error" in images) return fail(images.error);
+    const input = parseNewComment(form, item.issue.status, images.length > 0);
+    if ("error" in input) return fail(input.error);
     const account = c.get("account");
-    await store.addComment(item.issue.id, { accountId: account.accountId, name: account.userid }, input.body, input.status);
+    await store.addComment(item.issue.id, { accountId: account.accountId, name: account.userid }, input.body,
+      input.status, images);
     return c.redirect(`/issues/${item.issue.id}`);
+  });
+
+  // Only signed-in players can fetch images. Each is served with the type found from its bytes at upload, nosniff and a
+  // policy that blocks everything else, so the browser can only display it.
+  app.get("/images/:id", async (c) => {
+    const id = idParam(c);
+    const image = id ? await store.getImage(id) : null;
+    if (!image) return c.notFound();
+    return c.body(new Uint8Array(image.data), 200, {
+      "content-type": image.contentType,
+      "cache-control": "private, max-age=31536000, immutable",
+      "content-security-policy": "default-src 'none'",
+      "x-content-type-options": "nosniff",
+    });
   });
 
   app.get("/account", (c) => page(c, "Account", accountPage(c.get("account").userid, null, null)));

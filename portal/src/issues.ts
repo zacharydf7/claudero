@@ -70,12 +70,13 @@ export function parseNewIssue(form: Record<string, unknown>): NewIssueInput | { 
 
 export type NewCommentInput = { body: string; status: Status | null };
 
-/** Validates a comment form. A status change alone is allowed; an empty comment with no change is not. */
-export function parseNewComment(form: Record<string, unknown>, current: Status): NewCommentInput | { error: string } {
+/** Validates a comment form. A status change or images alone are allowed; an empty comment with neither is not. */
+export function parseNewComment(form: Record<string, unknown>, current: Status, hasImages = false):
+  NewCommentInput | { error: string } {
   const body = typeof form.body === "string" ? form.body.trim() : "";
   const requested = form.status;
   const status = isStatus(requested) && requested !== current ? requested : null;
-  if (!body && !status) return { error: "Write a comment or change the status." };
+  if (!body && !status && !hasImages) return { error: "Write a comment, attach an image or change the status." };
   if (body.length > BODY_MAX) return { error: `Keep the comment under ${BODY_MAX} characters.` };
   return { body, status };
 }

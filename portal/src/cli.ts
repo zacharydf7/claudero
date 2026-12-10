@@ -9,6 +9,7 @@ const USAGE = `Usage:
   help                           this list
   board                          every active item in full, then closed titles (Markdown)
   show <id>                      one item with its history
+  image <id>                     an image's bytes, to redirect to a file
   new <bug|feature> <title>      file an item, with its description read from stdin
   comment <id> [--status <s>]    add a comment read from stdin, optionally moving the item
   status <id> <s>                move an item without a comment
@@ -25,7 +26,7 @@ class UsageError extends Error {}
 
 function parseId(value: string | undefined): number {
   const id = Number(value);
-  if (!Number.isInteger(id) || id <= 0) throw new UsageError(`Not an item id: ${value}`);
+  if (!Number.isInteger(id) || id <= 0) throw new UsageError(`Not an id: ${value}`);
   return id;
 }
 
@@ -49,11 +50,17 @@ async function run(store: MariaDbStore, args: string[]): Promise<void> {
       process.stdout.write(formatIssue(item) + "\n");
       return;
     }
+    case "image": {
+      const image = await store.getImage(parseId(rest[0]));
+      if (!image) throw new UsageError(`No image ${rest[0]}`);
+      process.stdout.write(image.data);
+      return;
+    }
     case "new": {
       const [kind, ...title] = rest;
       const parsed = parseNewIssue({ kind, title: title.join(" "), body: await text(process.stdin) });
       if ("error" in parsed) throw new UsageError(parsed.error);
-      const id = await store.createIssue(parsed.kind, parsed.title, parsed.body, CLI_AUTHOR);
+      const id = await store.createIssue(parsed.kind, parsed.title, parsed.body, CLI_AUTHOR, []);
       console.log(`Created #${id}`);
       return;
     }
@@ -63,13 +70,13 @@ async function run(store: MariaDbStore, args: string[]): Promise<void> {
       const status = statusFlag >= 0 ? parseStatus(rest[statusFlag + 1]) : null;
       const body = (await text(process.stdin)).trim();
       if (!body && !status) throw new UsageError("Pipe the comment on stdin, or pass --status.");
-      await store.addComment(id, CLI_AUTHOR, body, status);
+      await store.addComment(id, CLI_AUTHOR, body, status, []);
       console.log(`Updated #${id}`);
       return;
     }
     case "status": {
       const id = parseId(rest[0]);
-      await store.addComment(id, CLI_AUTHOR, "", parseStatus(rest[1]));
+      await store.addComment(id, CLI_AUTHOR, "", parseStatus(rest[1]), []);
       console.log(`Moved #${id} to ${rest[1]}`);
       return;
     }

@@ -1,6 +1,7 @@
 import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
+import { MAX_IMAGE_MB, MAX_IMAGES, type Attachment } from "./images.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
 import type { ServerState } from "./probe.ts";
@@ -41,14 +42,43 @@ const STYLE = `
   button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; }
   .actions { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; }
   .timeline > div { border-top: 1px solid var(--line); padding: .75rem 0; }
+  .images { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+  .images img { display: block; max-width: 240px; max-height: 180px; border: 1px solid var(--line);
+    border-radius: 6px; }
 `;
 
 // Dates are rendered in UTC on the server and converted to the reader's local time in the browser.
 const LOCAL_TIME_SCRIPT = `document.querySelectorAll("time").forEach(t => {
   t.textContent = new Date(t.dateTime).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); });`;
 
+// An image pasted into a text box (a screenshot, say) is added to its form's image field. A clipboard that also holds
+// text (Word and Excel add a picture of the selection) pastes as text.
+const PASTE_SCRIPT = `document.querySelectorAll("textarea").forEach(area => area.addEventListener("paste", event => {
+  const input = area.form && area.form.querySelector("input[type=file]");
+  const pasted = [...event.clipboardData.files].filter(file => file.type.startsWith("image/"));
+  if (!input || !pasted.length || event.clipboardData.types.includes("text/plain")) return;
+  event.preventDefault();
+  const files = new DataTransfer();
+  [...input.files, ...pasted].forEach(file => files.items.add(file));
+  input.files = files.files;
+}));`;
+
 function time(date: Date) {
   return html`<time datetime="${date.toISOString()}">${date.toISOString().slice(0, 16).replace("T", " ")} UTC</time>`;
+}
+
+function imageList(images: Attachment[]) {
+  return images.length
+    ? html`<div class="images">${images.map((image) => html`<a href="/images/${image.id}" target="_blank">
+        <img src="/images/${image.id}" alt="${image.name}" loading="lazy"></a>`)}</div>`
+    : "";
+}
+
+function imageField() {
+  return html`<label for="images">Images</label>
+    <input id="images" name="images" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
+    <p class="muted" style="margin: .25rem 0 0;">Up to ${MAX_IMAGES} images, ${MAX_IMAGE_MB} MB each.
+      You can also paste a screenshot into the text box.</p>`;
 }
 
 function kindPill(kind: Kind) {
@@ -74,7 +104,7 @@ export function layout(serverName: string, title: string, userid: string | null,
       : ""}
   </header>
   <main>${content}</main>
-  <script>${raw(LOCAL_TIME_SCRIPT)}</script>
+  <script>${raw(LOCAL_TIME_SCRIPT)}${raw(PASTE_SCRIPT)}</script>
 </body>
 </html>`;
 }
@@ -131,7 +161,7 @@ export function newIssuePage(error: string | null, values: { kind?: string; titl
   return html`<div class="card">
     <h1>New bug or request</h1>
     ${error ? html`<p class="error">${error}</p>` : ""}
-    <form method="post" action="/issues">
+    <form method="post" action="/issues" enctype="multipart/form-data">
       <label for="kind">Type</label>
       <select id="kind" name="kind">
         <option value="bug" ${values.kind === "feature" ? "" : "selected"}>Bug: something is broken</option>
@@ -141,17 +171,19 @@ export function newIssuePage(error: string | null, values: { kind?: string; titl
       <input id="title" name="title" maxlength="200" value="${values.title ?? ""}" required>
       <label for="body">Details</label>
       <textarea id="body" name="body" placeholder="What happened, where (map, NPC, skill), and what you expected.">${values.body ?? ""}</textarea>
+      ${imageField()}
       <div class="actions"><button type="submit">Submit</button><a href="/">Cancel</a></div>
     </form>
   </div>`;
 }
 
-export function issuePage({ issue, comments }: IssueWithComments, error: string | null) {
+export function issuePage({ issue, comments, images }: IssueWithComments, error: string | null) {
   return html`<p><a href="/">← Board</a></p>
   <div class="card">
     <div class="row">${kindPill(issue.kind)}<h1 style="margin: 0;">${issue.title}</h1></div>
     <p class="muted">#${issue.id} · <strong>${statusLabel(issue.status)}</strong> · opened by ${issue.authorName} ${time(issue.createdAt)}</p>
     <div class="text">${issue.body || html`<span class="muted">No details.</span>`}</div>
+    ${imageList(images.filter((image) => image.commentId === null))}
   </div>
   ${comments.length
     ? html`<div class="card timeline">${comments.map((comment) => html`<div>
@@ -161,13 +193,15 @@ export function issuePage({ issue, comments }: IssueWithComments, error: string 
           · ${time(comment.createdAt)}
         </div>
         ${comment.body ? html`<div class="text">${comment.body}</div>` : ""}
+        ${imageList(images.filter((image) => image.commentId === comment.id))}
       </div>`)}</div>`
     : ""}
   <div class="card">
     <h2>Add a comment</h2>
     ${error ? html`<p class="error">${error}</p>` : ""}
-    <form method="post" action="/issues/${issue.id}/comments">
+    <form method="post" action="/issues/${issue.id}/comments" enctype="multipart/form-data">
       <textarea name="body" aria-label="Comment"></textarea>
+      ${imageField()}
       <label for="status">Status</label>
       <select id="status" name="status">
         ${STATUSES.map((status: Status) =>
