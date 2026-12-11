@@ -88,6 +88,64 @@ QuestInfoList[91008] = {
 	Summary = "Moonlit Hollows"
 }
 
+-- Act 2's side quests (npc/custom/act2_side.txt)
+QuestInfoList[92001] = {
+	Title = "The Silted Well",
+	Description = {
+		"Dunewatch's well keeps silting up. Bring the Well Digger 20 Grit from the Sandmen and 15 Blue Hairs from the Kobolds of Sunscorch Flats."
+	},
+	Summary = "Sunscorch Flats"
+}
+QuestInfoList[92002] = {
+	Title = "Light the Crypt",
+	Description = {
+		"The Embalmer's dead shun the light. Light all four old braziers in the Embalmer's Crypt within 15 minutes, then return to the Crypt Keeper."
+	},
+	Summary = "Embalmer's Crypt"
+}
+QuestInfoList[92003] = {
+	Title = "The Tanner's Hides",
+	Description = {
+		"The Tanner needs leather and shell for her armor. Bring her 15 Snake Scales, 15 Tough Scalelike Stems and 10 Solid Shells from Chittering Canyon."
+	},
+	Summary = "Chittering Canyon"
+}
+QuestInfoList[92004] = {
+	Title = "The Tomb Robber",
+	Description = {
+		"A robber looted a tomb in the Valley of Kings. Follow his trail from tomb to tomb, take back the Broken Pharaoh Emblem and return it to the Tomb Warden."
+	},
+	Summary = "Valley of Kings"
+}
+QuestInfoList[92005] = {
+	Title = "Wanted: Elites",
+	Description = {
+		"The Bounty Board in Dunewatch pays for elite monsters. Defeat 5 elites anywhere in Act 2, then return to the Bounty Board. It posts a new bounty every day."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[92006] = {
+	Title = "Hold the Oasis",
+	Description = {
+		"Strike the spring stone at the Mirage Oasis and hold it through three waves of monsters and the Oasis Lurker, then claim your reward at the stone."
+	},
+	Summary = "Mirage Oasis"
+}
+QuestInfoList[92007] = {
+	Title = "The Surveyor's Cairns",
+	Description = {
+		"The Cartographer is mapping the desert. Walk up to the four survey cairns in Chittering Canyon, the Windswept Wastes, the Mirage Oasis and the Valley of Kings, then return to him."
+	},
+	Summary = "Act 2 fields"
+}
+QuestInfoList[92008] = {
+	Title = "The Sun King's Chronicle",
+	Description = {
+		"The Archivist of Dunewatch wants the Sun King's story. Read the chronicle tablets on the first three floors of the Sun King's Descent and follow the last one to the king's sealed vault."
+	},
+	Summary = "Sun King's Descent"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",

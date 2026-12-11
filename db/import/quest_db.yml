@@ -110,6 +110,30 @@ Body:
     Title: The Fletcher's Order
   - Id: 91008
     Title: The Lost Expedition
+  # Act 2's side quests (npc/custom/act2_side.txt).
+  - Id: 92001
+    Title: The Silted Well
+  - Id: 92002
+    Title: Light the Crypt
+  - Id: 92003
+    Title: The Tanner's Hides
+  - Id: 92004
+    Title: The Tomb Robber
+    Targets:
+      - Mob: A2_TOMB_ROBBER
+        Count: 1
+    Drops:
+      - Mob: A2_TOMB_ROBBER
+        Item: Broken_Pharaoh_Symbol
+        Rate: 10000
+  - Id: 92005
+    Title: "Wanted: Elites"
+  - Id: 92006
+    Title: Hold the Oasis
+  - Id: 92007
+    Title: The Surveyor's Cairns
+  - Id: 92008
+    Title: The Sun King's Chronicle
   - Id: 90101
     Title: The Embalmer
     Targets:

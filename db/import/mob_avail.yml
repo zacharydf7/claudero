@@ -135,6 +135,10 @@ Body:
     Sprite: WRAITH
   - Mob: A1_ROOTMOTHER
     Sprite: DRYAD
+  - Mob: A2_TOMB_ROBBER
+    Sprite: ZEROM
+  - Mob: A2_OASIS_LURKER
+    Sprite: ANOLIAN
   - Mob: A2_EMBALMER
     Sprite: ANCIENT_MUMMY
   - Mob: A2_HIVE_MOTHER

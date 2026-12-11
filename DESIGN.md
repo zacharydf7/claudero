@@ -219,6 +219,13 @@ to the next, so a new player always knows where to go and never has to look up a
   the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its maps are clones of less familiar ones, so the
   act feels new. The Sheriff's quests send players after the act's four bosses, each with a unique of its own: the
   Embalmer for a skill point, the Hive Mother for a unique, Old Sawtooth for a set item, and the Sun King.
+- Act 2's side quests (npc/custom/act2_side.txt) follow Act 1's, harder and better paid: grit and hair for the Well
+  Digger (potions and wings), four crypt braziers to light within a quarter hour (Shard Dust and shards), hides for the
+  Tanner (gear with bonuses), a tomb robber tracked from tomb to tomb (better gear), a daily bounty on five Act 2
+  elites from Dunewatch's own Bounty Board, three waves and the Oasis Lurker at the Mirage Oasis (Turmoil and Radiant
+  Shards), four survey cairns across the fields (zeny and a Socket Shard) and the Sun King's chronicle tablets, which
+  lead to his sealed vault (a unique, once per account). The Well Digger, Crypt Keeper, Tanner, Cartographer and Tomb
+  Warden stand by their maps' waypoints.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

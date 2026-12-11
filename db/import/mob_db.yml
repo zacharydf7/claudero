@@ -1382,6 +1382,87 @@ Body:
         Rate: 150
       - Item: Old_Blue_Box
         Rate: 100
+  # Act 2's side quests (npc/custom/act2_side.txt). The Tomb Robber, a Zerom who looted a pharaoh's tomb in the Valley
+  # of Kings, waits at the end of his trail with three hired Minorous. The Oasis Lurker, an Anolian grown fat on the
+  # Mirage Oasis, ends the spring stone's last wave. Both are fights for one player at the quests' levels.
+  - Id: 31084
+    AegisName: A2_TOMB_ROBBER
+    Name: Tomb Robber
+    Level: 50
+    Hp: 11000
+    BaseExp: 1800
+    JobExp: 1300
+    Attack: 320
+    Attack2: 400
+    Defense: 15
+    MagicDefense: 15
+    Str: 45
+    Agi: 60
+    Vit: 40
+    Int: 20
+    Dex: 70
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1780
+    AttackMotion: 1080
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Gold_Coin
+        Rate: 1000
+      - Item: Zargon
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 150
+  - Id: 31085
+    AegisName: A2_OASIS_LURKER
+    Name: Oasis Lurker
+    Level: 50
+    Hp: 16000
+    BaseExp: 2000
+    JobExp: 1400
+    Attack: 380
+    Attack2: 470
+    Defense: 20
+    MagicDefense: 20
+    Str: 50
+    Agi: 40
+    Vit: 55
+    Int: 25
+    Dex: 65
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 900
+    AttackMotion: 500
+    DamageMotion: 504
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Anolian_Skin
+        Rate: 5000
+      - Item: Elunium
+        Rate: 150
+      - Item: Oridecon
+        Rate: 120
+      - Item: Old_Blue_Box
+        Rate: 150
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts

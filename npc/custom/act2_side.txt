@@ -1,0 +1,585 @@
+//===== Act 2 side quests ====================================
+//= Optional quests around Dunewatch (act2.txt), once per character except the daily bounty, each paying a different
+//= mix of EXP, zeny, gear, shards and potions, scaled up from Act 1's (act1_side.txt). Their text is in
+//= deploy/client/quests.lua, and the Tomb Robber's kill and drop are in db/import/quest_db.yml. The Sun King's vault
+//= gives a unique once per account (F_QuestReward in acts.txt). The Well Digger, the Crypt Keeper, the Tanner, the
+//= Cartographer and the Tomb Warden wait by the waypoints of their maps; the Archivist and the Bounty Board are in
+//= Dunewatch.
+//=
+//= The Silted Well (Well Digger, Sunscorch Flats), Light the Crypt (Crypt Keeper, Embalmer's Crypt), The Tanner's
+//= Hides (Tanner, Chittering Canyon), The Tomb Robber (Tomb Warden, Valley of Kings), Wanted: Elites (Bounty Board,
+//= daily), Hold the Oasis (Mirage Oasis), The Surveyor's Cairns (Cartographer, Windswept Wastes and the fields around
+//= it) and The Sun King's Chronicle (Archivist, Sun King's Descent)
+//============================================================
+
+//===== The Silted Well ======================================
+
+a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
+	mes "[Well Digger]";
+	switch (checkquest(92001)) {
+	case -1:
+		mes "Dunewatch's well silts up faster than I can dig it out. The Sandmen out here are half grit, and the pump " +
+			"needs a proper filter.";
+		mes "Bring me 20 " + getitemname(1056) + " to test the sieve and 15 " + getitemname(1034) + "s from the " +
+			"Kobolds to weave the filter.";
+		mes "^777777(Suits about level 33 to 38.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 92001;
+		mes "[Well Digger]";
+		mes "Good. A town in the desert lives or dies by its well.";
+		close;
+	case 1:
+		if (countitem(1056) < 20 || countitem(1034) < 15) {
+			mes "20 " + getitemname(1056) + " and 15 " + getitemname(1034) + "s. You have " + countitem(1056) + " and " +
+				countitem(1034) + ".";
+			close;
+		}
+		delitem 1056, 20;	// Grit
+		delitem 1034, 15;	// Blue Hair
+		completequest 92001;
+		mes "That'll keep the water clear for a season. Take these. Out here, a full flask is worth more than gold.";
+		getexp 10000, 7000;
+		Zeny += 5000;
+		getitem 60011, 10;	// Medium Health Potion
+		getitem 60014, 5;	// Medium Mana Potion
+		getitem 602, 3;	// Butterfly Wing
+		close;
+	default:
+		mes "The water's running clear, thanks to you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92001) == -1 && BaseLevel >= 33";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && countitem(1056) >= 20 && countitem(1034) >= 15";
+	end;
+}
+
+//===== Light the Crypt ======================================
+// Four braziers around the Embalmer's Crypt, each lit once (bits 0 to 3 of A2Lamps, the number after each brazier's
+// #). All four must burn within .Time seconds of the first (A2LampsEnd), or the lit ones go out. Lighting one wakes
+// three Crypt Mummies around it.
+
+a2_crypt,127,15,3	script	Crypt Keeper	1_M_PASTOR,{
+	mes "[Crypt Keeper]";
+	switch (checkquest(92002)) {
+	case -1:
+		mes "This crypt had four great braziers once, and while they burned, the dead stayed in their wraps. The " +
+			"Embalmer let them go cold.";
+		mes "Light them again, all four, before the first burns out. A quarter of an hour, no more. The dead won't " +
+			"like it.";
+		mes "^777777(Suits about level 35 to 40.)^000000";
+		next;
+		if (select("I'll light them:Not now") == 2)
+			close;
+		setquest 92002;
+		mes "[Crypt Keeper]";
+		mes "They stand in the far corners of the crypt. Be quick once you start.";
+		close;
+	case 1:
+		if (A2Lamps != 15) {
+			mes "The crypt's still dark. You've lit " + callfunc("F_BitCount", A2Lamps) + " of the 4 braziers.";
+			close;
+		}
+		completequest 92002;
+		mes "I can see the glow from here. The dead will sleep easier, and so will I. Take these, from the crypt's " +
+			"old offerings.";
+		getexp 15000, 10000;
+		Zeny += 8000;
+		getitem 60006, 3;	// Shard Dust
+		getitem 60001, 2;	// Awakening Shard
+		close;
+	default:
+		mes "The braziers still burn. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92002) == -1 && BaseLevel >= 35";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92002) == 1 && A2Lamps == 15";
+	end;
+}
+
+-	script	CryptBrazier	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(92002) != 1) {
+		mes "A great iron brazier, cold and full of old ash.";
+		close;
+	}
+	if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
+		A2Lamps = 0;
+		mes "The braziers you lit have burned out. You'll have to start again.";
+		next;
+	}
+	if (A2Lamps & 1 << .@bit) {
+		mes "The brazier burns bright.";
+		close;
+	}
+	mes "A great iron brazier, cold and full of old ash.";
+	next;
+	if (select("Light it:Leave it") == 2)
+		close;
+	if (!A2Lamps)
+		A2LampsEnd = gettimetick(2) + .Time;
+	A2Lamps |= 1 << .@bit;
+	questinfo_refresh;	// the Crypt Keeper's marker, on the same map
+	close2;
+	.@lit = callfunc("F_BitCount", A2Lamps);
+	if (.@lit == 4) {
+		dispbottom "All four braziers burn. Return to the Crypt Keeper.";
+	} else {
+		.@left = (A2LampsEnd - gettimetick(2) + 59) / 60;
+		dispbottom "Braziers lit: " + .@lit + " of 4, with " + .@left + " minute" + (.@left == 1 ? "" : "s") +
+			" left.";
+	}
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31074, 3;	// Crypt Mummy
+	end;
+
+OnInit:
+	.Time = 900;
+	end;
+}
+
+a2_crypt,40,61,4	duplicate(CryptBrazier)	Crypt Brazier#0	4_ENERGY_RED
+a2_crypt,200,42,4	duplicate(CryptBrazier)	Crypt Brazier#1	4_ENERGY_RED
+a2_crypt,40,213,4	duplicate(CryptBrazier)	Crypt Brazier#2	4_ENERGY_RED
+a2_crypt,200,213,4	duplicate(CryptBrazier)	Crypt Brazier#3	4_ENERGY_RED
+
+//===== The Tanner's Hides ===================================
+
+a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
+	mes "[Tanner]";
+	switch (checkquest(92003)) {
+	case -1:
+		mes "Desert armor has to breathe and still turn a blade. Snake scale for the outside, stem fiber for the " +
+			"lining, shell for the plates.";
+		mes "15 " + getitemname(926) + "s from the Side Winders, 15 " + getitemname(7012) + "s from the Stem Worms " +
+			"and 10 " + getitemname(943) + "s from the Hunter Flies. I'll pay you in armor.";
+		mes "^777777(Suits about level 38 to 43.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 92003;
+		mes "[Tanner]";
+		mes "Mind the Side Winders' fangs. They ruin a good hide, and a good hunter.";
+		close;
+	case 1:
+		if (countitem(926) < 15 || countitem(7012) < 15 || countitem(943) < 10) {
+			mes "15 " + getitemname(926) + "s, 15 " + getitemname(7012) + "s and 10 " + getitemname(943) + "s. You " +
+				"have " + countitem(926) + ", " + countitem(7012) + " and " + countitem(943) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 926, 15;	// Snake Scale
+		delitem 7012, 15;	// Tough Scalelike Stem
+		delitem 943, 10;	// Solid Shell
+		completequest 92003;
+		mes "Fine hides. Here, the pick of my stock, and something to see what you've got.";
+		callfunc "F_SideGear", 2;
+		getexp 22000, 15000;
+		Zeny += 8000;
+		getitem 611, 5;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "Half the caravan guards wear my armor now. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92003) == -1 && BaseLevel >= 38";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(92003) == 1 && countitem(926) >= 15 && countitem(7012) >= 15 && countitem(943) >= 10";
+	end;
+}
+
+//===== The Tomb Robber ======================================
+// The robber's trail runs through three looted tombs in the Valley of Kings, in order: each tomb points to the next,
+// and A2Trail counts the tombs found. At the last he waits with three hired Minorous (db/import/mob_skill_db.txt).
+// Only one robber is out on the server at a time, and he drops the Broken Pharaoh Emblem for a player on the quest. If
+// he's already out and not fighting anyone, the last tomb warps him and his guards back to it, as the Den Thief's
+// stash does.
+
+a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
+	mes "[Tomb Warden]";
+	switch (checkquest(92004)) {
+	case -1:
+		mes "Somebody broke into a pharaoh's tomb last night and walked off with the royal emblem. Left a trail a " +
+			"child could follow, too.";
+		mes "It starts at the first tomb east of here, up the valley. Follow his tracks and bring that emblem back.";
+		mes "^777777(Suits about level 47 to 52. He won't be alone at the end.)^000000";
+		next;
+		if (select("I'll track him:Not now") == 2)
+			close;
+		setquest 92004;
+		A2Trail = 0;
+		mes "[Tomb Warden]";
+		mes "Read the ground at each tomb. He'll have left more than footprints.";
+		close;
+	case 1:
+		if (!countitem(7113)) {
+			mes "Any sign of him? Follow the trail from tomb to tomb. You've found " + A2Trail + " of the 3 tombs.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 7113, 1;	// Broken Pharaoh Emblem
+		completequest 92004;
+		mes "The emblem! Cracked, but whole enough to go back where it belongs. The tomb's keepers left a reward for " +
+			"whoever brought it home.";
+		callfunc "F_SideGear", 3;
+		getexp 60000, 40000;
+		Zeny += 20000;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The emblem's back in its tomb, and the valley's quiet. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92004) == -1 && BaseLevel >= 47";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && countitem(7113) >= 1";
+	end;
+}
+
+-	script	LootedTomb	-1,{
+	.@n = atoi(strnpcinfo(2));
+	if (checkquest(92004) != 1 || countitem(7113)) {
+		mes "An old tomb, its door pried open. Whatever was inside is long gone.";
+		close;
+	}
+	if (.@n > A2Trail) {
+		mes "An old tomb, its door pried open. The tracks here are cold. The trail must start somewhere else.";
+		close;
+	}
+	setarray .@clue$, "The tracks lead southeast, deeper into the valley.",
+		"Dropped coins, then more tracks, turning south toward the far tombs.";
+	if (.@n < 2) {
+		if (.@n < A2Trail) {
+			mes "You've already searched this tomb. ^555555" + .@clue$[.@n] + "^000000";
+			close;
+		}
+		A2Trail++;
+		mes "An old tomb, its door pried open, with fresh boot prints in the sand.";
+		mes "^555555" + .@clue$[.@n] + "^000000";
+		dispbottom "Tombs on the robber's trail: " + A2Trail + " of 3.";
+		close;
+	}
+	A2Trail = 3;
+	if ($@A2Robber && unitexists($@A2Robber)) {
+		getunitdata $@A2Robber, .@robber;
+		if (.@robber[UMOB_TARGETID]) {
+			mes "Fresh tracks everywhere. The robber is out in the valley and already in a fight.";
+			close;
+		}
+		mes "Fresh tracks everywhere, and footsteps hurrying back. The robber is coming for his loot!";
+		close2;
+		getmapxy(.@map$, .@x, .@y, BL_NPC);
+		unitwarp $@A2Robber, .@map$, .@x, .@y;
+		end;
+	}
+	mes "The last tomb on the trail. Sacks of loot are piled inside, ready to carry off, and the tracks are fresh.";
+	next;
+	if (select("Wait for the robber:Leave") == 2)
+		close;
+	close2;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	monster .@map$, .@x, .@y, "--ja--", 31084, 1;
+	$@A2Robber = $@mobid[0];
+	unittalk $@A2Robber, "Tomb Robber : Finders keepers!";
+	end;
+}
+
+a2_fild05,150,300,4	duplicate(LootedTomb)	Looted Tomb#0	4_NFCOFFIN
+a2_fild05,255,195,4	duplicate(LootedTomb)	Looted Tomb#1	4_NFCOFFIN
+a2_fild05,292,103,4	duplicate(LootedTomb)	Looted Tomb#2	4_NFCOFFIN
+
+//===== Wanted: Elites =======================================
+// The Bounty Board template is in act1_side.txt.
+
+a2_camp,346,214,1	duplicate(BountyBoard)	Bounty Board#a2	2_BULLETIN_BOARD
+
+//===== Hold the Oasis =======================================
+// Striking the stone starts three waves of the oasis's monsters around it, then the Oasis Lurker, as Act 1's ward fire
+// does (act1_side.txt). Each wave must fall within .WaveTime seconds, and the player who struck the stone must stay
+// alive on the map, or the waves vanish and the stone falls silent. One player holds it at a time. Their reward waits
+// at the stone (A2Spring is 1 once they win).
+
+a2_fild04,200,200,4	script	Spring Stone	4_ENERGY_BLUE,{
+	mes "[Spring Stone]";
+	if (checkquest(92006) == 2) {
+		mes "The stone hums quietly. The oasis is calm.";
+		close;
+	}
+	if (A2Spring) {
+		completequest 92006;
+		mes "Where the Lurker fell, the water gives up what it swallowed over the years, and the stone's hum fills " +
+			"you with strength.";
+		getexp 50000, 35000;
+		Zeny += 10000;
+		getitem 60004, 1;	// Turmoil Shard
+		getitem 60005, 1;	// Radiant Shard
+		close;
+	}
+	if (.Owner) {
+		mes "Someone is already holding the oasis.";
+		close;
+	}
+	mes "A blue stone humming at the water's edge. Struck, it would ring across the oasis and call every hungry " +
+		"thing in it.";
+	mes "^777777(Suits about level 45 to 50. Three waves, then something worse. Stay alive and stay at the oasis.)" +
+		"^000000";
+	next;
+	if (select("Strike the stone:Leave it") == 2)
+		close;
+	if (.Owner) {
+		mes "[Spring Stone]";
+		mes "Someone struck it first.";
+		close;
+	}
+	if (checkquest(92006) == -1)
+		setquest 92006;
+	.Owner = getcharid(0);
+	.OwnerAid = getcharid(3);
+	.OwnerName$ = strcharinfo(0);
+	.Wave = 0;
+	close2;
+	callsub S_Wave;
+	initnpctimer;
+	end;
+
+// S_Wave: sends the next wave around the stone.
+S_Wave:
+	.Wave++;
+	.WaveEnd = gettimetick(2) + .WaveTime;
+	.@event$ = strnpcinfo(0) + "::OnWaveDead";
+	switch (.Wave) {
+	case 1:
+		areamonster "a2_fild04", 194, 194, 206, 206, "--ja--", 1271, 5, .@event$;	// Alligator
+		break;
+	case 2:
+		areamonster "a2_fild04", 194, 194, 206, 206, "--ja--", 1402, 4, .@event$;	// Poison Toad
+		areamonster "a2_fild04", 194, 194, 206, 206, "--ja--", 1781, 2, .@event$;	// Drosera
+		break;
+	case 3:
+		areamonster "a2_fild04", 194, 194, 206, 206, "--ja--", 1500, 4, .@event$;	// Parasite
+		areamonster "a2_fild04", 194, 194, 206, 206, "--ja--", 1271, 3, .@event$;
+		break;
+	default:
+		monster "a2_fild04", 200, 204, "--ja--", 31085, 1, .@event$;	// Oasis Lurker
+		message .OwnerName$, "The Oasis Lurker rises from the water!";
+		return;
+	}
+	message .OwnerName$, "Wave " + .Wave + " of 3 is coming! " + .WaveTime + " seconds to clear it.";
+	return;
+
+// S_Fail "<why>": silences the stone.
+S_Fail:
+	stopnpctimer;
+	killmonster "a2_fild04", strnpcinfo(0) + "::OnWaveDead";
+	if (isloggedin(.OwnerAid, .Owner))
+		message .OwnerName$, "The spring stone falls silent: " + getarg(0);
+	.Owner = 0;
+	return;
+
+OnWaveDead:
+	if (!.Owner || mobcount("a2_fild04", strnpcinfo(0) + "::OnWaveDead"))
+		end;
+	if (.Wave < 4) {
+		callsub S_Wave;
+		end;
+	}
+	stopnpctimer;
+	if (isloggedin(.OwnerAid, .Owner) && attachrid(.OwnerAid)) {
+		A2Spring = 1;
+		questinfo_refresh;
+		dispbottom "The Oasis Lurker falls and the stone rings clear. Your reward waits at the stone.";
+	}
+	.Owner = 0;
+	end;
+
+// Every 5 seconds: the one holding the stone must still be on the map and alive, and the wave not out of time.
+OnTimer5000:
+	// rAthena evaluates both sides of || and &&, so the map and death checks wait until a player is attached.
+	if (!isloggedin(.OwnerAid, .Owner) || !attachrid(.OwnerAid))
+		callsub S_Fail, "you left the oasis or fell.";
+	else if (strcharinfo(3) != "a2_fild04" || isdead())
+		callsub S_Fail, "you left the oasis or fell.";
+	else if (gettimetick(2) > .WaveEnd)
+		callsub S_Fail, "you didn't clear the wave in time.";
+	else
+		initnpctimer;
+	end;
+
+OnInit:
+	.WaveTime = 120;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92006) == -1 && BaseLevel >= 45";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92006) == 1 && A2Spring";
+	end;
+}
+
+//===== The Surveyor's Cairns ================================
+// Four survey cairns, one each in Chittering Canyon, the Windswept Wastes, the Mirage Oasis and the Valley of Kings,
+// each checked once per character by walking up to it (bits 0 to 3 of A2Cairns, the number after each cairn's #).
+
+a2_fild03,192,31,2	script	Cartographer	4_M_MIDDLE1,{
+	mes "[Cartographer]";
+	switch (checkquest(92007)) {
+	case -1:
+		mes "I'm mapping this desert for the caravans, and my survey cairns keep getting knocked around. I need " +
+			"them checked before I trust a single line on this map.";
+		mes "Four of them: in Chittering Canyon, here in the Wastes, at the Mirage Oasis and in the Valley of Kings. " +
+			"Walk up to each one and note its mark.";
+		mes "^777777(Suits about level 41 to 48.)^000000";
+		next;
+		if (select("I'll check them:Not now") == 2)
+			close;
+		setquest 92007;
+		mes "[Cartographer]";
+		mes "They stand off the roads, where the land gives a good view. Look for the marked stones.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A2Cairns);
+		if (.@found < 4) {
+			mes "You've checked " + .@found + " of the 4 cairns. Keep looking.";
+			close;
+		}
+		completequest 92007;
+		mes "All four still true! The caravans can trust this map now, and they pay well for it. Your share, and a " +
+			"Socket Shard I took in trade.";
+		getexp 35000, 25000;
+		Zeny += 25000;
+		getitem 60008, 1;	// Socket Shard
+		close;
+	default:
+		mes "The caravans haven't lost their way since. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92007) == -1 && BaseLevel >= 41";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92007) == 1 && A2Cairns == 15";
+	end;
+}
+
+-	script	SurveyCairn	-1,{
+	mes "A stone cairn with a surveyor's mark cut into its top stone.";
+	close;
+
+OnTouch:
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(92007) != 1 || A2Cairns & 1 << .@bit)
+		end;
+	A2Cairns |= 1 << .@bit;
+	questinfo_refresh;	// the Cartographer's marker, on the same map as one of the cairns
+	dispbottom "Survey cairns checked: " + callfunc("F_BitCount", A2Cairns) + " of 4.";
+	end;
+}
+
+a2_fild02,253,150,4	duplicate(SurveyCairn)	Survey Cairn#0	2_BOARD2,2,2
+a2_fild03,120,250,4	duplicate(SurveyCairn)	Survey Cairn#1	2_BOARD2,2,2
+a2_fild04,300,100,4	duplicate(SurveyCairn)	Survey Cairn#2	2_BOARD2,2,2
+a2_fild05,110,56,4	duplicate(SurveyCairn)	Survey Cairn#3	2_BOARD2,2,2
+
+//===== The Sun King's Chronicle =============================
+// A chronicle tablet on each of the Sun King's Descent's three floors (bits 0 to 2 of A2Tablets, the number after each
+// tablet's #). The last tells where the king's vault is sealed, on the third floor.
+
+a2_camp,345,222,4	script	Archivist	4_M_ORIENT01,{
+	mes "[Archivist]";
+	switch (checkquest(92008)) {
+	case -1:
+		mes "The Sun King's priests carved his whole reign into the walls of his Descent. Every scholar who went down " +
+			"to copy it came back short of breath, or didn't come back.";
+		mes "Read the chronicle tablets for me, one on each of the first three floors. The legend says the last one " +
+			"tells where his vault is sealed.";
+		mes "^777777(Suits about level 49 to 54.)^000000";
+		next;
+		if (select("I'll read them:Not now") == 2)
+			close;
+		setquest 92008;
+		mes "[Archivist]";
+		mes "Copy every word. And if you find that vault, it's yours. I only want the story.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A2Tablets);
+		if (.@found < 3) {
+			mes "You've read " + .@found + " of the 3 tablets. One on each floor of the Descent.";
+			close;
+		}
+		mes "The vault's real, then! Go and open it. Whatever's sealed in there is yours.";
+		close;
+	default:
+		mes "His whole reign, on my desk at last. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92008) == -1 && BaseLevel >= 49";
+	end;
+}
+
+-	script	ChronicleTablet	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(92008) != 1) {
+		mes "A stone tablet carved with sun signs, too worn to read at a glance.";
+		close;
+	}
+	if (A2Tablets & 1 << .@bit) {
+		mes "You've already copied this tablet.";
+		close;
+	}
+	A2Tablets |= 1 << .@bit;
+	questinfo_refresh;	// the vault's marker, on the same floor as the last tablet
+	mes "A stone tablet carved with sun signs. You copy it down:";
+	switch (.@bit) {
+	case 0:
+		mes "^555555\"The Sun King rose over the sand, and the sand bowed. He built his house downward, toward the " +
+			"fire under the world, so that his light would never set.\"^000000";
+		break;
+	case 1:
+		mes "^555555\"His priests fed the fire with the kings before him. Their gold he kept, and their names he " +
+			"struck from the walls.\"^000000";
+		break;
+	default:
+		mes "^555555\"Here the king sealed his treasure, in the far northeast of this hall, where no stair leads. " +
+			"Let the one who opens it carry his light.\"^000000";
+		break;
+	}
+	dispbottom "Chronicle tablets read: " + callfunc("F_BitCount", A2Tablets) + " of 3.";
+	close;
+}
+
+a2_dun01,148,153,4	duplicate(ChronicleTablet)	Chronicle Tablet#0	2_BOARD1
+a2_dun02,120,100,4	duplicate(ChronicleTablet)	Chronicle Tablet#1	2_BOARD1
+a2_dun03,150,150,4	duplicate(ChronicleTablet)	Chronicle Tablet#2	2_BOARD1
+
+a2_dun03,260,250,4	script	Sealed Vault	4_TREASURE_BOX,{
+	if (checkquest(92008) != 1 || A2Tablets != 7) {
+		mes "A heavy stone chest, sealed with the sun's mark.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take what's inside. Make some room and come back.";
+		close;
+	}
+	completequest 92008;
+	mes "The sun mark gives under your hand, as the last tablet promised. Inside lies the king's own treasure.";
+	callfunc "F_QuestReward", 92008, 45, 56;
+	getexp 90000, 60000;
+	Zeny += 20000;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92008) == 1 && A2Tablets == 7";
+	end;
+}

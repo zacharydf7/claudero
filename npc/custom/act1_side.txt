@@ -289,74 +289,99 @@ a1_den,155,53,4	duplicate(ThiefStash)	Stash#1	4_WOODBOX
 a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
 
 //===== Wanted: Elites =======================================
-// Five elites anywhere in Act 1, counted in A1Elites. After the first bounty, a new one can be taken once a day
-// (A1BountyDay, the day the last one was handed in), for shards and zeny rather than EXP.
+// Every camp's Bounty Board, the act's number after its "#a" (Bounty Board#a2 is Act 2's): five elites anywhere in that
+// act, counted in A<act>Elites. After the first bounty, a new one can be taken once a day (A<act>BountyDay, the day the
+// last one was handed in), for shards and zeny rather than EXP. Each act's bounty is its own quest: 91005 for Act 1,
+// 92005 for Act 2 and so on.
 
-a1_camp,72,128,1	script	Bounty Board	2_BULLETIN_BOARD,{
+-	script	BountyBoard	-1,{
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	.@quest = 90005 + .@act * 1000;
+	.@elites$ = "A" + .@act + "Elites";
+	.@day$ = "A" + .@act + "BountyDay";
+	.@wanted$ = "WANTED: 5 elites, anywhere in the lands around " + getd("$@A" + .@act + "Names$[0]") + ".";
 	mes "[Bounty Board]";
 	.@today = gettime(DT_YYYYMMDD);
-	switch (checkquest(91005)) {
+	switch (checkquest(.@quest)) {
 	case 1:
-		if (A1Elites < 5) {
-			mes "WANTED: 5 elites, anywhere in the lands around Hunter's Rest. You've defeated " + A1Elites + ".";
+		if (getd(.@elites$) < 5) {
+			mes .@wanted$ + " You've defeated " + getd(.@elites$) + ".";
 			close;
 		}
-		completequest 91005;
-		if (!A1BountyDay) {
+		completequest .@quest;
+		if (!getd(.@day$)) {
 			mes "A note pinned under the bounty: \"First hunt's on the camp. Well done.\"";
-			getexp 2500, 1800;
-			Zeny += 3000;
+			getexp .FirstExp[.@act], .FirstJobExp[.@act];
+			Zeny += .Zeny[.@act];
 			getitem 60004, 1;	// Turmoil Shard
 		} else {
 			mes "The bounty's paid in coin and shards, left in the box under the board.";
-			Zeny += 3000;
-			getitem 60001, 2;	// Awakening Shard
-			getitem 60006, 1;	// Shard Dust
+			Zeny += .Zeny[.@act];
+			getitem 60001, .Awakening[.@act];	// Awakening Shard
+			getitem 60006, .Dust[.@act];	// Shard Dust
 		}
-		A1BountyDay = .@today;
+		setd .@day$, .@today;
 		questinfo_refresh;	// completequest showed the board's marker before the day was set
 		mes "^777777(The board posts one new bounty a day.)^000000";
 		close;
 	case 2:
-		if (A1BountyDay == .@today) {
+		if (getd(.@day$) == .@today) {
 			mes "No new bounty today. Check back tomorrow.";
 			close;
 		}
-		erasequest 91005;
+		erasequest .@quest;
 		break;
 	}
-	mes "WANTED: 5 elites, anywhere in the lands around Hunter's Rest. Reward paid here, on proof.";
+	mes .@wanted$ + " Reward paid here, on proof.";
 	next;
 	if (select("Take the bounty:Leave it") == 2)
 		close;
-	setquest 91005;
-	A1Elites = 0;
+	setquest .@quest;
+	setd .@elites$, 0;
 	mes "[Bounty Board]";
-	mes "You tear off a notice. Elites you defeat in Act 1 now count toward it.";
+	mes "You tear off a notice. Elites you defeat in Act " + .@act + " now count toward it.";
 	close;
 
 // The kill counts for the killer and each party member on the map (F_PartyHere in loot.txt) who has the bounty.
 OnNPCKillEvent:
+	.@act = atoi(charat(strnpcinfo(2), 1));
 	getunitdata killedgid, .@unit;
-	if (.@unit[UMOB_ELITE] != 1 || callfunc("F_ActArea", 1, strcharinfo(3)) < 0)
+	// The template itself has no act, and F_ActArea finds no map for act 0.
+	if (.@unit[UMOB_ELITE] != 1 || callfunc("F_ActArea", .@act, strcharinfo(3)) < 0)
 		end;
+	.@quest = 90005 + .@act * 1000;
+	.@elites$ = "A" + .@act + "Elites";
 	.@n = callfunc("F_PartyHere", .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
-		if (checkquest(91005) != 1 || A1Elites >= 5)
+		if (checkquest(.@quest) != 1 || getd(.@elites$) >= 5)
 			continue;
-		A1Elites++;
-		dispbottom "Bounty: " + A1Elites + " of 5 elites." + (A1Elites == 5 ? " Return to the Bounty Board." : "");
+		setd .@elites$, getd(.@elites$) + 1;
+		dispbottom "Bounty: " + getd(.@elites$) + " of 5 elites."
+			+ (getd(.@elites$) == 5 ? " Return to the Bounty Board." : "");
 	}
 	attachrid .@aids[0];
 	end;
 
 OnInit:
+	// Rewards by act: EXP for the first bounty, zeny for every bounty, and Awakening Shards and Shard Dust for each one
+	// after the first.
+	setarray .FirstExp[1], 2500, 30000;
+	setarray .FirstJobExp[1], 1800, 20000;
+	setarray .Zeny[1], 3000, 10000;
+	setarray .Awakening[1], 2, 3;
+	setarray .Dust[1], 1, 2;
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	if (!.@act)
+		end;
+	.@quest$ = "checkquest(" + (90005 + .@act * 1000) + ")";
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
-		"checkquest(91005) == -1 || checkquest(91005) == 2 && A1BountyDay != gettime(DT_YYYYMMDD)";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91005) == 1 && A1Elites >= 5";
+		.@quest$ + " == -1 || " + .@quest$ + " == 2 && A" + .@act + "BountyDay != gettime(DT_YYYYMMDD)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, .@quest$ + " == 1 && A" + .@act + "Elites >= 5";
 	end;
 }
+
+a1_camp,72,128,1	duplicate(BountyBoard)	Bounty Board#a1	2_BULLETIN_BOARD
 
 //===== Hold the Ward Fire ===================================
 // Lighting the fire starts three waves of the Haunted Woods' monsters around it, then the Grave Warden. Each wave must
