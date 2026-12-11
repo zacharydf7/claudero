@@ -26,10 +26,12 @@ later if things get too easy.
 - Leveling should feel steady: faster than classic RO's long grinds, slow enough that levels still mean something.
 - Starting point: 10x base and job experience (see [conf/import/battle_conf.txt](conf/import/battle_conf.txt)),
   tuned over time from how play feels.
-- New characters start with a starter kit, official novice gear reworked with small bonuses: a dagger, armor,
-  shield, shoes, garment, hat and armlet, plus potions, wings and Magnifiers. The Job Master adds a first-job
-  weapon with 3 slots, ready for card fusion. The kit carries the first characters through their early levels, and
-  loot replaces it soon after, so later alts lean on gear shared from storage instead.
+- New characters start with a starter kit, official novice gear reworked with bonuses: a dagger, armor, shield, shoes,
+  garment, hat and armlet, plus potions, wings and Magnifiers. The Job Master adds a first-job weapon with 3 slots,
+  ready for card fusion. Both the kit's and the weapons' bonuses grow with base level up to 40. The kit is also a set,
+  with the first-job weapon counting as its weapon: 4 pieces add experience and all 7 add damage and recovery. With
+  uniques rare, it carries a character through Act 1 and into Act 2, where tiered drops and rolled gear replace it
+  piece by piece.
 
 ## Identity
 

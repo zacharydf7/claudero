@@ -558,7 +558,9 @@ Body:
   # Starter kit: official novice gear, reworked for new characters (start_items_pre in deploy/render-config.sh) and
   # the first-job weapons the Job Master (npc/custom/jobmaster.txt) gives. None of it is limited to Novices, so its
   # names say Adventurer's rather than Novice. Low prices keep it tier 1 for the Artificer, and it can be stored and
-  # traded like other gear. Client text is in tbl_override in itemInfo_C.lua.
+  # traded like other gear. Its bonuses grow with base level up to 40, and it's a set (F_AdventurerKit in
+  # npc/custom/starter_camp.txt), with any of the first-job weapons counting as its weapon. Client text is in
+  # tbl_override in itemInfo_C.lua.
   - Id: 13041
     Name: Adventurer's Main Gauche
     Buy: 20
@@ -575,8 +577,11 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bHit,10;
-      bonus bCritical,5;
+      .@l = min(BaseLevel, 40);
+      bonus bHit,10 + .@l / 4;
+      bonus bCritical,5 + .@l / 8;
+      bonus bBaseAtk,.@l / 2;
+      callfunc "F_AdventurerKit", 13041;
   - Id: 2393
     Name: Adventurer's Traveling Clothes
     Buy: 20
@@ -593,8 +598,10 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bMaxHP,100;
+      .@l = min(BaseLevel, 40);
+      bonus bMaxHP,100 + .@l * 10;
       bonus bHPrecovRate,25;
+      callfunc "F_AdventurerKit", 2393;
   - Id: 2113
     Name: Adventurer's Shield
     Buy: 20
@@ -610,6 +617,17 @@ Body:
       NoGuildStorage: false
       NoMail: false
       NoAuction: false
+    Script: |
+      .@l = min(BaseLevel, 40);
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Earth,20;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus2 bSubEle,Ele_Poison,20;
+      bonus2 bSubEle,Ele_Ghost,20;
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus bDef,.@l / 10;
+      callfunc "F_AdventurerKit", 2113;
   - Id: 2416
     Name: Adventurer's Shoes
     Buy: 20
@@ -626,8 +644,10 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bMaxHPrate,5;
+      .@l = min(BaseLevel, 40);
+      bonus bMaxHPrate,5 + .@l / 8;
       bonus bSpeedRate,10;
+      callfunc "F_AdventurerKit", 2416;
   - Id: 2512
     Name: Adventurer's Manteau
     Buy: 20
@@ -644,8 +664,10 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus2 bSubEle,Ele_Neutral,10;
-      bonus bFlee,5;
+      .@l = min(BaseLevel, 40);
+      bonus2 bSubEle,Ele_Neutral,10 + .@l / 4;
+      bonus bFlee,5 + .@l / 4;
+      callfunc "F_AdventurerKit", 2512;
   - Id: 5119
     Name: Adventurer's Hat
     Buy: 20
@@ -662,7 +684,9 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bAllStats,2;
+      .@l = min(BaseLevel, 40);
+      bonus bAllStats,2 + .@l / 13;
+      callfunc "F_AdventurerKit", 5119;
   - Id: 2628
     Name: Adventurer's Armlet
     Buy: 20
@@ -679,8 +703,10 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bMaxHPrate,5;
-      bonus bMaxSPrate,5;
+      .@l = min(BaseLevel, 40);
+      bonus bMaxHPrate,5 + .@l / 8;
+      bonus bMaxSPrate,5 + .@l / 8;
+      callfunc "F_AdventurerKit", 2628;
   - Id: 13415
     Name: Adventurer's Falchion
     Buy: 20
@@ -696,7 +722,11 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
+      .@l = min(BaseLevel, 40);
       bonus bMaxHPrate,5;
+      bonus bBaseAtk,.@l / 2;
+      bonus bHPrecovRate,.@l;
+      callfunc "F_AdventurerKit", 13415;
   - Id: 1639
     Name: Adventurer's Rod
     Buy: 20
@@ -711,9 +741,13 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
+      .@l = min(BaseLevel, 40);
       bonus bMatkRate,16;
       bonus bCastrate,-5;
       bonus bMaxSPrate,5;
+      bonus bMatk,.@l / 2;
+      bonus bSPrecovRate,.@l;
+      callfunc "F_AdventurerKit", 1639;
   - Id: 1742
     Name: Adventurer's Composite Bow
     Buy: 20
@@ -729,8 +763,11 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
+      .@l = min(BaseLevel, 40);
       bonus bLongAtkRate,5;
-      bonus bHit,10;
+      bonus bHit,10 + .@l / 4;
+      bonus bBaseAtk,.@l / 2;
+      callfunc "F_AdventurerKit", 1742;
   - Id: 1545
     Name: Adventurer's Mace
     Buy: 20
@@ -746,7 +783,10 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bHealPower,10;
+      .@l = min(BaseLevel, 40);
+      bonus bHealPower,10 + .@l / 4;
+      bonus bMatk,.@l / 2;
+      callfunc "F_AdventurerKit", 1545;
   - Id: 1381
     Name: Adventurer's Battle Axe
     Buy: 20
@@ -761,7 +801,10 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bAddMaxWeight,1000;
+      .@l = min(BaseLevel, 40);
+      bonus bAddMaxWeight,1000 + .@l / 2 * 50;
+      bonus bBaseAtk,.@l / 2;
+      callfunc "F_AdventurerKit", 1381;
   - Id: 13040
     Name: Adventurer's Cutter
     Buy: 20
@@ -777,9 +820,12 @@ Body:
       NoMail: false
       NoAuction: false
     Script: |
-      bonus bCritical,10;
+      .@l = min(BaseLevel, 40);
+      bonus bCritical,10 + .@l / 4;
       bonus bAspdRate,5;
       bonus bFlee,10;
+      bonus bBaseAtk,.@l / 2;
+      callfunc "F_AdventurerKit", 13040;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
   # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar of
   # light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.

@@ -6,6 +6,37 @@
 //= southwest.
 //============================================================
 
+// F_AdventurerKit <item>: the starter kit's set bonus (db/import/item_db.yml), which only the first equipped piece in
+// .@kit's order adds, so it applies once: experience +10% for 4 pieces, and ATK and MATK +5% and HP and SP recovery
+// +25% for all 7. The Adventurer's Main Gauche or any of the first-job weapons counts as its weapon, and a two-handed
+// one (the bow and the axe) counts for the shield too.
+function	script	F_AdventurerKit	{
+	setarray .@kit, 2393, 2113, 2416, 2512, 5119, 2628, 13041, 13415, 1639, 1742, 1545, 1381, 13040;
+	.@weapons = 6;	// where the weapons start in .@kit
+	for (.@i = 0; .@i < getarraysize(.@kit); .@i++) {
+		if (!isequipped(.@kit[.@i]))
+			continue;
+		if (!.@first)
+			.@first = .@kit[.@i];
+		if (.@i < .@weapons)
+			.@n++;
+		else
+			.@weapon = max(.@weapon, (getiteminfo(.@kit[.@i], ITEMINFO_LOCATIONS) & EQP_HAND_L) ? 2 : 1);
+	}
+	.@n += .@weapon;
+	if (.@first != getarg(0))
+		return;
+	if (.@n >= 4)
+		bonus2 bExpAddRace,RC_All,10;
+	if (.@n >= 7) {
+		bonus bAtkRate,5;
+		bonus bMatkRate,5;
+		bonus bHPrecovRate,25;
+		bonus bSPrecovRate,25;
+	}
+	return;
+}
+
 a1_camp,54,136,6	script	Kafra Employee::kaf_a1_camp	112,{
 	cutin "kafra_06",2;
 	callfunc "F_KafSet";
