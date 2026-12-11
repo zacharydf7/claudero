@@ -347,7 +347,9 @@ function	Job_Change	{
 	.@to_cls = getarg(0);
 	next;
 	mes .NPCName$;
-	mes "You are now " + callfunc("F_InsertArticle", jobname(.@to_cls)) + "!";
+	// F_InsertArticle needs PCRE, which this server is built without.
+	.@job$ = jobname(.@to_cls);
+	mes "You are now " + (strpos("AEIOU", charat(.@job$, 0)) > -1 ? "an " : "a ") + .@job$ + "!";
 	if (.@to_cls == Job_Novice_High && .LastJob)
 		lastJob = Class; // Saves the lastJob for rebirth
 	jobchange .@to_cls;

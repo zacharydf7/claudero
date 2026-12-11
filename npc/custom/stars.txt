@@ -224,9 +224,14 @@ function	script	F_StarCheck	{
 	.@region = $@StarRegion[.@i];
 	if (#StarRegions & 1 << .@region)
 		return;
+	// A party's region checks can run on the same kill, and together they can trip the runaway-loop guard.
+	freeloop(1);
 	for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
-		if ($@StarRegion[.@m] == .@region && callfunc("F_StarGot", .@m) != callfunc("F_StarAll", .@m))
-			return;
+		// Nested: rAthena evaluates both sides of &&, which would count the stars on every map, not just this region's.
+		if ($@StarRegion[.@m] == .@region) {
+			if (callfunc("F_StarGot", .@m) != callfunc("F_StarAll", .@m))
+				return;
+		}
 	}
 	#StarRegions |= 1 << .@region;
 	announce strcharinfo(0) + " has mastered every map of " + $@StarRegionName$[.@region] + "!", bc_all, 0xFFD700;
