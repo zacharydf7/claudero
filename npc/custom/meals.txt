@@ -35,9 +35,9 @@ function	script	F_CampMeal	{
 	mes "[Camp Cook]";
 	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
 	next;
-	.@meal = select("Hearty stew: +" + .@stat + " to a stat:Warding broth: " + .@res + "% less " + .@resname$
-		+ " damage:Hunter's plate: +" + .@plateexp + "% experience:Forager's plate: +" + .@platedrop + "% drops"
-		+ ":Camp feast: +" + .@feast + "% experience and drops:Never mind");
+	.@meal = select("Hearty stew (+" + .@stat + " to a stat):Warding broth (" + .@res + "% less " + .@resname$
+		+ " damage):Hunter's plate (+" + .@plateexp + "% experience):Forager's plate (+" + .@platedrop + "% drops)"
+		+ ":Camp feast (+" + .@feast + "% experience and drops):Never mind");
 	switch (.@meal) {
 	case 1:
 		.@na = 5;
