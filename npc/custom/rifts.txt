@@ -29,12 +29,11 @@
 		.@menu$ += $@RiftNames$[.@r] + ", level " + $@RiftLevel[.@r] + ($@RiftBoss[.@r] ? ", MVP" : "") + ":";
 	}
 	mes "[Memory Rift]";
-	mes "A tear in the air shows places from another age, one after another, each full of the monsters of old.";
+	mes "A tear in the air shows old hunting grounds.";
 	if (.@shown < .@count)
-		mes "^777777(This week it opens onto " + .@shown + " of this act's " + .@count + " old hunting grounds. "
-			+ "They change every Monday.)^000000";
+		mes "^777777(" + .@shown + " of " + .@count + " open this week. They change every Monday.)^000000";
 	else
-		mes "^777777(It opens onto all " + .@count + " of this act's old hunting grounds.)^000000";
+		mes "^777777(All " + .@count + " are open.)^000000";
 	next;
 	.@k = select(.@menu$ + "Leave it") - 1;
 	if (.@k == .@shown)

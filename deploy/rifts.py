@@ -33,6 +33,17 @@ OUT = ROOT / 'npc/custom/rift_maps.txt'
 CAMPS = {1: (88, 140), 2: (347, 207), 3: (164, 94), 4: (211, 194), 5: (111, 157)}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
+# The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are
+# shortened in it. A name can't contain a colon either, since select() splits its options on colons.
+MENU_WIDTH = 44
+SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower Level - ", "Thanatos "),
+         ("Thanatos Tower Upper Level", "Thanatos Upper"), ("Abandoned Place", "Abandoned"),
+         ("Mt.Mjolnir North Area", "Mjolnir North"), ("Mt.Mjolnir South Area", "Mjolnir South"),
+         ("Glastheim Underground ", "Glastheim "), ("Sograt Desert - Dimensional Rift", "Sograt Rift"),
+         ("Lighthalzen Field 2 (Grim Reaper's Valley)", "Grim Reaper's Valley"),
+         ("Skellington, a Solitary Village in Niflheim", "Skellington"),
+         ("Battle Field in the Underground Forest", "Underground Battlefield"),
+         ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge")]
 
 
 def walkable(cells, xs, ys, x, y):
@@ -104,7 +115,25 @@ def main():
             lines += [SPAWN_MAP.sub(lambda m: name + m[2], line) for line, _, _ in here]
 
     # The arrays, one entry per map: each act's maps in rotation order, from $@RiftStart[<act>] on.
-    names = read_table('mapnametable.txt')
+    # Each map's name in its rift's menu: the client's name, shortened, and the original's own name when two maps in
+    # the act would otherwise look the same.
+    shown = read_table('mapnametable.txt')
+    names = {}
+    for act, _, source, *_ in rifts:
+        names[source] = shown[f'{source}.rsw']
+        for long, short in SHORT:
+            names[source] = names[source].replace(long, short)
+    shared = [source for act, _, source, *_ in rifts
+              if sum(names[other] == names[source] for a, _, other, *_ in rifts if a == act) > 1]
+    for source in shared:
+        names[source] += f' ({source})'
+    too_long = []
+    for act, _, source, _, level, boss in rifts:
+        entry = f'{names[source]}, level {level}' + (', MVP' if boss else '')
+        if len(entry) > MENU_WIDTH or ':' in entry:
+            too_long.append(entry)
+    if too_long:
+        raise SystemExit('Too long or containing a colon, so change them in SHORT:\n' + '\n'.join(too_long))
     order, start = [], {}
     for act in RIFTS:
         mine = [r for r in rifts if r[0] == act]
@@ -117,12 +146,12 @@ def main():
             '//============================================================', '',
             '-\tscript\tRift Maps\t-1,{', '\tend;', '', 'OnInit:',
             '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them.',
-            '\t// $@RiftNames$: the name the client shows for the original, and the original\'s own name, since some',
-            '\t// share a name. $@RiftLevel: its monsters\' average level. $@RiftBoss: 1 if an MVP spawns there.',
+            '\t// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters\' average level. $@RiftBoss: 1 if an',
+            '\t// MVP spawns there.',
             '\tsetarray $@RiftStart[1], %s;' % ', '.join(str(start[a]) for a in RIFTS),
             '\tsetarray $@RiftCount[1], %s;' % ', '.join(str(len(RIFTS[a])) for a in RIFTS)]
     for i, (act, name, source, (x, y), level, boss) in enumerate(order):
-        title = ('%s (%s)' % (names[f'{source}.rsw'], source)).replace('"', '\\"')
+        title = names[source].replace('"', '\\"')
         head.append('\t$@RiftMaps$[%d] = "%s"; $@RiftNames$[%d] = "%s"; $@RiftX[%d] = %d; $@RiftY[%d] = %d; '
                     '$@RiftLevel[%d] = %d;%s' % (i, name, i, title, i, x, i, y, i, level,
                                                 ' $@RiftBoss[%d] = 1;' % i if boss else ''))
