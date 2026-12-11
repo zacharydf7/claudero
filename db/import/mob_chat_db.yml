@@ -60,3 +60,9 @@ Body:
   - Id: 1009
     Color: 0xC8C8FF
     Dialog: "Ook ook!"
+  - Id: 1010
+    Color: 0xC8C8FF
+    Dialog: "SKREEEEEE!"
+  - Id: 1011
+    Color: 0xC8C8FF
+    Dialog: "Mine! All mine!"

@@ -1646,3 +1646,12 @@
 4812#Fortunate#
 4813#Tusked#
 4814#Snaring#
+4815#Capped#
+4816#Scuttling#
+4817#Mossy#
+4818#Thieving#
+4819#Glimmering#
+4820#Wriggling#
+4821#Rooted#
+4822#Blooming#
+4823#Bloodthirsty#

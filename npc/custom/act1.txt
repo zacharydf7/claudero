@@ -98,12 +98,19 @@ a1_fild01,0,0	monster	Lucky Hare	31128,1,1800000,1200000
 a1_fild01,0,0	monster	Old Tusker	31129,1,1200000,600000
 a1_fild01,0,0	boss_monster	Briar Matron	31130,1,2700000,900000
 
-// Spore Hollow (12-19)
-a1_fild02,0,0	monster	Spore	1014,40
-a1_fild02,0,0	monster	Poporing	1031,30
-a1_fild02,0,0	monster	Creamy	1018,20
-a1_fild02,0,0	monster	Wormtail	1024,20
-a1_fild02,0,0	monster	Mandragora	1020,15
+// Spore Hollow (12-18): its own monsters (db/import/mob_db.yml). Rot Roaches and Rootworms come to the aid of their own
+// kind; roaches, Mosshoppers and Nutthieves pick up loot; Glowflies put their prey to sleep; Shriekroots and Bloomtraps
+// stay rooted, the Shriekroots shrieking and the traps holding whoever comes close; and the Hollow Bats attack on
+// sight.
+a1_fild02,0,0	monster	Capspore	31131,30
+a1_fild02,0,0	monster	Rot Roach	31132,15
+a1_fild02,0,0	monster	Mosshopper	31133,20
+a1_fild02,0,0	monster	Nutthief	31134,15
+a1_fild02,0,0	monster	Glowfly	31135,15
+a1_fild02,0,0	monster	Rootworm	31136,15
+a1_fild02,0,0	monster	Shriekroot	31137,12
+a1_fild02,0,0	monster	Bloomtrap	31138,8
+a1_fild02,0,0	monster	Hollow Bat	31139,10
 
 // Rotwood Den (15-20)
 a1_den,0,0	monster	Poison Spore	1077,30

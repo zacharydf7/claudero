@@ -7052,3 +7052,394 @@ Body:
         StealProtected: true
       - Item: Matrons_Silk_Shawl
         Rate: 1000
+  # Spore Hollow (npc/custom/act1.txt): its own monsters for levels 12 to 18, with looks that fit a damp,
+  # fungal forest (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
+  # The official monsters they replace live on in Act 1's Memory Rift.
+  - Id: 31131
+    AegisName: A1_CAPSPORE
+    Name: Capspore
+    Level: 12
+    Hp: 380
+    BaseExp: 45
+    JobExp: 40
+    Attack: 22
+    Attack2: 34
+    Defense: 0
+    MagicDefense: 5
+    Str: 10
+    Agi: 5
+    Vit: 8
+    Int: 5
+    Dex: 12
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1872
+    AttackMotion: 672
+    ClientAttackMotion: 576
+    DamageMotion: 288
+    Ai: 01
+    Drops:
+      - Item: Mushroom_Spore
+        Rate: 8000
+      - Item: Red_Herb
+        Rate: 800
+      - Item: Strawberry
+        Rate: 500
+      - Item: Hat
+        Rate: 40
+      - Item: Spore_Doll
+        Rate: 10
+      - Item: Capspore_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31132
+    AegisName: A1_ROT_ROACH
+    Name: Rot Roach
+    Level: 12
+    Hp: 330
+    BaseExp: 42
+    JobExp: 36
+    Attack: 25
+    Attack2: 33
+    Defense: 5
+    MagicDefense: 0
+    Str: 12
+    Agi: 15
+    Vit: 6
+    Int: 0
+    Dex: 12
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1288
+    AttackMotion: 288
+    ClientAttackMotion: 720
+    DamageMotion: 768
+    Ai: 07
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 4000
+      - Item: Jellopy
+        Rate: 2000
+      - Item: Iron_Ore
+        Rate: 250
+      - Item: Leather_Jacket
+        Rate: 80
+      - Item: Rot_Roach_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31133
+    AegisName: A1_MOSSHOPPER
+    Name: Mosshopper
+    Level: 13
+    Hp: 360
+    BaseExp: 50
+    JobExp: 40
+    Attack: 30
+    Attack2: 40
+    Defense: 0
+    MagicDefense: 10
+    Str: 10
+    Agi: 10
+    Vit: 10
+    Int: 5
+    Dex: 14
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1864
+    AttackMotion: 864
+    ClientAttackMotion: 768
+    DamageMotion: 540
+    Ai: 02
+    Drops:
+      - Item: Grasshopper's_Leg
+        Rate: 6000
+      - Item: Green_Herb
+        Rate: 800
+      - Item: Javelin_
+        Rate: 30
+      - Item: Leaflet_Of_Hinal
+        Rate: 30
+      - Item: Grasshopper_Doll
+        Rate: 10
+      - Item: Mosshopper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31134
+    AegisName: A1_NUTTHIEF
+    Name: Nutthief
+    Level: 13
+    Hp: 400
+    BaseExp: 52
+    JobExp: 42
+    Attack: 30
+    Attack2: 38
+    Defense: 0
+    MagicDefense: 0
+    Str: 12
+    Agi: 15
+    Vit: 10
+    Int: 5
+    Dex: 15
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1864
+    AttackMotion: 864
+    ClientAttackMotion: 504
+    DamageMotion: 1008
+    Ai: 02
+    Drops:
+      - Item: Acorn
+        Rate: 6000
+      - Item: Fluff
+        Rate: 2000
+      - Item: Animal's_Skin
+        Rate: 1500
+      - Item: Sweet_Potato
+        Rate: 500
+      - Item: Hood_
+        Rate: 20
+      - Item: Nutthief_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31135
+    AegisName: A1_GLOWFLY
+    Name: Glowfly
+    Level: 14
+    Hp: 420
+    BaseExp: 60
+    JobExp: 48
+    Attack: 32
+    Attack2: 42
+    Defense: 0
+    MagicDefense: 30
+    Str: 8
+    Agi: 20
+    Vit: 8
+    Int: 15
+    Dex: 18
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1076
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Shell
+        Rate: 4000
+      - Item: Powder_Of_Butterfly
+        Rate: 3000
+      - Item: Jellopy
+        Rate: 1500
+      - Item: Honey
+        Rate: 200
+      - Item: Wing_Of_Fly
+        Rate: 100
+      - Item: Glowfly_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31136
+    AegisName: A1_ROOTWORM
+    Name: Rootworm
+    Level: 15
+    Hp: 480
+    BaseExp: 66
+    JobExp: 50
+    Attack: 40
+    Attack2: 50
+    Defense: 5
+    MagicDefense: 0
+    Str: 15
+    Agi: 10
+    Vit: 15
+    Int: 5
+    Dex: 18
+    Luk: 5
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 500
+    ClientAttackMotion: 288
+    DamageMotion: 1000
+    Ai: 03
+    Drops:
+      - Item: Tough_Scalelike_Stem
+        Rate: 4000
+      - Item: Pointed_Scale
+        Rate: 2000
+      - Item: Yellow_Herb
+        Rate: 100
+      - Item: Pike_
+        Rate: 30
+      - Item: Rootworm_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31137
+    AegisName: A1_SHRIEKROOT
+    Name: Shriekroot
+    Level: 15
+    Hp: 520
+    BaseExp: 70
+    JobExp: 55
+    Attack: 40
+    Attack2: 52
+    Defense: 0
+    MagicDefense: 25
+    Str: 15
+    Agi: 5
+    Vit: 15
+    Int: 10
+    Dex: 20
+    Luk: 5
+    AttackRange: 4
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 1308
+    AttackMotion: 1008
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 10
+    Drops:
+      - Item: Stem
+        Rate: 7000
+      - Item: Shoot
+        Rate: 400
+      - Item: Green_Herb
+        Rate: 400
+      - Item: Spear_
+        Rate: 30
+      - Item: Whip_Of_Earth
+        Rate: 10
+      - Item: Shriekroot_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31138
+    AegisName: A1_BLOOMTRAP
+    Name: Bloomtrap
+    Level: 17
+    Hp: 800
+    BaseExp: 90
+    JobExp: 70
+    Attack: 55
+    Attack2: 70
+    Defense: 10
+    MagicDefense: 30
+    Str: 20
+    Agi: 5
+    Vit: 20
+    Int: 10
+    Dex: 25
+    Luk: 5
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1432
+    AttackMotion: 432
+    ClientAttackMotion: 180
+    DamageMotion: 576
+    Ai: 10
+    Drops:
+      - Item: Blossom_Of_Maneater
+        Rate: 6000
+      - Item: Stem
+        Rate: 2000
+      - Item: Leaflet_Of_Aloe
+        Rate: 50
+      - Item: Singing_Flower
+        Rate: 10
+      - Item: Bloomtrap_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31139
+    AegisName: A1_HOLLOW_BAT
+    Name: Hollow Bat
+    Level: 18
+    Hp: 650
+    BaseExp: 95
+    JobExp: 72
+    Attack: 55
+    Attack2: 68
+    Defense: 0
+    MagicDefense: 0
+    Str: 15
+    Agi: 25
+    Vit: 10
+    Int: 10
+    Dex: 25
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1276
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Wing_Of_Red_Bat
+        Rate: 3000
+      - Item: Tooth_Of_Bat
+        Rate: 3000
+      - Item: Red_Herb
+        Rate: 800
+      - Item: Oridecon_Stone
+        Rate: 30
+      - Item: Hollow_Bat_Card
+        Rate: 1
+        StealProtected: true

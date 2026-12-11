@@ -418,3 +418,22 @@ Body:
     Sprite: SAVAGE
   - Mob: A1_BRIAR_MATRON
     Sprite: ARGIOPE
+  # Spore Hollow's monsters (mob_db.yml).
+  - Mob: A1_CAPSPORE
+    Sprite: SPORE
+  - Mob: A1_ROT_ROACH
+    Sprite: THIEF_BUG
+  - Mob: A1_MOSSHOPPER
+    Sprite: ROCKER
+  - Mob: A1_NUTTHIEF
+    Sprite: COCO
+  - Mob: A1_GLOWFLY
+    Sprite: CHONCHON
+  - Mob: A1_ROOTWORM
+    Sprite: STEM_WORM
+  - Mob: A1_SHRIEKROOT
+    Sprite: GEOGRAPHER
+  - Mob: A1_BLOOMTRAP
+    Sprite: FLORA
+  - Mob: A1_HOLLOW_BAT
+    Sprite: DRAINLIAR
