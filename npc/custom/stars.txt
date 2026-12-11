@@ -1,0 +1,381 @@
+//===== Map Stars ============================================
+//= Every act area (and Lutie's maps while Christmas runs) has stars to earn, counted for the whole account:
+//=   Hunter        kill the map's monsters, 500 of them (10 times the map's spawns, if fewer)
+//=   Elite Slayer  kill 10 elites on the map
+//=   Explorer      open each of the map's treasure chests once
+//=   Bestiary      50 bestiary kills (bestiary.txt) of every normal monster that spawns on the map
+//=   Conqueror     kill each of the map's bosses once, on maps that have one
+//= Each star adds 1% Item Find on its map (Conqueror 2%). Mastering a map (every star it has) gives 1,000 Legacy XP
+//= (2,000 with a Conqueror star), and mastering every map of an act (or Lutie) gives 5,000 and 1% more on all of
+//= them.
+//= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
+//= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), and each refills
+//= once a day per account. Keys drop from any monster (F_StarKeys, from loot.txt), and the Star Atlas in the Guild
+//= Hall trades three for one of the next tier.
+//= The maps, what their stars need and the chests' spots are in stars_maps.txt, written by deploy/stars/build.py.
+//= Account variables, by map: #StarKill_<map>, #StarElite_<map>, #StarChest_<map> (the chests ever opened, a bit
+//= each), #StarLoot_<map> (the day * 4 plus the chests opened that day, a bit each) and #StarGot_<map> (the stars
+//= earned, a bit each, in $@StarStar$'s order, plus $@StarPaid once the map's mastery has paid out). #StarRegions
+//= holds a bit for each region mastered. A star stays earned even if a rebuilt stars_maps.txt raises its goal.
+//============================================================
+
+-	script	Map Stars	-1,{
+	end;
+
+OnInit:
+	callfunc "F_StarData";
+	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++)
+		setd "$@StarAt_" + $@StarMaps$[.@i], .@i + 1;
+	setarray $@StarStar$, "Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror";
+	setarray $@StarRegionName$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie";
+	$@StarElites = 10;		// elite kills for the Elite Slayer star
+	$@StarBestiary = 50;	// bestiary kills of each monster for the Bestiary star
+	$@StarPaid = 1 << 5;	// in #StarGot_<map>, past the stars' bits: the map's mastery has paid out
+	setarray $@StarKey[1], 60022, 60023, 60024;			// Bronze, Silver and Gold Keys
+	setarray $@StarKeyLevel[1], 1, 40, 70;				// the lowest monster level that drops each
+	setarray $@StarKeyChance[1], 300, 150, 50;			// out of 100000, before Item Find
+	$@StarEliteKey = 25;	// percent chance that an elite drops a key a tier above its map's chests
+	bindatcmd "stars", strnpcinfo(3) + "::OnCommand";
+	callsub S_Hide, $StarSpotDay != gettime(DT_YYYYMMDD);
+	end;
+
+OnClock0000:
+	callsub S_Hide, 1;
+	end;
+
+// S_Hide <new day>: moves each chest to its spot for the day, after rolling new spots on a new day. The spots are
+// kept in permanent variables ($StarSpot, by chest, and $StarSpotDay), so a restart doesn't move the chests.
+S_Hide:
+	if (getarg(0))
+		$StarSpotDay = gettime(DT_YYYYMMDD);
+	for (.@i = 0; .@i < getarraysize($@StarMaps$); .@i++) {
+		for (.@c = 0; .@c < $@StarChests[.@i]; .@c++) {
+			.@k = .@i * 2 + .@c;
+			if (getarg(0) || $StarSpot[.@k] >= $@StarSpots[.@k])
+				$StarSpot[.@k] = rand($@StarSpots[.@k]);
+			.@at = .@k * $@StarSpotStride + $StarSpot[.@k];
+			movenpc "Treasure Chest#" + $@StarMaps$[.@i] + "_" + .@c, $@StarSpotX[.@at], $@StarSpotY[.@at];
+		}
+	}
+	return;
+
+// Each kill counts for the killer and each party member on the map (F_PartyHere in loot.txt).
+OnNPCKillEvent:
+	.@i = callfunc("F_StarAt", strcharinfo(3));
+	if (.@i < 0 || getmonsterinfo(killedrid, MOB_BASEEXP) <= 0)
+		end;
+	getunitdata killedgid, .@unit;
+	.@elite = .@unit[UMOB_ELITE] == 1;	// not its minions
+	.@map$ = $@StarMaps$[.@i];
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@m = 0; .@m < .@n; .@m++) {
+		attachrid .@aids[.@m];
+		if (getd("#StarKill_" + .@map$) < $@StarHunt[.@i])
+			setd "#StarKill_" + .@map$, getd("#StarKill_" + .@map$) + 1;
+		.@kills = getd("#StarElite_" + .@map$);
+		if (.@elite && .@kills < $@StarElites) {
+			setd "#StarElite_" + .@map$, .@kills + 1;
+			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
+		}
+		callfunc "F_StarCheck", .@i;
+	}
+	attachrid .@aids[0];
+	end;
+
+// Entering a map shows its stars. The check also catches bestiary kills, which another script counts.
+OnPCLoadMapEvent:
+	.@i = callfunc("F_StarAt", strcharinfo(3));
+	if (.@i < 0)
+		end;
+	callfunc "F_StarCheck", .@i;
+	dispbottom $@StarNames$[.@i] + ": " + callfunc("F_StarSummary", .@i) + ". @stars shows what's left.";
+	end;
+
+OnCommand:
+	.@i = callfunc("F_StarAt", strcharinfo(3));
+	if (.@i < 0) {
+		dispbottom "This map has no stars. The Star Atlas in the Guild Hall lists the maps that do.";
+		end;
+	}
+	callfunc "F_StarCheck", .@i;
+	callfunc "F_StarCount", .@i, .@done, .@need;
+	dispbottom $@StarNames$[.@i] + " (" + $@StarRegionName$[$@StarRegion[.@i]] + "): "
+		+ callfunc("F_StarSummary", .@i) + ".";
+	setarray .@unit$, "kills", "elites", "chests opened", "monsters with " + $@StarBestiary + " bestiary kills",
+		"bosses killed";
+	for (.@s = 0; .@s < 5; .@s++) {
+		if (.@need[.@s])
+			dispbottom "  " + $@StarStar$[.@s] + ": " + .@done[.@s] + " / " + .@need[.@s] + " " + .@unit$[.@s]
+				+ (callfunc("F_StarGot", .@i) & 1 << .@s ? " (earned)" : "");
+	}
+	end;
+}
+
+// F_StarAt "<map>": the map's index in $@StarMaps$, or -1 if it has no stars.
+function	script	F_StarAt	{
+	return getd("$@StarAt_" + getarg(0)) - 1;
+}
+
+// F_StarCount <map index>, <done>, <needed>: fills the two arrays with the attached player's progress toward each star
+// of the map, in $@StarStar$'s order. A star the map doesn't have needs 0.
+function	script	F_StarCount	{
+	.@i = getarg(0);
+	.@map$ = $@StarMaps$[.@i];
+	set getelementofarray(getarg(1), 0), getd("#StarKill_" + .@map$);
+	set getelementofarray(getarg(2), 0), $@StarHunt[.@i];
+	set getelementofarray(getarg(1), 1), getd("#StarElite_" + .@map$);
+	set getelementofarray(getarg(2), 1), $@StarElites;
+	set getelementofarray(getarg(1), 2), callfunc("F_BitCount", getd("#StarChest_" + .@map$));
+	set getelementofarray(getarg(2), 2), $@StarChests[.@i];
+	explode(.@mobs$, $@StarMobs$[.@i], " ");
+	.@n = getarraysize(.@mobs$);
+	for (.@m = 0; .@m < .@n; .@m++) {
+		.@mob = atoi(.@mobs$[.@m]);
+		if (!.@mob)
+			continue;
+		.@types++;
+		.@bestiary += #BestKill[.@mob] >= $@StarBestiary;
+	}
+	set getelementofarray(getarg(1), 3), .@bestiary;
+	set getelementofarray(getarg(2), 3), .@types;
+	explode(.@bosses$, $@StarBosses$[.@i], " ");
+	.@n = getarraysize(.@bosses$);
+	for (.@m = 0; .@m < .@n; .@m++) {
+		.@mob = atoi(.@bosses$[.@m]);
+		if (!.@mob)
+			continue;
+		.@bosscount++;
+		.@killed += #BestKill[.@mob] > 0;
+	}
+	set getelementofarray(getarg(1), 4), .@killed;
+	set getelementofarray(getarg(2), 4), .@bosscount;
+	return;
+}
+
+// F_StarAll <map index>: the stars the map has, a bit each in $@StarStar$'s order: those that need something there.
+function	script	F_StarAll	{
+	callfunc "F_StarCount", getarg(0), .@done, .@need;
+	for (.@s = 0; .@s < 5; .@s++) {
+		if (.@need[.@s])
+			.@all |= 1 << .@s;
+	}
+	return .@all;
+}
+
+// F_StarGot <map index>: the stars the attached player's account has earned on the map, a bit each.
+function	script	F_StarGot	{
+	return getd("#StarGot_" + $@StarMaps$[getarg(0)]) & ~$@StarPaid;
+}
+
+// F_StarSummary <map index>: "<n> of <m> stars, +<n>% Item Find", for the attached player.
+function	script	F_StarSummary	{
+	.@all = callfunc("F_StarAll", getarg(0));
+	.@got = callfunc("F_StarGot", getarg(0));
+	return callfunc("F_BitCount", .@got) + " of " + callfunc("F_BitCount", .@all) + " stars"
+		+ (.@got == .@all ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% Item Find";
+}
+
+// F_StarFind {<map index>}: the Item Find the attached player's stars give on the map (by default the one they're
+// on), for loot.txt: 1% a star, 2% for Conqueror, and 1% more once its whole region is mastered.
+function	script	F_StarFind	{
+	.@i = getarg(0, callfunc("F_StarAt", strcharinfo(3)));
+	if (.@i < 0)
+		return 0;
+	.@got = callfunc("F_StarGot", .@i);
+	return callfunc("F_BitCount", .@got) + (.@got >> 4 & 1) + (#StarRegions >> $@StarRegion[.@i] & 1);
+}
+
+// F_StarCheck <map index>: awards the stars of the map that the attached player's account has newly earned, and then
+// the map's and its region's mastery.
+function	script	F_StarCheck	{
+	.@i = getarg(0);
+	.@map$ = $@StarMaps$[.@i];
+	callfunc "F_StarCount", .@i, .@done, .@need;
+	for (.@s = 0; .@s < 5; .@s++) {
+		if (.@need[.@s]) {
+			.@all |= 1 << .@s;
+			if (.@done[.@s] >= .@need[.@s])
+				.@got |= 1 << .@s;
+		}
+	}
+	.@had = callfunc("F_StarGot", .@i);
+	.@got |= .@had & .@all;	// earned stars stay earned
+	.@paid = getd("#StarGot_" + .@map$) & $@StarPaid;
+	// Nothing new, unless a rebuilt stars_maps.txt left the map complete but unpaid.
+	if (.@got == .@had && (.@got != .@all || .@paid))
+		return;
+	if (.@got != .@had) {
+		setd "#StarGot_" + .@map$, .@got | .@paid;
+		for (.@s = 0; .@s < 5; .@s++) {
+			if (.@got & ~.@had & 1 << .@s)
+				dispbottom "Star earned: " + $@StarStar$[.@s] + " in " + $@StarNames$[.@i] + ", now +"
+					+ callfunc("F_StarFind", .@i) + "% Item Find there.";
+		}
+		specialeffect2 EF_ANGEL2;
+	}
+	if (.@got != .@all)
+		return;
+	if (!.@paid) {
+		setd "#StarGot_" + .@map$, .@got | $@StarPaid;
+		announce strcharinfo(0) + " has mastered " + $@StarNames$[.@i] + "!", bc_all, 0x66CCFF;
+		callfunc "F_LegacyAddXP", .@all & 16 ? 2000 : 1000, "mastering " + $@StarNames$[.@i];
+	}
+	// The region: every one of its maps mastered.
+	.@region = $@StarRegion[.@i];
+	if (#StarRegions & 1 << .@region)
+		return;
+	for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
+		if ($@StarRegion[.@m] == .@region && callfunc("F_StarGot", .@m) != callfunc("F_StarAll", .@m))
+			return;
+	}
+	#StarRegions |= 1 << .@region;
+	announce strcharinfo(0) + " has mastered every map of " + $@StarRegionName$[.@region] + "!", bc_all, 0xFFD700;
+	callfunc "F_LegacyAddXP", 5000, "mastering " + $@StarRegionName$[.@region];
+	return;
+}
+
+// F_StarKeys <monster>, <level>, <elite>, <boost>, <x>, <y>: drops the chest keys a kill gives the attached player, as
+// their personal loot, from S_Roll in loot.txt. <boost> is the kill's Item Find and elite multiplier, in percent.
+function	script	F_StarKeys	{
+	.@level = getarg(1);
+	for (.@t = 1; .@t <= 3; .@t++) {
+		if (.@level >= $@StarKeyLevel[.@t] && rand(100000) < $@StarKeyChance[.@t] * getarg(3) / 100)
+			.@keys[getarraysize(.@keys)] = $@StarKey[.@t];
+	}
+	// An elite (not a minion) may drop a key a tier above its map's chests, and an MVP always drops a Gold Key.
+	if (getarg(2) == 1 && rand(100) < $@StarEliteKey) {
+		.@i = callfunc("F_StarAt", strcharinfo(3));
+		.@tier = .@i < 0 ? 1 + (.@level >= $@StarKeyLevel[2]) + (.@level >= $@StarKeyLevel[3]) : $@StarTier[.@i];
+		.@keys[getarraysize(.@keys)] = $@StarKey[min(3, .@tier + 1)];
+	}
+	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0)
+		.@keys[getarraysize(.@keys)] = $@StarKey[3];
+	for (.@k = 0; .@k < getarraysize(.@keys); .@k++)
+		makeitem .@keys[.@k], 1, "this", getarg(4), getarg(5), true, getcharid(0);
+	return;
+}
+
+// The chests (stars_maps.txt places them): "Treasure Chest#<map>_<chest>".
+-	script	StarChest	-1,{
+	.@map$ = strnpcinfo(4);
+	.@i = callfunc("F_StarAt", .@map$);
+	.@bit = 1 << atoi(substr(strnpcinfo(2), getstrlen(.@map$) + 1, getstrlen(strnpcinfo(2)) - 1));
+	.@key = $@StarKey[$@StarTier[.@i]];
+	.@today = gettime(DT_YYYYMMDD);
+	.@opened = getd("#StarLoot_" + .@map$);
+	.@opened = .@opened / 4 == .@today ? .@opened % 4 : 0;	// the chests opened today
+	if (.@opened & .@bit) {
+		mes "[Treasure Chest]";
+		mes "It's empty. Your account has opened this chest today, and it fills again at midnight.";
+		close;
+	}
+	if (!countitem(.@key)) {
+		mes "[Treasure Chest]";
+		mes "It's locked. It takes a " + getitemname(.@key) + ".";
+		close;
+	}
+	delitem .@key, 1;
+	setd "#StarLoot_" + .@map$, .@today * 4 + (.@opened | .@bit);
+	specialeffect EF_COIN;
+	callsub S_Loot, .@i, $@StarTier[.@i];
+	if (!(getd("#StarChest_" + .@map$) & .@bit)) {
+		setd "#StarChest_" + .@map$, getd("#StarChest_" + .@map$) | .@bit;
+		callfunc "F_StarCheck", .@i;
+	}
+	end;
+
+// S_Loot <map index>, <tier>: gives the attached player a chest's loot, from the map's own monsters. Bronze: potions,
+// common materials, and a 10% chance of gear. Silver: rare materials, 25% gear and 5% an Old Blue Box. Gold: rare
+// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card.
+S_Loot:
+	.@i = getarg(0);
+	.@tier = getarg(1);
+	explode(.@ids$, $@StarMobs$[.@i], " ");
+	.@n = getarraysize(.@ids$);
+	for (.@m = 0; .@m < .@n; .@m++) {
+		if (atoi(.@ids$[.@m]))
+			.@mobs[getarraysize(.@mobs)] = atoi(.@ids$[.@m]);
+	}
+	// Materials: the etc items the map's monsters drop, common ones (1% or more) from a Bronze chest, rarer ones from
+	// the others; and the cards they drop.
+	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++) {
+		getmobdrops(.@mobs[.@m]);
+		for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+			.@item = $@MobDrop_item[.@d];
+			if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_CARD)
+				.@cards[getarraysize(.@cards)] = .@item;
+			else if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_ETC && ($@MobDrop_rate[.@d] >= 100) == (.@tier == 1))
+				.@items[getarraysize(.@items)] = .@item;
+		}
+	}
+	for (.@k = (.@tier == 2 ? 2 : 3); .@k > 0 && getarraysize(.@items); .@k--)
+		getitem .@items[rand(getarraysize(.@items))], rand(1, 3);
+	.@level = getmonsterinfo(.@mobs[rand(getarraysize(.@mobs))], MOB_LV);
+	if (.@tier == 1)
+		getitem (.@level < 30 ? 60010 : 60011), 3;	// Health Potions
+	setarray .@gear, 10, 25, 100;
+	if (rand(100) < .@gear[.@tier - 1]) {
+		.@item = callfunc("F_LootGear", .@level, .@tier == 3, .@tier == 3, .@id, .@value);
+		if (getarraysize(.@id))
+			getitem3 .@item, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+		else
+			getitem .@item, 1;
+	}
+	if (.@tier == 2 && rand(100) < 5)
+		getitem 603, 1;	// Old Blue Box
+	if (.@tier == 3 && rand(100) < 10)
+		getitem 617, 1;	// Old Purple Box
+	if (.@tier == 3 && rand(100) < 1 && getarraysize(.@cards))
+		getitem .@cards[rand(getarraysize(.@cards))], 1;
+	return;
+
+OnTouch:
+	specialeffect EF_FORESTLIGHT, SELF;
+	end;
+}
+
+// The Star Atlas, in the Guild Hall: every map's stars, by region, and the key exchange.
+guild_hall,247,48,4	script	Star Atlas	4_M_SAGE_C,{
+	mes "[Star Atlas]";
+	mes "Every map our explorers know, and the stars your account has earned on each. @stars shows the map you're on.";
+	next;
+	switch (select("Look at a region:Trade 3 keys for 1 of the next tier:Leave")) {
+	case 1:
+		for (.@r = 1; .@r < getarraysize($@StarRegionName$); .@r++) {
+			.@stars = 0;
+			.@got = 0;
+			for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
+				if ($@StarRegion[.@m] == .@r) {
+					.@stars += callfunc("F_BitCount", callfunc("F_StarAll", .@m));
+					.@got += callfunc("F_BitCount", callfunc("F_StarGot", .@m));
+				}
+			}
+			.@menu$ += $@StarRegionName$[.@r] + " (" + (.@got * 100 / .@stars) + "%"
+				+ (#StarRegions & 1 << .@r ? ", mastered" : "") + "):";
+		}
+		.@r = select(.@menu$);
+		mes "[Star Atlas]";
+		for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
+			if ($@StarRegion[.@m] == .@r)
+				mes $@StarNames$[.@m] + ": " + callfunc("F_StarSummary", .@m);
+		}
+		close;
+	case 2:
+		.@menu$ = "";
+		for (.@t = 1; .@t < 3; .@t++)
+			.@menu$ += "3 " + getitemname($@StarKey[.@t]) + "s for 1 " + getitemname($@StarKey[.@t + 1]) + ":";
+		.@t = select(.@menu$ + "Never mind");
+		if (.@t == 3)
+			close;
+		mes "[Star Atlas]";
+		if (countitem($@StarKey[.@t]) < 3) {
+			mes "You need 3 " + getitemname($@StarKey[.@t]) + "s.";
+			close;
+		}
+		delitem $@StarKey[.@t], 3;
+		getitem $@StarKey[.@t + 1], 1;
+		mes "Here's your " + getitemname($@StarKey[.@t + 1]) + ".";
+		close;
+	}
+	close;
+}

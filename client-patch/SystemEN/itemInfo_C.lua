@@ -204,6 +204,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60022] = {
+		unidentifiedDisplayName = "Bronze Key",
+		unidentifiedResourceName = "시계탑열쇠",
+		unidentifiedDescriptionName = { "Opens a Bronze treasure chest, found on maps whose monsters average under level 40. The Star Atlas in the Guild Hall trades 3 for a Silver Key.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bronze Key",
+		identifiedResourceName = "시계탑열쇠",
+		identifiedDescriptionName = { "Opens a Bronze treasure chest, found on maps whose monsters average under level 40. The Star Atlas in the Guild Hall trades 3 for a Silver Key.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60023] = {
+		unidentifiedDisplayName = "Silver Key",
+		unidentifiedResourceName = "탑지하열쇠",
+		unidentifiedDescriptionName = { "Opens a Silver treasure chest, found on maps whose monsters average level 40 to 69. The Star Atlas in the Guild Hall trades 3 for a Gold Key.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Silver Key",
+		identifiedResourceName = "탑지하열쇠",
+		identifiedDescriptionName = { "Opens a Silver treasure chest, found on maps whose monsters average level 40 to 69. The Star Atlas in the Guild Hall trades 3 for a Gold Key.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60024] = {
+		unidentifiedDisplayName = "Gold Key",
+		unidentifiedResourceName = "황금열쇠",
+		unidentifiedDescriptionName = { "Opens a Gold treasure chest, found on maps whose monsters average level 70 and up.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gold Key",
+		identifiedResourceName = "황금열쇠",
+		identifiedDescriptionName = { "Opens a Gold treasure chest, found on maps whose monsters average level 70 and up.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60017] = {
 		unidentifiedDisplayName = "Costume Santa Hat",
 		unidentifiedResourceName = "산타모자",

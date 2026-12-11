@@ -37,6 +37,29 @@ function	script	F_PartyHere	{
 	return .@n;
 }
 
+// F_LootGear <level>, <tiers up>, <fewest bonuses>, <ids>, <values>: picks a random gear base from the tier for a
+// monster of <level>, raised <tiers up> tiers (up to the top), and returns its ID. Its random bonuses (bonuses.txt) go
+// into the two arrays: as many as .BonusCountOdds rolls, and at least <fewest bonuses>.
+function	script	F_LootGear	{
+	.@tiers = getarraysize(getvariableofnpc(.TierMinLevel, "Loot"));
+	.@tier = 1;
+	while (.@tier < .@tiers && getarg(0) >= getelementofarray(getvariableofnpc(.TierMinLevel, "Loot"), .@tier))
+		.@tier++;
+	.@tier = min(.@tier + getarg(1), .@tiers);
+	.@first = getelementofarray(getvariableofnpc(.TierFirst, "Loot"), .@tier);
+	.@bases = getelementofarray(getvariableofnpc(.TierCount, "Loot"), .@tier);
+	.@item = getelementofarray(getvariableofnpc(.TierBases, "Loot"), .@first + rand(.@bases));
+	.@roll = rand(100);
+	.@count = 0;
+	.@odds = getarraysize(getvariableofnpc(.BonusCountOdds, "Loot"));
+	while (.@count < .@odds && .@roll >= getelementofarray(getvariableofnpc(.BonusCountOdds, "Loot"), .@count))
+		.@count++;
+	.@count = max(getarg(2), .@count);
+	if (.@count)
+		callfunc "F_AddBonuses", .@item, getarg(3), getarg(4), .@count;
+	return .@item;
+}
+
 -	script	Loot	-1,{
 OnNPCKillEvent:
 	// Monsters that give no experience, such as plants and eggs, drop nothing extra.
@@ -84,11 +107,11 @@ S_Roll:
 	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Rogue mastery (mastery.txt) adds 5% Item Find for each of its first two
 	// ranks, the collection (collections.txt) 3% for each full set, and the card album (album.txt) up to 8% from the
-	// Poring Family set plus 1% for every 100 cards. Legacy (legacy.txt) adds up to 20%, and the Guild Hall's Storehouse
-	// (hall.txt) up to 7%.
+	// Poring Family set plus 1% for every 100 cards. Legacy (legacy.txt) adds up to 20%, the Guild Hall's Storehouse
+	// (hall.txt) up to 7%, and the map's stars (stars.txt) up to 7%.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
 	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2) + 3 * #CollSets + callfunc("F_AlbumFind")
-		+ callfunc("F_LegacyFind") + callfunc("F_HallFind");
+		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + callfunc("F_StarFind");
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
 	// Coinsplitter doubles the chance of coins.
@@ -103,6 +126,9 @@ S_Roll:
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner;
 	}
+
+	// Chest keys for Map Stars (stars.txt)
+	callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
 
 	// Fusion cards: an extra roll for each one on the monster's own drop list, so a card only comes from its own
 	// monsters. Higher ones are rarer, and the top four are announced.
@@ -158,32 +184,15 @@ S_Roll:
 		.@minbonus = 1;
 	}
 	for (.@p = 0; .@p < .@pieces; .@p++) {
-		.@tier = 1;
-		while (.@tier < getarraysize(.TierMinLevel) && .@level >= .TierMinLevel[.@tier])
-			.@tier++;
-		if (.@elite == 1)
-			.@tier = min(.@tier + 1, getarraysize(.TierMinLevel));
-		.@item = .TierBases[.TierFirst[.@tier] + rand(0, .TierCount[.@tier] - 1)];
-		.@roll = rand(100);
-		.@count = 0;
-		for (.@i = 0; .@i < getarraysize(.BonusCountOdds); .@i++) {
-			if (.@roll < .BonusCountOdds[.@i])
-				break;
-			.@count++;
-		}
-		if (.@elite == 1)
-			.@count = max(.@mods, .@count);
-		if (.@p == .@pieces - 1)
-			.@count = max(.@minbonus, .@count);
-		if (.@count == 0) {
-			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, false, .@owner;
-			continue;
-		}
 		deletearray .@id;
 		deletearray .@value;
 		deletearray .@param;
-		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
-		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner;
+		.@fewest = max(.@elite == 1 ? .@mods : 0, .@p == .@pieces - 1 ? .@minbonus : 0);
+		.@item = callfunc("F_LootGear", .@level, .@elite == 1, .@fewest, .@id, .@value);
+		if (getarraysize(.@id))
+			makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner;
+		else
+			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, false, .@owner;
 	}
 
 	// Charm: a random slot, of the monster's tier like gear (one higher from an elite), with 1-3 bonuses.

@@ -1,0 +1,178 @@
+"""Writes npc/custom/stars_maps.txt, the maps that Map Stars (npc/custom/stars.txt) covers: every act area but the
+camps, and Lutie's event maps. For each map it lists the monsters the Bestiary star counts, the bosses the Conqueror
+star needs, the Hunter star's goal, the chests' tier and their hiding spots, and it places the chests.
+
+A chest's spots are picked from the map's open ground (the map cache) reachable from the waypoint, or for Lutie's maps
+from where the warps from town land: spread apart, away from the entrance and from other NPCs and warps. A dungeon's
+second chest hides in the farthest parts of the floor.
+The picks are seeded by the map's name, so rerunning gives the same spots until the map or its NPCs change.
+
+Rerun it after adding spawns or act areas, from anywhere:
+python deploy/stars/build.py
+"""
+import importlib.util
+import random
+import re
+import sys
+import zlib
+from collections import deque
+from functools import cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'deploy'))
+from maps import read_cache  # noqa: E402
+
+# deploy/bestiary/build.py, which shares this file's name
+_spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
+bestiary = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bestiary)
+
+OUT = ROOT / 'npc/custom/stars_maps.txt'
+PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|duplicate\([^)]*\)|shop|cashshop)\t')
+# Lutie's maps (npc/custom/christmas.txt), with where its warps from town land, in place of a waypoint.
+EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
+              ('xm_toy02', 'Toy Factory F2', (131, 130))]
+FIELDS = ('fild', 'shore', 'isle')                    # every other area is a dungeon floor, with two chests
+# Bosses that a quest script spawns rather than a spawn line, by map.
+SCRIPT_BOSSES = {'a2_fild04': [31005]}                 # Old Sawtooth (act2_quests.txt)
+SPOTS = (4, 3)            # hiding spots for a map's first and second chest
+MIN_SPOTS = 3
+GAP = 12                  # the fewest cells between two hiding spots, where the map has room
+FAR = (0.3, 0.8)          # how far out from the waypoint each chest's spots start, as a share of the farthest cell
+TIER_LEVELS = (40, 70)    # the average monster level at which chests turn Silver, then Gold
+
+
+@cache
+def map_cache(path):
+    return read_cache(ROOT / path)
+
+
+def map_cells(name):
+    """The map's size and its cells' types, from the first map cache that has it."""
+    for path in ('db/import/map_cache.dat', 'db/map_cache.dat', 'db/pre-re/map_cache.dat'):
+        if name in (maps := map_cache(path)):
+            xs, ys, cells = maps[name]
+            return xs, ys, zlib.decompress(cells)
+    raise SystemExit('%s is in no map cache' % name)
+
+
+def act_areas():
+    """[(map, name, act, waypoint)] for every act area but the camps, in the acts' order, then Lutie's (act 6)."""
+    areas = []
+    for act in range(1, 6):
+        text = (ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')
+
+        def array(name):
+            body = re.search(r'setarray \$@A%d%s,(.*?);' % (act, re.escape(name)), text, re.S)[1]
+            return [v.strip().strip('"') for v in body.split(',')]
+        waypoints = dict(zip(array('WaypointMaps$'), zip(map(int, array('WaypointX')), map(int, array('WaypointY')))))
+        areas += [(m, n, act, waypoints[m]) for m, n in zip(array('Maps$')[1:], array('Names$')[1:])]
+    return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS]
+
+
+def pick_spots(grid, start, avoid, count, far, gap, rng, taken):
+    """<count> open cells, at least <gap> apart, in the part of the map at least <far> of the way out from <start>."""
+    xs, ys, cells = grid
+    inside = lambda x, y: 0 <= x < xs and 0 <= y < ys
+    walk_at = lambda x, y: inside(x, y) and cells[x + y * xs] not in (1, 5)    # 1 is a wall, 5 a cliff's edge
+    open_at = lambda x, y: inside(x, y) and cells[x + y * xs] == 0            # dry ground
+    dist = {start: 0}
+    queue = deque([start])
+    while queue:
+        x, y = queue.popleft()
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                n = (x + dx, y + dy)
+                if n not in dist and walk_at(*n):
+                    dist[n] = dist[(x, y)] + 1
+                    queue.append(n)
+    reach = max(dist.values())
+    candidates = [p for p, d in dist.items() if d >= far * reach
+                  and all(open_at(p[0] + dx, p[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                  and all(max(abs(p[0] - a[0]), abs(p[1] - a[1])) >= 6 for a in avoid)]
+    spots = []
+    for _ in range(count):
+        pool = [p for p in candidates if all(max(abs(p[0] - s[0]), abs(p[1] - s[1])) >= gap for s in spots + taken)]
+        if not pool:
+            break
+        # The farthest of a few random picks from the spots so far, so they spread across the map.
+        picks = rng.sample(pool, min(len(pool), 40))
+        spots.append(max(picks, key=lambda p: min([abs(p[0] - s[0]) + abs(p[1] - s[1]) for s in spots + taken]
+                                                   or [dist[p]])))
+    return spots
+
+
+def main():
+    mobs = bestiary.monsters()
+    spawns, placed = {}, {}
+    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
+        if ROOT / path == OUT:
+            continue
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            if m := bestiary.SPAWN.match(line):
+                spawns.setdefault(m[1], []).append((int(m[2]), int(m[3])))
+            elif m := PLACED.match(line):
+                placed.setdefault(m[1], []).append((int(m[2]), int(m[3])))
+    is_boss = lambda i: bestiary.is_boss(mobs[i])
+
+    rows, chests = [], []
+    for name, title, region, waypoint in act_areas():
+        here = [(i, n) for i, n in spawns.get(name, []) if i in mobs and mobs[i].get('BaseExp', 0) > 0]
+        normal = list(dict.fromkeys(i for i, _ in here if not is_boss(i)))
+        bosses = list(dict.fromkeys([i for i, _ in here if is_boss(i)] + SCRIPT_BOSSES.get(name, [])))
+        hunt = min(500, 10 * sum(n for _, n in here))
+        weights = [(mobs[i].get('Level', 1), n) for i, n in here if not is_boss(i)]
+        level = sum(lv * n for lv, n in weights) / max(1, sum(n for _, n in weights))
+        tier = 1 + sum(level >= t for t in TIER_LEVELS)
+        rng = random.Random(name)
+        grid = map_cells(name)
+        avoid = placed.get(name, []) + [waypoint]
+        spot_sets = []
+        for c in range(1 if name.split('_', 1)[1].startswith(FIELDS) else 2):
+            # On a small or narrow floor, move in, then closer together, until enough spots fit.
+            far, gap = FAR[c], GAP
+            taken = sum(spot_sets, [])
+            while len(spots := pick_spots(grid, waypoint, avoid, SPOTS[c], far, gap, rng, taken)) < MIN_SPOTS:
+                if far > 0:
+                    far = round(far - 0.1, 1)
+                elif gap > 4:
+                    gap -= 2
+                else:
+                    raise SystemExit('%s: room for only %d hiding spots' % (name, len(spots)))
+            spot_sets.append(spots)
+        rows.append((name, title, region, hunt, tier, normal, bosses, spot_sets))
+        for c, spots in enumerate(spot_sets):
+            chests.append('%s,%d,%d,0\tduplicate(StarChest)\tTreasure Chest#%s_%d\t1324,8,8'
+                          % (name, spots[0][0], spots[0][1], name, c))
+
+    lines = ['//===== Map Stars: the maps ===================================',
+             '//= Written by deploy/stars/build.py: the maps Map Stars (stars.txt) covers, with what each star',
+             "//= needs, and their chests. Don't edit it; rerun the script after adding spawns or act areas.",
+             '//============================================================', '']
+    lines += ['// F_StarData: fills the $@Star arrays, one entry per map, with up to %d hiding spots per chest.'
+              % max(SPOTS),
+              'function\tscript\tF_StarData\t{',
+              '\t$@StarSpotStride = %d;\t// a chest\'s spots start at $@StarSpotX[(<map index> * 2 + <chest>) * this]'
+              % max(SPOTS)]
+    for i, (name, title, region, hunt, tier, normal, bosses, spot_sets) in enumerate(rows):
+        lines.append('\t$@StarMaps$[%d] = "%s"; $@StarNames$[%d] = "%s";' % (i, name, i, title.replace('"', '\\"')))
+        lines.append('\t$@StarRegion[%d] = %d; $@StarHunt[%d] = %d; $@StarTier[%d] = %d;'
+                     % (i, region, i, hunt, i, tier))
+        # Spaces around every ID, so a script can look for " <id> ".
+        lines.append('\t$@StarMobs$[%d] = " %s ";' % (i, ' '.join(map(str, normal))))
+        if bosses:
+            lines.append('\t$@StarBosses$[%d] = " %s ";' % (i, ' '.join(map(str, bosses))))
+        lines.append('\t$@StarChests[%d] = %d;' % (i, len(spot_sets)))
+        for c, spots in enumerate(spot_sets):
+            at = (i * 2 + c) * max(SPOTS)
+            lines.append('\tsetarray $@StarSpotX[%d], %s; setarray $@StarSpotY[%d], %s; $@StarSpots[%d] = %d;'
+                         % (at, ', '.join(str(s[0]) for s in spots), at, ', '.join(str(s[1]) for s in spots),
+                            i * 2 + c, len(spots)))
+    lines += ['\treturn;', '}', ''] + chests + ['']
+    OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    print('%d maps, %d chests written' % (len(rows), len(chests)))
+
+
+if __name__ == '__main__':
+    main()

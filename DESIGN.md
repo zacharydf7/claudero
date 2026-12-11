@@ -393,6 +393,16 @@ in depth; a few starting points:
   every act boss and side-quest boss the account has killed, each adding +1% damage against its race (+2% for an MVP),
   with +1% against all bosses for every 5. The refine, forging and Prepare Potion bonuses come from engine edits that
   read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
+- Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
+  the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
+  elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror
+  (each of its bosses once). Each star adds 1% Item Find on its map (Conqueror 2%). Mastering a map gives 1,000 Legacy
+  XP (2,000 with a boss), and mastering every map of an act gives 5,000 and another 1% on all of them. Each field hides
+  one treasure chest and each dungeon floor two, each at one of three or four spots (picked by deploy/stars/build.py)
+  chosen again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, and gives
+  potions, the map's materials and sometimes gear, boxes or a card, and refills once a day per account. Keys drop from
+  any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the Guild Hall shows every map's
+  stars and trades three keys for one of the next tier; @stars shows the map you're on.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

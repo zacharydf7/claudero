@@ -13,7 +13,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
-SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),')
+# A spawn line's map, monster and amount.
+SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),(\d+)')
 
 
 def loaded_files(conf, seen):
@@ -35,6 +36,10 @@ def monsters():
         for mob in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body']:
             mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
     return mobs
+
+
+def is_boss(mob):
+    return mob.get('Class') in ('Boss', 'Guardian') or mob.get('MvpExp', 0) > 0
 
 
 def main():
@@ -62,7 +67,7 @@ def main():
         if on:
             # Spaces around every name, so a script can look for " <map> ".
             lines.append('\t$@BestMaps$[%d] = " %s ";' % (i, ' '.join(on)))
-        if mobs[i].get('Class') in ('Boss', 'Guardian') or mobs[i].get('MvpExp', 0) > 0:
+        if is_boss(mobs[i]):
             lines.append('\t$@BestBoss[%d] = 1;' % i)
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')

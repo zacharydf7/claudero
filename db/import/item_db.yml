@@ -954,6 +954,32 @@ Body:
     ArmorLevel: 1
     View: 619
 
+  # Map Stars' chest keys (npc/custom/stars.txt): any monster can drop them, and each opens chests of its tier.
+  - Id: 60022
+    AegisName: Bronze_Chest_Key
+    Name: Bronze Key
+    Type: Etc
+    Buy: 1000
+    Weight: 1
+    Flags:
+      DropEffect: BLUE_PILLAR
+  - Id: 60023
+    AegisName: Silver_Chest_Key
+    Name: Silver Key
+    Type: Etc
+    Buy: 1000
+    Weight: 1
+    Flags:
+      DropEffect: BLUE_PILLAR
+  - Id: 60024
+    AegisName: Gold_Chest_Key
+    Name: Gold Key
+    Type: Etc
+    Buy: 1000
+    Weight: 1
+    Flags:
+      DropEffect: BLUE_PILLAR
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
