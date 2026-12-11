@@ -2141,6 +2141,193 @@ tbl_custom = {
 		ClassNum = 76,
 		costume = false
 	},
+	[61192] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Second Wind Sash",
+		identifiedResourceName = "ÈÄµå",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Tied tight, it reminds you to breathe.", "^C47A00Max HP +5%^000000", "^C47A00When hit below 30% HP, restore 25% of your HP, at most once a minute^000000", "^C47A00Max HP +50~100^000000", "^C47A00VIT +1~3^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 8^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61193] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tinderbox Pouch",
+		identifiedResourceName = "º§Æ®",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Whatever falls near it tends to catch.", "^C47A00ATK +2% and MATK +2%^000000", "^C47A00Kills have a 15% chance to set the corpse alight, casting Fire Ball Lv 3 on up to 3 monsters nearby^000000", "^C47A00LUK +1~3^000000", "^C47A00Critical +2~4^000000", "^C47A00Item Find +10~20%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61194] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Heirloom Signet",
+		identifiedResourceName = "Àº¹ÝÁö",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Every hand that wore it left it a little heavier.", "^C47A00All stats +1 for every 20 Legacy levels (up to +5)^000000", "^C47A00Legacy XP from kills +25%^000000", "^C47A00Max HP +100~200^000000", "^C47A00Max SP +20~40^000000", "^C47A00Experience from monsters +3~6%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61195] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "±Û·¡½º",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Naturalist's Spectacles",
+		identifiedResourceName = "±Û·¡½º",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Ground to see the small things that matter.", "^C47A00Damage +1% for every 20 monsters mastered in your bestiary (up to +15%)^000000", "^C47A00Your kills count twice toward the bestiary^000000", "^C47A00DEX +1~3^000000", "^C47A00HIT +5~10^000000", "^C47A00Item Find +10~20%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 28^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[61196] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wardstone Ring",
+		identifiedResourceName = "´ÙÀÌ¾Æ¹ÝÁö",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The stone is cold, and the cold keeps things out.", "^C47A00Max HP +5%^000000", "^C47A00When hit, 5% chance to cast Kyrie Eleison Lv 5 on yourself^000000", "^C47A00VIT +2~4^000000", "^C47A00Max HP +3~6%^000000", "^C47A00MDEF +2~4^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 35^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61197] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Soulbinder's Shroud",
+		identifiedResourceName = "ÈÄµå",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "What dies near it does not get to leave.", "^C47A00MDEF +3^000000", "^C47A00Kills have a 15% chance to raise the slain monster to fight for you for 20 seconds (up to 3, not bosses)^000000", "^C47A00INT +2~4^000000", "^C47A00Max SP +30~60^000000", "^C47A00FLEE +5~10^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 42^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61198] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bounty Hunter's Hat",
+		identifiedResourceName = "Ä«¿ìº¸ÀÌ¸ðÀÚ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The brim has a notch for every one that ran.", "^C47A00Max HP +5%^000000", "^C47A00Killing an elite monster restores 20% HP and 10% SP and gives a Bounty for 15 seconds: ATK +15%, MATK +15% and movement speed +10%^000000", "^C47A00ATK +2~4%^000000", "^C47A00MATK +2~4%^000000", "^C47A00Zeny Find +20~40%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 48^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 159,
+		costume = false
+	},
+	[61199] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mirrorhide Vest",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Whatever looks at it too long sees itself.", "^C47A00Reflects 10% of melee damage taken^000000", "^C47A0010% chance to reflect targeted spells^000000", "^C47A00Damage taken from Boss monsters -10%^000000", "^C47A00VIT +3~5^000000", "^C47A00Max HP +4~8%^000000", "^C47A00Melee physical damage taken -3~6%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 5^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 55^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61200] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Apothecary's Bandolier",
+		identifiedResourceName = "º§Æ®",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Every loop holds a bottle, and every bottle a second chance.", "^C47A00HP recovered from potions and other healing items +50%^000000", "^C47A00When hit below 35% HP, you drink the biggest healing potion in your bag, at most once every 3 seconds^000000", "^C47A00Max HP +300~600^000000", "^C47A00Natural HP recovery +15~25%^000000", "^C47A00SP recovery +15~25%^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61201] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Flowstep Treads",
+		identifiedResourceName = "»÷µé",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Once they start moving, they hate to stop.", "^C47A00FLEE +10^000000", "^C47A00Kills give Flow for 4 seconds: ASPD +10%, cast time -15% and FLEE +30^000000", "^C47A00AGI +3~5^000000", "^C47A00FLEE +5~10^000000", "^C47A00Perfect Dodge +2~4^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 3^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 65^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61202] = {
+		unidentifiedDisplayName = "Unique Mask",
+		unidentifiedResourceName = "¸¶½ºÅ©",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chainbreaker's Mask",
+		identifiedResourceName = "¸¶½ºÅ©",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Nothing has held its wearer for long.", "^C47A00Immunity to Silence, Blind and Curse^000000", "^C47A00When hit, 20% chance to shake off Stun, Poison, Bleeding and Confusion^000000", "^C47A00MDEF +3~6^000000", "^C47A00Max HP +4~8%^000000", "^C47A00Max SP +4~8%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 8,
+		costume = false
+	},
+	[61203] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Trophy Hunter's Crest",
+		identifiedResourceName = "¿ëÀÇÇØ°ñ",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It hungers for one kind of head at a time.", "^C47A00ATK +3% and MATK +3%^000000", "^C47A00Each kill of the same race in a row gives +2% damage against that race (up to +20%); killing another race starts over^000000", "^C47A00STR +3~6^000000", "^C47A00INT +3~6^000000", "^C47A00Item Find +15~30%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 72^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 319,
+		costume = false
+	},
+	[61204] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Conqueror's Standard",
+		identifiedResourceName = "ÈÄµå",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It has flown over every throne it toppled.", "^C47A00Damage against Boss monsters +15%^000000", "^C47A00Damage taken from Boss monsters -10%^000000", "^C47A00Killing a boss restores all HP and SP and gives Conquest for 30 seconds: ATK +10%, MATK +10% and movement speed +10%^000000", "^C47A00ATK +3~5%^000000", "^C47A00MATK +3~5%^000000", "^C47A00Max HP +5~8%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 3^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 76^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61205] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bulwark of the Last Stand",
+		identifiedResourceName = "¾îµå¹êÃÄ½´Ã÷",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Dented everywhere, broken nowhere.", "^C47A00Max HP +10%^000000", "^C47A00When hit below 30% HP, take 40% less damage for 6 seconds, at most once every 30 seconds^000000", "^C47A00VIT +4~8^000000", "^C47A00Max HP +5~10%^000000", "^C47A00Melee physical damage taken -4~8%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 7^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61206] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sandals of Serenity",
+		identifiedResourceName = "»÷µé",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Walk softly, and the world waits for you.", "^C47A00SP cost -15%^000000", "^C47A00After-cast delay -10%^000000", "^C47A00Kills have a 10% chance to give Clarity for 5 seconds: skills cost no SP^000000", "^C47A00INT +4~8^000000", "^C47A00Max SP +5~10%^000000", "^C47A00SP recovery +20~30%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 85^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61207] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Worldrender Sigil",
+		identifiedResourceName = "Àº¹ÝÁö",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Armor, wards, scales: it does not care.", "^C47A00ATK +5% and MATK +5%^000000", "^C47A00Ignores 15% of monsters' DEF and MDEF^000000", "^C47A00Attacks and spells have a 3% chance to give Rend for 5 seconds: ignore all of monsters' DEF and MDEF^000000", "^C47A00ATK +3~6%^000000", "^C47A00MATK +3~6%^000000", "^C47A00DEX +4~8^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 90^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61208] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ascendant's Laurel",
+		identifiedResourceName = "È²±Ý¿ù°è¼ö",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Worn by those who have nothing left to prove, and prove it.", "^C47A00All stats +5^000000", "^C47A00Experience from monsters +10%^000000", "^C47A00Kills have a 10% chance to give Ascendance for 10 seconds: ATK +10%, MATK +10%, ASPD +10% and cast time -10%^000000", "^C47A00Max HP +6~10%^000000", "^C47A00Max SP +6~10%^000000", "^C47A00Experience from monsters +5~10%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 5^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 95^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 434,
+		costume = false
+	},
 	-- End of skill uniques.
 	[62001] = {
 		unidentifiedDisplayName = "Set Hat",

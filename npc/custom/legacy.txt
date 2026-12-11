@@ -266,7 +266,10 @@ function	script	F_LegacyKill	{
 	.@exp = getmonsterinfo(getarg(0), MOB_BASEEXP);	// already scaled by the server's EXP rate
 	.@sharers = getarg(1);
 	// In ten-thousandths of a point: 10 for each point of EXP, 5 at base level 99, and +10% when shared.
-	.@frac = .@exp * (BaseLevel >= 99 ? 5 : 10) * (.@sharers > 1 ? 11 : 10) / (10 * .@sharers) + #LegacyFrac;
+	.@frac = .@exp * (BaseLevel >= 99 ? 5 : 10) * (.@sharers > 1 ? 11 : 10) / (10 * .@sharers);
+	if (isequipped(61194))
+		.@frac = .@frac * 5 / 4;	// Heirloom Signet: +25%
+	.@frac += #LegacyFrac;
 	#LegacyFrac = .@frac % 10000;
 	if (.@frac >= 10000)
 		callfunc "F_LegacyAddXP", .@frac / 10000;

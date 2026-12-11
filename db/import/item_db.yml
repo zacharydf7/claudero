@@ -5668,6 +5668,334 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61192
+    AegisName: Second_Wind_Sash
+    Name: Second Wind Sash
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61192; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61193
+    AegisName: Tinderbox_Pouch
+    Name: Tinderbox Pouch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,2; bonus bMatkRate,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61194
+    AegisName: Heirloom_Signet
+    Name: Heirloom Signet
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,min(5, #LegacyLv / 20);
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61195
+    AegisName: Naturalists_Spectacles
+    Name: Naturalist's Spectacles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_All,min(15, getarraysize(#BestMastered) / 20);
+      bonus2 bMagicAddRace,RC_All,min(15, getarraysize(#BestMastered) / 20);
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61196
+    AegisName: Wardstone_Ring
+    Name: Wardstone Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",5,50,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61197
+    AegisName: Soulbinders_Shroud
+    Name: Soulbinder's Shroud
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61198
+    AegisName: Bounty_Hunters_Hat
+    Name: Bounty Hunter's Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 3
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 159
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61199
+    AegisName: Mirrorhide_Vest
+    Name: Mirrorhide Vest
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 5
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 55
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bShortWeaponDamageReturn,10;
+      bonus bMagicDamageReturn,10;
+      bonus2 bSubClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61200
+    AegisName: Apothecarys_Bandolier
+    Name: Apothecary's Bandolier
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddItemHealRate,50;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61200; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61201
+    AegisName: Flowstep_Treads
+    Name: Flowstep Treads
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 3
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 65
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61202
+    AegisName: Chainbreakers_Mask
+    Name: Chainbreaker's Mask
+    Type: Armor
+    Buy: 2
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 8
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Silence,10000; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Curse,10000;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61202; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61203
+    AegisName: Trophy_Hunters_Crest
+    Name: Trophy Hunter's Crest
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 319
+    EquipLevelMin: 72
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,3; bonus bMatkRate,3;
+      bonus2 bAddRace,@trophyrace,2*@trophy; bonus2 bMagicAddRace,@trophyrace,2*@trophy;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61204
+    AegisName: Conquerors_Standard
+    Name: Conqueror's Standard
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 3
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddClass,Class_Boss,15; bonus2 bMagicAddClass,Class_Boss,15;
+      bonus2 bSubClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61205
+    AegisName: Bulwark_of_the_Last_Stand
+    Name: Bulwark of the Last Stand
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 7
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61205; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61206
+    AegisName: Sandals_of_Serenity
+    Name: Sandals of Serenity
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 4
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bUseSPrate,-15;
+      bonus bDelayrate,-10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61207
+    AegisName: Worldrender_Sigil
+    Name: Worldrender Sigil
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus2 bIgnoreDefRaceRate,RC_All,15; bonus2 bIgnoreMdefRaceRate,RC_All,15;
+      autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,100; bonus2 bIgnoreMdefRaceRate,RC_All,100; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61208
+    AegisName: Ascendants_Laurel
+    Name: Ascendant's Laurel
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 5
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 434
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,5;
+      bonus2 bExpAddRace,RC_All,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   # End of skill uniques.
 
   # Sets: pieces with small bonuses of their own and bigger ones for wearing several. Each piece's script counts the

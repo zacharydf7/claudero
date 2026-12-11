@@ -246,6 +246,8 @@ Body:
         Price: 100
       - Item: Desert_Wind_Kerchief
         Price: 100
+      - Item: Second_Wind_Sash
+        Price: 100
       - Item: Seraphs_Vestment
         Price: 125
       - Item: Windward_Cloak
@@ -262,6 +264,8 @@ Body:
         Price: 150
       - Item: Capacitor_Robe
         Price: 150
+      - Item: Naturalists_Spectacles
+        Price: 190
       - Item: Silent_Order_Cowl
         Price: 200
       - Item: Shadowveil_Mask
@@ -286,10 +290,16 @@ Body:
         Price: 250
       - Item: Desperados_Spurs
         Price: 250
+      - Item: Soulbinders_Shroud
+        Price: 260
       - Item: Starforged_Mantle
         Price: 275
+      - Item: Bounty_Hunters_Hat
+        Price: 290
       - Item: Mitre_Of_Absolution
         Price: 300
+      - Item: Mirrorhide_Vest
+        Price: 325
       - Item: Ghostweave_Mantle
         Price: 350
       - Item: Ironbound_Mail
@@ -306,12 +316,18 @@ Body:
         Price: 350
       - Item: Windrunner_Tights
         Price: 375
+      - Item: Flowstep_Treads
+        Price: 375
+      - Item: Chainbreakers_Mask
+        Price: 390
       - Item: Aegis_Of_Echoes
         Price: 400
       - Item: Rootbound_Greaves
         Price: 400
       - Item: Thornward_Sallet
         Price: 400
+      - Item: Trophy_Hunters_Crest
+        Price: 410
       - Item: Arcanists_Silks
         Price: 425
       - Item: Chainwardens_Mirror
@@ -320,6 +336,14 @@ Body:
         Price: 425
       - Item: Garb_of_Stolen_Things
         Price: 425
+      - Item: Conquerors_Standard
+        Price: 430
+      - Item: Bulwark_of_the_Last_Stand
+        Price: 450
+      - Item: Sandals_of_Serenity
+        Price: 475
+      - Item: Ascendants_Laurel
+        Price: 525
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -363,15 +387,21 @@ Body:
         Price: 100
       - Item: Sparkfang_Charm
         Price: 100
+      - Item: Tinderbox_Pouch
+        Price: 110
       - Item: Falconers_Focus
         Price: 125
       - Item: Crucible_Rosary
         Price: 125
       - Item: Gorgons_Earring
         Price: 150
+      - Item: Heirloom_Signet
+        Price: 160
       - Item: Sappers_Belt
         Price: 225
       - Item: Phantom_Quiver
+        Price: 225
+      - Item: Wardstone_Ring
         Price: 225
       - Item: Winterheart_Amulet
         Price: 250
@@ -383,12 +413,16 @@ Body:
         Price: 250
       - Item: Scroll_of_Three_Storms
         Price: 275
+      - Item: Apothecarys_Bandolier
+        Price: 350
       - Item: Vulcans_Pendant
         Price: 425
       - Item: Talonmasters_Glove
         Price: 425
       - Item: Thimble_of_a_Thousand_Arrows
         Price: 425
+      - Item: Worldrender_Sigil
+        Price: 500
   # Set items
   - Tab: Rental
     Items:

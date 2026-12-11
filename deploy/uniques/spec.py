@@ -994,6 +994,177 @@ OnLastBreath:
         ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
          'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
     ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)], exclusive=True, look=1718, stats={'Attack': 55}),
+    # Uniques any job can use, two to four for each act's levels.
+    Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('When hit below 30% HP, restore 25% of your HP, at most once a minute',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(1, 50, 100), (5, 1, 3), (21, 1, 3)],
+        event='''if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @sashwind) {
+	@sashwind = gettimetick(2) + 60;
+	percentheal 25, 0;
+	specialeffect2 EF_HEAL2;
+	showscript "Second wind!", getcharid(3);
+}'''),
+    Unique(61193, 'Tinderbox Pouch', 2611, 12, [], 'Whatever falls near it tends to catch.', [
+        ('ATK +2% and MATK +2%', 'bonus bAtkRate,2; bonus bMatkRate,2;'),
+        ('Kills have a 15% chance to set the corpse alight, casting Fire Ball Lv 3 on up to 3 monsters nearby', None),
+    ], [(8, 1, 3), (24, 2, 4), (244, 10, 20)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 3, .@x, .@y, 3, 3, killedgid;',
+        look=2627),
+    Unique(61194, 'Heirloom Signet', 2611, 22, [], 'Every hand that wore it left it a little heavier.', [
+        ('All stats +1 for every 20 Legacy levels (up to +5)', 'bonus bAllStats,min(5, #LegacyLv / 20);'),
+        ('Legacy XP from kills +25%', None),
+    ], [(1, 100, 200), (2, 20, 40), (242, 3, 6)]),
+    Unique(61195, "Naturalist's Spectacles", 2203, 28, [], 'Ground to see the small things that matter.', [
+        ('Damage +1% for every 20 monsters mastered in your bestiary (up to +15%)',
+         'bonus2 bAddRace,RC_All,min(15, getarraysize(#BestMastered) / 20);\n'
+         'bonus2 bMagicAddRace,RC_All,min(15, getarraysize(#BestMastered) / 20);'),
+        ('Your kills count twice toward the bestiary', None),
+    ], [(7, 1, 3), (18, 5, 10), (244, 10, 20)]),
+    Unique(61196, 'Wardstone Ring', 2613, 35, [], 'The stone is cold, and the cold keeps things out.', [
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('When hit, 5% chance to cast Kyrie Eleison Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"PR_KYRIE",5,50,BF_WEAPON|BF_MAGIC,0;'),
+    ], [(5, 2, 4), (9, 3, 6), (21, 2, 4)]),
+    Unique(61197, "Soulbinder's Shroud", 2501, 42, [], 'What dies near it does not get to leave.', [
+        ('MDEF +3', 'bonus bMdef,3;'),
+        ('Kills have a 15% chance to raise the slain monster to fight for you for 20 seconds (up to 3, not bosses)',
+         None),
+    ], [(6, 2, 4), (2, 30, 60), (22, 5, 10)],
+        kill='''if (rand(100) < 15 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
+	callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 20000;''', stats={'Defense': 2}),
+    Unique(61198, "Bounty Hunter's Hat", 2220, 48, [], 'The brim has a notch for every one that ran.', [
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Killing an elite monster restores 20% HP and 10% SP and gives a Bounty for 15 seconds: ATK +15%, '
+         'MATK +15% and movement speed +10%', None),
+    ], [(13, 2, 4), (14, 2, 4), (243, 20, 40)],
+        kill='''if (.@unit[UMOB_ELITE] == 1) {
+	percentheal 20, 10;
+	bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 15, 1|8|1024, 1;
+	showscript "Bounty!", getcharid(3);
+}''', look=5075, stats={'Defense': 3}),
+    Unique(61199, 'Mirrorhide Vest', 2305, 55, [], 'Whatever looks at it too long sees itself.', [
+        ('Reflects 10% of melee damage taken', 'bonus bShortWeaponDamageReturn,10;'),
+        ('10% chance to reflect targeted spells', 'bonus bMagicDamageReturn,10;'),
+        ('Damage taken from Boss monsters -10%', 'bonus2 bSubClass,Class_Boss,10;'),
+    ], [(5, 3, 5), (9, 4, 8), (220, 3, 6)], stats={'Defense': 5}),
+    Unique(61200, "Apothecary's Bandolier", 2613, 60, [],
+           'Every loop holds a bottle, and every bottle a second chance.', [
+        ('HP recovered from potions and other healing items +50%', 'bonus bAddItemHealRate,50;'),
+        ('When hit below 35% HP, you drink the biggest healing potion in your bag, at most once every 3 seconds',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(1, 300, 600), (11, 15, 25), (12, 15, 25)],
+        event='''if (Hp * 100 < MaxHp * 35 && gettimetick(2) >= @quaff) {
+	@quaff = gettimetick(2) + 3;
+	deltimer "Uniques::OnQuaff";
+	addtimer 1, "Uniques::OnQuaff";
+}''', labels='''// Apothecary's Bandolier: drinks the biggest healing potion in the bag.
+OnQuaff:
+	if (isdead() || !isequipped(61200))
+		end;
+	// Biggest first: Large Health, White, Medium Health, Yellow, Orange, Health and Red Potions
+	setarray .@potions, 60012, 504, 60011, 503, 502, 60010, 501;
+	for (.@i = 0; .@i < getarraysize(.@potions); .@i++) {
+		if (countitem(.@potions[.@i])) {
+			delitem .@potions[.@i], 1;
+			consumeitem .@potions[.@i];
+			end;
+		}
+	}
+	end;''', look=2627),
+    Unique(61201, 'Flowstep Treads', 2401, 65, [], 'Once they start moving, they hate to stop.', [
+        ('FLEE +10', 'bonus bFlee,10;'),
+        ('Kills give Flow for 4 seconds: ASPD +10%, cast time -15% and FLEE +30', None),
+    ], [(4, 3, 5), (22, 5, 10), (23, 2, 4)],
+        kill='bonus_script "{ bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 4, 1|8|1024, 1;',
+        stats={'Defense': 3}),
+    Unique(61202, "Chainbreaker's Mask", 2237, 68, [], 'Nothing has held its wearer for long.', [
+        ('Immunity to Silence, Blind and Curse',
+         'bonus2 bResEff,Eff_Silence,10000; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Curse,10000;'),
+        ('When hit, 20% chance to shake off Stun, Poison, Bleeding and Confusion',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(21, 3, 6), (9, 4, 8), (10, 4, 8)],
+        event='''if (rand(100) < 20) {
+	deltimer "Uniques::OnBreakFree";
+	addtimer 100, "Uniques::OnBreakFree";
+}''', labels='''// Chainbreaker's Mask: ends the ailments 100 ms after the hit, so it also clears any the hit itself
+// inflicted.
+OnBreakFree:
+	if (isdead() || !isequipped(61202)
+		|| !(getstatus(SC_STUN) || getstatus(SC_POISON) || getstatus(SC_BLEEDING) || getstatus(SC_CONFUSION)))
+		end;
+	sc_end SC_STUN;
+	sc_end SC_POISON;
+	sc_end SC_BLEEDING;
+	sc_end SC_CONFUSION;
+	showscript "Break free!", getcharid(3);
+	end;''', look=2218),
+    Unique(61203, "Trophy Hunter's Crest", 2220, 72, [], 'It hungers for one kind of head at a time.', [
+        ('ATK +3% and MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+        ('Each kill of the same race in a row gives +2% damage against that race (up to +20%); killing another race '
+         'starts over',
+         'bonus2 bAddRace,@trophyrace,2*@trophy; bonus2 bMagicAddRace,@trophyrace,2*@trophy;'),
+    ], [(3, 3, 6), (6, 3, 6), (244, 15, 30)],
+        kill='''.@race = getmonsterinfo(killedrid, MOB_RACE);
+.@n = .@race == @trophyrace ? min(10, @trophy + 1) : 1;
+if (.@race != @trophyrace || .@n != @trophy) {
+	@trophyrace = .@race;
+	@trophy = .@n;
+	showscript "Trophy " + .@n, getcharid(3), SELF;
+	recalculatestat;
+}''', look=5292, stats={'Defense': 4}),
+    Unique(61204, "Conqueror's Standard", 2501, 76, [], 'It has flown over every throne it toppled.', [
+        ('Damage against Boss monsters +15%', 'bonus2 bAddClass,Class_Boss,15; bonus2 bMagicAddClass,Class_Boss,15;'),
+        ('Damage taken from Boss monsters -10%', 'bonus2 bSubClass,Class_Boss,10;'),
+        ('Killing a boss restores all HP and SP and gives Conquest for 30 seconds: ATK +10%, MATK +10% and movement '
+         'speed +10%', None),
+    ], [(13, 3, 5), (14, 3, 5), (9, 5, 8)],
+        kill='''if (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE) {
+	percentheal 100, 100;
+	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
+	specialeffect2 EF_ANGELUS;
+	showscript "Conquest!", getcharid(3);
+}''', stats={'Defense': 3}),
+    Unique(61205, 'Bulwark of the Last Stand', 2305, 80, [], 'Dented everywhere, broken nowhere.', [
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('When hit below 30% HP, take 40% less damage for 6 seconds, at most once every 30 seconds',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 4, 8), (9, 5, 10), (220, 4, 8)],
+        event='''if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @laststand) {
+	@laststand = gettimetick(2) + 30;
+	bonus_script "{ bonus2 bSubRace,RC_All,40; }", 6, 1|8|1024, 1;
+	specialeffect2 EF_STEELBODY;
+	showscript "Last stand!", getcharid(3);
+}''', stats={'Defense': 7}),
+    Unique(61206, 'Sandals of Serenity', 2401, 85, [], 'Walk softly, and the world waits for you.', [
+        ('SP cost -15%', 'bonus bUseSPrate,-15;'),
+        ('After-cast delay -10%', 'bonus bDelayrate,-10;'),
+        ('Kills have a 10% chance to give Clarity for 5 seconds: skills cost no SP', None),
+    ], [(6, 4, 8), (10, 5, 10), (12, 20, 30)],
+        kill='''if (rand(100) < 10) {
+	bonus_script "{ bonus bUseSPrate,-100; }", 5, 1|8|1024, 1;
+	showscript "Clarity!", getcharid(3);
+}''', stats={'Defense': 4}),
+    Unique(61207, 'Worldrender Sigil', 2611, 90, [], 'Armor, wards, scales: it does not care.', [
+        ('ATK +5% and MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ("Ignores 15% of monsters' DEF and MDEF",
+         'bonus2 bIgnoreDefRaceRate,RC_All,15; bonus2 bIgnoreMdefRaceRate,RC_All,15;'),
+        ("Attacks and spells have a 3% chance to give Rend for 5 seconds: ignore all of monsters' DEF and MDEF",
+         'autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,100; bonus2 bIgnoreMdefRaceRate,RC_All,100; }",30,5000,'
+         'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
+    ], [(13, 3, 6), (14, 3, 6), (7, 4, 8)]),
+    Unique(61208, "Ascendant's Laurel", 2220, 95, [], 'Worn by those who have nothing left to prove, and prove it.', [
+        ('All stats +5', 'bonus bAllStats,5;'),
+        ('Experience from monsters +10%', 'bonus2 bExpAddRace,RC_All,10;'),
+        ('Kills have a 10% chance to give Ascendance for 10 seconds: ATK +10%, MATK +10%, ASPD +10% and cast time '
+         '-10%', None),
+    ], [(9, 6, 10), (10, 6, 10), (242, 5, 10)],
+        kill='''if (rand(100) < 10) {
+	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bAspdRate,10; bonus bCastrate,-10; }", 10,
+		1|8|1024, 1;
+	specialeffect2 EF_GLORIA;
+}''', look=5433, stats={'Defense': 5}),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.

@@ -64,6 +64,8 @@ OnNPCKillEvent:
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@here[.@i];
 		callfunc "F_BestCount", .@mob;
+		if (isequipped(61195))
+			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
 		callfunc "F_LegacyKill", .@mob, .@n;
 	}
 	attachrid .@killer;
