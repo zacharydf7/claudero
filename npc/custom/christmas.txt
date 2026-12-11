@@ -116,7 +116,7 @@ xm_town,158,128,4	duplicate(Tool Dealer#camp)	Tool Dealer#xm	53
 
 // Santa Claus gives the event's quests one after another, as the Camp Elder does Act 1's (act1_quests.txt), and
 // keeps the candy-cane shop, the daily present (#XmasPresent, the last day an account took one) and the Horn trade.
-xm_town,150,135,4	script	Santa Claus	4_M_SANTA,{
+xm_town,150,135,4	script	Santa Claus#xm	4_M_SANTA,{
 	setarray .@quests, 90501, 90502, 90503, 90504;
 	setarray .@names$, "The Stolen Presents", "The Toy Factory", "The Stormy Knight", "Krampus";
 	mes "[Santa Claus]";

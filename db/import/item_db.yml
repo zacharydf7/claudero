@@ -910,6 +910,7 @@ Body:
     Weight: 0
     Locations:
       Costume_Head_Top: true
+    ArmorLevel: 1
     View: 20
   - Id: 60018
     AegisName: C_Antlers
@@ -918,6 +919,7 @@ Body:
     Weight: 0
     Locations:
       Costume_Head_Top: true
+    ArmorLevel: 1
     View: 71
   - Id: 60019
     AegisName: C_Snowman_Hat
@@ -926,6 +928,7 @@ Body:
     Weight: 0
     Locations:
       Costume_Head_Top: true
+    ArmorLevel: 1
     View: 616
   - Id: 60020
     AegisName: C_Rudolph_Santa_Hat
@@ -934,6 +937,7 @@ Body:
     Weight: 0
     Locations:
       Costume_Head_Top: true
+    ArmorLevel: 1
     View: 619
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
