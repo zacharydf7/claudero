@@ -384,125 +384,181 @@ OnInit:
 a1_camp,72,128,1	duplicate(BountyBoard)	Bounty Board#a1	2_BULLETIN_BOARD
 
 //===== Hold the Ward Fire ===================================
-// Lighting the fire starts three waves of the Haunted Woods' monsters around it, then the Grave Warden. Each wave must
-// fall within .WaveTime seconds, and the player who lit it must stay alive on the map, or the waves vanish and the
-// fire goes out. One player holds it at a time. Their reward waits at the fire (A1WardFire is 1 once they win).
+// Each act's wave event, the act's number after its "#a" (Ward Fire#a1 is Act 1's, Spring Stone#a2 Act 2's in
+// act2_side.txt). Starting it sends three waves of the act's monsters around it, then a boss. Each wave must fall
+// within .WaveTime seconds, and the player who started it must stay alive on the map, or the waves vanish. One player
+// holds each act's event at a time. Their reward waits at the event: a win sets the player variable named in .Won$
+// to 1. Duplicates share NPC variables, so each act's settings and run are kept in arrays by act, and each act's
+// reward is its case in S_Reward. Each act's event is its own quest: 91006 for Act 1, 92006 for Act 2 and so on.
 
-a1_fild04,200,200,4	script	Ward Fire	4_BONFIRE,{
-	mes "[Ward Fire]";
-	if (checkquest(91006) == 2) {
-		mes "The ward fire burns low and steady. The woods are quieter here.";
+-	script	WaveEvent	-1,{
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	.@quest = 90006 + .@act * 1000;
+	mes "[" + strnpcinfo(1) + "]";
+	if (checkquest(.@quest) == 2) {
+		mes .Calm$[.@act];
 		close;
 	}
-	if (A1WardFire) {
-		if (!callfunc("F_QuestRoom")) {
+	if (getd(.Won$[.@act])) {
+		// Only Act 1's reward includes gear, which needs room.
+		if (.@act == 1 && !callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		completequest 91006;
-		mes "In the ashes lies something the Warden guarded, and the fire's warmth settles into you.";
+		completequest .@quest;
+		mes .Prize$[.@act];
+		callsub S_Reward, .@act;
+		close;
+	}
+	if (.Owner[.@act]) {
+		mes .Busy$[.@act];
+		close;
+	}
+	mes .Look$[.@act];
+	mes "^777777(Suits about level " + .Suits$[.@act] + ". Three waves, then something worse. " + .Stay$[.@act] + ")" +
+		"^000000";
+	next;
+	if (select(.Start$[.@act] + ":Leave it") == 2)
+		close;
+	if (.Owner[.@act]) {
+		mes "[" + strnpcinfo(1) + "]";
+		mes .First$[.@act];
+		close;
+	}
+	if (checkquest(.@quest) == -1)
+		setquest .@quest;
+	.Owner[.@act] = getcharid(0);
+	.OwnerAid[.@act] = getcharid(3);
+	.OwnerName$[.@act] = strcharinfo(0);
+	.Wave[.@act] = 0;
+	close2;
+	callsub S_Wave, .@act;
+	initnpctimer;
+	end;
+
+// S_Reward <act>: the act's reward, given at the event once its boss falls.
+S_Reward:
+	switch (getarg(0)) {
+	case 1:
 		callfunc "F_SideGear", 3;
 		getexp 3500, 2500;
 		getitem 60002, 2;	// Growth Shard
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		close;
-	}
-	if (.Owner) {
-		mes "Someone is already holding the fire.";
-		close;
-	}
-	mes "A ring of old stones around a cold fire pit, scratched with wards. Lit, it would draw every restless thing " +
-		"in the woods.";
-	mes "^777777(Suits about level 20 to 26. Three waves, then something worse. Stay alive and stay in the woods.)" +
-		"^000000";
-	next;
-	if (select("Light the fire:Leave it") == 2)
-		close;
-	if (.Owner) {
-		mes "[Ward Fire]";
-		mes "Someone lit it first.";
-		close;
-	}
-	if (checkquest(91006) == -1)
-		setquest 91006;
-	.Owner = getcharid(0);
-	.OwnerAid = getcharid(3);
-	.OwnerName$ = strcharinfo(0);
-	.Wave = 0;
-	close2;
-	callsub S_Wave;
-	initnpctimer;
-	end;
-
-// S_Wave: sends the next wave around the fire.
-S_Wave:
-	.Wave++;
-	.WaveEnd = gettimetick(2) + .WaveTime;
-	.@event$ = strnpcinfo(0) + "::OnWaveDead";
-	switch (.Wave) {
-	case 1:
-		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1033, 6, .@event$;	// Elder Willow
 		break;
 	case 2:
-		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1056, 5, .@event$;	// Smokie
-		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1139, 2, .@event$;	// Mantis
+		getexp 50000, 35000;
+		Zeny += 10000;
+		getitem 60004, 1;	// Turmoil Shard
+		getitem 60005, 1;	// Radiant Shard
 		break;
-	case 3:
-		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1139, 4, .@event$;
-		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1033, 4, .@event$;
-		break;
-	default:
-		monster "a1_fild04", 200, 204, "--ja--", 31082, 1, .@event$;	// Grave Warden
-		message .OwnerName$, "The Grave Warden rises from the ashes!";
-		return;
 	}
-	message .OwnerName$, "Wave " + .Wave + " of 3 is coming! " + .WaveTime + " seconds to clear it.";
 	return;
 
-// S_Fail "<why>": puts the fire out.
+// S_Wave <act>: sends the act's next wave around the event, or its boss after the third.
+S_Wave:
+	.@act = getarg(0);
+	.Wave[.@act]++;
+	.WaveEnd[.@act] = gettimetick(2) + .WaveTime;
+	.@event$ = strnpcinfo(0) + "::OnWaveDead";
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	if (.Wave[.@act] > 3) {
+		monster .@map$, .@x, .@y + 4, "--ja--", .Boss[.@act], 1, .@event$;
+		message .OwnerName$[.@act], .Rise$[.@act];
+		return;
+	}
+	explode(.@mobs$, getd(".Wave" + .Wave[.@act] + "$[" + .@act + "]"), ",");
+	for (.@i = 0; .@i < getarraysize(.@mobs$); .@i += 2)
+		areamonster .@map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", atoi(.@mobs$[.@i]),
+			atoi(.@mobs$[.@i + 1]), .@event$;
+	message .OwnerName$[.@act], "Wave " + .Wave[.@act] + " of 3 is coming! " + .WaveTime + " seconds to clear it.";
+	return;
+
+// S_Fail <act>, "<why>": ends the act's run.
 S_Fail:
+	.@act = getarg(0);
 	stopnpctimer;
-	killmonster "a1_fild04", strnpcinfo(0) + "::OnWaveDead";
-	if (isloggedin(.OwnerAid, .Owner))
-		message .OwnerName$, "The ward fire gutters out: " + getarg(0);
-	.Owner = 0;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	killmonster .@map$, strnpcinfo(0) + "::OnWaveDead";
+	if (isloggedin(.OwnerAid[.@act], .Owner[.@act]))
+		message .OwnerName$[.@act], .Out$[.@act] + getarg(1);
+	.Owner[.@act] = 0;
 	return;
 
 OnWaveDead:
-	if (!.Owner || mobcount("a1_fild04", strnpcinfo(0) + "::OnWaveDead"))
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	if (!.Owner[.@act] || mobcount(.@map$, strnpcinfo(0) + "::OnWaveDead"))
 		end;
-	if (.Wave < 4) {
-		callsub S_Wave;
+	if (.Wave[.@act] < 4) {
+		callsub S_Wave, .@act;
 		end;
 	}
 	stopnpctimer;
-	if (isloggedin(.OwnerAid, .Owner) && attachrid(.OwnerAid)) {
-		A1WardFire = 1;
+	if (isloggedin(.OwnerAid[.@act], .Owner[.@act]) && attachrid(.OwnerAid[.@act])) {
+		setd .Won$[.@act], 1;
 		questinfo_refresh;
-		dispbottom "The Grave Warden falls and the ward fire blazes. Your reward waits at the fire.";
+		dispbottom .WonMsg$[.@act];
 	}
-	.Owner = 0;
+	.Owner[.@act] = 0;
 	end;
 
-// Every 5 seconds: the one holding the fire must still be on the map and alive, and the wave not out of time.
+// Every 5 seconds: the one holding the event must still be on the map and alive, and the wave not out of time.
 OnTimer5000:
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	// rAthena evaluates both sides of || and &&, so the map and death checks wait until a player is attached.
-	if (!isloggedin(.OwnerAid, .Owner) || !attachrid(.OwnerAid))
-		callsub S_Fail, "you left the woods or fell.";
-	else if (strcharinfo(3) != "a1_fild04" || isdead())
-		callsub S_Fail, "you left the woods or fell.";
-	else if (gettimetick(2) > .WaveEnd)
-		callsub S_Fail, "you didn't clear the wave in time.";
+	if (!isloggedin(.OwnerAid[.@act], .Owner[.@act]) || !attachrid(.OwnerAid[.@act]))
+		callsub S_Fail, .@act, .Left$[.@act];
+	else if (strcharinfo(3) != .@map$ || isdead())
+		callsub S_Fail, .@act, .Left$[.@act];
+	else if (gettimetick(2) > .WaveEnd[.@act])
+		callsub S_Fail, .@act, "you didn't clear the wave in time.";
 	else
 		initnpctimer;
 	end;
 
 OnInit:
 	.WaveTime = 120;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91006) == -1 && BaseLevel >= 18";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91006) == 1 && A1WardFire";
+	// By act: the level its quest marker shows from, the player variable set on a win, each wave's monster IDs and
+	// counts, and the boss.
+	setarray .MarkLevel[1], 18, 45;
+	setarray .Won$[1], "A1WardFire", "A2Spring";
+	setarray .Wave1$[1], "1033,6", "1271,5";	// Elder Willows; Alligators
+	setarray .Wave2$[1], "1056,5,1139,2", "1402,4,1781,2";	// Smokies and Mantises; Poison Toads and Droseras
+	setarray .Wave3$[1], "1139,4,1033,4", "1500,4,1271,3";	// Mantises and Elder Willows; Parasites and Alligators
+	setarray .Boss[1], 31082, 31085;	// Grave Warden; Oasis Lurker
+	// By act: what the event says.
+	setarray .Look$[1],
+		"A ring of old stones around a cold fire pit, scratched with wards. Lit, it would draw every restless thing " +
+			"in the woods.",
+		"A blue stone humming at the water's edge. Struck, it would ring across the oasis and call every hungry " +
+			"thing in it.";
+	setarray .Suits$[1], "20 to 26", "45 to 50";
+	setarray .Stay$[1], "Stay alive and stay in the woods.", "Stay alive and stay at the oasis.";
+	setarray .Start$[1], "Light the fire", "Strike the stone";
+	setarray .Busy$[1], "Someone is already holding the fire.", "Someone is already holding the oasis.";
+	setarray .First$[1], "Someone lit it first.", "Someone struck it first.";
+	setarray .Rise$[1], "The Grave Warden rises from the ashes!", "The Oasis Lurker rises from the water!";
+	setarray .Out$[1], "The ward fire gutters out: ", "The spring stone falls silent: ";
+	setarray .Left$[1], "you left the woods or fell.", "you left the oasis or fell.";
+	setarray .WonMsg$[1], "The Grave Warden falls and the ward fire blazes. Your reward waits at the fire.",
+		"The Oasis Lurker falls and the stone rings clear. Your reward waits at the stone.";
+	setarray .Prize$[1],
+		"In the ashes lies something the Warden guarded, and the fire's warmth settles into you.",
+		"Where the Lurker fell, the water gives up what it swallowed over the years, and the stone's hum fills you " +
+			"with strength.";
+	setarray .Calm$[1], "The ward fire burns low and steady. The woods are quieter here.",
+		"The stone hums quietly. The oasis is calm.";
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	if (!.@act)
+		end;
+	.@quest$ = "checkquest(" + (90006 + .@act * 1000) + ")";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, .@quest$ + " == -1 && BaseLevel >= " + .MarkLevel[.@act];
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, .@quest$ + " == 1 && " + .Won$[.@act];
 	end;
 }
+
+a1_fild04,200,200,4	duplicate(WaveEvent)	Ward Fire#a1	4_BONFIRE
 
 //===== The Fletcher's Order =================================
 
