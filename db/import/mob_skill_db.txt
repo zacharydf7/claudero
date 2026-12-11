@@ -142,14 +142,43 @@
 // Here you can place your custom mob skills
 
 // Act 1's boss, the Moonlit Lady (db/import/mob_db.yml): the Moonlight Flower's heal, bolts and summons, at lower
-// levels and with Dokebis.
+// levels and with Hollow Dokebis.
 31001,Moonlit Lady@AL_HEAL,attack,28,5,10000,0,15000,no,self,myhpltmaxrate,30,,,,,,21,
 31001,Moonlit Lady@MG_FIREBOLT,chase,19,3,2000,800,5000,yes,target,always,0,,,,,,,
 31001,Moonlit Lady@MG_COLDBOLT,attack,14,3,1500,800,5000,yes,target,always,0,,,,,,,
 31001,Moonlit Lady@MC_MAMMONITE,attack,42,5,1500,0,5000,no,target,always,0,,,,,,,
-31001,Moonlit Lady@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,1110,,,,,,
-31001,Moonlit Lady@NPC_SUMMONSLAVE,attack,196,2,10000,700,30000,no,self,slavele,1,1110,,,,,,
+31001,Moonlit Lady@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31071,,,,,,
+31001,Moonlit Lady@NPC_SUMMONSLAVE,attack,196,2,10000,700,30000,no,self,slavele,1,31071,,,,,,
 31001,Moonlit Lady@NPC_CALLSLAVE,attack,352,1,10000,0,30000,yes,self,always,0,,,,,,,
+
+// Moonlit Hollows F2 to F4's crypt monsters (db/import/mob_db.yml): the official monsters' skills, without Sohee's
+// Stop and self-destruct or Horong's Hallucination.
+31066,Hollow Soldier@NPC_COMBOATTACK,attack,171,1,500,700,5000,no,target,always,0,,,,,,,
+31066,Hollow Soldier@NPC_EMOTION,chase,197,1,2000,0,5000,yes,self,always,0,6,,,,,,
+31066,Hollow Soldier@NPC_COMBOATTACK,angry,171,1,500,700,5000,no,target,always,0,,,,,,,
+31066,Hollow Soldier@NPC_EMOTION,follow,197,1,2000,0,5000,yes,self,always,0,,,,,,,
+31066,Hollow Soldier@NPC_UNDEADATTACK,attack,347,1,2000,0,5000,yes,target,always,0,,,,,,,
+31066,Hollow Soldier@NPC_UNDEADATTACK,angry,347,1,2000,0,5000,yes,target,always,0,,,,,,,
+31067,Hollow Archer@AC_DOUBLE,attack,46,1,500,1000,5000,no,target,always,0,,,,,,,
+31067,Hollow Archer@NPC_UNDEADATTACK,attack,347,2,500,500,5000,no,target,always,0,,,,,,,
+31068,Hollow Munak@NPC_EMOTION,chase,197,1,200,0,5000,yes,self,always,0,19,0x81,,,,,
+31068,Hollow Munak@NPC_EMOTION,idle,197,1,2000,0,5000,yes,self,always,0,1,0x3885,,,,,
+31068,Hollow Munak@NPC_STUNATTACK,attack,179,2,500,1500,5000,no,target,always,0,,,,,,6,
+31068,Hollow Munak@NPC_EMOTION,follow,197,1,200,0,5000,yes,self,always,0,19,0x81,,,,,
+31068,Hollow Munak@NPC_STUNATTACK,angry,179,2,500,1500,5000,no,target,always,0,,,,,,6,
+31069,Hollow Sohee@NPC_EMOTION,walk,197,1,2000,0,5000,yes,self,always,0,28,,,,,,
+31069,Hollow Sohee@NPC_WATERATTACK,attack,184,3,500,500,5000,no,target,always,0,,,,,,6,
+31071,Hollow Dokebi@BS_ADRENALINE,attack,111,1,500,1500,5000,no,self,always,0,,,,,,,
+31071,Hollow Dokebi@BS_ADRENALINE,chase,111,1,500,1500,5000,no,self,always,0,,,,,,6,
+31071,Hollow Dokebi@MC_MAMMONITE,attack,42,5,500,800,5000,no,target,always,0,,,,,,8,
+31071,Hollow Dokebi@NPC_DARKNESSATTACK,attack,190,1,2000,0,5000,yes,target,always,0,,,,,,,
+31071,Hollow Dokebi@NPC_EMOTION,walk,197,1,2000,0,5000,yes,self,always,0,2,,,,,,
+31072,Hollow Horong@AL_TELEPORT,idle,26,1,10000,0,0,yes,self,rudeattacked,,,,,,,,
+31072,Hollow Horong@MG_SIGHT,chase,10,1,2000,0,5000,yes,self,always,0,,,,,,,
+31072,Hollow Horong@NPC_COMBOATTACK,attack,171,2,500,700,5000,no,target,always,0,,,,,,,
+31072,Hollow Horong@NPC_FIREATTACK,attack,186,1,2000,0,5000,yes,target,always,0,,,,,,,
+31073,Hollow Bongun@KN_SPEARSTAB,attack,58,5,500,800,5000,no,target,always,0,,,,,,,
+31073,Hollow Bongun@NPC_STUNATTACK,attack,179,3,500,1500,5000,no,target,always,0,,,,,,0,
 
 // Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, four Wolves on spawn and one howl for two
 // more at half HP. No teleport when it can't reach its attacker, and no refills.

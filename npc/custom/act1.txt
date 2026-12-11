@@ -126,21 +126,24 @@ a1_dun01,0,0	monster	Swamp Merman	31010,10
 a1_dun01,0,0	monster	Swamp Arclouze	31011,15
 a1_dun01,0,0	monster	Toad	1089,1,600000,300000
 a1_dun01,0,0	monster	Giant Dragonfly	31012,1,600000,300000
-a1_dun02,0,0	monster	Soldier Skeleton	1028,30
-a1_dun02,0,0	monster	Archer Skeleton	1016,20
-a1_dun02,0,0	monster	Munak	1026,25
+
+// The crypt below it (28-32): the official crypt monsters, retuned for the act's last levels and paying its best
+// Job experience (db/import/mob_db.yml).
+a1_dun02,0,0	monster	Hollow Soldier	31066,25
+a1_dun02,0,0	monster	Hollow Archer	31067,15
+a1_dun02,0,0	monster	Hollow Munak	31068,20
 a1_dun02,0,0	monster	Zombie	1015,10
-a1_dun03,0,0	monster	Munak	1026,25
-a1_dun03,0,0	monster	Archer Skeleton	1016,20
-a1_dun03,0,0	monster	Soldier Skeleton	1028,20
-a1_dun03,0,0	monster	Sohee	1170,10
-a1_dun03,0,0	monster	Giant Whisper	1186,5
+a1_dun03,0,0	monster	Hollow Munak	31068,20
+a1_dun03,0,0	monster	Hollow Archer	31067,15
+a1_dun03,0,0	monster	Hollow Soldier	31066,15
+a1_dun03,0,0	monster	Hollow Sohee	31069,10
+a1_dun03,0,0	monster	Hollow Whisper	31070,8
 
 // The Moonlit Lady's floor (32-36): the act's boss (db/import/mob_db.yml) every 10 to 15 minutes, in the far corner.
-a1_dun04,0,0	monster	Dokebi	1110,20
-a1_dun04,0,0	monster	Horong	1129,15
-a1_dun04,0,0	monster	Sohee	1170,15
-a1_dun04,0,0	monster	Bon Gun	1188,15
+a1_dun04,0,0	monster	Hollow Dokebi	31071,15
+a1_dun04,0,0	monster	Hollow Horong	31072,12
+a1_dun04,0,0	monster	Hollow Sohee	31069,12
+a1_dun04,0,0	monster	Hollow Bongun	31073,12
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
 
 //===== Areas ================================================
@@ -155,8 +158,8 @@ OnInit:
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 16, 29, 29, 32;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 24, 31, 34, 36;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 16, 28, 28, 32;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 24, 29, 32, 36;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",

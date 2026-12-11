@@ -150,6 +150,23 @@ Body:
     Sprite: ARCLOUSE
   - Mob: A1_GIANT_DRAGONFLY
     Sprite: DRAGON_FLY
+  # Moonlit Hollows F2 to F4's crypt monsters (mob_db.yml).
+  - Mob: A1_HOLLOW_SOLDIER
+    Sprite: SOLDIER_SKELETON
+  - Mob: A1_HOLLOW_ARCHER
+    Sprite: ARCHER_SKELETON
+  - Mob: A1_HOLLOW_MUNAK
+    Sprite: MUNAK
+  - Mob: A1_HOLLOW_SOHEE
+    Sprite: SOHEE
+  - Mob: A1_HOLLOW_WHISPER
+    Sprite: WHISPER_BOSS
+  - Mob: A1_HOLLOW_DOKEBI
+    Sprite: DOKEBI
+  - Mob: A1_HOLLOW_HORONG
+    Sprite: HORONG
+  - Mob: A1_HOLLOW_BONGUN
+    Sprite: BON_GUN
   # Act 3's own monsters and bosses (mob_db.yml).
   - Mob: A3_WOOTAN_WARRIOR
     Sprite: WOOTAN_FIGHTER
