@@ -1,16 +1,17 @@
 //===== Act 1 side quests ====================================
 //= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a
 //= different mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest
-//= drops and the kill counts for Thief in the Den and Lights Out are in db/import/quest_db.yml. The expedition's set
-//= item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the Fletcher wait by the
-//= waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, and the Forager and the Woodcutter stand by the
-//= Herbalist; the others are in Hunter's Rest or where their quest happens.
+//= drops and the kill counts for Thief in the Den, Lights Out and Cutpurses on the Road are in db/import/quest_db.yml.
+//= The expedition's set item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the
+//= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Forager and the Woodcutter
+//= stand by the Herbalist, and the Peddler and the Weaver by the Caravan Hand; the others are in Hunter's Rest or
+//= where their quest happens.
 //=
 //= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
 //= (Forager, Spore Hollow), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
-//= Thief in the Den (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire
-//= (Haunted Woods), The Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods) and The Lost Expedition
-//= (Scholar, Moonlit Hollows)
+//= Cutpurses on the Road (Peddler, Greenwood Road), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
+//= (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
+//= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods) and The Lost Expedition (Scholar, Moonlit Hollows)
 //============================================================
 
 // F_SideGear <bonuses>: gives the attached player a random piece of gear of its level's tier (the loot table's, in
@@ -285,6 +286,93 @@ a1_fild01,230,320,4	duplicate(LostCrate)	Lost Crate#0	4_WOODBOX
 a1_fild02,60,330,4	duplicate(LostCrate)	Lost Crate#1	4_WOODBOX
 a1_fild03,226,276,4	duplicate(LostCrate)	Lost Crate#2	4_WOODBOX
 a1_fild04,300,320,4	duplicate(LostCrate)	Lost Crate#3	4_WOODBOX
+
+//===== Cutpurses on the Road ===============================
+
+a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
+	mes "[Peddler]";
+	switch (checkquest(91011)) {
+	case -1:
+		mes "Third time this month! I'd barely left Hunter's Rest when a pack of cutpurses jumped out of the " +
+			"hedges and helped themselves.";
+		mes "I can't sell on a road where I get robbed. Teach 20 of those Roadside Cutpurses a lesson, would " +
+			"you? I'll make it worth your while.";
+		mes "^777777(Suits about level 6 to 10.)^000000";
+		next;
+		if (select("I'll deal with them:Not now") == 2)
+			close;
+		setquest 91011;
+		mes "[Peddler]";
+		mes "Watch your purse. They're quicker than they look.";
+		close;
+	case 1:
+		if (checkquest(91011, HUNTING) != 2) {
+			mes "The road's still crawling with cutpurses. 20 of them, please.";
+			close;
+		}
+		completequest 91011;
+		mes "Not a single cutpurse on my way back! Here, from my takings, and a few potions from my stock.";
+		getexp 700, 450;
+		Zeny += 2000;
+		getitem 60010, 5;	// Health Potion
+		close;
+	default:
+		mes "Business is booming now that I keep what I earn.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91011) == -1 && BaseLevel >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91011) == 1 && checkquest(91011, HUNTING) == 2";
+	end;
+}
+
+//===== Silk for the Weaver =================================
+
+a1_fild01,33,67,2	script	Weaver	4_F_01,{
+	mes "[Weaver]";
+	switch (checkquest(91012)) {
+	case -1:
+		mes "Briar Silk is the finest thread on the road. It never frays, never fades, and every hunter in camp " +
+			"wants a cloak of it.";
+		mes "The trouble is the spiders it comes from. Bring me 15 " + getitemname(60040) + " and you can have " +
+			"the best piece in my stock.";
+		mes "^777777(Suits about level 9 to 12.)^000000";
+		next;
+		if (select("I'll bring the silk:Not now") == 2)
+			close;
+		setquest 91012;
+		mes "[Weaver]";
+		mes "Mind the Briar Spiders. They'll come at you before you see them.";
+		close;
+	case 1:
+		if (countitem(60040) < 15) {
+			mes "15 " + getitemname(60040) + ". You have " + countitem(60040) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 60040, 15;	// Briar Silk
+		completequest 91012;
+		mes "Lovely, every strand of it. Take this, and a Magnifier to see what it can do.";
+		callfunc "F_SideGear", 1;
+		getexp 900, 600;
+		Zeny += 1500;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "Half the camp wears my silk now. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && BaseLevel >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && countitem(60040) >= 15";
+	end;
+}
 
 //===== Thief in the Den =====================================
 // The thief comes back to one of three stashes in the Rotwood Den, picked for each character when it takes the quest

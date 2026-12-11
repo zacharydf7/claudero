@@ -120,6 +120,13 @@ Body:
         Count: 30
       - Mob: A1_GLOWFLY_QUEEN
         Count: 1
+  - Id: 91011
+    Title: Cutpurses on the Road
+    Targets:
+      - Mob: A1_ROADSIDE_CUTPURSE
+        Count: 20
+  - Id: 91012
+    Title: Silk for the Weaver
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

@@ -101,6 +101,20 @@ QuestInfoList[91010] = {
 	},
 	Summary = "Spore Hollow"
 }
+QuestInfoList[91011] = {
+	Title = "Cutpurses on the Road",
+	Description = {
+		"Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 20 Roadside Cutpurses, then return to the Peddler."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91012] = {
+	Title = "Silk for the Weaver",
+	Description = {
+		"The Weaver on Greenwood Road needs Briar Silk for her cloaks. Bring her 15 Briar Silk from the Briar Spiders."
+	},
+	Summary = "Greenwood Road"
+}
 
 -- Act 2's side quests (npc/custom/act2_side.txt)
 QuestInfoList[92001] = {
