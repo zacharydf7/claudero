@@ -117,7 +117,9 @@ random, so gear keeps improving between drops and there's a reason to keep every
   should be worth having, even at the bottom of its range (no stat below +3), and a Rare rolls each value twice and
   keeps the better.
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
-  Results are random to start with; guaranteed options (choosing a bonus, locking one) can come later.
+  Results are random, but for zeny the Artificer can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
+  on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,
+  so the more a player chases one perfect piece, the more zeny it drains.
 - Shards are also the currency between players, so NPCs pay little for them.
 - The Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble on any item, uniques, set items and fused
   weapons included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its

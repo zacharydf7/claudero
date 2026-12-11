@@ -101,6 +101,33 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 		mes "You don't have a " + getitemname(.@shard) + ".";
 		close;
 	}
+	// The bonus lock, a zeny sink: a Turmoil or Radiant Shard leaves one chosen bonus alone. Each lock on an item
+	// doubles the next one's price. The item's count of locks is kept in its first bonus's param, which no bonus uses.
+	.@locks = getequiprandomoption(.@slot, 0, ROA_PARAM);
+	.@lock = -1;
+	if ((.@shard == 60004 || .@shard == 60005) && .@count >= 2) {
+		setarray .@lockprice, 0, 5000, 20000, 60000, 150000;	// by item tier
+		// Doubling stops after 10 locks, which keeps the price (at most about 150 million) within a script integer.
+		.@price = .@lockprice[callfunc("F_ItemTier", .@item)] * (1 << min(.@locks, 10));
+		setarray .@ord$, "1st", "2nd", "3rd", "4th", "5th";
+		for (.@i = 0; .@i < .@count; .@i++)
+			.@lockmenu$ += "Lock the " + .@ord$[.@i] + " bonus (" + .@value[.@i] + "):";
+		mes "[Artificer]";
+		mes "For " + callfunc("F_InsertComma", .@price) + " zeny I can lock one bonus so the shard leaves it alone. "
+			+ "Bonuses count from the top of the item's list. Each lock on this item doubles the price of the next.";
+		next;
+		.@pick = select(.@lockmenu$ + "Use it without a lock:Never mind") - 1;
+		if (.@pick == .@count + 1)
+			close;
+		if (.@pick < .@count) {
+			if (Zeny < .@price) {
+				mes "[Artificer]";
+				mes "You don't have " + callfunc("F_InsertComma", .@price) + " zeny.";
+				close;
+			}
+			.@lock = .@pick;
+		}
+	}
 	if (getequipid(.@slot) != .@item) {
 		mes "[Artificer]";
 		mes "Keep the item on while I work on it.";
@@ -108,21 +135,29 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 	}
 
 	if (.@shard == 60004) {
-		.@removed = callfunc("F_RandIndex", .@count);
+		// The bonus that goes is any but the locked one.
+		.@removed = callfunc("F_RandIndex", .@count - (.@lock >= 0));
+		if (.@lock >= 0 && .@removed >= .@lock)
+			.@removed++;
 		deletearray .@id[.@removed], 1;
 		deletearray .@value[.@removed], 1;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
 	} else if (.@shard == 60005) {
 		.@tier = callfunc("F_ItemTier", .@item);
 		for (.@i = 0; .@i < .@count; .@i++)
-			.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3);
+			if (.@i != .@lock)
+				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3);
 	} else
 		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
 	delitem .@shard, 1;
+	if (.@lock >= 0) {
+		Zeny -= .@price;
+		.@locks = min(.@locks + 1, 100);	// the param is a signed char
+	}
 	// No shard lowers the number of bonuses, so rewriting the slots in use leaves no stale ones.
 	.@count = getarraysize(.@id);
 	for (.@i = 0; .@i < .@count; .@i++)
-		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
+		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], .@i == 0 ? .@locks : 0);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artificer]";
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
