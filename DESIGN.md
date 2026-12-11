@@ -370,6 +370,9 @@ Not built yet; noted so they aren't lost, and to be fleshed out over time.
   Gravedigger's skeletons and the Featherweight Bandana's Increase AGI, say). It gives duplicate uniques a use and
   plays to their mechanics. The uniques generator could write each mechanic into a callable function as well as the
   item script.
+- Build-changing items for every job, to keep the jobs fresh without renewal's third jobs: uniques or sets that change
+  how a signature skill plays (more damage, a shorter cast or cooldown, another element, or a skill cast along with
+  it) or that grant a skill from another job, so two players of one job can play it differently.
 
 ### Nightmare and Hell maps
 
@@ -525,6 +528,11 @@ in depth; a few starting points:
 - Paragon levels after 99, like Diablo 4's Paragon board or Path of Exile's Atlas tree: experience past the cap keeps
   filling a bar, and each fill gives a point to spend at an NPC on small permanent bonuses in branches that build to
   keystones (Critical damage, more Critical damage, then crits restore SP).
+- A higher level cap for transcendent jobs only: an Assassin stops at 99, but an Assassin Cross goes on to 200 or
+  more. The engine allows a cap per job (MaxBaseLevel in db/import/job_stats.yml) up to 275, so it's mostly data: the
+  base experience, HP and SP tables extended to the new cap for the transcendent jobs. Stats need a decision, since
+  every stat stops at 99: raise that cap for transcendent jobs, or give levels past 99 other rewards. Monsters and
+  maps past level 99 would have to come with it. It would replace Paragon levels or come before them.
 - Permanent progression outside gear: ranked perks bought with points, such as weight capacity, NPC shop discounts,
   Max HP or SP, movement speed and extra storage. Points could come from a bestiary (kill milestones per monster
   species, or per race for damage against that race) and from very rare tome drops. Combat perks should stay small
