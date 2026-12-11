@@ -358,12 +358,18 @@ function	script	F_BestEntry	{
 		+ " " + getmonsterinfo(.@mob, MOB_ELEMENTLV);
 	explode(.@maps$, $@BestMaps$[.@mob], " ");
 	.@where$ = "";
+	.@seen$ = "|";
 	.@count = 0;
 	for (.@i = 0; .@i < getarraysize(.@maps$); .@i++) {
 		if (.@maps$[.@i] == "")
 			continue;
+		// An act's Memory Rift copies share one name: list each name once.
+		.@area$ = callfunc("F_BestArea", .@maps$[.@i]);
+		if (compare(.@seen$, "|" + .@area$ + "|"))
+			continue;
+		.@seen$ += .@area$ + "|";
 		if (.@count < 6)
-			.@where$ += (.@count ? ", " : "") + callfunc("F_BestArea", .@maps$[.@i]);
+			.@where$ += (.@count ? ", " : "") + .@area$;
 		.@count++;
 	}
 	mes "Found in: " + (.@count ? .@where$ + (.@count > 6 ? " and " + (.@count - 6) + " more" : "") : "no fixed place");

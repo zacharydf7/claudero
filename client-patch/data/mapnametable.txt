@@ -1412,5 +1412,295 @@ xm_toy01.rsw#Toy Factory F1#
 xm_toy02.rsw#Toy Factory F2#
 guild_hall.rsw#Guild Hall#
 a1_deep.rsw#Rotwood Depths#
-a1_rift.rsw#Memory Rift: Prontera Field#
+a1_rift.rsw#Memory Rift: Prontera Field 8#
+a1_rift001.rsw#Memory Rift: Geffen Field 0#
+a1_rift002.rsw#Memory Rift: Geffen Field 7#
+a1_rift003.rsw#Memory Rift: Payon Forest F3#
+a1_rift004.rsw#Memory Rift: Prontera Field 5#
+a1_rift005.rsw#Memory Rift: Prontera Field 6#
+a1_rift006.rsw#Memory Rift: El Mes Plateau#
+a1_rift007.rsw#Memory Rift: Geffen Field 4#
+a1_rift008.rsw#Memory Rift: Sograt Desert F7#
+a1_rift009.rsw#Memory Rift: Sograt Desert F12#
+a1_rift010.rsw#Memory Rift: Prontera Field 1#
+a1_rift011.rsw#Memory Rift: Sograt Desert F1#
+a1_rift012.rsw#Memory Rift: Prontera Field 0#
+a1_rift013.rsw#Memory Rift: Prontera Culvert F1#
+a1_rift014.rsw#Memory Rift: Prontera Field 2#
+a1_rift015.rsw#Memory Rift: Prontera Field 9#
+a1_rift016.rsw#Memory Rift: Geffen Field 1#
+a1_rift017.rsw#Memory Rift: Payon Forest F4#
+a1_rift018.rsw#Memory Rift: Payon Forest F8#
+a1_rift019.rsw#Memory Rift: Ida Plane#
+a1_rift020.rsw#Memory Rift: Ida Plane#
+a1_rift021.rsw#Memory Rift: Einbroch Field 8#
+a1_rift022.rsw#Memory Rift: Sograt Desert F2#
+a1_rift023.rsw#Memory Rift: Prontera Field 4#
+a1_rift024.rsw#Memory Rift: Prontera Culvert F2#
+a1_rift025.rsw#Memory Rift: Beacon Island, Pharos#
+a1_rift026.rsw#Memory Rift: Inside Pyramid F1#
+a1_rift027.rsw#Memory Rift: Payon Cave F1#
+a1_rift028.rsw#Memory Rift: Prontera Field 7#
+a1_rift029.rsw#Memory Rift: Border Posts#
+a1_rift030.rsw#Memory Rift: El Mes Plateau#
+a1_rift031.rsw#Memory Rift: Mjolnir Dead Pit F1#
+a1_rift032.rsw#Memory Rift: Ant Hell F1#
+a1_rift033.rsw#Memory Rift: Geffen Field 9#
+a1_rift034.rsw#Memory Rift: Payon Forest F1#
+a1_rift035.rsw#Memory Rift: Payon Forest F6#
+a1_rift036.rsw#Memory Rift: Prontera Culvert F3#
+a1_rift037.rsw#Memory Rift: Undersea Tunnel B1#
+a1_rift038.rsw#Memory Rift: Sograt Desert F18#
+a1_rift039.rsw#Memory Rift: Sograt Desert - Dimensional Rift#
+a1_rift040.rsw#Memory Rift: Einbroch Field 10#
+a1_rift041.rsw#Memory Rift: Britoniah#
+a1_rift042.rsw#Memory Rift: Undersea Tunnel B2#
+a1_rift043.rsw#Memory Rift: Mt.Mjolnir South Area#
+a1_rift044.rsw#Memory Rift: Labyrinth Forest F1#
+a1_rift045.rsw#Memory Rift: Ant Hell F2#
+a1_rift046.rsw#Memory Rift: Fortress Saint Darmain (South)#
+a1_rift047.rsw#Memory Rift: Mt.Mjolnir South Area#
+a1_rift048.rsw#Memory Rift: Prontera Field 10#
+a1_rift049.rsw#Memory Rift: Beach of Tears#
+a1_rift050.rsw#Memory Rift: Veins Field 1#
+a1_rift051.rsw#Memory Rift: El Mes Plateau#
+a1_rift052.rsw#Memory Rift: Mt.Mjolnir North Area#
+a1_rift053.rsw#Memory Rift: Mt.Mjolnir North Area#
+a1_rift054.rsw#Memory Rift: Mt.Mjolnir South Foothills#
+a1_rift055.rsw#Memory Rift: Prontera Field 3#
+a1_rift056.rsw#Memory Rift: Prontera Culvert F4#
+a1_rift057.rsw#Memory Rift: Ayothaya Field 1#
+a1_rift058.rsw#Memory Rift: Einbroch Field 9#
+a1_rift059.rsw#Memory Rift: Sograt Desert F13#
+a1_rift060.rsw#Memory Rift: Payon Forest F7#
+a1_rift061.rsw#Memory Rift: Labyrinth Forest F2#
+a1_rift062.rsw#Memory Rift: Einbroch Field 7#
+a1_rift063.rsw#Memory Rift: Geffen Field 2#
+a1_rift064.rsw#Memory Rift: Mt.Mjolnir South Area#
+a1_rift065.rsw#Memory Rift: Orc Dungeon F1#
+a1_rift066.rsw#Memory Rift: Payon Forest F2#
+a1_rift067.rsw#Memory Rift: Payon Forest F5#
+a1_rift068.rsw#Memory Rift: Payon Forest F9#
+a1_rift069.rsw#Memory Rift: Sunken Ship B1#
+a1_rift070.rsw#Memory Rift: Geffen Field 3#
+a1_rift071.rsw#Memory Rift: Lighthalzen Field 2 (Grim Reaper's Valley)#
+a1_rift072.rsw#Memory Rift: Sograt Desert F3#
+a1_rift073.rsw#Memory Rift: Toy Factory Warehouse#
+a1_rift074.rsw#Memory Rift: Mao, the East Cave#
+a1_rift075.rsw#Memory Rift: Geffen Field 11#
+a1_rift076.rsw#Memory Rift: Mt.Mjolnir North Area#
+a1_rift077.rsw#Memory Rift: Sograt Desert F11#
+a1_rift078.rsw#Memory Rift: Okrestnosti Of Moscovia#
+a1_rift079.rsw#Memory Rift: Ida Plane#
+a1_rift080.rsw#Memory Rift: Schwartzvald Guards Camp#
+a1_rift081.rsw#Memory Rift: Geffen Dungeon B1#
+a1_rift082.rsw#Memory Rift: Geffen Field 5#
+a1_rift083.rsw#Memory Rift: Hugel Field#
+a1_rift084.rsw#Memory Rift: Lutie Field#
+a1_rift085.rsw#Memory Rift: Kiel Hyre's Cottage#
+a1_rift086.rsw#Memory Rift: Fortress Saint Darmain (West)#
+a1_rift087.rsw#Memory Rift: Undersea Tunnel B3#
+a1_rift088.rsw#Memory Rift: Lighthalzen Field 1#
+a1_rift089.rsw#Memory Rift: Mt.Mjolnir South Area#
+a1_rift090.rsw#Memory Rift: Mt.Mjolnir North Foothills#
+a1_rift091.rsw#Memory Rift: Sograt Desert F17#
+a1_rift092.rsw#Memory Rift: Payon Cave F3#
+a1_rift093.rsw#Memory Rift: Veins Field 2#
+a1_rift094.rsw#Memory Rift: Mjolnir Dead Pit F2#
+a1_rift095.rsw#Memory Rift: Mt.Mjolnir South Area#
+a1_rift096.rsw#Memory Rift: Payon Cave F4#
+a1_rift097.rsw#Memory Rift: Geffen Field 10#
+a1_rift098.rsw#Memory Rift: Payon Cave F2#
+a1_rift099.rsw#Memory Rift: Prontera Field 11#
+a1_rift100.rsw#Memory Rift: Geffen Field 8#
+a1_rift101.rsw#Memory Rift: Orc Dungeon F2#
+a1_rift102.rsw#Memory Rift: Papuchicha Forest#
+a1_rift103.rsw#Memory Rift: Einbroch Field 3#
+a1_rift104.rsw#Memory Rift: Gonryun Field#
+a1_rift105.rsw#Memory Rift: Morroc Sphinx B1#
+a1_rift106.rsw#Memory Rift: Undersea Tunnel B4#
+a1_rift107.rsw#Memory Rift: Lighthalzen Field 3#
+a1_rift108.rsw#Memory Rift: Sograt Desert F16#
+a1_rift109.rsw#Memory Rift: Veins Field 4#
+a1_rift110.rsw#Memory Rift: Border of Papuchica Forest#
+a1_rift111.rsw#Memory Rift: Glastheim#
+a1_rift112.rsw#Memory Rift: Louyang Field#
+a1_rift113.rsw#Memory Rift: Mt.Mjolnir North Area#
+a1_rift114.rsw#Memory Rift: Hoomga Jungle#
+a1_rift115.rsw#Memory Rift: Veins Field 3#
+a1_rift116.rsw#Memory Rift: Kokomo Beach#
+a1_rift117.rsw#Memory Rift: Morroc Sphinx B2#
+a1_rift118.rsw#Memory Rift: Inside Pyramid F2#
+a1_rift119.rsw#Memory Rift: Labyrinth Forest F3#
+a1_rift120.rsw#Memory Rift: Veins Field 7#
+a1_rift121.rsw#Memory Rift: Amatsu Field#
+a1_rift122.rsw#Memory Rift: Kordt Forest#
+a1_rift123.rsw#Memory Rift: Mt.Mjolnir North Area#
+a1_rift124.rsw#Memory Rift: Kokomo Beach#
+a1_rift125.rsw#Memory Rift: Geffenia Dungeon#
+a1_rift126.rsw#Memory Rift: Payon Forest F10#
+a1_rift127.rsw#Memory Rift: Audumra Grass Land#
+a1_rift128.rsw#Memory Rift: Oz Gorge#
+a1_rift129.rsw#Memory Rift: Fortress Saint Darmain (East)#
+a1_rift130.rsw#Memory Rift: Geffen Dungeon B2#
+a1_rift131.rsw#Memory Rift: Mjolnir Dead Pit F3#
+a1_rift132.rsw#Memory Rift: Border Checkpoint#
+a1_rift133.rsw#Memory Rift: Oz Gorge#
+a1_rift134.rsw#Memory Rift: Hoomga Forest#
+a1_rift135.rsw#Memory Rift: Yuno Field#
+a1_rift136.rsw#Memory Rift: Ayothaya Field 2#
+a1_rift137.rsw#Memory Rift: Geffen Field 6#
+a1_rift138.rsw#Memory Rift: Payon Cave F5#
+a1_rift139.rsw#Memory Rift: Toy Monitoring Room#
+a2_rift000.rsw#Memory Rift: Sunken Ship B2#
+a2_rift001.rsw#Memory Rift: Einbroch Field 4#
+a2_rift002.rsw#Memory Rift: Hunting Ground#
+a2_rift003.rsw#Memory Rift: Les Forest#
+a2_rift004.rsw#Memory Rift: Luluka Forest#
+a2_rift005.rsw#Memory Rift: Inside Pyramid F3#
+a2_rift006.rsw#Memory Rift: Einbech Mine F1#
+a2_rift007.rsw#Memory Rift: Carpenter's Shop in the Tree#
+a2_rift008.rsw#Memory Rift: Tatami Maze#
+a2_rift009.rsw#Memory Rift: Ancient Shrine Maze#
+a2_rift010.rsw#Memory Rift: Geffen Dungeon B3#
+a2_rift011.rsw#Memory Rift: Morroc Sphinx B3#
+a2_rift012.rsw#Memory Rift: Ida Plane#
+a2_rift013.rsw#Memory Rift: Fortu Luna#
+a2_rift014.rsw#Memory Rift: Temple of the Western Queen#
+a2_rift015.rsw#Memory Rift: Hugel Field 4#
+a2_rift016.rsw#Memory Rift: Hugel Abyss Lake#
+a2_rift017.rsw#Memory Rift: Glastheim Underground Waterway B1#
+a2_rift018.rsw#Memory Rift: Hugel Field#
+a2_rift019.rsw#Memory Rift: Hugel Field 7#
+a2_rift020.rsw#Memory Rift: Odin Shrine F1#
+a2_rift021.rsw#Memory Rift: Audumra Grass Land#
+a2_rift022.rsw#Memory Rift: Kiel Hyre's Academy#
+a2_rift023.rsw#Memory Rift: Clock Tower B1#
+a2_rift024.rsw#Memory Rift: Glastheim Underground Churchyard#
+a2_rift025.rsw#Memory Rift: Rachel Ice Cave F1#
+a2_rift026.rsw#Memory Rift: Undersea Tunnel B5#
+a2_rift027.rsw#Memory Rift: Somatology Laboratory F1#
+a2_rift028.rsw#Memory Rift: Inside Pyramid F4#
+a2_rift029.rsw#Memory Rift: Temny Forest#
+a2_rift030.rsw#Memory Rift: Einbroch Field 6#
+a2_rift031.rsw#Memory Rift: Passage to a Foreign World#
+a2_rift032.rsw#Memory Rift: Battle Field in the Underground Forest#
+a2_rift033.rsw#Memory Rift: Einbroch Field 5#
+a2_rift034.rsw#Memory Rift: The Royal Tomb#
+a2_rift035.rsw#Memory Rift: Inside Pyramid B1#
+a2_rift036.rsw#Memory Rift: Dremuci Forest#
+a2_rift037.rsw#Memory Rift: Niflheim, Realm of the Dead#
+a2_rift038.rsw#Memory Rift: Kalala Swamp#
+a2_rift039.rsw#Memory Rift: Clock Tower B4#
+a2_rift040.rsw#Memory Rift: West Orc Village#
+a2_rift041.rsw#Memory Rift: Hermit's Checkerboard#
+a2_rift042.rsw#Memory Rift: Audumra Grass Land#
+a2_rift043.rsw#Memory Rift: Yuno Field#
+a2_rift044.rsw#Memory Rift: Clock Tower B3#
+a2_rift045.rsw#Memory Rift: Inside the Royal Tomb#
+a2_rift046.rsw#Memory Rift: El Mes Gorge (Valley of Abyss)#
+a2_rift047.rsw#Memory Rift: Luanda, the North Cave#
+a2_rift048.rsw#Memory Rift: Veins Field 5#
+a2_rift049.rsw#Memory Rift: Inside Ancient Shrine#
+a2_rift050.rsw#Memory Rift: Inside Glastheim#
+a2_rift051.rsw#Memory Rift: Einbroch Field 1#
+a2_rift052.rsw#Memory Rift: Glastheim Monastery#
+a2_rift053.rsw#Memory Rift: Glastheim Underground Waterway B2#
+a2_rift054.rsw#Memory Rift: Payon Forest F11#
+a2_rift055.rsw#Memory Rift: Clock Tower F1#
+a2_rift056.rsw#Memory Rift: Zenhai Marsh#
+a2_rift057.rsw#Memory Rift: Inside Glastheim Chivalry F1#
+a2_rift058.rsw#Memory Rift: Glastheim Staircase Dungeon#
+a2_rift059.rsw#Memory Rift: Clock Tower B2#
+a2_rift060.rsw#Memory Rift: Skellington, a Solitary Village in Niflheim#
+a2_rift061.rsw#Memory Rift: Odin Shrine F3#
+a2_rift062.rsw#Memory Rift: Turtle Island#
+a2_rift063.rsw#Memory Rift: Clock Tower F2#
+a2_rift064.rsw#Memory Rift: The Peach Blossom Land#
+a2_rift065.rsw#Memory Rift: Rachel Ice Cave F2#
+a2_rift066.rsw#Memory Rift: Oz Gorge#
+a2_rift067.rsw#Memory Rift: Einbroch Field 2#
+a2_rift068.rsw#Memory Rift: Hugel Field 1#
+a2_rift069.rsw#Memory Rift: Rachel Ice Cave F3#
+a2_rift070.rsw#Memory Rift: Thanatos Tower Lower Level - Museum entrance#
+a2_rift071.rsw#Memory Rift: Thor Volcano Dungeon#
+a2_rift072.rsw#Memory Rift: El Mes Plateau#
+a2_rift073.rsw#Memory Rift: Glastheim Underground Prison B1#
+a2_rift074.rsw#Memory Rift: Glastheim Underground Prison B2#
+a2_rift075.rsw#Memory Rift: Audumra Grass Land#
+a2_rift076.rsw#Memory Rift: Glastheim F1#
+a2_rift077.rsw#Memory Rift: Glastheim Underground Waterway B3#
+a2_rift078.rsw#Memory Rift: Glastheim Underground Waterway B4#
+a2_rift079.rsw#Memory Rift: Morroc Sphinx B5#
+a2_rift080.rsw#Memory Rift: Inside Pyramid B2#
+a3_rift000.rsw#Memory Rift: Suei Long Gon#
+a3_rift001.rsw#Memory Rift: Nogg Road Dungeon F1#
+a3_rift002.rsw#Memory Rift: Clock Tower F3#
+a3_rift003.rsw#Memory Rift: Inside Glastheim Chivalry F2#
+a3_rift004.rsw#Memory Rift: Morroc Sphinx B4#
+a3_rift005.rsw#Memory Rift: Thanatos Tower Lower Level - Museum#
+a3_rift006.rsw#Memory Rift: Luina Guild Dungeon#
+a3_rift007.rsw#Memory Rift: Freya's Sacred Precinct F1#
+a3_rift008.rsw#Memory Rift: Einbech Mine F2#
+a3_rift009.rsw#Memory Rift: The Lowest Cave in Glastheim B1#
+a3_rift010.rsw#Memory Rift: Valley of Niflheim#
+a3_rift011.rsw#Memory Rift: Freya's Sacred Precinct F2#
+a3_rift012.rsw#Memory Rift: Thanatos Tower Lower Level - Abandoned Place#
+a3_rift013.rsw#Memory Rift: Abyss Lakes Underground Cave F1#
+a3_rift014.rsw#Memory Rift: Clock Tower F4#
+a3_rift015.rsw#Memory Rift: Glastheim F2#
+a3_rift016.rsw#Memory Rift: Somatology Laboratory F2#
+a3_rift017.rsw#Memory Rift: Nameless Island Entrance#
+a3_rift018.rsw#Memory Rift: Odin Shrine F2#
+a3_rift019.rsw#Memory Rift: Thanatos Tower Lower Level - Abandoned Place#
+a3_rift020.rsw#Memory Rift: Amatsu Underground Shrine#
+a3_rift021.rsw#Memory Rift: The Lowest Cave in Glastheim B2#
+a3_rift022.rsw#Memory Rift: Valkyrie Guild Dungeon#
+a3_rift023.rsw#Memory Rift: Freya's Sacred Precinct F3#
+a3_rift024.rsw#Memory Rift: Karu, the West Cave#
+a3_rift025.rsw#Memory Rift: Baldur Guild Dungeon#
+a3_rift026.rsw#Memory Rift: Thanatos Tower Upper Level#
+a3_rift027.rsw#Memory Rift: Turtle Island Dungeon#
+a3_rift028.rsw#Memory Rift: Robot Factory F1#
+a3_rift029.rsw#Memory Rift: Thanatos Tower Upper Level#
+a3_rift030.rsw#Memory Rift: Nogg Road Dungeon F2#
+a3_rift031.rsw#Memory Rift: Kiel's Room#
+a3_rift032.rsw#Memory Rift: Cursed Abbey Dungeon F1#
+a3_rift033.rsw#Memory Rift: Abyss Lakes Underground Cave F2#
+a3_rift034.rsw#Memory Rift: Britoniah Guild Dungeon#
+a3_rift035.rsw#Memory Rift: Freya's Sacred Precinct F4#
+a3_rift036.rsw#Memory Rift: Freya's Sacred Precinct F5#
+a3_rift037.rsw#Memory Rift: Robot Factory F2#
+a3_rift038.rsw#Memory Rift: Turtle Village#
+a3_rift039.rsw#Memory Rift: Turtle Palace#
+a3_rift040.rsw#Memory Rift: Abyss Lakes Underground Cave F3#
+a3_rift041.rsw#Memory Rift: Geffenia F1#
+a3_rift042.rsw#Memory Rift: Geffenia F3#
+a3_rift043.rsw#Memory Rift: Geffenia F4#
+a4_rift000.rsw#Memory Rift: Geffenia F2#
+a4_rift001.rsw#Memory Rift: Arunafeltz Guild Dungeon#
+a4_rift002.rsw#Memory Rift: The Ruins of Juperos F2#
+a4_rift003.rsw#Memory Rift: Thanatos Tower Upper Level - Room of Angel#
+a4_rift004.rsw#Memory Rift: Thanatos Tower Upper Level - Room of Angel#
+a4_rift005.rsw#Memory Rift: Sograt Desert - Dimensional Rift#
+a4_rift006.rsw#Memory Rift: Thanatos Tower Upper Level - Room of Agony#
+a4_rift007.rsw#Memory Rift: Cursed Abbey Dungeon F2#
+a4_rift008.rsw#Memory Rift: Thanatos Tower Upper Level - Room of Sorrow#
+a4_rift009.rsw#Memory Rift: The Ruins of Juperos F1#
+a4_rift010.rsw#Memory Rift: Thanatos Tower Upper Level - Room of Despair#
+a4_rift011.rsw#Memory Rift: Thanatos Tower Upper Level - Room of Hatred#
+a4_rift012.rsw#Memory Rift: Thor Volcano Dungeon#
+a4_rift013.rsw#Memory Rift: Manuk Field 1#
+a4_rift014.rsw#Memory Rift: Schwartzvald Guild Dungeon#
+a4_rift015.rsw#Memory Rift: Cursed Abbey Dungeon F3#
+a4_rift016.rsw#Memory Rift: Center of Juperos#
+a4_rift017.rsw#Memory Rift: Yggdrasil Root F1#
+a4_rift018.rsw#Memory Rift: Splendide Field 2#
+a5_rift000.rsw#Memory Rift: Somatology Laboratory F3#
+a5_rift001.rsw#Memory Rift: Thor Volcano Dungeon#
+a5_rift002.rsw#Memory Rift: Splendide Field 1#
+a5_rift003.rsw#Memory Rift: Sograt Desert - Dimensional Rift#
+a5_rift004.rsw#Memory Rift: Manuk Field 2#
+a5_rift005.rsw#Memory Rift: Manuk Field 3#
+a5_rift006.rsw#Memory Rift: Splendide Field 3#
 // --- End of custom maps ---

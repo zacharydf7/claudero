@@ -5,7 +5,8 @@ A material is an etc item that a monster on our own maps (deploy/maps.py's copie
 official one, or one of our own that BUILDINGS lists. Its worth comes from its best drop rate on those monsters,
 before the server's drop rates: 1 Supply at 10% or more, 5 from 1%, 25 from 0.1%, and 100 below that or when only
 bosses drop it. BUILDINGS sorts the materials by building, and the rest go to the Storehouse. Any material can also
-go to the Storehouse at half its worth (hall.txt).
+go to the Storehouse at half its worth (hall.txt). The weekly request comes from the materials worth 1 or 5 when only
+drops on the act maps count, since those maps are always open and most of the Memory Rifts' maps aren't.
 
 Rerun it after changing spawns, monsters' drops or BUILDINGS, from anywhere:
 python deploy/hall/build.py
@@ -19,7 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import CLONES  # noqa: E402
+from maps import CLONES, RIFTS, rift_name  # noqa: E402
 
 # deploy/bestiary/build.py, which shares this file's name
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
@@ -65,13 +66,17 @@ def worth(rate):
 def main():
     mobs = bestiary.monsters()
     ours = {clone[0] for clone in CLONES}
+    rifts = {rift_name(act, i) for act, sources in RIFTS.items() for i in range(len(sources))}
     spawned = set()
+    steady = set()  # monsters on the act maps, which are always open, unlike most of the Memory Rifts' maps
     sold = set()    # items an NPC shop sells, which zeny could otherwise turn into Supplies
     for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             m = bestiary.SPAWN.match(line)
             if m and m[1] in ours and int(m[2]) in mobs:
                 spawned.add(int(m[2]))
+                if m[1] not in rifts:
+                    steady.add(int(m[2]))
             m = SHOP.match(line)
             if m:
                 sold.update(int(entry.split(':')[0]) for entry in m[1].split(','))
@@ -81,6 +86,7 @@ def main():
            if 'AegisName' in item and item.get('Type', 'Etc') == 'Etc' and (db.startswith('db/pre-re')
                                                                              or item['Id'] in listed)}
     best = {}   # item ID: its best drop rate on a monster other than a boss
+    best_steady = {}    # the same, on the act maps
     for mob_id in spawned:
         mob = mobs[mob_id]
         boss = mob.get('Class') in ('Boss', 'Guardian') or mob.get('MvpExp', 0) > 0
@@ -88,6 +94,8 @@ def main():
             if drop['Item'] in etc:
                 item = etc[drop['Item']]
                 best[item] = max(best.get(item, 0), 0 if boss else drop['Rate'])
+                if mob_id in steady:
+                    best_steady[item] = max(best_steady.get(item, 0), 0 if boss else drop['Rate'])
     for item in sold:
         best.pop(item, None)
     building = {item: b for b, items in BUILDINGS.items() for item in items}
@@ -100,10 +108,15 @@ def main():
              '//============================================================', '',
              '-\tscript\tHall Supplies\t-1,{', '\tend;', '', 'OnInit:',
              '\t// $@HallBuilding[<item>]: 0 Forge, 1 Alchemy Lab, 2 Barracks, 3 Arcanum, 4 Storehouse.',
-             '\t// $@HallValue[<item>]: Supplies for one. $@HallMats: every material, by item ID.']
+             '\t// $@HallValue[<item>]: Supplies for one. $@HallMats: every material, by item ID.',
+             '\t// $@HallWeekly: the weekly requests, the materials worth 1 or 5 when only drops on the act maps',
+             '\t// count, since the Memory Rifts open only a few of their maps a week.']
     ids = sorted(best)
     rows = [', '.join(str(i) for i in ids[k:k + 14]) for k in range(0, len(ids), 14)]
     lines.append('\tsetarray $@HallMats, ' + ',\n\t\t'.join(rows) + ';')
+    weekly = [i for i in ids if i in best_steady and worth(best_steady[i]) <= 5]
+    rows = [', '.join(str(i) for i in weekly[k:k + 14]) for k in range(0, len(weekly), 14)]
+    lines.append('\tsetarray $@HallWeekly, ' + ',\n\t\t'.join(rows) + ';')
     for item in ids:
         lines.append('\t$@HallBuilding[%d] = %d;\t$@HallValue[%d] = %d;'
                      % (item, building.get(item, STOREHOUSE), item, worth(best[item])))

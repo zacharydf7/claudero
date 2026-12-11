@@ -15,7 +15,57 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FIRST_INDEX = 1500  # map IDs of the copies, past the official ones in db/map_index.txt
 
-# (map, copy of, name shown in the client, music: a track in the client's BGM folder, or None for the original's).
+# Memory Rifts (npc/custom/rifts.txt, deploy/rifts.py): copies of the official maps that the server's official spawn
+# files fill with at least 20 monsters, each in the act that RIFT_LEVELS gives for its monsters' average level, leaving
+# out the novice, job change, quest and prison maps. Each act's copies are named a<act>_rift<number> by their place
+# here, except that Prontera's south field keeps the name a1_rift it had first. Characters save the map they're on, so
+# add new maps at the end of an act's list.
+RIFT_LEVELS = {1: (1, 34), 2: (35, 56), 3: (57, 72), 4: (73, 86), 5: (87, 999)}
+RIFTS = {
+    1: """prt_fild08 gef_fild00 gef_fild07 pay_fild03 prt_fild05 prt_fild06 yuno_fild04 gef_fild04 moc_fild07
+        moc_fild12 prt_fild01 moc_fild01 prt_fild00 prt_sewb1 prt_fild02 prt_fild09 gef_fild01 pay_fild04 pay_fild08
+        ra_fild11 ra_fild12 ein_fild08 moc_fild02 prt_fild04 prt_sewb2 cmd_fild07 moc_pryd01 pay_dun00 prt_fild07
+        yuno_fild01 yuno_fild03 mjo_dun01 anthell01 gef_fild09 pay_fild01 pay_fild06 prt_sewb3 iz_dun00 moc_fild18
+        moc_fild20 ein_fild10 gef_fild13 iz_dun01 mjolnir_07 prt_maze01 anthell02 cmd_fild09 mjolnir_06 prt_fild10
+        ra_fild13 ve_fild01 yuno_fild05 mjolnir_01 mjolnir_04 mjolnir_09 prt_fild03 prt_sewb4 ayo_fild01 ein_fild09
+        moc_fild13 pay_fild07 prt_maze02 ein_fild07 gef_fild02 mjolnir_11 orcsdun01 pay_fild02 pay_fild05 pay_fild09
+        treasure01 gef_fild03 lhz_fild02 moc_fild03 xmas_dun01 beach_dun3 gef_fild11 mjolnir_02 moc_fild11
+        mosk_fild02 ra_fild08 yuno_fild09 gef_dun00 gef_fild05 hu_fild06 xmas_fild01 yuno_fild02 cmd_fild06 iz_dun02
+        lhz_fild01 mjolnir_10 mjolnir_12 moc_fild17 pay_dun02 ve_fild02 mjo_dun02 mjolnir_08 pay_dun03 gef_fild10
+        pay_dun01 prt_fild11 gef_fild08 orcsdun02 cmd_fild01 ein_fild03 gon_fild01 in_sphinx1 iz_dun03 lhz_fild03
+        moc_fild16 ve_fild04 cmd_fild05 glast_01 lou_fild01 mjolnir_05 um_fild04 ve_fild03 cmd_fild04 in_sphinx2
+        moc_pryd02 prt_maze03 ve_fild07 ama_fild01 gef_fild12 mjolnir_03 cmd_fild02 gef_dun03 pay_fild10 ra_fild04
+        ra_fild10 cmd_fild08 gef_dun01 mjo_dun03 yuno_fild12 ra_fild07 um_fild02 yuno_fild10 ayo_fild02 gef_fild06
+        pay_dun04 xmas_dun02
+        """.split(),
+    2: """treasure02 ein_fild04 hu_fild03 mosk_dun01 um_fild01 moc_pryd03 ein_dun01 um_dun01 ama_dun01 ayo_dun01
+        gef_dun02 in_sphinx3 ra_fild03 ra_fild06 gon_dun01 hu_fild04 hu_fild05 gl_sew01 hu_fild02 hu_fild07
+        odin_tem01 ra_fild09 yuno_fild08 alde_dun01 gl_chyard ice_dun01 iz_dun04 lhz_dun01 moc_pryd04 mosk_dun02
+        ein_fild06 um_dun02 ama_dun02 ein_fild05 lou_dun01 moc_pryd05 mosk_dun03 niflheim um_fild03 alde_dun04
+        gef_fild14 gon_dun02 ra_fild05 yuno_fild11 alde_dun03 lou_dun02 yuno_fild07 beach_dun2 ve_fild05 ayo_dun02
+        gl_in01 ein_fild01 gl_church gl_sew02 pay_fild11 c_tower1 cmd_fild03 gl_knt01 gl_step alde_dun02 nif_fild01
+        odin_tem03 tur_dun01 c_tower2 gon_dun03 ice_dun02 ra_fild02 ein_fild02 hu_fild01 ice_dun03 tha_t01 thor_v02
+        yuno_fild06 gl_prison gl_prison1 ra_fild01 gl_cas01 gl_sew03 gl_sew04 in_sphinx5 moc_pryd06
+        """.split(),
+    3: """lou_dun03 mag_dun01 c_tower3 gl_knt02 in_sphinx4 tha_t02 gld_dun02 ra_san01 ein_dun02 gl_dun01 nif_fild02
+        ra_san02 tha_t04 abyss_01 c_tower4 gl_cas02 lhz_dun02 nameless_n odin_tem02 tha_t03 ama_dun03 gl_dun02
+        gld_dun03 ra_san03 beach_dun gld_dun01 tha_t06 tur_dun02 kh_dun01 tha_t05 mag_dun02 kh_kiehl01 abbey01
+        abyss_02 gld_dun04 ra_san04 ra_san05 kh_dun02 tur_dun03 tur_dun04 abyss_03 gefenia01 gefenia03 gefenia04
+        """.split(),
+    4: """gefenia02 arug_dun01 juperos_02 tha_t07 tha_t08 moc_fild21 tha_t09 abbey02 tha_t10 juperos_01 tha_t11
+        tha_t12 thor_v01 man_fild01 schg_dun01 abbey03 jupe_core nyd_dun01 spl_fild02
+        """.split(),
+    5: """lhz_dun03 thor_v03 spl_fild01 moc_fild22 man_fild02 man_fild03 spl_fild03
+        """.split(),
+}
+
+
+def rift_name(act, i):
+    return "a1_rift" if (act, i) == (1, 0) else f"a{act}_rift{i:03d}"
+
+
+# (map, copy of, name shown in the client, or None for "Memory Rift: " plus the original's name, music: a track in
+# the client's BGM folder, or None for the original's).
 # The client has many tracks that pre-renewal never plays, from later episodes' maps.
 CLONES = [
     ("a1_camp", "pay_arche", "Hunter's Rest", 126),  # New World Order (Midgard expedition camp)
@@ -97,9 +147,7 @@ CLONES = [
     ("guild_hall", "prtg_cas05", "Guild Hall", None),
     # Act 1's repeatable instance (npc/custom/act1_instance.txt): flooded caverns under the Rotwood Den.
     ("a1_deep", "orcsdun02", "Rotwood Depths", 127),  # Mystic Haze, like the Rotwood Den
-    # Memory Rifts (npc/custom/rifts.txt): official maps, apart from the rest of the world, for the classic monsters.
-    ("a1_rift", "prt_fild08", "Memory Rift: Prontera Field", None),
-]
+] + [(rift_name(act, i), source, None, None) for act, sources in RIFTS.items() for i, source in enumerate(sources)]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
@@ -120,6 +168,16 @@ def read_cache(path):
 def write_cache(path, maps):
     body = b"".join(struct.pack("<12shhi", name.encode(), xs, ys, len(cells)) + cells for name, xs, ys, cells in maps)
     path.write_bytes(struct.pack("<IH2x", 8 + len(body), len(maps)) + body)
+
+
+def read_table(name):
+    """{key: value} from a CP949 "key#value#" client table in client-patch/data/, keeping the first of each key."""
+    table = {}
+    for line in (REPO / "client-patch/data" / name).read_bytes().decode("cp949").splitlines():
+        if "#" in line and not line.startswith("//"):
+            key, value = line.split("#")[:2]
+            table.setdefault(key, value)
+    return table
 
 
 def set_block(path, lines):
@@ -150,13 +208,11 @@ def main():
     (REPO / "conf/maps_custom.conf").write_text("\n".join(conf) + "\n", encoding="utf-8", newline="\n")
 
     tables = REPO / "client-patch/data"
-    music = {}
-    for line in (tables / "mp3nametable.txt").read_bytes().decode("cp949").splitlines():
-        if "#" in line and not line.startswith("//"):
-            key, value = line.split("#")[:2]
-            music.setdefault(key, value)
+    music = read_table("mp3nametable.txt")
+    shown = read_table("mapnametable.txt")  # the client's names for the official maps
     resources, names, songs = [], [], []
     for name, source, title, track in CLONES:
+        title = title or "Memory Rift: " + shown[f"{source}.rsw"]
         for ext in ("rsw", "gat", "gnd"):
             if not (ext == "rsw" and (tables / f"{name}.rsw").exists()):
                 resources.append(f"{name}.{ext}#{source}.{ext}#")

@@ -190,10 +190,11 @@ to the next, so a new player always knows where to go and never has to look up a
   to the aid of their own kind; slimes, cutpurses and monkeys pick up loot; moles hide when hurt; and the spiders attack
   on sight. Each has a card of its own.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
-  Each camp has one that opens onto copies of official maps whose levels fit the act, kept apart from the rest of the
-  world. There the official monsters keep their names, looks, cards and drops, so the album's sets and the fusion cards
-  stay collectible. Act 1's rift, by the Card Fuser, opens onto Prontera's south field with the twelve monsters that
-  drop the fusion cards.
+  Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
+  apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
+  its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay collectible. A rift opens
+  onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5 has only seven, so its
+  rift opens onto every one); its menu gives each map's average monster level and whether an MVP lives there.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
   someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging
@@ -439,8 +440,9 @@ in depth; a few starting points:
   unbreakable armor); gems and magic the Arcanum (INT, DEX, MATK, SP cost, cast time, heal power, silence and sleep
   resistance, an extra chance at cards); and the rest the Storehouse (weight, LUK, Item Find, Steal success, three
   storage tabs). A material is worth 1 to 100 Supplies by its best drop rate on our maps, and materials that NPC shops
-  sell don't count. Anything can go to the Storehouse at half its worth, and one common material a week counts double;
-  the Quartermaster names up to three regular monsters that drop it most often and where they live.
+  sell don't count. Anything can go to the Storehouse at half its worth, and each week one material common on the act
+  maps counts double; the Quartermaster names up to three regular monsters there that drop it most often, and where
+  they live.
   Each building has 20 levels, about 150,000 Supplies in all, and each level adds a bonus. A building's Supplies past
   level 20 go to the Storehouse, and once the Storehouse is also at level 20, every 1,000 more pay out a shard. The hall
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its

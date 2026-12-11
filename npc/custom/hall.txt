@@ -243,18 +243,15 @@ function	script	F_HallLevelText	{
 
 // F_HallWeekly: this week's requested material, worth double. Weeks start on Monday at 00:00 UTC.
 function	script	F_HallWeekly	{
-	// The requests are the common materials (worth 1 or 5), in an order that jumps around.
-	for (.@i = 0; .@i < getarraysize($@HallMats); .@i++)
-		if ($@HallValue[$@HallMats[.@i]] <= 5)
-			.@common[getarraysize(.@common)] = $@HallMats[.@i];
+	// The requests are the materials common on the act maps ($@HallWeekly), in an order that jumps around.
 	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// 1 January 1970 was a Thursday
-	return .@common[.@week * 7919 % getarraysize(.@common)];
+	return $@HallWeekly[.@week * 7919 % getarraysize($@HallWeekly)];
 }
 
-// F_HallWhere <item>: up to three monsters that drop <item> most often, each with the first act area or Memory Rift it
-// lives in, as "Monster (Area), Monster (Area) and Monster (Area)". Bosses and rare spawns are left out, as are
-// monsters found in neither. The last answer is kept, since the weekly material is asked about far more often than it
-// changes.
+// F_HallWhere <item>: up to three monsters that drop <item> most often, each with the first act area it lives in, as
+// "Monster (Area), Monster (Area) and Monster (Area)". Bosses and rare spawns are left out, and so are monsters found
+// in no act area, since the Memory Rifts open only a few of their maps each week. The last answer is kept, since the
+// weekly material is asked about far more often than it changes.
 function	script	F_HallWhere	{
 	if ($@HallWhereItem == getarg(0))
 		return $@HallWhere$;
@@ -285,7 +282,7 @@ function	script	F_HallWhere	{
 		explode(.@maps$, $@BestMaps$[.@mob], " ");
 		.@area$ = "";
 		for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
-			if (.@maps$[.@m] == "")
+			if (.@maps$[.@m] == "" || compare(.@maps$[.@m], "_rift"))
 				continue;
 			.@area$ = callfunc("F_BestArea", .@maps$[.@m]);
 			if (.@area$ != .@maps$[.@m])

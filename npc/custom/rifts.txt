@@ -1,34 +1,55 @@
 //===== Memory Rifts =========================================
 //= The act maps get monsters of their own, so the classic ones live on through a rift in each camp. It opens onto
-//= copies of official maps whose levels fit the act (deploy/maps.py), kept apart from the rest of the world, where the
-//= official monsters keep their names, looks, cards and drops. The album's sets of official cards and the fusion cards
-//= (fusion.txt) stay collectible there. Act 1's rift opens onto Prontera's south field, with the monsters that drop the
-//= twelve fusion cards.
+//= copies of the official maps whose levels fit the act (rift_maps.txt, written by deploy/rifts.py), kept apart from
+//= the rest of the world, each with its official spawns: the same monsters, counts, respawn times and MVPs. The album's
+//= sets of official cards and the fusion cards (fusion.txt) stay collectible there.
+//= Each rift opens onto ten of its act's maps a week, a new ten every Monday at 00:00 UTC, working through them all;
+//= Act 5 has only seven, so its rift always opens onto all of them.
 //============================================================
 
-a1_camp,90,138,4	script	Memory Rift#a1	4_PURPLE_WARP,{
+// Memory Rift#a<act>: the rift in an act's camp. Its exits in rift_maps.txt land next to it.
+-	script	Memory Rift	-1,{
+	.@act = atoi(charat(strnpcinfo(2), 1));
+	.@start = $@RiftStart[.@act];
+	.@count = $@RiftCount[.@act];
+	.@shown = min(.Weekly, .@count);
+	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
+	// This week's maps, sorted by level.
+	for (.@k = 0; .@k < .@shown; .@k++) {
+		.@r = .@start + (.@week * .Weekly + .@k) % .@count;
+		for (.@j = .@k; .@j > 0; .@j--) {
+			if ($@RiftLevel[.@open[.@j - 1]] <= $@RiftLevel[.@r])
+				break;
+			.@open[.@j] = .@open[.@j - 1];
+		}
+		.@open[.@j] = .@r;
+	}
+	for (.@k = 0; .@k < .@shown; .@k++) {
+		.@r = .@open[.@k];
+		.@menu$ += $@RiftNames$[.@r] + ", level " + $@RiftLevel[.@r] + ($@RiftBoss[.@r] ? ", MVP" : "") + ":";
+	}
 	mes "[Memory Rift]";
-	mes "A tear in the air shows a sunny field from another age, where porings bounce through the grass.";
-	mes "^777777(Prontera Field: levels 1 to 12, home to the monsters that drop the twelve fusion cards.)^000000";
+	mes "A tear in the air shows places from another age, one after another, each full of the monsters of old.";
+	if (.@shown < .@count)
+		mes "^777777(This week it opens onto " + .@shown + " of this act's " + .@count + " old hunting grounds. "
+			+ "They change every Monday.)^000000";
+	else
+		mes "^777777(It opens onto all " + .@count + " of this act's old hunting grounds.)^000000";
 	next;
-	if (select("Step through:Leave it") == 2)
+	.@k = select(.@menu$ + "Leave it") - 1;
+	if (.@k == .@shown)
 		close;
+	.@r = .@open[.@k];
 	close2;
-	warp "a1_rift", 200, 200;
+	warp $@RiftMaps$[.@r], $@RiftX[.@r], $@RiftY[.@r];
+	end;
+
+OnInit:
+	.Weekly = 10;	// maps open each week
 	end;
 }
-a1_rift,196,200,0	warp	a1_rift_camp	1,1,a1_camp,88,140
-
-// Act 1's rift: the official monsters that drop the fusion cards, as many as Greenwood Road had.
-a1_rift,0,0	monster	Poring	1002,30
-a1_rift,0,0	monster	Fabre	1007,25
-a1_rift,0,0	monster	Lunatic	1063,20
-a1_rift,0,0	monster	Drops	1113,20
-a1_rift,0,0	monster	Picky	1049,15
-a1_rift,0,0	monster	Chonchon	1011,15
-a1_rift,0,0	monster	Willow	1010,15
-a1_rift,0,0	monster	Roda Frog	1012,15
-a1_rift,0,0	monster	Hornet	1004,10
-a1_rift,0,0	monster	Thief Bug	1051,10
-a1_rift,0,0	monster	Rocker	1052,10
-a1_rift,0,0	monster	Baby Desert Wolf	1107,10
+a1_camp,90,138,4	duplicate(Memory Rift)	Memory Rift#a1	4_PURPLE_WARP
+a2_camp,349,209,4	duplicate(Memory Rift)	Memory Rift#a2	4_PURPLE_WARP
+a3_camp,166,96,4	duplicate(Memory Rift)	Memory Rift#a3	4_PURPLE_WARP
+a4_camp,213,193,4	duplicate(Memory Rift)	Memory Rift#a4	4_PURPLE_WARP
+a5_camp,113,156,4	duplicate(Memory Rift)	Memory Rift#a5	4_PURPLE_WARP

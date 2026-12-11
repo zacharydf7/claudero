@@ -39,7 +39,7 @@
 	#define MAX_HOTKEYS_DB MAX_HOTKEYS
 #endif
 
-#define MAX_MAP_PER_SERVER 1500 /// Maximum amount of maps available on a server
+#define MAX_MAP_PER_SERVER 2500 /// Maximum amount of maps available on a server (raised from 1500 for the Memory Rifts)
 
 #ifndef INVENTORY_BASE_SIZE
 	#define INVENTORY_BASE_SIZE 100 // Amount of inventory slots each player has

@@ -1,0 +1,135 @@
+"""Writes npc/custom/rift_maps.txt: the Memory Rifts' maps (deploy/maps.py's RIFTS), which the rift in each camp
+opens onto (npc/custom/rifts.txt). Each copy gets its original's official spawns, line for line, and a warp back to
+its act's camp. Players arrive where an official warp from a neighboring map lands, and the exit stands where the
+official warp back to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
+Official warps from one spot on a map to another, like the Labyrinth Forest's, are copied too, but not the script NPCs
+that move players around a map when stepped on. Warp Portal can't save a copy (nomemo), and a player who logs out in
+one comes back next to the camp's rift (nosave), so neither gets around the weekly rotation.
+
+It also lists each act's maps for the rift, in the order the weekly rotation works through them: shuffled, seeded by
+the act, so a week's maps come from all over the act's levels.
+
+Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py and deploy/hall/build.py,
+from anywhere:
+python deploy/rifts.py
+"""
+import importlib.util
+import random
+import re
+import sys
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'deploy'))
+from maps import RIFT_LEVELS, RIFTS, read_cache, read_table, rift_name  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
+bestiary = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bestiary)
+
+OUT = ROOT / 'npc/custom/rift_maps.txt'
+# Where each act's exits land: next to the camp's Memory Rift (rifts.txt).
+CAMPS = {1: (88, 140), 2: (347, 207), 3: (164, 94), 4: (211, 194), 5: (111, 157)}
+WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
+SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
+
+
+def walkable(cells, xs, ys, x, y):
+    return 0 <= x < xs and 0 <= y < ys and cells[x + y * xs] == 0
+
+
+def near(cells, xs, ys, x, y, away):
+    """The dry cell with dry ground around it closest to <away> cells from (x, y), and at least 2 from it when <away>
+    isn't 0, so that a warp there doesn't catch players standing at (x, y)."""
+    for d in sorted(range(2 if away else 0, max(xs, ys)), key=lambda d: abs(d - away)):
+        for dx in range(-d, d + 1):
+            for dy in range(-d, d + 1):
+                if max(abs(dx), abs(dy)) == d and all(walkable(cells, xs, ys, x + dx + i, y + dy + j)
+                                                      for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                    return x + dx, y + dy
+    raise SystemExit(f'no open ground near {x},{y}')
+
+
+def main():
+    mobs = bestiary.monsters()
+    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/pre-re/map_cache.dat')
+    spawns, warps = {}, []
+    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
+        if path.startswith('npc/custom/'):
+            continue
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            if m := bestiary.SPAWN.match(line):
+                spawns.setdefault(m[1], []).append((line.split('//')[0].rstrip(), int(m[2]), int(m[3])))
+            elif m := WARP.match(line):
+                warps.append((m[1], int(m[2]), int(m[3]), int(m[4]), int(m[5]), m[6], int(m[7]), int(m[8])))
+
+    rifts, lines = [], []
+    for act, sources in RIFTS.items():
+        for i, source in enumerate(sources):
+            name = rift_name(act, i)
+            xs, ys, packed = cache[source]
+            cells = zlib.decompress(packed)
+            # An official warp onto the map, and the one beside where it lands that leads back.
+            arrive = leave = None
+            for other, *_, to, tx, ty in warps:
+                if to != source or other == source or not walkable(cells, xs, ys, tx, ty):
+                    continue
+                back = [(x, y, sx, sy) for at, x, y, sx, sy, dest, *_ in warps if at == source and dest == other
+                        and max(abs(x - tx), abs(y - ty)) <= 15 and (abs(x - tx) > sx or abs(y - ty) > sy)]
+                if back:
+                    arrive, leave = (tx, ty), back[0]
+                    break
+                arrive = arrive or (tx, ty)
+            if arrive is None:
+                arrive = near(cells, xs, ys, xs // 2, ys // 2, 0)
+            if leave is None:
+                leave = (*near(cells, xs, ys, *arrive, 4), 1, 1)
+            here = spawns[source]
+            level = round(sum(mobs[mob].get('Level', 1) * n for _, mob, n in here if mob in mobs)
+                          / sum(n for _, mob, n in here if mob in mobs))
+            low, high = RIFT_LEVELS[act]
+            assert low <= level <= high, f'{source} (level {level}) belongs in another act than {act}'
+            boss = any(mob in mobs and mobs[mob].get('MvpExp', 0) > 0 for _, mob, _ in here)
+            rifts.append((act, name, source, arrive, level, boss))
+            lines += ['', f'// {name}: {source}']
+            camp_x, camp_y = CAMPS[act]
+            lines.append(f'{name}\tmapflag\tnomemo')
+            lines.append(f'{name}\tmapflag\tnosave\ta{act}_camp,{camp_x},{camp_y}')
+            lines.append(f'{name},{leave[0]},{leave[1]},0\twarp\t{name}_camp\t{leave[2]},{leave[3]},'
+                         f'a{act}_camp,{camp_x},{camp_y}')
+            inside = [w for w in warps if w[0] == source and w[5] == source]
+            lines += [f'{name},{x},{y},0\twarp\t{name}_w{n}\t{sx},{sy},{name},{dx},{dy}'
+                      for n, (_, x, y, sx, sy, _, dx, dy) in enumerate(inside)]
+            lines += [SPAWN_MAP.sub(lambda m: name + m[2], line) for line, _, _ in here]
+
+    # The arrays, one entry per map: each act's maps in rotation order, from $@RiftStart[<act>] on.
+    names = read_table('mapnametable.txt')
+    order, start = [], {}
+    for act in RIFTS:
+        mine = [r for r in rifts if r[0] == act]
+        random.Random(act).shuffle(mine)
+        start[act] = len(order)
+        order += mine
+    head = ['//===== Memory Rift maps =====================================',
+            '//= Written by deploy/rifts.py: the maps the Memory Rifts (rifts.txt) open onto, with their official',
+            "//= spawns and their exits. Don't edit it; rerun the script after changing RIFTS in deploy/maps.py.",
+            '//============================================================', '',
+            '-\tscript\tRift Maps\t-1,{', '\tend;', '', 'OnInit:',
+            '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them.',
+            '\t// $@RiftNames$: the name the client shows for the original, and the original\'s own name, since some',
+            '\t// share a name. $@RiftLevel: its monsters\' average level. $@RiftBoss: 1 if an MVP spawns there.',
+            '\tsetarray $@RiftStart[1], %s;' % ', '.join(str(start[a]) for a in RIFTS),
+            '\tsetarray $@RiftCount[1], %s;' % ', '.join(str(len(RIFTS[a])) for a in RIFTS)]
+    for i, (act, name, source, (x, y), level, boss) in enumerate(order):
+        title = ('%s (%s)' % (names[f'{source}.rsw'], source)).replace('"', '\\"')
+        head.append('\t$@RiftMaps$[%d] = "%s"; $@RiftNames$[%d] = "%s"; $@RiftX[%d] = %d; $@RiftY[%d] = %d; '
+                    '$@RiftLevel[%d] = %d;%s' % (i, name, i, title, i, x, i, y, i, level,
+                                                ' $@RiftBoss[%d] = 1;' % i if boss else ''))
+    head += ['\tend;', '}']
+    OUT.write_text('\n'.join(head + lines) + '\n', encoding='utf-8', newline='\n')
+    print('%d maps, %d spawn lines' % (len(rifts), sum(len(spawns[r[2]]) for r in rifts)))
+
+
+if __name__ == '__main__':
+    main()
