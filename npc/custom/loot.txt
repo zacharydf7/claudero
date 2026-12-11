@@ -6,8 +6,9 @@
 //= are theirs alone for a minute (personal_loot_time), unless the party shares item pickup.
 //= The number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
 //= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
-//= by their drop rate, more for each modifier past the first, and an elite always drops gear one tier higher, with at
-//= least one bonus per modifier. Tune the settings under OnInit.
+//= by their drop rate, more for each modifier past the first, except that elites have chances of their own for uniques
+//= and set pieces. An elite always drops gear one tier higher, with at least one bonus per modifier. Tune the settings
+//= under OnInit.
 //============================================================
 
 // F_PartyHere <account IDs>: fills the array with the attached player's account ID and then those of their party
@@ -60,6 +61,41 @@ function	script	F_LootGear	{
 	return .@item;
 }
 
+// F_ChaseItem <tier>, <monster level>, <set>: picks a unique (or a set piece, when <set> is true) of the tier that a
+// monster of the level drops, and returns its ID, or 0 when there is none. .SmartLoot percent of the time it picks
+// from those the attached player's job can wear, if there are any.
+function	script	F_ChaseItem	{
+	// Looping over every unique can take more jumps than one script run allows (check_gotocount).
+	freeloop(1);
+	.@first = getarg(2) ? getvariableofnpc(.ChaseSets, "Loot") : 0;
+	.@last = getarg(2) ? getarraysize(getvariableofnpc(.Chase, "Loot")) : getvariableofnpc(.ChaseSets, "Loot");
+	for (.@i = .@first; .@i < .@last; .@i++) {
+		.@item = getelementofarray(getvariableofnpc(.Chase, "Loot"), .@i);
+		if (getelementofarray(getvariableofnpc(.ChaseTier, "Loot"), .@i) != getarg(0)
+			|| getelementofarray(getvariableofnpc(.ChaseLevel, "Loot"), .@i) > getarg(1))
+			continue;
+		.@all[getarraysize(.@all)] = .@item;
+		if (canwear(.@item))
+			.@wear[getarraysize(.@wear)] = .@item;
+	}
+	if (getarraysize(.@wear) && rand(100) < getvariableofnpc(.SmartLoot, "Loot"))
+		return .@wear[rand(getarraysize(.@wear))];
+	if (!getarraysize(.@all))
+		return 0;
+	return .@all[rand(getarraysize(.@all))];
+}
+
+// F_ChaseFound <item>, <tier>, <set>: announces the attached player's find of a unique or set piece of the tier, in
+// the tier's color. A unique also resets the account's bad-luck count for its tier.
+function	script	F_ChaseFound	{
+	if (!getarg(2))
+		#ChasePity[getarg(1)] = 0;
+	announce strcharinfo(0) + " found a Tier " + getarg(1) + " "
+		+ getelementofarray(getvariableofnpc(.ChaseName$, "Loot"), getarg(1)) + (getarg(2) ? " set item: " : " unique: ")
+		+ getitemname(getarg(0)) + "!", bc_all, getelementofarray(getvariableofnpc(.ChaseColor, "Loot"), getarg(1));
+	return;
+}
+
 -	script	Loot	-1,{
 OnNPCKillEvent:
 	// Monsters that give no experience, such as plants and eggs, drop nothing extra.
@@ -100,13 +136,16 @@ S_Roll:
 
 	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
 	// with elite_modifier_reward_rate more for each of its modifiers past the first, as for its own drops (mob.cpp).
+	// The uniques' and set pieces' chances (.@chaseboost) leave out an elite's own drop rate, since elites have chances
+	// of their own for them.
 	.@boost = max(1, QADropRate) * 100;	// percent
-	if (.@elite == 1)
-		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
-	else if (.@elite == 2)
+	if (.@elite == 2)
 		.@boost = .@boost * getbattleflag("elite_minion_drop_rate") / 100;
 	if (.@mods > 1)
 		.@boost = .@boost * (100 + getbattleflag("elite_modifier_reward_rate") * (.@mods - 1)) / 100;
+	.@chaseboost = .@boost;
+	if (.@elite == 1)
+		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
 	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Rogue mastery (mastery.txt) adds 5% Item Find for each of its first two
 	// ranks, the collection (collections.txt) 3% for each full set, and the card album (album.txt) up to 8% from the
@@ -151,31 +190,47 @@ S_Roll:
 		}
 	}
 
-	// Uniques and set items: each one whose minimum monster level the kill meets rolls on its own, so a kill can drop
-	// several. One the killer's job can't wear rolls at .OtherJobRate of the chance.
-	.@uniquechance = .UniqueChance * (.@level < .UniqueEarlyLevel ? .UniqueEarlyRate : 100) / 100 * .@findboost / 100;
-	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
-		.@unique = .Uniques[.@i];
-		if (.Exclusive[.@unique] || .@level < .UniqueMinLevel[.@i] || rand(1000000) >= .@uniquechance
-			|| (!canwear(.@unique) && rand(100) >= .OtherJobRate))
+	// Uniques and set pieces: each tier rolls once, unless the monster's level is past the tier's .ChaseMax or below
+	// the minimum level of all its uniques (.UniqueLow). The chance is the tier's .ChaseChance, or its .EliteChase,
+	// .BossChase (mini-bosses) or .MvpChase when that's higher. A hit drops one of the tier's uniques that a monster
+	// of this level can drop (F_ChaseItem). Set pieces get a separate roll at .SetRate percent of the chance, once the
+	// level reaches the tier's set pieces (.SetLow). Item Find raises both.
+	.@chaseboost = .@chaseboost * (100 + .@itemfind) / 100;	// percent
+	.@mvp = getmonsterinfo(.@mob, MOB_MVPEXP) > 0;
+	.@boss = !.@mvp && (getmonsterinfo(.@mob, MOB_MODE) & MD_STATUSIMMUNE);
+	for (.@t = 1; .@t < getarraysize(.ChaseChance); .@t++) {
+		if (.@level > .ChaseMax[.@t])
 			continue;
-		// Its rolled bonuses (uniques.txt)
-		deletearray .@uid;
-		deletearray .@uvalue;
-		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
-		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner,
-			max(1, .UniqueChance / 100);
-		announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
-	}
-
-	.@setchance = .SetChance * .@findboost / 100;
-	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++) {
-		.@setitem = .SetItems[.@i];
-		if (.@level < .SetItemMinLevel[.@i] || rand(1000000) >= .@setchance
-			|| (!canwear(.@setitem) && rand(100) >= .OtherJobRate))
-			continue;
-		makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner, max(1, .SetChance / 100);
-		announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
+		.@chance = .ChaseChance[.@t];
+		if (.@elite == 1)
+			.@chance = max(.@chance, .EliteChase[.@t]);
+		if (.@boss)
+			.@chance = max(.@chance, .BossChase[.@t]);
+		if (.@mvp)
+			.@chance = max(.@chance, .MvpChase[.@t]);
+		.@chance = .@chance * .@chaseboost / 100;
+		// Bad-luck protection, for each account and tier: the chance doubles once a unique of the tier hasn't dropped
+		// in twice the kills the tier's normal chance (.ChaseChance) would take, and one drops for sure at three times.
+		if (.UniqueLow[.@t] && .@level >= .UniqueLow[.@t]) {
+			#ChasePity[.@t]++;
+			.@pity = #ChasePity[.@t];
+			.@expected = 1000000 / .ChaseChance[.@t];
+			if (rand(1000000) < .@chance * (.@pity >= 2 * .@expected ? 2 : 1) || .@pity >= 3 * .@expected) {
+				.@unique = callfunc("F_ChaseItem", .@t, .@level, false);
+				// Its rolled bonuses (uniques.txt)
+				deletearray .@uid;
+				deletearray .@uvalue;
+				callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+				makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner,
+					max(1, .@chance / 100);
+				callfunc "F_ChaseFound", .@unique, .@t, false;
+			}
+		}
+		if (.SetLow[.@t] && .@level >= .SetLow[.@t] && rand(1000000) < .@chance * .SetRate / 100) {
+			.@setitem = callfunc("F_ChaseItem", .@t, .@level, true);
+			makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner, max(1, .@chance / 100);
+			callfunc "F_ChaseFound", .@setitem, .@t, true;
+		}
 	}
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
@@ -241,15 +296,23 @@ OnInit:
 	setarray .FusionCards,      4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;
 	setarray .FusionCardChance,   50,   45,   40,   35,   30,   25,   20,   15,   12,   10,    8,    5;
 
-	// Uniques (IDs 61000-61999 in db/import/item_db.yml), dropped unidentified and announced to the server. Every unique
-	// whose minimum monster level a kill meets has its own .UniqueChance, so more uniques in the game means more drops.
-	// Monsters below .UniqueEarlyLevel drop them a little more often, since the level 1 uniques are meant to make
-	// leveling a new character faster and more fun, but not so often that Act 1 (act1.txt) hands out a dozen. With
-	// about 15 of the 33 level 1 uniques wearable by a first job, Act 1 drops one in about 300 kills.
-	.UniqueChance = 100;	// out of 1000000, for each unique
-	.UniqueEarlyLevel = 30;
-	.UniqueEarlyRate = 150;	// percent of .UniqueChance
-	.OtherJobRate = 33;	// percent of the chance, for a unique or set item the killer's job can't wear
+	// Uniques (IDs 61000-61999 in db/import/item_db.yml) and set items (62000-62999), dropped unidentified and
+	// announced to the server. Each has a tier from its minimum monster level: Tier 1 below 30, Tier 2 from 30, Tier 3
+	// from 45 and Tier 4 from 60. deploy/uniques/build.py shows the tier in its description and raises its level
+	// requirement to at least the tier's lowest level. A kill rolls once for each tier (S_Roll), so more uniques in a
+	// tier don't mean more drops.
+	setarray .ChaseTierLevel, 0, 1, 30, 45, 60;	// the lowest minimum monster level of each tier, from Tier 1
+	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary";
+	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020;	// green, blue, purple and orange
+	setarray .ChaseMax, 0, 40, 60, 80, 999;	// the highest monster level that rolls each tier
+	// Chances out of 1000000 per kill: about one Tier 1 unique in 2000 kills of the monsters that roll it, one Tier 2
+	// in 5000, one Tier 3 in 20000 and one Tier 4 in 100000.
+	setarray .ChaseChance, 0, 500, 200, 50, 10;
+	setarray .EliteChase, 0, 50000, 20000, 5000, 1000;
+	setarray .BossChase, 0, 0, 150000, 80000, 30000;	// mini-bosses: monsters immune to status effects, but not MVPs
+	setarray .MvpChase, 0, 0, 0, 300000, 100000;
+	.SetRate = 150;	// percent of a tier's chance, for its set pieces
+	.SmartLoot = 60;	// percent of drops picked from what the finder's job can wear
 	setarray .Uniques,        61001, 61002, 61003, 61004, 61005, 61006, 61007, 61008, 61009, 61010, 61011, 61012, 61013,
 		61014, 61015, 61016, 61017, 61018, 61019, 61020, 61021, 61022, 61023, 61024, 61025, 61026, 61027, 61028,
 		61029, 61030, 61031, 61032, 61033, 61034, 61035, 61036, 61037, 61038, 61039, 61040, 61041, 61042, 61043,
@@ -281,7 +344,7 @@ OnInit:
 		   23,    22,    27,    24,    22,    26,    30,    25,    15,     8,    12,    22,    28,    35,    42,
 		   48,    55,    60,    65,    68,    72,    76,    80,    85,    90,    95;
 
-	// Uniques that drop only from their own monsters, never in the rolls below, from the Gambler or as quest rewards.
+	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
 	.Exclusive[61173] = 1;	// Embalmer's Wrappings
 	.Exclusive[61174] = 1;	// Hive Mother's Carapace
@@ -315,9 +378,7 @@ OnInit:
 	.Exclusive[61177] = 1;	// Forest Hunter's Recurve
 	// End of exclusive uniques.
 
-	// Set items (IDs 62000-62999 in db/import/item_db.yml), dropped unidentified and announced like uniques, each piece
-	// with its own chance and minimum monster level. Act 1 has few pieces to roll, so it drops few.
-	.SetChance = 500;	// out of 1000000, for each piece
+	// Set pieces, each with its minimum monster level.
 	setarray .SetItems,        62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013,
 		62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62027, 62028,
 		62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043,
@@ -326,6 +387,18 @@ OnInit:
 		   30,    40,    40,    40,    45,    45,    45,    45,     1,     1,     1,     1,     1,     1,    20,
 		   20,    20,    50,    50,    50,    50,    50,    50,    50,    50,    75,    75,    75,    75,    75,
 		   75,    75,    75;
+
+	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, each with its
+	// minimum monster level (.ChaseLevel) and tier (.ChaseTier). .UniqueLow and .SetLow hold each tier's lowest minimum
+	// level.
+	deletearray .Chase;
+	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
+		if (!.Exclusive[.Uniques[.@i]])
+			callsub S_AddChase, .Uniques[.@i], .UniqueMinLevel[.@i], .UniqueLow;
+	}
+	.ChaseSets = getarraysize(.Chase);
+	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++)
+		callsub S_AddChase, .SetItems[.@i], .SetItemMinLevel[.@i], .SetLow;
 
 	// Gear, dropped unidentified (a Magnifier reveals its bonuses). Each base item has a tier from its shop price
 	// (F_ItemTier in bonuses.txt) that sizes its bonuses. Monsters drop bases of the tier their level reaches, and
@@ -379,4 +452,18 @@ OnInit:
 	.CharmSlots = 6;
 	setarray .CharmBonusOdds, 60, 90;	// cumulative percent odds of 1 and 2 bonuses; the rest roll 3
 	end;
+
+// S_AddChase <item>, <minimum monster level>, <lowest levels>: adds the item to .Chase with its level and tier, and
+// lowers its tier's entry in <lowest levels> to its level.
+S_AddChase:
+	.@tier = 1;
+	while (.@tier < getarraysize(.ChaseTierLevel) - 1 && getarg(1) >= .ChaseTierLevel[.@tier + 1])
+		.@tier++;
+	.@n = getarraysize(.Chase);
+	.Chase[.@n] = getarg(0);
+	.ChaseLevel[.@n] = getarg(1);
+	.ChaseTier[.@n] = .@tier;
+	if (!getelementofarray(getarg(2), .@tier) || getarg(1) < getelementofarray(getarg(2), .@tier))
+		set getelementofarray(getarg(2), .@tier), getarg(1);
+	return;
 }

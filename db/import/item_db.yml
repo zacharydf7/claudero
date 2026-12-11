@@ -2148,7 +2148,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -2172,7 +2172,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 30
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -2328,7 +2328,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 24
+    EquipLevelMin: 45
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2358,7 +2358,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 14
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2416,7 +2416,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 33
+    EquipLevelMin: 45
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2442,7 +2442,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 1
-    EquipLevelMin: 4
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2469,6 +2469,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
+    EquipLevelMin: 30
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -2501,7 +2502,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 27
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2649,7 +2650,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 14
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2677,7 +2678,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 18
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2704,7 +2705,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 14
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2834,7 +2835,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 14
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2859,7 +2860,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 16
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2887,7 +2888,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 12
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2913,7 +2914,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 18
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2940,7 +2941,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 2
-    EquipLevelMin: 18
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -2975,6 +2976,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 30
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3012,6 +3014,7 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 30
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3037,6 +3040,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 11
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3058,7 +3062,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3079,7 +3083,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3249,7 +3253,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 27
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -3302,7 +3306,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 1
-    EquipLevelMin: 12
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -3324,6 +3328,7 @@ Body:
       Head_Low: true
     ArmorLevel: 1
     View: 52
+    EquipLevelMin: 30
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3344,6 +3349,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
+    EquipLevelMin: 30
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3362,6 +3368,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3388,7 +3395,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 27
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -3424,7 +3431,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 27
+    EquipLevelMin: 45
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -3455,6 +3462,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 18
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3481,6 +3489,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3506,6 +3515,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -3530,7 +3540,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 33
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -6911,7 +6921,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 24
+    EquipLevelMin: 30
     Refineable: true
     Flags:
       DropEffect: GREEN_PILLAR
@@ -6936,7 +6946,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 33
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -6967,7 +6977,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 33
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7009,7 +7019,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 24
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7040,7 +7050,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 33
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7068,7 +7078,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 27
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7096,7 +7106,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7128,7 +7138,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 24
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7160,7 +7170,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 27
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7189,7 +7199,7 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 24
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7220,7 +7230,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7253,6 +7263,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7280,6 +7291,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7305,6 +7317,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7328,7 +7341,7 @@ Body:
     Locations:
       Armor: true
     ArmorLevel: 1
-    EquipLevelMin: 45
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
@@ -7361,6 +7374,7 @@ Body:
       Head_Top: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7386,6 +7400,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 4
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7427,6 +7442,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7462,6 +7478,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -7485,6 +7502,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7507,6 +7525,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7528,6 +7547,7 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7550,6 +7570,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 7
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7566,6 +7587,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7587,6 +7609,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7603,6 +7626,7 @@ Body:
       Head_Mid: true
     ArmorLevel: 1
     View: 23
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7619,6 +7643,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7652,6 +7677,7 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7672,6 +7698,7 @@ Body:
       Head_Mid: true
     ArmorLevel: 1
     View: 50
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7694,6 +7721,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7727,6 +7755,7 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 30
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7749,6 +7778,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 40
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7771,7 +7801,7 @@ Body:
     Locations:
       Armor: true
     ArmorLevel: 1
-    EquipLevelMin: 40
+    EquipLevelMin: 45
     Refineable: true
     Flags:
       DropEffect: GREEN_PILLAR
@@ -7795,6 +7825,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -7828,6 +7859,7 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8046,6 +8078,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 86
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8075,6 +8108,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8096,6 +8130,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8115,7 +8150,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8143,6 +8178,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 18
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8177,6 +8213,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8199,6 +8236,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8218,7 +8256,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 45
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8241,6 +8279,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 40
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8263,7 +8302,7 @@ Body:
     Locations:
       Armor: true
     ArmorLevel: 1
-    EquipLevelMin: 40
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: GREEN_PILLAR
@@ -8294,6 +8333,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8336,6 +8376,7 @@ Body:
       Garment: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8359,6 +8400,7 @@ Body:
       Armor: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8380,6 +8422,7 @@ Body:
       Shoes: true
     ArmorLevel: 1
     Refineable: true
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |
@@ -8399,7 +8442,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 20
+    EquipLevelMin: 60
     Flags:
       DropEffect: GREEN_PILLAR
     Script: |

@@ -294,7 +294,10 @@ function	script	F_StarKeys	{
 
 // S_Loot <map index>, <tier>: gives the attached player a chest's loot, from the map's own monsters. Bronze: potions,
 // common materials, and a 10% chance of gear. Silver: rare materials, 25% gear and 5% an Old Blue Box. Gold: rare
-// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card.
+// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Each can also hold
+// uniques and set pieces whose minimum monster level the map's strongest monster meets (F_ChaseItem in loot.txt):
+// Bronze a 3% chance of Tier 1, Silver 5% of Tier 1 and 3% of Tier 2, and Gold 5% of Tier 2, 2% of Tier 3 and 0.2% of
+// Tier 4. Set pieces get a separate roll at the Loot NPC's .SetRate percent of the chance.
 S_Loot:
 	.@i = getarg(0);
 	.@tier = getarg(1);
@@ -335,6 +338,21 @@ S_Loot:
 		getitem 617, 1;	// Old Purple Box
 	if (.@tier == 3 && rand(100) < 1 && getarraysize(.@cards))
 		getitem .@cards[rand(getarraysize(.@cards))], 1;
+	setarray .@odds, 30000, 0, 0, 0, 50000, 30000, 0, 0, 0, 50000, 20000, 2000;	// out of 1000000, Tiers 1-4 by chest
+	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++)
+		.@top = max(.@top, getmonsterinfo(.@mobs[.@m], MOB_LV));
+	for (.@t = 1; .@t <= 4; .@t++) {
+		for (.@set = 0; .@set < 2; .@set++) {
+			.@chance = .@odds[(.@tier - 1) * 4 + .@t - 1] * (.@set ? getvariableofnpc(.SetRate, "Loot") : 100) / 100;
+			if (rand(1000000) >= .@chance)
+				continue;
+			.@item = callfunc("F_ChaseItem", .@t, .@top, .@set);
+			if (!.@item)
+				continue;
+			callfunc "F_GetUnique", .@item;
+			callfunc "F_ChaseFound", .@item, .@t, .@set;
+		}
+	}
 	return;
 
 OnTouch:

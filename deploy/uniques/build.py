@@ -9,6 +9,9 @@
 - db/import/item_cash.yml: each but the exclusive ones in the Cash Shop's weapon, armor or accessory tab, among the
   items of its price;
 - UNIQUES.md: the skills each class can build around and the uniques that support them.
+Every unique and set piece, hand-written ones too, gets a tier from its minimum monster level in loot.txt, by the
+thresholds in .ChaseTierLevel: its description starts with the tier, and its level requirement is at least the tier's
+lowest level.
 Its sets go to the same files: after the hand-written sets in item_db.yml and itemInfo_C.lua, their full-set kills
 and timer labels in uniques.txt, their IDs in loot.txt's .SetItems and their entries in the Cash Shop's set tab.
 
@@ -49,6 +52,8 @@ SET_INFO_START = '\t-- Sets, written by deploy/uniques/build.py.\r\n'
 SET_INFO_END = '\t-- End of sets.\r\n'
 SET_INFO_BEFORE = '\t[63001] = {\r\n'
 U, G, GRAY, E = '^C47A00', '^2E8B57', '^777777', '^000000'
+# The tiers' description colors, by tier: green, blue, purple and orange.
+TIER_COLORS = [None, '^1E9E1E', '^1E64D2', '^8A2BC2', '^D2691E']
 
 # Random options (db/import/item_randomopt_db.yml) as description lines.
 OPTIONS = {1: 'Max HP +%s', 2: 'Max SP +%s', 3: 'STR +%s', 4: 'AGI +%s', 5: 'VIT +%s', 6: 'INT +%s', 7: 'DEX +%s',
@@ -107,6 +112,43 @@ def aegis(name):
 def price(level):
     """Marks in the Cash Shop, like the hand-written uniques: 100, and 5 more for each level past 10."""
     return max(100, 100 + 5 * (level - 10))
+
+
+_tiers = None
+
+
+def tiers():
+    """loot.txt's .ChaseTierLevel and .ChaseName$: each tier's lowest minimum monster level and its name, by tier."""
+    global _tiers
+    if _tiers is None:
+        loot = LOOT.read_text(encoding='utf-8')
+        levels = re.search(r'setarray \.ChaseTierLevel, ([\d, ]+);', loot).group(1)
+        names = re.search(r'setarray \.ChaseName\$, (.*?);', loot).group(1)
+        _tiers = [int(n) for n in levels.split(',')], re.findall(r'"(.*?)"', names)
+    return _tiers
+
+
+def tier(level):
+    """The tier of a unique or set that drops from monsters of the given level and up."""
+    levels, _ = tiers()
+    return max(t for t in range(1, len(levels)) if level >= levels[t])
+
+
+def required_level(level, own):
+    """The level requirement of an item of tier(level) whose base requires own (None for none)."""
+    return max(own or 1, tiers()[0][tier(level)])
+
+
+def tier_title(level, what):
+    """The description's first line, like "Tier 2 Veteran Unique" in the tier's color."""
+    t = tier(level)
+    return '%sTier %d %s %s%s' % (TIER_COLORS[t], t, tiers()[1][t], what, E)
+
+
+def tier_word(level, what):
+    """what, like "unique", as "Tier 2 unique" in the tier's color, for the unidentified description."""
+    t = tier(level)
+    return '%sTier %d %s%s' % (TIER_COLORS[t], t, what, E)
 
 
 def event_call(item_id, arg):
@@ -186,6 +228,9 @@ def set_db_block(equip):
                     item['Jobs'] = JOBS[s.jobs]
                 if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags') and not (key == 'Jobs' and s.jobs):
                     item[key] = value
+            level = required_level(s.level, item.get('EquipLevelMin'))
+            if level > 1:
+                item['EquipLevelMin'] = level
             item['Flags'] = {'DropEffect': 'GREEN_PILLAR'}
             item['Script'] = Literal('\n'.join(set_script_lines(s, i)) + '\n')
             dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
@@ -248,16 +293,16 @@ def set_info_block(official):
     for s in SETS:
         for piece in s.pieces:
             base = Official(official, piece.base)
-            lines = [G + 'Set item: %s' % s.name + E, piece.flavor] + [G + text + E for text, _ in piece.effects]
+            lines = [tier_title(s.level, 'Set: ' + s.name), piece.flavor] + [G + text + E for text, _ in piece.effects]
             lines += [GRAY + p.name + E for p in s.pieces]
             lines += [G + '%d pieces: %s' % (n, ', '.join(text for text, _ in bonuses if text)) + E
                       for n, bonuses in sorted(s.bonuses.items())]
             lines += base.stats
-            level = equip_db()[piece.base].get('EquipLevelMin')
-            lines += ['Level Requirement:^009900 %d^000000' % level] if level else []
+            level = required_level(s.level, equip_db()[piece.base].get('EquipLevelMin'))
+            lines += ['Level Requirement:^009900 %d^000000' % level] if level > 1 else []
             lines += [JOBS_TEXT[s.jobs]] if s.jobs else base.jobs
             kind = 'Set %s' % base.get('unidentifiedDisplayName').strip('"')
-            out += info_entry(piece.id, piece.name, kind, G + 'set' + E, lines, base)
+            out += info_entry(piece.id, piece.name, kind, tier_word(s.level, 'set'), lines, base)
     return SET_INFO_START + '\r\n'.join(out) + '\r\n' + SET_INFO_END
 
 
@@ -271,7 +316,7 @@ def item_info_block(official):
     out = []
     for u in UNIQUES:
         base = Official(official, u.base)
-        lines = [U + 'Unique' + E, u.flavor]
+        lines = [tier_title(u.level, 'Unique'), u.flavor]
         # Bonuses for wearing another item (isequipped) get the sets' green to stand out from the unique's effects.
         lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
@@ -281,7 +326,7 @@ def item_info_block(official):
         lines += base_jobs(base, equip_db()[u.base])
         kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"')
         look = Official(official, u.look) if u.look else None
-        out += info_entry(u.id, u.name, kind, U + 'unique' + E, lines, base, look)
+        out += info_entry(u.id, u.name, kind, tier_word(u.level, 'unique'), lines, base, look)
     return INFO_START + '\r\n'.join(out) + '\r\n' + INFO_END
 
 
@@ -356,12 +401,18 @@ def rows(values, first, rest, width):
     return ',\n\t\t'.join(lines)
 
 
+def drop_pairs(text, ids_array, levels_array):
+    """The [(id, level)] of the two setarrays of item IDs and minimum monster levels."""
+    ids = re.search(r'setarray \.%s,\s*(.*?);' % ids_array, text, re.S)
+    levels = re.search(r'setarray \.%s,\s*(.*?);' % levels_array, text, re.S)
+    return list(zip([int(n) for n in re.findall(r'\d+', ids.group(1))],
+                    [int(n) for n in re.findall(r'\d+', levels.group(1))]))
+
+
 def set_drops(text, ids_array, levels_array, drops):
     """Rewrites the two setarrays of item IDs and minimum monster levels, with drops [(id, level)] at the end."""
     ids = re.search(r'setarray \.%s,\s*(.*?);' % ids_array, text, re.S)
-    levels = re.search(r'setarray \.%s,\s*(.*?);' % levels_array, text, re.S)
-    pairs = list(zip([int(n) for n in re.findall(r'\d+', ids.group(1))],
-                     [int(n) for n in re.findall(r'\d+', levels.group(1))]))
+    pairs = drop_pairs(text, ids_array, levels_array)
     ours = {n for n, _ in drops}
     pairs = [p for p in pairs if p[0] not in ours] + drops
     # The IDs line up under the levels: "setarray .Uniques,        " is as long as "setarray .UniqueMinLevel, ".
@@ -379,6 +430,61 @@ def write_loot():
     text = replace_between(text, '\t// Exclusive uniques, written by deploy/uniques/build.py.\n',
                            '\t// End of exclusive uniques.\n', exclusive)
     LOOT.write_text(text, encoding='utf-8', newline='\n')
+
+
+def write_tiers():
+    """Gives the hand-written uniques and set pieces their tier, as the generated ones have theirs: a level requirement
+    of at least the tier's lowest level, and the tier in their descriptions."""
+    loot = LOOT.read_text(encoding='utf-8')
+    generated = {u.id for u in UNIQUES} | {p.id for s in SETS for p in s.pieces}
+    levels = {item_id: level for item_id, level in drop_pairs(loot, 'Uniques', 'UniqueMinLevel')
+              + drop_pairs(loot, 'SetItems', 'SetItemMinLevel') if item_id not in generated}
+    required = {}
+
+    def db_entry(m):
+        item_id = int(m[1])
+        if item_id not in levels:
+            return m[0]
+        entry = m[0]
+        own = re.search(r'^    EquipLevelMin: (\d+)\n', entry, re.M)
+        required[item_id] = required_level(levels[item_id], own and int(own[1]))
+        line = '    EquipLevelMin: %d\n' % required[item_id]
+        if own:
+            return entry.replace(own[0], line)
+        if required[item_id] == 1:
+            return entry
+        assert '    Flags:\n' in entry, item_id
+        return entry.replace('    Flags:\n', line + '    Flags:\n', 1)
+
+    db = ITEM_DB.read_text(encoding='utf-8')
+    db = re.sub(r'^  - Id: (\d+)\n(?:    .*\n)*', db_entry, db, flags=re.M)
+    assert set(required) == set(levels), set(levels) - set(required)
+    ITEM_DB.write_text(db, encoding='utf-8', newline='')
+
+    def info_entry_tier(m):
+        item_id = int(m[1])
+        if item_id not in levels:
+            return m[0]
+        entry, level = m[0], levels[item_id]
+        is_set = item_id >= 62000
+        entry = re.sub(r'"An unidentified .*? item\."', '"An unidentified %s item."'
+                       % tier_word(level, 'set' if is_set else 'unique'), entry, count=1)
+        first = re.search(r'identifiedDescriptionName = \{ "(.*?)"', entry.split('\tidentifiedDisplayName')[1])[1]
+        title = tier_title(level, 'Set: ' + re.search(r'Set(?: item)?: (.*?)\^000000', first)[1] if is_set
+                           else 'Unique')
+        entry = entry.replace('{ "%s"' % first, '{ "%s"' % title, 1)
+        line = '"Level Requirement:^009900 %d^000000"' % required[item_id]
+        if 'Level Requirement:' in entry:
+            entry = re.sub(r'"Level Requirement:\^009900 \d+\^000000"', line, entry)
+        elif required[item_id] > 1:
+            entry = re.sub(r'(, "Jobs:[^"]*")? \},\r\n\t\tslotCount', lambda j: ', %s%s },\r\n\t\tslotCount'
+                           % (line, j[1] or ''), entry, count=1)
+        assert line in entry or required[item_id] == 1, item_id
+        return entry
+
+    info = ITEM_INFO.read_bytes().decode('cp949')
+    info = re.sub(r'\t\[(\d+)\] = \{\r\n.*?\r\n\t\},', info_entry_tier, info, flags=re.S)
+    ITEM_INFO.write_bytes(info.encode('cp949'))
 
 
 def write_cash():
@@ -474,6 +580,7 @@ def main():
 
     write_npc()
     write_loot()
+    write_tiers()
     write_cash()
     missing = write_doc()
     print('%d skill uniques and %d sets written; %d tracked skills have no unique yet'

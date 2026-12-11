@@ -53,14 +53,19 @@ and exciting to see.
   still be an upgrade, and a Radiant Shard rerolls them.
 - The level 1 uniques are for leveling, when a new character or an alt has no gear yet: each should make early
   progress faster or more fun (a key skill at max level, AoE, sustain without sitting, speed, experience), or make you
-  want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few, monsters below
-  level 30 drop uniques half again as often, and most drops are ones the killer's job can wear.
+  want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few.
 - Every skill a build can grow around gets at least one unique that changes how it plays, not just how hard it
   hits: Stone Curse that spreads, a Thunderstorm that follows you, Charge Attack that ends in Magnum Break, free Land
   Mines around every trap. Each drops from around the level its skill can be learned. UNIQUES.md tracks the skills
   and which uniques support them.
-- Every unique and set piece rolls on its own each kill, so a lucky kill can drop several, and each new unique adds
-  to the drops rather than diluting the rest. Ones the killer's job can't wear roll at a third of the chance.
+- Uniques and set pieces come in tiers by the lowest monster level they drop from: Tier 1 (Wayfarer) below 30, Tier 2
+  (Veteran) from 30, Tier 3 (Heroic) from 45 and Tier 4 (Legendary) from 60. Each tier's lowest level is also the
+  minimum level requirement of its items. A kill rolls once for each tier its monster's level allows, from about one
+  Tier 1 unique in 2,000 kills to one Tier 4 in 100,000. Elites have far better odds at every tier, mini-bosses from
+  Tier 2 and MVPs from Tier 3. Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at
+  1.5 times the chance. More uniques in a tier share its drops rather than adding to them. A tier's chance doubles
+  after twice its expected kills without a unique, and one drops for sure at three times. At least 60% of drops are
+  ones the finder's job can wear, and the tier shows in the description and the announcement.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
