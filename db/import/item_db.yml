@@ -556,9 +556,11 @@ Body:
 #  - Id: 5735
 #    Gender: Female
   # Starter kit: official novice gear, reworked for new characters (start_items_pre in deploy/render-config.sh) and
-  # the first-job weapons the Job Master (npc/custom/jobmaster.txt) gives. Low prices keep it tier 1 for the
-  # Artificer, and it can be stored and traded like other gear. Client text is in tbl_override in itemInfo_C.lua.
+  # the first-job weapons the Job Master (npc/custom/jobmaster.txt) gives. None of it is limited to Novices, so its
+  # names say Adventurer's rather than Novice. Low prices keep it tier 1 for the Artificer, and it can be stored and
+  # traded like other gear. Client text is in tbl_override in itemInfo_C.lua.
   - Id: 13041
+    Name: Adventurer's Main Gauche
     Buy: 20
     Jobs:
       All: true
@@ -576,6 +578,7 @@ Body:
       bonus bHit,10;
       bonus bCritical,5;
   - Id: 2393
+    Name: Adventurer's Traveling Clothes
     Buy: 20
     Jobs:
       All: true
@@ -593,6 +596,7 @@ Body:
       bonus bMaxHP,100;
       bonus bHPrecovRate,25;
   - Id: 2113
+    Name: Adventurer's Shield
     Buy: 20
     Jobs:
       All: true
@@ -607,6 +611,7 @@ Body:
       NoMail: false
       NoAuction: false
   - Id: 2416
+    Name: Adventurer's Shoes
     Buy: 20
     Jobs:
       All: true
@@ -624,6 +629,7 @@ Body:
       bonus bMaxHPrate,5;
       bonus bSpeedRate,10;
   - Id: 2512
+    Name: Adventurer's Manteau
     Buy: 20
     Jobs:
       All: true
@@ -641,6 +647,7 @@ Body:
       bonus2 bSubEle,Ele_Neutral,10;
       bonus bFlee,5;
   - Id: 5119
+    Name: Adventurer's Hat
     Buy: 20
     Jobs:
       All: true
@@ -657,6 +664,7 @@ Body:
     Script: |
       bonus bAllStats,2;
   - Id: 2628
+    Name: Adventurer's Armlet
     Buy: 20
     Jobs:
       All: true
@@ -674,6 +682,7 @@ Body:
       bonus bMaxHPrate,5;
       bonus bMaxSPrate,5;
   - Id: 13415
+    Name: Adventurer's Falchion
     Buy: 20
     Attack: 80
     EquipLevelMin: 1
@@ -689,6 +698,7 @@ Body:
     Script: |
       bonus bMaxHPrate,5;
   - Id: 1639
+    Name: Adventurer's Rod
     Buy: 20
     EquipLevelMin: 1
     Refineable: true
@@ -705,6 +715,7 @@ Body:
       bonus bCastrate,-5;
       bonus bMaxSPrate,5;
   - Id: 1742
+    Name: Adventurer's Composite Bow
     Buy: 20
     Attack: 65
     EquipLevelMin: 1
@@ -721,6 +732,7 @@ Body:
       bonus bLongAtkRate,5;
       bonus bHit,10;
   - Id: 1545
+    Name: Adventurer's Mace
     Buy: 20
     Attack: 70
     EquipLevelMin: 1
@@ -736,6 +748,7 @@ Body:
     Script: |
       bonus bHealPower,10;
   - Id: 1381
+    Name: Adventurer's Battle Axe
     Buy: 20
     EquipLevelMin: 1
     Refineable: true
@@ -750,6 +763,7 @@ Body:
     Script: |
       bonus bAddMaxWeight,1000;
   - Id: 13040
+    Name: Adventurer's Cutter
     Buy: 20
     Attack: 75
     EquipLevelMin: 1

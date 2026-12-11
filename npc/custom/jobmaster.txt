@@ -479,17 +479,17 @@ function	Get_Job_Equip	{
 			// First Class
 			// The starter kit's first-job weapons (db/import/item_db.yml).
 			case Job_Swordman:
-				getitem 13415,1; break;	//	Novice Falchion [3]
+				getitem 13415,1; break;	//	Adventurer's Falchion [3]
 			case Job_Mage:
-				getitem 1639,1;	break;	//	Novice Rod [3]
+				getitem 1639,1;	break;	//	Adventurer's Rod [3]
 			case Job_Archer:
-				getitem 1742,1;	break;	//	Novice Composite Bow [3]
+				getitem 1742,1;	break;	//	Adventurer's Composite Bow [3]
 			case Job_Acolyte:
-				getitem 1545,1;	break;	//	Novice Mace [3]
+				getitem 1545,1;	break;	//	Adventurer's Mace [3]
 			case Job_Merchant:
-				getitem 1381,1;	break;	//	Novice Battle Axe [3]
+				getitem 1381,1;	break;	//	Adventurer's Battle Axe [3]
 			case Job_Thief:
-				getitem 13040,1; break;	//	Novice Cutter [3]
+				getitem 13040,1; break;	//	Adventurer's Cutter [3]
 			case Job_Gunslinger:
 				getitem 13101,1; break;	//	Six Shooter [2]
 			case Job_Ninja:
