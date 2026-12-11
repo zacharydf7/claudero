@@ -22,12 +22,15 @@ function	script	F_PartyHere	{
 	.@party = getcharid(1);
 	if (!.@party)
 		return .@n;
+	getpartymember .@party, 1;
+	copyarray .@cids, $@partymembercid, $@partymembercount;
 	getpartymember .@party, 2;
 	copyarray .@members, $@partymemberaid, $@partymembercount;
 	.@count = $@partymembercount;
-	// The list includes offline members.
+	// The list includes offline members. A member's account can also be online on a different character, which
+	// attachrid would attach, so check that the member's own character is the one logged in.
 	for (.@i = 0; .@i < .@count; .@i++) {
-		if (.@members[.@i] == .@aid || !attachrid(.@members[.@i]))
+		if (.@members[.@i] == .@aid || !isloggedin(.@members[.@i], .@cids[.@i]) || !attachrid(.@members[.@i]))
 			continue;
 		if (strcharinfo(3) == .@map$ && !isdead()) {
 			set getelementofarray(getarg(0), .@n), .@members[.@i];
