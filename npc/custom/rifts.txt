@@ -39,6 +39,7 @@
 	if (.@k == .@shown)
 		close;
 	.@r = .@open[.@k];
+	setd "#RiftSeen_" + $@RiftMaps$[.@r], 1;	// for the bestiary's Memory Rifts list
 	close2;
 	warp $@RiftMaps$[.@r], $@RiftX[.@r], $@RiftY[.@r];
 	end;

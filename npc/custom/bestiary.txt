@@ -201,8 +201,9 @@ function	script	F_Bestiary	{
 			+ "to it, take less from it and get more experience from it. Every 50 mastered add +1% damage against all.";
 		deletearray .@list;
 		.@n = 0;
-		.@choice = select("Search by name:Browse an area:Browse by race:Browse by element:Search by drop:"
-			+ "My mastered monsters:Close");
+		.@map$ = "";
+		.@choice = select("Search by name:Monsters on this map:Browse an area:Memory Rifts I've entered:"
+			+ "Browse by race:Browse by element:Search by drop:My mastered monsters:Close");
 		switch (.@choice) {
 		case 1:
 			input .@q$;
@@ -216,6 +217,15 @@ function	script	F_Bestiary	{
 			.@title$ = "Monsters named \"" + .@q$ + "\"";
 			break;
 		case 2:
+			.@map$ = strcharinfo(3);
+			.@title$ = callfunc("F_BestArea", .@map$);
+			// A rift's own name, rather than its act's
+			for (.@r = 0; .@r < getarraysize($@RiftMaps$); .@r++) {
+				if ($@RiftMaps$[.@r] == .@map$)
+					.@title$ = "Memory Rift: " + $@RiftNames$[.@r];
+			}
+			break;
+		case 3:
 			// The act areas with monsters, then any other map by name.
 			deletearray .@area$;
 			deletearray .@menu$;
@@ -234,18 +244,66 @@ function	script	F_Bestiary	{
 				.@map$ = .@area$[.@pick];
 			else
 				input .@map$;
-			for (.@i = 0; .@i < .@total; .@i++) {
-				if (compare($@BestMaps$[$@BestMobs[.@i]], " " + .@map$ + " ")) {
-					.@list[.@n] = $@BestMobs[.@i];
-					.@n++;
-				}
-			}
 			.@title$ = callfunc("F_BestArea", .@map$);
 			break;
-		case 3:
 		case 4:
-			.@info = .@choice == 3 ? MOB_RACE : MOB_ELEMENT;
-			.@names$ = .@choice == 3 ? "$@BestRace$" : "$@BestElement$";
+			// The acts whose rifts the account has entered (rifts.txt sets #RiftSeen_<map>), then the rifts entered in
+			// that act, by level, 15 to a page.
+			deletearray .@acts;
+			deletearray .@menu$;
+			for (.@act = 1; .@act <= $@Acts; .@act++) {
+				.@seen = 0;
+				for (.@r = $@RiftStart[.@act]; .@r < $@RiftStart[.@act] + $@RiftCount[.@act]; .@r++)
+					.@seen += getd("#RiftSeen_" + $@RiftMaps$[.@r]);
+				if (.@seen) {
+					.@acts[getarraysize(.@acts)] = .@act;
+					.@menu$[getarraysize(.@menu$)] = "Act " + .@act + " (" + .@seen + " of " + $@RiftCount[.@act]
+						+ " maps)";
+				}
+			}
+			if (!getarraysize(.@acts)) {
+				next;
+				mes "[Bestiary]";
+				mes "You haven't entered a Memory Rift yet. Each camp has one.";
+				next;
+				continue;
+			}
+			.@act = .@acts[select(implode(.@menu$, ":")) - 1];
+			// Counted in .@nr rather than by getarraysize, since Act 1's first rift is index 0 and an int array doesn't
+			// keep a 0.
+			deletearray .@rifts;
+			.@nr = 0;
+			for (.@r = $@RiftStart[.@act]; .@r < $@RiftStart[.@act] + $@RiftCount[.@act]; .@r++) {
+				if (!getd("#RiftSeen_" + $@RiftMaps$[.@r]))
+					continue;
+				for (.@j = .@nr; .@j > 0; .@j--) {
+					if ($@RiftLevel[.@rifts[.@j - 1]] <= $@RiftLevel[.@r])
+						break;
+					.@rifts[.@j] = .@rifts[.@j - 1];
+				}
+				.@rifts[.@j] = .@r;
+				.@nr++;
+			}
+			.@first = 0;
+			while (true) {
+				deletearray .@menu$;
+				.@last = min(.@first + 15, .@nr);
+				for (.@k = .@first; .@k < .@last; .@k++)
+					.@menu$[.@k - .@first] = $@RiftNames$[.@rifts[.@k]] + ", level " + $@RiftLevel[.@rifts[.@k]];
+				.@menu$[.@last - .@first] = .@last < .@nr ? "Next page" : "";
+				.@pick = select(implode(.@menu$, ":")) - 1;
+				if (.@pick < .@last - .@first)
+					break;
+				.@first += 15;
+			}
+			.@r = .@rifts[.@first + .@pick];
+			.@map$ = $@RiftMaps$[.@r];
+			.@title$ = "Memory Rift: " + $@RiftNames$[.@r];
+			break;
+		case 5:
+		case 6:
+			.@info = .@choice == 5 ? MOB_RACE : MOB_ELEMENT;
+			.@names$ = .@choice == 5 ? "$@BestRace$" : "$@BestElement$";
 			deletearray .@menu$;
 			for (.@i = 0; .@i < getarraysize(getd(.@names$)); .@i++)
 				.@menu$[.@i] = getd(.@names$ + "[" + .@i + "]");
@@ -262,7 +320,7 @@ function	script	F_Bestiary	{
 			}
 			.@title$ = .@menu$[.@pick] + " monsters";
 			break;
-		case 5:
+		case 7:
 			// Only drops the player has revealed: over 1% once studied, all once mastered.
 			input .@q$;
 			for (.@i = 0; .@i < .@total; .@i++) {
@@ -281,13 +339,21 @@ function	script	F_Bestiary	{
 			}
 			.@title$ = "Monsters that drop \"" + .@q$ + "\"";
 			break;
-		case 6:
+		case 8:
 			copyarray .@list, #BestMastered, getarraysize(#BestMastered);
 			.@n = getarraysize(.@list);
 			.@title$ = "Mastered monsters";
 			break;
 		default:
 			close;
+		}
+		if (.@map$ != "") {
+			for (.@i = 0; .@i < .@total; .@i++) {
+				if (compare($@BestMaps$[$@BestMobs[.@i]], " " + .@map$ + " ")) {
+					.@list[.@n] = $@BestMobs[.@i];
+					.@n++;
+				}
+			}
 		}
 		next;
 		callfunc "F_BestList", .@title$, .@list, .@n, .@hidden;
