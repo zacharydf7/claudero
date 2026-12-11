@@ -36,10 +36,11 @@ OnNPCKillEvent:
 	// Zeny Find (bonus 243) raises the coins' worth, and Item Find (244) the chance of shards, uniques and gear, by
 	// their percent summed over equipped items. Rogue mastery (mastery.txt) adds 5% Item Find for each of its first two
 	// ranks, the collection (collections.txt) 3% for each full set, and the card album (album.txt) up to 8% from the
-	// Poring Family set plus 1% for every 100 cards. Legacy (legacy.txt) adds up to 20%.
+	// Poring Family set plus 1% for every 100 cards. Legacy (legacy.txt) adds up to 20%, and the Guild Hall's Storehouse
+	// (hall.txt) up to 7%.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
 	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2) + 3 * #CollSets + callfunc("F_AlbumFind")
-		+ callfunc("F_LegacyFind");
+		+ callfunc("F_LegacyFind") + callfunc("F_HallFind");
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
 	// Coinsplitter doubles the chance of coins.

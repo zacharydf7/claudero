@@ -2695,4 +2695,8 @@ xm_toy02.rsw#xmas_dun02.rsw#
 xm_toy02.gat#xmas_dun02.gat#
 xm_toy02.gnd#xmas_dun02.gnd#
 유저인터페이스\map\xm_toy02.bmp#유저인터페이스\map\xmas_dun02.bmp#
+guild_hall.rsw#prtg_cas05.rsw#
+guild_hall.gat#prtg_cas05.gat#
+guild_hall.gnd#prtg_cas05.gnd#
+유저인터페이스\map\guild_hall.bmp#유저인터페이스\map\prtg_cas05.bmp#
 // --- End of custom maps ---

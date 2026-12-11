@@ -1,0 +1,389 @@
+//===== Guild Hall ===========================================
+//= An account's hall of five buildings that turn monster materials into permanent bonuses for all its characters
+//= (DESIGN.md). The Quartermaster takes materials as Supplies for one building, and each building has 20 levels,
+//= each adding a bonus. Each account keeps its own hall. The hall is guild_hall, a copy of a War of Emperium castle
+//= (deploy/maps.py), reached through the Hall Porter in each act's camp or with @hall, and left by its waypoint
+//= stone.
+//= hall_supplies.txt, written by deploy/hall/build.py, says what each material is worth and which building it feeds.
+//============================================================
+
+guild_hall	mapflag	town
+guild_hall	mapflag	nobranch
+guild_hall	mapflag	nomemo
+guild_hall	mapflag	noteleport
+guild_hall	mapflag	nosave	SavePoint
+
+-	script	Guild Hall	-1,{
+	end;
+
+OnInit:
+	setarray .Names$, "Forge", "Alchemy Lab", "Barracks", "Arcanum", "Storehouse";
+	// Supplies for each level, 1 to 20
+	setarray .Cost, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000, 5000, 6200, 7600, 9200, 11000, 13000,
+		15500, 18500, 22000, 26000;
+	// The bonuses, by name. In .Text$, # is the amount. Those marked (coming soon) are counted but do nothing yet.
+	// OnPCStatCalcEvent and the F_HallTotal calls use their positions, so new ones go at the end.
+	setarray .Stat$, "STR", "AGI", "VIT", "INT", "DEX", "LUK", "ATK", "MATK", "CRIT", "HIT", "REFINE", "FORGE",
+		"POTION", "REGEN", "BREW", "POISON", "BLEED", "CURSE", "STUN", "FREEZE", "STONE", "SILENCE", "SLEEP", "HP",
+		"MELEE", "RANGED", "MONSTER", "PD", "SPCOST", "CAST", "HEAL", "CARD", "WEIGHT", "FIND", "STEAL", "TAB",
+		"UNBREAKW", "UNBREAKA", "OVERFLOW";
+	setarray .Text$, "+# STR", "+# AGI", "+# VIT", "+# INT", "+# DEX", "+# LUK", "+#% ATK", "+#% MATK",
+		"+#% critical damage", "+# HIT", "+#% refine success (coming soon)", "+#% forging success (coming soon)",
+		"+#% potion healing", "+#% HP and SP regen", "+#% Prepare Potion success (coming soon)",
+		"+#% poison resistance", "+#% bleeding resistance", "+#% curse resistance", "+#% stun resistance",
+		"+#% freeze resistance", "+#% stone curse resistance", "+#% silence resistance", "+#% sleep resistance",
+		"+#% Max HP", "-#% melee damage taken", "-#% ranged damage taken", "-#% damage taken from monsters",
+		"+# Perfect Dodge", "-#% SP cost", "-#% cast time", "+#% heal power", "+#% card drop chance",
+		"+# weight limit", "+#% Item Find", "+#% Steal success (coming soon)", "+# storage tab(s)",
+		"Weapon can't break", "Armor can't break", "Supplies past level 20 pay out as shards";
+	.Stats = getarraysize(.Stat$);
+	// .Level$[<building> * 20 + <level> - 1]: the level's bonuses, "<name> <amount>" separated by |.
+	setarray .Level$[0], "STR 1", "ATK 1", "REFINE 1", "DEX 1", "FORGE 2|CRIT 2", "ATK 1", "REFINE 1", "STR 1",
+		"HIT 5", "REFINE 1|FORGE 2|CRIT 2", "DEX 1", "ATK 1", "REFINE 1", "STR 1", "FORGE 3|CRIT 2", "ATK 1",
+		"DEX 1", "HIT 5", "REFINE 1", "UNBREAKW 1|ATK 1|CRIT 3";
+	setarray .Level$[20], "POTION 3", "VIT 1", "BREW 1", "POTION 3", "REGEN 3|POISON 10", "INT 1", "BREW 1",
+		"POTION 3", "BLEED 10", "BREW 2|POTION 3|REGEN 3", "VIT 1", "CURSE 10", "BREW 1", "POTION 3", "INT 1|REGEN 3",
+		"POISON 10", "BREW 2", "POTION 3", "BLEED 10", "BREW 3|POTION 2|REGEN 3";
+	setarray .Level$[40], "VIT 1", "HP 1", "MELEE 1", "STUN 10", "PD 1|HP 1", "AGI 1", "RANGED 1", "FREEZE 10",
+		"HP 1", "MONSTER 1|PD 1|MELEE 1", "VIT 1", "STONE 10", "RANGED 1", "HP 1", "AGI 1|PD 1", "STUN 10",
+		"MELEE 1", "HP 1", "RANGED 1", "UNBREAKA 1|MONSTER 1|HP 1";
+	setarray .Level$[60], "INT 1", "MATK 1", "SPCOST 1", "HEAL 2", "CARD 5|DEX 1", "SILENCE 10", "CAST 1",
+		"MATK 1", "SLEEP 10", "CARD 5|SPCOST 1|HEAL 2", "INT 1", "CAST 1", "MATK 1", "SPCOST 1", "CARD 5|DEX 1",
+		"HEAL 2", "CAST 1", "SILENCE 10", "MATK 1", "CARD 5|SPCOST 2|CAST 1|HEAL 4";
+	setarray .Level$[80], "WEIGHT 100", "LUK 1", "FIND 1", "TAB 1", "WEIGHT 100|FIND 1", "LUK 1", "STEAL 2",
+		"WEIGHT 100", "FIND 1", "TAB 1|WEIGHT 200|STEAL 2", "LUK 1", "FIND 1", "WEIGHT 100", "STEAL 2", "FIND 1|LUK 1",
+		"TAB 1", "WEIGHT 200", "FIND 1", "STEAL 2", "FIND 1|WEIGHT 200|OVERFLOW 1";
+	// .Tot[(<building> * 21 + <level>) * .Stats + <stat>]: each bonus's total at each level, 0 to 20.
+	freeloop(1);
+	for (.@b = 0; .@b < 5; .@b++) {
+		for (.@lv = 1; .@lv <= 20; .@lv++) {
+			.@at = (.@b * 21 + .@lv) * .Stats;
+			for (.@s = 0; .@s < .Stats; .@s++)
+				.Tot[.@at + .@s] = .Tot[.@at - .Stats + .@s];
+			explode(.@part$, .Level$[.@b * 20 + .@lv - 1], "|");
+			for (.@p = 0; .@p < getarraysize(.@part$); .@p++) {
+				explode(.@kv$, .@part$[.@p], " ");
+				.@s = inarray(.Stat$, .@kv$[0]);
+				if (.@s < 0)
+					debugmes "Guild Hall: unknown bonus " + .@kv$[0];
+				else
+					.Tot[.@at + .@s] += atoi(.@kv$[1]);
+			}
+		}
+	}
+	freeloop(0);
+	// The Storehouse's extra storage tabs (conf/import/inter_server.yml), each a copy of the storage table.
+	for (.@i = 1; .@i <= 3; .@i++)
+		query_sql "CREATE TABLE IF NOT EXISTS `hall_storage" + .@i + "` LIKE `storage`";
+	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
+	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
+	end;
+
+// Like an item script: every building's bonuses at the account's levels.
+OnPCStatCalcEvent:
+	for (.@b = 0; .@b < 5; .@b++) {
+		if (#HallLv[.@b] <= 0)
+			continue;
+		.@at = (.@b * 21 + #HallLv[.@b]) * .Stats;
+		for (.@s = 0; .@s < .Stats; .@s++)
+			.@t[.@s] += .Tot[.@at + .@s];
+	}
+	if (!getarraysize(.@t))
+		end;
+	setarray .@stat, bStr, bAgi, bVit, bInt, bDex, bLuk;
+	for (.@i = 0; .@i < 6; .@i++)
+		bonus .@stat[.@i], .@t[.@i];
+	bonus bAtkRate, .@t[6];
+	bonus bMatkRate, .@t[7];
+	bonus bCritAtkRate, .@t[8];
+	bonus bHit, .@t[9];
+	bonus bAddItemHealRate, .@t[12];
+	bonus bHPrecovRate, .@t[13];
+	bonus bSPrecovRate, .@t[13];
+	setarray .@eff, Eff_Poison, Eff_Bleeding, Eff_Curse, Eff_Stun, Eff_Freeze, Eff_Stone, Eff_Silence, Eff_Sleep;
+	for (.@i = 0; .@i < 8; .@i++)
+		bonus2 bResEff, .@eff[.@i], .@t[15 + .@i] * 100;
+	bonus bMaxHPrate, .@t[23];
+	bonus bNearAtkDef, .@t[24];
+	bonus bLongAtkDef, .@t[25];
+	bonus2 bSubRace, RC_All, .@t[26];
+	bonus bFlee2, .@t[27];
+	bonus bUseSPrate, -.@t[28];
+	bonus bCastrate, -.@t[29];
+	bonus bHealPower, .@t[30];
+	bonus bAddMaxWeight, .@t[32] * 10;	// in tenths
+	if (.@t[36])
+		bonus bUnbreakableWeapon;
+	if (.@t[37])
+		bonus bUnbreakableArmor;
+	end;
+
+// The Arcanum's card bonus: one more roll at each of the monster's cards, at the bonus's percent of that card's own
+// chance.
+OnNPCKillEvent:
+	.@card = callfunc("F_HallTotal", 3, 31);
+	if (!.@card)
+		end;
+	// getunitdata returns nothing when it finds the monster, so check the cell it filled in instead.
+	getunitdata killedgid, .@unit;
+	if (.@unit[UMOB_X] == 0 && .@unit[UMOB_Y] == 0)
+		end;
+	getmobdrops(killedrid);
+	for (.@i = 0; .@i < $@MobDrop_count; .@i++) {
+		// The card's own chance (per 10,000, with the server's card rates already applied) times the bonus (percent).
+		if (getiteminfo($@MobDrop_item[.@i], ITEMINFO_TYPE) == IT_CARD
+			&& rand(1000000) < $@MobDrop_rate[.@i] * .@card)
+			makeitem $@MobDrop_item[.@i], 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y];
+	}
+	end;
+
+OnHallCommand:
+	if (isdead()) {
+		dispbottom "You can't go to the Guild Hall while dead.";
+		end;
+	}
+	if (getstatus(SC_JAILED) || getmapflag(strcharinfo(3), mf_nowarp)
+		|| getmapflag(strcharinfo(3), mf_noteleport)) {
+		dispbottom "You can't go to the Guild Hall from here.";
+		end;
+	}
+	warp "guild_hall", 244, 6;
+	end;
+
+// @sethall <building 1-5> <level 0-20>, for testing.
+OnSetHall:
+	.@b = atoi(.@atcmd_parameters$[0]) - 1;
+	.@lv = atoi(.@atcmd_parameters$[1]);
+	if (.@atcmd_numparameters != 2 || .@b < 0 || .@b > 4 || .@lv < 0 || .@lv > 20) {
+		dispbottom "Usage: @sethall <building 1-5: Forge, Alchemy Lab, Barracks, Arcanum, Storehouse> <level 0-20>";
+		end;
+	}
+	#HallLv[.@b] = .@lv;
+	#HallSup[.@b] = 0;
+	recalculatestat;
+	dispbottom .Names$[.@b] + " set to level " + .@lv + ".";
+	end;
+}
+
+// F_HallTotal <building>, <stat>: the total of a bonus (an index in the Guild Hall's .Stat$) from the building at the
+// account's level.
+function	script	F_HallTotal	{
+	.@lv = #HallLv[getarg(0)];
+	return getelementofarray(getvariableofnpc(.Tot, "Guild Hall"),
+		(getarg(0) * 21 + .@lv) * getvariableofnpc(.Stats, "Guild Hall") + getarg(1));
+}
+
+// F_HallFind: the Storehouse's Item Find (npc/custom/loot.txt).
+function	script	F_HallFind	{
+	return callfunc("F_HallTotal", 4, 33);
+}
+
+// F_HallLevelText <building>, <level>: that level's bonuses, as text.
+function	script	F_HallLevelText	{
+	explode(.@part$, getelementofarray(getvariableofnpc(.Level$, "Guild Hall"), getarg(0) * 20 + getarg(1) - 1), "|");
+	for (.@p = 0; .@p < getarraysize(.@part$); .@p++) {
+		explode(.@kv$, .@part$[.@p], " ");
+		.@s = inarray(getvariableofnpc(.Stat$, "Guild Hall"), .@kv$[0]);
+		.@text$[.@p] = replacestr(getelementofarray(getvariableofnpc(.Text$, "Guild Hall"), .@s), "#", .@kv$[1]);
+	}
+	return implode(.@text$, ", ");
+}
+
+// F_HallWeekly: this week's requested material, worth double. Weeks start on Monday at 00:00 UTC.
+function	script	F_HallWeekly	{
+	// The requests are the common materials (worth 1 or 5), in an order that jumps around.
+	for (.@i = 0; .@i < getarraysize($@HallMats); .@i++)
+		if ($@HallValue[$@HallMats[.@i]] <= 5)
+			.@common[getarraysize(.@common)] = $@HallMats[.@i];
+	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// 1 January 1970 was a Thursday
+	return .@common[.@week * 7919 % getarraysize(.@common)];
+}
+
+// F_HallAdd <building>, <supplies>: adds Supplies to the attached player's account and raises the building's level as
+// far as they reach. Past level 20, a building's Supplies go to the Storehouse, and past the Storehouse's level 20 each
+// 1,000 Supplies pays out a shard.
+function	script	F_HallAdd	{
+	.@b = getarg(0);
+	#HallSup[.@b] += getarg(1);
+	.@name$ = getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b);
+	while (#HallLv[.@b] < 20) {
+		.@cost = getelementofarray(getvariableofnpc(.Cost, "Guild Hall"), #HallLv[.@b]);
+		if (#HallSup[.@b] < .@cost)
+			break;
+		#HallSup[.@b] -= .@cost;
+		#HallLv[.@b]++;
+		.@raised = 1;
+		mes "^0055AAThe " + .@name$ + " is now level " + #HallLv[.@b] + ": "
+			+ callfunc("F_HallLevelText", .@b, #HallLv[.@b]) + ".^000000";
+		if (#HallLv[.@b] == 20)
+			announce strcharinfo(0) + "'s " + .@name$ + " has reached level 20!", bc_all, 0x66CCFF;
+	}
+	if (#HallLv[.@b] >= 20 && #HallSup[.@b] > 0) {
+		.@over = #HallSup[.@b];
+		#HallSup[.@b] = 0;
+		if (.@b != 4)
+			callfunc "F_HallAdd", 4, .@over;
+		else {
+			#HallSup[4] = .@over % 1000;
+			// Awakening, Growth, Turmoil, Ascension or Radiant Shard, the rarer ones less often
+			for (.@i = 0; .@i < .@over / 1000; .@i++) {
+				.@r = rand(100);
+				.@shard = .@r < 50 ? 60001 : (.@r < 75 ? 60002 : (.@r < 90 ? 60004 : (.@r < 97 ? 60003 : 60005)));
+				getitem .@shard, 1;
+			}
+		}
+	}
+	if (.@raised)
+		recalculatestat;
+	return;
+}
+
+// F_HallSummary <building>: the building's level, Supplies and bonuses so far, as dialog lines.
+function	script	F_HallSummary	{
+	.@b = getarg(0);
+	.@lv = #HallLv[.@b];
+	mes "^0055AA" + getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b) + "^000000: level " + .@lv
+		+ (.@lv < 20 ? ", " + callfunc("F_InsertComma", #HallSup[.@b]) + " / "
+			+ callfunc("F_InsertComma", getelementofarray(getvariableofnpc(.Cost, "Guild Hall"), .@lv))
+			+ " Supplies to level " + (.@lv + 1) : " (the highest)");
+	if (.@lv < 20)
+		mes "Next: " + callfunc("F_HallLevelText", .@b, .@lv + 1) + ".";
+	return;
+}
+
+guild_hall,243,48,4	script	Quartermaster	4_M_KNIGHT_GOLD,{
+	freeloop(1);
+	.@weekly = callfunc("F_HallWeekly");
+	mes "[Quartermaster]";
+	mes "Welcome to your hall. Bring me what the monsters leave behind, and I'll put it to work.";
+	mes "This week I'm short of ^0055AA" + getitemname(.@weekly) + "^000000: it counts double.";
+	next;
+	switch (select("Donate materials:How is the hall coming along?:How does this work?:Never mind")) {
+	case 1:
+		break;
+	case 2:
+		mes "[Quartermaster]";
+		for (.@b = 0; .@b < 5; .@b++)
+			callfunc "F_HallSummary", .@b;
+		close;
+	case 3:
+		mes "[Quartermaster]";
+		mes "Each material feeds one building: metal and stone go to the Forge; plants and bottles to the Alchemy Lab; "
+			+ "hides, bones and scales to the Barracks; gems and magic to the Arcanum; and everything else to the "
+			+ "Storehouse.";
+		next;
+		mes "[Quartermaster]";
+		mes "The rarer a material, the more Supplies it's worth. Anything can go to the Storehouse at half its worth.";
+		mes "Every level adds a bonus for all of your characters, and the stewards in each wing can tell you more.";
+		close;
+	default:
+		close;
+	}
+	for (.@b = 0; .@b < 5; .@b++)
+		.@menu$[.@b] = getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b) + " (level " + #HallLv[.@b]
+			+ ")";
+	.@b = select(implode(.@menu$, ":") + ":Never mind") - 1;
+	if (.@b == 5)
+		close;
+	clear;
+	.@name$ = getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b);
+	deletearray .@menu$;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = @inventorylist_id[.@i];
+		.@v = $@HallValue[.@id];
+		if (!.@v || inarray(.@ids, .@id) >= 0)
+			continue;
+		// Another building's material can only go to the Storehouse, at half its worth, rounded up for the whole stack.
+		.@half = $@HallBuilding[.@id] != .@b;
+		if (.@half && .@b != 4)
+			continue;
+		if (.@id == .@weekly)
+			.@v *= 2;
+		.@amount = countitem(.@id);
+		.@ids[.@n] = .@id;
+		.@each[.@n] = .@v;
+		.@halves[.@n] = .@half;
+		.@worth = .@half ? (.@v * .@amount + 1) / 2 : .@v * .@amount;
+		.@menu$[.@n + 1] = getitemname(.@id) + " x" + .@amount + " (" + callfunc("F_InsertComma", .@worth) + ")";
+		.@total += .@worth;
+		.@n++;
+	}
+	mes "[Quartermaster]";
+	if (!.@n) {
+		mes "You're carrying nothing the " + .@name$ + " can use.";
+		close;
+	}
+	callfunc "F_HallSummary", .@b;
+	mes "What will you give? (Supplies are in parentheses.)";
+	.@menu$[0] = "Everything (" + callfunc("F_InsertComma", .@total) + ")";
+	.@pick = select(implode(.@menu$, ":") + ":Never mind") - 1;
+	if (.@pick > .@n)
+		close;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@pick && .@i != .@pick - 1)
+			continue;
+		// Counted again, in case the bag changed while the menu was open.
+		.@have = countitem(.@ids[.@i]);
+		.@gain += .@halves[.@i] ? (.@each[.@i] * .@have + 1) / 2 : .@each[.@i] * .@have;
+		delitem .@ids[.@i], .@have;
+	}
+	next;
+	mes "[Quartermaster]";
+	mes "That's " + callfunc("F_InsertComma", .@gain) + " Supplies for the " + .@name$ + ". Much obliged.";
+	callfunc "F_HallAdd", .@b, .@gain;
+	close;
+}
+
+// The buildings' stewards: each shows its building's bonuses so far. The Storehouse's also opens its storage tabs.
+-	script	HallSteward	-1,{
+	.@b = atoi(strnpcinfo(2));
+	mes "[" + strnpcinfo(1) + "]";
+	callfunc "F_HallSummary", .@b;
+	if (#HallLv[.@b]) {
+		mes "So far:";
+		for (.@s = 0; .@s < getvariableofnpc(.Stats, "Guild Hall"); .@s++) {
+			.@v = callfunc("F_HallTotal", .@b, .@s);
+			if (.@v)
+				mes "- " + replacestr(getelementofarray(getvariableofnpc(.Text$, "Guild Hall"), .@s), "#", .@v);
+		}
+	}
+	.@tabs = callfunc("F_HallTotal", 4, 35);
+	if (.@b != 4 || !.@tabs)
+		close;
+	next;
+	for (.@i = 0; .@i < 3; .@i++)
+		.@menu$[.@i] = .@i < .@tabs ? "Storage tab " + (.@i + 1) : "";
+	.@pick = select(implode(.@menu$, ":") + ":Never mind");
+	if (.@pick > 3)
+		close;
+	close2;
+	openstorage2 .@pick, STOR_MODE_ALL;
+	end;
+}
+
+guild_hall,272,42,4	duplicate(HallSteward)	Forge Master#0	4_M_JOB_BLACKSMITH
+guild_hall,272,18,4	duplicate(HallSteward)	Alchemist#1	4_M_ALCHE_A
+guild_hall,212,42,4	duplicate(HallSteward)	Drill Sergeant#2	4_M_JOB_KNIGHT1
+guild_hall,212,18,4	duplicate(HallSteward)	Archmage#3	4_M_SAGE_C
+guild_hall,212,86,4	duplicate(HallSteward)	Storekeeper#4	1_M_MERCHANT
+
+// The way in: a porter beside each camp's waypoint stone, clicked rather than walked into, so nobody crossing the camp
+// ends up in the hall by accident. The hall's own waypoint stone is the way out.
+-	script	HallPorter	-1,{
+	mes "[Hall Porter]";
+	mes "Your Guild Hall is just through here. Shall I take you?";
+	if (select("Go to the Guild Hall:Not now") == 2)
+		close;
+	close2;
+	warp "guild_hall", 244, 6;
+	end;
+}
+
+a1_camp,62,132,4	duplicate(HallPorter)	Hall Porter#1	4_M_KNIGHT_GOLD
+a2_camp,331,206,4	duplicate(HallPorter)	Hall Porter#2	4_M_KNIGHT_GOLD
+a3_camp,133,82,4	duplicate(HallPorter)	Hall Porter#3	4_M_KNIGHT_GOLD
+a4_camp,186,186,4	duplicate(HallPorter)	Hall Porter#4	4_M_KNIGHT_GOLD
+a5_camp,98,159,4	duplicate(HallPorter)	Hall Porter#5	4_M_KNIGHT_GOLD
+
+guild_hall,240,10,4	duplicate(Waypoint)	Waypoint#-1	1_JOURNEY_STONE_F

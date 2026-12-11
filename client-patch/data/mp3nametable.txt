@@ -1557,4 +1557,5 @@ xm_town.rsw#bgm\\59.mp3#
 xm_fild01.rsw#bgm\\55.mp3#
 xm_toy01.rsw#bgm\\58.mp3#
 xm_toy02.rsw#bgm\\58.mp3#
+guild_hall.rsw#bgm\\66.mp3#
 // --- End of custom maps ---

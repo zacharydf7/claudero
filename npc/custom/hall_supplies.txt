@@ -1,0 +1,229 @@
+//===== Guild Hall supplies ==================================
+//= Written by deploy/hall/build.py: what each material is worth in Supplies and which building it feeds
+//= (npc/custom/hall.txt). Don't edit it; rerun the script after changing spawns, drops or BUILDINGS.
+//============================================================
+
+-	script	Hall Supplies	-1,{
+	end;
+
+OnInit:
+	// $@HallBuilding[<item>]: 0 Forge, 1 Alchemy Lab, 2 Barracks, 3 Arcanum, 4 Storehouse.
+	// $@HallValue[<item>]: Supplies for one. $@HallMats: every material, by item ID.
+	setarray $@HallMats, 703, 704, 705, 706, 707, 709, 710, 711, 713, 714, 715, 716, 718, 719,
+		720, 722, 724, 725, 727, 731, 732, 733, 739, 743, 749, 752, 754, 756,
+		757, 901, 903, 904, 905, 906, 907, 908, 909, 914, 916, 917, 918, 920,
+		921, 924, 926, 929, 930, 932, 935, 936, 937, 938, 939, 940, 941, 943,
+		944, 945, 948, 949, 953, 954, 955, 958, 962, 967, 969, 970, 971, 972,
+		979, 984, 985, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000,
+		1001, 1002, 1003, 1005, 1009, 1010, 1011, 1012, 1013, 1014, 1019, 1020, 1021, 1025,
+		1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1042, 1049, 1054, 1056, 1059,
+		1064, 1066, 1067, 1068, 1094, 1096, 1098, 1099, 7003, 7005, 7006, 7009, 7010, 7012,
+		7014, 7019, 7023, 7033, 7035, 7043, 7049, 7053, 7054, 7063, 7064, 7066, 7067, 7068,
+		7069, 7070, 7072, 7096, 7097, 7098, 7107, 7115, 7116, 7117, 7120, 7122, 7123, 7125,
+		7155, 7158, 7159, 7165, 7166, 7171, 7172, 7174, 7175, 7182, 7186, 7193, 7194, 7195,
+		7196, 7198, 7200, 7206, 7207, 7208, 7209, 7210, 7212, 7214, 7216, 7218, 7219, 7221,
+		7222, 7223, 7267, 7289, 7316, 7326, 7345, 7347, 7446, 7447, 7477, 7510, 7511, 7561,
+		7565, 7751, 7752, 7753, 11002;
+	$@HallBuilding[703] = 1;	$@HallValue[703] = 25;
+	$@HallBuilding[704] = 1;	$@HallValue[704] = 25;
+	$@HallBuilding[705] = 1;	$@HallValue[705] = 1;
+	$@HallBuilding[706] = 1;	$@HallValue[706] = 25;
+	$@HallBuilding[707] = 1;	$@HallValue[707] = 5;
+	$@HallBuilding[709] = 1;	$@HallValue[709] = 25;
+	$@HallBuilding[710] = 1;	$@HallValue[710] = 25;
+	$@HallBuilding[711] = 1;	$@HallValue[711] = 5;
+	$@HallBuilding[713] = 1;	$@HallValue[713] = 1;
+	$@HallBuilding[714] = 3;	$@HallValue[714] = 100;
+	$@HallBuilding[715] = 3;	$@HallValue[715] = 1;
+	$@HallBuilding[716] = 3;	$@HallValue[716] = 1;
+	$@HallBuilding[718] = 3;	$@HallValue[718] = 1;
+	$@HallBuilding[719] = 3;	$@HallValue[719] = 25;
+	$@HallBuilding[720] = 3;	$@HallValue[720] = 25;
+	$@HallBuilding[722] = 3;	$@HallValue[722] = 5;
+	$@HallBuilding[724] = 3;	$@HallValue[724] = 5;
+	$@HallBuilding[725] = 3;	$@HallValue[725] = 100;
+	$@HallBuilding[727] = 3;	$@HallValue[727] = 25;
+	$@HallBuilding[731] = 3;	$@HallValue[731] = 100;
+	$@HallBuilding[732] = 3;	$@HallValue[732] = 25;
+	$@HallBuilding[733] = 3;	$@HallValue[733] = 5;
+	$@HallBuilding[739] = 4;	$@HallValue[739] = 5;
+	$@HallBuilding[743] = 4;	$@HallValue[743] = 25;
+	$@HallBuilding[749] = 1;	$@HallValue[749] = 5;
+	$@HallBuilding[752] = 4;	$@HallValue[752] = 25;
+	$@HallBuilding[754] = 4;	$@HallValue[754] = 100;
+	$@HallBuilding[756] = 0;	$@HallValue[756] = 5;
+	$@HallBuilding[757] = 0;	$@HallValue[757] = 1;
+	$@HallBuilding[901] = 4;	$@HallValue[901] = 1;
+	$@HallBuilding[903] = 2;	$@HallValue[903] = 1;
+	$@HallBuilding[904] = 2;	$@HallValue[904] = 1;
+	$@HallBuilding[905] = 1;	$@HallValue[905] = 1;
+	$@HallBuilding[906] = 2;	$@HallValue[906] = 1;
+	$@HallBuilding[907] = 1;	$@HallValue[907] = 1;
+	$@HallBuilding[908] = 1;	$@HallValue[908] = 1;
+	$@HallBuilding[909] = 4;	$@HallValue[909] = 1;
+	$@HallBuilding[914] = 4;	$@HallValue[914] = 1;
+	$@HallBuilding[916] = 4;	$@HallValue[916] = 1;
+	$@HallBuilding[917] = 2;	$@HallValue[917] = 1;
+	$@HallBuilding[918] = 2;	$@HallValue[918] = 1;
+	$@HallBuilding[920] = 2;	$@HallValue[920] = 1;
+	$@HallBuilding[921] = 1;	$@HallValue[921] = 1;
+	$@HallBuilding[924] = 1;	$@HallValue[924] = 1;
+	$@HallBuilding[926] = 2;	$@HallValue[926] = 1;
+	$@HallBuilding[929] = 2;	$@HallValue[929] = 1;
+	$@HallBuilding[930] = 4;	$@HallValue[930] = 1;
+	$@HallBuilding[932] = 2;	$@HallValue[932] = 1;
+	$@HallBuilding[935] = 2;	$@HallValue[935] = 1;
+	$@HallBuilding[936] = 2;	$@HallValue[936] = 1;
+	$@HallBuilding[937] = 1;	$@HallValue[937] = 1;
+	$@HallBuilding[938] = 1;	$@HallValue[938] = 1;
+	$@HallBuilding[939] = 1;	$@HallValue[939] = 1;
+	$@HallBuilding[940] = 2;	$@HallValue[940] = 1;
+	$@HallBuilding[941] = 4;	$@HallValue[941] = 1;
+	$@HallBuilding[943] = 2;	$@HallValue[943] = 1;
+	$@HallBuilding[944] = 0;	$@HallValue[944] = 1;
+	$@HallBuilding[945] = 1;	$@HallValue[945] = 1;
+	$@HallBuilding[948] = 2;	$@HallValue[948] = 1;
+	$@HallBuilding[949] = 2;	$@HallValue[949] = 1;
+	$@HallBuilding[953] = 0;	$@HallValue[953] = 1;
+	$@HallBuilding[954] = 2;	$@HallValue[954] = 1;
+	$@HallBuilding[955] = 2;	$@HallValue[955] = 1;
+	$@HallBuilding[958] = 2;	$@HallValue[958] = 1;
+	$@HallBuilding[962] = 2;	$@HallValue[962] = 1;
+	$@HallBuilding[967] = 2;	$@HallValue[967] = 1;
+	$@HallBuilding[969] = 0;	$@HallValue[969] = 100;
+	$@HallBuilding[970] = 1;	$@HallValue[970] = 25;
+	$@HallBuilding[971] = 1;	$@HallValue[971] = 25;
+	$@HallBuilding[972] = 1;	$@HallValue[972] = 25;
+	$@HallBuilding[979] = 1;	$@HallValue[979] = 100;
+	$@HallBuilding[984] = 0;	$@HallValue[984] = 5;
+	$@HallBuilding[985] = 0;	$@HallValue[985] = 5;
+	$@HallBuilding[990] = 3;	$@HallValue[990] = 25;
+	$@HallBuilding[991] = 3;	$@HallValue[991] = 5;
+	$@HallBuilding[992] = 3;	$@HallValue[992] = 5;
+	$@HallBuilding[993] = 3;	$@HallValue[993] = 5;
+	$@HallBuilding[994] = 3;	$@HallValue[994] = 5;
+	$@HallBuilding[995] = 3;	$@HallValue[995] = 5;
+	$@HallBuilding[996] = 3;	$@HallValue[996] = 25;
+	$@HallBuilding[997] = 3;	$@HallValue[997] = 25;
+	$@HallBuilding[998] = 0;	$@HallValue[998] = 5;
+	$@HallBuilding[999] = 0;	$@HallValue[999] = 5;
+	$@HallBuilding[1000] = 3;	$@HallValue[1000] = 5;
+	$@HallBuilding[1001] = 3;	$@HallValue[1001] = 5;
+	$@HallBuilding[1002] = 0;	$@HallValue[1002] = 5;
+	$@HallBuilding[1003] = 0;	$@HallValue[1003] = 5;
+	$@HallBuilding[1005] = 0;	$@HallValue[1005] = 25;
+	$@HallBuilding[1009] = 3;	$@HallValue[1009] = 25;
+	$@HallBuilding[1010] = 0;	$@HallValue[1010] = 25;
+	$@HallBuilding[1011] = 0;	$@HallValue[1011] = 25;
+	$@HallBuilding[1012] = 2;	$@HallValue[1012] = 1;
+	$@HallBuilding[1013] = 2;	$@HallValue[1013] = 1;
+	$@HallBuilding[1014] = 2;	$@HallValue[1014] = 1;
+	$@HallBuilding[1019] = 1;	$@HallValue[1019] = 1;
+	$@HallBuilding[1020] = 2;	$@HallValue[1020] = 1;
+	$@HallBuilding[1021] = 2;	$@HallValue[1021] = 1;
+	$@HallBuilding[1025] = 4;	$@HallValue[1025] = 1;
+	$@HallBuilding[1031] = 2;	$@HallValue[1031] = 1;
+	$@HallBuilding[1032] = 1;	$@HallValue[1032] = 1;
+	$@HallBuilding[1033] = 1;	$@HallValue[1033] = 1;
+	$@HallBuilding[1034] = 2;	$@HallValue[1034] = 1;
+	$@HallBuilding[1035] = 2;	$@HallValue[1035] = 1;
+	$@HallBuilding[1036] = 2;	$@HallValue[1036] = 1;
+	$@HallBuilding[1037] = 2;	$@HallValue[1037] = 5;
+	$@HallBuilding[1038] = 2;	$@HallValue[1038] = 1;
+	$@HallBuilding[1039] = 2;	$@HallValue[1039] = 1;
+	$@HallBuilding[1042] = 2;	$@HallValue[1042] = 1;
+	$@HallBuilding[1049] = 4;	$@HallValue[1049] = 25;
+	$@HallBuilding[1054] = 4;	$@HallValue[1054] = 1;
+	$@HallBuilding[1056] = 0;	$@HallValue[1056] = 1;
+	$@HallBuilding[1059] = 4;	$@HallValue[1059] = 1;
+	$@HallBuilding[1064] = 4;	$@HallValue[1064] = 1;
+	$@HallBuilding[1066] = 1;	$@HallValue[1066] = 1;
+	$@HallBuilding[1067] = 1;	$@HallValue[1067] = 1;
+	$@HallBuilding[1068] = 1;	$@HallValue[1068] = 1;
+	$@HallBuilding[1094] = 4;	$@HallValue[1094] = 1;
+	$@HallBuilding[1096] = 2;	$@HallValue[1096] = 1;
+	$@HallBuilding[1098] = 0;	$@HallValue[1098] = 5;
+	$@HallBuilding[1099] = 4;	$@HallValue[1099] = 5;
+	$@HallBuilding[7003] = 2;	$@HallValue[7003] = 1;
+	$@HallBuilding[7005] = 2;	$@HallValue[7005] = 1;
+	$@HallBuilding[7006] = 2;	$@HallValue[7006] = 1;
+	$@HallBuilding[7009] = 2;	$@HallValue[7009] = 1;
+	$@HallBuilding[7010] = 2;	$@HallValue[7010] = 1;
+	$@HallBuilding[7012] = 1;	$@HallValue[7012] = 1;
+	$@HallBuilding[7014] = 4;	$@HallValue[7014] = 25;
+	$@HallBuilding[7019] = 3;	$@HallValue[7019] = 100;
+	$@HallBuilding[7023] = 0;	$@HallValue[7023] = 100;
+	$@HallBuilding[7033] = 1;	$@HallValue[7033] = 1;
+	$@HallBuilding[7035] = 4;	$@HallValue[7035] = 1;
+	$@HallBuilding[7043] = 0;	$@HallValue[7043] = 5;
+	$@HallBuilding[7049] = 0;	$@HallValue[7049] = 1;
+	$@HallBuilding[7053] = 2;	$@HallValue[7053] = 1;
+	$@HallBuilding[7054] = 4;	$@HallValue[7054] = 1;
+	$@HallBuilding[7063] = 2;	$@HallValue[7063] = 1;
+	$@HallBuilding[7064] = 2;	$@HallValue[7064] = 1;
+	$@HallBuilding[7066] = 3;	$@HallValue[7066] = 1;
+	$@HallBuilding[7067] = 0;	$@HallValue[7067] = 5;
+	$@HallBuilding[7068] = 1;	$@HallValue[7068] = 1;
+	$@HallBuilding[7069] = 0;	$@HallValue[7069] = 1;
+	$@HallBuilding[7070] = 2;	$@HallValue[7070] = 5;
+	$@HallBuilding[7072] = 0;	$@HallValue[7072] = 5;
+	$@HallBuilding[7096] = 0;	$@HallValue[7096] = 1;
+	$@HallBuilding[7097] = 3;	$@HallValue[7097] = 1;
+	$@HallBuilding[7098] = 0;	$@HallValue[7098] = 1;
+	$@HallBuilding[7107] = 2;	$@HallValue[7107] = 1;
+	$@HallBuilding[7115] = 2;	$@HallValue[7115] = 1;
+	$@HallBuilding[7116] = 2;	$@HallValue[7116] = 1;
+	$@HallBuilding[7117] = 3;	$@HallValue[7117] = 100;
+	$@HallBuilding[7120] = 0;	$@HallValue[7120] = 1;
+	$@HallBuilding[7122] = 2;	$@HallValue[7122] = 1;
+	$@HallBuilding[7123] = 2;	$@HallValue[7123] = 1;
+	$@HallBuilding[7125] = 2;	$@HallValue[7125] = 1;
+	$@HallBuilding[7155] = 2;	$@HallValue[7155] = 1;
+	$@HallBuilding[7158] = 1;	$@HallValue[7158] = 1;
+	$@HallBuilding[7159] = 2;	$@HallValue[7159] = 1;
+	$@HallBuilding[7165] = 4;	$@HallValue[7165] = 1;
+	$@HallBuilding[7166] = 4;	$@HallValue[7166] = 1;
+	$@HallBuilding[7171] = 2;	$@HallValue[7171] = 1;
+	$@HallBuilding[7172] = 2;	$@HallValue[7172] = 1;
+	$@HallBuilding[7174] = 4;	$@HallValue[7174] = 5;
+	$@HallBuilding[7175] = 4;	$@HallValue[7175] = 5;
+	$@HallBuilding[7182] = 1;	$@HallValue[7182] = 5;
+	$@HallBuilding[7186] = 1;	$@HallValue[7186] = 1;
+	$@HallBuilding[7193] = 1;	$@HallValue[7193] = 1;
+	$@HallBuilding[7194] = 1;	$@HallValue[7194] = 1;
+	$@HallBuilding[7195] = 4;	$@HallValue[7195] = 1;
+	$@HallBuilding[7196] = 4;	$@HallValue[7196] = 1;
+	$@HallBuilding[7198] = 1;	$@HallValue[7198] = 1;
+	$@HallBuilding[7200] = 4;	$@HallValue[7200] = 1;
+	$@HallBuilding[7206] = 4;	$@HallValue[7206] = 5;
+	$@HallBuilding[7207] = 4;	$@HallValue[7207] = 1;
+	$@HallBuilding[7208] = 0;	$@HallValue[7208] = 1;
+	$@HallBuilding[7209] = 0;	$@HallValue[7209] = 1;
+	$@HallBuilding[7210] = 0;	$@HallValue[7210] = 1;
+	$@HallBuilding[7212] = 4;	$@HallValue[7212] = 1;
+	$@HallBuilding[7214] = 4;	$@HallValue[7214] = 1;
+	$@HallBuilding[7216] = 4;	$@HallValue[7216] = 1;
+	$@HallBuilding[7218] = 4;	$@HallValue[7218] = 1;
+	$@HallBuilding[7219] = 4;	$@HallValue[7219] = 1;
+	$@HallBuilding[7221] = 0;	$@HallValue[7221] = 1;
+	$@HallBuilding[7222] = 1;	$@HallValue[7222] = 1;
+	$@HallBuilding[7223] = 4;	$@HallValue[7223] = 1;
+	$@HallBuilding[7267] = 4;	$@HallValue[7267] = 5;
+	$@HallBuilding[7289] = 3;	$@HallValue[7289] = 1;
+	$@HallBuilding[7316] = 2;	$@HallValue[7316] = 1;
+	$@HallBuilding[7326] = 1;	$@HallValue[7326] = 1;
+	$@HallBuilding[7345] = 0;	$@HallValue[7345] = 1;
+	$@HallBuilding[7347] = 4;	$@HallValue[7347] = 1;
+	$@HallBuilding[7446] = 3;	$@HallValue[7446] = 5;
+	$@HallBuilding[7447] = 3;	$@HallValue[7447] = 5;
+	$@HallBuilding[7477] = 4;	$@HallValue[7477] = 100;
+	$@HallBuilding[7510] = 1;	$@HallValue[7510] = 5;
+	$@HallBuilding[7511] = 3;	$@HallValue[7511] = 1;
+	$@HallBuilding[7561] = 3;	$@HallValue[7561] = 1;
+	$@HallBuilding[7565] = 1;	$@HallValue[7565] = 1;
+	$@HallBuilding[7751] = 4;	$@HallValue[7751] = 1;
+	$@HallBuilding[7752] = 2;	$@HallValue[7752] = 1;
+	$@HallBuilding[7753] = 0;	$@HallValue[7753] = 1;
+	$@HallBuilding[11002] = 4;	$@HallValue[11002] = 25;
+	end;
+}

@@ -108,7 +108,10 @@ function	script	F_ActLevels	{
 	// script run (check_gotocount in conf/script_athena.conf).
 	freeloop(1);
 	.@id = atoi(strnpcinfo(2));
-	callsub S_Discover, .@id;
+	// The Guild Hall's stone (npc/custom/hall.txt), Waypoint#-1, can't be discovered; it only sends players to other
+	// waypoints.
+	if (.@id >= 0)
+		callsub S_Discover, .@id;
 	.@n = 0;
 	for (.@act = 1; .@act <= $@Acts; .@act++)
 		.@n += callfunc("F_Waypoints", .@act, 1, .@id, .@to, .@menu$, .@n);

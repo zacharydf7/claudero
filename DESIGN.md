@@ -306,6 +306,21 @@ in depth; a few starting points:
   December. Every card also counts toward +3% damage against each element the album has a card of, +5% against a
   size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item Find +1% for every 100 cards. The
   titles show only in the album and its announcements for now: showing them over characters needs a client patch.
+- Guild Hall (npc/custom/hall.txt): an account's hall of five buildings that turns spare monster materials into
+  bonuses for every character on the account. Legacy rewards playing anything, and the hall rewards farming particular
+  materials. The Quartermaster takes etc drops as Supplies for one building: metal and stone feed the Forge (STR, DEX,
+  ATK, critical damage, HIT, an unbreakable weapon); plants and bottles the Alchemy Lab (potion healing, regen, VIT,
+  INT, poison, bleeding and curse resistance); hides, bones and scales the Barracks (Max HP, VIT, AGI, Perfect Dodge,
+  damage taken, stun, freeze and stone curse resistance, unbreakable armor); gems and magic the Arcanum (INT, DEX,
+  MATK, SP cost, cast time, heal power, silence and sleep resistance, an extra chance at cards); and the rest the
+  Storehouse (weight, LUK, Item Find, three storage tabs). A material is worth 1 to 100 Supplies by its best drop rate
+  on our maps, and materials that NPC shops sell don't count. Anything can go to the Storehouse at half its worth, and
+  one common material a week counts double. Each building has 20 levels, about 150,000 Supplies in all, and each level
+  adds a bonus. A building's Supplies past level 20 go to the Storehouse, and once the Storehouse is also at level 20,
+  every 1,000 more pay out a shard. The hall is a copy of a War of Emperium castle, reached through the Hall Porter in
+  each camp or with @hall, and left by its waypoint stone. Each account keeps its own hall. Still to come: decorations
+  that grow with each building, a trophy room for the act bosses and MVPs, and refine, forging, Prepare Potion and
+  Steal success bonuses, which need source edits.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

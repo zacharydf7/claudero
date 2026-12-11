@@ -83,6 +83,7 @@ Thumbs.db
 !/conf/import/battle_conf.txt
 !/conf/import/login_conf.txt
 !/conf/import/groups.yml
+!/conf/import/inter_server.yml
 /conf/msg_conf/import
 
 # /lib
