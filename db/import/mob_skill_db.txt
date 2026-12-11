@@ -188,6 +188,12 @@
 31002,Pack Leader@NPC_SUMMONSLAVE,idle,196,4,10000,0,0,no,self,onspawn,0,1013,,,,,27,
 31002,Pack Leader@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,1013,,,,,27,
 
+// Act 1's side quests (db/import/mob_db.yml): the Den Thief brings three Smokies, and the Grave Warden curses and
+// strikes with undead power, like the Wraith.
+31081,Den Thief@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,1056,,,,,,
+31082,Grave Warden@NPC_CURSEATTACK,attack,181,1,500,800,5000,no,target,always,0,,,,,,,
+31082,Grave Warden@NPC_UNDEADATTACK,attack,347,1,500,500,5000,no,target,always,0,,,,,,,
+
 // Act 2's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
 // half HP, except the Sun King, who keeps calling Mummies while he has one or none.
 31003,Embalmer@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31074,,,,,,

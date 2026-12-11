@@ -30,6 +30,64 @@ QuestInfoList[90004] = {
 	Summary = "Moonlit Hollows"
 }
 
+-- Act 1's side quests (npc/custom/act1_side.txt)
+QuestInfoList[91001] = {
+	Title = "Spoiled Rations",
+	Description = {
+		"The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Pickies, Roda Frogs and Baby Desert Wolves of Greenwood Road."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[91002] = {
+	Title = "The Herbalist's Satchel",
+	Description = {
+		"The Herbalist needs spores for his remedies. Bring him 20 Mushroom Spores and 10 Poison Spores from Spore Hollow and the Rotwood Den."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91003] = {
+	Title = "The Lost Caravan",
+	Description = {
+		"A supply caravan was scattered on its way to Hunter's Rest. Find its four wrecked crates, one each on Greenwood Road, in Spore Hollow, on Wolfrun Hills and in the Haunted Woods, then return to the Caravan Hand."
+	},
+	Summary = "Act 1 fields"
+}
+QuestInfoList[91004] = {
+	Title = "Thief in the Den",
+	Description = {
+		"A thief stole the Salvager's tools and hid in the Rotwood Den. Find the stash he keeps coming back to, wait for him there and take back the Portable Toolbox. Then return to the Salvager's Apprentice."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91005] = {
+	Title = "Wanted: Elites",
+	Description = {
+		"The Bounty Board pays for elite monsters. Defeat 5 elites anywhere in Act 1, then return to the Bounty Board. It posts a new bounty every day."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[91006] = {
+	Title = "Hold the Ward Fire",
+	Description = {
+		"Light the ward fire in the Haunted Woods and keep it burning through three waves of monsters and the Grave Warden, then claim your reward at the fire."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[91007] = {
+	Title = "The Fletcher's Order",
+	Description = {
+		"The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Haunted Woods."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91008] = {
+	Title = "The Lost Expedition",
+	Description = {
+		"An expedition into the Moonlit Hollows never came back. Find the journal pages on its three fallen explorers, one on each of the first three floors, and follow the last page to the expedition's cache."
+	},
+	Summary = "Moonlit Hollows"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",

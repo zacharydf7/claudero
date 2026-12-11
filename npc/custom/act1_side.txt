@@ -1,0 +1,599 @@
+//===== Act 1 side quests ====================================
+//= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a
+//= different mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest
+//= drops and the Den Thief's kill are in db/import/quest_db.yml. The expedition's set item is once per account
+//= (F_QuestReward in acts.txt).
+//=
+//= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Lost Caravan
+//= (Caravan Hand, four field maps), Thief in the Den (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty
+//= Board, daily), Hold the Ward Fire (Haunted Woods), The Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted
+//= Woods) and The Lost Expedition (Scholar, Moonlit Hollows)
+//============================================================
+
+// F_SideGear <bonuses>: gives the attached player a random piece of gear of its level's tier (the loot table's, in
+// loot.txt) that its job can wear, unidentified, with <bonuses> random bonuses.
+function	script	F_SideGear	{
+	// Checking every base item of a tier can take more jumps than one script run allows.
+	freeloop(1);
+	.@tier = 1;
+	while (.@tier < 4 && BaseLevel >= getelementofarray(getvariableofnpc(.TierMinLevel, "Loot"), .@tier))
+		.@tier++;
+	.@first = getelementofarray(getvariableofnpc(.TierFirst, "Loot"), .@tier);
+	.@count = getelementofarray(getvariableofnpc(.TierCount, "Loot"), .@tier);
+	for (.@i = .@first; .@i < .@first + .@count; .@i++) {
+		.@base = getelementofarray(getvariableofnpc(.TierBases, "Loot"), .@i);
+		if (canwear(.@base))
+			.@pool[getarraysize(.@pool)] = .@base;
+	}
+	.@item = .@pool[callfunc("F_RandIndex", getarraysize(.@pool))];
+	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0);
+	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+	return;
+}
+
+//===== Spoiled Rations ======================================
+
+a1_camp,56,128,4	script	Camp Cook	1_F_MERCHANT_01,{
+	mes "[Camp Cook]";
+	switch (checkquest(91001)) {
+	case -1:
+		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to feed " +
+			"them.";
+		mes "The Pickies, Roda Frogs and little desert wolves on Greenwood Road are meaty enough. Bring me 10 good " +
+			"cuts?";
+		mes "^777777(Suits about level 3 to 10.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 91001;
+		mes "[Camp Cook]";
+		mes "Bless you. Only fresh kills will do, mind you.";
+		close;
+	case 1:
+		if (countitem(6249) < 10) {
+			mes "Ten cuts of Savage Meat from Greenwood Road, dear. You have " + countitem(6249) + " so far.";
+			close;
+		}
+		delitem 6249, 10;	// Savage Meat
+		completequest 91001;
+		mes "Lovely! That'll keep the stew pot full for a week. Here are your wages, and something for the road.";
+		getexp 400, 250;
+		Zeny += 3000;
+		getitem 60010, 15;	// Health Potion
+		getitem 601, 5;	// Fly Wing
+		close;
+	default:
+		mes "Smell that? That's your meat in the pot. Thank you again.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91001) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91001) == 1 && countitem(6249) >= 10";
+	end;
+}
+
+//===== The Herbalist's Satchel ==============================
+
+a1_camp,58,134,4	script	Herbalist	2_M_ALCHE,{
+	mes "[Herbalist]";
+	switch (checkquest(91002)) {
+	case -1:
+		mes "Spores, my friend, are half the medicine in these woods. The trouble is fetching them without being " +
+			"poisoned.";
+		mes "Bring me 20 Mushroom Spores from Spore Hollow and 10 Poison Spores from the Rotwood Den, and I'll pay " +
+			"in remedies.";
+		mes "^777777(Suits about level 12 to 18.)^000000";
+		next;
+		if (select("I'll gather them:Not now") == 2)
+			close;
+		setquest 91002;
+		mes "[Herbalist]";
+		mes "Splendid. Mind the purple ones.";
+		close;
+	case 1:
+		if (countitem(921) < 20 || countitem(7033) < 10) {
+			mes "20 Mushroom Spores and 10 Poison Spores. You have " + countitem(921) + " and " + countitem(7033) +
+				".";
+			close;
+		}
+		delitem 921, 20;	// Mushroom Spore
+		delitem 7033, 10;	// Poison Spore
+		completequest 91002;
+		mes "Perfect specimens! Take these, brewed this morning, and a couple of shards I've no use for.";
+		getexp 1200, 800;
+		Zeny += 1000;
+		getitem 60013, 10;	// Mana Potion
+		getitem 60002, 2;	// Growth Shard
+		close;
+	default:
+		mes "My satchel's full, thanks to you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && BaseLevel >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && countitem(921) >= 20 && countitem(7033) >= 10";
+	end;
+}
+
+//===== The Lost Caravan =====================================
+// Four wrecked crates, one on each field map, each found once per character (bits 0 to 3 of A1Crates, the number after
+// each crate's #). Opening one can spring an ambush of three of its map's monsters.
+
+a1_camp,70,121,4	script	Caravan Hand	4_M_03,{
+	mes "[Caravan Hand]";
+	switch (checkquest(91003)) {
+	case -1:
+		mes "Our last supply run ran into a stampede. Wolves, spores, I don't know what. The crates went " +
+			"everywhere.";
+		mes "One's on Greenwood Road, one in Spore Hollow, one on Wolfrun Hills and one in the Haunted Woods. Find " +
+			"them and the reward's yours.";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 91003;
+		mes "[Caravan Hand]";
+		mes "Look off the road. They'll have rolled somewhere awkward.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A1Crates);
+		if (.@found < 4) {
+			mes "You've found " + .@found + " of the 4 crates. Keep looking.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 91003;
+		mes "All four! Take this. It was meant for the camp's best anyway.";
+		callfunc "F_SideGear", 2;
+		getexp 1500, 1000;
+		Zeny += 5000;
+		getitem 611, 5;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "Supplies are flowing again, thanks to you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91003) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91003) == 1 && A1Crates == 15";
+	end;
+}
+
+-	script	LostCrate	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(91003) != 1 || A1Crates & 1 << .@bit) {
+		mes "A wrecked supply crate, stamped with the caravan's mark. It's empty.";
+		close;
+	}
+	mes "A wrecked supply crate, stamped with the caravan's mark. Something's still inside.";
+	next;
+	if (select("Pry it open:Leave it") == 2)
+		close;
+	A1Crates |= 1 << .@bit;
+	mes "You find the caravan's papers and a little coin.";
+	Zeny += 500;
+	close2;
+	dispbottom "Lost crates found: " + callfunc("F_BitCount", A1Crates) + " of 4.";
+	if (rand(100) < 40) {
+		// Rockers, Spores, Wolves and Smokies, by crate
+		setarray .@ambush, 1052, 1014, 1013, 1056;
+		getmapxy(.@map$, .@x, .@y, BL_NPC);
+		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", .@ambush[.@bit], 3;
+		dispbottom "The noise drew company!";
+	}
+	end;
+}
+
+a1_fild01,230,320,4	duplicate(LostCrate)	Lost Crate#0	4_WOODBOX
+a1_fild02,60,330,4	duplicate(LostCrate)	Lost Crate#1	4_WOODBOX
+a1_fild03,226,276,4	duplicate(LostCrate)	Lost Crate#2	4_WOODBOX
+a1_fild04,300,320,4	duplicate(LostCrate)	Lost Crate#3	4_WOODBOX
+
+//===== Thief in the Den =====================================
+// The thief comes back to one of three stashes in the Rotwood Den, picked for each character when it takes the quest
+// (A1ThiefStash, the number after the stash's #). Waiting at the right one draws him out with his gang
+// (db/import/mob_skill_db.txt), one thief on the server at a time, and he drops the Salvager's Portable Toolbox for a
+// player on the quest.
+
+a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
+	mes "[Salvager's Apprentice]";
+	switch (checkquest(91004)) {
+	case -1:
+		mes "He took everything! The master's whole toolbox, while I dozed on watch. A Smokie, I swear it, a big " +
+			"one with clever little hands.";
+		mes "He keeps stashes around the den. Find the right one and wait for him, please, before the master " +
+			"finds out.";
+		mes "^777777(Suits about level 15 to 21.)^000000";
+		next;
+		if (select("I'll find him:Not now") == 2)
+			close;
+		setquest 91004;
+		A1ThiefStash = rand(3);
+		mes "[Salvager's Apprentice]";
+		mes "Thank you! Careful, though. He won't be alone.";
+		close;
+	case 1:
+		if (!countitem(6076)) {
+			mes "Any luck? Look for his stashes around the den.";
+			close;
+		}
+		delitem 6076, 1;	// Portable Toolbox
+		completequest 91004;
+		mes "The toolbox! Every last file and chisel. The master will never know, and you've earned a cut of his " +
+			"stock.";
+		getexp 1500, 1000;
+		Zeny += 5000;
+		getitem 60006, 3;	// Shard Dust
+		getitem 60001, 2;	// Awakening Shard
+		close;
+	default:
+		mes "The master still doesn't know. Let's keep it that way.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91004) == -1 && BaseLevel >= 12";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91004) == 1 && countitem(6076) >= 1";
+	end;
+}
+
+-	script	ThiefStash	-1,{
+	if (checkquest(91004) != 1 || countitem(6076)) {
+		mes "A pile of stolen odds and ends, hidden under leaves.";
+		close;
+	}
+	if (atoi(strnpcinfo(2)) != A1ThiefStash) {
+		mes "A pile of stolen odds and ends, hidden under leaves. Nothing of the Salvager's, and no fresh tracks.";
+		close;
+	}
+	if ($@A1Thief && unitexists($@A1Thief)) {
+		mes "Fresh tracks everywhere. The thief is already out somewhere in the den.";
+		close;
+	}
+	mes "A pile of stolen odds and ends, hidden under leaves. A file with the Salvager's mark lies on top, and the " +
+		"tracks are fresh.";
+	next;
+	if (select("Wait for the thief:Leave") == 2)
+		close;
+	close2;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	monster .@map$, .@x, .@y, "--ja--", 31081, 1;
+	$@A1Thief = $@mobid[0];
+	unittalk $@A1Thief, "Den Thief : Mine! It's all mine!";
+	end;
+}
+
+a1_den,83,116,4	duplicate(ThiefStash)	Stash#0	4_WOODBOX
+a1_den,155,53,4	duplicate(ThiefStash)	Stash#1	4_WOODBOX
+a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
+
+//===== Wanted: Elites =======================================
+// Five elites anywhere in Act 1, counted in A1Elites. After the first bounty, a new one can be taken once a day
+// (A1BountyDay, the day the last one was handed in), for shards and zeny rather than EXP.
+
+a1_camp,70,132,4	script	Bounty Board	2_BULLETIN_BOARD,{
+	mes "[Bounty Board]";
+	.@today = gettime(DT_YYYYMMDD);
+	switch (checkquest(91005)) {
+	case 1:
+		if (A1Elites < 5) {
+			mes "WANTED: 5 elites, anywhere in the lands around Hunter's Rest. You've defeated " + A1Elites + ".";
+			close;
+		}
+		completequest 91005;
+		if (!A1BountyDay) {
+			mes "A note pinned under the bounty: \"First hunt's on the camp. Well done.\"";
+			getexp 2500, 1800;
+			Zeny += 3000;
+			getitem 60004, 1;	// Turmoil Shard
+		} else {
+			mes "The bounty's paid in coin and shards, left in the box under the board.";
+			Zeny += 3000;
+			getitem 60001, 2;	// Awakening Shard
+			getitem 60006, 1;	// Shard Dust
+		}
+		A1BountyDay = .@today;
+		questinfo_refresh;	// completequest showed the board's marker before the day was set
+		mes "^777777(The board posts one new bounty a day.)^000000";
+		close;
+	case 2:
+		if (A1BountyDay == .@today) {
+			mes "No new bounty today. Check back tomorrow.";
+			close;
+		}
+		erasequest 91005;
+		break;
+	}
+	mes "WANTED: 5 elites, anywhere in the lands around Hunter's Rest. Reward paid here, on proof.";
+	next;
+	if (select("Take the bounty:Leave it") == 2)
+		close;
+	setquest 91005;
+	A1Elites = 0;
+	mes "[Bounty Board]";
+	mes "You tear off a notice. Elites you defeat in Act 1 now count toward it.";
+	close;
+
+OnNPCKillEvent:
+	if (checkquest(91005) != 1 || A1Elites >= 5)
+		end;
+	if (callfunc("F_ActArea", 1, strcharinfo(3)) < 0)
+		end;
+	getunitdata killedgid, .@unit;
+	if (.@unit[UMOB_ELITE] != 1)
+		end;
+	A1Elites++;
+	dispbottom "Bounty: " + A1Elites + " of 5 elites." + (A1Elites == 5 ? " Return to the Bounty Board." : "");
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(91005) == -1 || checkquest(91005) == 2 && A1BountyDay != gettime(DT_YYYYMMDD)";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91005) == 1 && A1Elites >= 5";
+	end;
+}
+
+//===== Hold the Ward Fire ===================================
+// Lighting the fire starts three waves of the Haunted Woods' monsters around it, then the Grave Warden. Each wave must
+// fall within .WaveTime seconds, and the player who lit it must stay alive on the map, or the waves vanish and the
+// fire goes out. One player holds it at a time. Their reward waits at the fire (A1WardFire is 1 once they win).
+
+a1_fild04,200,200,4	script	Ward Fire	4_BONFIRE,{
+	mes "[Ward Fire]";
+	if (checkquest(91006) == 2) {
+		mes "The ward fire burns low and steady. The woods are quieter here.";
+		close;
+	}
+	if (A1WardFire) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 91006;
+		mes "In the ashes lies something the Warden guarded, and the fire's warmth settles into you.";
+		callfunc "F_SideGear", 3;
+		getexp 3500, 2500;
+		getitem 60002, 2;	// Growth Shard
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (.Owner) {
+		mes "Someone is already holding the fire.";
+		close;
+	}
+	mes "A ring of old stones around a cold fire pit, scratched with wards. Lit, it would draw every restless thing " +
+		"in the woods.";
+	mes "^777777(Suits about level 20 to 26. Three waves, then something worse. Stay alive and stay in the woods.)" +
+		"^000000";
+	next;
+	if (select("Light the fire:Leave it") == 2)
+		close;
+	if (.Owner) {
+		mes "[Ward Fire]";
+		mes "Someone lit it first.";
+		close;
+	}
+	if (checkquest(91006) == -1)
+		setquest 91006;
+	.Owner = getcharid(0);
+	.OwnerAid = getcharid(3);
+	.OwnerName$ = strcharinfo(0);
+	.Wave = 0;
+	close2;
+	callsub S_Wave;
+	initnpctimer;
+	end;
+
+// S_Wave: sends the next wave around the fire.
+S_Wave:
+	.Wave++;
+	.WaveEnd = gettimetick(2) + .WaveTime;
+	.@event$ = strnpcinfo(0) + "::OnWaveDead";
+	switch (.Wave) {
+	case 1:
+		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1033, 6, .@event$;	// Elder Willow
+		break;
+	case 2:
+		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1056, 5, .@event$;	// Smokie
+		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1139, 2, .@event$;	// Mantis
+		break;
+	case 3:
+		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1139, 4, .@event$;
+		areamonster "a1_fild04", 194, 194, 206, 206, "--ja--", 1033, 4, .@event$;
+		break;
+	default:
+		monster "a1_fild04", 200, 204, "--ja--", 31082, 1, .@event$;	// Grave Warden
+		message .OwnerName$, "The Grave Warden rises from the ashes!";
+		return;
+	}
+	message .OwnerName$, "Wave " + .Wave + " of 3 is coming! " + .WaveTime + " seconds to clear it.";
+	return;
+
+// S_Fail "<why>": puts the fire out.
+S_Fail:
+	stopnpctimer;
+	killmonster "a1_fild04", strnpcinfo(0) + "::OnWaveDead";
+	if (isloggedin(.OwnerAid, .Owner))
+		message .OwnerName$, "The ward fire gutters out: " + getarg(0);
+	.Owner = 0;
+	return;
+
+OnWaveDead:
+	if (!.Owner || mobcount("a1_fild04", strnpcinfo(0) + "::OnWaveDead"))
+		end;
+	if (.Wave < 4) {
+		callsub S_Wave;
+		end;
+	}
+	stopnpctimer;
+	if (isloggedin(.OwnerAid, .Owner) && attachrid(.OwnerAid)) {
+		A1WardFire = 1;
+		questinfo_refresh;
+		dispbottom "The Grave Warden falls and the ward fire blazes. Your reward waits at the fire.";
+	}
+	.Owner = 0;
+	end;
+
+// Every 5 seconds: the one holding the fire must still be on the map and alive, and the wave not out of time.
+OnTimer5000:
+	// rAthena evaluates both sides of || and &&, so the map and death checks wait until a player is attached.
+	if (!isloggedin(.OwnerAid, .Owner) || !attachrid(.OwnerAid))
+		callsub S_Fail, "you left the woods or fell.";
+	else if (strcharinfo(3) != "a1_fild04" || isdead())
+		callsub S_Fail, "you left the woods or fell.";
+	else if (gettimetick(2) > .WaveEnd)
+		callsub S_Fail, "you didn't clear the wave in time.";
+	else
+		initnpctimer;
+	end;
+
+OnInit:
+	.WaveTime = 120;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91006) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91006) == 1 && A1WardFire";
+	end;
+}
+
+//===== The Fletcher's Order =================================
+
+a1_camp,78,130,4	script	Fletcher	4_F_JOB_HUNTER,{
+	mes "[Fletcher]";
+	switch (checkquest(91007)) {
+	case -1:
+		mes "Every hunter in camp wants a new bow, and I'm out of everything. Claws for the nocks, hide for the " +
+			"grips, resin for the glue.";
+		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from Wolfrun Hills, and 15 " +
+			getitemname(907) + " from the Elder Willows in the Haunted Woods. I pay well.";
+		mes "^777777(Suits about level 20 to 26.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 91007;
+		mes "[Fletcher]";
+		mes "Good hunting.";
+		close;
+	case 1:
+		if (countitem(920) < 20 || countitem(948) < 10 || countitem(907) < 15) {
+			mes "20 " + getitemname(920) + "s, 10 " + getitemname(948) + "s and 15 " + getitemname(907) + ". You " +
+				"have " + countitem(920) + ", " + countitem(948) + " and " + countitem(907) + ".";
+			close;
+		}
+		delitem 920, 20;	// Wolf Claw
+		delitem 948, 10;	// Bear's Footskin
+		delitem 907, 15;	// Resin
+		completequest 91007;
+		mes "That'll string a dozen bows. Here's your pay, and a Socket Shard. Put a slot in something you love.";
+		getexp 2500, 1800;
+		Zeny += 8000;
+		getitem 60008, 1;	// Socket Shard
+		close;
+	default:
+		mes "Half the camp's carrying my bows now. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(91007) == 1 && countitem(920) >= 20 && countitem(948) >= 10 && countitem(907) >= 15";
+	end;
+}
+
+//===== The Lost Expedition ==================================
+// A journal page on a fallen explorer on each of the Moonlit Hollows' first three floors (bits 0 to 2 of A1Pages, the
+// number after each explorer's #). The last page leads to the expedition's cache on the third floor.
+
+a1_camp,73,139,4	script	Scholar	1_M_LIBRARYMASTER,{
+	mes "[Scholar]";
+	switch (checkquest(91008)) {
+	case -1:
+		mes "Three of my colleagues went down into the Moonlit Hollows to map the old crypt. That was a month ago.";
+		mes "They kept a journal, a page a day. If you go down there, look for them, and for the pages. I need to " +
+			"know what happened.";
+		mes "^777777(Suits about level 28 to 34.)^000000";
+		next;
+		if (select("I'll look for them:Not now") == 2)
+			close;
+		setquest 91008;
+		mes "[Scholar]";
+		mes "Thank you. They'd have gone floor by floor, the first three at least.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A1Pages);
+		if (.@found < 3) {
+			mes "You've found " + .@found + " of the 3 pages. They'd have gone floor by floor.";
+			close;
+		}
+		mes "A cache? Then they hoped to come back for it. Go and find it. It's yours, with my blessing.";
+		close;
+	default:
+		mes "So that's how it ended. Thank you for bringing them home, in a way.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == -1 && BaseLevel >= 25";
+	end;
+}
+
+-	script	FallenExplorer	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(91008) != 1) {
+		mes "An explorer, dead for weeks, with an empty satchel.";
+		close;
+	}
+	if (A1Pages & 1 << .@bit) {
+		mes "You've already taken this explorer's journal page.";
+		close;
+	}
+	A1Pages |= 1 << .@bit;
+	questinfo_refresh;	// the cache's marker, on the same floor as the last page
+	mes "An explorer, dead for weeks. A journal page is tucked in the satchel:";
+	switch (.@bit) {
+	case 0:
+		mes "^555555\"Day 3. The first floor is all water and frogs. Maren says the crypt below is older than the " +
+			"camp, old enough to be rich.\"^000000";
+		break;
+	case 1:
+		mes "^555555\"Day 5. Soldiers in rusted mail on the second floor, and they don't stay down. Toller took a " +
+			"spear. We left him our spare rations.\"^000000";
+		break;
+	default:
+		mes "^555555\"Day 6. Something sings below us. Maren wants to go on. I've hidden our cache where this " +
+			"floor's west hall turns north, in case we don't come back.\"^000000";
+		break;
+	}
+	dispbottom "Journal pages found: " + callfunc("F_BitCount", A1Pages) + " of 3.";
+	close;
+}
+
+a1_dun01,150,150,4	duplicate(FallenExplorer)	Fallen Explorer#0	4_M_DSTMANDEAD
+a1_dun02,106,94,4	duplicate(FallenExplorer)	Fallen Explorer#1	4_M_DSTMANDEAD
+a1_dun03,145,154,4	duplicate(FallenExplorer)	Fallen Explorer#2	4_M_DSTMANDEAD
+
+a1_dun03,54,255,4	script	Expedition Cache	4_WOODBOX,{
+	if (checkquest(91008) != 1 || A1Pages != 7) {
+		mes "A battered chest, locked tight and half hidden in the rubble.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take what's inside. Make some room and come back.";
+		close;
+	}
+	completequest 91008;
+	mes "The key from the last explorer's satchel fits. Inside, wrapped in oilcloth, is the expedition's best find.";
+	callfunc "F_QuestReward", 91008, 25, 36, true;
+	getexp 6000, 4000;
+	Zeny += 10000;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91008) == 1 && A1Pages == 7";
+	end;
+}

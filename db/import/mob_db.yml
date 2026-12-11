@@ -1257,6 +1257,87 @@ Body:
         StealProtected: true
       - Item: Ulles_Cap
         Rate: 2000
+  # Act 1's side quests (npc/custom/act1_side.txt). The Den Thief, a Smokie that stole the Salvager's tools, hides in
+  # the Rotwood Den with three more Smokies. The Grave Warden, a Wraith scaled down to the Haunted Woods, ends the
+  # ward fire's last wave. Both are fights for one player at the quests' levels.
+  - Id: 31081
+    AegisName: A1_DEN_THIEF
+    Name: Den Thief
+    Level: 21
+    Hp: 2400
+    BaseExp: 300
+    JobExp: 200
+    Attack: 80
+    Attack2: 105
+    Defense: 5
+    MagicDefense: 10
+    Str: 20
+    Agi: 40
+    Vit: 30
+    Int: 15
+    Dex: 35
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1576
+    AttackMotion: 576
+    DamageMotion: 420
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Raccoon_Leaf
+        Rate: 5000
+      - Item: Animal's_Skin
+        Rate: 5000
+      - Item: Sweet_Potato
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 100
+  - Id: 31082
+    AegisName: A1_GRAVE_WARDEN
+    Name: Grave Warden
+    Level: 28
+    Hp: 6500
+    BaseExp: 500
+    JobExp: 350
+    Attack: 150
+    Attack2: 190
+    Defense: 5
+    MagicDefense: 30
+    Str: 30
+    Agi: 45
+    Vit: 30
+    Int: 40
+    Dex: 50
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1816
+    AttackMotion: 576
+    DamageMotion: 240
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 5000
+      - Item: Elunium
+        Rate: 150
+      - Item: Oridecon
+        Rate: 100
+      - Item: Old_Blue_Box
+        Rate: 100
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts

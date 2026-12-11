@@ -76,6 +76,40 @@ Body:
     Targets:
       - Mob: A1_MOONLIT_LADY
         Count: 1
+  # Act 1's side quests (npc/custom/act1_side.txt). Quest drops come only while the quest is taken.
+  - Id: 91001
+    Title: Spoiled Rations
+    Drops:
+      - Mob: PICKY
+        Item: Savage_Meat
+        Rate: 3000
+      - Mob: RODA_FROG
+        Item: Savage_Meat
+        Rate: 3000
+      - Mob: DESERT_WOLF_B
+        Item: Savage_Meat
+        Rate: 5000
+  - Id: 91002
+    Title: The Herbalist's Satchel
+  - Id: 91003
+    Title: The Lost Caravan
+  - Id: 91004
+    Title: Thief in the Den
+    Targets:
+      - Mob: A1_DEN_THIEF
+        Count: 1
+    Drops:
+      - Mob: A1_DEN_THIEF
+        Item: Portable_Toolbox
+        Rate: 10000
+  - Id: 91005
+    Title: "Wanted: Elites"
+  - Id: 91006
+    Title: Hold the Ward Fire
+  - Id: 91007
+    Title: The Fletcher's Order
+  - Id: 91008
+    Title: The Lost Expedition
   - Id: 90101
     Title: The Embalmer
     Targets:

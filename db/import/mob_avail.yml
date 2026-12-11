@@ -129,6 +129,10 @@ Body:
     Sprite: MOONLIGHT
   - Mob: A1_PACK_LEADER
     Sprite: VAGABOND_WOLF
+  - Mob: A1_DEN_THIEF
+    Sprite: SMOKIE
+  - Mob: A1_GRAVE_WARDEN
+    Sprite: WRAITH
   - Mob: A2_EMBALMER
     Sprite: ANCIENT_MUMMY
   - Mob: A2_HIVE_MOTHER
