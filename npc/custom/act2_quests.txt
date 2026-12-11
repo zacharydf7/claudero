@@ -12,6 +12,10 @@ a2_camp,352,216,4	script	Sheriff	4_M_COWRAIDERS1,{
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			if (!callfunc("F_QuestRoom")) {
+				mes "You're carrying too much to take your reward. Make some room and come back.";
+				close;
+			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
 			close;
@@ -122,18 +126,18 @@ S_Reward:
 	case 1:
 		mes "No more bugs pouring out of that canyon. Here, the best of the town's stores.";
 		getexp 30000, 20000;
-		callfunc "F_QuestReward", 30, 50;
+		callfunc "F_QuestReward", 90102, 30, 50;
 		break;
 	case 2:
 		mes "So the old beast is dead, and our water carrier can rest. He was keeping this for himself, but you've " +
 			"earned it.";
 		getexp 40000, 27000;
-		callfunc "F_QuestReward", 30, 50, true;
+		callfunc "F_QuestReward", 90103, 30, 50, true;
 		break;
 	case 3:
 		mes "The Sun King, gone back to dust? Then the desert's ours again. Take the best Dunewatch has.";
 		getexp 80000, 55000;
-		callfunc "F_QuestReward", 40, 56;
+		callfunc "F_QuestReward", 90104, 40, 56;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard
 		getitem 60005, 1;	// Radiant Shard

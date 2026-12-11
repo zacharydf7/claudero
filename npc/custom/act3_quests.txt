@@ -13,6 +13,10 @@ a3_camp,124,152,2	script	Shaman#a3	4_M_UMOLDMAN,{
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			if (!callfunc("F_QuestRoom")) {
+				mes "You're carrying too much to take your reward. Make some room and come back.";
+				close;
+			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
 			close;
@@ -126,18 +130,18 @@ S_Reward:
 		mes "Ironhide is beaten, and his tribes will think twice before raiding us again. Take the best of the " +
 			"village's stores.";
 		getexp 90000, 60000;
-		callfunc "F_QuestReward", 50, 66;
+		callfunc "F_QuestReward", 90202, 50, 66;
 		break;
 	case 2:
 		mes "Saltbones is at the bottom of the sea for good. He hoarded this for years, and now it is yours.";
 		getexp 120000, 80000;
-		callfunc "F_QuestReward", 50, 72, true;
+		callfunc "F_QuestReward", 90203, 50, 72, true;
 		break;
 	case 3:
 		mes "The Tyrant has gone back to the deep? Then the coast is ours again, and the jungle will heal. Take the " +
 			"best Vinehaven has.";
 		getexp 200000, 140000;
-		callfunc "F_QuestReward", 60, 75;
+		callfunc "F_QuestReward", 90204, 60, 75;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard
 		getitem 60005, 1;	// Radiant Shard

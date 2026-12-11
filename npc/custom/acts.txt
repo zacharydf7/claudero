@@ -194,11 +194,22 @@ function	script	F_Waypoints	{
 
 //===== Quest rewards ========================================
 
-// F_QuestReward <min level>, <max level>{, <set item>}: gives the attached player a random unique, identified and
-// rolled, from those that drop from monsters of <min level> to <max level> (npc/custom/loot.txt), and one its job can
-// wear when there is one. With <set item> true, a set item instead.
+// F_QuestReward <quest>, <min level>, <max level>{, <set item>}: gives the attached player a random unique,
+// identified and rolled, from those that drop from monsters of <min level> to <max level> (npc/custom/loot.txt), and
+// one its job can wear when there is one. With <set item> true, a set item instead. <quest> is the quest's ID
+// (db/import/quest_db.yml): each quest gives its item once per account, so new characters can't farm it, and 0 (for
+// a purchase) has no limit. The quest givers call F_QuestRoom first and give this reward before any other item, so
+// it always fits.
 function	script	F_QuestReward	{
-	.@set = getarg(2, false);
+	.@set = getarg(3, false);
+	if (getarg(0)) {
+		if (#QuestReward[getarg(0)]) {
+			mes "^777777(Another of your characters has already been given this quest's "
+				+ (.@set ? "set item" : "unique") + ".)^000000";
+			return;
+		}
+		#QuestReward[getarg(0)] = 1;
+	}
 	if (.@set)
 		.@count = getarraysize(getvariableofnpc(.SetItems, "Loot"));
 	else
@@ -212,7 +223,7 @@ function	script	F_QuestReward	{
 			.@level = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
 		}
 		// Exclusive uniques drop only from their own monsters.
-		if (.@level < getarg(0) || .@level > getarg(1)
+		if (.@level < getarg(1) || .@level > getarg(2)
 			|| getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@item))
 			continue;
 		.@eligible[getarraysize(.@eligible)] = .@item;
@@ -230,4 +241,27 @@ function	script	F_QuestReward	{
 	announce strcharinfo(0) + " was given " + (.@set ? "a set item" : "a unique item") + ": " + getitemname(.@reward) +
 		"!", bc_all, .@set ? 0x00CC00 : 0xFFAA00;
 	return;
+}
+
+// F_QuestRoom: whether the attached player has a free slot and room for the weight of the heaviest unique or set item.
+// An item that doesn't fit is lost, and with it the account's one F_QuestReward for that quest, so the quest givers
+// won't take a finished quest until there's room.
+function	script	F_QuestRoom	{
+	for (.@set = 0; .@set < 2; .@set++) {
+		if (.@set)
+			.@count = getarraysize(getvariableofnpc(.SetItems, "Loot"));
+		else
+			.@count = getarraysize(getvariableofnpc(.Uniques, "Loot"));
+		for (.@i = 0; .@i < .@count; .@i++) {
+			if (.@set)
+				.@item = getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i);
+			else
+				.@item = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
+			if (getiteminfo(.@item, ITEMINFO_WEIGHT) > .@weight) {
+				.@weight = getiteminfo(.@item, ITEMINFO_WEIGHT);
+				.@heaviest = .@item;
+			}
+		}
+	}
+	return checkweight(.@heaviest, 1);
 }

@@ -12,6 +12,10 @@ a5_camp,114,160,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			if (!callfunc("F_QuestRoom")) {
+				mes "You're carrying too much to take your reward. Make some room and come back.";
+				close;
+			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
 			close;
@@ -117,7 +121,7 @@ S_Reward:
 	case 0:
 		mes "The sky over the ridge is empty again. I saw that you would bring something back. Here.";
 		getexp 400000, 280000;
-		callfunc "F_QuestReward", 75, 99;
+		callfunc "F_QuestReward", 90401, 75, 99;
 		break;
 	case 1:
 		mes "Rimefang is dead? Then the way up is open. Here is what the mountain taught me, as I promised.";
@@ -129,13 +133,13 @@ S_Reward:
 	case 2:
 		mes "The wyrm will not wake now. It kept this in its hoard for a thousand years, and now it is yours.";
 		getexp 650000, 450000;
-		callfunc "F_QuestReward", 70, 99, true;
+		callfunc "F_QuestReward", 90403, 70, 99, true;
 		break;
 	case 3:
 		mes "The Queen has stopped choosing. I saw this day, and I still did not believe it. Take the best Skyreach " +
 			"has, " + strcharinfo(0) + ". You have earned it.";
 		getexp 1000000, 700000;
-		callfunc "F_QuestReward", 75, 99;
+		callfunc "F_QuestReward", 90404, 75, 99;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard
 		getitem 60005, 1;	// Radiant Shard

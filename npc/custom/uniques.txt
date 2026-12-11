@@ -167,8 +167,10 @@ OnNPCKillEvent:
 	if (isequipped(61082) && rand(100) < 20)
 		callfunc "F_UniqueSummon", "@swarm", 4,
 			BaseLevel < 30 ? 1004 : (BaseLevel < 50 ? 1139 : (BaseLevel < 70 ? 1099 : 1303)), 20000;
-	// Cartographer's Coat: 30% of the monster's experience, which already includes the server's rates
-	if (isequipped(61019) && getmonsterinfo(killedrid, MOB_LV) > BaseLevel)
+	// Cartographer's Coat: 30% of the monster's experience, which already includes the server's rates. getexp fails
+	// on zero experience, so kills whose share rounds to zero are skipped.
+	if (isequipped(61019) && getmonsterinfo(killedrid, MOB_LV) > BaseLevel
+		&& getmonsterinfo(killedrid, MOB_BASEEXP) * 30 / 100)
 		getexp getmonsterinfo(killedrid, MOB_BASEEXP) * 30 / 100, getmonsterinfo(killedrid, MOB_JOBEXP) * 30 / 100;
 
 	// Skill uniques' kills, written by deploy/uniques/build.py.

@@ -14,6 +14,10 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			if (!callfunc("F_QuestRoom")) {
+				mes "You're carrying too much to take your reward. Make some room and come back.";
+				close;
+			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
 			close;
@@ -197,13 +201,13 @@ S_Reward:
 	case 2:
 		mes "So the beast is dead, and our hunter can rest. He'd want you to have this.";
 		getexp 5000, 3500;
-		callfunc "F_QuestReward", 1, 20;
+		callfunc "F_QuestReward", 90003, 1, 20;
 		break;
 	case 3:
 		mes "The Moonlit Lady, gone? Then the woods are ours again, thanks to you. Take the best of what we " +
 			"have.";
 		getexp 10000, 6000;
-		callfunc "F_QuestReward", 1, 40;
+		callfunc "F_QuestReward", 90004, 1, 40;
 		getitem 60003, 1;	// Ascension Shard
 		getitem 60004, 1;	// Turmoil Shard
 		announce strcharinfo(0) + " has freed the woods of Hunter's Rest from the Moonlit Lady!", bc_all, 0xFFE070;

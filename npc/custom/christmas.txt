@@ -127,6 +127,10 @@ xm_town,150,135,4	script	Santa Claus#xm	4_M_SANTA,{
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			if (!callfunc("F_QuestRoom")) {
+				mes "You're carrying too much to take your reward. Make some room and come back.";
+				close;
+			}
 			callsub S_Reward, .@q;
 			completequest .@quests[.@q];
 			close;
@@ -241,14 +245,14 @@ S_Reward:
 	case 1:
 		mes "The elves can go back to work. Here, one of the special presents.";
 		getexp 40000, 27000;
+		callfunc "F_QuestReward", 90502, 35, 50;
 		getitem 60016, 20;	// Candy Cane
-		callfunc "F_QuestReward", 35, 50;
 		break;
 	case 2:
 		mes "The storm's blown out. Take this; it was meant for a very good child, and you've been very good.";
 		getexp 50000, 35000;
+		callfunc "F_QuestReward", 90503, 40, 55, true;
 		getitem 60016, 30;	// Candy Cane
-		callfunc "F_QuestReward", 40, 55, true;
 		break;
 	case 3:
 		mes "Krampus, beaten! Christmas is saved, and you've earned a hat like mine.";
@@ -285,7 +289,7 @@ S_Shop:
 	if (.@items[.@pick])
 		getitem .@items[.@pick], 1;
 	else
-		callfunc "F_QuestReward", 35, 55;
+		callfunc "F_QuestReward", 0, 35, 55;
 	mes "There you are. Merry Christmas!";
 	next;
 	return;
