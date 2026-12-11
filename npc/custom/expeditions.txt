@@ -11,7 +11,8 @@
 //= crew XP); and worse is a failure (a quarter of the loot, no crew XP, and the crew injured for the mission's length,
 //= 2 hours at least). Each success gives 25 Legacy XP, and successes unlock more mission slots (.Slots).
 //= Crew levels go 1 to 50 (each takes 5 XP times the current level), and a Novice picks a class at level 10. Each class
-//= suits some regions and has a perk (.Perk$), and each adventurer has a trait (.Trait$).
+//= suits some regions and has a perk (.Perk$), and each adventurer has a trait (.Trait$). More adventurers are found in
+//= the world (expedition_recruits.txt).
 //= Account variables: the roster by slot, #ExpName$ (empty for a free slot), #ExpClass, #ExpLv, #ExpXP, #ExpTrait,
 //= #ExpBack (when an injury heals); the missions by slot, #ExpMRegion (the region + 1, 0 for none), #ExpMHours,
 //= #ExpMStart, #ExpMEnd, #ExpMCrew (the roster slots, a bit each) and #ExpMChance; #ExpWins, the successes; and
@@ -77,10 +78,10 @@ S_Send:
 	for (.@r = 0; .@r < getarraysize(.Region$); .@r++) {
 		if (!callfunc("F_ExpOpen", .@r))
 			continue;
-		.@open[getarraysize(.@open)] = .@r;
+		.@open[.@opens++] = .@r;
 		.@menu$ += .Region$[.@r] + " (level " + .Level[.@r] + ", " + .TierName$[callfunc("F_ExpTier", .@r)] + "):";
 	}
-	if (!getarraysize(.@open)) {
+	if (!.@opens) {
 		mes "Your crew needs maps. Reach an act area's waypoint first.";
 		return;
 	}
@@ -91,37 +92,36 @@ S_Send:
 		.@menu$ += .Hours[.@d] + " hours" + (.Hours[.@d] == 24 ? " (needs a member of level 30 or more)" : "") + ":";
 	mes "For how long?";
 	.@hours = .Hours[select(.@menu$) - 1];
-	// The crew, up to 3.
-	while (getarraysize(.@crew) < 3) {
+	// The crew, up to 3. Counters fill the arrays, since roster slot 0 stored as 0 wouldn't count in getarraysize.
+	while (.@crews < 3) {
 		.@menu$ = "";
-		deletearray .@pick;
+		.@picks = 0;
 		for (.@a = 0; .@a < .Roster; .@a++) {
 			if (#ExpName$[.@a] == "" || #ExpBack[.@a] > gettimetick(2) || callfunc("F_ExpOut", .@a) >= 0
-				|| inarray(.@crew, .@a) >= 0)
+				|| .@mask & 1 << .@a)
 				continue;
-			.@pick[getarraysize(.@pick)] = .@a;
+			.@pick[.@picks++] = .@a;
 			.@menu$ += callfunc("F_ExpLine", .@a) + ":";
 		}
-		if (!getarraysize(.@pick))
+		if (!.@picks)
 			break;
 		next;
 		mes "[Expedition Table]";
-		mes getarraysize(.@crew) ? "Anyone else?" : "Who goes?";
-		.@s = select(.@menu$ + (getarraysize(.@crew) ? "That's the crew" : "Never mind"));
-		if (.@s > getarraysize(.@pick) && !getarraysize(.@crew))
+		mes .@crews ? "Anyone else?" : "Who goes?";
+		.@s = select(.@menu$ + (.@crews ? "That's the crew" : "Never mind"));
+		if (.@s > .@picks && !.@crews)
 			return;
-		if (.@s > getarraysize(.@pick))
+		if (.@s > .@picks)
 			break;
-		.@crew[getarraysize(.@crew)] = .@pick[.@s - 1];
+		.@crew[.@crews++] = .@pick[.@s - 1];
+		.@mask |= 1 << .@pick[.@s - 1];
 	}
-	if (!getarraysize(.@crew)) {
+	if (!.@crews) {
 		mes "Nobody is free. Everyone is away or recovering.";
 		return;
 	}
-	for (.@i = 0; .@i < getarraysize(.@crew); .@i++) {
-		.@mask |= 1 << .@crew[.@i];
+	for (.@i = 0; .@i < .@crews; .@i++)
 		.@top = max(.@top, #ExpLv[.@crew[.@i]]);
-	}
 	if (.@hours == 24 && .@top < 30) {
 		next;
 		mes "[Expedition Table]";
@@ -131,7 +131,7 @@ S_Send:
 	.@chance = callfunc("F_ExpChance", .@r, .@mask);
 	// Bold cuts the time by a third.
 	.@length = .@hours * 3600;
-	for (.@i = 0; .@i < getarraysize(.@crew); .@i++) {
+	for (.@i = 0; .@i < .@crews; .@i++) {
 		if (#ExpTrait[.@crew[.@i]] == 4) {
 			.@length = .@length * 2 / 3;
 			break;
@@ -209,6 +209,11 @@ OnCommand:
 			dispbottom "  Away in " + .Region$[#ExpMRegion[.@m] - 1] + ": "
 				+ (#ExpMEnd[.@m] > gettimetick(2) ? callfunc("Time2Str", #ExpMEnd[.@m]) + " left" : "back");
 	}
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (#ExpRecMap$[.@i] != "" && #ExpRecEnd[.@i] > gettimetick(2))
+			dispbottom "  A recruit waits in " + $@StarNames$[callfunc("F_StarAt", #ExpRecMap$[.@i])] + ", near "
+				+ #ExpRecX[.@i] + ", " + #ExpRecY[.@i] + ": " + callfunc("Time2Str", #ExpRecEnd[.@i]) + " left";
+	}
 	end;
 
 OnInit:
@@ -226,10 +231,11 @@ OnInit:
 	setarray .Perk$, "25% more crew XP", "injuries heal twice as fast", "1 more bonus on gear", "20% more common "
 		+ "materials", "nobody on the crew gets injured", "50% more keys", "25% more materials";
 	setarray .Trait$[1], "Greedy", "Lucky", "Careful", "Bold", "Scholar", "Treasure Hunter", "Tough", "Night Owl",
-		"Veteran";
+		"Veteran", "Charming";
 	setarray .TraitText$[1], "25% more materials", "50% more keys and cards", "never fails, but brings 20% less",
 		"a third faster, but 10% less likely to succeed", "50% more crew XP", "scouts the region's chests",
-		"never injured", "20% more loot when sent out between 8 p.m. and 6 a.m.", "5 more effective levels";
+		"never injured", "20% more loot when sent out between 8 p.m. and 6 a.m.", "5 more effective levels",
+		"10% more chance of a recruit in each region every day";
 	setarray .Names$, "Mira", "Doran", "Elsa", "Bram", "Tilde", "Corin", "Wren", "Osric", "Lina", "Garrick",
 		"Nessa", "Pell", "Ysolde", "Harlan", "Ivy", "Kester", "Maren", "Tobin", "Rhea", "Aldo", "Fenna", "Joss",
 		"Sabine", "Ulric";
@@ -285,15 +291,15 @@ function	script	F_ExpStart	{
 	return;
 }
 
-// F_ExpRecruit <class>, <level>: adds an adventurer with a random name and trait to the first free roster slot, and
-// returns the slot, or -1 when the roster is full.
+// F_ExpRecruit <class>, <level>{, <name>}: adds an adventurer with the given name (or a random one) and a random trait
+// to the first free roster slot, and returns the slot, or -1 when the roster is full.
 function	script	F_ExpRecruit	{
 	.@npc$ = "Expedition Table";
 	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
 		if (#ExpName$[.@a] != "")
 			continue;
 		.@names = getarraysize(getvariableofnpc(.Names$, .@npc$));
-		#ExpName$[.@a] = getelementofarray(getvariableofnpc(.Names$, .@npc$), rand(.@names));
+		#ExpName$[.@a] = getarg(2, getelementofarray(getvariableofnpc(.Names$, .@npc$), rand(.@names)));
 		#ExpClass[.@a] = getarg(0);
 		#ExpLv[.@a] = getarg(1);
 		#ExpXP[.@a] = 0;
@@ -395,12 +401,11 @@ function	script	F_ExpCollect	{
 	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
 		if (!(#ExpMCrew[.@m] & 1 << .@a))
 			continue;
-		.@crew[getarraysize(.@crew)] = .@a;
+		.@crew[.@n++] = .@a;	// a counter, since roster slot 0 stored as 0 wouldn't count in getarraysize
 		.@levels += #ExpLv[.@a];
 		.@class |= 1 << #ExpClass[.@a];
 		.@trait |= 1 << #ExpTrait[.@a];
 	}
-	.@n = getarraysize(.@crew);
 	.@level = .@levels / .@n;
 	for (.@i = 0; .@i < .@n; .@i++)
 		.@names$ += (.@i == 0 ? "" : (.@i == .@n - 1 ? " and " : ", ")) + #ExpName$[.@crew[.@i]];
@@ -426,10 +431,10 @@ function	script	F_ExpCollect	{
 	// The event: always on a great success, which never brings an ambush or a lost fight.
 	.@event = 0;
 	if (.@outcome == 3 || rand(100) < getelementofarray(getvariableofnpc(.EventChance, .@npc$), .@d)) {
-		.@event = rand(1, 5);
+		.@event = rand(1, 6);
 		while (.@outcome == 3 && (.@event == 3 || (.@event == 2
 			&& .@level < getelementofarray(getvariableofnpc(.Level, .@npc$), .@r) + 5)))
-			.@event = rand(1, 5);
+			.@event = rand(1, 6);
 	}
 	setarray .@outcome$, "beaten", "with part of what they went for", "successful", "triumphant";
 	.@report$ = .@names$ + (.@n > 1 ? " return" : " returns") + " from " + .@region$ + " "
@@ -464,11 +469,15 @@ function	script	F_ExpCollect	{
 		.@report$ += " They spent a quiet night sparring by the fire.";
 		.@xp = .@xp * 150 / 100;
 		break;
+	case 6:
+		.@report$ += " They met a lost traveler, who'll be waiting for you there tomorrow.";
+		#ExpLost = .@r + 1;	// expedition_recruits.txt
+		break;
 	}
 	if (.@trait & 1 << 6)
 		.@scout = 1;	// Treasure Hunter
 	// Crew XP, injuries and the next class.
-	for (.@i = 0; .@i < getarraysize(.@crew); .@i++) {
+	for (.@i = 0; .@i < .@n; .@i++) {
 		.@a = .@crew[.@i];
 		.@gain = .@xp;
 		if (#ExpClass[.@a] == 0)

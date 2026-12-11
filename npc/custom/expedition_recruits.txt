@@ -1,0 +1,533 @@
+//===== Expedition recruits ==================================
+//= Adventurers found in the world, who join the account's expedition crew (expeditions.txt) once the player does what
+//= they ask. Once a day (at the account's first login of the day, or at midnight) each region the account's crews can
+//= reach has a 30% chance of a recruit, 10% more for each Charming adventurer on the roster, and at most 2 appear.
+//= While 2 are still waiting, the day's roll waits until one joins or leaves. A lost traveler met on an expedition
+//= makes the next day's recruit in that region certain. A recruit waits 4 hours on
+//= one of the region's maps, at a treasure chest spot (stars_maps.txt) that no chest is using the day they appear,
+//= seen only by that account, with a class and level that suit the region, and asks for one of these:
+//=   Rescue  kill the 8 to 12 of the map's monsters that come for them
+//=   Fetch   bring 20 to 50 of a material the map's monsters drop
+//=   Riddle  name a monster of the map, or what one drops; a wrong answer means a 30-minute wait for a new question
+//=   Guard   stay within 10 cells of them for 2 minutes while the map's monsters come in waves
+//=   Duel    beat them in a fight (EXP_DUEL_* in mob_db.yml, with the map's strongest monster's level and stats
+//=           and five times its HP)
+//= Leaving the map, dying or taking over 5 minutes loses a fight, and the recruit lets the player try again.
+//= Account variables, by recruit (0 and 1): #ExpRecMap$ (empty for none), #ExpRecEnd (when they leave), #ExpRecName$,
+//= #ExpRecClass, #ExpRecLv, #ExpRecRegion, #ExpRecTask (1 to 5, in the order above), #ExpRecX and #ExpRecY,
+//= #ExpRecItem and #ExpRecNeed (a Fetch's material and amount), #ExpRecWait (when a Riddle can be tried again) and
+//= #ExpRecDone (the task is done); #ExpRecDay, the day of the last roll; and #ExpLost, a lost traveler's region + 1.
+//= $ExpRecAcc and $ExpRecUntil, by map (F_StarAt), keep two accounts' recruits off the same map.
+//= Arrays that can hold region 0 or roster slot 0 are filled with counters, not getarraysize: an integer element set
+//= to 0 isn't stored, so it would drop out.
+//============================================================
+
+// The template of each map's recruit, made at startup (Expedition Recruits, below) and seen only by the account it
+// waits for. Its copies have generated unique names, so the code uses strnpcinfo(3), and $@RecNpc$ outside it.
+-	script	Adventurer::ExpRecruit	-1,{
+	.@npc$ = strnpcinfo(3);
+	.@i = callfunc("F_RecFind", strnpcinfo(4));
+	if (.@i < 0) {
+		cloakonnpcself .@npc$;
+		end;
+	}
+	.@name$ = "[" + #ExpRecName$[.@i] + "]";
+	if (#ExpRecDone[.@i]) {
+		mes .@name$;
+		callfunc "F_RecJoin", .@i;
+		close;
+	}
+	if (@RecFight$ == .@npc$) {
+		mes .@name$;
+		mes @RecKind == 4 ? "Keep them off me! Just a little longer." : "Not now, look out!";
+		close;
+	}
+	mes .@name$;
+	switch (#ExpRecTask[.@i]) {
+	case 1:
+		mes "They've been after me all day, and here they come again! Help me drive them off and I'm yours.";
+		if (select("Fight them off:Not now") == 2)
+			close;
+		close2;
+		callsub S_Fight, .@i, 1;
+		end;
+	case 2:
+		.@item = #ExpRecItem[.@i];
+		mes "I'm stuck out here without supplies. Bring me " + #ExpRecNeed[.@i] + " " + getitemname(.@item)
+			+ " and I'll join your crew. You have " + countitem(.@item) + ".";
+		if (countitem(.@item) < #ExpRecNeed[.@i])
+			close;
+		if (select("Hand them over:Not now") == 2)
+			close;
+		delitem .@item, #ExpRecNeed[.@i];
+		#ExpRecDone[.@i] = 1;
+		next;
+		mes .@name$;
+		callfunc "F_RecJoin", .@i;
+		close;
+	case 3:
+		if (#ExpRecWait[.@i] > gettimetick(2)) {
+			mes "Still thinking it over? Ask me again in " + callfunc("Time2Str", #ExpRecWait[.@i]) + ".";
+			close;
+		}
+		.@question$ = callfunc("F_RecRiddle", strnpcinfo(4), .@options$);
+		mes "I only travel with people who know this land. " + .@question$;
+		// The right answer comes first: put it in a random place.
+		.@right = rand(4);
+		.@answer$ = .@options$[0];
+		.@options$[0] = .@options$[.@right];
+		.@options$[.@right] = .@answer$;
+		if (select(implode(.@options$, ":")) - 1 != .@right) {
+			#ExpRecWait[.@i] = gettimetick(2) + 1800;
+			mes .@name$;
+			mes "No. Come back in half an hour, and I'll ask you something else.";
+			close;
+		}
+		#ExpRecDone[.@i] = 1;
+		mes .@name$;
+		callfunc "F_RecJoin", .@i;
+		close;
+	case 4:
+		mes "I have to mend my gear, and they keep coming. Stand guard for two minutes, and stay close!";
+		if (select("Stand guard:Not now") == 2)
+			close;
+		close2;
+		callsub S_Fight, .@i, 4;
+		end;
+	case 5:
+		mes "You want me in your crew? Beat me first.";
+		if (select("Fight:Not now") == 2)
+			close;
+		close2;
+		callsub S_Fight, .@i, 5;
+		end;
+	}
+	close;
+
+// S_Fight <recruit>, <task>: starts a Rescue, Guard or Duel for the attached player.
+S_Fight:
+	.@i = getarg(0);
+	.@npc$ = strnpcinfo(3);
+	.@map$ = strnpcinfo(4);
+	@RecFight$ = .@npc$;
+	@RecKind = getarg(1);
+	@RecTime = 0;
+	.@x = #ExpRecX[.@i];
+	.@y = #ExpRecY[.@i];
+	callfunc "F_RecMobs", .@map$, .@mobs;
+	if (@RecKind == 1) {
+		.@count = rand(8, 12);
+		for (.@n = 0; .@n < .@count; .@n++)
+			areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", .@mobs[rand(getarraysize(.@mobs))], 1,
+				.@npc$ + "::OnRecKill";
+	} else if (@RecKind == 4) {
+		callsub S_Wave;
+	} else {
+		// The duel: the recruit, as strong as the map's strongest monster with five times its HP.
+		.@top = .@mobs[0];
+		for (.@n = 1; .@n < getarraysize(.@mobs); .@n++) {
+			if (getmonsterinfo(.@mobs[.@n], MOB_LV) > getmonsterinfo(.@top, MOB_LV))
+				.@top = .@mobs[.@n];
+		}
+		cloakonnpcself .@npc$;
+		monster .@map$, .@x, .@y, #ExpRecName$[.@i], 31092 + #ExpRecClass[.@i], 1, .@npc$ + "::OnRecKill";
+		.@gid = $@mobid[0];
+		setunitdata .@gid, UMOB_LEVEL, getmonsterinfo(.@top, MOB_LV);
+		setunitdata .@gid, UMOB_MAXHP, getmonsterinfo(.@top, MOB_MAXHP) * 5;
+		setunitdata .@gid, UMOB_HP, getmonsterinfo(.@top, MOB_MAXHP) * 5;
+		setarray .@info, MOB_ATKMIN, MOB_ATKMAX, MOB_DEF, MOB_MDEF, MOB_STR, MOB_AGI, MOB_VIT, MOB_INT, MOB_DEX,
+			MOB_LUK;
+		setarray .@unit, UMOB_ATKMIN, UMOB_ATKMAX, UMOB_DEF, UMOB_MDEF, UMOB_STR, UMOB_AGI, UMOB_VIT, UMOB_INT,
+			UMOB_DEX, UMOB_LUK;
+		for (.@n = 0; .@n < getarraysize(.@info); .@n++)
+			setunitdata .@gid, .@unit[.@n], getmonsterinfo(.@top, .@info[.@n]);
+	}
+	addtimer 1000, .@npc$ + "::OnRecTick";
+	return;
+
+// S_Wave: 3 of the map's monsters come at the recruit the attached player guards.
+S_Wave:
+	.@i = callfunc("F_RecFind", strnpcinfo(4));
+	callfunc "F_RecMobs", strnpcinfo(4), .@mobs;
+	for (.@n = 0; .@n < 3; .@n++)
+		areamonster strnpcinfo(4), #ExpRecX[.@i] - 7, #ExpRecY[.@i] - 7, #ExpRecX[.@i] + 7, #ExpRecY[.@i] + 7,
+			"--ja--", .@mobs[rand(getarraysize(.@mobs))], 1, strnpcinfo(3) + "::OnRecKill";
+	return;
+
+// S_End <won>: ends the attached player's fight.
+S_End:
+	killmonster strnpcinfo(4), strnpcinfo(3) + "::OnRecKill";
+	.@i = callfunc("F_RecFind", strnpcinfo(4));
+	if (.@i >= 0 && @RecKind == 5 && strcharinfo(3) == strnpcinfo(4))
+		cloakoffnpcself strnpcinfo(3);
+	@RecFight$ = "";
+	if (.@i < 0)
+		return;
+	if (getarg(0)) {
+		#ExpRecDone[.@i] = 1;
+		dispbottom #ExpRecName$[.@i] + ": \"" + (@RecKind == 5 ? "Fine, you win." : "That's the last of them.")
+			+ " Talk to me, I'm with you.\"";
+	} else {
+		dispbottom #ExpRecName$[.@i] + ": \"That didn't work out. Talk to me when you want to try again.\"";
+	}
+	return;
+
+// The fights' monsters carry this label: OnRecTick counts them by it, and S_End and OnPCLogoutEvent remove them.
+OnRecKill:
+	end;
+
+// Every second of a fight: it's lost on leaving the map or dying. A Rescue or Duel is lost after 5 minutes and won once
+// its monsters are dead (whoever killed them); a Guard is lost by straying over 10 cells from the recruit, brings a
+// wave every 30 seconds and is won after 2 minutes.
+OnRecTick:
+	if (@RecFight$ != strnpcinfo(3))
+		end;
+	@RecTime++;
+	.@i = callfunc("F_RecFind", strnpcinfo(4));
+	getmapxy(.@map$, .@x, .@y, BL_PC);
+	if (.@i < 0 || .@map$ != strnpcinfo(4) || Hp < 1 || (@RecKind != 4 && @RecTime >= 300)) {
+		callsub S_End, 0;
+		end;
+	}
+	if (@RecKind != 4 && !mobcount(strnpcinfo(4), strnpcinfo(3) + "::OnRecKill")) {
+		callsub S_End, 1;
+		end;
+	}
+	if (@RecKind == 4) {
+		if (distance(.@x, .@y, #ExpRecX[.@i], #ExpRecY[.@i]) > 10) {
+			callsub S_End, 0;
+			end;
+		}
+		if (@RecTime >= 120) {
+			callsub S_End, 1;
+			end;
+		}
+		if (@RecTime % 30 == 0)
+			callsub S_Wave;
+	}
+	addtimer 1000, strnpcinfo(3) + "::OnRecTick";
+	end;
+
+OnTouch:
+	specialeffect EF_FORESTLIGHT, SELF;
+	end;
+}
+
+// Makes each map's recruit, and rolls, shows and tidies up after the players' recruits.
+-	script	Expedition Recruits	-1,{
+	end;
+
+OnInit:
+	sleep 1;	// after every other OnInit, since the Expedition Table's and Map Stars' fill the data used here
+	// A recruit for each map of the expedition regions, hidden until one waits there. $@RecNpc$ keeps each one's
+	// unique name, by map (F_StarAt).
+	for (.@r = 0; .@r < getarraysize(getvariableofnpc(.Maps$, "Expedition Table")); .@r++) {
+		deletearray .@maps$;
+		explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, "Expedition Table"), .@r), " ");
+		for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+			.@k = callfunc("F_StarAt", .@maps$[.@m]);
+			.@at = .@k * 2 * $@StarSpotStride;
+			$@RecNpc$[.@k] = duplicate("ExpRecruit", .@maps$[.@m], $@StarSpotX[.@at], $@StarSpotY[.@at],
+				"Adventurer#" + .@maps$[.@m], 1, 4, 10, 10);
+			cloakonnpc $@RecNpc$[.@k];
+		}
+	}
+	end;
+
+OnPCLoginEvent:
+	callfunc "F_RecDaily";
+	end;
+
+OnPCLoadMapEvent:
+	callfunc "F_RecDaily";
+	callfunc "F_RecShow";
+	end;
+
+// Logging out during a fight removes its monsters.
+OnPCLogoutEvent:
+	if (@RecFight$ != "") {
+		getmapxy(.@map$, .@x, .@y, BL_NPC, @RecFight$);
+		killmonster .@map$, @RecFight$ + "::OnRecKill";
+	}
+	end;
+
+OnClock0000:
+	sleep 1;	// after Map Stars moves its chests, so a new recruit's spot isn't a chest's
+	addrid(0);
+	callfunc "F_RecDaily";
+	end;
+}
+
+// F_RecFind <map>: the attached account's recruit waiting on the map, or -1.
+function	script	F_RecFind	{
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (#ExpRecMap$[.@i] == getarg(0) && #ExpRecEnd[.@i] > gettimetick(2))
+			return .@i;
+	}
+	return -1;
+}
+
+// F_RecMobs <map>, <ids>: fills <ids> with the map's monsters (stars_maps.txt), bosses left out.
+function	script	F_RecMobs	{
+	explode(.@ids$, $@StarMobs$[callfunc("F_StarAt", getarg(0))], " ");
+	for (.@n = 0; .@n < getarraysize(.@ids$); .@n++) {
+		if (atoi(.@ids$[.@n]))
+			set getelementofarray(getarg(1), .@k++), atoi(.@ids$[.@n]);
+	}
+	return;
+}
+
+// F_RecClear <recruit>: sends the attached account's recruit away, joined or gone.
+function	script	F_RecClear	{
+	.@i = getarg(0);
+	.@map$ = #ExpRecMap$[.@i];
+	.@k = callfunc("F_StarAt", .@map$);
+	// Only while the map's claim is still this account's: once it lapses, another account may hold it.
+	if ($ExpRecAcc[.@k] == getcharid(3)) {
+		$ExpRecAcc[.@k] = 0;
+		$ExpRecUntil[.@k] = 0;
+	}
+	if (strcharinfo(3) == .@map$)
+		cloakonnpcself $@RecNpc$[.@k];
+	#ExpRecMap$[.@i] = "";
+	#ExpRecDone[.@i] = 0;
+	#ExpRecWait[.@i] = 0;
+	return;
+}
+
+// F_RecShow: sends away the attached account's recruits whose time is up, and shows the player the ones waiting on
+// the map they're on. The engine forgets a player's uncloaked NPCs when they leave a map, so this runs on every map
+// load (the act maps' loadevent mapflag).
+function	script	F_RecShow	{
+	setarray .@sprite, JOB_NOVICE, JOB_SWORDMAN, JOB_MAGE, JOB_ARCHER, JOB_ACOLYTE, JOB_THIEF, JOB_MERCHANT;
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (#ExpRecMap$[.@i] == "")
+			continue;
+		if (#ExpRecEnd[.@i] <= gettimetick(2)) {
+			dispbottom #ExpRecName$[.@i] + " gave up waiting and moved on.";
+			callfunc "F_RecClear", .@i;
+			continue;
+		}
+		.@npc$ = $@RecNpc$[callfunc("F_StarAt", #ExpRecMap$[.@i])];
+		if (strcharinfo(3) != #ExpRecMap$[.@i] || (@RecFight$ == .@npc$ && @RecKind == 5))
+			continue;
+		movenpc .@npc$, #ExpRecX[.@i], #ExpRecY[.@i];
+		setnpcdisplay .@npc$, #ExpRecName$[.@i], .@sprite[#ExpRecClass[.@i]];
+		cloakoffnpcself .@npc$;
+	}
+	return;
+}
+
+// F_RecDaily: once a day, rolls the attached account's recruits in the regions its crews can reach. While 2 recruits
+// are still waiting, the roll waits too (it's tried again on every map load), so a day's recruits aren't lost.
+function	script	F_RecDaily	{
+	if (!#ExpInit || #ExpRecDay == gettime(DT_YYYYMMDD))
+		return;
+	callfunc "F_RecShow";
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (#ExpRecMap$[.@i] != "") {
+			.@busy |= 1 << #ExpRecRegion[.@i];
+			.@waiting++;
+		}
+	}
+	if (.@waiting == 2)
+		return;
+	#ExpRecDay = gettime(DT_YYYYMMDD);
+	.@npc$ = "Expedition Table";
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++)
+		.@charming += #ExpName$[.@a] != "" && #ExpTrait[.@a] == 10;
+	// A recruit already waiting in a lost traveler's region settles the traveler; if the traveler's recruit can't be
+	// placed today, they're kept for the next roll.
+	if (#ExpLost && .@busy & 1 << #ExpLost - 1)
+		#ExpLost = 0;
+	// A lost traveler's region first, then the others that roll a recruit, in random order.
+	for (.@r = 0; .@r < getarraysize(getvariableofnpc(.Region$, .@npc$)); .@r++) {
+		if (!callfunc("F_ExpOpen", .@r) || .@busy & 1 << .@r)
+			continue;
+		if (#ExpLost == .@r + 1)
+			.@pick[.@picks++] = .@r;
+		else if (rand(100) < 30 + 10 * .@charming)
+			.@hit[.@hits++] = .@r;
+	}
+	for (; .@hits > 0; .@hits--) {
+		.@n = rand(.@hits);
+		.@pick[.@picks++] = .@hit[.@n];
+		.@hit[.@n] = .@hit[.@hits - 1];
+	}
+	for (.@n = 0; .@n < .@picks && .@placed < 2 - .@waiting; .@n++) {
+		if (callfunc("F_RecPlace", .@pick[.@n])) {
+			.@placed++;
+			if (#ExpLost == .@pick[.@n] + 1)
+				#ExpLost = 0;
+		}
+	}
+	return;
+}
+
+// F_RecPlace <region>: puts a recruit for the attached account on one of the region's maps, if one is free of other
+// accounts' recruits, and returns 1, or 0 if none is.
+function	script	F_RecPlace	{
+	.@npc$ = "Expedition Table";
+	.@r = getarg(0);
+	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, .@npc$), .@r), " ");
+	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+		.@k = callfunc("F_StarAt", .@maps$[.@m]);
+		if ($ExpRecUntil[.@k] <= gettimetick(2) || $ExpRecAcc[.@k] == getcharid(3))
+			.@free$[getarraysize(.@free$)] = .@maps$[.@m];
+	}
+	if (!getarraysize(.@free$))
+		return 0;
+	.@i = #ExpRecMap$[0] == "" ? 0 : 1;
+	.@map$ = .@free$[rand(getarraysize(.@free$))];
+	.@k = callfunc("F_StarAt", .@map$);
+	// A spot from one of the map's chests, other than the one that chest is using today.
+	.@c = .@k * 2 + rand($@StarChests[.@k]);
+	.@s = rand($@StarSpots[.@c]);
+	if ($@StarSpots[.@c] > 1 && .@s == $StarSpot[.@c])
+		.@s = (.@s + 1) % $@StarSpots[.@c];
+	.@at = .@c * $@StarSpotStride + .@s;
+	// A level a little under the region's, and a Novice, a class the region suits or any class.
+	.@level = getelementofarray(getvariableofnpc(.Level, .@npc$), .@r);
+	.@lv = rand(max(1, .@level - 6), max(1, .@level - 2));
+	.@suit = getelementofarray(getvariableofnpc(.Suit, .@npc$), .@r);
+	for (.@c = 1; .@c < 7; .@c++) {
+		if (.@suit & 1 << .@c)
+			.@suits[getarraysize(.@suits)] = .@c;
+	}
+	if (.@lv < 10 && rand(2))
+		.@class = 0;
+	else if (rand(2))
+		.@class = .@suits[rand(getarraysize(.@suits))];
+	else
+		.@class = rand(1, 6);
+	// A name nobody on the crew has.
+	.@names = getarraysize(getvariableofnpc(.Names$, .@npc$));
+	do
+		.@name$ = getelementofarray(getvariableofnpc(.Names$, .@npc$), rand(.@names));
+	while (inarray(#ExpName$, .@name$) >= 0 || #ExpRecName$[1 - .@i] == .@name$);
+	.@task = rand(1, 5);
+	if (.@task == 2) {
+		// A material the map's monsters drop, the most common ones first.
+		callfunc "F_RecMobs", .@map$, .@mobs;
+		for (.@m = 0; .@m < getarraysize(.@mobs); .@m++) {
+			getmobdrops(.@mobs[.@m]);
+			for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+				if (getiteminfo($@MobDrop_item[.@d], ITEMINFO_TYPE) != IT_ETC)
+					continue;
+				if ($@MobDrop_rate[.@d] >= 1000)
+					.@common[getarraysize(.@common)] = $@MobDrop_item[.@d];
+				.@any[getarraysize(.@any)] = $@MobDrop_item[.@d];
+			}
+		}
+		if (getarraysize(.@common))
+			#ExpRecItem[.@i] = .@common[rand(getarraysize(.@common))];
+		else if (getarraysize(.@any))
+			#ExpRecItem[.@i] = .@any[rand(getarraysize(.@any))];
+		else
+			.@task = 3;
+		#ExpRecNeed[.@i] = rand(20, 50);
+	}
+	#ExpRecMap$[.@i] = .@map$;
+	#ExpRecEnd[.@i] = gettimetick(2) + 4 * 3600;
+	#ExpRecName$[.@i] = .@name$;
+	#ExpRecClass[.@i] = .@class;
+	#ExpRecLv[.@i] = .@lv;
+	#ExpRecRegion[.@i] = .@r;
+	#ExpRecTask[.@i] = .@task;
+	#ExpRecX[.@i] = $@StarSpotX[.@at];
+	#ExpRecY[.@i] = $@StarSpotY[.@at];
+	#ExpRecWait[.@i] = 0;
+	#ExpRecDone[.@i] = 0;
+	$ExpRecAcc[.@k] = getcharid(3);
+	$ExpRecUntil[.@k] = #ExpRecEnd[.@i];
+	dispbottom "An adventurer who might join your crew is waiting in " + $@StarNames$[.@k] + ", near "
+		+ #ExpRecX[.@i] + ", " + #ExpRecY[.@i] + ". They'll wait 4 hours. (@crew)";
+	callfunc "F_RecShow";
+	return 1;
+}
+
+// F_RecRiddle <map>, <answers>: returns a question about the map's monsters, and fills <answers> with four answers,
+// the right one first: which monster lives on the map, or which material one of its monsters drops. The wrong
+// answers come from other acts' maps.
+function	script	F_RecRiddle	{
+	.@k = callfunc("F_StarAt", getarg(0));
+	callfunc "F_RecMobs", getarg(0), .@here;
+	freeloop(1);
+	for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
+		if ($@StarRegion[.@m] == $@StarRegion[.@k])
+			continue;
+		deletearray .@ids;
+		callfunc "F_RecMobs", $@StarMaps$[.@m], .@ids;
+		for (.@n = 0; .@n < getarraysize(.@ids); .@n++) {
+			if (inarray(.@here, .@ids[.@n]) < 0 && inarray(.@far, .@ids[.@n]) < 0)
+				.@far[getarraysize(.@far)] = .@ids[.@n];
+		}
+	}
+	.@mob = .@here[rand(getarraysize(.@here))];
+	getmobdrops(.@mob);
+	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+		if (getiteminfo($@MobDrop_item[.@d], ITEMINFO_TYPE) == IT_ETC)
+			.@drops[getarraysize(.@drops)] = $@MobDrop_item[.@d];
+	}
+	if (getarraysize(.@drops) && rand(2)) {
+		.@names$[0] = getitemname(.@drops[rand(getarraysize(.@drops))]);
+		for (.@try = 0; .@try < 50 && getarraysize(.@names$) < 4; .@try++) {
+			getmobdrops(.@far[rand(getarraysize(.@far))]);
+			if (!$@MobDrop_count)
+				continue;
+			.@item = $@MobDrop_item[rand($@MobDrop_count)];
+			if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_ETC && inarray(.@drops, .@item) < 0
+				&& inarray(.@names$, getitemname(.@item)) < 0)
+				.@names$[getarraysize(.@names$)] = getitemname(.@item);
+		}
+		if (getarraysize(.@names$) == 4) {
+			for (.@n = 0; .@n < 4; .@n++)
+				set getelementofarray(getarg(1), .@n), .@names$[.@n];
+			return "Which of these does the " + getmonsterinfo(.@mob, MOB_NAME) + " drop?";
+		}
+	}
+	// A monster elsewhere can share a name with one here (a retuned copy), so names are compared, not ids.
+	for (.@n = 0; .@n < getarraysize(.@here); .@n++)
+		.@local$[.@n] = getmonsterinfo(.@here[.@n], MOB_NAME);
+	deletearray .@names$;
+	.@names$[0] = getmonsterinfo(.@mob, MOB_NAME);
+	for (.@try = 0; .@try < 50 && getarraysize(.@names$) < 4; .@try++) {
+		.@name$ = getmonsterinfo(.@far[rand(getarraysize(.@far))], MOB_NAME);
+		if (inarray(.@names$, .@name$) < 0 && inarray(.@local$, .@name$) < 0)
+			.@names$[getarraysize(.@names$)] = .@name$;
+	}
+	for (.@n = 0; .@n < 4; .@n++)
+		set getelementofarray(getarg(1), .@n), .@names$[.@n];
+	return "Which of these lives in " + $@StarNames$[.@k] + "?";
+}
+
+// F_RecJoin <recruit>: adds the attached account's recruit, whose task is done, to the crew, first asking whom to
+// dismiss when the roster is full. Runs inside the recruit's dialog.
+function	script	F_RecJoin	{
+	.@i = getarg(0);
+	.@npc$ = "Expedition Table";
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
+		if (#ExpName$[.@a] == "")
+			break;
+	}
+	if (.@a == getvariableofnpc(.Roster, .@npc$)) {
+		mes "Your crew is full. Who stays behind so " + #ExpRecName$[.@i] + " can join?";
+		for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
+			if (callfunc("F_ExpOut", .@a) >= 0)
+				continue;
+			.@pick[.@picks++] = .@a;
+			.@menu$ += callfunc("F_ExpLine", .@a) + ":";
+		}
+		next;
+		.@s = select(.@menu$ + "Nobody, not now");
+		if (.@s > .@picks)
+			return;
+		mes #ExpName$[.@pick[.@s - 1]] + " leaves the crew.";
+		#ExpName$[.@pick[.@s - 1]] = "";
+	}
+	.@a = callfunc("F_ExpRecruit", #ExpRecClass[.@i], #ExpRecLv[.@i], #ExpRecName$[.@i]);
+	mes "\"I'll see you at the Expedition Table in the Guild Hall.\"";
+	mes callfunc("F_ExpLine", .@a) + ", has joined your crew.";
+	callfunc "F_RecClear", .@i;
+	return;
+}

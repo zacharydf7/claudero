@@ -5371,6 +5371,114 @@ Body:
         Rate: 2000
       - Item: Old_Blue_Box
         Rate: 1500
+  # Expedition recruits who want a duel first (npc/custom/expedition_recruits.txt), one for each class, looking like a
+  # player of it (mob_avail.yml). The script sets the level, HP, attack, defense and stats from the map's strongest
+  # monster when it spawns one, so they're left out here. They give no experience and drop nothing.
+  - Id: 31092
+    AegisName: EXP_DUEL_NOVICE
+    Name: Adventurer
+    AttackRange: 1
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31093
+    AegisName: EXP_DUEL_SWORDSMAN
+    Name: Adventurer
+    AttackRange: 1
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31094
+    AegisName: EXP_DUEL_MAGE
+    Name: Adventurer
+    AttackRange: 1
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31095
+    AegisName: EXP_DUEL_ARCHER
+    Name: Adventurer
+    AttackRange: 9
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31096
+    AegisName: EXP_DUEL_ACOLYTE
+    Name: Adventurer
+    AttackRange: 1
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31097
+    AegisName: EXP_DUEL_THIEF
+    Name: Adventurer
+    AttackRange: 1
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
+  - Id: 31098
+    AegisName: EXP_DUEL_MERCHANT
+    Name: Adventurer
+    AttackRange: 1
+    SkillRange: 9
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 04
   # Official monsters' experience. Only the fields listed change, and the change applies on every map the monster
   # spawns on. Act 2's monsters pay Job experience that climbs from about 0.24 per point of HP at Sunscorch Flats to
   # 0.33 in the Sun King's Sanctum: the act never pays less than the end of Act 1, its last area pays best, and Hill

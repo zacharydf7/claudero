@@ -314,3 +314,41 @@ Body:
     Sprite: KNIGHT_OF_WINDSTORM
   - Mob: XM_KRAMPUS
     Sprite: BAPHOMET
+  # Expedition recruits' duel forms (mob_db.yml): each looks like a player of the recruit's class.
+  - Mob: EXP_DUEL_NOVICE
+    Sprite: JOB_NOVICE
+    Sex: Female
+    HairStyle: 1
+    Weapon: Knife
+  - Mob: EXP_DUEL_SWORDSMAN
+    Sprite: JOB_SWORDMAN
+    Sex: Male
+    HairStyle: 4
+    Weapon: Sword
+    Shield: Buckler
+  - Mob: EXP_DUEL_MAGE
+    Sprite: JOB_MAGE
+    Sex: Female
+    HairStyle: 7
+    Weapon: Rod
+  - Mob: EXP_DUEL_ARCHER
+    Sprite: JOB_ARCHER
+    Sex: Male
+    HairStyle: 10
+    Weapon: Bow
+  - Mob: EXP_DUEL_ACOLYTE
+    Sprite: JOB_ACOLYTE
+    Sex: Female
+    HairStyle: 13
+    Weapon: Mace
+    Shield: Buckler
+  - Mob: EXP_DUEL_THIEF
+    Sprite: JOB_THIEF
+    Sex: Male
+    HairStyle: 16
+    Weapon: Main_Gauche
+  - Mob: EXP_DUEL_MERCHANT
+    Sprite: JOB_MERCHANT
+    Sex: Female
+    HairStyle: 2
+    Weapon: Axe
