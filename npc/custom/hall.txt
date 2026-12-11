@@ -251,6 +251,76 @@ function	script	F_HallWeekly	{
 	return .@common[.@week * 7919 % getarraysize(.@common)];
 }
 
+// F_HallWhere <item>: up to three monsters that drop <item> most often, each with the first act area or Memory Rift it
+// lives in, as "Monster (Area), Monster (Area) and Monster (Area)". Bosses and rare spawns are left out, as are
+// monsters found in neither. The last answer is kept, since the weekly material is asked about far more often than it
+// changes.
+function	script	F_HallWhere	{
+	if ($@HallWhereItem == getarg(0))
+		return $@HallWhere$;
+	freeloop(1);
+	for (.@i = 0; .@i < getarraysize($@BestMobs); .@i++) {
+		.@mob = $@BestMobs[.@i];
+		// Bosses and rare spawns come too seldom to farm. deploy/hall/build.py leaves bosses out of a material's worth
+		// too.
+		if ($@BestBoss[.@mob] || $@BestRare[.@mob] || !getmobdrops(.@mob))
+			continue;
+		.@rate = 0;
+		for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+			if ($@MobDrop_item[.@d] == getarg(0))
+				.@rate = max(.@rate, $@MobDrop_rate[.@d]);
+		}
+		if (!.@rate)
+			continue;
+		// Some names cover several IDs (three Kobolds, two Petites): list each name once, with the area of the first of
+		// them to make the top three.
+		.@name$ = getmonsterinfo(.@mob, MOB_NAME);
+		for (.@k = 0; .@k < .@n; .@k++) {
+			if (.@names$[.@k] == .@name$)
+				break;
+		}
+		if (.@k < .@n)
+			continue;
+		// F_BestArea gives back the map's own name when no act area or rift has it.
+		explode(.@maps$, $@BestMaps$[.@mob], " ");
+		.@area$ = "";
+		for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+			if (.@maps$[.@m] == "")
+				continue;
+			.@area$ = callfunc("F_BestArea", .@maps$[.@m]);
+			if (.@area$ != .@maps$[.@m])
+				break;
+			.@area$ = "";
+		}
+		deletearray .@maps$;
+		if (.@area$ == "")
+			continue;
+		// Insert it by rate, keeping the top three. The rate is checked inside the loop rather than in the while
+		// condition, since rAthena evaluates both sides of && and .@rates[-1] would end the script.
+		.@k = .@n;
+		while (.@k > 0) {
+			if (.@rates[.@k - 1] >= .@rate)
+				break;
+			.@rates[.@k] = .@rates[.@k - 1];
+			.@names$[.@k] = .@names$[.@k - 1];
+			.@where$[.@k] = .@where$[.@k - 1];
+			.@k--;
+		}
+		if (.@k < 3) {
+			.@rates[.@k] = .@rate;
+			.@names$[.@k] = .@name$;
+			.@where$[.@k] = .@name$ + " (" + .@area$ + ")";
+			.@n = min(.@n + 1, 3);
+		}
+	}
+	.@text$ = "";
+	for (.@k = 0; .@k < .@n; .@k++)
+		.@text$ += (.@k ? (.@k == .@n - 1 ? " and " : ", ") : "") + .@where$[.@k];
+	$@HallWhereItem = getarg(0);
+	$@HallWhere$ = .@text$;
+	return .@text$;
+}
+
 // F_HallAdd <building>, <supplies>: adds Supplies to the attached player's account and raises the building's level as
 // far as they reach. Past level 20, a building's Supplies go to the Storehouse, and past the Storehouse's level 20 each
 // 1,000 Supplies pays out a shard.
@@ -311,6 +381,9 @@ guild_hall,243,48,4	script	Quartermaster	4_M_KNIGHT_GOLD,{
 	mes "[Quartermaster]";
 	mes "Welcome to your hall. Bring me what the monsters leave behind, and I'll put it to work.";
 	mes "This week I'm short of ^0055AA" + getitemname(.@weekly) + "^000000: it counts double.";
+	.@where$ = callfunc("F_HallWhere", .@weekly);
+	if (.@where$ != "")
+		mes "You'll get it from " + .@where$ + ".";
 	next;
 	switch (select("Donate materials:How is the hall coming along?:How does this work?:Never mind")) {
 	case 1:

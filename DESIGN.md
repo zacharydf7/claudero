@@ -432,7 +432,8 @@ in depth; a few starting points:
   unbreakable armor); gems and magic the Arcanum (INT, DEX, MATK, SP cost, cast time, heal power, silence and sleep
   resistance, an extra chance at cards); and the rest the Storehouse (weight, LUK, Item Find, Steal success, three
   storage tabs). A material is worth 1 to 100 Supplies by its best drop rate on our maps, and materials that NPC shops
-  sell don't count. Anything can go to the Storehouse at half its worth, and one common material a week counts double.
+  sell don't count. Anything can go to the Storehouse at half its worth, and one common material a week counts double;
+  the Quartermaster names up to three regular monsters that drop it most often and where they live.
   Each building has 20 levels, about 150,000 Supplies in all, and each level adds a bonus. A building's Supplies past
   level 20 go to the Storehouse, and once the Storehouse is also at level 20, every 1,000 more pay out a shard. The hall
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
