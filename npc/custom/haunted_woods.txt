@@ -7,6 +7,24 @@
 //= Witching Hour, the ambient scares and the woods' props.
 //============================================================
 
+// F_HWWalk <GID>, <x>, <y>: sends a monster of the woods walking there unless it's still on the way somewhere else.
+// unitwalk refuses a new walk while one runs, and a walk only ends at its point (HauntedWoods::OnWalked): a freeze or
+// stun that stops the monster on the way leaves it unfinished for good. So a monster still on a walk that hasn't moved
+// since the last call has been stopped, and unitstopwalk ends that walk before the new one.
+function	script	F_HWWalk	{
+	.@gid = getarg(0);
+	getunitdata .@gid, .@unit;
+	.@pos = .@unit[UMOB_X] * 1000 + .@unit[UMOB_Y];
+	.@moved = (.@pos != $@HWWalkPos[.@gid]);
+	$@HWWalkPos[.@gid] = .@pos;
+	if ($@HWWalking[.@gid] && .@moved)
+		return;
+	unitstopwalk .@gid, USW_FORCE_STOP;
+	$@HWWalking[.@gid] = 1;
+	unitwalk .@gid, getarg(1), getarg(2), "HauntedWoods::OnWalked";
+	return;
+}
+
 -	script	HauntedWoods	-1,{
 OnInit:
 	.Map$ = "a1_fild04";
@@ -34,6 +52,11 @@ OnTimer2000:
 	callsub S_Horseman;
 	callsub S_King;
 	initnpctimer;
+	end;
+
+// A walk from F_HWWalk reached its point. The monster's GID is the attached RID.
+OnWalked:
+	$@HWWalking[getattachedrid()] = 0;
 	end;
 
 // S_Find <last GID>, <monster>: the GID of the woods' monster of that kind, dead or alive, or 0 when there is none.
@@ -66,9 +89,15 @@ S_Horseman:
 		.HorsemanUp = 1;
 		mapannounce .Map$, "Hoofbeats echo through the trees... the Headless Horseman rides!", bc_map, 0xB0A0FF;
 	}
-	// He rides his loop while he has no one to chase. Off the loop or stuck, he heads for its nearest point.
-	if (.@unit[UMOB_TARGETID])
+	// He rides his loop while he has no one to chase. Called to the Hollow King's side, he stays there until he has
+	// had no one to fight for 10 seconds. Off the loop or stuck, he heads for its nearest point.
+	if (.@unit[UMOB_TARGETID]) {
+		.CalledIdle = 0;
 		return;
+	}
+	if (.Called && ++.CalledIdle < 5)
+		return;
+	.Called = 0;
 	.@x = .@unit[UMOB_X];
 	.@y = .@unit[UMOB_Y];
 	if (distance(.@x, .@y, .RouteX[.Leg], .RouteY[.Leg]) <= 3) {
@@ -84,7 +113,7 @@ S_Horseman:
 		.Leg = (.@best == .Leg ? (.Leg + 1) % getarraysize(.RouteX) : .@best);
 		.Stuck = 0;
 	}
-	unitwalk .Horseman, .RouteX[.Leg], .RouteY[.Leg];
+	callfunc "F_HWWalk", .Horseman, .RouteX[.Leg], .RouteY[.Leg];
 	return;
 
 S_King:
@@ -123,6 +152,10 @@ S_King:
 		mapannounce .Map$, "The Hollow King flickers between the trees, and calls his Horseman!", bc_map, 0xB0A0FF;
 		// The Horseman, if he rides, joins the fight from wherever he is.
 		if (.HorsemanUp) {
+			// A monster on a scripted walk doesn't fight, so his walk ends here.
+			unitstopwalk .Horseman, USW_FORCE_STOP;
+			.Called = 1;
+			.CalledIdle = 0;
 			unitwarp .Horseman, .Map$, .@x, .@y;
 			if (.@unit[UMOB_TARGETID])
 				unitattack .Horseman, .@unit[UMOB_TARGETID];
@@ -381,12 +414,12 @@ S_Procession:
 		.Leg = (.Leg + 1) % getarraysize(.RouteX);
 		.Stuck = 0;
 	}
-	unitwalk .@lead, .RouteX[.Leg], .RouteY[.Leg];
+	callfunc "F_HWWalk", .@lead, .RouteX[.Leg], .RouteY[.Leg];
 	for (.@i = 0; .@i < .Spirits; .@i++) {
 		if (.Procession[.@i] && .Procession[.@i] != .@lead && unitexists(.Procession[.@i])) {
 			getunitdata .Procession[.@i], .@unit;
 			if (.@unit[UMOB_HP] > 0 && !.@unit[UMOB_TARGETID] && distance(.@unit[UMOB_X], .@unit[UMOB_Y], .@x, .@y) > 2)
-				unitwalk .Procession[.@i], .@x, .@y;
+				callfunc "F_HWWalk", .Procession[.@i], .@x, .@y;
 		}
 	}
 	return;
