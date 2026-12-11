@@ -6485,6 +6485,8 @@ Body:
         Rate: 500
       - Item: Club_
         Rate: 80
+      - Item: Greenwood_Twig
+        Rate: 800
       - Item: Clover_Grub_Card
         Rate: 1
         StealProtected: true
@@ -6705,6 +6707,8 @@ Body:
         Rate: 400
       - Item: Main_Gauche_
         Rate: 30
+      - Item: Nettle_Stinger
+        Rate: 1500
       - Item: Nettle_Wasp_Card
         Rate: 1
         StealProtected: true
@@ -6837,6 +6841,8 @@ Body:
         Rate: 800
       - Item: Monkey_Doll
         Rate: 10
+      - Item: Greenwood_Twig
+        Rate: 1500
       - Item: Grove_Monkey_Card
         Rate: 1
         StealProtected: true
@@ -6881,6 +6887,8 @@ Body:
         Rate: 50
       - Item: Yellow_Herb
         Rate: 300
+      - Item: Briar_Silk
+        Rate: 1500
       - Item: Briar_Spider_Card
         Rate: 1
         StealProtected: true

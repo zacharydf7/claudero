@@ -79,6 +79,7 @@ Thumbs.db
 !/db/import/mob_chat_db.yml
 !/db/import/instance_db.yml
 !/db/import/status.yml
+!/db/import/create_arrow_db.yml
 
 # /conf/
 /conf/import/*

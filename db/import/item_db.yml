@@ -1076,6 +1076,7 @@ Body:
 
   # The Haunted Woods (npc/custom/act1.txt): Cursed Bark, a material from its trees, the Hollow Crown Shard from the
   # Hollow King (npc/custom/haunted_woods.txt), the woods' other materials and consumables, and its monsters' cards.
+  # Every material but the shard also has an Arrow Crafting recipe (db/import/create_arrow_db.yml).
   # The cards use free official card IDs, since the card album and collections take only 4001 to 4999. Client names
   # and descriptions are in client-patch/SystemEN/itemInfo_C.lua; the cards and the Pumpkin Pie go in its
   # tbl_override, since the client already has its own items at those IDs. Card art is in
@@ -1188,6 +1189,31 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 717
+  # Greenwood Road's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60038
+    AegisName: Greenwood_Twig
+    Name: Greenwood Twig
+    Type: Etc
+    Buy: 20
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60039
+    AegisName: Nettle_Stinger
+    Name: Nettle Stinger
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60040
+    AegisName: Briar_Silk
+    Name: Briar Silk
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The official Pumpkin Pie, dropped in the Haunted Woods: a small heal and a short burst of speed.
   - Id: 12192
     AegisName: Pumpkin_Pie

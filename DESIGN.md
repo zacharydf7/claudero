@@ -188,7 +188,8 @@ to the next, so a new player always knows where to go and never has to look up a
   forest road: Dew Slimes, Clover Grubs, Hedge Piglets, Dust Moths, Brook Toads, Thornback Beetles, Nettle Wasps,
   Roadside Cutpurses, Burrow Moles, Grove Monkeys and Briar Spiders. Piglets, beetles, wasps, cutpurses and monkeys come
   to the aid of their own kind; slimes, cutpurses and monkeys pick up loot; moles hide when hurt; and the spiders attack
-  on sight. Each has a card of its own.
+  on sight. Each has a card of its own. The road's monsters also drop Greenwood Twigs, Nettle Stingers and Briar Silk,
+  which an Archer can turn into arrows with Arrow Crafting.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
@@ -206,17 +207,17 @@ to the next, so a new player always knows where to go and never has to look up a
   60 to 90 minutes and the Hollow King, an MVP, every 4 to 4.5 hours. The Horseman rides a loop through the woods, and
   the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree; under
   25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's Lantern,
-  and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five
-  materials, five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics
-  against Curse, Spirit Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin
-  Pies. The Woods Hermit by the west entrance makes four more uniques from the materials and the King's shards,
-  and sells the candles, tonics and wards. Every few minutes the woods scares whoever is in it: whispers, a ghost
-  that's gone in a blink, a lost girl who turns into a Weeping Maiden, footsteps, a chest that bites, or a candle
-  path that sometimes ends at a cache. At midnight and at a random time every 3 to 4 hours, the 20-minute Witching
-  Hour darkens the woods and changes its music, doubles its Ghost and Undead monsters and sends a procession of
-  Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it, monsters give
-  25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades for a
-  Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
+  and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five materials,
+  five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics against Curse, Spirit
+  Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin Pies. The Woods Hermit by
+  the west entrance makes four more uniques from the materials and the King's shards, and sells the candles, tonics and
+  wards. Arrow Crafting turns Cursed Bark and the five materials into arrows. Every few minutes the woods scares whoever
+  is in it: whispers, a ghost that's gone in a blink, a lost girl who turns into a Weeping Maiden, footsteps, a chest
+  that bites, or a candle path that sometimes ends at a cache. At midnight and at a random time every 3 to 4 hours, the
+  20-minute Witching Hour darkens the woods and changes its music, doubles its Ghost and Undead monsters and sends a
+  procession of Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it,
+  monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades
+  for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
   clearing dress the map.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
