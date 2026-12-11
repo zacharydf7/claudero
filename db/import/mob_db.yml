@@ -1754,7 +1754,7 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 216
     DamageMotion: 432
-    Ai: 4
+    Ai: 04
     Drops:
       - Item: Skel_Bone
         Rate: 5500
@@ -1800,7 +1800,7 @@ Body:
     AttackMotion: 864
     ClientAttackMotion: 672
     DamageMotion: 576
-    Ai: 5
+    Ai: 05
     Drops:
       - Item: Skel_Bone
         Rate: 4500
@@ -1848,7 +1848,7 @@ Body:
     AttackMotion: 768
     ClientAttackMotion: 480
     DamageMotion: 288
-    Ai: 4
+    Ai: 04
     Drops:
       - Item: Danggie
         Rate: 9000
