@@ -41,8 +41,7 @@ if [ "$rebuild" = 1 ]; then
 fi
 # `up` can recreate the game servers too, so the warning comes before it.
 if [ "$restart" = 1 ] && [ "$now" = 0 ]; then
-    online="$(set -a; . deploy/.env; set +a; docker exec -e MYSQL_PWD="$DB_ROOT_PASSWORD" rathena-db mariadb -uroot \
-        ragnarok -N -e 'SELECT COUNT(*) FROM `char` WHERE online = 1' 2>/dev/null || echo 0)"
+    online="$(deploy/online.sh || echo 0)"
     if [ "$online" -gt 0 ]; then
         echo ">> Warning the $online player(s) online, then waiting 30 seconds"
         deploy/announce.sh "The server will restart in 30 seconds to apply an update." || true
