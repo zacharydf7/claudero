@@ -245,7 +245,11 @@ function	script	F_StarKeys	{
 	// An elite (not a minion) may drop a key a tier above its map's chests, and an MVP always drops a Gold Key.
 	if (getarg(2) == 1 && rand(100) < $@StarEliteKey) {
 		.@i = callfunc("F_StarAt", strcharinfo(3));
-		.@tier = .@i < 0 ? 1 + (.@level >= $@StarKeyLevel[2]) + (.@level >= $@StarKeyLevel[3]) : $@StarTier[.@i];
+		// An if rather than ?:, because the engine evaluates both branches of ?: and -1 isn't a valid index.
+		if (.@i < 0)
+			.@tier = 1 + (.@level >= $@StarKeyLevel[2]) + (.@level >= $@StarKeyLevel[3]);
+		else
+			.@tier = $@StarTier[.@i];
 		.@keys[getarraysize(.@keys)] = $@StarKey[min(3, .@tier + 1)];
 	}
 	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0)

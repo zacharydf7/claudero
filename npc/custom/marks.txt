@@ -190,7 +190,9 @@ S_Kind:
 S_Category:
 	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_WEAPON) {
 		.@type = inarray(.WeaponTypes, getiteminfo(getarg(0), ITEMINFO_SUBTYPE));
-		return .@type < 0 ? 0 : .WeaponTypeCategory[.@type];
+		if (.@type < 0)
+			return 0;	// not ?:, because the engine evaluates both branches and -1 isn't a valid index
+		return .WeaponTypeCategory[.@type];
 	}
 	.@locations = getiteminfo(getarg(0), ITEMINFO_LOCATIONS);
 	if (.@locations & (EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW))

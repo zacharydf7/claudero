@@ -102,10 +102,14 @@ S_Apply:
 	// The bowl overflows: thank the top three donors, start or extend the blessing, and empty the bowl.
 	.@count = getarraysize($ShrineCid);
 	for (.@t = 0; .@t < 3 && .@t < .@count; .@t++) {
-		.@best = -1;
-		for (.@j = 0; .@j < .@count; .@j++)
-			if (!.@taken[.@j] && (.@best < 0 || $ShrineGift[.@j] > $ShrineGift[.@best]))
+		// The engine evaluates both sides of ||, so the best gift so far is kept rather than read at index -1.
+		.@top = -1;
+		for (.@j = 0; .@j < .@count; .@j++) {
+			if (!.@taken[.@j] && $ShrineGift[.@j] > .@top) {
 				.@best = .@j;
+				.@top = $ShrineGift[.@j];
+			}
+		}
 		.@taken[.@best] = 1;
 		.@thanks$[.@t] = $ShrineName$[.@best] + " (" + callfunc("F_InsertComma", $ShrineGift[.@best]) + ")";
 	}

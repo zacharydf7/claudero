@@ -398,11 +398,14 @@ function	script	F_ExpLine	{
 		+ getelementofarray(getvariableofnpc(.Class$, .@npc$), #ExpClass[.@a]) + ", "
 		+ getelementofarray(getvariableofnpc(.Trait$, .@npc$), #ExpTrait[.@a])
 		+ (#ExpTrait2[.@a] ? " and " + getelementofarray(getvariableofnpc(.Trait$, .@npc$), #ExpTrait2[.@a]) : "");
+	// The engine evaluates both sides of &&, and -1 isn't a valid index, so the mission index is checked on its own
+	// first.
 	.@m = callfunc("F_ExpOut", .@a);
-	if (.@m >= 0 && #ExpMEnd[.@m] <= gettimetick(2))
-		return .@line$ + " - back, report waiting";
-	if (.@m >= 0)
+	if (.@m >= 0) {
+		if (#ExpMEnd[.@m] <= gettimetick(2))
+			return .@line$ + " - back, report waiting";
 		return .@line$ + " - away, " + callfunc("Time2Str", #ExpMEnd[.@m]) + " left";
+	}
 	if (#ExpBack[.@a] > gettimetick(2))
 		return .@line$ + " - injured, " + callfunc("Time2Str", #ExpBack[.@a]) + " left";
 	return .@line$ + " - ready";
