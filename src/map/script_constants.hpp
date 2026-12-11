@@ -537,6 +537,8 @@
 	export_constant(MF_NOMACROCHECKER);
 	export_constant(MF_INVINCIBLE_TIME);
 	export_constant(MF_POSSESSED);
+	export_constant(MF_DARK);
+	export_constant(MF_DROPBONUS);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);

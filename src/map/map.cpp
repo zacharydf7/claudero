@@ -4725,6 +4725,12 @@ int32 map_getmapflag_sub(int16 m, enum e_mapflag mapflag, union u_mapflag_args *
 	}
 }
 
+/// Whether the map shows the night's darkness: at night when it's nightenabled, or always with the dark mapflag.
+bool map_isdark(int16 m)
+{
+	return (night_flag && map_getmapflag(m, MF_NIGHTENABLED)) || map_getmapflag(m, MF_DARK);
+}
+
 /**
  * Set a mapflag
  * @param m: Map ID
@@ -4919,6 +4925,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 			break;
 		case MF_SPECIALPOPUP:
 		case MF_INVINCIBLE_TIME:
+		case MF_DROPBONUS:
 			if (status) {
 				nullpo_retr(false, args);
 
@@ -4992,6 +4999,10 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 				map_skill_duration_add(mapdata, args->skill_duration.skill_id, args->skill_duration.per);
 			}
 			mapdata->setMapFlag(mapflag, status);
+			break;
+		case MF_DARK:
+			mapdata->setMapFlag(mapflag, status);
+			map_foreachpc(pc_daynight_timer_sub);
 			break;
 		default:
 			mapdata->setMapFlag(mapflag, status);

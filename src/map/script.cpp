@@ -20105,6 +20105,33 @@ BUILDIN_FUNC(unitkill)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+static int32 buildin_removemonster_sub(block_list* bl, va_list ap)
+{
+	mob_data* md = reinterpret_cast<mob_data*>(bl);
+
+	if (md->master_id == va_arg(ap, int32) && md->spawn == nullptr)
+		unit_free(md, CLR_TELEPORT);
+	return 0;
+}
+
+/// Removes a monster with no permanent spawn (script-spawned or summoned), and its slaves, without killing them: no
+/// drops, EXP or kill events. Returns whether there was such a monster.
+///
+/// removemonster(<unit_id>) -> <bool>
+BUILDIN_FUNC(removemonster)
+{
+	mob_data* md = map_id2md(script_getnum(st, 2));
+
+	if (md == nullptr || md->spawn != nullptr || status_isdead(*md)) {
+		script_pushint(st, false);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	map_foreachinmap(buildin_removemonster_sub, md->m, BL_MOB, md->id);
+	unit_free(md, CLR_TELEPORT);
+	script_pushint(st, true);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Warps the unit to the target position in the target map.
 /// Returns if it was successful.
 ///
@@ -28445,6 +28472,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(unitwalk,"iii?"),
 	BUILDIN_DEF2(unitwalk,"unitwalkto","ii?"),
 	BUILDIN_DEF(unitkill,"i"),
+	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),
 	BUILDIN_DEF(unitattack,"iv?"),
 	BUILDIN_DEF(unitstopattack,"i"),

@@ -3,7 +3,8 @@
 //= the woods, hoofbeats ringing out each time he respawns. The Hollow King holds the clearing at the woods' heart and
 //= grows more dangerous as he weakens: at 60% HP the fog thickens, blinding those near him, and a Hanging Tree
 //= takes root beside him; under 25% he flickers around the clearing and calls the Horseman to his side. The Woods
-//= Hermit by the west entrance makes gear from the woods' materials and the King's shards.
+//= Hermit by the west entrance makes gear from the woods' materials and the King's shards. Below them are the
+//= Witching Hour, the ambient scares and the woods' props.
 //============================================================
 
 -	script	HauntedWoods	-1,{
@@ -148,7 +149,7 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 	mes "[Woods Hermit]";
 	mes "Lost? Everyone is, in here. The trick is to leave with something to show for it.";
 	next;
-	switch (select("Make something:Buy supplies:Leave")) {
+	switch (select("Make something:Buy supplies:Trade Witching Hour Tokens:Leave")) {
 	case 1:
 		callsub S_Make;
 		break;
@@ -156,8 +157,36 @@ a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
 		close2;
 		callshop "Woods Hermit#shop", 1;
 		end;
+	case 3:
+		callsub S_Tokens;
+		break;
 	}
 	close;
+
+// S_Tokens: trades Witching Hour Tokens for a Silver Chest Key or the Costume Witch's Hat.
+S_Tokens:
+	mes "[Woods Hermit]";
+	mes "Tokens from the Witching Hour? I'll give you a Silver Chest Key for 5, or my old witch's hat for 20.";
+	next;
+	.@pick = select("Silver Chest Key (5 tokens):Costume Witch's Hat (20 tokens):Never mind");
+	if (.@pick == 3)
+		return;
+	setarray .@items, 60023, 60037;
+	setarray .@costs, 5, 20;
+	.@pick--;
+	mes "[Woods Hermit]";
+	if (countitem(60036) < .@costs[.@pick]) {
+		mes "That takes " + .@costs[.@pick] + " tokens. Come back after a few more Witching Hours.";
+		return;
+	}
+	if (!checkweight(.@items[.@pick], 1)) {
+		mes "You can't carry it. Make some room first.";
+		return;
+	}
+	delitem 60036, .@costs[.@pick];
+	getitem .@items[.@pick], 1;
+	mes "A fair trade. Mind the bells.";
+	return;
 
 // S_Make: shows a piece's materials, checked against the player's, and makes it if they have them all.
 S_Make:
@@ -211,3 +240,499 @@ OnInit:
 	end;
 }
 -	shop	Woods Hermit#shop	-1,60032:-1,60033:-1,60034:-1
+
+//===== Witching Hour ========================================
+// Twenty minutes when the woods turns against everyone in it, at midnight and at a random time every 3 to 4 hours.
+// The woods goes dark and its music changes. Its spawns' Ghost and Undead monsters rise a second time, with Pumpkin
+// Wraiths in packs of five and two more Lantern Ghosts, and a procession of eight Mourning Spirits walks the
+// Horseman's loop: laying them all to rest raises a Spirit Chest. Monsters give 25% more base EXP and drop their items
+// 25% more often, every 50 kills earn a Witching Hour Token, and the scares come every minute. At dawn the event's
+// monsters still standing fade away.
+-	script	WitchingHour	-1,{
+OnInit:
+	.Map$ = "a1_fild04";
+	.Duration = 1200;
+	.TokenKills = 50;
+	// The event's music, and the woods' own (deploy/maps.py) to bring back at dawn.
+	.EventBGM$ = "40";
+	.MapBGM$ = "84";
+	// The extra monsters, as <monster> <count> pairs: the Lost Woodsmen, Grave Spores, Wisps and Ghost Wolves of the
+	// map's spawns (act1.txt) once more, and two Lantern Ghosts.
+	setarray .Extra, 31100, 18, 31101, 15, 31102, 14, 31103, 12, 31109, 2;
+	.WraithPacks = 4;
+	.Spirits = 8;
+	.Next = gettimetick(2) + rand(10800, 14400);
+	initnpctimer;
+	end;
+
+OnClock0000:
+	callsub S_Start;
+	end;
+
+OnTimer2000:
+	.@now = gettimetick(2);
+	if (!.Active && .@now >= .Next)
+		callsub S_Start;
+	else if (.Active && .@now >= .End)
+		callsub S_End;
+	if (.Active)
+		callsub S_Procession;
+	if (.ChestUntil && .@now >= .ChestUntil) {
+		.ChestUntil = 0;
+		disablenpc "Spirit Chest#hw";
+	}
+	initnpctimer;
+	end;
+
+OnNPCKillEvent:
+	if (!.Active || strcharinfo(3) != .Map$)
+		end;
+	// .End tells this Witching Hour from the last one.
+	if (@witchend != .End) {
+		@witchend = .End;
+		@witchkills = 0;
+	}
+	if (++@witchkills % .TokenKills == 0) {
+		getitem 60036, 1;
+		dispbottom "The woods marks your hunt: a Witching Hour Token.", 0xB0A0FF;
+	}
+	if (killedrid != 31116)
+		end;
+	for (.@i = 0; .@i < getarraysize(.Procession); .@i++) {
+		if (.Procession[.@i] == killedgid) {
+			.Procession[.@i] = 0;
+			if (--.SpiritsLeft == 0)
+				callsub S_Chest;
+			break;
+		}
+	}
+	end;
+
+S_Start:
+	if (.Active)
+		return;
+	.Active = 1;
+	.End = gettimetick(2) + .Duration;
+	.Next = gettimetick(2) + rand(10800, 14400);
+	mapannounce .Map$, "The bells of the old chapel toll. The Witching Hour begins.", bc_map, 0xB0A0FF;
+	setmapflag .Map$, MF_DARK;
+	setmapflag .Map$, MF_BEXP, 125;
+	setmapflag .Map$, MF_DROPBONUS, 25;
+	playBGMall .EventBGM$, .Map$;
+	deletearray .Spawned;
+	for (.@i = 0; .@i < getarraysize(.Extra); .@i += 2) {
+		monster .Map$, 0, 0, "--ja--", .Extra[.@i], .Extra[.@i + 1];
+		callsub S_Track, .Extra[.@i + 1];
+	}
+	for (.@p = 0; .@p < .WraithPacks; .@p++) {
+		.@spot = callsub(S_Open);
+		areamonster .Map$, .@spot / 1000 - 2, .@spot % 1000 - 2, .@spot / 1000 + 2, .@spot % 1000 + 2, "--ja--",
+			31104, 5;
+		callsub S_Track, 5;
+	}
+	// The procession starts at a random point of the Horseman's loop and walks it from there.
+	.@n = getarraysize(getvariableofnpc(.RouteX, "HauntedWoods"));
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.RouteX[.@i] = getelementofarray(getvariableofnpc(.RouteX, "HauntedWoods"), .@i);
+		.RouteY[.@i] = getelementofarray(getvariableofnpc(.RouteY, "HauntedWoods"), .@i);
+	}
+	.Leg = rand(getarraysize(.RouteX));
+	.Stuck = 0;
+	areamonster .Map$, .RouteX[.Leg] - 2, .RouteY[.Leg] - 2, .RouteX[.Leg] + 2, .RouteY[.Leg] + 2, "--ja--", 31116,
+		.Spirits;
+	callsub S_Track, .Spirits;
+	copyarray .Procession[0], $@mobid[0], .Spirits;
+	.SpiritsLeft = .Spirits;
+	return;
+
+// S_Track <count>: adds the <count> monsters the last spawn made to the event's, for S_End to clear. $@mobid keeps
+// older spawns' GIDs past <count>.
+S_Track:
+	for (.@i = 0; .@i < getarg(0); .@i++)
+		.Spawned[getarraysize(.Spawned)] = $@mobid[.@i];
+	return;
+
+// S_Open: a random walkable cell of the woods, as x * 1000 + y.
+S_Open:
+	do {
+		.@x = rand(20, 380);
+		.@y = rand(20, 380);
+	} while (!checkcell(.Map$, .@x, .@y, cell_chkpass));
+	return .@x * 1000 + .@y;
+
+// S_Procession: the first spirit still walking leads the loop, the way the Horseman rides it, and the rest follow it.
+// A spirit that's fighting stays to fight.
+S_Procession:
+	.@lead = 0;
+	for (.@i = 0; .@i < .Spirits; .@i++) {
+		if (.Procession[.@i] && unitexists(.Procession[.@i])) {
+			getunitdata .Procession[.@i], .@unit;
+			if (.@unit[UMOB_HP] > 0 && !.@unit[UMOB_TARGETID]) {
+				.@lead = .Procession[.@i];
+				break;
+			}
+		}
+	}
+	if (!.@lead)
+		return;
+	.@x = .@unit[UMOB_X];
+	.@y = .@unit[UMOB_Y];
+	if (distance(.@x, .@y, .RouteX[.Leg], .RouteY[.Leg]) <= 3 || ++.Stuck >= 10) {
+		.Leg = (.Leg + 1) % getarraysize(.RouteX);
+		.Stuck = 0;
+	}
+	unitwalk .@lead, .RouteX[.Leg], .RouteY[.Leg];
+	for (.@i = 0; .@i < .Spirits; .@i++) {
+		if (.Procession[.@i] && .Procession[.@i] != .@lead && unitexists(.Procession[.@i])) {
+			getunitdata .Procession[.@i], .@unit;
+			if (.@unit[UMOB_HP] > 0 && !.@unit[UMOB_TARGETID] && distance(.@unit[UMOB_X], .@unit[UMOB_Y], .@x, .@y) > 2)
+				unitwalk .Procession[.@i], .@x, .@y;
+		}
+	}
+	return;
+
+// S_Chest: the last Mourning Spirit has fallen, so the Spirit Chest rises next to its killer for three minutes.
+S_Chest:
+	getmapxy(.@m$, .@x, .@y, BL_PC);
+	movenpc "Spirit Chest#hw", .@x, .@y;
+	enablenpc "Spirit Chest#hw";
+	.ChestUntil = gettimetick(2) + 180;
+	mapannounce .Map$, "The procession is laid to rest. A Spirit Chest rises where the last spirit fell!", bc_map,
+		0xB0A0FF;
+	return;
+
+S_End:
+	.Active = 0;
+	mapannounce .Map$, "Dawn breaks through the trees. The spirits fade.", bc_map, 0xB0A0FF;
+	removemapflag .Map$, MF_DARK;
+	// Every map's bexp is 100 unless set, and 0 would mean no base EXP at all.
+	setmapflag .Map$, MF_BEXP, 100;
+	removemapflag .Map$, MF_DROPBONUS;
+	playBGMall .MapBGM$, .Map$;
+	for (.@i = 0; .@i < getarraysize(.Spawned); .@i++)
+		removemonster(.Spawned[.@i]);
+	deletearray .Spawned;
+	deletearray .Procession;
+	return;
+}
+
+// The Spirit Chest: once per character for each Witching Hour, a piece of gear with rolled bonuses, Ectoplasm and Wisp
+// Essence.
+a1_fild04,1,1,4	script	Spirit Chest#hw	4_TREASURE_BOX,{
+	.@end = getvariableofnpc(.End, "WitchingHour");
+	mes "[Spirit Chest]";
+	if (HWSpiritChest == .@end) {
+		mes "The chest is empty for you now.";
+		close;
+	}
+	.@item = callfunc("F_LootGear", 28, 1, 1, .@id, .@value);
+	if (!checkweight(.@item, 1, 7220, 5, 60027, 2)) {
+		mes "You can't carry what's inside. Make some room first.";
+		close;
+	}
+	HWSpiritChest = .@end;
+	getitem3 .@item, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+	getitem 7220, 5;
+	getitem 60027, 2;
+	specialeffect2 EF_COIN;
+	mes "Cold light spills out as the lid opens.";
+	close;
+
+OnInit:
+	disablenpc strnpcinfo(0);
+	end;
+}
+
+//===== Ambient scares =======================================
+// Every 3 to 6 minutes a player spends in the woods (every minute in the Witching Hour), one scare: a whisper, an
+// apparition, a lost girl who turns into a Weeping Maiden, footsteps, a Hungry Chest or a candle path that leads to a
+// cache one time in five. A single timer per player keeps them from stacking. The NPCs they show stay cloaked for
+// everyone but the player they appear to, and one that's showing for someone else turns the scare into a whisper.
+-	script	WoodsScares	-1,{
+OnInit:
+	.Map$ = "a1_fild04";
+	setarray .Whispers$, "Turn back.", "It knows you're here.", "Behind you.", "You shouldn't have come.",
+		"Do you hear the bells?", "Stay. Stay with us.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	if (getvariableofnpc(.Active, "WitchingHour"))
+		playBGM getvariableofnpc(.EventBGM$, "WitchingHour");
+	if (@woodsscare)
+		end;
+	@woodsscare = 1;
+	callsub S_Next;
+	end;
+
+OnScare:
+	if (strcharinfo(3) != .Map$) {
+		@woodsscare = 0;
+		end;
+	}
+	callsub S_Next;
+	if (Hp == 0)
+		end;
+	switch (rand(6)) {
+	case 1:
+		callsub S_Apparition;
+		break;
+	case 2:
+		callsub S_LostGirl;
+		break;
+	case 3:
+		callsub S_Footsteps;
+		break;
+	case 4:
+		callsub S_HungryChest;
+		break;
+	case 5:
+		callsub S_Candles;
+		break;
+	default:
+		callsub S_Whisper;
+	}
+	end;
+
+// S_Next: the attached player's next scare.
+S_Next:
+	addtimer (getvariableofnpc(.Active, "WitchingHour") ? 60 : rand(180, 360)) * 1000, strnpcinfo(3) + "::OnScare";
+	return;
+
+// S_Spot <nearest>, <farthest>: a walkable cell <nearest> to <farthest> cells from the attached player, as
+// x * 1000 + y, or 0 when none turns up.
+S_Spot:
+	getmapxy(.@m$, .@px, .@py, BL_PC);
+	for (.@try = 0; .@try < 20; .@try++) {
+		.@x = .@px + rand(-getarg(1), getarg(1));
+		.@y = .@py + rand(-getarg(1), getarg(1));
+		if (distance(.@px, .@py, .@x, .@y) >= getarg(0) && checkcell(.Map$, .@x, .@y, cell_chkpass))
+			return .@x * 1000 + .@y;
+	}
+	return 0;
+
+S_Whisper:
+	dispbottom .Whispers$[rand(getarraysize(.Whispers$))], 0xAAAAAA;
+	return;
+
+S_Apparition:
+	.@spot = callsub(S_Spot, 3, 6);
+	if (!.@spot || gettimetick(2) < .GhostBusy) {
+		callsub S_Whisper;
+		return;
+	}
+	.GhostBusy = gettimetick(2) + 3;
+	movenpc "Apparition#hw", .@spot / 1000, .@spot % 1000;
+	cloakoffnpcself "Apparition#hw";
+	specialeffect EF_GHOST, SELF, "Apparition#hw";
+	soundeffect "_curse.wav", 0;
+	sleep2 2000;
+	cloakonnpcself "Apparition#hw";
+	return;
+
+// S_LostGirl: a crying girl stands a little way off. Walk up to her and she turns into a Weeping Maiden.
+S_LostGirl:
+	.@spot = callsub(S_Spot, 5, 7);
+	if (!.@spot || gettimetick(2) < .GirlBusy) {
+		callsub S_Whisper;
+		return;
+	}
+	.GirlBusy = gettimetick(2) + 16;
+	.@x = .@spot / 1000;
+	.@y = .@spot % 1000;
+	movenpc "Lost Girl#hw", .@x, .@y;
+	cloakoffnpcself "Lost Girl#hw";
+	npctalk "Lost Girl : Mama? I can't find the way home...", "Lost Girl#hw", bc_self;
+	for (.@t = 0; .@t < 30; .@t++) {
+		sleep2 500;
+		if (strcharinfo(3) != .Map$)
+			break;
+		getmapxy(.@m$, .@px, .@py, BL_PC);
+		if (distance(.@px, .@py, .@x, .@y) <= 2) {
+			cloakonnpcself "Lost Girl#hw";
+			dispbottom "The girl turns around. She has no face.", 0xAAAAAA;
+			monster .Map$, .@x, .@y, "--ja--", 31106, 1;
+			return;
+		}
+	}
+	cloakonnpcself "Lost Girl#hw";
+	return;
+
+S_Footsteps:
+	for (.@i = 0; .@i < 5; .@i++) {
+		soundeffect "wander_man_move.wav", 0;
+		sleep2 2000;
+		if (strcharinfo(3) != .Map$)
+			return;
+	}
+	dispbottom "You turn around. Nothing is there.", 0xAAAAAA;
+	return;
+
+// S_HungryChest: an old chest turns up nearby for 30 seconds. Open it and it bites: a Hungry Chest.
+S_HungryChest:
+	.@spot = callsub(S_Spot, 3, 5);
+	if (!.@spot || gettimetick(2) < .ChestBusy) {
+		callsub S_Whisper;
+		return;
+	}
+	.ChestBusy = gettimetick(2) + 30;
+	.ChestFor = getcharid(3);
+	movenpc "Old Chest#hw", .@spot / 1000, .@spot % 1000;
+	cloakoffnpcself "Old Chest#hw";
+	dispbottom "Something glints between the roots: an old chest.", 0xAAAAAA;
+	sleep2 30000;
+	cloakonnpcself "Old Chest#hw";
+	return;
+
+// S_Candles: five candles in a line lead away from the player for 16 seconds, and one time in five a cache waits at
+// the end for 30 seconds.
+S_Candles:
+	if (gettimetick(2) < .CandleBusy) {
+		callsub S_Whisper;
+		return;
+	}
+	getmapxy(.@m$, .@px, .@py, BL_PC);
+	setarray .@dx, 1, 1, 0, -1, -1, -1, 0, 1;
+	setarray .@dy, 0, 1, 1, 1, 0, -1, -1, -1;
+	.@start = rand(8);
+	for (.@d = 0; .@d < 8; .@d++) {
+		.@dir = (.@start + .@d) % 8;
+		for (.@k = 1; .@k <= 5; .@k++) {
+			if (!checkcell(.Map$, .@px + .@dx[.@dir] * 3 * .@k, .@py + .@dy[.@dir] * 3 * .@k, cell_chkpass))
+				break;
+		}
+		if (.@k > 5)
+			break;
+	}
+	if (.@d == 8) {
+		callsub S_Whisper;
+		return;
+	}
+	// The candles and cache are shared, so no other path starts until this one's candles, and its cache if it has one,
+	// are gone.
+	.@cache = rand(5) == 0;
+	.CandleBusy = gettimetick(2) + (.@cache ? 31 : 18);
+	for (.@k = 1; .@k <= 5; .@k++)
+		movenpc "Candle#hw" + .@k, .@px + .@dx[.@dir] * 3 * .@k, .@py + .@dy[.@dir] * 3 * .@k;
+	dispbottom "Candlelight flickers between the trees, leading somewhere.", 0xAAAAAA;
+	if (.@cache) {
+		.CacheFor = getcharid(3);
+		.CacheUntil = gettimetick(2) + 30;
+		movenpc "Candle Cache#hw", .@px + .@dx[.@dir] * 15, .@py + .@dy[.@dir] * 15;
+		cloakoffnpcself "Candle Cache#hw";
+	}
+	for (.@t = 0; .@t < 8; .@t++) {
+		for (.@k = 1; .@k <= 5; .@k++)
+			specialeffect EF_TORCH, SELF, "Candle#hw" + .@k;
+		sleep2 2000;
+		if (strcharinfo(3) != .Map$)
+			break;
+	}
+	if (.@cache) {
+		if (.@t == 8)
+			sleep2 14000;
+		cloakonnpcself "Candle Cache#hw";
+	}
+	return;
+}
+
+// The scares' NPCs, each cloaked until a scare shows it to one player.
+a1_fild04,1,1,4	script	Apparition#hw	4_GHOST_STAND,{
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+a1_fild04,1,1,4	duplicate(Apparition#hw)	Lost Girl#hw	4_F_NFLOSTGIRL
+
+a1_fild04,1,1,4	script	Old Chest#hw	4_TREASURE_BOX,{
+	if (getcharid(3) != getvariableofnpc(.ChestFor, "WoodsScares")
+		|| gettimetick(2) >= getvariableofnpc(.ChestBusy, "WoodsScares"))
+		end;
+	set getvariableofnpc(.ChestBusy, "WoodsScares"), 0;
+	cloakonnpcself;
+	getmapxy(.@m$, .@x, .@y, BL_NPC);
+	monster .@m$, .@x, .@y, "--ja--", 31115, 1;
+	dispbottom "The lid snaps open. The chest has teeth!", 0xAAAAAA;
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+// The candles are invisible NPCs that show a flame to one player at a time.
+a1_fild04,1,1,0	script	Candle#hw1	HIDDEN_NPC,{
+	end;
+}
+a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw2	HIDDEN_NPC
+a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw3	HIDDEN_NPC
+a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw4	HIDDEN_NPC
+a1_fild04,1,1,0	duplicate(Candle#hw1)	Candle#hw5	HIDDEN_NPC
+
+// The candle path's cache: Ectoplasm and two of one of the woods' consumables, and now and then a Bronze Chest Key.
+a1_fild04,1,1,4	script	Candle Cache#hw	4_WOODBOX,{
+	if (getcharid(3) != getvariableofnpc(.CacheFor, "WoodsScares")
+		|| gettimetick(2) >= getvariableofnpc(.CacheUntil, "WoodsScares"))
+		end;
+	set getvariableofnpc(.CacheUntil, "WoodsScares"), 0;
+	cloakonnpcself;
+	setarray .@kinds, 60032, 60033, 60034, 60035, 12192;
+	getitem 7220, 3;
+	getitem .@kinds[rand(getarraysize(.@kinds))], 2;
+	if (rand(100) < 10)
+		getitem 60022, 1;
+	specialeffect2 EF_COIN;
+	dispbottom "Someone left this here for you. Or for someone.", 0xAAAAAA;
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+//===== Props ================================================
+// Graves by the Grave Spores, the caravan's broken wagon by its Lost Crate, a lantern hanging from a dead branch, and
+// the ruins of the old chapel in the Hollow King's clearing. The letter after # picks what a click shows.
+-	script	WoodsProp	-1,{
+	.@kind$ = charat(strnpcinfo(2), 0);
+	if (.@kind$ == "g")
+		dispbottom "The name on the stone has worn away. The earth in front of it is freshly turned.", 0xAAAAAA;
+	else if (.@kind$ == "c")
+		dispbottom "The lid is nailed shut. Something inside shifts.", 0xAAAAAA;
+	else if (.@kind$ == "w")
+		dispbottom "A caravan wagon, its wheel snapped. Claw marks run along the side.", 0xAAAAAA;
+	else if (.@kind$ == "l")
+		dispbottom "A lantern hangs from a dead branch. It's lit, though no one has passed in years.", 0xAAAAAA;
+	else if (.@kind$ == "s")
+		dispbottom "A stone gargoyle from the old chapel. Its eyes follow you.", 0xAAAAAA;
+	else
+		dispbottom "The chapel's altar stone, split down the middle. The bells that rang here are long gone.",
+			0xAAAAAA;
+	end;
+}
+a1_fild04,110,290,4	duplicate(WoodsProp)	Old Grave#g1	MOB_TOMB
+a1_fild04,113,291,4	duplicate(WoodsProp)	Old Grave#g2	MOB_TOMB
+a1_fild04,116,290,4	duplicate(WoodsProp)	Old Grave#g3	MOB_TOMB
+a1_fild04,119,291,4	duplicate(WoodsProp)	Old Grave#g4	MOB_TOMB
+a1_fild04,108,286,4	duplicate(WoodsProp)	Coffin#c1	4_NFCOFFIN
+a1_fild04,252,240,4	duplicate(WoodsProp)	Old Grave#g5	MOB_TOMB
+a1_fild04,255,241,4	duplicate(WoodsProp)	Old Grave#g6	MOB_TOMB
+a1_fild04,258,240,4	duplicate(WoodsProp)	Old Grave#g7	MOB_TOMB
+a1_fild04,261,241,4	duplicate(WoodsProp)	Coffin#c2	4_NFCOFFIN
+a1_fild04,179,279,4	duplicate(WoodsProp)	Old Grave#g8	MOB_TOMB
+a1_fild04,181,279,4	duplicate(WoodsProp)	Old Grave#g9	MOB_TOMB
+a1_fild04,185,279,4	duplicate(WoodsProp)	Old Grave#g10	MOB_TOMB
+a1_fild04,187,279,4	duplicate(WoodsProp)	Old Grave#g11	MOB_TOMB
+a1_fild04,191,278,4	duplicate(WoodsProp)	Coffin#c3	4_NFCOFFIN
+a1_fild04,294,316,4	duplicate(WoodsProp)	Broken Wagon#w	4_EP18_WAGON
+a1_fild04,128,250,4	duplicate(WoodsProp)	Hanged Lantern#l	4_NFWISP
+a1_fild04,196,162,4	duplicate(WoodsProp)	Chapel Gargoyle#s1	4_GARGOYLE_STATUE
+a1_fild04,212,162,4	duplicate(WoodsProp)	Chapel Gargoyle#s2	4_GARGOYLE_STATUE
+a1_fild04,204,165,4	duplicate(WoodsProp)	Chapel Altar#a	4_RUNESTONE
+a1_fild04,200,164,4	duplicate(WoodsProp)	Coffin#c4	4_NFCOFFIN
+a1_fild04,208,164,4	duplicate(WoodsProp)	Coffin#c5	4_NFCOFFIN
+a1_fild04,194,144,4	duplicate(WoodsProp)	Old Grave#g12	MOB_TOMB
+a1_fild04,214,144,4	duplicate(WoodsProp)	Old Grave#g13	MOB_TOMB

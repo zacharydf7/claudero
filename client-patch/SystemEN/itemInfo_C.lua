@@ -5712,6 +5712,28 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60036] = {
+		unidentifiedDisplayName = "Witching Hour Token",
+		unidentifiedResourceName = "마녀의증표",
+		unidentifiedDescriptionName = { "A token from the woods' Witching Hour, earned by hunting through it.", "The Woods Hermit trades ^0000885^000000 of them for a Silver Chest Key, or ^00008820^000000 for a Costume Witch's Hat.", "Weight:^009900 0.1^000000" },
+		identifiedDisplayName = "Witching Hour Token",
+		identifiedResourceName = "마녀의증표",
+		identifiedDescriptionName = { "A token from the woods' Witching Hour, earned by hunting through it.", "The Woods Hermit trades ^0000885^000000 of them for a Silver Chest Key, or ^00008820^000000 for a Costume Witch's Hat.", "Weight:^009900 0.1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60037] = {
+		unidentifiedDisplayName = "Costume Witch's Hat",
+		unidentifiedResourceName = "마녀의모자",
+		unidentifiedDescriptionName = { "A witch's pointed hat, from the Woods Hermit.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Witch's Hat",
+		identifiedResourceName = "마녀의모자",
+		identifiedDescriptionName = { "A witch's pointed hat, from the Woods Hermit.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 717,
+		costume = true
 	}
 }
 

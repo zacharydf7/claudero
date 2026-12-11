@@ -495,3 +495,17 @@ Displays a special popup when a player enters the map. See script command "speci
 Elites on the map are Possessed: see 'elite_possessed_mob' in '/conf/battle/monster.conf'.
 
 ---------------------------------------
+
+*dark
+
+Displays night mode effects on a map, whether or not it's night. Players on the map see the
+change as soon as a script sets or removes it.
+
+---------------------------------------
+
+*dropbonus	<percent>
+
+Monsters on a map drop their items <percent>% more often, like the item drop bonuses from
+equipment.
+
+---------------------------------------

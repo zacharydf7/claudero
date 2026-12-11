@@ -6314,3 +6314,85 @@ Body:
       - Item: Hollow_King_Card
         Rate: 1
         StealProtected: true
+  # The Haunted Woods' event monsters (npc/custom/haunted_woods.txt): the Hungry Chest, a fake chest's Mimic, and
+  # the Mourning Spirits of the Witching Hour's procession.
+  - Id: 31115
+    AegisName: A1_HUNGRY_CHEST
+    Name: Hungry Chest
+    Level: 26
+    Hp: 2600
+    BaseExp: 600
+    JobExp: 400
+    Attack: 120
+    Attack2: 260
+    Defense: 10
+    MagicDefense: 20
+    Str: 30
+    Agi: 50
+    Vit: 25
+    Int: 20
+    Dex: 40
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 100
+    AttackDelay: 972
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Booby_Trap
+        Rate: 1200
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Bronze_Chest_Key
+        Rate: 500
+      - Item: Ectoplasm
+        Rate: 1000
+      - Item: Witchlight_Candle
+        Rate: 300
+      - Item: Pumpkin_Pie
+        Rate: 300
+  - Id: 31116
+    AegisName: A1_MOURNING_SPIRIT
+    Name: Mourning Spirit
+    Level: 25
+    Hp: 1800
+    BaseExp: 350
+    JobExp: 230
+    Attack: 90
+    Attack2: 130
+    Defense: 5
+    MagicDefense: 30
+    Str: 20
+    Agi: 30
+    Vit: 20
+    Int: 40
+    Dex: 40
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1456
+    AttackMotion: 456
+    ClientAttackMotion: 456
+    DamageMotion: 432
+    Ai: 01
+    Drops:
+      - Item: Ectoplasm
+        Rate: 2000
+      - Item: Wraith_Thread
+        Rate: 500
+      - Item: Wisp_Essence
+        Rate: 500

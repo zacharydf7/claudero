@@ -1079,6 +1079,21 @@ Body:
     Weight: 10
     Script: |
       itemskill "AL_RUWACH",1;
+  # The Witching Hour's tokens and the costume hat the Woods Hermit trades for them (npc/custom/haunted_woods.txt).
+  - Id: 60036
+    AegisName: Witching_Hour_Token
+    Name: Witching Hour Token
+    Type: Etc
+    Weight: 1
+  - Id: 60037
+    AegisName: C_Witch_Hat
+    Name: Costume Witch's Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 717
   # The official Pumpkin Pie, dropped in the Haunted Woods: a small heal and a short burst of speed.
   - Id: 12192
     AegisName: Pumpkin_Pie

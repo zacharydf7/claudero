@@ -8766,6 +8766,15 @@ This command will kill a <GID>.
 
 ---------------------------------------
 
+*removemonster(<GID>)
+
+Removes a monster with no permanent spawn (one a script spawned or a unit summoned), and
+its slaves, without killing them: they drop nothing, give no EXP and run no kill events.
+Returns true if <GID> was such a monster and was alive, and false otherwise, including for
+monsters from permanent spawns.
+
+---------------------------------------
+
 *unitwarp <GID>,"<map name>",<x>,<y>;
 
 This command will warp a <GID> to the specified map and coordinates.

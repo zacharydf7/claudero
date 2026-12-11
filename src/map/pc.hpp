@@ -1694,6 +1694,7 @@ extern int32 day_timer_tid;
 extern int32 night_timer_tid;
 TIMER_FUNC(map_day_timer); // by [yor]
 TIMER_FUNC(map_night_timer); // by [yor]
+int32 pc_daynight_timer_sub(map_session_data *sd, va_list ap);
 
 // Rental System
 void pc_inventory_rentals(map_session_data *sd);

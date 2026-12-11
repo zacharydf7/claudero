@@ -33,7 +33,7 @@ function	script	F_StarData	{
 	$@StarMobs$[4] = " 31099 31100 31101 31102 31103 31104 31105 31106 31107 31108 ";
 	$@StarBosses$[4] = " 31113 31114 ";
 	$@StarChests[4] = 1;
-	setarray $@StarSpotX[32], 269, 77, 357, 61; setarray $@StarSpotY[32], 310, 99, 74, 340; $@StarSpots[8] = 4;
+	setarray $@StarSpotX[32], 352, 106, 65, 250; setarray $@StarSpotY[32], 29, 331, 75, 183; $@StarSpots[8] = 4;
 	$@StarMaps$[5] = "a1_dun01"; $@StarNames$[5] = "Moonlit Hollows F1";
 	$@StarRegion[5] = 1; $@StarHunt[5] = 500; $@StarTier[5] = 1;
 	$@StarMobs$[5] = " 1034 1031 1068 1030 31007 31008 31009 31010 31011 ";
@@ -375,7 +375,7 @@ a1_fild02,65,139,0	duplicate(StarChest)	Treasure Chest#a1_fild02_0	1324,8,8
 a1_den,167,16,0	duplicate(StarChest)	Treasure Chest#a1_den_0	1324,8,8
 a1_den,145,42,0	duplicate(StarChest)	Treasure Chest#a1_den_1	1324,8,8
 a1_fild03,277,110,0	duplicate(StarChest)	Treasure Chest#a1_fild03_0	1324,8,8
-a1_fild04,269,310,0	duplicate(StarChest)	Treasure Chest#a1_fild04_0	1324,8,8
+a1_fild04,352,29,0	duplicate(StarChest)	Treasure Chest#a1_fild04_0	1324,8,8
 a1_dun01,271,258,0	duplicate(StarChest)	Treasure Chest#a1_dun01_0	1324,8,8
 a1_dun01,125,282,0	duplicate(StarChest)	Treasure Chest#a1_dun01_1	1324,8,8
 a1_dun02,52,220,0	duplicate(StarChest)	Treasure Chest#a1_dun02_0	1324,8,8

@@ -192,7 +192,14 @@ to the next, so a new player always knows where to go and never has to look up a
   materials, five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics
   against Curse, Spirit Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin
   Pies. The Woods Hermit by the west entrance makes four more uniques from the materials and the King's shards,
-  and sells the candles, tonics and wards.
+  and sells the candles, tonics and wards. Every few minutes the woods scares whoever is in it: whispers, a ghost
+  that's gone in a blink, a lost girl who turns into a Weeping Maiden, footsteps, a chest that bites, or a candle
+  path that sometimes ends at a cache. At midnight and at a random time every 3 to 4 hours, the 20-minute Witching
+  Hour darkens the woods and changes its music, doubles its Ghost and Undead monsters and sends a procession of
+  Mourning Spirits along the Horseman's loop; the last spirit to fall leaves a Spirit Chest. During it, monsters give
+  25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades for a
+  Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
+  clearing dress the map.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.

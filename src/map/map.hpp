@@ -696,6 +696,8 @@ enum e_mapflag : int16 {
 	MF_NOMACROCHECKER,
 	MF_INVINCIBLE_TIME,
 	MF_POSSESSED, // Elites are Possessed (ELITEMOD_POSSESSED in mob.hpp)
+	MF_DARK, // The map shows the night's darkness, night or not
+	MF_DROPBONUS, // Monsters drop their items <value>% more often
 	MF_MAX
 };
 
@@ -1276,6 +1278,7 @@ int32 map_getmapflag_sub(int16 m, enum e_mapflag mapflag, union u_mapflag_args *
 bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_mapflag_args *args);
 #define map_getmapflag(m, mapflag) map_getmapflag_sub(m, mapflag, nullptr)
 #define map_setmapflag(m, mapflag, status) map_setmapflag_sub(m, mapflag, status, nullptr)
+bool map_isdark(int16 m);
 
 #define CHK_ELEMENT(ele) ((ele) > ELE_NONE && (ele) < ELE_MAX) /// Check valid Element
 #define CHK_ELEMENT_LEVEL(lv) ((lv) >= 1 && (lv) <= MAX_ELE_LEVEL) /// Check valid element level

@@ -13118,12 +13118,14 @@ static TIMER_FUNC(pc_autosave){
 	return 0;
 }
 
-static int32 pc_daynight_timer_sub(map_session_data *sd,va_list ap)
+int32 pc_daynight_timer_sub(map_session_data *sd,va_list ap)
 {
-	if (sd->state.night != night_flag && map_getmapflag(sd->m, MF_NIGHTENABLED))
+	bool dark = map_isdark(sd->m);
+
+	if (sd->state.night != dark)
 	{	//Night/day state does not match.
-		clif_status_load(sd, EFST_SKE, night_flag); //New night effect by dynamix [Skotlex]
-		sd->state.night = night_flag;
+		clif_status_load(sd, EFST_SKE, dark); //New night effect by dynamix [Skotlex]
+		sd->state.night = dark;
 		return 1;
 	}
 	return 0;
