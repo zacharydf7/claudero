@@ -1257,6 +1257,294 @@ Body:
         StealProtected: true
       - Item: Ulles_Cap
         Rate: 2000
+  # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
+  # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
+  # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts
+  # it, and the Royal Mummy and Gilded Mimic in the Sun King's Sanctum pay the act's best experience.
+  - Id: 31074
+    AegisName: A2_CRYPT_MUMMY
+    Name: Crypt Mummy
+    Level: 37
+    Hp: 3800
+    BaseExp: 1140
+    JobExp: 990
+    Attack: 230
+    Attack2: 280
+    MagicDefense: 10
+    Str: 28
+    Agi: 19
+    Vit: 32
+    Int: 0
+    Dex: 63
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1772
+    AttackMotion: 72
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 9000
+      - Item: Oridecon_Stone
+        Rate: 100
+      - Item: Mementos
+        Rate: 550
+      - Item: Glove
+        Rate: 1
+      - Item: Silver_Ring
+        Rate: 10
+      - Item: Panacea
+        Rate: 250
+      - Item: Yellow_Herb
+        Rate: 850
+      - Item: Mummy_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31075
+    AegisName: A2_CRYPT_VERIT
+    Name: Crypt Verit
+    Level: 38
+    Hp: 3900
+    BaseExp: 1170
+    JobExp: 1010
+    Attack: 250
+    Attack2: 305
+    MagicDefense: 5
+    Agi: 19
+    Vit: 38
+    Int: 0
+    Dex: 38
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 250
+    AttackDelay: 2468
+    AttackMotion: 768
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 02
+    Drops:
+      - Item: Immortal_Heart
+        Rate: 9000
+      - Item: Zargon
+        Rate: 700
+      - Item: Rotten_Bandage
+        Rate: 1100
+      - Item: White_Herb
+        Rate: 600
+      - Item: Skul_Ring
+        Rate: 1
+      - Item: Flower_Ring
+        Rate: 200
+      - Item: Armlet_Of_Obedience
+        Rate: 20
+      - Item: Verit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31076
+    AegisName: A2_CRYPT_GHOUL
+    Name: Crypt Ghoul
+    Level: 40
+    Hp: 4300
+    BaseExp: 1290
+    JobExp: 1120
+    Attack: 270
+    Attack2: 330
+    Defense: 5
+    MagicDefense: 20
+    Agi: 20
+    Vit: 29
+    Int: 0
+    Dex: 45
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 2456
+    AttackMotion: 912
+    ClientAttackMotion: 408
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Horrendous_Mouth
+        Rate: 6000
+      - Item: Oridecon_Stone
+        Rate: 110
+      - Item: White_Herb
+        Rate: 700
+      - Item: Green_Herb
+        Rate: 800
+      - Item: Skul_Ring
+        Rate: 60
+      - Item: Mementos
+        Rate: 150
+      - Item: Ghoul_Leg
+        Rate: 1
+      - Item: Ghoul_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31077
+    AegisName: A2_DUSK_NIGHTMARE
+    Name: Dusk Nightmare
+    Level: 49
+    Hp: 6000
+    BaseExp: 2400
+    JobExp: 1860
+    Attack: 447
+    Attack2: 529
+    MagicDefense: 40
+    Agi: 74
+    Vit: 25
+    Int: 15
+    Dex: 64
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1816
+    AttackMotion: 816
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 20
+    Modes:
+      Detector: true
+    Drops:
+      - Item: Horseshoe
+        Rate: 6000
+      - Item: Blue_Herb
+        Rate: 500
+      - Item: Rosary
+        Rate: 2
+      - Item: Old_Blue_Box
+        Rate: 30
+      - Item: Blue_Potion
+        Rate: 100
+      - Item: Infiltrator
+        Rate: 1
+      - Item: Oridecon
+        Rate: 60
+      - Item: Nightmare_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31078
+    AegisName: A2_ROYAL_MUMMY
+    Name: Royal Mummy
+    Level: 56
+    Hp: 14000
+    BaseExp: 6720
+    JobExp: 4620
+    Attack: 620
+    Attack2: 820
+    Defense: 27
+    MagicDefense: 27
+    Str: 28
+    Agi: 19
+    Vit: 32
+    Int: 5
+    Dex: 83
+    Luk: 35
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 1772
+    AttackMotion: 120
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 21
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 4413
+      - Item: Mementos
+        Rate: 1800
+      - Item: Glove_
+        Rate: 1
+      - Item: Silver_Ring
+        Rate: 150
+      - Item: Yellow_Herb
+        Rate: 650
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Ancient_Mummy_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31079
+    AegisName: A2_GILDED_MIMIC
+    Name: Gilded Mimic
+    Level: 54
+    Hp: 7500
+    Sp: 182
+    BaseExp: 3380
+    JobExp: 2480
+    Attack: 400
+    Attack2: 700
+    Defense: 10
+    MagicDefense: 40
+    Str: 44
+    Agi: 60
+    Int: 60
+    Dex: 75
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 100
+    AttackDelay: 972
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 09
+    Drops:
+      - Item: Old_Violet_Box
+        Rate: 5
+      - Item: Old_Blue_Box
+        Rate: 45
+      - Item: Booby_Trap
+        Rate: 1200
+      - Item: Spectacles
+        Rate: 3000
+      - Item: Emperium
+        Rate: 3
+      - Item: Rosary_
+        Rate: 1
+      - Item: Elunium_Stone
+        Rate: 270
+      - Item: Mimic_Card
+        Rate: 1
+        StealProtected: true
   # Act 2's bosses (npc/custom/act2.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
   # The Embalmer, the Ancient Mummy in charge of the crypt off Sunscorch Flats: raises Mummies (mob_skill_db.txt).
   - Id: 31003
@@ -1434,7 +1722,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 50
   # Moonlit Hollows F1, a swamp (npc/custom/act1.txt): swamp monsters scaled down to about level 20-24, each borrowing
-  # an official sprite (mob_avail.yml) and drops. The Giant Dragonfly is a mini-boss, like the Toad beside it.
+  # an official sprite (mob_avail.yml) and drops. The Giant Dragonfly is its mini-boss.
   - Id: 31007
     AegisName: A1_SWAMP_ALLIGATOR
     Name: Swamp Alligator
@@ -2686,7 +2974,7 @@ Body:
     Size: Small
     Race: Demon
     Element: Ghost
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 972
     AttackMotion: 648
@@ -2883,6 +3171,54 @@ Body:
       - Item: Unholy_Touch
         Rate: 10
       - Item: Diabolic_Card
+        Rate: 1
+        StealProtected: true
+  # The Ash Necromancer (npc/custom/act4.txt): the Necromancer scaled down to the Ashen Cathedral's second floor,
+  # without Dragon Fear or the curse that turns a player Undead (mob_skill_db.txt).
+  - Id: 31080
+    AegisName: A4_ASH_NECROMANCER
+    Name: Ash Necromancer
+    Level: 82
+    Hp: 45000
+    BaseExp: 20250
+    JobExp: 14400
+    Attack: 1900
+    Attack2: 2600
+    MagicDefense: 40
+    Agi: 50
+    Int: 90
+    Dex: 120
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1816
+    AttackMotion: 1320
+    ClientAttackMotion: 780
+    DamageMotion: 420
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Clattering_Skull
+        Rate: 3000
+      - Item: Lich_Bone_Wand
+        Rate: 20
+      - Item: Skel_Bone
+        Rate: 4500
+      - Item: Mithril_Magic_Cape
+        Rate: 10
+      - Item: Blue_Gemstone
+        Rate: 100
+      - Item: Amulet
+        Rate: 100
+      - Item: Rent_Spell_Book
+        Rate: 1500
+      - Item: Necromancer_Card
         Rate: 1
         StealProtected: true
   # Act 4's bosses (npc/custom/act4.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
@@ -3878,7 +4214,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Ghost
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1152
     AttackMotion: 384
@@ -4585,3 +4921,87 @@ Body:
         Rate: 2000
       - Item: Old_Blue_Box
         Rate: 1500
+  # Official monsters' experience. Only the fields listed change, and the change applies on every map the monster
+  # spawns on. Act 2's monsters pay Job experience that climbs from about 0.24 per point of HP at Sunscorch Flats to
+  # 0.33 in the Sun King's Sanctum: the act never pays less than the end of Act 1, its last area pays best, and Hill
+  # Wind no longer outpays the act's later areas. Act 1's Thara Frog and Hydra, the monsters of Act 3's Overgrown
+  # Ruins, Act 3's Ungoliant and Act 4's Bloody Knight come up to what the monsters around them pay.
+  - Id: 1029   # Isis
+    JobExp: 2310
+  - Id: 1034   # Thara Frog
+    BaseExp: 370
+    JobExp: 260
+  - Id: 1035   # Hunter Fly
+    JobExp: 1420
+  - Id: 1037   # Side Winder
+    JobExp: 1330
+  - Id: 1068   # Hydra
+    BaseExp: 110
+    JobExp: 80
+  - Id: 1072   # Kaho
+    JobExp: 2610
+  - Id: 1099   # Argiope
+    JobExp: 1180
+  - Id: 1119   # Frilldora
+    JobExp: 490
+  - Id: 1133   # Kobold
+    JobExp: 930
+  - Id: 1134   # Kobold
+    JobExp: 520
+  - Id: 1149   # Minorous
+    JobExp: 2300
+  - Id: 1155   # Petite
+    JobExp: 1860
+  - Id: 1156   # Petite
+    JobExp: 1550
+  - Id: 1164   # Requiem
+    JobExp: 770
+  - Id: 1165   # Sandman
+    JobExp: 820
+  - Id: 1192   # Wraith
+    BaseExp: 4950
+    JobExp: 3630
+  - Id: 1211   # Brilight
+    JobExp: 1560
+  - Id: 1212   # Iron Fist
+    JobExp: 1350
+  - Id: 1215   # Stem Worm
+    JobExp: 1600
+  - Id: 1268   # Bloody Knight
+    BaseExp: 19100
+    JobExp: 12730
+  - Id: 1271   # Alligator
+    JobExp: 1950
+  - Id: 1282   # Kobold Archer
+    JobExp: 610
+  - Id: 1367   # Blazer
+    JobExp: 2480
+  - Id: 1383   # Explosion
+    JobExp: 2500
+  - Id: 1387   # Gig
+    JobExp: 2610
+  - Id: 1402   # Poison Toad
+    JobExp: 1860
+  - Id: 1405   # Tengu
+    BaseExp: 6440
+    JobExp: 3730
+  - Id: 1618   # Ungoliant
+    JobExp: 5830
+  - Id: 1625   # Porcellio
+    JobExp: 1550
+  - Id: 1629   # Hill Wind
+    BaseExp: 1210
+    JobExp: 860
+  - Id: 1781   # Drosera
+    JobExp: 2020
+  - Id: 1836   # Magmaring
+    JobExp: 1800
+  - Id: 2072   # Jaguar
+    BaseExp: 4780
+    JobExp: 2770
+  - Id: 2073   # Toucan
+    BaseExp: 4010
+    JobExp: 2320
+  - Id: 2074   # Curupira
+    BaseExp: 3290
+    JobExp: 1910

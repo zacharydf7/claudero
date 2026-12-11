@@ -95,11 +95,12 @@ a2_fild01,0,0	monster	Kobold	1133,20
 a2_fild01,0,0	monster	Kobold Archer	1282,20
 a2_fild01,0,0	monster	Kobold	1134,15
 
-// Embalmer's Crypt (35-40), with the Embalmer every 5 to 8 minutes at the far end.
+// Embalmer's Crypt (35-40), its undead retuned for these levels (db/import/mob_db.yml), with the Embalmer every 5
+// to 8 minutes at the far end.
 a2_crypt,0,0	monster	Requiem	1164,25
-a2_crypt,0,0	monster	Mummy	1041,25
-a2_crypt,0,0	monster	Verit	1032,20
-a2_crypt,0,0	monster	Ghoul	1036,15
+a2_crypt,0,0	monster	Crypt Mummy	31074,25
+a2_crypt,0,0	monster	Crypt Verit	31075,20
+a2_crypt,0,0	monster	Crypt Ghoul	31076,15
 a2_crypt,119,213,40,3	monster	Embalmer	31003,1,300000,180000
 
 // Chittering Canyon (38-43)
@@ -133,7 +134,7 @@ a2_fild04,0,0	monster	Parasite	1500,20
 // Valley of Kings (47-52)
 a2_fild05,0,0	monster	Isis	1029,30
 a2_fild05,0,0	monster	Minorous	1149,20
-a2_fild05,0,0	monster	Nightmare	1061,20
+a2_fild05,0,0	monster	Dusk Nightmare	31077,20
 a2_fild05,0,0	monster	Wraith	1192,20
 
 // Sun King's Descent (49-54)
@@ -150,11 +151,12 @@ a2_dun03,0,0	monster	Explosion	1383,20
 a2_dun03,0,0	monster	Minorous	1149,20
 a2_dun03,0,0	monster	Gig	1387,10
 
-// The Sun King's Sanctum (53-56): the act's boss every 10 to 15 minutes, at the top of the hall.
+// The Sun King's Sanctum (53-56), the act's best experience, with the act's boss every 10 to 15 minutes at the
+// top of the hall.
 a2_dun04,0,0	monster	Isis	1029,20
 a2_dun04,0,0	monster	Wraith	1192,20
-a2_dun04,0,0	monster	Mimic	1191,15
-a2_dun04,0,0	monster	Ancient Mummy	1297,10
+a2_dun04,0,0	monster	Gilded Mimic	31079,15
+a2_dun04,0,0	monster	Royal Mummy	31078,10
 a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,600000,300000
 
 //===== Areas ================================================

@@ -22,7 +22,10 @@ def load(path):
 
 
 def main():
-    mobs = {mob['Id']: mob for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml') for mob in load(db)}
+    mobs = {}
+    for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml'):
+        for mob in load(db):
+            mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
     cards = {item['AegisName']: item['Id'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
              for item in load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
     spawns = (ROOT / 'npc/custom/bestiary_spawns.txt').read_text(encoding='utf-8')

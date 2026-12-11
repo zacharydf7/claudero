@@ -135,8 +135,8 @@ a4_shore,0,0	monster	Ragged Zombie	1865,20
 a4_shore,0,0	monster	Veiled Mourner	31024,15
 a4_shore,0,0	monster	Banshee	1867,15
 
-// Ashen Cathedral (78-82), with a few Necromancers on the second floor and the Ash Bishop every 5 to 8 minutes in its
-// southeast hall.
+// Ashen Cathedral (78-82), with a few Ash Necromancers on the second floor and the Ash Bishop every 5 to 8 minutes in
+// its southeast hall.
 a4_abbey01,0,0	monster	Zombie Slaughter	1864,35
 a4_abbey01,0,0	monster	Banshee	1867,25
 a4_abbey01,0,0	monster	Ember Skull	31025,20
@@ -144,7 +144,7 @@ a4_abbey01,0,0	monster	Ragged Zombie	1865,15
 a4_abbey02,0,0	monster	Banshee	1867,35
 a4_abbey02,0,0	monster	Zombie Slaughter	1864,30
 a4_abbey02,0,0	monster	Ember Skull	31025,20
-a4_abbey02,0,0	monster	Necromancer	1870,3
+a4_abbey02,0,0	monster	Ash Necromancer	31080,3
 a4_abbey02,236,78,15,12	monster	Ash Bishop	31031,1,300000,180000
 
 // Damned City (80-85)

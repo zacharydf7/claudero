@@ -33,13 +33,14 @@ def monsters():
     mobs = {}
     for db in ('db/pre-re/mob_db.yml', 'db/import/mob_db.yml'):
         for mob in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body']:
-            mobs[mob['Id']] = mob
+            mobs.setdefault(mob['Id'], {}).update(mob)   # an import entry may change only a few fields
     return mobs
 
 
 def main():
     mobs = monsters()
-    ours = {mob['Id'] for mob in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
+    ours = {mob['Id'] for mob in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']
+            if 'AegisName' in mob}   # new monsters, not changes to official ones
     maps = {}
     for path in loaded_files('npc/pre-re/scripts_main.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
