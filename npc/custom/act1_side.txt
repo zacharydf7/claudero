@@ -200,7 +200,9 @@ a1_fild04,300,320,4	duplicate(LostCrate)	Lost Crate#3	4_WOODBOX
 // The thief comes back to one of three stashes in the Rotwood Den, picked for each character when it takes the quest
 // (A1ThiefStash, the number after the stash's #). Waiting at the right one draws him out with his gang
 // (db/import/mob_skill_db.txt), one thief on the server at a time, and he drops the Salvager's Portable Toolbox for a
-// player on the quest.
+// player on the quest. If he's already out and not fighting anyone, for example left behind by a player who quit the
+// den mid-fight, checking the right stash warps him and his gang back to it, so nobody waits on a thief who's
+// somewhere else in the den.
 
 a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 	mes "[Salvager's Apprentice]";
@@ -254,8 +256,16 @@ OnInit:
 		close;
 	}
 	if ($@A1Thief && unitexists($@A1Thief)) {
-		mes "Fresh tracks everywhere. The thief is already out somewhere in the den.";
-		close;
+		getunitdata $@A1Thief, .@thief;
+		if (.@thief[UMOB_TARGETID]) {
+			mes "Fresh tracks everywhere. The thief is out in the den and already in a fight.";
+			close;
+		}
+		mes "Fresh tracks everywhere, and footsteps hurrying back. The thief is coming for his stash!";
+		close2;
+		getmapxy(.@map$, .@x, .@y, BL_NPC);
+		unitwarp $@A1Thief, .@map$, .@x, .@y;
+		end;
 	}
 	mes "A pile of stolen odds and ends, hidden under leaves. A file with the Salvager's mark lies on top, and the " +
 		"tracks are fresh.";
