@@ -389,8 +389,9 @@ in depth; a few starting points:
   every 1,000 more pay out a shard. The hall is a copy of a War of Emperium castle, reached through the Hall Porter in
   each camp or with @hall, and left by its waypoint stone. Each account keeps its own hall, and each building's wing
   fills with workers and furnishings at levels 1, 5, 10, 15 and 20. Each player sees only the stages their own account
-  has reached. Still to come: a trophy room for the act bosses and MVPs, and refine, forging, Prepare Potion and
-  Steal success bonuses, which need source edits.
+  has reached. The trophy room shows a statue of every act boss and side-quest boss the account has killed, each
+  adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. Still to come:
+  refine, forging, Prepare Potion and Steal success bonuses, which need source edits.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

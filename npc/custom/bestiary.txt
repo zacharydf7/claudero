@@ -35,21 +35,9 @@ OnCommand:
 	callfunc "F_Bestiary";
 	end;
 
-// Counts the kill for the killer and every party member on the same map and alive (F_PartyHere in loot.txt), and gives
-// each their Legacy XP for it (legacy.txt).
 OnNPCKillEvent:
-	.@mob = killedrid;
-	if (getmonsterinfo(.@mob, MOB_BASEEXP) <= 0)
-		end;
-	.@n = callfunc("F_PartyHere", .@here);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@here[.@i];
-		callfunc "F_BestCount", .@mob;
-		if (isequipped(61195))
-			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
-		callfunc "F_LegacyKill", .@mob, .@n;
-	}
-	attachrid .@here[0];
+	if (getmonsterinfo(killedrid, MOB_BASEEXP) > 0)
+		callfunc "F_BestKill", killedrid;
 	end;
 
 // Like an item script: +2% damage against each mastered monster, and +1% against all for every 50 mastered.
@@ -64,6 +52,23 @@ OnPCStatCalcEvent:
 		bonus2 bMagicAddRace, RC_All, .@n / 50;
 	}
 	end;
+}
+
+// F_BestKill <monster>: counts a kill of it for the attached player and every party member on the same map and alive
+// (F_PartyHere in loot.txt), and gives each their Legacy XP for it (legacy.txt). A monster spawned with a death event
+// doesn't run OnNPCKillEvent, so the scripts that spawn such bosses call this from their event.
+function	script	F_BestKill	{
+	.@mob = getarg(0);
+	.@n = callfunc("F_PartyHere", .@here);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@here[.@i];
+		callfunc "F_BestCount", .@mob;
+		if (isequipped(61195))
+			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
+		callfunc "F_LegacyKill", .@mob, .@n;
+	}
+	attachrid .@here[0];
+	return;
 }
 
 // F_BestCount <monster>: counts a kill of it for the attached player's account, and reports each new tier.
@@ -84,6 +89,7 @@ function	script	F_BestCount	{
 			callfunc "F_LegacyAddXP", $@LegacyMvp, "first kill of " + .@name$;
 		#BestFound++;
 		dispbottom "Bestiary: " + .@name$ + " discovered. (@bestiary)";
+		callfunc "F_HallTrophy", .@mob;	// the Guild Hall's trophy, if it's a trophy boss (hall.txt)
 		for (.@i = 0; .@i < getarraysize($@BestFoundAt); .@i++) {
 			if (#BestFound == $@BestFoundAt[.@i]) {
 				#CASHPOINTS += $@BestFoundMarks[.@i];

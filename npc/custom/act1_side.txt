@@ -505,6 +505,12 @@ S_Fail:
 
 OnWaveDead:
 	.@act = atoi(charat(strnpcinfo(2), 1));
+	// The boss's kill, for the bestiary and the Guild Hall's trophy room. Nested, because rAthena evaluates both sides
+	// of &&, and killedrid needs an attached player.
+	if (playerattached()) {
+		if (killedrid == .Boss[.@act])
+			callfunc "F_BestKill", killedrid;
+	}
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	if (!.Owner[.@act] || mobcount(.@map$, strnpcinfo(0) + "::OnWaveDead"))
 		end;

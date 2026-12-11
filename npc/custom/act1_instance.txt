@@ -234,9 +234,13 @@ OnRunMobDead:
 			callsub S_Clear;
 		end;
 	}
-	// Only the Rootmother carries this event in her run.
-	if ('Obj == 3)
+	// Only the Rootmother carries this event in her run. Her kill counts for the bestiary and the Guild Hall's trophy
+	// room.
+	if ('Obj == 3) {
+		if (playerattached())
+			callfunc "F_BestKill", killedrid;
 		callsub S_Clear;
+	}
 	end;
 
 OnRitualDone:

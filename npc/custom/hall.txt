@@ -3,7 +3,8 @@
 //= (DESIGN.md). The Quartermaster takes materials as Supplies for one building, and each building has 20 levels,
 //= each adding a bonus. Each account keeps its own hall. The hall is guild_hall, a copy of a War of Emperium castle
 //= (deploy/maps.py), reached through the Hall Porter in each act's camp or with @hall, and left by its waypoint
-//= stone. Each wing fills with decorations as its building grows.
+//= stone. Each wing fills with decorations as its building grows, and the trophy room shows every act boss and
+//= side-quest boss the account has killed.
 //= hall_supplies.txt, written by deploy/hall/build.py, says what each material is worth and which building it feeds.
 //============================================================
 
@@ -76,12 +77,42 @@ OnInit:
 	// The Storehouse's extra storage tabs (conf/import/inter_server.yml), each a copy of the storage table.
 	for (.@i = 1; .@i <= 3; .@i++)
 		query_sql "CREATE TABLE IF NOT EXISTS `hall_storage" + .@i + "` LIKE `storage`";
+	// The trophy room: a statue for each of these bosses once the account has killed it (#BestKill in bestiary.txt).
+	// The main quests' bosses come first, by act, then the side quests'. .TrophyWhere$ says where each is found.
+	.TrophyStep = 5;	// trophies for each +1% against all bosses
+	setarray .Trophy, 31002, 31012, 31001, 31003, 31004, 31005, 31006, 31018, 31019, 31020, 31021, 31030, 31031,
+		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
+		31090, 31091;
+	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
+		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
+		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
+		"on Gallows Heath", "in the Ashen Cathedral F2", "in the Burning Deep F2", "in the Pale Throne",
+		"on Cloudbreak Ridge", "in Rimeholt F3", "in the Wyrm's Roost F2", "in the Hall of the Slain",
+		"in the side quest \"Thief in the Den\"", "in the side quest \"Hold the Ward Fire\"",
+		"in the Rotwood Depths", "in the side quest \"The Tomb Robber\"", "in the side quest \"Hold the Oasis\"",
+		"in the side quest \"The Man-Eater\"", "in the side quest \"Hold the Beacon\"",
+		"in the side quest \"The Lost Soul\"", "in the side quest \"Ring the Drowned Bell\"",
+		"in the side quest \"The Frozen Runes\"", "in the side quest \"Light the Signal Fire\"";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	end;
 
-// Like an item script: every building's bonuses at the account's levels.
+// Like an item script: every building's bonuses at the account's levels, and the trophies'.
 OnPCStatCalcEvent:
+	// Each trophy: damage against its boss's race (F_TrophyPct). Every .TrophyStep: +1% against all bosses.
+	for (.@i = 0; .@i < getarraysize(.Trophy); .@i++) {
+		if (!#BestKill[.Trophy[.@i]])
+			continue;
+		.@race = getmonsterinfo(.Trophy[.@i], MOB_RACE);
+		.@pct = callfunc("F_TrophyPct", .Trophy[.@i]);
+		bonus2 bAddRace, .@race, .@pct;
+		bonus2 bMagicAddRace, .@race, .@pct;
+		.@trophies++;
+	}
+	if (.@trophies >= .TrophyStep) {
+		bonus2 bAddClass, Class_Boss, .@trophies / .TrophyStep;
+		bonus2 bMagicAddClass, Class_Boss, .@trophies / .TrophyStep;
+	}
 	for (.@b = 0; .@b < 5; .@b++) {
 		if (#HallLv[.@b] <= 0)
 			continue;
@@ -390,7 +421,7 @@ guild_hall,212,86,4	duplicate(HallSteward)	Storekeeper#4	1_M_MERCHANT
 // OnPCLoadMapEvent) and whenever a building levels up.
 
 // F_HallDecor: if the attached player is in the hall, shows them the decorations of each stage their account's
-// buildings have reached and hides the rest.
+// buildings have reached and the statues of the bosses it has killed, and hides the rest.
 function	script	F_HallDecor	{
 	if (strcharinfo(3) != "guild_hall")
 		return;
@@ -401,6 +432,14 @@ function	script	F_HallDecor	{
 		explode(.@part$, .@name$, "#");
 		.@code = atoi(substr(.@part$[1], 2, 4));
 		if (#HallLv[.@code / 100] >= .@stage[.@code / 10 % 10])
+			cloakoffnpcself .@name$;
+		else
+			cloakonnpcself .@name$;
+	}
+	.@n = getarraysize(getvariableofnpc(.Statue$, "HallTrophy"));
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@name$ = getelementofarray(getvariableofnpc(.Statue$, "HallTrophy"), .@i);
+		if (#BestKill[getelementofarray(getvariableofnpc(.Trophy, "Guild Hall"), callfunc("F_TrophyIndex", .@name$))])
 			cloakoffnpcself .@name$;
 		else
 			cloakonnpcself .@name$;
@@ -522,3 +561,114 @@ a4_camp,197,182,1	duplicate(HallPorter)	Hall Porter#4	4_M_KNIGHT_GOLD
 a5_camp,105,158,1	duplicate(HallPorter)	Hall Porter#5	4_M_KNIGHT_GOLD
 
 guild_hall,240,10,4	duplicate(Waypoint)	Waypoint#-1	1_JOURNEY_STONE_F
+
+//===== Trophy room ==========================================
+// A statue for each boss in the Guild Hall's .Trophy that the account has killed: the main quests' bosses in the
+// throne room, by act, and the side quests' in the room east of it. The number after each statue's "#ht" is its place
+// in .Trophy, and each wears the look its boss borrows (db/import/mob_avail.yml). Like the decorations, the statues
+// start cloaked, and F_HallDecor shows each player the ones their account has earned.
+
+// F_TrophyIndex "<statue name>": the statue's place in the Guild Hall's .Trophy.
+function	script	F_TrophyIndex	{
+	explode(.@part$, getarg(0), "#");
+	return atoi(substr(.@part$[1], 2, getstrlen(.@part$[1]) - 1));
+}
+
+// F_TrophyPct <monster>: the trophy's damage bonus against its race, in percent: 2 for an MVP's, otherwise 1.
+function	script	F_TrophyPct	{
+	return 1 + (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0);
+}
+
+// F_TrophyText <monster>: the trophy's bonus, as text.
+function	script	F_TrophyText	{
+	return "+" + callfunc("F_TrophyPct", getarg(0)) + "% damage against "
+		+ $@BestRace$[getmonsterinfo(getarg(0), MOB_RACE)] + " monsters";
+}
+
+// F_HallTrophy <monster>: on the account's first kill of a trophy boss (F_BestCount in bestiary.txt), says so and
+// applies its bonus.
+function	script	F_HallTrophy	{
+	if (inarray(getvariableofnpc(.Trophy, "Guild Hall"), getarg(0)) < 0)
+		return;
+	dispbottom "Guild Hall: new trophy, the " + getmonsterinfo(getarg(0), MOB_NAME) + " ("
+		+ callfunc("F_TrophyText", getarg(0)) + ").";
+	recalculatestat;
+	return;
+}
+
+guild_hall,244,80,4	script	Trophy Keeper	2_M_SWORDMASTER,{
+	.@n = getarraysize(getvariableofnpc(.Trophy, "Guild Hall"));
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (#BestKill[getelementofarray(getvariableofnpc(.Trophy, "Guild Hall"), .@i)])
+			.@have++;
+	mes "[Trophy Keeper]";
+	mes "Every act boss and side-quest boss your account brings down stands here: the acts' in this throne room, and "
+		+ "the side quests' in the room to the east. You have " + .@have + " of the " + .@n + ".";
+	.@step = getvariableofnpc(.TrophyStep, "Guild Hall");
+	mes "Each trophy adds +1% damage against its boss's race, +2% for an MVP, and every " + .@step + " add +1% "
+		+ "against all bosses: +" + (.@have / .@step) + "% so far.";
+	if (.@have == .@n)
+		close;
+	next;
+	if (select("Which are still missing?:Never mind") == 2)
+		close;
+	mes "[Trophy Keeper]";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@mob = getelementofarray(getvariableofnpc(.Trophy, "Guild Hall"), .@i);
+		if (!#BestKill[.@mob])
+			mes "- " + getmonsterinfo(.@mob, MOB_NAME) + ", "
+				+ getelementofarray(getvariableofnpc(.TrophyWhere$, "Guild Hall"), .@i);
+	}
+	close;
+}
+
+-	script	HallTrophy	-1,{
+	.@i = callfunc("F_TrophyIndex", strnpcinfo(0));
+	.@mob = getelementofarray(getvariableofnpc(.Trophy, "Guild Hall"), .@i);
+	mes "[" + strnpcinfo(1) + "]";
+	mes "Taken " + getelementofarray(getvariableofnpc(.TrophyWhere$, "Guild Hall"), .@i) + ": "
+		+ callfunc("F_TrophyText", .@mob) + ".";
+	close;
+
+OnInit:
+	// Each copy cloaks itself and adds its name to .Statue$, which the copies share.
+	if (strnpcinfo(2) != "") {
+		cloakonnpc;
+		.Statue$[getarraysize(.Statue$)] = strnpcinfo(0);
+	}
+	end;
+}
+
+// The main quests' bosses, a row for each act, and the Valkyrie Queen on the dais
+guild_hall,237,81,4	duplicate(HallTrophy)	Pack Leader#ht0	1092
+guild_hall,241,81,4	duplicate(HallTrophy)	Giant Dragonfly#ht1	1091
+guild_hall,249,81,4	duplicate(HallTrophy)	Moonlit Lady#ht2	1150
+guild_hall,234,84,4	duplicate(HallTrophy)	Embalmer#ht3	1297
+guild_hall,239,84,4	duplicate(HallTrophy)	Hive Mother#ht4	1147
+guild_hall,249,84,4	duplicate(HallTrophy)	Old Sawtooth#ht5	1271
+guild_hall,254,84,4	duplicate(HallTrophy)	Sun King#ht6	1038
+guild_hall,234,87,4	duplicate(HallTrophy)	Rotheart#ht7	1497
+guild_hall,239,87,4	duplicate(HallTrophy)	Chief Ironhide#ht8	1499
+guild_hall,249,87,4	duplicate(HallTrophy)	Captain Saltbones#ht9	1112
+guild_hall,253,87,4	duplicate(HallTrophy)	Drowned Tyrant#ht10	1312
+guild_hall,234,90,4	duplicate(HallTrophy)	Headless Rider#ht11	1504
+guild_hall,239,90,4	duplicate(HallTrophy)	Ash Bishop#ht12	1871
+guild_hall,249,90,4	duplicate(HallTrophy)	Emberlord#ht13	1832
+guild_hall,254,90,4	duplicate(HallTrophy)	Pale King#ht14	1373
+guild_hall,233,93,4	duplicate(HallTrophy)	Stormwing#ht15	1259
+guild_hall,238,93,4	duplicate(HallTrophy)	Rimefang#ht16	1779
+guild_hall,249,93,4	duplicate(HallTrophy)	Elder Wyrm#ht17	1719
+guild_hall,244,95,4	duplicate(HallTrophy)	Valkyrie Queen#ht18	1751
+
+// The side quests' bosses, in the room east of the throne room
+guild_hall,266,82,4	duplicate(HallTrophy)	Den Thief#ht19	1056
+guild_hall,270,82,4	duplicate(HallTrophy)	Grave Warden#ht20	1192
+guild_hall,279,82,4	duplicate(HallTrophy)	Rootmother#ht21	1493
+guild_hall,270,86,4	duplicate(HallTrophy)	Tomb Robber#ht22	1178
+guild_hall,279,86,4	duplicate(HallTrophy)	Oasis Lurker#ht23	1206
+guild_hall,266,90,4	duplicate(HallTrophy)	Man-Eater#ht24	1115
+guild_hall,271,90,4	duplicate(HallTrophy)	Tide Caller#ht25	1065
+guild_hall,277,90,4	duplicate(HallTrophy)	Soul Jailer#ht26	1198
+guild_hall,282,90,4	duplicate(HallTrophy)	Bellringer#ht27	1298
+guild_hall,268,94,4	duplicate(HallTrophy)	Rune Warden#ht28	1779
+guild_hall,281,94,4	duplicate(HallTrophy)	Sky Wolf#ht29	1252
