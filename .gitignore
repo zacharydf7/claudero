@@ -77,6 +77,7 @@ Thumbs.db
 !/db/import/mob_avail.yml
 !/db/import/mob_skill_db.txt
 !/db/import/instance_db.yml
+!/db/import/status.yml
 
 # /conf/
 /conf/import/*

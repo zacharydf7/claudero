@@ -1,0 +1,139 @@
+//===== Shrine of Plenty =====================================
+//= A zeny sink (#17 on the request board): every camp has a Shrine of Plenty, and they all share one offering bowl. The
+//= player whose offering fills it (.Goal zeny) picks the blessing: +.Bonus% experience or drops for everyone for an
+//= hour, announced with thanks to the top donors. Players who log in while it lasts get it too, and picking a blessing
+//= that's still running adds an hour to it. The blessings use statuses that no item, meal or QA boost uses
+//= (db/import/status.yml), so they stack with all of those.
+//============================================================
+
+// The shared state: the bowl ($ShrinePool), this round's donors ($ShrineCid, $ShrineName$, $ShrineGift) and when each
+// blessing ends ($ShrineExpEnd, $ShrineDropEnd, in Unix time).
+-	script	Shrine of Plenty	-1,{
+	end;
+
+OnInit:
+	.Goal = 1000000;
+	.Bonus = 10;
+	.Time = 3600;
+	.MinGift = 1000;
+	end;
+
+OnPCLoginEvent:
+	callsub S_Apply;
+	end;
+
+// Everyone online gets the blessings with the time they have left.
+OnBless:
+	addrid 0;
+	callsub S_Apply;
+	end;
+
+S_Apply:
+	.@now = gettimetick(2);
+	if ($ShrineExpEnd > .@now)
+		sc_start SC_PERIOD_PLUSEXP_2ND, ($ShrineExpEnd - .@now) * 1000, .Bonus;
+	if ($ShrineDropEnd > .@now)
+		sc_start SC_PERIOD_RECEIVEITEM_2ND, ($ShrineDropEnd - .@now) * 1000, .Bonus;
+	return;
+}
+
+-	script	ShrineAltar	-1,{
+	.@goal = getvariableofnpc(.Goal, "Shrine of Plenty");
+	.@bonus = getvariableofnpc(.Bonus, "Shrine of Plenty");
+	.@min = getvariableofnpc(.MinGift, "Shrine of Plenty");
+	.@now = gettimetick(2);
+	mes "[Shrine of Plenty]";
+	mes "Offerings left at any camp's shrine fill the same bowl. When it overflows, the whole land is blessed with +"
+		+ .@bonus + "% experience or drops for an hour.";
+	mes "The bowl holds " + callfunc("F_InsertComma", $ShrinePool) + " of " + callfunc("F_InsertComma", .@goal)
+		+ " zeny.";
+	if ($ShrineExpEnd > .@now)
+		mes "^0000FFThe experience blessing has " + (($ShrineExpEnd - .@now + 59) / 60) + " min left.^000000";
+	if ($ShrineDropEnd > .@now)
+		mes "^0000FFThe drop blessing has " + (($ShrineDropEnd - .@now + 59) / 60) + " min left.^000000";
+	next;
+	if (select("Make an offering:Leave") == 2)
+		close;
+	if (Zeny < .@min) {
+		mes "[Shrine of Plenty]";
+		mes "The shrine takes offerings of at least " + callfunc("F_InsertComma", .@min) + " zeny.";
+		close;
+	}
+	mes "[Shrine of Plenty]";
+	mes "How much will you offer? The bowl needs " + callfunc("F_InsertComma", .@goal - $ShrinePool) + " more zeny.";
+	next;
+	if (input(.@gift, .@min, Zeny) != 0) {
+		mes "[Shrine of Plenty]";
+		mes "Offer between " + callfunc("F_InsertComma", .@min) + " zeny and what you carry.";
+		close;
+	}
+	// The bowl takes no more than it needs.
+	.@gift = min(.@gift, .@goal - $ShrinePool);
+	if ($ShrinePool + .@gift >= .@goal) {
+		mes "[Shrine of Plenty]";
+		mes "Your offering will fill the bowl. Which blessing do you ask for?";
+		next;
+		.@kind = select("+" + .@bonus + "% experience for everyone:+" + .@bonus + "% drops for everyone:Never mind");
+		if (.@kind == 3)
+			close;
+	}
+	// Someone else may have added to the bowl while this player chose.
+	.@gift = min(.@gift, .@goal - $ShrinePool);
+	if (Zeny < .@gift) {
+		mes "[Shrine of Plenty]";
+		mes "You don't have that much zeny anymore.";
+		close;
+	}
+	Zeny -= .@gift;
+	$ShrinePool += .@gift;
+	.@i = inarray($ShrineCid, getcharid(0));
+	if (.@i < 0)
+		.@i = getarraysize($ShrineCid);
+	$ShrineCid[.@i] = getcharid(0);
+	$ShrineName$[.@i] = strcharinfo(0);
+	$ShrineGift[.@i] += .@gift;
+	if ($ShrinePool < .@goal) {
+		mes "[Shrine of Plenty]";
+		mes "The coins sink into the bowl. Thank you. It holds " + callfunc("F_InsertComma", $ShrinePool) + " of "
+			+ callfunc("F_InsertComma", .@goal) + " zeny now.";
+		close;
+	}
+
+	// The bowl overflows: thank the top three donors, start or extend the blessing, and empty the bowl.
+	.@count = getarraysize($ShrineCid);
+	for (.@t = 0; .@t < 3 && .@t < .@count; .@t++) {
+		.@best = -1;
+		for (.@j = 0; .@j < .@count; .@j++)
+			if (!.@taken[.@j] && (.@best < 0 || $ShrineGift[.@j] > $ShrineGift[.@best]))
+				.@best = .@j;
+		.@taken[.@best] = 1;
+		.@thanks$[.@t] = $ShrineName$[.@best] + " (" + callfunc("F_InsertComma", $ShrineGift[.@best]) + ")";
+	}
+	.@list$ = .@thanks$[0];
+	if (.@t == 2)
+		.@list$ += " and " + .@thanks$[1];
+	else if (.@t == 3)
+		.@list$ += ", " + .@thanks$[1] + " and " + .@thanks$[2];
+	if (.@kind == 1)
+		$ShrineExpEnd = max($ShrineExpEnd, .@now) + getvariableofnpc(.Time, "Shrine of Plenty");
+	else
+		$ShrineDropEnd = max($ShrineDropEnd, .@now) + getvariableofnpc(.Time, "Shrine of Plenty");
+	$ShrinePool = 0;
+	deletearray $ShrineCid;
+	deletearray $ShrineName$;
+	deletearray $ShrineGift;
+	announce "The Shrine of Plenty overflows, adding an hour of +" + .@bonus + "% "
+		+ (.@kind == 1 ? "experience" : "drops") + " for everyone! Thanks to its top donors: " + .@list$ + ".", bc_all,
+		0x7FFFD4;
+	donpcevent "Shrine of Plenty::OnBless";
+	specialeffect EF_ANGEL2;
+	mes "[Shrine of Plenty]";
+	mes "The bowl overflows with light. The land is blessed, thanks to you.";
+	close;
+}
+
+a1_camp,66,122,4	duplicate(ShrineAltar)	Shrine of Plenty#a1	4_F_08_STATUE
+a2_camp,334,210,4	duplicate(ShrineAltar)	Shrine of Plenty#a2	4_F_08_STATUE
+a3_camp,95,154,4	duplicate(ShrineAltar)	Shrine of Plenty#a3	4_F_08_STATUE
+a4_camp,200,186,4	duplicate(ShrineAltar)	Shrine of Plenty#a4	4_F_08_STATUE
+a5_camp,102,159,4	duplicate(ShrineAltar)	Shrine of Plenty#a5	4_F_08_STATUE

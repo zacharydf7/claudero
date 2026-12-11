@@ -207,6 +207,10 @@ to the next, so a new player always knows where to go and never has to look up a
   zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a
   feast gives +25% of both and also takes an Elunium or Oridecon. Prices and the stat and resist boosts grow with the
   act.
+- Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
+  whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
+  for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to
+  it.
 - Act 2 is a desert for levels 33 to 56. Once an account has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with
