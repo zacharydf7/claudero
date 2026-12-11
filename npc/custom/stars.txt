@@ -367,6 +367,8 @@ guild_hall,247,48,4	script	Star Atlas	4_M_SAGE_C,{
 	next;
 	switch (select("Look at a region:Trade 3 keys for 1 of the next tier:Leave")) {
 	case 1:
+		// Counting every map's stars takes more loop steps than the script engine's runaway-loop guard allows.
+		freeloop(1);
 		for (.@r = 1; .@r < getarraysize($@StarRegionName$); .@r++) {
 			.@stars = 0;
 			.@got = 0;
