@@ -791,6 +791,9 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 	tsd = BL_CAST(BL_PC, target);
 	t_class = status_get_class(target);
 	s_class = status_get_class(src);
+	// For the bestiary's bonuses (pc_bestiary_bonus), which go by the monster's ID rather than the class it shows as
+	mob_data* smd = BL_CAST(BL_MOB, src);
+	mob_data* tmd = BL_CAST(BL_MOB, target);
 	///< Attacker status data
 	status_data* sstatus = status_get_status_data(*src);
 	///< Target status data
@@ -832,6 +835,8 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 						break;
 					}
 				}
+				if (tmd != nullptr)
+					race2_val += pc_bestiary_bonus(*sd, tmd->mob_id, BESTIARY_DAMAGE);
 				APPLY_CARDFIX_RE( damage, race2_val );
 
 				if( !nk[NK_IGNOREELEMENT] ) { // Affected by Element modifier bonuses
@@ -869,6 +874,8 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 						break;
 					}
 				}
+				if (tmd != nullptr)
+					cardfix = cardfix * (100 + pc_bestiary_bonus(*sd, tmd->mob_id, BESTIARY_DAMAGE)) / 100;
 				APPLY_CARDFIX(damage, cardfix);
 #endif
 			}
@@ -925,6 +932,8 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 						break;
 					}
 				}
+				if (smd != nullptr)
+					cardfix = cardfix * (100 - pc_bestiary_bonus(*tsd, smd->mob_id, BESTIARY_DEFENSE)) / 100;
 #ifndef RENEWAL
 				//It was discovered that ranged defense also counts vs magic! [Skotlex]
 				if( flag&BF_SHORT )
@@ -1078,6 +1087,12 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 						}
 					}
 				}
+				if (tmd != nullptr) {
+					int32 bestiary = pc_bestiary_bonus(*sd, tmd->mob_id, BESTIARY_DAMAGE);
+
+					cardfix = cardfix * (100 + bestiary) / 100;
+					cardfix_ = cardfix_ * (100 + bestiary) / 100;
+				}
 #ifndef RENEWAL
 				if (flag & BF_SHORT)
 					cardfix = cardfix * (100 + sd->bonus.short_attack_atk_rate) / 100;
@@ -1149,6 +1164,8 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 						break;
 					}
 				}
+				if (smd != nullptr)
+					cardfix = cardfix * (100 - pc_bestiary_bonus(*tsd, smd->mob_id, BESTIARY_DEFENSE)) / 100;
 				if( flag&BF_SHORT )
 					cardfix = cardfix * (100 - tsd->bonus.near_attack_def_rate) / 100;
 				else if (!nk[NK_IGNORELONGCARD])	// BF_LONG (there's no other choice)
@@ -1202,6 +1219,8 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 				cardfix = cardfix * (100 - race_fix) / 100;
 				cardfix = cardfix * (100 - tsd->indexed_bonus.subclass[sstatus->class_] - tsd->indexed_bonus.subclass[CLASS_ALL]) / 100;
 				cardfix = cardfix * (100 - tsd->bonus.misc_def_rate) / 100;
+				if (smd != nullptr)
+					cardfix = cardfix * (100 - pc_bestiary_bonus(*tsd, smd->mob_id, BESTIARY_DEFENSE)) / 100;
 				if( flag&BF_SHORT )
 					cardfix = cardfix * (100 - tsd->bonus.near_attack_def_rate) / 100;
 				else if (!nk[NK_IGNORELONGCARD])	// BF_LONG (there's no other choice)

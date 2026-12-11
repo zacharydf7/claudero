@@ -49,6 +49,7 @@
 #include "itemdb.hpp" // MAX_ITEMGROUP
 #include "log.hpp"
 #include "map.hpp"
+#include "mapreg.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
 #include "npc.hpp"
@@ -8455,6 +8456,36 @@ int32 pc_checkjoblevelup(map_session_data *sd)
 	return 1;
 }
 
+/**
+ * A bonus the bestiary (npc/custom/bestiary.txt) gives a player against a monster. The account's kills of it
+ * (#BestKill) reach a tier on its ladder ($@BestBossTier for bosses and rare spawns, $@BestTier for the others), and
+ * the bonus's array holds its value at each tier.
+ * @param sd: Player
+ * @param mob_id: Monster
+ * @param bonus: Which bonus
+ * @return The bonus, in percent
+ */
+int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus)
+{
+	// The script's array for each bonus, by e_bestiary_bonus
+	static const char* arrays[] = { "$@BestDrop", "$@BestDamage", "$@BestDefense", "$@BestExp" };
+
+	int64 kills = pc_readaccountreg(&sd, reference_uid(add_str("#BestKill"), mob_id));
+
+	if (kills == 0)
+		return 0;
+
+	bool boss = mapreg_readreg(reference_uid(add_str("$@BestBoss"), mob_id)) != 0
+		|| mapreg_readreg(reference_uid(add_str("$@BestRare"), mob_id)) != 0;
+	int32 ladder = add_str(boss ? "$@BestBossTier" : "$@BestTier");
+	int32 tier = 0;
+
+	// The ladder ends at its first unset (0) entry.
+	for (int64 at; (at = mapreg_readreg(reference_uid(ladder, tier))) > 0 && kills >= at; tier++);
+
+	return static_cast<int32>(mapreg_readreg(reference_uid(add_str(arrays[bonus]), tier)));
+}
+
 /** Alters experiences calculation based on self bonuses that do not get even shared to the party.
 * @param sd Player
 * @param base_exp Base EXP before peronal bonuses
@@ -8476,6 +8507,8 @@ static void pc_calcexp(map_session_data *sd, t_exp *base_exp, t_exp *job_exp, bl
 			bonus += sd->indexed_bonus.expaddclass[status->class_];
 		if( sd->indexed_bonus.expaddclass[CLASS_ALL] )
 			bonus += sd->indexed_bonus.expaddclass[CLASS_ALL];
+		if (src->type == BL_MOB)
+			bonus += pc_bestiary_bonus(*sd, static_cast<mob_data*>(src)->mob_id, BESTIARY_EXP);
 
 		if (battle_config.pk_mode &&
 			(int32)(status_get_lv(src) - sd->status.base_level) >= 20)

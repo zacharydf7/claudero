@@ -1,16 +1,18 @@
 //===== Bestiary =============================================
 //= An account-wide record of the monsters killed, which fills in as they're hunted, like an Adventure Guide's monster
-//= tab. Each monster has three tiers, by kills (1, 25 and 100; 1, 3 and 10 for bosses and rare spawns), counted for
-//= everyone in the killer's party on the same map:
+//= tab. Each monster has six tiers, by kills (1, 25, 100, 250, 500 and 1000; 1, 3, 10, 25, 50 and 100 for bosses and
+//= rare spawns), counted for everyone in the killer's party on the same map:
 //= - Discovered: name, level, race, size, element and the maps it spawns on
-//= - Studied: HP, DEF and MDEF, the HIT that always lands and the FLEE that dodges 95%, and its drops over 1%
-//= - Mastered: every drop, card included, and +2% physical and magic damage against it, and 2 Marks
-//= Milestones pay Marks: 50, 100 and 250 monsters discovered, and every monster of an act's area mastered. Every 50
-//= monsters mastered give +1% damage against all monsters.
+//= - Studied: HP, DEF and MDEF, the HIT that always lands and the FLEE that dodges 95%, its drops over 1%, and +10% to
+//=   its own drops
+//= - Mastery I to IV: every drop, card included, more of its own drops, more damage to it, less damage from it, more
+//=   experience from it, and Marks ($@BestDrop and the other arrays below). Each tier replaces the one before.
+//= A monster counts as mastered from Mastery I. Milestones pay Marks: 50, 100 and 250 monsters discovered, and every
+//= monster of an act's area mastered. Every 50 monsters mastered give +1% damage against all monsters.
 //=
 //= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
 //= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
-//= monsters in #BestMastered, for the stat bonus.
+//= monsters in #BestMastered. The map server applies each tier's bonuses (pc_bestiary_bonus in src/map/pc.cpp).
 //============================================================
 
 -	script	Bestiary	-1,{
@@ -18,11 +20,19 @@
 
 OnInit:
 	bindatcmd "bestiary", strnpcinfo(3) + "::OnCommand";
-	setarray $@BestTier, 1, 25, 100;
-	setarray $@BestBossTier, 1, 3, 10;
+	// The kills for each tier: Discovered, Studied, then Mastery I to IV.
+	setarray $@BestTier, 1, 25, 100, 250, 500, 1000;
+	setarray $@BestBossTier, 1, 3, 10, 25, 50, 100;
+	setarray $@BestTierName$, "", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV";
+	// Each tier's bonuses against its monster in percent, indexed from 0 (undiscovered) and read by pc_bestiary_bonus:
+	// drop rate, damage to it, less damage from it and experience from it.
+	setarray $@BestDrop, 0, 0, 10, 15, 20, 25, 30;
+	setarray $@BestDamage, 0, 0, 0, 2, 3, 4, 5;
+	setarray $@BestDefense, 0, 0, 0, 2, 3, 4, 5;
+	setarray $@BestExp, 0, 0, 0, 3, 5, 7, 10;
+	setarray $@BestMarks, 0, 0, 0, 2, 3, 5, 10;		// paid on reaching each tier
 	setarray $@BestFoundAt, 50, 100, 250;
 	setarray $@BestFoundMarks, 25, 50, 100;
-	$@BestMasterMarks = 2;
 	$@BestAreaMarks = 30;
 	setarray $@BestRace$, "Formless", "Undead", "Brute", "Plant", "Insect", "Fish", "Demon", "Demihuman", "Angel",
 		"Dragon";
@@ -40,13 +50,9 @@ OnNPCKillEvent:
 		callfunc "F_BestKill", killedrid;
 	end;
 
-// Like an item script: +2% damage against each mastered monster, and +1% against all for every 50 mastered.
+// Like an item script: +1% damage against all monsters for every 50 mastered.
 OnPCStatCalcEvent:
 	.@n = getarraysize(#BestMastered);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		bonus2 bAddDamageClass, #BestMastered[.@i], 2;
-		bonus2 bAddMagicDamageClass, #BestMastered[.@i], 2;
-	}
 	if (.@n >= 50) {
 		bonus2 bAddRace, RC_All, .@n / 50;
 		bonus2 bMagicAddRace, RC_All, .@n / 50;
@@ -76,7 +82,7 @@ function	script	F_BestCount	{
 	.@mob = getarg(0);
 	.@kills = #BestKill[.@mob];
 	.@tier = callfunc("F_BestTier", .@mob, .@kills);
-	if (.@tier >= 3)
+	if (.@tier >= getarraysize($@BestTier))
 		return;
 	.@kills++;
 	#BestKill[.@mob] = .@kills;
@@ -98,13 +104,18 @@ function	script	F_BestCount	{
 			}
 		}
 	} else if (.@new == 2)
-		dispbottom "Bestiary: " + .@name$ + " studied: its stats and common drops are in your bestiary.";
+		dispbottom "Bestiary: " + .@name$ + " studied: its stats and common drops are in your bestiary, and "
+			+ callfunc("F_BestPerks", 2) + ".";
 	if (.@new < 3)
 		return;
-	#BestMastered[getarraysize(#BestMastered)] = .@mob;
-	#CASHPOINTS += $@BestMasterMarks;
-	dispbottom "Bestiary: " + .@name$ + " mastered: +2% damage against it, and +" + $@BestMasterMarks + " Marks.";
+	#CASHPOINTS += $@BestMarks[.@new];
+	dispbottom "Bestiary: " + .@name$ + " reached " + $@BestTierName$[.@new] + ": " + callfunc("F_BestPerks", .@new)
+		+ ", and +" + $@BestMarks[.@new] + " Marks.";
 	specialeffect2 EF_ANGEL2;
+	if (.@new > 3)
+		return;
+	// Mastery I: it counts as mastered.
+	#BestMastered[getarraysize(#BestMastered)] = .@mob;
 	.@mastered = getarraysize(#BestMastered);
 	if (.@mastered % 50 == 0)
 		announce strcharinfo(0) + " has mastered " + .@mastered + " monsters: +" + (.@mastered / 50)
@@ -114,13 +125,24 @@ function	script	F_BestCount	{
 	return;
 }
 
-// F_BestTier <monster>, <kills>: the tier those kills reach, from 0 (undiscovered) to 3 (mastered).
+// F_BestTier <monster>, <kills>: the tier those kills reach, from 0 (undiscovered) to 6 (Mastery IV). 3 and up count
+// as mastered.
 function	script	F_BestTier	{
 	.@at$ = $@BestBoss[getarg(0)] || $@BestRare[getarg(0)] ? "$@BestBossTier" : "$@BestTier";
-	for (.@tier = 0; .@tier < 3; .@tier++)
+	for (.@tier = 0; .@tier < getarraysize(getd(.@at$)); .@tier++)
 		if (getarg(1) < getd(.@at$ + "[" + .@tier + "]"))
 			break;
 	return .@tier;
+}
+
+// F_BestPerks <tier>: what a tier gives against its monster, as text.
+function	script	F_BestPerks	{
+	.@t = getarg(0);
+	.@perks$ = "it drops its items " + $@BestDrop[.@t] + "% more often for you";
+	if ($@BestDamage[.@t])
+		.@perks$ = "+" + $@BestDrop[.@t] + "% to its drop rates, +" + $@BestDamage[.@t] + "% damage to it, -"
+			+ $@BestDefense[.@t] + "% damage from it and +" + $@BestExp[.@t] + "% experience from it";
+	return .@perks$;
 }
 
 // F_BestAreas <monster>: pays for each act area the monster spawns in whose every monster the account has now
@@ -172,7 +194,8 @@ function	script	F_Bestiary	{
 		mes "[Bestiary]";
 		mes "Discovered: ^0000FF" + #BestFound + "^000000 of " + .@total + ". Mastered: ^0000FF"
 			+ getarraysize(#BestMastered) + "^000000.";
-		mes "Each mastered monster takes +2% damage from you, and every 50 mastered add +1% against all.";
+		mes "From Studied, each tier makes a monster drop more for you, and from Mastery I you also deal more damage "
+			+ "to it, take less from it and get more experience from it. Every 50 mastered add +1% damage against all.";
 		deletearray .@list;
 		.@n = 0;
 		.@choice = select("Search by name:Browse an area:Browse by race:Browse by element:Search by drop:"
@@ -245,7 +268,7 @@ function	script	F_Bestiary	{
 				if (.@tier < 2 || !getmobdrops(.@mob))
 					continue;
 				for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
-					if ((.@tier == 3 || $@MobDrop_rate[.@d] > 100)
+					if ((.@tier >= 3 || $@MobDrop_rate[.@d] > 100)
 						&& compare(getitemname($@MobDrop_item[.@d]), .@q$)) {
 						.@list[.@n] = .@mob;
 						.@n++;
@@ -291,7 +314,7 @@ function	script	F_BestList	{
 			if (.@tier)
 				.@label$ = replacestr(getmonsterinfo(.@mob, MOB_NAME), ":", "") + " (Lv "
 					+ getmonsterinfo(.@mob, MOB_LV) + ")"
-					+ (.@tier == 3 ? " - mastered" : (.@tier == 2 ? " - studied" : ""));
+					+ (.@tier >= 2 ? " - " + $@BestTierName$[.@tier] : "");
 			.@menu$[.@i - .@first] = .@label$;
 		}
 		.@shown = getarraysize(.@menu$);
@@ -352,19 +375,18 @@ function	script	F_BestEntry	{
 			.@drops$ = "";
 			for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
 				.@rate = $@MobDrop_rate[.@d];
-				if (.@tier == 3 || .@rate > 100)
+				if (.@tier >= 3 || .@rate > 100)
 					.@drops$ += (.@drops$ == "" ? "" : ", ") + getitemname($@MobDrop_item[.@d]) + " " + (.@rate / 100)
 						+ "." + (.@rate % 100 / 10) + (.@rate % 10) + "%";
 			}
 			mes "Drops: " + (.@drops$ == "" ? "none over 1%" : .@drops$)
-				+ (.@tier < 3 ? " (rarer ones once mastered)" : "");
+				+ (.@tier < 3 ? " (rarer ones from Mastery I)" : "");
 		}
 	}
-	if (.@tier == 3)
-		mes "^009900Mastered: +2% damage against it.^000000";
-	else
-		mes "Kills: " + .@kills + " of " + getd(.@at$ + "[" + .@tier + "]") + " for "
-			+ (.@tier == 1 ? "studied" : "mastered") + ".";
+	if (.@tier >= 2)
+		mes "^009900" + $@BestTierName$[.@tier] + ": " + callfunc("F_BestPerks", .@tier) + ".^000000";
+	mes "Kills: " + .@kills + (.@tier < getarraysize(getd(.@at$)) ? ". " + $@BestTierName$[.@tier + 1] + " at "
+		+ getd(.@at$ + "[" + .@tier + "]") + "." : ", every tier reached.");
 	next;
 	return;
 }

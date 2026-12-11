@@ -1469,6 +1469,15 @@ int32 pc_cartitem_amount(map_session_data *sd,int32 idx,int32 amount);
 bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance = false);
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y);
 void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate);
+/// The bestiary's bonuses against a monster (pc_bestiary_bonus)
+enum e_bestiary_bonus : uint8 {
+	BESTIARY_DROP = 0,	///< Its own drops more often
+	BESTIARY_DAMAGE,	///< More damage to it
+	BESTIARY_DEFENSE,	///< Less damage from it
+	BESTIARY_EXP,	///< More experience from it
+};
+
+int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus);
 bool pc_dropitem(map_session_data *sd,int32 n,int32 amount);
 
 bool pc_isequipped(map_session_data *sd, t_itemid nameid);

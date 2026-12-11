@@ -389,10 +389,13 @@ in depth; a few starting points:
   every 10 uniques, Item Find +3% for each full set and ATK and MATK +1% for every 25 cards. The Collector in the camp
   shows the log. The reliquary could later keep learned mechanics account-wide.
 - Bestiary (npc/custom/bestiary.txt): an account-wide record of the monsters hunted, opened with @bestiary or from the
-  Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps), studied at
-  25 (stats, the HIT and FLEE it takes, drops over 1%) and mastered at 100 (every drop, +2% damage against it and 2
-  Marks); bosses and rare spawns at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks
-  (50, 100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
+  Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps) and studied at
+  25 (stats, the HIT and FLEE it takes, drops over 1%, +10% to its own drops). Mastery I to IV at 100, 250, 500 and
+  1,000 kills show every drop and give +15% to +30% to its own drops, +2% to +5% damage to it, -2% to -5% damage from
+  it, +3% to +10% experience from it, and 2, 3, 5 and 10 Marks. Bosses and rare spawns reach the six tiers at 1, 3,
+  10, 25, 50 and 100 kills. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus).
+  Kills count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50,
+  100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
   monsters.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
   Album Keeper in each camp registers each card once per account and keeps it. Fifteen themed sets (Toy Factory,
