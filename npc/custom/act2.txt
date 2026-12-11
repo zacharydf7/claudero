@@ -5,7 +5,8 @@
 //=
 //= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
 //= Sun King's Sanctum, with side ways: the Embalmer's Crypt below Sunscorch Flats, the Burrow below Chittering Canyon,
-//= the Mirage Oasis between the Windswept Wastes and the Valley of Kings, and the Valley's south road back to camp.
+//= the Mirage Oasis between the Windswept Wastes and the Valley of Kings, and the Valley's south road to the camp's
+//= north gate, which opens once the account has reached the Valley.
 //============================================================
 
 a2_camp	mapflag	town
@@ -26,14 +27,10 @@ a2_dun04	mapflag	loadevent
 
 //===== Warps ================================================
 // As in Act 1, each warp sits where the original map's own warp was, and exits whose original neighbors aren't part
-// of the act are paired across the act. The crypt and the sanctum, which have no way in on the originals, get portals.
+// of the act are paired across the act. The crypt and the sanctum, which have no way in on the originals, get portals,
+// and where a map has a second way in, its gate sits at a dead end of the original.
 
-// The camp's east gate also takes back those who came by the Valley of Kings' south road (F_ActSharedExit in acts.txt).
-a2_camp,362,206,0	script	a2_camp_fild01	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActSharedExit", "a2_fild01", 37, 246;
-	end;
-}
+a2_camp,362,206,0	warp	a2_camp_fild01	1,1,a2_fild01,37,246
 a2_fild01,33,246,0	warp	a2_fild01_camp	1,1,a2_camp,358,206
 a2_fild01,371,206,0	warp	a2_fild01_fild02	1,1,a2_fild02,49,249
 a2_fild02,44,249,0	warp	a2_fild02_fild01	1,1,a2_fild01,367,206
@@ -61,27 +58,18 @@ a2_hive01,290,105,0	warp	a2_hive01_hive02	1,1,a2_hive02,102,144
 a2_hive01,31,211,0	warp	a2_hive01_hive02b	1,1,a2_hive02,102,144
 a2_hive02,102,148,0	warp	a2_hive02_hive01	1,1,a2_hive01,290,99
 
-// The Mirage Oasis has one exit, shared by its two ways in: from the Windswept Wastes and from the Valley of Kings.
-// Both are doors, and the exit takes the player back the way they came, or to the Wastes.
-a2_fild03,350,92,0	script	a2_fild03_fild04	HIDDEN_WARP_NPC,1,1,{
+// The Mirage Oasis has two exits: its north road, its one exit on the original, leads to the Windswept Wastes, and
+// the path at its east end, a dead end on the original, leads to the Valley of Kings.
+a2_fild03,350,92,0	warp	a2_fild03_fild04	1,1,a2_fild04,147,366
+a2_fild04,147,371,0	warp	a2_fild04_fild03	1,1,a2_fild03,345,92
+a2_fild05,73,133,0	warp	a2_fild05_fild04	1,1,a2_fild04,371,260
+a2_fild04,371,266,0	warp	a2_fild04_fild05	1,1,a2_fild05,78,133
+// The Valley's south road leads to the camp's north gate, at the north end of the town's open ground. The gate opens
+// once the account has reached the Valley (F_ActGate in acts.txt).
+a2_fild05,191,21,0	warp	a2_fild05_camp	1,1,a2_camp,145,264
+a2_camp,145,269,0	script	a2_camp_fild05	WARPNPC,1,1,{
 OnTouch:
-	callfunc "F_ActDoor", "a2_fild04", 147, 366, "a2_fild03", 345, 92;
-	end;
-}
-a2_fild05,73,133,0	script	a2_fild05_fild04	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActDoor", "a2_fild04", 147, 366, "a2_fild05", 78, 133;
-	end;
-}
-a2_fild04,147,371,0	script	a2_fild04_out	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActSharedExit", "a2_fild03", 345, 92;
-	end;
-}
-// The Valley's south road leads back to camp, whose east gate brings the player back here.
-a2_fild05,191,21,0	script	a2_fild05_camp	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActDoor", "a2_camp", 358, 206, "a2_fild05", 191, 26;
+	callfunc "F_ActGate", 2, "a2_fild05", 191, 26;
 	end;
 }
 

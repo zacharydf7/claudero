@@ -1,10 +1,12 @@
 //===== Acts =================================================
-//= What the acts share (act1.txt to act5.txt): area names and level ranges shown on entering a map, the waypoints,
-//= and doors that remember the way back. Each act keeps its data in $@A<act> arrays, set by its own OnInit:
+//= What the acts share (act1.txt to act5.txt): area names and level ranges shown on entering a map, and the
+//= waypoints. Each act keeps its data in $@A<act> arrays, set by its own OnInit:
 //= - $@A<act>Maps$, $@A<act>Names$, $@A<act>MinLevel and $@A<act>MaxLevel: its maps in order, with the name and level
 //=   range shown on entering each (a minimum of 0 for a camp, which has no monsters)
 //= - $@A<act>WaypointMaps$, $@A<act>WaypointX and $@A<act>WaypointY: its waypoints, in the order of their bits in
 //=   #A<act>Waypoints (new ones go at the end, so accounts keep the ones they found), and where travel to each lands
+//= The account remembers which of each act's areas it has reached, in #A<act>Reached (a bit for each area's index in
+//= $@A<act>Maps$), for the camps' gates into late areas (F_ActGate below).
 //= Every act map has the loadevent mapflag, for the OnPCLoadMapEvent below.
 //============================================================
 
@@ -17,14 +19,13 @@ OnInit:
 
 OnPCLoadMapEvent:
 	.@map$ = strcharinfo(3);
-	if (.@map$ != @act_backmap$)
-		@act_backmap$ = "";
 	if (.@map$ == @act_area$)
 		end;
 	@act_area$ = .@map$;
 	for (.@act = 1; .@act <= $@Acts; .@act++) {
 		.@i = callfunc("F_ActArea", .@act, .@map$);
 		if (.@i >= 0) {
+			setd "#A" + .@act + "Reached", getd("#A" + .@act + "Reached") | 1 << .@i;
 			announce getd("$@A" + .@act + "Names$[" + .@i + "]") + callfunc("F_ActLevels", .@act, .@i), bc_self,
 				0xFFE070;
 			end;
@@ -40,6 +41,19 @@ function	script	F_ActArea	{
 		if (getd(.@maps$ + "[" + .@i + "]") == getarg(1))
 			return .@i;
 	return -1;
+}
+
+// F_ActGate <act>, "<map>", <x>, <y>: warps to the act's area on <map> once the account has reached it, or else says
+// where the gate leads. A camp's gate into a late area is a shortcut back there, not a way to skip the act.
+function	script	F_ActGate	{
+	.@i = callfunc("F_ActArea", getarg(0), getarg(1));
+	if (getd("#A" + getarg(0) + "Reached") & 1 << .@i) {
+		warp getarg(1), getarg(2), getarg(3);
+		return;
+	}
+	dispbottom "Gate to " + getd("$@A" + getarg(0) + "Names$[" + .@i + "]") +
+		": it opens once you've found the way there.";
+	return;
 }
 
 // F_ActLevels <act>, <area>: the level range shown after an area's name, or nothing for a camp.
@@ -136,31 +150,6 @@ function	script	F_Waypoints	{
 		.@n++;
 	}
 	return .@n;
-}
-
-//===== Doors ================================================
-// Where one exit is shared by two ways in, the second way in is a door that remembers where the player came from, and
-// the shared exit takes them back there, so every way leads back the way it came. Arriving on any other act map
-// forgets it (OnPCLoadMapEvent above).
-
-// F_ActDoor "<map>", <x>, <y>, "<back map>", <back x>, <back y>: warps to the map and keeps the way back.
-function	script	F_ActDoor	{
-	@act_backmap$ = getarg(0);
-	@act_back$ = getarg(3) + " " + getarg(4) + " " + getarg(5);
-	warp getarg(0), getarg(1), getarg(2);
-	return;
-}
-
-// F_ActSharedExit "<map>", <x>, <y>: warps back the way the player came in through a door, or else to the map.
-function	script	F_ActSharedExit	{
-	if (@act_backmap$ != strcharinfo(3)) {
-		warp getarg(0), getarg(1), getarg(2);
-		return;
-	}
-	explode(.@back$, @act_back$, " ");
-	@act_backmap$ = "";
-	warp .@back$[0], atoi(.@back$[1]), atoi(.@back$[2]);
-	return;
 }
 
 //===== Quest rewards ========================================

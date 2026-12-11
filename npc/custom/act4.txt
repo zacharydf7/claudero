@@ -5,8 +5,9 @@
 //= service Hunter's Rest has.
 //=
 //= Lanternhold > Gallows Heath > Weeping Fields > (the ferry) > Nameless Shore > Ashen Cathedral F1 and F2 > Damned
-//= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first floor, the roots from the
-//= Weeping Fields up to the Rootdeep, and the throne's back door out to camp.
+//= City F1 to F3 > Pale Throne, with side ways: the Burning Deep below the city's first and second floors, the roots
+//= from the Weeping Fields up to the Rootdeep, and the throne's back door to the camp's east gate, which opens once the
+//= account has reached the throne.
 //============================================================
 
 a4_camp	mapflag	town
@@ -27,14 +28,9 @@ a4_dun04	mapflag	loadevent
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
 // aren't part of the act are paired across the act. The Nameless Shore, which has no way in on the original, is
-// reached by the ferry below.
+// reached by the ferry below, and where a map has a second way in, its gate sits at a dead end of the original.
 
-// The camp's west gate also takes back those who came out the Pale Throne's back door (F_ActSharedExit in acts.txt).
-a4_camp,18,151,0	script	a4_camp_fild01	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActSharedExit", "a4_fild01", 376, 235;
-	end;
-}
+a4_camp,18,151,0	warp	a4_camp_fild01	1,1,a4_fild01,376,235
 a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,153
 a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
 a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
@@ -77,26 +73,21 @@ a4_dun04,33,273,0	warp	a4_dun04_dun03	1,1,a4_dun03,58,29
 a4_dun03,145,27,0	warp	a4_dun03_dun04b	1,1,a4_dun04,130,272
 a4_dun04,130,275,0	warp	a4_dun04_dun03b	1,1,a4_dun03,145,30
 
-// The Burning Deep, below the city's first floor. Its mouth is one of the first floor's two doors to the second, so
-// it also takes back those who came up through the second floor's matching door (F_ActSharedExit in acts.txt).
-a4_dun01,220,256,0	script	a4_dun01_fire01	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActSharedExit", "a4_fire01", 126, 68;
-	end;
-}
+// The Burning Deep, below the city. Its mouth is one of the first floor's two doors to the second, and the second
+// floor's matching door leads down to the passage at the Deep's west end, a dead end on the original.
+a4_dun01,220,256,0	warp	a4_dun01_fire01	1,1,a4_fire01,126,68
 a4_fire01,126,66,0	warp	a4_fire01_dun01	1,1,a4_dun01,223,256
-a4_dun02,240,20,0	script	a4_dun02_dun01b	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActDoor", "a4_dun01", 223, 256, "a4_dun02", 240, 23;
-	end;
-}
+a4_dun02,240,20,0	warp	a4_dun02_fire01	1,1,a4_fire01,12,154
+a4_fire01,12,160,0	warp	a4_fire01_dun02	1,1,a4_dun02,240,23
 a4_fire01,242,241,0	warp	a4_fire01_fire02	1,1,a4_fire02,47,30
 a4_fire02,47,28,0	warp	a4_fire02_fire01	1,1,a4_fire01,242,239
 
-// The Pale Throne's back door leads out to camp, whose west gate brings the player back here.
-a4_dun04,287,95,0	script	a4_dun04_camp	HIDDEN_WARP_NPC,1,1,{
+// The Pale Throne's back door leads out to the camp's east gate, at the north end of a lane in its southeast. The gate
+// opens once the account has reached the throne (F_ActGate in acts.txt).
+a4_dun04,287,95,0	warp	a4_dun04_camp	1,1,a4_camp,297,82
+a4_camp,297,87,0	script	a4_camp_dun04	WARPNPC,1,1,{
 OnTouch:
-	callfunc "F_ActDoor", "a4_camp", 20, 153, "a4_dun04", 284, 95;
+	callfunc "F_ActGate", 4, "a4_dun04", 284, 95;
 	end;
 }
 

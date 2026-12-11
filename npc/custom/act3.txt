@@ -6,7 +6,7 @@
 //= Vinehaven > Strangler's Path > Deep Jungle > Overgrown Ruins > Wreckers' Coast > (the ferry) > Drowned Isle >
 //= Drowned Temple F1 and F2 > Tyrant's Throne, with side ways: the Rootdeep under Vinehaven, the Webwood and the Spider
 //= Grotto west of the Deep Jungle (the grotto's far mouth comes out on the coast), Smugglers' Cove off the coast, and
-//= the coast's east road back to camp.
+//= the coast's east road to the camp's southwest gate, which opens once the account has reached the coast.
 //============================================================
 
 a3_camp	mapflag	town
@@ -29,14 +29,9 @@ a3_dun03	mapflag	loadevent
 //===== Warps ================================================
 // As in the other acts, each warp sits where the original map's own warp was, and exits whose original neighbors
 // aren't part of the act are paired across the act. The Drowned Isle, which has no way in on the original, is reached
-// by the ferry below.
+// by the ferry below, and the camp's second gate sits at a dead end of the original.
 
-// The camp's south gate also takes back those who came by the coast's east road (F_ActSharedExit in acts.txt).
-a3_camp,130,79,0	script	a3_camp_fild01	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActSharedExit", "a3_fild01", 215, 336;
-	end;
-}
+a3_camp,130,79,0	warp	a3_camp_fild01	1,1,a3_fild01,215,336
 a3_fild01,215,339,0	warp	a3_fild01_camp	1,1,a3_camp,130,82
 a3_fild01,182,13,0	warp	a3_fild01_fild02	1,1,a3_fild02,190,371
 a3_fild02,188,374,0	warp	a3_fild02_fild01	1,1,a3_fild01,182,16
@@ -83,10 +78,12 @@ a3_cove,286,57,0	warp	a3_cove_fild05	1,1,a3_fild05,30,317
 a3_fild05,362,263,0	warp	a3_fild05_coveb	1,1,a3_cove,23,260
 a3_cove,17,265,0	warp	a3_cove_fild05b	1,1,a3_fild05,359,260
 
-// The coast's east road leads back to camp, whose south gate brings the player back here.
-a3_fild05,362,73,0	script	a3_fild05_camp	HIDDEN_WARP_NPC,1,1,{
+// The coast's east road leads to the camp's southwest gate, at the south end of the town's west loop. The gate opens
+// once the account has reached the coast (F_ActGate in acts.txt).
+a3_fild05,362,73,0	warp	a3_fild05_camp	1,1,a3_camp,69,106
+a3_camp,69,102,0	script	a3_camp_fild05	WARPNPC,1,1,{
 OnTouch:
-	callfunc "F_ActDoor", "a3_camp", 130, 82, "a3_fild05", 359, 76;
+	callfunc "F_ActGate", 3, "a3_fild05", 359, 76;
 	end;
 }
 

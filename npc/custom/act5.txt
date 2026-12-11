@@ -4,7 +4,8 @@
 //= (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
 //= Skyreach > Windscar Heights > Cloudbreak Ridge > Rimeholt F1 to F3 > Allfather's Temple F1 to F3 > Einherjar Forge
-//= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door out to camp.
+//= > Hall of the Slain, with side ways: the Wyrm's Roost below Cloudbreak Ridge, and the hall's back door to the
+//= camp's north gate, which opens once the account has reached the hall.
 //============================================================
 
 a5_camp	mapflag	town
@@ -29,13 +30,7 @@ a5_dun04	mapflag	loadevent
 // through quests, so warps at dead ends of the maps before the temple and forge lead in instead, and the hall is
 // reached through the forge's door to a quest map.
 
-// The camp's south gate also takes back those who came out the Hall of the Slain's back door (F_ActSharedExit in
-// acts.txt).
-a5_camp,95,33,0	script	a5_camp_fild01	HIDDEN_WARP_NPC,1,1,{
-OnTouch:
-	callfunc "F_ActSharedExit", "a5_fild01", 200, 367;
-	end;
-}
+a5_camp,95,33,0	warp	a5_camp_fild01	1,1,a5_fild01,200,367
 a5_fild01,200,372,0	warp	a5_fild01_camp	1,1,a5_camp,95,37
 a5_fild01,28,119,0	warp	a5_fild01_fild02	1,1,a5_fild02,347,130
 a5_fild02,353,126,0	warp	a5_fild02_fild01	1,1,a5_fild01,34,119
@@ -76,11 +71,12 @@ a5_dun04,48,7,0	warp	a5_dun04_forge	1,1,a5_forge,240,75
 a5_dun04,48,73,0	warp	a5_dun04_1	1,1,a5_dun04,48,64
 a5_dun04,48,66,0	warp	a5_dun04_2	1,1,a5_dun04,48,75
 
-// The Hall of the Slain's back door, at the top of the upper room, leads out to camp, whose south gate brings the
-// player back here.
-a5_dun04,48,86,0	script	a5_dun04_camp	HIDDEN_WARP_NPC,1,1,{
+// The Hall of the Slain's back door, at the top of the upper room, leads out to the camp's north gate, in the hollow
+// at the north end of town. The gate opens once the account has reached the hall (F_ActGate in acts.txt).
+a5_dun04,48,86,0	warp	a5_dun04_camp	1,1,a5_camp,85,233
+a5_camp,84,238,0	script	a5_camp_dun04	WARPNPC,1,1,{
 OnTouch:
-	callfunc "F_ActDoor", "a5_camp", 95, 37, "a5_dun04", 48, 83;
+	callfunc "F_ActGate", 5, "a5_dun04", 48, 83;
 	end;
 }
 
