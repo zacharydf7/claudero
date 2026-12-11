@@ -1928,6 +1928,45 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Blind,5000;
       bonus bDex,2;
+  - Id: 4834
+    AegisName: Amber_Egg_Sac_Card
+    Name: Amber Egg Sac Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMdef,3;
+      bonus2 bSubEle,Ele_Earth,10;
+  - Id: 4835
+    AegisName: Delver_Foreman_Card
+    Name: Delver Foreman Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddSize,Size_Medium,15;
+      bonus bBaseAtk,5;
+  - Id: 4836
+    AegisName: Brood_Queen_Card
+    Name: Brood Queen Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

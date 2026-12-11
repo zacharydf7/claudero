@@ -83,7 +83,7 @@ OnInit:
 	.TrophyStep = 5;	// trophies for each +1% against all bosses
 	setarray .Trophy, 31002, 31012, 31001, 31003, 31004, 31005, 31006, 31018, 31019, 31020, 31021, 31030, 31031,
 		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
-		31090, 31091, 31113, 31114, 31130, 31142;
+		31090, 31091, 31113, 31114, 31130, 31142, 31152;
 	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
 		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
 		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
@@ -94,7 +94,7 @@ OnInit:
 		"in the side quest \"The Man-Eater\"", "in the side quest \"Hold the Beacon\"",
 		"in the side quest \"The Lost Soul\"", "in the side quest \"Ring the Drowned Bell\"",
 		"in the side quest \"The Frozen Runes\"", "in the side quest \"Light the Signal Fire\"", "in the Haunted Woods",
-		"in the Haunted Woods", "on Greenwood Road", "in Spore Hollow";
+		"in the Haunted Woods", "on Greenwood Road", "in Spore Hollow", "in the Rotwood Den";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	end;
@@ -755,3 +755,4 @@ guild_hall,284,86,4	duplicate(HallTrophy)	Headless Horseman#ht30	1504
 guild_hall,274,86,4	duplicate(HallTrophy)	Hollow King#ht31	1272
 guild_hall,283,82,4	duplicate(HallTrophy)	Briar Matron#ht32	1099
 guild_hall,274,90,4	duplicate(HallTrophy)	Glowfly Queen#ht33	1059
+guild_hall,277,94,4	duplicate(HallTrophy)	Brood Queen#ht34	1289

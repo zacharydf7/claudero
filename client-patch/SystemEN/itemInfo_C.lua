@@ -14964,4 +14964,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4834] = {
+		unidentifiedDisplayName = "Amber Egg Sac Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "MDEF +3", "Damage taken from the Earth element -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Amber Egg Sac Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "MDEF +3", "Damage taken from the Earth element -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4835] = {
+		unidentifiedDisplayName = "Delver Foreman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Medium monsters +15%", "ATK +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Delver Foreman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Medium monsters +15%", "ATK +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4836] = {
+		unidentifiedDisplayName = "Brood Queen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brood Queen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

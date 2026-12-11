@@ -458,3 +458,9 @@ Body:
     Sprite: HODE
   - Mob: A1_CARRION_FLY
     Sprite: HUNTER_FLY
+  - Mob: A1_AMBER_EGG_SAC
+    Sprite: ANT_EGG
+  - Mob: A1_DELVER_FOREMAN
+    Sprite: SKELETON_GENERAL
+  - Mob: A1_BROOD_QUEEN
+    Sprite: MAYA_PUPLE

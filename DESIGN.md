@@ -211,9 +211,12 @@ to the next, so a new player always knows where to go and never has to look up a
   its own: an ant brood of Brood Workers, Brood Soldiers and Brood Nurses, nesting among Corpse Blooms, Root Lurkers,
   Carrion Flies and the Dead Delvers, miners who never came out. Each brood caste comes to the aid of its own kind, the
   brood picks up loot, and its Nurses heal the hurt; Corpse Blooms poison; Root Lurkers vanish into the roots as they
-  give chase; and the Dead Delvers and Carrion Flies attack on sight, the flies blinding their prey. Each has a card of
-  its own. The den's monsters also drop Brood Chitin, Lamp Oil and Carrion Wings, which Arrow Crafting turns into Iron
-  and Fire Arrows and Arrows of Wind.
+  give chase; and the Dead Delvers and Carrion Flies attack on sight, the flies blinding their prey. Two rare monsters
+  respawn slowly: the Amber Egg Sac, which carries treasure, cannot move and only spits feebly, but sends out Brood
+  Soldiers to guard it once hurt, and the Delver Foreman, a dead overseer that calls Dead Delvers at half HP. The den's
+  boss, the Brood Queen, comes every 45 to 60 minutes, stuns her prey and brings Brood Soldiers and Nurses. Every one of
+  them, the rare monsters and the boss included, has a card of its own. The den's monsters also drop Brood Chitin, Lamp
+  Oil and Carrion Wings, which Arrow Crafting turns into Iron and Fire Arrows and Arrows of Wind.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
@@ -479,10 +482,10 @@ in depth; a few starting points:
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss, side-quest boss and field boss (the Haunted Woods', Greenwood Road's and Spore Hollow's) the account
-  has killed, each adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The
-  refine, forging and Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in
-  src/map/pc.hpp).
+  every act boss, side-quest boss and field boss (the Haunted Woods', Greenwood Road's, Spore Hollow's and the Rotwood
+  Den's) the account has killed, each adding +1% damage against its race (+2% for an MVP), with +1% against all bosses
+  for every 5. The refine, forging and Prepare Potion bonuses come from engine edits that read variables the hall sets
+  (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror

@@ -7961,3 +7961,154 @@ Body:
         StealProtected: true
       - Item: Carrion_Wing
         Rate: 1500
+  # Rotwood Den's rare monsters and boss (npc/custom/act1.txt). The Amber Egg Sac carries treasure, cannot move and only
+  # spits feebly, but Brood Soldiers pour out to guard it once it is hurt; the Delver Foreman, a dead overseer, calls
+  # Dead Delvers at half HP; and the Brood Queen, the den's boss, brings Brood Soldiers and Nurses and stuns her prey
+  # (mob_skill_db.txt).
+  - Id: 31150
+    AegisName: A1_AMBER_EGG_SAC
+    Name: Amber Egg Sac
+    Level: 18
+    Hp: 1500
+    BaseExp: 220
+    JobExp: 160
+    Attack: 1
+    Attack2: 2
+    Defense: 20
+    MagicDefense: 20
+    Str: 1
+    Agi: 1
+    Vit: 40
+    Int: 1
+    Dex: 1
+    Luk: 60
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 3500
+    AttackMotion: 1
+    ClientAttackMotion: 672
+    DamageMotion: 1
+    Ai: 10
+    Drops:
+      - Item: Royal_Jelly
+        Rate: 3000
+      - Item: Sticky_Mucus
+        Rate: 3000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 500
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Phracon
+        Rate: 1000
+      - Item: Amber_Egg_Sac_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31151
+    AegisName: A1_DELVER_FOREMAN
+    Name: Delver Foreman
+    Level: 20
+    Hp: 2400
+    BaseExp: 280
+    JobExp: 200
+    Attack: 70
+    Attack2: 90
+    Defense: 15
+    MagicDefense: 10
+    Str: 30
+    Agi: 15
+    Vit: 30
+    Int: 5
+    Dex: 30
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 2276
+    AttackMotion: 576
+    ClientAttackMotion: 216
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Lantern
+        Rate: 5000
+      - Item: Iron_Ore
+        Rate: 3000
+      - Item: Coal
+        Rate: 1500
+      - Item: Steel
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Safety_Helmet
+        Rate: 20
+      - Item: Delver_Foreman_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31152
+    AegisName: A1_BROOD_QUEEN
+    Name: Brood Queen
+    Level: 22
+    Hp: 8000
+    BaseExp: 700
+    JobExp: 480
+    Attack: 85
+    Attack2: 110
+    Defense: 25
+    MagicDefense: 20
+    Str: 35
+    Agi: 30
+    Vit: 35
+    Int: 20
+    Dex: 45
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1024
+    AttackMotion: 1000
+    ClientAttackMotion: 624
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Brood_Chitin
+        Rate: 5000
+      - Item: Jaws_Of_Ant
+        Rate: 5000
+      - Item: Royal_Jelly
+        Rate: 1500
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Brood_Queen_Card
+        Rate: 1
+        StealProtected: true

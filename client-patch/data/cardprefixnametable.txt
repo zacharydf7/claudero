@@ -1665,3 +1665,6 @@
 4831#Delving#
 4832#Lurking#
 4833#Buzzing#
+4834#Encased#
+4835#Overseeing#
+4836#Regal#

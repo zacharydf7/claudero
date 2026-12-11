@@ -166,14 +166,14 @@ OnInit:
 	$@HallBuilding[1000] = 3;	$@HallValue[1000] = 1;
 	$@HallBuilding[1001] = 3;	$@HallValue[1001] = 5;
 	$@HallBuilding[1002] = 0;	$@HallValue[1002] = 1;
-	$@HallBuilding[1003] = 0;	$@HallValue[1003] = 5;
+	$@HallBuilding[1003] = 0;	$@HallValue[1003] = 1;
 	$@HallBuilding[1004] = 4;	$@HallValue[1004] = 25;
 	$@HallBuilding[1005] = 0;	$@HallValue[1005] = 25;
 	$@HallBuilding[1006] = 4;	$@HallValue[1006] = 25;
 	$@HallBuilding[1007] = 4;	$@HallValue[1007] = 100;
 	$@HallBuilding[1008] = 4;	$@HallValue[1008] = 25;
 	$@HallBuilding[1009] = 3;	$@HallValue[1009] = 25;
-	$@HallBuilding[1010] = 0;	$@HallValue[1010] = 5;
+	$@HallBuilding[1010] = 0;	$@HallValue[1010] = 1;
 	$@HallBuilding[1011] = 0;	$@HallValue[1011] = 5;
 	$@HallBuilding[1012] = 2;	$@HallValue[1012] = 1;
 	$@HallBuilding[1013] = 2;	$@HallValue[1013] = 1;

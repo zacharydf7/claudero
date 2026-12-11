@@ -121,6 +121,8 @@ a1_fild02,0,0	boss_monster	Glowfly Queen	31142,1,2700000,900000
 // Each brood caste comes to the aid of its own kind, the brood picks up loot, and its Nurses heal the hurt; Corpse
 // Blooms poison; Root Lurkers vanish into the roots as they give chase; and the Dead Delvers and Carrion Flies attack
 // on sight, the flies blinding their prey.
+// Two rare ones respawn slowly: the Amber Egg Sac every 30 to 50 minutes and the Delver Foreman every 20 to 30.
+// The den's boss, the Brood Queen, comes every 45 to 60 minutes.
 a1_den,0,0	monster	Brood Worker	31143,18
 a1_den,0,0	monster	Corpse Bloom	31144,15
 a1_den,0,0	monster	Brood Soldier	31145,12
@@ -128,6 +130,9 @@ a1_den,0,0	monster	Brood Nurse	31146,8
 a1_den,0,0	monster	Dead Delver	31147,10
 a1_den,0,0	monster	Root Lurker	31148,8
 a1_den,0,0	monster	Carrion Fly	31149,8
+a1_den,0,0	monster	Amber Egg Sac	31150,1,1800000,1200000
+a1_den,0,0	monster	Delver Foreman	31151,1,1200000,600000
+a1_den,0,0	boss_monster	Brood Queen	31152,1,2700000,900000
 
 // Wolfrun Hills (15-25), with the Pack Leader (db/import/mob_db.yml) every 30 to 40 minutes.
 a1_fild03,0,0	monster	Wolf	1013,40
