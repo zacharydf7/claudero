@@ -2132,13 +2132,13 @@ tbl_custom = {
 	},
 	[61191] = {
 		unidentifiedDisplayName = "Unique Accessory",
-		unidentifiedResourceName = "캡",
+		unidentifiedResourceName = "리본",
 		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Krampus's Bell",
-		identifiedResourceName = "고양이방울",
+		identifiedResourceName = "금방울",
 		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Naughty children hear it a moment too late.", "^C47A00LUK +3^000000", "^C47A00Damage against Demon monsters +10%^000000", "^C47A00Damage taken from the Water element -10%^000000", "^C47A00Kills have a 15% chance to ring the bell, casting Frost Diver Lv 5 on up to 4 monsters nearby^000000", "^C47A00DEX +1~3^000000", "^C47A00Max SP +3~6%^000000", "^C47A00FLEE +3~6^000000", "LUK +1", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
-		ClassNum = 135,
+		ClassNum = 0,
 		costume = false
 	},
 	[61178] = {

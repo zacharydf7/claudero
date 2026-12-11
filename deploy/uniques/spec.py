@@ -959,7 +959,7 @@ OnLastBreath:
         ('Kills have a 15% chance to ring the bell, casting Frost Diver Lv 5 on up to 4 monsters nearby', None),
     ], [(7, 1, 3), (10, 3, 6), (22, 3, 6)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 5, .@x, .@y, 5, 4, killedgid;',
-        exclusive=True, look=5051),
+        exclusive=True, look=10016),
 
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [

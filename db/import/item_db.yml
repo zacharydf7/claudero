@@ -6594,7 +6594,6 @@ Body:
       Both_Accessory: true
     ArmorLevel: 1
     EquipLevelMin: 45
-    View: 135
     Flags:
       DropEffect: RED_PILLAR
     Script: |
