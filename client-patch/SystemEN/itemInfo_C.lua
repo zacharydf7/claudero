@@ -5943,6 +5943,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60045] = {
+		unidentifiedDisplayName = "Brood Chitin",
+		unidentifiedResourceName = "매우단단한껍질",
+		unidentifiedDescriptionName = { "A plate of hard chitin, mostly from the ant brood of the Rotwood Den.", "Arrow Crafting: 20 Iron Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brood Chitin",
+		identifiedResourceName = "매우단단한껍질",
+		identifiedDescriptionName = { "A plate of hard chitin, mostly from the ant brood of the Rotwood Den.", "Arrow Crafting: 20 Iron Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60046] = {
+		unidentifiedDisplayName = "Lamp Oil",
+		unidentifiedResourceName = "알코올",
+		unidentifiedDescriptionName = { "Rancid oil from a dead miner's lamp, still quick to catch fire.", "Arrow Crafting: 10 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lamp Oil",
+		identifiedResourceName = "알코올",
+		identifiedDescriptionName = { "Rancid oil from a dead miner's lamp, still quick to catch fire.", "Arrow Crafting: 10 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60047] = {
+		unidentifiedDisplayName = "Carrion Wing",
+		unidentifiedResourceName = "잠자리의날개",
+		unidentifiedDescriptionName = { "A torn, oily wing that still buzzes when the wind catches it.", "Arrow Crafting: 10 Arrows of Wind.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Carrion Wing",
+		identifiedResourceName = "잠자리의날개",
+		identifiedDescriptionName = { "A torn, oily wing that still buzzes when the wind catches it.", "Arrow Crafting: 10 Arrows of Wind.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

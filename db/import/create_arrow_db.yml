@@ -58,6 +58,18 @@ Body:
     Make:
       - Item: Stone_Arrow
         Amount: 20
+  - Source: Brood_Chitin
+    Make:
+      - Item: Iron_Arrow
+        Amount: 20
+  - Source: Lamp_Oil
+    Make:
+      - Item: Fire_Arrow
+        Amount: 10
+  - Source: Carrion_Wing
+    Make:
+      - Item: Arrow_Of_Wind
+        Amount: 10
   - Source: Cursed_Bark
     Make:
       - Item: Arrow

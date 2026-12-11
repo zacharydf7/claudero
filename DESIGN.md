@@ -212,7 +212,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Carrion Flies and the Dead Delvers, miners who never came out. Each brood caste comes to the aid of its own kind, the
   brood picks up loot, and its Nurses heal the hurt; Corpse Blooms poison; Root Lurkers vanish into the roots as they
   give chase; and the Dead Delvers and Carrion Flies attack on sight, the flies blinding their prey. Each has a card of
-  its own.
+  its own. The den's monsters also drop Brood Chitin, Lamp Oil and Carrion Wings, which Arrow Crafting turns into Iron
+  and Fire Arrows and Arrows of Wind.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has

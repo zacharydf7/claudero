@@ -7669,6 +7669,8 @@ Body:
       - Item: Brood_Worker_Card
         Rate: 1
         StealProtected: true
+      - Item: Brood_Chitin
+        Rate: 1000
   - Id: 31144
     AegisName: A1_CORPSE_BLOOM
     Name: Corpse Bloom
@@ -7763,6 +7765,8 @@ Body:
       - Item: Brood_Soldier_Card
         Rate: 1
         StealProtected: true
+      - Item: Brood_Chitin
+        Rate: 1500
   - Id: 31146
     AegisName: A1_BROOD_NURSE
     Name: Brood Nurse
@@ -7809,6 +7813,8 @@ Body:
       - Item: Brood_Nurse_Card
         Rate: 1
         StealProtected: true
+      - Item: Brood_Chitin
+        Rate: 800
   - Id: 31147
     AegisName: A1_DEAD_DELVER
     Name: Dead Delver
@@ -7857,6 +7863,8 @@ Body:
       - Item: Dead_Delver_Card
         Rate: 1
         StealProtected: true
+      - Item: Lamp_Oil
+        Rate: 1500
   - Id: 31148
     AegisName: A1_ROOT_LURKER
     Name: Root Lurker
@@ -7903,6 +7911,8 @@ Body:
       - Item: Root_Lurker_Card
         Rate: 1
         StealProtected: true
+      - Item: Brood_Chitin
+        Rate: 800
   - Id: 31149
     AegisName: A1_CARRION_FLY
     Name: Carrion Fly
@@ -7949,3 +7959,5 @@ Body:
       - Item: Carrion_Fly_Card
         Rate: 1
         StealProtected: true
+      - Item: Carrion_Wing
+        Rate: 1500
