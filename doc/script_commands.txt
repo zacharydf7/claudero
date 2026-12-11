@@ -8967,6 +8967,9 @@ Parameters (indexes) for monsters are:
 	UMOB_MRES
 	UMOB_DAMAGETAKEN
 	UMOB_ELITE (read only: 0 normal, 1 elite, 2 elite's minion)
+	UMOB_ELITEMODS (read only: the number of an elite's or minion's random modifiers)
+	UMOB_EXORCISED (read only: 1 when a Possessed elite has shed spirits and all of them are dead)
+	UMOB_MOBID (read only: the monster's ID, where UMOB_CLASS is the look it shows)
 
 -----
 

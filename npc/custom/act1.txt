@@ -19,6 +19,7 @@ a1_den	mapflag	loadevent
 a1_fild03	mapflag	loadevent
 a1_fild04	mapflag	loadevent
 a1_fild04	mapflag	fog
+a1_fild04	mapflag	possessed
 a1_dun01	mapflag	loadevent
 a1_dun02	mapflag	loadevent
 a1_dun03	mapflag	loadevent
@@ -112,7 +113,9 @@ a1_fild03,0,0	monster	Pack Leader	31002,1,1800000,600000
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
-// small area. The last four are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
+// small area. The four before the bosses are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
+// The bosses (haunted_woods.txt) come last: the Headless Horseman every 60 to 90 minutes, and the Hollow King, in the
+// clearing at the woods' heart, every 4 to 4.5 hours.
 a1_fild04,0,0	monster	Withered Willow	31099,20
 a1_fild04,0,0	monster	Lost Woodsman	31100,18
 a1_fild04,115,284,5,5	monster	Grave Spore	31101,5
@@ -132,6 +135,8 @@ a1_fild04,0,0	monster	Lantern Ghost	31109,1,7200000,600000
 a1_fild04,0,0	monster	Night Mare	31110,2,1200000,600000
 a1_fild04,285,140,20,20	monster	Forest Wraith	31111,2,1200000,600000
 a1_fild04,0,0	monster	Wailing Banshee	31112,1,1800000,900000
+a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,3600000,1800000
+a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,14400000,1800000
 
 // Moonlit Hollows. The first floor, a flooded cave, is a swamp (16-24): official monsters of its level, swamp
 // monsters scaled down to it (db/import/mob_db.yml), and a Giant Dragonfly every 10 to 15 minutes.

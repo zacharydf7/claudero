@@ -39,7 +39,7 @@ option_sell_zeny: 50
 // 1.5% of normal monster spawns are elites: giant, 4x HP, 1.5x attack, 5x experience and 4x drop chances (also for
 // npc/custom/loot.txt's drops), with 2-4 minions at 1.5x HP, 2x experience and 1.5x drop chances. Each has one
 // modifier, a 25% chance at a second and then at a third, and each modifier past the first raises those experience
-// and drop rates by half again.
+// and drop rates by half again. Elites in the Haunted Woods are Possessed and shed Wisps.
 elite_chance: 150
 elite_hp_rate: 400
 elite_atk_rate: 150
@@ -52,6 +52,7 @@ elite_minion_exp_rate: 200
 elite_minion_drop_rate: 150
 elite_extra_modifier_chance: 2500
 elite_modifier_reward_rate: 50
+elite_possessed_mob: 31102
 
 // --- Parties ---
 // Each member of an even-share party gets 105% of a kill's experience, rather than a split. Each member on the map

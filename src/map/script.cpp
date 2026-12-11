@@ -19187,6 +19187,8 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_DAMAGETAKEN, md->damagetaken);
 			getunitdata_sub(UMOB_ELITE, md->elite);
 			getunitdata_sub(UMOB_ELITEMODS, mob_elite_modifier_count(*md));
+			getunitdata_sub(UMOB_EXORCISED, mob_elite_exorcised(*md));
+			getunitdata_sub(UMOB_MOBID, md->mob_id);
 			} break;
 
 		case BL_HOM: {

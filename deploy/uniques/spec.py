@@ -969,6 +969,24 @@ OnLastBreath:
         ('Kills have a 15% chance to call a Dokebi that fights for you for 20 seconds (up to 2)', None),
     ], [(7, 1, 3), (10, 3, 6), (22, 3, 6)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@dokebis", 2, 1110, 20000;', exclusive=True),
+    # Haunted Woods (npc/custom/haunted_woods.txt): the Headless Horseman drops the lantern and the Hollow King the
+    # crown, and nothing else drops either.
+    Unique(61209, "Horseman's Lantern", 2271, 30, [], 'The flame inside burns cold, and never goes out.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10;'),
+        ('Damage taken from the Shadow element -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('Kills have a 10% chance to cast Fire Bolt Lv 3 on up to 3 monsters nearby', None),
+    ], [(4, 1, 3), (22, 3, 6), (17, 5, 10)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;',
+        exclusive=True),
+    Unique(61210, "Hollow King's Crown", 2235, 38, [], 'It sits heavy, and the woods go quiet around you.', [
+        ('All stats +1', 'bonus bAllStats,1;'),
+        ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10; '
+         'bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;'),
+        ('Resistance to Curse and Blind +50%', 'bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Blind,5000;'),
+        ('When hit, 3% chance to cast Soul Strike Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,30;'),
+    ], [(6, 1, 3), (21, 2, 4), (9, 3, 6)], exclusive=True),
 
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [

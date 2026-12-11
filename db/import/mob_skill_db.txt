@@ -436,3 +436,11 @@
 31109,Lantern Ghost@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,99,,,,,,,
 31112,Wailing Banshee@NPC_WIDESILENCE,attack,663,1,500,800,15000,no,self,always,0,,,,,,,1007
 31112,Wailing Banshee@NPC_WIDECURSE,attack,677,1,500,800,15000,no,self,always,0,,,,,,,1007
+// The Haunted Woods' bosses (npc/custom/haunted_woods.txt runs the Hollow King's phases)
+31113,Headless Horseman@NPC_SUMMONSLAVE,attack,196,2,10000,0,30000,no,self,slavele,1,31103,,,,,,
+31113,Headless Horseman@NPC_CRITICALSLASH,attack,170,1,500,0,5000,no,target,always,0,,,,,,,
+31113,Headless Horseman@NPC_DARKNESSATTACK,attack,190,2,1000,500,5000,no,target,always,0,,,,,,,
+31114,Hollow King@NPC_DARKSTRIKE,attack,340,5,1000,1000,5000,yes,target,always,0,,,,,,,
+31114,Hollow King@NPC_DARKSTRIKE,chase,340,5,1000,1000,5000,yes,target,always,0,,,,,,,
+31114,Hollow King@NPC_SUMMONSLAVE,attack,196,2,10000,1000,30000,no,self,slavele,1,31100,,,,,,
+31114,Hollow King@NPC_WIDECURSE,attack,677,1,2000,800,15000,no,self,myhpltmaxrate,60,,,,,,,

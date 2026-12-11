@@ -381,3 +381,7 @@ Body:
     Sprite: WRAITH
   - Mob: A1_WAILING_BANSHEE
     Sprite: BANSHEE
+  - Mob: A1_HEADLESS_HORSEMAN
+    Sprite: DULLAHAN
+  - Mob: A1_HOLLOW_KING
+    Sprite: DARK_LORD

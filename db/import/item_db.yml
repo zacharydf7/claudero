@@ -980,16 +980,24 @@ Body:
     Flags:
       DropEffect: BLUE_PILLAR
 
-  # The Haunted Woods (npc/custom/act1.txt): Cursed Bark, a material its trees drop, and its monsters' cards. The
-  # cards use free official card IDs, since the card album and collections take only 4001 to 4999. Client names and
-  # descriptions are in client-patch/SystemEN/itemInfo_C.lua (tbl_override, since the client already has its own
-  # items at those IDs), card art in client-patch/data/num2cardillustnametable.txt and prefixes in
-  # cardprefixnametable.txt.
+  # The Haunted Woods (npc/custom/act1.txt): Cursed Bark, a material from its trees, the Hollow Crown Shard from the
+  # Hollow King (npc/custom/haunted_woods.txt), and its monsters' cards. The cards use free official card IDs, since
+  # the card album and collections take only 4001 to 4999. Client names and descriptions are in
+  # client-patch/SystemEN/itemInfo_C.lua (tbl_override, since the client already has its own items at those IDs), card
+  # art in client-patch/data/num2cardillustnametable.txt and prefixes in cardprefixnametable.txt.
   - Id: 60025
     AegisName: Cursed_Bark
     Name: Cursed Bark
     Type: Etc
     Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60026
+    AegisName: Hollow_Crown_Shard
+    Name: Hollow Crown Shard
+    Type: Etc
+    Buy: 1000
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1174,6 +1182,21 @@ Body:
       bonus2 bResEff,Eff_Silence,6000;
       bonus2 bResEff,Eff_Curse,6000;
       bonus bMdef,5;
+  - Id: 4800
+    AegisName: Hollow_King_Card
+    Name: Hollow King Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Curse,10000;
+      bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,50;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
@@ -5823,6 +5846,59 @@ Body:
       bonus bMaxSPrate,10;
       bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
       bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61209
+    AegisName: Horsemans_Lantern
+    Name: Horseman's Lantern
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Defense: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    View: 58
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bSubEle,Ele_Dark,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61210
+    AegisName: Hollow_Kings_Crown
+    Name: Hollow King's Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 38
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,1;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
+      bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Blind,5000;
+      bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,30;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

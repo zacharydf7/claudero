@@ -8783,6 +8783,7 @@ static const struct _battle_data {
 	{ "elite_minion_drop_rate",             &battle_config.elite_minion_drop_rate,          100,    0,      10000,          },
 	{ "elite_extra_modifier_chance",        &battle_config.elite_extra_modifier_chance,     0,      0,      10000,          },
 	{ "elite_modifier_reward_rate",         &battle_config.elite_modifier_reward_rate,      0,      0,      1000,           },
+	{ "elite_possessed_mob",                &battle_config.elite_possessed_mob,             0,      0,      INT_MAX,        },
 	{ "party_share_each_rate",              &battle_config.party_share_each_rate,           0,      0,      1000,           },
 	{ "personal_loot_time",                 &battle_config.personal_loot_time,              0,      0,      INT_MAX,        },
 	{ "monster_hp_bars_info",               &battle_config.monster_hp_bars_info,            1,      0,      1,              },

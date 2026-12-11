@@ -96,6 +96,8 @@ Elites should feel like Diablo 2's champion and unique packs: a rare, tougher gr
 - Each elite rolls one to three modifiers (Swift, Vampiric, Burning, Blinking and so on, listed in AFFIXES.md), shared
   with its minions and shown in its name. Each modifier past the first raises the pack's experience and drop rates by
   half again, and the elite's gear drop has at least one bonus per modifier.
+- Elites in the Haunted Woods are also Possessed: they shed Wisps as they lose HP, and killing every Wisp before the
+  elite earns one more gear piece.
 
 ## Marks
 
@@ -182,7 +184,11 @@ to the next, so a new player always knows where to go and never has to look up a
   answers everything. Four kinds of rare monster respawn slowly: two Night Mares, two Forest Wraiths in the deep
   woods, the Wailing Banshee and the Lantern Ghost, which teleports away when hit and carries treasure. The woods'
   trees drop Cursed Bark for the Guild Hall's Arcanum and its spirits Ectoplasm for the Alchemy Lab, and each of its
-  14 monsters has a card of its own.
+  14 monsters has a card of its own. Two bosses haunt it (npc/custom/haunted_woods.txt), the Headless Horseman every
+  60 to 90 minutes and the Hollow King, an MVP, every 4 to 4.5 hours. The Horseman rides a loop through the woods, and
+  the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree; under
+  25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's Lantern,
+  and the King the Hollow King's Crown, a card and Hollow Crown Shards.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
@@ -400,9 +406,9 @@ in depth; a few starting points:
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss and side-quest boss the account has killed, each adding +1% damage against its race (+2% for an MVP),
-  with +1% against all bosses for every 5. The refine, forging and Prepare Potion bonuses come from engine edits that
-  read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
+  every act boss, side-quest boss and Haunted Woods boss the account has killed, each adding +1% damage against its
+  race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and Prepare Potion bonuses come
+  from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror

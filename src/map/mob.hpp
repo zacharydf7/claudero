@@ -167,6 +167,9 @@ enum e_elite_modifier : uint16 {
 	ELITEMOD_SHOCKING = 0x080, // Wind; its hits have a 10% chance to cast Lightning Bolt 3
 	ELITEMOD_VENOMOUS = 0x100, // Poison; its hits have a 15% chance to poison
 	ELITEMOD_BLINKING = 0x200, // Teleports next to whoever hits it from 4 or more cells away, every 4 seconds at most
+	// Every elite on a map with mf_possessed, on top of its random modifiers: sheds a spirit (elite_possessed_mob) at
+	// each quarter of its HP lost
+	ELITEMOD_POSSESSED = 0x400,
 };
 
 /// Monster Aegis AI types
@@ -372,6 +375,7 @@ struct mob_data : public block_list {
 	e_mob_elite elite; // Rolled again at each respawn
 	uint16 elite_mods; // e_elite_modifier flags, rolled with elite
 	t_tick elite_blink_tick; // When Blinking can teleport again
+	uint8 possessed_spirits; // Spirits a Possessed elite has shed
 	struct s_MobState {
 		uint32 aggressive : 1; //Signals whether the mob AI is in aggressive mode or reactive mode. [Skotlex]
 		uint32 steal_coin_flag : 1;
@@ -564,6 +568,8 @@ int32 mob_elite_modifier_count(const mob_data& md);
 int32 mob_elite_reward_rate(const mob_data& md);
 void mob_elite_hit(mob_data& md, block_list& target, int64 damage, uint16 skill_id, t_tick tick);
 void mob_elite_struck(mob_data& md, block_list& src, t_tick tick);
+void mob_elite_damaged(mob_data& md);
+bool mob_elite_exorcised(const mob_data& md);
 int32 mob_dead(mob_data *md, block_list *src, int32 type);
 void mob_revive(mob_data *md, uint32 hp);
 void mob_heal(mob_data *md,uint32 heal);

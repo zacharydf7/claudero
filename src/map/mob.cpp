@@ -1123,6 +1123,7 @@ static const s_elite_modifier elite_modifiers[] = {
 
 static constexpr uint16 ELITEMOD_ELEMENTS = ELITEMOD_BURNING | ELITEMOD_FRIGID | ELITEMOD_SHOCKING | ELITEMOD_VENOMOUS;
 static constexpr int32 ELITE_MAX_MODIFIERS = 3;
+static constexpr int32 POSSESSED_MAX_SPIRITS = 3;
 
 /// Makes a normal monster from a map's spawn list an elite (elite_chance in 10000): giant, with modifiers and, through
 /// status_calc_mob_, tougher. A former elite turns back into a normal monster.
@@ -1130,6 +1131,7 @@ static void mob_roll_elite(mob_data& md)
 {
 	md.elite = MOBELITE_NONE;
 	md.elite_mods = 0;
+	md.possessed_spirits = 0;
 	md.special_state.size = md.spawn->state.size;
 	memcpy(md.name, md.spawn->name, NAME_LENGTH);
 
@@ -1140,9 +1142,16 @@ static void mob_roll_elite(mob_data& md)
 	md.elite = MOBELITE_LEADER;
 	md.special_state.size = SZ_BIG;
 
-	// One modifier, then each extra one at elite_extra_modifier_chance in 10000
-	const char* names[ELITE_MAX_MODIFIERS];
+	const char* names[ELITE_MAX_MODIFIERS + 1];
 	int32 count = 0;
+
+	if (map_getmapflag(md.m, MF_POSSESSED) && mobdb_checkid(battle_config.elite_possessed_mob)) {
+		md.elite_mods |= ELITEMOD_POSSESSED;
+		names[count++] = "Possessed";
+	}
+
+	// One modifier, then each extra one at elite_extra_modifier_chance in 10000
+	const int32 first_random = count;
 
 	do {
 		const s_elite_modifier* choices[ARRAYLENGTH(elite_modifiers)];
@@ -1157,31 +1166,34 @@ static void mob_roll_elite(mob_data& md)
 
 		md.elite_mods |= mod.flag;
 		names[count++] = mod.name;
-	} while (count < ELITE_MAX_MODIFIERS && rnd_chance(battle_config.elite_extra_modifier_chance, 10000));
+	} while (count - first_random < ELITE_MAX_MODIFIERS && rnd_chance(battle_config.elite_extra_modifier_chance, 10000));
 
-	// Names it after as many of its modifiers as fit, or "Elite <name>" when none does
-	for (; count > 0; count--) {
-		std::string name;
+	// Names it after as many of its modifiers as fit, then, when Possessed leaves no room, as many of its random ones as
+	// fit, or "Elite <name>" when none does
+	for (int32 first : { 0, first_random }) {
+		for (int32 last = count; last > first; last--) {
+			std::string name;
 
-		for (int32 i = 0; i < count; i++)
-			name.append(names[i]).append(" ");
-		name.append(md.spawn->name);
+			for (int32 i = first; i < last; i++)
+				name.append(names[i]).append(" ");
+			name.append(md.spawn->name);
 
-		if (name.size() < NAME_LENGTH) {
-			safestrncpy(md.name, name.c_str(), NAME_LENGTH);
-			return;
+			if (name.size() < NAME_LENGTH) {
+				safestrncpy(md.name, name.c_str(), NAME_LENGTH);
+				return;
+			}
 		}
 	}
 
 	safesnprintf(md.name, NAME_LENGTH, "Elite %s", md.spawn->name);
 }
 
-/// The number of modifiers an elite or minion has (0 for anything else).
+/// The number of random modifiers an elite or minion has (0 for anything else): Possessed doesn't count.
 int32 mob_elite_modifier_count(const mob_data& md)
 {
 	int32 count = 0;
 
-	for (uint16 mods = md.elite_mods; mods != 0; mods &= mods - 1)
+	for (uint16 mods = md.elite_mods & ~ELITEMOD_POSSESSED; mods != 0; mods &= mods - 1)
 		count++;
 
 	return count;
@@ -1234,6 +1246,70 @@ void mob_elite_struck(mob_data& md, block_list& src, t_tick tick)
 	}
 }
 
+/// Makes the monster in data a new slave of leader's, on a free cell within range of it (the leader's cell when there
+/// is none). The caller spawns it.
+static mob_data* mob_place_slave(mob_data& leader, spawn_data& data, int16 range)
+{
+	int16 x, y;
+
+	if (map_search_freecell(&leader, 0, &x, &y, range, range, 0)) {
+		data.x = x;
+		data.y = y;
+	} else {
+		data.x = leader.x;
+		data.y = leader.y;
+	}
+
+	mob_data* md = mob_spawn_dataset(&data);
+
+	md->master_id = leader.id;
+	return md;
+}
+
+/// An elite or minion took damage and lives. A Possessed elite sheds a spirit, as its slave, for each quarter of its HP
+/// lost, three at most.
+void mob_elite_damaged(mob_data& md)
+{
+	if (md.elite != MOBELITE_LEADER || !(md.elite_mods & ELITEMOD_POSSESSED) || md.status.hp == 0
+		|| !mobdb_checkid(battle_config.elite_possessed_mob))
+		return;
+
+	int32 quarters_lost = static_cast<int32>(static_cast<int64>(md.status.max_hp - md.status.hp) * 4 / md.status.max_hp);
+
+	if (md.possessed_spirits >= min(quarters_lost, POSSESSED_MAX_SPIRITS))
+		return;
+
+	struct spawn_data data = {};
+
+	data.m = md.m;
+	data.id = battle_config.elite_possessed_mob;
+	data.num = 1;
+	safestrncpy(data.name, mob_db.find(data.id)->jname.c_str(), NAME_LENGTH);
+
+	for (; md.possessed_spirits < min(quarters_lost, POSSESSED_MAX_SPIRITS); md.possessed_spirits++) {
+		mob_data* spirit = mob_place_slave(md, data, 1);
+
+		mob_spawn(spirit);
+		clif_specialeffect(spirit, EF_CURSEATTACK, AREA);
+	}
+}
+
+// Counts a Possessed elite's living spirits: its slaves of elite_possessed_mob that aren't its own minions.
+static int32 mob_count_spirits_sub(block_list* bl, va_list ap)
+{
+	mob_data* md = reinterpret_cast<mob_data*>(bl);
+
+	return md->master_id == va_arg(ap, int32) && md->mob_id == battle_config.elite_possessed_mob
+		&& md->elite == MOBELITE_NONE && !status_isdead(*md);
+}
+
+/// Whether a Possessed elite has shed spirits and every one of them is dead, which earns each looter one more gear
+/// piece (npc/custom/loot.txt). Its spirits vanish when it dies, so call this before then.
+bool mob_elite_exorcised(const mob_data& md)
+{
+	return md.possessed_spirits > 0 && map_foreachinmap(mob_count_spirits_sub, md.m, BL_MOB, md.id) == 0;
+}
+
 /// Spawns elite_minion_min to elite_minion_max copies of an elite around it, as its slaves.
 static void mob_spawn_minions(mob_data& leader)
 {
@@ -1246,19 +1322,8 @@ static void mob_spawn_minions(mob_data& leader)
 	memcpy(data.name, leader.spawn->name, NAME_LENGTH);
 
 	for (int32 i = 0; i < amount; i++) {
-		int16 x, y;
+		mob_data* md = mob_place_slave(leader, data, MOB_SLAVEDISTANCE);
 
-		if (map_search_freecell(&leader, 0, &x, &y, MOB_SLAVEDISTANCE, MOB_SLAVEDISTANCE, 0)) {
-			data.x = x;
-			data.y = y;
-		} else {
-			data.x = leader.x;
-			data.y = leader.y;
-		}
-
-		mob_data* md = mob_spawn_dataset(&data);
-
-		md->master_id = leader.id;
 		md->elite = MOBELITE_MINION;
 		md->elite_mods = leader.elite_mods;
 		mob_spawn(md);
@@ -2949,6 +3014,8 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 		//Log damage
 		mob_log_damage(md, src, static_cast<int64>(damage));
 	}
+
+	mob_elite_damaged(*md);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);

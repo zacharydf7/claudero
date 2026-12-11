@@ -536,6 +536,7 @@
 	export_constant(MF_SPECIALPOPUP);
 	export_constant(MF_NOMACROCHECKER);
 	export_constant(MF_INVINCIBLE_TIME);
+	export_constant(MF_POSSESSED);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);
@@ -4052,6 +4053,8 @@
 	export_constant(UMOB_DAMAGETAKEN);
 	export_constant(UMOB_ELITE);
 	export_constant(UMOB_ELITEMODS);
+	export_constant(UMOB_EXORCISED);
+	export_constant(UMOB_MOBID);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

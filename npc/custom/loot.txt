@@ -80,12 +80,14 @@ OnNPCKillEvent:
 	freeloop(1);
 	for (.@m = 0; .@m < .@n; .@m++) {
 		attachrid .@aids[.@m];
-		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS];
+		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
+			.@unit[UMOB_EXORCISED];
 	}
 	attachrid .@aids[0];
 	end;
 
-// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>: rolls the kill's loot for the attached player.
+// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>: rolls the kill's loot for the attached
+// player.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -93,6 +95,7 @@ S_Roll:
 	.@y = getarg(3);
 	.@elite = getarg(4);
 	.@mods = getarg(5);
+	.@exorcised = getarg(6);
 	.@owner = getcharid(0);
 
 	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
@@ -174,10 +177,12 @@ S_Roll:
 		announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
 	}
 
-	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, and 2% of the time one with at least
-	// one bonus for the Appraiser's Monocle.
+	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
+	// spirits all died first (mob.cpp), and 2% of the time one with at least one bonus for the Appraiser's Monocle.
 	.@pieces = (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100);
 	if (.@elite == 1 && isequipped(61002))
+		.@pieces++;
+	if (.@exorcised)
 		.@pieces++;
 	if (isequipped(61030) && rand(100) < 2) {
 		.@pieces++;
@@ -255,8 +260,9 @@ OnInit:
 		61134, 61135, 61136, 61137, 61138, 61139, 61140, 61141, 61142, 61143, 61144, 61145, 61146, 61147, 61148,
 		61149, 61150, 61151, 61152, 61153, 61154, 61155, 61156, 61157, 61158, 61159, 61160, 61161, 61162, 61163,
 		61164, 61165, 61166, 61167, 61168, 61169, 61170, 61171, 61172, 61173, 61174, 61175, 61179, 61180, 61181,
-		61182, 61183, 61184, 61185, 61186, 61187, 61188, 61189, 61190, 61191, 61178, 61176, 61177, 61192, 61193,
-		61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208;
+		61182, 61183, 61184, 61185, 61186, 61187, 61188, 61189, 61190, 61191, 61178, 61209, 61210, 61176, 61177,
+		61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206,
+		61207, 61208;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,     1,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1,
@@ -269,8 +275,9 @@ OnInit:
 		   40,    40,    40,    40,    40,    45,    40,    40,    40,    40,    40,    75,    75,    75,    75,
 		   75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    75,    15,    15,    45,
 		   45,    45,    30,    40,    30,    40,    30,    45,    40,    40,    48,    56,    63,    61,    68,
-		   72,    76,    80,    84,    86,    89,    92,    95,    98,    45,    32,    25,    15,     8,    12,
-		   22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,    85,    90,    95;
+		   72,    76,    80,    84,    86,    89,    92,    95,    98,    45,    32,    30,    38,    25,    15,
+		    8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,    85,
+		   90,    95;
 
 	// Uniques that drop only from their own monsters, never in the rolls below, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -291,6 +298,8 @@ OnInit:
 	.Exclusive[61190] = 1;	// Valkyrie Queen's Brand
 	.Exclusive[61191] = 1;	// Krampus's Bell
 	.Exclusive[61178] = 1;	// Moonlit Lady's Veil
+	.Exclusive[61209] = 1;	// Horseman's Lantern
+	.Exclusive[61210] = 1;	// Hollow King's Crown
 	.Exclusive[61176] = 1;	// Ulle's Cap
 	.Exclusive[61177] = 1;	// Forest Hunter's Recurve
 	// End of exclusive uniques.

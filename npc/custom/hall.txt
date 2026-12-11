@@ -78,11 +78,12 @@ OnInit:
 	for (.@i = 1; .@i <= 3; .@i++)
 		query_sql "CREATE TABLE IF NOT EXISTS `hall_storage" + .@i + "` LIKE `storage`";
 	// The trophy room: a statue for each of these bosses once the account has killed it (#BestKill in bestiary.txt).
-	// The main quests' bosses come first, by act, then the side quests'. .TrophyWhere$ says where each is found.
+	// The main quests' bosses come first, by act, then the side quests', then the Haunted Woods'. .TrophyWhere$ says
+	// where each is found.
 	.TrophyStep = 5;	// trophies for each +1% against all bosses
 	setarray .Trophy, 31002, 31012, 31001, 31003, 31004, 31005, 31006, 31018, 31019, 31020, 31021, 31030, 31031,
 		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
-		31090, 31091;
+		31090, 31091, 31113, 31114;
 	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
 		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
 		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
@@ -92,7 +93,8 @@ OnInit:
 		"in the Rotwood Depths", "in the side quest \"The Tomb Robber\"", "in the side quest \"Hold the Oasis\"",
 		"in the side quest \"The Man-Eater\"", "in the side quest \"Hold the Beacon\"",
 		"in the side quest \"The Lost Soul\"", "in the side quest \"Ring the Drowned Bell\"",
-		"in the side quest \"The Frozen Runes\"", "in the side quest \"Light the Signal Fire\"";
+		"in the side quest \"The Frozen Runes\"", "in the side quest \"Light the Signal Fire\"", "in the Haunted Woods",
+		"in the Haunted Woods";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	end;
@@ -570,9 +572,9 @@ guild_hall,240,10,4	duplicate(Waypoint)	Waypoint#-1	1_JOURNEY_STONE_F
 
 //===== Trophy room ==========================================
 // A statue for each boss in the Guild Hall's .Trophy that the account has killed: the main quests' bosses in the
-// throne room, by act, and the side quests' in the room east of it. The number after each statue's "#ht" is its place
-// in .Trophy, and each wears the look its boss borrows (db/import/mob_avail.yml). Like the decorations, the statues
-// start cloaked, and F_HallDecor shows each player the ones their account has earned.
+// throne room, by act, and the side quests' and the Haunted Woods' in the room east of it. The number after each
+// statue's "#ht" is its place in .Trophy, and each wears the look its boss borrows (db/import/mob_avail.yml). Like the
+// decorations, the statues start cloaked, and F_HallDecor shows each player the ones their account has earned.
 
 // F_TrophyIndex "<statue name>": the statue's place in the Guild Hall's .Trophy.
 function	script	F_TrophyIndex	{
@@ -666,7 +668,7 @@ guild_hall,238,93,4	duplicate(HallTrophy)	Rimefang#ht16	1779
 guild_hall,249,93,4	duplicate(HallTrophy)	Elder Wyrm#ht17	1719
 guild_hall,244,95,4	duplicate(HallTrophy)	Valkyrie Queen#ht18	1751
 
-// The side quests' bosses, in the room east of the throne room
+// The side quests' bosses and the Haunted Woods', in the room east of the throne room
 guild_hall,266,82,4	duplicate(HallTrophy)	Den Thief#ht19	1056
 guild_hall,270,82,4	duplicate(HallTrophy)	Grave Warden#ht20	1192
 guild_hall,279,82,4	duplicate(HallTrophy)	Rootmother#ht21	1493
@@ -678,3 +680,5 @@ guild_hall,277,90,4	duplicate(HallTrophy)	Soul Jailer#ht26	1198
 guild_hall,282,90,4	duplicate(HallTrophy)	Bellringer#ht27	1298
 guild_hall,268,94,4	duplicate(HallTrophy)	Rune Warden#ht28	1779
 guild_hall,281,94,4	duplicate(HallTrophy)	Sky Wolf#ht29	1252
+guild_hall,284,86,4	duplicate(HallTrophy)	Headless Horseman#ht30	1504
+guild_hall,274,86,4	duplicate(HallTrophy)	Hollow King#ht31	1272

@@ -109,6 +109,13 @@ one bonus per modifier. The code is `e_elite_modifier` in src/map/mob.hpp.
 Only one of Burning, Frigid, Shocking and Venomous can roll. Their element replaces the monster's own (at level 1), so
 an undead or ghost monster loses its usual weaknesses and immunities.
 
+Some maps add a modifier of their own to every elite, on top of the rolled ones and named first. It doesn't count
+toward the reward rates.
+
+| Modifier | Maps | Effect |
+| --- | --- | --- |
+| Possessed | Haunted Woods | Sheds a Wisp at each quarter of its HP lost, up to three. If every Wisp dies before the elite, each looter gets one more gear piece |
+
 Ideas: extra minions, aura modifiers that buff minions, an explosion on death.
 
 ## Card fusion

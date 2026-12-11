@@ -506,6 +506,8 @@ enum unitdata_mobtypes {
 	UMOB_DAMAGETAKEN,
 	UMOB_ELITE,
 	UMOB_ELITEMODS,
+	UMOB_EXORCISED,
+	UMOB_MOBID,
 };
 
 enum unitdata_homuntypes {

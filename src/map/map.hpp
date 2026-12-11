@@ -695,6 +695,7 @@ enum e_mapflag : int16 {
 	MF_SPECIALPOPUP,
 	MF_NOMACROCHECKER,
 	MF_INVINCIBLE_TIME,
+	MF_POSSESSED, // Elites are Possessed (ELITEMOD_POSSESSED in mob.hpp)
 	MF_MAX
 };
 
