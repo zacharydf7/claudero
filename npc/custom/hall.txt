@@ -3,7 +3,7 @@
 //= (DESIGN.md). The Quartermaster takes materials as Supplies for one building, and each building has 20 levels,
 //= each adding a bonus. Each account keeps its own hall. The hall is guild_hall, a copy of a War of Emperium castle
 //= (deploy/maps.py), reached through the Hall Porter in each act's camp or with @hall, and left by its waypoint
-//= stone.
+//= stone. Each wing fills with decorations as its building grows.
 //= hall_supplies.txt, written by deploy/hall/build.py, says what each material is worth and which building it feeds.
 //============================================================
 
@@ -12,6 +12,7 @@ guild_hall	mapflag	nobranch
 guild_hall	mapflag	nomemo
 guild_hall	mapflag	noteleport
 guild_hall	mapflag	nosave	SavePoint
+guild_hall	mapflag	loadevent
 
 -	script	Guild Hall	-1,{
 	end;
@@ -143,6 +144,10 @@ OnNPCKillEvent:
 	attachrid .@aids[0];
 	end;
 
+OnPCLoadMapEvent:
+	callfunc "F_HallDecor";
+	end;
+
 OnHallCommand:
 	if (isdead()) {
 		dispbottom "You can't go to the Guild Hall while dead.";
@@ -167,6 +172,7 @@ OnSetHall:
 	#HallLv[.@b] = .@lv;
 	#HallSup[.@b] = 0;
 	recalculatestat;
+	callfunc "F_HallDecor";
 	dispbottom .Names$[.@b] + " set to level " + .@lv + ".";
 	end;
 }
@@ -239,8 +245,10 @@ function	script	F_HallAdd	{
 			}
 		}
 	}
-	if (.@raised)
+	if (.@raised) {
 		recalculatestat;
+		callfunc "F_HallDecor";
+	}
 	return;
 }
 
@@ -373,6 +381,127 @@ guild_hall,272,18,4	duplicate(HallSteward)	Alchemist#1	4_M_ALCHE_A
 guild_hall,212,42,4	duplicate(HallSteward)	Drill Sergeant#2	4_M_JOB_KNIGHT1
 guild_hall,212,18,4	duplicate(HallSteward)	Archmage#3	4_M_SAGE_C
 guild_hall,212,86,4	duplicate(HallSteward)	Storekeeper#4	1_M_MERCHANT
+
+//===== Decorations ==========================================
+// Each wing fills up as its building grows, in five stages at levels 1, 5, 10, 15 and 20. The number after each
+// decoration's "#hd" is <building><stage><n>, the stage counting 0 to 4. Every decoration starts cloaked, and
+// F_HallDecor uncloaks the ones each player's account has reached, for that player only. The engine drops those
+// per-player uncloaks when the player leaves the map, so F_HallDecor runs again on every visit (the Guild Hall's
+// OnPCLoadMapEvent) and whenever a building levels up.
+
+// F_HallDecor: if the attached player is in the hall, shows them the decorations of each stage their account's
+// buildings have reached and hides the rest.
+function	script	F_HallDecor	{
+	if (strcharinfo(3) != "guild_hall")
+		return;
+	setarray .@stage, 1, 5, 10, 15, 20;
+	.@n = getarraysize(getvariableofnpc(.Decor$, "HallDecor"));
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@name$ = getelementofarray(getvariableofnpc(.Decor$, "HallDecor"), .@i);
+		explode(.@part$, .@name$, "#");
+		.@code = atoi(substr(.@part$[1], 2, 4));
+		if (#HallLv[.@code / 100] >= .@stage[.@code / 10 % 10])
+			cloakoffnpcself .@name$;
+		else
+			cloakonnpcself .@name$;
+	}
+	return;
+}
+
+// The decorations. The people have a line to say, keyed by their number; the objects say nothing.
+-	script	HallDecor	-1,{
+	.@code = atoi(substr(strnpcinfo(2), 2, 4));
+	if (.Say$[.@code] == "")
+		end;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Say$[.@code];
+	close;
+
+OnInit:
+	// Each copy cloaks itself and adds its name to .Decor$, which the copies share.
+	if (strnpcinfo(2) != "") {
+		cloakonnpc;
+		.Decor$[getarraysize(.Decor$)] = strnpcinfo(0);
+		end;
+	}
+	.Say$[1] = "I sweep, I fetch coal, I sweep again. One day they'll let me near the anvil.";
+	.Say$[10] = "Hear that ring? Good iron sings when it's struck right.";
+	.Say$[20] = "Two smiths, twice the blades. The racks fill faster than we can sell them.";
+	.Say$[30] = "Fifty years at the anvil, and this is the finest forge I've ever worked.";
+	.Say$[101] = "Red herb, then water, then stir. Or was it water first?";
+	.Say$[110] = "Careful where you step. Half of what's on this floor is still bubbling.";
+	.Say$[120] = "Every herb you bring in, I dry, grind and bottle. Nothing goes to waste.";
+	.Say$[130] = "A potion is only as good as its maker. Ours are very good.";
+	.Say$[200] = "Left foot, right foot, shield up. I'm getting the hang of it.";
+	.Say$[210] = "Nothing gets past the Barracks. Not on my watch.";
+	.Say$[220] = "I've drilled more recruits than I can count. The good ones come back.";
+	.Say$[230] = "Your hall keeps a proper garrison now. You can sleep easy.";
+	.Say$[240] = "The best of the hall's guard. I'd follow you into any fight.";
+	.Say$[300] = "I'm only allowed to read the first chapter. It's mostly about not exploding.";
+	.Say$[310] = "The crystals hold what we draw out of the cards. Don't touch them.";
+	.Say$[320] = "Every gem you bring us is another page in the book.";
+	.Say$[330] = "The Arcanum hums day and night now. Can you feel it?";
+	.Say$[401] = "Every crate counted, every count written down. That's the job.";
+	.Say$[411] = "Buyers come from every camp to see what your hall has stored.";
+	.Say$[421] = "The ledgers balance. They always balance.";
+	.Say$[430] = "I trade in anything, and your Storehouse has a little of everything.";
+	end;
+}
+
+// The Forge, in the east wing's north half
+guild_hall,266,47,4	duplicate(HallDecor)	Ore Crates#hd000	4_WOODBOX
+guild_hall,267,43,4	duplicate(HallDecor)	Apprentice Smith#hd001	4_M_DWARF
+guild_hall,277,46,4	duplicate(HallDecor)	Smith#hd010	4_F_JOB_BLACKSMITH
+guild_hall,281,47,4	duplicate(HallDecor)	Forge Fire#hd011	4_BONFIRE
+guild_hall,284,43,4	duplicate(HallDecor)	Journeyman Smith#hd020	1_M_SMITH
+guild_hall,283,39,4	duplicate(HallDecor)	Weapon Chest#hd021	4_STEELBOX
+guild_hall,284,36,4	duplicate(HallDecor)	Master Smith#hd030	2_M_OLDBLSMITH
+guild_hall,284,32,4	duplicate(HallDecor)	Great Furnace#hd031	4_FIRERING
+guild_hall,265,34,4	duplicate(HallDecor)	Masterwork Blade#hd040	4_ENERGY_YELLOW
+
+// The Alchemy Lab, in the east wing's south half
+guild_hall,265,17,4	duplicate(HallDecor)	Bottle Crates#hd100	4_WOODBOX
+guild_hall,266,21,4	duplicate(HallDecor)	Apprentice Alchemist#hd101	4_F_ALCHE_A
+guild_hall,278,17,4	duplicate(HallDecor)	Brewer#hd110	4_M_ALCHE_B
+guild_hall,282,18,4	duplicate(HallDecor)	Brewing Fire#hd111	4_BONFIRE
+guild_hall,283,22,4	duplicate(HallDecor)	Herbalist#hd120	2_M_PHARMACIST
+guild_hall,284,26,4	duplicate(HallDecor)	Ingredient Chest#hd121	4_STEELBOX
+guild_hall,266,26,4	duplicate(HallDecor)	Master Alchemist#hd130	2_M_ALCHE
+guild_hall,266,30,4	duplicate(HallDecor)	Bubbling Vat#hd131	4_ENERGY_RED
+guild_hall,280,26,4	duplicate(HallDecor)	Philosopher's Light#hd140	4_ENERGY_YELLOW
+
+// The Barracks, in the west wing's north half
+guild_hall,207,45,4	duplicate(HallDecor)	Recruit#hd200	4_F_TRAINEE
+guild_hall,205,49,4	duplicate(HallDecor)	Supply Crates#hd201	4_WOODBOX
+guild_hall,217,45,4	duplicate(HallDecor)	Guard#hd210	8W_SOLDIER
+guild_hall,221,47,4	duplicate(HallDecor)	Lion Banner#hd211	1_FLAG_LION
+guild_hall,225,44,4	duplicate(HallDecor)	Veteran#hd220	4_M_JOB_KNIGHT2
+guild_hall,226,48,4	duplicate(HallDecor)	Eagle Banner#hd221	1_FLAG_EAGLE
+guild_hall,225,36,4	duplicate(HallDecor)	Knight Captain#hd230	1_M_KNIGHTMASTER
+guild_hall,227,32,4	duplicate(HallDecor)	Armor Chest#hd231	4_STEELBOX
+guild_hall,205,37,4	duplicate(HallDecor)	Champion#hd240	4_WHITEKNIGHT
+
+// The Arcanum, in the west wing's south half
+guild_hall,207,21,4	duplicate(HallDecor)	Apprentice Mage#hd300	1_M_WIZARD
+guild_hall,206,17,4	duplicate(HallDecor)	Spellbook#hd301	4_VR_BOOK_BLUE
+guild_hall,217,17,4	duplicate(HallDecor)	Mage#hd310	2_F_MAGICMASTER
+guild_hall,221,17,4	duplicate(HallDecor)	Floating Crystal#hd311	4_ENERGY_BLUE
+guild_hall,225,20,4	duplicate(HallDecor)	Scholar#hd320	2_M_SAGE_B
+guild_hall,227,24,4	duplicate(HallDecor)	Floating Crystal#hd321	4_ENERGY_WHITE
+guild_hall,206,26,4	duplicate(HallDecor)	High Wizard#hd330	4_M_HIGH_WIZARD
+guild_hall,207,30,4	duplicate(HallDecor)	Rune Stone#hd331	4_RUNESTONE
+guild_hall,224,28,4	duplicate(HallDecor)	Arcane Orb#hd340	4_ED_ORB
+
+// The Storehouse, in the northwest room
+guild_hall,205,82,4	duplicate(HallDecor)	Crates#hd400	4_WOODBOX
+guild_hall,207,88,4	duplicate(HallDecor)	Clerk#hd401	1_F_MERCHANT_02
+guild_hall,205,93,4	duplicate(HallDecor)	Crates#hd410	4_WOODBOX
+guild_hall,209,92,4	duplicate(HallDecor)	Merchant#hd411	4_M_HUMERCHANT
+guild_hall,218,93,4	duplicate(HallDecor)	Strongbox#hd420	4_STEELBOX
+guild_hall,217,89,4	duplicate(HallDecor)	Bookkeeper#hd421	1_M_SIGNMCNT
+guild_hall,220,82,4	duplicate(HallDecor)	Trader#hd430	4_EP18_MERCHANT
+guild_hall,221,88,4	duplicate(HallDecor)	Strongbox#hd431	4_STEELBOX
+guild_hall,215,80,4	duplicate(HallDecor)	Treasure Hoard#hd440	4_TREASURE_BOX
 
 // The way in: a porter beside each camp's waypoint stone, clicked rather than walked into, so nobody crossing the camp
 // ends up in the hall by accident. The hall's own waypoint stone is the way out.

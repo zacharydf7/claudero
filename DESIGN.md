@@ -387,8 +387,9 @@ in depth; a few starting points:
   one common material a week counts double. Each building has 20 levels, about 150,000 Supplies in all, and each level
   adds a bonus. A building's Supplies past level 20 go to the Storehouse, and once the Storehouse is also at level 20,
   every 1,000 more pay out a shard. The hall is a copy of a War of Emperium castle, reached through the Hall Porter in
-  each camp or with @hall, and left by its waypoint stone. Each account keeps its own hall. Still to come: decorations
-  that grow with each building, a trophy room for the act bosses and MVPs, and refine, forging, Prepare Potion and
+  each camp or with @hall, and left by its waypoint stone. Each account keeps its own hall, and each building's wing
+  fills with workers and furnishings at levels 1, 5, 10, 15 and 20. Each player sees only the stages their own account
+  has reached. Still to come: a trophy room for the act bosses and MVPs, and refine, forging, Prepare Potion and
   Steal success bonuses, which need source edits.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
