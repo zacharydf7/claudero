@@ -1214,6 +1214,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Spore Hollow's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60041
+    AegisName: Puffcap_Dust
+    Name: Puffcap Dust
+    Type: Etc
+    Buy: 20
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60042
+    AegisName: Shriekroot_Fiber
+    Name: Shriekroot Fiber
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60043
+    AegisName: Mossy_Pebble
+    Name: Mossy Pebble
+    Type: Etc
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The official Pumpkin Pie, dropped in the Haunted Woods: a small heal and a short burst of speed.
   - Id: 12192
     AegisName: Pumpkin_Pie

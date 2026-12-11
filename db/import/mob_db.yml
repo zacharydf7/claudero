@@ -7099,6 +7099,8 @@ Body:
       - Item: Capspore_Card
         Rate: 1
         StealProtected: true
+      - Item: Puffcap_Dust
+        Rate: 1000
   - Id: 31132
     AegisName: A1_ROT_ROACH
     Name: Rot Roach
@@ -7185,6 +7187,8 @@ Body:
       - Item: Mosshopper_Card
         Rate: 1
         StealProtected: true
+      - Item: Mossy_Pebble
+        Rate: 1500
   - Id: 31134
     AegisName: A1_NUTTHIEF
     Name: Nutthief
@@ -7229,6 +7233,8 @@ Body:
       - Item: Nutthief_Card
         Rate: 1
         StealProtected: true
+      - Item: Mossy_Pebble
+        Rate: 800
   - Id: 31135
     AegisName: A1_GLOWFLY
     Name: Glowfly
@@ -7273,6 +7279,8 @@ Body:
       - Item: Glowfly_Card
         Rate: 1
         StealProtected: true
+      - Item: Puffcap_Dust
+        Rate: 1500
   - Id: 31136
     AegisName: A1_ROOTWORM
     Name: Rootworm
@@ -7315,6 +7323,8 @@ Body:
       - Item: Rootworm_Card
         Rate: 1
         StealProtected: true
+      - Item: Shriekroot_Fiber
+        Rate: 1000
   - Id: 31137
     AegisName: A1_SHRIEKROOT
     Name: Shriekroot
@@ -7359,6 +7369,8 @@ Body:
       - Item: Shriekroot_Card
         Rate: 1
         StealProtected: true
+      - Item: Shriekroot_Fiber
+        Rate: 1500
   - Id: 31138
     AegisName: A1_BLOOMTRAP
     Name: Bloomtrap
@@ -7401,6 +7413,8 @@ Body:
       - Item: Bloomtrap_Card
         Rate: 1
         StealProtected: true
+      - Item: Shriekroot_Fiber
+        Rate: 1000
   - Id: 31139
     AegisName: A1_HOLLOW_BAT
     Name: Hollow Bat

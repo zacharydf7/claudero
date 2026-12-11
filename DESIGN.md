@@ -199,7 +199,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Roaches, Mosshoppers, Nutthieves, Glowflies, Rootworms, Shriekroots, Bloomtraps and Hollow Bats. Roaches and Rootworms
   come to the aid of their own kind; roaches, Mosshoppers and Nutthieves pick up loot; Glowflies put their prey to
   sleep; Shriekroots and Bloomtraps stay rooted, the Shriekroots shrieking and the traps holding whoever comes close;
-  and the bats attack on sight and drink blood. Each has a card of its own.
+  and the bats attack on sight and drink blood. Each has a card of its own. The hollow's monsters also drop Puffcap
+  Dust, Shriekroot Fiber and Mossy Pebbles, which Arrow Crafting turns into Flash, Silence and Stone Arrows.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has

@@ -46,6 +46,18 @@ Body:
     Make:
       - Item: Sleep_Arrow
         Amount: 3
+  - Source: Puffcap_Dust
+    Make:
+      - Item: Flash_Arrow
+        Amount: 5
+  - Source: Shriekroot_Fiber
+    Make:
+      - Item: Silence_Arrow
+        Amount: 5
+  - Source: Mossy_Pebble
+    Make:
+      - Item: Stone_Arrow
+        Amount: 20
   - Source: Cursed_Bark
     Make:
       - Item: Arrow

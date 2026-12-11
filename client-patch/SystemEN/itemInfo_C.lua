@@ -5833,6 +5833,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60041] = {
+		unidentifiedDisplayName = "Puffcap Dust",
+		unidentifiedResourceName = "별의가루",
+		unidentifiedDescriptionName = { "A pinch of glowing dust from the caps of Spore Hollow.", "Arrow Crafting: 5 Flash Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Puffcap Dust",
+		identifiedResourceName = "별의가루",
+		identifiedDescriptionName = { "A pinch of glowing dust from the caps of Spore Hollow.", "Arrow Crafting: 5 Flash Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60042] = {
+		unidentifiedDisplayName = "Shriekroot Fiber",
+		unidentifiedResourceName = "갈색뿌리",
+		unidentifiedDescriptionName = { "A tough root fiber that still twitches now and then.", "Arrow Crafting: 5 Silence Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shriekroot Fiber",
+		identifiedResourceName = "갈색뿌리",
+		identifiedDescriptionName = { "A tough root fiber that still twitches now and then.", "Arrow Crafting: 5 Silence Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60043] = {
+		unidentifiedDisplayName = "Mossy Pebble",
+		unidentifiedResourceName = "돌",
+		unidentifiedDescriptionName = { "A smooth stone with moss growing on one side.", "Arrow Crafting: 20 Stone Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mossy Pebble",
+		identifiedResourceName = "돌",
+		identifiedDescriptionName = { "A smooth stone with moss growing on one side.", "Arrow Crafting: 20 Stone Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
