@@ -437,3 +437,9 @@ Body:
     Sprite: FLORA
   - Mob: A1_HOLLOW_BAT
     Sprite: DRAINLIAR
+  - Mob: A1_PEARL_SNAIL
+    Sprite: AMBERNITE
+  - Mob: A1_BLOODWING
+    Sprite: FARMILIAR
+  - Mob: A1_GLOWFLY_QUEEN
+    Sprite: MISTRESS

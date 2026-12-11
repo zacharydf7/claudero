@@ -199,7 +199,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Roaches, Mosshoppers, Nutthieves, Glowflies, Rootworms, Shriekroots, Bloomtraps and Hollow Bats. Roaches and Rootworms
   come to the aid of their own kind; roaches, Mosshoppers and Nutthieves pick up loot; Glowflies put their prey to
   sleep; Shriekroots and Bloomtraps stay rooted, the Shriekroots shrieking and the traps holding whoever comes close;
-  and the bats attack on sight and drink blood. Each has a card of its own. The hollow's monsters also drop Puffcap
+  and the bats attack on sight and drink blood. Two rare monsters respawn slowly: the Pearl Snail, which carries
+  treasure in a hard shell and teleports away below half HP, and the Bloodwing, a great bat that calls Hollow Bats.
+  The hollow's boss, the Glowfly Queen, comes every 45 to 60 minutes, puts her prey to sleep and brings Glowflies. Every
+  one of them, the rare monsters and the boss included, has a card of its own. The hollow's monsters also drop Puffcap
   Dust, Shriekroot Fiber and Mossy Pebbles, which Arrow Crafting turns into Flash, Silence and Stone Arrows.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
@@ -460,9 +463,10 @@ in depth; a few starting points:
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss, side-quest boss and field boss (the Haunted Woods' and Greenwood Road's) the account has killed, each
-  adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
-  Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
+  every act boss, side-quest boss and field boss (the Haunted Woods', Greenwood Road's and Spore Hollow's) the account
+  has killed, each adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The
+  refine, forging and Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in
+  src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror

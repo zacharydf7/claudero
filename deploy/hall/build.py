@@ -6,7 +6,8 @@ official one, or one of our own that BUILDINGS lists. Its worth comes from its b
 before the server's drop rates: 1 Supply at 10% or more, 5 from 1%, 25 from 0.1%, and 100 below that or when only
 bosses drop it. BUILDINGS sorts the materials by building, and the rest go to the Storehouse. Any material can also
 go to the Storehouse at half its worth (hall.txt). The weekly request comes from the materials worth 1 or 5 when only
-drops on the act maps count, since those maps are always open and most of the Memory Rifts' maps aren't.
+drops on the act maps count, since those maps are always open and most of the Memory Rifts' maps aren't. Rare
+monsters' drops don't count either, since they respawn too seldom to farm.
 
 Rerun it after changing spawns, monsters' drops or BUILDINGS, from anywhere:
 python deploy/hall/build.py
@@ -68,14 +69,16 @@ def main():
     ours = {clone[0] for clone in CLONES}
     rifts = {rift_name(act, i) for act, sources in RIFTS.items() for i in range(len(sources))}
     spawned = set()
-    steady = set()  # monsters on the act maps, which are always open, unlike most of the Memory Rifts' maps
+    # monsters on the act maps, which are always open, unlike most of the Memory Rifts' maps. Rare monsters are left
+    # out, since they respawn too seldom to farm.
+    steady = set()
     sold = set()    # items an NPC shop sells, which zeny could otherwise turn into Supplies
     for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             m = bestiary.SPAWN.match(line)
             if m and m[1] in ours and int(m[2]) in mobs:
                 spawned.add(int(m[2]))
-                if m[1] not in rifts:
+                if m[1] not in rifts and not bestiary.is_rare(m):
                     steady.add(int(m[2]))
             m = SHOP.match(line)
             if m:
@@ -110,7 +113,8 @@ def main():
              '\t// $@HallBuilding[<item>]: 0 Forge, 1 Alchemy Lab, 2 Barracks, 3 Arcanum, 4 Storehouse.',
              '\t// $@HallValue[<item>]: Supplies for one. $@HallMats: every material, by item ID.',
              '\t// $@HallWeekly: the weekly requests, the materials worth 1 or 5 when only drops on the act maps',
-             '\t// count, since the Memory Rifts open only a few of their maps a week.']
+             "\t// count, since the Memory Rifts open only a few of their maps a week. Rare monsters' drops don't",
+             '\t// count either, since they respawn too seldom to farm.']
     ids = sorted(best)
     rows = [', '.join(str(i) for i in ids[k:k + 14]) for k in range(0, len(ids), 14)]
     lines.append('\tsetarray $@HallMats, ' + ',\n\t\t'.join(rows) + ';')

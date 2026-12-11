@@ -102,6 +102,8 @@ a1_fild01,0,0	boss_monster	Briar Matron	31130,1,2700000,900000
 // kind; roaches, Mosshoppers and Nutthieves pick up loot; Glowflies put their prey to sleep; Shriekroots and Bloomtraps
 // stay rooted, the Shriekroots shrieking and the traps holding whoever comes close; and the Hollow Bats attack on
 // sight.
+// Two rare ones respawn slowly: the Pearl Snail every 30 to 50 minutes and the Bloodwing every 20 to 30. The
+// hollow's boss, the Glowfly Queen, comes every 45 to 60 minutes.
 a1_fild02,0,0	monster	Capspore	31131,30
 a1_fild02,0,0	monster	Rot Roach	31132,15
 a1_fild02,0,0	monster	Mosshopper	31133,20
@@ -111,6 +113,9 @@ a1_fild02,0,0	monster	Rootworm	31136,15
 a1_fild02,0,0	monster	Shriekroot	31137,12
 a1_fild02,0,0	monster	Bloomtrap	31138,8
 a1_fild02,0,0	monster	Hollow Bat	31139,10
+a1_fild02,0,0	monster	Pearl Snail	31140,1,1800000,1200000
+a1_fild02,0,0	monster	Bloodwing	31141,1,1200000,600000
+a1_fild02,0,0	boss_monster	Glowfly Queen	31142,1,2700000,900000
 
 // Rotwood Den (15-20)
 a1_den,0,0	monster	Poison Spore	1077,30

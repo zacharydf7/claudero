@@ -15,6 +15,7 @@ function	script	F_StarData	{
 	$@StarMaps$[1] = "a1_fild02"; $@StarNames$[1] = "Spore Hollow";
 	$@StarRegion[1] = 1; $@StarHunt[1] = 500; $@StarTier[1] = 1;
 	$@StarMobs$[1] = " 31131 31132 31133 31134 31135 31136 31137 31138 31139 ";
+	$@StarBosses$[1] = " 31142 ";
 	$@StarChests[1] = 1;
 	setarray $@StarSpotX[8], 65, 355, 175, 258; setarray $@StarSpotY[8], 139, 49, 296, 174; $@StarSpots[2] = 4;
 	$@StarMaps$[2] = "a1_den"; $@StarNames$[2] = "Rotwood Den";

@@ -1753,6 +1753,47 @@ Body:
     Script: |
       bonus bBaseAtk,5;
       bonus2 bHPDrainRate,50,3;
+  - Id: 4824
+    AegisName: Pearl_Snail_Card
+    Name: Pearl Snail Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus bLongAtkDef,10;
+  - Id: 4825
+    AegisName: Bloodwing_Card
+    Name: Bloodwing Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus bFlee,3;
+  - Id: 4826
+    AegisName: Glowfly_Queen_Card
+    Name: Glowfly Queen Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus bInt,2;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -7457,3 +7457,151 @@ Body:
       - Item: Hollow_Bat_Card
         Rate: 1
         StealProtected: true
+  # Spore Hollow's rare monsters and boss (npc/custom/act1.txt). The Pearl Snail carries treasure in a shell few
+  # weapons can crack and teleports away below half HP; the Bloodwing, a great bat, calls Hollow Bats; and the
+  # Glowfly Queen, the hollow's boss, brings Glowflies and puts her prey to sleep (mob_skill_db.txt).
+  - Id: 31140
+    AegisName: A1_PEARL_SNAIL
+    Name: Pearl Snail
+    Level: 16
+    Hp: 900
+    BaseExp: 200
+    JobExp: 140
+    Attack: 30
+    Attack2: 40
+    Defense: 60
+    MagicDefense: 10
+    Str: 15
+    Agi: 5
+    Vit: 30
+    Int: 5
+    Dex: 15
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 2048
+    AttackMotion: 648
+    ClientAttackMotion: 312
+    DamageMotion: 648
+    Ai: 01
+    Drops:
+      - Item: Snail's_Shell
+        Rate: 6000
+      - Item: Garlet
+        Rate: 2000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 500
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Crystal_Blue
+        Rate: 100
+      - Item: Pearl_Snail_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31141
+    AegisName: A1_BLOODWING
+    Name: Bloodwing
+    Level: 18
+    Hp: 2200
+    BaseExp: 260
+    JobExp: 180
+    Attack: 60
+    Attack2: 78
+    Defense: 10
+    MagicDefense: 10
+    Str: 25
+    Agi: 35
+    Vit: 20
+    Int: 10
+    Dex: 30
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1276
+    AttackMotion: 576
+    ClientAttackMotion: 432
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Tooth_Of_Bat
+        Rate: 6000
+      - Item: Wing_Of_Red_Bat
+        Rate: 3000
+      - Item: Red_Herb
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Ribbon_
+        Rate: 20
+      - Item: Bloodwing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31142
+    AegisName: A1_GLOWFLY_QUEEN
+    Name: Glowfly Queen
+    Level: 20
+    Hp: 6500
+    BaseExp: 600
+    JobExp: 420
+    Attack: 75
+    Attack2: 100
+    Defense: 20
+    MagicDefense: 30
+    Str: 30
+    Agi: 40
+    Vit: 30
+    Int: 30
+    Dex: 45
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1148
+    AttackMotion: 648
+    ClientAttackMotion: 504
+    DamageMotion: 300
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Puffcap_Dust
+        Rate: 5000
+      - Item: Honey
+        Rate: 5000
+      - Item: Royal_Jelly
+        Rate: 1000
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Glowfly_Queen_Card
+        Rate: 1
+        StealProtected: true

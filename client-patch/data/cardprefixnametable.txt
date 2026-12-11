@@ -1655,3 +1655,6 @@
 4821#Rooted#
 4822#Blooming#
 4823#Bloodthirsty#
+4824#Shelled#
+4825#Nocturnal#
+4826#Queenly#

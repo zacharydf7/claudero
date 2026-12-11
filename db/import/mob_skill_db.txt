@@ -469,3 +469,10 @@
 31137,Shriekroot@NPC_SILENCEATTACK,attack,178,1,500,0,5000,yes,target,always,0,,,,,,,
 31138,Bloomtrap@NPC_STOP,attack,342,1,1000,0,15000,no,target,always,0,,,,,,,
 31139,Hollow Bat@NPC_BLOODDRAIN,attack,199,1,500,0,5000,yes,target,always,0,,,,,,,
+// Spore Hollow's rare monsters and boss (npc/custom/act1.txt)
+31140,Pearl Snail@AL_TELEPORT,attack,26,1,3000,0,5000,no,self,myhpltmaxrate,49,,,,,,,
+31140,Pearl Snail@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,49,,,,,,,
+31141,Bloodwing@NPC_BLOODDRAIN,attack,199,1,1000,0,5000,yes,target,always,0,,,,,,,
+31141,Bloodwing@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31139,,,,,,
+31142,Glowfly Queen@NPC_SLEEPATTACK,attack,182,2,1000,0,5000,yes,target,always,0,,,,,,,
+31142,Glowfly Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31135,,,,,,
