@@ -599,7 +599,7 @@ function	script	F_ExpCollect	{
 		getmapunits(BL_MOB, .@bossmap$[.@b], .@gids);
 		for (.@g = 0; .@g < getarraysize(.@gids) && .@at < 0; .@g++) {
 			getunitdata .@gids[.@g], .@unit;
-			if (.@unit[UMOB_CLASS] == .@boss[.@b])
+			if (.@unit[UMOB_MOBID] == .@boss[.@b] && .@unit[UMOB_HP] > 0)
 				.@at = .@g;
 		}
 		.@where$ = $@StarNames$[callfunc("F_StarAt", .@bossmap$[.@b])];
