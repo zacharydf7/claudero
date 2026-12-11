@@ -192,7 +192,9 @@ to the next, so a new player always knows where to go and never has to look up a
   the Old Tusker, a great boar that calls Hedge Piglets at half HP. The road's boss, the Briar Matron, comes every 45 to
   60 minutes, webs its prey and brings Briar Spiders. Every one of them, the rare monsters and the boss included, has a
   card of its own. The road's monsters also drop Greenwood Twigs, Nettle Stingers and Briar Silk, which an Archer can
-  turn into arrows with Arrow Crafting.
+  turn into arrows with Arrow Crafting. Six uniques drop only there: the Thornback Shell from the beetles, Cutpurse's
+  Knife from the cutpurses, the Greenwood Bow from the monkeys, Lucky Hare's Foot, the Tuskhide Guard from the Old
+  Tusker and Matron's Silk Shawl from the Briar Matron.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has

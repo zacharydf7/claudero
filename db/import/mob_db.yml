@@ -6666,6 +6666,8 @@ Body:
       - Item: Thornback_Beetle_Card
         Rate: 1
         StealProtected: true
+      - Item: Thornback_Shell
+        Rate: 25
   - Id: 31123
     AegisName: A1_NETTLE_WASP
     Name: Nettle Wasp
@@ -6756,6 +6758,8 @@ Body:
       - Item: Roadside_Cutpurse_Card
         Rate: 1
         StealProtected: true
+      - Item: Cutpurses_Knife
+        Rate: 25
   - Id: 31125
     AegisName: A1_BURROW_MOLE
     Name: Burrow Mole
@@ -6846,6 +6850,8 @@ Body:
       - Item: Grove_Monkey_Card
         Rate: 1
         StealProtected: true
+      - Item: Greenwood_Bow
+        Rate: 25
   - Id: 31127
     AegisName: A1_BRIAR_SPIDER
     Name: Briar Spider
@@ -6943,6 +6949,8 @@ Body:
       - Item: Lucky_Hare_Card
         Rate: 1
         StealProtected: true
+      - Item: Lucky_Hares_Foot
+        Rate: 300
   - Id: 31129
     AegisName: A1_OLD_TUSKER
     Name: Old Tusker
@@ -6989,6 +6997,8 @@ Body:
       - Item: Old_Tusker_Card
         Rate: 1
         StealProtected: true
+      - Item: Tuskhide_Guard
+        Rate: 200
   - Id: 31130
     AegisName: A1_BRIAR_MATRON
     Name: Briar Matron
@@ -7040,3 +7050,5 @@ Body:
       - Item: Briar_Matron_Card
         Rate: 1
         StealProtected: true
+      - Item: Matrons_Silk_Shawl
+        Rate: 1000

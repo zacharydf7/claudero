@@ -2273,6 +2273,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61220] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thornback Shell",
+		identifiedResourceName = "어드밴쳐슈츠",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Still prickly on the inside.", "^C47A00DEF +2, VIT +1^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00Reflects 5% of melee damage taken^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 6^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61221] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cutpurse's Knife",
+		identifiedResourceName = "나이프",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Its last owner never paid for it either.", "^C47A00DEX +1, AGI +1^000000", "^C47A00CRIT +3^000000", "^C47A00Kills have a 10% chance to pocket 10 to 30 zeny^000000", "^C47A00DEX +1~2^000000", "^C47A00Critical +1~3^000000", "^C47A00ATK +3~6^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 17^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 8^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[61222] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Greenwood Bow",
+		identifiedResourceName = "보우",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Strung with Briar Silk, it hums when drawn.", "^C47A00DEX +2^000000", "^C47A00Damage against Brute and Insect monsters +10%^000000", "^C47A00Attacks have a 3% chance to cast Double Strafe Lv 3 on the target^000000", "^C47A00DEX +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00ATK +3~6^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 15^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 10^000000", "Jobs:^6666CC Archer Class, Thief and Rogue jobs^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[61223] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Lucky Hare's Foot",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "The hare had three more, and is doing fine.", "^C47A00LUK +2, Perfect Dodge +2^000000", "^C47A00Movement speed +5%^000000", "^C47A00LUK +1~2^000000", "^C47A00Perfect Dodge +1~2^000000", "^C47A00Critical +1~3^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61224] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tuskhide Guard",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "The old boar wore it for twenty winters first.", "^C47A00VIT +2^000000", "^C47A00Damage taken from Brute monsters -10%^000000", "^C47A00When hit, 3% chance to Stun the attacker^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 14^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61225] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Matron's Silk Shawl",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Spun from the Briar Matron's own silk, it still clings.", "^C47A00AGI +1, FLEE +5^000000", "^C47A00Damage taken from the Poison element -15%^000000", "^C47A00Resistance to Poison +50%^000000", "^C47A00FLEE +2~4^000000", "^C47A00MDEF +1~3^000000", "^C47A00Max HP +1~3%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 16^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61176] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "캡",

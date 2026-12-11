@@ -1043,6 +1043,38 @@ OnLastBreath:
         ("With the Hollow King's Crown: all stats +2", 'if (isequipped(61210)) bonus bAllStats,2;'),
     ], [(9, 2, 4), (22, 3, 6), (21, 2, 4)], exclusive=True),
 
+    # Greenwood Road (npc/custom/act1.txt): its beetles, cutpurses and monkeys drop the first three, the Lucky Hare and
+    # the Old Tusker one each, and the road's boss, the Briar Matron, drops the shawl.
+    Unique(61220, 'Thornback Shell', 2305, 6, [], 'Still prickly on the inside.', [
+        ('DEF +2, VIT +1', 'bonus bDef,2; bonus bVit,1;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Reflects 5% of melee damage taken', 'bonus bShortWeaponDamageReturn,5;'),
+    ], [(5, 1, 2), (1, 30, 60), (20, 1, 2)], exclusive=True),
+    Unique(61221, "Cutpurse's Knife", 1201, 8, [], 'Its last owner never paid for it either.', [
+        ('DEX +1, AGI +1', 'bonus bDex,1; bonus bAgi,1;'),
+        ('CRIT +3', 'bonus bCritical,3;'),
+        ('Kills have a 10% chance to pocket 10 to 30 zeny', None),
+    ], [(7, 1, 2), (24, 1, 3), (17, 3, 6)], kill='if (rand(100) < 10)\n\tZeny += rand(10, 30);', exclusive=True),
+    Unique(61222, 'Greenwood Bow', 1701, 10, [], 'Strung with Briar Silk, it hums when drawn.', [
+        ('DEX +2', 'bonus bDex,2;'),
+        ('Damage against Brute and Insect monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;'),
+        ('Attacks have a 3% chance to cast Double Strafe Lv 3 on the target', 'bonus3 bAutoSpell,"AC_DOUBLE",3,30;'),
+    ], [(7, 1, 2), (18, 3, 6), (17, 3, 6)], exclusive=True),
+    Unique(61223, "Lucky Hare's Foot", 2608, 10, [], 'The hare had three more, and is doing fine.', [
+        ('LUK +2, Perfect Dodge +2', 'bonus bLuk,2; bonus bFlee2,2;'),
+        ('Movement speed +5%', 'bonus bSpeedAddRate,5;'),
+    ], [(8, 1, 2), (23, 1, 2), (24, 1, 3)], exclusive=True),
+    Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
+        ('VIT +2', 'bonus bVit,2;'),
+        ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
+        ('When hit, 3% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,300;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 2)], exclusive=True),
+    Unique(61225, "Matron's Silk Shawl", 2503, 16, [], 'Spun from the Briar Matron\'s own silk, it still clings.', [
+        ('AGI +1, FLEE +5', 'bonus bAgi,1; bonus bFlee,5;'),
+        ('Damage taken from the Poison element -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
+        ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
+    ], [(22, 2, 4), (21, 1, 3), (9, 1, 3)], exclusive=True),
+
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [
         ('AGI +1', 'bonus bAgi,1;'),

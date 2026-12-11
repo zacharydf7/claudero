@@ -6555,6 +6555,171 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61220
+    AegisName: Thornback_Shell
+    Name: Thornback Shell
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 6
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bVit,1;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus bShortWeaponDamageReturn,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61221
+    AegisName: Cutpurses_Knife
+    Name: Cutpurse's Knife
+    Type: Weapon
+    SubType: Dagger
+    Buy: 50
+    Weight: 400
+    Attack: 17
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1; bonus bAgi,1;
+      bonus bCritical,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61222
+    AegisName: Greenwood_Bow
+    Name: Greenwood Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 1000
+    Weight: 500
+    Attack: 15
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"AC_DOUBLE",3,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61223
+    AegisName: Lucky_Hares_Foot
+    Name: Lucky Hare's Foot
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bLuk,2; bonus bFlee2,2;
+      bonus bSpeedAddRate,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61224
+    AegisName: Tuskhide_Guard
+    Name: Tuskhide Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 14
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bAddEffWhenHit,Eff_Stun,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61225
+    AegisName: Matrons_Silk_Shawl
+    Name: Matron's Silk Shawl
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 16
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Poison,15;
+      bonus2 bResEff,Eff_Poison,5000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61176
     AegisName: Ulles_Cap
     Name: Ulle's Cap
