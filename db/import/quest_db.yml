@@ -107,6 +107,19 @@ Body:
     Title: The Fletcher's Order
   - Id: 91008
     Title: The Lost Expedition
+  - Id: 91009
+    Title: The Stolen Stash
+    Drops:
+      - Mob: A1_NUTTHIEF
+        Item: Foragers_Pouch
+        Rate: 2000
+  - Id: 91010
+    Title: Lights Out
+    Targets:
+      - Mob: A1_GLOWFLY
+        Count: 30
+      - Mob: A1_GLOWFLY_QUEEN
+        Count: 1
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

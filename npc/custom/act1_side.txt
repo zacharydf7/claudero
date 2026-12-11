@@ -1,14 +1,16 @@
 //===== Act 1 side quests ====================================
 //= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a
 //= different mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest
-//= drops and the Den Thief's kill are in db/import/quest_db.yml. The expedition's set item is once per account
-//= (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the Fletcher wait by the waypoints in Spore
-//= Hollow, Greenwood Road and Wolfrun Hills; the others are in Hunter's Rest or where their quest happens.
+//= drops and the kill counts for Thief in the Den and Lights Out are in db/import/quest_db.yml. The expedition's set
+//= item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the Fletcher wait by the
+//= waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, and the Forager and the Woodcutter stand by the
+//= Herbalist; the others are in Hunter's Rest or where their quest happens.
 //=
-//= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Lost Caravan
-//= (Caravan Hand, four field maps), Thief in the Den (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty
-//= Board, daily), Hold the Ward Fire (Haunted Woods), The Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted
-//= Woods) and The Lost Expedition (Scholar, Moonlit Hollows)
+//= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
+//= (Forager, Spore Hollow), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
+//= Thief in the Den (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire
+//= (Haunted Woods), The Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods) and The Lost Expedition
+//= (Scholar, Moonlit Hollows)
 //============================================================
 
 // F_SideGear <bonuses>: gives the attached player a random piece of gear of its level's tier (the loot table's, in
@@ -118,6 +120,91 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && BaseLevel >= 10";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && countitem(921) >= 20 && countitem(7033) >= 10";
+	end;
+}
+
+//===== The Stolen Stash =====================================
+
+a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
+	mes "[Forager]";
+	switch (checkquest(91009)) {
+	case -1:
+		mes "Twenty winters I've stocked a stash in this hollow, and twenty winters nobody touched it. Then the " +
+			"Nutthieves found it.";
+		mes "They carried off my pouches, the lot of them. Get me back 5 " + getitemname(60044) + "es, dearie. " +
+			"The little thieves still have them.";
+		mes "^777777(Suits about level 13 to 18.)^000000";
+		next;
+		if (select("I'll get them back:Not now") == 2)
+			close;
+		setquest 91009;
+		mes "[Forager]";
+		mes "Mind their teeth. They bite harder than they look.";
+		close;
+	case 1:
+		if (countitem(60044) < 5) {
+			mes "5 " + getitemname(60044) + "es. You have " + countitem(60044) + ".";
+			close;
+		}
+		// Every pouch, since Nutthieves keep dropping them until the quest is handed in.
+		delitem 60044, countitem(60044);	// Forager's Pouch
+		completequest 91009;
+		mes "My pouches! Still full, too. Here, for your trouble, and a box the thieves dropped on their way out. " +
+			"I never could get it open.";
+		getexp 1400, 900;
+		Zeny += 3000;
+		getitem 60010, 10;	// Health Potion
+		getitem 603, 1;	// Old Blue Box
+		close;
+	default:
+		mes "Not a Nutthief has come near my stash since. Word gets around.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91009) == -1 && BaseLevel >= 12";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && countitem(60044) >= 5";
+	end;
+}
+
+//===== Lights Out ===========================================
+
+a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
+	mes "[Woodcutter]";
+	switch (checkquest(91010)) {
+	case -1:
+		mes "Every dusk the Glowflies drift into our camp, and every dusk the whole crew nods off where they " +
+			"stand. We haven't felled a tree in a week.";
+		mes "Thin them out, 30 of them, and put out their queen. She's the big one, and she brings more of them " +
+			"wherever she goes.";
+		mes "^777777(Suits about level 16 to 20.)^000000";
+		next;
+		if (select("I'll put them out:Not now") == 2)
+			close;
+		setquest 91010;
+		mes "[Woodcutter]";
+		mes "Don't stand still near them. That's how they get you.";
+		close;
+	case 1:
+		if (checkquest(91010, HUNTING) != 2) {
+			mes "The Glowflies are still coming. 30 of them, and the queen.";
+			close;
+		}
+		completequest 91010;
+		mes "Not a glow in the trees last night, and we were all wide awake. Here, the crew put this together for " +
+			"you.";
+		getexp 3000, 2000;
+		Zeny += 6000;
+		getitem 60022, 2;	// Bronze Key
+		close;
+	default:
+		mes "The axes are ringing again. Thanks to you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91010) == -1 && BaseLevel >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91010) == 1 && checkquest(91010, HUNTING) == 2";
 	end;
 }
 

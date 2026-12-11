@@ -87,6 +87,20 @@ QuestInfoList[91008] = {
 	},
 	Summary = "Moonlit Hollows"
 }
+QuestInfoList[91009] = {
+	Title = "The Stolen Stash",
+	Description = {
+		"Nutthieves raided the Forager's winter stash in Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager."
+	},
+	Summary = "Spore Hollow"
+}
+QuestInfoList[91010] = {
+	Title = "Lights Out",
+	Description = {
+		"Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 30 Glowflies and the Glowfly Queen, then return to the Woodcutter."
+	},
+	Summary = "Spore Hollow"
+}
 
 -- Act 2's side quests (npc/custom/act2_side.txt)
 QuestInfoList[92001] = {

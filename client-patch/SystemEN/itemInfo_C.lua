@@ -5932,6 +5932,17 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60044] = {
+		unidentifiedDisplayName = "Forager's Pouch",
+		unidentifiedResourceName = "주머니",
+		unidentifiedDescriptionName = { "One of the Forager's stash pouches, carried off by the Nutthieves.", "Quest item: The Stolen Stash.", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Forager's Pouch",
+		identifiedResourceName = "주머니",
+		identifiedDescriptionName = { "One of the Forager's stash pouches, carried off by the Nutthieves.", "Quest item: The Stolen Stash.", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

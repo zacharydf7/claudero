@@ -1239,6 +1239,20 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Stolen Stash's quest item (npc/custom/act1_side.txt), dropped by Nutthieves only for players on the quest.
+  - Id: 60044
+    AegisName: Foragers_Pouch
+    Name: Forager's Pouch
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # The official Pumpkin Pie, dropped in the Haunted Woods: a small heal and a short burst of speed.
   - Id: 12192
     AegisName: Pumpkin_Pie

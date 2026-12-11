@@ -252,14 +252,16 @@ to the next, so a new player always knows where to go and never has to look up a
   an NPC, with a yellow dot on the minimap, marks a quest to pick up or a place to act on one, and a "?" marks a
   finished quest to hand in.
 - Act 1's side quests (npc/custom/act1_side.txt) give the act more to do between the Elder's quests, each with a
-  different objective and a different reward: meat for the Camp Cook (zeny and potions), spores for the Herbalist
-  (Mana Potions and shards), four lost caravan crates across the fields, some guarded (gear with bonuses), a thief
-  hiding in the Rotwood Den (Shard Dust and shards), a daily bounty on five elites (EXP the first time, then shards),
-  three waves and a Grave Warden at a ward fire in the Haunted Woods (better gear), bow materials for the Fletcher (a
-  Socket Shard) and an expedition's journal pages in the Moonlit Hollows (a set item, once per account). Each is once
-  per character except the bounty, and the later acts will get their own, harder and better paid. The Herbalist, the
-  Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by the waypoints in Spore Hollow, Greenwood
-  Road and Wolfrun Hills, so the fields feel lived in.
+  different objective and a different reward: meat for the Camp Cook (zeny and potions), spores for the Herbalist (Mana
+  Potions and shards), pouches the Nutthieves stole from the Forager (Health Potions and an Old Blue Box), the Glowflies
+  and their queen for the Woodcutter (Bronze Keys), four lost caravan crates across the fields, some guarded (gear with
+  bonuses), a thief hiding in the Rotwood Den (Shard Dust and shards), a daily bounty on five elites (EXP the first
+  time, then shards), three waves and a Grave Warden at a ward fire in the Haunted Woods (better gear), bow materials
+  for the Fletcher (a Socket Shard) and an expedition's journal pages in the Moonlit Hollows (a set item, once per
+  account). Each is once per character except the bounty, and the later acts will get their own, harder and better paid.
+  The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by the waypoints in Spore
+  Hollow, Greenwood Road and Wolfrun Hills, with the Forager and the Woodcutter beside the Herbalist, so the fields feel
+  lived in.
 - Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
   Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
   Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone
