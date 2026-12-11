@@ -4919,7 +4919,7 @@ void script_reload(void) {
 //
 
 /// Appends a message to the npc dialog.
-/// If a dialog doesn't exist yet, one is created.
+/// If a dialog doesn't exist yet, one is created. After a menu or input, the dialog is cleared first.
 ///
 /// mes "<message>";
 BUILDIN_FUNC(mes)
@@ -4927,6 +4927,11 @@ BUILDIN_FUNC(mes)
 	map_session_data* sd;
 	if( !script_rid2sd(sd) )
 		return SCRIPT_CMD_SUCCESS;
+
+	// After a menu or input, the next text replaces the old instead of piling up under it.
+	if( st->clear_on_mes && st->mes_active )
+		clif_scriptclear( *sd, st->oid );
+	st->clear_on_mes = 0;
 
 	if( !script_hasdata(st, 3) )
 	{// only a single line detected in the script
@@ -5214,6 +5219,7 @@ BUILDIN_FUNC(menu)
 		pc_setreg(sd, add_str("@menu"), menu);
 		st->pos = script_getnum(st, i + 1);
 		st->state = GOTO;
+		st->clear_on_mes = 1;
 	}
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -5289,6 +5295,7 @@ BUILDIN_FUNC(select)
 		pc_setreg(sd, add_str("@menu"), menu);
 		script_pushint(st, menu);
 		st->state = RUN;
+		st->clear_on_mes = 1;
 	}
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -5358,6 +5365,7 @@ BUILDIN_FUNC(prompt)
 		pc_setreg(sd, add_str("@menu"), 0xff);
 		script_pushint(st, 0xff);
 		st->state = RUN;
+		st->clear_on_mes = 1;
 	}
 	else
 	{// return selected option
@@ -5374,6 +5382,7 @@ BUILDIN_FUNC(prompt)
 		pc_setreg(sd, add_str("@menu"), menu);
 		script_pushint(st, menu);
 		st->state = RUN;
+		st->clear_on_mes = 1;
 	}
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -6189,6 +6198,7 @@ BUILDIN_FUNC(input)
 			script_pushint(st, (amount > max ? 1 : amount < min ? -1 : 0));
 		}
 		st->state = RUN;
+		st->clear_on_mes = 1;
 	}
 	return SCRIPT_CMD_SUCCESS;
 }
