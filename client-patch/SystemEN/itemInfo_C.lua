@@ -2174,6 +2174,105 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61211] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gravedigger's Spade",
+		identifiedResourceName = "모닝스타",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "There is always fresh dirt on the blade.", "^C47A00STR +2^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have a 3% chance to cast Quagmire Lv 1 on the target^000000", "^C47A00Kills have a 5% chance to dig up Grave Moss^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 110^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 19^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 1,
+		ClassNum = 8,
+		costume = false
+	},
+	[61212] = {
+		unidentifiedDisplayName = "Unique Mask",
+		unidentifiedResourceName = "스마일",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Weeping Veil",
+		identifiedResourceName = "오페라유령가면",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Damp, always, though no one has seen it rain.", "^C47A00INT +2, MDEF +3^000000", "^C47A00Resistance to Curse +30%^000000", "^C47A00When hit, 3% chance to cast Frost Diver Lv 3 on the attacker^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +2~5%^000000", "^C47A00MDEF +2~4^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Middle^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 25^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 128,
+		costume = false
+	},
+	[61213] = {
+		unidentifiedDisplayName = "Unique Mask",
+		unidentifiedResourceName = "마스크",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Jack's Grin",
+		identifiedResourceName = "분노입",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It grins wider when no one is looking.", "^C47A00LUK +2, CRIT +3^000000", "^C47A00Attacks have a 3% chance to cast Fire Bolt Lv 2 on the target^000000", "^C47A00LUK +1~2^000000", "^C47A00Critical +2~4^000000", "^C47A00Max HP +50~150^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Lower^000000", "Weight:^009900 5^000000", "Level Requirement:^009900 23^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 194,
+		costume = false
+	},
+	[61214] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ghost Wolf Treads",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "They leave no tracks, not even in the snow.", "^C47A00AGI +2, FLEE +5^000000", "^C47A00Movement speed +5%^000000", "^C47A00Damage taken from the Ghost element -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Perfect Dodge +1~2^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61215] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Night Mare's Horseshoe",
+		identifiedResourceName = "클립",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Still warm, though the mare that threw it was not.", "^C47A00AGI +1, DEX +1, ASPD +3%^000000", "^C47A00Attacks have a 3% chance to put the target to sleep^000000", "^C47A00Kills have a 10% chance to give movement speed +25% for 3 seconds^000000", "^C47A00ASPD +1~3%^000000", "^C47A00DEX +1~2^000000", "^C47A00Critical +1~3^000000", "Max SP +10", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 27^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61216] = {
+		unidentifiedDisplayName = "Unique Hairband",
+		unidentifiedResourceName = "머리띠",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ghostweave Hood",
+		identifiedResourceName = "망자의머리띠",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Woven from what the wraiths left behind.", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00Resistance to Blind and Curse +30%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +2~4^000000", "AGI +2", "Damage taken from the Ghost element -10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 61,
+		costume = false
+	},
+	[61217] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bark Buckler",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "The bark still flinches when struck.", "^C47A00VIT +2^000000", "^C47A00Damage taken from Undead and Demon monsters -10%^000000", "^C47A00When hit, 3% chance of Barkskin for 6 seconds: DEF +10^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief Classes; Bard and Dancer Jobs^000000" },
+		slotCount = 1,
+		ClassNum = 2,
+		costume = false
+	},
+	[61218] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Lantern of the Lost",
+		identifiedResourceName = "해골반지",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Its light shows the way out, never the way in.", "^C47A00INT +2^000000", "^C47A00Immunity to Blind^000000", "^C47A00Damage against the Undead and Ghost elements +5%^000000", "^C47A00INT +1~2^000000", "^C47A00SP recovery +5~10%^000000", "^C47A00MATK +5~10^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61219] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hollow Mantle",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Cut from the Hollow King's own shadow.", "^C47A00Max HP +5%^000000", "^C47A00Damage taken from Undead and Demon monsters -10%^000000", "^C47A00Damage taken from the Shadow and Ghost elements -10%^000000", "^2E8B57With the Hollow King's Crown: all stats +2^000000", "^C47A00Max HP +2~4%^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +2~4^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 30^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
 	[61176] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "캡",
@@ -5515,10 +5614,120 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60027] = {
+		unidentifiedDisplayName = "Wisp Essence",
+		unidentifiedResourceName = "빛의알갱이",
+		unidentifiedDescriptionName = { "A mote of a wisp's light, still flickering.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wisp Essence",
+		identifiedResourceName = "빛의알갱이",
+		identifiedDescriptionName = { "A mote of a wisp's light, still flickering.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60028] = {
+		unidentifiedDisplayName = "Grave Moss",
+		unidentifiedResourceName = "아침이슬이끼",
+		unidentifiedDescriptionName = { "Pale moss that grows only on graves.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grave Moss",
+		identifiedResourceName = "아침이슬이끼",
+		identifiedDescriptionName = { "Pale moss that grows only on graves.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60029] = {
+		unidentifiedDisplayName = "Cracked Lantern Glass",
+		unidentifiedResourceName = "랜턴",
+		unidentifiedDescriptionName = { "Glass from a ghost's lantern. It still glows faintly.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cracked Lantern Glass",
+		identifiedResourceName = "랜턴",
+		identifiedDescriptionName = { "Glass from a ghost's lantern. It still glows faintly.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60030] = {
+		unidentifiedDisplayName = "Wraith Thread",
+		unidentifiedResourceName = "실타래",
+		unidentifiedDescriptionName = { "A thread pulled from a wraith's shroud. It's cold to the touch.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wraith Thread",
+		identifiedResourceName = "실타래",
+		identifiedDescriptionName = { "A thread pulled from a wraith's shroud. It's cold to the touch.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60031] = {
+		unidentifiedDisplayName = "Night Mare's Mane",
+		unidentifiedResourceName = "맷돼지의갈기털",
+		unidentifiedDescriptionName = { "A lock of a Night Mare's mane, black as a moonless night.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Night Mare's Mane",
+		identifiedResourceName = "맷돼지의갈기털",
+		identifiedDescriptionName = { "A lock of a Night Mare's mane, black as a moonless night.", "The Woods Hermit makes his gear from it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60032] = {
+		unidentifiedDisplayName = "Witchlight Candle",
+		unidentifiedResourceName = "줄무늬초",
+		unidentifiedDescriptionName = { "A candle with a pale green flame that fog cannot dim.", "Cures ^000088Blind^000000 and prevents it for 1 minute.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Witchlight Candle",
+		identifiedResourceName = "줄무늬초",
+		identifiedDescriptionName = { "A candle with a pale green flame that fog cannot dim.", "Cures ^000088Blind^000000 and prevents it for 1 minute.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60033] = {
+		unidentifiedDisplayName = "Hollow Tonic",
+		unidentifiedResourceName = "만능약",
+		unidentifiedDescriptionName = { "A bitter tonic brewed from hollow-tree sap.", "Cures ^000088Curse^000000 and restores ^00008810%^000000 SP.", "Weight:^009900 5^000000" },
+		identifiedDisplayName = "Hollow Tonic",
+		identifiedResourceName = "만능약",
+		identifiedDescriptionName = { "A bitter tonic brewed from hollow-tree sap.", "Cures ^000088Curse^000000 and restores ^00008810%^000000 SP.", "Weight:^009900 5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60034] = {
+		unidentifiedDisplayName = "Spirit Ward",
+		unidentifiedResourceName = "반혼부",
+		unidentifiedDescriptionName = { "A paper charm against the restless dead.", "For 5 minutes, damage taken from the ^000088Shadow^000000 and ^000088Ghost^000000 elements -10%.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Spirit Ward",
+		identifiedResourceName = "반혼부",
+		identifiedDescriptionName = { "A paper charm against the restless dead.", "For 5 minutes, damage taken from the ^000088Shadow^000000 and ^000088Ghost^000000 elements -10%.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60035] = {
+		unidentifiedDisplayName = "Grave Dust",
+		unidentifiedResourceName = "까만색가루",
+		unidentifiedDescriptionName = { "Dust from an old grave. Thrown into the air, it settles on what hides.", "Casts ^000088Ruwach^000000, revealing hidden monsters nearby.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grave Dust",
+		identifiedResourceName = "까만색가루",
+		identifiedDescriptionName = { "Dust from an old grave. Thrown into the air, it settles on what hides.", "Casts ^000088Ruwach^000000, revealing hidden monsters nearby.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	}
 }
 
 -- Table for Official Overrides
 tbl_override = {
+	[12192] = {
+		unidentifiedDisplayName = "Pumpkin Pie",
+		unidentifiedResourceName = "호박파이",
+		unidentifiedDescriptionName = { "A pie baked from a Haunted Woods pumpkin.", "Recovers ^000088150 - 250^000000 HP and raises movement speed for 5 seconds.", "Weight:^009900 4^000000" },
+		identifiedDisplayName = "Pumpkin Pie",
+		identifiedResourceName = "호박파이",
+		identifiedDescriptionName = { "A pie baked from a Haunted Woods pumpkin.", "Recovers ^000088150 - 250^000000 HP and raises movement speed for 5 seconds.", "Weight:^009900 4^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[4001] = {
 		unidentifiedDisplayName = "Poring Card",
 		unidentifiedResourceName = "이름없는카드",

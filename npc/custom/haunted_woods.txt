@@ -2,7 +2,8 @@
 //= The Haunted Woods' bosses (db/import/mob_db.yml), spawned in act1.txt. The Headless Horseman rides a loop through
 //= the woods, hoofbeats ringing out each time he respawns. The Hollow King holds the clearing at the woods' heart and
 //= grows more dangerous as he weakens: at 60% HP the fog thickens, blinding those near him, and a Hanging Tree
-//= takes root beside him; under 25% he flickers around the clearing and calls the Horseman to his side.
+//= takes root beside him; under 25% he flickers around the clearing and calls the Horseman to his side. The Woods
+//= Hermit by the west entrance makes gear from the woods' materials and the King's shards.
 //============================================================
 
 -	script	HauntedWoods	-1,{
@@ -139,3 +140,74 @@ S_King:
 	}
 	return;
 }
+
+//===== Woods Hermit =========================================
+// An old hermit by the woods' west entrance makes four uniques from the woods' materials and the Hollow King's
+// shards, and sells candles, tonics and wards.
+a1_fild04,42,220,4	script	Woods Hermit	4_M_EINOLD,{
+	mes "[Woods Hermit]";
+	mes "Lost? Everyone is, in here. The trick is to leave with something to show for it.";
+	next;
+	switch (select("Make something:Buy supplies:Leave")) {
+	case 1:
+		callsub S_Make;
+		break;
+	case 2:
+		close2;
+		callshop "Woods Hermit#shop", 1;
+		end;
+	}
+	close;
+
+// S_Make: shows a piece's materials, checked against the player's, and makes it if they have them all.
+S_Make:
+	.@n = getarraysize(.Gear);
+	for (.@g = 0; .@g < .@n; .@g++)
+		.@menu$ += getitemname(.Gear[.@g]) + ":";
+	.@g = select(.@menu$ + "Never mind") - 1;
+	if (.@g == .@n)
+		return;
+	explode(.@part$, .Recipe$[.@g], " ");
+	.@parts = getarraysize(.@part$) / 2;
+	.@ready = true;
+	mes "[Woods Hermit]";
+	mes "The " + getitemname(.Gear[.@g]) + " takes:";
+	for (.@i = 0; .@i < .@parts; .@i++) {
+		.@item[.@i] = atoi(.@part$[.@i * 2]);
+		.@need[.@i] = atoi(.@part$[.@i * 2 + 1]);
+		.@have = countitem(.@item[.@i]);
+		mes (.@have >= .@need[.@i] ? "^008800" : "^CC0000") + .@need[.@i] + " " + getitemname(.@item[.@i])
+			+ "^000000 (you have " + .@have + ")";
+		if (.@have < .@need[.@i])
+			.@ready = false;
+	}
+	next;
+	if (!.@ready) {
+		mes "[Woods Hermit]";
+		mes "Bring me all of it and I'll get to work.";
+		return;
+	}
+	if (select("Make it:Not yet") == 2)
+		return;
+	if (!checkweight(.Gear[.@g], 1)) {
+		mes "[Woods Hermit]";
+		mes "You can't carry it. Make some room first.";
+		return;
+	}
+	for (.@i = 0; .@i < .@parts; .@i++)
+		delitem .@item[.@i], .@need[.@i];
+	callfunc "F_GetUnique", .Gear[.@g];
+	specialeffect EF_REPAIRWEAPON;
+	mes "[Woods Hermit]";
+	mes "There. Take it to a Magnifier and see what the woods put into it.";
+	return;
+
+OnInit:
+	// Each piece and its materials, as "<item> <count>" pairs: Hollow Crown Shards (60026), Ectoplasm (7220), Cursed
+	// Bark (60025) and the woods' own materials.
+	setarray .Gear, 61216, 61217, 61218, 61219;
+	setarray .Recipe$, "60026 1 7220 40 60030 15", "60026 1 60025 60 60028 20", "60026 2 7220 30 60029 15 60027 10",
+		"60026 3 7220 60 60027 15 60031 5";
+	end;
+}
+-	shop	Woods Hermit#shop	-1,60032:-1,60033:-1,60034:-1

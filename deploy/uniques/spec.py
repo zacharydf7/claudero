@@ -987,6 +987,61 @@ OnLastBreath:
         ('When hit, 3% chance to cast Soul Strike Lv 5 on the attacker',
          'bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,30;'),
     ], [(6, 1, 3), (21, 2, 4), (9, 3, 6)], exclusive=True),
+    # The Haunted Woods' monsters drop the next five, and the Woods Hermit (npc/custom/haunted_woods.txt) makes the
+    # four after them from the woods' materials and the Hollow King's shards.
+    Unique(61211, "Gravedigger's Spade", 1513, 19, [], 'There is always fresh dirt on the blade.', [
+        ('STR +2', 'bonus bStr,2;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('Attacks have a 3% chance to cast Quagmire Lv 1 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",1,30;'),
+        ('Kills have a 5% chance to dig up Grave Moss', None),
+    ], [(3, 1, 2), (17, 5, 10), (18, 3, 6)],
+        kill='if (rand(100) < 5)\n\tmakeitem 60028, 1, .@map$, .@x, .@y;', exclusive=True),
+    Unique(61212, 'Weeping Veil', 5043, 25, [], 'Damp, always, though no one has seen it rain.', [
+        ('INT +2, MDEF +3', 'bonus bInt,2; bonus bMdef,3;'),
+        ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
+        ('When hit, 3% chance to cast Frost Diver Lv 3 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",3,30;'),
+    ], [(6, 1, 2), (10, 2, 5), (21, 2, 4)], exclusive=True),
+    Unique(61213, "Jack's Grin", 5113, 23, [], 'It grins wider when no one is looking.', [
+        ('LUK +2, CRIT +3', 'bonus bLuk,2; bonus bCritical,3;'),
+        ('Attacks have a 3% chance to cast Fire Bolt Lv 2 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",2,30;'),
+    ], [(8, 1, 2), (24, 2, 4), (1, 50, 150)], exclusive=True),
+    Unique(61214, 'Ghost Wolf Treads', 2404, 22, [], 'They leave no tracks, not even in the snow.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Movement speed +5%', 'bonus bSpeedAddRate,5;'),
+        ('Damage taken from the Ghost element -10%', 'bonus2 bSubEle,Ele_Ghost,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (23, 1, 2)], exclusive=True),
+    Unique(61215, "Night Mare's Horseshoe", 2607, 27, [], 'Still warm, though the mare that threw it was not.', [
+        ('AGI +1, DEX +1, ASPD +3%', 'bonus bAgi,1; bonus bDex,1; bonus bAspdRate,3;'),
+        ('Attacks have a 3% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,300;'),
+        ('Kills have a 10% chance to give movement speed +25% for 3 seconds', None),
+    ], [(16, 1, 3), (7, 1, 2), (24, 1, 3)],
+        kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bSpeedAddRate,25; }", 3, 1|8|1024, 1;', exclusive=True),
+    Unique(61216, 'Ghostweave Hood', 2274, 24, [], 'Woven from what the wraiths left behind.', [
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Resistance to Blind and Curse +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;'),
+    ], [(4, 1, 2), (22, 3, 6), (21, 2, 4)], exclusive=True),
+    Unique(61217, 'Bark Buckler', 2104, 22, [], 'The bark still flinches when struck.', [
+        ('VIT +2', 'bonus bVit,2;'),
+        ('Damage taken from Undead and Demon monsters -10%', 'bonus2 bSubRace,RC_Undead,10; '
+         'bonus2 bSubRace,RC_Demon,10;'),
+        ('When hit, 3% chance of Barkskin for 6 seconds: DEF +10',
+         'autobonus2 "{ bonus bDef,10; }",30,6000,BF_WEAPON|BF_MAGIC;'),
+    ], [(5, 1, 2), (1, 100, 200), (20, 1, 3)], exclusive=True),
+    Unique(61218, 'Lantern of the Lost', 2609, 26, [], 'Its light shows the way out, never the way in.', [
+        ('INT +2', 'bonus bInt,2;'),
+        ('Immunity to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
+        ('Damage against the Undead and Ghost elements +5%', 'bonus2 bAddEle,Ele_Undead,5; '
+         'bonus2 bAddEle,Ele_Ghost,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Ghost,5;'),
+    ], [(6, 1, 2), (12, 5, 10), (19, 5, 10)], exclusive=True),
+    Unique(61219, 'Hollow Mantle', 2504, 30, [], 'Cut from the Hollow King\'s own shadow.', [
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Damage taken from Undead and Demon monsters -10%', 'bonus2 bSubRace,RC_Undead,10; '
+         'bonus2 bSubRace,RC_Demon,10;'),
+        ('Damage taken from the Shadow and Ghost elements -10%', 'bonus2 bSubEle,Ele_Dark,10; '
+         'bonus2 bSubEle,Ele_Ghost,10;'),
+        ("With the Hollow King's Crown: all stats +2", 'if (isequipped(61210)) bonus bAllStats,2;'),
+    ], [(9, 2, 4), (22, 3, 6), (21, 2, 4)], exclusive=True),
 
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [

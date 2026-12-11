@@ -981,10 +981,11 @@ Body:
       DropEffect: BLUE_PILLAR
 
   # The Haunted Woods (npc/custom/act1.txt): Cursed Bark, a material from its trees, the Hollow Crown Shard from the
-  # Hollow King (npc/custom/haunted_woods.txt), and its monsters' cards. The cards use free official card IDs, since
-  # the card album and collections take only 4001 to 4999. Client names and descriptions are in
-  # client-patch/SystemEN/itemInfo_C.lua (tbl_override, since the client already has its own items at those IDs), card
-  # art in client-patch/data/num2cardillustnametable.txt and prefixes in cardprefixnametable.txt.
+  # Hollow King (npc/custom/haunted_woods.txt), the woods' other materials and consumables, and its monsters' cards.
+  # The cards use free official card IDs, since the card album and collections take only 4001 to 4999. Client names
+  # and descriptions are in client-patch/SystemEN/itemInfo_C.lua; the cards and the Pumpkin Pie go in its
+  # tbl_override, since the client already has its own items at those IDs. Card art is in
+  # client-patch/data/num2cardillustnametable.txt and prefixes in cardprefixnametable.txt.
   - Id: 60025
     AegisName: Cursed_Bark
     Name: Cursed Bark
@@ -1001,6 +1002,93 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 60027
+    AegisName: Wisp_Essence
+    Name: Wisp Essence
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60028
+    AegisName: Grave_Moss
+    Name: Grave Moss
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60029
+    AegisName: Cracked_Lantern_Glass
+    Name: Cracked Lantern Glass
+    Type: Etc
+    Buy: 120
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60030
+    AegisName: Wraith_Thread
+    Name: Wraith Thread
+    Type: Etc
+    Buy: 120
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60031
+    AegisName: Night_Mares_Mane
+    Name: Night Mare's Mane
+    Type: Etc
+    Buy: 300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60032
+    AegisName: Witchlight_Candle
+    Name: Witchlight Candle
+    Type: Usable
+    Buy: 300
+    Weight: 10
+    Script: |
+      sc_end SC_BLIND;
+      bonus_script "{ bonus2 bResEff,Eff_Blind,10000; }", 60, 1|8|1024, 1;
+      specialeffect2 EF_SUFFRAGIUM;
+  - Id: 60033
+    AegisName: Hollow_Tonic
+    Name: Hollow Tonic
+    Type: Usable
+    Buy: 400
+    Weight: 50
+    Script: |
+      sc_end SC_CURSE;
+      percentheal 0, 10;
+      specialeffect2 EF_POTION3;
+  - Id: 60034
+    AegisName: Spirit_Ward
+    Name: Spirit Ward
+    Type: Usable
+    Buy: 600
+    Weight: 10
+    Script: |
+      bonus_script "{ bonus2 bSubEle,Ele_Dark,10; bonus2 bSubEle,Ele_Ghost,10; }", 300, 1|8|1024, 1;
+      specialeffect2 EF_BLESSING;
+  - Id: 60035
+    AegisName: Grave_Dust
+    Name: Grave Dust
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Script: |
+      itemskill "AL_RUWACH",1;
+  # The official Pumpkin Pie, dropped in the Haunted Woods: a small heal and a short burst of speed.
+  - Id: 12192
+    AegisName: Pumpkin_Pie
+    Name: Pumpkin Pie
+    Type: Healing
+    Buy: 200
+    Weight: 40
+    Script: |
+      itemheal rand(150,250),0;
+      sc_start SC_SPEEDUP1,5000,50;
   - Id: 4786
     AegisName: Withered_Willow_Card
     Name: Withered Willow Card
@@ -5899,6 +5987,239 @@ Body:
       bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
       bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Blind,5000;
       bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61211
+    AegisName: Gravediggers_Spade
+    Name: Gravedigger's Spade
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 110
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 19
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus3 bAutoSpell,"WZ_QUAGMIRE",1,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61212
+    AegisName: Weeping_Veil
+    Name: Weeping Veil
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 128
+    EquipLevelMin: 25
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMdef,3;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",3,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61213
+    AegisName: Jacks_Grin
+    Name: Jack's Grin
+    Type: Armor
+    Buy: 20
+    Weight: 50
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 194
+    EquipLevelMin: 23
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2; bonus bCritical,3;
+      bonus3 bAutoSpell,"MG_FIREBOLT",2,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61214
+    AegisName: Ghost_Wolf_Treads
+    Name: Ghost Wolf Treads
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+      bonus bSpeedAddRate,5;
+      bonus2 bSubEle,Ele_Ghost,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61215
+    AegisName: Night_Mares_Horseshoe
+    Name: Night Mare's Horseshoe
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 27
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bAgi,1; bonus bDex,1; bonus bAspdRate,3;
+      bonus2 bAddEff,Eff_Sleep,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61216
+    AegisName: Ghostweave_Hood
+    Name: Ghostweave Hood
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 61
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61217
+    AegisName: Bark_Buckler
+    Name: Bark Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{ bonus bDef,10; }",30,6000,BF_WEAPON|BF_MAGIC;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61218
+    AegisName: Lantern_of_the_Lost
+    Name: Lantern of the Lost
+    Type: Armor
+    Buy: 10000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus2 bResEff,Eff_Blind,10000;
+      bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Ghost,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Ghost,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61219
+    AegisName: Hollow_Mantle
+    Name: Hollow Mantle
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+      bonus2 bSubEle,Ele_Dark,10; bonus2 bSubEle,Ele_Ghost,10;
+      if (isequipped(61210)) bonus bAllStats,2;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -188,7 +188,11 @@ to the next, so a new player always knows where to go and never has to look up a
   60 to 90 minutes and the Hollow King, an MVP, every 4 to 4.5 hours. The Horseman rides a loop through the woods, and
   the King holds the clearing at its heart. At 60% HP the King blinds those near him and raises a Hanging Tree; under
   25% he flickers around the clearing and calls the Horseman to his side. The Horseman drops the Horseman's Lantern,
-  and the King the Hollow King's Crown, a card and Hollow Crown Shards.
+  and the King the Hollow King's Crown, a card and Hollow Crown Shards. The woods' monsters also drop five
+  materials, five uniques found only there and consumables: Witchlight Candles against Blind, Hollow Tonics
+  against Curse, Spirit Wards against Shadow and Ghost damage, Grave Dust that reveals hidden monsters, and Pumpkin
+  Pies. The Woods Hermit by the west entrance makes four more uniques from the materials and the King's shards,
+  and sells the candles, tonics and wards.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
@@ -384,13 +388,14 @@ in depth; a few starting points:
   (50, 100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
   monsters.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
-  Album Keeper in each camp registers each card once per account and keeps it. Fourteen themed sets (Toy Factory, Poring
-  Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim and one for each act) give
-  a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's boss cards
-  are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Toy Factory's bonuses double in
-  December. Every card also counts toward +3% damage against each element the album has a card of, +5% against a
-  size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item Find +1% for every 100 cards. The
-  titles show only in the album and its announcements for now: showing them over characters needs a client patch.
+  Album Keeper in each camp registers each card once per account and keeps it. Fifteen themed sets (Toy Factory,
+  Poring Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim, one for each act and
+  the Haunted Woods) give a bonus at half their regular cards, a bigger one and a title at all of them, and a third
+  once the set's boss cards are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Toy
+  Factory's bonuses double in December. Every card also counts toward +3% damage against each element the album has a
+  card of, +5% against a size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item Find +1% for
+  every 100 cards. The titles show only in the album and its announcements for now: showing them over characters needs
+  a client patch.
 - Guild Hall (npc/custom/hall.txt): an account's hall of five buildings that turns spare monster materials into
   bonuses for every character on the account. Legacy rewards playing anything, and the hall rewards farming particular
   materials. The Quartermaster takes etc drops as Supplies for one building: metal and stone feed the Forge (STR, DEX,

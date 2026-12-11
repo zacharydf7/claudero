@@ -5653,6 +5653,10 @@ Body:
       - Item: Lost_Woodsman_Card
         Rate: 1
         StealProtected: true
+      - Item: Gravediggers_Spade
+        Rate: 25
+      - Item: Hollow_Tonic
+        Rate: 100
   - Id: 31101
     AegisName: A1_GRAVE_SPORE
     Name: Grave Spore
@@ -5695,6 +5699,10 @@ Body:
       - Item: Grave_Spore_Card
         Rate: 1
         StealProtected: true
+      - Item: Grave_Moss
+        Rate: 1000
+      - Item: Grave_Dust
+        Rate: 150
   - Id: 31102
     AegisName: A1_WISP
     Name: Wisp
@@ -5735,6 +5743,10 @@ Body:
       - Item: Wisp_Card
         Rate: 1
         StealProtected: true
+      - Item: Wisp_Essence
+        Rate: 1000
+      - Item: Witchlight_Candle
+        Rate: 150
   - Id: 31103
     AegisName: A1_GHOST_WOLF
     Name: Ghost Wolf
@@ -5777,6 +5789,10 @@ Body:
       - Item: Ghost_Wolf_Card
         Rate: 1
         StealProtected: true
+      - Item: Ghost_Wolf_Treads
+        Rate: 25
+      - Item: Spirit_Ward
+        Rate: 100
   - Id: 31104
     AegisName: A1_PUMPKIN_WRAITH
     Name: Pumpkin Wraith
@@ -5819,6 +5835,10 @@ Body:
       - Item: Pumpkin_Wraith_Card
         Rate: 1
         StealProtected: true
+      - Item: Pumpkin_Pie
+        Rate: 300
+      - Item: Jacks_Grin
+        Rate: 15
   - Id: 31105
     AegisName: A1_HOLLOW_ELDER
     Name: Hollow Elder
@@ -5863,6 +5883,8 @@ Body:
       - Item: Hollow_Elder_Card
         Rate: 1
         StealProtected: true
+      - Item: Hollow_Tonic
+        Rate: 100
   - Id: 31106
     AegisName: A1_WEEPING_MAIDEN
     Name: Weeping Maiden
@@ -5905,6 +5927,12 @@ Body:
       - Item: Weeping_Maiden_Card
         Rate: 1
         StealProtected: true
+      - Item: Wraith_Thread
+        Rate: 500
+      - Item: Weeping_Veil
+        Rate: 25
+      - Item: Hollow_Tonic
+        Rate: 150
   - Id: 31107
     AegisName: A1_JACK_LURKER
     Name: Jack-o'-Lurker
@@ -5947,6 +5975,12 @@ Body:
       - Item: Jack_Lurker_Card
         Rate: 1
         StealProtected: true
+      - Item: Cracked_Lantern_Glass
+        Rate: 500
+      - Item: Jacks_Grin
+        Rate: 25
+      - Item: Pumpkin_Pie
+        Rate: 200
   - Id: 31108
     AegisName: A1_HANGING_TREE
     Name: Hanging Tree
@@ -5991,6 +6025,8 @@ Body:
       - Item: Hanging_Tree_Card
         Rate: 1
         StealProtected: true
+      - Item: Grave_Moss
+        Rate: 700
   - Id: 31109
     AegisName: A1_LANTERN_GHOST
     Name: Lantern Ghost
@@ -6037,6 +6073,8 @@ Body:
       - Item: Lantern_Ghost_Card
         Rate: 1
         StealProtected: true
+      - Item: Cracked_Lantern_Glass
+        Rate: 2000
   - Id: 31110
     AegisName: A1_NIGHT_MARE
     Name: Night Mare
@@ -6079,6 +6117,10 @@ Body:
       - Item: Night_Mare_Card
         Rate: 1
         StealProtected: true
+      - Item: Night_Mares_Mane
+        Rate: 2000
+      - Item: Night_Mares_Horseshoe
+        Rate: 100
   - Id: 31111
     AegisName: A1_FOREST_WRAITH
     Name: Forest Wraith
@@ -6121,6 +6163,8 @@ Body:
       - Item: Forest_Wraith_Card
         Rate: 1
         StealProtected: true
+      - Item: Wraith_Thread
+        Rate: 2000
   - Id: 31112
     AegisName: A1_WAILING_BANSHEE
     Name: Wailing Banshee
@@ -6163,6 +6207,10 @@ Body:
       - Item: Wailing_Banshee_Card
         Rate: 1
         StealProtected: true
+      - Item: Wraith_Thread
+        Rate: 2000
+      - Item: Spirit_Ward
+        Rate: 500
   # The Haunted Woods' bosses (npc/custom/haunted_woods.txt): the Headless Horseman rides a loop through the woods with
   # Ghost Wolves at his heels, and the Hollow King, an MVP, holds the clearing at their heart and brings Lost Woodsmen.
   - Id: 31113
