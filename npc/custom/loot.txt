@@ -390,7 +390,8 @@ OnInit:
 
 	// .Chase holds every unique except the exclusive ones, then, from index .ChaseSets on, the set pieces, each with its
 	// minimum monster level (.ChaseLevel) and tier (.ChaseTier). .UniqueLow and .SetLow hold each tier's lowest minimum
-	// level.
+	// level. Building it takes more loop steps than the script engine's runaway-loop guard allows, so lift the guard.
+	freeloop(1);
 	deletearray .Chase;
 	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
 		if (!.Exclusive[.Uniques[.@i]])
@@ -399,6 +400,7 @@ OnInit:
 	.ChaseSets = getarraysize(.Chase);
 	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++)
 		callsub S_AddChase, .SetItems[.@i], .SetItemMinLevel[.@i], .SetLow;
+	freeloop(0);
 
 	// Gear, dropped unidentified (a Magnifier reveals its bonuses). Each base item has a tier from its shop price
 	// (F_ItemTier in bonuses.txt) that sizes its bonuses. Monsters drop bases of the tier their level reaches, and
