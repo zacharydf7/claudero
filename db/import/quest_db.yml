@@ -134,6 +134,30 @@ Body:
     Title: The Surveyor's Cairns
   - Id: 92008
     Title: The Sun King's Chronicle
+  # Act 3's side quests (npc/custom/act3_side.txt).
+  - Id: 93001
+    Title: The Antivenom
+  - Id: 93002
+    Title: The Outfitter's Order
+  - Id: 93003
+    Title: Cocoons in the Grotto
+  - Id: 93004
+    Title: The Man-Eater
+    Targets:
+      - Mob: A3_MAN_EATER
+        Count: 1
+    Drops:
+      - Mob: A3_MAN_EATER
+        Item: Tiger's_Skin
+        Rate: 10000
+  - Id: 93005
+    Title: "Wanted: Elites"
+  - Id: 93006
+    Title: Hold the Beacon
+  - Id: 93007
+    Title: Salvage the Wrecks
+  - Id: 93008
+    Title: The Drowned Hymns
   - Id: 90101
     Title: The Embalmer
     Targets:

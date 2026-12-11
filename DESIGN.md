@@ -234,6 +234,14 @@ to the next, so a new player always knows where to go and never has to look up a
   and a few from lower levels are scaled up: the Wootan tribe, the grotto's spiders, the cove's drowned pirates and
   mermen. The Shaman's quests send players after its four bosses, each dropping a unique of its own: the Rotheart for
   a skill point, Chief Ironhide for a unique, Captain Saltbones for a set item, and the Drowned Tyrant.
+- Act 3's side quests (npc/custom/act3_side.txt) follow Act 2's: poison, honey and tongues for the Jungle Medic's
+  antivenom (potions and Yggdrasil Berries), Wootan drops for the Outfitter (gear with bonuses), four travelers cut
+  down from guarded cocoons in the Spider Grotto (Shard Dust and shards), an old tiger baited out with meat in the
+  Overgrown Ruins (better gear), a daily bounty on five Act 3 elites from Vinehaven's Bounty Board, three waves and
+  the Tide Caller at the wreckers' beacon on the coast (a Corruption Shard and Ascension Shards), four wrecks'
+  nameboards on the coast, in the cove and on the isle (zeny and a Socket Shard) and three hymn stones whose words,
+  spoken in order, open a reliquary below the Tyrant's throne (a unique, once per account). Every giver but the
+  Bounty Board stands by a waypoint on its own map.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

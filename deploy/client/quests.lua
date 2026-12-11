@@ -146,6 +146,64 @@ QuestInfoList[92008] = {
 	Summary = "Sun King's Descent"
 }
 
+-- Act 3's side quests (npc/custom/act3_side.txt)
+QuestInfoList[93001] = {
+	Title = "The Antivenom",
+	Description = {
+		"The Jungle Medic on Strangler's Path needs the makings of an antivenom. Bring 20 Sticky Poison from the Muscipulars, 8 Honey from the Giant Hornets and 8 Reptile Tongues from the Green Iguanas."
+	},
+	Summary = "Strangler's Path"
+}
+QuestInfoList[93002] = {
+	Title = "The Outfitter's Order",
+	Description = {
+		"The Outfitter in the Deep Jungle makes armor from Wootan gear. Bring 15 Shoulder Protectors, 15 Elastic Bands and 8 Huge Leaves from the Wootans."
+	},
+	Summary = "Deep Jungle"
+}
+QuestInfoList[93003] = {
+	Title = "Cocoons in the Grotto",
+	Description = {
+		"Four travelers hang in cocoons in the Spider Grotto. Cut all four down, then return to the Webwood Ranger. Each cocoon is guarded."
+	},
+	Summary = "Spider Grotto"
+}
+QuestInfoList[93004] = {
+	Title = "The Man-Eater",
+	Description = {
+		"An old tiger feeds at a hunters' camp deep in the Overgrown Ruins. Lay out 5 Meat at the camp to draw it out, then bring its Tiger Skin to the Big-Game Hunter."
+	},
+	Summary = "Overgrown Ruins"
+}
+QuestInfoList[93005] = {
+	Title = "Wanted: Elites",
+	Description = {
+		"The Bounty Board in Vinehaven pays for elite monsters. Defeat 5 elites anywhere in Act 3, then return to the Bounty Board. It posts a new bounty every day."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[93006] = {
+	Title = "Hold the Beacon",
+	Description = {
+		"Light the wreckers' beacon on the Wreckers' Coast and hold it through three waves of monsters and the Tide Caller, then claim your reward at the beacon."
+	},
+	Summary = "Wreckers' Coast"
+}
+QuestInfoList[93007] = {
+	Title = "Salvage the Wrecks",
+	Description = {
+		"The Wreck Diver wants the nameboards of four wrecks: two on the Wreckers' Coast, one in Smugglers' Cove and one on the Drowned Isle."
+	},
+	Summary = "Wreckers' Coast"
+}
+QuestInfoList[93008] = {
+	Title = "The Drowned Hymns",
+	Description = {
+		"The Pilgrim on the Drowned Isle wants the temple's reliquary kept safe. Read the hymn stones on the isle and on both floors of the Drowned Temple, then speak their words in order at the reliquary below the Tyrant's throne."
+	},
+	Summary = "Drowned Temple"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",

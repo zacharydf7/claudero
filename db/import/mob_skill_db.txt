@@ -204,6 +204,12 @@
 31084,Tomb Robber@NPC_COMBOATTACK,attack,171,2,500,700,5000,no,target,always,0,,,,,,,
 31085,Oasis Lurker@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
 31085,Oasis Lurker@NPC_STUNATTACK,attack,179,1,500,800,5000,no,target,always,0,,,,,,,
+// Act 3's side quests (db/import/mob_db.yml): the Man-Eater pounces twice and grows stronger below 30% HP, and the
+// Tide Caller hits with water and casts Water Ball, like the Drowned Tyrant.
+31086,Man-Eater@NPC_COMBOATTACK,attack,171,2,1000,500,5000,no,target,always,0,,,,,,,
+31086,Man-Eater@NPC_POWERUP,anytarget,349,3,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,6,
+31087,Tide Caller@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31087,Tide Caller@WZ_WATERBALL,attack,86,3,1000,1000,10000,no,target,always,0,,,,,,,
 
 // Act 2's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
 // half HP, except the Sun King, who keeps calling Mummies while he has one or none.

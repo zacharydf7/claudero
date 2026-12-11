@@ -1463,6 +1463,87 @@ Body:
         Rate: 120
       - Item: Old_Blue_Box
         Rate: 150
+  # Act 3's side quests (npc/custom/act3_side.txt). The Man-Eater, an old tiger baited out at a hunters' camp in the
+  # Overgrown Ruins, pounces twice and grows stronger when hurt. The Tide Caller, a Strouf grown huge on the
+  # Wreckers' Coast, ends the beacon's last wave. Both are fights for one player at the quests' levels.
+  - Id: 31086
+    AegisName: A3_MAN_EATER
+    Name: Man-Eater
+    Level: 67
+    Hp: 24000
+    BaseExp: 7000
+    JobExp: 4600
+    Attack: 750
+    Attack2: 950
+    Defense: 30
+    MagicDefense: 25
+    Str: 80
+    Agi: 90
+    Vit: 60
+    Int: 20
+    Dex: 80
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Leopard_Skin
+        Rate: 5000
+      - Item: Leopard_Talon
+        Rate: 3000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 150
+  - Id: 31087
+    AegisName: A3_TIDE_CALLER
+    Name: Tide Caller
+    Level: 67
+    Hp: 26000
+    BaseExp: 7500
+    JobExp: 5000
+    Attack: 650
+    Attack2: 850
+    Defense: 25
+    MagicDefense: 40
+    Str: 70
+    Agi: 50
+    Vit: 70
+    Int: 60
+    Dex: 80
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 500
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Fin
+        Rate: 5000
+      - Item: Gill
+        Rate: 3000
+      - Item: Mistic_Frozen
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 150
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts

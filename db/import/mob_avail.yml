@@ -139,6 +139,10 @@ Body:
     Sprite: ZEROM
   - Mob: A2_OASIS_LURKER
     Sprite: ANOLIAN
+  - Mob: A3_MAN_EATER
+    Sprite: EDDGA
+  - Mob: A3_TIDE_CALLER
+    Sprite: STROUF
   - Mob: A2_EMBALMER
     Sprite: ANCIENT_MUMMY
   - Mob: A2_HIVE_MOTHER

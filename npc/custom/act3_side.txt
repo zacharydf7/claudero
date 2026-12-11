@@ -1,0 +1,457 @@
+//===== Act 3 side quests ====================================
+//= Optional quests around Vinehaven (act3.txt), once per character except the daily bounty, each paying a different
+//= mix of EXP, zeny, gear, shards and potions, scaled up from Act 2's (act2_side.txt). Their text is in
+//= deploy/client/quests.lua, and the Man-Eater's kill and drop are in db/import/quest_db.yml. The Drowned Temple's
+//= reliquary gives a unique once per account (F_QuestReward in acts.txt). The Jungle Medic, the Outfitter, the Webwood
+//= Ranger, the Big-Game Hunter, the Wreck Diver and the Pilgrim wait by the waypoints of their maps; the Bounty Board
+//= is in Vinehaven.
+//=
+//= The Antivenom (Jungle Medic, Strangler's Path), The Outfitter's Order (Outfitter, Deep Jungle), Cocoons in the
+//= Grotto (Webwood Ranger, Spider Grotto), The Man-Eater (Big-Game Hunter, Overgrown Ruins), Wanted: Elites (Bounty
+//= Board, daily), Hold the Beacon (Wreckers' Coast), Salvage the Wrecks (Wreck Diver, the coast, Smugglers' Cove and
+//= the Drowned Isle) and The Drowned Hymns (Pilgrim, Drowned Isle and Drowned Temple)
+//============================================================
+
+//===== The Antivenom ========================================
+
+a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
+	mes "[Jungle Medic]";
+	switch (checkquest(93001)) {
+	case -1:
+		mes "Half of Vinehaven's scouts come back from this path with a Muscipular's poison in them. I can make an " +
+			"antivenom, if I have the makings.";
+		mes "20 " + getitemname(7565) + " from the Muscipulars, 8 " + getitemname(518) + " from the Giant Hornets to " +
+			"bind it and 8 " + getitemname(903) + "s from the Green Iguanas.";
+		mes "^777777(Suits about level 57 to 61.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 93001;
+		mes "[Jungle Medic]";
+		mes "Don't let the flowers bite you while you're at it. I'd have to use the first batch on you.";
+		close;
+	case 1:
+		if (countitem(7565) < 20 || countitem(518) < 8 || countitem(903) < 8) {
+			mes "20 " + getitemname(7565) + ", 8 " + getitemname(518) + " and 8 " + getitemname(903) + "s. You have " +
+				countitem(7565) + ", " + countitem(518) + " and " + countitem(903) + ".";
+			close;
+		}
+		delitem 7565, 20;	// Sticky Poison
+		delitem 518, 8;	// Honey
+		delitem 903, 8;	// Reptile Tongue
+		completequest 93001;
+		mes "That's enough antivenom for every scout in the village. Take some of my stock, and two berries I was " +
+			"saving for a bad day.";
+		getexp 140000, 100000;
+		Zeny += 12000;
+		getitem 60012, 10;	// Large Health Potion
+		getitem 60015, 5;	// Large Mana Potion
+		getitem 607, 2;	// Yggdrasil Berry
+		close;
+	default:
+		mes "Not one scout lost to the flowers since. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93001) == -1 && BaseLevel >= 57";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93001) == 1 && countitem(7565) >= 20 && countitem(518) >= 8 " +
+		"&& countitem(903) >= 8";
+	end;
+}
+
+//===== The Outfitter's Order ================================
+
+a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
+	mes "[Outfitter]";
+	switch (checkquest(93002)) {
+	case -1:
+		mes "The Wootans make the best jungle gear there is, and they'd sooner club you than trade. So I make do " +
+			"with what they drop.";
+		mes "15 " + getitemname(7196) + "s from the Wootan Warriors, 15 " + getitemname(7200) + "s from the Hunters " +
+			"and 8 Huge Leaves. I'll pay you in armor.";
+		mes "^777777(Suits about level 59 to 63.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 93002;
+		mes "[Outfitter]";
+		mes "Watch the Hunters' slingshots. They aim for the eyes.";
+		close;
+	case 1:
+		if (countitem(7196) < 15 || countitem(7200) < 15 || countitem(7198) < 8) {
+			mes "15 " + getitemname(7196) + "s, 15 " + getitemname(7200) + "s and 8 Huge Leaves. You " +
+				"have " + countitem(7196) + ", " + countitem(7200) + " and " + countitem(7198) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 7196, 15;	// Shoulder Protector
+		delitem 7200, 15;	// Elastic Band
+		delitem 7198, 8;	// Huge Leaf
+		completequest 93002;
+		mes "Wootan work, every piece. Here's the best I've made from it, and something to see what you've got.";
+		callfunc "F_SideGear", 3;
+		getexp 180000, 125000;
+		Zeny += 15000;
+		getitem 611, 5;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "Every scout in Vinehaven is wearing Wootan leather now. They don't know it, and the Wootans don't either.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93002) == -1 && BaseLevel >= 59";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93002) == 1 && countitem(7196) >= 15 && countitem(7200) >= 15 " +
+		"&& countitem(7198) >= 8";
+	end;
+}
+
+//===== Cocoons in the Grotto ================================
+// Four cocoons in the Spider Grotto, each with a traveler inside, cut open once per character (bits 0 to 3 of
+// A3Cocoons, the number after each cocoon's #). Cutting one wakes three Grotto Spiders around it.
+
+a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
+	mes "[Webwood Ranger]";
+	switch (checkquest(93003)) {
+	case -1:
+		mes "Four travelers went missing on the Webwood road this month. I followed the silk to the Spider Grotto, " +
+			"and there they hang, wrapped up for later.";
+		mes "Cut them down, all four, before the spiders get hungry. Cutting a cocoon will wake its guards, mind.";
+		mes "^777777(Suits about level 63 to 66.)^000000";
+		next;
+		if (select("I'll cut them down:Not now") == 2)
+			close;
+		setquest 93003;
+		mes "[Webwood Ranger]";
+		mes "The grotto's mouth is at the west end of the Webwood. Take a sharp blade.";
+		close;
+	case 1:
+		.@freed = callfunc("F_BitCount", A3Cocoons);
+		if (.@freed < 4) {
+			mes "You've cut down " + .@freed + " of the 4 travelers. The rest are still hanging in the grotto.";
+			close;
+		}
+		completequest 93003;
+		mes "All four home, and only one of them screaming in his sleep! They pooled what they had left for you.";
+		getexp 260000, 180000;
+		Zeny += 20000;
+		getitem 60006, 4;	// Shard Dust
+		getitem 60002, 2;	// Growth Shard
+		getitem 60001, 2;	// Awakening Shard
+		close;
+	default:
+		mes "The road's safer now. I've started burning any silk that crosses it.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93003) == -1 && BaseLevel >= 63";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93003) == 1 && A3Cocoons == 15";
+	end;
+}
+
+-	script	GrottoCocoon	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(93003) != 1 || A3Cocoons & 1 << .@bit) {
+		mes "A torn cocoon of spider silk, empty.";
+		close;
+	}
+	mes "A cocoon of spider silk as big as a man. Something inside it is moving.";
+	next;
+	if (select("Cut it open:Leave it") == 2)
+		close;
+	setarray .@who$, "a trapper from Vinehaven, who runs for the exit without a word",
+		"a merchant, who thanks you and asks if you've seen his pack mule",
+		"a scout, still clutching her bow, who limps off toward the Webwood",
+		"a pilgrim bound for the Drowned Isle, who blesses you and hurries away";
+	A3Cocoons |= 1 << .@bit;
+	mes "You cut the silk open. Out tumbles " + .@who$[.@bit] + ".";
+	mes "The threads around you twitch. The cocoon's guards are coming!";
+	close2;
+	dispbottom "Travelers cut down: " + callfunc("F_BitCount", A3Cocoons) + " of 4."
+		+ (A3Cocoons == 15 ? " Return to the Webwood Ranger." : "");
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31015, 3;	// Grotto Spider
+	end;
+}
+
+a3_nest,208,191,4	duplicate(GrottoCocoon)	Cocoon#0	4_DRAGON_EGG
+a3_nest,91,203,4	duplicate(GrottoCocoon)	Cocoon#1	4_DRAGON_EGG
+a3_nest,115,92,4	duplicate(GrottoCocoon)	Cocoon#2	4_DRAGON_EGG
+a3_nest,230,90,4	duplicate(GrottoCocoon)	Cocoon#3	4_DRAGON_EGG
+
+//===== The Man-Eater ========================================
+// An old tiger feeds at a hunters' camp deep in the Overgrown Ruins. Five Meat laid out there draw it out, and it
+// drops a Tiger Skin for a player on the quest. Only one Man-Eater is out on the server at a time. If it's already out
+// and not fighting anyone, the camp calls it back, as the Tomb Robber's last tomb does (act2_side.txt).
+
+a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
+	mes "[Big-Game Hunter]";
+	switch (checkquest(93004)) {
+	case -1:
+		mes "There's a tiger in these ruins older than I am. It took two of my bearers and then ate the bait off my " +
+			"traps without springing one.";
+		mes "Its feeding ground is an old hunters' camp deep in the ruins, to the northeast. Lay out 5 " +
+			getitemname(517) + " there and it'll come. Bring me its skin.";
+		mes "^777777(Suits about level 65 to 69. The Wootans and Curupiras carry meat.)^000000";
+		next;
+		if (select("I'll hunt it:Not now") == 2)
+			close;
+		setquest 93004;
+		mes "[Big-Game Hunter]";
+		mes "It pounces twice before you see it move once. And it gets angry when it's hurt.";
+		close;
+	case 1:
+		if (!countitem(1029)) {
+			mes "Still out there, is it? Lay 5 " + getitemname(517) + " out at the hunters' camp to the northeast " +
+				"and wait.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 1029, 1;	// Tiger Skin
+		completequest 93004;
+		mes "That's the Man-Eater's hide, scars and all. My bearers can rest now. Take the pick of what I brought " +
+			"for the hunt.";
+		callfunc "F_SideGear", 4;
+		getexp 380000, 260000;
+		Zeny += 30000;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The ruins are quieter without that old cat. I almost miss it.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93004) == -1 && BaseLevel >= 65";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93004) == 1 && countitem(1029) >= 1";
+	end;
+}
+
+a3_fild04,260,250,4	script	Hunters' Camp	4_BONFIRE,{
+	if (checkquest(93004) != 1 || countitem(1029)) {
+		mes "A cold hunters' camp: a fire pit, a lean-to and old bones picked clean.";
+		close;
+	}
+	if ($@A3ManEater && unitexists($@A3ManEater)) {
+		getunitdata $@A3ManEater, .@tiger;
+		if (.@tiger[UMOB_TARGETID]) {
+			mes "Fresh claw marks on the lean-to. The Man-Eater is out in the ruins and already in a fight.";
+			close;
+		}
+		mes "Fresh claw marks on the lean-to, and a low growl from the ruins. The Man-Eater is coming back to feed!";
+		close2;
+		getmapxy(.@map$, .@x, .@y, BL_NPC);
+		unitwarp $@A3ManEater, .@map$, .@x, .@y;
+		end;
+	}
+	mes "A cold hunters' camp: a fire pit, a lean-to and old bones picked clean. Big paw prints circle it.";
+	if (countitem(517) < 5) {
+		mes "^777777(Lay out 5 " + getitemname(517) + " to draw the beast. You have " + countitem(517) + ".)^000000";
+		close;
+	}
+	next;
+	if (select("Lay out the meat:Leave") == 2)
+		close;
+	delitem 517, 5;	// Meat
+	close2;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	monster .@map$, .@x, .@y, "--ja--", 31086, 1;
+	$@A3ManEater = $@mobid[0];
+	message strcharinfo(0), "A huge old tiger slinks out of the ruins!";
+	end;
+}
+
+//===== Wanted: Elites =======================================
+// The Bounty Board template is in act1_side.txt.
+
+a3_camp,144,100,4	duplicate(BountyBoard)	Bounty Board#a3	2_BULLETIN_BOARD
+
+//===== Hold the Beacon ======================================
+// Act 3's wave event: three waves and the Tide Caller around the wreckers' beacon. The WaveEvent template, with each
+// act's waves and text, is in act1_side.txt.
+
+a3_fild05,200,202,4	duplicate(WaveEvent)	Beacon#a3	4_ENERGY_YELLOW
+
+//===== Salvage the Wrecks ===================================
+// Four wrecks, two on the Wreckers' Coast, one in Smugglers' Cove and one on the Drowned Isle, each searched once per
+// character (bits 0 to 3 of A3Wrecks, the number after each wreck's #).
+
+a3_fild05,69,354,4	script	Wreck Diver	4_M_SEAMAN,{
+	mes "[Wreck Diver]";
+	switch (checkquest(93007)) {
+	case -1:
+		mes "The wreckers lure ships onto these rocks with false lights, and the families back home never hear what " +
+			"happened. I'd like to tell them, and claim the salvage while I'm at it.";
+		mes "Four wrecks I know of: two on this coast, one in Smugglers' Cove and one on the Drowned Isle. Find each " +
+			"ship's nameboard.";
+		mes "^777777(Suits about level 63 to 69.)^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 93007;
+		mes "[Wreck Diver]";
+		mes "The Ferryman can row you to the isle. Mind the pirates in the cove: they aren't all dead, and the dead " +
+			"ones are worse.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A3Wrecks);
+		if (.@found < 4) {
+			mes "You've found " + .@found + " of the 4 nameboards. Keep looking.";
+			close;
+		}
+		completequest 93007;
+		mes "All four ships named. The families will know, and the salvage rights are mine. Here's your share, and a " +
+			"Socket Shard from the Saltpenny's strongbox.";
+		getexp 200000, 140000;
+		Zeny += 60000;
+		getitem 60008, 1;	// Socket Shard
+		close;
+	default:
+		mes "I've written to every family. Some wrote back. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93007) == -1 && BaseLevel >= 63";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93007) == 1 && A3Wrecks == 15";
+	end;
+}
+
+-	script	Shipwreck	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(93007) != 1) {
+		mes "Broken planks and a split cargo crate, washed up from some wreck.";
+		close;
+	}
+	setarray .@ship$, "the Gull's Wing", "the Merry Widow", "the Lantern Queen", "the Saltpenny";
+	if (A3Wrecks & 1 << .@bit) {
+		mes "You've already taken the nameboard of " + .@ship$[.@bit] + ".";
+		close;
+	}
+	A3Wrecks |= 1 << .@bit;
+	questinfo_refresh;	// the Wreck Diver's marker, on the same map as two of the wrecks
+	mes "Broken planks and a split cargo crate, washed up from some wreck. Under the planks you find the ship's " +
+		"nameboard: " + .@ship$[.@bit] + ".";
+	dispbottom "Nameboards found: " + callfunc("F_BitCount", A3Wrecks) + " of 4.";
+	close;
+}
+
+a3_fild05,54,150,4	duplicate(Shipwreck)	Shipwreck#0	4_WOODBOX
+a3_fild05,300,330,4	duplicate(Shipwreck)	Shipwreck#1	4_WOODBOX
+a3_cove,150,150,4	duplicate(Shipwreck)	Shipwreck#2	4_WOODBOX
+a3_isle,82,78,4	duplicate(Shipwreck)	Shipwreck#3	4_WOODBOX
+
+//===== The Drowned Hymns ====================================
+// A hymn stone on the Drowned Isle and on each of the Drowned Temple's two floors (bits 0 to 2 of A3Hymns, the number
+// after each stone's #). Each gives one word of the reliquary's seal and a hint at that word's place in the order;
+// the reliquary, in the Tyrant's Throne, opens only for the three words in order.
+
+a3_isle,152,45,4	script	Pilgrim	4_M_OLDFRIAR,{
+	mes "[Pilgrim]";
+	switch (checkquest(93008)) {
+	case -1:
+		mes "My order kept a temple on this isle before the sea took it and the Tyrant took the sea. Our hymns are " +
+			"still carved on the old stones, if anyone can reach them.";
+		mes "There's one here on the isle and one on each floor of the temple. Together they're the words that open " +
+			"our reliquary, below the Tyrant's throne.";
+		mes "^777777(Suits about level 68 to 72.)^000000";
+		next;
+		if (select("I'll read them:Not now") == 2)
+			close;
+		setquest 93008;
+		mes "[Pilgrim]";
+		mes "Whatever the reliquary holds, keep it. I only want to know it's safe from him.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A3Hymns);
+		if (.@found < 3) {
+			mes "You've read " + .@found + " of the 3 hymn stones: one here on the isle and one on each floor of the " +
+				"temple.";
+			close;
+		}
+		mes "All three words! Speak them in their order at the reliquary below the Tyrant's throne.";
+		close;
+	default:
+		mes "The reliquary is open and the hymns are sung again. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93008) == -1 && BaseLevel >= 68";
+	end;
+}
+
+-	script	HymnStone	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(93008) != 1) {
+		mes "A stone carved with lines of verse, crusted with salt.";
+		close;
+	}
+	if (A3Hymns & 1 << .@bit) {
+		mes "You've already read this hymn.";
+		close;
+	}
+	A3Hymns |= 1 << .@bit;
+	mes "A stone carved with lines of verse, crusted with salt. You scrape it clean and read:";
+	switch (.@bit) {
+	case 0:
+		mes "^555555\"Before all things the Tide, that carried the faithful to the isle and will carry them " +
+			"home.\"^000000";
+		break;
+	case 1:
+		mes "^555555\"After the Tide the Salt, that keeps what the sea gives, as the shore comes after the " +
+			"wave.\"^000000";
+		break;
+	default:
+		mes "^555555\"Last of all the Silence, when the singing ends. Speak the three below the throne, each in its " +
+			"place.\"^000000";
+		break;
+	}
+	dispbottom "Hymn stones read: " + callfunc("F_BitCount", A3Hymns) + " of 3.";
+	close;
+}
+
+a3_isle,150,200,4	duplicate(HymnStone)	Hymn Stone#0	2_BOARD1
+a3_dun01,150,138,4	duplicate(HymnStone)	Hymn Stone#1	2_BOARD1
+a3_dun02,106,110,4	duplicate(HymnStone)	Hymn Stone#2	2_BOARD1
+
+a3_dun03,170,30,4	script	Reliquary	4_TREASURE_BOX,{
+	if (checkquest(93008) != 1 || A3Hymns != 7) {
+		mes "A silver reliquary, sealed shut. Three words are worn into its lid, too faint to read.";
+		close;
+	}
+	mes "A silver reliquary, sealed shut. Three words are worn into its lid, too faint to read. You speak:";
+	next;
+	switch (select("Salt, Tide, Silence:Tide, Salt, Silence:Silence, Tide, Salt:Tide, Silence, Salt:Say nothing")) {
+	case 2:
+		break;
+	case 5:
+		close;
+	default:
+		mes "The seal stays shut. You must have the words in the wrong order.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "The seal gives, but you're carrying too much to take what's inside. Make some room and come back.";
+		close;
+	}
+	completequest 93008;
+	mes "The seal gives with a sound like a breaking wave. Inside lies the order's last treasure.";
+	callfunc "F_QuestReward", 93008, 64, 72;
+	getexp 450000, 300000;
+	Zeny += 40000;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93008) == 1 && A3Hymns == 7";
+	end;
+}
