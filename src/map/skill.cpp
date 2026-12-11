@@ -10656,6 +10656,7 @@ void skill_weaponrefine( map_session_data& sd, int32 idx ){
 				per += 10;
 			else
 				per += (((int32)sd.status.job_level)-50)/2; //Updated per the new kro descriptions. [Skotlex]
+			per += static_cast<int32>( pc_readreg2( &sd, HALL_REFINE_VAR ) );
 
 			pc_delitem(&sd, i, 1, 0, 0, LOG_TYPE_OTHER);
 			if (per > rnd() % 100) {
@@ -13014,6 +13015,7 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 				// Baby classes receive a 30% penalty for these skills
 				if (sd->class_&JOBL_BABY)
 					make_per = (make_per * 70) / 100;
+				make_per += static_cast<int32>( pc_readreg2( sd, HALL_BREW_VAR ) ) * 100;
 				break;
 			case SA_CREATECON: // Elemental Converter Creation
 				make_per = 100000; // should be 100% success rate
@@ -13237,6 +13239,7 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 		// Baby classes receive a 30% penalty when the target item is a weapon
 		if (sd->class_&JOBL_BABY)
 			make_per = (make_per * 70) / 100;
+		make_per += static_cast<int32>( pc_readreg2( sd, HALL_FORGE_VAR ) ) * 100;
 	}
 
 	if (make_per < 1) make_per = 1;

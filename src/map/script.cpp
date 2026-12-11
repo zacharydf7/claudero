@@ -9724,7 +9724,7 @@ BUILDIN_FUNC(getequippercentrefinery)
 			return SCRIPT_CMD_SUCCESS;
 		}
 
-		script_pushint( st, cost->chance / 100 );
+		script_pushint( st, std::min<int64>( cost->chance / 100 + pc_readreg2( sd, HALL_REFINE_VAR ), 100 ) );
 	}
 	else
 		script_pushint(st,0);

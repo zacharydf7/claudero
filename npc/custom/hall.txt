@@ -23,20 +23,20 @@ OnInit:
 	// Supplies for each level, 1 to 20
 	setarray .Cost, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000, 5000, 6200, 7600, 9200, 11000, 13000,
 		15500, 18500, 22000, 26000;
-	// The bonuses, by name. In .Text$, # is the amount. Those marked (coming soon) are counted but do nothing yet.
+	// The bonuses, by name. In .Text$, # is the amount.
 	// OnPCStatCalcEvent and the F_HallTotal calls use their positions, so new ones go at the end.
 	setarray .Stat$, "STR", "AGI", "VIT", "INT", "DEX", "LUK", "ATK", "MATK", "CRIT", "HIT", "REFINE", "FORGE",
 		"POTION", "REGEN", "BREW", "POISON", "BLEED", "CURSE", "STUN", "FREEZE", "STONE", "SILENCE", "SLEEP", "HP",
 		"MELEE", "RANGED", "MONSTER", "PD", "SPCOST", "CAST", "HEAL", "CARD", "WEIGHT", "FIND", "STEAL", "TAB",
 		"UNBREAKW", "UNBREAKA", "OVERFLOW";
 	setarray .Text$, "+# STR", "+# AGI", "+# VIT", "+# INT", "+# DEX", "+# LUK", "+#% ATK", "+#% MATK",
-		"+#% critical damage", "+# HIT", "+#% refine success (coming soon)", "+#% forging success (coming soon)",
-		"+#% potion healing", "+#% HP and SP regen", "+#% Prepare Potion success (coming soon)",
+		"+#% critical damage", "+# HIT", "+#% refine success", "+#% forging success", "+#% potion healing",
+		"+#% HP and SP regen", "+#% Prepare Potion success",
 		"+#% poison resistance", "+#% bleeding resistance", "+#% curse resistance", "+#% stun resistance",
 		"+#% freeze resistance", "+#% stone curse resistance", "+#% silence resistance", "+#% sleep resistance",
 		"+#% Max HP", "-#% melee damage taken", "-#% ranged damage taken", "-#% damage taken from monsters",
 		"+# Perfect Dodge", "-#% SP cost", "-#% cast time", "+#% heal power", "+#% card drop chance",
-		"+# weight limit", "+#% Item Find", "+#% Steal success (coming soon)", "+# storage tab(s)",
+		"+# weight limit", "+#% Item Find", "+#% Steal success", "+# storage tab(s)",
 		"Weapon can't break", "Armor can't break", "Supplies past level 20 pay out as shards";
 	.Stats = getarraysize(.Stat$);
 	// .Level$[<building> * 20 + <level> - 1]: the level's bonuses, "<name> <amount>" separated by |.
@@ -120,6 +120,10 @@ OnPCStatCalcEvent:
 		for (.@s = 0; .@s < .Stats; .@s++)
 			.@t[.@s] += .Tot[.@at + .@s];
 	}
+	// The engine reads these when it rolls refining, forging and Prepare Potion (HALL_*_VAR in src/map/pc.hpp).
+	@HallRefine = .@t[10];
+	@HallForge = .@t[11];
+	@HallBrew = .@t[14];
 	if (!getarraysize(.@t))
 		end;
 	setarray .@stat, bStr, bAgi, bVit, bInt, bDex, bLuk;
@@ -144,6 +148,7 @@ OnPCStatCalcEvent:
 	bonus bCastrate, -.@t[29];
 	bonus bHealPower, .@t[30];
 	bonus bAddMaxWeight, .@t[32] * 10;	// in tenths
+	bonus bAddStealRate, .@t[34];
 	if (.@t[36])
 		bonus bUnbreakableWeapon;
 	if (.@t[37])

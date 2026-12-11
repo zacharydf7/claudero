@@ -64,6 +64,11 @@ class MapGuild;
 #define ATTENDANCE_DATE_VAR "#AttendanceDate"
 #define ATTENDANCE_COUNT_VAR "#AttendanceCounter"
 #define ACHIEVEMENTLEVEL "AchievementLevel"
+// The Guild Hall's refine, forging and Prepare Potion success bonuses in whole percent, set by npc/custom/hall.txt on
+// each stat recalculation
+#define HALL_REFINE_VAR "@HallRefine"
+#define HALL_FORGE_VAR "@HallForge"
+#define HALL_BREW_VAR "@HallBrew"
 
 //Total number of classes (for data storage)
 #define CLASS_COUNT (JOB_MAX - JOB_NOVICE_HIGH + JOB_MAX_BASIC)
