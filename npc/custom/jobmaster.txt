@@ -377,6 +377,7 @@ function	Confirm_Change	{
 		mes "Unknown Class Error.";
 		close;
 	}
+	callfunc "F_TrainingWarn", .@class;
 	mes "Do you want to change into ^0055FF"+jobname(.@class)+"^000000 class?";
 	.@job_option$ = " ~ Change into ^0055FF"+jobname(.@class)+"^000000 class";
 	if( .@class == Job_Novice_High)

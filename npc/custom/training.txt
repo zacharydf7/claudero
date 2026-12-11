@@ -1,0 +1,125 @@
+//===== Full training ========================================
+//= A character that leaves its first class at job level 50 keeps that class's job bonus stats for good, through its
+//= second class and rebirth, along with a small bonus in the class's flavor (DESIGN.md, "Progression"). Doing the same
+//= with the transcendent first class adds the flavor bonus a second time; the stats don't double, since both first
+//= classes have the same job bonus.
+//=
+//= The engine records the job level at which a character left its first class in jobchange_level, and keeps it through
+//= rebirth until the next second class, so characters that changed jobs before this script existed get the bonus too,
+//= at their next login. A character already in its transcendent second class is credited only for its transcendent
+//= first class. JobTrained holds a bit for each first class left at job 50 (1 for the first one, 2 for the
+//= transcendent one) and JobTrainedCls the class, since a High Novice no longer shows it. OnPCStatCalcEvent runs
+//= without an NPC, so it reads only these and the $@Train arrays.
+//============================================================
+
+-	script	Training	-1,{
+	end;
+
+OnInit:
+	// Each first class's job bonus at job level 50 (db/pre-re/job_stats.yml), EAJ_SWORDMAN (1) to EAJ_TAEKWON (7), as
+	// STR, AGI, VIT, INT, DEX and LUK starting at index class * 6.
+	setarray $@TrainStat[6], 7, 2, 4, 0, 3, 2,	// Swordman
+		0, 4, 0, 8, 3, 3,	// Mage
+		3, 3, 1, 2, 7, 2,	// Archer
+		3, 2, 3, 3, 3, 4,	// Acolyte
+		5, 1, 4, 1, 5, 2,	// Merchant
+		4, 4, 2, 1, 4, 3,	// Thief
+		6, 6, 0, 0, 6, 0;	// Taekwon
+	// Text for each class's flavor bonus, indexed by class. OnPCStatCalcEvent applies the bonuses, so keep the two in
+	// step.
+	setarray $@TrainBonus$[1], "Max HP +3%", "MATK +3%", "ranged physical damage +3%", "Max SP +3%", "ATK +3%",
+		"FLEE +5", "ASPD +3%";
+	end;
+
+// Mastery's OnPCLoginEvent recalculates stats once the character variables are in.
+OnPCLoginEvent:
+OnPCJobChangeEvent:
+	callsub S_Check;
+	end;
+
+// Marks the first class this character left at job level 50 once it's in a second class, or, for a character
+// reborn before this script existed, once it's reborn.
+S_Check:
+	if (jobchange_level < 50)
+		return;
+	.@eac = eaclass();
+	if (.@eac & EAJL_2) {
+		.@cls = .@eac & EAJ_BASEMASK;
+		.@bit = (.@eac & EAJL_UPPER) ? 2 : 1;
+	} else if (.@eac & EAJL_UPPER) {
+		.@cls = eaclass(lastJob) & EAJ_BASEMASK;
+		.@bit = 1;
+	} else
+		return;
+	if (.@cls < EAJ_SWORDMAN || .@cls > EAJ_TAEKWON)
+		return;
+	if (JobTrained & .@bit)
+		return;
+	.@kept$ = callfunc("F_TrainingText", .@cls);
+	JobTrained |= .@bit;
+	JobTrainedCls = .@cls;
+	announce "You left " + jobname(roclass(.@cls)) + " fully trained, so you keep " + .@kept$ + " for good.", bc_self,
+		0xFFD700;
+	specialeffect2 EF_LEVEL99;
+	recalculatestat;
+	return;
+
+OnPCStatCalcEvent:
+	if (!JobTrained)
+		end;
+	.@cls = JobTrainedCls;
+	setarray .@stat, bStr, bAgi, bVit, bInt, bDex, bLuk;
+	for (.@i = 0; .@i < 6; .@i++)
+		bonus .@stat[.@i], $@TrainStat[.@cls * 6 + .@i];
+	.@n = (JobTrained & 1) + (JobTrained & 2) / 2;
+	switch (.@cls) {
+	case EAJ_SWORDMAN:
+		bonus bMaxHPrate, 3 * .@n;
+		break;
+	case EAJ_MAGE:
+		bonus bMatkRate, 3 * .@n;
+		break;
+	case EAJ_ARCHER:
+		bonus bLongAtkRate, 3 * .@n;
+		break;
+	case EAJ_ACOLYTE:
+		bonus bMaxSPrate, 3 * .@n;
+		break;
+	case EAJ_MERCHANT:
+		bonus bAtkRate, 3 * .@n;
+		break;
+	case EAJ_THIEF:
+		bonus bFlee, 5 * .@n;
+		break;
+	case EAJ_TAEKWON:
+		bonus bAspdRate, 3 * .@n;
+		break;
+	}
+	end;
+}
+
+// F_TrainingText(<class>): what leaving the first class <class> (EAJ_SWORDMAN to EAJ_TAEKWON) at job level 50 keeps,
+// as "STR +7, AGI +2, ... and Max HP +3%", or only "another Max HP +3%" once the first one counted.
+function	script	F_TrainingText	{
+	if (JobTrained & 1)
+		return "another " + $@TrainBonus$[getarg(0)];
+	setarray .@name$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
+	for (.@i = 0; .@i < 6; .@i++) {
+		.@v = $@TrainStat[getarg(0) * 6 + .@i];
+		if (.@v)
+			.@text$ = .@text$ + .@name$[.@i] + " +" + .@v + ", ";
+	}
+	return .@text$ + "and " + $@TrainBonus$[getarg(0)];
+}
+
+// F_TrainingWarn(<class>): before a first class below job level 50 changes into the second class <class>, the Job
+// Master says what waiting for job 50 would keep.
+function	script	F_TrainingWarn	{
+	if (eaclass() & EAJL_2 || JobLevel >= 50 || !(eaclass(getarg(0)) & EAJL_2))
+		return;
+	.@cls = eaclass() & EAJ_BASEMASK;
+	if (.@cls < EAJ_SWORDMAN || .@cls > EAJ_TAEKWON)
+		return;
+	mes "If you wait until job level 50, you'll keep " + callfunc("F_TrainingText", .@cls) + " for good.";
+	return;
+}

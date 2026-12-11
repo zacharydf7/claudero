@@ -442,6 +442,12 @@ in depth; a few starting points:
 
 ### Progression
 
+- Full training (npc/custom/training.txt): a character that leaves its first class at job level 50 rather than 40
+  keeps that class's job bonus stats for good, through its second class and rebirth (18 stat points, such as a
+  Swordman's STR +7, AGI +2, VIT +4, DEX +3 and LUK +2), plus a bonus in the class's flavor: Swordman Max HP +3%, Mage
+  MATK +3%, Archer ranged physical damage +3%, Acolyte Max SP +3%, Merchant ATK +3%, Thief FLEE +5, Taekwon ASPD +3%.
+  Doing the same with the transcendent first class adds the flavor bonus a second time. Before a first class below
+  job 50 changes jobs, the Job Master says what waiting for job 50 would keep.
 - Paragon levels after 99, like Diablo 4's Paragon board or Path of Exile's Atlas tree: experience past the cap keeps
   filling a bar, and each fill gives a point to spend at an NPC on small permanent bonuses in branches that build to
   keystones (Critical damage, more Critical damage, then crits restore SP).
