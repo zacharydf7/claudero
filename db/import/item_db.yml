@@ -1568,6 +1568,45 @@ Body:
     Script: |
       bonus2 bSubEle,Ele_Poison,30;
       bonus2 bAddEffWhenHit,Eff_Poison,500;
+  - Id: 4812
+    AegisName: Lucky_Hare_Card
+    Name: Lucky Hare Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee2,3;
+  - Id: 4813
+    AegisName: Old_Tusker_Card
+    Name: Old Tusker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHP,400;
+      bonus bVit,2;
+  - Id: 4814
+    AegisName: Briar_Matron_Card
+    Name: Briar Matron Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Insect,20;
+      bonus3 bAutoSpellWhenHit,"AL_DECAGI",3,50;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

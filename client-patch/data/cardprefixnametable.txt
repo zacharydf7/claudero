@@ -1643,3 +1643,6 @@
 4809#Burrowing#
 4810#Nimble#
 4811#Briar#
+4812#Fortunate#
+4813#Tusked#
+4814#Snaring#

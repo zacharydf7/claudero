@@ -6892,3 +6892,151 @@ Body:
       - Item: Briar_Spider_Card
         Rate: 1
         StealProtected: true
+  # Greenwood Road's rare monsters and boss (npc/custom/act1.txt). The Lucky Hare carries treasure and teleports away
+  # when hit; the Old Tusker, a great boar, calls two Hedge Piglets at half HP; and the Briar Matron, the road's boss,
+  # webs its prey and brings Briar Spiders (mob_skill_db.txt).
+  - Id: 31128
+    AegisName: A1_LUCKY_HARE
+    Name: Lucky Hare
+    Level: 10
+    Hp: 400
+    BaseExp: 150
+    JobExp: 100
+    Attack: 15
+    Attack2: 20
+    Defense: 5
+    MagicDefense: 20
+    Str: 5
+    Agi: 40
+    Vit: 5
+    Int: 10
+    Dex: 20
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1456
+    AttackMotion: 456
+    ClientAttackMotion: 264
+    DamageMotion: 336
+    Ai: 01
+    Drops:
+      - Item: Clover
+        Rate: 5000
+      - Item: Four_Leaf_Clover
+        Rate: 300
+      - Item: Carrot
+        Rate: 2000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 500
+      - Item: Bunny_Band
+        Rate: 50
+      - Item: Lucky_Hare_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31129
+    AegisName: A1_OLD_TUSKER
+    Name: Old Tusker
+    Level: 14
+    Hp: 1800
+    BaseExp: 220
+    JobExp: 150
+    Attack: 55
+    Attack2: 75
+    Defense: 15
+    MagicDefense: 5
+    Str: 30
+    Agi: 15
+    Vit: 40
+    Int: 5
+    Dex: 25
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1960
+    AttackMotion: 960
+    ClientAttackMotion: 192
+    DamageMotion: 384
+    Ai: 03
+    Drops:
+      - Item: Wild_Boar's_Mane
+        Rate: 6000
+      - Item: Greenwood_Twig
+        Rate: 2000
+      - Item: Grape
+        Rate: 1000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Old_Tusker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31130
+    AegisName: A1_BRIAR_MATRON
+    Name: Briar Matron
+    Level: 16
+    Hp: 4500
+    BaseExp: 450
+    JobExp: 300
+    Attack: 60
+    Attack2: 85
+    Defense: 20
+    MagicDefense: 10
+    Str: 30
+    Agi: 20
+    Vit: 30
+    Int: 15
+    Dex: 35
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1792
+    AttackMotion: 792
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Briar_Silk
+        Rate: 5000
+      - Item: Spiderweb
+        Rate: 5000
+      - Item: Short_Leg
+        Rate: 3000
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Boots_
+        Rate: 50
+      - Item: Briar_Matron_Card
+        Rate: 1
+        StealProtected: true

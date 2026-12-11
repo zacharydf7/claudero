@@ -188,8 +188,11 @@ to the next, so a new player always knows where to go and never has to look up a
   forest road: Dew Slimes, Clover Grubs, Hedge Piglets, Dust Moths, Brook Toads, Thornback Beetles, Nettle Wasps,
   Roadside Cutpurses, Burrow Moles, Grove Monkeys and Briar Spiders. Piglets, beetles, wasps, cutpurses and monkeys come
   to the aid of their own kind; slimes, cutpurses and monkeys pick up loot; moles hide when hurt; and the spiders attack
-  on sight. Each has a card of its own. The road's monsters also drop Greenwood Twigs, Nettle Stingers and Briar Silk,
-  which an Archer can turn into arrows with Arrow Crafting.
+  on sight. Two rare monsters respawn slowly: the Lucky Hare, which carries treasure and teleports away when hit, and
+  the Old Tusker, a great boar that calls Hedge Piglets at half HP. The road's boss, the Briar Matron, comes every 45 to
+  60 minutes, webs its prey and brings Briar Spiders. Every one of them, the rare monsters and the boss included, has a
+  card of its own. The road's monsters also drop Greenwood Twigs, Nettle Stingers and Briar Silk, which an Archer can
+  turn into arrows with Arrow Crafting.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
@@ -449,9 +452,9 @@ in depth; a few starting points:
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss, side-quest boss and Haunted Woods boss the account has killed, each adding +1% damage against its
-  race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and Prepare Potion bonuses come
-  from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
+  every act boss, side-quest boss and field boss (the Haunted Woods' and Greenwood Road's) the account has killed, each
+  adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
+  Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror

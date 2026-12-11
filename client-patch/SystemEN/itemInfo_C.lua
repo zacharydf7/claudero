@@ -14491,4 +14491,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4812] = {
+		unidentifiedDisplayName = "Lucky Hare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +2", "Perfect Dodge +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lucky Hare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +2", "Perfect Dodge +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4813] = {
+		unidentifiedDisplayName = "Old Tusker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +400", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Old Tusker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +400", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4814] = {
+		unidentifiedDisplayName = "Briar Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Insect monsters -20%", "When hit, 5% chance to cast Decrease AGI Lv 3 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Briar Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Insect monsters -20%", "When hit, 5% chance to cast Decrease AGI Lv 3 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

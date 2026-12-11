@@ -454,3 +454,11 @@
 31125,Burrow Mole@TF_HIDING,attack,51,1,500,0,30000,no,self,myhpltmaxrate,30,,,,,,,
 31126,Grove Monkey@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,2,,,,,,1009
 31127,Briar Spider@NPC_POISON,attack,176,2,1000,0,5000,no,target,always,0,,,,,,,
+// Greenwood Road's rare monsters and boss (npc/custom/act1.txt)
+31128,Lucky Hare@AL_TELEPORT,attack,26,1,3000,0,5000,no,self,myhpltmaxrate,99,,,,,,,
+31128,Lucky Hare@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,99,,,,,,,
+31129,Old Tusker@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
+31129,Old Tusker@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31119,,,,,,
+31130,Briar Matron@NPC_POISON,attack,176,3,1000,0,5000,no,target,always,0,,,,,,,
+31130,Briar Matron@PF_SPIDERWEB,attack,405,1,1500,0,10000,yes,target,always,0,,,,,,,
+31130,Briar Matron@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31127,,,,,,

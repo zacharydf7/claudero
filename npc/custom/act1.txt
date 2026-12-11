@@ -80,6 +80,8 @@ a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
 // Greenwood Road (1-12): its own monsters (db/import/mob_db.yml). Hedge Piglets, Thornback Beetles, Nettle Wasps,
 // Roadside Cutpurses and Grove Monkeys come to the aid of their own kind; Dew Slimes, cutpurses and monkeys pick up
 // loot; and the Briar Spiders attack on sight.
+// Two rare ones respawn slowly: the Lucky Hare every 30 to 50 minutes and the Old Tusker every 20 to 30. The
+// road's boss, the Briar Matron, comes every 45 to 60 minutes.
 // The official monsters that drop the fusion cards (fusion.txt) moved to the Memory Rift.
 a1_fild01,0,0	monster	Dew Slime	31117,30
 a1_fild01,0,0	monster	Clover Grub	31118,25
@@ -92,6 +94,9 @@ a1_fild01,0,0	monster	Roadside Cutpurse	31124,12
 a1_fild01,0,0	monster	Burrow Mole	31125,15
 a1_fild01,0,0	monster	Grove Monkey	31126,12
 a1_fild01,0,0	monster	Briar Spider	31127,10
+a1_fild01,0,0	monster	Lucky Hare	31128,1,1800000,1200000
+a1_fild01,0,0	monster	Old Tusker	31129,1,1200000,600000
+a1_fild01,0,0	boss_monster	Briar Matron	31130,1,2700000,900000
 
 // Spore Hollow (12-19)
 a1_fild02,0,0	monster	Spore	1014,40

@@ -412,3 +412,9 @@ Body:
     Sprite: YOYO
   - Mob: A1_BRIAR_SPIDER
     Sprite: ARGOS
+  - Mob: A1_LUCKY_HARE
+    Sprite: LUNATIC
+  - Mob: A1_OLD_TUSKER
+    Sprite: SAVAGE
+  - Mob: A1_BRIAR_MATRON
+    Sprite: ARGIOPE
