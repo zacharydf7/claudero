@@ -133,6 +133,8 @@ Body:
     Sprite: SMOKIE
   - Mob: A1_GRAVE_WARDEN
     Sprite: WRAITH
+  - Mob: A1_ROOTMOTHER
+    Sprite: DRYAD
   - Mob: A2_EMBALMER
     Sprite: ANCIENT_MUMMY
   - Mob: A2_HIVE_MOTHER

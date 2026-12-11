@@ -93,6 +93,8 @@ CLONES = [
     ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
     # The Guild Hall (npc/custom/hall.txt): a War of Emperium castle, never used for sieges under this name.
     ("guild_hall", "prtg_cas05", "Guild Hall", None),
+    # Act 1's repeatable instance (npc/custom/act1_instance.txt): flooded caverns under the Rotwood Den.
+    ("a1_deep", "orcsdun02", "Rotwood Depths", 127),  # Mystic Haze, like the Rotwood Den
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

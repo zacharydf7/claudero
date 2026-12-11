@@ -1,0 +1,446 @@
+//===== Rotwood Depths =======================================
+//= Act 1's repeatable instance: a private copy of the flooded caverns under the Rotwood Den (a1_deep, a copy of
+//= orcsdun02 in deploy/maps.py; the instance is in db/import/instance_db.yml) for one player or a party, entered from
+//= the Old Delver in Hunter's Rest. Each run draws one objective, which Delver Rook explains at the entrance:
+//= - Hold the Line: clear four waves around the ward stone, each within .WaveTime seconds.
+//= - Relic Hunt: carry five guarded relics back to Rook within .RelicTime seconds.
+//= - The Braziers: light four braziers in the order Rook gives within .RitualTime seconds. A wrong one calls monsters.
+//= - The Rootmother (db/import/mob_db.yml): kill her. She calls roots at 70% and 40% and speeds up below 25%.
+//= The run starts when a player tells Rook to begin. Monster counts, and the Rootmother's HP, grow by half for each
+//= player beyond the first who is inside when the run starts, up to six players. A clear opens a chest at the entrance
+//= that each player inside can open once: modest EXP, zeny, potions and Shard Dust with a chance at gear, plus a bonus
+//= roll on each character's first .DailyBonus clears a day (A1DeepDay, A1DeepClears): gear with more bonuses and a
+//= chance at a Turmoil or Socket Shard.
+//============================================================
+
+// F_DeepSpawn <x>, <y>, <count>: spawns random swamp monsters around a spot, <count> for one player and more for a
+// party ('Mult). Call it only from an NPC in the instance, since it reads 'Mult and the instance map.
+function	script	F_DeepSpawn	{
+	.@count = getarg(2) * 'Mult / 10;
+	.@map$ = instance_mapname("a1_deep");
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@mob = getelementofarray(getvariableofnpc(.Swamp, "Delver Rook#deep"),
+			rand(getarraysize(getvariableofnpc(.Swamp, "Delver Rook#deep"))));
+		areamonster .@map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, "--ja--", .@mob, 1;
+	}
+	return;
+}
+
+a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
+	mes "[Old Delver]";
+	if (BaseLevel < 15) {
+		mes "There are caverns under the Rotwood Den, half drowned and crawling. Come back at level 15, and I'll " +
+			"lower you down.";
+		close;
+	}
+	.@today = gettime(DT_YYYYMMDD);
+	.@bonus = (A1DeepDay == .@today) ? max(.DailyBonus - A1DeepClears, 0) : .DailyBonus;
+	mes "Under the Rotwood Den the roots go down into flooded caverns. Something new stirs there every time I " +
+		"look.";
+	mes "Go down alone or with your party, and do what Rook asks at the bottom. There's a chest in it for you.";
+	mes "^777777(Suits about level 18 to 30. Your bonus rewards left today: " + .@bonus + ".)^000000";
+	next;
+	if (select("Go down:Not now") == 2)
+		close;
+	.@party = getcharid(1);
+	.@mode = .@party ? IM_PARTY : IM_CHAR;
+	.@id = instance_id(.@mode);
+	// A finished run makes way for a new one once everyone is back up.
+	if (.@id > 0 && getinstancevar('State, .@id) >= 2) {
+		if (getmapusers(instance_mapname("a1_deep", .@id))) {
+			mes "[Old Delver]";
+			mes "Your party's still down there from the last run. Wait for them to climb back up.";
+			close;
+		}
+		instance_destroy .@id;
+		.@id = 0;
+	}
+	if (.@id <= 0) {
+		.@id = instance_create("Rotwood Depths", .@mode, .@party ? .@party : getcharid(0));
+		if (.@id < 0) {
+			mes "[Old Delver]";
+			mes "The rope's tangled. Try again in a moment.";
+			close;
+		}
+	}
+	if (instance_enter("Rotwood Depths", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Old Delver]";
+		mes "The rope's tangled. Try again in a moment.";
+		close;
+	}
+	end;
+
+OnInit:
+	.DailyBonus = 3;
+	end;
+}
+
+// Delver Rook runs the instance: the objective, its timer and the monsters' events.
+a1_deep,25,180,2	script	Delver Rook#deep	4_M_EINMINER,{
+	mes "[Delver Rook]";
+	switch ('State) {
+	case 0:
+		callsub S_Brief;
+		next;
+		if (select("Begin:Wait for the others") == 2)
+			close;
+		if ('State) {
+			mes "[Delver Rook]";
+			mes "Someone already started. Go!";
+			close;
+		}
+		close2;
+		callsub S_Start;
+		end;
+	case 1:
+		.@cid = getcharid(0);
+		if ('Obj == 1 && 'Carry[.@cid]) {
+			'RelicsBack += 'Carry[.@cid];
+			mes "You hand over " + 'Carry[.@cid] + " relic" + ('Carry[.@cid] > 1 ? "s" : "") + ". That makes " +
+				'RelicsBack + " of " + .RelicCount + ".";
+			'Carry[.@cid] = 0;
+			if ('RelicsBack >= .RelicCount) {
+				close2;
+				callsub S_Clear;
+				end;
+			}
+			close;
+		}
+		callsub S_Brief;
+		close;
+	case 2:
+		mes "Well done. The chest by the entrance is yours, and the rope behind me goes back up.";
+		close;
+	default:
+		mes "It didn't go our way this time. Take the rope back up, and the Old Delver will send you down again.";
+		close;
+	}
+
+// S_Brief: explains this run's objective.
+S_Brief:
+	switch ('Obj) {
+	case 0:
+		mes "The ward stone to the southeast keeps the deep things down, and it's failing. Hold it: four waves will " +
+			"come at it, and each must fall within " + .WaveTime + " seconds.";
+		break;
+	case 1:
+		mes "The flood washed old relics all over the caverns, and the swamp things guard them now. Bring me " +
+			.RelicCount + " within " + (.RelicTime / 60) + " minutes.";
+		break;
+	case 2:
+		mes "Four braziers hold the water back. Light them in this order: ^0000FF" + .Rune$['Order[0]] + "^000000, " +
+			"^0000FF" + .Rune$['Order[1]] + "^000000, ^0000FF" + .Rune$['Order[2]] + "^000000, then ^0000FF" +
+			.Rune$['Order[3]] + "^000000. A wrong one wakes the swamp. You have " + (.RitualTime / 60) + " minutes.";
+		break;
+	default:
+		mes "The Rootmother has grown fat on the den's rot. She waits in the far southeast cavern. Cut her down.";
+	}
+	return;
+
+// S_Start: starts the run for everyone inside.
+S_Start:
+	'State = 1;
+	'Mult = 10 + 5 * (min(getmapusers(instance_mapname("a1_deep")), 6) - 1);	// tenths
+	.@map$ = instance_mapname("a1_deep");
+	.@event$ = instance_npcname("Delver Rook#deep") + "::OnRunMobDead";
+	switch ('Obj) {
+	case 0:
+		enablenpc instance_npcname("Ward Stone#deep");
+		'Wave = 0;
+		callsub S_Wave;
+		break;
+	case 1:
+		// Five of the ten relics, each with a few guards
+		for (.@i = 0; .@i < 10; .@i++)
+			.@pick[.@i] = .@i;
+		for (.@i = 0; .@i < .RelicCount; .@i++) {
+			.@j = .@i + rand(10 - .@i);
+			.@k = .@pick[.@i];
+			.@pick[.@i] = .@pick[.@j];
+			.@pick[.@j] = .@k;
+			.@n$ = instance_npcname("Sunken Relic#" + .@pick[.@i]);
+			enablenpc .@n$;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
+			callfunc "F_DeepSpawn", .@x, .@y, 3;
+		}
+		'EndTime = gettimetick(2) + .RelicTime;
+		areamonster .@map$, 0, 0, 0, 0, "--ja--", .Swamp[rand(getarraysize(.Swamp))], 15 * 'Mult / 10;
+		break;
+	case 2:
+		for (.@i = 0; .@i < 4; .@i++) {
+			.@n$ = instance_npcname("Brazier#" + .@i);
+			enablenpc .@n$;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
+			callfunc "F_DeepSpawn", .@x, .@y, 3;
+		}
+		'Step = 0;
+		'EndTime = gettimetick(2) + .RitualTime;
+		areamonster .@map$, 0, 0, 0, 0, "--ja--", .Swamp[rand(getarraysize(.Swamp))], 15 * 'Mult / 10;
+		break;
+	default:
+		monster .@map$, .BossX, .BossY, "--ja--", 31083, 1, .@event$, Size_Large;
+		'Boss = $@mobid[0];
+		getunitdata 'Boss, .@b;
+		.@hp = .@b[UMOB_MAXHP] * 'Mult / 10;
+		setunitdata 'Boss, UMOB_MAXHP, .@hp;
+		setunitdata 'Boss, UMOB_HP, .@hp;
+		'Roots = 0;
+		'EndTime = 0;
+	}
+	instance_announce 0, "Delver Rook: Go! " + .Goal$['Obj], bc_map, "0xFFFF00";
+	initnpctimer;
+	return;
+
+// S_Wave: sends the next wave at the ward stone.
+S_Wave:
+	'Wave++;
+	'EndTime = gettimetick(2) + .WaveTime;
+	.@event$ = instance_npcname("Delver Rook#deep") + "::OnRunMobDead";
+	.@map$ = instance_mapname("a1_deep");
+	.@first = ('Wave - 1) * 2;
+	for (.@i = .@first; .@i < .@first + 2; .@i++)
+		areamonster .@map$, .WardX - 6, .WardY - 6, .WardX + 6, .WardY + 6, "--ja--", .WaveMob[.@i],
+			.WaveCount[.@i] * 'Mult / 10, .@event$;
+	instance_announce 0, "Wave " + 'Wave + " of 4 is coming! " + .WaveTime + " seconds to clear it.", bc_map,
+		"0xFFFF00";
+	return;
+
+// S_Clear: the run is won.
+S_Clear:
+	stopnpctimer;
+	'State = 2;
+	enablenpc instance_npcname("Depths Chest#deep");
+	instance_announce 0, "Delver Rook: Done! Each of you can take a share from the chest by the entrance.", bc_map,
+		"0x00FF00";
+	return;
+
+// S_Fail "<why>": the run is lost.
+S_Fail:
+	stopnpctimer;
+	'State = 3;
+	killmonster instance_mapname("a1_deep"), "All";
+	instance_announce 0, "Delver Rook: " + getarg(0) + " Take the rope up and try again.", bc_map, "0xFF6666";
+	return;
+
+OnRunMobDead:
+	if ('State != 1)
+		end;
+	if ('Obj == 0) {
+		if (mobcount(instance_mapname("a1_deep"), instance_npcname("Delver Rook#deep") + "::OnRunMobDead"))
+			end;
+		if ('Wave < 4)
+			callsub S_Wave;
+		else
+			callsub S_Clear;
+		end;
+	}
+	// Only the Rootmother carries this event in her run.
+	if ('Obj == 3)
+		callsub S_Clear;
+	end;
+
+OnRitualDone:
+	if ('State == 1)
+		callsub S_Clear;
+	end;
+
+// Every 2 seconds while a run is on: its time limit, and the Rootmother's roots and rage.
+OnTimer2000:
+	if ('State != 1)
+		end;
+	if ('EndTime && gettimetick(2) > 'EndTime) {
+		callsub S_Fail, ('Obj == 0 ? "The wave broke through the ward." : "We ran out of time.");
+		end;
+	}
+	if ('Obj == 3 && unitexists('Boss)) {
+		getunitdata 'Boss, .@b;
+		.@pct = .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP];
+		if ('Roots < 2 && .@pct <= (70 - 30 * 'Roots)) {
+			'Roots++;
+			unittalk 'Boss, "Rootmother : Roots, rise!";
+			callfunc "F_DeepSpawn", .@b[UMOB_X], .@b[UMOB_Y], 3;
+		}
+		if (!'Raged && .@pct <= 25) {
+			'Raged = 1;
+			unittalk 'Boss, "Rootmother : You will feed the deep!";
+			setunitdata 'Boss, UMOB_ADELAY, .@b[UMOB_ADELAY] * 2 / 3;
+			setunitdata 'Boss, UMOB_SPEED, .@b[UMOB_SPEED] * 2 / 3;
+		}
+	}
+	initnpctimer;
+	end;
+
+OnInstanceInit:
+	'Obj = rand(4);
+	'State = 0;
+	// The braziers' order, shuffled
+	for (.@i = 0; .@i < 4; .@i++)
+		'Order[.@i] = .@i;
+	for (.@i = 3; .@i > 0; .@i--) {
+		.@j = rand(.@i + 1);
+		.@k = 'Order[.@i];
+		'Order[.@i] = 'Order[.@j];
+		'Order[.@j] = .@k;
+	}
+	end;
+
+OnInit:
+	.WaveTime = 100;
+	.RelicTime = 600;
+	.RelicCount = 5;
+	.RitualTime = 720;
+	.WardX = 60;
+	.WardY = 141;
+	.BossX = 177;
+	.BossY = 24;
+	setarray .Rune$, "Moon", "Root", "Fang", "Ash";
+	setarray .Goal$, "Hold the ward stone!", "Bring back " + .RelicCount + " relics!", "Light the braziers in order!",
+		"Kill the Rootmother!";
+	// Swamp Alligator, Viper, Parasite, Merman and Arclouze, and the Haunted Woods' Mantis
+	setarray .Swamp, 31007, 31008, 31009, 31010, 31011, 1139;
+	// Two kinds per wave: Arclouze and Viper, Parasite and Smokie, Alligator and Mantis, Merman and Elder Willow
+	setarray .WaveMob, 31011, 31008, 31009, 1056, 31007, 1139, 31010, 1033;
+	setarray .WaveCount, 4, 3, 4, 4, 4, 3, 4, 4;
+	end;
+}
+
+a1_deep,21,188,0	warp	a1_deep_camp	1,1,a1_camp,48,126
+
+// The ward stone, shown for Hold the Line.
+a1_deep,60,141,4	script	Ward Stone#deep	4_ENERGY_BLUE,{
+	mes "[Ward Stone]";
+	mes "Old runes flicker on the stone. Keep the waves off it.";
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The relics, five of which are shown for the Relic Hunt. A player carries the ones they dig out ('Carry, by character,
+// so they're kept through a death, the rope or a relog) until they hand them to Rook; 'Dug marks the ones taken.
+-	script	SunkenRelic	-1,{
+	.@i = atoi(strnpcinfo(2));
+	if ('State != 1 || 'Dug[.@i]) {
+		mes "A hollow in the silt where something used to lie.";
+		close;
+	}
+	mes "A relic from before the flood, half buried in silt.";
+	next;
+	if (select("Dig it out:Leave it") == 2)
+		close;
+	close2;
+	progressbar "ffff00", 3;
+	if ('State != 1 || 'Dug[.@i])
+		end;
+	'Dug[.@i] = 1;
+	.@cid = getcharid(0);
+	'Carry[.@cid]++;
+	.@n = 'Carry[.@cid];
+	disablenpc instance_npcname(strnpcinfo(0));
+	dispbottom "You're carrying " + .@n + " relic" + (.@n > 1 ? "s" : "") + ". Bring " + (.@n > 1 ? "them" : "it") +
+		" to Rook.";
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+a1_deep,177,18,4	duplicate(SunkenRelic)	Sunken Relic#0	4_ENERGY_YELLOW
+a1_deep,33,42,4	duplicate(SunkenRelic)	Sunken Relic#1	4_ENERGY_YELLOW
+a1_deep,162,147,4	duplicate(SunkenRelic)	Sunken Relic#2	4_ENERGY_YELLOW
+a1_deep,105,36,4	duplicate(SunkenRelic)	Sunken Relic#3	4_ENERGY_YELLOW
+a1_deep,36,111,4	duplicate(SunkenRelic)	Sunken Relic#4	4_ENERGY_YELLOW
+a1_deep,99,99,4	duplicate(SunkenRelic)	Sunken Relic#5	4_ENERGY_YELLOW
+a1_deep,96,165,4	duplicate(SunkenRelic)	Sunken Relic#6	4_ENERGY_YELLOW
+a1_deep,69,45,4	duplicate(SunkenRelic)	Sunken Relic#7	4_ENERGY_YELLOW
+a1_deep,42,78,4	duplicate(SunkenRelic)	Sunken Relic#8	4_ENERGY_YELLOW
+a1_deep,63,144,4	duplicate(SunkenRelic)	Sunken Relic#9	4_ENERGY_YELLOW
+
+// The braziers, shown for The Braziers. The number after # is the rune (Rook's .Rune$); 'Order is the order to light
+// them in and 'Step how many are lit.
+-	script	DeepBrazier	-1,{
+	.@rune = atoi(strnpcinfo(2));
+	.@name$ = getelementofarray(getvariableofnpc(.Rune$, "Delver Rook#deep"), .@rune);
+	if ('State != 1 || 'Lit[.@rune]) {
+		mes "The " + .@name$ + " brazier.";
+		close;
+	}
+	mes "A cold brazier carved with the " + .@name$ + " rune.";
+	next;
+	if (select("Light it:Leave it") == 2)
+		close;
+	close2;
+	if ('State != 1 || 'Lit[.@rune])
+		end;
+	if ('Order['Step] != .@rune) {
+		getmapxy(.@m$, .@x, .@y, BL_NPC);
+		instance_announce 0, "The " + .@name$ + " brazier hisses, and the swamp answers! That's the wrong one.",
+			bc_map, "0xFF6666";
+		callfunc "F_DeepSpawn", .@x, .@y, 4;
+		end;
+	}
+	'Lit[.@rune] = 1;
+	'Step++;
+	setnpcdisplay instance_npcname(strnpcinfo(0)), 4_BONFIRE;
+	if ('Step < 4) {
+		instance_announce 0, "The " + .@name$ + " brazier blazes. " + (4 - 'Step) + " to go.", bc_map,
+			"0xFFFF00";
+		end;
+	}
+	donpcevent instance_npcname("Delver Rook#deep") + "::OnRitualDone";
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+a1_deep,60,33,4	duplicate(DeepBrazier)	Brazier#0	4_ENERGY_WHITE
+a1_deep,138,153,4	duplicate(DeepBrazier)	Brazier#1	4_ENERGY_WHITE
+a1_deep,30,108,4	duplicate(DeepBrazier)	Brazier#2	4_ENERGY_WHITE
+a1_deep,90,93,4	duplicate(DeepBrazier)	Brazier#3	4_ENERGY_WHITE
+
+// The chest, opened by a clear. Each player inside takes one share ('Got, by character ID).
+a1_deep,27,176,4	script	Depths Chest#deep	4_TREASURE_BOX,{
+	if ('State != 2)
+		end;
+	mes "[Depths Chest]";
+	if ('Got[getcharid(0)]) {
+		mes "You've taken your share.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your share. Make some room and come back.";
+		close;
+	}
+	'Got[getcharid(0)] = 1;
+	.@today = gettime(DT_YYYYMMDD);
+	if (A1DeepDay != .@today) {
+		A1DeepDay = .@today;
+		A1DeepClears = 0;
+	}
+	A1DeepClears++;
+	mes "Coins, potions and a glint of shard dust, gathered from the flood.";
+	getexp 2500, 1800;
+	Zeny += 3000;
+	getitem 60011, 3;	// Medium Health Potion
+	getitem 60006, 1;	// Shard Dust
+	if (rand(100) < 25)
+		callfunc "F_SideGear", 1;
+	if (A1DeepClears <= getvariableofnpc(.DailyBonus, "Old Delver")) {
+		mes "^0000FFToday's bonus:^000000 a better find at the bottom of the chest.";
+		callfunc "F_SideGear", 2;
+		getitem 60001, 1;	// Awakening Shard
+		if (rand(100) < 10)
+			getitem 60004, 1;	// Turmoil Shard
+		if (rand(100) < 5)
+			getitem 60008, 1;	// Socket Shard
+	}
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}

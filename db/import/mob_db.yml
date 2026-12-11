@@ -1338,6 +1338,50 @@ Body:
         Rate: 100
       - Item: Old_Blue_Box
         Rate: 100
+  # Act 1's instance (npc/custom/act1_instance.txt): the Rootmother, a Dryad grown huge under the Rotwood Den, is one
+  # of its objectives. Her HP grows with the party (the script sets it), she calls roots at 70% and 40%, and she speeds
+  # up below 25%. Heaven's Drive has a long cast, so players can step out of it.
+  - Id: 31083
+    AegisName: A1_ROOTMOTHER
+    Name: Rootmother
+    Level: 28
+    Hp: 9000
+    BaseExp: 900
+    JobExp: 650
+    Attack: 140
+    Attack2: 190
+    Defense: 10
+    MagicDefense: 25
+    Str: 30
+    Agi: 30
+    Vit: 40
+    Int: 45
+    Dex: 55
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1500
+    AttackMotion: 500
+    DamageMotion: 300
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Tree_Root
+        Rate: 5000
+      - Item: Resin
+        Rate: 3000
+      - Item: Wooden_Block
+        Rate: 2000
+      - Item: Elunium
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 100
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts

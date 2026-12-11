@@ -193,6 +193,13 @@ to the next, so a new player always knows where to go and never has to look up a
   per character except the bounty, and the later acts will get their own, harder and better paid. The Herbalist, the
   Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by the waypoints in Spore Hollow, Greenwood
   Road and Wolfrun Hills, so the fields feel lived in.
+- Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
+  Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
+  Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone
+  against four timed waves, carry five guarded relics back to the entrance, light four braziers in a given order, or
+  kill the Rootmother. Monster counts and the boss's HP grow with the party. A clear pays a modest chest per player,
+  about what the same time in the fields would, and each character's first three clears a day add a bonus roll with
+  better gear and a chance at a Turmoil or Socket Shard. There's no lockout.
 - Act 2 is a desert for levels 33 to 56. Once an account has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with

@@ -2699,4 +2699,8 @@ guild_hall.rsw#prtg_cas05.rsw#
 guild_hall.gat#prtg_cas05.gat#
 guild_hall.gnd#prtg_cas05.gnd#
 유저인터페이스\map\guild_hall.bmp#유저인터페이스\map\prtg_cas05.bmp#
+a1_deep.rsw#orcsdun02.rsw#
+a1_deep.gat#orcsdun02.gat#
+a1_deep.gnd#orcsdun02.gnd#
+유저인터페이스\map\a1_deep.bmp#유저인터페이스\map\orcsdun02.bmp#
 // --- End of custom maps ---

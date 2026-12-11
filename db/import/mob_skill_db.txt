@@ -193,6 +193,11 @@
 31081,Den Thief@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,1056,,,,,,
 31082,Grave Warden@NPC_CURSEATTACK,attack,181,1,500,800,5000,no,target,always,0,,,,,,,
 31082,Grave Warden@NPC_UNDEADATTACK,attack,347,1,500,500,5000,no,target,always,0,,,,,,,
+// Act 1's instance: the Rootmother (db/import/mob_db.yml) casts Heaven's Drive slowly enough to dodge.
+31083,Rootmother@WZ_HEAVENDRIVE,attack,91,3,1000,2000,7000,no,target,always,0,,,,,,,
+31083,Rootmother@WZ_HEAVENDRIVE,chase,91,3,1000,2000,7000,no,target,always,0,,,,,,,
+31083,Rootmother@NPC_POISONATTACK,attack,188,3,500,0,4000,yes,target,always,0,,,,,,,
+31083,Rootmother@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
 
 // Act 2's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
 // half HP, except the Sun King, who keeps calling Mummies while he has one or none.
