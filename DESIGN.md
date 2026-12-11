@@ -403,6 +403,15 @@ in depth; a few starting points:
   potions, the map's materials and sometimes gear, boxes or a card, and refills once a day per account. Keys drop from
   any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the Guild Hall shows every map's
   stars and trades three keys for one of the next tier; @stars shows the map you're on.
+- Expeditions (npc/custom/expeditions.txt): an account keeps a crew of up to 12 NPC adventurers at the Expedition
+  Table in the Guild Hall, starting with one Novice, and sends crews of 1 to 3 on 2, 6, 12 or 24-hour missions to
+  the act regions it has reached. Success depends on the crew's levels against the region's, how many suit the region
+  by class, and crew size. The region's materials a crew brings back go straight into the Guild Hall's Supplies, and
+  crews sometimes find keys, gear, boxes or a card; they also earn crew XP (levels 1 to 50; a Novice picks a class at
+  10). Each class and trait has a perk. Events add caches, elites, ambushes, scouted chests or training, and a failure
+  injures the crew for a while. Successes give Legacy XP and open more mission slots (2 to 6). @crew shows the crew.
+  Recruits found in the world, advancement at level 50, backstories, legendary recruits, the MVP sighting event and
+  the Merchant's junk sales come later.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

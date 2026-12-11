@@ -1,0 +1,666 @@
+//===== Expeditions ==========================================
+//= An account's crew of NPC adventurers, sent from the Expedition Table in the Guild Hall on timed missions (2 to 24
+//= real hours) to the act regions the account has reached. The region's materials they bring back go into the Guild
+//= Hall's Supplies (hall.txt) when the hall takes them, and to the bag when it doesn't; they sometimes find keys
+//= (stars.txt), gear, boxes or a card, and anything that doesn't fit in the bag lands at the player's feet. A crew of
+//= 1 to 3 has this chance of success, kept between 10% and 95%:
+//=   70 + 3 * (average effective level - the region's level) + 15 per member suited to the region (up to 2)
+//=   + 10 per member past the first + traits (Bold -10)
+//= One roll on collecting decides the outcome: a great success (1 in 10 successes, 1 in 5 on a 24-hour mission)
+//= doubles the loot and brings an event; a success gives it all; missing by 15 or less is partial (half the loot and
+//= crew XP); and worse is a failure (a quarter of the loot, no crew XP, and the crew injured for the mission's length,
+//= 2 hours at least). Each success gives 25 Legacy XP, and successes unlock more mission slots (.Slots).
+//= Crew levels go 1 to 50 (each takes 5 XP times the current level), and a Novice picks a class at level 10. Each class
+//= suits some regions and has a perk (.Perk$), and each adventurer has a trait (.Trait$).
+//= Account variables: the roster by slot, #ExpName$ (empty for a free slot), #ExpClass, #ExpLv, #ExpXP, #ExpTrait,
+//= #ExpBack (when an injury heals); the missions by slot, #ExpMRegion (the region + 1, 0 for none), #ExpMHours,
+//= #ExpMStart, #ExpMEnd, #ExpMCrew (the roster slots, a bit each) and #ExpMChance; #ExpWins, the successes; and
+//= #ExpReport$, the last 20 reports, newest first.
+//============================================================
+
+guild_hall,239,48,4	script	Expedition Table	4_BOARD3,{
+	callfunc "F_ExpStart";
+	mes "[Expedition Table]";
+	mes "Maps, supply crates and a duty roster. " + callfunc("F_ExpCrewLine");
+	next;
+	switch (select("Roster:Send an expedition:Missions:Reports:Leave")) {
+	case 1:
+		callsub S_Roster;
+		break;
+	case 2:
+		callsub S_Send;
+		break;
+	case 3:
+		callsub S_Missions;
+		break;
+	case 4:
+		mes "[Expedition Table]";
+		if (#ExpReport$[0] == "")
+			mes "No reports yet.";
+		for (.@i = 0; .@i < 20 && #ExpReport$[.@i] != ""; .@i++)
+			mes #ExpReport$[.@i];
+		break;
+	}
+	close;
+
+// The roster, and a Novice's first class at level 10.
+S_Roster:
+	mes "[Expedition Table]";
+	for (.@a = 0; .@a < .Roster; .@a++) {
+		if (#ExpName$[.@a] != "")
+			mes callfunc("F_ExpLine", .@a);
+	}
+	for (.@a = 0; .@a < .Roster; .@a++) {
+		if (#ExpName$[.@a] != "" && #ExpClass[.@a] == 0 && #ExpLv[.@a] >= 10) {
+			next;
+			mes "[Expedition Table]";
+			mes #ExpName$[.@a] + " is ready to pick a class. Which one?";
+			.@menu$ = "";
+			for (.@c = 1; .@c < getarraysize(.Class$); .@c++)
+				.@menu$ += .Class$[.@c] + " (" + .Perk$[.@c] + "):";
+			#ExpClass[.@a] = select(.@menu$);
+			mes #ExpName$[.@a] + "'s class is now " + .Class$[#ExpClass[.@a]] + ".";
+		}
+	}
+	return;
+
+S_Send:
+	mes "[Expedition Table]";
+	.@slots = callfunc("F_ExpSlots");
+	for (.@m = 0; .@m < .Missions; .@m++)
+		.@away += #ExpMRegion[.@m] > 0;
+	if (.@away >= .@slots) {
+		mes "Your " + .@slots + " expedition slots are all in use. More open as your crews succeed.";
+		return;
+	}
+	// The regions the account has reached.
+	for (.@r = 0; .@r < getarraysize(.Region$); .@r++) {
+		if (!callfunc("F_ExpOpen", .@r))
+			continue;
+		.@open[getarraysize(.@open)] = .@r;
+		.@menu$ += .Region$[.@r] + " (level " + .Level[.@r] + ", " + .TierName$[callfunc("F_ExpTier", .@r)] + "):";
+	}
+	if (!getarraysize(.@open)) {
+		mes "Your crew needs maps. Reach an act area's waypoint first.";
+		return;
+	}
+	mes "Where to?";
+	.@r = .@open[select(.@menu$) - 1];
+	.@menu$ = "";
+	for (.@d = 0; .@d < getarraysize(.Hours); .@d++)
+		.@menu$ += .Hours[.@d] + " hours" + (.Hours[.@d] == 24 ? " (needs a member of level 30 or more)" : "") + ":";
+	mes "For how long?";
+	.@hours = .Hours[select(.@menu$) - 1];
+	// The crew, up to 3.
+	while (getarraysize(.@crew) < 3) {
+		.@menu$ = "";
+		deletearray .@pick;
+		for (.@a = 0; .@a < .Roster; .@a++) {
+			if (#ExpName$[.@a] == "" || #ExpBack[.@a] > gettimetick(2) || callfunc("F_ExpOut", .@a) >= 0
+				|| inarray(.@crew, .@a) >= 0)
+				continue;
+			.@pick[getarraysize(.@pick)] = .@a;
+			.@menu$ += callfunc("F_ExpLine", .@a) + ":";
+		}
+		if (!getarraysize(.@pick))
+			break;
+		next;
+		mes "[Expedition Table]";
+		mes getarraysize(.@crew) ? "Anyone else?" : "Who goes?";
+		.@s = select(.@menu$ + (getarraysize(.@crew) ? "That's the crew" : "Never mind"));
+		if (.@s > getarraysize(.@pick) && !getarraysize(.@crew))
+			return;
+		if (.@s > getarraysize(.@pick))
+			break;
+		.@crew[getarraysize(.@crew)] = .@pick[.@s - 1];
+	}
+	if (!getarraysize(.@crew)) {
+		mes "Nobody is free. Everyone is away or recovering.";
+		return;
+	}
+	for (.@i = 0; .@i < getarraysize(.@crew); .@i++) {
+		.@mask |= 1 << .@crew[.@i];
+		.@top = max(.@top, #ExpLv[.@crew[.@i]]);
+	}
+	if (.@hours == 24 && .@top < 30) {
+		next;
+		mes "[Expedition Table]";
+		mes "A 24-hour expedition needs someone of level 30 or more.";
+		return;
+	}
+	.@chance = callfunc("F_ExpChance", .@r, .@mask);
+	// Bold cuts the time by a third.
+	.@length = .@hours * 3600;
+	for (.@i = 0; .@i < getarraysize(.@crew); .@i++) {
+		if (#ExpTrait[.@crew[.@i]] == 4) {
+			.@length = .@length * 2 / 3;
+			break;
+		}
+	}
+	next;
+	mes "[Expedition Table]";
+	mes "Send them to " + .Region$[.@r] + " for " + .@hours + " hours? " + .@chance + "% chance of success.";
+	if (select("Send them:Never mind") == 2)
+		return;
+	.@m = 0;
+	while (#ExpMRegion[.@m])
+		.@m++;
+	#ExpMRegion[.@m] = .@r + 1;
+	#ExpMHours[.@m] = .@hours;
+	#ExpMStart[.@m] = gettimetick(2);
+	#ExpMEnd[.@m] = gettimetick(2) + .@length;
+	#ExpMCrew[.@m] = .@mask;
+	#ExpMChance[.@m] = .@chance;
+	addtimer .@length * 1000, strnpcinfo(3) + "::OnBack";
+	mes "They're off. Come back in " + callfunc("Time2Str", #ExpMEnd[.@m]) + ".";
+	return;
+
+// The missions: collect the finished ones, or recall a crew early with nothing.
+S_Missions:
+	mes "[Expedition Table]";
+	.@menu$ = "";
+	for (.@m = 0; .@m < .Missions; .@m++) {
+		if (!#ExpMRegion[.@m]) {
+			.@menu$ += ":";
+			continue;
+		}
+		.@any = 1;
+		.@left = #ExpMEnd[.@m] - gettimetick(2);
+		.@menu$ += .Region$[#ExpMRegion[.@m] - 1] + ": "
+			+ (.@left > 0 ? callfunc("Time2Str", #ExpMEnd[.@m]) + " left" : "back, collect") + ":";
+	}
+	if (!.@any) {
+		mes "Nobody is away.";
+		return;
+	}
+	mes "Which one?";
+	.@m = select(.@menu$) - 1;
+	if (#ExpMEnd[.@m] <= gettimetick(2)) {
+		callfunc "F_ExpCollect", .@m;
+		return;
+	}
+	next;
+	mes "[Expedition Table]";
+	mes "Recall them now? They come back at once, with nothing.";
+	if (select("Recall them:Let them finish") == 2)
+		return;
+	#ExpMRegion[.@m] = 0;
+	mes "They're back.";
+	return;
+
+OnBack:
+OnPCLoginEvent:
+	for (.@m = 0; .@m < .Missions; .@m++) {
+		if (#ExpMRegion[.@m] && #ExpMEnd[.@m] <= gettimetick(2))
+			dispbottom "Your crew is back from " + .Region$[#ExpMRegion[.@m] - 1]
+				+ ". Collect their report at the Expedition Table in the Guild Hall (@hall).";
+	}
+	end;
+
+OnCommand:
+	callfunc "F_ExpStart";
+	dispbottom callfunc("F_ExpCrewLine");
+	for (.@a = 0; .@a < .Roster; .@a++) {
+		if (#ExpName$[.@a] != "")
+			dispbottom "  " + callfunc("F_ExpLine", .@a);
+	}
+	for (.@m = 0; .@m < .Missions; .@m++) {
+		if (#ExpMRegion[.@m])
+			dispbottom "  Away in " + .Region$[#ExpMRegion[.@m] - 1] + ": "
+				+ (#ExpMEnd[.@m] > gettimetick(2) ? callfunc("Time2Str", #ExpMEnd[.@m]) + " left" : "back");
+	}
+	end;
+
+OnInit:
+	bindatcmd "crew", strnpcinfo(3) + "::OnCommand";
+	.Roster = 12;
+	setarray .Slots, 5, 25, 75, 150;	// mission slots: 2, and one more at each of these counts of successes
+	.Missions = 2 + getarraysize(.Slots);
+	setarray .Hours, 2, 6, 12, 24;
+	setarray .CrewXP, 10, 35, 80, 180;	// each member's, by .Hours
+	setarray .EventChance, 10, 20, 30, 50;	// percent, by .Hours
+	setarray .TierName$[1], "Bronze", "Silver", "Gold";
+	// Only append to .Class$ and .Trait$: the saved #ExpClass and #ExpTrait, and the code below, refer to entries by
+	// index.
+	setarray .Class$, "Novice", "Swordsman", "Mage", "Archer", "Acolyte", "Thief", "Merchant";
+	setarray .Perk$, "25% more crew XP", "injuries heal twice as fast", "1 more bonus on gear", "20% more common "
+		+ "materials", "nobody on the crew gets injured", "50% more keys", "25% more materials";
+	setarray .Trait$[1], "Greedy", "Lucky", "Careful", "Bold", "Scholar", "Treasure Hunter", "Tough", "Night Owl",
+		"Veteran";
+	setarray .TraitText$[1], "25% more materials", "50% more keys and cards", "never fails, but brings 20% less",
+		"a third faster, but 10% less likely to succeed", "50% more crew XP", "scouts the region's chests",
+		"never injured", "20% more loot when sent out between 8 p.m. and 6 a.m.", "5 more effective levels";
+	setarray .Names$, "Mira", "Doran", "Elsa", "Bram", "Tilde", "Corin", "Wren", "Osric", "Lina", "Garrick",
+		"Nessa", "Pell", "Ysolde", "Harlan", "Ivy", "Kester", "Maren", "Tobin", "Rhea", "Aldo", "Fenna", "Joss",
+		"Sabine", "Ulric";
+	// The regions: their act, maps, level and the classes they suit.
+	setarray .Region$, "Greenwood and Spore Hollow", "Wolfrun Hills and the Haunted Woods", "the Moonlit Hollows",
+		"the Sunscorch Flats", "the Burrow", "the Wastes and the Valley of Kings", "the Sun King's Descent",
+		"the Rootdeep", "the Deep Jungle", "the Wreckers' Coast", "the Drowned Temple", "the Gallows Heath",
+		"the Ashen Cathedral and the Burning Deep", "the Damned City", "Windscar and the Wyrm's Roost",
+		"Rimeholt and the Allfather's Temple";
+	setarray .Act, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5;
+	setarray .Maps$, "a1_fild01 a1_fild02 a1_den", "a1_fild03 a1_fild04", "a1_dun01 a1_dun02 a1_dun03 a1_dun04",
+		"a2_fild01 a2_crypt a2_fild02", "a2_hive01 a2_hive02", "a2_fild03 a2_fild04 a2_fild05",
+		"a2_dun01 a2_dun02 a2_dun03 a2_dun04", "a3_fild01 a3_root01 a3_root02", "a3_fild02 a3_fild03 a3_nest",
+		"a3_fild04 a3_fild05 a3_cove a3_isle", "a3_dun01 a3_dun02 a3_dun03", "a4_fild01 a4_fild02 a4_shore",
+		"a4_abbey01 a4_abbey02 a4_fire01 a4_fire02", "a4_dun01 a4_dun02 a4_dun03 a4_dun04",
+		"a5_fild01 a5_fild02 a5_wyrm01 a5_wyrm02",
+		"a5_ice01 a5_ice02 a5_ice03 a5_tem01 a5_tem02 a5_tem03 a5_forge a5_dun04";
+	setarray .Level, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 43, 45, 48;
+	// By class: 1 Swordsman, 2 Mage, 3 Archer, 4 Acolyte, 5 Thief, 6 Merchant
+	setarray .Suits$, "3 1", "3 1", "5 4", "6 3", "1 5", "6 3", "4 5", "3 2", "3 1", "5 6", "2 4", "4 1", "4 2", "4 5",
+		"1 3", "2 4";
+	for (.@r = 0; .@r < getarraysize(.Region$); .@r++) {
+		deletearray .@suits$;
+		explode(.@suits$, .Suits$[.@r], " ");
+		for (.@s = 0; .@s < getarraysize(.@suits$); .@s++)
+			.Suit[.@r] |= 1 << atoi(.@suits$[.@s]);
+	}
+	// Materials by tier and length (index (tier - 1) * 4 + the length's place in .Hours): common, uncommon and rare
+	// ranges. Common is a 10% drop or better, uncommon 1% or better, rare anything rarer.
+	setarray .CommonMin, 10, 30, 60, 120, 10, 30, 60, 120, 15, 40, 80, 150;
+	setarray .CommonMax, 20, 50, 90, 160, 20, 50, 90, 160, 25, 60, 120, 200;
+	setarray .UncMin, 0, 2, 5, 10, 1, 4, 8, 15, 2, 5, 10, 20;
+	setarray .UncMax, 0, 4, 8, 15, 3, 6, 12, 20, 4, 8, 15, 30;
+	setarray .RareMin, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 2;
+	setarray .RareMax, 0, 0, 0, 1, 0, 0, 1, 2, 0, 1, 2, 4;
+	// Bonus finds, once a mission, by .Hours, in tenths of a percent: a key of the region's tier, gear, an Old Blue
+	// Box (Silver and Gold regions), an Old Purple Box (Gold) and a card from one of the region's monsters.
+	setarray .KeyChance, 50, 150, 300, 500;
+	setarray .GearChance, 0, 100, 250, 500;
+	setarray .BlueChance, 0, 50, 100, 200;
+	setarray .PurpleChance, 0, 0, 30, 80;
+	setarray .CardChance, 0, 0, 5, 20;
+	end;
+}
+
+// F_ExpStart: gives the account its first adventurer, a Novice who waits at the Expedition Table.
+function	script	F_ExpStart	{
+	if (#ExpInit)
+		return;
+	#ExpInit = 1;
+	callfunc "F_ExpRecruit", 0, 1;
+	dispbottom #ExpName$[0] + ", a Novice, has joined your crew at the Expedition Table.";
+	return;
+}
+
+// F_ExpRecruit <class>, <level>: adds an adventurer with a random name and trait to the first free roster slot, and
+// returns the slot, or -1 when the roster is full.
+function	script	F_ExpRecruit	{
+	.@npc$ = "Expedition Table";
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
+		if (#ExpName$[.@a] != "")
+			continue;
+		.@names = getarraysize(getvariableofnpc(.Names$, .@npc$));
+		#ExpName$[.@a] = getelementofarray(getvariableofnpc(.Names$, .@npc$), rand(.@names));
+		#ExpClass[.@a] = getarg(0);
+		#ExpLv[.@a] = getarg(1);
+		#ExpXP[.@a] = 0;
+		#ExpTrait[.@a] = rand(1, getarraysize(getvariableofnpc(.Trait$, .@npc$)) - 1);
+		#ExpBack[.@a] = 0;
+		return .@a;
+	}
+	return -1;
+}
+
+// F_ExpLine <roster slot>: "<name>, level <level> <class>, <trait>: <state>".
+function	script	F_ExpLine	{
+	.@a = getarg(0);
+	.@npc$ = "Expedition Table";
+	.@line$ = #ExpName$[.@a] + ", level " + #ExpLv[.@a] + " "
+		+ getelementofarray(getvariableofnpc(.Class$, .@npc$), #ExpClass[.@a]) + ", "
+		+ getelementofarray(getvariableofnpc(.Trait$, .@npc$), #ExpTrait[.@a]);
+	.@m = callfunc("F_ExpOut", .@a);
+	if (.@m >= 0 && #ExpMEnd[.@m] <= gettimetick(2))
+		return .@line$ + ": back, report waiting";
+	if (.@m >= 0)
+		return .@line$ + ": away, " + callfunc("Time2Str", #ExpMEnd[.@m]) + " left";
+	if (#ExpBack[.@a] > gettimetick(2))
+		return .@line$ + ": injured, " + callfunc("Time2Str", #ExpBack[.@a]) + " left";
+	return .@line$ + ": ready";
+}
+
+// F_ExpCrewLine: how many adventurers and mission slots the account has.
+function	script	F_ExpCrewLine	{
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, "Expedition Table"); .@a++)
+		.@crew += #ExpName$[.@a] != "";
+	return "Your crew: " + .@crew + " of " + getvariableofnpc(.Roster, "Expedition Table") + " adventurers, "
+		+ callfunc("F_ExpSlots") + " expedition slots.";
+}
+
+// F_ExpSlots: the account's mission slots, by its successes.
+function	script	F_ExpSlots	{
+	.@slots = 2;
+	for (.@i = 0; .@i < getarraysize(getvariableofnpc(.Slots, "Expedition Table")); .@i++)
+		.@slots += #ExpWins >= getelementofarray(getvariableofnpc(.Slots, "Expedition Table"), .@i);
+	return .@slots;
+}
+
+// F_ExpOut <roster slot>: the mission slot of the uncollected mission the adventurer is on, or -1.
+function	script	F_ExpOut	{
+	for (.@m = 0; .@m < getvariableofnpc(.Missions, "Expedition Table"); .@m++) {
+		if (#ExpMRegion[.@m] && #ExpMCrew[.@m] & 1 << getarg(0))
+			return .@m;
+	}
+	return -1;
+}
+
+// F_ExpTier <region>: the highest tier of the region's treasure chests (stars_maps.txt), 1 to 3.
+function	script	F_ExpTier	{
+	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, "Expedition Table"), getarg(0)), " ");
+	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++)
+		.@tier = max(.@tier, $@StarTier[callfunc("F_StarAt", .@maps$[.@m])]);
+	return .@tier;
+}
+
+// F_ExpOpen <region>: whether the account has reached one of the region's maps (acts.txt).
+function	script	F_ExpOpen	{
+	.@act = getelementofarray(getvariableofnpc(.Act, "Expedition Table"), getarg(0));
+	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, "Expedition Table"), getarg(0)), " ");
+	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+		.@i = callfunc("F_ActArea", .@act, .@maps$[.@m]);
+		if (.@i >= 0 && getd("#A" + .@act + "Reached") & 1 << .@i)
+			return 1;
+	}
+	return 0;
+}
+
+// F_ExpChance <region>, <crew>: the crew's chance of success in the region, in percent. <crew> has a bit for each
+// roster slot.
+function	script	F_ExpChance	{
+	.@npc$ = "Expedition Table";
+	.@r = getarg(0);
+	.@suit = getelementofarray(getvariableofnpc(.Suit, .@npc$), .@r);
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
+		if (!(getarg(1) & 1 << .@a))
+			continue;
+		.@n++;
+		.@levels += #ExpLv[.@a] + (#ExpTrait[.@a] == 9 ? 5 : 0);	// Veteran
+		.@suited += (.@suit >> #ExpClass[.@a] & 1);
+		.@traits -= #ExpTrait[.@a] == 4 ? 10 : 0;	// Bold
+	}
+	.@chance = 70 + 3 * (.@levels / .@n - getelementofarray(getvariableofnpc(.Level, .@npc$), .@r))
+		+ 15 * min(2, .@suited) + 10 * (.@n - 1) + .@traits;
+	return cap_value(.@chance, 10, 95);
+}
+
+// F_ExpCollect <mission slot>: rolls a finished mission's outcome, gives its loot and crew XP, and files its report.
+function	script	F_ExpCollect	{
+	.@npc$ = "Expedition Table";
+	.@m = getarg(0);
+	.@r = #ExpMRegion[.@m] - 1;
+	.@d = inarray(getvariableofnpc(.Hours, .@npc$), #ExpMHours[.@m]);
+	.@region$ = getelementofarray(getvariableofnpc(.Region$, .@npc$), .@r);
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
+		if (!(#ExpMCrew[.@m] & 1 << .@a))
+			continue;
+		.@crew[getarraysize(.@crew)] = .@a;
+		.@levels += #ExpLv[.@a];
+		.@class |= 1 << #ExpClass[.@a];
+		.@trait |= 1 << #ExpTrait[.@a];
+	}
+	.@n = getarraysize(.@crew);
+	.@level = .@levels / .@n;
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@names$ += (.@i == 0 ? "" : (.@i == .@n - 1 ? " and " : ", ")) + #ExpName$[.@crew[.@i]];
+	// The outcome: 3 great success, 2 success, 1 partial, 0 failure. Careful turns a failure into a partial.
+	.@roll = rand(100);
+	.@chance = #ExpMChance[.@m];
+	.@outcome = .@roll < .@chance ? 2 : (.@roll < .@chance + 15 ? 1 : 0);
+	if (.@trait & 1 << 3)
+		.@outcome = max(.@outcome, 1);
+	if (.@outcome == 2 && rand(#ExpMHours[.@m] == 24 ? 5 : 10) == 0)
+		.@outcome = 3;
+	setarray .@lootpct, 25, 50, 100, 200;
+	setarray .@xppct, 0, 50, 100, 150;
+	.@loot = .@lootpct[.@outcome];
+	.@xp = getelementofarray(getvariableofnpc(.CrewXP, .@npc$), .@d) * .@xppct[.@outcome] / 100;
+	if (.@trait & 1 << 3)
+		.@loot = .@loot * 80 / 100;	// Careful
+	if (.@trait & 1 << 8) {
+		.@hour = atoi(gettimestr("%H", 3, #ExpMStart[.@m]));	// when the crew set out
+		if (.@hour >= 20 || .@hour < 6)
+			.@loot = .@loot * 120 / 100;	// Night Owl
+	}
+	// The event: always on a great success, which never brings an ambush or a lost fight.
+	.@event = 0;
+	if (.@outcome == 3 || rand(100) < getelementofarray(getvariableofnpc(.EventChance, .@npc$), .@d)) {
+		.@event = rand(1, 5);
+		while (.@outcome == 3 && (.@event == 3 || (.@event == 2
+			&& .@level < getelementofarray(getvariableofnpc(.Level, .@npc$), .@r) + 5)))
+			.@event = rand(1, 5);
+	}
+	setarray .@outcome$, "beaten", "with part of what they went for", "successful", "triumphant";
+	.@report$ = .@names$ + (.@n > 1 ? " return" : " returns") + " from " + .@region$ + " "
+		+ .@outcome$[.@outcome] + ".";
+	switch (.@event) {
+	case 1:
+		.@report$ += " They found a hidden cache.";
+		.@keys++;
+		break;
+	case 2:
+		if (.@level >= getelementofarray(getvariableofnpc(.Level, .@npc$), .@r) + 5) {
+			.@report$ += " They drove off an elite and took its gear.";
+			.@gear++;
+		} else {
+			.@report$ += " An elite drove them off, and they dropped half their haul.";
+			.@loot /= 2;
+		}
+		break;
+	case 3:
+		if (.@class & 1 << 5) {
+			.@report$ += " Bandits tried an ambush, but their Thief spotted it.";
+		} else {
+			.@report$ += " Bandits ambushed them on the way back.";
+			.@loot = .@loot * 75 / 100;
+		}
+		break;
+	case 4:
+		.@report$ += " A local told them where the chests are hidden today.";
+		.@scout = 1;
+		break;
+	case 5:
+		.@report$ += " They spent a quiet night sparring by the fire.";
+		.@xp = .@xp * 150 / 100;
+		break;
+	}
+	if (.@trait & 1 << 6)
+		.@scout = 1;	// Treasure Hunter
+	// Crew XP, injuries and the next class.
+	for (.@i = 0; .@i < getarraysize(.@crew); .@i++) {
+		.@a = .@crew[.@i];
+		.@gain = .@xp;
+		if (#ExpClass[.@a] == 0)
+			.@gain = .@gain * 125 / 100;	// Novice
+		if (#ExpTrait[.@a] == 5)
+			.@gain = .@gain * 150 / 100;	// Scholar
+		#ExpXP[.@a] += .@gain;
+		while (#ExpLv[.@a] < 50 && #ExpXP[.@a] >= 5 * #ExpLv[.@a]) {
+			#ExpXP[.@a] -= 5 * #ExpLv[.@a];
+			#ExpLv[.@a]++;
+			.@report$ += " " + #ExpName$[.@a] + " reached level " + #ExpLv[.@a] + ".";
+		}
+		if (.@outcome == 0 && !(.@class & 1 << 4) && #ExpTrait[.@a] != 7) {	// no Acolyte on the crew, not Tough
+			.@hurt = max(7200, #ExpMEnd[.@m] - #ExpMStart[.@m]);
+			if (#ExpClass[.@a] == 1)
+				.@hurt /= 2;	// Swordsman
+			#ExpBack[.@a] = gettimetick(2) + .@hurt;
+			.@injured = 1;
+		}
+	}
+	if (.@injured)
+		.@report$ += " The crew needs time to recover.";
+	if (.@outcome >= 2) {
+		#ExpWins++;
+		callfunc "F_LegacyAddXP", 25, "an expedition";
+	}
+	#ExpMRegion[.@m] = 0;
+	// The report, newest first, and the chests the crew scouted.
+	for (.@i = 19; .@i > 0; .@i--)
+		#ExpReport$[.@i] = #ExpReport$[.@i - 1];
+	#ExpReport$[0] = substr(.@report$, 0, min(getstrlen(.@report$), 250) - 1);	// an account string's limit
+	mes "[Expedition Table]";
+	mes .@report$;
+	callfunc "F_ExpLoot", .@r, .@d, .@loot, .@class, .@trait, .@keys, .@gear, .@outcome >= 2;
+	if (.@scout)
+		callfunc "F_ExpScout", .@r;
+	return;
+}
+
+// F_ExpLoot <region>, <length>, <loot %>, <classes>, <traits>, <extra keys>, <extra gear>, <bonus finds>: gives a
+// mission's haul to the attached player: its materials as Guild Hall Supplies, and its finds in the bag, or at the
+// player's feet when they don't fit. <length> is the place in .Hours; <classes> and <traits> have a bit for each on
+// the crew. Bonus finds roll only on a success.
+function	script	F_ExpLoot	{
+	.@npc$ = "Expedition Table";
+	.@r = getarg(0);
+	.@d = getarg(1);
+	.@pct = getarg(2);
+	.@class = getarg(3);
+	.@trait = getarg(4);
+	.@tier = callfunc("F_ExpTier", .@r);
+	.@at = (.@tier - 1) * 4 + .@d;
+	// The region's monsters' etc drops, by band, and their cards.
+	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, .@npc$), .@r), " ");
+	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+		explode(.@ids$, $@StarMobs$[callfunc("F_StarAt", .@maps$[.@m])], " ");
+		for (.@i = 0; .@i < getarraysize(.@ids$); .@i++) {
+			if (atoi(.@ids$[.@i]) && inarray(.@mobs, atoi(.@ids$[.@i])) < 0)
+				.@mobs[getarraysize(.@mobs)] = atoi(.@ids$[.@i]);
+		}
+	}
+	freeloop(1);
+	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++) {
+		getmobdrops(.@mobs[.@m]);
+		for (.@i = 0; .@i < $@MobDrop_count; .@i++) {
+			.@item = $@MobDrop_item[.@i];
+			.@type = getiteminfo(.@item, ITEMINFO_TYPE);
+			if (.@type == IT_CARD)
+				.@cards[getarraysize(.@cards)] = .@item;
+			else if (.@type != IT_ETC)
+				continue;
+			else if ($@MobDrop_rate[.@i] >= 1000)
+				.@common[getarraysize(.@common)] = .@item;
+			else if ($@MobDrop_rate[.@i] >= 100)
+				.@uncommon[getarraysize(.@uncommon)] = .@item;
+			else
+				.@rare[getarraysize(.@rare)] = .@item;
+		}
+	}
+	// Archers find 20% more common materials; Merchants and Greedy 25% more of all of them.
+	.@more = 100 + (.@class & 1 << 6 ? 25 : 0) + (.@trait & 1 << 1 ? 25 : 0);
+	.@count = rand(getelementofarray(getvariableofnpc(.CommonMin, .@npc$), .@at),
+		getelementofarray(getvariableofnpc(.CommonMax, .@npc$), .@at)) * .@pct / 100 * .@more / 100;
+	if (.@class & 1 << 3)
+		.@count = .@count * 120 / 100;
+	callsub S_Give, .@common, .@count, .@supplies;
+	// A band the region's monsters don't drop takes from the band below.
+	.@count = rand(getelementofarray(getvariableofnpc(.UncMin, .@npc$), .@at),
+		getelementofarray(getvariableofnpc(.UncMax, .@npc$), .@at)) * .@pct / 100 * .@more / 100;
+	if (getarraysize(.@uncommon))
+		callsub S_Give, .@uncommon, .@count, .@supplies;
+	else
+		callsub S_Give, .@common, .@count, .@supplies;
+	.@count = rand(getelementofarray(getvariableofnpc(.RareMin, .@npc$), .@at),
+		getelementofarray(getvariableofnpc(.RareMax, .@npc$), .@at)) * .@pct / 100 * .@more / 100;
+	if (getarraysize(.@rare))
+		callsub S_Give, .@rare, .@count, .@supplies;
+	else if (getarraysize(.@uncommon))
+		callsub S_Give, .@uncommon, .@count, .@supplies;
+	else
+		callsub S_Give, .@common, .@count, .@supplies;
+	// Bonus finds, once a mission; Lucky and Thieves raise the keys, Lucky the cards.
+	.@keys = getarg(5);
+	.@gear = getarg(6);
+	if (getarg(7)) {
+		.@keychance = getelementofarray(getvariableofnpc(.KeyChance, .@npc$), .@d)
+			* (100 + (.@trait & 1 << 2 ? 50 : 0) + (.@class & 1 << 5 ? 50 : 0)) / 100;
+		.@keys += rand(1000) < .@keychance;
+		.@gear += rand(1000) < getelementofarray(getvariableofnpc(.GearChance, .@npc$), .@d);
+		.@blue = .@tier >= 2 && rand(1000) < getelementofarray(getvariableofnpc(.BlueChance, .@npc$), .@d);
+		.@purple = .@tier == 3 && rand(1000) < getelementofarray(getvariableofnpc(.PurpleChance, .@npc$), .@d);
+		.@cardchance = getelementofarray(getvariableofnpc(.CardChance, .@npc$), .@d) * (.@trait & 1 << 2 ? 3 : 2) / 2;
+		if (getarraysize(.@cards) && rand(1000) < .@cardchance)
+			.@card = .@cards[rand(getarraysize(.@cards))];
+	}
+	// The materials' Supplies, by building.
+	for (.@b = 0; .@b < 5; .@b++) {
+		if (!.@supplies[.@b])
+			continue;
+		mes "Their materials make " + callfunc("F_InsertComma", .@supplies[.@b]) + " Supplies for the "
+			+ getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b) + ".";
+		callfunc "F_HallAdd", .@b, .@supplies[.@b];
+	}
+	if (.@blue)
+		callsub S_Item, 603, 1;	// Old Blue Box
+	if (.@purple)
+		callsub S_Item, 617, 1;	// Old Purple Box
+	if (.@card)
+		callsub S_Item, .@card, 1;
+	if (.@keys)
+		callsub S_Item, $@StarKey[.@tier], .@keys;
+	// Gear of the region's level, with one more bonus from a Mage.
+	for (.@g = 0; .@g < .@gear; .@g++) {
+		deletearray .@id;
+		deletearray .@value;
+		deletearray .@param;
+		.@level = getmonsterinfo(.@mobs[rand(getarraysize(.@mobs))], MOB_LV);
+		.@item = callfunc("F_LootGear", .@level, 0, 0, .@id, .@value);
+		if (.@class & 1 << 2)
+			callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
+		getmapxy(.@map$, .@x, .@y, BL_PC);
+		if (!checkweight(.@item, 1)) {
+			makeitem3 .@item, 1, .@map$, .@x, .@y, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, 1, getcharid(0);
+			mes getitemname(.@item) + " didn't fit in your bag. It's at your feet.";
+		} else if (getarraysize(.@id))
+			getitem3 .@item, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+		else
+			getitem .@item, 1;
+	}
+	return;
+
+// S_Item <item>, <amount>: puts the items in the bag, or at the player's feet when they don't fit.
+S_Item:
+	if (checkweight(getarg(0), getarg(1))) {
+		getitem getarg(0), getarg(1);
+		return;
+	}
+	getmapxy(.@map$, .@x, .@y, BL_PC);
+	makeitem getarg(0), getarg(1), .@map$, .@x, .@y, 1, getcharid(0);
+	mes getitemname(getarg(0)) + " x" + getarg(1) + " didn't fit in your bag. It's at your feet.";
+	return;
+
+// S_Give <items>, <count>, <supplies>: turns <count> materials, spread over up to three of the items, into Supplies,
+// added to <supplies> by building (hall_supplies.txt). A material the hall doesn't take goes to the bag instead.
+S_Give:
+	.@n = getarraysize(getarg(0));
+	.@left = getarg(1);
+	if (!.@n || .@left <= 0)
+		return;
+	for (.@k = 3; .@k > 0 && .@left > 0; .@k--) {
+		.@take = .@k == 1 ? .@left : rand(1, .@left);
+		.@id = getelementofarray(getarg(0), rand(.@n));
+		.@b = $@HallBuilding[.@id];
+		if ($@HallValue[.@id])
+			set getelementofarray(getarg(2), .@b), getelementofarray(getarg(2), .@b) + $@HallValue[.@id] * .@take;
+		else
+			callsub S_Item, .@id, .@take;
+		.@left -= .@take;
+	}
+	return;
+}
+
+// F_ExpScout <region>: tells the attached player where the region's treasure chests are hidden today (stars.txt).
+function	script	F_ExpScout	{
+	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, "Expedition Table"), getarg(0)), " ");
+	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+		.@i = callfunc("F_StarAt", .@maps$[.@m]);
+		for (.@c = 0; .@c < $@StarChests[.@i]; .@c++) {
+			.@k = .@i * 2 + .@c;
+			.@at = .@k * $@StarSpotStride + $StarSpot[.@k];
+			mes "A chest in " + $@StarNames$[.@i] + " at " + $@StarSpotX[.@at] + ", " + $@StarSpotY[.@at] + ".";
+		}
+	}
+	return;
+}
