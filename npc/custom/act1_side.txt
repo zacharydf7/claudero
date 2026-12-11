@@ -35,6 +35,10 @@ function	script	F_SideGear	{
 //===== Spoiled Rations ======================================
 
 a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
+	if (select("Order a meal:Talk") == 1) {
+		callfunc "F_CampMeal", 1;
+		end;
+	}
 	mes "[Camp Cook]";
 	switch (checkquest(91001)) {
 	case -1:

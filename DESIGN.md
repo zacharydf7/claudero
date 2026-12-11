@@ -203,6 +203,10 @@ to the next, so a new player always knows where to go and never has to look up a
   kill the Rootmother. Monster counts and the boss's HP grow with the party. A clear pays a modest chest per player,
   about what the same time in the fields would, and each character's first three clears a day add a bonus roll with
   better gear and a chance at a Turmoil or Socket Shard. There's no lockout.
+- Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
+  zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a
+  feast gives +25% of both and also takes an Elunium or Oridecon. Prices and the stat and resist boosts grow with the
+  act.
 - Act 2 is a desert for levels 33 to 56. Once an account has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with

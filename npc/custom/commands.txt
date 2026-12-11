@@ -95,11 +95,14 @@ OnPCLoginEvent:
 		callsub S_ApplyRates;
 	end;
 
-// The boosts show as the Battle Manual and Bubble Gum icons, only while above normal, and survive death. They're
-// ended first, since a weaker boost can't replace a stronger one.
+// The boosts show as the Battle Manual and Bubble Gum icons, only while above normal, and survive death. The tool's
+// earlier boosts are ended first, since a weaker boost can't replace a stronger one. Those never run out; a meal's
+// boost (meals.txt) has time left, so it's left alone.
 S_ApplyRates:
-	sc_end SC_EXPBOOST;
-	sc_end SC_ITEMBOOST;
+	if (getstatus(SC_EXPBOOST, 5) == -1)
+		sc_end SC_EXPBOOST;
+	if (getstatus(SC_ITEMBOOST, 5) == -1)
+		sc_end SC_ITEMBOOST;
 	if (QAExpRate > 1)
 		sc_start SC_EXPBOOST, INFINITE_TICK, (QAExpRate - 1) * 100;
 	if (QADropRate > 1)

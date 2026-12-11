@@ -1,0 +1,141 @@
+//===== Camp Meals ===========================================
+//= Each act's Camp Cook sells hour-long meals made from the act's monster drops plus zeny, as a zeny sink (#17 on the
+//= request board). A meal gives a stat, an element resist, experience or drops; a pricey feast gives experience and
+//= drops together. Prices and the stat and resist boosts grow with the act. Act 1's cook is the one with the Spoiled
+//= Rations quest (act1_side.txt); the others are below.
+//= Meals use the cash-shop food, resist potion, Battle Manual and Bubble Gum statuses, so they show those icons. All
+//= but the resist survive death, and a meal can't be eaten while its status is already active, whether from a meal or
+//= anything else.
+//============================================================
+
+// callfunc "F_CampMeal", <act>: the Camp Cook's menu for that act.
+function	script	F_CampMeal	{
+	.@act = getarg(0);
+	setarray .@price, 0, 1500, 6000, 15000, 30000, 50000;
+	// Two common drops of the act's monsters, and a rarer one for the feast. By act: Sticky Webfoot and Mushroom Spore;
+	// Shining Scales and White Herb; Meat and Turtle Shell; Petite Diablo's Horn and Burning Heart; Dragon Scale and Ice
+	// Piece. The feast takes an Elunium in Acts 1 and 2 and an Oridecon after.
+	setarray .@ingA, 0, 918, 954, 517, 1038, 1036;
+	setarray .@ingB, 0, 921, 509, 967, 7097, 7066;
+	setarray .@rare, 0, 985, 985, 984, 984, 984;
+	// The element each act's broth resists (1 water, 2 earth, 3 fire, 4 wind); Act 5's also resists wind.
+	setarray .@elem, 0, 2, 3, 1, 3, 1;
+	setarray .@elemsc, 0, SC_ARMOR_ELEMENT_WATER, SC_ARMOR_ELEMENT_EARTH, SC_ARMOR_ELEMENT_FIRE, SC_ARMOR_ELEMENT_WIND;
+	setarray .@elemname$, "", "water", "earth", "fire", "wind";
+	.@p = .@price[.@act];
+	.@a = .@ingA[.@act];
+	.@b = .@ingB[.@act];
+	.@stat = .@act + 1;
+	.@res = 10 + 5 * .@act;
+	.@resname$ = .@elemname$[.@elem[.@act]] + (.@act == 5 ? " and wind" : "");
+	.@plateexp = 10;
+	.@platedrop = 15;
+	.@feast = 25;
+
+	mes "[Camp Cook]";
+	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
+	next;
+	.@meal = select("Hearty stew: +" + .@stat + " to a stat:Warding broth: " + .@res + "% less " + .@resname$
+		+ " damage:Hunter's plate: +" + .@plateexp + "% experience:Forager's plate: +" + .@platedrop + "% drops"
+		+ ":Camp feast: +" + .@feast + "% experience and drops:Never mind");
+	switch (.@meal) {
+	case 1:
+		.@na = 5;
+		.@zeny = .@p;
+		setarray .@statname$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
+		setarray .@statsc, SC_FOOD_STR_CASH, SC_FOOD_AGI_CASH, SC_FOOD_VIT_CASH, SC_FOOD_INT_CASH, SC_FOOD_DEX_CASH,
+			SC_FOOD_LUK_CASH;
+		// The engine won't start a stew over the same stat's ordinary food if that's stronger.
+		setarray .@foodsc, SC_STRFOOD, SC_AGIFOOD, SC_VITFOOD, SC_INTFOOD, SC_DEXFOOD, SC_LUKFOOD;
+		.@s = select(implode(.@statname$, ":")) - 1;
+		setarray .@sc, .@statsc[.@s];
+		setarray .@val, .@stat;
+		.@busy = getstatus(.@foodsc[.@s]);
+		break;
+	case 2:
+		.@nb = 5;
+		.@zeny = .@p;
+		setarray .@sc, .@elemsc[.@elem[.@act]];
+		break;
+	case 3:
+		.@na = 5;
+		.@nb = 5;
+		.@zeny = 2 * .@p;
+		setarray .@sc, SC_EXPBOOST;
+		setarray .@val, .@plateexp;
+		break;
+	case 4:
+		.@na = 5;
+		.@nb = 5;
+		.@zeny = 2 * .@p;
+		setarray .@sc, SC_ITEMBOOST;
+		setarray .@val, .@platedrop;
+		break;
+	case 5:
+		.@na = 10;
+		.@nb = 10;
+		.@nr = 1;
+		.@zeny = 10 * .@p;
+		setarray .@sc, SC_EXPBOOST, SC_ITEMBOOST;
+		setarray .@val, .@feast, .@feast;
+		break;
+	default:
+		close;
+	}
+	for (.@i = 0; .@i < getarraysize(.@sc); .@i++)
+		if (getstatus(.@sc[.@i]))
+			.@busy = 1;
+	if (.@busy) {
+		mes "[Camp Cook]";
+		mes "You've already got something like that working on you. Come back when it wears off.";
+		close;
+	}
+
+	mes "[Camp Cook]";
+	mes "That takes:";
+	if (.@na)
+		mes "- " + .@na + " " + getitemname(.@a) + " (you have " + countitem(.@a) + ")";
+	if (.@nb)
+		mes "- " + .@nb + " " + getitemname(.@b) + " (you have " + countitem(.@b) + ")";
+	if (.@nr)
+		mes "- " + .@nr + " " + getitemname(.@rare[.@act]) + " (you have " + countitem(.@rare[.@act]) + ")";
+	mes "- " + callfunc("F_InsertComma", .@zeny) + " zeny";
+	if (.@meal == 2)
+		mes "Mind you, it wears off if you fall.";
+	next;
+	if (select("Cook it:Never mind") == 2)
+		close;
+	if (countitem(.@a) < .@na || countitem(.@b) < .@nb || countitem(.@rare[.@act]) < .@nr || Zeny < .@zeny) {
+		mes "[Camp Cook]";
+		mes "You're short of something. Bring it all and I'll cook.";
+		close;
+	}
+	delitem .@a, .@na;
+	delitem .@b, .@nb;
+	delitem .@rare[.@act], .@nr;
+	Zeny -= .@zeny;
+	.@time = 3600000;
+	if (.@meal == 2) {
+		.@v[.@elem[.@act]] = .@res;
+		if (.@act == 5)
+			.@v[4] = .@res;
+		sc_start4 .@sc[0], .@time, .@v[1], .@v[2], .@v[3], .@v[4];
+	} else {
+		for (.@i = 0; .@i < getarraysize(.@sc); .@i++)
+			sc_start .@sc[.@i], .@time, .@val[.@i];
+	}
+	specialeffect2 EF_HEAL;
+	mes "[Camp Cook]";
+	mes "There you go. Eat up, and good hunting.";
+	close;
+}
+
+-	script	CampCook	-1,{
+	callfunc "F_CampMeal", atoi(charat(strnpcinfo(2), 1));
+	end;
+}
+
+a2_camp,334,200,0	duplicate(CampCook)	Camp Cook#a2	1_F_MERCHANT_01
+a3_camp,99,146,0	duplicate(CampCook)	Camp Cook#a3	1_F_MERCHANT_01
+a4_camp,212,176,0	duplicate(CampCook)	Camp Cook#a4	1_F_MERCHANT_01
+a5_camp,116,153,0	duplicate(CampCook)	Camp Cook#a5	1_F_MERCHANT_01
