@@ -147,6 +147,10 @@ Body:
     Sprite: DARK_PRIEST
   - Mob: A4_BELLRINGER
     Sprite: ZOMBIE_MASTER
+  - Mob: A5_RUNE_WARDEN
+    Sprite: KTULLANUX
+  - Mob: A5_SKY_WOLF
+    Sprite: GARM
   - Mob: A2_EMBALMER
     Sprite: ANCIENT_MUMMY
   - Mob: A2_HIVE_MOTHER

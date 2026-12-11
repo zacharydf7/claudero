@@ -269,6 +269,15 @@ to the next, so a new player always knows where to go and never has to look up a
   sentinels and the Einherjar, heroes remade in the forge. The Skyward Seer's quests send players after its four
   bosses, each dropping a unique of its own: Stormwing for a unique, Rimefang for a skill point, the Elder Wyrm for a
   set item, and the Valkyrie Queen.
+- Act 5's side quests (npc/custom/act5_side.txt) follow Act 4's: harpy feathers, harpy talons and antelope horns for the
+  Huntmaster in Windscar Heights (potions and Yggdrasil Berries), four climbers dug out of the snow on Cloudbreak Ridge
+  (Shard Dust and shards), glacial hearts, ice and dragon scales for the Rimesmith (gear with bonuses), four rune stones
+  on Rimeholt's third floor touched in the order of an old verse to wake the Rune Warden (better gear), a daily bounty
+  on five Act 5 elites from Skyreach's Bounty Board, three waves and the Sky Wolf at a signal fire on the ridge
+  (Corruption, Turmoil and Radiant Shards), four valkyrie feathers in the Wyrm's Roost, Rimeholt and the Allfather's
+  Temple (zeny, Socket Shards and a Corruption Shard) and three rune tablets in the temple whose story answers the
+  questions of the Allfather's Hoard in the Hall of the Slain (a unique, once per account). The Featherwright and the
+  Bounty Board are in Skyreach; every other giver stands by a waypoint on its own map.
 
 ## Events
 

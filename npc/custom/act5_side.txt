@@ -1,0 +1,482 @@
+//===== Act 5 side quests ====================================
+//= Optional quests around Skyreach (act5.txt), once per character except the daily bounty, each paying a different mix
+//= of EXP, zeny, gear, shards and potions, scaled up from Act 4's (act4_side.txt). Their text is in
+//= deploy/client/quests.lua, and the Rune Warden's kill is in db/import/quest_db.yml. The Allfather's Hoard gives a
+//= unique once per account (F_QuestReward in acts.txt). The Huntmaster, the Mountain Guide, the Rimesmith, the
+//= Rune-Reader and the Skald wait by the waypoints of their maps; the Featherwright and the Bounty Board are in
+//= Skyreach.
+//=
+//= The Huntmaster's Stores (Huntmaster, Windscar Heights), Buried on the Ridge (Mountain Guide, Cloudbreak Ridge),
+//= Rimesmith's Steel (Rimesmith, Rimeholt F1), The Frozen Runes (Rune-Reader, Rimeholt F3), Wanted: Elites (Bounty
+//= Board, daily), Light the Signal Fire (Cloudbreak Ridge), The Valkyrie's Feathers (Featherwright, Skyreach) and The
+//= Allfather's Questions (Skald, Allfather's Temple)
+//============================================================
+
+//===== The Huntmaster's Stores ==============================
+
+a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
+	mes "[Huntmaster]";
+	switch (checkquest(95001)) {
+	case -1:
+		mes "Skyreach eats what the heights give it, and the heights don't give much. My hunters need arrows, hooks " +
+			"and horn for their bows.";
+		mes "20 " + getitemname(7115) + "s and 12 " + getitemname(7116) + "s from the Storm Harpies, and 15 " +
+			getitemname(7106) + "s from the Thundergoats.";
+		mes "^777777(Suits about level 87 to 89.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 95001;
+		mes "[Huntmaster]";
+		mes "Watch the goats on the ledges. They'll butt you clean off the mountain.";
+		close;
+	case 1:
+		if (countitem(7115) < 20 || countitem(7116) < 12 || countitem(7106) < 15) {
+			mes "20 " + getitemname(7115) + "s, 12 " + getitemname(7116) + "s and 15 " + getitemname(7106) + "s. You " +
+				"have " + countitem(7115) + ", " + countitem(7116) + " and " + countitem(7106) + ".";
+			close;
+		}
+		delitem 7115, 20;	// Harpy Feather
+		delitem 7116, 12;	// Harpy Talon
+		delitem 7106, 15;	// Antelope Horn
+		completequest 95001;
+		mes "That'll keep the hunters out all winter. Take these from the stores. Up here, you'll need them.";
+		getexp 3000000, 2100000;
+		Zeny += 50000;
+		getitem 60012, 20;	// Large Health Potion
+		getitem 60015, 10;	// Large Mana Potion
+		getitem 607, 5;	// Yggdrasil Berry
+		close;
+	default:
+		mes "The smokehouse is full for the first time in years. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95001) == -1 && BaseLevel >= 87";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && countitem(7115) >= 20 && countitem(7116) >= 12 " +
+		"&& countitem(7106) >= 15";
+	end;
+}
+
+//===== Buried on the Ridge ==================================
+// Four climbers buried by an avalanche on Cloudbreak Ridge, each dug out once per character (bits 0 to 3 of
+// A5Climbers, the number after each snowdrift's #). Digging takes a few seconds standing still, and the noise draws
+// two Storm Harpies.
+
+a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
+	mes "[Mountain Guide]";
+	switch (checkquest(95002)) {
+	case -1:
+		mes "An avalanche came down the ridge last night with my climbing party under it. Four of them. Snow holds " +
+			"air for a while, if you're lucky.";
+		mes "Find the drifts and dig them out. It's slow work, and the harpies come to any noise.";
+		mes "^777777(Suits about level 88 to 90.)^000000";
+		next;
+		if (select("I'll dig them out:Not now") == 2)
+			close;
+		setquest 95002;
+		mes "[Mountain Guide]";
+		mes "Dig with your hands near the top. A shovel can do as much harm as the snow.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A5Climbers);
+		if (.@found < 4) {
+			mes "You've dug out " + .@found + " of the 4 climbers. The rest are still under the snow.";
+			close;
+		}
+		completequest 95002;
+		mes "All four alive! Cold and cursing, but alive. They chipped in what they carried for you.";
+		getexp 3500000, 2450000;
+		Zeny += 50000;
+		getitem 60006, 6;	// Shard Dust
+		getitem 60002, 4;	// Growth Shard
+		getitem 60003, 2;	// Ascension Shard
+		close;
+	default:
+		mes "The party's climbing again already. Fools, the lot of them. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95002) == -1 && BaseLevel >= 88";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95002) == 1 && A5Climbers == 15";
+	end;
+}
+
+-	script	Snowdrift	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(95002) != 1 || A5Climbers & 1 << .@bit) {
+		mes "A deep drift of fresh snow, packed hard by the wind.";
+		close;
+	}
+	mes "A deep drift of fresh snow, packed hard by the wind. A gloved hand sticks out of the top.";
+	next;
+	if (select("Dig them out:Leave") == 2)
+		close;
+	close2;
+	progressbar "ffffff", 5;
+	setarray .@who$, "a young climber, blue in the face, who can't stop laughing",
+		"the party's cook, still holding the pot", "a guide's apprentice, who swears she heard you coming",
+		"an old climber, who says this is his fourth avalanche";
+	A5Climbers |= 1 << .@bit;
+	questinfo_refresh;	// the Mountain Guide's marker, on the same map
+	dispbottom "You dig out " + .@who$[.@bit] + ". Climbers found: " + callfunc("F_BitCount", A5Climbers) + " of 4.";
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31034, 2;	// Storm Harpy
+	end;
+}
+
+a5_fild02,308,200,4	duplicate(Snowdrift)	Snowdrift#0	4_ENERGY_WHITE
+a5_fild02,250,304,4	duplicate(Snowdrift)	Snowdrift#1	4_ENERGY_WHITE
+a5_fild02,200,112,4	duplicate(Snowdrift)	Snowdrift#2	4_ENERGY_WHITE
+a5_fild02,154,283,4	duplicate(Snowdrift)	Snowdrift#3	4_ENERGY_WHITE
+
+//===== Rimesmith's Steel ====================================
+
+a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
+	mes "[Rimesmith]";
+	switch (checkquest(95003)) {
+	case -1:
+		mes "Steel quenched in rime ice holds an edge forever, and the best rime ice is in the hearts of the things " +
+			"that live here.";
+		mes "15 " + getitemname(7561) + "s, 15 " + getitemname(7066) + "s and 8 " + getitemname(1036) + "s from " +
+			"the Wyrm's Roost for the grips. I'll pay you in steel.";
+		mes "^777777(Suits about level 89 to 93.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 95003;
+		mes "[Rimesmith]";
+		mes "Keep the hearts cold. If they melt, they're just water.";
+		close;
+	case 1:
+		if (countitem(7561) < 15 || countitem(7066) < 15 || countitem(1036) < 8) {
+			mes "15 " + getitemname(7561) + "s, 15 " + getitemname(7066) + "s and 8 " + getitemname(1036) + "s. You " +
+				"have " + countitem(7561) + ", " + countitem(7066) + " and " + countitem(1036) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 7561, 15;	// Glacial Heart
+		delitem 7066, 15;	// Ice Cubic
+		delitem 1036, 8;	// Dragon Scale
+		completequest 95003;
+		mes "Rime steel, the real thing. Here's the best of it, and something to see what you've got.";
+		callfunc "F_SideGear", 3;
+		getexp 4500000, 3150000;
+		Zeny += 60000;
+		getitem 611, 5;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The forge has never been colder, or busier. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95003) == -1 && BaseLevel >= 89";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && countitem(7561) >= 15 && countitem(7066) >= 15 " +
+		"&& countitem(1036) >= 8";
+	end;
+}
+
+//===== The Frozen Runes =====================================
+// Four rune stones on Rimeholt's third floor, touched in the order the Rune-Reader's verse gives (.Order, by the number
+// after each stone's #). A5Runes counts the stones touched in order so far; a wrong stone resets it and wakes two Rime
+// Giants, unless any it woke before are still alive. The fourth wakes the Rune Warden, which the quest counts
+// (db/import/quest_db.yml). Only one Rune Warden is out on the server at a time. If it's already out and not fighting
+// anyone, the stones call it back, as the Tomb Robber's last tomb does (act2_side.txt).
+
+a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
+	mes "[Rune-Reader]";
+	switch (checkquest(95004)) {
+	case -1:
+		mes "Four rune stones stand on this floor: ice, wind, stone and fire. Touched in the right order, they open " +
+			"a vault the giants sealed. In the wrong order, they wake the giants.";
+		mes "The order is in an old verse: ^0000FF\"First the wind that carries the snow, then the ice the snow " +
+			"becomes, then the stone the ice splits, and last the fire under the stone.\"^000000";
+		mes "^777777(Suits about level 92 to 95. Something guards the vault.)^000000";
+		next;
+		if (select("I'll touch the runes:Not now") == 2)
+			close;
+		setquest 95004;
+		A5Runes = 0;
+		mes "[Rune-Reader]";
+		mes "Wind, ice, stone, fire. Say it to yourself as you go.";
+		close;
+	case 1:
+		if (checkquest(95004, HUNTING) != 2) {
+			mes "Wind, ice, stone, fire. You've touched " + A5Runes + " of the 4 runes in order.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 95004;
+		mes "The warden's down and the vault's open! I only wanted to read the walls inside. The rest is yours.";
+		callfunc "F_SideGear", 4;
+		getexp 7000000, 4900000;
+		Zeny += 80000;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The vault's walls are covered in runes older than the Allfather's Temple. I'll be reading for years. " +
+			"Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95004) == -1 && BaseLevel >= 92";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95004, HUNTING) == 2";
+	end;
+}
+
+-	script	RuneStone	-1,{
+	.@n = atoi(strnpcinfo(2));
+	setarray .@rune$, "ice", "wind", "stone", "fire";
+	if (checkquest(95004) != 1 || checkquest(95004, HUNTING) == 2) {
+		mes "A standing stone cut with the rune of " + .@rune$[.@n] + ".";
+		close;
+	}
+	if (A5Runes < 4) {
+		mes "A standing stone cut with the rune of " + .@rune$[.@n] + ".";
+		next;
+		if (select("Touch the rune:Leave it") == 2)
+			close;
+		if (.@n != .Order[A5Runes]) {
+			A5Runes = 0;
+			mes "The rune flares and goes dark, and every other rune on the floor goes dark with it. Something huge " +
+				"stirs in the ice.";
+			close2;
+			getmapxy(.@map$, .@x, .@y, BL_NPC);
+			.@event$ = strnpcinfo(0) + "::OnGiantDead";
+			if (!mobcount(.@map$, .@event$))	// one pair per stone at a time
+				areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31039, 2, .@event$;	// Rime Giant
+			end;
+		}
+		A5Runes++;
+		if (A5Runes < 4) {
+			mes "The rune of " + .@rune$[.@n] + " glows blue under your hand.";
+			dispbottom "Runes touched in order: " + A5Runes + " of 4.";
+			close;
+		}
+		mes "The rune of " + .@rune$[.@n] + " glows, and all four answer it. The ice groans open.";
+	} else {
+		mes "The runes all glow, and the vault in the ice stands open.";
+	}
+	if ($@A5Warden && unitexists($@A5Warden)) {
+		getunitdata $@A5Warden, .@warden;
+		if (.@warden[UMOB_TARGETID]) {
+			mes "The vault's warden is out on the floor and already in a fight.";
+			close;
+		}
+		mes "The vault's warden turns back to guard the runes!";
+		close2;
+		getmapxy(.@map$, .@x, .@y, BL_NPC);
+		unitwarp $@A5Warden, .@map$, .@x, .@y;
+		end;
+	}
+	mes "The vault's warden steps out of the ice!";
+	close2;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	monster .@map$, .@x, .@y, "--ja--", 31090, 1;
+	$@A5Warden = $@mobid[0];
+	end;
+
+OnGiantDead:
+	end;
+
+OnInit:
+	// Wind, ice, stone, fire: the numbers after the stones' #.
+	setarray .Order, 1, 0, 2, 3;
+	end;
+}
+
+a5_ice03,110,67,4	duplicate(RuneStone)	Rune Stone#0	4_ENERGY_BLUE
+a5_ice03,188,67,4	duplicate(RuneStone)	Rune Stone#1	4_ENERGY_BLUE
+a5_ice03,118,110,4	duplicate(RuneStone)	Rune Stone#2	4_ENERGY_BLUE
+a5_ice03,180,110,4	duplicate(RuneStone)	Rune Stone#3	4_ENERGY_BLUE
+
+//===== Wanted: Elites =======================================
+// The Bounty Board template is in act1_side.txt.
+
+a5_camp,100,173,4	duplicate(BountyBoard)	Bounty Board#a5	2_BULLETIN_BOARD
+
+//===== Light the Signal Fire ================================
+// Act 5's wave event: three waves and the Sky Wolf around a signal fire on Cloudbreak Ridge. The WaveEvent template,
+// with each act's waves and text, is in act1_side.txt.
+
+a5_fild02,330,220,4	duplicate(WaveEvent)	Signal Fire#a5	4_BONFIRE
+
+//===== The Valkyrie's Feathers ==============================
+// Four golden feathers a valkyrie shed in her fall, in the Wyrm's Roost, Rimeholt and the Allfather's Temple, each
+// picked up once per character by walking over it (bits 0 to 3 of A5Feathers, the number after each feather's #).
+
+a5_camp,102,179,4	script	Featherwright	4_F_DESERT,{
+	mes "[Featherwright]";
+	switch (checkquest(95007)) {
+	case -1:
+		mes "A valkyrie fell over the mountains a hundred years ago, and her feathers came down all over the climb. " +
+			"Each one is worth a fortune to the right buyer.";
+		mes "I know where four of them lie: one on each floor of the Wyrm's Roost, one on Rimeholt's second floor " +
+			"and one at the top of the Allfather's Temple.";
+		mes "^777777(Suits about level 91 to 96.)^000000";
+		next;
+		if (select("I'll find them:Not now") == 2)
+			close;
+		setquest 95007;
+		mes "[Featherwright]";
+		mes "They glow gold. You'll know one when you walk over it.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A5Feathers);
+		if (.@found < 4) {
+			mes "You've found " + .@found + " of the 4 feathers. Keep climbing.";
+			close;
+		}
+		completequest 95007;
+		mes "All four, and not a barb bent! The buyers will fight over these. Here's your share, and the best of " +
+			"what I took in trade.";
+		getexp 6000000, 4200000;
+		Zeny += 150000;
+		getitem 60008, 2;	// Socket Shard
+		getitem 60007, 1;	// Corruption Shard
+		close;
+	default:
+		mes "A cloak of valkyrie feathers, in my shop. I still can't believe it. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95007) == -1 && BaseLevel >= 91";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95007) == 1 && A5Feathers == 15";
+	end;
+}
+
+-	script	ValkyrieFeather	-1,{
+	mes "A long golden feather, glowing faintly.";
+	close;
+
+OnTouch:
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(95007) != 1 || A5Feathers & 1 << .@bit)
+		end;
+	A5Feathers |= 1 << .@bit;
+	dispbottom "You pick up a golden feather. Valkyrie feathers found: " + callfunc("F_BitCount", A5Feathers) +
+		" of 4.";
+	end;
+}
+
+a5_wyrm01,211,187,4	duplicate(ValkyrieFeather)	Valkyrie Feather#0	4_ENERGY_YELLOW,2,2
+a5_wyrm02,150,120,4	duplicate(ValkyrieFeather)	Valkyrie Feather#1	4_ENERGY_YELLOW,2,2
+a5_ice02,107,192,4	duplicate(ValkyrieFeather)	Valkyrie Feather#2	4_ENERGY_YELLOW,2,2
+a5_tem03,231,184,4	duplicate(ValkyrieFeather)	Valkyrie Feather#3	4_ENERGY_YELLOW,2,2
+
+//===== The Allfather's Questions ============================
+// A rune tablet on each of the Allfather's Temple's three floors (bits 0 to 2 of A5Tablets, the number after each
+// tablet's #). The Allfather's Hoard, in the Hall of the Slain, asks one question about each and opens only when all
+// three are answered right.
+
+a5_tem01,109,152,4	script	Skald	4_M_JOB_KNIGHT1,{
+	mes "[Skald]";
+	switch (checkquest(95008)) {
+	case -1:
+		mes "The Allfather left a hoard in the Hall of the Slain, for the one who knows his story. His priests cut " +
+			"that story into three tablets, one on each floor of this temple.";
+		mes "Read them all. The hoard asks questions, and it won't open for a wrong answer.";
+		mes "^777777(Suits about level 95 to 99.)^000000";
+		next;
+		if (select("I'll read them:Not now") == 2)
+			close;
+		setquest 95008;
+		mes "[Skald]";
+		mes "And when you've won it, come back and tell me. A skald needs a new song now and then.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A5Tablets);
+		if (.@found < 3) {
+			mes "You've read " + .@found + " of the 3 tablets. One on each floor of the temple.";
+			close;
+		}
+		mes "You know the whole story? Then go to the Hall of the Slain and answer the hoard.";
+		close;
+	default:
+		mes "I've sung your song in every hall from here to Skyreach. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95008) == -1 && BaseLevel >= 95";
+	end;
+}
+
+-	script	RuneTablet	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(95008) != 1) {
+		mes "A stone tablet cut with runes, worn smooth by a thousand hands.";
+		close;
+	}
+	if (A5Tablets & 1 << .@bit) {
+		mes "You've already read this tablet.";
+		close;
+	}
+	A5Tablets |= 1 << .@bit;
+	mes "A stone tablet cut with runes, worn smooth by a thousand hands. You read:";
+	switch (.@bit) {
+	case 0:
+		mes "^555555\"The Allfather wanted wisdom more than sight, so he gave an eye for a drink from the well of " +
+			"knowing.\"^000000";
+		break;
+	case 1:
+		mes "^555555\"He hung nine nights on the windswept tree, wounded by his own spear, and came down knowing the " +
+			"runes.\"^000000";
+		break;
+	default:
+		mes "^555555\"At the end of all things he will ride out against the great wolf, and the wolf will swallow " +
+			"him.\"^000000";
+		break;
+	}
+	dispbottom "Rune tablets read: " + callfunc("F_BitCount", A5Tablets) + " of 3.";
+	close;
+}
+
+a5_tem01,294,250,4	duplicate(RuneTablet)	Rune Tablet#0	2_BOARD1
+a5_tem02,148,202,4	duplicate(RuneTablet)	Rune Tablet#1	2_BOARD1
+a5_tem03,150,263,4	duplicate(RuneTablet)	Rune Tablet#2	2_BOARD1
+
+a5_dun04,44,32,4	script	Allfather's Hoard	4_TREASURE_BOX,{
+	if (checkquest(95008) != 1 || A5Tablets != 7) {
+		mes "A great iron-bound chest with a raven on its lid. It won't open.";
+		close;
+	}
+	mes "A great iron-bound chest with a raven on its lid. A voice comes out of it:";
+	mes "^0000FF\"What did the Allfather give for wisdom?\"^000000";
+	.@right += select("A hand:An eye:His spear:His throne") == 2;
+	mes "^0000FF\"How many nights did he hang from the tree?\"^000000";
+	.@right += select("Three:Seven:Nine:Twelve") == 3;
+	mes "^0000FF\"Who will he ride against at the end of all things?\"^000000";
+	.@right += select("The Valkyrie Queen:The great wolf:The sea serpent:The fire giant") == 2;
+	if (.@right < 3) {
+		mes "The raven's eyes go dark. The chest stays shut.";
+		mes "^777777(At least one answer was wrong. Try again.)^000000";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "The lid lifts, but you're carrying too much to take what's inside. Make some room and come back.";
+		close;
+	}
+	completequest 95008;
+	mes "\"You know my story.\" The lid lifts, and inside lies a piece of the Allfather's own hoard.";
+	callfunc "F_QuestReward", 95008, 90, 99;
+	getexp 10000000, 7000000;
+	Zeny += 200000;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95008) == 1 && A5Tablets == 7";
+	end;
+}

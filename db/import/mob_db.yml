@@ -1626,6 +1626,87 @@ Body:
         Rate: 200
       - Item: Old_Blue_Box
         Rate: 200
+  # Act 5's side quests (npc/custom/act5_side.txt). The Rune Warden, a Ktullanux sealed in the ice of Rimeholt's
+  # third floor, guards the giants' rune vault with water and frost. The Sky Wolf, a Garm that runs with the storms
+  # over Cloudbreak Ridge, ends the signal fire's last wave. Both are fights for one player at the quests' levels.
+  - Id: 31090
+    AegisName: A5_RUNE_WARDEN
+    Name: Rune Warden
+    Level: 94
+    Hp: 140000
+    BaseExp: 75000
+    JobExp: 52000
+    Attack: 2300
+    Attack2: 3200
+    Defense: 70
+    MagicDefense: 50
+    Str: 110
+    Agi: 60
+    Vit: 110
+    Int: 70
+    Dex: 115
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Ice_Heart
+        Rate: 5000
+      - Item: Mistic_Frozen
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 300
+  - Id: 31091
+    AegisName: A5_SKY_WOLF
+    Name: Sky Wolf
+    Level: 90
+    Hp: 110000
+    BaseExp: 60000
+    JobExp: 42000
+    Attack: 2000
+    Attack2: 2800
+    Defense: 50
+    MagicDefense: 45
+    Str: 100
+    Agi: 90
+    Vit: 90
+    Int: 60
+    Dex: 110
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Fang_Of_Garm
+        Rate: 5000
+      - Item: Rough_Wind
+        Rate: 1000
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 300
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts

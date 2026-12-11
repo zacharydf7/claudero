@@ -262,6 +262,64 @@ QuestInfoList[94008] = {
 	Summary = "Damned City"
 }
 
+-- Act 5's side quests (npc/custom/act5_side.txt)
+QuestInfoList[95001] = {
+	Title = "The Huntmaster's Stores",
+	Description = {
+		"The Huntmaster in Windscar Heights needs stores for Skyreach's hunters. Bring 20 Harpy Feathers and 12 Harpy Talons from the Storm Harpies and 15 Antelope Horns from the Thundergoats."
+	},
+	Summary = "Windscar Heights"
+}
+QuestInfoList[95002] = {
+	Title = "Buried on the Ridge",
+	Description = {
+		"An avalanche buried the Mountain Guide's four climbers on Cloudbreak Ridge. Find the snowdrifts, dig each climber out, then return to the Mountain Guide."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95003] = {
+	Title = "Rimesmith's Steel",
+	Description = {
+		"The Rimesmith on Rimeholt's first floor quenches steel in rime ice. Bring 15 Glacial Hearts, 15 Ice Cubics and 8 Dragon Scales from the Wyrm's Roost."
+	},
+	Summary = "Rimeholt F1"
+}
+QuestInfoList[95004] = {
+	Title = "The Frozen Runes",
+	Description = {
+		"Touch the four rune stones on Rimeholt's third floor in the order of the Rune-Reader's verse: wind, ice, stone, fire. Defeat the Rune Warden that steps out of the ice, then return to the Rune-Reader."
+	},
+	Summary = "Rimeholt F3"
+}
+QuestInfoList[95005] = {
+	Title = "Wanted: Elites",
+	Description = {
+		"The Bounty Board in Skyreach pays for elite monsters. Defeat 5 elites anywhere in Act 5, then return to the Bounty Board. It posts a new bounty every day."
+	},
+	Summary = "Act 5"
+}
+QuestInfoList[95006] = {
+	Title = "Light the Signal Fire",
+	Description = {
+		"Light the signal fire on Cloudbreak Ridge and hold it through three waves of monsters and the Sky Wolf, then claim your reward at the fire."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95007] = {
+	Title = "The Valkyrie's Feathers",
+	Description = {
+		"The Featherwright in Skyreach wants a fallen valkyrie's golden feathers. Find the four: one on each floor of the Wyrm's Roost, one on Rimeholt's second floor and one in the Allfather's Temple."
+	},
+	Summary = "Skyreach"
+}
+QuestInfoList[95008] = {
+	Title = "The Allfather's Questions",
+	Description = {
+		"The Skald wants the Allfather's hoard opened. Read the rune tablet on each floor of the Allfather's Temple, then answer the hoard's three questions in the Hall of the Slain."
+	},
+	Summary = "Hall of the Slain"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",

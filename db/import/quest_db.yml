@@ -183,6 +183,26 @@ Body:
     Title: The Lantern Road
   - Id: 94008
     Title: The Pale King's Name
+  # Act 5's side quests (npc/custom/act5_side.txt).
+  - Id: 95001
+    Title: The Huntmaster's Stores
+  - Id: 95002
+    Title: Buried on the Ridge
+  - Id: 95003
+    Title: Rimesmith's Steel
+  - Id: 95004
+    Title: The Frozen Runes
+    Targets:
+      - Mob: A5_RUNE_WARDEN
+        Count: 1
+  - Id: 95005
+    Title: "Wanted: Elites"
+  - Id: 95006
+    Title: Light the Signal Fire
+  - Id: 95007
+    Title: The Valkyrie's Feathers
+  - Id: 95008
+    Title: The Allfather's Questions
   - Id: 90101
     Title: The Embalmer
     Targets:
