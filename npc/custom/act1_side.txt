@@ -274,8 +274,8 @@ OnInit:
 	close2;
 	dispbottom "Lost crates found: " + callfunc("F_BitCount", A1Crates) + " of 4.";
 	if (rand(100) < 40) {
-		// Thornback Beetles, Capspores, Wolves and Lost Woodsmen, by crate
-		setarray .@ambush, 31122, 31131, 1013, 31100;
+		// Thornback Beetles, Capspores, Hill Wolves and Lost Woodsmen, by crate
+		setarray .@ambush, 31122, 31131, 31153, 31100;
 		getmapxy(.@map$, .@x, .@y, BL_NPC);
 		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", .@ambush[.@bit], 3;
 		dispbottom "The noise drew company!";

@@ -464,3 +464,18 @@ Body:
     Sprite: SKELETON_GENERAL
   - Mob: A1_BROOD_QUEEN
     Sprite: MAYA_PUPLE
+  # Wolfrun Hills' monsters (mob_db.yml).
+  - Mob: A1_HILL_WOLF
+    Sprite: WOLF
+  - Mob: A1_CAVE_BEAR
+    Sprite: BIGFOOT
+  - Mob: A1_ROCK_ADDER
+    Sprite: SIDE_WINDER
+  - Mob: A1_SCRUB_RACCOON
+    Sprite: SMOKIE
+  - Mob: A1_CRAG_CONDOR
+    Sprite: CONDOR
+  - Mob: A1_POACHER
+    Sprite: GOBLIN_ARCHER
+  - Mob: A1_CAIRN_GOLEM
+    Sprite: GOLEM

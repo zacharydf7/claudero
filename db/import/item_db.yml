@@ -1968,6 +1968,101 @@ Body:
       bonus bMaxHPrate,8;
       bonus bMaxSPrate,8;
 
+  # Wolfrun Hills' cards (npc/custom/act1.txt), on free official card IDs like the Rotwood Den's above.
+  - Id: 4837
+    AegisName: Hill_Wolf_Card
+    Name: Hill Wolf Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Brute,15;
+      bonus bHit,5;
+  - Id: 4838
+    AegisName: Cave_Bear_Card
+    Name: Cave Bear Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,3;
+  - Id: 4839
+    AegisName: Rock_Adder_Card
+    Name: Rock Adder Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus bFlee,3;
+  - Id: 4840
+    AegisName: Scrub_Raccoon_Card
+    Name: Scrub Raccoon Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,1;
+      bonus bLuk,2;
+  - Id: 4841
+    AegisName: Crag_Condor_Card
+    Name: Crag Condor Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bHit,5;
+      bonus2 bSubEle,Ele_Wind,10;
+  - Id: 4842
+    AegisName: Poacher_Card
+    Name: Poacher Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,1;
+      bonus bLongAtkRate,5;
+  - Id: 4843
+    AegisName: Cairn_Golem_Card
+    Name: Cairn Golem Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus bMaxHP,150;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.

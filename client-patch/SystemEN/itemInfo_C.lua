@@ -15066,4 +15066,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4837] = {
+		unidentifiedDisplayName = "Hill Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Brute monsters +15%", "HIT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hill Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Brute monsters +15%", "HIT +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4838] = {
+		unidentifiedDisplayName = "Cave Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +2", "Max HP +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cave Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +2", "Max HP +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4839] = {
+		unidentifiedDisplayName = "Rock Adder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Poison +50%", "FLEE +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rock Adder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Poison +50%", "FLEE +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4840] = {
+		unidentifiedDisplayName = "Scrub Raccoon Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +1", "LUK +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Scrub Raccoon Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +1", "LUK +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4841] = {
+		unidentifiedDisplayName = "Crag Condor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "HIT +5", "Damage taken from the Wind element -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Crag Condor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "HIT +5", "Damage taken from the Wind element -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4842] = {
+		unidentifiedDisplayName = "Poacher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +1", "Ranged physical damage +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Poacher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +1", "Ranged physical damage +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4843] = {
+		unidentifiedDisplayName = "Cairn Golem Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Max HP +150", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cairn Golem Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Max HP +150", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

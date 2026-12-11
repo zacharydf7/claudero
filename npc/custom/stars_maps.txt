@@ -27,7 +27,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[20], 145, 169, 185; setarray $@StarSpotY[20], 42, 52, 32; $@StarSpots[5] = 3;
 	$@StarMaps$[3] = "a1_fild03"; $@StarNames$[3] = "Wolfrun Hills";
 	$@StarRegion[3] = 1; $@StarHunt[3] = 500; $@StarTier[3] = 1;
-	$@StarMobs$[3] = " 1013 1025 1056 1060 ";
+	$@StarMobs$[3] = " 31153 31154 31155 31156 31157 31158 31159 ";
 	$@StarBosses$[3] = " 31002 ";
 	$@StarChests[3] = 1;
 	setarray $@StarSpotX[24], 277, 167, 34, 133; setarray $@StarSpotY[24], 110, 359, 190, 54; $@StarSpots[6] = 4;

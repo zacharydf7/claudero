@@ -134,11 +134,17 @@ a1_den,0,0	monster	Amber Egg Sac	31150,1,1800000,1200000
 a1_den,0,0	monster	Delver Foreman	31151,1,1200000,600000
 a1_den,0,0	boss_monster	Brood Queen	31152,1,2700000,900000
 
-// Wolfrun Hills (15-25), with the Pack Leader (db/import/mob_db.yml) every 30 to 40 minutes.
-a1_fild03,0,0	monster	Wolf	1013,40
-a1_fild03,0,0	monster	Boa	1025,25
-a1_fild03,0,0	monster	Smokie	1056,25
-a1_fild03,0,0	monster	Bigfoot	1060,15
+// Wolfrun Hills (18-24): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
+// hunt them, with the Pack Leader every 30 to 40 minutes. Hill Wolves come to the aid of their own kind and Scrub
+// Raccoons pick up loot and throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind;
+// Poachers shoot from range, and the Cairn Golems stand slow and hard as rock.
+a1_fild03,0,0	monster	Hill Wolf	31153,25
+a1_fild03,0,0	monster	Cave Bear	31154,10
+a1_fild03,0,0	monster	Rock Adder	31155,15
+a1_fild03,0,0	monster	Scrub Raccoon	31156,18
+a1_fild03,0,0	monster	Crag Condor	31157,12
+a1_fild03,0,0	monster	Poacher	31158,10
+a1_fild03,0,0	monster	Cairn Golem	31159,8
 a1_fild03,0,0	monster	Pack Leader	31002,1,1800000,600000
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
@@ -212,8 +218,8 @@ OnInit:
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 16, 28, 28, 32;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 28, 24, 29, 32, 36;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 18, 18, 16, 28, 28, 32;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 24, 28, 24, 29, 32, 36;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
@@ -229,10 +235,10 @@ OnPCLoadMapEvent:
 		#A1Hollows = 1;
 	end;
 
-// The wolves of Wolfrun Hills now and then drop the Forest Hunter's Recurve, the bow that goes with the Pack Leader's
-// Ulle's Cap (deploy/uniques/spec.py).
+// The Hill Wolves of Wolfrun Hills now and then drop the Forest Hunter's Recurve, the bow that goes with the Pack
+// Leader's Ulle's Cap (deploy/uniques/spec.py).
 OnNPCKillEvent:
-	if (killedrid != 1013 || strcharinfo(3) != "a1_fild03")
+	if (killedrid != 31153 || strcharinfo(3) != "a1_fild03")
 		end;
 	getunitdata killedgid, .@unit;
 	// The killer and each party member on the map roll for their own bow (F_PartyHere in loot.txt).

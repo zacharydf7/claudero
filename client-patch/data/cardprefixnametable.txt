@@ -1668,3 +1668,10 @@
 4834#Encased#
 4835#Overseeing#
 4836#Regal#
+4837#Howling#
+4838#Ursine#
+4839#Coiled#
+4840#Scrounging#
+4841#Soaring#
+4842#Trapping#
+4843#Stony#

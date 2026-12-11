@@ -220,6 +220,12 @@ to the next, so a new player always knows where to go and never has to look up a
   there: the Soldier's Mandible from the Brood Soldiers, the Delver's Helm from the Dead Delvers, the Carrion Treads
   from the Carrion Flies, the Amber Charm from the Amber Egg Sac, the Foreman's Axe from the Delver Foreman and the
   Brood Queen's Carapace from the Brood Queen.
+- Wolfrun Hills (levels 18 to 24), the rocky hills past the Rotwood Den, has seven monsters of its own: Hill Wolves,
+  Cave Bears, Rock Adders, Scrub Raccoons and Crag Condors, the beasts of the hills, with the Poachers who hunt them and
+  the Cairn Golems, old waymarkers that woke. Hill Wolves come to the aid of their own kind, and Scrub Raccoons pick up
+  loot and throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from
+  range, and the slow Cairn Golems are hard as rock. The Pack Leader, a rare great wolf, brings a pack of Hill Wolves
+  with it. Each of the seven has a card of its own.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has

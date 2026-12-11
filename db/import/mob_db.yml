@@ -1205,8 +1205,8 @@ Body:
       - Item: Moonlit_Ladys_Veil
         Rate: 2000
   # The Pack Leader (npc/custom/act1.txt and act1_quests.txt): the Vagabond Wolf made fit for one player in the middle
-  # of the act. It has about half the HP, comes with four Wolves and howls for two more at half HP, and never teleports
-  # away or keeps refilling its pack (mob_skill_db.txt).
+  # of the act. It has about half the HP, comes with four Hill Wolves and howls for two more at half HP, and never
+  # teleports away or keeps refilling its pack (mob_skill_db.txt).
   - Id: 31002
     AegisName: A1_PACK_LEADER
     Name: Pack Leader
@@ -8124,3 +8124,334 @@ Body:
         StealProtected: true
       - Item: Brood_Queens_Carapace
         Rate: 1000
+  # Wolfrun Hills (npc/custom/act1.txt): its own monsters for levels 18 to 24, the beasts of the rocky hills and the
+  # poachers who hunt them (mob_avail.yml, mob_skill_db.txt), each with its own card. The official monsters they
+  # replace live on in Act 1's Memory Rift.
+  - Id: 31153
+    AegisName: A1_HILL_WOLF
+    Name: Hill Wolf
+    Level: 20
+    Hp: 860
+    BaseExp: 112
+    JobExp: 90
+    Attack: 52
+    Attack2: 64
+    Defense: 5
+    MagicDefense: 0
+    Str: 22
+    Agi: 28
+    Vit: 15
+    Int: 5
+    Dex: 22
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1054
+    AttackMotion: 504
+    ClientAttackMotion: 216
+    DamageMotion: 432
+    Ai: 03
+    Drops:
+      - Item: Claw_Of_Wolves
+        Rate: 5000
+      - Item: Animal's_Skin
+        Rate: 3500
+      - Item: Monster's_Feed
+        Rate: 1000
+      - Item: Meat
+        Rate: 650
+      - Item: Strawberry
+        Rate: 600
+      - Item: Emveretarcon
+        Rate: 20
+      - Item: Mantle_
+        Rate: 5
+      - Item: Hill_Wolf_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31154
+    AegisName: A1_CAVE_BEAR
+    Name: Cave Bear
+    Level: 22
+    Hp: 1500
+    BaseExp: 140
+    JobExp: 110
+    Attack: 70
+    Attack2: 88
+    Defense: 12
+    MagicDefense: 0
+    Str: 30
+    Agi: 10
+    Vit: 30
+    Int: 0
+    Dex: 18
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1260
+    AttackMotion: 192
+    ClientAttackMotion: 1092
+    DamageMotion: 192
+    Ai: 04
+    Drops:
+      - Item: Bear's_Foot
+        Rate: 4000
+      - Item: Animal's_Skin
+        Rate: 4000
+      - Item: Sweet_Potato
+        Rate: 1500
+      - Item: Honey
+        Rate: 800
+      - Item: Stuffed_Doll
+        Rate: 40
+      - Item: Oridecon_Stone
+        Rate: 30
+      - Item: Poo_Poo_Hat
+        Rate: 3
+      - Item: Cave_Bear_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31155
+    AegisName: A1_ROCK_ADDER
+    Name: Rock Adder
+    Level: 19
+    Hp: 780
+    BaseExp: 104
+    JobExp: 84
+    Attack: 50
+    Attack2: 62
+    Defense: 8
+    MagicDefense: 5
+    Str: 18
+    Agi: 22
+    Vit: 14
+    Int: 5
+    Dex: 24
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1576
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 01
+    Drops:
+      - Item: Scale_Of_Snakes
+        Rate: 4000
+      - Item: Posionous_Canine
+        Rate: 1500
+      - Item: White_Herb
+        Rate: 500
+      - Item: Shining_Scales
+        Rate: 300
+      - Item: Zargon
+        Rate: 150
+      - Item: Oridecon_Stone
+        Rate: 15
+      - Item: Rock_Adder_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31156
+    AegisName: A1_SCRUB_RACCOON
+    Name: Scrub Raccoon
+    Level: 18
+    Hp: 640
+    BaseExp: 92
+    JobExp: 76
+    Attack: 42
+    Attack2: 54
+    Defense: 3
+    MagicDefense: 10
+    Str: 14
+    Agi: 30
+    Vit: 10
+    Int: 5
+    Dex: 22
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1576
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 420
+    Ai: 02
+    Drops:
+      - Item: Raccoon_Leaf
+        Rate: 4000
+      - Item: Animal's_Skin
+        Rate: 3000
+      - Item: Sweet_Potato
+        Rate: 800
+      - Item: Bluish_Green_Jewel
+        Rate: 5
+      - Item: Raccoondog_Doll
+        Rate: 3
+      - Item: Cat_Hairband
+        Rate: 1
+      - Item: Scrub_Raccoon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31157
+    AegisName: A1_CRAG_CONDOR
+    Name: Crag Condor
+    Level: 21
+    Hp: 820
+    BaseExp: 120
+    JobExp: 96
+    Attack: 55
+    Attack2: 68
+    Defense: 5
+    MagicDefense: 5
+    Str: 18
+    Agi: 35
+    Vit: 12
+    Int: 5
+    Dex: 28
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1148
+    AttackMotion: 648
+    ClientAttackMotion: 504
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Talon
+        Rate: 4000
+      - Item: Feather_Of_Birds
+        Rate: 2500
+      - Item: Arrow
+        Rate: 3000
+      - Item: Meat
+        Rate: 600
+      - Item: Yellow_Gemstone
+        Rate: 80
+      - Item: Bow_
+        Rate: 40
+      - Item: Crag_Condor_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31158
+    AegisName: A1_POACHER
+    Name: Poacher
+    Level: 22
+    Hp: 960
+    BaseExp: 136
+    JobExp: 108
+    Attack: 58
+    Attack2: 72
+    Defense: 5
+    MagicDefense: 5
+    Str: 15
+    Agi: 25
+    Vit: 15
+    Int: 5
+    Dex: 35
+    Luk: 10
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1172
+    AttackMotion: 672
+    ClientAttackMotion: 528
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Iron_Arrow
+        Rate: 2500
+      - Item: Animal's_Skin
+        Rate: 2000
+      - Item: Claw_Of_Wolves
+        Rate: 1500
+      - Item: Red_Herb
+        Rate: 600
+      - Item: Iron
+        Rate: 200
+      - Item: Composite_Bow_
+        Rate: 15
+      - Item: Poacher_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31159
+    AegisName: A1_CAIRN_GOLEM
+    Name: Cairn Golem
+    Level: 24
+    Hp: 1800
+    BaseExp: 164
+    JobExp: 60
+    Attack: 80
+    Attack2: 96
+    Defense: 30
+    MagicDefense: 0
+    Str: 35
+    Agi: 5
+    Vit: 40
+    Int: 0
+    Dex: 15
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 1608
+    AttackMotion: 816
+    ClientAttackMotion: 912
+    DamageMotion: 396
+    Ai: 01
+    Drops:
+      - Item: Stone_Heart
+        Rate: 3000
+      - Item: Iron
+        Rate: 300
+      - Item: Coal
+        Rate: 200
+      - Item: Zargon
+        Rate: 150
+      - Item: Yellow_Gemstone
+        Rate: 150
+      - Item: Elunium_Stone
+        Rate: 60
+      - Item: Steel
+        Rate: 40
+      - Item: Cairn_Golem_Card
+        Rate: 1
+        StealProtected: true

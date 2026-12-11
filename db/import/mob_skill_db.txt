@@ -180,13 +180,13 @@
 31073,Hollow Bongun@KN_SPEARSTAB,attack,58,5,500,800,5000,no,target,always,0,,,,,,,
 31073,Hollow Bongun@NPC_STUNATTACK,attack,179,3,500,1500,5000,no,target,always,0,,,,,,0,
 
-// Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, four Wolves on spawn and one howl for two
-// more at half HP. No teleport when it can't reach its attacker, and no refills.
+// Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, four Hill Wolves on spawn and one howl for
+// two more at half HP. No teleport when it can't reach its attacker, and no refills.
 31002,Pack Leader@NPC_COMBOATTACK,attack,171,1,500,700,5000,no,target,always,0,,,,,,6,
 31002,Pack Leader@NPC_EMOTION,chase,197,1,2000,0,5000,yes,self,always,0,27,,,,,,
 31002,Pack Leader@NPC_GROUNDATTACK,attack,185,3,500,500,5000,no,target,always,0,,,,,,6,
-31002,Pack Leader@NPC_SUMMONSLAVE,idle,196,4,10000,0,0,no,self,onspawn,0,1013,,,,,27,
-31002,Pack Leader@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,1013,,,,,27,
+31002,Pack Leader@NPC_SUMMONSLAVE,idle,196,4,10000,0,0,no,self,onspawn,0,31153,,,,,27,
+31002,Pack Leader@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31153,,,,,27,
 
 // Act 1's side quests (db/import/mob_db.yml): the Den Thief brings three Smokies, and the Grave Warden curses and
 // strikes with undead power, like the Wraith.
@@ -493,3 +493,12 @@
 31151,Delver Foreman@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31147,,,,,,
 31152,Brood Queen@NPC_STUNATTACK,attack,179,2,1000,0,5000,yes,target,always,0,,,,,,,
 31152,Brood Queen@NPC_SUMMONSLAVE,attack,196,3,10000,0,30000,no,self,slavele,1,31145,31145,31146,,,,
+// Wolfrun Hills' monsters (npc/custom/act1.txt).
+31154,Cave Bear@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
+31154,Cave Bear@NPC_STUNATTACK,angry,179,1,500,0,5000,yes,target,always,0,,,,,,,
+31155,Rock Adder@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
+31156,Scrub Raccoon@TF_THROWSTONE,attack,152,1,2000,0,5000,yes,target,always,0,,,,,,,
+31157,Crag Condor@NPC_WINDATTACK,attack,187,1,1000,0,5000,yes,target,always,0,,,,,,,
+31157,Crag Condor@NPC_WINDATTACK,angry,187,1,1000,0,5000,yes,target,always,0,,,,,,,
+31158,Poacher@AC_DOUBLE,attack,46,3,1000,0,5000,yes,target,always,0,,,,,,,
+31158,Poacher@AC_DOUBLE,angry,46,3,1000,0,5000,yes,target,always,0,,,,,,,
