@@ -113,19 +113,20 @@ a1_fild03,0,0	monster	Pack Leader	31002,1,1800000,600000
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
-// small area. The four before the bosses are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
+// small area and slow to come back (1 to 1.5 minutes), so no spot refills as fast as it's cleared. The four before
+// the bosses are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
 // The bosses (haunted_woods.txt) come last: the Headless Horseman every 60 to 90 minutes, and the Hollow King, in the
 // clearing at the woods' heart, every 4 to 4.5 hours.
 a1_fild04,0,0	monster	Withered Willow	31099,20
 a1_fild04,0,0	monster	Lost Woodsman	31100,18
-a1_fild04,115,284,5,5	monster	Grave Spore	31101,5
-a1_fild04,258,234,5,5	monster	Grave Spore	31101,5
-a1_fild04,186,274,5,5	monster	Grave Spore	31101,5
+a1_fild04,115,284,5,5	monster	Grave Spore	31101,5,60000,30000
+a1_fild04,258,234,5,5	monster	Grave Spore	31101,5,60000,30000
+a1_fild04,186,274,5,5	monster	Grave Spore	31101,5,60000,30000
 a1_fild04,0,0	monster	Wisp	31102,14
-a1_fild04,151,99,6,6	monster	Ghost Wolf	31103,3
-a1_fild04,281,186,6,6	monster	Ghost Wolf	31103,3
-a1_fild04,347,347,6,6	monster	Ghost Wolf	31103,3
-a1_fild04,133,171,6,6	monster	Ghost Wolf	31103,3
+a1_fild04,151,99,6,6	monster	Ghost Wolf	31103,3,60000,30000
+a1_fild04,281,186,6,6	monster	Ghost Wolf	31103,3,60000,30000
+a1_fild04,347,347,6,6	monster	Ghost Wolf	31103,3,60000,30000
+a1_fild04,133,171,6,6	monster	Ghost Wolf	31103,3,60000,30000
 a1_fild04,0,0	monster	Pumpkin Wraith	31104,8
 a1_fild04,0,0	monster	Hollow Elder	31105,8
 a1_fild04,0,0	monster	Weeping Maiden	31106,6
