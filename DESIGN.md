@@ -281,9 +281,12 @@ in depth; a few starting points:
   perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks ignore size) or an
   effect on kill or death. The Mastery Keeper in the camp shows the ranks. Each account has 18 character slots, one
   for every final class.
-- Legacy: account-wide points from milestones on any character (an act boss's first kill, a set completed, a unique
-  found for the first time), spent on account perks such as storage space, experience for characters below the
-  account's highest level, or a better start for new characters.
+- Legacy (npc/custom/legacy.txt): an account-wide level that every character feeds. Legacy XP comes from kills (0.1% of
+  the monster's base EXP, half that at base level 99, split with the party on the map), mastery ranks, each MVP's first
+  kill, waypoints and album set tiers. Each level up to 100 gives every character on the account a small bonus from a
+  10-level cycle (EXP, a stat point, Max HP or SP, Item Find, damage against bosses, movement speed or regen, healing
+  received), with a milestone every tenth level; levels past 100 add EXP and Item Find, up to +5% each. The Legacy
+  Keeper in each camp and @legacy show it.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (10 for a unique or set item,
   3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for

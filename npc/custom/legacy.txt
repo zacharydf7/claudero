@@ -1,0 +1,306 @@
+//===== Legacy ===============================================
+//= An account-wide level that every character feeds (DESIGN.md, "Alts and account progression"). Each level gives
+//= every character on the account a small permanent bonus from a 10-level cycle, which repeats up to level 100 with a
+//= milestone at every tenth level. Past 100, every tenth level adds EXP +1% or Item Find +1% in turn, up to +5% each.
+//=
+//= Legacy XP comes from:
+//= - Kills: 0.1% of the monster's base EXP (0.05% for a character at base level 99), split among the party members on
+//=   the map, +10% when two or more share it. The Bestiary's kill hook (bestiary.txt) calls F_LegacyKill.
+//= - Class mastery: 5,000 for each job line's rank 2 and 3,000 for its rank 3 (mastery.txt).
+//= - The first kill of each MVP: 1,000 (bestiary.txt).
+//= - Each waypoint discovered: 50 (acts.txt).
+//= - Each card album set tier: 250 at half, 1,000 at full and 2,000 with its boss cards (album.txt).
+//= Progress made before Legacy existed is paid once, at the account's first login after it was added (S_Backfill).
+//=
+//= The account keeps its level in #LegacyLv, the XP toward the next one in #LegacyXP, kill XP short of a whole point
+//= in #LegacyFrac (in ten-thousandths) and the highest tier paid for each album set in #LegacyAlb[<set>].
+//= OnPCStatCalcEvent runs without an NPC, so it reads only these. loot.txt adds the Item Find (F_LegacyFind). The
+//= level 100 title shows only in the Legacy Keeper and the announcement, like the album's titles.
+//============================================================
+
+a1_camp,66,145,4	script	Legacy Keeper	4_M_OLDFRIAR,{
+	mes "[Legacy Keeper]";
+	mes "Whatever any of your characters does adds to your account's legacy,";
+	mes "and every level of it makes all of them a little stronger.";
+	mes "You can check it anywhere with @legacy, too.";
+	next;
+	callfunc "F_Legacy";
+	end;
+}
+a2_camp,362,222,4	duplicate(Legacy Keeper)	Legacy Keeper#a2	4_M_OLDFRIAR
+a3_camp,103,154,4	duplicate(Legacy Keeper)	Legacy Keeper#a3	4_M_OLDFRIAR
+a4_camp,224,195,4	duplicate(Legacy Keeper)	Legacy Keeper#a4	4_M_OLDFRIAR
+a5_camp,76,166,4	duplicate(Legacy Keeper)	Legacy Keeper#a5	4_M_OLDFRIAR
+
+-	script	Legacy	-1,{
+	end;
+
+OnInit:
+	bindatcmd "legacy", strnpcinfo(3) + "::OnCommand";
+	bindatcmd "setlegacy", strnpcinfo(3) + "::OnSetLegacy";
+	// Legacy XP for each mastery rank and album set tier, by rank or tier.
+	setarray $@LegacyRank, 0, 0, 5000, 3000;
+	setarray $@LegacyAlbum, 0, 250, 1000, 2000;
+	$@LegacyMvp = 1000;
+	$@LegacyWaypoint = 50;
+	// The cycle's bonus at each level's last digit, 1 to 9; "%s" is the stat that level 2 or 8 raises.
+	setarray $@LegacySlot$, "", "EXP +1%", "%s +1", "Max HP +1%", "Item Find +1%", "Damage against bosses +1%",
+		"Max SP +1%", "", "%s +1", "Healing received from skills +1%";
+	setarray $@LegacyStat$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
+	setarray $@LegacyMilestone$, "Damage against all monsters +2%", "After-cast delay -2%",
+		"Resistance to every element +3%", "ASPD +2%", "Item Find +5%", "HP and SP regen +5%",
+		"Critical +2 and MATK +2%", "Cast time -3%", "Damage against bosses +5%",
+		"All stats +1 and the title Legend";
+	end;
+
+OnCommand:
+	callfunc "F_Legacy";
+	end;
+
+// @setlegacy <level>: sets the account's Legacy level, for testing; for GMs and for test accounts in QA mode
+// (commands.txt).
+OnSetLegacy:
+	if (getgroupid() < 99 && !QAMode) {
+		dispbottom "@setlegacy is only available in QA mode.";
+		end;
+	}
+	.@lv = atoi(.@atcmd_parameters$[0]);
+	if (.@atcmd_numparameters != 1 || .@lv < 0 || .@lv > 1000) {
+		dispbottom "Usage: @setlegacy <level, 0 to 1000>";
+		end;
+	}
+	#LegacyLv = .@lv;
+	#LegacyXP = 0;
+	recalculatestat;
+	dispbottom "Legacy level set to " + .@lv + ".";
+	end;
+
+// Mastery's OnPCLoginEvent recalculates stats once the account variables are in.
+OnPCLoginEvent:
+	if (#LegacyInit)
+		end;
+	#LegacyInit = 1;
+	callsub S_Backfill;
+	end;
+
+// Pays the Legacy XP for the mastery ranks, MVP kills, waypoints and album set tiers the account had before.
+S_Backfill:
+	freeloop(1);
+	for (.@i = 0; .@i < getarraysize(#Mastery); .@i++)
+		for (.@r = 1; .@r <= #Mastery[.@i]; .@r++)
+			.@xp += $@LegacyRank[.@r];
+	for (.@mob = 1; .@mob < getarraysize(#BestKill); .@mob++)
+		if (#BestKill[.@mob])
+			if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
+				.@xp += $@LegacyMvp;
+	for (.@act = 1; .@act <= $@Acts; .@act++)
+		.@xp += $@LegacyWaypoint * callfunc("F_BitCount", getd("#A" + .@act + "Waypoints"));
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		#LegacyAlb[.@s] = callfunc("F_AlbTier", .@s);
+		for (.@t = 1; .@t <= #LegacyAlb[.@s]; .@t++)
+			.@xp += $@LegacyAlbum[.@t];
+	}
+	if (.@xp)
+		callfunc "F_LegacyAddXP", .@xp, "your account's progress so far";
+	return;
+
+OnPCStatCalcEvent:
+	if (#LegacyLv <= 0)
+		end;
+	.@lv = min(#LegacyLv, 100);
+	.@over = #LegacyLv - .@lv;
+	for (.@s = 1; .@s <= 9; .@s++)
+		.@n[.@s] = callfunc("F_LegacySlot", .@s);
+	bonus2 bExpAddRace, RC_All, .@n[1] + min(5, (.@over + 10) / 20);
+	// The stat points go STR, AGI, VIT, INT, DEX, LUK and around again.
+	.@points = .@n[2] + .@n[8];
+	setarray .@stat, bStr, bAgi, bVit, bInt, bDex, bLuk;
+	for (.@i = 0; .@i < 6; .@i++)
+		bonus .@stat[.@i], .@points / 6 + (.@i < .@points % 6);
+	bonus bMaxHPrate, .@n[3];
+	.@boss = .@n[5] + (.@lv >= 90 ? 5 : 0);
+	bonus2 bAddClass, Class_Boss, .@boss;
+	bonus2 bMagicAddClass, Class_Boss, .@boss;
+	bonus bMaxSPrate, .@n[6];
+	// Level 7's bonus is movement speed in odd cycles and regen in even ones.
+	bonus bSpeedAddRate, (.@n[7] + 1) / 2;
+	.@regen = .@n[7] / 2 + (.@lv >= 60 ? 5 : 0);
+	bonus bHPrecovRate, .@regen;
+	bonus bSPrecovRate, .@regen;
+	bonus bHealPower2, .@n[9];
+	if (.@lv >= 10) {
+		bonus2 bAddRace, RC_All, 2;
+		bonus2 bMagicAddRace, RC_All, 2;
+	}
+	if (.@lv >= 20)
+		bonus bDelayrate, -2;
+	if (.@lv >= 30)
+		bonus2 bSubEle, Ele_All, 3;
+	if (.@lv >= 40)
+		bonus bAspdRate, 2;
+	if (.@lv >= 70) {
+		bonus bCritical, 2;
+		bonus bMatkRate, 2;
+	}
+	if (.@lv >= 80)
+		bonus bCastrate, -3;
+	if (.@lv >= 100)
+		bonus bAllStats, 1;
+	end;
+}
+
+// The Legacy Keeper's and @legacy's window: the level, the bonuses, the milestones and how to earn Legacy XP.
+function	script	F_Legacy	{
+	.@lv = #LegacyLv;
+	while (true) {
+		mes "[Legacy Keeper]";
+		mes "Legacy level: ^0000FF" + .@lv + "^000000" + (.@lv >= 100 ? " (Legend)" : "");
+		mes "XP: " + callfunc("F_InsertComma", #LegacyXP) + " of "
+			+ callfunc("F_InsertComma", callfunc("F_LegacyNeed", .@lv + 1));
+		for (.@next = .@lv + 1; .@next <= .@lv + 10; .@next++)
+			if (callfunc("F_LegacyReward", .@next) != "")
+				break;
+		if (.@next <= .@lv + 10)
+			mes "Next bonus: " + callfunc("F_LegacyReward", .@next) + " at level " + .@next + ".";
+		else
+			mes "Every bonus is earned.";
+		switch (select("Your bonuses:Milestones:Earning Legacy XP:Leave")) {
+		case 1:
+			next;
+			mes "[Legacy Keeper]";
+			if (!.@lv) {
+				mes "None yet: your first level gives EXP +1%.";
+				next;
+				break;
+			}
+			.@min = min(.@lv, 100);
+			for (.@s = 1; .@s <= 9; .@s++)
+				.@n[.@s] = callfunc("F_LegacySlot", .@s);
+			mes "Every character on your account has:";
+			mes "- EXP +" + (.@n[1] + min(5, (.@lv - .@min + 10) / 20)) + "%";
+			.@points = .@n[2] + .@n[8];
+			.@stats$ = "";
+			for (.@i = 0; .@i < 6 && .@i < .@points; .@i++)
+				.@stats$ += (.@i ? ", " : "") + $@LegacyStat$[.@i] + " +" + (.@points / 6 + (.@i < .@points % 6));
+			if (.@points)
+				mes "- " + .@stats$;
+			mes "- Max HP +" + .@n[3] + "%, Max SP +" + .@n[6] + "%";
+			mes "- Item Find +" + callfunc("F_LegacyFind") + "%";
+			mes "- Damage against bosses +" + (.@n[5] + (.@min >= 90 ? 5 : 0)) + "%";
+			mes "- Movement speed +" + ((.@n[7] + 1) / 2) + "%, HP and SP regen +"
+				+ (.@n[7] / 2 + (.@min >= 60 ? 5 : 0)) + "%";
+			mes "- Healing received from skills +" + .@n[9] + "%";
+			mes "- Every milestone you've reached";
+			next;
+			break;
+		case 2:
+			next;
+			mes "[Legacy Keeper]";
+			mes "Every tenth level up to 100 is a milestone:";
+			for (.@i = 0; .@i < 10; .@i++)
+				mes (.@lv >= .@i * 10 + 10 ? "^008800" : "^777777") + "Level " + (.@i * 10 + 10) + ": "
+					+ $@LegacyMilestone$[.@i] + "^000000";
+			next;
+			break;
+		case 3:
+			next;
+			mes "[Legacy Keeper]";
+			mes "- Kills: 0.1% of the monster's base EXP (0.05% at base level 99), split with your party on the map, "
+				+ "+10% when shared.";
+			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2 and "
+				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3.";
+			mes "- The first kill of each MVP: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
+			mes "- Each waypoint discovered: " + $@LegacyWaypoint + ".";
+			mes "- Each album set: " + $@LegacyAlbum[1] + " at half, " + callfunc("F_InsertComma", $@LegacyAlbum[2])
+				+ " at full and " + callfunc("F_InsertComma", $@LegacyAlbum[3]) + " with its boss cards.";
+			mes "Past level 100, every tenth level adds EXP +1% or Item Find +1% in turn, up to +5% each.";
+			next;
+			break;
+		default:
+			close;
+		}
+	}
+}
+
+// F_LegacyNeed <level>: the Legacy XP that reaching <level> takes: 500 * level^1.5 up to 100, and 500,000 after.
+function	script	F_LegacyNeed	{
+	.@lv = min(getarg(0), 100);
+	return 5 * .@lv * sqrt(.@lv * 10000);
+}
+
+// F_LegacySlot <slot>: how many times the account's level has given the cycle's bonus for <slot> (1 to 9).
+function	script	F_LegacySlot	{
+	.@lv = min(#LegacyLv, 100);
+	return .@lv / 10 + (.@lv % 10 >= getarg(0));
+}
+
+// F_LegacyReward <level>: the bonus that Legacy level <level> gives, or "" for none.
+function	script	F_LegacyReward	{
+	.@lv = getarg(0);
+	if (.@lv > 100) {
+		.@over = .@lv - 100;
+		if (.@over > 100 || .@over % 10)
+			return "";
+		return .@over / 10 % 2 ? "EXP +1%" : "Item Find +1%";
+	}
+	if (.@lv % 10 == 0)
+		return $@LegacyMilestone$[.@lv / 10 - 1];
+	.@slot = .@lv % 10;
+	if (.@slot == 7)
+		return .@lv / 10 % 2 ? "HP and SP regen +1%" : "Movement speed +1%";
+	if (.@slot != 2 && .@slot != 8)
+		return $@LegacySlot$[.@slot];
+	// The stat this level raises follows the points that the levels before it gave.
+	.@points = .@lv / 10 * 2 + (.@slot == 8);
+	return sprintf($@LegacySlot$[.@slot], $@LegacyStat$[.@points % 6]);
+}
+
+// F_LegacyFind: the Item Find that Legacy gives, in percent, for loot.txt.
+function	script	F_LegacyFind	{
+	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + min(5, max(0, #LegacyLv - 100) / 20);
+}
+
+// F_LegacyKill <monster>, <sharers>: gives the attached player their share of a kill's Legacy XP, split among
+// <sharers> party members.
+function	script	F_LegacyKill	{
+	.@exp = getmonsterinfo(getarg(0), MOB_BASEEXP);	// already scaled by the server's EXP rate
+	.@sharers = getarg(1);
+	// In ten-thousandths of a point: 10 for each point of EXP, 5 at base level 99, and +10% when shared.
+	.@frac = .@exp * (BaseLevel >= 99 ? 5 : 10) * (.@sharers > 1 ? 11 : 10) / (10 * .@sharers) + #LegacyFrac;
+	#LegacyFrac = .@frac % 10000;
+	if (.@frac >= 10000)
+		callfunc "F_LegacyAddXP", .@frac / 10000;
+	return;
+}
+
+// F_LegacyAddXP <xp>{, <source>}: adds Legacy XP to the attached player's account and raises its level as far as it
+// reaches. For a one-time bonus, <source> names it in a chat line.
+function	script	F_LegacyAddXP	{
+	// Until the account's first login after Legacy was added, S_Backfill counts this progress instead.
+	if (!#LegacyInit)
+		return;
+	if (getarg(1, "") != "")
+		dispbottom "Legacy +" + callfunc("F_InsertComma", getarg(0)) + " XP: " + getarg(1) + ".";
+	#LegacyXP += getarg(0);
+	.@lv = #LegacyLv;
+	while (#LegacyXP >= callfunc("F_LegacyNeed", .@lv + 1)) {
+		#LegacyXP -= callfunc("F_LegacyNeed", .@lv + 1);
+		.@lv++;
+	}
+	if (.@lv == #LegacyLv)
+		return;
+	.@legend = #LegacyLv < 100 && .@lv >= 100;
+	#LegacyLv = .@lv;
+	announce strcharinfo(0) + "'s account reached Legacy level " + .@lv + (.@legend ? " and the title Legend" : "")
+		+ "!", bc_all, 0xFFD700;
+	specialeffect2 EF_ANGEL;
+	recalculatestat;
+	return;
+}
+
+// F_BitCount <n>: how many bits of <n> are set.
+function	script	F_BitCount	{
+	for (.@n = getarg(0); .@n; .@n = .@n >> 1)
+		.@count += .@n & 1;
+	return .@count;
+}

@@ -155,7 +155,12 @@ OnTouch:
 // S_Discover <id>: discovers waypoint <id> and its act's camp, waypoint 0.
 S_Discover:
 	.@var$ = "#A" + (getarg(0) / 100 + 1) + "Waypoints";
-	setd .@var$, getd(.@var$) | 1 | 1 << getarg(0) % 100;
+	.@had = getd(.@var$);
+	setd .@var$, .@had | 1 | 1 << getarg(0) % 100;
+	.@found = callfunc("F_BitCount", getd(.@var$) ^ .@had);
+	if (.@found)
+		callfunc "F_LegacyAddXP", $@LegacyWaypoint * .@found,
+			.@found > 1 ? "waypoints discovered" : "waypoint discovered";
 	return;
 }
 

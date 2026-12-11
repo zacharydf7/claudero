@@ -120,10 +120,14 @@ S_Check:
 		.@line = 17;
 	if (.@rank <= #Mastery[.@line])
 		return;
+	for (.@r = #Mastery[.@line] + 1; .@r <= .@rank; .@r++)
+		.@legacy += $@LegacyRank[.@r];
 	#Mastery[.@line] = .@rank;
 	announce strcharinfo(0) + " reached " + .Name$[.@line] + " mastery rank " + .@rank + "!", bc_all, 0xFFD700;
 	specialeffect2 EF_LEVEL99;
 	recalculatestat;
+	if (.@legacy)
+		callfunc "F_LegacyAddXP", .@legacy, .Name$[.@line] + " mastery rank " + .@rank;
 	return;
 
 OnPCStatCalcEvent:

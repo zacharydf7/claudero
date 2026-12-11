@@ -35,7 +35,8 @@ OnCommand:
 	callfunc "F_Bestiary";
 	end;
 
-// Counts the kill for the killer and every party member on the same map.
+// Counts the kill for the killer and every party member on the same map, and gives each their share of its Legacy XP
+// (legacy.txt).
 OnNPCKillEvent:
 	.@mob = killedrid;
 	if (getmonsterinfo(.@mob, MOB_BASEEXP) <= 0)
@@ -43,16 +44,28 @@ OnNPCKillEvent:
 	.@map$ = strcharinfo(3);
 	.@killer = getcharid(3);
 	.@party = getcharid(1);
-	if (!.@party) {
-		callfunc "F_BestCount", .@mob;
-		end;
+	.@here[0] = .@killer;
+	.@n = 1;
+	if (.@party) {
+		getpartymember .@party, 2;
+		copyarray .@members, $@partymemberaid, $@partymembercount;
+		.@count = $@partymembercount;
+		.@n = 0;
+		// The list includes offline members, and a failed attachrid leaves the last player attached.
+		for (.@i = 0; .@i < .@count; .@i++) {
+			if (!attachrid(.@members[.@i]))
+				continue;
+			if (strcharinfo(3) == .@map$) {
+				.@here[.@n] = .@members[.@i];
+				.@n++;
+			}
+		}
 	}
-	getpartymember .@party, 2;
-	copyarray .@members, $@partymemberaid, $@partymembercount;
-	.@n = $@partymembercount;
-	for (.@i = 0; .@i < .@n; .@i++)
-		if (attachrid(.@members[.@i]) && strcharinfo(3) == .@map$)
-			callfunc "F_BestCount", .@mob;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@here[.@i];
+		callfunc "F_BestCount", .@mob;
+		callfunc "F_LegacyKill", .@mob, .@n;
+	}
 	attachrid .@killer;
 	end;
 
@@ -84,6 +97,8 @@ function	script	F_BestCount	{
 	if (.@new == .@tier)
 		return;
 	if (.@new == 1) {
+		if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
+			callfunc "F_LegacyAddXP", $@LegacyMvp, "first kill of " + .@name$;
 		#BestFound++;
 		dispbottom "Bestiary: " + .@name$ + " discovered. (@bestiary)";
 		for (.@i = 0; .@i < getarraysize($@BestFoundAt); .@i++) {

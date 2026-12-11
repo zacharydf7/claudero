@@ -94,11 +94,15 @@ S_Register:
 		announce strcharinfo(0) + "'s album holds " + #AlbN + " cards: EXP and Item Find +" + (#AlbN / $@AlbStep)
 			+ "%!", bc_all, 0x66CCFF;
 	// Pays for each tier a set reached with this registration. A set that gains cards in an update can drop back a
-	// tier, and reaching it again pays again.
+	// tier, and reaching it again pays its Marks again, but its Legacy XP only once (#LegacyAlb, legacy.txt).
 	for (.@s = 0; .@s < $@AlbSets; .@s++) {
 		.@after = callfunc("F_AlbTier", .@s);
 		for (.@t = .@before[.@s] + 1; .@t <= .@after; .@t++) {
 			#CASHPOINTS += $@AlbMarks[.@t - 1];
+			if (.@t > #LegacyAlb[.@s]) {
+				#LegacyAlb[.@s] = .@t;
+				callfunc "F_LegacyAddXP", $@LegacyAlbum[.@t], "the " + $@AlbName$[.@s] + " album set";
+			}
 			.@item = .@t == 2 ? $@AlbFullItem[.@s] : .@t == 3 ? $@AlbCompleteItem[.@s] : 0;
 			if (.@item)
 				getitem .@item, 1;
