@@ -335,7 +335,7 @@ function	script	F_RecDaily	{
 	#ExpRecDay = gettime(DT_YYYYMMDD);
 	.@npc$ = "Expedition Table";
 	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++)
-		.@charming += #ExpName$[.@a] != "" && #ExpTrait[.@a] == 10;
+		.@charming += #ExpName$[.@a] != "" && callfunc("F_ExpHas", .@a, 10);
 	// A recruit already waiting in a lost traveler's region settles the traveler; if the traveler's recruit can't be
 	// placed today, they're kept for the next roll.
 	if (#ExpLost && .@busy & 1 << #ExpLost - 1)
