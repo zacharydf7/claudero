@@ -6907,6 +6907,193 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61226
+    AegisName: Sporecap_Hat
+    Name: Sporecap Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1; bonus bMaxSP,30;
+      bonus2 bResEff,Eff_Sleep,2000; bonus2 bResEff,Eff_Silence,2000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61227
+    AegisName: Nutcracker
+    Name: Nutcracker
+    Type: Weapon
+    SubType: Mace
+    Buy: 120
+    Weight: 700
+    Attack: 23
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Novice: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 13
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1; bonus bBaseAtk,5;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10;
+      bonus2 bAddEff,Eff_Stun,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61228
+    AegisName: Shriekroot_Staff
+    Name: Shriekroot Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,15;
+      bonus bInt,2;
+      bonus bCastrate,-3;
+      bonus2 bAddEff,Eff_Silence,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61229
+    AegisName: Hollow_Pearl
+    Name: Hollow Pearl
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 16
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDef,1; bonus bMdef,3;
+      bonus bLongAtkDef,5;
+      autobonus2 "{ bonus2 bSubRace,RC_All,30; }",30,3000,BF_WEAPON|BF_MAGIC,"{ sc_start SC_STOP,3000,0; specialeffect2 EF_GUARD; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61230
+    AegisName: Bloodwing_Cloak
+    Name: Bloodwing Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 18
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1; bonus bFlee,3;
+      bonus2 bHPDrainRate,30,5;
+      bonus2 bSubRace,RC_Brute,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61231
+    AegisName: Glowsilk_Robe
+    Name: Glowsilk Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bDex,1;
+      bonus bMaxSPrate,10;
+      bonus2 bResEff,Eff_Sleep,5000;
+      autobonus "{ bonus bMatkRate,10; }",50,6000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61176
     AegisName: Ulles_Cap
     Name: Ulle's Cap

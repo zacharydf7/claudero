@@ -7099,6 +7099,8 @@ Body:
       - Item: Capspore_Card
         Rate: 1
         StealProtected: true
+      - Item: Sporecap_Hat
+        Rate: 25
       - Item: Puffcap_Dust
         Rate: 1000
   - Id: 31132
@@ -7233,6 +7235,8 @@ Body:
       - Item: Nutthief_Card
         Rate: 1
         StealProtected: true
+      - Item: Nutcracker
+        Rate: 25
       - Item: Mossy_Pebble
         Rate: 800
   - Id: 31135
@@ -7369,6 +7373,8 @@ Body:
       - Item: Shriekroot_Card
         Rate: 1
         StealProtected: true
+      - Item: Shriekroot_Staff
+        Rate: 25
       - Item: Shriekroot_Fiber
         Rate: 1500
   - Id: 31138
@@ -7508,6 +7514,8 @@ Body:
       - Item: Pearl_Snail_Card
         Rate: 1
         StealProtected: true
+      - Item: Hollow_Pearl
+        Rate: 300
   - Id: 31141
     AegisName: A1_BLOODWING
     Name: Bloodwing
@@ -7556,6 +7564,8 @@ Body:
       - Item: Bloodwing_Card
         Rate: 1
         StealProtected: true
+      - Item: Bloodwing_Cloak
+        Rate: 200
   - Id: 31142
     AegisName: A1_GLOWFLY_QUEEN
     Name: Glowfly Queen
@@ -7605,3 +7615,5 @@ Body:
       - Item: Glowfly_Queen_Card
         Rate: 1
         StealProtected: true
+      - Item: Glowsilk_Robe
+        Rate: 1000

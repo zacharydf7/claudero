@@ -203,7 +203,10 @@ to the next, so a new player always knows where to go and never has to look up a
   treasure in a hard shell and teleports away below half HP, and the Bloodwing, a great bat that calls Hollow Bats.
   The hollow's boss, the Glowfly Queen, comes every 45 to 60 minutes, puts her prey to sleep and brings Glowflies. Every
   one of them, the rare monsters and the boss included, has a card of its own. The hollow's monsters also drop Puffcap
-  Dust, Shriekroot Fiber and Mossy Pebbles, which Arrow Crafting turns into Flash, Silence and Stone Arrows.
+  Dust, Shriekroot Fiber and Mossy Pebbles, which Arrow Crafting turns into Flash, Silence and Stone Arrows. Six
+  uniques drop only there: the Sporecap Hat from the Capspores, the Nutcracker from the Nutthieves, the Shriekroot Staff
+  from the Shriekroots, the Hollow Pearl from the Pearl Snail, the Bloodwing Cloak from the Bloodwing and the Glowsilk
+  Robe from the Glowfly Queen.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has

@@ -1075,6 +1075,43 @@ OnLastBreath:
         ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
     ], [(22, 2, 4), (21, 1, 3), (9, 1, 3)], exclusive=True),
 
+    # Spore Hollow (npc/custom/act1.txt): its Capspores, Nutthieves and Shriekroots drop the first three, the Pearl
+    # Snail and the Bloodwing one each, and the hollow's boss, the Glowfly Queen, drops the robe.
+    Unique(61226, 'Sporecap Hat', 2220, 12, [], 'It puffs a little whenever you nod.', [
+        ('INT +1, Max SP +30', 'bonus bInt,1; bonus bMaxSP,30;'),
+        ('Resistance to Sleep and Silence +20%', 'bonus2 bResEff,Eff_Sleep,2000; bonus2 bResEff,Eff_Silence,2000;'),
+        ('When hit, 3% chance to put the attacker to sleep', 'bonus2 bAddEffWhenHit,Eff_Sleep,300;'),
+    ], [(2, 10, 30), (6, 1, 2), (21, 1, 3)], exclusive=True),
+    Unique(61227, 'Nutcracker', 1501, 13, [], 'Nothing in the hollow has a shell thick enough.', [
+        ('STR +1, ATK +5', 'bonus bStr,1; bonus bBaseAtk,5;'),
+        ('Damage against Brute and Plant monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10;'),
+        ('Attacks have a 3% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,300;'),
+    ], [(3, 1, 2), (17, 3, 6), (18, 3, 6)], exclusive=True),
+    Unique(61228, 'Shriekroot Staff', 1601, 15, [], 'Pulled up by the root, and it still has not stopped screaming.', [
+        ('INT +2', 'bonus bInt,2;'),
+        ('Cast time -3%', 'bonus bCastrate,-3;'),
+        ('Attacks have a 5% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,500;'),
+    ], [(6, 1, 2), (19, 3, 6), (2, 10, 30)], exclusive=True),
+    Unique(61229, 'Hollow Pearl', 2603, 16, [], 'Grown slowly in the dark, inside a shell no blade could open.', [
+        ('DEF +1, MDEF +3', 'bonus bDef,1; bonus bMdef,3;'),
+        ('Damage taken from ranged physical attacks -5%', 'bonus bLongAtkDef,5;'),
+        ('When hit, 3% chance to withdraw into your shell for 3 seconds: damage taken -30%, but you cannot move',
+         'autobonus2 "{ bonus2 bSubRace,RC_All,30; }",30,3000,BF_WEAPON|BF_MAGIC,'
+         '"{ sc_start SC_STOP,3000,0; specialeffect2 EF_GUARD; }";'),
+    ], [(5, 1, 2), (8, 1, 2), (244, 3, 6)], exclusive=True),
+    Unique(61230, 'Bloodwing Cloak', 2505, 18, [], 'Stitched from a great bat\'s wing, it is never quite dry.', [
+        ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
+        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+        ('Damage taken from Brute monsters -5%', 'bonus2 bSubRace,RC_Brute,5;'),
+    ], [(4, 1, 2), (22, 2, 4), (1, 30, 60)], exclusive=True),
+    Unique(61231, 'Glowsilk Robe', 2321, 20, [], "Woven from the Glowfly Queen's own threads, it glows at night.", [
+        ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
+        ('Max SP +10%', 'bonus bMaxSPrate,10;'),
+        ('Resistance to Sleep +50%', 'bonus2 bResEff,Eff_Sleep,5000;'),
+        ('Spells have a 5% chance to make you glow for 6 seconds: MATK +10%',
+         'autobonus "{ bonus bMatkRate,10; }",50,6000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";'),
+    ], [(6, 1, 2), (12, 5, 10), (21, 1, 3)], exclusive=True),
+
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [
         ('AGI +1', 'bonus bAgi,1;'),

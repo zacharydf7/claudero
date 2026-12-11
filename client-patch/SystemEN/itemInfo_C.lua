@@ -2339,6 +2339,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61226] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sporecap Hat",
+		identifiedResourceName = "ÇÞ",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "It puffs a little whenever you nod.", "^C47A00INT +1, Max SP +30^000000", "^C47A00Resistance to Sleep and Silence +20%^000000", "^C47A00When hit, 3% chance to put the attacker to sleep^000000", "^C47A00Max SP +10~30^000000", "^C47A00INT +1~2^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 16,
+		costume = false
+	},
+	[61227] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "Å¬·´",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Nutcracker",
+		identifiedResourceName = "Å¬·´",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Nothing in the hollow has a shell thick enough.", "^C47A00STR +1, ATK +5^000000", "^C47A00Damage against Brute and Plant monsters +10%^000000", "^C47A00Attacks have a 3% chance to Stun the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +3~6^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 23^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 13^000000", "Jobs:^6666CC Novice, Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 8,
+		costume = false
+	},
+	[61228] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "·Ôµå",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shriekroot Staff",
+		identifiedResourceName = "·Ôµå",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Pulled up by the root, and it still has not stopped screaming.", "^C47A00INT +2^000000", "^C47A00Cast time -3%^000000", "^C47A00Attacks have a 5% chance to Silence the target^000000", "^C47A00INT +1~2^000000", "^C47A00MATK +3~6^000000", "^C47A00Max SP +10~30^000000", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 15^000000", "Jobs:^6666CC Novice, Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
+	[61229] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hollow Pearl",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Grown slowly in the dark, inside a shell no blade could open.", "^C47A00DEF +1, MDEF +3^000000", "^C47A00Damage taken from ranged physical attacks -5%^000000", "^C47A00When hit, 3% chance to withdraw into your shell for 3 seconds: damage taken -30%, but you cannot move^000000", "^C47A00VIT +1~2^000000", "^C47A00LUK +1~2^000000", "^C47A00Item Find +3~6%^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 16^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61230] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bloodwing Cloak",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Stitched from a great bat's wing, it is never quite dry.", "^C47A00AGI +1, FLEE +3^000000", "^C47A00Attacks have a 3% chance to drain 5% of their damage as HP^000000", "^C47A00Damage taken from Brute monsters -5%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +2~4^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61231] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Glowsilk Robe",
+		identifiedResourceName = "½ÇÅ©·Îºê",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Woven from the Glowfly Queen's own threads, it glows at night.", "^C47A00INT +2, DEX +1^000000", "^C47A00Max SP +10%^000000", "^C47A00Resistance to Sleep +50%^000000", "^C47A00Spells have a 5% chance to make you glow for 6 seconds: MATK +10%^000000", "^C47A00INT +1~2^000000", "^C47A00SP recovery +5~10%^000000", "^C47A00MDEF +1~3^000000", "MDEF +10", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61176] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "Ä¸",
