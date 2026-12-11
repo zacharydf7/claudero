@@ -127,6 +127,15 @@ Body:
         Count: 20
   - Id: 91012
     Title: Silk for the Weaver
+  - Id: 91013
+    Title: Laid to Rest
+    Targets:
+      - Mob: A1_DEAD_DELVER
+        Count: 25
+      - Mob: A1_DELVER_FOREMAN
+        Count: 1
+  - Id: 91014
+    Title: Chitin for the Shieldwright
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

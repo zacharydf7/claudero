@@ -115,6 +115,20 @@ QuestInfoList[91012] = {
 	},
 	Summary = "Greenwood Road"
 }
+QuestInfoList[91013] = {
+	Title = "Laid to Rest",
+	Description = {
+		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 25 Dead Delvers and the Delver Foreman, then return to the Old Prospector."
+	},
+	Summary = "Rotwood Den"
+}
+QuestInfoList[91014] = {
+	Title = "Chitin for the Shieldwright",
+	Description = {
+		"The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 20 Brood Chitin from the den's ants and Root Lurkers."
+	},
+	Summary = "Rotwood Den"
+}
 
 -- Act 2's side quests (npc/custom/act2_side.txt)
 QuestInfoList[92001] = {
