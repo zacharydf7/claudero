@@ -143,6 +143,10 @@ Body:
     Sprite: EDDGA
   - Mob: A3_TIDE_CALLER
     Sprite: STROUF
+  - Mob: A4_SOUL_JAILER
+    Sprite: DARK_PRIEST
+  - Mob: A4_BELLRINGER
+    Sprite: ZOMBIE_MASTER
   - Mob: A2_EMBALMER
     Sprite: ANCIENT_MUMMY
   - Mob: A2_HIVE_MOTHER

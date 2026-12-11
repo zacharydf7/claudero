@@ -204,6 +204,64 @@ QuestInfoList[93008] = {
 	Summary = "Drowned Temple"
 }
 
+-- Act 4's side quests (npc/custom/act4_side.txt)
+QuestInfoList[94001] = {
+	Title = "The Hanged of the Heath",
+	Description = {
+		"The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Bloody Murderers and 8 Hung Dolls."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94002] = {
+	Title = "The Dullahan's Plate",
+	Description = {
+		"The Bonesmith in the Weeping Fields reforges the Headless Knights' plate. Bring 15 Helms of Dullahan, 15 Armor Pieces of Dullahan and 10 Tangled Chains from the Veiled Mourners."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94003] = {
+	Title = "Still the Dead",
+	Description = {
+		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 30 Zombie Slaughters and 30 Ragged Zombies, then return to the Shore Warden."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94004] = {
+	Title = "The Lost Soul",
+	Description = {
+		"The Grieving Grandmother's grandson is chained behind one of the faint lights on the Damned City's second floor. Follow his crying to the right light, defeat his Soul Jailer and return to her."
+	},
+	Summary = "Damned City F2"
+}
+QuestInfoList[94005] = {
+	Title = "Wanted: Elites",
+	Description = {
+		"The Bounty Board in Lanternhold pays for elite monsters. Defeat 5 elites anywhere in Act 4, then return to the Bounty Board. It posts a new bounty every day."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[94006] = {
+	Title = "Ring the Drowned Bell",
+	Description = {
+		"Ring the bell half sunk in the sand of the Nameless Shore and hold it through three waves of monsters and the Bellringer, then claim your reward at the bell."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94007] = {
+	Title = "The Lantern Road",
+	Description = {
+		"The Lamplighter in Lanternhold wants the road lanterns relit. Set a Burning Heart in each of the four: on Gallows Heath, in the Weeping Fields, on the Nameless Shore and on the Ashen Cathedral's first floor."
+	},
+	Summary = "Lanternhold"
+}
+QuestInfoList[94008] = {
+	Title = "The Pale King's Name",
+	Description = {
+		"The Chronicler wants the Pale King's forgotten name. Read the epitaph on each floor of the Damned City, then speak the whole name at the nameless tomb in the Pale Throne."
+	},
+	Summary = "Damned City"
+}
+
 -- Act 2 (npc/custom/act2_quests.txt)
 QuestInfoList[90101] = {
 	Title = "The Embalmer",

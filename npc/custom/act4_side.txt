@@ -1,0 +1,446 @@
+//===== Act 4 side quests ====================================
+//= Optional quests around Lanternhold (act4.txt), once per character except the daily bounty, each paying a different
+//= mix of EXP, zeny, gear, shards and potions, scaled up from Act 3's (act3_side.txt). Their text is in
+//= deploy/client/quests.lua, and the kills the Shore Warden and the Grieving Grandmother count are in
+//= db/import/quest_db.yml. The Pale King's tomb gives a unique once per account (F_QuestReward in acts.txt). The
+//= Gravedigger, the Bonesmith, the Shore Warden, the Chronicler and the Grieving Grandmother wait by the waypoints of
+//= their maps; the Lamplighter and the Bounty Board are in Lanternhold.
+//=
+//= The Hanged of the Heath (Gravedigger, Gallows Heath), The Dullahan's Plate (Bonesmith, Weeping Fields), Still the
+//= Dead (Shore Warden, Nameless Shore), The Lost Soul (Grieving Grandmother, Damned City F2), Wanted: Elites (Bounty
+//= Board, daily), Ring the Drowned Bell (Nameless Shore), The Lantern Road (Lamplighter, Lanternhold) and The Pale
+//= King's Name (Chronicler, Damned City)
+//============================================================
+
+//===== The Hanged of the Heath ==============================
+
+a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
+	mes "[Gravedigger]";
+	switch (checkquest(94001)) {
+	case -1:
+		mes "Nobody on this heath gets buried. They hang from the trees until the trees get up and walk, and the " +
+			"Murderers wear what's left of their cloaks.";
+		mes "Bring me 20 " + getitemname(7218) + "s from the Gallows Trees, 12 " + getitemname(7207) + "s from the " +
+			"Bloody Murderers for shrouds and 8 " + getitemname(7212) + "s. I'll give them a proper grave.";
+		mes "^777777(Suits about level 73 to 77.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 94001;
+		mes "[Gravedigger]";
+		mes "The dolls are the worst. Somebody made those for children.";
+		close;
+	case 1:
+		if (countitem(7218) < 20 || countitem(7207) < 12 || countitem(7212) < 8) {
+			mes "20 " + getitemname(7218) + "s, 12 " + getitemname(7207) + "s and 8 " + getitemname(7212) + "s. You " +
+				"have " + countitem(7218) + ", " + countitem(7207) + " and " + countitem(7212) + ".";
+			close;
+		}
+		delitem 7218, 20;	// Decomposed Rope
+		delitem 7207, 12;	// Old Manteau
+		delitem 7212, 8;	// Hung Doll
+		completequest 94001;
+		mes "Enough for a row of graves. Here, the dead left these behind, and the living need them more.";
+		getexp 850000, 600000;
+		Zeny += 25000;
+		getitem 60012, 15;	// Large Health Potion
+		getitem 60015, 8;	// Large Mana Potion
+		getitem 607, 3;	// Yggdrasil Berry
+		close;
+	default:
+		mes "Forty graves and counting. The heath's a little quieter at night.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94001) == -1 && BaseLevel >= 73";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94001) == 1 && countitem(7218) >= 20 && countitem(7207) >= 12 " +
+		"&& countitem(7212) >= 8";
+	end;
+}
+
+//===== The Dullahan's Plate =================================
+
+a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
+	mes "[Bonesmith]";
+	switch (checkquest(94002)) {
+	case -1:
+		mes "The Headless Knights wear the finest plate in the underworld, forged before the Pale King was crowned. " +
+			"Melted down, it makes armor no blade down here can cut.";
+		mes "15 Helms of Dullahan, 15 Armor Pieces of Dullahan from the knights and 10 " + getitemname(7221) +
+			" from the Veiled Mourners to bind it. I'll pay you in armor.";
+		mes "^777777(Suits about level 75 to 79.)^000000";
+		next;
+		if (select("I'll bring them:Not now") == 2)
+			close;
+		setquest 94002;
+		mes "[Bonesmith]";
+		mes "They don't need their heads to find you. Remember that.";
+		close;
+	case 1:
+		if (countitem(7209) < 15 || countitem(7210) < 15 || countitem(7221) < 10) {
+			mes "15 Helms of Dullahan, 15 Armor Pieces of Dullahan and 10 " + getitemname(7221) + ". You " +
+				"have " + countitem(7209) + ", " + countitem(7210) + " and " + countitem(7221) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 7209, 15;	// Helm of Dullahan
+		delitem 7210, 15;	// Armor Piece of Dullahan
+		delitem 7221, 10;	// Tangled Chains
+		completequest 94002;
+		mes "Old plate, new shape. Here's the best of it, and something to see what you've got.";
+		callfunc "F_SideGear", 3;
+		getexp 1000000, 700000;
+		Zeny += 30000;
+		getitem 611, 5;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "The forge hasn't gone cold since. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94002) == -1 && BaseLevel >= 75";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94002) == 1 && countitem(7209) >= 15 && countitem(7210) >= 15 " +
+		"&& countitem(7221) >= 10";
+	end;
+}
+
+//===== Still the Dead =======================================
+// A hunt: the kills are counted by the quest itself (db/import/quest_db.yml).
+
+a4_shore,250,205,4	script	Shore Warden	4_M_NFDEADSWDMAN,{
+	mes "[Shore Warden]";
+	switch (checkquest(94003)) {
+	case -1:
+		mes "I keep this shore for the Ferryman. Every soul he brings over should walk up to the cathedral on its " +
+			"own two feet, but the zombies here drag them down first.";
+		mes "Put 30 Zombie Slaughters and 30 Ragged Zombies back in the sand, and the new arrivals might make it.";
+		mes "^777777(Suits about level 77 to 80.)^000000";
+		next;
+		if (select("I'll thin them out:Not now") == 2)
+			close;
+		setquest 94003;
+		mes "[Shore Warden]";
+		mes "Don't stop to listen to them. They only know one word, and it's your name.";
+		close;
+	case 1:
+		if (checkquest(94003, HUNTING) != 2) {
+			mes "Still too many of them. The quest log shows how many you've put down.";
+			close;
+		}
+		completequest 94003;
+		mes "The new souls are walking up the beach on their own. Take these: the dead pay their passage in odd coin.";
+		getexp 1200000, 850000;
+		Zeny += 35000;
+		getitem 60006, 5;	// Shard Dust
+		getitem 60002, 3;	// Growth Shard
+		getitem 60001, 3;	// Awakening Shard
+		close;
+	default:
+		mes "The shore's quiet. I can almost hear the river now.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94003) == -1 && BaseLevel >= 77";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94003, HUNTING) == 2";
+	end;
+}
+
+//===== The Lost Soul ========================================
+// A boy's soul hides behind one of four faint lights on the Damned City's second floor, drawn at random for each
+// character (A4SoulSpot, the number after the light's #). Every other light says which way the crying comes
+// from. Finding him brings out his Soul Jailer, which the quest counts (db/import/quest_db.yml). Only one Soul Jailer
+// is out on the server at a time. If it's already out and not fighting anyone, the boy's light calls it back, as the
+// Tomb Robber's last tomb does (act2_side.txt).
+
+a4_dun02,198,39,4	script	Grieving Grandmother	4_F_HUGRANMA,{
+	mes "[Grieving Grandmother]";
+	switch (checkquest(94004)) {
+	case -1:
+		mes "My grandson followed me down here when I died. He was only seven. Something in this city chained him " +
+			"up somewhere in the dark, and I can hear him crying, but I can't find him.";
+		mes "There are lights on this floor, faint ones, scattered around it. He's behind one of them. Please.";
+		mes "^777777(Suits about level 81 to 85. Whatever holds him won't let go easily.)^000000";
+		next;
+		if (select("I'll find him:Not now") == 2)
+			close;
+		setquest 94004;
+		A4SoulSpot = rand(4);
+		mes "[Grieving Grandmother]";
+		mes "Follow the crying. It always sounds farther than it is.";
+		close;
+	case 1:
+		if (checkquest(94004, HUNTING) != 2) {
+			mes "I can still hear him. He's behind one of the faint lights on this floor.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		completequest 94004;
+		mes "He's here, he's holding my hand! We'll go up together now. Take what I was buried with. I won't need it.";
+		callfunc "F_SideGear", 4;
+		getexp 1900000, 1300000;
+		Zeny += 50000;
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "^777777(Only a cold spot remains where she stood, and it feels peaceful.)^000000";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94004) == -1 && BaseLevel >= 81";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94004, HUNTING) == 2";
+	end;
+}
+
+-	script	FaintLight	-1,{
+	.@n = atoi(strnpcinfo(2));
+	if (checkquest(94004) != 1 || checkquest(94004, HUNTING) == 2) {
+		mes "A faint, cold light, hanging in the dark with nothing to hold it up.";
+		close;
+	}
+	if (.@n != A4SoulSpot) {
+		.@dx = .X[A4SoulSpot] - .X[.@n];
+		.@dy = .Y[A4SoulSpot] - .Y[.@n];
+		.@dir$ = (.@dy > 20 ? "north" : (.@dy < -20 ? "south" : ""))
+			+ (.@dx > 20 ? "east" : (.@dx < -20 ? "west" : ""));
+		mes "A faint, cold light, and nothing behind it. Somewhere to the " + .@dir$ + ", a child is crying.";
+		close;
+	}
+	if ($@A4Jailer && unitexists($@A4Jailer)) {
+		getunitdata $@A4Jailer, .@jailer;
+		if (.@jailer[UMOB_TARGETID]) {
+			mes "The boy is here, chained in light, but his jailer is out in the city and already in a fight.";
+			close;
+		}
+		mes "The boy is here, chained in light. His chains rattle, and his jailer comes back to them!";
+		close2;
+		getmapxy(.@map$, .@x, .@y, BL_NPC);
+		unitwarp $@A4Jailer, .@map$, .@x, .@y;
+		end;
+	}
+	mes "Behind the light, a small ghost huddles in chains of black light, crying. The chains are held by something " +
+		"standing in the dark.";
+	next;
+	if (select("Break the chains:Leave") == 2)
+		close;
+	close2;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	monster .@map$, .@x, .@y, "--ja--", 31088, 1;
+	$@A4Jailer = $@mobid[0];
+	unittalk $@A4Jailer, "Soul Jailer : He is mine. They are all mine.";
+	end;
+
+OnInit:
+	// The template itself has no number and no place on a map.
+	if (strnpcinfo(2) == "")
+		end;
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	.X[atoi(strnpcinfo(2))] = .@x;
+	.Y[atoi(strnpcinfo(2))] = .@y;
+	end;
+}
+
+a4_dun02,65,120,4	duplicate(FaintLight)	Faint Light#0	4_ENERGY_BLUE
+a4_dun02,60,210,4	duplicate(FaintLight)	Faint Light#1	4_ENERGY_BLUE
+a4_dun02,177,149,4	duplicate(FaintLight)	Faint Light#2	4_ENERGY_BLUE
+a4_dun02,231,200,4	duplicate(FaintLight)	Faint Light#3	4_ENERGY_BLUE
+
+//===== Wanted: Elites =======================================
+// The Bounty Board template is in act1_side.txt.
+
+a4_camp,201,188,4	duplicate(BountyBoard)	Bounty Board#a4	2_BULLETIN_BOARD
+
+//===== Ring the Drowned Bell ================================
+// Act 4's wave event: three waves and the Bellringer around a bell half sunk in the sand of the Nameless Shore. The
+// WaveEvent template, with each act's waves and text, is in act1_side.txt.
+
+a4_shore,110,175,4	duplicate(WaveEvent)	Drowned Bell#a4	4_ENERGY_WHITE
+
+//===== The Lantern Road =====================================
+// Four road lanterns between Lanternhold and the Ashen Cathedral, one each on Gallows Heath, the Weeping Fields, the
+// Nameless Shore and the cathedral's first floor, each relit once per character with a Burning Heart (bits 0 to 3 of
+// A4Lanterns, the number after each lantern's #).
+
+a4_camp,182,177,4	script	Lamplighter	4_M_03,{
+	mes "[Lamplighter]";
+	switch (checkquest(94007)) {
+	case -1:
+		mes "Lanternhold's lanterns keep the dead here in their right minds. The ones along the road used to do the " +
+			"same for travelers, until they went out one by one.";
+		mes "Four of them: on Gallows Heath, in the Weeping Fields, on the Nameless Shore and inside the Ashen " +
+			"Cathedral. Each needs a " + getitemname(7097) + " to burn again. The Burning Deep has plenty.";
+		mes "^777777(Suits about level 79 to 84.)^000000";
+		next;
+		if (select("I'll relight them:Not now") == 2)
+			close;
+		setquest 94007;
+		mes "[Lamplighter]";
+		mes "Mind your fingers. Those hearts are still beating.";
+		close;
+	case 1:
+		.@lit = callfunc("F_BitCount", A4Lanterns);
+		if (.@lit < 4) {
+			mes "You've relit " + .@lit + " of the 4 road lanterns. Each needs a " + getitemname(7097) + ".";
+			close;
+		}
+		completequest 94007;
+		mes "I can see the road from here, lit end to end! The caravans will pay for that. Here's your share, and " +
+			"two Socket Shards from the lantern fund.";
+		getexp 1100000, 770000;
+		Zeny += 100000;
+		getitem 60008, 2;	// Socket Shard
+		close;
+	default:
+		mes "Not one traveler lost on the road since. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94007) == -1 && BaseLevel >= 79";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94007) == 1 && A4Lanterns == 15";
+	end;
+}
+
+-	script	RoadLantern	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(94007) != 1) {
+		mes "An iron road lantern on a tall post, cold and dark.";
+		close;
+	}
+	if (A4Lanterns & 1 << .@bit) {
+		mes "The lantern burns steady, lighting the road.";
+		close;
+	}
+	mes "An iron road lantern on a tall post, cold and dark.";
+	if (!countitem(7097)) {
+		mes "^777777(It needs a " + getitemname(7097) + " to burn again.)^000000";
+		close;
+	}
+	next;
+	if (select("Set a " + getitemname(7097) + " in it:Leave it") == 2)
+		close;
+	delitem 7097, 1;	// Burning Heart
+	A4Lanterns |= 1 << .@bit;
+	mes "The heart catches, and the lantern blazes up red and gold.";
+	dispbottom "Road lanterns relit: " + callfunc("F_BitCount", A4Lanterns) + " of 4.";
+	close;
+}
+
+a4_fild01,199,240,4	duplicate(RoadLantern)	Road Lantern#0	4_ENERGY_YELLOW
+a4_fild02,197,217,4	duplicate(RoadLantern)	Road Lantern#1	4_ENERGY_YELLOW
+a4_shore,210,250,4	duplicate(RoadLantern)	Road Lantern#2	4_ENERGY_YELLOW
+a4_abbey01,134,100,4	duplicate(RoadLantern)	Road Lantern#3	4_ENERGY_YELLOW
+
+//===== The Pale King's Name =================================
+// An epitaph on each of the Damned City's three floors (bits 0 to 2 of A4Epitaphs, the number after each epitaph's #),
+// each giving a piece of the Pale King's forgotten name. His tomb, in the Pale Throne, opens when the whole name is
+// typed in, in upper or lower case.
+
+a4_dun01,48,96,4	script	Chronicler	1_M_LIBRARYMASTER,{
+	mes "[Chronicler]";
+	switch (checkquest(94008)) {
+	case -1:
+		mes "The Pale King wasn't always pale, or a king of the dead. He had a name once, and he had it struck from " +
+			"every wall in this city so no one could call him by it.";
+		mes "He missed three: an epitaph on each floor of the city. Read them, and you'll have his name. His tomb " +
+			"below the throne opens to it, they say.";
+		mes "^777777(Suits about level 82 to 86.)^000000";
+		next;
+		if (select("I'll find his name:Not now") == 2)
+			close;
+		setquest 94008;
+		mes "[Chronicler]";
+		mes "Whatever's in the tomb, keep it. I only want to write his name down where he can't scratch it out.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A4Epitaphs);
+		if (.@found < 3) {
+			mes "You've read " + .@found + " of the 3 epitaphs. One on each floor of the city.";
+			close;
+		}
+		mes "You have the whole name? Then say it at his tomb in the Pale Throne.";
+		close;
+	default:
+		mes "His name's in my book now, in ink he can't reach. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94008) == -1 && BaseLevel >= 82";
+	end;
+}
+
+-	script	Epitaph	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(94008) != 1) {
+		mes "A grave marker, its letters scratched over with deep, angry lines.";
+		close;
+	}
+	if (A4Epitaphs & 1 << .@bit) {
+		mes "You've already read this epitaph.";
+		close;
+	}
+	A4Epitaphs |= 1 << .@bit;
+	mes "A grave marker, its letters scratched over with deep, angry lines. One passage was missed:";
+	switch (.@bit) {
+	case 0:
+		mes "^555555\"Here lies the queen of the first king, who wore the sun on his brow. His name began as the " +
+			"dawn begins: AU.\"^000000";
+		break;
+	case 1:
+		mes "^555555\"Here lies his son, who died before him. His father's name went on as the river runs back to " +
+			"the sea: RE.\"^000000";
+		break;
+	default:
+		mes "^555555\"Here lies his last servant. The king's name ended, as everything here ends, in a long sigh: " +
+			"LIAN.\"^000000";
+		break;
+	}
+	dispbottom "Epitaphs read: " + callfunc("F_BitCount", A4Epitaphs) + " of 3.";
+	close;
+}
+
+a4_dun01,150,150,4	duplicate(Epitaph)	Epitaph#0	2_BOARD1
+a4_dun02,119,109,4	duplicate(Epitaph)	Epitaph#1	2_BOARD1
+a4_dun03,150,100,4	duplicate(Epitaph)	Epitaph#2	2_BOARD1
+
+a4_dun04,206,43,4	script	Nameless Tomb	4_NFCOFFIN,{
+	if (checkquest(94008) != 1 || A4Epitaphs != 7) {
+		mes "A black stone tomb with no name on it. The lid won't move.";
+		close;
+	}
+	mes "A black stone tomb with no name on it. The air around it waits to be told something.";
+	next;
+	if (select("Speak his name:Leave") == 2)
+		close;
+	input .@name$;
+	if (strtolower(.@name$) != "aurelian") {
+		mes "Nothing happens. That isn't his name.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "The lid shifts, but you're carrying too much to take what's inside. Make some room and come back.";
+		close;
+	}
+	completequest 94008;
+	mes "\"Aurelian.\" The lid grinds aside on its own, and a voice like dry leaves says the name back to you. " +
+		"Inside lies the treasure of a king who once wore the sun.";
+	callfunc "F_QuestReward", 94008, 78, 86;
+	getexp 2200000, 1500000;
+	Zeny += 60000;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94008) == 1 && A4Epitaphs == 7";
+	end;
+}

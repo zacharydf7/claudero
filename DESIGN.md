@@ -251,6 +251,15 @@ to the next, so a new player always knows where to go and never has to look up a
   skulls, fallen seraphs, pit imps, hellhounds and cinder fiends. The Lantern Warden's quests send players after its
   four bosses, each dropping a unique of its own: the Headless Rider for a unique, the Ash Bishop for a skill point, the
   Emberlord for a set item, and the Pale King.
+- Act 4's side quests (npc/custom/act4_side.txt) follow Act 3's: rope, cloaks and dolls for the Gravedigger on
+  Gallows Heath (potions and Yggdrasil Berries), Dullahan plate for the Bonesmith (gear with bonuses), a hunt of 30
+  Zombie Slaughters and 30 Ragged Zombies for the Shore Warden (Shard Dust and shards), a lost boy's soul, found by
+  following his crying to one of four faint lights in the Damned City and freed from his Soul Jailer (better gear), a
+  daily bounty on five Act 4 elites from Lanternhold's Bounty Board, three waves and the Bellringer at a drowned bell
+  on the Nameless Shore (Turmoil and Radiant Shards), four road lanterns relit with Burning Hearts (zeny and two
+  Socket Shards) and three epitaphs that spell the Pale King's forgotten name, typed in at his tomb (a unique, once
+  per account). The Lamplighter and the Bounty Board are in Lanternhold; every other giver stands by a waypoint on
+  its own map.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

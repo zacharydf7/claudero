@@ -158,6 +158,31 @@ Body:
     Title: Salvage the Wrecks
   - Id: 93008
     Title: The Drowned Hymns
+  # Act 4's side quests (npc/custom/act4_side.txt).
+  - Id: 94001
+    Title: The Hanged of the Heath
+  - Id: 94002
+    Title: The Dullahan's Plate
+  - Id: 94003
+    Title: Still the Dead
+    Targets:
+      - Mob: ZOMBIE_SLAUGHTER
+        Count: 30
+      - Mob: RAGGED_ZOMBIE
+        Count: 30
+  - Id: 94004
+    Title: The Lost Soul
+    Targets:
+      - Mob: A4_SOUL_JAILER
+        Count: 1
+  - Id: 94005
+    Title: "Wanted: Elites"
+  - Id: 94006
+    Title: Ring the Drowned Bell
+  - Id: 94007
+    Title: The Lantern Road
+  - Id: 94008
+    Title: The Pale King's Name
   - Id: 90101
     Title: The Embalmer
     Targets:

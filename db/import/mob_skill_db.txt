@@ -210,6 +210,12 @@
 31086,Man-Eater@NPC_POWERUP,anytarget,349,3,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,6,
 31087,Tide Caller@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
 31087,Tide Caller@WZ_WATERBALL,attack,86,3,1000,1000,10000,no,target,always,0,,,,,,,
+// Act 4's side quests (db/import/mob_db.yml): the Soul Jailer curses and strikes with darkness, and the Bellringer
+// hits with undead power and stuns, like the toll of his bell.
+31088,Soul Jailer@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31088,Soul Jailer@NPC_CURSEATTACK,attack,181,2,500,800,5000,no,target,always,0,,,,,,,
+31089,Bellringer@NPC_UNDEADATTACK,attack,347,2,1000,500,5000,no,target,always,0,,,,,,,
+31089,Bellringer@NPC_STUNATTACK,attack,179,2,500,800,5000,no,target,always,0,,,,,,,
 
 // Act 2's bosses (db/import/mob_db.yml). None teleports, and each calls its followers once at spawn and once more at
 // half HP, except the Sun King, who keeps calling Mummies while he has one or none.

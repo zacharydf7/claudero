@@ -1544,6 +1544,88 @@ Body:
         Rate: 150
       - Item: Old_Blue_Box
         Rate: 150
+  # Act 4's side quests (npc/custom/act4_side.txt). The Soul Jailer, a Dark Priest who keeps a lost boy's soul in
+  # chains on the Damned City's second floor, curses and strikes with darkness. The Bellringer, a Zombie Master
+  # drowned with his bell on the Nameless Shore, ends the bell's last wave. Both are fights for one player at the
+  # quests' levels.
+  - Id: 31088
+    AegisName: A4_SOUL_JAILER
+    Name: Soul Jailer
+    Level: 83
+    Hp: 55000
+    BaseExp: 17000
+    JobExp: 11000
+    Attack: 1600
+    Attack2: 2200
+    Defense: 40
+    MagicDefense: 40
+    Str: 90
+    Agi: 70
+    Vit: 70
+    Int: 80
+    Dex: 90
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Old_White_Cloth
+        Rate: 5000
+      - Item: Cardinal_Jewel_
+        Rate: 500
+      - Item: Oridecon
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+  - Id: 31089
+    AegisName: A4_BELLRINGER
+    Name: Bellringer
+    Level: 80
+    Hp: 50000
+    BaseExp: 15000
+    JobExp: 10000
+    Attack: 1300
+    Attack2: 1800
+    Defense: 35
+    MagicDefense: 35
+    Str: 85
+    Agi: 50
+    Vit: 80
+    Int: 50
+    Dex: 80
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1200
+    AttackMotion: 600
+    DamageMotion: 500
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Mementos
+        Rate: 5000
+      - Item: Sticky_Mucus
+        Rate: 3000
+      - Item: Elunium
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts

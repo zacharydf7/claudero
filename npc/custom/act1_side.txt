@@ -366,11 +366,11 @@ OnNPCKillEvent:
 OnInit:
 	// Rewards by act: EXP for the first bounty, zeny for every bounty, and Awakening Shards and Shard Dust for each one
 	// after the first.
-	setarray .FirstExp[1], 2500, 30000, 200000;
-	setarray .FirstJobExp[1], 1800, 20000, 140000;
-	setarray .Zeny[1], 3000, 10000, 25000;
-	setarray .Awakening[1], 2, 3, 4;
-	setarray .Dust[1], 1, 2, 3;
+	setarray .FirstExp[1], 2500, 30000, 200000, 1000000;
+	setarray .FirstJobExp[1], 1800, 20000, 140000, 700000;
+	setarray .Zeny[1], 3000, 10000, 25000, 50000;
+	setarray .Awakening[1], 2, 3, 4, 5;
+	setarray .Dust[1], 1, 2, 3, 4;
 	.@act = atoi(charat(strnpcinfo(2), 1));
 	if (!.@act)
 		end;
@@ -457,6 +457,12 @@ S_Reward:
 		getitem 60007, 1;	// Corruption Shard
 		getitem 60003, 2;	// Ascension Shard
 		break;
+	case 4:
+		getexp 1400000, 1000000;
+		Zeny += 40000;
+		getitem 60004, 2;	// Turmoil Shard
+		getitem 60005, 2;	// Radiant Shard
+		break;
 	}
 	return;
 
@@ -527,15 +533,15 @@ OnInit:
 	.WaveTime = 120;
 	// By act: the level its quest marker shows from, the player variable set on a win, each wave's monster IDs and
 	// counts, and the boss.
-	setarray .MarkLevel[1], 18, 45, 63;
-	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon";
-	// Elder Willows; Alligators; Seals
-	setarray .Wave1$[1], "1033,6", "1271,5", "1317,6";
-	// Smokies and Mantises; Poison Toads and Droseras; Galapagos and Anolians
-	setarray .Wave2$[1], "1056,5,1139,2", "1402,4,1781,2", "1391,5,1206,2";
-	// Mantises and Elder Willows; Parasites and Alligators; Permeters and Heaters
-	setarray .Wave3$[1], "1139,4,1033,4", "1500,4,1271,3", "1314,4,1318,3";
-	setarray .Boss[1], 31082, 31085, 31087;	// Grave Warden; Oasis Lurker; Tide Caller
+	setarray .MarkLevel[1], 18, 45, 63, 77;
+	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon", "A4Bell";
+	// Elder Willows; Alligators; Seals; Ragged Zombies
+	setarray .Wave1$[1], "1033,6", "1271,5", "1317,6", "1865,6";
+	// Smokies and Mantises; Poison Toads and Droseras; Galapagos and Anolians; Zombie Slaughters and Veiled Mourners
+	setarray .Wave2$[1], "1056,5,1139,2", "1402,4,1781,2", "1391,5,1206,2", "1864,4,31024,2";
+	// Mantises and Elder Willows; Parasites and Alligators; Permeters and Heaters; Banshees and Zombie Slaughters
+	setarray .Wave3$[1], "1139,4,1033,4", "1500,4,1271,3", "1314,4,1318,3", "1867,4,1864,3";
+	setarray .Boss[1], 31082, 31085, 31087, 31089;	// Grave Warden; Oasis Lurker; Tide Caller; Bellringer
 	// By act: what the event says.
 	setarray .Look$[1],
 		"A ring of old stones around a cold fire pit, scratched with wards. Lit, it would draw every restless thing " +
@@ -543,28 +549,36 @@ OnInit:
 		"A blue stone humming at the water's edge. Struck, it would ring across the oasis and call every hungry " +
 			"thing in it.",
 		"The wreckers' old beacon, an iron basket of pitch on a post. Lit, its glare would draw every creature on " +
-			"the coast.";
-	setarray .Suits$[1], "20 to 26", "45 to 50", "63 to 68";
+			"the coast.",
+		"A cracked bronze bell, half sunk in the black sand. Rung, its toll would wake every dead thing on the " +
+			"shore.";
+	setarray .Suits$[1], "20 to 26", "45 to 50", "63 to 68", "77 to 82";
 	setarray .Stay$[1], "Stay alive and stay in the woods.", "Stay alive and stay at the oasis.",
-		"Stay alive and stay on the coast.";
-	setarray .Start$[1], "Light the fire", "Strike the stone", "Light the beacon";
+		"Stay alive and stay on the coast.", "Stay alive and stay on the shore.";
+	setarray .Start$[1], "Light the fire", "Strike the stone", "Light the beacon", "Ring the bell";
 	setarray .Busy$[1], "Someone is already holding the fire.", "Someone is already holding the oasis.",
-		"Someone is already holding the beacon.";
-	setarray .First$[1], "Someone lit it first.", "Someone struck it first.", "Someone lit it first.";
+		"Someone is already holding the beacon.", "Someone is already holding the bell.";
+	setarray .First$[1], "Someone lit it first.", "Someone struck it first.", "Someone lit it first.",
+		"Someone rang it first.";
 	setarray .Rise$[1], "The Grave Warden rises from the ashes!", "The Oasis Lurker rises from the water!",
-		"The Tide Caller rises from the surf!";
-	setarray .Out$[1], "The ward fire gutters out: ", "The spring stone falls silent: ", "The beacon goes dark: ";
-	setarray .Left$[1], "you left the woods or fell.", "you left the oasis or fell.", "you left the coast or fell.";
+		"The Tide Caller rises from the surf!", "The Bellringer climbs out of the sand!";
+	setarray .Out$[1], "The ward fire gutters out: ", "The spring stone falls silent: ", "The beacon goes dark: ",
+		"The bell's toll dies away: ";
+	setarray .Left$[1], "you left the woods or fell.", "you left the oasis or fell.", "you left the coast or fell.",
+		"you left the shore or fell.";
 	setarray .WonMsg$[1], "The Grave Warden falls and the ward fire blazes. Your reward waits at the fire.",
 		"The Oasis Lurker falls and the stone rings clear. Your reward waits at the stone.",
-		"The Tide Caller falls and the beacon blazes. Your reward waits at the beacon.";
+		"The Tide Caller falls and the beacon blazes. Your reward waits at the beacon.",
+		"The Bellringer falls and the bell tolls clear. Your reward waits at the bell.";
 	setarray .Prize$[1],
 		"In the ashes lies something the Warden guarded, and the fire's warmth settles into you.",
 		"Where the Lurker fell, the water gives up what it swallowed over the years, and the stone's hum fills you " +
 			"with strength.",
-		"The surf leaves the Caller's hoard of wreck salvage on the rocks, and the beacon's glow warms you through.";
+		"The surf leaves the Caller's hoard of wreck salvage on the rocks, and the beacon's glow warms you through.",
+		"The Bellringer's purse lies in the sand, and the bell's last toll settles into your bones.";
 	setarray .Calm$[1], "The ward fire burns low and steady. The woods are quieter here.",
-		"The stone hums quietly. The oasis is calm.", "The beacon burns steady, and the surf has gone quiet.";
+		"The stone hums quietly. The oasis is calm.", "The beacon burns steady, and the surf has gone quiet.",
+		"The bell is still, and so is the shore.";
 	.@act = atoi(charat(strnpcinfo(2), 1));
 	if (!.@act)
 		end;
