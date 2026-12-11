@@ -46,7 +46,7 @@ a1_camp,54,136,6	script	Kafra Employee::kaf_a1_camp	112,{
 	mes "always here to support";
 	mes "you. So how can I be";
 	mes "of service today?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "a1_camp",66,128,1,1;
 	callfunc "F_KafEnd",0,1,"at Hunter's Rest";
 }

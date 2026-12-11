@@ -42,29 +42,9 @@ OnRareLoot:
 		dispbottom "To hide the client's own pickup messages, uncheck \"Item get/drop\" in the chat window's settings.";
 	end;
 
-// @magnify: identifies everything in the inventory at once for a Magnifier per item, charging a Magnifier's base
-// price (before Discount) for any the player is short of. The engine's identifyall doesn't run OnPCIdentifyEvent, so
-// this logs new finds for Collections itself.
+// @magnify: identifies everything in the inventory at once (F_Magnify).
 OnMagnify:
-	.@count = identifyall(false);
-	if (!.@count) {
-		dispbottom "You have nothing to identify.";
-		end;
-	}
-	.@magnifiers = min(.@count, countitem(611));
-	.@cost = (.@count - .@magnifiers) * getiteminfo(611, ITEMINFO_BUY);
-	if (Zeny < .@cost) {
-		dispbottom "Identifying everything takes " + .@count + " Magnifier" + (.@count > 1 ? "s" : "") + ". You have " +
-			.@magnifiers + ", and the rest cost " + .@cost + " zeny, which is more than you have.";
-		end;
-	}
-	delitem 611, .@magnifiers;	// Magnifier
-	Zeny -= .@cost;
-	identifyall(true);
-	dispbottom "Identified " + .@count + " item" + (.@count > 1 ? "s" : "") + " for " +
-		(.@magnifiers ? .@magnifiers + " Magnifier" + (.@magnifiers > 1 ? "s" : "") : "") +
-		(.@magnifiers && .@cost ? " and " : "") + (.@cost ? .@cost + " zeny" : "") + ".";
-	callfunc "F_CollScan", true;
+	dispbottom callfunc("F_Magnify");
 	end;
 
 // @rates: the server's rates (the GM command, lent to everyone), then this character's own multipliers in QA mode.
@@ -164,4 +144,26 @@ OnQACommand:
 	else
 		atcommand .@atcmd_command$;
 	end;
+}
+
+// F_Magnify: identifies everything in the attached player's inventory at once for a Magnifier per item, charging a
+// Magnifier's base price (before Discount) for any the player is short of, and returns a message for the player.
+// @magnify and the camp Kafras use it. The engine's identifyall doesn't run OnPCIdentifyEvent, so this logs new finds
+// for Collections itself.
+function	script	F_Magnify	{
+	.@count = identifyall(false);
+	if (!.@count)
+		return "You have nothing to identify.";
+	.@magnifiers = min(.@count, countitem(611));
+	.@cost = (.@count - .@magnifiers) * getiteminfo(611, ITEMINFO_BUY);
+	if (Zeny < .@cost)
+		return "Identifying everything takes " + .@count + " Magnifier" + (.@count > 1 ? "s" : "") + ". You have " +
+			.@magnifiers + ", and the rest cost " + .@cost + " zeny, which is more than you have.";
+	delitem 611, .@magnifiers;	// Magnifier
+	Zeny -= .@cost;
+	identifyall(true);
+	callfunc "F_CollScan", true;
+	return "Identified " + .@count + " item" + (.@count > 1 ? "s" : "") + " for " +
+		(.@magnifiers ? .@magnifiers + " Magnifier" + (.@magnifiers > 1 ? "s" : "") : "") +
+		(.@magnifiers && .@cost ? " and " : "") + (.@cost ? .@cost + " zeny" : "") + ".";
 }

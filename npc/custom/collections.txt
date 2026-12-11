@@ -98,6 +98,8 @@ OnPCStatCalcEvent:
 // Logs every unique, set item and card the character carries or wears that the account hasn't logged yet.
 // getarg(0): whether to report each new entry, or sum them up in one line.
 function	script	F_CollScan	{
+	// A full inventory can take more loop jumps than one script run allows.
+	freeloop(1);
 	.@uniques = getarraysize(getvariableofnpc(.Uniques, "Loot"));
 	.@marks = #CASHPOINTS;
 	getinventorylist;

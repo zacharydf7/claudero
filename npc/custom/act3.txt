@@ -263,7 +263,7 @@ a3_camp,140,87,3	script	Kafra Employee::kaf_a3_camp	112,{
 	mes "always here to support";
 	mes "you. So how can I be";
 	mes "of service today?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "a3_camp",132,83,1,1;
 	callfunc "F_KafEnd",0,1,"at Vinehaven";
 }

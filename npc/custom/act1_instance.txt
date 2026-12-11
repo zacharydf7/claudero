@@ -45,15 +45,18 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 	.@party = getcharid(1);
 	.@mode = .@party ? IM_PARTY : IM_CHAR;
 	.@id = instance_id(.@mode);
-	// A finished run makes way for a new one once everyone is back up.
-	if (.@id > 0 && getinstancevar('State, .@id) >= 2) {
-		if (getmapusers(instance_mapname("a1_deep", .@id))) {
-			mes "[Old Delver]";
-			mes "Your party's still down there from the last run. Wait for them to climb back up.";
-			close;
+	// A finished run makes way for a new one once everyone is back up. rAthena evaluates both sides of &&, so the
+	// checks are nested to read the state only when there's an instance.
+	if (.@id > 0) {
+		if (getinstancevar('State, .@id) >= 2) {
+			if (getmapusers(instance_mapname("a1_deep", .@id))) {
+				mes "[Old Delver]";
+				mes "Your party's still down there from the last run. Wait for them to climb back up.";
+				close;
+			}
+			instance_destroy .@id;
+			.@id = 0;
 		}
-		instance_destroy .@id;
-		.@id = 0;
 	}
 	if (.@id <= 0) {
 		.@id = instance_create("Rotwood Depths", .@mode, .@party ? .@party : getcharid(0));

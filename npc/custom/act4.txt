@@ -244,7 +244,7 @@ a4_camp,184,190,5	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
 	mes "always here to support";
 	mes "you. So how can I be";
 	mes "of service today?";
-	callfunc "F_Kafra",5,0,0,40,800;
+	callfunc "F_Kafra",5,11,0,40,800;
 	savepoint "a4_camp",192,183,1,1;
 	callfunc "F_KafEnd",0,1,"at Lanternhold";
 }
