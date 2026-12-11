@@ -34,7 +34,7 @@ function	script	F_SideGear	{
 
 //===== Spoiled Rations ======================================
 
-a1_camp,52,128,6	script	Camp Cook	1_F_MERCHANT_01,{
+a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 	mes "[Camp Cook]";
 	switch (checkquest(91001)) {
 	case -1:

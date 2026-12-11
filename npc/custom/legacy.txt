@@ -19,7 +19,7 @@
 //= level 100 title shows only in the Legacy Keeper and the announcement, like the album's titles.
 //============================================================
 
-a1_camp,96,164,3	script	Legacy Keeper	4_M_OLDFRIAR,{
+a1_camp,58,148,5	script	Legacy Keeper	4_M_OLDFRIAR,{
 	mes "[Legacy Keeper]";
 	mes "Whatever any of your characters does adds to your account's legacy,";
 	mes "and every level of it makes all of them a little stronger.";

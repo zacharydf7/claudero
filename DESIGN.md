@@ -165,7 +165,7 @@ to the next, so a new player always knows where to go and never has to look up a
   to 86 and Act 5 to 99. Each level takes longer than the last, so the later acts cover fewer levels in about as much
   play.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
-  the Kafra, Healer, Job Master, shops, crafting and the Card Fuser spread out from its fire toward the pond, and
+  the Kafra, Healer, Job Master, shops, crafting and the Card Fuser in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
   Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
   Hollow to Wolfrun Hills.

@@ -362,7 +362,7 @@ function	script	F_BestEntry	{
 	return;
 }
 
-a1_camp,108,166,3	script	Bestiary Keeper	4_M_SAGE_C,{
+a1_camp,76,148,3	script	Bestiary Keeper	4_M_SAGE_C,{
 	mes "[Bestiary Keeper]";
 	mes "Every monster you and yours hunt goes in the book. Hunt enough of one and you'll learn how to hurt it.";
 	mes "You can open it anywhere with @bestiary, too.";

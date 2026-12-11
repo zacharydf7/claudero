@@ -51,7 +51,8 @@ a1_fild01,160,16,0	warp	a1_fild01_fild04	4,2,a1_fild04,280,379
 a1_fild04,280,382,0	warp	a1_fild04_fild01	4,2,a1_fild01,160,19
 a1_fild04,382,290,0	warp	a1_fild04_dun01	2,5,a1_dun01,40,20
 a1_dun01,40,14,0	warp	a1_dun01_fild04	2,2,a1_fild04,376,290
-// The cave's only marked exit leads down into the tomb. Its way out is where players arrive from the Haunted Woods.
+// The cave's only marked exit leads down into the tomb. Its ways out are where players arrive from the Haunted Woods
+// and the camp's gate in the west alcove (below).
 a1_dun01,261,265,0	warp	a1_dun01_dun02	1,1,a1_dun02,218,195
 a1_dun02,221,195,0	warp	a1_dun02_dun01	1,1,a1_dun01,261,262
 a1_dun02,40,201,0	warp	a1_dun02_dun03	1,1,a1_dun03,285,18
@@ -60,16 +61,17 @@ a1_dun03,165,269,0	warp	a1_dun03_dun04	1,1,a1_dun04,165,38
 a1_dun04,165,35,0	warp	a1_dun04_dun03	1,1,a1_dun03,165,266
 
 // The camp's cave, the way into the Moonlit Hollows on the original map, opens once the account has been there
-// (#A1Hollows, set by Act 1 below), as a shortcut back. It goes one way: the Hollows' way out leads to the Haunted
-// Woods, and the waypoint next to that exit leads to the camp.
+// (#A1Hollows, set by Act 1 below), as a shortcut back. It has its own gate in the Hollows' west alcove, apart from
+// the way in from the Haunted Woods, so each gate leads back to where the player came in.
 a1_camp,36,131,0	script	a1_camp_dun01	HIDDEN_WARP_NPC,2,2,{
 OnTouch:
 	if (#A1Hollows)
-		warp "a1_dun01", 40, 20;
+		warp "a1_dun01", 22, 35;
 	else
 		dispbottom "Something stirs deep in the cave. Find the Moonlit Hollows through the Haunted Woods first.";
 	end;
 }
+a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
 
 //===== Spawns ===============================================
 

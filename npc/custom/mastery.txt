@@ -13,7 +13,7 @@
 
 // The Mastery Keeper in each camp shows the ranks; act2.txt duplicates this one. The data and the events are in the
 // Mastery NPC below, so that a duplicate doesn't run them twice.
-a1_camp,102,166,3	script	Mastery Keeper	4_M_SAGE_A,{
+a1_camp,64,150,4	script	Mastery Keeper	4_M_SAGE_A,{
 	.@lines = getarraysize(getvariableofnpc(.Name$, "Mastery"));
 	for (.@i = 0; .@i < .@lines; .@i++) {
 		.@order[.@i] = getelementofarray(getvariableofnpc(.Order, "Mastery"), .@i);
