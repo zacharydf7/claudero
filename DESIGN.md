@@ -253,9 +253,12 @@ to the next, so a new player always knows where to go and never has to look up a
   feast gives +25% of both and also takes an Elunium or Oridecon. Prices and the stat and resist boosts grow with the
   act.
 - The Hatter in Act 1's camp (npc/custom/hatter.txt) sews favorite official headgear from monster drops plus zeny,
-  each hat with a small bonus of its own. The first is the Baseball Cap, for 30 Animal Skin, 50 Fluff, 20 Cobweb
-  and 20,000 zeny. It gives DEX +1, LUK +1, 5% less damage from ranged attacks and spells, and a 2% chance on each
-  weapon attack of a "Home run!": Critical +30 for 5 seconds.
+  each hat with a small bonus of its own and materials from one act: the Baseball Cap, Bunny Band, Kitty Band and
+  Renown Detective's Cap from Act 1, the Cowboy Hat, Panda Hat and Wandering Minstrel Hat from Act 2, and the Sakkat
+  and Pirate Bandana from Act 3. The Baseball Cap, for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000
+  zeny, and gives DEX +1, LUK +1, 5% less damage from ranged attacks and spells, and a 2% chance on each weapon
+  attack of a "Home run!": Critical +30 for 5 seconds. Tracking a hat puts its recipe in the quest log, and @hats
+  lists the tracked hats' materials against what the player has, since the quest log can't count items.
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to

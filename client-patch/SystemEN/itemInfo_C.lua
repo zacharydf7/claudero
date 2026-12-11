@@ -6057,6 +6057,94 @@ tbl_override = {
 		ClassNum = 216,
 		costume = false
 	},
+	[2214] = {
+		unidentifiedDisplayName = "Hairband",
+		unidentifiedResourceName = "¸Ó¸®¶ì",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Bunny Band",
+		identifiedResourceName = "Åä³¢¸Ó¸®¶ì",
+		identifiedDescriptionName = { "A hairband with a pair of floppy rabbit ears. Sewn by the Hatter in Hunter's Rest.", "LUK +2", "Perfect Dodge +3", "Carrots restore 100% more HP", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 15,
+		costume = false
+	},
+	[2213] = {
+		unidentifiedDisplayName = "Hairband",
+		unidentifiedResourceName = "¸Ó¸®¶ì",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Kitty Band",
+		identifiedResourceName = "°í¾çÀÌ¸Ó¸®¶ì",
+		identifiedDescriptionName = { "A hairband with a pair of pointed cat ears. Sewn by the Hatter in Hunter's Rest.", "AGI +1", "Critical +5", "Damage against Fish monsters +10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[5108] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Renown Detective's Cap",
+		identifiedResourceName = "Å½Á¤¸ðÀÚ",
+		identifiedDescriptionName = { "The cap of a famous detective. Nothing stays hidden for long. Sewn by the Hatter in Hunter's Rest.", "DEX +1", "HIT +5", "Reveals hidden and cloaked enemies", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 35^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 189,
+		costume = false
+	},
+	[5075] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Cowboy Hat",
+		identifiedResourceName = "Ä«¿ìº¸ÀÌ¸ðÀÚ",
+		identifiedDescriptionName = { "A wide-brimmed hat that smells of dust and long rides. Sewn by the Hatter in Hunter's Rest.", "Ranged physical damage +3%", "ASPD +3%", "Damage against Brute monsters +5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 159,
+		costume = false
+	},
+	[5030] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Panda Hat",
+		identifiedResourceName = "ÆÒ´õ°õ¸ðÀÚ",
+		identifiedDescriptionName = { "A sleepy panda that never quite lets go of its bamboo. Sewn by the Hatter in Hunter's Rest.", "VIT +2", "Max HP +5%", "Bamboo snack: a 3% chance when hit to recover 3% of Max HP", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 80^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 115,
+		costume = false
+	},
+	[5188] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Wandering Minstrel Hat",
+		identifiedResourceName = "À½À¯½ÃÀÎ¸ðÀÚ",
+		identifiedDescriptionName = { "A minstrel's hat that has heard a thousand songs on the road. Sewn by the Hatter in Hunter's Rest.", "INT +1, DEX +1", "Cast time -5%", "SP cost of skills -5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 240,
+		costume = false
+	},
+	[2280] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Sakkat",
+		identifiedResourceName = "»ñ°«",
+		identifiedDescriptionName = { "A woven reed hat worn by wandering poets, broad enough to keep off the rain. Sewn by the Hatter in Hunter's Rest.", "AGI +1", "FLEE +5", "Damage taken from Water attacks -10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 67,
+		costume = false
+	},
+	[2287] = {
+		unidentifiedDisplayName = "Bandana",
+		unidentifiedResourceName = "µÎ°Ç",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Pirate Bandana",
+		identifiedResourceName = "ÇØÀûµÎ°Ç",
+		identifiedDescriptionName = { "A bandana with a skull on it, the mark of a sea robber. Sewn by the Hatter in Hunter's Rest.", "STR +1", "Plunder: a 20% chance to loot 1 to 300 zeny from each monster you defeat", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 74,
+		costume = false
+	},
 	[2628] = {
 		unidentifiedDisplayName = "Accessory",
 		unidentifiedResourceName = "¸µ",

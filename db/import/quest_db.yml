@@ -301,3 +301,22 @@ Body:
     Targets:
       - Mob: XM_KRAMPUS
         Count: 1
+  # The Hatter's hats (npc/custom/hatter.txt): tracking a hat puts its quest in the log. They have no objectives.
+  - Id: 96001
+    Title: "Hat: Baseball Cap"
+  - Id: 96002
+    Title: "Hat: Bunny Band"
+  - Id: 96003
+    Title: "Hat: Kitty Band"
+  - Id: 96004
+    Title: "Hat: Renown Detective's Cap"
+  - Id: 96005
+    Title: "Hat: Cowboy Hat"
+  - Id: 96006
+    Title: "Hat: Panda Hat"
+  - Id: 96007
+    Title: "Hat: Wandering Minstrel Hat"
+  - Id: 96008
+    Title: "Hat: Sakkat"
+  - Id: 96009
+    Title: "Hat: Pirate Bandana"

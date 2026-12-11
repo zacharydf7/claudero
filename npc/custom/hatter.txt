@@ -1,6 +1,8 @@
 //===== Hatter ===============================================
 //= The Hatter in Act 1's camp sews favorite headgear from monster drops plus zeny, the way the classic headgear
-//= quests work (#29 on the request board). Each hat is one entry in OnInit, so adding a hat means adding an entry.
+//= quests work (#29 on the request board). Each hat is one entry in OnInit, so adding a hat means adding an entry, a
+//= quest in db/import/quest_db.yml and its text in deploy/client/quests.lua. Tracking a hat puts it in the quest log,
+//= and @hats lists the tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //============================================================
 
@@ -10,27 +12,33 @@ a1_camp,46,124,6	script	Hatter#camp	1_F_MERCHANT_02,{
 	next;
 	.@count = getarraysize(.Hats);
 	for (.@i = 0; .@i < .@count; .@i++)
-		.@menu$ += getitemname(.Hats[.@i]) + ":";
+		.@menu$ += getitemname(.Hats[.@i]) + " (" + .Where$[.@i] + ")"
+			+ (checkquest(.Quest + .@i) >= 0 ? ", tracked" : "") + ":";
 	.@i = select(.@menu$ + "Never mind") - 1;
 	if (.@i == .@count)
 		close;
-	explode(.@mats$, .Mats$[.@i], ",");
+	.@tracked = checkquest(.Quest + .@i) >= 0;
 	mes "[Hatter]";
 	mes "For a " + getitemname(.Hats[.@i]) + " I need:";
-	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
-		mes "- " + .@mats$[.@m + 1] + " " + getitemname(atoi(.@mats$[.@m])) + " (you have "
-			+ countitem(atoi(.@mats$[.@m])) + ")";
-	mes "- " + callfunc("F_InsertComma", .Zeny[.@i]) + " zeny";
+	callfunc "F_HatNeeds", .@i, 0;
 	next;
-	if (select("Sew it:Not now") == 2)
+	switch (select("Sew it:" + (.@tracked ? "Stop tracking it" : "Track it in my quest log") + ":Not now")) {
+	case 1:
+		break;
+	case 2:
+		if (.@tracked)
+			erasequest .Quest + .@i;
+		else
+			setquest .Quest + .@i;
+		mes "[Hatter]";
+		mes .@tracked ? "As you like." : "It's in your quest log now, and @hats will show you how close you are.";
 		close;
-	// Checked after the menu, so nothing can change between the check and the trade.
-	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2) {
-		if (countitem(atoi(.@mats$[.@m])) < atoi(.@mats$[.@m + 1]))
-			.@short = 1;
+	default:
+		close;
 	}
 	mes "[Hatter]";
-	if (.@short || Zeny < .Zeny[.@i]) {
+	// Checked after the menu, so nothing can change between the check and the trade.
+	if (!callfunc("F_HatReady", .@i)) {
 		mes "You're a little short. Come back when you have it all.";
 		close;
 	}
@@ -38,17 +46,77 @@ a1_camp,46,124,6	script	Hatter#camp	1_F_MERCHANT_02,{
 		mes "You couldn't carry it. Lighten your pack first.";
 		close;
 	}
+	explode(.@mats$, .Mats$[.@i], ",");
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
 		delitem atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]);
 	Zeny -= .Zeny[.@i];
+	if (.@tracked)
+		erasequest .Quest + .@i;
 	getitem .Hats[.@i], 1;
 	mes "There you are. Wear it well.";
 	close;
 
-OnInit:
-	// Each hat, its materials as "item,amount,item,amount,...", and its zeny.
-	setarray .Hats, 5147;	// Baseball Cap
-	setarray .Mats$, "919,30,914,50,1025,20";	// Animal Skin, Fluff and Cobweb, all from Greenwood Road
-	setarray .Zeny, 20000;
+OnHats:
+	for (.@i = 0; .@i < getarraysize(.Hats); .@i++) {
+		if (checkquest(.Quest + .@i) < 0)
+			continue;
+		dispbottom getitemname(.Hats[.@i]) + (callfunc("F_HatReady", .@i) ? ", ready for the Hatter:" : ":");
+		callfunc "F_HatNeeds", .@i, 1;
+		.@any = 1;
+	}
+	if (!.@any)
+		dispbottom "You aren't tracking any hats. The Hatter in Hunter's Rest can track one for you.";
 	end;
+
+OnInit:
+	bindatcmd "hats", strnpcinfo(3) + "::OnHats";
+	// Each hat, where its materials come from, the materials as "item,amount,item,amount,...", and its zeny.
+	// Tracking hat i uses quest .Quest + i. New hats go at the end: quest IDs are saved on characters.
+	.Quest = 96001;
+	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287;
+	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3";
+	setarray .Mats$,
+		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
+		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
+		"942,30,914,30,919,20",	// Kitty Band: Yoyo Tail, Fluff, Animal Skin
+		"1020,30,957,20,1059,30",	// Renown Detective's Cap: Black Hair, Decayed Nail, Fabric
+		"944,20,904,30,926,30",	// Cowboy Hat: Horseshoe, Scorpion Tail, Snake Scale
+		"7012,50,1012,20,7193,30",	// Panda Hat: Tough Scalelike Stem, Frill, Sprout
+		"1059,30,1012,30,934,5",	// Wandering Minstrel Hat: Fabric, Frill, Memento
+		"1033,40,7159,10,7158,20",	// Sakkat: Maneater Root, Tengu Nose, Broken Liquor Jar
+		"932,30,7053,30,7158,20";	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
+	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000;
+	end;
+}
+
+// F_HatNeeds <hat>, <chat>: lists what the Hatter's hat <hat> (its index) takes, one line for each material and one
+// for the zeny, each with what the attached player has. Shows them in the chat window when <chat> is 1, otherwise in
+// the dialog.
+function	script	F_HatNeeds	{
+	explode(.@mats$, getelementofarray(getvariableofnpc(.Mats$, "Hatter#camp"), getarg(0)), ",");
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2) {
+		.@id = atoi(.@mats$[.@m]);
+		.@line$[getarraysize(.@line$)] = "- " + .@mats$[.@m + 1] + " " + getitemname(.@id) + " (you have "
+			+ countitem(.@id) + ")";
+	}
+	.@zeny = getelementofarray(getvariableofnpc(.Zeny, "Hatter#camp"), getarg(0));
+	.@line$[getarraysize(.@line$)] = "- " + callfunc("F_InsertComma", .@zeny) + " zeny (you have "
+		+ callfunc("F_InsertComma", Zeny) + ")";
+	for (.@l = 0; .@l < getarraysize(.@line$); .@l++) {
+		if (getarg(1))
+			dispbottom "  " + .@line$[.@l];
+		else
+			mes .@line$[.@l];
+	}
+	return;
+}
+
+// F_HatReady <hat>: 1 if the attached player has everything the Hatter's hat <hat> (its index) takes.
+function	script	F_HatReady	{
+	explode(.@mats$, getelementofarray(getvariableofnpc(.Mats$, "Hatter#camp"), getarg(0)), ",");
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2) {
+		if (countitem(atoi(.@mats$[.@m])) < atoi(.@mats$[.@m + 1]))
+			return 0;
+	}
+	return Zeny >= getelementofarray(getvariableofnpc(.Zeny, "Hatter#camp"), getarg(0));
 }

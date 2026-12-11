@@ -463,3 +463,68 @@ QuestInfoList[90504] = {
 	},
 	Summary = "Toy Factory F2"
 }
+
+-- The Hatter's hats (npc/custom/hatter.txt)
+QuestInfoList[96001] = {
+	Title = "Hat: Baseball Cap",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Baseball Cap for 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Greenwood Road"
+}
+QuestInfoList[96002] = {
+	Title = "Hat: Bunny Band",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Bunny Band for 40 Fluff, 30 Stem, 20 Raccoon Leaf and 15,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96003] = {
+	Title = "Hat: Kitty Band",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Kitty Band for 30 Yoyo Tail, 30 Fluff, 20 Animal Skin and 15,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 1"
+}
+QuestInfoList[96004] = {
+	Title = "Hat: Renown Detective's Cap",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Renown Detective's Cap for 30 Black Hair, 20 Decayed Nail, 30 Fabric and 40,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Haunted Woods"
+}
+QuestInfoList[96005] = {
+	Title = "Hat: Cowboy Hat",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Cowboy Hat for 20 Horseshoe, 30 Scorpion Tail, 30 Snake Scale and 60,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96006] = {
+	Title = "Hat: Panda Hat",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Panda Hat for 50 Tough Scalelike Stem, 20 Frill, 30 Sprout and 60,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96007] = {
+	Title = "Hat: Wandering Minstrel Hat",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Wandering Minstrel Hat for 30 Fabric, 30 Frill, 5 Memento and 80,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96008] = {
+	Title = "Hat: Sakkat",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Sakkat for 40 Maneater Root, 10 Tengu Nose, 20 Broken Liquor Jar and 100,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96009] = {
+	Title = "Hat: Pirate Bandana",
+	Description = {
+		"The Hatter in Hunter's Rest will sew you a Pirate Bandana for 30 Skel-Bone, 30 Cyfar, 20 Broken Liquor Jar and 100,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}

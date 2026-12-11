@@ -834,6 +834,46 @@ Body:
       bonus bLuk,1;
       bonus bLongAtkDef,5;
       autobonus "{ bonus bCritical,30; }",20,5000,BF_WEAPON,"{ showscript \"Home run!\"; }";
+  - Id: 2214
+    Script: |
+      bonus bLuk,2;
+      bonus bFlee2,3;
+      bonus2 bAddItemHealRate,515,100;
+  - Id: 2213
+    Script: |
+      bonus bAgi,1;
+      bonus bCritical,5;
+      bonus2 bAddRace,RC_Fish,10;
+  - Id: 5108
+    Script: |
+      bonus bDex,1;
+      bonus bHit,5;
+      bonus bIntravision;
+  - Id: 5075
+    Script: |
+      bonus bLongAtkRate,3;
+      bonus bAspdRate,3;
+      bonus2 bAddRace,RC_Brute,5;
+  - Id: 5030
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      autobonus2 "{}",30,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ percentheal 3,0; }";
+  - Id: 5188
+    Script: |
+      bonus bInt,1;
+      bonus bDex,1;
+      bonus bCastrate,-5;
+      bonus bUseSPrate,-5;
+  - Id: 2280
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,5;
+      bonus2 bSubEle,Ele_Water,10;
+  - Id: 2287
+    Script: |
+      bonus bStr,1;
+      bonus2 bGetZenyNum,300,20;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
   # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar of
   # light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
