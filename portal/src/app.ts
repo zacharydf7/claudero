@@ -7,7 +7,7 @@ import {
   SESSION_MAX_AGE_SECONDS,
 } from "./auth.ts";
 import type { ListDownloads } from "./downloads.ts";
-import { MAX_IMAGE_BYTES, MAX_IMAGE_MB, MAX_IMAGES, parseImages } from "./images.ts";
+import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
@@ -104,11 +104,11 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/issues/new", (c) => page(c, "New", newIssuePage(null)));
 
-  // Item and comment posts can carry images: allow the most full-size images a post can have, plus 1 MB for the text.
+  // Item and comment posts can carry files: allow the most full-size files a post can have, plus 1 MB for the text.
   const uploadLimit = bodyLimit({
-    maxSize: MAX_IMAGES * MAX_IMAGE_BYTES + 1024 * 1024,
+    maxSize: MAX_FILES * MAX_FILE_BYTES + 1024 * 1024,
     onError: (c) => page(c, "Too large", messagePage("Too large",
-      `Attach at most ${MAX_IMAGES} images of ${MAX_IMAGE_MB} MB each.`), 413),
+      `Attach at most ${MAX_FILES} files of ${MAX_FILE_MB} MB each.`), 413),
   });
 
   app.post("/issues", uploadLimit, async (c) => {
@@ -116,11 +116,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     const fail = (error: string) => page(c, "New", newIssuePage(error, form as Record<string, string>), 400);
     const input = parseNewIssue(form);
     if ("error" in input) return fail(input.error);
-    const images = await parseImages(form.images);
-    if ("error" in images) return fail(images.error);
+    const files = await parseFiles(form.files);
+    if ("error" in files) return fail(files.error);
     const account = c.get("account");
     const id = await store.createIssue(input.kind, input.title, input.body,
-      { accountId: account.accountId, name: account.userid }, images);
+      { accountId: account.accountId, name: account.userid }, files);
     return c.redirect(`/issues/${id}`);
   });
 
@@ -142,28 +142,33 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!item) return page(c, "Not found", messagePage("Not found", "That item doesn't exist."), 404);
     const form = await c.req.parseBody({ all: true });
     const fail = (error: string) => page(c, `#${item.issue.id} ${item.issue.title}`, issuePage(item, error), 400);
-    const images = await parseImages(form.images);
-    if ("error" in images) return fail(images.error);
-    const input = parseNewComment(form, item.issue.status, images.length > 0);
+    const files = await parseFiles(form.files);
+    if ("error" in files) return fail(files.error);
+    const input = parseNewComment(form, item.issue.status, files.length > 0);
     if ("error" in input) return fail(input.error);
     const account = c.get("account");
     await store.addComment(item.issue.id, { accountId: account.accountId, name: account.userid }, input.body,
-      input.status, images);
+      input.status, files);
     return c.redirect(`/issues/${item.issue.id}`);
   });
 
-  // Only signed-in players can fetch images. Each is served with the type found from its bytes at upload, nosniff and a
-  // policy that blocks everything else, so the browser can only display it.
-  app.get("/images/:id", async (c) => {
+  // Only signed-in players can fetch files. Each is served with the type found from its bytes at upload, nosniff and a
+  // policy that blocks everything else, so an image can only be displayed and any other file is sent as a download.
+  app.get("/files/:id", async (c) => {
     const id = idParam(c);
-    const image = id ? await store.getImage(id) : null;
-    if (!image) return c.notFound();
-    return c.body(new Uint8Array(image.data), 200, {
-      "content-type": image.contentType,
+    const file = id ? await store.getFile(id) : null;
+    if (!file) return c.notFound();
+    const headers: Record<string, string> = {
+      "content-type": file.contentType,
       "cache-control": "private, max-age=31536000, immutable",
       "content-security-policy": "default-src 'none'",
       "x-content-type-options": "nosniff",
-    });
+    };
+    if (!isImage(file)) {
+      const name = encodeURIComponent(file.name).replace(/['()*]/g, (char) => `%${char.charCodeAt(0).toString(16)}`);
+      headers["content-disposition"] = `attachment; filename*=UTF-8''${name}`;
+    }
+    return c.body(new Uint8Array(file.data), 200, headers);
   });
 
   app.get("/account", (c) => page(c, "Account", accountPage(c.get("account").userid, null, null)));

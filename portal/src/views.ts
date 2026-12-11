@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
-import { MAX_IMAGE_MB, MAX_IMAGES, type Attachment } from "./images.ts";
+import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
 import type { ServerState } from "./probe.ts";
@@ -45,13 +45,14 @@ const STYLE = `
   .images { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
   .images img { display: block; max-width: 240px; max-height: 180px; border: 1px solid var(--line);
     border-radius: 6px; }
+  .files { margin: .5rem 0 0; padding-left: 1.25rem; }
 `;
 
 // Dates are rendered in UTC on the server and converted to the reader's local time in the browser.
 const LOCAL_TIME_SCRIPT = `document.querySelectorAll("time").forEach(t => {
   t.textContent = new Date(t.dateTime).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); });`;
 
-// An image pasted into a text box (a screenshot, say) is added to its form's image field. A clipboard that also holds
+// An image pasted into a text box (a screenshot, say) is added to its form's file field. A clipboard that also holds
 // text (Word and Excel add a picture of the selection) pastes as text.
 const PASTE_SCRIPT = `document.querySelectorAll("textarea").forEach(area => area.addEventListener("paste", event => {
   const input = area.form && area.form.querySelector("input[type=file]");
@@ -67,18 +68,25 @@ function time(date: Date) {
   return html`<time datetime="${date.toISOString()}">${date.toISOString().slice(0, 16).replace("T", " ")} UTC</time>`;
 }
 
-function imageList(images: Attachment[]) {
-  return images.length
-    ? html`<div class="images">${images.map((image) => html`<a href="/images/${image.id}" target="_blank">
-        <img src="/images/${image.id}" alt="${image.name}" loading="lazy"></a>`)}</div>`
-    : "";
+// Images show as thumbnails, and other files as links that download them.
+function fileList(files: Attachment[]) {
+  const images = files.filter(isImage);
+  const documents = files.filter((file) => !isImage(file));
+  return html`${images.length
+    ? html`<div class="images">${images.map((image) => html`<a href="/files/${image.id}" target="_blank">
+        <img src="/files/${image.id}" alt="${image.name}" loading="lazy"></a>`)}</div>`
+    : ""}${documents.length
+    ? html`<ul class="files">${documents.map((file) =>
+        html`<li><a href="/files/${file.id}">${file.name}</a></li>`)}</ul>`
+    : ""}`;
 }
 
-function imageField() {
-  return html`<label for="images">Images</label>
-    <input id="images" name="images" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
-    <p class="muted" style="margin: .25rem 0 0;">Up to ${MAX_IMAGES} images, ${MAX_IMAGE_MB} MB each.
-      You can also paste a screenshot into the text box.</p>`;
+function fileField() {
+  return html`<label for="files">Attachments</label>
+    <input id="files" name="files" type="file" multiple
+      accept="image/png,image/jpeg,image/gif,image/webp,.pdf,.docx,.txt,.md">
+    <p class="muted" style="margin: .25rem 0 0;">Up to ${MAX_FILES} files, ${MAX_FILE_MB} MB each: images, PDFs, Word
+      documents (.docx) or text files (.txt, .md). You can also paste a screenshot into the text box.</p>`;
 }
 
 function kindPill(kind: Kind) {
@@ -171,19 +179,19 @@ export function newIssuePage(error: string | null, values: { kind?: string; titl
       <input id="title" name="title" maxlength="200" value="${values.title ?? ""}" required>
       <label for="body">Details</label>
       <textarea id="body" name="body" placeholder="What happened, where (map, NPC, skill), and what you expected.">${values.body ?? ""}</textarea>
-      ${imageField()}
+      ${fileField()}
       <div class="actions"><button type="submit">Submit</button><a href="/">Cancel</a></div>
     </form>
   </div>`;
 }
 
-export function issuePage({ issue, comments, images }: IssueWithComments, error: string | null) {
+export function issuePage({ issue, comments, files }: IssueWithComments, error: string | null) {
   return html`<p><a href="/">← Board</a></p>
   <div class="card">
     <div class="row">${kindPill(issue.kind)}<h1 style="margin: 0;">${issue.title}</h1></div>
     <p class="muted">#${issue.id} · <strong>${statusLabel(issue.status)}</strong> · opened by ${issue.authorName} ${time(issue.createdAt)}</p>
     <div class="text">${issue.body || html`<span class="muted">No details.</span>`}</div>
-    ${imageList(images.filter((image) => image.commentId === null))}
+    ${fileList(files.filter((file) => file.commentId === null))}
   </div>
   ${comments.length
     ? html`<div class="card timeline">${comments.map((comment) => html`<div>
@@ -193,7 +201,7 @@ export function issuePage({ issue, comments, images }: IssueWithComments, error:
           · ${time(comment.createdAt)}
         </div>
         ${comment.body ? html`<div class="text">${comment.body}</div>` : ""}
-        ${imageList(images.filter((image) => image.commentId === comment.id))}
+        ${fileList(files.filter((file) => file.commentId === comment.id))}
       </div>`)}</div>`
     : ""}
   <div class="card">
@@ -201,7 +209,7 @@ export function issuePage({ issue, comments, images }: IssueWithComments, error:
     ${error ? html`<p class="error">${error}</p>` : ""}
     <form method="post" action="/issues/${issue.id}/comments" enctype="multipart/form-data">
       <textarea name="body" aria-label="Comment"></textarea>
-      ${imageField()}
+      ${fileField()}
       <label for="status">Status</label>
       <select id="status" name="status">
         ${STATUSES.map((status: Status) =>

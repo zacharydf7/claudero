@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formatDigest } from "../src/digest.ts";
-import type { Attachment } from "../src/images.ts";
+import { DOCX, type Attachment } from "../src/files.ts";
 import { parseNewComment, parseNewIssue, type Comment, type Issue } from "../src/issues.ts";
 
 test("parseNewIssue_ShouldTrimAndAccept_WhenGivenValidForm", () => {
@@ -23,7 +23,7 @@ test("parseNewComment_ShouldKeepOnlyRealStatusChanges_WhenGivenStatus", () => {
   assert.ok("error" in parseNewComment({ body: "", status: "bogus" }, "open"));
 });
 
-test("parseNewComment_ShouldAcceptEmptyComment_WhenGivenImages", () => {
+test("parseNewComment_ShouldAcceptEmptyComment_WhenGivenFiles", () => {
   assert.deepEqual(parseNewComment({ body: "", status: "open" }, "open", true), { body: "", status: null });
 });
 
@@ -36,15 +36,15 @@ test("formatDigest_ShouldListActiveInFullAndClosedAsTitles_WhenGivenMixedBoard",
   const history: Comment[] = [
     { id: 1, issueId: 2, authorName: "Claude", body: "Fixed in deploy.", statusFrom: "open", statusTo: "awaiting_feedback", createdAt: at(30) },
   ];
-  const images: Attachment[] = [
-    { id: 4, commentId: null, name: "warp.png" },
-    { id: 5, commentId: null, name: "map.jpg" },
-    { id: 6, commentId: 1, name: "fixed.png" },
+  const files: Attachment[] = [
+    { id: 4, commentId: null, name: "warp.png", contentType: "image/png" },
+    { id: 5, commentId: null, name: "plan.docx", contentType: DOCX },
+    { id: 6, commentId: 1, name: "fixed.png", contentType: "image/png" },
   ];
   const digest = formatDigest([
-    { issue: issue(3, "done", "Old crash"), comments: [], images: [] },
-    { issue: issue(2, "awaiting_feedback", "Wrong warp"), comments: history, images },
-    { issue: issue(1, "open", "Missing NPC"), comments: [], images: [] },
+    { issue: issue(3, "done", "Old crash"), comments: [], files: [] },
+    { issue: issue(2, "awaiting_feedback", "Wrong warp"), comments: history, files },
+    { issue: issue(1, "open", "Missing NPC"), comments: [], files: [] },
   ], at(45));
 
   assert.equal(digest, `# Board (2 active, 1 closed) as of 2026-12-09 12:45 UTC
@@ -63,13 +63,13 @@ Status: Awaiting feedback · opened by zach on 2026-12-09 12:02 UTC
 > Line one
 > Line two
 
-Images: 4 (warp.png), 5 (map.jpg)
+Files: 4 (warp.png), 5 (plan.docx)
 
 **Claude** moved it from Open to Awaiting feedback · 2026-12-09 12:30 UTC
 
 > Fixed in deploy.
 
-Images: 6 (fixed.png)
+Files: 6 (fixed.png)
 
 ## Closed
 

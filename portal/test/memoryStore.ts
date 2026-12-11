@@ -1,5 +1,5 @@
 import { md5Hex } from "../src/auth.ts";
-import type { Attachment, NewImage } from "../src/images.ts";
+import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type { Account, Author, OnlineCharacter, Store } from "../src/store.ts";
 
@@ -8,7 +8,7 @@ export class MemoryStore implements Store {
   accounts: Account[] = [];
   issues: Issue[] = [];
   comments: Comment[] = [];
-  images: (Attachment & { issueId: number; contentType: string; data: Uint8Array })[] = [];
+  files: (Attachment & { issueId: number; data: Uint8Array })[] = [];
   online: OnlineCharacter[] = [];
   private clock = Date.UTC(2026, 11, 1);
 
@@ -54,28 +54,28 @@ export class MemoryStore implements Store {
 
   async getIssue(id: number) {
     const issue = this.issues.find((i) => i.id === id);
-    const images = this.images.filter((i) => i.issueId === id)
-      .map(({ id, commentId, name }) => ({ id, commentId, name }));
-    return issue ? { issue, comments: this.comments.filter((c) => c.issueId === id), images } : null;
+    const files = this.files.filter((f) => f.issueId === id)
+      .map(({ id, commentId, name, contentType }) => ({ id, commentId, name, contentType }));
+    return issue ? { issue, comments: this.comments.filter((c) => c.issueId === id), files } : null;
   }
 
-  private addImages(issueId: number, commentId: number | null, images: NewImage[]) {
-    for (const { name, contentType, data } of images) {
-      this.images.push({ id: this.images.length + 1, issueId, commentId, name, contentType, data });
+  private addFiles(issueId: number, commentId: number | null, files: NewFile[]) {
+    for (const { name, contentType, data } of files) {
+      this.files.push({ id: this.files.length + 1, issueId, commentId, name, contentType, data });
     }
   }
 
-  async createIssue(kind: Kind, title: string, body: string, author: Author, images: NewImage[]) {
+  async createIssue(kind: Kind, title: string, body: string, author: Author, files: NewFile[]) {
     const at = this.tick();
     const issue: Issue = {
       id: this.issues.length + 1, kind, title, body, status: "open", authorName: author.name, createdAt: at, updatedAt: at,
     };
     this.issues.push(issue);
-    this.addImages(issue.id, null, images);
+    this.addFiles(issue.id, null, files);
     return issue.id;
   }
 
-  async addComment(issueId: number, author: Author, body: string, statusTo: Status | null, images: NewImage[]) {
+  async addComment(issueId: number, author: Author, body: string, statusTo: Status | null, files: NewFile[]) {
     const issue = this.issues.find((i) => i.id === issueId);
     if (!issue) throw new Error(`Issue #${issueId} does not exist.`);
     const moved = statusTo !== null && statusTo !== issue.status;
@@ -84,14 +84,14 @@ export class MemoryStore implements Store {
       id: this.comments.length + 1, issueId, authorName: author.name, body,
       statusFrom: moved ? issue.status : null, statusTo: moved ? statusTo : null, createdAt: at,
     });
-    this.addImages(issueId, this.comments.length, images);
+    this.addFiles(issueId, this.comments.length, files);
     if (moved) issue.status = statusTo;
     issue.updatedAt = at;
   }
 
-  async getImage(id: number) {
-    const image = this.images.find((i) => i.id === id);
-    return image ? { contentType: image.contentType, data: image.data } : null;
+  async getFile(id: number) {
+    const file = this.files.find((f) => f.id === id);
+    return file ? { name: file.name, contentType: file.contentType, data: file.data } : null;
   }
 
   async onlineCharacters() {

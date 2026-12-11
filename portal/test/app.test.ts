@@ -153,47 +153,55 @@ test("downloadPage_ShouldListFilesAndInstructions_WhenSignedIn", async () => {
 });
 
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+const PDF_BYTES = new TextEncoder().encode("%PDF-1.7\n");
 
 function multipart(fields: Record<string, string>, files: File[]) {
   const form = new FormData();
   for (const [name, value] of Object.entries(fields)) form.append(name, value);
-  for (const file of files) form.append("images", file);
+  for (const file of files) form.append("files", file);
   return form;
 }
 
-test("images_ShouldBeStoredShownAndServed_WhenAttachedToIssueAndComment", async () => {
+test("files_ShouldBeStoredShownAndServed_WhenAttachedToIssueAndComment", async () => {
   const { get, signIn, store, upload } = setup();
   const cookie = await signIn();
 
   await upload("/issues", multipart({ kind: "bug", title: "Black screen" }, [new File([PNG], "screen.png")]), cookie);
   const commented = await upload("/issues/1/comments", multipart({ body: "", status: "open" },
-    [new File([PNG], "again.png")]), cookie);
+    [new File([PNG], "again.png"), new File([PDF_BYTES], "Mage's plan.pdf")]), cookie);
   assert.equal(commented.status, 302);
-  assert.deepEqual(store.images.map((i) => [i.issueId, i.commentId, i.name]),
-    [[1, null, "screen.png"], [1, 1, "again.png"]]);
+  assert.deepEqual(store.files.map((f) => [f.issueId, f.commentId, f.name]),
+    [[1, null, "screen.png"], [1, 1, "again.png"], [1, 1, "Mage's plan.pdf"]]);
 
   const page = await (await get("/issues/1", cookie)).text();
-  assert.match(page, /<img src="\/images\/1" alt="screen.png"/);
-  assert.match(page, /<img src="\/images\/2" alt="again.png"/);
+  assert.match(page, /<img src="\/files\/1" alt="screen.png"/);
+  assert.match(page, /<img src="\/files\/2" alt="again.png"/);
+  assert.match(page, /<li><a href="\/files\/3">Mage&#39;s plan.pdf<\/a><\/li>/);
 
-  const image = await get("/images/1", cookie);
+  const image = await get("/files/1", cookie);
   assert.equal(image.headers.get("content-type"), "image/png");
   assert.equal(image.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(image.headers.get("content-disposition"), null);
   assert.deepEqual(new Uint8Array(await image.arrayBuffer()), PNG);
+
+  const pdf = await get("/files/3", cookie);
+  assert.equal(pdf.headers.get("content-type"), "application/pdf");
+  assert.equal(pdf.headers.get("content-disposition"), "attachment; filename*=UTF-8''Mage%27s%20plan.pdf");
+  assert.deepEqual(new Uint8Array(await pdf.arrayBuffer()), PDF_BYTES);
 });
 
-test("images_ShouldBeRefused_WhenNotSignedInOrUnknown", async () => {
+test("files_ShouldBeRefused_WhenNotSignedInOrUnknown", async () => {
   const { get, signIn } = setup();
-  assert.equal((await get("/images/1")).status, 302);
-  assert.equal((await get("/images/1", await signIn())).status, 404);
+  assert.equal((await get("/files/1")).status, 302);
+  assert.equal((await get("/files/1", await signIn())).status, 404);
 });
 
-test("upload_ShouldBeRefused_WhenGivenNonImageOrTooLargeBody", async () => {
+test("upload_ShouldBeRefused_WhenGivenUnsupportedFileOrTooLargeBody", async () => {
   const { signIn, store, upload } = setup();
   const cookie = await signIn();
   const fake = await upload("/issues", multipart({ kind: "bug", title: "x" }, [new File(["<svg>"], "x.svg")]), cookie);
   assert.equal(fake.status, 400);
-  assert.match(await fake.text(), /isn&#39;t a PNG|isn't a PNG/);
+  assert.match(await fake.text(), /x\.svg isn(&#39;|')t an image/);
 
   const huge = new File([new Uint8Array(30 * 1024 * 1024)], "huge.png");
   assert.equal((await upload("/issues", multipart({ kind: "bug", title: "x" }, [huge]), cookie)).status, 413);

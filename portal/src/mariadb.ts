@@ -1,6 +1,6 @@
 import mysql, { type Pool, type PoolConnection, type RowDataPacket } from "mysql2/promise";
 import type { IssueWithComments } from "./digest.ts";
-import type { Attachment, NewImage } from "./images.ts";
+import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import type { Account, Author, OnlineCharacter, Store } from "./store.ts";
 
@@ -30,19 +30,22 @@ const SCHEMA = [
     KEY issue_idx (issue_id, id),
     CONSTRAINT portal_comment_issue_fk FOREIGN KEY (issue_id) REFERENCES portal_issue (id)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-  // Images attached to an item (comment_id NULL) or to one of its comments.
+  // Files attached to an item (comment_id NULL) or to one of its comments. The table's name dates from when it held
+  // only images.
   `CREATE TABLE IF NOT EXISTS portal_image (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     issue_id INT UNSIGNED NOT NULL,
     comment_id INT UNSIGNED NULL,
     name VARCHAR(100) NOT NULL,
-    content_type VARCHAR(20) NOT NULL,
+    content_type VARCHAR(100) NOT NULL,
     data MEDIUMBLOB NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY issue_idx (issue_id, id),
     CONSTRAINT portal_image_issue_fk FOREIGN KEY (issue_id) REFERENCES portal_issue (id),
     CONSTRAINT portal_image_comment_fk FOREIGN KEY (comment_id) REFERENCES portal_comment (id)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // Widens content_type, which was VARCHAR(20) when only images could be attached.
+  "ALTER TABLE portal_image MODIFY content_type VARCHAR(100) NOT NULL",
 ];
 
 export interface DbConfig {
@@ -97,13 +100,14 @@ const toAttachment = (row: RowDataPacket): Attachment => ({
   id: row.id,
   commentId: row.comment_id,
   name: row.name,
+  contentType: row.content_type,
 });
 
-async function insertImages(connection: PoolConnection, issueId: number, commentId: number | null, images: NewImage[]) {
-  for (const image of images) {
+async function insertFiles(connection: PoolConnection, issueId: number, commentId: number | null, files: NewFile[]) {
+  for (const file of files) {
     await connection.execute(
       "INSERT INTO portal_image (issue_id, comment_id, name, content_type, data) VALUES (?, ?, ?, ?, ?)",
-      [issueId, commentId, image.name, image.contentType, Buffer.from(image.data)]);
+      [issueId, commentId, file.name, file.contentType, Buffer.from(file.data)]);
   }
 }
 
@@ -163,23 +167,23 @@ export class MariaDbStore implements Store {
     if (!issues[0]) return null;
     const [comments] = await this.pool.query<RowDataPacket[]>(
       "SELECT * FROM portal_comment WHERE issue_id = ? ORDER BY id", [id]);
-    const [images] = await this.pool.query<RowDataPacket[]>(
-      "SELECT id, comment_id, name FROM portal_image WHERE issue_id = ? ORDER BY id", [id]);
-    return { issue: toIssue(issues[0]), comments: comments.map(toComment), images: images.map(toAttachment) };
+    const [files] = await this.pool.query<RowDataPacket[]>(
+      "SELECT id, comment_id, name, content_type FROM portal_image WHERE issue_id = ? ORDER BY id", [id]);
+    return { issue: toIssue(issues[0]), comments: comments.map(toComment), files: files.map(toAttachment) };
   }
 
-  async createIssue(kind: Kind, title: string, body: string, author: Author, images: NewImage[]): Promise<number> {
+  async createIssue(kind: Kind, title: string, body: string, author: Author, files: NewFile[]): Promise<number> {
     return this.transaction(async (connection) => {
       const [result] = await connection.execute<mysql.ResultSetHeader>(
         "INSERT INTO portal_issue (kind, title, body, author_account_id, author_name) VALUES (?, ?, ?, ?, ?)",
         [kind, title, body, author.accountId, author.name]);
-      await insertImages(connection, result.insertId, null, images);
+      await insertFiles(connection, result.insertId, null, files);
       return result.insertId;
     });
   }
 
   async addComment(issueId: number, author: Author, body: string, statusTo: Status | null,
-    images: NewImage[]): Promise<void> {
+    files: NewFile[]): Promise<void> {
     await this.transaction(async (connection) => {
       const [rows] = await connection.query<RowDataPacket[]>(
         "SELECT status FROM portal_issue WHERE id = ? FOR UPDATE", [issueId]);
@@ -190,17 +194,17 @@ export class MariaDbStore implements Store {
         `INSERT INTO portal_comment (issue_id, author_account_id, author_name, body, status_from, status_to)
          VALUES (?, ?, ?, ?, ?, ?)`,
         [issueId, author.accountId, author.name, body, moved ? statusFrom : null, moved ? statusTo : null]);
-      await insertImages(connection, issueId, result.insertId, images);
+      await insertFiles(connection, issueId, result.insertId, files);
       await connection.execute(
         "UPDATE portal_issue SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
         [moved ? statusTo : statusFrom, issueId]);
     });
   }
 
-  async getImage(id: number): Promise<{ contentType: string; data: Uint8Array } | null> {
+  async getFile(id: number): Promise<{ name: string; contentType: string; data: Uint8Array } | null> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT content_type, data FROM portal_image WHERE id = ?", [id]);
-    return rows[0] ? { contentType: rows[0].content_type, data: rows[0].data } : null;
+      "SELECT name, content_type, data FROM portal_image WHERE id = ?", [id]);
+    return rows[0] ? { name: rows[0].name, contentType: rows[0].content_type, data: rows[0].data } : null;
   }
 
   private async transaction<T>(work: (connection: PoolConnection) => Promise<T>): Promise<T> {

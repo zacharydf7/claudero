@@ -2,7 +2,7 @@
 # Runs a portal maintenance command on the server, from your PC. Examples:
 #   deploy/board.sh pull                          saves the board to ISSUES.local.md
 #   deploy/board.sh show 3
-#   deploy/board.sh image 12 > shot.png           saves an image attached to an item or comment
+#   deploy/board.sh file 12 > shot.png            saves a file attached to an item or comment
 #   echo "Details..." | deploy/board.sh new feature "Short title"
 #   echo "Fixed, please retest" | deploy/board.sh comment 3 --status awaiting_feedback
 #   deploy/board.sh account create zach M --gm

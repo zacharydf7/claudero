@@ -3,7 +3,8 @@
 The production server is one small Linux VPS running the same Docker stack as local play, plus:
 
 - **portal**: a small website where players sign in with their game account to see server status, who's online,
-  and a board of bug reports and feature requests, with images ([portal/](../portal/)).
+  and a board of bug reports and feature requests, with attached images and documents
+  ([portal/](../portal/)).
 - **caddy**: HTTPS in front of the portal, with a free certificate for `<ip-with-dashes>.sslip.io`.
 
 Secrets, the public IP and the server name live in `/opt/claudero/deploy/.env` on the server, which is created by
@@ -100,7 +101,7 @@ their `Launcher.exe` with the one on the Download page.
 | Announce something to everyone in game | `deploy/board.sh announce "Double EXP this weekend!"` |
 | Save the board to `ISSUES.local.md` | `deploy/board.sh pull` |
 | Comment on or move an item | `echo "Fixed" \| deploy/board.sh comment 3 --status awaiting_feedback` |
-| Save an image from an item or comment | `deploy/board.sh image 12 > shot.png` |
+| Save a file attached to an item or comment | `deploy/board.sh file 12 > shot.png` |
 | Accounts | `deploy/board.sh account list`, `account reset-password <name>` |
 | Shell on the server | `ssh root@$(cat deploy/.server)` |
 

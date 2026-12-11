@@ -9,7 +9,7 @@ const USAGE = `Usage:
   help                           this list
   board                          every active item in full, then closed titles (Markdown)
   show <id>                      one item with its history
-  image <id>                     an image's bytes, to redirect to a file
+  file <id>                      an attachment's bytes, to redirect to a file
   new <bug|feature> <title>      file an item, with its description read from stdin
   comment <id> [--status <s>]    add a comment read from stdin, optionally moving the item
   status <id> <s>                move an item without a comment
@@ -50,10 +50,10 @@ async function run(store: MariaDbStore, args: string[]): Promise<void> {
       process.stdout.write(formatIssue(item) + "\n");
       return;
     }
-    case "image": {
-      const image = await store.getImage(parseId(rest[0]));
-      if (!image) throw new UsageError(`No image ${rest[0]}`);
-      process.stdout.write(image.data);
+    case "file": {
+      const file = await store.getFile(parseId(rest[0]));
+      if (!file) throw new UsageError(`No file ${rest[0]}`);
+      process.stdout.write(file.data);
       return;
     }
     case "new": {
