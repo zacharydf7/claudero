@@ -80,15 +80,12 @@ Body:
   - Id: 91001
     Title: Spoiled Rations
     Drops:
-      - Mob: PICKY
+      - Mob: A1_HEDGE_PIGLET
         Item: Savage_Meat
         Rate: 3000
-      - Mob: RODA_FROG
+      - Mob: A1_BROOK_TOAD
         Item: Savage_Meat
         Rate: 3000
-      - Mob: DESERT_WOLF_B
-        Item: Savage_Meat
-        Rate: 5000
   - Id: 91002
     Title: The Herbalist's Satchel
   - Id: 91003

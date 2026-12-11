@@ -44,8 +44,7 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 	case -1:
 		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to " +
 			"feed them.";
-		mes "The Pickies, Roda Frogs and little desert wolves on Greenwood Road are meaty enough. Bring me 10 good " +
-			"cuts?";
+		mes "The Hedge Piglets and Brook Toads on Greenwood Road are meaty enough. Bring me 10 good cuts?";
 		mes "^777777(Suits about level 3 to 10.)^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
@@ -186,8 +185,8 @@ OnInit:
 	close2;
 	dispbottom "Lost crates found: " + callfunc("F_BitCount", A1Crates) + " of 4.";
 	if (rand(100) < 40) {
-		// Rockers, Spores, Wolves and Lost Woodsmen, by crate
-		setarray .@ambush, 1052, 1014, 1013, 31100;
+		// Thornback Beetles, Spores, Wolves and Lost Woodsmen, by crate
+		setarray .@ambush, 31122, 1014, 1013, 31100;
 		getmapxy(.@map$, .@x, .@y, BL_NPC);
 		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", .@ambush[.@bit], 3;
 		dispbottom "The noise drew company!";

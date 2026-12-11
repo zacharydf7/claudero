@@ -6396,3 +6396,491 @@ Body:
         Rate: 500
       - Item: Wisp_Essence
         Rate: 500
+
+  # Greenwood Road (npc/custom/act1.txt): its own monsters for levels 1 to 12, with looks that fit a
+  # sunlit forest road (mob_avail.yml), with behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own
+  # cards. The official monsters they replace live on in Act 1's Memory Rift.
+  - Id: 31117
+    AegisName: A1_DEW_SLIME
+    Name: Dew Slime
+    Level: 1
+    Hp: 50
+    BaseExp: 2
+    JobExp: 1
+    Attack: 7
+    Attack2: 10
+    Defense: 0
+    MagicDefense: 5
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 0
+    Dex: 6
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 02
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Empty_Bottle
+        Rate: 1500
+      - Item: Apple
+        Rate: 1000
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Knife_
+        Rate: 100
+      - Item: Dew_Slime_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31118
+    AegisName: A1_CLOVER_GRUB
+    Name: Clover Grub
+    Level: 2
+    Hp: 63
+    BaseExp: 3
+    JobExp: 2
+    Attack: 8
+    Attack2: 11
+    Defense: 0
+    MagicDefense: 0
+    Str: 1
+    Agi: 2
+    Vit: 4
+    Int: 0
+    Dex: 7
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1672
+    AttackMotion: 672
+    ClientAttackMotion: 192
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Fluff
+        Rate: 6500
+      - Item: Clover
+        Rate: 1500
+      - Item: Green_Herb
+        Rate: 700
+      - Item: Feather
+        Rate: 500
+      - Item: Club_
+        Rate: 80
+      - Item: Clover_Grub_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31119
+    AegisName: A1_HEDGE_PIGLET
+    Name: Hedge Piglet
+    Level: 3
+    Hp: 72
+    BaseExp: 5
+    JobExp: 3
+    Attack: 9
+    Attack2: 12
+    Defense: 0
+    MagicDefense: 0
+    Str: 3
+    Agi: 3
+    Vit: 5
+    Int: 0
+    Dex: 8
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1624
+    AttackMotion: 624
+    ClientAttackMotion: 312
+    DamageMotion: 576
+    Ai: 03
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 4000
+      - Item: Meat
+        Rate: 1500
+      - Item: Carrot
+        Rate: 1100
+      - Item: Red_Herb
+        Rate: 600
+      - Item: Cotton_Shirt_
+        Rate: 100
+      - Item: Hedge_Piglet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31120
+    AegisName: A1_DUST_MOTH
+    Name: Dust Moth
+    Level: 4
+    Hp: 66
+    BaseExp: 5
+    JobExp: 4
+    Attack: 10
+    Attack2: 13
+    Defense: 0
+    MagicDefense: 5
+    Str: 1
+    Agi: 10
+    Vit: 3
+    Int: 5
+    Dex: 12
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1004
+    AttackMotion: 504
+    ClientAttackMotion: 252
+    DamageMotion: 384
+    Ai: 01
+    Drops:
+      - Item: Powder_Of_Butterfly
+        Rate: 4000
+      - Item: Jellopy
+        Rate: 3000
+      - Item: Feather
+        Rate: 800
+      - Item: Moth_Dust
+        Rate: 300
+      - Item: Hood_
+        Rate: 60
+      - Item: Dust_Moth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31121
+    AegisName: A1_BROOK_TOAD
+    Name: Brook Toad
+    Level: 5
+    Hp: 133
+    BaseExp: 6
+    JobExp: 5
+    Attack: 11
+    Attack2: 14
+    Defense: 0
+    MagicDefense: 5
+    Str: 1
+    Agi: 5
+    Vit: 5
+    Int: 5
+    Dex: 10
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1236
+    AttackMotion: 336
+    ClientAttackMotion: 168
+    DamageMotion: 432
+    Ai: 01
+    Drops:
+      - Item: Sticky_Webfoot
+        Rate: 6000
+      - Item: Spawn
+        Rate: 800
+      - Item: Green_Herb
+        Rate: 1200
+      - Item: Empty_Bottle
+        Rate: 2000
+      - Item: Sandals_
+        Rate: 60
+      - Item: Brook_Toad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31122
+    AegisName: A1_THORNBACK_BEETLE
+    Name: Thornback Beetle
+    Level: 6
+    Hp: 140
+    BaseExp: 14
+    JobExp: 8
+    Attack: 15
+    Attack2: 20
+    Defense: 20
+    MagicDefense: 5
+    Str: 6
+    Agi: 4
+    Vit: 12
+    Int: 0
+    Dex: 10
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1528
+    AttackMotion: 528
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 03
+    Drops:
+      - Item: Horn
+        Rate: 4000
+      - Item: Shell
+        Rate: 3000
+      - Item: Insect_Feeler
+        Rate: 800
+      - Item: Iron_Ore
+        Rate: 200
+      - Item: Guard_
+        Rate: 50
+      - Item: Thornback_Beetle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31123
+    AegisName: A1_NETTLE_WASP
+    Name: Nettle Wasp
+    Level: 7
+    Hp: 150
+    BaseExp: 17
+    JobExp: 12
+    Attack: 18
+    Attack2: 23
+    Defense: 5
+    MagicDefense: 5
+    Str: 6
+    Agi: 18
+    Vit: 6
+    Int: 5
+    Dex: 15
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1768
+    AttackMotion: 768
+    ClientAttackMotion: 576
+    DamageMotion: 384
+    Ai: 03
+    Drops:
+      - Item: Bee_Sting
+        Rate: 7000
+      - Item: Honey
+        Rate: 300
+      - Item: Jellopy
+        Rate: 2500
+      - Item: Green_Herb
+        Rate: 400
+      - Item: Main_Gauche_
+        Rate: 30
+      - Item: Nettle_Wasp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31124
+    AegisName: A1_ROADSIDE_CUTPURSE
+    Name: Roadside Cutpurse
+    Level: 8
+    Hp: 170
+    BaseExp: 19
+    JobExp: 15
+    Attack: 22
+    Attack2: 27
+    Defense: 5
+    MagicDefense: 0
+    Str: 8
+    Agi: 12
+    Vit: 8
+    Int: 0
+    Dex: 15
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1028
+    AttackMotion: 528
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 07
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 3000
+      - Item: Jellopy
+        Rate: 2500
+      - Item: Red_Herb
+        Rate: 500
+      - Item: Leather_Jacket_
+        Rate: 100
+      - Item: Dagger_
+        Rate: 40
+      - Item: Roadside_Cutpurse_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31125
+    AegisName: A1_BURROW_MOLE
+    Name: Burrow Mole
+    Level: 9
+    Hp: 200
+    BaseExp: 21
+    JobExp: 16
+    Attack: 24
+    Attack2: 29
+    Defense: 10
+    MagicDefense: 5
+    Str: 9
+    Agi: 9
+    Vit: 15
+    Int: 5
+    Dex: 14
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1480
+    AttackMotion: 480
+    ClientAttackMotion: 192
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Earthworm_Peeling
+        Rate: 3500
+      - Item: Iron_Ore
+        Rate: 400
+      - Item: Sweet_Potato
+        Rate: 1000
+      - Item: Phracon
+        Rate: 80
+      - Item: Hat_
+        Rate: 40
+      - Item: Burrow_Mole_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31126
+    AegisName: A1_GROVE_MONKEY
+    Name: Grove Monkey
+    Level: 10
+    Hp: 220
+    BaseExp: 24
+    JobExp: 18
+    Attack: 28
+    Attack2: 34
+    Defense: 5
+    MagicDefense: 5
+    Str: 8
+    Agi: 20
+    Vit: 8
+    Int: 5
+    Dex: 20
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1054
+    AttackMotion: 54
+    ClientAttackMotion: 360
+    DamageMotion: 384
+    Ai: 07
+    Drops:
+      - Item: Yoyo_Tail
+        Rate: 4000
+      - Item: Banana
+        Rate: 1500
+      - Item: Grape
+        Rate: 800
+      - Item: Orange
+        Rate: 800
+      - Item: Monkey_Doll
+        Rate: 10
+      - Item: Grove_Monkey_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31127
+    AegisName: A1_BRIAR_SPIDER
+    Name: Briar Spider
+    Level: 12
+    Hp: 300
+    BaseExp: 30
+    JobExp: 24
+    Attack: 32
+    Attack2: 40
+    Defense: 10
+    MagicDefense: 5
+    Str: 12
+    Agi: 10
+    Vit: 15
+    Int: 5
+    Dex: 20
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1792
+    AttackMotion: 792
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Spiderweb
+        Rate: 3500
+      - Item: Poison_Spore
+        Rate: 1000
+      - Item: Insect_Feeler
+        Rate: 1000
+      - Item: Bow_
+        Rate: 50
+      - Item: Yellow_Herb
+        Rate: 300
+      - Item: Briar_Spider_Card
+        Rate: 1
+        StealProtected: true

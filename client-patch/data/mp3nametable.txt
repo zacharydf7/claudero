@@ -1559,4 +1559,5 @@ xm_toy01.rsw#bgm\\58.mp3#
 xm_toy02.rsw#bgm\\58.mp3#
 guild_hall.rsw#bgm\\66.mp3#
 a1_deep.rsw#bgm\\127.mp3#
+a1_rift.rsw#bgm\\12.mp3#
 // --- End of custom maps ---

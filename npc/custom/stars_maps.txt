@@ -8,7 +8,7 @@ function	script	F_StarData	{
 	$@StarSpotStride = 4;	// a chest's spots start at $@StarSpotX[(<map index> * 2 + <chest>) * this]
 	$@StarMaps$[0] = "a1_fild01"; $@StarNames$[0] = "Greenwood Road";
 	$@StarRegion[0] = 1; $@StarHunt[0] = 500; $@StarTier[0] = 1;
-	$@StarMobs$[0] = " 1002 1007 1063 1113 1049 1011 1010 1012 1004 1051 1052 1107 ";
+	$@StarMobs$[0] = " 31117 31118 31119 31120 31121 31122 31123 31124 31125 31126 31127 ";
 	$@StarChests[0] = 1;
 	setarray $@StarSpotX[0], 219, 131, 75, 208; setarray $@StarSpotY[0], 334, 72, 237, 166; $@StarSpots[0] = 4;
 	$@StarMaps$[1] = "a1_fild02"; $@StarNames$[1] = "Spore Hollow";

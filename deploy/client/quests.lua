@@ -34,7 +34,7 @@ QuestInfoList[90004] = {
 QuestInfoList[91001] = {
 	Title = "Spoiled Rations",
 	Description = {
-		"The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Pickies, Roda Frogs and Baby Desert Wolves of Greenwood Road."
+		"The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Hedge Piglets and Brook Toads of Greenwood Road."
 	},
 	Summary = "Greenwood Road"
 }

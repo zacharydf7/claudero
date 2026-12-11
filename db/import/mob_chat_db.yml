@@ -54,3 +54,9 @@ Body:
   - Id: 1007
     Color: 0xC8C8FF
     Dialog: "LEAVE THIS PLACE!"
+  - Id: 1008
+    Color: 0xC8C8FF
+    Dialog: "Your purse or your life!"
+  - Id: 1009
+    Color: 0xC8C8FF
+    Dialog: "Ook ook!"

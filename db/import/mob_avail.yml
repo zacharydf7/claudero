@@ -389,3 +389,26 @@ Body:
     Sprite: MIMIC
   - Mob: A1_MOURNING_SPIRIT
     Sprite: DARK_PRIEST
+  # Greenwood Road's monsters (mob_db.yml).
+  - Mob: A1_DEW_SLIME
+    Sprite: MARIN
+  - Mob: A1_CLOVER_GRUB
+    Sprite: CATERPILLAR
+  - Mob: A1_HEDGE_PIGLET
+    Sprite: SAVAGE_BABE
+  - Mob: A1_DUST_MOTH
+    Sprite: DUSTINESS
+  - Mob: A1_BROOK_TOAD
+    Sprite: TOAD
+  - Mob: A1_THORNBACK_BEETLE
+    Sprite: HORN
+  - Mob: A1_NETTLE_WASP
+    Sprite: VITATA
+  - Mob: A1_ROADSIDE_CUTPURSE
+    Sprite: KOBOLD_1
+  - Mob: A1_BURROW_MOLE
+    Sprite: MARTIN
+  - Mob: A1_GROVE_MONKEY
+    Sprite: YOYO
+  - Mob: A1_BRIAR_SPIDER
+    Sprite: ARGIOPE

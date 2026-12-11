@@ -1,0 +1,34 @@
+//===== Memory Rifts =========================================
+//= The act maps get monsters of their own, so the classic ones live on through a rift in each camp. It opens onto
+//= copies of official maps whose levels fit the act (deploy/maps.py), kept apart from the rest of the world, where the
+//= official monsters keep their names, looks, cards and drops. The album's sets of official cards and the fusion cards
+//= (fusion.txt) stay collectible there. Act 1's rift opens onto Prontera's south field, with the monsters that drop the
+//= twelve fusion cards.
+//============================================================
+
+a1_camp,90,138,4	script	Memory Rift#a1	4_PURPLE_WARP,{
+	mes "[Memory Rift]";
+	mes "A tear in the air shows a sunny field from another age, where porings bounce through the grass.";
+	mes "^777777(Prontera Field: levels 1 to 12, home to the monsters that drop the twelve fusion cards.)^000000";
+	next;
+	if (select("Step through:Leave it") == 2)
+		close;
+	close2;
+	warp "a1_rift", 200, 200;
+	end;
+}
+a1_rift,196,200,0	warp	a1_rift_camp	1,1,a1_camp,88,140
+
+// Act 1's rift: the official monsters that drop the fusion cards, as many as Greenwood Road had.
+a1_rift,0,0	monster	Poring	1002,30
+a1_rift,0,0	monster	Fabre	1007,25
+a1_rift,0,0	monster	Lunatic	1063,20
+a1_rift,0,0	monster	Drops	1113,20
+a1_rift,0,0	monster	Picky	1049,15
+a1_rift,0,0	monster	Chonchon	1011,15
+a1_rift,0,0	monster	Willow	1010,15
+a1_rift,0,0	monster	Roda Frog	1012,15
+a1_rift,0,0	monster	Hornet	1004,10
+a1_rift,0,0	monster	Thief Bug	1051,10
+a1_rift,0,0	monster	Rocker	1052,10
+a1_rift,0,0	monster	Baby Desert Wolf	1107,10

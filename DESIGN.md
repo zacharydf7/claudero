@@ -177,6 +177,16 @@ to the next, so a new player always knows where to go and never has to look up a
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
   Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
   Hollow to Wolfrun Hills.
+- Greenwood Road, the act's first field (levels 1 to 12), has eleven monsters of its own, with looks that fit a sunlit
+  forest road: Dew Slimes, Clover Grubs, Hedge Piglets, Dust Moths, Brook Toads, Thornback Beetles, Nettle Wasps,
+  Roadside Cutpurses, Burrow Moles, Grove Monkeys and Briar Spiders. Piglets, beetles, wasps, cutpurses and monkeys come
+  to the aid of their own kind; slimes, cutpurses and monkeys pick up loot; moles hide when hurt; and the spiders attack
+  on sight. Each has a card of its own.
+- Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
+  Each camp has one that opens onto copies of official maps whose levels fit the act, kept apart from the rest of the
+  world. There the official monsters keep their names, looks, cards and drops, so the album's sets and the fusion cards
+  stay collectible. Act 1's rift, by the Card Fuser, opens onto Prontera's south field with the twelve monsters that
+  drop the fusion cards.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
   someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging

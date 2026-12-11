@@ -97,6 +97,8 @@ CLONES = [
     ("guild_hall", "prtg_cas05", "Guild Hall", None),
     # Act 1's repeatable instance (npc/custom/act1_instance.txt): flooded caverns under the Rotwood Den.
     ("a1_deep", "orcsdun02", "Rotwood Depths", 127),  # Mystic Haze, like the Rotwood Den
+    # Memory Rifts (npc/custom/rifts.txt): official maps, apart from the rest of the world, for the classic monsters.
+    ("a1_rift", "prt_fild08", "Memory Rift: Prontera Field", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

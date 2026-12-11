@@ -77,19 +77,21 @@ a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
 
 //===== Spawns ===============================================
 
-// Greenwood Road (1-12): every monster that drops a fusion card (fusion.txt).
-a1_fild01,0,0	monster	Poring	1002,30
-a1_fild01,0,0	monster	Fabre	1007,25
-a1_fild01,0,0	monster	Lunatic	1063,20
-a1_fild01,0,0	monster	Drops	1113,20
-a1_fild01,0,0	monster	Picky	1049,15
-a1_fild01,0,0	monster	Chonchon	1011,15
-a1_fild01,0,0	monster	Willow	1010,15
-a1_fild01,0,0	monster	Roda Frog	1012,15
-a1_fild01,0,0	monster	Hornet	1004,10
-a1_fild01,0,0	monster	Thief Bug	1051,10
-a1_fild01,0,0	monster	Rocker	1052,10
-a1_fild01,0,0	monster	Baby Desert Wolf	1107,10
+// Greenwood Road (1-12): its own monsters (db/import/mob_db.yml). Hedge Piglets, Thornback Beetles, Nettle Wasps,
+// Roadside Cutpurses and Grove Monkeys come to the aid of their own kind; Dew Slimes, cutpurses and monkeys pick up
+// loot; and the Briar Spiders attack on sight.
+// The official monsters that drop the fusion cards (fusion.txt) moved to the Memory Rift.
+a1_fild01,0,0	monster	Dew Slime	31117,30
+a1_fild01,0,0	monster	Clover Grub	31118,25
+a1_fild01,0,0	monster	Hedge Piglet	31119,20
+a1_fild01,0,0	monster	Dust Moth	31120,20
+a1_fild01,0,0	monster	Brook Toad	31121,18
+a1_fild01,0,0	monster	Thornback Beetle	31122,15
+a1_fild01,0,0	monster	Nettle Wasp	31123,15
+a1_fild01,0,0	monster	Roadside Cutpurse	31124,12
+a1_fild01,0,0	monster	Burrow Mole	31125,15
+a1_fild01,0,0	monster	Grove Monkey	31126,12
+a1_fild01,0,0	monster	Briar Spider	31127,10
 
 // Spore Hollow (12-19)
 a1_fild02,0,0	monster	Spore	1014,40

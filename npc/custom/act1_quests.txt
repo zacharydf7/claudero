@@ -121,8 +121,8 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 		case 7:
 			mes "[Camp Elder]";
 			mes "Twelve common cards are fusion cards, numbered 1 to 12 in their descriptions. Only their own " +
-				"monsters drop them, and the higher the number, the rarer. Greenwood Road has every monster that " +
-				"drops one.";
+				"monsters drop them, and the higher the number, the rarer. The Memory Rift by the Card Fuser leads " +
+				"to every monster that drops one.";
 			next;
 			mes "[Camp Elder]";
 			mes "Socket the right cards into a plain weapon, in order, and the Card Fuser turns it into a named " +

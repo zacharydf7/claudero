@@ -1632,3 +1632,14 @@
 4798#Wraithbound#
 4799#Wailing#
 4800#Kingly#
+4801#Dewy#
+4802#Four-Leaf#
+4803#Bristling#
+4804#Dusky#
+4805#Brookside#
+4806#Thornback#
+4807#Stinging#
+4808#Cutpurse's#
+4809#Burrowing#
+4810#Nimble#
+4811#Briar#

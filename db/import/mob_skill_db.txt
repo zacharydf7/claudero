@@ -444,3 +444,13 @@
 31114,Hollow King@NPC_DARKSTRIKE,chase,340,5,1000,1000,5000,yes,target,always,0,,,,,,,
 31114,Hollow King@NPC_SUMMONSLAVE,attack,196,2,10000,1000,30000,no,self,slavele,1,31100,,,,,,
 31114,Hollow King@NPC_WIDECURSE,attack,677,1,2000,800,15000,no,self,myhpltmaxrate,60,,,,,,,
+
+// Greenwood Road's monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml.
+31121,Brook Toad@NPC_WATERATTACK,attack,184,1,500,0,5000,yes,target,always,0,,,,,,,
+31122,Thornback Beetle@NPC_STUNATTACK,attack,179,1,300,0,5000,yes,target,always,0,,,,,,,
+31123,Nettle Wasp@NPC_POISON,attack,176,1,1000,0,5000,no,target,always,0,,,,,,,
+31124,Roadside Cutpurse@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,1,,,,,,1008
+31124,Roadside Cutpurse@TF_BACKSLIDING,attack,150,1,500,0,5000,no,self,myhpltmaxrate,50,,,,,,,
+31125,Burrow Mole@TF_HIDING,attack,51,1,500,0,30000,no,self,myhpltmaxrate,30,,,,,,,
+31126,Grove Monkey@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,2,,,,,,1009
+31127,Briar Spider@NPC_POISON,attack,176,2,1000,0,5000,no,target,always,0,,,,,,,

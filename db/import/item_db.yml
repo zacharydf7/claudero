@@ -1301,6 +1301,154 @@ Body:
       bonus2 bResEff,Eff_Curse,10000;
       bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,50;
 
+  # Greenwood Road's cards (npc/custom/act1.txt), on free official card IDs like the Haunted Woods' above.
+  - Id: 4801
+    AegisName: Dew_Slime_Card
+    Name: Dew Slime Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bHPrecovRate,20;
+  - Id: 4802
+    AegisName: Clover_Grub_Card
+    Name: Clover Grub Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,4;
+      bonus bCritical,2;
+  - Id: 4803
+    AegisName: Hedge_Piglet_Card
+    Name: Hedge Piglet Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Brute,20;
+      bonus bMaxHP,100;
+  - Id: 4804
+    AegisName: Dust_Moth_Card
+    Name: Dust Moth Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,8;
+      bonus2 bSubEle,Ele_Wind,10;
+  - Id: 4805
+    AegisName: Brook_Toad_Card
+    Name: Brook Toad Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSPrate,8;
+      bonus bSPrecovRate,20;
+  - Id: 4806
+    AegisName: Thornback_Beetle_Card
+    Name: Thornback Beetle Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus bShortWeaponDamageReturn,5;
+  - Id: 4807
+    AegisName: Nettle_Wasp_Card
+    Name: Nettle Wasp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,1000;
+  - Id: 4808
+    AegisName: Roadside_Cutpurse_Card
+    Name: Roadside Cutpurse Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bDex,2;
+      bonus2 bGetZenyNum,50,10;
+  - Id: 4809
+    AegisName: Burrow_Mole_Card
+    Name: Burrow Mole Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddSize,Size_Small,15;
+      bonus bBaseAtk,5;
+  - Id: 4810
+    AegisName: Grove_Monkey_Card
+    Name: Grove Monkey Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bAspdRate,3;
+  - Id: 4811
+    AegisName: Briar_Spider_Card
+    Name: Briar Spider Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,30;
+      bonus2 bAddEffWhenHit,Eff_Poison,500;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.

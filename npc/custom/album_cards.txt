@@ -457,5 +457,16 @@ OnInit:
 	$@AlbCard[4798] = 30;
 	$@AlbCard[4799] = 18;
 	$@AlbCard[4800] = 58;
+	$@AlbCard[4801] = 12;
+	$@AlbCard[4802] = 3;
+	$@AlbCard[4803] = 3;
+	$@AlbCard[4804] = 5;
+	$@AlbCard[4805] = 12;
+	$@AlbCard[4806] = 13;
+	$@AlbCard[4807] = 6;
+	$@AlbCard[4808] = 11;
+	$@AlbCard[4809] = 3;
+	$@AlbCard[4810] = 3;
+	$@AlbCard[4811] = 26;
 	end;
 }

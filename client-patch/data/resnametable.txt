@@ -2702,4 +2702,8 @@ a1_deep.rsw#orcsdun02.rsw#
 a1_deep.gat#orcsdun02.gat#
 a1_deep.gnd#orcsdun02.gnd#
 유저인터페이스\map\a1_deep.bmp#유저인터페이스\map\orcsdun02.bmp#
+a1_rift.rsw#prt_fild08.rsw#
+a1_rift.gat#prt_fild08.gat#
+a1_rift.gnd#prt_fild08.gnd#
+유저인터페이스\map\a1_rift.bmp#유저인터페이스\map\prt_fild08.bmp#
 // --- End of custom maps ---
