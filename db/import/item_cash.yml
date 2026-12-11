@@ -43,8 +43,6 @@ Body:
         Price: 100
       - Item: Cutthroats_Cutter
         Price: 100
-      - Item: Echo_Bow
-        Price: 100
       - Item: Emberfang
         Price: 100
       - Item: Paring_Knife
@@ -167,6 +165,8 @@ Body:
         Price: 300
       - Item: Stormcaller
         Price: 300
+      - Item: Echo_Bow
+        Price: 350
       - Item: Forgefathers_Axe
         Price: 350
       - Item: Gospel_Of_Embers

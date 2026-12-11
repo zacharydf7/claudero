@@ -1777,7 +1777,7 @@ Body:
     Locations:
       Both_Hand: true
     WeaponLevel: 1
-    EquipLevelMin: 4
+    EquipLevelMin: 60
     Refineable: true
     Flags:
       DropEffect: RED_PILLAR
