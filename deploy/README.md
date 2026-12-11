@@ -76,8 +76,9 @@ Shop's tabs, currency (Marks) and charge button (a link to the portal) renamed. 
 [addrandomoptionnametable.lub](../client-patch/data/luafiles514/lua%20files/datainfo/addrandomoptionnametable.lub) is
 the translation's random option name table (also in `new.grf`), changed to match
 [db/import/item_randomopt_db.yml](../db/import/item_randomopt_db.yml): Experience, Zeny Find and Item Find on the IDs of
-all-race experience and renewal's POW and SPL, names for HP and SP drain, attack speed and cast time reworded, and the
-corruptions (npc/custom/crafting.txt) on renewal's STA to MRES and normal physical damage dealt and received.
+all-race experience and renewal's POW and SPL, names for HP and SP drain, attack speed and cast time reworded, the
+corruptions (npc/custom/crafting.txt) on renewal's STA to MRES and normal physical damage dealt and received, and the
+drain, elemental magic damage and corruption damage names shortened to fit the item tooltip.
 [client-patch/SystemEN/Sign_Data.lub](../client-patch/SystemEN/Sign_Data.lub) is the translation's signboard file with
 the client's floating map labels turned off (`DisableSignboards = true`), since most point at NPCs this server doesn't
 have; copy it again from the new commit too.
