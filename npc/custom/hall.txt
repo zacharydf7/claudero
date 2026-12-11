@@ -120,21 +120,27 @@ OnPCStatCalcEvent:
 
 // The Arcanum's card bonus: one more roll at each of the monster's cards, at the bonus's percent of that card's own
 // chance.
+// The killer and each party member on the map (F_PartyHere in loot.txt) roll with their own account's bonus, and the
+// cards each one gets are their personal loot.
 OnNPCKillEvent:
-	.@card = callfunc("F_HallTotal", 3, 31);
-	if (!.@card)
-		end;
 	// getunitdata returns nothing when it finds the monster, so check the cell it filled in instead.
 	getunitdata killedgid, .@unit;
 	if (.@unit[UMOB_X] == 0 && .@unit[UMOB_Y] == 0)
 		end;
 	getmobdrops(killedrid);
-	for (.@i = 0; .@i < $@MobDrop_count; .@i++) {
-		// The card's own chance (per 10,000, with the server's card rates already applied) times the bonus (percent).
-		if (getiteminfo($@MobDrop_item[.@i], ITEMINFO_TYPE) == IT_CARD
-			&& rand(1000000) < $@MobDrop_rate[.@i] * .@card)
-			makeitem $@MobDrop_item[.@i], 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y];
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@m = 0; .@m < .@n; .@m++) {
+		attachrid .@aids[.@m];
+		.@card = callfunc("F_HallTotal", 3, 31);
+		for (.@i = 0; .@card && .@i < $@MobDrop_count; .@i++) {
+			// The card's own chance (per 10,000, with the server's card rates already applied) times the bonus
+			// (percent).
+			if (getiteminfo($@MobDrop_item[.@i], ITEMINFO_TYPE) == IT_CARD
+				&& rand(1000000) < $@MobDrop_rate[.@i] * .@card)
+				makeitem $@MobDrop_item[.@i], 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y], false, getcharid(0);
+		}
 	}
+	attachrid .@aids[0];
 	end;
 
 OnHallCommand:

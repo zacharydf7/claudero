@@ -2,30 +2,78 @@
 //= Extra drops from every monster a player kills, on top of its own drop list, scaled by its level (see DESIGN.md):
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
 //= fusion cards (fusion.txt), uniques, set items, gear of the monster's tier with 0-4 random bonuses (bonuses.txt), and
-//= charms with 1-3.
+//= charms with 1-3. The killer and each member of their party on the map roll for themselves, and each one's drops
+//= are theirs alone for a minute (personal_loot_time).
 //= The number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
 //= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
 //= by their drop rate, more for each modifier past the first, and an elite always drops gear one tier higher, with at
 //= least one bonus per modifier. Tune the settings under OnInit.
 //============================================================
 
+// F_PartyHere <account IDs>: fills the array with the attached player's account ID and then those of their party
+// members who are on the same map and alive, and returns how many. A kill's loot and kill counts go to each of them.
+// The attached player is still attached afterward.
+function	script	F_PartyHere	{
+	.@aid = getcharid(3);
+	.@map$ = strcharinfo(3);
+	set getelementofarray(getarg(0), 0), .@aid;
+	.@n = 1;
+	.@party = getcharid(1);
+	if (!.@party)
+		return .@n;
+	getpartymember .@party, 2;
+	copyarray .@members, $@partymemberaid, $@partymembercount;
+	.@count = $@partymembercount;
+	// The list includes offline members.
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (.@members[.@i] == .@aid || !attachrid(.@members[.@i]))
+			continue;
+		if (strcharinfo(3) == .@map$ && !isdead()) {
+			set getelementofarray(getarg(0), .@n), .@members[.@i];
+			.@n++;
+		}
+	}
+	attachrid .@aid;
+	return .@n;
+}
+
 -	script	Loot	-1,{
 OnNPCKillEvent:
 	// Monsters that give no experience, such as plants and eggs, drop nothing extra.
 	if (getmonsterinfo(killedrid, MOB_BASEEXP) <= 0)
 		end;
-	.@level = getmonsterinfo(killedrid, MOB_LV);
+	.@mob = killedrid;	// the killer's, so read it before attaching anyone else
+	.@level = getmonsterinfo(.@mob, MOB_LV);
 	// getunitdata returns nothing when it finds the monster, so check the cell it filled in instead.
 	getunitdata killedgid, .@unit;
 	.@x = .@unit[UMOB_X];
 	.@y = .@unit[UMOB_Y];
 	if (.@x == 0 && .@y == 0)
 		end;
+	// The killer and each member of their party on the map roll it all for themselves, as personal loot
+	// (personal_loot_time in conf/import/battle_conf.txt), each with their own Item Find and Zeny Find.
+	.@n = callfunc("F_PartyHere", .@aids);
+	// A whole party's rolls can take more jumps than one script run allows.
+	freeloop(1);
+	for (.@m = 0; .@m < .@n; .@m++) {
+		attachrid .@aids[.@m];
+		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS];
+	}
+	attachrid .@aids[0];
+	end;
+
+// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>: rolls the kill's loot for the attached player.
+S_Roll:
+	.@mob = getarg(0);
+	.@level = getarg(1);
+	.@x = getarg(2);
+	.@y = getarg(3);
+	.@elite = getarg(4);
+	.@mods = getarg(5);
+	.@owner = getcharid(0);
 
 	// @setdroprate (npc/custom/commands.txt) and an elite's or minion's drop rate (percent) multiply every chance below,
 	// with elite_modifier_reward_rate more for each of its modifiers past the first, as for its own drops (mob.cpp).
-	.@elite = .@unit[UMOB_ELITE];
-	.@mods = .@unit[UMOB_ELITEMODS];
 	.@boost = max(1, QADropRate) * 100;	// percent
 	if (.@elite == 1)
 		.@boost = .@boost * getbattleflag("elite_drop_rate") / 100;
@@ -45,19 +93,20 @@ OnNPCKillEvent:
 
 	// Coinsplitter doubles the chance of coins.
 	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
-		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y;
+		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,
+			.@owner;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
 		.@chance = .SupplyChance[.@i] * .@boost / 100;
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60008)
 			.@chance = .SupplyChance[.@i] * .@findboost / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
-			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true;
+			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner;
 	}
 
 	// Fusion cards: an extra roll for each one on the monster's own drop list, so a card only comes from its own
 	// monsters. Higher ones are rarer, and the top four are announced.
-	getmobdrops(killedrid);
+	getmobdrops(.@mob);
 	for (.@i = 0; .@i < getarraysize(.FusionCards); .@i++) {
 		.@own = 0;
 		for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
@@ -65,7 +114,7 @@ OnNPCKillEvent:
 				.@own = 1;
 		}
 		if (.@own && rand(10000) < .FusionCardChance[.@i] * .@findboost / 100) {
-			makeitem .FusionCards[.@i], 1, "this", .@x, .@y;
+			makeitem .FusionCards[.@i], 1, "this", .@x, .@y, false, .@owner;
 			if (.@i >= 8)
 				announce strcharinfo(0) + " found a fusion card: " + getitemname(.FusionCards[.@i]) + " (" + (.@i + 1)
 					+ " of 12)!",
@@ -85,7 +134,7 @@ OnNPCKillEvent:
 		deletearray .@uid;
 		deletearray .@uvalue;
 		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
-		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true;
+		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner;
 		announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
 	}
 
@@ -95,7 +144,7 @@ OnNPCKillEvent:
 		if (.@level < .SetItemMinLevel[.@i] || rand(1000000) >= .@setchance
 			|| (!canwear(.@setitem) && rand(100) >= .OtherJobRate))
 			continue;
-		makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true;
+		makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner;
 		announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
 	}
 
@@ -127,14 +176,14 @@ OnNPCKillEvent:
 		if (.@p == .@pieces - 1)
 			.@count = max(.@minbonus, .@count);
 		if (.@count == 0) {
-			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0;
+			makeitem2 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, false, .@owner;
 			continue;
 		}
 		deletearray .@id;
 		deletearray .@value;
 		deletearray .@param;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
-		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
+		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner;
 	}
 
 	// Charm: a random slot, of the monster's tier like gear (one higher from an elite), with 1-3 bonuses.
@@ -156,9 +205,9 @@ OnNPCKillEvent:
 		deletearray .@value;
 		deletearray .@param;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
-		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
+		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner;
 	}
-	end;
+	return;
 
 OnInit:
 	.ZenyItem = 60000;		// zeny_item_id in conf/import/battle_conf.txt

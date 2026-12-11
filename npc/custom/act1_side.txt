@@ -320,16 +320,20 @@ a1_camp,70,132,4	script	Bounty Board	2_BULLETIN_BOARD,{
 	mes "You tear off a notice. Elites you defeat in Act 1 now count toward it.";
 	close;
 
+// The kill counts for the killer and each party member on the map (F_PartyHere in loot.txt) who has the bounty.
 OnNPCKillEvent:
-	if (checkquest(91005) != 1 || A1Elites >= 5)
-		end;
-	if (callfunc("F_ActArea", 1, strcharinfo(3)) < 0)
-		end;
 	getunitdata killedgid, .@unit;
-	if (.@unit[UMOB_ELITE] != 1)
+	if (.@unit[UMOB_ELITE] != 1 || callfunc("F_ActArea", 1, strcharinfo(3)) < 0)
 		end;
-	A1Elites++;
-	dispbottom "Bounty: " + A1Elites + " of 5 elites." + (A1Elites == 5 ? " Return to the Bounty Board." : "");
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(91005) != 1 || A1Elites >= 5)
+			continue;
+		A1Elites++;
+		dispbottom "Bounty: " + A1Elites + " of 5 elites." + (A1Elites == 5 ? " Return to the Bounty Board." : "");
+	}
+	attachrid .@aids[0];
 	end;
 
 OnInit:

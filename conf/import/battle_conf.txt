@@ -53,6 +53,12 @@ elite_minion_drop_rate: 150
 elite_extra_modifier_chance: 2500
 elite_modifier_reward_rate: 50
 
+// --- Parties ---
+// Each member of an even-share party gets 105% of a kill's experience, rather than a split. Each member on the map
+// rolls the monster's drops (and npc/custom/loot.txt's) for themselves, and only they can take theirs for a minute.
+party_share_each_rate: 105
+personal_loot_time: 60000
+
 // --- Cash Shop ---
 // Tell players when they gain or spend Marks, the Cash Shop's currency (npc/custom/marks.txt).
 cashshop_show_points: yes

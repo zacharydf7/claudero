@@ -1257,11 +1257,18 @@ void party_exp_share(struct party_data* p, block_list* src, t_exp base_exp, t_ex
 	if (c < 1)
 		return;
 
-	base_exp/=c;
-	job_exp/=c;
 	zeny/=c;
 
-	if (battle_config.party_even_share_bonus && c > 1) {
+	if (battle_config.party_share_each_rate > 0 && c > 1) {
+		// Each member gets this percent of the party's experience, rather than an even split of it.
+		base_exp = (t_exp) cap_value(base_exp * battle_config.party_share_each_rate / 100, 0, MAX_EXP);
+		job_exp = (t_exp) cap_value(job_exp * battle_config.party_share_each_rate / 100, 0, MAX_EXP);
+	} else {
+		base_exp/=c;
+		job_exp/=c;
+	}
+
+	if (battle_config.party_share_each_rate == 0 && battle_config.party_even_share_bonus && c > 1) {
 		double bonus = 100 + battle_config.party_even_share_bonus*(c-1);
 
 		if (base_exp)

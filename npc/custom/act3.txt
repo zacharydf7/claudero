@@ -214,12 +214,20 @@ OnInit:
 	setarray $@A3WaypointY, 83, 336, 30, 22, 371, 277, 244, 145, 363, 56, 39, 264, 189, 192;
 	end;
 
-// Beating the Sun King opens the caravan to Vinehaven for the whole account.
+// Beating the Sun King opens the caravan to Vinehaven for the whole account, and for the account of each party
+// member on the map (F_PartyHere in loot.txt).
 OnNPCKillEvent:
-	if (killedrid == 31006 && !#A3Open) {
-		#A3Open = 1;
-		dispbottom "The way to Vinehaven is open: the Caravan Master in Dunewatch can take you there.";
+	if (killedrid != 31006)
+		end;
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (!#A3Open) {
+			#A3Open = 1;
+			dispbottom "The way to Vinehaven is open: the Caravan Master in Dunewatch can take you there.";
+		}
 	}
+	attachrid .@aids[0];
 	end;
 }
 

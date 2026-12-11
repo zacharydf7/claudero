@@ -717,14 +717,11 @@ int32 quest_delete(map_session_data *sd, int32 quest_id)
 
 /**
  * Map iterator subroutine to update quest objectives for a party after killing a monster.
- * @see map_foreachinrange
+ * @see map_foreachinmap
  * @param ap : Argument list, expecting:
  *   int32 Party ID
- *   int32 Mob ID
- *   int32 Mob Level
- *   int32 Mob Race
- *   int32 Mob Size
- *   int32 Mob Element
+ *   mob_data* Monster
+ *   int32 Killer's char ID
  */
 int32 quest_update_objective_sub(block_list *bl, va_list ap)
 {
@@ -734,13 +731,22 @@ int32 quest_update_objective_sub(block_list *bl, va_list ap)
 
 	nullpo_ret(sd);
 
+	int32 party_id = va_arg(ap, int32);
+	mob_data* md = va_arg(ap, mob_data*);
+	int32 killer_id = va_arg(ap, int32);
+
 	if( !sd->avail_quests )
 		return 0;
 	
-	if( sd->status.party_id != va_arg(ap, int32))
+	if( sd->status.party_id != party_id )
 		return 0;
 
-	quest_update_objective(sd, va_arg(ap, mob_data*));
+	// Dead party members don't count the kill, as with every other party kill counter (DESIGN.md), unless they made it
+	// themselves (through their pet or homunculus, say), in which case it counts as it would solo.
+	if( pc_isdead(sd) && sd->status.char_id != killer_id )
+		return 0;
+
+	quest_update_objective(sd, md);
 
 	return 1;
 }

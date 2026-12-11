@@ -2697,9 +2697,12 @@ void mob_process_drop_list(std::shared_ptr<s_item_drop_list>& list, bool loot)
 		dir = DIR_NORTH;
 
 	for (std::shared_ptr<s_item_drop>& ditem : list->items) {
-		map_addflooritem(&ditem->item_data, ditem->item_data.amount,
-			list->m, list->x, list->y,
-			list->first_charid, list->second_charid, list->third_charid, 4, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET);
+		if (ditem->owner != 0)
+			map_addflooritem(&ditem->item_data, ditem->item_data.amount, list->m, list->x, list->y,
+				ditem->owner, 0, 0, 4|8, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET);
+		else
+			map_addflooritem(&ditem->item_data, ditem->item_data.amount, list->m, list->x, list->y, list->first_charid,
+				list->second_charid, list->third_charid, 4, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET);
 		// The drop location loops between three locations: SE -> W -> N -> SE
 		if (dir <= DIR_NORTH)
 			dir = DIR_SOUTHEAST;
@@ -2746,9 +2749,13 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 	//Logs items, dropped by mobs [Lupus]
 	log_pick_mob(md, loot?LOG_TYPE_LOOT:LOG_TYPE_PICKDROP_MONSTER, -ditem->item_data.amount, &ditem->item_data);
 
-	sd = map_charid2sd(dlist->first_charid);
-	if( sd == nullptr ) sd = map_charid2sd(dlist->second_charid);
-	if( sd == nullptr ) sd = map_charid2sd(dlist->third_charid);
+	if (ditem->owner != 0)
+		sd = map_charid2sd(ditem->owner);
+	else {
+		sd = map_charid2sd(dlist->first_charid);
+		if( sd == nullptr ) sd = map_charid2sd(dlist->second_charid);
+		if( sd == nullptr ) sd = map_charid2sd(dlist->third_charid);
+	}
 	test_autoloot = sd 
 		&& (drop_rate <= sd->state.autoloot || pc_isautolooting(sd, ditem->item_data.nameid))
 		&& (flag ? ((battle_config.homunculus_autoloot ? (battle_config.hom_idle_no_share == 0 || !pc_isidle_hom(sd)) : 0) || (battle_config.mercenary_autoloot ? (battle_config.mer_idle_no_share == 0 || !pc_isidle_mer(sd)) : 0)) :
@@ -2765,7 +2772,8 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 			)
 			intif_broadcast_obtain_special_item(sd, ditem->item_data.nameid, md->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
 
-		if (party_share_loot(party_search(sd->status.party_id),
+		// The party's item sharing doesn't pass personal loot on to another member.
+		if (party_share_loot(ditem->owner != 0 ? nullptr : party_search(sd->status.party_id),
 			sd, &ditem->item_data, sd->status.char_id) == 0
 		) {
 			return;
@@ -3494,39 +3502,66 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			}
 		}
 
+		// Personal loot (personal_loot_time): each member of the top attacker's party who is on the map and alive rolls
+		// the regular drops for themselves, and only they can take theirs until that time runs out. Otherwise there's
+		// one roll, which the top attackers get first.
+		std::vector<map_session_data*> rollers;
+		if (battle_config.personal_loot_time > 0 && first_sd != nullptr) {
+			if (party_data* p = party_search(first_sd->status.party_id); p != nullptr) {
+				for (const party_member_data& member : p->data) {
+					if (member.sd != nullptr && member.sd->m == md->m && !pc_isdead(member.sd))
+						rollers.push_back(member.sd);
+				}
+			}
+		}
+		if (rollers.empty())
+			rollers.push_back(nullptr);
+
 		// Regular mob drops drop after script-granted drops
-		for( const std::shared_ptr<s_mob_drop>& entry : md->db->dropitem ){
-			if (entry->nameid == 0)
-				continue;
+		for (map_session_data* roller : rollers) {
+			map_session_data* owner_sd = roller != nullptr ? roller : first_sd;
+			int32 roll_modifier = drop_modifier;
+#ifdef RENEWAL_DROP
+			if (roller != nullptr)
+				roll_modifier = pc_level_penalty_mod(roller, PENALTY_DROP, nullptr, md);
+#endif
 
-			std::shared_ptr<item_data> it = item_db.find(entry->nameid);
+			for( const std::shared_ptr<s_mob_drop>& entry : md->db->dropitem ){
+				if (entry->nameid == 0)
+					continue;
 
-			if (it == nullptr)
-				continue;
+				std::shared_ptr<item_data> it = item_db.find(entry->nameid);
 
-			drop_rate = mob_getdroprate(src, md->db, entry->rate, drop_modifier, md);
+				if (it == nullptr)
+					continue;
 
-			// attempt to drop the item
-			if (rnd() % 10000 >= drop_rate)
-				continue;
+				drop_rate = mob_getdroprate(roller != nullptr ? roller : src, md->db, entry->rate, roll_modifier, md);
 
-			if (first_sd != nullptr && it->type == IT_PETEGG) {
-				pet_create_egg(first_sd, entry->nameid);
-				continue;
+				// attempt to drop the item
+				if (rnd() % 10000 >= drop_rate)
+					continue;
+
+				if (owner_sd != nullptr && it->type == IT_PETEGG) {
+					pet_create_egg(owner_sd, entry->nameid);
+					continue;
+				}
+
+				std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, 1, md->mob_id);
+				ditem->owner = roller != nullptr ? roller->status.char_id : 0;
+
+				//A Rare Drop Global Announce by Lupus
+				if (owner_sd != nullptr && entry->rate <= battle_config.rare_drop_announce) {
+					char message[128];
+					sprintf(message, msg_txt(nullptr, 541), owner_sd->status.name, md->name, it->ename.c_str(),
+						(float)drop_rate / 100);
+					//MSG: "'%s' won %s's %s (chance: %0.02f%%)"
+					intif_broadcast(message, strlen(message) + 1, BC_DEFAULT);
+				}
+				// Announce first, or else ditem will be freed. [Lance]
+				// By popular demand, use base drop rate for autoloot code. [Skotlex]
+				mob_item_drop(md, dlist, ditem, 0, battle_config.autoloot_adjust ? drop_rate : entry->rate,
+					homkillonly || merckillonly);
 			}
-
-			std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, 1, md->mob_id);
-
-			//A Rare Drop Global Announce by Lupus
-			if (first_sd != nullptr && entry->rate <= battle_config.rare_drop_announce) {
-				char message[128];
-				sprintf(message, msg_txt(nullptr, 541), first_sd->status.name, md->name, it->ename.c_str(), (float)drop_rate / 100);
-				//MSG: "'%s' won %s's %s (chance: %0.02f%%)"
-				intif_broadcast(message, strlen(message) + 1, BC_DEFAULT);
-			}
-			// Announce first, or else ditem will be freed. [Lance]
-			// By popular demand, use base drop rate for autoloot code. [Skotlex]
-			mob_item_drop(md, dlist, ditem, 0, battle_config.autoloot_adjust ? drop_rate : entry->rate, homkillonly || merckillonly);
 		}
 
 		// Ore Discovery (triggers if owner has loot priority, does not require to be the killer)
@@ -3747,8 +3782,9 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				pc_setglobalreg(sd, add_str(TKMISSIONCOUNT_VAR), sd->mission_count);
 			}
 
+			// Party members anywhere on the map count the kill toward their quests, not just those nearby.
 			if (sd->status.party_id)
-				map_foreachinallrange(quest_update_objective_sub, md, AREA_SIZE, BL_PC, sd->status.party_id, md);
+				map_foreachinmap(quest_update_objective_sub, md->m, BL_PC, sd->status.party_id, md, sd->status.char_id);
 			else if (sd->avail_quests)
 				quest_update_objective(sd, md);
 

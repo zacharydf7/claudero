@@ -35,32 +35,13 @@ OnCommand:
 	callfunc "F_Bestiary";
 	end;
 
-// Counts the kill for the killer and every party member on the same map, and gives each their share of its Legacy XP
-// (legacy.txt).
+// Counts the kill for the killer and every party member on the same map and alive (F_PartyHere in loot.txt), and gives
+// each their Legacy XP for it (legacy.txt).
 OnNPCKillEvent:
 	.@mob = killedrid;
 	if (getmonsterinfo(.@mob, MOB_BASEEXP) <= 0)
 		end;
-	.@map$ = strcharinfo(3);
-	.@killer = getcharid(3);
-	.@party = getcharid(1);
-	.@here[0] = .@killer;
-	.@n = 1;
-	if (.@party) {
-		getpartymember .@party, 2;
-		copyarray .@members, $@partymemberaid, $@partymembercount;
-		.@count = $@partymembercount;
-		.@n = 0;
-		// The list includes offline members, and a failed attachrid leaves the last player attached.
-		for (.@i = 0; .@i < .@count; .@i++) {
-			if (!attachrid(.@members[.@i]))
-				continue;
-			if (strcharinfo(3) == .@map$) {
-				.@here[.@n] = .@members[.@i];
-				.@n++;
-			}
-		}
-	}
+	.@n = callfunc("F_PartyHere", .@here);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@here[.@i];
 		callfunc "F_BestCount", .@mob;
@@ -68,7 +49,7 @@ OnNPCKillEvent:
 			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
 		callfunc "F_LegacyKill", .@mob, .@n;
 	}
-	attachrid .@killer;
+	attachrid .@here[0];
 	end;
 
 // Like an item script: +2% damage against each mastered monster, and +1% against all for every 50 mastered.

@@ -157,12 +157,20 @@ OnInit:
 	setarray $@A5WaypointY, 160, 367, 130, 270, 30, 15, 139, 24, 146, 180, 54, 133, 11;
 	end;
 
-// Beating the Pale King opens the caravan to Skyreach for the whole account.
+// Beating the Pale King opens the caravan to Skyreach for the whole account, and for the account of each party
+// member on the map (F_PartyHere in loot.txt).
 OnNPCKillEvent:
-	if (killedrid == 31033 && !#A5Open) {
-		#A5Open = 1;
-		dispbottom "The way to Skyreach is open: the Caravan Master in Lanternhold can take you there.";
+	if (killedrid != 31033)
+		end;
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (!#A5Open) {
+			#A5Open = 1;
+			dispbottom "The way to Skyreach is open: the Caravan Master in Lanternhold can take you there.";
+		}
 	}
+	attachrid .@aids[0];
 	end;
 }
 

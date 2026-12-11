@@ -662,6 +662,8 @@ struct Battle_Config
 	int32 elite_minion_drop_rate;
 	int32 elite_extra_modifier_chance;
 	int32 elite_modifier_reward_rate;
+	int32 party_share_each_rate;
+	int32 personal_loot_time;
 	int32 monster_hp_bars_info;
 	int32 save_body_style;
 	int32 mob_eye_range_bonus; //Vulture's Eye and Snake's Eye range bonus

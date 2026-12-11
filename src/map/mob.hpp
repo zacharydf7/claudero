@@ -511,6 +511,7 @@ struct s_item_drop{
 	struct item item_data;
 	uint16 mob_id;
 	enum bl_type src_type;
+	int32 owner; ///< Char ID of the party member this personal loot is for (personal_loot_time), or 0
 };
 
 struct s_item_drop_list{

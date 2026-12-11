@@ -176,12 +176,23 @@ OnPCLoadMapEvent:
 // The wolves of Wolfrun Hills now and then drop the Forest Hunter's Recurve, the bow that goes with the Pack Leader's
 // Ulle's Cap (deploy/uniques/spec.py).
 OnNPCKillEvent:
-	if (killedrid != 1013 || strcharinfo(3) != "a1_fild03" || rand(10000) >= .BowChance)
+	if (killedrid != 1013 || strcharinfo(3) != "a1_fild03")
 		end;
 	getunitdata killedgid, .@unit;
-	callfunc "F_RollUnique", 61177, .@id, .@value;
-	makeitem3 61177, 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y], 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true;
-	announce strcharinfo(0) + " found a unique item: " + getitemname(61177) + "!", bc_all, 0xFFAA00;
+	// The killer and each party member on the map roll for their own bow (F_PartyHere in loot.txt).
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (rand(10000) >= .BowChance)
+			continue;
+		attachrid .@aids[.@i];
+		deletearray .@id;
+		deletearray .@value;
+		callfunc "F_RollUnique", 61177, .@id, .@value;
+		makeitem3 61177, 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y], 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true,
+			getcharid(0);
+		announce strcharinfo(0) + " found a unique item: " + getitemname(61177) + "!", bc_all, 0xFFAA00;
+	}
+	attachrid .@aids[0];
 	end;
 }
 

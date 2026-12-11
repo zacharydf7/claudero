@@ -493,6 +493,7 @@ struct flooritem_data : public block_list {
 	t_tick first_get_tick,second_get_tick,third_get_tick;
 	struct item item;
 	uint16 mob_id; ///< ID of monster who dropped it. 0 for non-monster who dropped it.
+	bool personal; ///< Only first_get_charid can take it until first_get_tick, even in a party (personal loot)
 };
 
 enum _sp {

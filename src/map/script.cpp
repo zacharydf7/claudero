@@ -8161,8 +8161,8 @@ BUILDIN_FUNC(grouprandomitem) {
 }
 
 /**
-* makeitem <item id>,<amount>,"<map name>",<X>,<Y>{,<canShowEffect>};
-* makeitem "<item name>",<amount>,"<map name>",<X>,<Y>{,<canShowEffect>};
+* makeitem <item id>,<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>}};
+* makeitem "<item name>",<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>}};
 */
 BUILDIN_FUNC(makeitem) {
 	t_itemid nameid;
@@ -8206,6 +8206,7 @@ BUILDIN_FUNC(makeitem) {
 
 	if (script_hasdata(st, 7))
 		canShowEffect = script_getnum(st, 7) != 0;
+	int32 owner = script_hasdata(st, 8) ? script_getnum(st, 8) : 0;
 
 	if (strcmp(mapname, "this")==0) {
 		TBL_PC *sd;
@@ -8222,7 +8223,8 @@ BUILDIN_FUNC(makeitem) {
 	else
 		item_tmp.identify = itemdb_isidentified(nameid);
 
-	map_addflooritem(&item_tmp, amount, m, x, y, 0, 0, 0, 4, 0, canShowEffect);
+	// An owner makes it personal loot (personal_loot_time), as with a party member's own monster drops.
+	map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -8235,6 +8237,8 @@ BUILDIN_FUNC(makeitem) {
  *
  * makeitem4 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<grade>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
  * makeitem4 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<grade>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
+ *
+ * makeitem2, makeitem3 and makeitem4 also take an <owner char id> after <canShowEffect>, as makeitem does.
  */
 BUILDIN_FUNC(makeitem2) {
 	t_itemid nameid;
@@ -8307,6 +8311,7 @@ BUILDIN_FUNC(makeitem2) {
 		item_tmp.card[3] = script_getnum(st,13);
 
 		bool canShowEffect = false;
+		int32 owner = 0;
 
 		if (funcname[strlen(funcname)-1] == '3' || funcname[strlen(funcname)-1] == '4') {
 			int32 offset = 14;
@@ -8330,15 +8335,19 @@ BUILDIN_FUNC(makeitem2) {
 				if (script_getnum(st, offset+3) != 0)
 					canShowEffect = script_getnum(st, offset+3) != 0;
 			}
+			if (script_hasdata(st, offset+4))
+				owner = script_getnum(st, offset+4);
 		}
 		else {
 			if (script_hasdata(st, 14)) {
 				if (script_getnum(st, 14) != 0)
 					canShowEffect = script_getnum(st, 14) != 0;
 			}
+			if (script_hasdata(st, 15))
+				owner = script_getnum(st, 15);
 		}
 
-		map_addflooritem(&item_tmp, amount, m, x, y, 0, 0, 0, 4, 0, canShowEffect);
+		map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect);
 	}
 	else
 		return SCRIPT_CMD_FAILURE;
@@ -28051,8 +28060,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getitem2,"viiiiiiii?"),
 	BUILDIN_DEF(getnameditem,"vv"),
 	BUILDIN_DEF2(grouprandomitem,"groupranditem","i?"),
-	BUILDIN_DEF(makeitem,"visii?"),
-	BUILDIN_DEF(makeitem2,"visiiiiiiiii?"),
+	BUILDIN_DEF(makeitem,"visii??"),
+	BUILDIN_DEF(makeitem2,"visiiiiiiiii??"),
 	BUILDIN_DEF(delitem,"vi?"),
 	BUILDIN_DEF2(delitem,"storagedelitem","vi?"),
 	BUILDIN_DEF2(delitem,"guildstoragedelitem","vi?"),
@@ -28643,7 +28652,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF2(getitem2,"getitem3","viiiiiiiirrr?"),
 	BUILDIN_DEF2(getitem2,"getitembound3","viiiiiiiiirrr?"),
 	BUILDIN_DEF2(rentitem2,"rentitem3","viiiiiiiirrr?"),
-	BUILDIN_DEF2(makeitem2,"makeitem3","visiiiiiiiiirrr?"),
+	BUILDIN_DEF2(makeitem2,"makeitem3","visiiiiiiiiirrr??"),
 	BUILDIN_DEF2(delitem2,"delitem3","viiiiiiiirrr?"),
 	BUILDIN_DEF2(countitem,"countitem3","viiiiiiirrr?"),
 
@@ -28651,7 +28660,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF2(getitem2,"getitem4","viiiiiiiiirrr?"),
 	BUILDIN_DEF2(getitem2,"getitembound4","viiiiiiiiiirrr?"),
 	BUILDIN_DEF2(rentitem2,"rentitem4","viiiiiiiiirrr?"),
-	BUILDIN_DEF2(makeitem2,"makeitem4","visiiiiiiiiiirrr?"),
+	BUILDIN_DEF2(makeitem2,"makeitem4","visiiiiiiiiiirrr??"),
 	BUILDIN_DEF2(delitem2,"delitem4","viiiiiiiiirrr?"),
 	BUILDIN_DEF2(countitem,"countitem4","viiiiiiiirrr?"),
 

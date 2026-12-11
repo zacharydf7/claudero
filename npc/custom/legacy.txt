@@ -4,8 +4,9 @@
 //= milestone at every tenth level. Past 100, every tenth level adds EXP +1% or Item Find +1% in turn, up to +5% each.
 //=
 //= Legacy XP comes from:
-//= - Kills: 0.1% of the monster's base EXP (0.05% for a character at base level 99), split among the party members on
-//=   the map, +10% when two or more share it. The Bestiary's kill hook (bestiary.txt) calls F_LegacyKill.
+//= - Kills: 0.1% of the monster's base EXP (0.05% for a character at base level 99), and when two or more party
+//=   members on the map share it, each gets 105% of that, as with EXP. The Bestiary's kill hook (bestiary.txt) calls
+//=   F_LegacyKill.
 //= - Class mastery: 5,000 for each job line's rank 2 and 3,000 for its rank 3 (mastery.txt).
 //= - The first kill of each MVP: 1,000 (bestiary.txt).
 //= - Each waypoint discovered: 50 (acts.txt).
@@ -205,8 +206,9 @@ function	script	F_Legacy	{
 		case 3:
 			next;
 			mes "[Legacy Keeper]";
-			mes "- Kills: 0.1% of the monster's base EXP (0.05% at base level 99), split with your party on the map, "
-				+ "+10% when shared.";
+			.@rate = getbattleflag("party_share_each_rate");
+			mes "- Kills: 0.1% of the monster's base EXP (0.05% at base level 99). In a party, each member on the map "
+				+ "gets " + (.@rate > 0 ? .@rate : 100) + "% of that.";
 			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2 and "
 				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3.";
 			mes "- The first kill of each MVP: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
@@ -260,13 +262,15 @@ function	script	F_LegacyFind	{
 	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + min(5, max(0, #LegacyLv - 100) / 20);
 }
 
-// F_LegacyKill <monster>, <sharers>: gives the attached player their share of a kill's Legacy XP, split among
-// <sharers> party members.
+// F_LegacyKill <monster>, <sharers>: gives the attached player their Legacy XP for a kill shared by <sharers> party
+// members.
 function	script	F_LegacyKill	{
 	.@exp = getmonsterinfo(getarg(0), MOB_BASEEXP);	// already scaled by the server's EXP rate
 	.@sharers = getarg(1);
-	// In ten-thousandths of a point: 10 for each point of EXP, 5 at base level 99, and +10% when shared.
-	.@frac = .@exp * (BaseLevel >= 99 ? 5 : 10) * (.@sharers > 1 ? 11 : 10) / (10 * .@sharers);
+	// In ten-thousandths of a point: 10 for each point of EXP, 5 at base level 99, and each sharer gets
+	// party_share_each_rate percent of that (conf/import/battle_conf.txt), as with EXP.
+	.@rate = getbattleflag("party_share_each_rate");
+	.@frac = .@exp * (BaseLevel >= 99 ? 5 : 10) * (.@sharers > 1 && .@rate > 0 ? .@rate : 100) / 100;
 	if (isequipped(61194))
 		.@frac = .@frac * 5 / 4;	// Heirloom Signet: +25%
 	.@frac += #LegacyFrac;

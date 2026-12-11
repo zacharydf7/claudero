@@ -199,12 +199,20 @@ OnInit:
 	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270;
 	end;
 
-// Beating the Drowned Tyrant opens the caravan to Lanternhold, and the Rootdeep's roots, for the whole account.
+// Beating the Drowned Tyrant opens the caravan to Lanternhold, and the Rootdeep's roots, for the whole account, and
+// for the account of each party member on the map (F_PartyHere in loot.txt).
 OnNPCKillEvent:
-	if (killedrid == 31021 && !#A4Open) {
-		#A4Open = 1;
-		dispbottom "The way to Lanternhold is open: the Caravan Master in Vinehaven can take you there.";
+	if (killedrid != 31021)
+		end;
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (!#A4Open) {
+			#A4Open = 1;
+			dispbottom "The way to Lanternhold is open: the Caravan Master in Vinehaven can take you there.";
+		}
 	}
+	attachrid .@aids[0];
 	end;
 }
 
