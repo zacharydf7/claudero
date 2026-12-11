@@ -202,14 +202,14 @@ function	script	F_Waypoints	{
 // it always fits.
 function	script	F_QuestReward	{
 	.@set = getarg(3, false);
-	if (getarg(0)) {
-		if (#QuestReward[getarg(0)]) {
-			mes "^777777(Another of your characters has already been given this quest's "
-				+ (.@set ? "set item" : "unique") + ".)^000000";
-			return;
-		}
-		#QuestReward[getarg(0)] = 1;
+	if (getarg(0) && #QuestReward[getarg(0)]) {
+		mes "^777777(Another of your characters has already been given this quest's "
+			+ (.@set ? "set item" : "unique") + ".)^000000";
+		return;
 	}
+	// Looping over every unique or set item can take more jumps than one script run allows (check_gotocount in
+	// conf/script_athena.conf). F_QuestRoom lifts the limit too, but not every caller runs it first.
+	freeloop(1);
 	if (.@set)
 		.@count = getarraysize(getvariableofnpc(.SetItems, "Loot"));
 	else
@@ -238,6 +238,8 @@ function	script	F_QuestReward	{
 		getitem3 .@reward, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	else
 		getitem2 .@reward, 1, 1, 0, 0, 0, 0, 0, 0;
+	if (getarg(0))
+		#QuestReward[getarg(0)] = 1;
 	announce strcharinfo(0) + " was given " + (.@set ? "a set item" : "a unique item") + ": " + getitemname(.@reward) +
 		"!", bc_all, .@set ? 0x00CC00 : 0xFFAA00;
 	return;
@@ -247,6 +249,8 @@ function	script	F_QuestReward	{
 // An item that doesn't fit is lost, and with it the account's one F_QuestReward for that quest, so the quest givers
 // won't take a finished quest until there's room.
 function	script	F_QuestRoom	{
+	// Looping over every unique and set item takes more jumps than one script run allows.
+	freeloop(1);
 	for (.@set = 0; .@set < 2; .@set++) {
 		if (.@set)
 			.@count = getarraysize(getvariableofnpc(.SetItems, "Loot"));
