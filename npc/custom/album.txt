@@ -161,10 +161,10 @@ S_Other:
 	next;
 	return;
 }
-a2_camp,356,222,4	duplicate(Album Keeper)	Album Keeper#a2	1_F_LIBRARYGIRL
-a3_camp,107,158,4	duplicate(Album Keeper)	Album Keeper#a3	1_F_LIBRARYGIRL
-a4_camp,220,195,4	duplicate(Album Keeper)	Album Keeper#a4	1_F_LIBRARYGIRL
-a5_camp,84,166,4	duplicate(Album Keeper)	Album Keeper#a5	1_F_LIBRARYGIRL
+a2_camp,330,216,5	duplicate(Album Keeper)	Album Keeper#a2	1_F_LIBRARYGIRL
+a3_camp,140,112,4	duplicate(Album Keeper)	Album Keeper#a3	1_F_LIBRARYGIRL
+a4_camp,184,196,5	duplicate(Album Keeper)	Album Keeper#a4	1_F_LIBRARYGIRL
+a5_camp,91,155,7	duplicate(Album Keeper)	Album Keeper#a5	1_F_LIBRARYGIRL
 
 -	script	Album	-1,{
 	end;

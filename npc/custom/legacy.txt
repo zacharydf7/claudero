@@ -28,10 +28,10 @@ a1_camp,58,148,5	script	Legacy Keeper	4_M_OLDFRIAR,{
 	callfunc "F_Legacy";
 	end;
 }
-a2_camp,362,222,4	duplicate(Legacy Keeper)	Legacy Keeper#a2	4_M_OLDFRIAR
-a3_camp,103,154,4	duplicate(Legacy Keeper)	Legacy Keeper#a3	4_M_OLDFRIAR
-a4_camp,224,195,4	duplicate(Legacy Keeper)	Legacy Keeper#a4	4_M_OLDFRIAR
-a5_camp,76,166,4	duplicate(Legacy Keeper)	Legacy Keeper#a5	4_M_OLDFRIAR
+a2_camp,325,220,5	duplicate(Legacy Keeper)	Legacy Keeper#a2	4_M_OLDFRIAR
+a3_camp,132,98,4	duplicate(Legacy Keeper)	Legacy Keeper#a3	4_M_OLDFRIAR
+a4_camp,180,200,5	duplicate(Legacy Keeper)	Legacy Keeper#a4	4_M_OLDFRIAR
+a5_camp,92,151,7	duplicate(Legacy Keeper)	Legacy Keeper#a5	4_M_OLDFRIAR
 
 -	script	Legacy	-1,{
 	end;

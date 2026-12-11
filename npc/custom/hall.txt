@@ -387,9 +387,9 @@ guild_hall,212,86,4	duplicate(HallSteward)	Storekeeper#4	1_M_MERCHANT
 }
 
 a1_camp,60,137,5	duplicate(HallPorter)	Hall Porter#1	4_M_KNIGHT_GOLD
-a2_camp,331,206,4	duplicate(HallPorter)	Hall Porter#2	4_M_KNIGHT_GOLD
+a2_camp,335,213,4	duplicate(HallPorter)	Hall Porter#2	4_M_KNIGHT_GOLD
 a3_camp,133,82,4	duplicate(HallPorter)	Hall Porter#3	4_M_KNIGHT_GOLD
-a4_camp,186,186,4	duplicate(HallPorter)	Hall Porter#4	4_M_KNIGHT_GOLD
-a5_camp,98,159,4	duplicate(HallPorter)	Hall Porter#5	4_M_KNIGHT_GOLD
+a4_camp,197,182,1	duplicate(HallPorter)	Hall Porter#4	4_M_KNIGHT_GOLD
+a5_camp,105,158,1	duplicate(HallPorter)	Hall Porter#5	4_M_KNIGHT_GOLD
 
 guild_hall,240,10,4	duplicate(Waypoint)	Waypoint#-1	1_JOURNEY_STONE_F

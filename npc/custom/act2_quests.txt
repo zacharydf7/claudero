@@ -5,7 +5,7 @@
 //= The Embalmer (a skill point) > The Hive Mother (a unique) > Old Sawtooth (a set item) > The Sun King (the act boss)
 //============================================================
 
-a2_camp,352,216,4	script	Sheriff	4_M_COWRAIDERS1,{
+a2_camp,341,213,3	script	Sheriff	4_M_COWRAIDERS1,{
 	setarray .@quests, 90101, 90102, 90103, 90104;
 	setarray .@names$, "The Embalmer", "The Hive Mother", "Old Sawtooth", "The Sun King";
 	mes "[Sheriff]";
@@ -43,9 +43,10 @@ a2_camp,352,216,4	script	Sheriff	4_M_COWRAIDERS1,{
 			close;
 		case 2:
 			mes "[Sheriff]";
-			mes "We've got everything Hunter's Rest has. The Kafra, Healer, Job Master, Mastery Keeper and " +
-				"Collector are on the square here, and the Artificer, Salvager, Card Fuser, Shard Broker and Gambler " +
-				"across the street. The Caravan Master takes you back west.";
+			mes "We've got everything Hunter's Rest has. The Kafra, Healer and Job Master are by the waypoint, the " +
+				"Tool Dealer, Shard Broker, Gambler and Camp Cook to the west, and the Artificer, Salvager and Card " +
+				"Fuser to the southeast. The Mastery Keeper, Collector and the other keepers are up north, and the " +
+				"Caravan Master, to the east, takes you back west.";
 			next;
 			break;
 		case 3:

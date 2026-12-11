@@ -133,7 +133,7 @@ S_Apply:
 }
 
 a1_camp,66,122,4	duplicate(ShrineAltar)	Shrine of Plenty#a1	4_F_08_STATUE
-a2_camp,334,210,4	duplicate(ShrineAltar)	Shrine of Plenty#a2	4_F_08_STATUE
-a3_camp,95,154,4	duplicate(ShrineAltar)	Shrine of Plenty#a3	4_F_08_STATUE
-a4_camp,200,186,4	duplicate(ShrineAltar)	Shrine of Plenty#a4	4_F_08_STATUE
-a5_camp,102,159,4	duplicate(ShrineAltar)	Shrine of Plenty#a5	4_F_08_STATUE
+a2_camp,335,199,0	duplicate(ShrineAltar)	Shrine of Plenty#a2	4_F_08_STATUE
+a3_camp,136,95,4	duplicate(ShrineAltar)	Shrine of Plenty#a3	4_F_08_STATUE
+a4_camp,190,178,0	duplicate(ShrineAltar)	Shrine of Plenty#a4	4_F_08_STATUE
+a5_camp,95,155,0	duplicate(ShrineAltar)	Shrine of Plenty#a5	4_F_08_STATUE

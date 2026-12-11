@@ -135,7 +135,7 @@ function	script	F_CampMeal	{
 	end;
 }
 
-a2_camp,334,200,0	duplicate(CampCook)	Camp Cook#a2	1_F_MERCHANT_01
-a3_camp,99,146,0	duplicate(CampCook)	Camp Cook#a3	1_F_MERCHANT_01
-a4_camp,212,176,0	duplicate(CampCook)	Camp Cook#a4	1_F_MERCHANT_01
-a5_camp,116,153,0	duplicate(CampCook)	Camp Cook#a5	1_F_MERCHANT_01
+a2_camp,324,201,7	duplicate(CampCook)	Camp Cook#a2	1_F_MERCHANT_01
+a3_camp,129,94,5	duplicate(CampCook)	Camp Cook#a3	1_F_MERCHANT_01
+a4_camp,173,182,6	duplicate(CampCook)	Camp Cook#a4	1_F_MERCHANT_01
+a5_camp,82,161,6	duplicate(CampCook)	Camp Cook#a5	1_F_MERCHANT_01

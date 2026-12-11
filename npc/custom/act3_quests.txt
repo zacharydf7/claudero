@@ -6,7 +6,7 @@
 //= act boss)
 //============================================================
 
-a3_camp,124,152,2	script	Shaman#a3	4_M_UMOLDMAN,{
+a3_camp,148,91,3	script	Shaman#a3	4_M_UMOLDMAN,{
 	setarray .@quests, 90201, 90202, 90203, 90204;
 	setarray .@names$, "The Rotheart", "Chief Ironhide", "Captain Saltbones", "The Drowned Tyrant";
 	mes "[Shaman]";
@@ -45,10 +45,11 @@ a3_camp,124,152,2	script	Shaman#a3	4_M_UMOLDMAN,{
 			close;
 		case 2:
 			mes "[Shaman]";
-			mes "You will find everything the other camps have. The Kafra, Healer, Job Master, Mastery Keeper, " +
-				"Collector and Bestiary Keeper are on the north side of the square, and the Artificer, Salvager, " +
-				"Card Fuser, Shard Broker and Gambler on the south side. The Caravan Master by the south gate can " +
-				"take you to the other camps.";
+			mes "You will find everything the other camps have, close to the south gate. The Kafra, Healer and Job " +
+				"Master are up the east lane, and the Tool Dealer, Shard Broker, Gambler and Camp Cook up the west " +
+				"lane. Both lanes lead to the square. The Artificer, Salvager and Card Fuser are at its east end, and " +
+				"the Caravan Master, who can take you to the other camps, at its west end. The Mastery Keeper, " +
+				"Collector and the other keepers are up the lane north of the square.";
 			next;
 			break;
 		case 3:

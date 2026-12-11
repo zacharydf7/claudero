@@ -103,10 +103,10 @@ OnClock0000:
 	end;
 }
 a1_camp,90,126,2	duplicate(Sleigh Driver)	Sleigh Driver#a1	4_M_REINDEER
-a2_camp,346,200,0	duplicate(Sleigh Driver)	Sleigh Driver#a2	4_M_REINDEER
-a3_camp,123,90,4	duplicate(Sleigh Driver)	Sleigh Driver#a3	4_M_REINDEER
-a4_camp,190,182,4	duplicate(Sleigh Driver)	Sleigh Driver#a4	4_M_REINDEER
-a5_camp,90,160,4	duplicate(Sleigh Driver)	Sleigh Driver#a5	4_M_REINDEER
+a2_camp,356,214,2	duplicate(Sleigh Driver)	Sleigh Driver#a2	4_M_REINDEER
+a3_camp,116,94,5	duplicate(Sleigh Driver)	Sleigh Driver#a3	4_M_REINDEER
+a4_camp,191,171,0	duplicate(Sleigh Driver)	Sleigh Driver#a4	4_M_REINDEER
+a5_camp,80,176,5	duplicate(Sleigh Driver)	Sleigh Driver#a5	4_M_REINDEER
 xm_town,145,132,4	duplicate(Sleigh Driver)	Sleigh Driver#xm	4_M_REINDEER
 
 //===== Lutie ================================================

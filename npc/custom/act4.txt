@@ -232,10 +232,11 @@ a4_dun03,266,171,4	duplicate(Waypoint)	Waypoint#310	1_JOURNEY_STONE_D,3,3
 a4_dun04,36,270,4	duplicate(Waypoint)	Waypoint#311	1_JOURNEY_STONE_D,3,3
 
 //===== Lanternhold ==========================================
-// Every service Hunter's Rest has (starter_camp.txt and the files it names), along the north and south sides of the
-// square, and the Caravan Master (act2.txt) by the waypoint.
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups around the waypoint: the
+// Kafra, Healer and Job Master by it, the traders to the west, the crafters to the northeast, the keepers to the north
+// and the Caravan Master (act2.txt) to the south.
 
-a4_camp,196,195,4	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
+a4_camp,184,190,5	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
 	callfunc "F_KafSet";
 	mes "[Kafra Employee]";
 	mes "Welcome to Lanternhold!";
@@ -247,15 +248,15 @@ a4_camp,196,195,4	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
 	savepoint "a4_camp",192,183,1,1;
 	callfunc "F_KafEnd",0,1,"at Lanternhold";
 }
-a4_camp,192,195,4	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a4	105
-a4_camp,200,195,4	duplicate(Healer)	Healer#a4	909
-a4_camp,204,195,4	duplicate(Job Master)	Job Master#a4	123
-a4_camp,208,195,4	duplicate(Mastery Keeper)	Mastery Keeper#a4	4_M_SAGE_A
-a4_camp,212,195,4	duplicate(Collector)	Collector#a4	4_M_EINOLD
-a4_camp,188,176,0	duplicate(Gambler#camp)	Gambler#a4	4_M_ROGUE
-a4_camp,192,176,0	duplicate(Tool Dealer#camp)	Tool Dealer#a4	53
-a4_camp,196,176,0	duplicate(Artificer#camp)	Artificer#a4	63
-a4_camp,200,176,0	duplicate(Salvager#camp)	Salvager#a4	4_M_DWARF
-a4_camp,204,176,0	duplicate(Card Fuser#camp)	Card Fuser#a4	4_M_JOB_BLACKSMITH
-a4_camp,208,176,0	duplicate(Shard Broker#camp)	Shard Broker#a4	4_M_HUMERCHANT
-a4_camp,186,182,4	duplicate(Caravan Master)	Caravan Master#a4	4_M_DESERT
+a4_camp,196,172,1	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a4	105
+a4_camp,196,190,3	duplicate(Healer)	Healer#a4	909
+a4_camp,184,182,7	duplicate(Job Master)	Job Master#a4	123
+a4_camp,185,201,4	duplicate(Mastery Keeper)	Mastery Keeper#a4	4_M_SAGE_A
+a4_camp,190,200,4	duplicate(Collector)	Collector#a4	4_M_EINOLD
+a4_camp,177,184,6	duplicate(Gambler#camp)	Gambler#a4	4_M_ROGUE
+a4_camp,177,188,6	duplicate(Tool Dealer#camp)	Tool Dealer#a4	53
+a4_camp,201,196,3	duplicate(Artificer#camp)	Artificer#a4	63
+a4_camp,205,199,3	duplicate(Salvager#camp)	Salvager#a4	4_M_DWARF
+a4_camp,209,196,3	duplicate(Card Fuser#camp)	Card Fuser#a4	4_M_JOB_BLACKSMITH
+a4_camp,171,187,6	duplicate(Shard Broker#camp)	Shard Broker#a4	4_M_HUMERCHANT
+a4_camp,186,172,0	duplicate(Caravan Master)	Caravan Master#a4	4_M_DESERT

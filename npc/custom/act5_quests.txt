@@ -5,7 +5,7 @@
 //= Stormwing (a unique) > Rimefang (a skill point) > The Elder Wyrm (a set item) > The Valkyrie Queen (the act boss)
 //============================================================
 
-a5_camp,114,160,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
+a5_camp,97,168,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 	setarray .@quests, 90401, 90402, 90403, 90404;
 	setarray .@names$, "Stormwing", "Rimefang", "The Elder Wyrm", "The Valkyrie Queen";
 	mes "[Skyward Seer]";
@@ -45,10 +45,10 @@ a5_camp,114,160,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 			close;
 		case 2:
 			mes "[Skyward Seer]";
-			mes "You will find everything the other camps have. The Kafra, Healer, Job Master, Mastery Keeper, " +
-				"Collector, Bestiary Keeper and Album Keeper are on the north side of the square, and the Gambler, " +
-				"Artificer, Salvager, Card Fuser and Shard Broker on the south side. The Caravan Master by the " +
-				"waypoint can take you to the other camps.";
+			mes "You will find everything the other camps have, around the waypoint. The Kafra, Healer and Job " +
+				"Master are right by it, the Tool Dealer, Shard Broker, Gambler and Camp Cook to the west, and the " +
+				"Artificer, Salvager and Card Fuser to the east. The Mastery Keeper, Collector and the other " +
+				"keepers are to the south, and the Caravan Master, to the northwest, can take you to the other camps.";
 			next;
 			break;
 		case 3:
