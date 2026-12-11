@@ -8,6 +8,7 @@
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
 	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
+	bindatcmd "magnify", strnpcinfo(3) + "::OnMagnify";
 	bindatcmd "rates", strnpcinfo(3) + "::OnRates";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
@@ -39,6 +40,31 @@ OnRareLoot:
 	dispbottom "Rare loot notices are now " + (RareLoot ? "on" : "off") + ".";
 	if (RareLoot)
 		dispbottom "To hide the client's own pickup messages, uncheck \"Item get/drop\" in the chat window's settings.";
+	end;
+
+// @magnify: identifies everything in the inventory at once for a Magnifier per item, charging a Magnifier's base
+// price (before Discount) for any the player is short of. The engine's identifyall doesn't run OnPCIdentifyEvent, so
+// this logs new finds for Collections itself.
+OnMagnify:
+	.@count = identifyall(false);
+	if (!.@count) {
+		dispbottom "You have nothing to identify.";
+		end;
+	}
+	.@magnifiers = min(.@count, countitem(611));
+	.@cost = (.@count - .@magnifiers) * getiteminfo(611, ITEMINFO_BUY);
+	if (Zeny < .@cost) {
+		dispbottom "Identifying everything takes " + .@count + " Magnifier" + (.@count > 1 ? "s" : "") + ". You have " +
+			.@magnifiers + ", and the rest cost " + .@cost + " zeny, which is more than you have.";
+		end;
+	}
+	delitem 611, .@magnifiers;	// Magnifier
+	Zeny -= .@cost;
+	identifyall(true);
+	dispbottom "Identified " + .@count + " item" + (.@count > 1 ? "s" : "") + " for " +
+		(.@magnifiers ? .@magnifiers + " Magnifier" + (.@magnifiers > 1 ? "s" : "") : "") +
+		(.@magnifiers && .@cost ? " and " : "") + (.@cost ? .@cost + " zeny" : "") + ".";
+	callfunc "F_CollScan", true;
 	end;
 
 // @rates: the server's rates (the GM command, lent to everyone), then this character's own multipliers in QA mode.
