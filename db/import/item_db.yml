@@ -826,6 +826,14 @@ Body:
       bonus bFlee,10;
       bonus bBaseAtk,.@l / 2;
       callfunc "F_AdventurerKit", 13040;
+  # The Hatter's hats (npc/custom/hatter.txt): official headgear with a bonus of its own. Client descriptions are in
+  # tbl_override in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 5147
+    Script: |
+      bonus bDex,1;
+      bonus bLuk,1;
+      bonus bLongAtkDef,5;
+      autobonus "{ bonus bCritical,30; }",20,5000,BF_WEAPON,"{ showscript \"Home run!\"; }";
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
   # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar of
   # light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.

@@ -1,0 +1,54 @@
+//===== Hatter ===============================================
+//= The Hatter in Act 1's camp sews favorite headgear from monster drops plus zeny, the way the classic headgear
+//= quests work (#29 on the request board). Each hat is one entry in OnInit, so adding a hat means adding an entry.
+//= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
+//============================================================
+
+a1_camp,46,124,6	script	Hatter#camp	1_F_MERCHANT_02,{
+	mes "[Hatter]";
+	mes "A good hat tells folk who you are before you say a word. Bring me the makings and I'll sew you one.";
+	next;
+	.@count = getarraysize(.Hats);
+	for (.@i = 0; .@i < .@count; .@i++)
+		.@menu$ += getitemname(.Hats[.@i]) + ":";
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == .@count)
+		close;
+	explode(.@mats$, .Mats$[.@i], ",");
+	mes "[Hatter]";
+	mes "For a " + getitemname(.Hats[.@i]) + " I need:";
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
+		mes "- " + .@mats$[.@m + 1] + " " + getitemname(atoi(.@mats$[.@m])) + " (you have "
+			+ countitem(atoi(.@mats$[.@m])) + ")";
+	mes "- " + callfunc("F_InsertComma", .Zeny[.@i]) + " zeny";
+	next;
+	if (select("Sew it:Not now") == 2)
+		close;
+	// Checked after the menu, so nothing can change between the check and the trade.
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2) {
+		if (countitem(atoi(.@mats$[.@m])) < atoi(.@mats$[.@m + 1]))
+			.@short = 1;
+	}
+	mes "[Hatter]";
+	if (.@short || Zeny < .Zeny[.@i]) {
+		mes "You're a little short. Come back when you have it all.";
+		close;
+	}
+	if (!checkweight(.Hats[.@i], 1)) {
+		mes "You couldn't carry it. Lighten your pack first.";
+		close;
+	}
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
+		delitem atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]);
+	Zeny -= .Zeny[.@i];
+	getitem .Hats[.@i], 1;
+	mes "There you are. Wear it well.";
+	close;
+
+OnInit:
+	// Each hat, its materials as "item,amount,item,amount,...", and its zeny.
+	setarray .Hats, 5147;	// Baseball Cap
+	setarray .Mats$, "919,30,914,50,1025,20";	// Animal Skin, Fluff and Cobweb, all from Greenwood Road
+	setarray .Zeny, 20000;
+	end;
+}

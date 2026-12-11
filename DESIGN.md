@@ -252,6 +252,10 @@ to the next, so a new player always knows where to go and never has to look up a
   zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a
   feast gives +25% of both and also takes an Elunium or Oridecon. Prices and the stat and resist boosts grow with the
   act.
+- The Hatter in Act 1's camp (npc/custom/hatter.txt) sews favorite official headgear from monster drops plus zeny,
+  each hat with a small bonus of its own. The first is the Baseball Cap, for 30 Animal Skin, 50 Fluff, 20 Cobweb
+  and 20,000 zeny. It gives DEX +1, LUK +1, 5% less damage from ranged attacks and spells, and a 2% chance on each
+  weapon attack of a "Home run!": Critical +30 for 5 seconds.
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to

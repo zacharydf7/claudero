@@ -6046,6 +6046,17 @@ tbl_override = {
 		ClassNum = 193,
 		costume = false
 	},
+	[5147] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Baseball Cap",
+		identifiedResourceName = "야구모자",
+		identifiedDescriptionName = { "A well-worn cap that has seen a lot of innings. Sewn by the Hatter in Hunter's Rest.", "DEX +1, LUK +1", "Damage taken from ranged attacks, spells included, -5%", "Home run: a 2% chance on each weapon attack to gain Critical +30 for 5 seconds", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 216,
+		costume = false
+	},
 	[2628] = {
 		unidentifiedDisplayName = "Accessory",
 		unidentifiedResourceName = "링",
