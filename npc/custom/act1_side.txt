@@ -2,7 +2,8 @@
 //= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a
 //= different mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest
 //= drops and the Den Thief's kill are in db/import/quest_db.yml. The expedition's set item is once per account
-//= (F_QuestReward in acts.txt).
+//= (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the Fletcher wait by the waypoints in Spore
+//= Hollow, Greenwood Road and Wolfrun Hills; the others are in Hunter's Rest or where their quest happens.
 //=
 //= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Lost Caravan
 //= (Caravan Hand, four field maps), Thief in the Den (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty
@@ -33,12 +34,12 @@ function	script	F_SideGear	{
 
 //===== Spoiled Rations ======================================
 
-a1_camp,56,128,4	script	Camp Cook	1_F_MERCHANT_01,{
+a1_camp,52,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 	mes "[Camp Cook]";
 	switch (checkquest(91001)) {
 	case -1:
-		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to feed " +
-			"them.";
+		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to " +
+			"feed them.";
 		mes "The Pickies, Roda Frogs and little desert wolves on Greenwood Road are meaty enough. Bring me 10 good " +
 			"cuts?";
 		mes "^777777(Suits about level 3 to 10.)^000000";
@@ -75,14 +76,14 @@ OnInit:
 
 //===== The Herbalist's Satchel ==============================
 
-a1_camp,58,134,4	script	Herbalist	2_M_ALCHE,{
+a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 	mes "[Herbalist]";
 	switch (checkquest(91002)) {
 	case -1:
 		mes "Spores, my friend, are half the medicine in these woods. The trouble is fetching them without being " +
 			"poisoned.";
-		mes "Bring me 20 Mushroom Spores from Spore Hollow and 10 Poison Spores from the Rotwood Den, and I'll pay " +
-			"in remedies.";
+		mes "Bring me 20 Mushroom Spores from around this hollow and 10 Poison Spores from the Rotwood Den, and " +
+			"I'll pay in remedies.";
 		mes "^777777(Suits about level 12 to 18.)^000000";
 		next;
 		if (select("I'll gather them:Not now") == 2)
@@ -121,14 +122,14 @@ OnInit:
 // Four wrecked crates, one on each field map, each found once per character (bits 0 to 3 of A1Crates, the number after
 // each crate's #). Opening one can spring an ambush of three of its map's monsters.
 
-a1_camp,70,121,4	script	Caravan Hand	4_M_03,{
+a1_fild01,36,72,2	script	Caravan Hand	4_M_03,{
 	mes "[Caravan Hand]";
 	switch (checkquest(91003)) {
 	case -1:
 		mes "Our last supply run ran into a stampede. Wolves, spores, I don't know what. The crates went " +
 			"everywhere.";
-		mes "One's on Greenwood Road, one in Spore Hollow, one on Wolfrun Hills and one in the Haunted Woods. Find " +
-			"them and the reward's yours.";
+		mes "One's here on Greenwood Road, one in Spore Hollow, one on Wolfrun Hills and one in the Haunted Woods. " +
+			"Find them and the reward's yours.";
 		next;
 		if (select("I'll find them:Not now") == 2)
 			close;
@@ -277,7 +278,7 @@ a1_den,60,40,4	duplicate(ThiefStash)	Stash#2	4_WOODBOX
 // Five elites anywhere in Act 1, counted in A1Elites. After the first bounty, a new one can be taken once a day
 // (A1BountyDay, the day the last one was handed in), for shards and zeny rather than EXP.
 
-a1_camp,70,132,4	script	Bounty Board	2_BULLETIN_BOARD,{
+a1_camp,72,128,1	script	Bounty Board	2_BULLETIN_BOARD,{
 	mes "[Bounty Board]";
 	.@today = gettime(DT_YYYYMMDD);
 	switch (checkquest(91005)) {
@@ -466,13 +467,13 @@ OnInit:
 
 //===== The Fletcher's Order =================================
 
-a1_camp,78,130,4	script	Fletcher	4_F_JOB_HUNTER,{
+a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 	mes "[Fletcher]";
 	switch (checkquest(91007)) {
 	case -1:
-		mes "Every hunter in camp wants a new bow, and I'm out of everything. Claws for the nocks, hide for the " +
-			"grips, resin for the glue.";
-		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from Wolfrun Hills, and 15 " +
+		mes "Every hunter in Hunter's Rest wants a new bow, and I'm out of everything. Claws for the nocks, hide for " +
+			"the grips, resin for the glue.";
+		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from these hills, and 15 " +
 			getitemname(907) + " from the Elder Willows in the Haunted Woods. I pay well.";
 		mes "^777777(Suits about level 20 to 26.)^000000";
 		next;
@@ -513,7 +514,7 @@ OnInit:
 // A journal page on a fallen explorer on each of the Moonlit Hollows' first three floors (bits 0 to 2 of A1Pages, the
 // number after each explorer's #). The last page leads to the expedition's cache on the third floor.
 
-a1_camp,73,139,4	script	Scholar#a1side	1_M_LIBRARYMASTER,{
+a1_camp,41,130,6	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 	mes "[Scholar]";
 	switch (checkquest(91008)) {
 	case -1:

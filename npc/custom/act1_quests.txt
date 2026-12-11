@@ -7,7 +7,7 @@
 //= (the act boss, the Moonlit Lady)
 //============================================================
 
-a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
+a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 	setarray .@quests, 90001, 90002, 90003, 90004;
 	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Beneath the Woods";
 	mes "[Camp Elder]";
@@ -46,14 +46,14 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 			close;
 		case 2:
 			mes "[Camp Elder]";
-			mes "Everything you need is around this plaza:";
-			mes "^0000FFKafra^000000: storage.";
-			mes "^0000FFHealer^000000: free healing.";
-			mes "^0000FFJob Master^000000: changes your job when you're ready.";
-			mes "^0000FFTool Dealer^000000: potions, wings and Magnifiers.";
-			mes "^0000FFArtificer^000000 and ^0000FFSalvager^000000: crafting with shards.";
-			mes "^0000FFCard Fuser^000000: turns a weapon and its cards into something better.";
-			mes "^0000FFShard Broker^000000 and ^0000FFGambler^000000: Marks, and a gamble on rare gear.";
+			mes "Everything you need is in camp:";
+			mes "^0000FFHealer^000000, by the fire: free healing.";
+			mes "^0000FFJob Master^000000, just north of the fire: changes your job when you're ready.";
+			mes "^0000FFKafra^000000, west of the fire: storage.";
+			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
+			mes "^0000FFShard Broker^000000 and ^0000FFGambler^000000, southwest: Marks, and a gamble on rare gear.";
+			mes "^0000FFArtificer^000000 and ^0000FFSalvager^000000, east by the pond: crafting with shards.";
+			mes "^0000FFCard Fuser^000000, east by the pond: turns a weapon and its cards into something better.";
 			next;
 			break;
 		case 3:

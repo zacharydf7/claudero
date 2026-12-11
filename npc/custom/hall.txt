@@ -386,7 +386,7 @@ guild_hall,212,86,4	duplicate(HallSteward)	Storekeeper#4	1_M_MERCHANT
 	end;
 }
 
-a1_camp,62,132,4	duplicate(HallPorter)	Hall Porter#1	4_M_KNIGHT_GOLD
+a1_camp,60,137,5	duplicate(HallPorter)	Hall Porter#1	4_M_KNIGHT_GOLD
 a2_camp,331,206,4	duplicate(HallPorter)	Hall Porter#2	4_M_KNIGHT_GOLD
 a3_camp,133,82,4	duplicate(HallPorter)	Hall Porter#3	4_M_KNIGHT_GOLD
 a4_camp,186,186,4	duplicate(HallPorter)	Hall Porter#4	4_M_KNIGHT_GOLD

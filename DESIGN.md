@@ -165,9 +165,10 @@ to the next, so a new player always knows where to go and never has to look up a
   to 86 and Act 5 to 99. Each level takes longer than the last, so the later acts cover fewer levels in about as much
   play.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
-  the Kafra, Healer, Job Master, shops, crafting and the Card Fuser around one plaza, and leads out through Greenwood
-  Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows. Every exit a minimap marks leads
-  somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore Hollow to Wolfrun Hills.
+  the Kafra, Healer, Job Master, shops, crafting and the Card Fuser spread out from its fire toward the pond, and
+  leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
+  Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
+  Hollow to Wolfrun Hills.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
@@ -189,7 +190,9 @@ to the next, so a new player always knows where to go and never has to look up a
   hiding in the Rotwood Den (Shard Dust and shards), a daily bounty on five elites (EXP the first time, then shards),
   three waves and a Grave Warden at a ward fire in the Haunted Woods (better gear), bow materials for the Fletcher (a
   Socket Shard) and an expedition's journal pages in the Moonlit Hollows (a set item, once per account). Each is once
-  per character except the bounty, and the later acts will get their own, harder and better paid.
+  per character except the bounty, and the later acts will get their own, harder and better paid. The Herbalist, the
+  Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by the waypoints in Spore Hollow, Greenwood
+  Road and Wolfrun Hills, so the fields feel lived in.
 - Act 2 is a desert for levels 33 to 56. Once an account has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with

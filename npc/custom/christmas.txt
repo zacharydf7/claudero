@@ -102,7 +102,7 @@ OnClock0000:
 		disablenpc strnpcinfo(0);
 	end;
 }
-a1_camp,76,124,4	duplicate(Sleigh Driver)	Sleigh Driver#a1	4_M_REINDEER
+a1_camp,104,110,1	duplicate(Sleigh Driver)	Sleigh Driver#a1	4_M_REINDEER
 a2_camp,346,200,0	duplicate(Sleigh Driver)	Sleigh Driver#a2	4_M_REINDEER
 a3_camp,123,90,4	duplicate(Sleigh Driver)	Sleigh Driver#a3	4_M_REINDEER
 a4_camp,190,182,4	duplicate(Sleigh Driver)	Sleigh Driver#a4	4_M_REINDEER

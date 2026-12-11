@@ -17,7 +17,7 @@
 //= so that a duplicate doesn't run them twice, and the settings in its $@Coll arrays, which the functions share.
 //============================================================
 
-a1_camp,78,145,4	script	Collector	4_M_EINOLD,{
+a1_camp,104,158,3	script	Collector	4_M_EINOLD,{
 	callfunc "F_CollScan", true;
 	mes "[Collector]";
 	mes "I keep a record of every rare thing your people find: uniques, set items and monster cards.";

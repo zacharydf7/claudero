@@ -5,7 +5,7 @@
 //= wins plain gear.
 //============================================================
 
-a1_camp,48,126,7	script	Shard Broker#camp	4_M_HUMERCHANT,{
+a1_camp,50,117,7	script	Shard Broker#camp	4_M_HUMERCHANT,{
 	mes "[Shard Broker]";
 	mes "I pay Marks for crafting shards. Spend them in the Cash Shop or with the Gambler.";
 	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
@@ -44,7 +44,7 @@ OnInit:
 	end;
 }
 
-a1_camp,52,122,7	script	Gambler#camp	4_M_ROGUE,{
+a1_camp,46,122,7	script	Gambler#camp	4_M_ROGUE,{
 	// Picking from every base item takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	.@price = .ZenyPrice + .ZenyPerLevel * BaseLevel;

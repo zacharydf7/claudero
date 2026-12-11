@@ -8,7 +8,7 @@
 //= (sockets.txt). The Salvager, below, breaks gear into Shard Dust that buys shards.
 //============================================================
 
-a1_camp,84,136,2	script	Artificer#camp	63,{
+a1_camp,124,136,2	script	Artificer#camp	63,{
 	mes "[Artificer]";
 	mes "Shards wake the power sleeping in gear. Wear the piece you want me to work on, and bring the shards to spend.";
 	next;
@@ -324,7 +324,7 @@ function	script	F_Corrupt	{
 // The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
 // up. It only takes the loot's own gear (Loot's .Bases in loot.txt), never uniques or set items, and leaves anything
 // worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its bonuses.
-a1_camp,84,130,2	script	Salvager#camp	4_M_DWARF,{
+a1_camp,124,128,2	script	Salvager#camp	4_M_DWARF,{
 	// Salvaging a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	// Loot's gear list and charms, read here rather than in OnInit, since NPCs don't run OnInit in file order.

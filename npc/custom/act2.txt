@@ -230,7 +230,7 @@ a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
 	mes "The caravan's ready to roll. Where to?";
 	callfunc "F_CampRide";
 }
-a1_camp,72,124,4	duplicate(Caravan Master)	Caravan Master#a1	4_M_DESERT
+a1_camp,96,112,1	duplicate(Caravan Master)	Caravan Master#a1	4_M_DESERT
 a2_camp,350,200,0	duplicate(Caravan Master)	Caravan Master#a2	4_M_DESERT
 
 //===== Dunewatch ============================================
