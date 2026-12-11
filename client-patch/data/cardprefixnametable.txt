@@ -1658,3 +1658,10 @@
 4824#Shelled#
 4825#Nocturnal#
 4826#Queenly#
+4827#Toiling#
+4828#Putrid#
+4829#Mandibled#
+4830#Tending#
+4831#Delving#
+4832#Lurking#
+4833#Buzzing#

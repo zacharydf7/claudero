@@ -117,11 +117,17 @@ a1_fild02,0,0	monster	Pearl Snail	31140,1,1800000,1200000
 a1_fild02,0,0	monster	Bloodwing	31141,1,1200000,600000
 a1_fild02,0,0	boss_monster	Glowfly Queen	31142,1,2700000,900000
 
-// Rotwood Den (15-20)
-a1_den,0,0	monster	Poison Spore	1077,30
-a1_den,0,0	monster	Spore	1014,20
-a1_den,0,0	monster	Andre	1095,15
-a1_den,0,0	monster	Steel Chonchon	1042,10
+// Rotwood Den (15-20): its own monsters (db/import/mob_db.yml), an ant brood nesting among dead miners and scavengers.
+// Each brood caste comes to the aid of its own kind, the brood picks up loot, and its Nurses heal the hurt; Corpse
+// Blooms poison; Root Lurkers vanish into the roots as they give chase; and the Dead Delvers and Carrion Flies attack
+// on sight, the flies blinding their prey.
+a1_den,0,0	monster	Brood Worker	31143,18
+a1_den,0,0	monster	Corpse Bloom	31144,15
+a1_den,0,0	monster	Brood Soldier	31145,12
+a1_den,0,0	monster	Brood Nurse	31146,8
+a1_den,0,0	monster	Dead Delver	31147,10
+a1_den,0,0	monster	Root Lurker	31148,8
+a1_den,0,0	monster	Carrion Fly	31149,8
 
 // Wolfrun Hills (15-25), with the Pack Leader (db/import/mob_db.yml) every 30 to 40 minutes.
 a1_fild03,0,0	monster	Wolf	1013,40

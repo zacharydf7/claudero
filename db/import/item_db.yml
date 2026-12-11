@@ -1809,6 +1809,101 @@ Body:
       bonus2 bResEff,Eff_Sleep,10000;
       bonus bInt,2;
 
+  # Rotwood Den's cards (npc/custom/act1.txt), on free official card IDs like Spore Hollow's above.
+  - Id: 4827
+    AegisName: Brood_Worker_Card
+    Name: Brood Worker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAddMaxWeight,1000;
+      bonus bMaxHP,150;
+  - Id: 4828
+    AegisName: Corpse_Bloom_Card
+    Name: Corpse Bloom Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bBaseAtk,5;
+  - Id: 4829
+    AegisName: Brood_Soldier_Card
+    Name: Brood Soldier Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,1;
+      bonus bDef,2;
+  - Id: 4830
+    AegisName: Brood_Nurse_Card
+    Name: Brood Nurse Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAddItemHealRate,15;
+      bonus bVit,1;
+  - Id: 4831
+    AegisName: Dead_Delver_Card
+    Name: Dead Delver Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,5;
+      bonus bCritAtkRate,10;
+  - Id: 4832
+    AegisName: Root_Lurker_Card
+    Name: Root Lurker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,5;
+      bonus2 bSubRace,RC_Brute,10;
+  - Id: 4833
+    AegisName: Carrion_Fly_Card
+    Name: Carrion Fly Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bDex,2;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.

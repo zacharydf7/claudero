@@ -443,3 +443,18 @@ Body:
     Sprite: FARMILIAR
   - Mob: A1_GLOWFLY_QUEEN
     Sprite: MISTRESS
+  # Rotwood Den's monsters (mob_db.yml).
+  - Mob: A1_BROOD_WORKER
+    Sprite: ANDRE
+  - Mob: A1_CORPSE_BLOOM
+    Sprite: RAFFLESIA
+  - Mob: A1_BROOD_SOLDIER
+    Sprite: DENIRO
+  - Mob: A1_BROOD_NURSE
+    Sprite: PIERE
+  - Mob: A1_DEAD_DELVER
+    Sprite: SKEL_WORKER
+  - Mob: A1_ROOT_LURKER
+    Sprite: HODE
+  - Mob: A1_CARRION_FLY
+    Sprite: HUNTER_FLY

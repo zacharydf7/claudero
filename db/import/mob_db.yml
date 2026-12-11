@@ -7617,3 +7617,335 @@ Body:
         StealProtected: true
       - Item: Glowsilk_Robe
         Rate: 1000
+  # Rotwood Den (npc/custom/act1.txt): its own monsters for levels 15 to 20, an ant brood nesting in a cave of
+  # rotting roots among dead miners and scavengers, with their looks (mob_avail.yml), behaviors (mob_skill_db.txt) and
+  # their own cards.
+  # The official monsters they replace live on in Act 1's Memory Rift.
+  - Id: 31143
+    AegisName: A1_BROOD_WORKER
+    Name: Brood Worker
+    Level: 15
+    Hp: 500
+    BaseExp: 68
+    JobExp: 54
+    Attack: 38
+    Attack2: 48
+    Defense: 10
+    MagicDefense: 0
+    Str: 15
+    Agi: 12
+    Vit: 12
+    Int: 0
+    Dex: 16
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1288
+    AttackMotion: 288
+    ClientAttackMotion: 180
+    DamageMotion: 384
+    Ai: 07
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 5000
+      - Item: Garlet
+        Rate: 1500
+      - Item: Sticky_Mucus
+        Rate: 800
+      - Item: Iron_Ore
+        Rate: 350
+      - Item: Yellow_Live
+        Rate: 50
+      - Item: Elunium_Stone
+        Rate: 20
+      - Item: Sparkling_Dust
+        Rate: 4
+      - Item: Brood_Worker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31144
+    AegisName: A1_CORPSE_BLOOM
+    Name: Corpse Bloom
+    Level: 16
+    Hp: 560
+    BaseExp: 74
+    JobExp: 60
+    Attack: 40
+    Attack2: 52
+    Defense: 0
+    MagicDefense: 20
+    Str: 12
+    Agi: 10
+    Vit: 12
+    Int: 15
+    Dex: 18
+    Luk: 5
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1512
+    AttackMotion: 528
+    ClientAttackMotion: 432
+    DamageMotion: 240
+    Ai: 01
+    Drops:
+      - Item: Poison_Spore
+        Rate: 9000
+      - Item: Mushroom_Spore
+        Rate: 1200
+      - Item: Root_Of_Maneater
+        Rate: 1500
+      - Item: Blue_Herb
+        Rate: 60
+      - Item: Karvodailnirol
+        Rate: 50
+      - Item: Hat_
+        Rate: 20
+      - Item: Corpse_Bloom_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31145
+    AegisName: A1_BROOD_SOLDIER
+    Name: Brood Soldier
+    Level: 17
+    Hp: 620
+    BaseExp: 82
+    JobExp: 66
+    Attack: 48
+    Attack2: 60
+    Defense: 15
+    MagicDefense: 5
+    Str: 18
+    Agi: 15
+    Vit: 15
+    Int: 0
+    Dex: 20
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1288
+    AttackMotion: 288
+    ClientAttackMotion: 144
+    DamageMotion: 576
+    Ai: 07
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 5000
+      - Item: Garlet
+        Rate: 2500
+      - Item: Sticky_Mucus
+        Rate: 1200
+      - Item: Iron_Ore
+        Rate: 450
+      - Item: Boody_Red
+        Rate: 50
+      - Item: Elunium_Stone
+        Rate: 30
+      - Item: Sparkling_Dust
+        Rate: 8
+      - Item: Brood_Soldier_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31146
+    AegisName: A1_BROOD_NURSE
+    Name: Brood Nurse
+    Level: 17
+    Hp: 560
+    BaseExp: 80
+    JobExp: 66
+    Attack: 30
+    Attack2: 40
+    Defense: 5
+    MagicDefense: 20
+    Str: 8
+    Agi: 12
+    Vit: 12
+    Int: 20
+    Dex: 18
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1288
+    AttackMotion: 288
+    ClientAttackMotion: 144
+    DamageMotion: 576
+    Ai: 07
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 4000
+      - Item: Red_Herb
+        Rate: 1000
+      - Item: Garlet
+        Rate: 1000
+      - Item: Honey
+        Rate: 800
+      - Item: Royal_Jelly
+        Rate: 50
+      - Item: Wind_Of_Verdure
+        Rate: 30
+      - Item: Brood_Nurse_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31147
+    AegisName: A1_DEAD_DELVER
+    Name: Dead Delver
+    Level: 18
+    Hp: 900
+    BaseExp: 96
+    JobExp: 76
+    Attack: 60
+    Attack2: 78
+    Defense: 10
+    MagicDefense: 5
+    Str: 25
+    Agi: 5
+    Vit: 20
+    Int: 0
+    Dex: 20
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 2420
+    AttackMotion: 720
+    ClientAttackMotion: 432
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Lantern
+        Rate: 3000
+      - Item: Iron_Ore
+        Rate: 800
+      - Item: Iron
+        Rate: 300
+      - Item: Coal
+        Rate: 200
+      - Item: Steel
+        Rate: 50
+      - Item: Elunium_Stone
+        Rate: 50
+      - Item: Safety_Helmet
+        Rate: 2
+      - Item: Dead_Delver_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31148
+    AegisName: A1_ROOT_LURKER
+    Name: Root Lurker
+    Level: 19
+    Hp: 820
+    BaseExp: 100
+    JobExp: 80
+    Attack: 58
+    Attack2: 74
+    Defense: 10
+    MagicDefense: 10
+    Str: 20
+    Agi: 20
+    Vit: 18
+    Int: 5
+    Dex: 25
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1480
+    AttackMotion: 480
+    ClientAttackMotion: 288
+    DamageMotion: 720
+    Ai: 01
+    Drops:
+      - Item: Earthworm_Peeling
+        Rate: 6000
+      - Item: Sticky_Mucus
+        Rate: 2000
+      - Item: Yellow_Live
+        Rate: 100
+      - Item: Elunium_Stone
+        Rate: 50
+      - Item: Fatty_Chubby_Earthworm
+        Rate: 20
+      - Item: Town_Sword_
+        Rate: 10
+      - Item: Root_Lurker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31149
+    AegisName: A1_CARRION_FLY
+    Name: Carrion Fly
+    Level: 20
+    Hp: 760
+    BaseExp: 108
+    JobExp: 86
+    Attack: 55
+    Attack2: 70
+    Defense: 5
+    MagicDefense: 10
+    Str: 15
+    Agi: 35
+    Vit: 10
+    Int: 5
+    Dex: 30
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1076
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Shell
+        Rate: 4000
+      - Item: Solid_Shell
+        Rate: 300
+      - Item: Zargon
+        Rate: 200
+      - Item: Wind_Of_Verdure
+        Rate: 60
+      - Item: Steel
+        Rate: 30
+      - Item: Oridecon_Stone
+        Rate: 20
+      - Item: Carrion_Fly_Card
+        Rate: 1
+        StealProtected: true

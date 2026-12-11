@@ -14847,4 +14847,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4827] = {
+		unidentifiedDisplayName = "Brood Worker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Weight limit +100", "Max HP +150", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brood Worker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Weight limit +100", "Max HP +150", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4828] = {
+		unidentifiedDisplayName = "Corpse Bloom Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Undead monsters +15%", "ATK +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Corpse Bloom Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Undead monsters +15%", "ATK +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4829] = {
+		unidentifiedDisplayName = "Brood Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +1", "DEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brood Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +1", "DEF +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4830] = {
+		unidentifiedDisplayName = "Brood Nurse Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "HP recovered from healing items +15%", "VIT +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brood Nurse Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "HP recovered from healing items +15%", "VIT +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4831] = {
+		unidentifiedDisplayName = "Dead Delver Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical +5", "Critical damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dead Delver Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical +5", "Critical damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4832] = {
+		unidentifiedDisplayName = "Root Lurker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +5", "Damage taken from Brute monsters -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Root Lurker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +5", "Damage taken from Brute monsters -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4833] = {
+		unidentifiedDisplayName = "Carrion Fly Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Blind +50%", "DEX +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Carrion Fly Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Blind +50%", "DEX +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }
