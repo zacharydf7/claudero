@@ -271,7 +271,8 @@ def item_info_block(official):
     for u in UNIQUES:
         base = Official(official, u.base)
         lines = [U + 'Unique' + E, u.flavor]
-        lines += [U + text + E for text, _ in u.effects if text]
+        # Bonuses for wearing another item (isequipped) get the sets' green to stand out from the unique's effects.
+        lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
         lines += base_text(u, equip_db()[u.base]) + [stat_line(line, u.stats) for line in base.stats]
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
