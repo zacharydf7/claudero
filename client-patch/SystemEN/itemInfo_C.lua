@@ -53,10 +53,10 @@ tbl_custom = {
 	[60003] = {
 		unidentifiedDisplayName = "Ascension Shard",
 		unidentifiedResourceName = "옐로우위시포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 to 4 bonuses." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 or 3 bonuses." },
 		identifiedDisplayName = "Ascension Shard",
 		identifiedResourceName = "옐로우위시포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 to 4 bonuses." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 or 3 bonuses." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -86,10 +86,10 @@ tbl_custom = {
 	[60007] = {
 		unidentifiedDisplayName = "Corruption Shard",
 		unidentifiedResourceName = "저주받은파편",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, or curse it. Either way, nothing can change a corrupted item again." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, twist its bonuses, curse it or do nothing at all. Whatever happens, nothing can change a corrupted item again." },
 		identifiedDisplayName = "Corruption Shard",
 		identifiedResourceName = "저주받은파편",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, or curse it. Either way, nothing can change a corrupted item again." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, twist its bonuses, curse it or do nothing at all. Whatever happens, nothing can change a corrupted item again." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -196,10 +196,10 @@ tbl_custom = {
 	[60021] = {
 		unidentifiedDisplayName = "Krampus's Horn",
 		unidentifiedResourceName = "악마의뿔",
-		unidentifiedDescriptionName = { "A horn torn from Krampus.", "Santa Claus in Lutie trades Krampus's Bell for 5 of them.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A horn torn from Krampus.", "Santa Claus in Lutie trades Krampus's Bell for 5 of them.", "Weight:^009900 0.1^000000" },
 		identifiedDisplayName = "Krampus's Horn",
 		identifiedResourceName = "악마의뿔",
-		identifiedDescriptionName = { "A horn torn from Krampus.", "Santa Claus in Lutie trades Krampus's Bell for 5 of them.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A horn torn from Krampus.", "Santa Claus in Lutie trades Krampus's Bell for 5 of them.", "Weight:^009900 0.1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -207,10 +207,10 @@ tbl_custom = {
 	[60022] = {
 		unidentifiedDisplayName = "Bronze Key",
 		unidentifiedResourceName = "시계탑열쇠",
-		unidentifiedDescriptionName = { "Opens a Bronze treasure chest, found on maps whose monsters average under level 40. The Star Atlas in the Guild Hall trades 3 for a Silver Key.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "Opens a Bronze treasure chest, found on maps whose monsters average under level 40. The Star Atlas in the Guild Hall trades 3 for a Silver Key.", "Weight:^009900 0.1^000000" },
 		identifiedDisplayName = "Bronze Key",
 		identifiedResourceName = "시계탑열쇠",
-		identifiedDescriptionName = { "Opens a Bronze treasure chest, found on maps whose monsters average under level 40. The Star Atlas in the Guild Hall trades 3 for a Silver Key.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "Opens a Bronze treasure chest, found on maps whose monsters average under level 40. The Star Atlas in the Guild Hall trades 3 for a Silver Key.", "Weight:^009900 0.1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -218,10 +218,10 @@ tbl_custom = {
 	[60023] = {
 		unidentifiedDisplayName = "Silver Key",
 		unidentifiedResourceName = "탑지하열쇠",
-		unidentifiedDescriptionName = { "Opens a Silver treasure chest, found on maps whose monsters average level 40 to 69. The Star Atlas in the Guild Hall trades 3 for a Gold Key.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "Opens a Silver treasure chest, found on maps whose monsters average level 40 to 69. The Star Atlas in the Guild Hall trades 3 for a Gold Key.", "Weight:^009900 0.1^000000" },
 		identifiedDisplayName = "Silver Key",
 		identifiedResourceName = "탑지하열쇠",
-		identifiedDescriptionName = { "Opens a Silver treasure chest, found on maps whose monsters average level 40 to 69. The Star Atlas in the Guild Hall trades 3 for a Gold Key.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "Opens a Silver treasure chest, found on maps whose monsters average level 40 to 69. The Star Atlas in the Guild Hall trades 3 for a Gold Key.", "Weight:^009900 0.1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -229,10 +229,10 @@ tbl_custom = {
 	[60024] = {
 		unidentifiedDisplayName = "Gold Key",
 		unidentifiedResourceName = "황금열쇠",
-		unidentifiedDescriptionName = { "Opens a Gold treasure chest, found on maps whose monsters average level 70 and up.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "Opens a Gold treasure chest, found on maps whose monsters average level 70 and up.", "Weight:^009900 0.1^000000" },
 		identifiedDisplayName = "Gold Key",
 		identifiedResourceName = "황금열쇠",
-		identifiedDescriptionName = { "Opens a Gold treasure chest, found on maps whose monsters average level 70 and up.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "Opens a Gold treasure chest, found on maps whose monsters average level 70 and up.", "Weight:^009900 0.1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -496,7 +496,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Mirror Buckler",
 		identifiedResourceName = "버클러",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "Polished until spells slide right off.", "^C47A00Enables Holy Light^000000", "^C47A00Holy Light damage +100% and costs half as much SP^000000", "^C47A00Reflects 20% of single-target spells^000000", "^C47A00MDEF +4~7^000000", "^C47A00INT +3~5^000000", "^C47A00Max SP +5~8%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Polished until spells slide right off.", "^C47A00Enables Holy Light^000000", "^C47A00Holy Light damage +100% and costs half as much SP^000000", "^C47A0020% chance to reflect single-target spells back at the caster^000000", "^C47A00MDEF +4~7^000000", "^C47A00INT +3~5^000000", "^C47A00Max SP +5~8%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
 		slotCount = 0,
 		ClassNum = 2,
 		costume = false
@@ -507,7 +507,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Mugger's Gauche",
 		identifiedResourceName = "망고슈",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "Taken from a mugger, by a better mugger.", "^C47A00Double Attack chance +25%^000000", "^C47A0010% chance to cast Envenom Lv 5 when attacking^000000", "^C47A0010% chance to cast Steal Coin Lv 10 when attacking^000000", "^C47A00AGI +4~7^000000", "^C47A00DEX +3~5^000000", "^C47A00Zeny Find +30~60%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 1^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Taken from a mugger, by a better mugger.", "^C47A00Double Attack chance of at least 25%^000000", "^C47A0010% chance to cast Envenom Lv 5 when attacking^000000", "^C47A0010% chance to cast Steal Coin Lv 10 when attacking^000000", "^C47A00AGI +4~7^000000", "^C47A00DEX +3~5^000000", "^C47A00Zeny Find +30~60%^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 1^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
 		slotCount = 3,
 		ClassNum = 31,
 		costume = false
@@ -1993,7 +1993,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Sun King's Crown",
 		identifiedResourceName = "크라운",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "It is warm, and it never cools.", "^C47A00All stats +3^000000", "^C47A00Attacks have a 3% chance to cast Meteor Storm Lv 3 at the target^000000", "^C47A00Kills have a 20% chance to burst into sunfire, casting Fire Ball Lv 5 on up to 5 monsters nearby^000000", "^C47A00ATK +3~6%^000000", "^C47A00MATK +3~6%^000000", "^C47A00Experience from monsters +5~10%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC Male Only" },
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It is warm, and it never cools.", "^C47A00All stats +3^000000", "^C47A00Attacks have a 3% chance to cast Meteor Storm Lv 3 at the target^000000", "^C47A00Kills have a 20% chance to burst into sunfire, casting Fire Ball Lv 5 on up to 5 monsters nearby^000000", "^C47A00ATK +3~6%^000000", "^C47A00MATK +3~6%^000000", "^C47A00Experience from monsters +5~10%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 0,
 		ClassNum = 45,
 		costume = false
@@ -2136,7 +2136,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Krampus's Bell",
 		identifiedResourceName = "고양이방울",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "Naughty children hear it a moment too late.", "^C47A00LUK +3^000000", "^C47A00Damage against Demon monsters +10%^000000", "^C47A00Damage taken from the Water element -10%^000000", "^C47A00Kills have a 15% chance to ring the bell, casting Frost Diver Lv 5 on up to 4 monsters nearby^000000", "^C47A00DEX +1~3^000000", "^C47A00Max SP +3~6%^000000", "^C47A00FLEE +3~6^000000", "LUK +1", "Level Requirement:^009900 45^000000" },
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Naughty children hear it a moment too late.", "^C47A00LUK +3^000000", "^C47A00Damage against Demon monsters +10%^000000", "^C47A00Damage taken from the Water element -10%^000000", "^C47A00Kills have a 15% chance to ring the bell, casting Frost Diver Lv 5 on up to 4 monsters nearby^000000", "^C47A00DEX +1~3^000000", "^C47A00Max SP +3~6%^000000", "^C47A00FLEE +3~6^000000", "LUK +1", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 135,
 		costume = false
@@ -2401,7 +2401,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^2E8B57set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Fang of Dusk",
 		identifiedResourceName = "스틸레토",
-		identifiedDescriptionName = { "^2E8B57Set item: Twin Fangs^000000", "The blade for the hand they don't watch.", "^2E8B57CRIT +5^000000", "^777777Fang of Dusk^000000", "^777777Fang of Dawn^000000", "^2E8B572 pieces: CRIT +10, Attack speed +10%, Critical damage +15%, 8% chance to cast Sonic Blow Lv 5 when attacking^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		identifiedDescriptionName = { "^2E8B57Set item: Twin Fangs^000000", "The blade for the hand they don't watch.", "^2E8B57CRIT +5^000000", "^777777Fang of Dusk^000000", "^777777Fang of Dawn^000000", "^2E8B572 pieces (one in each hand, so Assassins only): CRIT +10, Attack speed +10%, Critical damage +15%, 8% chance to cast Sonic Blow Lv 5 when attacking^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 12^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
 		slotCount = 0,
 		ClassNum = 32,
 		costume = false
@@ -2412,7 +2412,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^2E8B57set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Fang of Dawn",
 		identifiedResourceName = "그라디우스",
-		identifiedDescriptionName = { "^2E8B57Set item: Twin Fangs^000000", "The blade for the hand they do.", "^2E8B57ATK +10^000000", "^777777Fang of Dusk^000000", "^777777Fang of Dawn^000000", "^2E8B572 pieces: CRIT +10, Attack speed +10%, Critical damage +15%, 8% chance to cast Sonic Blow Lv 5 when attacking^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 105^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		identifiedDescriptionName = { "^2E8B57Set item: Twin Fangs^000000", "The blade for the hand they do.", "^2E8B57ATK +10^000000", "^777777Fang of Dusk^000000", "^777777Fang of Dawn^000000", "^2E8B572 pieces (one in each hand, so Assassins only): CRIT +10, Attack speed +10%, Critical damage +15%, 8% chance to cast Sonic Blow Lv 5 when attacking^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 105^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
 		slotCount = 0,
 		ClassNum = 33,
 		costume = false
@@ -2445,7 +2445,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Veilpiercer",
 		identifiedResourceName = "다마스커스",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "You never hear it coming, only leaving.", "^C47A00Backstab damage +80%^000000", "^C47A00Double Attack chance +15%^000000", "^C47A00Normal attacks never miss^000000", "^C47A00AGI +5~9^000000", "^C47A00DEX +4~7^000000", "^C47A00Critical damage +10~20%^000000", "Indestructible", "Class:^6666CC Dagger^000000", "Attack:^CC0000 118^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		identifiedDescriptionName = { "^C47A00Unique^000000", "You never hear it coming, only leaving.", "^C47A00Backstab damage +80%^000000", "^C47A00Double Attack chance of at least 15%^000000", "^C47A00Normal attacks never miss^000000", "^C47A00AGI +5~9^000000", "^C47A00DEX +4~7^000000", "^C47A00Critical damage +10~20%^000000", "Indestructible", "Class:^6666CC Dagger^000000", "Attack:^CC0000 118^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
 		slotCount = 1,
 		ClassNum = 1,
 		costume = false
@@ -2621,7 +2621,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Mantle of Ash",
 		identifiedResourceName = "망토",
-		identifiedDescriptionName = { "^C47A00Unique^000000", "It survived the fire. Its last owner didn't.", "^C47A00Fire damage taken -30%^000000", "^C47A00Neutral damage taken -10%^000000", "^C47A00Once every 10 minutes, rises from death with half HP in a burst of flame^000000", "^C47A00FLEE +10~20^000000", "^C47A00Max HP +5~8%^000000", "^C47A00VIT +3~6^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		identifiedDescriptionName = { "^C47A00Unique^000000", "It survived the fire. Its last owner didn't.", "^C47A00Fire damage taken -30%^000000", "^C47A00Neutral damage taken -10%^000000", "^C47A00Once every 10 minutes, rises from death with half HP and SP in a burst of flame^000000", "^C47A00FLEE +10~20^000000", "^C47A00Max HP +5~8%^000000", "^C47A00VIT +3~6^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -2698,7 +2698,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^2E8B57set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Sharpshooter's Monocle",
 		identifiedResourceName = "외눈안경",
-		identifiedDescriptionName = { "^2E8B57Set item: Sharpshooter's Kit^000000", "It sees the gap in the armor before you do.", "^2E8B57HIT +5^000000", "^777777Sharpshooter's Monocle^000000", "^777777Sharpshooter's Quiver^000000", "^777777Sharpshooter's Boots^000000", "^2E8B572 pieces: HIT +10, Critical +5 with ranged attacks^000000", "^2E8B573 pieces: Attack range +2, Ranged physical damage +10%, 20% chance to fire Double Strafe again when using it^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "^2E8B57Set item: Sharpshooter's Kit^000000", "It sees the gap in the armor before you do.", "^2E8B57HIT +5^000000", "^777777Sharpshooter's Monocle^000000", "^777777Sharpshooter's Quiver^000000", "^777777Sharpshooter's Boots^000000", "^2E8B572 pieces: HIT +10, Critical +5 with ranged attacks^000000", "^2E8B573 pieces: Attack range +2, Ranged physical damage +10%, 20% chance to fire Double Strafe Lv 10 again when using it^000000", "Class:^6666CC Headgear^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 23,
 		costume = false
@@ -2709,7 +2709,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^2E8B57set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Sharpshooter's Quiver",
 		identifiedResourceName = "꽃반지",
-		identifiedDescriptionName = { "^2E8B57Set item: Sharpshooter's Kit^000000", "No arrow in it has ever come back.", "^2E8B57Ranged physical damage +3%^000000", "^777777Sharpshooter's Monocle^000000", "^777777Sharpshooter's Quiver^000000", "^777777Sharpshooter's Boots^000000", "^2E8B572 pieces: HIT +10, Critical +5 with ranged attacks^000000", "^2E8B573 pieces: Attack range +2, Ranged physical damage +10%, 20% chance to fire Double Strafe again when using it^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "^2E8B57Set item: Sharpshooter's Kit^000000", "No arrow in it has ever come back.", "^2E8B57Ranged physical damage +3%^000000", "^777777Sharpshooter's Monocle^000000", "^777777Sharpshooter's Quiver^000000", "^777777Sharpshooter's Boots^000000", "^2E8B572 pieces: HIT +10, Critical +5 with ranged attacks^000000", "^2E8B573 pieces: Attack range +2, Ranged physical damage +10%, 20% chance to fire Double Strafe Lv 10 again when using it^000000", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -2720,7 +2720,7 @@ tbl_custom = {
 		unidentifiedDescriptionName = { "An unidentified ^2E8B57set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Sharpshooter's Boots",
 		identifiedResourceName = "부츠",
-		identifiedDescriptionName = { "^2E8B57Set item: Sharpshooter's Kit^000000", "Made for standing very, very still.", "^2E8B57AGI +2^000000", "^777777Sharpshooter's Monocle^000000", "^777777Sharpshooter's Quiver^000000", "^777777Sharpshooter's Boots^000000", "^2E8B572 pieces: HIT +10, Critical +5 with ranged attacks^000000", "^2E8B573 pieces: Attack range +2, Ranged physical damage +10%, 20% chance to fire Double Strafe again when using it^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Swordman, Knight, Crusader, Archer, Hunter, Bard, Dancer, Merchant, Blacksmith, Alchemist, Thief, Assassin, Rogue, Taekwon, Star Gladiator and Gunslinger^000000" },
+		identifiedDescriptionName = { "^2E8B57Set item: Sharpshooter's Kit^000000", "Made for standing very, very still.", "^2E8B57AGI +2^000000", "^777777Sharpshooter's Monocle^000000", "^777777Sharpshooter's Quiver^000000", "^777777Sharpshooter's Boots^000000", "^2E8B572 pieces: HIT +10, Critical +5 with ranged attacks^000000", "^2E8B573 pieces: Attack range +2, Ranged physical damage +10%, 20% chance to fire Double Strafe Lv 10 again when using it^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Jobs:^6666CC Swordman, Knight, Crusader, Archer, Hunter, Bard, Dancer, Merchant, Blacksmith, Alchemist, Thief, Assassin, Rogue, Taekwon, Star Gladiator and Gunslinger^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -3740,8 +3740,7 @@ tbl_custom = {
 			"Defense:^0000FF 0^000000",
 			"Position:^6666CC Upper^000000",
 			"Weight:^009900 10^000000",
-			"Jobs:^6666CC Female Only",
-			"All jobs^000000"
+			"Jobs:^6666CC All jobs^000000"
 		},
 		slotCount = 1,
 		ClassNum = 44,
@@ -3760,8 +3759,7 @@ tbl_custom = {
 			"Defense:^0000FF 0^000000",
 			"Position:^6666CC Upper^000000",
 			"Weight:^009900 10^000000",
-			"Jobs:^6666CC Female Only",
-			"All jobs^000000"
+			"Jobs:^6666CC All jobs^000000"
 		},
 		slotCount = 2,
 		ClassNum = 44,
@@ -5707,6 +5705,149 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[13041] = {
+		unidentifiedDisplayName = "Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Main Gauche",
+		identifiedResourceName = "망고슈",
+		identifiedDescriptionName = { "A light parrying dagger handed to every new arrival at Hunter's Rest.", "HIT +10", "Critical +5", "Class:^6666CC Dagger^000000", "Attack:^CC0000 63^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[2393] = {
+		unidentifiedDisplayName = "Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Traveling Clothes",
+		identifiedResourceName = "어드밴쳐슈츠",
+		identifiedDescriptionName = { "Sturdy traveling clothes, patched by every novice who wore them before.", "Max HP +100", "HP recovery +25%", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 0^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[2113] = {
+		unidentifiedDisplayName = "Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Shield",
+		identifiedResourceName = "초보자용쉴드",
+		identifiedDescriptionName = { "A small shield, warded against the elements.", "Damage taken from Water, Earth, Fire, Wind, Poison, Ghost and Undead -20%", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 100^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[2416] = {
+		unidentifiedDisplayName = "Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Shoes",
+		identifiedResourceName = "초보자용슈즈",
+		identifiedDescriptionName = { "Light shoes for covering a lot of ground.", "Max HP +5%", "Movement speed +10%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[2512] = {
+		unidentifiedDisplayName = "Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Manteau",
+		identifiedResourceName = "초보자용망토",
+		identifiedDescriptionName = { "A plain manteau that turns aside a careless blow.", "Damage taken from Neutral -10%", "FLEE +5", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[5119] = {
+		unidentifiedDisplayName = "Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Hat",
+		identifiedResourceName = "슈노모자",
+		identifiedDescriptionName = { "A novice's hat, worn with more pride than it deserves.", "All stats +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 193,
+		costume = false
+	},
+	[2628] = {
+		unidentifiedDisplayName = "Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Armlet",
+		identifiedResourceName = "노비스암릿",
+		identifiedDescriptionName = { "A simple band of leather given to new adventurers.", "Max HP +5%", "Max SP +5%", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[13415] = {
+		unidentifiedDisplayName = "Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Falchion",
+		identifiedResourceName = "폴쳔",
+		identifiedDescriptionName = { "A Swordman's first blade, from the Job Master.", "Max HP +5%", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 80^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 2,
+		costume = false
+	},
+	[1639] = {
+		unidentifiedDisplayName = "Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Rod",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "A Mage's first rod, from the Job Master.", "MATK +16%", "Cast time -5%", "Max SP +5%", "Class:^6666CC Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Novice, Mage and Acolyte Classes, Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
+	[1742] = {
+		unidentifiedDisplayName = "Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Composite Bow",
+		identifiedResourceName = "컴포지트보우",
+		identifiedDescriptionName = { "An Archer's first bow, from the Job Master.", "Ranged physical damage +5%", "HIT +10", "Class:^6666CC Bow^000000", "Attack:^CC0000 65^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Archer Classes, Thief and Rogue^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[1545] = {
+		unidentifiedDisplayName = "Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Mace",
+		identifiedResourceName = "메이스",
+		identifiedDescriptionName = { "An Acolyte's first mace, from the Job Master.", "Healing +10%", "Class:^6666CC Mace^000000", "Attack:^CC0000 70^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Novice, Acolyte, Swordman and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 62,
+		costume = false
+	},
+	[1381] = {
+		unidentifiedDisplayName = "Axe",
+		unidentifiedResourceName = "배틀액스",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Battle Axe",
+		identifiedResourceName = "배틀액스",
+		identifiedDescriptionName = { "A Merchant's first axe, from the Job Master.", "Weight limit +100", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 100^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Swordman and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 7,
+		costume = false
+	},
+	[13040] = {
+		unidentifiedDisplayName = "Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Adventurer's Cutter",
+		identifiedResourceName = "커터",
+		identifiedDescriptionName = { "A Thief's first knife, from the Job Master.", "Critical +10", "ASPD +5%", "FLEE +10", "Class:^6666CC Dagger^000000", "Attack:^CC0000 75^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC All except Acolyte Classes^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
 	[4003] = {
 		unidentifiedDisplayName = "Pupa Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -6036,7 +6177,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"DEF +6",
-			"Damage taken from melee physical attacks -15%",
+			"Damage taken from melee attacks and close-range spells -15%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Shield^000000",
 			"Weight:^009900 1^000000"
@@ -6275,7 +6416,7 @@ tbl_override = {
 		identifiedDisplayName = "Horn Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage taken from ranged physical attacks -40%",
+			"Damage taken from ranged attacks, spells included, -40%",
 			"DEF +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Shield^000000",
@@ -6528,7 +6669,7 @@ tbl_override = {
 		identifiedDisplayName = "Goblin Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage against Brute monsters +30%",
+			"Damage against Brute monsters and Doram players +30%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
@@ -6633,7 +6774,7 @@ tbl_override = {
 		identifiedDisplayName = "Orc Warrior Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage taken from Brute monsters -35%",
+			"Damage taken from Brute monsters and Doram players -35%",
 			"Max HP +300",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Shield^000000",
@@ -7705,7 +7846,7 @@ tbl_override = {
 		identifiedDisplayName = "Deviace Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage against Demi-Human, Brute, Plant and Insect monsters +12%",
+			"Damage against Demi-Human, Brute, Plant and Insect monsters and against players +12%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
@@ -8071,7 +8212,7 @@ tbl_override = {
 		identifiedDisplayName = "Maya Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Reflects 50% of single-target magic damage taken",
+			"50% chance to reflect single-target spells back at the caster",
 			"MDEF +10",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Shield^000000",
@@ -9992,7 +10133,7 @@ tbl_override = {
 		identifiedDisplayName = "Alligator Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage taken from ranged physical attacks -15%",
+			"Damage taken from ranged attacks, spells included, -15%",
 			"VIT +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Accessory^000000",
@@ -10678,7 +10819,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"MDEF +8",
-			"Reflects 15% of magic damage taken",
+			"15% chance to reflect single-target spells back at the caster",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Footgear^000000",
 			"Weight:^009900 1^000000"
@@ -10949,7 +11090,7 @@ tbl_override = {
 		identifiedDisplayName = "Turtle General Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage against every monster +25%",
+			"Damage against every monster and player +25%",
 			"10% chance to cast Magnum Break level 10 on attack",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
@@ -10986,7 +11127,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"ATK +20",
-			"Heals 10 HP with each normal attack",
+			"Heals 10 HP with each weapon hit",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
@@ -11477,7 +11618,7 @@ tbl_override = {
 		identifiedDisplayName = "Noxious Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage taken from ranged physical attacks -20%",
+			"Damage taken from ranged attacks, spells included, -20%",
 			"Damage taken from Neutral attacks -10%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Garment^000000",
@@ -11567,7 +11708,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"DEF +8",
-			"Damage taken from melee physical attacks -10%",
+			"Damage taken from melee attacks and close-range spells -10%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Armor^000000",
 			"Weight:^009900 1^000000"
@@ -12564,7 +12705,7 @@ tbl_override = {
 		identifiedDisplayName = "Lady Solace Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"8% chance to cast Grand Cross level 5 on attack",
+			"8% chance to cast Grand Cross level 5 on attack (it costs 20% of your HP, as usual)",
 			"INT +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
@@ -12761,7 +12902,7 @@ tbl_override = {
 		identifiedDisplayName = "Frus Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Reflects 10% of magic damage taken, plus 2% for each refine level",
+			"10% chance, plus 2% for each refine level, to reflect single-target spells back at the caster",
 			"MDEF +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Armor^000000",
@@ -12798,7 +12939,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"Weapon is indestructible",
-			"Damage against every monster +20%",
+			"Damage against every monster and player +20%",
 			"5% chance to cast Dispell on attack",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
@@ -13147,7 +13288,7 @@ tbl_override = {
 		identifiedDisplayName = "Byorgue Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
-			"Damage against every monster +10%",
+			"Damage against every monster and player +10%",
 			"MATK +10%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Armor^000000",
@@ -13332,7 +13473,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"Critical +8",
-			"Damage against Demi-Human monsters +10%",
+			"Damage against Demi-Human monsters and players +10%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Accessory^000000",
 			"Weight:^009900 1^000000"
@@ -13405,7 +13546,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"INT +5",
-			"Magic ignores 20% of every monster's MDEF",
+			"Magic ignores 20% of the MDEF of every monster and player",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
@@ -13423,7 +13564,7 @@ tbl_override = {
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"MATK +15%",
-			"Magic damage against Angel and Demi-Human monsters +50%",
+			"Magic damage against Angel and Demi-Human monsters and Demi-Human players +50%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Footgear^000000",
 			"Weight:^009900 1^000000"
@@ -13630,148 +13771,5 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false,
 		EffectID = 1186
-	},
-	[13041] = {
-		unidentifiedDisplayName = "Dagger",
-		unidentifiedResourceName = "나이프",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Main Gauche",
-		identifiedResourceName = "망고슈",
-		identifiedDescriptionName = { "A light parrying dagger handed to every new arrival at Hunter's Rest.", "HIT +10", "Critical +5", "Class:^6666CC Dagger^000000", "Attack:^CC0000 63^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 3,
-		ClassNum = 1,
-		costume = false
-	},
-	[2393] = {
-		unidentifiedDisplayName = "Armor",
-		unidentifiedResourceName = "코튼셔츠",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Traveling Clothes",
-		identifiedResourceName = "어드밴쳐슈츠",
-		identifiedDescriptionName = { "Sturdy traveling clothes, patched by every novice who wore them before.", "Max HP +100", "HP recovery +25%", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 0^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 1,
-		ClassNum = 0,
-		costume = false
-	},
-	[2113] = {
-		unidentifiedDisplayName = "Shield",
-		unidentifiedResourceName = "가드",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Shield",
-		identifiedResourceName = "초보자용쉴드",
-		identifiedDescriptionName = { "A small shield, warded against the elements.", "Damage taken from Water, Earth, Fire, Wind, Poison, Ghost and Undead -20%", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 100^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 1,
-		ClassNum = 3,
-		costume = false
-	},
-	[2416] = {
-		unidentifiedDisplayName = "Shoes",
-		unidentifiedResourceName = "슈즈",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Shoes",
-		identifiedResourceName = "초보자용슈즈",
-		identifiedDescriptionName = { "Light shoes for covering a lot of ground.", "Max HP +5%", "Movement speed +10%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 1,
-		ClassNum = 0,
-		costume = false
-	},
-	[2512] = {
-		unidentifiedDisplayName = "Garment",
-		unidentifiedResourceName = "후드",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Manteau",
-		identifiedResourceName = "초보자용망토",
-		identifiedDescriptionName = { "A plain manteau that turns aside a careless blow.", "Damage taken from Neutral -10%", "FLEE +5", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 1,
-		ClassNum = 0,
-		costume = false
-	},
-	[5119] = {
-		unidentifiedDisplayName = "Hat",
-		unidentifiedResourceName = "캡",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Hat",
-		identifiedResourceName = "슈노모자",
-		identifiedDescriptionName = { "A novice's hat, worn with more pride than it deserves.", "All stats +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 40^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 1,
-		ClassNum = 193,
-		costume = false
-	},
-	[2628] = {
-		unidentifiedDisplayName = "Accessory",
-		unidentifiedResourceName = "링",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Armlet",
-		identifiedResourceName = "노비스암릿",
-		identifiedDescriptionName = { "A simple band of leather given to new adventurers.", "Max HP +5%", "Max SP +5%", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
-		slotCount = 1,
-		ClassNum = 0,
-		costume = false
-	},
-	[13415] = {
-		unidentifiedDisplayName = "Sword",
-		unidentifiedResourceName = "소드",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Falchion",
-		identifiedResourceName = "폴쳔",
-		identifiedDescriptionName = { "A Swordman's first blade, from the Job Master.", "Max HP +5%", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 80^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
-		slotCount = 3,
-		ClassNum = 2,
-		costume = false
-	},
-	[1639] = {
-		unidentifiedDisplayName = "Staff",
-		unidentifiedResourceName = "롯드",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Rod",
-		identifiedResourceName = "롯드",
-		identifiedDescriptionName = { "A Mage's first rod, from the Job Master.", "MATK +16%", "Cast time -5%", "Max SP +5%", "Class:^6666CC Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Mage and Acolyte Classes, Soul Linker^000000" },
-		slotCount = 3,
-		ClassNum = 10,
-		costume = false
-	},
-	[1742] = {
-		unidentifiedDisplayName = "Bow",
-		unidentifiedResourceName = "보우",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Composite Bow",
-		identifiedResourceName = "컴포지트보우",
-		identifiedDescriptionName = { "An Archer's first bow, from the Job Master.", "Ranged physical damage +5%", "HIT +10", "Class:^6666CC Bow^000000", "Attack:^CC0000 65^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Archer Classes, Thief and Rogue^000000" },
-		slotCount = 3,
-		ClassNum = 11,
-		costume = false
-	},
-	[1545] = {
-		unidentifiedDisplayName = "Mace",
-		unidentifiedResourceName = "클럽",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Mace",
-		identifiedResourceName = "메이스",
-		identifiedDescriptionName = { "An Acolyte's first mace, from the Job Master.", "Healing +10%", "Class:^6666CC Mace^000000", "Attack:^CC0000 70^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Acolyte, Swordman and Merchant Classes^000000" },
-		slotCount = 3,
-		ClassNum = 62,
-		costume = false
-	},
-	[1381] = {
-		unidentifiedDisplayName = "Axe",
-		unidentifiedResourceName = "배틀액스",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Battle Axe",
-		identifiedResourceName = "배틀액스",
-		identifiedDescriptionName = { "A Merchant's first axe, from the Job Master.", "Weight limit +100", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 100^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC Swordman and Merchant Classes^000000" },
-		slotCount = 3,
-		ClassNum = 7,
-		costume = false
-	},
-	[13040] = {
-		unidentifiedDisplayName = "Dagger",
-		unidentifiedResourceName = "나이프",
-		unidentifiedDescriptionName = { "" },
-		identifiedDisplayName = "Adventurer's Cutter",
-		identifiedResourceName = "커터",
-		identifiedDescriptionName = { "A Thief's first knife, from the Job Master.", "Critical +10", "ASPD +5%", "FLEE +10", "Class:^6666CC Dagger^000000", "Attack:^CC0000 75^000000", "Weight:^009900 0^000000", "Weapon Level:^009900 1^000000", "Jobs:^6666CC All except Acolyte Classes^000000" },
-		slotCount = 3,
-		ClassNum = 1,
-		costume = false
 	},
 }

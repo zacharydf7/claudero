@@ -17,6 +17,9 @@ when in doubt a card takes the stronger version.
   heal or buff when hit, a burst of speed, immunity, reflection or a stat threshold.
 - Procs fire often enough to notice, usually 10% to 15%, at skill levels that matter.
 - Old downsides go, like Ghostring's slower HP recovery or Vitata's SP cost.
+- A card does only what its description says. The build empties official unequip penalties (like losing SP when
+  the card comes off) and, in [db/import/item_combos.yml](db/import/item_combos.yml), clears every official set of
+  cards that has a reworked or fusion card in it.
 - Boss and MVP cards come closer to a unique.
 - Damage against a race or element, which a weapon can stack four of, goes to about 30%.
 - The fusion cards (1 to 12) change together with the fused items that copy their bonuses.
@@ -54,7 +57,7 @@ Flower Card's is the Moonlit Lady's.
 | Kukre | 11 | Accessory | AGI +2 | AGI +5; FLEE +8 |
 | Tarou | 11 | Accessory | STR +2 | STR +5; ATK +10 |
 | Mandragora | 12 | Weapon | +20% against Wind | Damage against Wind monsters +30%; 10% chance to cast Earth Spike level 5 on attack |
-| Ambernite | 13 | Shield | DEF +2 | DEF +6; Damage taken from melee physical attacks -15% |
+| Ambernite | 13 | Shield | DEF +2 | DEF +6; Damage taken from melee attacks and close-range spells -15% |
 | Hydra | 14 | Weapon | +20% against Demi-Human | Damage against Demi-Human monsters and players +30% |
 | Poporing | 14 | Accessory | Detoxify | Enables Detoxify; Immune to Poison; Damage taken from Poison attacks -25% |
 | Wormtail | 14 | Accessory | DEX +2 | DEX +5; HIT +10 |
@@ -72,7 +75,7 @@ Flower Card's is the Moonlit Lady's.
 | Steel Chonchon | 17 | Armor | -10% Wind damage taken, DEF +2 | Damage taken from Wind attacks -25%; DEF +6; Reflects 10% of melee physical damage taken |
 | Aster | 18 | Weapon | ATK +5, +30% against Crabs | ATK +20; Critical +8 |
 | Ghostring | 18 | Armor | Ghost armor, HP recovery -25% | Armor becomes Ghost element; FLEE +20; Max HP +10% |
-| Horn | 18 | Shield | -35% ranged damage taken | Damage taken from ranged physical attacks -40%; DEF +3 |
+| Horn | 18 | Shield | -35% ranged damage taken | Damage taken from ranged attacks, spells included, -40%; DEF +3 |
 | Martin | 18 | Headgear | 20% Blind resistance, DEF +1 | Resistance to Blind +60%; DEF +3; HIT +8 |
 | Smokie | 18 | Accessory | Hiding | Enables Hiding; AGI +3; Perfect Dodge +4 |
 | Vocal | 18 | Garment | MDEF +3 | MDEF +8; Max SP +150 |
@@ -89,7 +92,7 @@ Flower Card's is the Moonlit Lady's.
 | Marina | 21 | Weapon | 5% Freeze, ATK +5 | ATK +20; 15% chance to Freeze the target on attack |
 | Orc Baby | 21 | Garment | -10% Neutral damage taken, FLEE +10 (more at +9) | Damage taken from Neutral attacks -15%; FLEE +20; At refine +9 or higher: Neutral damage taken -20% and FLEE +25 instead |
 | Raggler | 21 | Footgear | STR +1, VIT +1 | STR +4; VIT +4 |
-| Goblin | 22 | Weapon | +20% against Brute | Damage against Brute monsters +30% |
+| Goblin | 22 | Weapon | +20% against Brute | Damage against Brute monsters and Doram players +30% |
 | Metaller | 22 | Weapon | 5% Silence, ATK +5 | ATK +20; 15% chance to Silence the target on attack |
 | Thara Frog | 22 | Shield | -30% Demi-Human damage taken | Damage taken from Demi-Human monsters and players -35%; Max HP +300 |
 | Anacondaq | 23 | Weapon | +20% against Poison | Damage against Poison monsters +30% |
@@ -101,7 +104,7 @@ Flower Card's is the Moonlit Lady's.
 | Drainliar | 24 | Weapon | +20% against Water | Damage against Water monsters +30%; 10% chance to drain 5% of damage dealt as HP |
 | Eggyra | 24 | Footgear | SP recovery +15% | Natural SP recovery +50%; Max SP +100 |
 | Megalodon | 24 | Shield | 20% Freeze resistance, DEF +1 | Resistance to Freeze +60%; DEF +4; Damage taken from Water attacks -10% |
-| Orc Warrior | 24 | Shield | -30% Brute damage taken | Damage taken from Brute monsters -35%; Max HP +300 |
+| Orc Warrior | 24 | Shield | -30% Brute damage taken | Damage taken from Brute monsters and Doram players -35%; Max HP +300 |
 | Orc Zombie | 24 | Garment | -30% Undead damage taken, FLEE +5 | Damage taken from Undead attacks -40%; FLEE +15 |
 | Scorpion | 24 | Weapon | +20% against Plant | Damage against Plant monsters +30% |
 | Vagabond Wolf | 24 | Garment | STR +1 | STR +8; Damage against Brute monsters +25% |
@@ -150,14 +153,14 @@ Flower Card's is the Moonlit Lady's.
 | Kobold Archer | 33 | Weapon | Critical damage +10%, Critical +7 against Plant | Ranged physical damage +15%; DEX +4 |
 | Miyabi Doll | 33 | Footgear | Max SP +10%, Frost Diver +5% | Max SP +15%; Frost Diver damage +25%; Cast time -5% |
 | Sohee | 33 | Footgear | Max SP +15%, SP recovery +3% | Max SP +25%; Natural SP recovery +50% |
-| Beetle King | 34 | Weapon | SP from killing Fish | ATK +20; Heals 10 HP with each normal attack |
+| Beetle King | 34 | Weapon | SP from killing Fish | ATK +20; Heals 10 HP with each weapon hit |
 | Giant Whisper | 34 | Garment | FLEE +10; at 80 STR, VIT or LUK: ATK +20, Max HP +3%, Critical +3 | FLEE +25; With base STR 60 or more: ATK +50; With base VIT 60 or more: Max HP +10%; With base LUK 60 or more: Critical +10 |
 | Horong | 34 | Accessory | Sight | Enables Sight; 8% chance to cast Fire Bolt level 5 on attack |
 | Sandman | 34 | Armor | Earth armor, DEF +1 | Armor becomes Earth element; DEF +4; Max HP +10% |
 | Whisper | 34 | Garment | FLEE +20, +50% Ghost damage taken | FLEE +30; Perfect Dodge +3 |
 | Cruiser | 35 | Weapon | Critical damage +10%, Critical +7 against Brute | Critical damage +20%; Critical +10 |
 | Goblin Steamrider | 35 | Weapon | Critical damage +10%, Critical +7 against Formless | Critical damage +15%; ASPD +8% |
-| Noxious | 35 | Garment | -10% ranged and Neutral damage taken | Damage taken from ranged physical attacks -20%; Damage taken from Neutral attacks -10% |
+| Noxious | 35 | Garment | -10% ranged and Neutral damage taken | Damage taken from ranged attacks, spells included, -20%; Damage taken from Neutral attacks -10% |
 | Requiem | 35 | Weapon | 5% Confusion | ATK +20; 15% chance to Confuse the target on attack |
 | Zipper Bear | 35 | Weapon | ATK +30, drains 1 SP per hit | ATK +45 |
 | Holden | 36 | Headgear | LUK +2 | LUK +5; Perfect Dodge +3 |
@@ -184,7 +187,7 @@ Flower Card's is the Moonlit Lady's.
 | Kapha | 41 | Garment | MDEF +8 below refine +6 | MDEF +10; Damage taken from Water attacks -15% |
 | Marionette | 41 | Garment | -30% Ghost damage taken, FLEE +5 | Damage taken from Ghost attacks -40%; FLEE +15 |
 | Wootan Fighter | 41 | Headgear | 20% Bleeding resistance, DEF +1 | Resistance to Bleeding +60%; DEF +3; STR +3 |
-| Alligator | 42 | Accessory | -5% ranged damage taken | Damage taken from ranged physical attacks -15%; VIT +3 |
+| Alligator | 42 | Accessory | -5% ranged damage taken | Damage taken from ranged attacks, spells included, -15%; VIT +3 |
 | Chepet | 42 | Weapon | 5% chance to cast Heal 5 on yourself on attack | 10% chance to cast Heal level 5 on yourself on attack |
 | Hunter Fly | 42 | Weapon | 3% chance to drain 15% of damage as HP | 8% chance to drain 15% of damage dealt as HP; ATK +10 |
 | Red Novus | 42 | Armor | When hit, 30% chance to Confuse both sides | Max HP +10%; Damage taken from Fire attacks -15%; Damage taken from Dragon monsters -15% |
@@ -212,7 +215,7 @@ Flower Card's is the Moonlit Lady's.
 | Explosion | 46 | Footgear | +20% Dragon damage taken, +10% experience from Dragons | Experience from Dragon monsters +15%; STR +3 |
 | Hermit Plant | 46 | Accessory | Herbs heal more, Plants drop herbs | Potions and food heal 20% more; Natural HP recovery +30% |
 | Poisonous Toad | 46 | Accessory | 2% chance to cast Envenom 1 | 10% chance to Poison the target on attack; 10% chance to cast Envenom level 10 on attack |
-| Deviace | 47 | Weapon | +7% against Demi-Human, Brute, Plant and Insect | Damage against Demi-Human, Brute, Plant and Insect monsters +12% |
+| Deviace | 47 | Weapon | +7% against Demi-Human, Brute, Plant and Insect | Damage against Demi-Human, Brute, Plant and Insect monsters and against players +12% |
 | Firelock Soldier | 47 | Footgear | STR +2; at refine +9, Max HP and SP +10% | STR +4; Max HP +10%; Max SP +10% |
 | Iron Fist | 47 | Footgear | +20% Formless damage taken, +10% experience from Formless | Experience from Formless monsters +15%; VIT +3 |
 | Isis | 47 | Garment | -30% Shadow damage taken, FLEE +5 | Damage taken from Shadow attacks -40%; FLEE +15 |
@@ -262,7 +265,7 @@ Flower Card's is the Moonlit Lady's.
 | Geographer | 56 | Armor | When hit, 3% chance to cast Blessing | When hit, 10% chance to cast Heal level 7 on yourself; Max HP +5% |
 | Giant Hornet | 56 | Headgear | -10% Wind damage taken, Insects drop Wind of Verdure | Damage taken from Wind attacks -20%; AGI +3 |
 | Killer Mantis | 56 | Armor | When hit, 6% chance to make the attacker Bleed | When hit, 15% chance to make the attacker Bleed; STR +3 |
-| Mineral | 56 | Armor | ATK -25, DEF +3 | DEF +8; Damage taken from melee physical attacks -10% |
+| Mineral | 56 | Armor | ATK -25, DEF +3 | DEF +8; Damage taken from melee attacks and close-range spells -10% |
 | The Paper | 56 | Weapon | Critical damage +20%, drains 1 SP per hit | Critical damage +30% |
 | Yao Jun | 56 | Garment | FLEE +15, Critical +1 | FLEE +25; Critical +5 |
 | Joker | 57 | Accessory | Steal 1 | Enables Steal level 10; LUK +3; DEX +2 |
@@ -345,7 +348,7 @@ Flower Card's is the Moonlit Lady's.
 | Waste Stove | 68 | Armor | ATK +5, INT +1 | ATK +25; INT +4 |
 | Aliza | 69 | Armor | When hit, 5% chance to cast Charming Wink | When hit, 10% chance to cast Charming Wink on the attacker; LUK +3 |
 | Echio | 69 | Armor | ATK +15 (Max HP +500 for Swordmen) | ATK +40; Max HP +500 |
-| Frus | 69 | Armor | Reflects 2% of magic damage per refine | Reflects 10% of magic damage taken, plus 2% for each refine level; MDEF +3 |
+| Frus | 69 | Armor | Reflects 2% of magic damage per refine | 10% chance, plus 2% for each refine level, to reflect single-target spells back at the caster; MDEF +3 |
 | Goat | 69 | Armor | DEF +2, MDEF +5 below refine +6 | DEF +5; MDEF +6 |
 | Green Ferus | 69 | Footgear | VIT +1, Max HP +10% | VIT +5; Max HP +15% |
 | Phreeoni | 69 | Weapon | HIT +100 | HIT +100; Critical +10; ATK +20 |
@@ -386,15 +389,15 @@ Flower Card's is the Moonlit Lady's.
 | Incubus | 75 | Headgear | Max SP +150, INT -3, SP recovery -20% | Max SP +250; INT +3 |
 | Owl Baron | 75 | Accessory | 3% chance to cast Lex Aeterna | 10% chance to cast Lex Aeterna on attack; INT +3 |
 | Owl Duke | 75 | Accessory | 0.3% chance to cast Impositio Manus | 5% chance on attack to cast Impositio Manus level 5 on yourself; STR +3 |
-| Ragged Zombie | 75 | Accessory | Small bonuses against Demi-Humans | Critical +8; Damage against Demi-Human monsters +10% |
+| Ragged Zombie | 75 | Accessory | Small bonuses against Demi-Humans | Critical +8; Damage against Demi-Human monsters and players +10% |
 | Violy | 75 | Accessory | 2% chance to cast Frost Joker | 10% chance to cast Frost Joker level 5 on attack; DEX +3 |
 | Blue Acidus | 76 | Headgear | Max SP +80 below refine +5 | Max SP +12%; Natural SP recovery +30% |
-| Cat O' Nine Tails | 76 | Footgear | MDEF +3, reflects 5% of magic damage | MDEF +8; Reflects 15% of magic damage taken |
+| Cat O' Nine Tails | 76 | Footgear | MDEF +3, reflects 5% of magic damage | MDEF +8; 15% chance to reflect single-target spells back at the caster |
 | Imp | 76 | Accessory | Fire Bolt +25%, its cast time -25% | Fire Bolt damage +50%; Fire Bolt cast time -50%; INT +2 |
 | Mysteltainn | 76 | Shield | -25% damage from Small, DEF +1 | Damage taken from small monsters -35%; DEF +4 |
 | Dark Illusion | 77 | Headgear | Cast time -10%, Max HP and SP -10% | Cast time -15%; MATK +5% |
 | Dimik | 77 | Armor | VIT from refine | VIT +4; VIT +1 more for each refine level |
-| Lady Solace | 77 | Weapon | Grand Cross on attack, for Priests | 8% chance to cast Grand Cross level 5 on attack; INT +3 |
+| Lady Solace | 77 | Weapon | Grand Cross on attack, for Priests | 8% chance to cast Grand Cross level 5 on attack (it costs 20% of your HP, as usual); INT +3 |
 | Lava Golem | 77 | Weapon | +30% against Golems | ATK +30; Damage against Formless monsters +20% |
 | Orc Hero | 77 | Headgear | VIT +3, immune to Stun | VIT +6; Immune to Stun; Max HP +10% |
 | Stormy Knight | 77 | Weapon | 2% chance to cast Storm Gust 2, 20% Freeze | 8% chance to cast Storm Gust level 10 on attack; 20% chance to Freeze the target on attack |
@@ -410,13 +413,13 @@ Flower Card's is the Moonlit Lady's.
 | Bow Guardian | 80 | Weapon | With a bow: HIT +5, Critical +5, Double Strafe +50% | Ranged physical damage +20%; Double Strafe damage +50%; HIT +10 |
 | Centipede Larva | 80 | Weapon | INT +1, MATK +3 | INT +5; MATK +8% |
 | Dark Lord | 80 | Footgear | When hit, 10% chance to cast Meteor Storm 5 | When hit, 10% chance to cast Meteor Storm level 10; INT +5 |
-| Fallen Bishop Hibram | 80 | Footgear | MATK +10%, Max SP -50%, magic +50% against Angels and Demi-Humans | MATK +15%; Magic damage against Angel and Demi-Human monsters +50% |
+| Fallen Bishop Hibram | 80 | Footgear | MATK +10%, Max SP -50%, magic +50% against Angels and Demi-Humans | MATK +15%; Magic damage against Angel and Demi-Human monsters and Demi-Human players +50% |
 | Gold Acidus | 80 | Footgear | Max HP and SP +8% below refine +5 | Max HP and Max SP +12%; Natural HP and SP recovery +30% |
 | Mistress of Shelter | 80 | Armor | INT +1 for every 18 STR | INT +1 for every 10 base STR; MATK +5% |
 | Banshee | 81 | Headgear | For Mages: Max SP +100, Max HP -100, bolts +20% | INT +5; MATK +5%; Napalm Beat and Soul Strike damage +20% |
 | Baphomet | 81 | Weapon | Splash damage, HIT -10 | Normal attacks also hit every enemy around the target; ATK +10% |
 | Dame of Sentinel | 81 | Armor | DEX +1 for every 18 VIT | DEX +1 for every 10 base VIT; VIT +3 |
-| Maya | 81 | Shield | Reflects 50% of single-target magic | Reflects 50% of single-target magic damage taken; MDEF +10 |
+| Maya | 81 | Shield | Reflects 50% of single-target magic | 50% chance to reflect single-target spells back at the caster; MDEF +10 |
 | Maya Purple | 81 | Headgear | See hidden enemies | See hidden enemies; DEX +4 |
 | Skeggiold | 81 | Weapon | Magic +2% against Demons | Magic damage against Demon monsters +30%; MATK +5% |
 | Atroce | 82 | Weapon | ATK +25, rarely ASPD +100% for 10 seconds | ATK +40; 3% chance on attack to gain ASPD +100% for 10 seconds |
@@ -432,13 +435,13 @@ Flower Card's is the Moonlit Lady's.
 | Kasa | 85 | Garment | 2% chance each to cast Fire Ball 5 and Fire Bolt 5 | 10% chance each to cast Fire Ball level 10 and Fire Bolt level 10 on attack; Damage taken from Fire attacks -20% |
 | Succubus | 85 | Armor | Max HP +1000, VIT -3, HP recovery -20% | Max HP +1500; 10% chance to drain 5% of damage dealt as HP |
 | White Lady | 85 | Headgear | Healing +30%, SP costs +15% | Healing skills heal 40% more; INT +3 |
-| Byorgue | 86 | Armor | For Rogues: MATK +10%, +10% against every monster | Damage against every monster +10%; MATK +10% |
+| Byorgue | 86 | Armor | For Rogues: MATK +10%, +10% against every monster | Damage against every monster and player +10%; MATK +10% |
 | RSX-0806 | 86 | Armor | VIT +3, indestructible, no knockback | VIT +6; Armor is indestructible; Cannot be knocked back; Max HP +10% |
 | Sword Guardian | 86 | Weapon | With a sword: HIT +5, Critical +5, Bowling Bash +25% | ATK +5%; Critical +10; HIT +10 |
 | Eremes Guile | 87 | Weapon | Critical +10 against Demi-Humans | Critical +15; Critical damage +20% |
 | Amon Ra | 88 | Footgear | All stats +1, Kyrie Eleison when hit | All stats +4; When hit, 10% chance to cast Kyrie Eleison level 10 on yourself |
 | Despero of Thanatos | 88 | Shield | INT from refine | INT +5; INT +1 more for each refine level |
-| Necromancer | 88 | Weapon | With a staff: INT +1, ignores 2% of MDEF | INT +5; Magic ignores 20% of every monster's MDEF |
+| Necromancer | 88 | Weapon | With a staff: INT +1, ignores 2% of MDEF | INT +5; Magic ignores 20% of the MDEF of every monster and player |
 | Gloom Under Night | 89 | Armor | +40% against Holy, Shadow, Angel and Demon | Damage against Holy and Shadow monsters +40%; Damage against Angel and Demon monsters +40%; Max HP +10% |
 | Hydrolancer | 89 | Accessory | 10% chance to cast Spell Breaker | 10% chance to cast Spell Breaker on attack; All stats +2 |
 | Lady Tanee | 89 | Footgear | Max HP -40%, Max SP +50%, bananas | Max SP +50%; Potions and food heal 30% more |
@@ -452,7 +455,7 @@ Flower Card's is the Moonlit Lady's.
 | Odium of Thanatos | 92 | Footgear | AGI from refine | AGI +5; AGI +1 more for each refine level; FLEE +10 |
 | Pharaoh | 93 | Headgear | SP costs -30% | SP costs -35%; INT +3 |
 | Lord of the Dead | 94 | Weapon | 5% chance each of five statuses with melee attacks, rarely Coma | 10% chance each to Stun, Curse, Silence, Poison and make the target Bleed with melee attacks; 0.1% chance to drop a normal monster to 1 HP; ATK +5% |
-| Turtle General | 97 | Weapon | +20% against every monster, 3% chance to cast Magnum Break 10 | Damage against every monster +25%; 10% chance to cast Magnum Break level 10 on attack |
+| Turtle General | 97 | Weapon | +20% against every monster, 3% chance to cast Magnum Break 10 | Damage against every monster and player +25%; 10% chance to cast Magnum Break level 10 on attack |
 | Vesper | 97 | Headgear | DEX +2, ignores 30% of boss MDEF | DEX +5; Magic ignores 50% of boss monsters' MDEF and 20% of normal monsters' |
 | Berzebub | 98 | Accessory | Cast time -30% | Cast time -40%; MATK +5% |
 | Ktullanux | 98 | Armor | +50% against Fire, 2% chance to cast Frost Nova when hit | Damage against Fire monsters +50%; When hit, 5% chance to cast Frost Nova level 10; Immune to Freeze |
@@ -463,7 +466,7 @@ Flower Card's is the Moonlit Lady's.
 | Lord Knight | 99 | Headgear | Frenzy, Max HP -50% | Enables Frenzy; STR +5 |
 | MasterSmith | 99 | Weapon | Breaks the target's weapon and armor | Weapon is indestructible; ATK +10%; ATK +20 |
 | Memory of Thanatos | 99 | Weapon | More damage against high DEF, DEF and FLEE -30, drains 1 SP per hit | Deals more damage the higher the target's DEF |
-| Randgris | 99 | Weapon | Indestructible, +10% against every monster, 5% chance to cast Dispell | Weapon is indestructible; Damage against every monster +20%; 5% chance to cast Dispell on attack |
+| Randgris | 99 | Weapon | Indestructible, +10% against every monster, 5% chance to cast Dispell | Weapon is indestructible; Damage against every monster and player +20%; 5% chance to cast Dispell on attack |
 | Sniper | 99 | Weapon | 5% chance to drain 20% of damage as HP, HP recovery -10% | 10% chance to drain 20% of damage dealt as HP; Ranged physical damage +10% |
 | Luciola Vespa | 104 | Shield | -20% Wind damage taken, +5% against Wind | Damage taken from Wind attacks -30%; Damage against Wind monsters +15% |
 | Hillsrion | 105 | Weapon | ATK +25 | ATK +60; ASPD +5% |

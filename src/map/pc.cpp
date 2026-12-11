@@ -3381,10 +3381,11 @@ s_autobonus::~s_autobonus(){
  * @return True on success or false otherwise
  */
 bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const char *script, int16 rate, uint32 dur, uint16 flag, const char *other_script, uint32 pos, bool onskill){
-	// Check if the same bonus already exists
+	// Check if the same bonus already exists. For a skill-triggered bonus the skill must match too, so an item can give
+	// the same bonus for several skills.
 	for( std::shared_ptr<s_autobonus> autobonus : bonus ){
-		// Compare based on position and bonus script
-		if( autobonus->pos == pos && strcmp( script, autobonus->bonus_script ) == 0 ){
+		if( autobonus->pos == pos && strcmp( script, autobonus->bonus_script ) == 0
+			&& ( !onskill || autobonus->atk_type == flag ) ){
 			return false;
 		}
 	}
@@ -4044,7 +4045,11 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.atk_rate += val;
 #else
-			ShowError( "pc_bonus: %s is not supported in Pre-Renewal mode.\n", QUOTE( SP_ATK_RATE ) );
+			// Pre-renewal has no ATK rate, so "ATK +n%" raises melee and ranged physical damage by n% instead.
+			if (sd->state.lr_flag != LR_FLAG_ARROW) {
+				sd->bonus.short_attack_atk_rate += val;
+				sd->bonus.long_attack_atk_rate += val;
+			}
 #endif
 			break;
 		case SP_MAGIC_ATK_DEF:

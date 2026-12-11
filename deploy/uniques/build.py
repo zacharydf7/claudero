@@ -275,12 +275,30 @@ def item_info_block(official):
         lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
         lines += base_text(u, equip_db()[u.base]) + [stat_line(line, u.stats) for line in base.stats]
+        lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
-        lines += base.jobs
+        lines += base_jobs(base, equip_db()[u.base])
         kind = 'Unique %s' % base.get('unidentifiedDisplayName').strip('"')
         look = Official(official, u.look) if u.look else None
         out += info_entry(u.id, u.name, kind, U + 'unique' + E, lines, base, look)
     return INFO_START + '\r\n'.join(out) + '\r\n' + INFO_END
+
+
+def accessory_stats(item):
+    """Stat lines for an accessory base whose translation has none."""
+    assert list(item['Locations']) == ['Both_Accessory'], item['Id']
+    return ['Class:^6666CC Accessory^000000', 'Weight:^009900 %g^000000' % (item.get('Weight', 0) / 10)]
+
+
+def base_jobs(base, item):
+    """The base's Jobs line, written from item when the translation's is missing or names a gender the item doesn't
+    require."""
+    if base.jobs and ('Gender' in item or not re.search('(Male|Female) Only', base.jobs[0])):
+        return base.jobs
+    for key, text in JOBS_TEXT.items():
+        if item.get('Jobs', {'All': True}) == (JOBS[key] or {'All': True}):
+            return [text]
+    sys.exit('%d: no Jobs line for %s' % (item['Id'], item.get('Jobs')))
 
 
 _equip = None

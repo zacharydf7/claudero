@@ -89,11 +89,14 @@ def item_db_block(equip, built):
     return '\n'.join(out) + DB_END
 
 
-def item_info_block(official, built):
+def item_info_block(official, built, equip):
     out = [INFO_START]
     for base, steps in built:
         entry = re.search(r'\n\t?\[%d\] = \{\r?\n.*?\r?\n\t\},' % base, official, re.S).group(0).strip('\r\n\t')
         entry = entry.replace('\r\n', '\n')
+        if 'Gender' not in equip[base]:
+            # The translation says "Female Only" or "Male Only" on some gear anyone can wear, such as the Wedding Veil.
+            entry = re.sub(r'"Jobs:\^6666CC (?:Fe)?[Mm]ale Only",\s*"', '"Jobs:^6666CC ', entry)
         for slots, item_id, is_official in steps:
             if is_official:
                 continue
@@ -147,7 +150,7 @@ def main():
     if INFO_START in info:
         info = info[:info.index(INFO_START)] + info[info.index(INFO_END) + len(INFO_END):]
     end = info.index('}\r\n\r\n-- Table for Official Overrides')
-    info = info[:end] + item_info_block(official.decode('cp949'), built) + info[end:]
+    info = info[:end] + item_info_block(official.decode('cp949'), built, equip) + info[end:]
     ITEM_INFO.write_bytes(info.encode('cp949'))
 
     SOCKETS.write_text(sockets_script(built), encoding='utf-8', newline='\n')

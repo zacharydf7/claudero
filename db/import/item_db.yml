@@ -1661,7 +1661,7 @@ Body:
     Script: |
       bonus bDex,2;
       skill "TF_STEAL",10;
-      bonus bAddStealRate,2000;
+      bonus bAddStealRate,20;
       bonus3 bAutoSpell,"TF_STEAL",10,50;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -4277,7 +4277,7 @@ Body:
       autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }";
       autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }";
       autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }";
-      bonus bUnstripable;
+      bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -4828,7 +4828,7 @@ Body:
     Script: |
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
-      bonus bUnstripable;
+      bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -4883,7 +4883,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus2 "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61162; }";
+      autobonus2 "{}",150,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",61162; }";
       bonus bFlee2,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -5689,7 +5689,7 @@ Body:
     Script: |
       bonus bDex,2; bonus bHit,10;
       bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,50;
+      bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,100;
       if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -7928,6 +7928,8 @@ Body:
       bonus bMaxHP,500;
       bonus bHPrecovRate,100;
       bonus bHPGainValue,50;
+      bonus bLongHPGainValue,50;
+      bonus bMagicHPGainValue,50;
   - Id: 4039
     Script: |
       bonus2 bResEff,Eff_Silence,6000;
@@ -8405,6 +8407,7 @@ Body:
   - Id: 4152
     Script: |
       bonus bAddItemHealRate,20;
+      bonus bAddItemSPHealRate,20;
       bonus bVit,3;
   - Id: 4153
     Script: |
@@ -8413,6 +8416,7 @@ Body:
   - Id: 4154
     Script: |
       bonus bAddItemHealRate,25;
+      bonus bAddItemSPHealRate,25;
       bonus bVit,2;
   - Id: 4155
     Script: |
@@ -8430,6 +8434,8 @@ Body:
   - Id: 4158
     Script: |
       bonus bHPGainValue,150;
+      bonus bLongHPGainValue,150;
+      bonus bMagicHPGainValue,150;
       bonus bMaxHPrate,5;
   - Id: 4159
     Script: |
@@ -8462,6 +8468,8 @@ Body:
     Script: |
       bonus bBaseAtk,20;
       bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
+    UnEquipScript: |
+      end;
   - Id: 4166
     Script: |
       bonus2 bAddEffWhenHit,Eff_Sleep,1500;
@@ -8470,6 +8478,10 @@ Body:
     Script: |
       bonus bMatkRate,5;
       bonus bSPGainValue,10;
+      bonus bLongSPGainValue,10;
+      bonus bMagicSPGainValue,10;
+    UnEquipScript: |
+      end;
   - Id: 4168
     Script: |
       bonus3 bAutoSpellWhenHit,"WZ_METEOR",10,100;
@@ -8524,6 +8536,10 @@ Body:
     Script: |
       bonus bBaseAtk,30;
       bonus bSPGainValue,5;
+      bonus bLongSPGainValue,5;
+      bonus bMagicSPGainValue,5;
+    UnEquipScript: |
+      end;
   - Id: 4181
     Script: |
       bonus2 bAddEffWhenHit,Eff_Curse,1500;
@@ -8532,6 +8548,8 @@ Body:
     Script: |
       bonus bBaseAtk,40;
       bonus2 bAddEff,Eff_Curse,1000;
+    UnEquipScript: |
+      end;
   - Id: 4183
     Script: |
       bonus bStr,8;
@@ -8718,6 +8736,7 @@ Body:
     Script: |
       bonus bAgi,3;
       bonus bAddItemHealRate,15;
+      bonus bAddItemSPHealRate,15;
   - Id: 4228
     Script: |
       bonus bInt,4;
@@ -8738,6 +8757,7 @@ Body:
   - Id: 4232
     Script: |
       bonus bAddItemHealRate,20;
+      bonus bAddItemSPHealRate,20;
       bonus bHPrecovRate,30;
   - Id: 4233
     Script: |
@@ -8869,6 +8889,8 @@ Body:
     Script: |
       bonus bIgnoreDefClass,Class_Normal;
       bonus bBaseAtk,10;
+    UnEquipScript: |
+      end;
   - Id: 4264
     Script: |
       bonus3 bAutoSpell,"WZ_JUPITEL",5,100;
@@ -8912,6 +8934,10 @@ Body:
     Script: |
       bonus bBaseAtk,20;
       bonus bHPGainValue,80;
+      bonus bLongHPGainValue,80;
+      bonus bMagicHPGainValue,80;
+    UnEquipScript: |
+      end;
   - Id: 4275
     Script: |
       bonus2 bExpAddRace,RC_Undead,15;
@@ -8937,7 +8963,11 @@ Body:
   - Id: 4279
     Script: |
       bonus bSPGainValue,15;
+      bonus bLongSPGainValue,15;
+      bonus bMagicSPGainValue,15;
       bonus bMaxSPrate,10;
+    UnEquipScript: |
+      end;
   - Id: 4280
     Script: |
       bonus4 bAutoSpellWhenHit,"AL_HEAL",7,100,0;
@@ -8977,6 +9007,10 @@ Body:
     Script: |
       bonus bBaseAtk,30;
       bonus bSPGainValue,10;
+      bonus bLongSPGainValue,10;
+      bonus bMagicSPGainValue,10;
+    UnEquipScript: |
+      end;
   - Id: 4290
     Script: |
       bonus bMdef,8;
@@ -9052,10 +9086,16 @@ Body:
     Script: |
       bonus bBaseAtk,20;
       bonus bHPDrainValue,10;
+    UnEquipScript: |
+      end;
   - Id: 4308
     Script: |
       bonus bBaseAtk,15;
       bonus bSPGainValue,8;
+      bonus bLongSPGainValue,8;
+      bonus bMagicSPGainValue,8;
+    UnEquipScript: |
+      end;
   - Id: 4309
     Script: |
       bonus2 bSubRace,RC_Plant,30;
@@ -9091,6 +9131,10 @@ Body:
     Script: |
       bonus bMatkRate,8;
       bonus bSPGainValue,10;
+      bonus bLongSPGainValue,10;
+      bonus bMagicSPGainValue,10;
+    UnEquipScript: |
+      end;
   - Id: 4317
     Script: |
       bonus bCritAtkRate,25;
@@ -9133,6 +9177,7 @@ Body:
       bonus bVit,3;
       bonus2 bSubEle,Ele_Water,10;
       bonus bAddItemHealRate,10;
+      bonus bAddItemSPHealRate,10;
   - Id: 4327
     Script: |
       bonus bNoCastCancel;
@@ -9145,7 +9190,11 @@ Body:
   - Id: 4329
     Script: |
       bonus bSPGainValue,15;
+      bonus bLongSPGainValue,15;
+      bonus bMagicSPGainValue,15;
       bonus bInt,3;
+    UnEquipScript: |
+      end;
   - Id: 4330
     Script: |
       bonus bInt,5;
@@ -9172,6 +9221,8 @@ Body:
     Script: |
       bonus2 bSkillAtk,"WZ_EARTHSPIKE",20;
       bonus2 bSkillAtk,"WZ_HEAVENDRIVE",20;
+    UnEquipScript: |
+      end;
   - Id: 4336
     Script: |
       bonus2 bResEff,Eff_Bleeding,10000;
@@ -9215,6 +9266,8 @@ Body:
       bonus2 bSkillAtk,"MG_THUNDERSTORM",20;
       bonus2 bSkillAtk,"WZ_JUPITEL",20;
       bonus2 bSkillAtk,"WZ_VERMILION",20;
+    UnEquipScript: |
+      end;
   - Id: 4346
     Script: |
       bonus bStr,readparam(bInt)/10;
@@ -9235,6 +9288,8 @@ Body:
     Script: |
       bonus2 bSkillAtk,"WZ_FROSTNOVA",25;
       bonus2 bSkillAtk,"WZ_STORMGUST",25;
+    UnEquipScript: |
+      end;
   - Id: 4351
     Script: |
       bonus bFlee,25;
@@ -9304,6 +9359,8 @@ Body:
     Script: |
       bonus2 bIgnoreMdefClassRate,Class_Normal,100;
       bonus bInt,3;
+    UnEquipScript: |
+      end;
   - Id: 4366
     Script: |
       bonus bCastrate,-5-getrefine();
@@ -9348,6 +9405,7 @@ Body:
     Script: |
       bonus bMaxSPrate,50;
       bonus bAddItemHealRate,30;
+      bonus bAddItemSPHealRate,30;
   - Id: 4377
     Script: |
       bonus bVit,4;
@@ -9366,6 +9424,8 @@ Body:
     Script: |
       bonus2 bSkillAtk,"WZ_FIREPILLAR",25;
       bonus2 bSkillAtk,"WZ_METEOR",25;
+    UnEquipScript: |
+      end;
   - Id: 4381
     Script: |
       bonus bVit,5;
@@ -9402,6 +9462,8 @@ Body:
       bonus2 bSkillAtk,"MG_NAPALMBEAT",25;
       bonus2 bSkillAtk,"MG_SOULSTRIKE",25;
       bonus2 bSkillAtk,"HW_NAPALMVULCAN",25;
+    UnEquipScript: |
+      end;
   - Id: 4389
     Script: |
       bonus bMatkRate,5;
@@ -9605,6 +9667,8 @@ Body:
   - Id: 4435
     Script: |
       bonus bHPGainValue,150;
+      bonus bLongHPGainValue,150;
+      bonus bMagicHPGainValue,150;
       bonus bMaxHPrate,5;
   - Id: 4436
     Script: |

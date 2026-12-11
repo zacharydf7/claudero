@@ -489,7 +489,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Divest skills also divest every monster within 2 cells of the target, and Mug the target',
          'autobonus3 "{}",1000,1,"RG_STRIPWEAPON",EVENT:1;\nautobonus3 "{}",1000,1,"RG_STRIPSHIELD",EVENT:2;\n'
          'autobonus3 "{}",1000,1,"RG_STRIPARMOR",EVENT:3;\nautobonus3 "{}",1000,1,"RG_STRIPHELM",EVENT:4;'),
-        ('Your own gear can\'t be divested', 'bonus bUnstripable;'),
+        ('Your own gear can\'t be divested',
+         'bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;'),
     ], [(7, 4, 7), (4, 4, 7), (243, 30, 60)],
         event='''setarray .@divest$, "", "RG_STRIPWEAPON", "RG_STRIPSHIELD", "RG_STRIPARMOR", "RG_STRIPHELM";
 callfunc "F_UniqueAreaCast", .@divest$[getarg(1)], max(1, getskilllv(.@divest$[getarg(1)])),
@@ -691,7 +692,8 @@ else if (countspiritball() < 5)
     Unique(61160, 'Garb of Stolen Things', 2335, 75, ['ST_FULLSTRIP'], 'None of the pockets match.', [
         ('Divest All also divests every monster within 2 cells of its target',
          'autobonus3 "{}",1000,1,"ST_FULLSTRIP",EVENT;'),
-        ('Your own gear can\'t be divested', 'bonus bUnstripable;'),
+        ('Your own gear can\'t be divested',
+         'bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;'),
     ], [(4, 6, 9), (22, 15, 25), (23, 4, 8)],
         event=area('ST_FULLSTRIP', lv('ST_FULLSTRIP'), 2, 8)),
     # Taekwon
@@ -704,7 +706,7 @@ else if (countspiritball() < 5)
         event='uniquecast "TK_TURNKICK", %s, @skilltarget;' % lv('TK_TURNKICK', 3)),
     Unique(61162, 'Riposte Sash', 2501, 15, ['TK_COUNTER'], 'Tied in a knot that undoes itself when struck.', [
         ('When a monster hits you in melee, 15% chance to answer with Counter Kick at your level (at least Lv 3)',
-         'autobonus2 "{}",150,1,BF_WEAPON,EVENT;'),
+         'autobonus2 "{}",150,1,BF_WEAPON|BF_SHORT,EVENT;'),
         ('Perfect Dodge +3', 'bonus bFlee2,3;'),
     ], [(4, 3, 5), (5, 3, 5), (1, 80, 150)],
         event='''getmapxy(.@map$, .@x, .@y);
@@ -990,7 +992,7 @@ OnLastBreath:
         ('Damage against Brute, Plant and Insect monsters +10%',
          'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;'),
         ('Attacks have a 5% chance to make the target bleed, and a 5% chance to cast Decrease AGI Lv 3 on it',
-         'bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,50;'),
+         'bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,100;'),
         ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
          'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
     ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)], exclusive=True, look=1718, stats={'Attack': 55}),

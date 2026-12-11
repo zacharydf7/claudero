@@ -134,6 +134,7 @@ OnPCStatCalcEvent:
 	bonus bCritAtkRate, .@t[8];
 	bonus bHit, .@t[9];
 	bonus bAddItemHealRate, .@t[12];
+	bonus bAddItemSPHealRate, .@t[12];
 	bonus bHPrecovRate, .@t[13];
 	bonus bSPrecovRate, .@t[13];
 	setarray .@eff, Eff_Poison, Eff_Bleeding, Eff_Curse, Eff_Stun, Eff_Freeze, Eff_Stone, Eff_Silence, Eff_Sleep;
