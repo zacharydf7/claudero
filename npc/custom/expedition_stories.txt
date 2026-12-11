@@ -1,0 +1,237 @@
+//===== Expedition stories ===================================
+//= The expedition crew's stories (expeditions.txt). Each adventurer has a story of three chapters, told by the fire on
+//= missions once they've reached levels 10, 25 and 40 (an advanced one has reached them all, and a Novice's story waits
+//= for a class): when an event comes up and a chapter is due, it's the story half the time. Each story belongs to a
+//= first class, and an adventurer gets one of their class's two at the first chapter. The chapters can be read again
+//= at the Expedition Table. After the third, the adventurer is known by the story's title, and stands in the Guild
+//= Hall, seen only by their account.
+//= A legendary recruit waits in the world (expedition_recruits.txt) once the account has mastered an act's maps (Map
+//= Stars' #StarRegions), and joins at level 1 after a duel, with two traits and a story of their own.
+//= Account variables: by roster slot, #ExpStory (the chapters told) and #ExpArc (the story, 0 until the first);
+//= #ExpLegend, a bit for each act whose legend has joined. $@CrewNpc$ holds the hall's NPCs, .Roster to a set, and
+//= $@CrewAcc the account each set was last shown to; a set is free again once that account isn't in the hall.
+//============================================================
+
+// The template of the crew members who stand in the Guild Hall, made at startup (Expedition Stories, below). Each set
+// of copies shows one account's crew while that account is in the hall.
+-	script	Crew Member::ExpCrewNpc	-1,{
+	// Only the account whose crew the set shows can see it (F_ExpHallShow), and the chapter comes from the clicker's
+	// own roster.
+	.@a = inarray($@CrewNpc$, strnpcinfo(3)) % getvariableofnpc(.Roster, "Expedition Table");
+	mes callfunc("F_ExpChapterText", .@a, 3);
+	close;
+}
+
+-	script	Expedition Stories	-1,{
+	end;
+
+OnInit:
+	sleep 1;	// after every other OnInit, since the Expedition Table's OnInit sets .Roster, used here
+	// Two stories for each first class, by class (Swordsman first), then the five legends, by act: each one's title
+	// and three chapters, where @ stands for the adventurer's name.
+	setarray .Title$[1], "the Oathbound", "the Unbroken", "the Unsealed", "the Stormcaller", "the Watchful",
+		"of the Stag", "the Mender", "the Bellkeeper", "the Honest", "the Debtless", "the Shopkeeper",
+		"the Courier", "the Warden", "the Sandwalker", "the Tidebreaker", "the Lightbearer", "the Wyrmslayer";
+	setarray .Story$[3],
+		// Swordsman
+		"@ squired for a knight whose keep burned, and fled the night it fell. "
+			+ "They had never told anyone until tonight.",
+		"@ found the keep's banner in a bandit camp and carried it out without a word.",
+		"@ buried the banner in the keep's ruins and swore the old oath again, to the crew this time.",
+		"@ fought in a pit for coin as a youth, and still counts every scar.",
+		"@ met the pit master who once sold them, old and poor now, and bought him a meal instead of drawing steel.",
+		"@ threw the chain they had kept from the pit into a river. They fight for the crew now, not for coin.",
+		// Mage
+		"@ was sent away from an academy for reading a sealed book, and still remembers its first page.",
+		"@ found another copy of the sealed book in a ruin, and read on past the first page at last.",
+		"@ finished the book and burned it. They say the crew is better company than its author ever was.",
+		"@ can't light a candle without setting the curtains on fire, and the crew has learned to stand back.",
+		"A storm caught the crew in the open, and @ turned the lightning aside, on purpose for once.",
+		"@ called a storm down on a bandit camp and sent it away again when the work was done. Nobody stands back now.",
+		// Archer
+		"@ grew up in a watchtower, counting travelers on the road before they could count to ten.",
+		"@ went back to the watchtower and found it empty, its last log entry left unfinished.",
+		"@ finished the log: the raiders who took the tower are gone for good, thanks to the crew.",
+		"@ is tracking the white stag that their mother hunted for twenty years and never caught.",
+		"@ found the white stag's tracks by a spring and followed them until nightfall.",
+		"@ saw the white stag at last, lowered the bow and let it go. The chase, they say, was the gift.",
+		// Acolyte
+		"@ left their monastery over an argument about whether the dead can be helped, and helps the living instead.",
+		"@ tended a wounded stranger on the road, who turned out to be the abbot who sent them away.",
+		"@ made peace with the abbot and was offered a place at the monastery again. They chose the crew.",
+		"@ carries the bell of a chapel lost to a landslide, and rings it at every grave they pass.",
+		"@ found the chapel's stones scattered across a field and stacked them into a cairn.",
+		"@ hung the bell in a new chapel, which a village raised with the crew's help.",
+		// Thief
+		"@ was framed for a theft by their own guild, and has been hunting its leader ever since.",
+		"@ found the stolen jewel in a fence's shop, with the guild leader's mark on the bill of sale.",
+		"@ left the jewel and the bill on a magistrate's desk. The guild is finished, and @'s name is clear.",
+		"@ owes money to half of three towns, and has a plan to pay it all back.",
+		"@ won a fortune at cards, lost half of it on the road, and paid the first town anyway.",
+		"@ paid the last debt today, and celebrated by borrowing the crew's dinner money.",
+		// Merchant
+		"@'s family shop went under, and they keep its ledger to remember every customer by name.",
+		"@ met one of the shop's old customers, who still owed a single zeny, and forgave the debt over a laugh.",
+		"@ opened a stall under the family name again, with the crew as its first customers.",
+		"@ is looking for the lost caravan of a merchant prince, from a map that's mostly guesswork.",
+		"@ found a page of the caravan's manifest in a ruin: silks, spices and one sealed chest.",
+		"@ found the caravan. The sealed chest held only letters home, and @ is delivering every one.",
+		// The legends: Bryn (Act 1), Kesh (Act 2), Maro (Act 3), Anselm (Act 4) and Sigrun (Act 5)
+		"@ kept the old forest for thirty years, until a fire took it. They still wear the warden's badge.",
+		"@ found green shoots in the burned forest and built a fence around them.",
+		"@ planted the last sapling and pinned the warden's badge on a village child. The forest has a keeper again.",
+		"@ crossed the great desert alone as a child, by the stars a caravan guide had taught them.",
+		"@ found the guide's grave by an oasis and left a full waterskin on it, as the desert's custom asks.",
+		"@ led a lost caravan across the dunes by the same stars, and the guides gave them the old name.",
+		"@ captained a ship that the Wreckers' Coast took with all hands, and was the only one to walk away.",
+		"@ found the ship's bell in a wrecker's hoard and rang it once for every lost hand.",
+		"@ lit a beacon on the cliffs where the wreckers used to light false ones. No ship has run aground since.",
+		"@ walked out of the underworld with a lantern and no memory of going in.",
+		"@ found their own name carved on a gate below, in a hand they knew was theirs.",
+		"@ went back through the gate to carry out another lost soul, and came out remembering everything.",
+		"@ was the last of a clan of wyrm hunters, and carries the clan's spear without ever having used it.",
+		"@ found the clan's old camp in the snow, and the wyrm's tracks leading away from it.",
+		"@ met the wyrm on the heights and drove the clan's spear home. The clan's songs have a new verse.";
+	setarray .LegendName$[1], "Bryn", "Kesh", "Maro", "Anselm", "Sigrun";
+	setarray .LegendClass[1], 3, 5, 6, 4, 1;	// Archer, Thief, Merchant, Acolyte and Swordsman
+	// The spots of the crew members in the Guild Hall, around the Expedition Table, by roster slot.
+	setarray .X, 235, 238, 235, 238, 235, 238, 248, 251, 248, 251, 248, 251;
+	setarray .Y, 42, 42, 38, 38, 34, 34, 42, 42, 38, 38, 34, 34;
+	.Sets = 3;	// accounts in the hall at once that see their crew
+	.@roster = getvariableofnpc(.Roster, "Expedition Table");
+	for (.@s = 0; .@s < .Sets; .@s++) {
+		for (.@a = 0; .@a < .@roster; .@a++) {
+			.@k = .@s * .@roster + .@a;
+			$@CrewNpc$[.@k] = duplicate("ExpCrewNpc", "guild_hall", .X[.@a], .Y[.@a], "Crew Member#" + .@k,
+				JOB_NOVICE, .@a < 6 ? 6 : 2, 0, 0);
+			cloakonnpc $@CrewNpc$[.@k];
+		}
+	}
+	end;
+
+OnPCLoadMapEvent:
+	callfunc "F_ExpHallShow";
+	end;
+}
+
+// F_ExpName <roster slot>: the adventurer's name, and their story's title once it's told.
+function	script	F_ExpName	{
+	.@a = getarg(0);
+	if (#ExpStory[.@a] < 3)
+		return #ExpName$[.@a];
+	return #ExpName$[.@a] + " " + getelementofarray(getvariableofnpc(.Title$, "Expedition Stories"), #ExpArc[.@a]);
+}
+
+// F_ExpChapterText <roster slot>, <chapter>: the chapter (1 to 3) of the adventurer's story.
+function	script	F_ExpChapterText	{
+	.@a = getarg(0);
+	return replacestr(getelementofarray(getvariableofnpc(.Story$, "Expedition Stories"), #ExpArc[.@a] * 3
+		+ getarg(1) - 1), "@", #ExpName$[.@a]);
+}
+
+// F_ExpStoryDue <roster slot>: whether the adventurer has reached a chapter of their story that isn't told yet.
+function	script	F_ExpStoryDue	{
+	.@a = getarg(0);
+	.@npc$ = "Expedition Table";
+	.@class = #ExpClass[.@a];
+	if (.@class == 0)
+		return 0;	// a Novice's story waits for a class
+	.@lv = getelementofarray(getvariableofnpc(.Base, .@npc$), .@class) != .@class ? 50 : #ExpLv[.@a];
+	return #ExpStory[.@a] < (.@lv >= 10) + (.@lv >= 25) + (.@lv >= 40);
+}
+
+// F_ExpChapter <roster slot>: tells the next chapter of the adventurer's story, choosing one of their first class's
+// stories at the first, and returns it. After the third, they stand in the hall.
+function	script	F_ExpChapter	{
+	.@a = getarg(0);
+	if (!#ExpArc[.@a])
+		#ExpArc[.@a] = (getelementofarray(getvariableofnpc(.Base, "Expedition Table"), #ExpClass[.@a]) - 1) * 2 + 1
+			+ rand(2);
+	#ExpStory[.@a]++;
+	if (#ExpStory[.@a] == 3)
+		callfunc "F_ExpHallShow";
+	return callfunc("F_ExpChapterText", .@a, #ExpStory[.@a]);
+}
+
+// F_ExpStories: the Expedition Table's stories, read again chapter by chapter.
+function	script	F_ExpStories	{
+	.@npc$ = "Expedition Table";
+	for (.@a = 0; .@a < getvariableofnpc(.Roster, .@npc$); .@a++) {
+		if (#ExpName$[.@a] != "" && #ExpStory[.@a]) {
+			.@who[.@n++] = .@a;
+			.@menu$ += callfunc("F_ExpName", .@a) + " (" + #ExpStory[.@a] + " of 3 chapters):";
+		}
+	}
+	mes "[Expedition Table]";
+	if (!.@n) {
+		mes "No stories yet. Adventurers tell theirs by the fire on missions, after levels 10, 25 and 40.";
+		return;
+	}
+	mes "Whose story?";
+	.@a = .@who[select(.@menu$) - 1];
+	for (.@c = 1; .@c <= #ExpStory[.@a]; .@c++) {
+		next;
+		mes "[" + callfunc("F_ExpName", .@a) + ", chapter " + .@c + "]";
+		mes callfunc("F_ExpChapterText", .@a, .@c);
+	}
+	return;
+}
+
+// F_ExpHallShow: when the attached player is in the Guild Hall, shows them their crew members whose stories are
+// told, from a set of the hall's NPCs that no other account there is using. With every set in use, they see none, and
+// an account with no such crew members doesn't take a set.
+function	script	F_ExpHallShow	{
+	if (strcharinfo(3) != "guild_hall")
+		return;
+	.@npc$ = "Expedition Table";
+	.@roster = getvariableofnpc(.Roster, .@npc$);
+	.@sets = getvariableofnpc(.Sets, "Expedition Stories");
+	for (.@a = 0; .@a < .@roster; .@a++)
+		.@told += #ExpName$[.@a] != "" && #ExpStory[.@a] >= 3;
+	if (!.@told)
+		return;
+	getmapunits(BL_PC, "guild_hall", .@here);	// the account ids of the players in the hall
+	.@s = inarray($@CrewAcc, getcharid(3));
+	for (.@t = 0; .@t < .@sets && .@s < 0; .@t++) {
+		if (!$@CrewAcc[.@t] || inarray(.@here, $@CrewAcc[.@t]) < 0)
+			.@s = .@t;
+	}
+	if (.@s < 0)
+		return;
+	$@CrewAcc[.@s] = getcharid(3);
+	for (.@a = 0; .@a < .@roster; .@a++) {
+		.@crew$ = $@CrewNpc$[.@s * .@roster + .@a];
+		if (#ExpName$[.@a] == "" || #ExpStory[.@a] < 3) {
+			cloakonnpcself .@crew$;
+			continue;
+		}
+		setnpcdisplay .@crew$, callfunc("F_ExpName", .@a),
+			getelementofarray(getvariableofnpc(.Sprite, .@npc$), #ExpClass[.@a]);
+		cloakoffnpcself .@crew$;
+	}
+	return;
+}
+
+// F_ExpLegendDue: the act whose legendary recruit the attached account may meet next, or 0: one it has mastered whose
+// legend hasn't joined and isn't already waiting.
+function	script	F_ExpLegendDue	{
+	for (.@act = 1; .@act <= 5; .@act++) {
+		if (#StarRegions >> .@act & 1 && !(#ExpLegend >> .@act & 1) && #ExpRecLegend[0] != .@act
+			&& #ExpRecLegend[1] != .@act)
+			return .@act;
+	}
+	return 0;
+}
+
+// F_ExpLegendJoin <roster slot>, <act>: makes the adventurer who just joined the act's legend, with a second trait and
+// the legend's story.
+function	script	F_ExpLegendJoin	{
+	.@a = getarg(0);
+	.@act = getarg(1);
+	do
+		#ExpTrait2[.@a] = rand(1, getarraysize(getvariableofnpc(.Trait$, "Expedition Table")) - 1);
+	while (#ExpTrait2[.@a] == #ExpTrait[.@a]);
+	#ExpArc[.@a] = 12 + .@act;
+	#ExpLegend |= 1 << .@act;
+	return;
+}

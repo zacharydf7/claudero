@@ -16,7 +16,8 @@
 //= higher for good, with a second trait, and the account gets 500 Legacy XP. Each class suits some regions and has a
 //= perk (.Perk$), and a second class keeps its first class's regions and perk. Each adventurer has a trait (.Trait$).
 //= Materials the hall doesn't take go to the bag, unless an Alchemist brews them into potions or a Merchant sells
-//= them. More adventurers are found in the world (expedition_recruits.txt).
+//= them. More adventurers are found in the world (expedition_recruits.txt), and each has a story to tell
+//= (expedition_stories.txt).
 //= Account variables: the roster by slot, #ExpName$ (empty for a free slot), #ExpClass, #ExpLv, #ExpXP, #ExpTrait,
 //= #ExpTrait2 (0 until they advance), #ExpBack (when an injury heals); the missions by slot, #ExpMRegion (the region
 //= + 1, 0 for none), #ExpMHours, #ExpMStart, #ExpMEnd, #ExpMCrew (the roster slots, a bit each) and #ExpMChance;
@@ -28,7 +29,7 @@ guild_hall,239,48,4	script	Expedition Table	4_BOARD3,{
 	mes "[Expedition Table]";
 	mes "Maps, supply crates and a duty roster. " + callfunc("F_ExpCrewLine");
 	next;
-	switch (select("Roster:Send an expedition:Missions:Reports:Leave")) {
+	switch (select("Roster:Send an expedition:Missions:Reports:Stories:Leave")) {
 	case 1:
 		callsub S_Roster;
 		break;
@@ -44,6 +45,9 @@ guild_hall,239,48,4	script	Expedition Table	4_BOARD3,{
 			mes "No reports yet.";
 		for (.@i = 0; .@i < 20 && #ExpReport$[.@i] != ""; .@i++)
 			mes #ExpReport$[.@i];
+		break;
+	case 5:
+		callfunc "F_ExpStories";
 		break;
 	}
 	close;
@@ -80,7 +84,7 @@ S_Roster:
 		next;
 		mes "[Expedition Table]";
 		mes #ExpName$[.@a] + " has reached level 50 and can advance: back to level 1, but " + .Advance
-			+ " levels stronger for good, with a second trait. Into which class?";
+			+ " levels stronger for good" + (#ExpTrait2[.@a] ? "" : ", with a second trait") + ". Into which class?";
 		.@menu$ = "";
 		.@n = 0;
 		for (.@c = 1; .@c < getarraysize(.Class$); .@c++) {
@@ -92,27 +96,32 @@ S_Roster:
 		.@s = select(.@menu$ + "Not yet");
 		if (.@s > .@n)
 			continue;
-		// Three traits to choose from, other than the one they have.
-		.@menu$ = "";
-		.@n = 0;
-		while (.@n < 3) {
-			.@t = rand(1, getarraysize(.Trait$) - 1);
-			if (.@t == #ExpTrait[.@a] || inarray(.@pick, .@t) >= 0)
-				continue;
-			.@pick[.@n++] = .@t;
-			.@menu$ += .Trait$[.@t] + " (" + .TraitText$[.@t] + "):";
+		// Three traits to choose from, other than the one they have. A legend (expedition_stories.txt) has two already.
+		if (!#ExpTrait2[.@a]) {
+			.@menu$ = "";
+			.@n = 0;
+			while (.@n < 3) {
+				.@t = rand(1, getarraysize(.Trait$) - 1);
+				if (.@t == #ExpTrait[.@a] || inarray(.@pick, .@t) >= 0)
+					continue;
+				.@pick[.@n++] = .@t;
+				.@menu$ += .Trait$[.@t] + " (" + .TraitText$[.@t] + "):";
+			}
+			next;
+			mes "[Expedition Table]";
+			mes "And which second trait?";
+			#ExpTrait2[.@a] = .@pick[select(.@menu$) - 1];
 		}
-		next;
-		mes "[Expedition Table]";
-		mes "And which second trait?";
-		#ExpTrait2[.@a] = .@pick[select(.@menu$) - 1];
 		#ExpClass[.@a] = .@next[.@s - 1];
 		#ExpLv[.@a] = 1;
 		#ExpXP[.@a] = 0;
 		deletearray .@pick;
 		mes callfunc("F_ExpLine", .@a) + ".";
 		callfunc "F_LegacyAddXP", 500, "an adventurer's advancement";
+		.@advanced = 1;
 	}
+	if (.@advanced)
+		callfunc "F_ExpHallShow";	// a new class's look for those standing in the hall
 	return;
 
 S_Send:
@@ -219,7 +228,7 @@ S_Missions:
 		}
 		.@any = 1;
 		.@left = #ExpMEnd[.@m] - gettimetick(2);
-		.@menu$ += .Region$[#ExpMRegion[.@m] - 1] + ": "
+		.@menu$ += .Region$[#ExpMRegion[.@m] - 1] + " - "
 			+ (.@left > 0 ? callfunc("Time2Str", #ExpMEnd[.@m]) + " left" : "back, collect") + ":";
 	}
 	if (!.@any) {
@@ -285,6 +294,9 @@ OnInit:
 	setarray .Class$, "Novice", "Swordsman", "Mage", "Archer", "Acolyte", "Thief", "Merchant", "Knight", "Crusader",
 		"Wizard", "Sage", "Hunter", "Bard", "Priest", "Monk", "Assassin", "Rogue", "Blacksmith", "Alchemist";
 	setarray .Base, 0, 1, 2, 3, 4, 5, 6, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6;
+	setarray .Sprite, JOB_NOVICE, JOB_SWORDMAN, JOB_MAGE, JOB_ARCHER, JOB_ACOLYTE, JOB_THIEF, JOB_MERCHANT, JOB_KNIGHT,
+		JOB_CRUSADER, JOB_WIZARD, JOB_SAGE, JOB_HUNTER, JOB_BARD, JOB_PRIEST, JOB_MONK, JOB_ASSASSIN, JOB_ROGUE,
+		JOB_BLACKSMITH, JOB_ALCHEMIST;
 	.Advance = 10;	// the effective levels a second class adds
 	setarray .Perk$, "25% more crew XP", "injuries heal twice as fast", "1 more bonus on gear", "20% more common "
 		+ "materials", "nobody on the crew gets injured", "50% more keys", "25% more materials, and sells what the "
@@ -370,27 +382,30 @@ function	script	F_ExpRecruit	{
 		#ExpTrait[.@a] = rand(1, getarraysize(getvariableofnpc(.Trait$, .@npc$)) - 1);
 		#ExpTrait2[.@a] = 0;
 		#ExpBack[.@a] = 0;
+		#ExpStory[.@a] = 0;
+		#ExpArc[.@a] = 0;
 		return .@a;
 	}
 	return -1;
 }
 
-// F_ExpLine <roster slot>: "<name>, level <level> <class>, <trait>{ and <second trait>}: <state>".
+// F_ExpLine <roster slot>: "<name>{ <title>}, level <level> <class>, <trait>{ and <second trait>} - <state>", with no
+// colon, so that it can be a menu entry.
 function	script	F_ExpLine	{
 	.@a = getarg(0);
 	.@npc$ = "Expedition Table";
-	.@line$ = #ExpName$[.@a] + ", level " + #ExpLv[.@a] + " "
+	.@line$ = callfunc("F_ExpName", .@a) + ", level " + #ExpLv[.@a] + " "
 		+ getelementofarray(getvariableofnpc(.Class$, .@npc$), #ExpClass[.@a]) + ", "
 		+ getelementofarray(getvariableofnpc(.Trait$, .@npc$), #ExpTrait[.@a])
 		+ (#ExpTrait2[.@a] ? " and " + getelementofarray(getvariableofnpc(.Trait$, .@npc$), #ExpTrait2[.@a]) : "");
 	.@m = callfunc("F_ExpOut", .@a);
 	if (.@m >= 0 && #ExpMEnd[.@m] <= gettimetick(2))
-		return .@line$ + ": back, report waiting";
+		return .@line$ + " - back, report waiting";
 	if (.@m >= 0)
-		return .@line$ + ": away, " + callfunc("Time2Str", #ExpMEnd[.@m]) + " left";
+		return .@line$ + " - away, " + callfunc("Time2Str", #ExpMEnd[.@m]) + " left";
 	if (#ExpBack[.@a] > gettimetick(2))
-		return .@line$ + ": injured, " + callfunc("Time2Str", #ExpBack[.@a]) + " left";
-	return .@line$ + ": ready";
+		return .@line$ + " - injured, " + callfunc("Time2Str", #ExpBack[.@a]) + " left";
+	return .@line$ + " - ready";
 }
 
 // F_ExpHas <roster slot>, <trait>: whether the adventurer has the trait, as their first or second.
@@ -500,7 +515,12 @@ function	script	F_ExpCollect	{
 	}
 	.@level = .@levels / .@n;
 	for (.@i = 0; .@i < .@n; .@i++)
-		.@names$ += (.@i == 0 ? "" : (.@i == .@n - 1 ? " and " : ", ")) + #ExpName$[.@crew[.@i]];
+		.@names$ += (.@i == 0 ? "" : (.@i == .@n - 1 ? " and " : ", ")) + callfunc("F_ExpName", .@crew[.@i]);
+	// Who on the crew has a chapter of their story due (expedition_stories.txt).
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (callfunc("F_ExpStoryDue", .@crew[.@i]))
+			.@due[.@dues++] = .@crew[.@i];	// a counter, as for .@crew
+	}
 	// The outcome: 3 great success, 2 success, 1 partial, 0 failure. Careful turns a failure into a partial.
 	.@roll = rand(100);
 	.@chance = #ExpMChance[.@m];
@@ -520,9 +540,13 @@ function	script	F_ExpCollect	{
 		if (.@hour >= 20 || .@hour < 6)
 			.@loot = .@loot * 120 / 100;	// Night Owl
 	}
-	// The event: always on a great success, which never brings an ambush or a lost fight.
+	// The event: always on a great success, which never brings an ambush or a lost fight. With a chapter due, it's the
+	// story half the time.
 	.@event = 0;
-	if (.@outcome == 3 || rand(100) < getelementofarray(getvariableofnpc(.EventChance, .@npc$), .@d)) {
+	.@eventful = .@outcome == 3 || rand(100) < getelementofarray(getvariableofnpc(.EventChance, .@npc$), .@d);
+	if (.@eventful && .@dues && rand(2))
+		.@event = 8;
+	else if (.@eventful) {
 		.@event = rand(1, 7);
 		while ((.@outcome == 3 && (.@event == 3 || (.@event == 2
 			&& .@level < getelementofarray(getvariableofnpc(.Level, .@npc$), .@r) + 5))) || (.@event == 7 && !.@bosses))
@@ -583,6 +607,15 @@ function	script	F_ExpCollect	{
 			.@report$ += " From a high ridge they saw " + getmonsterinfo(.@boss[.@b], MOB_NAME) + " in " + .@where$
 				+ ", near " + .@unit[UMOB_X] + ", " + .@unit[UMOB_Y] + ".";
 		break;
+	case 8:
+		.@teller = .@due[rand(.@dues)];
+		.@chapter$ = callfunc("F_ExpChapter", .@teller);
+		if (#ExpStory[.@teller] < 3)
+			.@report$ += " By the fire, " + #ExpName$[.@teller] + " told part of their story.";
+		else
+			.@report$ += " By the fire, " + #ExpName$[.@teller] + " told the end of their story, and is now known as "
+				+ callfunc("F_ExpName", .@teller) + ".";
+		break;
 	}
 	if (.@trait & 1 << 6)
 		.@scout = 1;	// Treasure Hunter
@@ -625,6 +658,8 @@ function	script	F_ExpCollect	{
 	#ExpReport$[0] = substr(.@report$, 0, min(getstrlen(.@report$), 250) - 1);	// an account string's limit
 	mes "[Expedition Table]";
 	mes .@report$;
+	if (.@chapter$ != "")
+		mes .@chapter$;
 	callfunc "F_ExpLoot", .@r, .@d, .@loot, .@class, .@trait, .@keys, .@gear, .@outcome >= 2;
 	if (.@scout)
 		callfunc "F_ExpScout", .@r;

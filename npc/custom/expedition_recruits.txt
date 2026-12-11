@@ -16,7 +16,10 @@
 //= Account variables, by recruit (0 and 1): #ExpRecMap$ (empty for none), #ExpRecEnd (when they leave), #ExpRecName$,
 //= #ExpRecClass, #ExpRecLv, #ExpRecRegion, #ExpRecTask (1 to 5, in the order above), #ExpRecX and #ExpRecY,
 //= #ExpRecItem and #ExpRecNeed (a Fetch's material and amount), #ExpRecWait (when a Riddle can be tried again) and
-//= #ExpRecDone (the task is done); #ExpRecDay, the day of the last roll; and #ExpLost, a lost traveler's region + 1.
+//= #ExpRecDone (the task is done), #ExpRecLegend (a legend's act, or 0); #ExpRecDay, the day of the last roll; and
+//= #ExpLost, a lost traveler's region + 1.
+//= Once the account has mastered an act, the next day's roll places its legend (expedition_stories.txt) in one of the
+//= act's regions, without the usual chance roll, and they ask for a duel.
 //= $ExpRecAcc and $ExpRecUntil, by map (F_StarAt), keep two accounts' recruits off the same map.
 //= Arrays that can hold region 0 or roster slot 0 are filled with counters, not getarraysize: an integer element set
 //= to 0 isn't stored, so it would drop out.
@@ -292,6 +295,7 @@ function	script	F_RecClear	{
 	#ExpRecMap$[.@i] = "";
 	#ExpRecDone[.@i] = 0;
 	#ExpRecWait[.@i] = 0;
+	#ExpRecLegend[.@i] = 0;
 	return;
 }
 
@@ -299,7 +303,6 @@ function	script	F_RecClear	{
 // the map they're on. The engine forgets a player's uncloaked NPCs when they leave a map, so this runs on every map
 // load (the act maps' loadevent mapflag).
 function	script	F_RecShow	{
-	setarray .@sprite, JOB_NOVICE, JOB_SWORDMAN, JOB_MAGE, JOB_ARCHER, JOB_ACOLYTE, JOB_THIEF, JOB_MERCHANT;
 	for (.@i = 0; .@i < 2; .@i++) {
 		if (#ExpRecMap$[.@i] == "")
 			continue;
@@ -312,7 +315,8 @@ function	script	F_RecShow	{
 		if (strcharinfo(3) != #ExpRecMap$[.@i] || (@RecFight$ == .@npc$ && @RecKind == 5))
 			continue;
 		movenpc .@npc$, #ExpRecX[.@i], #ExpRecY[.@i];
-		setnpcdisplay .@npc$, #ExpRecName$[.@i], .@sprite[#ExpRecClass[.@i]];
+		setnpcdisplay .@npc$, #ExpRecName$[.@i],
+			getelementofarray(getvariableofnpc(.Sprite, "Expedition Table"), #ExpRecClass[.@i]);
 		cloakoffnpcself .@npc$;
 	}
 	return;
@@ -340,7 +344,25 @@ function	script	F_RecDaily	{
 	// placed today, they're kept for the next roll.
 	if (#ExpLost && .@busy & 1 << #ExpLost - 1)
 		#ExpLost = 0;
-	// A lost traveler's region first, then the others that roll a recruit, in random order.
+	// A legend of a mastered act first, in one of the act's regions.
+	.@act = callfunc("F_ExpLegendDue");
+	if (.@act) {
+		for (.@r = 0; .@r < getarraysize(getvariableofnpc(.Region$, .@npc$)); .@r++) {
+			if (getelementofarray(getvariableofnpc(.Act, .@npc$), .@r) == .@act && callfunc("F_ExpOpen", .@r)
+				&& !(.@busy & 1 << .@r))
+				.@acts[.@actn++] = .@r;
+		}
+		while (.@actn > 0 && !.@placed) {
+			.@n = rand(.@actn);
+			if (callfunc("F_RecPlace", .@acts[.@n], .@act)) {
+				.@placed++;
+				.@busy |= 1 << .@acts[.@n];
+			}
+			.@actn--;
+			.@acts[.@n] = .@acts[.@actn];
+		}
+	}
+	// A lost traveler's region next, then the others that roll a recruit, in random order.
 	for (.@r = 0; .@r < getarraysize(getvariableofnpc(.Region$, .@npc$)); .@r++) {
 		if (!callfunc("F_ExpOpen", .@r) || .@busy & 1 << .@r)
 			continue;
@@ -364,11 +386,12 @@ function	script	F_RecDaily	{
 	return;
 }
 
-// F_RecPlace <region>: puts a recruit for the attached account on one of the region's maps, if one is free of other
-// accounts' recruits, and returns 1, or 0 if none is.
+// F_RecPlace <region>{, <act>}: puts a recruit for the attached account on one of the region's maps, if one is free of
+// other accounts' recruits, and returns 1, or 0 if none is. With an act, the recruit is that act's legend.
 function	script	F_RecPlace	{
 	.@npc$ = "Expedition Table";
 	.@r = getarg(0);
+	.@act = getarg(1, 0);
 	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, .@npc$), .@r), " ");
 	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
 		.@k = callfunc("F_StarAt", .@maps$[.@m]);
@@ -406,6 +429,12 @@ function	script	F_RecPlace	{
 		.@name$ = getelementofarray(getvariableofnpc(.Names$, .@npc$), rand(.@names));
 	while (inarray(#ExpName$, .@name$) >= 0 || #ExpRecName$[1 - .@i] == .@name$);
 	.@task = rand(1, 5);
+	if (.@act) {
+		.@lv = 1;
+		.@class = getelementofarray(getvariableofnpc(.LegendClass, "Expedition Stories"), .@act);
+		.@name$ = getelementofarray(getvariableofnpc(.LegendName$, "Expedition Stories"), .@act);
+		.@task = 5;	// a duel
+	}
 	if (.@task == 2) {
 		// A material the map's monsters drop, the most common ones first.
 		callfunc "F_RecMobs", .@map$, .@mobs;
@@ -438,10 +467,12 @@ function	script	F_RecPlace	{
 	#ExpRecY[.@i] = $@StarSpotY[.@at];
 	#ExpRecWait[.@i] = 0;
 	#ExpRecDone[.@i] = 0;
+	#ExpRecLegend[.@i] = .@act;
 	$ExpRecAcc[.@k] = getcharid(3);
 	$ExpRecUntil[.@k] = #ExpRecEnd[.@i];
-	dispbottom "An adventurer who might join your crew is waiting in " + $@StarNames$[.@k] + ", near "
-		+ #ExpRecX[.@i] + ", " + #ExpRecY[.@i] + ". They'll wait 4 hours. (@crew)";
+	dispbottom (.@act ? $@StarRegionName$[.@act] + "'s legend, " + .@name$ + ", is" : "An adventurer who might "
+		+ "join your crew is") + " waiting in " + $@StarNames$[.@k] + ", near " + #ExpRecX[.@i] + ", " + #ExpRecY[.@i]
+		+ ". They'll wait 4 hours. (@crew)";
 	callfunc "F_RecShow";
 	return 1;
 }
@@ -526,6 +557,8 @@ function	script	F_RecJoin	{
 		#ExpName$[.@pick[.@s - 1]] = "";
 	}
 	.@a = callfunc("F_ExpRecruit", #ExpRecClass[.@i], #ExpRecLv[.@i], #ExpRecName$[.@i]);
+	if (#ExpRecLegend[.@i])
+		callfunc "F_ExpLegendJoin", .@a, #ExpRecLegend[.@i];
 	mes "\"I'll see you at the Expedition Table in the Guild Hall.\"";
 	mes callfunc("F_ExpLine", .@a) + ", has joined your crew.";
 	callfunc "F_RecClear", .@i;
