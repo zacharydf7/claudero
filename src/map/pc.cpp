@@ -6297,7 +6297,7 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 
 	if (fitem->mob_id &&
 		(itemdb_search(fitem->item.nameid))->flag.broadcast &&
-		(!p || !(p->party.item&2)) // Somehow, if party's pickup distribution is 'Even Share', no announcemet
+		(!p || !(p->party.item&3)) // Somehow, if party's pickup distribution is 'Even Share', no announcemet
 		)
 		intif_broadcast_obtain_special_item(sd, fitem->item.nameid, fitem->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
 

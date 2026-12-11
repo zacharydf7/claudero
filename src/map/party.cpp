@@ -1309,7 +1309,8 @@ int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* 
 	TBL_PC* target = nullptr;
 	int32 i;
 
-	if (p && p->party.item&2 && (first_charid || !(battle_config.party_share_type&1))) {
+	// The client's party window offers item pickup sharing (1) but not distribution (2), so either one splits loot.
+	if (p && p->party.item&3 && (first_charid || !(battle_config.party_share_type&1))) {
 		//item distribution to party members.
 		if (battle_config.party_share_type&2) { // Round Robin
 			TBL_PC* psd;
