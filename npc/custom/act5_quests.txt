@@ -59,7 +59,8 @@ a5_camp,114,160,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 			next;
 			mes "[Skyward Seer]";
 			mes "A stone column on the ridge leads down to the Wyrm's Roost, where the dragons sleep. There are " +
-				"waypoint stones in every area, and any of them can take you back to the ones you found before.";
+				"waypoint stones in every area, and any of them can take you to the others you've found up here. Fall " +
+				"out there, or use a Butterfly Wing, and you'll come back to Skyreach.";
 			next;
 			break;
 		default:

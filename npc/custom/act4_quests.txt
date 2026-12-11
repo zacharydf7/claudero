@@ -61,7 +61,8 @@ a4_camp,220,180,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
 			next;
 			mes "[Lantern Warden]";
 			mes "The fields' southern roots climb back up to the jungle, if you ever miss the sun. There are " +
-				"waypoint stones in every area, and any of them can take you back to the ones you found before.";
+				"waypoint stones in every area, and any of them can take you to the others you've found below. Fall " +
+				"out there, or use a Butterfly Wing, and you'll come back to Lanternhold.";
 			next;
 			break;
 		default:

@@ -7,7 +7,8 @@
 //=   #A<act>Waypoints (new ones go at the end, so accounts keep the ones they found), and where travel to each lands
 //= The account remembers which of each act's areas it has reached, in #A<act>Reached (a bit for each area's index in
 //= $@A<act>Maps$), for the camps' gates into late areas (F_ActGate below).
-//= Every act map has the loadevent mapflag, for the OnPCLoadMapEvent below.
+//= Every act map has the loadevent mapflag, for the OnPCLoadMapEvent below, which also makes the act's camp the
+//= player's save point.
 //============================================================
 
 -	script	Acts	-1,{
@@ -26,6 +27,9 @@ OnPCLoadMapEvent:
 		.@i = callfunc("F_ActArea", .@act, .@map$);
 		if (.@i >= 0) {
 			setd "#A" + .@act + "Reached", getd("#A" + .@act + "Reached") | 1 << .@i;
+			// Dying or a Butterfly Wing anywhere in an act returns to its camp, by its waypoint (waypoint 0).
+			.@p$ = "$@A" + .@act;
+			savepoint getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
 			announce getd("$@A" + .@act + "Names$[" + .@i + "]") + callfunc("F_ActLevels", .@act, .@i), bc_self,
 				0xFFE070;
 			end;
@@ -100,50 +104,36 @@ function	script	F_ActLevels	{
 
 //===== Waypoints ============================================
 // Like Diablo 2's: walking up to a waypoint stone discovers it for the whole account (each act's camp is known once
-// the act is), and clicking any stone travels to any discovered one. Areas that suit the player's level come first,
-// from every act; each act's others are on a page of their own.
+// the act is), and clicking a stone travels to any discovered waypoint in the same act. The Caravan Masters
+// (act2.txt) travel between the acts' camps.
 
 -	script	Waypoint	-1,{
-	// Listing every act's waypoints loops over each act's areas, which takes more jumps than the engine allows in one
-	// script run (check_gotocount in conf/script_athena.conf).
-	freeloop(1);
 	.@id = atoi(strnpcinfo(2));
-	// The Guild Hall's stone (npc/custom/hall.txt), Waypoint#-1, can't be discovered; it only sends players to other
-	// waypoints.
-	if (.@id >= 0)
-		callsub S_Discover, .@id;
-	.@n = 0;
-	for (.@act = 1; .@act <= $@Acts; .@act++)
-		.@n += callfunc("F_Waypoints", .@act, 1, .@id, .@to, .@menu$, .@n);
-	.@acts = 0;
-	for (.@act = 1; .@act <= $@Acts; .@act++) {
-		if (getd("#A" + .@act + "Waypoints")) {
-			.@page[.@acts] = .@act;
-			.@menu$[.@n + .@acts] = "Act " + .@act + " (" + getd("$@A" + .@act + "Names$[0]") + " and beyond)";
-			.@acts++;
-		}
-	}
-	.@menu$[.@n + .@acts] = "Cancel";
 	mes "[Waypoint]";
+	// The Guild Hall's stone (npc/custom/hall.txt), Waypoint#-1, belongs to no act and can't be discovered: like the
+	// Caravan Masters, it rides to any open camp.
+	if (.@id < 0) {
+		mes "Where to?";
+		callfunc "F_CampsOpen";
+		callfunc "F_CampRide";
+	}
+	callsub S_Discover, .@id;
+	.@act = .@id / 100 + 1;
+	.@n = callfunc("F_Waypoints", .@act, .@id, .@to, .@menu$);
+	if (!.@n) {
+		mes "You haven't found any other waypoints in this act yet.";
+		close;
+	}
 	mes "Where to?";
+	.@menu$[.@n] = "Cancel";
 	.@pick = select(implode(.@menu$, ":")) - 1;
-	if (.@pick >= .@n && .@pick < .@n + .@acts) {
-		.@act = .@page[.@pick - .@n];
-		deletearray .@to;
-		deletearray .@menu$;
-		.@n = callfunc("F_Waypoints", .@act, -1, .@id, .@to, .@menu$, 0);
-		.@menu$[.@n] = "Cancel";
-		.@pick = select(implode(.@menu$, ":")) - 1;
-		if (.@pick >= .@n)
-			close;
-	}
+	if (.@pick >= .@n)
+		close;
 	close2;
-	if (.@pick < .@n) {
-		.@p$ = "$@A" + (.@to[.@pick] / 100 + 1);
-		.@w = .@to[.@pick] % 100;
-		warp getd(.@p$ + "WaypointMaps$[" + .@w + "]"), getd(.@p$ + "WaypointX[" + .@w + "]"),
-			getd(.@p$ + "WaypointY[" + .@w + "]");
-	}
+	.@p$ = "$@A" + .@act;
+	.@w = .@to[.@pick] % 100;
+	warp getd(.@p$ + "WaypointMaps$[" + .@w + "]"), getd(.@p$ + "WaypointX[" + .@w + "]"),
+		getd(.@p$ + "WaypointY[" + .@w + "]");
 	end;
 
 OnTouch:
@@ -151,7 +141,7 @@ OnTouch:
 	if (getd("#A" + (.@id / 100 + 1) + "Waypoints") & 1 << .@id % 100)
 		end;
 	callsub S_Discover, .@id;
-	dispbottom "Waypoint discovered: you can now travel here from any waypoint.";
+	dispbottom "Waypoint discovered: you can now travel here from any waypoint in this act.";
 	specialeffect2 EF_ANGEL2;
 	end;
 
@@ -167,10 +157,9 @@ S_Discover:
 	return;
 }
 
-// F_Waypoints <act>, <which>, <here>, <ids>, <names$>, <start>: fills the arrays from index <start> with the act's
-// discovered waypoints other than waypoint <here>, in the order of the act's areas, and returns how many. <which> is 1
-// for those whose area suits BaseLevel, or -1 for all. Each id is (act - 1) * 100 plus the waypoint's bit, as in the
-// stones' names: Waypoint#3 is Act 1's bit 3, and Waypoint#103 Act 2's.
+// F_Waypoints <act>, <here>, <ids>, <names$>: fills the arrays with the act's discovered waypoints other than waypoint
+// <here>, in the order of the act's areas, and returns how many. Each id is (act - 1) * 100 plus the waypoint's bit, as
+// in the stones' names: Waypoint#3 is Act 1's bit 3, and Waypoint#103 Act 2's.
 function	script	F_Waypoints	{
 	.@act = getarg(0);
 	.@p$ = "$@A" + .@act;
@@ -182,14 +171,10 @@ function	script	F_Waypoints	{
 			if (getd(.@p$ + "WaypointMaps$[" + .@i + "]") == .@map$)
 				.@w = .@i;
 		.@id = (.@act - 1) * 100 + .@w;
-		if (.@w < 0 || !(.@found & 1 << .@w) || .@id == getarg(2))
+		if (.@w < 0 || !(.@found & 1 << .@w) || .@id == getarg(1))
 			continue;
-		.@min = getd(.@p$ + "MinLevel[" + .@a + "]");
-		if (getarg(1) == 1 && !(.@min && BaseLevel >= .@min && BaseLevel <= getd(.@p$ + "MaxLevel[" + .@a + "]")))
-			continue;
-		set getelementofarray(getarg(3), getarg(5) + .@n), .@id;
-		set getelementofarray(getarg(4), getarg(5) + .@n), getd(.@p$ + "Names$[" + .@a + "]")
-			+ callfunc("F_ActLevels", .@act, .@a);
+		set getelementofarray(getarg(2), .@n), .@id;
+		set getelementofarray(getarg(3), .@n), getd(.@p$ + "Names$[" + .@a + "]") + callfunc("F_ActLevels", .@act, .@a);
 		.@n++;
 	}
 	return .@n;

@@ -54,8 +54,9 @@ a2_camp,352,216,4	script	Sheriff	4_M_COWRAIDERS1,{
 				"the Valley of Kings. The Valley's south road brings you straight back here.";
 			next;
 			mes "[Sheriff]";
-			mes "There are waypoint stones out here too, one in every area. Any of them can take you back to the " +
-				"ones you found in the woods.";
+			mes "There are waypoint stones out here too, one in every area, and any of them can take you to the " +
+				"others you've found in the desert. Fall out there, or use a Butterfly Wing, and you'll come back to " +
+				"Dunewatch.";
 			next;
 			break;
 		default:

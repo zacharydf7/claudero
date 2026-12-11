@@ -59,7 +59,8 @@ a3_camp,124,152,2	script	Shaman#a3	4_M_UMOLDMAN,{
 			next;
 			mes "[Shaman]";
 			mes "The great tree's roots go down from the north end of the village. There are waypoint stones out " +
-				"there too, one in every area, and any of them can take you back to the ones you found before.";
+				"there too, one in every area, and any of them can take you to the others you've found in the jungle. " +
+				"Fall out there, or use a Butterfly Wing, and you'll come back to Vinehaven.";
 			next;
 			break;
 		default:

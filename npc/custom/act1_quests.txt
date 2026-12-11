@@ -47,7 +47,7 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 		case 2:
 			mes "[Camp Elder]";
 			mes "Everything you need is around this plaza:";
-			mes "^0000FFKafra^000000: storage, and she'll make this camp your return point.";
+			mes "^0000FFKafra^000000: storage.";
 			mes "^0000FFHealer^000000: free healing.";
 			mes "^0000FFJob Master^000000: changes your job when you're ready.";
 			mes "^0000FFTool Dealer^000000: potions, wings and Magnifiers.";
@@ -63,8 +63,12 @@ a1_camp,62,126,4	script	Camp Elder	1_M_PAY_ELDER,{
 			next;
 			mes "[Camp Elder]";
 			mes "Stones like the one by the fire are waypoints. Walk up to one and you'll remember it, on every " +
-				"character you have, and any waypoint takes you to the others you've found. The ones that suit your " +
-				"level are listed first.";
+				"character you have, and any waypoint in these woods takes you to the others you've found here.";
+			next;
+			mes "[Camp Elder]";
+			mes "Fall out there, or crush a Butterfly Wing, and you'll wake up back here by the fire. Every camp " +
+				"does the same for its own lands, and once you've opened the way to another camp, the Caravan " +
+				"Master can take you there.";
 			next;
 			break;
 		case 4:
