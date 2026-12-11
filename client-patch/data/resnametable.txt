@@ -2451,7 +2451,6 @@ a1_fild03.rsw#pay_fild02.rsw#
 a1_fild03.gat#pay_fild02.gat#
 a1_fild03.gnd#pay_fild02.gnd#
 유저인터페이스\map\a1_fild03.bmp#유저인터페이스\map\pay_fild02.bmp#
-a1_fild04.rsw#pay_fild07.rsw#
 a1_fild04.gat#pay_fild07.gat#
 a1_fild04.gnd#pay_fild07.gnd#
 유저인터페이스\map\a1_fild04.bmp#유저인터페이스\map\pay_fild07.bmp#

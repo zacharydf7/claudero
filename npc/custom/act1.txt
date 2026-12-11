@@ -18,6 +18,7 @@ a1_fild02	mapflag	loadevent
 a1_den	mapflag	loadevent
 a1_fild03	mapflag	loadevent
 a1_fild04	mapflag	loadevent
+a1_fild04	mapflag	fog
 a1_dun01	mapflag	loadevent
 a1_dun02	mapflag	loadevent
 a1_dun03	mapflag	loadevent
@@ -109,11 +110,28 @@ a1_fild03,0,0	monster	Smokie	1056,25
 a1_fild03,0,0	monster	Bigfoot	1060,15
 a1_fild03,0,0	monster	Pack Leader	31002,1,1800000,600000
 
-// Haunted Woods (18-26)
-a1_fild04,0,0	monster	Elder Willow	1033,30
-a1_fild04,0,0	monster	Flora	1118,20
-a1_fild04,0,0	monster	Mantis	1139,20
-a1_fild04,0,0	monster	Smokie	1056,15
+// Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
+// (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a
+// small area. The last four are rare, on long respawns, and the Forest Wraiths keep to the deep woods.
+a1_fild04,0,0	monster	Withered Willow	31099,20
+a1_fild04,0,0	monster	Lost Woodsman	31100,18
+a1_fild04,115,284,5,5	monster	Grave Spore	31101,5
+a1_fild04,258,234,5,5	monster	Grave Spore	31101,5
+a1_fild04,186,274,5,5	monster	Grave Spore	31101,5
+a1_fild04,0,0	monster	Wisp	31102,14
+a1_fild04,151,99,6,6	monster	Ghost Wolf	31103,3
+a1_fild04,281,186,6,6	monster	Ghost Wolf	31103,3
+a1_fild04,347,347,6,6	monster	Ghost Wolf	31103,3
+a1_fild04,133,171,6,6	monster	Ghost Wolf	31103,3
+a1_fild04,0,0	monster	Pumpkin Wraith	31104,8
+a1_fild04,0,0	monster	Hollow Elder	31105,8
+a1_fild04,0,0	monster	Weeping Maiden	31106,6
+a1_fild04,0,0	monster	Jack-o'-Lurker	31107,5
+a1_fild04,0,0	monster	Hanging Tree	31108,4
+a1_fild04,0,0	monster	Lantern Ghost	31109,1,7200000,600000
+a1_fild04,0,0	monster	Night Mare	31110,2,1200000,600000
+a1_fild04,285,140,20,20	monster	Forest Wraith	31111,2,1200000,600000
+a1_fild04,0,0	monster	Wailing Banshee	31112,1,1800000,900000
 
 // Moonlit Hollows. The first floor, a flooded cave, is a swamp (16-24): official monsters of its level, swamp
 // monsters scaled down to it (db/import/mob_db.yml), and a Giant Dragonfly every 10 to 15 minutes.
@@ -159,7 +177,7 @@ OnInit:
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4";
 	// 0 for the camp, which has no monsters.
 	setarray $@A1MinLevel, 0, 1, 12, 15, 15, 18, 16, 28, 28, 32;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 26, 24, 29, 32, 36;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 25, 28, 24, 29, 32, 36;
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",

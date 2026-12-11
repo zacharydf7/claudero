@@ -416,3 +416,23 @@
 31096,Adventurer@AL_HOLYLIGHT,attack,156,1,1000,1000,4000,yes,target,always,0,,,,,,,
 31097,Adventurer@TF_POISON,attack,52,5,1500,0,4000,no,target,always,0,,,,,,,
 31098,Adventurer@MC_MAMMONITE,attack,42,5,1500,0,4000,no,target,always,0,,,,,,,
+
+// The Haunted Woods' monsters (npc/custom/act1.txt), with chat lines from mob_chat_db.yml.
+31100,Lost Woodsman@NPC_EMOTION,chase,197,1,700,0,20000,yes,self,always,0,1,,,,,,1001
+31100,Lost Woodsman@NPC_EMOTION,chase,197,1,500,0,20000,yes,self,always,0,1,,,,,,1002
+31100,Lost Woodsman@NPC_EMOTION,idle,197,1,200,0,30000,yes,self,always,0,1,,,,,,1003
+31101,Grave Spore@NPC_POISON,attack,176,2,1000,0,5000,no,target,always,0,,,,,,,
+31102,Wisp@TF_BACKSLIDING,attack,150,1,1000,0,5000,no,self,always,0,,,,,,,
+31103,Ghost Wolf@AS_CLOAKING,attack,135,1,500,0,5000,yes,self,always,0,,,,,,,
+31104,Pumpkin Wraith@NPC_EMOTION,attack,197,1,700,0,15000,yes,self,always,0,29,,,,,,1006
+31105,Hollow Elder@NPC_CURSEATTACK,attack,181,1,1000,800,5000,yes,target,always,0,,,,,,,
+31106,Weeping Maiden@NPC_EMOTION,chase,197,1,700,0,20000,yes,self,always,0,28,,,,,,1004
+31106,Weeping Maiden@NPC_EMOTION,idle,197,1,200,0,30000,yes,self,always,0,28,,,,,,1005
+31106,Weeping Maiden@NPC_ENERGYDRAIN,attack,200,1,1000,0,5000,no,target,always,0,,,,,,,
+31107,Jack-o'-Lurker@MG_FIREWALL,chase,18,3,500,1000,10000,yes,target,always,0,,,,,,,
+31107,Jack-o'-Lurker@MG_FIREWALL,attack,18,3,500,1000,10000,yes,target,always,0,,,,,,,
+31108,Hanging Tree@NPC_SUMMONSLAVE,any,196,3,10000,700,30000,no,self,slavele,0,31102,,,,,,
+31109,Lantern Ghost@AL_TELEPORT,attack,26,1,3000,0,5000,no,self,myhpltmaxrate,99,,,,,,,
+31109,Lantern Ghost@AL_TELEPORT,chase,26,1,3000,0,5000,yes,self,myhpltmaxrate,99,,,,,,,
+31112,Wailing Banshee@NPC_WIDESILENCE,attack,663,1,500,800,15000,no,self,always,0,,,,,,,1007
+31112,Wailing Banshee@NPC_WIDECURSE,attack,677,1,500,800,15000,no,self,always,0,,,,,,,1007

@@ -174,6 +174,14 @@ to the next, so a new player always knows where to go and never has to look up a
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
   Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
   Hollow to Wolfrun Hills.
+- The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
+  monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
+  someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging
+  Trees call them. Earth trees, Ghost spirits and Undead or Shadow corpses are mixed so that no one weapon element
+  answers everything. Four kinds of rare monster respawn slowly: two Night Mares, two Forest Wraiths in the deep
+  woods, the Wailing Banshee and the Lantern Ghost, which teleports away when hit and carries treasure. The woods'
+  trees drop Cursed Bark for the Guild Hall's Arcanum and its spirits Ectoplasm for the Alchemy Lab, and each of its
+  14 monsters has a card of its own.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
@@ -365,8 +373,9 @@ in depth; a few starting points:
 - Bestiary (npc/custom/bestiary.txt): an account-wide record of the monsters hunted, opened with @bestiary or from the
   Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps), studied at
   25 (stats, the HIT and FLEE it takes, drops over 1%) and mastered at 100 (every drop, +2% damage against it and 2
-  Marks); bosses at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks (50, 100 and 250
-  discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters.
+  Marks); bosses and rare spawns at 1, 3 and 10. Kills count for the whole party on the map. Milestones pay Marks
+  (50, 100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
+  monsters.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
   Album Keeper in each camp registers each card once per account and keeps it. Fourteen themed sets (Toy Factory, Poring
   Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim and one for each act) give

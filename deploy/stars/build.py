@@ -111,15 +111,17 @@ def main():
             continue
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             if m := bestiary.SPAWN.match(line):
-                spawns.setdefault(m[1], []).append((int(m[2]), int(m[3])))
+                # The Bestiary star doesn't count rare spawns.
+                spawns.setdefault(m[1], []).append((int(m[2]), int(m[3]), bestiary.is_rare(m)))
             elif m := PLACED.match(line):
                 placed.setdefault(m[1], []).append((int(m[2]), int(m[3])))
     is_boss = lambda i: bestiary.is_boss(mobs[i])
 
     rows, chests = [], []
     for name, title, region, waypoint in act_areas():
-        here = [(i, n) for i, n in spawns.get(name, []) if i in mobs and mobs[i].get('BaseExp', 0) > 0]
-        normal = list(dict.fromkeys(i for i, _ in here if not is_boss(i)))
+        here = [(i, n) for i, n, _ in spawns.get(name, []) if i in mobs and mobs[i].get('BaseExp', 0) > 0]
+        rare = {i for i, _, t in spawns.get(name, []) if t} - {i for i, _, t in spawns.get(name, []) if not t}
+        normal = list(dict.fromkeys(i for i, _ in here if not is_boss(i) and i not in rare))
         bosses = list(dict.fromkeys([i for i, _ in here if is_boss(i)] + SCRIPT_BOSSES.get(name, [])))
         hunt = min(500, 10 * sum(n for _, n in here))
         weights = [(mobs[i].get('Level', 1), n) for i, n in here if not is_boss(i)]

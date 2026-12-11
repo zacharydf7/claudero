@@ -300,7 +300,7 @@ OnInit:
 	setarray .Rune$, "Moon", "Root", "Fang", "Ash";
 	setarray .Goal$, "Hold the ward stone!", "Bring back " + .RelicCount + " relics!", "Light the braziers in order!",
 		"Kill the Rootmother!";
-	// Swamp Alligator, Viper, Parasite, Merman and Arclouze, and the Haunted Woods' Mantis
+	// Swamp Alligator, Viper, Parasite, Merman and Arclouze, and a Mantis
 	setarray .Swamp, 31007, 31008, 31009, 31010, 31011, 1139;
 	// Two kinds per wave: Arclouze and Viper, Parasite and Smokie, Alligator and Mantis, Merman and Elder Willow
 	setarray .WaveMob, 31011, 31008, 31009, 1056, 31007, 1139, 31010, 1033;

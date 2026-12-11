@@ -5471,6 +5471,17 @@ tbl_custom = {
 		costume = false
 	},
 	-- End of socketed armor.
+	[60025] = {
+		unidentifiedDisplayName = "Cursed Bark",
+		unidentifiedResourceName = "갈색뿌리",
+		unidentifiedDescriptionName = { "Bark peeled from a tree of the Haunted Woods, cold to the touch.", "The Guild Hall's Arcanum takes it as Supplies.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cursed Bark",
+		identifiedResourceName = "갈색뿌리",
+		identifiedDescriptionName = { "Bark peeled from a tree of the Haunted Woods, cold to the touch.", "The Guild Hall's Arcanum takes it as Supplies.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 }
 
 -- Table for Official Overrides
@@ -13767,6 +13778,174 @@ tbl_override = {
 			"Compound on:^6666CC Weapon^000000",
 			"Weight:^009900 1^000000"
 		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4786] = {
+		unidentifiedDisplayName = "Withered Willow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Withered Willow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4787] = {
+		unidentifiedDisplayName = "Lost Woodsman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Undead monsters -35%", "Max HP +300", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lost Woodsman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Undead monsters -35%", "Max HP +300", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4788] = {
+		unidentifiedDisplayName = "Grave Spore Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "15% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grave Spore Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "15% chance to Poison the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4789] = {
+		unidentifiedDisplayName = "Wisp Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +20", "Damage taken from Ghost attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wisp Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +20", "Damage taken from Ghost attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4790] = {
+		unidentifiedDisplayName = "Ghost Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Ghost monsters +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ghost Wolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Ghost monsters +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4791] = {
+		unidentifiedDisplayName = "Pumpkin Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pumpkin Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4792] = {
+		unidentifiedDisplayName = "Hollow Elder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "15% chance to Curse the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hollow Elder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "15% chance to Curse the target on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4793] = {
+		unidentifiedDisplayName = "Weeping Maiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +10%", "10% chance to drain 5% of damage dealt as SP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Weeping Maiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +10%", "10% chance to drain 5% of damage dealt as SP", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4794] = {
+		unidentifiedDisplayName = "Jack-o'-Lurker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Earth monsters +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Jack-o'-Lurker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Earth monsters +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4795] = {
+		unidentifiedDisplayName = "Hanging Tree Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Demon monsters -35%", "Max HP +300", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hanging Tree Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Demon monsters -35%", "Max HP +300", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4796] = {
+		unidentifiedDisplayName = "Lantern Ghost Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +5", "Perfect Dodge +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lantern Ghost Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +5", "Perfect Dodge +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4797] = {
+		unidentifiedDisplayName = "Night Mare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Night Mare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4798] = {
+		unidentifiedDisplayName = "Forest Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Forest Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4799] = {
+		unidentifiedDisplayName = "Wailing Banshee Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Silence and Curse +60%", "MDEF +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wailing Banshee Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Silence and Curse +60%", "MDEF +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

@@ -6,6 +6,8 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
 - conf/maps_custom.conf, the list of maps the map server loads (imported by conf/map_athena.conf)
 - the block between the markers in client-patch/data/resnametable.txt, which points the client at the original
   map's files (ground, cells, minimap), mapnametable.txt (the name shown) and mp3nametable.txt (the music)
+A copy that has its own client-patch/data/<map>.rsw uses that file instead of pointing at the original's.
+a1_fild04.rsw is pay_fild07.rsw with darker, blue-green diffuse and ambient light.
 """
 import struct
 from pathlib import Path
@@ -21,7 +23,7 @@ CLONES = [
     ("a1_fild02", "pay_fild01", "Spore Hollow", 143),  # Mother Earth (Dewata's jungle)
     ("a1_den", "orcsdun01", "Rotwood Den", 127),  # Mystic Haze (Manuk's fields)
     ("a1_fild03", "pay_fild02", "Wolfrun Hills", 179),  # Echoes of Nature
-    ("a1_fild04", "pay_fild07", "Haunted Woods", 161),  # Forest of Despair (Verus)
+    ("a1_fild04", "pay_fild07", "Haunted Woods", 84),  # Niflheim's theme
     # The Moonlit Hollows: a cave (Brasilis' waterfall caves) that leads down into a royal tomb (Luoyang's).
     ("a1_dun01", "bra_dun02", "Moonlit Hollows F1", None),
     ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", None),
@@ -154,7 +156,8 @@ def main():
     resources, names, songs = [], [], []
     for name, source, title, track in CLONES:
         for ext in ("rsw", "gat", "gnd"):
-            resources.append(f"{name}.{ext}#{source}.{ext}#")
+            if not (ext == "rsw" and (tables / f"{name}.rsw").exists()):
+                resources.append(f"{name}.{ext}#{source}.{ext}#")
         resources.append(f"{MINIMAP.format(name)}#{MINIMAP.format(source)}#")
         names.append(f"{name}.rsw#{title}#")
         if track is not None:

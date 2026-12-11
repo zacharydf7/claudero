@@ -352,3 +352,32 @@ Body:
     Sex: Female
     HairStyle: 2
     Weapon: Axe
+  # The Haunted Woods' monsters (mob_db.yml).
+  - Mob: A1_WITHERED_WILLOW
+    Sprite: WILOW
+  - Mob: A1_LOST_WOODSMAN
+    Sprite: ZOMBIE
+  - Mob: A1_GRAVE_SPORE
+    Sprite: POISON_SPORE
+  - Mob: A1_WISP
+    Sprite: WHISPER
+  - Mob: A1_GHOST_WOLF
+    Sprite: WOLF
+  - Mob: A1_PUMPKIN_WRAITH
+    Sprite: LUDE
+  - Mob: A1_HOLLOW_ELDER
+    Sprite: ELDER_WILOW
+  - Mob: A1_WEEPING_MAIDEN
+    Sprite: SOHEE
+  - Mob: A1_JACK_LURKER
+    Sprite: JAKK
+  - Mob: A1_HANGING_TREE
+    Sprite: GIBBET
+  - Mob: A1_LANTERN_GHOST
+    Sprite: GHOSTRING
+  - Mob: A1_NIGHT_MARE
+    Sprite: NIGHTMARE
+  - Mob: A1_FOREST_WRAITH
+    Sprite: WRAITH
+  - Mob: A1_WAILING_BANSHEE
+    Sprite: BANSHEE

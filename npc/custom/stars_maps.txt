@@ -30,7 +30,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[24], 277, 167, 34, 133; setarray $@StarSpotY[24], 110, 359, 190, 54; $@StarSpots[6] = 4;
 	$@StarMaps$[4] = "a1_fild04"; $@StarNames$[4] = "Haunted Woods";
 	$@StarRegion[4] = 1; $@StarHunt[4] = 500; $@StarTier[4] = 1;
-	$@StarMobs$[4] = " 1033 1118 1139 1056 ";
+	$@StarMobs$[4] = " 31099 31100 31101 31102 31103 31104 31105 31106 31107 31108 ";
 	$@StarChests[4] = 1;
 	setarray $@StarSpotX[32], 269, 77, 357, 61; setarray $@StarSpotY[32], 310, 99, 74, 340; $@StarSpots[8] = 4;
 	$@StarMaps$[5] = "a1_dun01"; $@StarNames$[5] = "Moonlit Hollows F1";

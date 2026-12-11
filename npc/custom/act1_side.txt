@@ -548,15 +548,15 @@ OnInit:
 	// counts, and the boss.
 	setarray .MarkLevel[1], 18, 45, 63, 77, 88;
 	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon", "A4Bell", "A5Signal";
-	// Elder Willows; Alligators; Seals; Ragged Zombies; Storm Harpies
-	setarray .Wave1$[1], "1033,6", "1271,5", "1317,6", "1865,6", "31034,5";
-	// Smokies and Mantises; Poison Toads and Droseras; Galapagos and Anolians; Zombie Slaughters and Veiled Mourners;
-	// Thundergoats and Gale Spirits
-	setarray .Wave2$[1], "1056,5,1139,2", "1402,4,1781,2", "1391,5,1206,2", "1864,4,31024,2",
+	// Lost Woodsman and Grave Spores; Alligators; Seals; Ragged Zombies; Storm Harpies
+	setarray .Wave1$[1], "31100,1,31101,2", "1271,5", "1317,6", "1865,6", "31034,5";
+	// Withered Willows and Wisps; Poison Toads and Droseras; Galapagos and Anolians; Zombie Slaughters and Veiled
+	// Mourners; Thundergoats and Gale Spirits
+	setarray .Wave2$[1], "31099,3,31102,2", "1402,4,1781,2", "1391,5,1206,2", "1864,4,31024,2",
 		"31035,4,31036,2";
-	// Mantises and Elder Willows; Parasites and Alligators; Permeters and Heaters; Banshees and Zombie Slaughters;
-	// Gale Spirits and Storm Harpies
-	setarray .Wave3$[1], "1139,4,1033,4", "1500,4,1271,3", "1314,4,1318,3", "1867,4,1864,3",
+	// Pumpkin Wraiths and Hollow Elders; Parasites and Alligators; Permeters and Heaters; Banshees and Zombie
+	// Slaughters; Gale Spirits and Storm Harpies
+	setarray .Wave3$[1], "31104,3,31105,2", "1500,4,1271,3", "1314,4,1318,3", "1867,4,1864,3",
 		"31036,4,31034,3";
 	// Grave Warden; Oasis Lurker; Tide Caller; Bellringer; Sky Wolf
 	setarray .Boss[1], 31082, 31085, 31087, 31089, 31091;
@@ -625,7 +625,7 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 		mes "Every hunter in Hunter's Rest wants a new bow, and I'm out of everything. Claws for the nocks, hide for " +
 			"the grips, resin for the glue.";
 		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from these hills, and 15 " +
-			getitemname(907) + " from the Elder Willows in the Haunted Woods. I pay well.";
+			getitemname(907) + " from the Hollow Elders in the Haunted Woods. I pay well.";
 		mes "^777777(Suits about level 20 to 26.)^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)

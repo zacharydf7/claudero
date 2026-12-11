@@ -980,6 +980,201 @@ Body:
     Flags:
       DropEffect: BLUE_PILLAR
 
+  # The Haunted Woods (npc/custom/act1.txt): Cursed Bark, a material its trees drop, and its monsters' cards. The
+  # cards use free official card IDs, since the card album and collections take only 4001 to 4999. Client names and
+  # descriptions are in client-patch/SystemEN/itemInfo_C.lua (tbl_override, since the client already has its own
+  # items at those IDs), card art in client-patch/data/num2cardillustnametable.txt and prefixes in
+  # cardprefixnametable.txt.
+  - Id: 60025
+    AegisName: Cursed_Bark
+    Name: Cursed Bark
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 4786
+    AegisName: Withered_Willow_Card
+    Name: Withered Willow Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bVit,2;
+  - Id: 4787
+    AegisName: Lost_Woodsman_Card
+    Name: Lost Woodsman Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Undead,35;
+      bonus bMaxHP,300;
+  - Id: 4788
+    AegisName: Grave_Spore_Card
+    Name: Grave Spore Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddEff,Eff_Poison,1500;
+  - Id: 4789
+    AegisName: Wisp_Card
+    Name: Wisp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,20;
+      bonus2 bSubEle,Ele_Ghost,15;
+  - Id: 4790
+    AegisName: Ghost_Wolf_Card
+    Name: Ghost Wolf Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Ghost,30;
+  - Id: 4791
+    AegisName: Pumpkin_Wraith_Card
+    Name: Pumpkin Wraith Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
+  - Id: 4792
+    AegisName: Hollow_Elder_Card
+    Name: Hollow Elder Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddEff,Eff_Curse,1500;
+  - Id: 4793
+    AegisName: Weeping_Maiden_Card
+    Name: Weeping Maiden Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxSPrate,10;
+      bonus2 bSPDrainRate,100,5;
+  - Id: 4794
+    AegisName: Jack_Lurker_Card
+    Name: Jack-o'-Lurker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Earth,30;
+  - Id: 4795
+    AegisName: Hanging_Tree_Card
+    Name: Hanging Tree Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Demon,35;
+      bonus bMaxHP,300;
+  - Id: 4796
+    AegisName: Lantern_Ghost_Card
+    Name: Lantern Ghost Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,5;
+      bonus bFlee2,5;
+  - Id: 4797
+    AegisName: Night_Mare_Card
+    Name: Night Mare Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bAspdRate,5;
+  - Id: 4798
+    AegisName: Forest_Wraith_Card
+    Name: Forest Wraith Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,10;
+  - Id: 4799
+    AegisName: Wailing_Banshee_Card
+    Name: Wailing Banshee Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Silence,6000;
+      bonus2 bResEff,Eff_Curse,6000;
+      bonus bMdef,5;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
