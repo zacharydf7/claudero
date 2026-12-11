@@ -1112,6 +1112,47 @@ OnLastBreath:
          'autobonus "{ bonus bMatkRate,10; }",50,6000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";'),
     ], [(6, 1, 2), (12, 5, 10), (21, 1, 3)], exclusive=True),
 
+    # Rotwood Den (npc/custom/act1.txt): its Brood Soldiers, Dead Delvers and Carrion Flies drop the first three, the
+    # Amber Egg Sac and the Delver Foreman one each, and the den's boss, the Brood Queen, drops the carapace.
+    Unique(61232, "Soldier's Mandible", 1207, 17, [], 'Snapped from a Brood Soldier, and still sharp enough to bite.', [
+        ('STR +1, ATK +5', 'bonus bStr,1; bonus bBaseAtk,5;'),
+        ('Damage against Small monsters +10%', 'bonus2 bAddSize,Size_Small,10;'),
+        ('Attacks have a 3% chance to bite through armor for 5 seconds: ignore the DEF of non-boss monsters',
+         'autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",30,5000,BF_WEAPON,'
+         '"{ specialeffect2 EF_POTION_BERSERK; }";'),
+    ], [(3, 1, 2), (17, 3, 6), (24, 1, 3)], exclusive=True),
+    Unique(61233, "Delver's Helm", 2226, 18, [], 'Its lamp still lights, though its owner never came out.', [
+        ('VIT +1, DEF +1', 'bonus bVit,1; bonus bDef,1;'),
+        ('Immune to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
+        ('When hit, 3% chance to flash the lamp and blind the attacker', 'bonus2 bAddEffWhenHit,Eff_Blind,300;'),
+    ], [(5, 1, 2), (1, 30, 60), (20, 1, 2)], exclusive=True),
+    Unique(61234, 'Carrion Treads', 2405, 20, [], 'They never walk past a meal.', [
+        ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
+        ('Damage taken from the Wind element -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('Kills have a 20% chance to feed: restore 3% of Max HP', None),
+    ], [(4, 1, 2), (22, 2, 4), (11, 5, 10)], kill='if (rand(100) < 20)\n\tpercentheal 3, 0;', exclusive=True),
+    Unique(61235, 'Amber Charm', 2605, 18, [], 'Something inside it is still waiting to hatch.', [
+        ('VIT +1, MDEF +2', 'bonus bVit,1; bonus bMdef,2;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('When hit, 3% chance to hatch a Brood Soldier that guards you for 20 seconds (one at a time)',
+         'autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 1, 2), (9, 1, 3), (21, 1, 3)],
+        event='callfunc "F_UniqueSummon", "@amberbrood", 1, 31145, 20000;', exclusive=True),
+    Unique(61236, "Foreman's Axe", 1301, 20, [], 'Notched from rock, not from fighting.', [
+        ('STR +2, ATK +5', 'bonus bStr,2; bonus bBaseAtk,5;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('Kills have a 5% chance to unearth Iron Ore, Coal or Rough Elunium', None),
+    ], [(3, 1, 2), (17, 3, 6), (18, 3, 6)],
+        kill='if (rand(100) < 5) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
+             '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;\n}', exclusive=True),
+    Unique(61237, "Brood Queen's Carapace", 2314, 22, [], 'The brood still answers to whoever wears it.', [
+        ('DEF +2, VIT +2', 'bonus bDef,2; bonus bVit,2;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Attacks have a 5% chance to call a Brood Worker that fights for you for 15 seconds (up to 2)',
+         'autobonus "{}",50,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)],
+        event='callfunc "F_UniqueSummon", "@queenbrood", 2, 31143, 15000;', exclusive=True),
+
     # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [
         ('AGI +1', 'bonus bAgi,1;'),

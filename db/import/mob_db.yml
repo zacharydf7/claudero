@@ -7765,6 +7765,8 @@ Body:
       - Item: Brood_Soldier_Card
         Rate: 1
         StealProtected: true
+      - Item: Soldiers_Mandible
+        Rate: 25
       - Item: Brood_Chitin
         Rate: 1500
   - Id: 31146
@@ -7863,6 +7865,8 @@ Body:
       - Item: Dead_Delver_Card
         Rate: 1
         StealProtected: true
+      - Item: Delvers_Helm
+        Rate: 25
       - Item: Lamp_Oil
         Rate: 1500
   - Id: 31148
@@ -7959,6 +7963,8 @@ Body:
       - Item: Carrion_Fly_Card
         Rate: 1
         StealProtected: true
+      - Item: Carrion_Treads
+        Rate: 25
       - Item: Carrion_Wing
         Rate: 1500
   # Rotwood Den's rare monsters and boss (npc/custom/act1.txt). The Amber Egg Sac carries treasure, cannot move and only
@@ -8013,6 +8019,8 @@ Body:
       - Item: Amber_Egg_Sac_Card
         Rate: 1
         StealProtected: true
+      - Item: Amber_Charm
+        Rate: 300
   - Id: 31151
     AegisName: A1_DELVER_FOREMAN
     Name: Delver Foreman
@@ -8063,6 +8071,8 @@ Body:
       - Item: Delver_Foreman_Card
         Rate: 1
         StealProtected: true
+      - Item: Foremans_Axe
+        Rate: 200
   - Id: 31152
     AegisName: A1_BROOD_QUEEN
     Name: Brood Queen
@@ -8112,3 +8122,5 @@ Body:
       - Item: Brood_Queen_Card
         Rate: 1
         StealProtected: true
+      - Item: Brood_Queens_Carapace
+        Rate: 1000

@@ -2405,6 +2405,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61232] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "³ªÀÌÇÁ",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Soldier's Mandible",
+		identifiedResourceName = "¸Á°í½´",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Snapped from a Brood Soldier, and still sharp enough to bite.", "^C47A00STR +1, ATK +5^000000", "^C47A00Damage against Small monsters +10%^000000", "^C47A00Attacks have a 3% chance to bite through armor for 5 seconds: ignore the DEF of non-boss monsters^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +3~6^000000", "^C47A00Critical +1~3^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 43^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 17^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 3,
+		ClassNum = 31,
+		costume = false
+	},
+	[61233] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Delver's Helm",
+		identifiedResourceName = "Ä¸",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Its lamp still lights, though its owner never came out.", "^C47A00VIT +1, DEF +1^000000", "^C47A00Immune to Blind^000000", "^C47A00When hit, 3% chance to flash the lamp and blind the attacker^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC Swordman, Archer, Merchant, and Thief Classes^000000" },
+		slotCount = 0,
+		ClassNum = 14,
+		costume = false
+	},
+	[61234] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Carrion Treads",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "They never walk past a meal.", "^C47A00AGI +1, FLEE +3^000000", "^C47A00Damage taken from the Wind element -10%^000000", "^C47A00Kills have a 20% chance to feed: restore 3% of Max HP^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +2~4^000000", "^C47A00Natural HP recovery +5~10%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61235] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Amber Charm",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Something inside it is still waiting to hatch.", "^C47A00VIT +1, MDEF +2^000000", "^C47A00Max HP +5%^000000", "^C47A00When hit, 3% chance to hatch a Brood Soldier that guards you for 20 seconds (one at a time)^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +1~3%^000000", "^C47A00MDEF +1~3^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 18^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61236] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "¾×½º",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Foreman's Axe",
+		identifiedResourceName = "¾×½º",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Notched from rock, not from fighting.", "^C47A00STR +2, ATK +5^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Kills have a 5% chance to unearth Iron Ore, Coal or Rough Elunium^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +3~6^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 38^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 20^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 6,
+		costume = false
+	},
+	[61237] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "¾Æ¸Ó",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Brood Queen's Carapace",
+		identifiedResourceName = "¸ÞÀÏ",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "The brood still answers to whoever wears it.", "^C47A00DEF +2, VIT +2^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00Attacks have a 5% chance to call a Brood Worker that fights for you for 15 seconds (up to 2)^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 330^000000", "Level Requirement:^009900 22^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61176] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "Ä¸",

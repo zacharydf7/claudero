@@ -7267,6 +7267,211 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61232
+    AegisName: Soldiers_Mandible
+    Name: Soldier's Mandible
+    Type: Weapon
+    SubType: Dagger
+    Buy: 2400
+    Weight: 600
+    Attack: 43
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 17
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1; bonus bBaseAtk,5;
+      bonus2 bAddSize,Size_Small,10;
+      autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",30,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61233
+    AegisName: Delvers_Helm
+    Name: Delver's Helm
+    Type: Armor
+    Buy: 12000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 14
+    EquipLevelMin: 18
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,1; bonus bDef,1;
+      bonus2 bResEff,Eff_Blind,10000;
+      bonus2 bAddEffWhenHit,Eff_Blind,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61234
+    AegisName: Carrion_Treads
+    Name: Carrion Treads
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1; bonus bFlee,3;
+      bonus2 bSubEle,Ele_Wind,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61235
+    AegisName: Amber_Charm
+    Name: Amber Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 18
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,1; bonus bMdef,2;
+      bonus bMaxHPrate,5;
+      autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61235; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61236
+    AegisName: Foremans_Axe
+    Name: Foreman's Axe
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 38
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 20
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,5;
+      bonus2 bAddRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61237
+    AegisName: Brood_Queens_Carapace
+    Name: Brood Queen's Carapace
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 8
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bVit,2;
+      bonus2 bSubRace,RC_Insect,10;
+      autobonus "{}",50,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61237; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61176
     AegisName: Ulles_Cap
     Name: Ulle's Cap
