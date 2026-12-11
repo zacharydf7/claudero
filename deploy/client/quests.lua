@@ -143,3 +143,33 @@ QuestInfoList[90404] = {
 	},
 	Summary = "Hall of the Slain"
 }
+
+-- The Christmas event (npc/custom/christmas.txt)
+QuestInfoList[90501] = {
+	Title = "The Stolen Presents",
+	Description = {
+		"Present Thieves have stolen the presents from Santa's sleigh and scattered into Lutie Snowfield, south of Lutie. Defeat 30 of them, then return to Santa Claus in Lutie."
+	},
+	Summary = "Lutie Snowfield"
+}
+QuestInfoList[90502] = {
+	Title = "The Toy Factory",
+	Description = {
+		"Something has gone wrong in the Toy Factory, north of Lutie, and its Myst Cases have come alive. Smash 20 of them, then return to Santa Claus in Lutie."
+	},
+	Summary = "Toy Factory"
+}
+QuestInfoList[90503] = {
+	Title = "The Stormy Knight",
+	Description = {
+		"The Stormy Knight has ridden out of the Toy Factory and roams Lutie Snowfield. Defeat him, then return to Santa Claus in Lutie."
+	},
+	Summary = "Lutie Snowfield"
+}
+QuestInfoList[90504] = {
+	Title = "Krampus",
+	Description = {
+		"Krampus is behind it all, and waits on the Toy Factory's second floor. Defeat him, then return to Santa Claus in Lutie."
+	},
+	Summary = "Toy Factory F2"
+}

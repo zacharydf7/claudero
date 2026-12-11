@@ -156,3 +156,24 @@ Body:
     Targets:
       - Mob: A5_VALKYRIE_QUEEN
         Count: 1
+  # The Christmas event (npc/custom/christmas.txt)
+  - Id: 90501
+    Title: The Stolen Presents
+    Targets:
+      - Mob: XM_PRESENT_THIEF
+        Count: 30
+  - Id: 90502
+    Title: The Toy Factory
+    Targets:
+      - Mob: XM_MYST_CASE
+        Count: 20
+  - Id: 90503
+    Title: The Stormy Knight
+    Targets:
+      - Mob: XM_STORMY_KNIGHT
+        Count: 1
+  - Id: 90504
+    Title: Krampus
+    Targets:
+      - Mob: XM_KRAMPUS
+        Count: 1

@@ -86,6 +86,11 @@ CLONES = [
     ("a5_tem03", "odin_tem03", "Allfather's Temple F3", None),
     ("a5_forge", "lhz_dun03", "Einherjar Forge", None),
     ("a5_dun04", "valkyrie", "Hall of the Slain", None),
+    # The Christmas event (npc/custom/christmas.txt): Lutie, its snowfield and the Toy Factory, with their own music.
+    ("xm_town", "xmas", "Lutie", None),
+    ("xm_fild01", "xmas_fild01", "Lutie Snowfield", None),
+    ("xm_toy01", "xmas_dun01", "Toy Factory F1", None),
+    ("xm_toy02", "xmas_dun02", "Toy Factory F2", None),
 ]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

@@ -3693,3 +3693,510 @@ Body:
         Rate: 3000
       - Item: Old_Card_Album
         Rate: 100
+  # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
+  # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml) and drops, plus Candy Canes.
+  - Id: 31056
+    AegisName: XM_SNOW_MARIN
+    Name: Snow Marin
+    Level: 40
+    Hp: 5200
+    BaseExp: 1500
+    JobExp: 975
+    Attack: 260
+    Attack2: 330
+    Defense: 10
+    MagicDefense: 20
+    Str: 30
+    Agi: 30
+    Vit: 30
+    Int: 30
+    Dex: 50
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Garlet
+        Rate: 3200
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Cold_Scroll_2_1
+        Rate: 100
+      - Item: Skyblue_Jewel
+        Rate: 40
+      - Item: Blue_Herb
+        Rate: 75
+      - Item: Candy
+        Rate: 350
+      - Item: Poring_Hat
+        Rate: 1
+      - Item: Marin_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31057
+    AegisName: XM_PRESENT_THIEF
+    Name: Present Thief
+    Level: 42
+    Hp: 5600
+    BaseExp: 1700
+    JobExp: 1105
+    Attack: 320
+    Attack2: 420
+    Defense: 15
+    MagicDefense: 10
+    Str: 45
+    Agi: 55
+    Vit: 30
+    Int: 20
+    Dex: 60
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 100
+    AttackDelay: 1120
+    AttackMotion: 620
+    ClientAttackMotion: 384
+    DamageMotion: 240
+    Ai: 01
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Packing_Ribbon
+        Rate: 550
+      - Item: Packing_Paper
+        Rate: 550
+      - Item: Oridecon_Stone
+        Rate: 43
+      - Item: Gift_Box
+        Rate: 10
+      - Item: Dirk_
+        Rate: 10
+      - Item: Buckler_
+        Rate: 5
+      - Item: Santa's_Hat
+        Rate: 10
+      - Item: Goblin_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31058
+    AegisName: XM_GINGERBREAD_MAN
+    Name: Gingerbread Man
+    Level: 43
+    Hp: 6000
+    BaseExp: 1900
+    JobExp: 1235
+    Attack: 330
+    Attack2: 420
+    Defense: 15
+    MagicDefense: 25
+    Str: 40
+    Agi: 50
+    Vit: 35
+    Int: 35
+    Dex: 60
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1036
+    AttackMotion: 936
+    ClientAttackMotion: 108
+    DamageMotion: 240
+    Ai: 03
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Well_Baked_Cookie
+        Rate: 1000
+      - Item: Candy_Striper
+        Rate: 150
+      - Item: Darkgreen_Dyestuffs
+        Rate: 1
+      - Item: Great_Chef_Orleans01
+        Rate: 50
+      - Item: Sandals_
+        Rate: 30
+      - Item: Holy_Scroll_1_3
+        Rate: 100
+      - Item: Candy
+        Rate: 320
+      - Item: Cookie_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31059
+    AegisName: XM_YETI
+    Name: Yeti
+    Level: 44
+    Hp: 8200
+    BaseExp: 2100
+    JobExp: 1365
+    Attack: 420
+    Attack2: 540
+    Defense: 20
+    MagicDefense: 10
+    Str: 60
+    Agi: 30
+    Vit: 55
+    Int: 15
+    Dex: 55
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 1260
+    AttackMotion: 192
+    ClientAttackMotion: 1092
+    DamageMotion: 192
+    Ai: 21
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Zargon
+        Rate: 750
+      - Item: White_Herb
+        Rate: 800
+      - Item: Feather
+        Rate: 1000
+      - Item: Panda_Cap
+        Rate: 1
+      - Item: Bear's_Foot
+        Rate: 5000
+      - Item: White_Jewel
+        Rate: 30
+      - Item: Elunium_Stone
+        Rate: 90
+      - Item: Sasquatch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31060
+    AegisName: XM_FROSTED_COOKIE
+    Name: Frosted Cookie
+    Level: 45
+    Hp: 6600
+    BaseExp: 2200
+    JobExp: 1430
+    Attack: 340
+    Attack2: 450
+    Defense: 12
+    MagicDefense: 50
+    Str: 35
+    Agi: 50
+    Vit: 40
+    Int: 60
+    Dex: 65
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1248
+    AttackMotion: 1248
+    ClientAttackMotion: 336
+    DamageMotion: 240
+    Ai: 17
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Well_Baked_Cookie
+        Rate: 1500
+      - Item: Scarlet_Jewel
+        Rate: 45
+      - Item: Zargon
+        Rate: 200
+      - Item: Hood_
+        Rate: 25
+      - Item: Gift_Box
+        Rate: 5
+      - Item: Cold_Scroll_1_3
+        Rate: 100
+      - Item: Red_Herb
+        Rate: 1700
+      - Item: Cookie_XMAS_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31061
+    AegisName: XM_MYST_CASE
+    Name: Myst Case
+    Level: 46
+    Hp: 7400
+    BaseExp: 2400
+    JobExp: 1560
+    Attack: 300
+    Attack2: 600
+    Defense: 15
+    MagicDefense: 20
+    Str: 55
+    Agi: 50
+    Vit: 45
+    Int: 40
+    Dex: 65
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 400
+    AttackDelay: 1248
+    AttackMotion: 1248
+    ClientAttackMotion: 432
+    DamageMotion: 432
+    Ai: 17
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Candy_Striper
+        Rate: 90
+      - Item: Zargon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 20
+      - Item: Piece_Of_Cake
+        Rate: 800
+      - Item: Scarlet_Jewel
+        Rate: 150
+      - Item: Crystal_Jewel_
+        Rate: 5
+      - Item: Candy
+        Rate: 340
+      - Item: Mystcase_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31062
+    AegisName: XM_TOY_SOLDIER
+    Name: Toy Soldier
+    Level: 48
+    Hp: 7800
+    BaseExp: 2700
+    JobExp: 1755
+    Attack: 420
+    Attack2: 560
+    Defense: 20
+    MagicDefense: 15
+    Str: 55
+    Agi: 60
+    Vit: 45
+    Int: 30
+    Dex: 80
+    Luk: 30
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 400
+    AttackDelay: 1296
+    AttackMotion: 1296
+    ClientAttackMotion: 1224
+    DamageMotion: 432
+    Ai: 05
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Manacles
+        Rate: 900
+      - Item: Holy_Bonnet
+        Rate: 2
+      - Item: Iron
+        Rate: 320
+      - Item: Rough_Wind
+        Rate: 5
+      - Item: Scell
+        Rate: 3500
+      - Item: Branch
+        Rate: 5
+      - Item: Oridecon_Stone
+        Rate: 87
+      - Item: Cruiser_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31063
+    AegisName: XM_CLOCKWORK_DOLL
+    Name: Clockwork Doll
+    Level: 49
+    Hp: 8200
+    BaseExp: 2900
+    JobExp: 1885
+    Attack: 430
+    Attack2: 580
+    Defense: 15
+    MagicDefense: 35
+    Str: 45
+    Agi: 60
+    Vit: 45
+    Int: 70
+    Dex: 80
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 672
+    AttackMotion: 672
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 600
+      - Item: Matchstick
+        Rate: 2500
+      - Item: Zargon
+        Rate: 750
+      - Item: Apple
+        Rate: 5500
+      - Item: Unripe_Apple
+        Rate: 40
+      - Item: Red_Muffler
+        Rate: 5
+      - Item: Yellow_Herb
+        Rate: 1300
+      - Item: Ragamuffin_Cape
+        Rate: 5
+      - Item: Chepet_Card
+        Rate: 1
+        StealProtected: true
+  # The Stormy Knight, the Toy Factory's own boss scaled down to ride Lutie's snowfield.
+  - Id: 31064
+    AegisName: XM_STORMY_KNIGHT
+    Name: Stormy Knight
+    Level: 48
+    Hp: 40000
+    BaseExp: 9000
+    JobExp: 6000
+    Attack: 500
+    Attack2: 700
+    Defense: 30
+    MagicDefense: 40
+    Str: 70
+    Agi: 60
+    Vit: 60
+    Int: 60
+    Dex: 85
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 468
+    AttackMotion: 468
+    ClientAttackMotion: 252
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Festive_Candy_Cane
+        Rate: 5000
+      - Item: Knight_Windstorm_Card
+        Rate: 100
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 500
+  # Krampus, the event boss: a scaled-down Baphomet waiting at the bottom of the Toy Factory with his Present
+  # Thieves. He always drops two horns, so both players of a pair get closer to his Bell (npc/custom/christmas.txt).
+  - Id: 31065
+    AegisName: XM_KRAMPUS
+    Name: Krampus
+    Level: 52
+    Hp: 75000
+    BaseExp: 15000
+    JobExp: 10000
+    MvpExp: 7500
+    Attack: 600
+    Attack2: 900
+    Defense: 30
+    MagicDefense: 40
+    Str: 80
+    Agi: 60
+    Vit: 70
+    Int: 70
+    Dex: 90
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 100
+    AttackDelay: 768
+    AttackMotion: 768
+    ClientAttackMotion: 600
+    DamageMotion: 576
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Gift_Box
+        Rate: 5000
+    Drops:
+      - Item: Krampuss_Bell
+        Rate: 1000
+      - Item: Krampus_Horn
+        Rate: 10000
+      - Item: Krampus_Horn
+        Rate: 10000
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 1500

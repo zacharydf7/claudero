@@ -271,3 +271,16 @@
 31055,Valkyrie Queen@WZ_VERMILION,attack,85,5,500,1500,20000,yes,target,myhpltmaxrate,50,,,,,,32,
 31055,Valkyrie Queen@HP_ASSUMPTIO,anytarget,361,3,10000,0,600000,yes,self,myhpltmaxrate,40,,,,,,,
 31055,Valkyrie Queen@NPC_POWERUP,anytarget,349,3,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,6,
+
+// The Christmas event's bosses (db/import/mob_db.yml). Neither teleports. Krampus calls his Present Thieves once at
+// spawn and once more at half HP.
+31064,Stormy Knight@NPC_WINDATTACK,attack,187,2,1000,500,5000,no,target,always,0,,,,,,6,
+31064,Stormy Knight@MG_FROSTDIVER,chase,15,5,1000,500,7000,no,target,always,0,,,,,,,
+31064,Stormy Knight@WZ_STORMGUST,attack,89,3,300,1500,25000,yes,target,always,0,,,,,,32,
+31064,Stormy Knight@NPC_POWERUP,anytarget,349,2,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,6,
+31065,Krampus@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,31057,,,,,,
+31065,Krampus@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31057,,,,,6,
+31065,Krampus@NPC_DARKNESSATTACK,attack,190,3,1000,500,5000,no,target,always,0,,,,,,6,
+31065,Krampus@NPC_STUNATTACK,attack,179,2,500,0,5000,no,target,always,0,,,,,,,
+31065,Krampus@MG_FROSTDIVER,chase,15,5,1000,500,7000,no,target,always,0,,,,,,,
+31065,Krampus@NPC_POWERUP,anytarget,349,2,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,6,

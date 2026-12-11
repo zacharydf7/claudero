@@ -301,6 +301,11 @@ OnNPCKillEvent:
 		if (rand(100) < 15)
 			callfunc "F_UniqueSummon", "@einherjar", 2, 31046, 30000;
 	}
+	// Krampus's Bell
+	if (isequipped(61191)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 5, .@x, .@y, 5, 4, killedgid;
+	}
 	// Moonlit Lady's Veil
 	if (isequipped(61178)) {
 		if (rand(100) < 15)
@@ -683,6 +688,7 @@ OnInit:
 	.Rolls$[61188] = "9 4 8 5 2 4 220 3 6";
 	.Rolls$[61189] = "20 3 6 21 3 6 159 5 10";
 	.Rolls$[61190] = "3 3 6 13 3 6 164 5 10";
+	.Rolls$[61191] = "7 1 3 10 3 6 22 3 6";
 	.Rolls$[61178] = "7 1 3 10 3 6 22 3 6";
 	.Rolls$[61176] = "4 1 3 7 1 3 22 3 6";
 	.Rolls$[61177] = "7 1 3 18 5 10 166 3 6";

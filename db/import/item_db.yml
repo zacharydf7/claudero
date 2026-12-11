@@ -891,6 +891,51 @@ Body:
       itemheal 0,rand(70,100);
       specialeffect2 EF_POTION5;
 
+  # The Christmas event (npc/custom/christmas.txt): Candy Canes, its currency, Krampus's Horns, which Santa Claus
+  # trades for Krampus's Bell, and costume hats, which show over the wearer's real headgear without taking its slot.
+  - Id: 60016
+    AegisName: Festive_Candy_Cane
+    Name: Candy Cane
+    Type: Etc
+    Weight: 0
+  - Id: 60021
+    AegisName: Krampus_Horn
+    Name: Krampus's Horn
+    Type: Etc
+    Weight: 1
+  - Id: 60017
+    AegisName: C_Santa_Hat
+    Name: Costume Santa Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    View: 20
+  - Id: 60018
+    AegisName: C_Antlers
+    Name: Costume Antlers
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    View: 71
+  - Id: 60019
+    AegisName: C_Snowman_Hat
+    Name: Costume Snowman Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    View: 616
+  - Id: 60020
+    AegisName: C_Rudolph_Santa_Hat
+    Name: Costume Rudolph Santa Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    View: 619
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.
@@ -5494,6 +5539,27 @@ Body:
       bonus bAtkRate,10;
       bonus2 bAddClass,Class_Boss,10;
       bonus3 bAutoSpell,"KN_BOWLINGBASH",5,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61191
+    AegisName: Krampuss_Bell
+    Name: Krampus's Bell
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    View: 135
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,1;
+      bonus bLuk,3;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
+      bonus2 bSubEle,Ele_Water,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

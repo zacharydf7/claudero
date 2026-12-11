@@ -2679,4 +2679,20 @@ a5_dun04.rsw#valkyrie.rsw#
 a5_dun04.gat#valkyrie.gat#
 a5_dun04.gnd#valkyrie.gnd#
 유저인터페이스\map\a5_dun04.bmp#유저인터페이스\map\valkyrie.bmp#
+xm_town.rsw#xmas.rsw#
+xm_town.gat#xmas.gat#
+xm_town.gnd#xmas.gnd#
+유저인터페이스\map\xm_town.bmp#유저인터페이스\map\xmas.bmp#
+xm_fild01.rsw#xmas_fild01.rsw#
+xm_fild01.gat#xmas_fild01.gat#
+xm_fild01.gnd#xmas_fild01.gnd#
+유저인터페이스\map\xm_fild01.bmp#유저인터페이스\map\xmas_fild01.bmp#
+xm_toy01.rsw#xmas_dun01.rsw#
+xm_toy01.gat#xmas_dun01.gat#
+xm_toy01.gnd#xmas_dun01.gnd#
+유저인터페이스\map\xm_toy01.bmp#유저인터페이스\map\xmas_dun01.bmp#
+xm_toy02.rsw#xmas_dun02.rsw#
+xm_toy02.gat#xmas_dun02.gat#
+xm_toy02.gnd#xmas_dun02.gnd#
+유저인터페이스\map\xm_toy02.bmp#유저인터페이스\map\xmas_dun02.bmp#
 // --- End of custom maps ---

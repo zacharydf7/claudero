@@ -239,3 +239,24 @@ Body:
     Sprite: DETALE
   - Mob: A5_VALKYRIE_QUEEN
     Sprite: RANDGRIS
+  # The Christmas event's monsters and bosses (mob_db.yml).
+  - Mob: XM_SNOW_MARIN
+    Sprite: MARIN
+  - Mob: XM_PRESENT_THIEF
+    Sprite: GOBLINE_XMAS
+  - Mob: XM_GINGERBREAD_MAN
+    Sprite: COOKIE
+  - Mob: XM_YETI
+    Sprite: SASQUATCH
+  - Mob: XM_FROSTED_COOKIE
+    Sprite: COOKIE_XMAS
+  - Mob: XM_MYST_CASE
+    Sprite: MYSTCASE
+  - Mob: XM_TOY_SOLDIER
+    Sprite: CRUISER
+  - Mob: XM_CLOCKWORK_DOLL
+    Sprite: CHEPET
+  - Mob: XM_STORMY_KNIGHT
+    Sprite: KNIGHT_OF_WINDSTORM
+  - Mob: XM_KRAMPUS
+    Sprite: BAPHOMET

@@ -182,6 +182,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60016] = {
+		unidentifiedDisplayName = "Candy Cane",
+		unidentifiedResourceName = "¸·´ë»çÅÁ",
+		unidentifiedDescriptionName = { "A striped candy cane from Lutie's Christmas.", "Santa Claus in Lutie trades gifts for them.", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Candy Cane",
+		identifiedResourceName = "¸·´ë»çÅÁ",
+		identifiedDescriptionName = { "A striped candy cane from Lutie's Christmas.", "Santa Claus in Lutie trades gifts for them.", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60021] = {
+		unidentifiedDisplayName = "Krampus's Horn",
+		unidentifiedResourceName = "¾Ç¸¶ÀÇ»Ô",
+		unidentifiedDescriptionName = { "A horn torn from Krampus.", "Santa Claus in Lutie trades Krampus's Bell for 5 of them.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Krampus's Horn",
+		identifiedResourceName = "¾Ç¸¶ÀÇ»Ô",
+		identifiedDescriptionName = { "A horn torn from Krampus.", "Santa Claus in Lutie trades Krampus's Bell for 5 of them.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60017] = {
+		unidentifiedDisplayName = "Costume Santa Hat",
+		unidentifiedResourceName = "»êÅ¸¸ðÀÚ",
+		unidentifiedDescriptionName = { "Santa Claus's own red hat, for those who saved Christmas.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Santa Hat",
+		identifiedResourceName = "»êÅ¸¸ðÀÚ",
+		identifiedDescriptionName = { "Santa Claus's own red hat, for those who saved Christmas.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 20,
+		costume = true
+	},
+	[60018] = {
+		unidentifiedDisplayName = "Costume Antlers",
+		unidentifiedResourceName = "»ç½¿»Ô",
+		unidentifiedDescriptionName = { "A pair of reindeer antlers, sold by Santa Claus in Lutie.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Antlers",
+		identifiedResourceName = "»ç½¿»Ô",
+		identifiedDescriptionName = { "A pair of reindeer antlers, sold by Santa Claus in Lutie.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 71,
+		costume = true
+	},
+	[60019] = {
+		unidentifiedDisplayName = "Costume Snowman Hat",
+		unidentifiedResourceName = "´«»ç¶÷¸ðÀÚ",
+		unidentifiedDescriptionName = { "A snowman to wear, sold by Santa Claus in Lutie.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Snowman Hat",
+		identifiedResourceName = "´«»ç¶÷¸ðÀÚ",
+		identifiedDescriptionName = { "A snowman to wear, sold by Santa Claus in Lutie.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 616,
+		costume = true
+	},
+	[60020] = {
+		unidentifiedDisplayName = "Costume Rudolph Santa Hat",
+		unidentifiedResourceName = "·çµ¹ÇÁ»êÅ¸¸ð",
+		unidentifiedDescriptionName = { "A reindeer's Santa hat, sold by Santa Claus in Lutie.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Rudolph Santa Hat",
+		identifiedResourceName = "·çµ¹ÇÁ»êÅ¸¸ð",
+		identifiedDescriptionName = { "A reindeer's Santa hat, sold by Santa Claus in Lutie.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 619,
+		costume = true
+	},
 	[61001] = {
 		unidentifiedDisplayName = "Unique Shoes",
 		unidentifiedResourceName = "½´Áî",
@@ -2029,6 +2095,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^C47A00Unique^000000", "It chose who fell, and it never chose wrong.", "^C47A00ATK +10%^000000", "^C47A00Damage against Boss monsters +10%^000000", "^C47A00Attacks have a 5% chance to cast Bowling Bash Lv 5 on the target^000000", "^C47A00Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 2)^000000", "^C47A00STR +3~6^000000", "^C47A00ATK +3~6%^000000", "^C47A00Critical damage +5~10%^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 180^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Knight, Crusader^000000" },
 		slotCount = 0,
 		ClassNum = 3,
+		costume = false
+	},
+	[61191] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^C47A00unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Krampus's Bell",
+		identifiedResourceName = "°í¾çÀÌ¹æ¿ï",
+		identifiedDescriptionName = { "^C47A00Unique^000000", "Naughty children hear it a moment too late.", "^C47A00LUK +3^000000", "^C47A00Damage against Demon monsters +10%^000000", "^C47A00Damage taken from the Water element -10%^000000", "^C47A00Kills have a 15% chance to ring the bell, casting Frost Diver Lv 5 on up to 4 monsters nearby^000000", "^C47A00DEX +1~3^000000", "^C47A00Max SP +3~6%^000000", "^C47A00FLEE +3~6^000000", "LUK +1", "Level Requirement:^009900 45^000000" },
+		slotCount = 0,
+		ClassNum = 135,
 		costume = false
 	},
 	[61178] = {

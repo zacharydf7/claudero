@@ -210,38 +210,15 @@ a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
 // previous act's last quest, for those who did so before the kill was counted.
 
 -	script	Caravan Master	-1,{
-	if (checkquest(90004) == 2)
-		#A2Open = 1;
-	if (checkquest(90104) == 2)
-		#A3Open = 1;
-	if (checkquest(90204) == 2)
-		#A4Open = 1;
-	if (checkquest(90304) == 2)
-		#A5Open = 1;
+	callfunc "F_CampsOpen";
 	mes "[Caravan Master]";
 	if (!#A2Open) {
 		mes "The caravan runs east across the desert to Dunewatch, but not while the Moonlit Lady's dead walk the " +
 			"roads. Put her down, and I'll take you.";
 		close;
 	}
-	// Each act's camp is its waypoint 0 (acts.txt). Hunter's Rest is always open, and each other camp once its act is
-	// open (#A<act>Open).
-	for (.@act = 1; .@act <= $@Acts; .@act++) {
-		if (getd("$@A" + .@act + "WaypointMaps$[0]") == strcharinfo(3) || (.@act > 1 && !getd("#A" + .@act + "Open")))
-			continue;
-		.@to[.@n] = .@act;
-		.@menu$[.@n] = "Ride to " + getd("$@A" + .@act + "Names$[0]");
-		.@n++;
-	}
-	.@menu$[.@n] = "Cancel";
 	mes "The caravan's ready to roll. Where to?";
-	.@pick = select(implode(.@menu$, ":")) - 1;
-	if (.@pick == .@n)
-		close;
-	close2;
-	.@p$ = "$@A" + .@to[.@pick];
-	warp getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
-	end;
+	callfunc "F_CampRide";
 }
 a1_camp,72,124,4	duplicate(Caravan Master)	Caravan Master#a1	4_M_DESERT
 a2_camp,350,200,0	duplicate(Caravan Master)	Caravan Master#a2	4_M_DESERT

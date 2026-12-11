@@ -1,0 +1,324 @@
+//===== Christmas ============================================
+//= A December event for about levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie in
+//= December, and the one in Lutie rides back, all year round, to any camp the account has opened, so nobody gets
+//= stuck. In December, Santa Claus gives four quests, hands out a daily present and trades the candy canes every
+//= event monster drops for costume hats and gifts. Krampus, at the bottom of the Toy Factory, drops his Bell, a unique,
+//= and always two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a few kills. The
+//= event's quest kills count for the whole party, and the Toy Factory album set (album.txt) counts double in December.
+//=
+//= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
+//= the monsters are clones in db/import/mob_db.yml, and the quests are in db/import/quest_db.yml.
+//============================================================
+
+xm_town	mapflag	town
+xm_town	mapflag	nobranch
+xm_town	mapflag	snow
+xm_fild01	mapflag	snow
+xm_town	mapflag	nomemo
+xm_fild01	mapflag	nomemo
+xm_toy01	mapflag	nomemo
+xm_toy02	mapflag	nomemo
+xm_town	mapflag	loadevent
+xm_fild01	mapflag	loadevent
+xm_toy01	mapflag	loadevent
+xm_toy02	mapflag	loadevent
+
+// Shows each event area's name and levels on entry, as Acts does for the act maps (acts.txt).
+-	script	Christmas	-1,{
+	end;
+
+OnInit:
+	setarray .Maps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
+	setarray .Names$, "Lutie", "Lutie Snowfield", "Toy Factory F1", "Toy Factory F2";
+	setarray .MinLevel, 0, 40, 43, 46;
+	setarray .MaxLevel, 0, 44, 46, 50;
+	end;
+
+OnPCLoadMapEvent:
+	.@map$ = strcharinfo(3);
+	if (.@map$ == @xmas_area$)
+		end;
+	@xmas_area$ = .@map$;
+	.@i = inarray(.Maps$, .@map$);
+	if (.@i < 0)
+		end;
+	.@levels$ = .MinLevel[.@i] ? "  (Level " + .MinLevel[.@i] + "-" + .MaxLevel[.@i] + ")" : "";
+	announce .Names$[.@i] + .@levels$, bc_self, 0xFFE070;
+	end;
+}
+
+//===== Warps ================================================
+// Each warp sits where the original map's own warp was. The Snowfield's south road to Aldebaran gets none.
+
+xm_town,149,41,0	warp	xm_town_fild01	8,1,xm_fild01,80,248
+xm_fild01,69,252,0	warp	xm_fild01_town	10,2,xm_town,149,44
+xm_fild01,90,252,0	warp	xm_fild01_town2	10,2,xm_town,149,44
+xm_town,143,314,0	warp	xm_town_toy01	1,1,xm_toy01,205,16
+xm_toy01,205,13,0	warp	xm_toy01_town	1,1,xm_town,143,311
+xm_toy01,129,130,0	warp	xm_toy01_toy02	1,1,xm_toy02,131,130
+xm_toy02,129,130,0	warp	xm_toy02_toy01	1,1,xm_toy01,132,130
+
+//===== Monsters =============================================
+
+xm_fild01,0,0	monster	Snow Marin	31056,40
+xm_fild01,0,0	monster	Present Thief	31057,40
+xm_fild01,0,0	monster	Yeti	31059,25
+xm_fild01,0,0	boss_monster	Stormy Knight	31064,1,1200000,600000
+xm_toy01,0,0	monster	Gingerbread Man	31058,40
+xm_toy01,0,0	monster	Frosted Cookie	31060,35
+xm_toy01,0,0	monster	Myst Case	31061,25
+xm_toy02,0,0	monster	Toy Soldier	31062,35
+xm_toy02,0,0	monster	Clockwork Doll	31063,30
+xm_toy02,0,0	monster	Myst Case	31061,25
+xm_toy02,225,215,10,10	boss_monster	Krampus	31065,1,1500000,300000
+
+//===== Sleigh Drivers =======================================
+// The camps' drivers ride to Lutie in December only. Lutie's driver rides to any camp the account has opened
+// (F_CampRide in acts.txt), in any month.
+
+-	script	Sleigh Driver	-1,{
+	mes "[Sleigh Driver]";
+	if (strcharinfo(3) != "xm_town") {
+		mes "Ho there! Santa's in Lutie for Christmas, and the snow's thick with trouble this year. He could use a " +
+			"hand. Hop in?";
+		next;
+		if (select("Ride to Lutie:Cancel") == 2)
+			close;
+		close2;
+		warp "xm_town", 150, 128;
+		end;
+	}
+	callfunc "F_CampsOpen";
+	mes "Heading home? The reindeer know every camp you do.";
+	callfunc "F_CampRide";
+
+OnInit:
+OnClock0000:
+	if (strnpcinfo(2) == "" || strnpcinfo(2) == "xm")
+		end;
+	if (gettime(DT_MONTH) == DECEMBER)
+		enablenpc strnpcinfo(0);
+	else
+		disablenpc strnpcinfo(0);
+	end;
+}
+a1_camp,76,124,4	duplicate(Sleigh Driver)	Sleigh Driver#a1	4_M_REINDEER
+a2_camp,346,200,0	duplicate(Sleigh Driver)	Sleigh Driver#a2	4_M_REINDEER
+a3_camp,123,90,4	duplicate(Sleigh Driver)	Sleigh Driver#a3	4_M_REINDEER
+a4_camp,190,182,4	duplicate(Sleigh Driver)	Sleigh Driver#a4	4_M_REINDEER
+a5_camp,90,160,4	duplicate(Sleigh Driver)	Sleigh Driver#a5	4_M_REINDEER
+xm_town,145,132,4	duplicate(Sleigh Driver)	Sleigh Driver#xm	4_M_REINDEER
+
+//===== Lutie ================================================
+
+xm_town,155,132,4	duplicate(Healer)	Healer#xm	909
+xm_town,158,128,4	duplicate(Tool Dealer#camp)	Tool Dealer#xm	53
+
+// Santa Claus gives the event's quests one after another, as the Camp Elder does Act 1's (act1_quests.txt), and
+// keeps the candy-cane shop, the daily present (#XmasPresent, the last day an account took one) and the Horn trade.
+xm_town,150,135,4	script	Santa Claus	4_M_SANTA,{
+	setarray .@quests, 90501, 90502, 90503, 90504;
+	setarray .@names$, "The Stolen Presents", "The Toy Factory", "The Stormy Knight", "Krampus";
+	mes "[Santa Claus]";
+	if (gettime(DT_MONTH) != DECEMBER) {
+		mes "Christmas is over for this year, and the elves are fast asleep. Come back in December!";
+		close;
+	}
+	// A finished quest is handed in first.
+	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
+		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
+			callsub S_Reward, .@q;
+			completequest .@quests[.@q];
+			close;
+		}
+	}
+	// The first quest this character hasn't finished. The script engine evaluates both sides of &&, so the index is
+	// checked on its own.
+	for (.@next = 0; .@next < getarraysize(.@quests); .@next++)
+		if (checkquest(.@quests[.@next]) != 2)
+			break;
+	if (.@next == 0 && checkquest(.@quests[0]) == -1) {
+		mes "Ho ho ho! Merry Christmas, " + strcharinfo(0) + ". You've come at a bad time, I'm afraid: this year " +
+			"somebody's trying very hard to cancel it.";
+		next;
+		mes "[Santa Claus]";
+		mes "Thieves in the snow, toys turned against us, and worse deeper in the factory. I could use a helper.";
+		next;
+	} else
+		mes "Merry Christmas, " + strcharinfo(0) + "!";
+	while (1) {
+		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
+		.@horns = countitem(60021);
+		.@trade$ = .@horns ? "Trade Krampus's Horns (" + .@horns + "/5)" : "";
+		switch (select(.@task$ + ":Daily present:Candy cane shop:" + .@trade$ + ":Leave")) {
+		case 1:
+			callsub S_Task, .@next;
+			close;
+		case 2:
+			mes "[Santa Claus]";
+			if (#XmasPresent == gettime(DT_YYYYMMDD)) {
+				mes "You've had today's present already. Come back tomorrow, and the day after, and the day " +
+					"after that!";
+				next;
+				break;
+			}
+			if (!checkweight(60016, 10, 644, 1)) {
+				mes "Your bag's too full for a present. Make some room first.";
+				next;
+				break;
+			}
+			#XmasPresent = gettime(DT_YYYYMMDD);
+			getitem 60016, 10;	// Candy Cane
+			getitem 644, 1;	// Gift Box
+			mes "Here's today's. One present a day for every helper's household, that's the rule.";
+			next;
+			break;
+		case 3:
+			callsub S_Shop;
+			break;
+		case 4:
+			callsub S_Horns;
+			break;
+		default:
+			close;
+		}
+		mes "[Santa Claus]";
+		mes "Anything else?";
+	}
+	end;
+
+// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
+// quest's ID comes from its index: the event's quests are numbered from 90501 in order.
+S_Task:
+	.@q = getarg(0);
+	.@quest = 90501 + .@q;
+	.@started = checkquest(.@quest) == 1;
+	mes "[Santa Claus]";
+	switch (.@q) {
+	case 0:
+		mes "Goblins in Christmas hats have been carrying the presents off into the snowfield south of town. Teach " +
+			"thirty of those Present Thieves a lesson.";
+		mes "^777777(Suits about level 40 to 44.)^000000";
+		break;
+	case 1:
+		mes "The Toy Factory at the north end of town has gone wrong. The gift boxes have started walking about and " +
+			"biting the elves. Break twenty Myst Cases on either floor.";
+		mes "^777777(Suits about level 43 to 48.)^000000";
+		break;
+	case 2:
+		mes "A knight made of storm wind rides the snowfield now, freezing anyone he finds. Somebody sent him to " +
+			"keep my helpers away. Bring him down.";
+		mes "^777777(Suits about level 45 to 48. Better with a friend.)^000000";
+		break;
+	case 3:
+		mes "Now I know who's behind it all. Krampus has moved into the factory's second floor and wants Christmas " +
+			"for himself. Ring his bell for good.";
+		mes "^777777(Suits about level 48 to 50. Bring a friend.)^000000";
+		break;
+	}
+	if (.@started) {
+		next;
+		mes "[Santa Claus]";
+		mes "Come back to me when it's done. The quest window (Alt+U) shows how far you've got.";
+		return;
+	}
+	next;
+	if (select("I'll do it:Not yet") == 2)
+		return;
+	setquest .@quest;
+	mes "[Santa Claus]";
+	mes "Wonderful! Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
+	return;
+
+// S_Reward <index>: rewards the player for finishing quest <index>.
+S_Reward:
+	switch (getarg(0)) {
+	case 0:
+		mes "Every present back under the tree! Have a few candy canes, and spend them well.";
+		getexp 30000, 20000;
+		getitem 60016, 20;	// Candy Cane
+		break;
+	case 1:
+		mes "The elves can go back to work. Here, one of the special presents.";
+		getexp 40000, 27000;
+		getitem 60016, 20;	// Candy Cane
+		callfunc "F_QuestReward", 35, 50;
+		break;
+	case 2:
+		mes "The storm's blown out. Take this; it was meant for a very good child, and you've been very good.";
+		getexp 50000, 35000;
+		getitem 60016, 30;	// Candy Cane
+		callfunc "F_QuestReward", 40, 55, true;
+		break;
+	case 3:
+		mes "Krampus, beaten! Christmas is saved, and you've earned a hat like mine.";
+		getexp 70000, 48000;
+		getitem 60016, 50;	// Candy Cane
+		getitem 60017, 1;	// Costume Santa Hat
+		announce strcharinfo(0) + " has beaten Krampus and saved Christmas in Lutie!", bc_all, 0xFFE070;
+		break;
+	}
+	return;
+
+// S_Shop: trades candy canes for costume hats and gifts.
+S_Shop:
+	setarray .@items, 60018, 60019, 60020, 0, 644;
+	setarray .@costs, 60, 100, 100, 40, 5;
+	setarray .@names$, "Costume Antlers", "Costume Snowman Hat", "Costume Rudolph Santa Hat",
+		"Santa's Gift (a unique)", "Gift Box";
+	.@canes = countitem(60016);
+	for (.@i = 0; .@i < getarraysize(.@items); .@i++)
+		.@menu$[.@i] = .@names$[.@i] + " - " + .@costs[.@i] + " canes";
+	.@menu$[.@i] = "Cancel";
+	mes "[Santa Claus]";
+	mes "You have " + .@canes + " candy canes. What would you like?";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == getarraysize(.@items))
+		return;
+	mes "[Santa Claus]";
+	if (.@canes < .@costs[.@pick]) {
+		mes "That one takes " + .@costs[.@pick] + " candy canes. Keep at it!";
+		next;
+		return;
+	}
+	delitem 60016, .@costs[.@pick];
+	if (.@items[.@pick])
+		getitem .@items[.@pick], 1;
+	else
+		callfunc "F_QuestReward", 35, 55;
+	mes "There you are. Merry Christmas!";
+	next;
+	return;
+
+// S_Horns: trades five of Krampus's Horns for his Bell.
+S_Horns:
+	mes "[Santa Claus]";
+	if (countitem(60021) < 5) {
+		mes "Krampus's Horns! Bring me five and I'll trade you his Bell for them. It's not much use to him now.";
+		next;
+		return;
+	}
+	mes "Five Horns? Then the Bell is yours.";
+	next;
+	if (select("Trade five Horns for Krampus's Bell:Not yet") == 2)
+		return;
+	delitem 60021, 5;
+	callfunc "F_GetUnique", 61191;
+	mes "[Santa Claus]";
+	mes "Mind you don't ring it indoors.";
+	next;
+	return;
+
+// A "?" over Santa when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
+// up, as over the Camp Elder.
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"(checkquest(90501) == 1 && checkquest(90501, HUNTING) == 2) || " +
+		"(checkquest(90502) == 1 && checkquest(90502, HUNTING) == 2) || " +
+		"(checkquest(90503) == 1 && checkquest(90503, HUNTING) == 2) || " +
+		"(checkquest(90504) == 1 && checkquest(90504, HUNTING) == 2)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW,
+		"checkquest(90501) == -1 || (checkquest(90501) == 2 && checkquest(90502) == -1) || " +
+		"(checkquest(90502) == 2 && checkquest(90503) == -1) || (checkquest(90503) == 2 && checkquest(90504) == -1)";
+	end;
+}

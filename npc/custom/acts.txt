@@ -43,6 +43,41 @@ function	script	F_ActArea	{
 	return -1;
 }
 
+// F_CampsOpen: opens each camp for the account once this character has finished the previous act's last quest. It
+// catches players who finished it before the boss kill that opens the camp was counted (see the Caravan Master in
+// act2.txt).
+function	script	F_CampsOpen	{
+	if (checkquest(90004) == 2)
+		#A2Open = 1;
+	if (checkquest(90104) == 2)
+		#A3Open = 1;
+	if (checkquest(90204) == 2)
+		#A4Open = 1;
+	if (checkquest(90304) == 2)
+		#A5Open = 1;
+	return;
+}
+
+// F_CampRide: offers a ride to every camp except the one the player is in (Hunter's Rest always, each other camp once
+// its act is open, #A<act>Open) and warps to the one picked. Each act's camp is its waypoint 0.
+function	script	F_CampRide	{
+	for (.@act = 1; .@act <= $@Acts; .@act++) {
+		if (getd("$@A" + .@act + "WaypointMaps$[0]") == strcharinfo(3) || (.@act > 1 && !getd("#A" + .@act + "Open")))
+			continue;
+		.@to[.@n] = .@act;
+		.@menu$[.@n] = "Ride to " + getd("$@A" + .@act + "Names$[0]");
+		.@n++;
+	}
+	.@menu$[.@n] = "Cancel";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == .@n)
+		close;
+	close2;
+	.@p$ = "$@A" + .@to[.@pick];
+	warp getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
+	end;
+}
+
 // F_ActGate <act>, "<map>", <x>, <y>: warps to the act's area on <map> once the account has reached it, or else says
 // where the gate leads. A camp's gate into a late area is a shortcut back there, not a way to skip the act.
 function	script	F_ActGate	{

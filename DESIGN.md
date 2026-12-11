@@ -209,6 +209,14 @@ to the next, so a new player always knows where to go and never has to look up a
   bosses, each dropping a unique of its own: Stormwing for a unique, Rimefang for a skill point, the Elder Wyrm for a
   set item, and the Valkyrie Queen.
 
+## Events
+
+- Christmas runs through December for levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to
+  Lutie, where Santa Claus gives four quests: the Present Thieves in the snowfield, the Myst Cases of the Toy Factory,
+  the Stormy Knight and Krampus. Every event monster drops candy canes, which Santa trades for costume hats and random
+  uniques, and he hands out a daily present. Krampus drops his Bell, a unique, and always two of his Horns; five
+  Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for beating Krampus.
+
 ## Direction
 
 - ARPG ideas in the spirit of Diablo 2 are welcome: random affixes on drops, elite and champion monsters, uniques

@@ -1406,4 +1406,8 @@ a5_tem02.rsw#Allfather's Temple F2#
 a5_tem03.rsw#Allfather's Temple F3#
 a5_forge.rsw#Einherjar Forge#
 a5_dun04.rsw#Hall of the Slain#
+xm_town.rsw#Lutie#
+xm_fild01.rsw#Lutie Snowfield#
+xm_toy01.rsw#Toy Factory F1#
+xm_toy02.rsw#Toy Factory F2#
 // --- End of custom maps ---
