@@ -5268,8 +5268,8 @@ Example to get Crimson Weapon with Ghost property:
 
 ---------------------------------------
 
-*makeitem <item id>,<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>}};
-*makeitem "<item name>",<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>}};
+*makeitem <item id>,<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
+*makeitem "<item name>",<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
 
 This command will create an item on the specified cell of a map.
 
@@ -5284,15 +5284,18 @@ If <canShowEffect> flag is set to true, it will show a pillar effect on the grou
 If <owner char id> is given, the item is that character's personal loot: no one else can pick it up until
 'personal_loot_time' (conf/battle/party.conf) has passed, except members of the owner's party when that party shares
 item pickup. makeitem2, makeitem3 and makeitem4 take it after <canShowEffect> too.
+<drop rate> is the item's chance to drop, out of 10000. If it's under 100 (1%), whoever gets the item is told
+about it when they've turned on @rareloot (npc/custom/commands.txt). Leaving it out or passing 0 means it never
+counts as rare. makeitem2, makeitem3 and makeitem4 take it after <owner char id>.
 
 ---------------------------------------
 
-*makeitem2 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>{,<canShowEffect>{,<owner char id>}};
-*makeitem2 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>{,<canShowEffect>{,<owner char id>}};
-*makeitem3 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>}};
-*makeitem3 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>}};
-*makeitem4 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<grade>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>}};
-*makeitem4 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<grade>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>}};
+*makeitem2 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
+*makeitem2 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
+*makeitem3 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
+*makeitem3 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
+*makeitem4 <item id>,<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<grade>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
+*makeitem4 "<item name>",<amount>,"<map name>",<X>,<Y>,<identify>,<refine>,<attribute>,<card1>,<card2>,<card3>,<card4>,<grade>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>{,<owner char id>{,<drop rate>}}};
 
 This command will create an item on the specified cell of a map. See 'makeitem' for
 further details.

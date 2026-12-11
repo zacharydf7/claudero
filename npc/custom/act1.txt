@@ -214,7 +214,7 @@ OnNPCKillEvent:
 		deletearray .@value;
 		callfunc "F_RollUnique", 61177, .@id, .@value;
 		makeitem3 61177, 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y], 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true,
-			getcharid(0);
+			getcharid(0), .BowChance;
 		announce strcharinfo(0) + " found a unique item: " + getitemname(61177) + "!", bc_all, 0xFFAA00;
 	}
 	attachrid .@aids[0];

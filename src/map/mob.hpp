@@ -273,6 +273,7 @@ struct spawn_info {
 struct s_mob_lootitem {
 	struct item item;	   ///< Item info
 	uint16 mob_id; ///< ID of monster that dropped the item
+	uint32 drop_rate; ///< Its chance to drop (flooritem_data::drop_rate)
 };
 
 /// Struct for monster's drop item
@@ -516,6 +517,7 @@ struct s_item_drop{
 	uint16 mob_id;
 	enum bl_type src_type;
 	int32 owner; ///< Char ID of the party member this personal loot is for (personal_loot_time), or 0
+	uint32 drop_rate; ///< Its chance to drop (flooritem_data::drop_rate)
 };
 
 struct s_item_drop_list{

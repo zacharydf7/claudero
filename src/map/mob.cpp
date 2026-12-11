@@ -2339,6 +2339,7 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 		if (md->lootitem_count < LOOTITEM_SIZE) {
 			memcpy (&md->lootitems[md->lootitem_count].item, &fitem->item, sizeof(md->lootitems[0].item));
 			md->lootitems[md->lootitem_count].mob_id = fitem->mob_id;
+			md->lootitems[md->lootitem_count].drop_rate = fitem->drop_rate;
 			md->lootitem_count++;
 		} else {	//Destroy first looted item...
 			if (md->lootitems[0].item.card[0] == CARD0_PET)
@@ -2346,6 +2347,7 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 			memmove(&md->lootitems[0], &md->lootitems[1], (LOOTITEM_SIZE-1)*sizeof(md->lootitems[0]));
 			memcpy (&md->lootitems[LOOTITEM_SIZE-1].item, &fitem->item, sizeof(md->lootitems[0].item));
 			md->lootitems[LOOTITEM_SIZE-1].mob_id = fitem->mob_id;
+			md->lootitems[LOOTITEM_SIZE-1].drop_rate = fitem->drop_rate;
 		}
 
 		if (pcdb_checkid(md->vd->look[LOOK_BASE]))
@@ -2726,6 +2728,7 @@ static std::shared_ptr<s_item_drop> mob_setdropitem( const std::shared_ptr<s_mob
 	drop->item_data.identify = itemdb_isidentified( mobdrop->nameid );
 	mob_setdropitem_option( drop->item_data, mobdrop );
 	drop->mob_id = mob_id;
+	drop->drop_rate = mobdrop->rate;
 
 	return drop;
 }
@@ -2744,6 +2747,7 @@ static std::shared_ptr<s_item_drop> mob_setlootitem( s_mob_lootitem& item, uint1
 	 * 2. The mob_id becomes the last looter, instead of the real monster who drop it.
 	 **/
 	drop->mob_id = item.mob_id;
+	drop->drop_rate = item.drop_rate;
 
 	return drop;
 }
@@ -2764,10 +2768,10 @@ void mob_process_drop_list(std::shared_ptr<s_item_drop_list>& list, bool loot)
 	for (std::shared_ptr<s_item_drop>& ditem : list->items) {
 		if (ditem->owner != 0)
 			map_addflooritem(&ditem->item_data, ditem->item_data.amount, list->m, list->x, list->y,
-				ditem->owner, 0, 0, 4|8, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET);
+				ditem->owner, 0, 0, 4|8, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET, ditem->drop_rate);
 		else
 			map_addflooritem(&ditem->item_data, ditem->item_data.amount, list->m, list->x, list->y, list->first_charid,
-				list->second_charid, list->third_charid, 4, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET);
+				list->second_charid, list->third_charid, 4, ditem->mob_id, !loot, dir, BL_CHAR|BL_PET, ditem->drop_rate);
 		// The drop location loops between three locations: SE -> W -> N -> SE
 		if (dir <= DIR_NORTH)
 			dir = DIR_SOUTHEAST;
@@ -2838,7 +2842,7 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 			intif_broadcast_obtain_special_item(sd, ditem->item_data.nameid, md->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
 
 		if (party_share_loot(party_search(sd->status.party_id),
-			sd, &ditem->item_data, sd->status.char_id) == 0
+			sd, &ditem->item_data, sd->status.char_id, ditem->drop_rate) == 0
 		) {
 			return;
 		}
@@ -3671,6 +3675,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					// 'Cheat' for autoloot command: rate is changed from n/100000 to n/10000
 					int32 map_drops_rate = max(1, (final_rate / 10));
 					std::shared_ptr<s_item_drop> ditem = mob_setdropitem( it.second, 1, md->mob_id );
+					// Map drop rates are out of 100000; drop_rate is out of 10000.
+					ditem->drop_rate = max(1u, it.second->rate / 10);
 					mob_item_drop( md, dlist, ditem, 0, map_drops_rate, homkillonly || merckillonly );
 				}
 			}
@@ -3692,6 +3698,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 						// 'Cheat' for autoloot command: rate is changed from n/100000 to n/10000
 						int32 map_drops_rate = max(1, (final_rate / 10));
 						std::shared_ptr<s_item_drop> ditem = mob_setdropitem( it.second, 1, md->mob_id );
+						// Map drop rates are out of 100000; drop_rate is out of 10000.
+						ditem->drop_rate = max(1u, it.second->rate / 10);
 						mob_item_drop( md, dlist, ditem, 0, map_drops_rate, homkillonly || merckillonly );
 					}
 				}

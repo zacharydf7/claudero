@@ -2006,7 +2006,9 @@ bool map_nearby_freecell(int16 m, int16 &x, int16 &y, int32 type, int32 flag)
  * @param type: types of block the item should not stack on
  * @return 0:failure, x:item_gid [MIN_FLOORITEM;MAX_FLOORITEM]==[2;START_ACCOUNT_NUM]
  *------------------------------------------*/
-int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 y, int32 first_charid, int32 second_charid, int32 third_charid, int32 flags, uint16 mob_id, bool canShowEffect, enum directions dir, int32 type)
+int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 y, int32 first_charid,
+	int32 second_charid, int32 third_charid, int32 flags, uint16 mob_id, bool canShowEffect, enum directions dir,
+	int32 type, uint32 drop_rate)
 {
 	flooritem_data *fitem = nullptr;
 
@@ -2065,6 +2067,7 @@ int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 
 		fitem->third_get_tick = fitem->second_get_tick + battle_config.item_third_get_time;
 	}
 	fitem->mob_id = mob_id;
+	fitem->drop_rate = drop_rate;
 
 	memcpy(&fitem->item,item,sizeof(*item));
 	fitem->item.amount = amount;

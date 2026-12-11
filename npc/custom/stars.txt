@@ -239,8 +239,12 @@ function	script	F_StarCheck	{
 function	script	F_StarKeys	{
 	.@level = getarg(1);
 	for (.@t = 1; .@t <= 3; .@t++) {
-		if (.@level >= $@StarKeyLevel[.@t] && rand(100000) < $@StarKeyChance[.@t] * getarg(3) / 100)
+		if (.@level >= $@StarKeyLevel[.@t] && rand(100000) < $@StarKeyChance[.@t] * getarg(3) / 100) {
+			// Each key's base chance out of 10000, for @rareloot. The elite and MVP keys below get none, so they
+			// never count as rare.
+			.@rates[getarraysize(.@keys)] = max(1, $@StarKeyChance[.@t] / 10);
 			.@keys[getarraysize(.@keys)] = $@StarKey[.@t];
+		}
 	}
 	// An elite (not a minion) may drop a key a tier above its map's chests, and an MVP always drops a Gold Key.
 	if (getarg(2) == 1 && rand(100) < $@StarEliteKey) {
@@ -255,7 +259,7 @@ function	script	F_StarKeys	{
 	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0)
 		.@keys[getarraysize(.@keys)] = $@StarKey[3];
 	for (.@k = 0; .@k < getarraysize(.@keys); .@k++)
-		makeitem .@keys[.@k], 1, "this", getarg(4), getarg(5), true, getcharid(0);
+		makeitem .@keys[.@k], 1, "this", getarg(4), getarg(5), true, getcharid(0), .@rates[.@k];
 	return;
 }
 

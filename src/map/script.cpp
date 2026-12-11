@@ -8217,6 +8217,7 @@ BUILDIN_FUNC(makeitem) {
 	if (script_hasdata(st, 7))
 		canShowEffect = script_getnum(st, 7) != 0;
 	int32 owner = script_hasdata(st, 8) ? script_getnum(st, 8) : 0;
+	uint32 drop_rate = script_hasdata(st, 9) ? script_getnum(st, 9) : 0;
 
 	if (strcmp(mapname, "this")==0) {
 		TBL_PC *sd;
@@ -8234,7 +8235,8 @@ BUILDIN_FUNC(makeitem) {
 		item_tmp.identify = itemdb_isidentified(nameid);
 
 	// An owner makes it personal loot (personal_loot_time), as with a party member's own monster drops.
-	map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect);
+	map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect, DIR_MAX, BL_NUL,
+		drop_rate);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -8322,6 +8324,7 @@ BUILDIN_FUNC(makeitem2) {
 
 		bool canShowEffect = false;
 		int32 owner = 0;
+		uint32 drop_rate = 0;
 
 		if (funcname[strlen(funcname)-1] == '3' || funcname[strlen(funcname)-1] == '4') {
 			int32 offset = 14;
@@ -8347,6 +8350,8 @@ BUILDIN_FUNC(makeitem2) {
 			}
 			if (script_hasdata(st, offset+4))
 				owner = script_getnum(st, offset+4);
+			if (script_hasdata(st, offset+5))
+				drop_rate = script_getnum(st, offset+5);
 		}
 		else {
 			if (script_hasdata(st, 14)) {
@@ -8355,9 +8360,12 @@ BUILDIN_FUNC(makeitem2) {
 			}
 			if (script_hasdata(st, 15))
 				owner = script_getnum(st, 15);
+			if (script_hasdata(st, 16))
+				drop_rate = script_getnum(st, 16);
 		}
 
-		map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect);
+		map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect, DIR_MAX,
+			BL_NUL, drop_rate);
 	}
 	else
 		return SCRIPT_CMD_FAILURE;
@@ -28099,8 +28107,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getitem2,"viiiiiiii?"),
 	BUILDIN_DEF(getnameditem,"vv"),
 	BUILDIN_DEF2(grouprandomitem,"groupranditem","i?"),
-	BUILDIN_DEF(makeitem,"visii??"),
-	BUILDIN_DEF(makeitem2,"visiiiiiiiii??"),
+	BUILDIN_DEF(makeitem,"visii???"),
+	BUILDIN_DEF(makeitem2,"visiiiiiiiii???"),
 	BUILDIN_DEF(delitem,"vi?"),
 	BUILDIN_DEF2(delitem,"storagedelitem","vi?"),
 	BUILDIN_DEF2(delitem,"guildstoragedelitem","vi?"),
@@ -28692,7 +28700,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF2(getitem2,"getitem3","viiiiiiiirrr?"),
 	BUILDIN_DEF2(getitem2,"getitembound3","viiiiiiiiirrr?"),
 	BUILDIN_DEF2(rentitem2,"rentitem3","viiiiiiiirrr?"),
-	BUILDIN_DEF2(makeitem2,"makeitem3","visiiiiiiiiirrr??"),
+	BUILDIN_DEF2(makeitem2,"makeitem3","visiiiiiiiiirrr???"),
 	BUILDIN_DEF2(delitem2,"delitem3","viiiiiiiirrr?"),
 	BUILDIN_DEF2(countitem,"countitem3","viiiiiiirrr?"),
 
@@ -28700,7 +28708,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF2(getitem2,"getitem4","viiiiiiiiirrr?"),
 	BUILDIN_DEF2(getitem2,"getitembound4","viiiiiiiiiirrr?"),
 	BUILDIN_DEF2(rentitem2,"rentitem4","viiiiiiiiirrr?"),
-	BUILDIN_DEF2(makeitem2,"makeitem4","visiiiiiiiiiirrr??"),
+	BUILDIN_DEF2(makeitem2,"makeitem4","visiiiiiiiiiirrr???"),
 	BUILDIN_DEF2(delitem2,"delitem4","viiiiiiiiirrr?"),
 	BUILDIN_DEF2(countitem,"countitem4","viiiiiiiirrr?"),
 

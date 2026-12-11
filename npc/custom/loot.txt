@@ -127,7 +127,7 @@ S_Roll:
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60008)
 			.@chance = .SupplyChance[.@i] * .@findboost / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
-			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner;
+			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner, .SupplyChance[.@i];
 	}
 
 	// Chest keys for Map Stars (stars.txt)
@@ -143,7 +143,7 @@ S_Roll:
 				.@own = 1;
 		}
 		if (.@own && rand(10000) < .FusionCardChance[.@i] * .@findboost / 100) {
-			makeitem .FusionCards[.@i], 1, "this", .@x, .@y, false, .@owner;
+			makeitem .FusionCards[.@i], 1, "this", .@x, .@y, false, .@owner, .FusionCardChance[.@i];
 			if (.@i >= 8)
 				announce strcharinfo(0) + " found a fusion card: " + getitemname(.FusionCards[.@i]) + " (" + (.@i + 1)
 					+ " of 12)!",
@@ -163,7 +163,8 @@ S_Roll:
 		deletearray .@uid;
 		deletearray .@uvalue;
 		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
-		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner;
+		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner,
+			max(1, .UniqueChance / 100);
 		announce strcharinfo(0) + " found a unique item: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
 	}
 
@@ -173,7 +174,7 @@ S_Roll:
 		if (.@level < .SetItemMinLevel[.@i] || rand(1000000) >= .@setchance
 			|| (!canwear(.@setitem) && rand(100) >= .OtherJobRate))
 			continue;
-		makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner;
+		makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner, max(1, .SetChance / 100);
 		announce strcharinfo(0) + " found a set item: " + getitemname(.@setitem) + "!", bc_all, 0x40D080;
 	}
 
@@ -219,7 +220,8 @@ S_Roll:
 		deletearray .@value;
 		deletearray .@param;
 		callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
-		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner;
+		makeitem3 .@item, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner,
+			.CharmChance;
 	}
 	return;
 

@@ -493,6 +493,7 @@ struct flooritem_data : public block_list {
 	t_tick first_get_tick,second_get_tick,third_get_tick;
 	struct item item;
 	uint16 mob_id; ///< ID of monster who dropped it. 0 for non-monster who dropped it.
+	uint32 drop_rate; ///< Its chance to drop, out of 10000, for @rareloot (pc_rareloot_notice). 0 if not known.
 };
 
 enum _sp {
@@ -1178,7 +1179,9 @@ bool map_addnpc(int16 m,npc_data *);
 TIMER_FUNC(map_clearflooritem_timer);
 TIMER_FUNC(map_removemobs_timer);
 void map_clearflooritem(block_list* bl);
-int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 y, int32 first_charid, int32 second_charid, int32 third_charid, int32 flags, uint16 mob_id, bool canShowEffect = false, enum directions dir = DIR_MAX, int32 type = BL_NUL);
+int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 y, int32 first_charid,
+	int32 second_charid, int32 third_charid, int32 flags, uint16 mob_id, bool canShowEffect = false,
+	enum directions dir = DIR_MAX, int32 type = BL_NUL, uint32 drop_rate = 0);
 
 // instances
 int32 map_addinstancemap(int32 src_m, int32 instance_id, bool no_mapflag);

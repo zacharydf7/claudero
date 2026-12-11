@@ -6285,7 +6285,7 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 		return false;
 
 	//This function takes care of giving the item to whoever should have it, considering party-share options.
-	if ((flag = party_share_loot(p,sd,&fitem->item, fitem->first_get_charid))) {
+	if ((flag = party_share_loot(p,sd,&fitem->item, fitem->first_get_charid, fitem->drop_rate))) {
 		clif_additem(sd,0,0,flag);
 		return true;
 	}
@@ -6302,6 +6302,27 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 
 	map_clearflooritem(fitem);
 	return true;
+}
+
+/**
+ * Tells a player who turned on @rareloot (npc/custom/commands.txt sets RareLoot) that they got a rare item.
+ * @param sd: Player who got the item
+ * @param nameid: Item they got
+ * @param drop_rate: Its chance to drop, out of 10000; 0 if not known, which counts as not rare
+ */
+void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate)
+{
+	// Drops under 1% are rare.
+	constexpr uint32 RARE_LOOT_MAX_RATE = 100;
+
+	if (drop_rate == 0 || drop_rate >= RARE_LOOT_MAX_RATE || pc_readglobalreg(&sd, add_str("RareLoot")) == 0)
+		return;
+
+	char message[CHAT_SIZE_MAX];
+
+	safesnprintf(message, sizeof(message), "Rare loot: %s (%.2f%%)", itemdb_search(nameid)->ename.c_str(),
+		drop_rate / 100.);
+	clif_messagecolor(&sd, color_table[COLOR_YELLOW], message, false, SELF);
 }
 
 static int32 pc_takeitem_area_sub(block_list *bl, va_list ap)

@@ -7,6 +7,7 @@
 
 OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
+	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
 	bindatcmd "rates", strnpcinfo(3) + "::OnRates";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
@@ -29,6 +30,15 @@ OnInit:
 OnAreaLoot:
 	AreaLootOff = !AreaLootOff;
 	dispbottom "Area loot is now " + (AreaLootOff ? "off" : "on") + ".";
+	end;
+
+// @rareloot: turns on or off a chat line for each item this character gets that drops less than 1% of the time.
+// src/map/pc.cpp reads RareLoot.
+OnRareLoot:
+	RareLoot = !RareLoot;
+	dispbottom "Rare loot notices are now " + (RareLoot ? "on" : "off") + ".";
+	if (RareLoot)
+		dispbottom "To hide the client's own pickup messages, uncheck \"Item get/drop\" in the chat window's settings.";
 	end;
 
 // @rates: the server's rates (the GM command, lent to everyone), then this character's own multipliers in QA mode.
