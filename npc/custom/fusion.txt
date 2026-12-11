@@ -4,22 +4,25 @@
 //= its first slots and the rest empty, becomes the recipe's fused item (IDs 63000-63999 in db/import/item_db.yml),
 //= keeping its refine. Weapon families are weapon types; armor families are where it's worn, and the loot's armor
 //= gets its slots from the Socket Shard (sockets.txt). The fusion cards are twelve common cards that fit any equipment; npc/custom/loot.txt makes them drop more.
-//= Recipes are under OnInit.
+//= Recipes are under OnInit. The Card Fuser also pulls cards back out of worn gear for zeny (L_Extract), so a card can
+//= move to a better piece instead of staying locked in the first one.
 //============================================================
 
 a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	mes "[Card Fuser]";
 	mes "Socket cards into a plain weapon or piece of armor in the order one of my recipes calls for, starting from "
 		+ "its first slot.";
-	mes "I'll fuse the item and its cards into something stronger than the cards alone.";
-	mes "Take it off first.";
+	mes "Take it off, and I'll fuse the item and its cards into something stronger than the cards alone.";
+	mes "I can also pull cards out of something you're wearing, for a fee.";
 	next;
-	switch (select("Fuse an item:Show me the weapon recipes:Show me the armor recipes:Never mind")) {
+	switch (select("Fuse an item:Pull cards out:Show me the weapon recipes:Show me the armor recipes:Never mind")) {
 	case 1:
 		break;
 	case 2:
+		goto L_Extract;
 	case 3:
-		.@armor = @menu == 3;
+	case 4:
+		.@armor = @menu == 4;
 		mes "[Card Fuser]";
 		for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
 			if (.Armor[.@w] != .@armor)
@@ -78,6 +81,81 @@ a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	mes "Where did it go? Bring it back and we'll try again.";
 	close;
 
+// Pulling cards out of worn gear (the engine's card removal works on equipment slots, and keeps the item's refine and
+// bonuses).
+L_Extract:
+	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
+		EQI_HEAD_MID, EQI_HEAD_LOW;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		if (getequipcardcnt(.@slots[.@i])) {
+			.@menu$ += F_getpositionname(.@slots[.@i]) + " - " + getequipname(.@slots[.@i]);
+			.@carded = 1;
+		}
+		.@menu$ += ":";
+	}
+	if (!.@carded) {
+		mes "[Card Fuser]";
+		mes "You aren't wearing anything with cards in it. Put the piece on and come back.";
+		close;
+	}
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == getarraysize(.@slots))
+		close;
+	.@slot = .@slots[.@choice];
+	.@item = getequipid(.@slot);
+	.@count = getequipcardcnt(.@slot);
+	.@quick = .@count * BaseLevel * BaseLevel * .ExtractRate;
+	.@safe = .@quick * .SafeFactor;
+	mes "[Card Fuser]";
+	mes "Your " + getitemname(.@item) + " has " + .@count + (.@count == 1 ? " card" : " cards") + " in it.";
+	mes "A quick pull costs " + callfunc("F_InsertComma", .@quick) + " zeny, but " + .CrumbleChance + "% of the time "
+		+ "the cards crumble, and " + .BreakChance + "% of the time the item breaks, though the cards come out whole.";
+	mes "A safe pull costs " + callfunc("F_InsertComma", .@safe) + " zeny and always works.";
+	next;
+	.@pick = select("Quick pull:Safe pull:Never mind");
+	if (.@pick == 3)
+		close;
+	.@price = .@pick == 1 ? .@quick : .@safe;
+	if (Zeny < .@price) {
+		mes "[Card Fuser]";
+		mes "That's " + callfunc("F_InsertComma", .@price) + " zeny, and you don't have it.";
+		close;
+	}
+	if (getequipid(.@slot) != .@item || getequipcardcnt(.@slot) != .@count) {
+		mes "[Card Fuser]";
+		mes "Keep the item on while I work on it.";
+		close;
+	}
+	// The engine hands over the cards one at a time before it replaces the item, so make sure they all fit first.
+	for (.@i = 0; .@i < getitemslots(.@item); .@i++) {
+		.@card = getequipcardid(.@slot, .@i);
+		if (.@card && getiteminfo(.@card, ITEMINFO_TYPE) == IT_CARD) {
+			.@cards[getarraysize(.@cards)] = .@card;
+			.@ones[getarraysize(.@ones)] = 1;
+		}
+	}
+	if (!checkweight2(.@cards, .@ones)) {
+		mes "[Card Fuser]";
+		mes "You're carrying too much to take the cards. Make some room first.";
+		close;
+	}
+	Zeny -= .@price;
+	.@roll = .@pick == 2 ? 100 : rand(100);
+	mes "[Card Fuser]";
+	if (.@roll < .CrumbleChance) {
+		failedremovecards .@slot, 1;
+		mes "Ah... the cards crumbled as they came out. Your " + getitemname(.@item) + " is fine, at least, and back in "
+			+ "your bag.";
+	} else if (.@roll < .CrumbleChance + .BreakChance) {
+		failedremovecards .@slot, 2;
+		mes "Ah... your " + getitemname(.@item) + " broke apart, but the cards came out whole.";
+	} else {
+		successremovecards .@slot;
+		mes "Done. The cards are in your bag, and so is your " + getitemname(.@item) + ". Put it back on when you're "
+			+ "ready.";
+	}
+	close;
+
 // The recipe (index into .Words) that inventory entry <getarg(0)> (from getinventorylist) matches, or -1.
 S_Match:
 	.@e = getarg(0);
@@ -116,6 +194,10 @@ S_Armor:
 	return;
 
 OnInit:
+	.ExtractRate = 5;
+	.SafeFactor = 4;
+	.CrumbleChance = 15;
+	.BreakChance = 10;
 	// Fusion cards, from 1 to 12: the Poring, Fabre, Drops, Lunatic, Chonchon, Picky, Willow, Thief Bug, Rocker,
 	// Hornet, Baby Desert Wolf and Roda Frog Cards (4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014).
 	deletearray .Words;

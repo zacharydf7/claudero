@@ -151,6 +151,9 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
   second use, with 3-card recipes for body armor and shields and 2-card ones for the rest, and its own bonuses lean
   on mechanics: Heal when hit, reflected spells, no knockback. deploy/fusion/build.py writes them from one list.
 - Cheap weapons have the most slots, so card fusion turns plain early bases into endgame-worthy weapons.
+- The Card Fuser also pulls cards out of worn gear for zeny, so a card can move on to better gear. Each card costs 5
+  times the square of the player's level. A quick pull crumbles the cards 15% of the time, and 10% of the time breaks
+  the item but saves the cards; a safe pull costs four times as much and always works. It's a zeny sink.
 - The loot's armor has no slots, so the Socket Shard, like Path of Exile's Jeweller's Orb, opens one at a time at the
   Artificer: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
   bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per

@@ -53,7 +53,8 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
 			mes "^0000FFShard Broker^000000 and ^0000FFGambler^000000, southwest: Marks, and a gamble on rare gear.";
 			mes "^0000FFArtificer^000000 and ^0000FFSalvager^000000, east of the fire: crafting with shards.";
-			mes "^0000FFCard Fuser^000000, east of the fire: turns a weapon and its cards into something better.";
+			mes "^0000FFCard Fuser^000000, east of the fire: fuses gear with its cards into something better, " +
+				"and pulls cards out of worn gear for a fee.";
 			next;
 			break;
 		case 3:
