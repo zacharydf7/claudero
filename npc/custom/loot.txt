@@ -3,7 +3,7 @@
 //= zeny coins (item 60000, which goes straight into zeny on pickup), Health and Mana Potions, wings, crafting shards,
 //= fusion cards (fusion.txt), uniques, set items, gear of the monster's tier with 0-4 random bonuses (bonuses.txt), and
 //= charms with 1-3. The killer and each member of their party on the map roll for themselves, and each one's drops
-//= are theirs alone for a minute (personal_loot_time).
+//= are theirs alone for a minute (personal_loot_time), unless the party shares item pickup.
 //= The number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
 //= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
 //= by their drop rate, more for each modifier past the first, and an elite always drops gear one tier higher, with at

@@ -1998,7 +1998,8 @@ bool map_nearby_freecell(int16 m, int16 &x, int16 &y, int32 type, int32 flag)
  * @param second_charid :  2nd player that could loot the item (2nd charid that could loot for second_get_charid duration)
  * @param third_charid : 3rd player that could loot the item (3rd charid that could loot for third_get_charid duration)
  * @param flag: &1 MVP item. &2 search free cell in 5x5 area instead of 3x3. &4 bypass droppable check.
- *	&8 personal loot: only first_charid can take it, for personal_loot_time.
+ *	&8 personal loot: only first_charid, or their party when it shares item pickup, can take it for
+ *	personal_loot_time.
  * @param mob_id: Monster ID if dropped by monster
  * @param canShowEffect: enable pillar effect on the dropped item (if set in the database)
  * @param dir: where the item should drop around the target (DIR_MAX: random cell around center)
@@ -2049,8 +2050,7 @@ int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 
 	fitem->first_get_charid = first_charid;
 	fitem->second_get_charid = second_charid;
 	fitem->third_get_charid = third_charid;
-	fitem->personal = (flags&8) != 0;
-	if (fitem->personal) {
+	if (flags&8) {
 		fitem->first_get_tick = gettick() + battle_config.personal_loot_time;
 		fitem->second_get_tick = fitem->third_get_tick = fitem->first_get_tick;
 	}

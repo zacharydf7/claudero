@@ -5281,9 +5281,9 @@ Like 'getitem', it also accepts an 'english name' field from the database and cr
 Apples if the name isn't found.
 If the map name is given as "this", the map the invoking character is on will be used.
 If <canShowEffect> flag is set to true, it will show a pillar effect on the ground when dropped, depending on the item database's DropEffect flag.
-If <owner char id> is given, the item is that character's personal loot: no one else, not even a party member, can
-pick it up until 'personal_loot_time' (conf/battle/party.conf) has passed. makeitem2, makeitem3 and makeitem4 take
-it after <canShowEffect> too.
+If <owner char id> is given, the item is that character's personal loot: no one else can pick it up until
+'personal_loot_time' (conf/battle/party.conf) has passed, except members of the owner's party when that party shares
+item pickup. makeitem2, makeitem3 and makeitem4 take it after <canShowEffect> too.
 
 ---------------------------------------
 

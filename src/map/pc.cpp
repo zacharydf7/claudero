@@ -6245,14 +6245,7 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 	// This applies even if there are no second or third top attackers
 	t_tick item_get_tick = fitem->third_get_tick;
 
-	if (fitem->personal) {
-		// Personal loot: everyone else waits until its time runs out, party members included
-		if (fitem->first_get_charid != sd->status.char_id)
-			item_get_tick = fitem->first_get_tick;
-		else
-			item_get_tick = 0;
-	}
-	else if (fitem->first_get_charid == 0 || fitem->first_get_charid == sd->status.char_id) {
+	if (fitem->first_get_charid == 0 || fitem->first_get_charid == sd->status.char_id) {
 		// Top attacker or no attacker, no wait time
 		item_get_tick = 0;
 	}
@@ -6292,8 +6285,7 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance)
 		return false;
 
 	//This function takes care of giving the item to whoever should have it, considering party-share options.
-	// The party's item sharing doesn't pass personal loot on to another member.
-	if ((flag = party_share_loot(fitem->personal ? nullptr : p, sd, &fitem->item, fitem->first_get_charid))) {
+	if ((flag = party_share_loot(p,sd,&fitem->item, fitem->first_get_charid))) {
 		clif_additem(sd,0,0,flag);
 		return true;
 	}

@@ -55,9 +55,12 @@ elite_modifier_reward_rate: 50
 
 // --- Parties ---
 // Each member of an even-share party gets 105% of a kill's experience, rather than a split. Each member on the map
-// rolls the monster's drops (and npc/custom/loot.txt's) for themselves, and only they can take theirs for a minute.
+// rolls the monster's drops (and npc/custom/loot.txt's) for themselves, and only they can take theirs for a minute,
+// unless the party shares item pickup. A party that shares item distribution hands what its members pick up to each
+// member in turn.
 party_share_each_rate: 105
 personal_loot_time: 60000
+party_item_share_type: 2
 
 // --- Cash Shop ---
 // Tell players when they gain or spend Marks, the Cash Shop's currency (npc/custom/marks.txt).

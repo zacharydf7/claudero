@@ -2772,8 +2772,7 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 			)
 			intif_broadcast_obtain_special_item(sd, ditem->item_data.nameid, md->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
 
-		// The party's item sharing doesn't pass personal loot on to another member.
-		if (party_share_loot(ditem->owner != 0 ? nullptr : party_search(sd->status.party_id),
+		if (party_share_loot(party_search(sd->status.party_id),
 			sd, &ditem->item_data, sd->status.char_id) == 0
 		) {
 			return;
@@ -3503,8 +3502,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		}
 
 		// Personal loot (personal_loot_time): each member of the top attacker's party who is on the map and alive rolls
-		// the regular drops for themselves, and only they can take theirs until that time runs out. Otherwise there's
-		// one roll, which the top attackers get first.
+		// the regular drops for themselves, and only they (or their party, when it shares item pickup) can take theirs
+		// until that time runs out. Otherwise there's one roll, which the top attackers get first.
 		std::vector<map_session_data*> rollers;
 		if (battle_config.personal_loot_time > 0 && first_sd != nullptr) {
 			if (party_data* p = party_search(first_sd->status.party_id); p != nullptr) {

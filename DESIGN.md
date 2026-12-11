@@ -10,9 +10,10 @@ A private server for a few friends, built for solo and small-party play rather t
 - Parties can earn a bonus (more experience or better drops per extra member), but the solo rate is the baseline:
   playing alone should never feel like a penalty.
 - In a party, each member on the map and alive rolls a kill's drops (official and custom) for themselves, and their
-  drops are theirs alone for a minute. Every kill counter (quests, bounties, the bestiary, the camps a boss opens)
-  counts for each of them. Each also gets 105% of the kill's Legacy XP, and of its experience when the party shares
-  experience evenly, instead of a split.
+  drops are theirs alone for a minute unless the party shares item pickup. When the party shares item distribution,
+  what any member picks up goes to each member in turn. Every kill counter (quests, bounties, the bestiary, the camps a
+  boss opens) counts for each of them. Each also gets 105% of the kill's Legacy XP, and of its experience when the party
+  shares experience evenly, instead of a split.
 
 ## Power fantasy
 
