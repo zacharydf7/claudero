@@ -87,6 +87,13 @@ QuestInfoList[91008] = {
 	},
 	Summary = "Moonlit Hollows"
 }
+QuestInfoList[91017] = {
+	Title = "The Crypt Warden",
+	Description = {
+		"The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the Moonlit Hollows' third floor every 40 to 60 minutes. Defeat it and return to the Scholar in Hunter's Rest."
+	},
+	Summary = "Moonlit Hollows F3"
+}
 QuestInfoList[91009] = {
 	Title = "The Stolen Stash",
 	Description = {

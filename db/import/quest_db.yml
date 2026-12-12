@@ -145,6 +145,11 @@ Body:
         Count: 1
   - Id: 91016
     Title: Mending the Cairns
+  - Id: 91017
+    Title: The Crypt Warden
+    Targets:
+      - Mob: A1_CRYPT_WARDEN
+        Count: 1
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well

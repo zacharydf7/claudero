@@ -15,7 +15,8 @@
 //= (Salvager's Apprentice, Rotwood Den), Laid to Rest (Old Prospector, Rotwood Den), Chitin for the Shieldwright
 //= (Shieldwright, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
 //= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods), Poachers in the Hills (Game Warden, Wolfrun
-//= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills) and The Lost Expedition (Scholar, Moonlit Hollows)
+//= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills), The Lost Expedition (Scholar, Moonlit Hollows) and The
+//= Crypt Warden (Scholar, Moonlit Hollows F3)
 //============================================================
 
 // F_SideGear <bonuses>: gives the attached player a random piece of gear of its level's tier (the loot table's, in
@@ -1041,13 +1042,42 @@ a1_camp,41,130,6	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 		}
 		mes "A cache? Then they hoped to come back for it. Go and find it. It's yours, with my blessing.";
 		close;
-	default:
+	}
+	// The Crypt Warden: the singing on the last journal page.
+	switch (checkquest(91017)) {
+	case -1:
 		mes "So that's how it ended. Thank you for bringing them home, in a way.";
+		mes "The last page mentions something singing. The crypt had a warden once. I think it still does, and "
+			+ "that it comes to the third floor now and then.";
+		mes "^777777(Suits about level 30 to 36.)^000000";
+		next;
+		if (select("I'll put it to rest:Not now") == 2)
+			close;
+		setquest 91017;
+		mes "[Scholar]";
+		mes "Be careful. If it's what I think, it doesn't come alone for long.";
+		close;
+	case 1:
+		if (checkquest(91017, HUNTING) != 2) {
+			mes "The warden comes to the third floor every 40 to 60 minutes. Nobody has seen it leave.";
+			close;
+		}
+		completequest 91017;
+		mes "Then the crypt is quiet, for now. Take these. They were meant for the expedition's next trip.";
+		getexp 9000, 6000;
+		Zeny += 15000;
+		getitem 60023, 1;	// Silver Key
+		getitem 60002, 1;	// Growth Shard
+		close;
+	default:
+		mes "The crypt is quiet, for now. Thank you, for them and for me.";
 		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == -1 && BaseLevel >= 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == 2 && checkquest(91017) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91017) == 1 && checkquest(91017, HUNTING) == 2";
 	end;
 }
 
@@ -1070,12 +1100,12 @@ OnInit:
 			"than the camp, old enough to be rich.\"^000000";
 		break;
 	case 1:
-		mes "^555555\"Day 5. Soldiers in rusted mail on the second floor, and they don't stay down. Toller took a " +
-			"spear. We left him our spare rations.\"^000000";
+		mes "^555555\"Day 5. Dead men in chains on the second floor, and they don't stay down. Toller took a " +
+			"bad blow. We left him our spare rations.\"^000000";
 		break;
 	default:
-		mes "^555555\"Day 6. Something sings below us. Maren wants to go on. I've hidden our cache where this " +
-			"floor's west hall turns north, in case we don't come back.\"^000000";
+		mes "^555555\"Day 6. Something sings somewhere on this floor. Maren wants to go on. I've hidden our " +
+			"cache where this floor's west hall turns north, in case we don't come back.\"^000000";
 		break;
 	}
 	dispbottom "Journal pages found: " + callfunc("F_BitCount", A1Pages) + " of 3.";

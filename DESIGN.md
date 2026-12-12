@@ -323,13 +323,14 @@ to the next, so a new player always knows where to go and never has to look up a
   Delvers, and their foreman (EXP, zeny and potions), Brood Chitin for the Shieldwright (gear), a daily bounty on five
   elites (EXP the first time, then shards), three waves and a Grave Warden at a ward fire in the Haunted Woods (better
   gear), bow materials for the Fletcher (a Socket Shard), the poachers in Wolfrun Hills and their chief for the Game
-  Warden (EXP, zeny, shards and potions), Cairn Shards for the Stonecutter (gear) and an expedition's journal pages in
-  the Moonlit Hollows (a set item, once per account). Each is once per character except the bounty, and the later acts
-  will get their own, harder and better paid. The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's
-  Rest: they stand by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Forager and the
-  Woodcutter beside the Herbalist, and the Peddler and the Weaver beside the Caravan Hand, so the fields feel lived
-  in. The Old Prospector and the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game
-  Warden and the Stonecutter beside the Fletcher in Wolfrun Hills.
+  Warden (EXP, zeny, shards and potions), Cairn Shards for the Stonecutter (gear), an expedition's journal pages in the
+  Moonlit Hollows for the Scholar (a set item, once per account) and then the crypt's boss for the same Scholar (EXP,
+  zeny, a Silver Key and a shard). Each is once per character except the bounty, and the later acts will get their own,
+  harder and better paid. The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by
+  the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, with the Forager and the Woodcutter beside the
+  Herbalist, and the Peddler and the Weaver beside the Caravan Hand, so the fields feel lived in. The Old Prospector and
+  the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game Warden and the Stonecutter
+  beside the Fletcher in Wolfrun Hills.
 - Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
   Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
   Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone
