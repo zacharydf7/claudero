@@ -1726,6 +1726,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Rootdeep's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60105
+    AegisName: Borer_Grit
+    Name: Borer Grit
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60106
+    AegisName: Rotsilk
+    Name: Rotsilk
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60107
+    AegisName: Deep_Ore
+    Name: Deep Ore
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

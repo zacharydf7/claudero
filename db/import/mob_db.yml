@@ -13374,6 +13374,8 @@ Body:
         Rate: 160
       - Item: Elunium_Stone
         Rate: 106
+      - Item: Borer_Grit
+        Rate: 1500
       - Item: Root_Weevil_Card
         Rate: 1
         StealProtected: true
@@ -13416,6 +13418,8 @@ Body:
         Rate: 1500
       - Item: Elunium_Stone
         Rate: 100
+      - Item: Borer_Grit
+        Rate: 3000
       - Item: Rootborer_Card
         Rate: 1
         StealProtected: true
@@ -13458,6 +13462,8 @@ Body:
         Rate: 5
       - Item: Oridecon_Stone
         Rate: 100
+      - Item: Deep_Ore
+        Rate: 1500
       - Item: Blindroot_Mole_Card
         Rate: 1
         StealProtected: true
@@ -13502,6 +13508,8 @@ Body:
         Rate: 10
       - Item: Mandolin_
         Rate: 4
+      - Item: Rotsilk
+        Rate: 3000
       - Item: Rot_Nymph_Card
         Rate: 1
         StealProtected: true
@@ -13546,6 +13554,8 @@ Body:
         Rate: 500
       - Item: Headlamp
         Rate: 10
+      - Item: Deep_Ore
+        Rate: 3000
       - Item: Lost_Digger_Card
         Rate: 1
         StealProtected: true
@@ -13630,6 +13640,8 @@ Body:
         Rate: 2000
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Rotsilk
+        Rate: 1500
       - Item: Bloodroot_Card
         Rate: 1
         StealProtected: true

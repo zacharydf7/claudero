@@ -7560,6 +7560,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60105] = {
+		unidentifiedDisplayName = "Borer Grit",
+		unidentifiedResourceName = "∫∞¿«∞°∑Á",
+		unidentifiedDescriptionName = { "Coarse grit ground from stone and root alike. Rootborers leave trails of it, and Root Weevils carry it in their shells.", "Arrow Crafting: 25 Stone Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Borer Grit",
+		identifiedResourceName = "∫∞¿«∞°∑Á",
+		identifiedDescriptionName = { "Coarse grit ground from stone and root alike. Rootborers leave trails of it, and Root Weevils carry it in their shells.", "Arrow Crafting: 25 Stone Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60106] = {
+		unidentifiedDisplayName = "Rotsilk",
+		unidentifiedResourceName = "∞≈πÃ¡Ÿ",
+		unidentifiedDescriptionName = { "Gray threads that were silk once and are mostly mold now. Rot Nymphs trail them, and Bloodroots are tangled in them.", "Arrow Crafting: 15 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rotsilk",
+		identifiedResourceName = "∞≈πÃ¡Ÿ",
+		identifiedDescriptionName = { "Gray threads that were silk once and are mostly mold now. Rot Nymphs trail them, and Bloodroots are tangled in them.", "Arrow Crafting: 15 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60107] = {
+		unidentifiedDisplayName = "Deep Ore",
+		unidentifiedResourceName = "√∂±§ºÆ",
+		unidentifiedDescriptionName = { "Ore from a seam nobody living remembers digging. Lost Diggers still carry it, and Blindroot Moles turn it up.", "Arrow Crafting: 20 Steel Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Deep Ore",
+		identifiedResourceName = "√∂±§ºÆ",
+		identifiedDescriptionName = { "Ore from a seam nobody living remembers digging. Lost Diggers still carry it, and Blindroot Moles turn it up.", "Arrow Crafting: 20 Steel Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

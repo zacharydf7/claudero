@@ -248,3 +248,15 @@ Body:
     Make:
       - Item: Stun_Arrow
         Amount: 15
+  - Source: Borer_Grit
+    Make:
+      - Item: Stone_Arrow
+        Amount: 25
+  - Source: Rotsilk
+    Make:
+      - Item: Curse_Arrow
+        Amount: 15
+  - Source: Deep_Ore
+    Make:
+      - Item: Steel_Arrow
+        Amount: 20

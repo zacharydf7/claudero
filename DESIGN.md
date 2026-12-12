@@ -536,7 +536,9 @@ to the next, so a new player always knows where to go and never has to look up a
   put their prey to sleep and curse it, Lost Diggers that stun, Root Gnomes that cast Earth Spike, Bloodroots that
   drink blood but never move, and Rot Miasmas that poison and curse. The Bloodroot and Rot Miasma cards are the
   Rootdeep's chase cards, and the Root Weevil, Rootborer and Lost Digger cards make the Rootdeep Digger set. The
-  Rotheart, the boss at the far end of the second floor, has a card of its own too.
+  Rotheart, the boss at the far end of the second floor, has a card of its own too. The Rootdeep's monsters also
+  drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows, Cursed Arrows and Steel
+  Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
