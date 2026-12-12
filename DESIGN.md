@@ -141,6 +141,20 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - The Salvager breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the dust
   for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
 
+## Refining
+
+Refining is a second way to improve gear, and a sink for zeny and materials late in the game.
+
+- The Refiner in every camp, and in each town refiner's place, takes gear to +10. Each level adds 10% of every bonus
+  on a custom item (affixes, uniques' bonuses, set bonuses and their effects) on top of the usual ATK or DEF, so +10
+  doubles them. Proc chances stay the same; their effects scale. Cards keep their values.
+- Each try costs a Tempering Stone and zeny that grows with the level. The stone's tier, one for each act, follows the
+  level aimed at: Rough to +4, then plain, Fine, Flawless and Divine, so the last levels wait for the late acts.
+- Up to +4 it can't fail. Past that the chance falls from 75% to 25%, and a failure breaks the item, so spare copies
+  are worth keeping. A Warding Seal, mostly from elites and bosses, saves it: the item drops one level instead.
+- The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Refiner trades Shard Dust for
+  them.
+
 ## Cards
 
 Cards should stay worth wanting next to uniques and rolled gear. Every card drops at 0.1% from normal monsters, 0.5%

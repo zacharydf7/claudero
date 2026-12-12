@@ -1306,6 +1306,68 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
+  # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
+  - Id: 60051
+    AegisName: Rough_Tempering_Stone
+    Name: Rough Tempering Stone
+    Type: Etc
+    Buy: 100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Trade:
+      NoSell: true
+  - Id: 60052
+    AegisName: Tempering_Stone
+    Name: Tempering Stone
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Trade:
+      NoSell: true
+  - Id: 60053
+    AegisName: Fine_Tempering_Stone
+    Name: Fine Tempering Stone
+    Type: Etc
+    Buy: 400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Trade:
+      NoSell: true
+  - Id: 60054
+    AegisName: Flawless_Tempering_Stone
+    Name: Flawless Tempering Stone
+    Type: Etc
+    Buy: 700
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Trade:
+      NoSell: true
+  - Id: 60055
+    AegisName: Divine_Tempering_Stone
+    Name: Divine Tempering Stone
+    Type: Etc
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Trade:
+      NoSell: true
+  - Id: 60056
+    AegisName: Warding_Seal
+    Name: Warding Seal
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+    Trade:
+      NoSell: true
   # The Stolen Stash's quest item (npc/custom/act1_side.txt), dropped by Nutthieves only for players on the quest.
   - Id: 60044
     AegisName: Foragers_Pouch

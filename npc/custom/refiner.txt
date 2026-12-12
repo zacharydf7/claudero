@@ -1,0 +1,224 @@
+//===== Refiner ==============================================
+//= Replaces the official refiners, which are hidden, with a Refiner in each one's place, plus one by the crafters
+//= in every camp. Gear goes up to +10, and each level adds 10% of every bonus on a custom item (bonuses
+//= that refining scales, pc_refine_scale in src/map/pc.cpp) on top of the usual ATK or DEF.
+//= Each try costs one Tempering Stone of the tier for the level it aims at, plus zeny that grows with that level. Up
+//= to +4 it can't fail. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it:
+//= then the seal is used up and the item drops one level instead. The Guild Hall's refine bonus (@HallRefine,
+//= hall.txt) adds to the chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust
+//= for stones.
+//= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
+//= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
+//= job level past 50, as the official skill gives.
+//============================================================
+a1_camp,75,132,6	script	Refiner#camp	4_M_03,{
+	.@npc$ = "[Refiner]";
+	mes .@npc$;
+	mes "I refine gear up to +10. On top of the usual ATK or DEF, every level adds a tenth of an item's own bonuses,";
+	mes "so at +10 they're doubled.";
+	next;
+	switch (select("Refine an item:Trade Shard Dust for stones:How does refining work?:Never mind")) {
+	case 1:
+		break;
+	case 2:
+		goto L_Trade;
+	case 3:
+		goto L_Help;
+	default:
+		close;
+	}
+
+L_Pick:
+	.@max = .Max;
+	if (.@ws)
+		.@max = min(.Max, getskilllv("WS_WEAPONREFINE"));
+	// An item that fills several slots, like a two-handed weapon or a full helm, is listed under the first one only.
+	// The check goes by the slots it covers, as F_EquippedBonus does (bonuses.txt), not by unique ID, since starting
+	// items all share unique ID 0.
+	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
+		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
+		.@s = .@slots[.@i];
+		if (!getequipisequiped(.@s))
+			continue;
+		if (.@ws) {
+			if (getiteminfo(getequipid(.@s), ITEMINFO_TYPE) != IT_WEAPON)
+				continue;
+		}
+		.@locations = getiteminfo(getequipid(.@s), ITEMINFO_LOCATIONS);
+		if (.@s == EQI_HEAD_MID && .@locations & EQP_HEAD_TOP
+			|| .@s == EQI_HEAD_LOW && .@locations & (EQP_HEAD_TOP | EQP_HEAD_MID)
+			|| .@s == EQI_HAND_L && (.@locations & (EQP_HAND_L | EQP_HAND_R)) == (EQP_HAND_L | EQP_HAND_R))
+			continue;
+		.@parts[getarraysize(.@parts)] = .@s;
+		.@menu$ += "+" + getequiprefinerycnt(.@s) + " " + getitemname(getequipid(.@s)) + ":";
+	}
+	if (!getarraysize(.@parts)) {
+		mes .@npc$;
+		mes "Put on what you want refined" + (.@ws ? ": Weapon Refine only works on a weapon you're holding." : ".");
+		close;
+	}
+	mes .@npc$;
+	mes "Which one?";
+	next;
+	.@pick = select(.@menu$ + "Never mind") - 1;
+	if (.@pick == getarraysize(.@parts))
+		close;
+	.@part = .@parts[.@pick];
+	.@id = getequipid(.@part);
+	.@uid$ = getequipuniqueid(.@part);
+	.@lv = getequiprefinerycnt(.@part);
+	.@name$ = getitemname(.@id);
+	if (!getequipisenableref(.@part)) {
+		mes .@npc$;
+		mes "Your " + .@name$ + " can't be refined.";
+		close;
+	}
+	if (.@lv >= .@max) {
+		mes .@npc$;
+		if (.@lv < .Max)
+			mes "Weapon Refine at level " + .@max + " only goes as far as +" + .@max + ".";
+		else
+			mes "Your " + .@name$ + " is +" + .Max + ". That's as far as it goes.";
+		close;
+	}
+	.@next = .@lv + 1;
+	.@stone = .Stones[.StoneTier[.@next]];
+	.@fee = .Fee * .@next * .@next;
+	.@chance = .Chance[.@next] + @HallRefine;
+	if (.@ws) {
+		.@fee = 0;
+		.@chance += max(0, (JobLevel - 50) / 2);
+	}
+	.@chance = min(100, .@chance);
+	mes .@npc$;
+	mes "Taking the +" + .@lv + " " + .@name$ + " to +" + .@next + " costs one " + getitemname(.@stone)
+		+ (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny" : "") + ", and works " + .@chance
+		+ "% of the time.";
+	if (.@chance < 100) {
+		mes "If it fails, it breaks. A Warding Seal saves it: the seal is used up and the item drops to +" + (.@lv - 1)
+			+ " instead. You have " + countitem(.Seal) + " seal" + (countitem(.Seal) == 1 ? "" : "s") + ".";
+	}
+	next;
+	.@seal = 0;
+	if (.@chance < 100 && countitem(.Seal) > 0) {
+		switch (select("Refine, and use a Warding Seal if it fails:Refine without a seal:Never mind")) {
+		case 1:
+			.@seal = 1;
+			break;
+		case 2:
+			break;
+		default:
+			close;
+		}
+	} else if (select("Refine:Never mind") == 2)
+		close;
+	if (countitem(.@stone) < 1 || Zeny < .@fee) {
+		mes .@npc$;
+		mes "That takes one " + getitemname(.@stone) + (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny"
+			: "") + ".";
+		close;
+	}
+	// The item could have been swapped or refined elsewhere while the menus were open.
+	if (getequipid(.@part) != .@id || getequipuniqueid(.@part) != .@uid$ || getequiprefinerycnt(.@part) != .@lv) {
+		mes .@npc$;
+		mes "Your gear changed while you were choosing, so nothing was refined or used.";
+		close;
+	}
+	delitem .@stone, 1;
+	Zeny -= .@fee;
+	if (rand(100) < .@chance) {
+		successrefitem .@part;
+		mes .@npc$;
+		mes "Done: the " + .@name$ + " is +" + .@next + ".";
+		if (.@next == .Max)
+			announce strcharinfo(0) + " refined their " + .@name$ + " to +" + .Max + "!", bc_all, 0xFFD040;
+		close;
+	}
+	if (.@seal) {
+		delitem .Seal, 1;
+		downrefitem .@part, 1;
+		mes .@npc$;
+		mes "It failed, but the seal held. The " + .@name$ + " is +" + (.@lv - 1) + " now.";
+		close;
+	}
+	failedrefitem .@part;
+	mes .@npc$;
+	mes "It failed, and the " + .@name$ + " broke.";
+	close;
+
+// Weapon Refine's way in, run on the hidden Refiner#ws below.
+OnWeaponRefine:
+	.@ws = 1;
+	.@npc$ = "[Weapon Refine]";
+	goto L_Pick;
+
+L_Help:
+	mes .@npc$;
+	mes "Each try takes one Tempering Stone and some zeny. Which stone depends on the level you're aiming for:";
+	for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
+		deletearray .@lvs;
+		for (.@l = 1; .@l <= .Max; .@l++) {
+			if (.StoneTier[.@l] == .@t)
+				.@lvs[getarraysize(.@lvs)] = .@l;
+		}
+		mes "- " + getitemname(.Stones[.@t]) + ": +" + .@lvs[0]
+			+ (getarraysize(.@lvs) > 1 ? " to +" + .@lvs[getarraysize(.@lvs) - 1] : "");
+	}
+	next;
+	mes .@npc$;
+	mes "Up to +" + .Safe + " it always works. After that, the chance to reach each level is:";
+	for (.@l = .Safe + 1; .@l <= .Max; .@l++)
+		.@chances$ += (.@l > .Safe + 1 ? ", " : "") + "+" + .@l + " " + .Chance[.@l] + "%";
+	mes .@chances$ + ".";
+	mes "Your Guild Hall's refine bonus adds to every one.";
+	next;
+	mes .@npc$;
+	mes "A failure breaks the item, unless you choose to risk a Warding Seal: then the seal is used up and the item";
+	mes "drops one level instead. Elites and bosses drop seals far more often than other monsters.";
+	next;
+	mes .@npc$;
+	mes "A Whitesmith's Weapon Refine does the same to the weapon they hold, anywhere and without the zeny, with a";
+	mes "better chance the higher their job level.";
+	close;
+
+L_Trade:
+	callfunc "F_DustTrade", .@npc$, .Stones, .DustPrice, "stone";
+	end;
+
+OnInit:
+	.Max = 10;
+	.Safe = 4;
+	.Fee = 500;	// zeny, times the square of the level aimed at: 500 for +1, 12,500 for +5, 50,000 for +10
+	// By the level aimed at: the chance in percent, and the tier of stone it takes (0 is .Stones[0]).
+	setarray .Chance, 0, 100, 100, 100, 100, 75, 65, 55, 45, 35, 25;
+	setarray .StoneTier, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 4;
+	// Rough, plain, Fine, Flawless and Divine Tempering Stones, one tier for each act, and what each costs in Shard
+	// Dust.
+	setarray .Stones, 60051, 60052, 60053, 60054, 60055;
+	setarray .DustPrice, 8, 15, 25, 40, 60;
+	.Seal = 60056;
+	// The official refiners (npc/merchants/refine.txt and advanced_refiner.txt); a Refiner below stands in each town's.
+	setarray .@official$, "Hollgrehenn", "Aragham", "Antonio", "Fredrik", "Lambert", "Manthasman", "Fulerr",
+		"Suhnbi#cash";
+	for (.@i = 0; .@i < getarraysize(.@official$); .@i++)
+		disablenpc .@official$[.@i];
+	end;
+}
+
+a2_camp,341,203,1	duplicate(Refiner#camp)	Refiner#a2	4_M_03
+a3_camp,164,92,3	duplicate(Refiner#camp)	Refiner#a3	4_M_03
+a4_camp,205,193,3	duplicate(Refiner#camp)	Refiner#a4	4_M_03
+a5_camp,106,163,6	duplicate(Refiner#camp)	Refiner#a5	4_M_03
+
+// In the official refiners' places, with their looks
+prt_in,63,60,0	duplicate(Refiner#camp)	Refiner#prt	4_M_03
+morocc_in,73,38,6	duplicate(Refiner#camp)	Refiner#moc	4W_M_03
+payon,144,173,5	duplicate(Refiner#camp)	Refiner#pay	4_M_ORIENT01
+alberta_in,28,58,0	duplicate(Refiner#camp)	Refiner#alb	4_M_03
+yuno_in01,171,21,4	duplicate(Refiner#camp)	Refiner#yuno	4_M_ORIENT01
+ein_in01,24,87,5	duplicate(Refiner#camp)	Refiner#ein	4_M_DWARF
+lhz_in02,282,20,7	duplicate(Refiner#camp)	Refiner#lhz	4_M_LGTMAN
+
+// Weapon Refine's dialog: no sprite, so it answers from anywhere (npc_checknear in src/map/npc.cpp).
+-	duplicate(Refiner#camp)	Refiner#ws	-1

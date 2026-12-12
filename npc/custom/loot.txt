@@ -236,6 +236,22 @@ S_Roll:
 		}
 	}
 
+	// Refine materials (refiner.txt): each act's Tempering Stone, from monsters at or above that act's first level, and
+	// Warding Seals, far more often from elites, mini-bosses and MVPs. Item Find and elites' drop rates raise both.
+	for (.@i = 0; .@i < getarraysize(.RefineStones); .@i++) {
+		if (.@level >= .RefineStoneLevel[.@i] && rand(10000) < .RefineStoneChance[.@i] * .@findboost / 100)
+			makeitem .RefineStones[.@i], 1, "this", .@x, .@y, true, .@owner, .RefineStoneChance[.@i];
+	}
+	.@chance = .SealChance;
+	if (.@elite == 1)
+		.@chance = .SealEliteChance;
+	if (.@boss)
+		.@chance = .SealBossChance;
+	if (.@mvp)
+		.@chance = .SealMvpChance;
+	if (rand(10000) < .@chance * .@findboost / 100)
+		makeitem .SealItem, 1, "this", .@x, .@y, true, .@owner, .@chance;
+
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
 	// spirits all died first (mob.cpp), and 2% of the time one with at least one bonus for the Appraiser's Monocle.
 	.@pieces = (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100);
@@ -294,6 +310,17 @@ OnInit:
 	setarray .SupplyMinLevel,     1,    30,    60,     1,    30,    60,   1,   1,   1,     1,     1,     1,     1,     1,    20,     1;
 	setarray .SupplyMaxLevel,    40,    70,   999,    40,    70,   999, 999, 999, 999,   999,   999,   999,   999,   999,   999,   999;
 	setarray .SupplyChance,    2500,  2000,  1600,  1200,  1000,   800, 300, 100, 600,   100,    40,    15,    30,     5,     3,    25;	// out of 10000
+
+	// Rough, plain, Fine, Flawless and Divine Tempering Stones (refiner.txt), each from the first level of its act on,
+	// and Warding Seals, with chances out of 10000.
+	setarray .RefineStones,      60051, 60052, 60053, 60054, 60055;
+	setarray .RefineStoneLevel,      1,    31,    57,    73,    87;
+	setarray .RefineStoneChance,   150,   100,    80,    60,    40;
+	.SealItem = 60056;
+	.SealChance = 3;
+	.SealEliteChance = 50;	// before the elite's drop rate (elite_drop_rate), which makes it 2%
+	.SealBossChance = 1000;
+	.SealMvpChance = 4000;
 
 	// Fusion cards 1 to 12 (fusion.txt), each with a chance out of 10000 on top of its own monsters' usual card drop.
 	setarray .FusionCards,      4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;

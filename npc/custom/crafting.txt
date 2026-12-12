@@ -356,6 +356,46 @@ function	script	F_Corrupt	{
 	return .@outcome;
 }
 
+// F_DustTrade "<speaker>", <items>, <prices>, "<noun>": trades the attached player's Shard Dust for one of the items,
+// each at its price in dust, in a dialog headed by <speaker>. The Salvager sells shards with it, and the Refiner
+// (refiner.txt) Tempering Stones.
+function	script	F_DustTrade	{
+	.@npc$ = getarg(0);
+	.@dust = 60006;	// Shard Dust
+	.@count = getarraysize(getarg(1));
+	mes .@npc$;
+	mes "You have " + countitem(.@dust) + " Shard Dust. Which " + getarg(3) + " do you want?";
+	next;
+	for (.@i = 0; .@i < .@count; .@i++)
+		.@menu$ += getitemname(getelementofarray(getarg(1), .@i)) + " - " + getelementofarray(getarg(2), .@i) + " dust:";
+	.@choice = select(.@menu$ + "Never mind") - 1;
+	if (.@choice == .@count)
+		close;
+	.@item = getelementofarray(getarg(1), .@choice);
+	.@price = getelementofarray(getarg(2), .@choice);
+	.@most = countitem(.@dust) / .@price;
+	if (.@most == 0) {
+		mes .@npc$;
+		mes "One " + getitemname(.@item) + " costs " + .@price + " Shard Dust, and you have " + countitem(.@dust) + ".";
+		close;
+	}
+	mes .@npc$;
+	mes "How many? You have dust for up to " + .@most + ".";
+	next;
+	if (input(.@amount, 1, .@most) != 0)
+		close;
+	if (!checkweight(.@item, .@amount)) {
+		mes .@npc$;
+		mes "You can't carry that many.";
+		close;
+	}
+	delitem .@dust, .@amount * .@price;
+	getitem .@item, .@amount;
+	mes .@npc$;
+	mes "Here you go.";
+	close;
+}
+
 // The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
 // up. It only takes the loot's own gear (Loot's .Bases in loot.txt), never uniques or set items, and leaves anything
 // worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its bonuses.
@@ -463,36 +503,8 @@ L_One:
 	close;
 
 L_Trade:
-	mes "[Salvager]";
-	mes "You have " + countitem(.Dust) + " Shard Dust. Which shard do you want?";
-	next;
-	for (.@i = 0; .@i < getarraysize(.Shards); .@i++)
-		.@menu$ += getitemname(.Shards[.@i]) + " - " + .ShardPrice[.@i] + " dust:";
-	.@choice = select(.@menu$ + "Never mind") - 1;
-	if (.@choice == getarraysize(.Shards))
-		close;
-	.@most = countitem(.Dust) / .ShardPrice[.@choice];
-	if (.@most == 0) {
-		mes "[Salvager]";
-		mes "A " + getitemname(.Shards[.@choice]) + " costs " + .ShardPrice[.@choice] + " Shard Dust, and you have "
-			+ countitem(.Dust) + ".";
-		close;
-	}
-	mes "[Salvager]";
-	mes "How many? You have dust for up to " + .@most + ".";
-	next;
-	if (input(.@amount, 1, .@most) != 0)
-		close;
-	if (!checkweight(.Shards[.@choice], .@amount)) {
-		mes "[Salvager]";
-		mes "You can't carry that many.";
-		close;
-	}
-	delitem .Dust, .@amount * .ShardPrice[.@choice];
-	getitem .Shards[.@choice], .@amount;
-	mes "[Salvager]";
-	mes "Here you go.";
-	close;
+	callfunc "F_DustTrade", "[Salvager]", .Shards, .ShardPrice, "shard";
+	end;
 
 // Shard Dust that inventory entry <getarg(0)> (from getinventorylist) gives, or 0 if it can't be salvaged.
 S_Yield:
