@@ -9078,6 +9078,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60175] = {
+		unidentifiedDisplayName = "Runeblade Shard",
+		unidentifiedResourceName = "¾îµÒ¿¡Àá±äÄ®³¯",
+		unidentifiedDescriptionName = { "A splinter of a Runeblade, its runes still whispering. Greedwolves gnaw on them.", "Arrow Crafting: 25 Silence Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Runeblade Shard",
+		identifiedResourceName = "¾îµÒ¿¡Àá±äÄ®³¯",
+		identifiedDescriptionName = { "A splinter of a Runeblade, its runes still whispering. Greedwolves gnaw on them.", "Arrow Crafting: 25 Silence Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60176] = {
+		unidentifiedDisplayName = "Herald's Plume",
+		unidentifiedResourceName = "Çª¸¥±êÅÐ",
+		unidentifiedDescriptionName = { "A feather from a Temple Herald's wing that glows faintly in the dark. Runeblades catch them as they fall.", "Arrow Crafting: 25 Flash Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Herald's Plume",
+		identifiedResourceName = "Çª¸¥±êÅÐ",
+		identifiedDescriptionName = { "A feather from a Temple Herald's wing that glows faintly in the dark. Runeblades catch them as they fall.", "Arrow Crafting: 25 Flash Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60177] = {
+		unidentifiedDisplayName = "Greedwolf Fang",
+		unidentifiedResourceName = "¿À¿ì°ÅÀÇÀÌ»¡",
+		unidentifiedDescriptionName = { "A fang from a Greedwolf, stained with old curses. Temple Heralds keep the ones they pull from their wings after a bite.", "Arrow Crafting: 35 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Greedwolf Fang",
+		identifiedResourceName = "¿À¿ì°ÅÀÇÀÌ»¡",
+		identifiedDescriptionName = { "A fang from a Greedwolf, stained with old curses. Temple Heralds keep the ones they pull from their wings after a bite.", "Arrow Crafting: 35 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

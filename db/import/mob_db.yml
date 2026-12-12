@@ -19484,6 +19484,10 @@ Body:
         Rate: 40
       - Item: Bloody_Edge
         Rate: 3
+      - Item: Runeblade_Shard
+        Rate: 3000
+      - Item: Herald_Plume
+        Rate: 1500
       - Item: Runeblade_Card
         Rate: 1
         StealProtected: true
@@ -19528,6 +19532,10 @@ Body:
         Rate: 150
       - Item: Angelic_Chain
         Rate: 5
+      - Item: Herald_Plume
+        Rate: 3000
+      - Item: Greedwolf_Fang
+        Rate: 1500
       - Item: Temple_Herald_Card
         Rate: 1
         StealProtected: true
@@ -19572,6 +19580,10 @@ Body:
         Rate: 300
       - Item: Ulle_Cap
         Rate: 10
+      - Item: Runeblade_Shard
+        Rate: 1500
+      - Item: Greedwolf_Fang
+        Rate: 3000
       - Item: Greedwolf_Card
         Rate: 1
         StealProtected: true
