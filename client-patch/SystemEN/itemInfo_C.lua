@@ -6724,6 +6724,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60081] = {
+		unidentifiedDisplayName = "Canyon Spine",
+		unidentifiedResourceName = "º±¿Œ¿Âƒß",
+		unidentifiedDescriptionName = { "A long, hard spine from a Spine Cactus. Canyon Chitterers that nest among the cacti carry them off.", "Arrow Crafting: 10 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Canyon Spine",
+		identifiedResourceName = "º±¿Œ¿Âƒß",
+		identifiedDescriptionName = { "A long, hard spine from a Spine Cactus. Canyon Chitterers that nest among the cacti carry them off.", "Arrow Crafting: 10 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60082] = {
+		unidentifiedDisplayName = "Chitin Edge",
+		unidentifiedResourceName = "¥¡¥Î¿«πﬂ≈È",
+		unidentifiedDescriptionName = { "A keen edge of chitin from a Ridge Mantis's foreleg or a Cliff Hornet's sting.", "Arrow Crafting: 15 Steel Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Chitin Edge",
+		identifiedResourceName = "¥¡¥Î¿«πﬂ≈È",
+		identifiedDescriptionName = { "A keen edge of chitin from a Ridge Mantis's foreleg or a Cliff Hornet's sting.", "Arrow Crafting: 15 Steel Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60083] = {
+		unidentifiedDisplayName = "Brute Horn",
+		unidentifiedResourceName = "µ¸µ¸«—ª‘",
+		unidentifiedDescriptionName = { "A blunt, heavy horn from a Canyon Brute, worn smooth from ramming the canyon walls.", "Arrow Crafting: 10 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brute Horn",
+		identifiedResourceName = "µ¸µ¸«—ª‘",
+		identifiedDescriptionName = { "A blunt, heavy horn from a Canyon Brute, worn smooth from ramming the canyon walls.", "Arrow Crafting: 10 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

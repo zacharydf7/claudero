@@ -1526,6 +1526,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Chittering Canyon's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60081
+    AegisName: Canyon_Spine
+    Name: Canyon Spine
+    Type: Etc
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60082
+    AegisName: Chitin_Edge
+    Name: Chitin Edge
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60083
+    AegisName: Brute_Horn
+    Name: Brute Horn
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

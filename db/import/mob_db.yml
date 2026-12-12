@@ -9915,6 +9915,8 @@ Body:
         Rate: 100
       - Item: Great_Nature
         Rate: 20
+      - Item: Canyon_Spine
+        Rate: 1500
       - Item: Canyon_Chitterer_Card
         Rate: 1
         StealProtected: true
@@ -9961,6 +9963,8 @@ Body:
         Rate: 300
       - Item: Guisarme
         Rate: 10
+      - Item: Canyon_Spine
+        Rate: 3000
       - Item: Spine_Cactus_Card
         Rate: 1
         StealProtected: true
@@ -10007,6 +10011,8 @@ Body:
         Rate: 20
       - Item: Staff_
         Rate: 5
+      - Item: Chitin_Edge
+        Rate: 1500
       - Item: Cliff_Hornet_Card
         Rate: 1
         StealProtected: true
@@ -10191,6 +10197,8 @@ Body:
         Rate: 50
       - Item: Mirror_Shield_
         Rate: 3
+      - Item: Chitin_Edge
+        Rate: 3000
       - Item: Ridge_Mantis_Card
         Rate: 1
         StealProtected: true
@@ -10237,6 +10245,8 @@ Body:
         Rate: 30
       - Item: Two_Handed_Axe_
         Rate: 5
+      - Item: Brute_Horn
+        Rate: 3000
       - Item: Canyon_Brute_Card
         Rate: 1
         StealProtected: true

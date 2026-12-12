@@ -414,8 +414,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Shellback Beetles that strike the ground, Dustwings that put their prey to sleep, Canyon Striders that breathe fire,
   Ridge Mantises that strike twice and Canyon Brutes that stun. The Ridge Mantis and Canyon Brute cards are the
   canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the Canyon Hunter set.
-  The Tanner now asks for Animal's Skins from the Canyon Striders, Tough Scalelike Stems from the Spine Cacti and
-  Solid Shells from the Canyon Chitterers and Shellback Beetles.
+  The canyon's monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which Arrow Crafting turns into Sharp
+  Arrows, Steel Arrows and Stun Arrows. The Tanner now asks for Animal's Skins from the Canyon Striders, Tough
+  Scalelike Stems from the Spine Cacti and Solid Shells from the Canyon Chitterers and Shellback Beetles.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

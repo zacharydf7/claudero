@@ -152,3 +152,15 @@ Body:
     Make:
       - Item: Curse_Arrow
         Amount: 10
+  - Source: Canyon_Spine
+    Make:
+      - Item: Incisive_Arrow
+        Amount: 10
+  - Source: Chitin_Edge
+    Make:
+      - Item: Steel_Arrow
+        Amount: 15
+  - Source: Brute_Horn
+    Make:
+      - Item: Stun_Arrow
+        Amount: 10
