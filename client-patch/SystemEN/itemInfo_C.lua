@@ -17117,4 +17117,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4930] = {
+		unidentifiedDisplayName = "Old Galefang Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "Max HP +5%", "When hit, 5% chance to gain ASPD +10% for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Old Galefang Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "Max HP +5%", "When hit, 5% chance to gain ASPD +10% for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4931] = {
+		unidentifiedDisplayName = "Tempest Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -25%", "Damage taken from Dragon monsters -10%", "MDEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tempest Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -25%", "Damage taken from Dragon monsters -10%", "MDEF +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4932] = {
+		unidentifiedDisplayName = "Gale Serpent Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "Damage taken from Wind attacks -15%", "10% chance to cast Lightning Bolt level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gale Serpent Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "Damage taken from Wind attacks -15%", "10% chance to cast Lightning Bolt level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

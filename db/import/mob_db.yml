@@ -11218,3 +11218,136 @@ Body:
       - Item: Stormmane_Wolf_Card
         Rate: 1
         StealProtected: true
+  # The Windswept Wastes' rare monsters and boss (npc/custom/act2.txt). The Old Galefang strikes with wind,
+  # strikes twice and calls Gale Hounds at half HP; the Tempest Drake strikes with wind, casts Lightning Bolt
+  # and calls Sky Drakes at half HP; the Gale Serpent strikes with wind, casts Lightning Bolt, poisons, stuns
+  # and calls Gravel Vipers at half HP (mob_skill_db.txt).
+  - Id: 31218
+    AegisName: A2_OLD_GALEFANG
+    Name: Old Galefang
+    Level: 44
+    Hp: 10000
+    BaseExp: 2200
+    JobExp: 2400
+    Attack: 330
+    Attack2: 410
+    Defense: 20
+    MagicDefense: 15
+    Str: 72
+    Agi: 55
+    Vit: 68
+    Int: 26
+    Dex: 70
+    Luk: 27
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 840
+    ClientAttackMotion: 600
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Claw_Of_Wolves
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Shoes_
+        Rate: 50
+      - Item: Old_Galefang_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31219
+    AegisName: A2_TEMPEST_DRAKE
+    Name: Tempest Drake
+    Level: 46
+    Hp: 11000
+    BaseExp: 2500
+    JobExp: 2640
+    Attack: 350
+    Attack2: 440
+    Defense: 25
+    MagicDefense: 30
+    Str: 47
+    Agi: 53
+    Vit: 47
+    Int: 21
+    Dex: 70
+    Luk: 19
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1400
+    AttackMotion: 840
+    ClientAttackMotion: 480
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Guard_
+        Rate: 50
+      - Item: Tempest_Drake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31220
+    AegisName: A2_GALE_SERPENT
+    Name: Gale Serpent
+    Level: 47
+    Hp: 34000
+    BaseExp: 5100
+    JobExp: 8160
+    Attack: 370
+    Attack2: 460
+    Defense: 30
+    MagicDefense: 30
+    Str: 45
+    Agi: 53
+    Vit: 19
+    Int: 52
+    Dex: 75
+    Luk: 50
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 816
+    ClientAttackMotion: 1440
+    DamageMotion: 420
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elunium
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Rough_Wind
+        Rate: 2000
+      - Item: Viper_Fang
+        Rate: 5000
+      - Item: Gale_Serpent_Card
+        Rate: 1
+        StealProtected: true

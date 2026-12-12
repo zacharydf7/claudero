@@ -604,3 +604,10 @@ Body:
     Sprite: WIND_GHOST
   - Mob: A2_STORMMANE_WOLF
     Sprite: GALION
+  # The Windswept Wastes' rare monsters and boss (mob_db.yml).
+  - Mob: A2_OLD_GALEFANG
+    Sprite: ROWEEN
+  - Mob: A2_TEMPEST_DRAKE
+    Sprite: DANCING_DRAGON
+  - Mob: A2_GALE_SERPENT
+    Sprite: DARK_SNAKE_LORD

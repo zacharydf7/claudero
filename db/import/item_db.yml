@@ -3711,6 +3711,48 @@ Body:
       bonus bStr,3;
       bonus bAgi,3;
       bonus bAspdRate,5;
+  - Id: 4930
+    AegisName: Old_Galefang_Card
+    Name: Old Galefang Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bMaxHPrate,5;
+      autobonus2 "{ bonus bAspdRate,10; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
+  - Id: 4931
+    AegisName: Tempest_Drake_Card
+    Name: Tempest Drake Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,25;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus bMdef,3;
+  - Id: 4932
+    AegisName: Gale_Serpent_Card
+    Name: Gale Serpent Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",5,100;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

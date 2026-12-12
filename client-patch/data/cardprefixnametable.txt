@@ -1761,3 +1761,6 @@
 4927#Skyborne#
 4928#Howling#
 4929#Stormmaned#
+4930#Galefanged#
+4931#Tempest#
+4932#Serpentine#

@@ -447,7 +447,11 @@ to the next, so a new player always knows where to go and never has to look up a
   and the Camp Cook's Shining Scales. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the
   Gravel Viper, Scrub Drake and Sky Drake cards make the Wastes Wanderer set. The Wastes' monsters also drop Viper
   Fangs, Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of
-  Wind.
+  Wind. Two rare monsters respawn slowly: the Old Galefang every 20 to 30 minutes and the Tempest Drake every 30 to
+  50. The Old Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake
+  strikes with wind, casts Lightning Bolt and calls Sky Drakes at half HP. The Wastes' boss, the Gale Serpent, comes
+  every 45 to 60 minutes, strikes with wind, casts Lightning Bolt, poisons, stuns and calls Gravel Vipers at half HP.
+  Each of the three has a card of its own, and the Gale Serpent has a trophy in the Guild Hall.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

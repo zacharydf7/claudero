@@ -99,6 +99,7 @@ function	script	F_StarData	{
 	$@StarMaps$[14] = "a2_fild03"; $@StarNames$[14] = "Windswept Wastes";
 	$@StarRegion[14] = 2; $@StarHunt[14] = 500; $@StarTier[14] = 2;
 	$@StarMobs$[14] = " 31210 31211 31212 31213 31214 31215 31216 31217 ";
+	$@StarBosses$[14] = " 31220 ";
 	$@StarChests[14] = 1;
 	setarray $@StarSpotX[112], 55, 337, 146, 252; setarray $@StarSpotY[112], 322, 87, 159, 301; $@StarSpots[28] = 4;
 	$@StarMaps$[15] = "a2_fild04"; $@StarNames$[15] = "Mirage Oasis";

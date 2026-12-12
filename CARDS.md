@@ -630,6 +630,9 @@ Sunscorch Flats, and the other acts follow.
 | Sky Drake | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; FLEE +5 |
 | Howling Shade (chase) | Windswept Wastes | Weapon | Damage against Wind monsters +25%; ATK +10 |
 | Stormmane Wolf (chase) | Windswept Wastes | Accessory | STR +3; AGI +3; ASPD +5% |
+| Old Galefang | Windswept Wastes | Footgear | AGI +3; Max HP +5%; When hit, 5% chance to gain ASPD +10% for 5 seconds |
+| Tempest Drake | Windswept Wastes | Shield | Damage taken from Wind attacks -25%; Damage taken from Dragon monsters -10%; MDEF +3 |
+| Gale Serpent | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; 10% chance to cast Lightning Bolt level 5 on attack |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
