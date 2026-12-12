@@ -78,8 +78,8 @@ a1_dun01,17,35,0	warp	a1_dun01_camp	1,1,a1_camp,40,131
 //===== Spawns ===============================================
 
 // Greenwood Road (1-12): its own monsters (db/import/mob_db.yml). Hedge Piglets, Thornback Beetles, Nettle Wasps,
-// Roadside Cutpurses and Grove Monkeys come to the aid of their own kind; Dew Slimes, cutpurses and monkeys pick up
-// loot; and the Briar Spiders attack on sight.
+// Roadside Cutpurses and Grove Monkeys come to the aid of their own kind; cutpurses pick up loot;
+// and the Briar Spiders attack on sight.
 // Two rare ones respawn slowly: the Lucky Hare every 30 to 50 minutes and the Old Tusker every 20 to 30. The
 // road's boss, the Briar Matron, comes every 45 to 60 minutes.
 // The official monsters that drop the fusion cards (fusion.txt) moved to the Memory Rift.
@@ -99,7 +99,7 @@ a1_fild01,0,0	monster	Old Tusker	31129,1,1200000,600000
 a1_fild01,0,0	boss_monster	Briar Matron	31130,1,2700000,900000
 
 // Spore Hollow (12-18): its own monsters (db/import/mob_db.yml). Rot Roaches and Rootworms come to the aid of their own
-// kind; roaches, Mosshoppers and Nutthieves pick up loot; Glowflies put their prey to sleep; Shriekroots and Bloomtraps
+// kind; Nutthieves pick up loot; Glowflies put their prey to sleep; Shriekroots and Bloomtraps
 // stay rooted, the Shriekroots shrieking and the traps holding whoever comes close; and the Hollow Bats attack on
 // sight.
 // Two rare ones respawn slowly: the Pearl Snail every 30 to 50 minutes and the Bloodwing every 20 to 30. The
@@ -118,7 +118,7 @@ a1_fild02,0,0	monster	Bloodwing	31141,1,1200000,600000
 a1_fild02,0,0	boss_monster	Glowfly Queen	31142,1,2700000,900000
 
 // Rotwood Den (15-20): its own monsters (db/import/mob_db.yml), an ant brood nesting among dead miners and scavengers.
-// Each brood caste comes to the aid of its own kind, the brood picks up loot, and its Nurses heal the hurt; Corpse
+// Each brood caste comes to the aid of its own kind, and the Brood Nurses heal the hurt; Corpse
 // Blooms poison; Root Lurkers vanish into the roots as they give chase; and the Dead Delvers and Carrion Flies attack
 // on sight, the flies blinding their prey.
 // Two rare ones respawn slowly: the Amber Egg Sac every 30 to 50 minutes and the Delver Foreman every 20 to 30.
@@ -135,7 +135,7 @@ a1_den,0,0	monster	Delver Foreman	31151,1,1200000,600000
 a1_den,0,0	boss_monster	Brood Queen	31152,1,2700000,900000
 
 // Wolfrun Hills (18-24): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
-// hunt them. Hill Wolves come to the aid of their own kind and Scrub Raccoons pick up loot and throw stones; Cave
+// hunt them. Hill Wolves come to the aid of their own kind and Scrub Raccoons throw stones; Cave
 // Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from range, and the Cairn
 // Golems stand slow and hard as rock. Two rare ones respawn slowly: the Poacher Chief every 20 to 30 minutes and
 // Old Greyback every 30 to 50. The hills' boss, the Pack Leader, comes every 30 to 40 minutes.
@@ -179,7 +179,7 @@ a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,3600000,1800000
 a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,14400000,1800000
 
 // Moonlit Hollows. The first floor (16-24), a flooded cave, has its own monsters (db/import/mob_db.yml), the
-// creatures of its shallows and dark water, and a Giant Dragonfly every 10 to 15 minutes. Bog Rats pick up loot and,
+// creatures of its shallows and dark water, and a Giant Dragonfly every 10 to 15 minutes. Bog Rats,
 // like the Silt Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep
 // and Mire Kappas curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a
 // shock; the slow Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost.
@@ -195,8 +195,8 @@ a1_dun01,0,0	monster	Fen Drake	31007,9
 a1_dun01,0,0	monster	Giant Dragonfly	31012,1,600000,300000
 
 // The drowned crypt below it (F2 and F3, 28-32) has its own monsters (db/import/mob_db.yml), the dead of an old
-// moon-worshipping court and their keepers: Tomb Hoppers stun; Chained Mourners curse; Drowned Prisoners pick up
-// loot, come to their own kind's aid and slow their prey; Funeral Puppets cast Soul Strike; Moon Acolytes silence
+// moon-worshipping court and their keepers: Tomb Hoppers stun; Chained Mourners curse; Drowned Prisoners
+// come to their own kind's aid and slow their prey; Funeral Puppets cast Soul Strike; Moon Acolytes silence
 // casters; and Moonstone Sentinels never move but shoot from range. They pay the act's best Job experience.
 a1_dun02,0,0	monster	Tomb Hopper	31066,25
 a1_dun02,0,0	monster	Drowned Prisoner	31067,20

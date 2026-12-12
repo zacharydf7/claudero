@@ -222,7 +222,7 @@ to the next, so a new player always knows where to go and never has to look up a
 - Greenwood Road, the act's first field (levels 1 to 12), has eleven monsters of its own, with looks that fit a sunlit
   forest road: Dew Slimes, Clover Grubs, Hedge Piglets, Dust Moths, Brook Toads, Thornback Beetles, Nettle Wasps,
   Roadside Cutpurses, Burrow Moles, Grove Monkeys and Briar Spiders. Piglets, beetles, wasps, cutpurses and monkeys come
-  to the aid of their own kind; slimes, cutpurses and monkeys pick up loot; moles hide when hurt; and the spiders attack
+  to the aid of their own kind; cutpurses pick up loot; moles hide when hurt; and the spiders attack
   on sight. Two rare monsters respawn slowly: the Lucky Hare, which carries treasure and teleports away when hit, and
   the Old Tusker, a great boar that calls Hedge Piglets at half HP. The road's boss, the Briar Matron, comes every 45 to
   60 minutes, webs its prey and brings Briar Spiders. Every one of them, the rare monsters and the boss included, has a
@@ -232,7 +232,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Tusker and Matron's Silk Shawl from the Briar Matron.
 - Spore Hollow, the next field (levels 12 to 18), is a damp, fungal forest with nine monsters of its own: Capspores, Rot
   Roaches, Mosshoppers, Nutthieves, Glowflies, Rootworms, Shriekroots, Bloomtraps and Hollow Bats. Roaches and Rootworms
-  come to the aid of their own kind; roaches, Mosshoppers and Nutthieves pick up loot; Glowflies put their prey to
+  come to the aid of their own kind; Nutthieves pick up loot; Glowflies put their prey to
   sleep; Shriekroots and Bloomtraps stay rooted, the Shriekroots shrieking and the traps holding whoever comes close;
   and the bats attack on sight and drink blood. Two rare monsters respawn slowly: the Pearl Snail, which carries
   treasure in a hard shell and teleports away below half HP, and the Bloodwing, a great bat that calls Hollow Bats.
@@ -244,8 +244,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Robe from the Glowfly Queen.
 - Rotwood Den (levels 15 to 20), the cave of rotting roots between Spore Hollow and Wolfrun Hills, has seven monsters of
   its own: an ant brood of Brood Workers, Brood Soldiers and Brood Nurses, nesting among Corpse Blooms, Root Lurkers,
-  Carrion Flies and the Dead Delvers, miners who never came out. Each brood caste comes to the aid of its own kind, the
-  brood picks up loot, and its Nurses heal the hurt; Corpse Blooms poison; Root Lurkers vanish into the roots as they
+  Carrion Flies and the Dead Delvers, miners who never came out. Each brood caste comes to the aid of its own kind,
+  and the Brood Nurses heal the hurt; Corpse Blooms poison; Root Lurkers vanish into the roots as they
   give chase; and the Dead Delvers and Carrion Flies attack on sight, the flies blinding their prey. Two rare monsters
   respawn slowly: the Amber Egg Sac, which carries treasure, cannot move and only spits feebly, but sends out Brood
   Soldiers to guard it once hurt, and the Delver Foreman, a dead overseer that calls Dead Delvers at half HP. The den's
@@ -257,8 +257,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Brood Queen's Carapace from the Brood Queen.
 - Wolfrun Hills (levels 18 to 24), the rocky hills past the Rotwood Den, has seven monsters of its own: Hill Wolves,
   Cave Bears, Rock Adders, Scrub Raccoons and Crag Condors, the beasts of the hills, with the Poachers who hunt them and
-  the Cairn Golems, old waymarkers that woke. Hill Wolves come to the aid of their own kind, and Scrub Raccoons pick up
-  loot and throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from
+  the Cairn Golems, old waymarkers that woke. Hill Wolves come to the aid of their own kind, and Scrub Raccoons
+  throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from
   range, and the slow Cairn Golems are hard as rock. Two rare monsters respawn slowly: the Poacher Chief, who drugs
   his prey to sleep and calls Poachers at half HP, and Old Greyback, a grizzly that stuns and lashes out in a short
   fury once badly hurt. The hills' boss, the Pack Leader, a great wolf, comes every 30 to 40 minutes and brings a pack
@@ -299,13 +299,13 @@ to the next, so a new player always knows where to go and never has to look up a
   clearing dress the map.
 - The Moonlit Hollows' first floor (levels 16 to 24), a flooded cave past the Haunted Woods, has nine monsters of its
   own: Pale Newts, Bog Rats, Silt Crabs and Mossback Turtles in the shallows, Moon Jellies, Ink Squids and Gloom Eels
-  in the dark water, and the Mire Kappas and Fen Drakes that hunt them all. Bog Rats pick up loot and, like the Silt
+  in the dark water, and the Mire Kappas and Fen Drakes that hunt them all. Bog Rats, like the Silt
   Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep and Mire Kappas
   curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a shock; the slow
   Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost. The Giant Dragonfly
   still comes every 10 to 15 minutes. Each of the nine has a card of its own.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
-  court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners that pick up loot,
+  court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners that
   help their own kind and slow their prey; Funeral Puppets that cast Soul Strike; Moon Acolytes that silence casters;
   and Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4 (levels 32 to 36) has her
   Moon Foxes, which come to each other's aid; Foxfires that cast Fire Bolt; Masked Dancers that put their prey to sleep;

@@ -1788,7 +1788,7 @@ Body:
     AttackMotion: 768
     ClientAttackMotion: 480
     DamageMotion: 480
-    Ai: 02
+    Ai: 01
     Drops:
       - Item: Immortal_Heart
         Rate: 9000
@@ -2413,7 +2413,7 @@ Body:
     AttackMotion: 500
     ClientAttackMotion: 648
     DamageMotion: 1000
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Claw_Of_Rat
         Rate: 4500
@@ -2697,7 +2697,7 @@ Body:
     AttackMotion: 500
     ClientAttackMotion: 480
     DamageMotion: 192
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Rotten_Bandage
         Rate: 5000
@@ -6887,7 +6887,7 @@ Body:
     AttackMotion: 672
     ClientAttackMotion: 288
     DamageMotion: 480
-    Ai: 02
+    Ai: 01
     Drops:
       - Item: Jellopy
         Rate: 7000
@@ -7291,7 +7291,7 @@ Body:
     AttackMotion: 54
     ClientAttackMotion: 360
     DamageMotion: 384
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Yoyo_Tail
         Rate: 4000
@@ -7590,7 +7590,7 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 720
     DamageMotion: 768
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Worm_Peelings
         Rate: 4000
@@ -7632,7 +7632,7 @@ Body:
     AttackMotion: 864
     ClientAttackMotion: 768
     DamageMotion: 540
-    Ai: 02
+    Ai: 01
     Drops:
       - Item: Grasshopper's_Leg
         Rate: 6000
@@ -8108,7 +8108,7 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 180
     DamageMotion: 384
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Worm_Peelings
         Rate: 5000
@@ -8204,7 +8204,7 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 144
     DamageMotion: 576
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Worm_Peelings
         Rate: 5000
@@ -8256,7 +8256,7 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 144
     DamageMotion: 576
-    Ai: 07
+    Ai: 03
     Drops:
       - Item: Worm_Peelings
         Rate: 4000
@@ -8758,7 +8758,7 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 480
     DamageMotion: 420
-    Ai: 02
+    Ai: 01
     Drops:
       - Item: Raccoon_Leaf
         Rate: 4000
@@ -10400,7 +10400,7 @@ Body:
     AttackMotion: 360
     ClientAttackMotion: 120
     DamageMotion: 360
-    Ai: 02
+    Ai: 01
     Drops:
       - Item: Insect_Feeler
         Rate: 3000
