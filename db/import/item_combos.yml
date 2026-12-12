@@ -467,3 +467,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Water,10;
       bonus2 bAddRace,RC_Fish,10;
+  - Combos:
+      - Combo:
+          - Drowned_Pirate_Card
+          - Reef_Merman_Card
+          - Smuggler_Lookout_Card
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,12;
+      bonus2 bSubEle,Ele_Water,10;

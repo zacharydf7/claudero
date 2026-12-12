@@ -5448,6 +5448,149 @@ Body:
       bonus2 bSubEle,Ele_Ghost,20;
       bonus2 bResEff,Eff_Curse,5000;
       bonus bMaxHPrate,5;
+  - Id: 32032
+    AegisName: Drowned_Pirate_Card
+    Name: Drowned Pirate Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddEle,Ele_Water,15;
+      bonus bStr,2;
+  - Id: 32033
+    AegisName: Reef_Merman_Card
+    Name: Reef Merman Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus bMdef,5;
+      bonus bInt,2;
+  - Id: 32034
+    AegisName: Smuggler_Lookout_Card
+    Name: Smuggler Lookout Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,7;
+      bonus bHit,5;
+  - Id: 32035
+    AegisName: Powder_Imp_Card
+    Name: Powder Imp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bFlee,8;
+      bonus bAgi,2;
+  - Id: 32036
+    AegisName: Cove_Otter_Card
+    Name: Cove Otter Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bAspdRate,4;
+      bonus bFlee,8;
+  - Id: 32037
+    AegisName: Bilge_Clam_Card
+    Name: Bilge Clam Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bDef,3;
+      bonus2 bResEff,Eff_Stun,3000;
+  - Id: 32038
+    AegisName: Smugglers_Mine_Card
+    Name: Smugglers' Mine Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bBaseAtk,15;
+      bonus2 bResEff,Eff_Stun,3000;
+  - Id: 32039
+    AegisName: Grotto_Pike_Card
+    Name: Grotto Pike Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bHit,10;
+      bonus2 bAddRace,RC_Fish,10;
+  - Id: 32040
+    AegisName: Drowned_Smuggler_Card
+    Name: Drowned Smuggler Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Undead,20;
+      bonus bMaxSPrate,10;
+      bonus2 bResEff,Eff_Confusion,5000;
+  - Id: 32041
+    AegisName: Cargo_Brute_Card
+    Name: Cargo Brute Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,5;
+      bonus bMaxHPrate,10;
+      bonus2 bAddEff,Eff_Stun,500;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

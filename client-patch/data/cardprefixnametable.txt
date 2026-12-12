@@ -1862,3 +1862,13 @@
 32029#Gull-Eyed#
 32030#Beaconlit#
 32031#Driftborne#
+32032#Scurvy#
+32033#Reefborn#
+32034#Lookout's#
+32035#Powderproof#
+32036#Slick#
+32037#Clamshell#
+32038#Volatile#
+32039#Piking#
+32040#Smuggled#
+32041#Brawny#

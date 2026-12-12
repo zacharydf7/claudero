@@ -802,3 +802,20 @@ Body:
     Sprite: ELDER
   - Mob: A3_DRIFT_KRAKEN
     Sprite: KRABEN
+  # The monsters of Smugglers' Cove (mob_db.yml).
+  - Mob: A3_SMUGGLER_LOOKOUT
+    Sprite: RAYDRIC_ARCHER
+  - Mob: A3_POWDER_IMP
+    Sprite: DOKEBI
+  - Mob: A3_COVE_OTTER
+    Sprite: SEE_OTTER
+  - Mob: A3_BILGE_CLAM
+    Sprite: SHELLFISH
+  - Mob: A3_SMUGGLERS_MINE
+    Sprite: MARINE_SPHERE
+  - Mob: A3_GROTTO_PIKE
+    Sprite: KUKRE
+  - Mob: A3_DROWNED_SMUGGLER
+    Sprite: WRAITH_DEAD
+  - Mob: A3_CARGO_BRUTE
+    Sprite: RYBIO

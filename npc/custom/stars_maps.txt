@@ -186,7 +186,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[224], 338, 40, 82, 274; setarray $@StarSpotY[224], 259, 69, 287, 41; $@StarSpots[56] = 4;
 	$@StarMaps$[29] = "a3_cove"; $@StarNames$[29] = "Smugglers' Cove";
 	$@StarRegion[29] = 3; $@StarHunt[29] = 500; $@StarTier[29] = 2;
-	$@StarMobs$[29] = " 31016 31017 1206 ";
+	$@StarMobs$[29] = " 31016 31017 31310 31311 31312 31313 31314 31315 31316 31317 ";
 	$@StarBosses$[29] = " 31020 ";
 	$@StarChests[29] = 2;
 	setarray $@StarSpotX[232], 53, 204, 45, 249; setarray $@StarSpotY[232], 263, 106, 50, 249; $@StarSpots[58] = 4;

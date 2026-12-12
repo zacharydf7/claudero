@@ -3190,7 +3190,7 @@ Body:
         Rate: 43
       - Item: Well_Dried_Bone
         Rate: 20
-      - Item: Pirate_Skel_Card
+      - Item: Drowned_Pirate_Card
         Rate: 1
         StealProtected: true
   - Id: 31017
@@ -3238,7 +3238,7 @@ Body:
         Rate: 3
       - Item: Oridecon_Stone
         Rate: 203
-      - Item: Merman_Card
+      - Item: Reef_Merman_Card
         Rate: 1
         StealProtected: true
   # Act 3's bosses (npc/custom/act3.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
@@ -15581,5 +15581,359 @@ Body:
       - Item: Kraken_Ink
         Rate: 1500
       - Item: Drift_Kraken_Card
+        Rate: 1
+        StealProtected: true
+  # Smugglers' Cove (npc/custom/act3.txt): its own monsters for levels 66 to 69, the smugglers and the cave's
+  # creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31310
+    AegisName: A3_SMUGGLER_LOOKOUT
+    Name: Smuggler Lookout
+    Level: 67
+    Hp: 13500
+    BaseExp: 6210
+    JobExp: 3375
+    Attack: 700
+    Attack2: 880
+    Defense: 35
+    MagicDefense: 5
+    Str: 19
+    Agi: 32
+    Vit: 28
+    Int: 6
+    Dex: 100
+    Luk: 45
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1152
+    AttackMotion: 1152
+    ClientAttackMotion: 972
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 4500
+      - Item: Incisive_Arrow
+        Rate: 2000
+      - Item: Bow
+        Rate: 150
+      - Item: Elunium
+        Rate: 100
+      - Item: Arbalest_
+        Rate: 3
+      - Item: Smuggler_Lookout_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31311
+    AegisName: A3_POWDER_IMP
+    Name: Powder Imp
+    Level: 66
+    Hp: 12000
+    BaseExp: 5520
+    JobExp: 3000
+    Attack: 680
+    Attack2: 860
+    Defense: 0
+    MagicDefense: 10
+    Str: 100
+    Agi: 100
+    Vit: 80
+    Int: 70
+    Dex: 100
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1156
+    AttackMotion: 456
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Detonator
+        Rate: 3500
+      - Item: Dokkaebi_Horn
+        Rate: 3000
+      - Item: Club
+        Rate: 300
+      - Item: Elunium_Stone
+        Rate: 150
+      - Item: Hammer_Of_Blacksmith
+        Rate: 5
+      - Item: Powder_Imp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31312
+    AegisName: A3_COVE_OTTER
+    Name: Cove Otter
+    Level: 66
+    Hp: 13000
+    BaseExp: 5980
+    JobExp: 3250
+    Attack: 680
+    Attack2: 840
+    Defense: 33
+    MagicDefense: 35
+    Str: 6
+    Agi: 40
+    Vit: 45
+    Int: 28
+    Dex: 92
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1132
+    AttackMotion: 583
+    ClientAttackMotion: 432
+    DamageMotion: 532
+    Ai: 04
+    Drops:
+      - Item: Sea_Otter_Leather
+        Rate: 4500
+      - Item: Clam_Shell
+        Rate: 3000
+      - Item: Cyfar
+        Rate: 1200
+      - Item: Glass_Bead
+        Rate: 650
+      - Item: Scarlet_Jewel
+        Rate: 150
+      - Item: Cove_Otter_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31313
+    AegisName: A3_BILGE_CLAM
+    Name: Bilge Clam
+    Level: 66
+    Hp: 12500
+    BaseExp: 5750
+    JobExp: 3125
+    Attack: 640
+    Attack2: 800
+    Defense: 35
+    MagicDefense: 0
+    Str: 4
+    Agi: 53
+    Vit: 35
+    Int: 0
+    Dex: 100
+    Luk: 22
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 864
+    AttackMotion: 864
+    ClientAttackMotion: 468
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Clam_Shell
+        Rate: 5500
+      - Item: Flesh_Of_Clam
+        Rate: 1000
+      - Item: Grit
+        Rate: 1000
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Sparkling_Dust
+        Rate: 10
+      - Item: Bilge_Clam_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31314
+    AegisName: A3_SMUGGLERS_MINE
+    Name: Smugglers' Mine
+    Level: 67
+    Hp: 2500
+    BaseExp: 1150
+    JobExp: 625
+    Attack: 300
+    Attack2: 400
+    Defense: 0
+    MagicDefense: 40
+    Str: 2
+    Agi: 67
+    Vit: 67
+    Int: 0
+    Dex: 79
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 800
+    AttackDelay: 1201
+    AttackMotion: 1
+    ClientAttackMotion: 240
+    DamageMotion: 1
+    Ai: 06
+    Drops:
+      - Item: Detonator
+        Rate: 5000
+      - Item: Tendon
+        Rate: 2500
+      - Item: Blue_Gemstone
+        Rate: 150
+      - Item: Skyblue_Jewel
+        Rate: 10
+      - Item: Chain_
+        Rate: 10
+      - Item: Smugglers_Mine_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31315
+    AegisName: A3_GROTTO_PIKE
+    Name: Grotto Pike
+    Level: 66
+    Hp: 11500
+    BaseExp: 5290
+    JobExp: 2875
+    Attack: 680
+    Attack2: 840
+    Defense: 15
+    MagicDefense: 0
+    Str: 6
+    Agi: 66
+    Vit: 66
+    Int: 30
+    Dex: 96
+    Luk: 12
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1776
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Fin
+        Rate: 4000
+      - Item: Sharp_Scale
+        Rate: 2000
+      - Item: Gill
+        Rate: 1500
+      - Item: Red_Herb
+        Rate: 650
+      - Item: Crystal_Blue
+        Rate: 30
+      - Item: Grotto_Pike_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31316
+    AegisName: A3_DROWNED_SMUGGLER
+    Name: Drowned Smuggler
+    Level: 69
+    Hp: 17500
+    BaseExp: 8050
+    JobExp: 4375
+    Attack: 760
+    Attack2: 940
+    Defense: 25
+    MagicDefense: 40
+    Str: 5
+    Agi: 92
+    Vit: 51
+    Int: 70
+    Dex: 100
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 1816
+    AttackMotion: 576
+    ClientAttackMotion: 720
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Transparent_Cloth
+        Rate: 4400
+      - Item: Red_Gemstone
+        Rate: 700
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Pirate_Bandana
+        Rate: 15
+      - Item: Manteau_
+        Rate: 8
+      - Item: Drowned_Smuggler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31317
+    AegisName: A3_CARGO_BRUTE
+    Name: Cargo Brute
+    Level: 69
+    Hp: 18000
+    BaseExp: 8280
+    JobExp: 4500
+    Attack: 780
+    Attack2: 980
+    Defense: 45
+    MagicDefense: 40
+    Str: 1
+    Agi: 94
+    Vit: 73
+    Int: 72
+    Dex: 75
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1790
+    AttackMotion: 1440
+    ClientAttackMotion: 900
+    DamageMotion: 540
+    Ai: 04
+    Drops:
+      - Item: Thin_N'_Long_Tongue
+        Rate: 3880
+      - Item: White_Herb
+        Rate: 1800
+      - Item: Oridecon
+        Rate: 100
+      - Item: Crystal_Jewel_
+        Rate: 30
+      - Item: Executioner's_Mitten
+        Rate: 3
+      - Item: Cargo_Brute_Card
         Rate: 1
         StealProtected: true

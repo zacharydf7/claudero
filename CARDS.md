@@ -509,8 +509,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto, the Overgrown Ruins and the
-Wreckers' Coast, and the other acts follow.
+with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto, the Overgrown Ruins, the
+Wreckers' Coast and Smugglers' Cove, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -732,6 +732,16 @@ Wreckers' Coast, and the other acts follow.
 | Wreck Gull | Wreckers' Coast | Headgear | DEX +4; HIT +10; AGI +2; Critical +3 |
 | Beacon Keeper (chase) | Wreckers' Coast | Accessory | INT +4; MATK +7%; Fire Bolt damage +10% |
 | Drift Kraken (chase) | Wreckers' Coast | Armor | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; Max HP +5% |
+| Drowned Pirate | Smugglers' Cove | Weapon | ATK +20; Damage against Water monsters +15%; STR +2 |
+| Reef Merman | Smugglers' Cove | Shield | Damage taken from Water attacks -20%; MDEF +5; INT +2 |
+| Smuggler Lookout | Smugglers' Cove | Headgear | DEX +4; Damage with ranged physical attacks +7%; HIT +5 |
+| Powder Imp | Smugglers' Cove | Garment | Damage taken from Fire attacks -20%; FLEE +8; AGI +2 |
+| Cove Otter | Smugglers' Cove | Footgear | AGI +3; ASPD +4%; FLEE +8 |
+| Bilge Clam | Smugglers' Cove | Armor | VIT +2; DEF +3; Resistance to Stun +30% |
+| Smugglers' Mine | Smugglers' Cove | Accessory | STR +3; ATK +15; Resistance to Stun +30% |
+| Grotto Pike | Smugglers' Cove | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
+| Drowned Smuggler (chase) | Smugglers' Cove | Garment | Damage taken from Undead monsters -20%; Max SP +10%; Resistance to Confusion +50% |
+| Cargo Brute (chase) | Smugglers' Cove | Armor | STR +5; Max HP +10%; Attacks have a 5% chance to Stun the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -763,6 +773,7 @@ cards and the bonus.
 | Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
 | Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |
 | Wreckers | Wreckers' Coast | Wrecker Cutthroat, Bull Seal, Barnacle Crawler | Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
+| Smugglers' Run | Smugglers' Cove | Drowned Pirate, Reef Merman, Smuggler Lookout | AGI +4, FLEE +12, damage taken from Water attacks -10% |
 
 ## Next
 

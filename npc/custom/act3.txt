@@ -223,10 +223,21 @@ a3_fild05,0,0	monster	Wreck Gull	31307,14
 a3_fild05,0,0	monster	Beacon Keeper	31308,4
 a3_fild05,0,0	monster	Drift Kraken	31309,4
 
-// Smugglers' Cove (66-69), with Captain Saltbones every 10 to 15 minutes in the wide cave at its southwest end.
-a3_cove,0,0	monster	Drowned Pirate	31016,30
-a3_cove,0,0	monster	Reef Merman	31017,25
-a3_cove,0,0	monster	Anolian	1206,15
+// Smugglers' Cove (66-69): the smugglers and the cave's creatures (db/import/mob_db.yml), with Captain Saltbones
+// every 10 to 15 minutes in the wide cave at its southwest end. Smuggler Lookouts shoot from range and blind, Powder
+// Imps strike with fire and stun, Cove Otters strike twice with water, Bilge Clams stun and strike with water,
+// Smugglers' Mines sit still and blow up once hurt, Grotto Pikes cause bleeding and pierce armor, Drowned Smugglers
+// curse and confuse, and Cargo Brutes power up and stun.
+a3_cove,0,0	monster	Drowned Pirate	31016,14
+a3_cove,0,0	monster	Reef Merman	31017,12
+a3_cove,0,0	monster	Smuggler Lookout	31310,6
+a3_cove,0,0	monster	Powder Imp	31311,6
+a3_cove,0,0	monster	Cove Otter	31312,6
+a3_cove,0,0	monster	Bilge Clam	31313,6
+a3_cove,0,0	monster	Smugglers' Mine	31314,4
+a3_cove,0,0	monster	Grotto Pike	31315,6
+a3_cove,0,0	monster	Drowned Smuggler	31316,3
+a3_cove,0,0	monster	Cargo Brute	31317,3
 a3_cove,80,70,15,8	monster	Captain Saltbones	31020,1,600000,300000
 
 // Drowned Isle (67-70)
