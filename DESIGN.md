@@ -614,7 +614,9 @@ to the next, so a new player always knows where to go and never has to look up a
   that stun and strike with water, Smugglers' Mines that sit still and blow up once hurt, Grotto Pikes that cause
   bleeding and pierce armor, Drowned Smugglers that curse and confuse, and Cargo Brutes that power up and stun. The
   Drowned Smuggler and Cargo Brute cards are the cove's chase cards. The Drowned Pirates and Reef Mermen drop cards of
-  their own too, and the Drowned Pirate, Reef Merman and Smuggler Lookout cards make the Smugglers' Run set.
+  their own too, and the Drowned Pirate, Reef Merman and Smuggler Lookout cards make the Smugglers' Run set. The
+  cove's monsters also drop Blasting Powder, Pike Fangs and Lantern Soot, which Arrow Crafting turns into Stun Arrows,
+  Sharp Arrows and Arrows of Shadow.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

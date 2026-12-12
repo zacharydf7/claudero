@@ -320,3 +320,15 @@ Body:
     Make:
       - Item: Immatrial_Arrow
         Amount: 20
+  - Source: Blasting_Powder
+    Make:
+      - Item: Stun_Arrow
+        Amount: 20
+  - Source: Pike_Fang
+    Make:
+      - Item: Incisive_Arrow
+        Amount: 25
+  - Source: Lantern_Soot
+    Make:
+      - Item: Arrow_Of_Shadow
+        Amount: 25

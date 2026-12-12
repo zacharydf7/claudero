@@ -15626,6 +15626,8 @@ Body:
         Rate: 100
       - Item: Arbalest_
         Rate: 3
+      - Item: Lantern_Soot
+        Rate: 3000
       - Item: Smuggler_Lookout_Card
         Rate: 1
         StealProtected: true
@@ -15670,6 +15672,8 @@ Body:
         Rate: 150
       - Item: Hammer_Of_Blacksmith
         Rate: 5
+      - Item: Blasting_Powder
+        Rate: 3000
       - Item: Powder_Imp_Card
         Rate: 1
         StealProtected: true
@@ -15714,6 +15718,8 @@ Body:
         Rate: 650
       - Item: Scarlet_Jewel
         Rate: 150
+      - Item: Pike_Fang
+        Rate: 1500
       - Item: Cove_Otter_Card
         Rate: 1
         StealProtected: true
@@ -15846,6 +15852,8 @@ Body:
         Rate: 650
       - Item: Crystal_Blue
         Rate: 30
+      - Item: Pike_Fang
+        Rate: 3000
       - Item: Grotto_Pike_Card
         Rate: 1
         StealProtected: true
@@ -15890,6 +15898,8 @@ Body:
         Rate: 15
       - Item: Manteau_
         Rate: 8
+      - Item: Lantern_Soot
+        Rate: 1500
       - Item: Drowned_Smuggler_Card
         Rate: 1
         StealProtected: true
@@ -15934,6 +15944,8 @@ Body:
         Rate: 30
       - Item: Executioner's_Mitten
         Rate: 3
+      - Item: Blasting_Powder
+        Rate: 1500
       - Item: Cargo_Brute_Card
         Rate: 1
         StealProtected: true

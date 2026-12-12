@@ -1876,6 +1876,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Smugglers' Cove materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60123
+    AegisName: Blasting_Powder
+    Name: Blasting Powder
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60124
+    AegisName: Pike_Fang
+    Name: Pike Fang
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60125
+    AegisName: Lantern_Soot
+    Name: Lantern Soot
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

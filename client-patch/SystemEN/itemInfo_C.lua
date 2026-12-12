@@ -8231,6 +8231,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60123] = {
+		unidentifiedDisplayName = "Blasting Powder",
+		unidentifiedResourceName = "건파우더",
+		unidentifiedDescriptionName = { "Coarse black powder that goes off with a bang. Powder Imps play with it, and Cargo Brutes haul it by the keg.", "Arrow Crafting: 20 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Blasting Powder",
+		identifiedResourceName = "건파우더",
+		identifiedDescriptionName = { "Coarse black powder that goes off with a bang. Powder Imps play with it, and Cargo Brutes haul it by the keg.", "Arrow Crafting: 20 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60124] = {
+		unidentifiedDisplayName = "Pike Fang",
+		unidentifiedResourceName = "날카로운송곳니",
+		unidentifiedDescriptionName = { "A needle of a tooth that slips through armor. Grotto Pikes lose them in every bite, and Cove Otters leave them in what's left of their catch.", "Arrow Crafting: 25 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pike Fang",
+		identifiedResourceName = "날카로운송곳니",
+		identifiedDescriptionName = { "A needle of a tooth that slips through armor. Grotto Pikes lose them in every bite, and Cove Otters leave them in what's left of their catch.", "Arrow Crafting: 25 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60125] = {
+		unidentifiedDisplayName = "Lantern Soot",
+		unidentifiedResourceName = "석탄",
+		unidentifiedDescriptionName = { "Greasy black soot from a shuttered lantern. Smuggler Lookouts are smeared with it, and the Drowned Smugglers still carry their lanterns.", "Arrow Crafting: 25 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lantern Soot",
+		identifiedResourceName = "석탄",
+		identifiedDescriptionName = { "Greasy black soot from a shuttered lantern. Smuggler Lookouts are smeared with it, and the Drowned Smugglers still carry their lanterns.", "Arrow Crafting: 25 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
