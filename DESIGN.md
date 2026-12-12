@@ -841,7 +841,7 @@ to the next, so a new player always knows where to go and never has to look up a
   costume hats, Christmas Presents and the event's uniques, and he hands out a daily present. Krampus drops his Bell,
   a unique, and always two
   of his Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
-  beating Krampus. Two rare monsters, tougher than the regulars but not bosses, come back every 30 minutes: the Wicked
+  beating Krampus. Two rare monsters, tougher than the regulars but not bosses, come back every 10 minutes: the Wicked
   Snowman on the snowfield, which freezes its prey and calls Snowdrop Jellies at half HP, and the Patchwork Bear on the
   Toy Factory's first floor, which stuns, calls Jacks-in-the-Box at half HP and lashes out once badly hurt. Each event
   monster also drops a card of its own instead of an official one, 0.2% of the time from the regular monsters and 10%
