@@ -35,7 +35,8 @@ def main():
         mob = mobs[mob_id]
         for drop in mob.get('Drops') or []:
             card = cards.get(drop['Item'])
-            if card is None or not 4001 <= card <= 4999:
+            # The ranges in album.txt's $@CardFirst and $@CardLast: keep them in step.
+            if card is None or not (4001 <= card <= 4999 or 32001 <= card <= 32999):
                 continue
             element, size, mvp = found.get(card, (ELEMENTS.index(mob.get('Element', 'Neutral')),
                                                   SIZES.index(mob.get('Size', 'Small')), 0))

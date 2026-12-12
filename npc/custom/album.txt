@@ -5,10 +5,10 @@
 //= too. Each new tier pays Marks. Every card registered also counts toward the element, size, MVP and completion
 //= bonuses, and every character on the account gets all of them.
 //=
-//= The album is the account bit field #AlbC (31 cards a word, numbered from 4001). F_AlbRecount works out the rest from
-//= it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each set's
-//= regular and boss cards #AlbSet[<set>] and #AlbBoss[<set>], the elements #AlbEle (a bit each), #AlbSize[<size>] and
-//= #AlbMvp. OnPCStatCalcEvent runs without an NPC, so it reads only these and the $@Alb arrays the Album NPC fills.
+//= The album is the account bit field #AlbC (31 cards a word, numbered by F_CardBit). F_AlbRecount works out the rest
+//= from it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each
+//= set's regular and boss cards #AlbSet[<set>] and #AlbBoss[<set>], the elements #AlbEle (a bit each), #AlbSize[<size>]
+//= and #AlbMvp. OnPCStatCalcEvent runs without an NPC, so it reads only these and the $@Alb arrays the Album NPC fills.
 //= Item Find from the album is added in loot.txt (F_AlbumFind).
 //=
 //= Titles show in the album and in the completion announcement, not over the character: the client's title table
@@ -78,7 +78,7 @@ S_Register:
 	for (.@i = 0; .@i < getarraysize(.@new); .@i++) {
 		if (countitem(.@new[.@i])) {
 			delitem .@new[.@i], 1;
-			.@b = .@new[.@i] - 4001;
+			.@b = callfunc("F_CardBit", .@new[.@i]);
 			#AlbC[.@b / 31] = #AlbC[.@b / 31] | (1 << (.@b % 31));
 			.@done++;
 		}
@@ -172,6 +172,13 @@ a5_camp,91,155,7	duplicate(Album Keeper)	Album Keeper#a5	1_F_LIBRARYGIRL
 	end;
 
 OnInit:
+	// The monster card ID ranges F_CardBit numbers, in bit order: 32001 to 32999 were added when 4001 to 4999 ran out.
+	// A new range goes at the end, so the bits already saved keep their cards.
+	setarray $@CardFirst, 4001, 32001;
+	setarray $@CardLast, 4999, 32999;
+	$@CardBits = 0;
+	for (.@r = 0; .@r < getarraysize($@CardFirst); .@r++)
+		$@CardBits += $@CardLast[.@r] - $@CardFirst[.@r] + 1;
 	// Each set: its name, title, regular card count, the items its full and complete tiers give (0 for none), then its
 	// regular cards and its boss cards. Its bonuses are in OnPCStatCalcEvent below, in the same order, and described
 	// in the S_Text calls after these.
@@ -446,9 +453,35 @@ OnPCStatCalcEvent:
 	end;
 }
 
+// A monster card's bit in the album's and the Collector's bit fields (collections.txt): the cards of the ranges in
+// $@CardFirst and $@CardLast (OnInit above) numbered in order from 0, or -1 for any other ID. getarg(0): its ID.
+function	script	F_CardBit	{
+	.@id = getarg(0);
+	for (.@r = 0; .@r < getarraysize($@CardFirst); .@r++) {
+		if (.@id >= $@CardFirst[.@r] && .@id <= $@CardLast[.@r])
+			return .@bit + .@id - $@CardFirst[.@r];
+		.@bit += $@CardLast[.@r] - $@CardFirst[.@r] + 1;
+	}
+	return -1;
+}
+
+// The card with a bit from F_CardBit, or 0 past the last range. getarg(0): the bit.
+function	script	F_CardOfBit	{
+	.@bit = getarg(0);
+	for (.@r = 0; .@r < getarraysize($@CardFirst); .@r++) {
+		.@size = $@CardLast[.@r] - $@CardFirst[.@r] + 1;
+		if (.@bit < .@size)
+			return $@CardFirst[.@r] + .@bit;
+		.@bit -= .@size;
+	}
+	return 0;
+}
+
 // Whether the account's album has a card. getarg(0): its ID.
 function	script	F_AlbHas	{
-	.@i = getarg(0) - 4001;
+	.@i = callfunc("F_CardBit", getarg(0));
+	if (.@i < 0)
+		return 0;
 	return (#AlbC[.@i / 31] & (1 << (.@i % 31))) != 0;
 }
 
@@ -476,6 +509,8 @@ function	script	F_AlbumFind	{
 // Works out the album's counts (see the header) from #AlbC and the current sets and card list. A card the album no
 // longer takes stays registered but counts for nothing.
 function	script	F_AlbRecount	{
+	// A full album's bits take more loop jumps than one script run allows.
+	freeloop(1);
 	#AlbN = 0;
 	#AlbEle = 0;
 	#AlbMvp = 0;
@@ -484,12 +519,14 @@ function	script	F_AlbRecount	{
 		#AlbSet[.@s] = 0;
 		#AlbBoss[.@s] = 0;
 	}
-	for (.@w = 0; .@w * 31 < 999; .@w++) {
+	for (.@w = 0; .@w * 31 < $@CardBits; .@w++) {
 		if (!#AlbC[.@w])
 			continue;
 		for (.@b = 0; .@b < 31; .@b++) {
-			.@card = 4001 + .@w * 31 + .@b;
-			if (!(#AlbC[.@w] & (1 << .@b)) || !$@AlbCard[.@card])
+			if (!(#AlbC[.@w] & (1 << .@b)))
+				continue;
+			.@card = callfunc("F_CardOfBit", .@w * 31 + .@b);
+			if (!$@AlbCard[.@card])
 				continue;
 			#AlbN++;
 			.@v = $@AlbCard[.@card] - 1;
