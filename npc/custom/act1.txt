@@ -157,7 +157,7 @@ a1_fild03,0,0	boss_monster	Pack Leader	31002,1,1800000,600000
 // The bosses (haunted_woods.txt) come last: the Headless Horseman every 60 to 90 minutes, and the Hollow King, in the
 // clearing at the woods' heart, every 4 to 4.5 hours.
 a1_fild04,0,0	monster	Withered Willow	31099,20
-a1_fild04,0,0	monster	Lost Woodsman	31100,18
+a1_fild04,0,0	monster	Lost Woodsman	31100,30
 a1_fild04,115,284,5,5	monster	Grave Spore	31101,5,60000,30000
 a1_fild04,258,234,5,5	monster	Grave Spore	31101,5,60000,30000
 a1_fild04,186,274,5,5	monster	Grave Spore	31101,5,60000,30000
