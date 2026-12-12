@@ -686,6 +686,8 @@ with Strangler's Path and the Rootdeep, and the other acts follow.
 | Root Gnome | The Rootdeep | Shield | Damage taken from Earth attacks -20%; Max HP +4%; VIT +1 |
 | Bloodroot (chase) | The Rootdeep | Accessory | VIT +4; Max HP +8%; Attacks have a 10% chance to restore 10% of the damage dealt as HP; Damage taken from Fire attacks -10% |
 | Rot Miasma (chase) | The Rootdeep | Weapon | STR +2; Attacks have a 10% chance to Poison the target and a 5% chance to Curse it; Damage against Plant and Brute monsters +15% |
+| Elder Rootworm | The Rootdeep | Garment | AGI +1; Max HP +8%; Damage taken from Earth attacks -25%; Damage taken from Plant monsters -15% |
+| Grave Collector | The Rootdeep | Accessory | STR +3; DEX +3; Damage against Undead monsters +20%; Attacks have a 10% chance to Curse the target; Gain 30 HP for each monster you kill |
 | Rotheart | The Rootdeep | Armor | VIT +3; Max HP +10%; Damage taken from Earth attacks -20%; When hit, 5% chance to cast Heaven's Drive level 3 on the attacker |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in

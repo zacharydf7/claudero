@@ -13687,3 +13687,94 @@ Body:
       - Item: Rot_Miasma_Card
         Rate: 1
         StealProtected: true
+  # The Rootdeep's rare monsters (npc/custom/act3.txt). The Elder Rootworm strikes with earth, casts Earth
+  # Spike and calls Root Weevils at half HP; the Grave Collector curses, stuns and calls Lost Diggers at half
+  # HP (mob_skill_db.txt).
+  - Id: 31270
+    AegisName: A3_ELDER_ROOTWORM
+    Name: Elder Rootworm
+    Level: 63
+    Hp: 16000
+    BaseExp: 3520
+    JobExp: 3840
+    Attack: 600
+    Attack2: 760
+    Defense: 35
+    MagicDefense: 30
+    Str: 80
+    Agi: 70
+    Vit: 70
+    Int: 40
+    Dex: 90
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 48
+    ClientAttackMotion: 288
+    DamageMotion: 192
+    Ai: 04
+    Drops:
+      - Item: Pointed_Scale
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Pike_
+        Rate: 50
+      - Item: Borer_Grit
+        Rate: 3000
+      - Item: Elder_Rootworm_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31271
+    AegisName: A3_GRAVE_COLLECTOR
+    Name: Grave Collector
+    Level: 64
+    Hp: 18000
+    BaseExp: 3960
+    JobExp: 4320
+    Attack: 640
+    Attack2: 800
+    Defense: 40
+    MagicDefense: 35
+    Str: 75
+    Agi: 24
+    Vit: 66
+    Int: 41
+    Dex: 67
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1400
+    AttackMotion: 1056
+    ClientAttackMotion: 336
+    DamageMotion: 1152
+    Ai: 04
+    Drops:
+      - Item: Old_Steel_Plate
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Fedora_
+        Rate: 50
+      - Item: Deep_Ore
+        Rate: 3000
+      - Item: Grave_Collector_Card
+        Rate: 1
+        StealProtected: true

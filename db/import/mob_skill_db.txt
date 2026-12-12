@@ -792,3 +792,10 @@
 31269,Rot Miasma@NPC_POISON,angry,176,3,500,800,5000,no,target,always,0,,,,,,,
 31269,Rot Miasma@NPC_CURSEATTACK,attack,181,3,500,0,5000,yes,target,always,0,,,,,,,
 31269,Rot Miasma@NPC_CURSEATTACK,angry,181,3,500,0,5000,yes,target,always,0,,,,,,,
+// The Rootdeep's rare monsters (npc/custom/act3.txt).
+31270,Elder Rootworm@NPC_GROUNDATTACK,attack,185,3,1000,0,5000,yes,target,always,0,,,,,,,
+31270,Elder Rootworm@WZ_EARTHSPIKE,attack,90,5,1000,1000,5000,yes,target,always,0,,,,,,,
+31270,Elder Rootworm@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31262,,,,,,
+31271,Grave Collector@NPC_CURSEATTACK,attack,181,3,1000,0,5000,yes,target,always,0,,,,,,,
+31271,Grave Collector@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
+31271,Grave Collector@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31266,,,,,,

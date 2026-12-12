@@ -716,3 +716,8 @@ Body:
     Sprite: WILD_GINSENG
   - Mob: A3_ROT_MIASMA
     Sprite: NOXIOUS
+  # The Rootdeep's rare monsters (mob_db.yml).
+  - Mob: A3_ELDER_ROOTWORM
+    Sprite: WORM_TAIL
+  - Mob: A3_GRAVE_COLLECTOR
+    Sprite: REMOVAL

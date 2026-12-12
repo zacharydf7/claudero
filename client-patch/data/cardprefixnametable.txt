@@ -1818,3 +1818,5 @@
 4984#Bloodroot#
 4985#Fetid#
 4986#Heartrot#
+4987#Wormwood#
+4988#Gravebound#

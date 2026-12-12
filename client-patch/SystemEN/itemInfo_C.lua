@@ -18417,4 +18417,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4987] = {
+		unidentifiedDisplayName = "Elder Rootworm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +1", "Max HP +8%", "Damage taken from Earth attacks -25%", "Damage taken from Plant monsters -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elder Rootworm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +1", "Max HP +8%", "Damage taken from Earth attacks -25%", "Damage taken from Plant monsters -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4988] = {
+		unidentifiedDisplayName = "Grave Collector Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "DEX +3", "Damage against Undead monsters +20%", "Attacks have a 10% chance to Curse the target", "Gain 30 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grave Collector Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "DEX +3", "Damage against Undead monsters +20%", "Attacks have a 10% chance to Curse the target", "Gain 30 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

@@ -4682,6 +4682,37 @@ Body:
       bonus bMaxHPrate,10;
       bonus2 bSubEle,Ele_Earth,20;
       bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",3,50;
+  - Id: 4987
+    AegisName: Elder_Rootworm_Card
+    Name: Elder Rootworm Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,1;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,25;
+      bonus2 bSubRace,RC_Plant,15;
+  - Id: 4988
+    AegisName: Grave_Collector_Card
+    Name: Grave Collector Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bDex,3;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Curse,1000;
+      bonus bHPGainValue,30;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
