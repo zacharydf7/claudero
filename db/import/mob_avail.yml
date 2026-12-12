@@ -974,3 +974,10 @@ Body:
     Sprite: HARDROCK_MOMMOTH
   - Mob: A5_SNOW_MAIDEN
     Sprite: BACSOJIN
+  # The monsters of Wyrm's Roost (mob_db.yml).
+  - Mob: A5_ROOST_WYRMLING
+    Sprite: DRACO
+  - Mob: A5_GOLDSCALE_DRAKE
+    Sprite: ACIDUS
+  - Mob: A5_ROOST_TYRANT
+    Sprite: MUTANT_DRAGON

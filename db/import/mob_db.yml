@@ -4318,7 +4318,7 @@ Body:
     Element: Fire
     ElementLevel: 3
     WalkSpeed: 100
-    AttackDelay: 108
+    AttackDelay: 1000
     AttackMotion: 576
     ClientAttackMotion: 384
     DamageMotion: 432
@@ -4338,7 +4338,7 @@ Body:
         Rate: 20
       - Item: Magni_Cap
         Rate: 50
-      - Item: Ferus_Card
+      - Item: Roost_Drake_Card
         Rate: 1
         StealProtected: true
   - Id: 31041
@@ -4366,7 +4366,7 @@ Body:
     Element: Poison
     ElementLevel: 3
     WalkSpeed: 180
-    AttackDelay: 168
+    AttackDelay: 1000
     AttackMotion: 768
     ClientAttackMotion: 528
     DamageMotion: 360
@@ -4386,7 +4386,7 @@ Body:
         Rate: 20
       - Item: Dragonball_Blue
         Rate: 100
-      - Item: Acidus__Card
+      - Item: Venom_Wyrm_Card
         Rate: 1
         StealProtected: true
   - Id: 31042
@@ -19289,5 +19289,140 @@ Body:
       - Item: Tusk_Sliver
         Rate: 1500
       - Item: Snow_Maiden_Card
+        Rate: 1
+        StealProtected: true
+  # Wyrm's Roost (npc/custom/act5.txt): its own monsters for levels 91 to 95, roost wyrmlings on the first
+  # floor and goldscale drakes on the second, with a rarer roost tyrant on the second (mob_avail.yml,
+  # mob_skill_db.txt), each with its own card. Roost Drakes and Venom Wyrms stay.
+  - Id: 31389
+    AegisName: A5_ROOST_WYRMLING
+    Name: Roost Wyrmling
+    Level: 91
+    Hp: 58000
+    BaseExp: 31900
+    JobExp: 20880
+    Attack: 1800
+    Attack2: 2500
+    Defense: 45
+    MagicDefense: 30
+    Str: 85
+    Agi: 70
+    Vit: 80
+    Int: 50
+    Dex: 95
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1000
+    AttackMotion: 960
+    ClientAttackMotion: 420
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Dragon's_Mane
+        Rate: 3000
+      - Item: Dragon_Scale
+        Rate: 1000
+      - Item: Dragon_Train
+        Rate: 1000
+      - Item: Dragon_Canine
+        Rate: 200
+      - Item: Dragon's_Skin
+        Rate: 100
+      - Item: Roost_Wyrmling_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31390
+    AegisName: A5_GOLDSCALE_DRAKE
+    Name: Goldscale Drake
+    Level: 93
+    Hp: 68000
+    BaseExp: 37400
+    JobExp: 24480
+    Attack: 2000
+    Attack2: 2700
+    Defense: 45
+    MagicDefense: 40
+    Str: 85
+    Agi: 83
+    Vit: 64
+    Int: 80
+    Dex: 100
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 1008
+    ClientAttackMotion: 528
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Dragon_Canine
+        Rate: 3000
+      - Item: Dragon_Scale
+        Rate: 2500
+      - Item: Dragonball_Yellow
+        Rate: 800
+      - Item: Stone_Buckler
+        Rate: 30
+      - Item: Inverse_Scale
+        Rate: 5
+      - Item: Goldscale_Drake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31391
+    AegisName: A5_ROOST_TYRANT
+    Name: Roost Tyrant
+    Level: 95
+    Hp: 80000
+    BaseExp: 44000
+    JobExp: 28800
+    Attack: 2200
+    Attack2: 3000
+    Defense: 45
+    MagicDefense: 35
+    Str: 100
+    Agi: 69
+    Vit: 80
+    Int: 99
+    Dex: 100
+    Luk: 51
+    AttackRange: 4
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 1280
+    AttackMotion: 1080
+    ClientAttackMotion: 900
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 3000
+      - Item: Pyroxene
+        Rate: 1500
+      - Item: Dragon_Canine
+        Rate: 1000
+      - Item: Legacy_Of_Dragon
+        Rate: 50
+      - Item: Dragon_Breath
+        Rate: 20
+      - Item: Roost_Tyrant_Card
         Rate: 1
         StealProtected: true

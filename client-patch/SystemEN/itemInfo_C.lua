@@ -21713,4 +21713,64 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32127] = {
+		unidentifiedDisplayName = "Roost Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "Damage taken from Fire attacks -15%", "DEF +2", "^2E8B57Roostbound set, with the Venom Wyrm and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Roost Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "Damage taken from Fire attacks -15%", "DEF +2", "^2E8B57Roostbound set, with the Venom Wyrm and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32128] = {
+		unidentifiedDisplayName = "Venom Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Poison attacks -15%", "Resistance to Poison +30%", "Flee +5", "AGI +2", "^2E8B57Roostbound set, with the Roost Drake and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Venom Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Poison attacks -15%", "Resistance to Poison +30%", "Flee +5", "AGI +2", "^2E8B57Roostbound set, with the Roost Drake and Roost Wyrmling Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32129] = {
+		unidentifiedDisplayName = "Roost Wyrmling Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "AGI +2", "VIT +2", "Flee +6", "^2E8B57Roostbound set, with the Roost Drake and Venom Wyrm Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Roost Wyrmling Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "AGI +2", "VIT +2", "Flee +6", "^2E8B57Roostbound set, with the Roost Drake and Venom Wyrm Cards: Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32130] = {
+		unidentifiedDisplayName = "Goldscale Drake Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Dragon monsters -15%", "DEF +2", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Goldscale Drake Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Dragon monsters -15%", "DEF +2", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32131] = {
+		unidentifiedDisplayName = "Roost Tyrant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Dragon monsters +15%", "Damage against large monsters +10%", "STR +2", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Roost Tyrant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Dragon monsters +15%", "Damage against large monsters +10%", "STR +2", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

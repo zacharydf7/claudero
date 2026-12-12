@@ -7310,6 +7310,79 @@ Body:
       bonus bMaxSPrate,7;
       bonus bAgi,3;
       bonus2 bSubEle,Ele_Water,10;
+  - Id: 32127
+    AegisName: Roost_Drake_Card
+    Name: Roost Drake Card
+    Type: Card
+    Buy: 18400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bDef,2;
+  - Id: 32128
+    AegisName: Venom_Wyrm_Card
+    Name: Venom Wyrm Card
+    Type: Card
+    Buy: 18600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,15;
+      bonus2 bResEff,Eff_Poison,3000;
+      bonus bFlee,5;
+      bonus bAgi,2;
+  - Id: 32129
+    AegisName: Roost_Wyrmling_Card
+    Name: Roost Wyrmling Card
+    Type: Card
+    Buy: 18200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bAgi,2;
+      bonus bVit,2;
+      bonus bFlee,6;
+  - Id: 32130
+    AegisName: Goldscale_Drake_Card
+    Name: Goldscale Drake Card
+    Type: Card
+    Buy: 18600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus bDef,2;
+      bonus bMaxHPrate,5;
+  - Id: 32131
+    AegisName: Roost_Tyrant_Card
+    Name: Roost Tyrant Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Dragon,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus bStr,2;
+      bonus bBaseAtk,15;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

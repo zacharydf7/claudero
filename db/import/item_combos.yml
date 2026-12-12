@@ -584,3 +584,12 @@ Body:
       bonus2 bSubEle,Ele_Water,10;
       bonus bMaxHPrate,5;
       bonus2 bAddEle,Ele_Fire,10;
+  - Combos:
+      - Combo:
+          - Roost_Drake_Card
+          - Venom_Wyrm_Card
+          - Roost_Wyrmling_Card
+    Script: |
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Dragon,10;

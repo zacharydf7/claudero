@@ -823,6 +823,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts. Rimeholt's own monsters
   also drop Rime Splinters, Winter Tears and Tusk Slivers, which Arrow Crafting turns into 35 Crystal Arrows, 30
   Frozen Arrows and 35 Sharp Arrows.
+- Wyrm's Roost (levels 91 to 95) keeps its Roost Drakes and Venom Wyrms, whose cards are now their own, and has monsters
+  of its own besides. Roost Drakes strike with fire and breathe it, and Venom Wyrms strike with poison and breathe acid;
+  both now attack about once a second, a little less often than before. Roost Wyrmlings on the first floor pierce armor,
+  and Goldscale Drakes on the second strike with holy power and stun. Roost Tyrants spawn in smaller numbers on the
+  second floor and drop the Roost's chase card; they cast Magnum Break and Fire Ball. The Roost Drake, Venom Wyrm and
+  Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these monsters dropped before still drop in
+  the rifts.
 
 ## Events
 

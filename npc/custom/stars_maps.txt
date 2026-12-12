@@ -295,13 +295,13 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[368], 73, 294, 329, 89; setarray $@StarSpotY[368], 271, 71, 298, 43; $@StarSpots[92] = 4;
 	$@StarMaps$[47] = "a5_wyrm01"; $@StarNames$[47] = "Wyrm's Roost F1";
 	$@StarRegion[47] = 5; $@StarHunt[47] = 500; $@StarTier[47] = 3;
-	$@StarMobs$[47] = " 31040 31041 ";
+	$@StarMobs$[47] = " 31040 31041 31389 ";
 	$@StarChests[47] = 2;
 	setarray $@StarSpotX[376], 153, 16, 252, 114; setarray $@StarSpotY[376], 274, 96, 55, 158; $@StarSpots[94] = 4;
 	setarray $@StarSpotX[380], 27, 175, 79; setarray $@StarSpotY[380], 218, 210, 240; $@StarSpots[95] = 3;
 	$@StarMaps$[48] = "a5_wyrm02"; $@StarNames$[48] = "Wyrm's Roost F2";
 	$@StarRegion[48] = 5; $@StarHunt[48] = 500; $@StarTier[48] = 3;
-	$@StarMobs$[48] = " 31041 31040 ";
+	$@StarMobs$[48] = " 31041 31040 31390 31391 ";
 	$@StarBosses$[48] = " 31054 ";
 	$@StarChests[48] = 2;
 	setarray $@StarSpotX[384], 123, 64, 147, 59; setarray $@StarSpotY[384], 163, 56, 91, 138; $@StarSpots[96] = 4;

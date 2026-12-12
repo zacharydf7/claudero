@@ -108,11 +108,17 @@ a5_fild02,0,0	monster	Gale Spirit	31036,10
 a5_fild02,0,0	monster	Storm Eye	31384,3
 a5_fild02,0,0	monster	Stormwing	31052,1,1800000,600000
 
-// Wyrm's Roost (91-95), with the Elder Wyrm every 10 to 15 minutes in the second floor's great cave at its north end.
-a5_wyrm01,0,0	monster	Roost Drake	31040,45
-a5_wyrm01,0,0	monster	Venom Wyrm	31041,30
-a5_wyrm02,0,0	monster	Venom Wyrm	31041,35
-a5_wyrm02,0,0	monster	Roost Drake	31040,25
+// Wyrm's Roost (91-95), with the Elder Wyrm every 10 to 15 minutes in the second floor's great cave at its
+// north end. Roost Drakes breathe fire and Venom Wyrms breathe acid. Roost Wyrmlings pierce armor on the
+// first floor, and Goldscale Drakes stun on the second, where the rarer Roost Tyrants cast Magnum Break and
+// Fire Ball.
+a5_wyrm01,0,0	monster	Roost Drake	31040,30
+a5_wyrm01,0,0	monster	Venom Wyrm	31041,20
+a5_wyrm01,0,0	monster	Roost Wyrmling	31389,25
+a5_wyrm02,0,0	monster	Venom Wyrm	31041,25
+a5_wyrm02,0,0	monster	Roost Drake	31040,15
+a5_wyrm02,0,0	monster	Goldscale Drake	31390,22
+a5_wyrm02,0,0	monster	Roost Tyrant	31391,3
 a5_wyrm02,100,150,15,10	monster	Elder Wyrm	31054,1,600000,300000
 
 // Rimeholt (89-93), with Rimefang every 5 to 8 minutes in the third floor's great hall. Every monster here

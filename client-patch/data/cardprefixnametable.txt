@@ -1957,3 +1957,8 @@
 32124#Glinting#
 32125#Tuskborn#
 32126#Snowbound#
+32127#Wyrmhide#
+32128#Venomscaled#
+32129#Hatchling#
+32130#Goldhide#
+32131#Tyrannical#

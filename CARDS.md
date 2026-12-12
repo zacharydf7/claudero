@@ -826,6 +826,11 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Rime Shard | Rimeholt | Accessory | INT +2; DEX +3; Cast time -5%; Max SP +3% |
 | Rime Mammoth | Rimeholt | Weapon | Damage against Fire monsters +15%; Damage against large monsters +10%; ATK +10 |
 | Snow Maiden (chase) | Rimeholt | Footgear | Max HP +7%; Max SP +7%; AGI +3; Damage taken from Water attacks -10% |
+| Roost Drake | Wyrm's Roost | Armor | Max HP +5%; Damage taken from Fire attacks -15%; DEF +2 |
+| Venom Wyrm | Wyrm's Roost | Garment | Damage taken from Poison attacks -15%; Resistance to Poison +30%; Flee +5; AGI +2 |
+| Roost Wyrmling | Wyrm's Roost | Footgear | Max HP +6%; AGI +2; VIT +2; Flee +6 |
+| Goldscale Drake | Wyrm's Roost | Shield | Damage taken from Dragon monsters -15%; DEF +2; Max HP +5% |
+| Roost Tyrant (chase) | Wyrm's Roost | Weapon | Damage against Dragon monsters +15%; Damage against large monsters +10%; STR +2; ATK +15 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -870,6 +875,7 @@ cards and the bonus.
 | Pale Court | Pale Throne | Wailing Matron, Throne Guard, Grief Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
 | Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
 | Rimebound | Rimeholt | Frost Troll, Hoarfrost Wraith, Rime Giant | Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10% |
+| Roostbound | Wyrm's Roost | Roost Drake, Venom Wyrm, Roost Wyrmling | Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10% |
 
 ## Next
 
