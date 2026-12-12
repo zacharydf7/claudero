@@ -13,6 +13,7 @@
 #include <cmath>
 #include <csetjmp>
 #include <cstdlib> // atoi, strtol, strtoll, exit
+#include <unordered_set>
 
 #ifdef PCRE_SUPPORT
 #include <pcre.h> // preg_match
@@ -4586,7 +4587,7 @@ static int32 db_script_free_code_sub(DBKey key, DBData *data, va_list ap)
 	return 0;
 }
 
-void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 pos)
+void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 pos, bool refine_scales)
 {
 	struct script_code *script = (struct script_code *)strdb_get(autobonus_db, autobonus);
 
@@ -4603,7 +4604,9 @@ void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 po
 			current_equip_item_index = -1;
 			current_equip_combo_pos = pos;
 		}
+		current_refine_scale = refine_scales ? pc_refine_scale( sd, pos, false ) : 0;
 		run_script(script,0,sd->id,0);
+		current_refine_scale = 0;
 	}
 }
 
@@ -10048,6 +10051,38 @@ BUILDIN_FUNC(traitstatusup2)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Returns the value of argument arg (1 or 2) of a bonus with args arguments, scaled by current_refine_scale and
+/// rounded half away from zero when that argument is the amount of a bonus type that refining scales, and unchanged
+/// otherwise. Only the amount scales, never the race, element, skill, status or interval that a bonus2 picks. Status
+/// and autospell chances stay fixed by design: bonus2 bAddEff and bAddEff2 aren't in the lists, and bonus3 to bonus5
+/// never scale.
+static int32 script_refine_scaled( int32 type, int32 args, int32 arg, int32 value ){
+	static const std::unordered_set<int32> one = { SP_STR, SP_AGI, SP_VIT, SP_INT, SP_DEX, SP_LUK, SP_ALL_STATS,
+		SP_MAXHP, SP_MAXSP, SP_MAXHPRATE, SP_MAXSPRATE, SP_BASE_ATK, SP_ATK1, SP_ATK_RATE, SP_EMATK, SP_MATK_RATE,
+		SP_DEF1, SP_DEF2, SP_MDEF1, SP_MDEF2, SP_HIT, SP_FLEE1, SP_FLEE2, SP_CRITICAL, SP_CRITICAL_RANGEATK,
+		SP_ASPD_RATE, SP_CASTRATE, SP_VARCASTRATE, SP_DELAYRATE, SP_SPEED_RATE, SP_SPEED_ADDRATE, SP_LONG_ATK_RATE,
+		SP_SHORT_ATK_RATE, SP_WEAPON_ATK_RATE, SP_LONG_ATK_DEF, SP_NEAR_ATK_DEF, SP_MAGIC_ATK_DEF, SP_MISC_ATK_DEF,
+		SP_CRIT_ATK_RATE, SP_HP_RECOV_RATE, SP_SP_RECOV_RATE, SP_SPRATE, SP_ADD_HEAL_RATE, SP_ADD_HEAL2_RATE,
+		SP_ADD_ITEM_HEAL_RATE, SP_ADD_ITEM_SPHEAL_RATE, SP_HP_GAIN_VALUE, SP_SP_GAIN_VALUE,
+		SP_MAGIC_HP_GAIN_VALUE, SP_MAGIC_SP_GAIN_VALUE, SP_LONG_HP_GAIN_VALUE, SP_LONG_SP_GAIN_VALUE,
+		SP_SHORT_WEAPON_DAMAGE_RETURN, SP_LONG_WEAPON_DAMAGE_RETURN, SP_MAGIC_DAMAGE_RETURN, SP_ADDMAXWEIGHT, SP_ASPD,
+		SP_HP_DRAIN_VALUE };
+	static const std::unordered_set<int32> two = { SP_ADDRACE, SP_SUBRACE, SP_ADDRACE2, SP_SUBRACE2, SP_ADDSIZE,
+		SP_SUBSIZE, SP_ADDELE, SP_SUBELE, SP_ADDCLASS, SP_SUBCLASS, SP_MAGIC_ADDRACE, SP_MAGIC_ADDELE,
+		SP_MAGIC_ADDSIZE, SP_MAGIC_ADDCLASS, SP_MAGIC_ATK_ELE, SP_ADD_DAMAGE_CLASS, SP_ADD_MAGIC_DAMAGE_CLASS,
+		SP_IGNORE_DEF_RACE_RATE, SP_IGNORE_MDEF_RACE_RATE, SP_IGNORE_DEF_CLASS_RATE, SP_IGNORE_MDEF_CLASS_RATE,
+		SP_RESEFF, SP_SKILL_ATK, SP_SKILL_HEAL, SP_SKILL_HEAL2, SP_SKILL_USE_SP, SP_SKILL_USE_SP_RATE, SP_CASTRATE,
+		SP_EXP_ADDRACE, SP_ADD_ITEM_HEAL_RATE, SP_ADD_ITEMGROUP_HEAL_RATE, SP_HP_DRAIN_RATE, SP_SP_DRAIN_RATE,
+		SP_DROP_ADDRACE };
+	// bonus2 types whose amount comes first, before the interval
+	static const std::unordered_set<int32> two_first = { SP_REGEN_PERCENT_HP, SP_REGEN_PERCENT_SP, SP_HP_REGEN_RATE,
+		SP_SP_REGEN_RATE };
+
+	if( current_refine_scale == 0 || !( args == 1 ? one : arg == 1 ? two_first : two ).count( type ) )
+		return value;
+	return ( value * current_refine_scale + ( value < 0 ? -50 : 50 ) ) / 100;
+}
+
 /// See 'doc/item_bonus.txt'
 ///
 /// bonus <bonus type>,<val1>;
@@ -10114,11 +10149,11 @@ BUILDIN_FUNC(bonus)
 	switch( script_lastdata(st)-2 ) {
 		case 0:
 		case 1:
-			pc_bonus(sd, type, val1);
+			pc_bonus(sd, type, script_refine_scaled(type, 1, 1, val1));
 			break;
 		case 2:
 			val2 = script_getnum(st,4);
-			pc_bonus2(sd, type, val1, val2);
+			pc_bonus2(sd, type, script_refine_scaled(type, 2, 1, val1), script_refine_scaled(type, 2, 2, val2));
 			break;
 		case 3:
 			val2 = script_getnum(st,4);

@@ -3419,6 +3419,7 @@ bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const cha
 	entry->active = INVALID_TIMER;
 	entry->atk_type = flag;
 	entry->pos = pos;
+	entry->refine_scales = current_refine_scale != 0;
 	entry->bonus_script = aStrdup(script);
 	entry->other_script = (other_script ? aStrdup(other_script) : nullptr);
 
@@ -3449,7 +3450,7 @@ void pc_delautobonus(map_session_data &sd, std::vector<std::shared_ptr<s_autobon
 			}
 
 			if( ( equip_pos_idx&b->pos ) == b->pos ){
-				script_run_autobonus(b->bonus_script, &sd, b->pos);
+				script_run_autobonus(b->bonus_script, &sd, b->pos, b->refine_scales);
 			}else{
 				// Not all required items equipped anymore
 				restore = false;
@@ -3485,7 +3486,7 @@ void pc_exeautobonus(map_session_data &sd, std::vector<std::shared_ptr<s_autobon
 				equip_pos_idx |= sd.inventory.u.items_inventory[sd.equip_index[j]].equip;
 		}
 		if((equip_pos_idx&autobonus->pos) == autobonus->pos)
-			script_run_autobonus(autobonus->other_script,&sd,autobonus->pos);
+			script_run_autobonus(autobonus->other_script,&sd,autobonus->pos,autobonus->refine_scales);
 	}
 
 	autobonus->active = add_timer(gettick()+autobonus->duration, pc_endautobonus, sd.id, (intptr_t)bonus);
@@ -15430,6 +15431,39 @@ int16 pc_get_itemgroup_bonus_group(map_session_data* sd, uint16 group_id, std::v
 	}
 
 	return 0;
+}
+
+int32 current_refine_scale = 0;
+
+/**
+ * Returns the percentage by which refining scales the bonuses of the items worn at the given positions. Each refine
+ * level adds 10% of a bonus's base value, so +10 doubles it. A set (several positions) uses its pieces' average refine.
+ * @param pos Equip positions of the item, or of every piece of a set
+ * @param custom_only Scale only when one of the items is a custom item (REFINE_SCALE_FIRST_ID and up). True for item
+ *	scripts and sets; random options, and autobonuses whose registering script scaled, pass false
+ * @return 100 + 10 per refine level, or 0 when nothing scales
+ */
+int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool custom_only ){
+	int32 refine = 0, count = 0;
+	bool custom = !custom_only;
+
+	for( int32 i = 0; i < EQI_MAX; i++ ){
+		int16 index = sd->equip_index[i];
+
+		if( index < 0 || sd->inventory_data[index] == nullptr )
+			continue;
+		if( !( sd->inventory.u.items_inventory[index].equip & pos ) )
+			continue;
+		if( pc_is_same_equip_index( static_cast<equip_index>( i ), sd->equip_index, index ) )
+			continue;
+		refine += sd->inventory.u.items_inventory[index].refine;
+		count++;
+		if( sd->inventory_data[index]->nameid >= REFINE_SCALE_FIRST_ID )
+			custom = true;
+	}
+	if( !custom || count == 0 )
+		return 0;
+	return 100 + 10 * refine / count;
 }
 
 /**

@@ -238,7 +238,8 @@ function	script	F_BonusValue	{
 	return .@value;
 }
 
-// callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items.
+// callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items, each
+// raised by 10% per refine level of its item, as the engine does for the bonuses it applies (pc_refine_scale).
 function	script	F_EquippedBonus	{
 	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_HAND_R, EQI_HAND_L, EQI_ARMOR, EQI_GARMENT, EQI_SHOES,
 		EQI_ACC_L, EQI_ACC_R, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R,
@@ -259,7 +260,7 @@ function	script	F_EquippedBonus	{
 			if (.@id == 0)
 				break;
 			if (.@id == getarg(0))
-				.@sum += getequiprandomoption(.@slot, .@i, ROA_VALUE);
+				.@sum += (getequiprandomoption(.@slot, .@i, ROA_VALUE) * (10 + getequiprefinerycnt(.@slot)) + 5) / 10;
 		}
 	}
 	return .@sum;
