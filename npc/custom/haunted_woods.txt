@@ -208,7 +208,7 @@ S_Tokens:
 	setarray .@costs, 5, 20;
 	.@pick--;
 	mes "[Woods Hermit]";
-	if (countitem(60036) < .@costs[.@pick]) {
+	if (F_Have(60036) < .@costs[.@pick]) {
 		mes "That takes " + .@costs[.@pick] + " tokens. Come back after a few more Witching Hours.";
 		return;
 	}
@@ -216,7 +216,7 @@ S_Tokens:
 		mes "You can't carry it. Make some room first.";
 		return;
 	}
-	delitem 60036, .@costs[.@pick];
+	F_Take(60036, .@costs[.@pick]);
 	getitem .@items[.@pick], 1;
 	mes "A fair trade. Mind the bells.";
 	return;
@@ -237,7 +237,7 @@ S_Make:
 	for (.@i = 0; .@i < .@parts; .@i++) {
 		.@item[.@i] = atoi(.@part$[.@i * 2]);
 		.@need[.@i] = atoi(.@part$[.@i * 2 + 1]);
-		.@have = countitem(.@item[.@i]);
+		.@have = F_Have(.@item[.@i]);
 		mes (.@have >= .@need[.@i] ? "^008800" : "^CC0000") + .@need[.@i] + " " + getitemname(.@item[.@i])
 			+ "^000000 (you have " + .@have + ")";
 		if (.@have < .@need[.@i])
@@ -257,7 +257,7 @@ S_Make:
 		return;
 	}
 	for (.@i = 0; .@i < .@parts; .@i++)
-		delitem .@item[.@i], .@need[.@i];
+		F_Take(.@item[.@i], .@need[.@i]);
 	callfunc "F_GetUnique", .Gear[.@g];
 	specialeffect EF_REPAIRWEAPON;
 	mes "[Woods Hermit]";

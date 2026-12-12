@@ -1,0 +1,23 @@
+//===== Fetch helpers ========================================
+//= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage as well as the
+//= inventory, so players don't have to carry materials around. Every new hand-in should use these. They load before
+//= the scripts that call them, so they can be called by name. Closing storage refreshes quest marks
+//= (clif_parse_CloseKafra in src/map/clif.cpp).
+//============================================================
+
+// F_Have(<item>): how many of <item> the attached player has in the inventory and Kafra storage together. While any
+// storage window is open, storagecountitem returns -1, so only the inventory counts then.
+function	script	F_Have	{
+	return countitem(getarg(0)) + max(storagecountitem(getarg(0)), 0);
+}
+
+// F_Take(<item>, <amount>): takes <amount> of <item> from the attached player, from the inventory first and the rest
+// from Kafra storage. Check F_Have first.
+function	script	F_Take	{
+	.@bag = min(countitem(getarg(0)), getarg(1));
+	if (.@bag)
+		delitem getarg(0), .@bag;
+	if (getarg(1) > .@bag)
+		storagedelitem getarg(0), getarg(1) - .@bag;
+	return;
+}

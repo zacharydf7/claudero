@@ -94,25 +94,25 @@ function	script	F_CampMeal	{
 	mes "[Camp Cook]";
 	mes "That takes:";
 	if (.@na)
-		mes "- " + .@na + " " + getitemname(.@a) + " (you have " + countitem(.@a) + ")";
+		mes "- " + .@na + " " + getitemname(.@a) + " (you have " + F_Have(.@a) + ")";
 	if (.@nb)
-		mes "- " + .@nb + " " + getitemname(.@b) + " (you have " + countitem(.@b) + ")";
+		mes "- " + .@nb + " " + getitemname(.@b) + " (you have " + F_Have(.@b) + ")";
 	if (.@nr)
-		mes "- " + .@nr + " " + getitemname(.@rare[.@act]) + " (you have " + countitem(.@rare[.@act]) + ")";
+		mes "- " + .@nr + " " + getitemname(.@rare[.@act]) + " (you have " + F_Have(.@rare[.@act]) + ")";
 	mes "- " + callfunc("F_InsertComma", .@zeny) + " zeny";
 	if (.@meal == 2)
 		mes "Mind you, it wears off if you fall.";
 	next;
 	if (select("Cook it:Never mind") == 2)
 		close;
-	if (countitem(.@a) < .@na || countitem(.@b) < .@nb || countitem(.@rare[.@act]) < .@nr || Zeny < .@zeny) {
+	if (F_Have(.@a) < .@na || F_Have(.@b) < .@nb || F_Have(.@rare[.@act]) < .@nr || Zeny < .@zeny) {
 		mes "[Camp Cook]";
 		mes "You're short of something. Bring it all and I'll cook.";
 		close;
 	}
-	delitem .@a, .@na;
-	delitem .@b, .@nb;
-	delitem .@rare[.@act], .@nr;
+	F_Take(.@a, .@na);
+	F_Take(.@b, .@nb);
+	F_Take(.@rare[.@act], .@nr);
 	Zeny -= .@zeny;
 	.@time = 3600000;
 	if (.@meal == 2) {

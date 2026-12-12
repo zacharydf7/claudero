@@ -178,7 +178,7 @@ xm_town,150,135,4	script	Santa Claus#xm	4_M_SANTA,{
 		mes "Merry Christmas, " + strcharinfo(0) + "!";
 	while (1) {
 		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
-		.@horns = countitem(60021);
+		.@horns = F_Have(60021);
 		.@trade$ = .@horns ? "Trade Krampus's Horns (" + .@horns + "/5)" : "";
 		switch (select(.@task$ + ":Daily present:Candy cane shop:" + .@trade$ + ":Leave")) {
 		case 1:
@@ -296,7 +296,7 @@ S_Shop:
 	setarray .@costs, 60, 100, 100, 40, 5;
 	setarray .@names$, "Costume Antlers", "Costume Snowman Hat", "Costume Rudolph Santa Hat",
 		"Santa's Gift (a unique)", "Christmas Present";
-	.@canes = countitem(60016);
+	.@canes = F_Have(60016);
 	for (.@i = 0; .@i < getarraysize(.@items); .@i++)
 		.@menu$[.@i] = .@names$[.@i] + " - " + .@costs[.@i] + " canes";
 	.@menu$[.@i] = "Cancel";
@@ -311,7 +311,7 @@ S_Shop:
 		next;
 		return;
 	}
-	delitem 60016, .@costs[.@pick];
+	F_Take(60016, .@costs[.@pick]);
 	if (.@items[.@pick])
 		getitem .@items[.@pick], 1;
 	else
@@ -344,7 +344,7 @@ S_Unique:
 // S_Horns: trades five of Krampus's Horns for his Bell.
 S_Horns:
 	mes "[Santa Claus]";
-	if (countitem(60021) < 5) {
+	if (F_Have(60021) < 5) {
 		mes "Krampus's Horns! Bring me five and I'll trade you his Bell for them. It's not much use to him now.";
 		next;
 		return;
@@ -353,7 +353,7 @@ S_Horns:
 	next;
 	if (select("Trade five Horns for Krampus's Bell:Not yet") == 2)
 		return;
-	delitem 60021, 5;
+	F_Take(60021, 5);
 	callfunc "F_GetUnique", 61191;
 	mes "[Santa Claus]";
 	mes "Mind you don't ring it indoors.";
@@ -396,7 +396,7 @@ xm_town,154,136,3	script	Workshop Elf#xm	4_F_KID3,{
 	mes "That takes:";
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
 		mes "- " + .@mats$[.@m + 1] + " " + getitemname(atoi(.@mats$[.@m])) + " (you have "
-			+ countitem(atoi(.@mats$[.@m])) + ")";
+			+ F_Have(atoi(.@mats$[.@m])) + ")";
 	mes "- " + callfunc("F_InsertComma", .Zeny[.@i]) + " zeny (you have " + callfunc("F_InsertComma", Zeny) + ")";
 	.@max = callsub(S_Max, .@i);
 	if (.@max == 0) {
@@ -425,7 +425,7 @@ xm_town,154,136,3	script	Workshop Elf#xm	4_F_KID3,{
 		close;
 	}
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
-		delitem atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]) * .@times;
+		F_Take(atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]) * .@times);
 	Zeny -= .Zeny[.@i] * .@times;
 	if (.Bonuses[.@i]) {
 		callfunc "F_AddBonuses", .Items[.@i], .@id, .@value, .Bonuses[.@i];
@@ -442,7 +442,7 @@ S_Max:
 	explode(.@mats$, .Mats$[getarg(0)], ",");
 	.@max = Zeny / .Zeny[getarg(0)];
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
-		.@max = min(.@max, countitem(atoi(.@mats$[.@m])) / atoi(.@mats$[.@m + 1]));
+		.@max = min(.@max, F_Have(atoi(.@mats$[.@m])) / atoi(.@mats$[.@m + 1]));
 	return .Bonuses[getarg(0)] ? min(.@max, 1) : .@max;
 
 OnInit:

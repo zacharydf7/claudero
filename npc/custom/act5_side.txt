@@ -31,14 +31,14 @@ a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
 		mes "Watch the goats on the ledges. They'll butt you clean off the mountain.";
 		close;
 	case 1:
-		if (countitem(7115) < 20 || countitem(7116) < 12 || countitem(7106) < 15) {
+		if (F_Have(7115) < 20 || F_Have(7116) < 12 || F_Have(7106) < 15) {
 			mes "20 " + getitemname(7115) + "s, 12 " + getitemname(7116) + "s and 15 " + getitemname(7106) + "s. You " +
-				"have " + countitem(7115) + ", " + countitem(7116) + " and " + countitem(7106) + ".";
+				"have " + F_Have(7115) + ", " + F_Have(7116) + " and " + F_Have(7106) + ".";
 			close;
 		}
-		delitem 7115, 20;	// Harpy Feather
-		delitem 7116, 12;	// Harpy Talon
-		delitem 7106, 15;	// Antelope Horn
+		F_Take(7115, 20);	// Harpy Feather
+		F_Take(7116, 12);	// Harpy Talon
+		F_Take(7106, 15);	// Antelope Horn
 		completequest 95001;
 		mes "That'll keep the hunters out all winter. Take these from the stores. Up here, you'll need them.";
 		getexp 3000000, 2100000;
@@ -54,8 +54,8 @@ a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95001) == -1 && Power >= 1740";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && countitem(7115) >= 20 && countitem(7116) >= 12 " +
-		"&& countitem(7106) >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && F_Have(7115) >= 20 && F_Have(7116) >= 12 " +
+		"&& F_Have(7106) >= 15";
 	end;
 }
 
@@ -162,18 +162,18 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 		mes "Keep the hearts cold. If they melt, they're just water.";
 		close;
 	case 1:
-		if (countitem(7561) < 15 || countitem(7066) < 15 || countitem(1036) < 8) {
+		if (F_Have(7561) < 15 || F_Have(7066) < 15 || F_Have(1036) < 8) {
 			mes "15 " + getitemname(7561) + "s, 15 " + getitemname(7066) + "s and 8 " + getitemname(1036) + "s. You " +
-				"have " + countitem(7561) + ", " + countitem(7066) + " and " + countitem(1036) + ".";
+				"have " + F_Have(7561) + ", " + F_Have(7066) + " and " + F_Have(1036) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 7561, 15;	// Glacial Heart
-		delitem 7066, 15;	// Ice Cubic
-		delitem 1036, 8;	// Dragon Scale
+		F_Take(7561, 15);	// Glacial Heart
+		F_Take(7066, 15);	// Ice Cubic
+		F_Take(1036, 8);	// Dragon Scale
 		completequest 95003;
 		mes "Rime steel, the real thing. Here's the best of it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
@@ -189,8 +189,8 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95003) == -1 && Power >= 1780";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && countitem(7561) >= 15 && countitem(7066) >= 15 " +
-		"&& countitem(1036) >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && F_Have(7561) >= 15 && F_Have(7066) >= 15 " +
+		"&& F_Have(1036) >= 8";
 	end;
 }
 

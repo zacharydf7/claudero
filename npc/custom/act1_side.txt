@@ -62,11 +62,11 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 		mes "Bless you. Only fresh kills will do, mind you.";
 		close;
 	case 1:
-		if (countitem(6249) < 10) {
-			mes "Ten cuts of Savage Meat from Greenwood Road, dear. You have " + countitem(6249) + " so far.";
+		if (F_Have(6249) < 10) {
+			mes "Ten cuts of Savage Meat from Greenwood Road, dear. You have " + F_Have(6249) + " so far.";
 			close;
 		}
-		delitem 6249, 10;	// Savage Meat
+		F_Take(6249, 10);	// Savage Meat
 		completequest 91001;
 		mes "Lovely! That'll keep the stew pot full for a week. Here are your wages, and something for the road.";
 		getexp 400, 250;
@@ -81,7 +81,7 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91001) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91001) == 1 && countitem(6249) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91001) == 1 && F_Have(6249) >= 10";
 	end;
 }
 
@@ -104,13 +104,13 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 		mes "Splendid. Mind the purple ones.";
 		close;
 	case 1:
-		if (countitem(921) < 20 || countitem(7033) < 10) {
-			mes "20 Mushroom Spores and 10 Poison Spores. You have " + countitem(921) + " and " + countitem(7033) +
+		if (F_Have(921) < 20 || F_Have(7033) < 10) {
+			mes "20 Mushroom Spores and 10 Poison Spores. You have " + F_Have(921) + " and " + F_Have(7033) +
 				".";
 			close;
 		}
-		delitem 921, 20;	// Mushroom Spore
-		delitem 7033, 10;	// Poison Spore
+		F_Take(921, 20);	// Mushroom Spore
+		F_Take(7033, 10);	// Poison Spore
 		completequest 91002;
 		mes "Perfect specimens! Take these, brewed this morning, and a couple of shards I've no use for.";
 		mes "^0000FF(You gain 2 stat points.)^000000";
@@ -127,7 +127,7 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && Power >= 200";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && countitem(921) >= 20 && countitem(7033) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && F_Have(921) >= 20 && F_Have(7033) >= 10";
 	end;
 }
 
@@ -150,12 +150,12 @@ a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
 		mes "Mind their teeth. They bite harder than they look.";
 		close;
 	case 1:
-		if (countitem(60044) < 5) {
-			mes "5 " + getitemname(60044) + "es. You have " + countitem(60044) + ".";
+		if (F_Have(60044) < 5) {
+			mes "5 " + getitemname(60044) + "es. You have " + F_Have(60044) + ".";
 			close;
 		}
 		// Every pouch, since Nutthieves keep dropping them until the quest is handed in.
-		delitem 60044, countitem(60044);	// Forager's Pouch
+		F_Take(60044, F_Have(60044));	// Forager's Pouch
 		completequest 91009;
 		mes "My pouches! Still full, too. Here, for your trouble, and a box the thieves dropped on their way out. " +
 			"I never could get it open.";
@@ -171,7 +171,7 @@ a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91009) == -1 && Power >= 240";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && countitem(60044) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && F_Have(60044) >= 5";
 	end;
 }
 
@@ -365,15 +365,15 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 		mes "Mind the Briar Spiders. They'll come at you before you see them.";
 		close;
 	case 1:
-		if (countitem(60040) < 5) {
-			mes "5 " + getitemname(60040) + ". You have " + countitem(60040) + ".";
+		if (F_Have(60040) < 5) {
+			mes "5 " + getitemname(60040) + ". You have " + F_Have(60040) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 60040, 5;	// Briar Silk
+		F_Take(60040, 5);	// Briar Silk
 		completequest 91012;
 		mes "Lovely, every strand of it. Take this, and a Magnifier to see what it can do.";
 		callfunc "F_SideGear", 1;
@@ -389,7 +389,7 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && Power >= 160";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && countitem(60040) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && F_Have(60040) >= 5";
 	end;
 }
 
@@ -419,11 +419,11 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 		mes "Thank you! Careful, though. He won't be alone.";
 		close;
 	case 1:
-		if (!countitem(6076)) {
+		if (!F_Have(6076)) {
 			mes "Any luck? Look for his stashes around the den.";
 			close;
 		}
-		delitem 6076, 1;	// Portable Toolbox
+		F_Take(6076, 1);	// Portable Toolbox
 		completequest 91004;
 		mes "The toolbox! Every last file and chisel. The master will never know, and you've earned a cut of his " +
 			"stock.";
@@ -439,12 +439,12 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91004) == -1 && Power >= 240";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91004) == 1 && countitem(6076) >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91004) == 1 && F_Have(6076) >= 1";
 	end;
 }
 
 -	script	ThiefStash	-1,{
-	if (checkquest(91004) != 1 || countitem(6076)) {
+	if (checkquest(91004) != 1 || F_Have(6076)) {
 		mes "A pile of stolen odds and ends, hidden under leaves.";
 		close;
 	}
@@ -479,7 +479,7 @@ OnInit:
 OnInit:
 	// A mark over each stash until the toolbox is found (the template itself has no place on a map).
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91004) == 1 && !countitem(6076)";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91004) == 1 && !F_Have(6076)";
 	end;
 }
 
@@ -548,15 +548,15 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 		mes "Mind the soldiers. When one of them fights, the rest come running.";
 		close;
 	case 1:
-		if (countitem(60045) < 12) {
-			mes "12 " + getitemname(60045) + ". You have " + countitem(60045) + ".";
+		if (F_Have(60045) < 12) {
+			mes "12 " + getitemname(60045) + ". You have " + F_Have(60045) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 60045, 12;	// Brood Chitin
+		F_Take(60045, 12);	// Brood Chitin
 		completequest 91014;
 		mes "Good plates, hardly cracked. Take this from my last batch, and a Magnifier to see what it can do.";
 		callfunc "F_SideGear", 2;
@@ -572,7 +572,7 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && Power >= 260";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && countitem(60045) >= 12";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && F_Have(60045) >= 12";
 	end;
 }
 
@@ -924,14 +924,14 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 		mes "Good hunting.";
 		close;
 	case 1:
-		if (countitem(920) < 20 || countitem(948) < 10 || countitem(907) < 15) {
+		if (F_Have(920) < 20 || F_Have(948) < 10 || F_Have(907) < 15) {
 			mes "20 " + getitemname(920) + "s, 10 " + getitemname(948) + "s and 15 " + getitemname(907) + ". You " +
-				"have " + countitem(920) + ", " + countitem(948) + " and " + countitem(907) + ".";
+				"have " + F_Have(920) + ", " + F_Have(948) + " and " + F_Have(907) + ".";
 			close;
 		}
-		delitem 920, 20;	// Wolf Claw
-		delitem 948, 10;	// Bear's Footskin
-		delitem 907, 15;	// Resin
+		F_Take(920, 20);	// Wolf Claw
+		F_Take(948, 10);	// Bear's Footskin
+		F_Take(907, 15);	// Resin
 		completequest 91007;
 		mes "That'll string a dozen bows. Here's your pay, and a Socket Shard. Put a slot in something you love.";
 		getexp 2500, 1800;
@@ -946,7 +946,7 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
-		"checkquest(91007) == 1 && countitem(920) >= 20 && countitem(948) >= 10 && countitem(907) >= 15";
+		"checkquest(91007) == 1 && F_Have(920) >= 20 && F_Have(948) >= 10 && F_Have(907) >= 15";
 	end;
 }
 
@@ -1009,15 +1009,15 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 		mes "They're slow, but they hit like a rockslide. Don't stand still in front of one.";
 		close;
 	case 1:
-		if (countitem(60048) < 4) {
-			mes "4 " + getitemname(60048) + "s. You have " + countitem(60048) + ".";
+		if (F_Have(60048) < 4) {
+			mes "4 " + getitemname(60048) + "s. You have " + F_Have(60048) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 60048, 4;	// Cairn Shard
+		F_Take(60048, 4);	// Cairn Shard
 		completequest 91016;
 		mes "Good stone, and it knows the way. Here, something a traveler left with me, and a Magnifier to go with it.";
 		callfunc "F_SideGear", 2;
@@ -1033,7 +1033,7 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && Power >= 360";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && countitem(60048) >= 4";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && F_Have(60048) >= 4";
 	end;
 }
 

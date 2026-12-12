@@ -31,14 +31,14 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 		mes "The dolls are the worst. Somebody made those for children.";
 		close;
 	case 1:
-		if (countitem(7218) < 20 || countitem(7207) < 12 || countitem(7212) < 8) {
+		if (F_Have(7218) < 20 || F_Have(7207) < 12 || F_Have(7212) < 8) {
 			mes "20 " + getitemname(7218) + "s, 12 " + getitemname(7207) + "s and 8 " + getitemname(7212) + "s. You " +
-				"have " + countitem(7218) + ", " + countitem(7207) + " and " + countitem(7212) + ".";
+				"have " + F_Have(7218) + ", " + F_Have(7207) + " and " + F_Have(7212) + ".";
 			close;
 		}
-		delitem 7218, 20;	// Decomposed Rope
-		delitem 7207, 12;	// Old Manteau
-		delitem 7212, 8;	// Hung Doll
+		F_Take(7218, 20);	// Decomposed Rope
+		F_Take(7207, 12);	// Old Manteau
+		F_Take(7212, 8);	// Hung Doll
 		completequest 94001;
 		mes "Enough for a row of graves. Here, the dead left these behind, and the living need them more.";
 		getexp 850000, 600000;
@@ -54,8 +54,8 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94001) == -1 && Power >= 1460";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94001) == 1 && countitem(7218) >= 20 && countitem(7207) >= 12 " +
-		"&& countitem(7212) >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94001) == 1 && F_Have(7218) >= 20 && F_Have(7207) >= 12 " +
+		"&& F_Have(7212) >= 8";
 	end;
 }
 
@@ -78,18 +78,18 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 		mes "They don't need their heads to find you. Remember that.";
 		close;
 	case 1:
-		if (countitem(7209) < 15 || countitem(7210) < 15 || countitem(7221) < 10) {
+		if (F_Have(7209) < 15 || F_Have(7210) < 15 || F_Have(7221) < 10) {
 			mes "15 Helms of Dullahan, 15 Armor Pieces of Dullahan and 10 " + getitemname(7221) + ". You " +
-				"have " + countitem(7209) + ", " + countitem(7210) + " and " + countitem(7221) + ".";
+				"have " + F_Have(7209) + ", " + F_Have(7210) + " and " + F_Have(7221) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 7209, 15;	// Helm of Dullahan
-		delitem 7210, 15;	// Armor Piece of Dullahan
-		delitem 7221, 10;	// Tangled Chains
+		F_Take(7209, 15);	// Helm of Dullahan
+		F_Take(7210, 15);	// Armor Piece of Dullahan
+		F_Take(7221, 10);	// Tangled Chains
 		completequest 94002;
 		mes "Old plate, new shape. Here's the best of it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
@@ -105,8 +105,8 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94002) == -1 && Power >= 1500";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94002) == 1 && countitem(7209) >= 15 && countitem(7210) >= 15 " +
-		"&& countitem(7221) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94002) == 1 && F_Have(7209) >= 15 && F_Have(7210) >= 15 " +
+		"&& F_Have(7221) >= 10";
 	end;
 }
 
@@ -327,14 +327,14 @@ OnInit:
 		close;
 	}
 	mes "An iron road lantern on a tall post, cold and dark.";
-	if (!countitem(7097)) {
+	if (!F_Have(7097)) {
 		mes "^777777(It needs a " + getitemname(7097) + " to burn again.)^000000";
 		close;
 	}
 	next;
 	if (select("Set a " + getitemname(7097) + " in it:Leave it") == 2)
 		close;
-	delitem 7097, 1;	// Burning Heart
+	F_Take(7097, 1);	// Burning Heart
 	A4Lanterns |= 1 << .@bit;
 	questinfo_refresh;
 	mes "The heart catches, and the lantern blazes up red and gold.";

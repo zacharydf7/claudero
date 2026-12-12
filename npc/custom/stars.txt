@@ -406,11 +406,11 @@ guild_hall,247,48,4	script	Star Atlas	4_M_SAGE_C,{
 		if (.@t == 3)
 			close;
 		mes "[Star Atlas]";
-		if (countitem($@StarKey[.@t]) < 3) {
+		if (F_Have($@StarKey[.@t]) < 3) {
 			mes "You need 3 " + getitemname($@StarKey[.@t]) + "s.";
 			close;
 		}
-		delitem $@StarKey[.@t], 3;
+		F_Take($@StarKey[.@t], 3);
 		getitem $@StarKey[.@t + 1], 1;
 		mes "Here's your " + getitemname($@StarKey[.@t + 1]) + ".";
 		close;

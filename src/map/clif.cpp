@@ -13743,6 +13743,8 @@ void clif_parse_CloseKafra(int32 fd, map_session_data *sd)
 		storage_guild_storageclose(sd);
 	else if( sd->state.storage_flag == 3 )
 		storage_premiumStorage_close(sd);
+	// Quest marks can count stored items (npc/custom/fetch.txt), which can't be read while storage is open.
+	pc_show_questinfo(sd);
 }
 
 

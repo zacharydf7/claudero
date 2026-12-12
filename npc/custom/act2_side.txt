@@ -31,13 +31,13 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 		mes "Good. A town in the desert lives or dies by its well.";
 		close;
 	case 1:
-		if (countitem(1056) < 20 || countitem(1034) < 15) {
-			mes "20 " + getitemname(1056) + " and 15 " + getitemname(1034) + "s. You have " + countitem(1056) + " and " +
-				countitem(1034) + ".";
+		if (F_Have(1056) < 20 || F_Have(1034) < 15) {
+			mes "20 " + getitemname(1056) + " and 15 " + getitemname(1034) + "s. You have " + F_Have(1056) + " and " +
+				F_Have(1034) + ".";
 			close;
 		}
-		delitem 1056, 20;	// Grit
-		delitem 1034, 15;	// Blue Hair
+		F_Take(1056, 20);	// Grit
+		F_Take(1034, 15);	// Blue Hair
 		completequest 92001;
 		mes "That'll keep the water clear for a season. Take these. Out here, a full flask is worth more than gold.";
 		mes "^0000FF(The well's water stays with you: Max HP +3% for good.)^000000";
@@ -55,7 +55,7 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92001) == -1 && Power >= 660";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && countitem(1056) >= 20 && countitem(1034) >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && F_Have(1056) >= 20 && F_Have(1034) >= 15";
 	end;
 }
 
@@ -182,18 +182,18 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 		mes "Mind the Ridge Mantises' claws. They ruin a good hide, and a good hunter.";
 		close;
 	case 1:
-		if (countitem(919) < 10 || countitem(7012) < 8 || countitem(943) < 10) {
+		if (F_Have(919) < 10 || F_Have(7012) < 8 || F_Have(943) < 10) {
 			mes "10 " + getitemname(919) + "s, 8 " + getitemname(7012) + "s and 10 " + getitemname(943) + "s. You " +
-				"have " + countitem(919) + ", " + countitem(7012) + " and " + countitem(943) + ".";
+				"have " + F_Have(919) + ", " + F_Have(7012) + " and " + F_Have(943) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 919, 10;	// Animal's Skin
-		delitem 7012, 8;	// Tough Scalelike Stem
-		delitem 943, 10;	// Solid Shell
+		F_Take(919, 10);	// Animal's Skin
+		F_Take(7012, 8);	// Tough Scalelike Stem
+		F_Take(943, 10);	// Solid Shell
 		completequest 92003;
 		mes "Fine hides. Here, the pick of my stock, and something to see what you've got.";
 		callfunc "F_SideGear", 2;
@@ -210,7 +210,7 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92003) == -1 && Power >= 760";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
-		"checkquest(92003) == 1 && countitem(919) >= 10 && countitem(7012) >= 8 && countitem(943) >= 10";
+		"checkquest(92003) == 1 && F_Have(919) >= 10 && F_Have(7012) >= 8 && F_Have(943) >= 10";
 	end;
 }
 
@@ -238,7 +238,7 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 		mes "Read the ground at each tomb. He'll have left more than footprints.";
 		close;
 	case 1:
-		if (!countitem(7113)) {
+		if (!F_Have(7113)) {
 			mes "Any sign of him? Follow the trail from tomb to tomb. You've found " + A2Trail + " of the 3 tombs.";
 			close;
 		}
@@ -246,7 +246,7 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 7113, 1;	// Broken Pharaoh Emblem
+		F_Take(7113, 1);	// Broken Pharaoh Emblem
 		completequest 92004;
 		mes "The emblem! Cracked, but whole enough to go back where it belongs. The tomb's keepers left a reward for " +
 			"whoever brought it home.";
@@ -262,13 +262,13 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92004) == -1 && Power >= 940";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && countitem(7113) >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && F_Have(7113) >= 1";
 	end;
 }
 
 -	script	LootedTomb	-1,{
 	.@n = atoi(strnpcinfo(2));
-	if (checkquest(92004) != 1 || countitem(7113)) {
+	if (checkquest(92004) != 1 || F_Have(7113)) {
 		mes "An old tomb, its door pried open. Whatever was inside is long gone.";
 		close;
 	}
@@ -318,7 +318,7 @@ OnInit:
 	// A mark over the next tomb on the robber's trail. The last one, where he hides, stays marked until the emblem
 	// is found (the template itself has no place on a map).
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92004) == 1 && !countitem(7113) && A2Trail "
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(92004) == 1 && !F_Have(7113) && A2Trail "
 			+ (strnpcinfo(2) == "2" ? ">= 2" : "== " + strnpcinfo(2));
 	end;
 }

@@ -32,14 +32,14 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 		mes "Don't let the flowers bite you while you're at it. I'd have to use the first batch on you.";
 		close;
 	case 1:
-		if (countitem(7565) < 12 || countitem(518) < 8 || countitem(903) < 8) {
+		if (F_Have(7565) < 12 || F_Have(518) < 8 || F_Have(903) < 8) {
 			mes "12 " + getitemname(7565) + ", 8 " + getitemname(518) + " and 8 " + getitemname(903) + "s. You have " +
-				countitem(7565) + ", " + countitem(518) + " and " + countitem(903) + ".";
+				F_Have(7565) + ", " + F_Have(518) + " and " + F_Have(903) + ".";
 			close;
 		}
-		delitem 7565, 12;	// Sticky Poison
-		delitem 518, 8;	// Honey
-		delitem 903, 8;	// Reptile Tongue
+		F_Take(7565, 12);	// Sticky Poison
+		F_Take(518, 8);	// Honey
+		F_Take(903, 8);	// Reptile Tongue
 		completequest 93001;
 		mes "That's enough antivenom for every scout in the village. Take some of my stock, and two berries I was " +
 			"saving for a bad day.";
@@ -56,8 +56,8 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93001) == -1 && Power >= 1140";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93001) == 1 && countitem(7565) >= 12 && countitem(518) >= 8 " +
-		"&& countitem(903) >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93001) == 1 && F_Have(7565) >= 12 && F_Have(518) >= 8 " +
+		"&& F_Have(903) >= 8";
 	end;
 }
 
@@ -80,18 +80,18 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 		mes "Watch the Hunters' slingshots. They aim for the eyes.";
 		close;
 	case 1:
-		if (countitem(7196) < 15 || countitem(7200) < 15 || countitem(7198) < 8) {
+		if (F_Have(7196) < 15 || F_Have(7200) < 15 || F_Have(7198) < 8) {
 			mes "15 " + getitemname(7196) + "s, 15 " + getitemname(7200) + "s and 8 Huge Leaves. You " +
-				"have " + countitem(7196) + ", " + countitem(7200) + " and " + countitem(7198) + ".";
+				"have " + F_Have(7196) + ", " + F_Have(7200) + " and " + F_Have(7198) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 7196, 15;	// Shoulder Protector
-		delitem 7200, 15;	// Elastic Band
-		delitem 7198, 8;	// Huge Leaf
+		F_Take(7196, 15);	// Shoulder Protector
+		F_Take(7200, 15);	// Elastic Band
+		F_Take(7198, 8);	// Huge Leaf
 		completequest 93002;
 		mes "Wootan work, every piece. Here's the best I've made from it, and something to see what you've got.";
 		callfunc "F_SideGear", 3;
@@ -107,8 +107,8 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93002) == -1 && Power >= 1180";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93002) == 1 && countitem(7196) >= 15 && countitem(7200) >= 15 " +
-		"&& countitem(7198) >= 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93002) == 1 && F_Have(7196) >= 15 && F_Have(7200) >= 15 " +
+		"&& F_Have(7198) >= 8";
 	end;
 }
 
@@ -220,7 +220,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 		mes "It pounces twice before you see it move once. And it gets angry when it's hurt.";
 		close;
 	case 1:
-		if (!countitem(1029)) {
+		if (!F_Have(1029)) {
 			mes "Still out there, is it? Lay 5 " + getitemname(517) + " out at the hunters' camp to the northeast " +
 				"and wait.";
 			close;
@@ -229,7 +229,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 1029, 1;	// Tiger Skin
+		F_Take(1029, 1);	// Tiger Skin
 		completequest 93004;
 		mes "That's the Man-Eater's hide, scars and all. My bearers can rest now. Take the pick of what I brought " +
 			"for the hunt.";
@@ -245,12 +245,12 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93004) == -1 && Power >= 1300";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93004) == 1 && countitem(1029) >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93004) == 1 && F_Have(1029) >= 1";
 	end;
 }
 
 a3_fild04,260,250,4	script	Hunters' Camp	4_BONFIRE,{
-	if (checkquest(93004) != 1 || countitem(1029)) {
+	if (checkquest(93004) != 1 || F_Have(1029)) {
 		mes "A cold hunters' camp: a fire pit, a lean-to and old bones picked clean.";
 		close;
 	}
@@ -267,14 +267,14 @@ a3_fild04,260,250,4	script	Hunters' Camp	4_BONFIRE,{
 		end;
 	}
 	mes "A cold hunters' camp: a fire pit, a lean-to and old bones picked clean. Big paw prints circle it.";
-	if (countitem(517) < 5) {
-		mes "^777777(Lay out 5 " + getitemname(517) + " to draw the beast. You have " + countitem(517) + ".)^000000";
+	if (F_Have(517) < 5) {
+		mes "^777777(Lay out 5 " + getitemname(517) + " to draw the beast. You have " + F_Have(517) + ".)^000000";
 		close;
 	}
 	next;
 	if (select("Lay out the meat:Leave") == 2)
 		close;
-	delitem 517, 5;	// Meat
+	F_Take(517, 5);	// Meat
 	close2;
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	monster .@map$, .@x, .@y, "--ja--", 31086, 1;

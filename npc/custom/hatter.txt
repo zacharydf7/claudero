@@ -53,7 +53,7 @@ OnTalk:
 	}
 	explode(.@mats$, .Mats$[.@i], ",");
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
-		delitem atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]);
+		F_Take(atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]));
 	Zeny -= .Zeny[.@i];
 	if (.@tracked)
 		erasequest .Quest + .@i;
@@ -152,7 +152,7 @@ function	script	F_HatNeeds	{
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2) {
 		.@id = atoi(.@mats$[.@m]);
 		.@line$[getarraysize(.@line$)] = "- " + .@mats$[.@m + 1] + " " + getitemname(.@id) + " (you have "
-			+ countitem(.@id) + ")";
+			+ F_Have(.@id) + ")";
 	}
 	.@zeny = getelementofarray(getvariableofnpc(.Zeny, "Hatter#camp"), getarg(0));
 	.@line$[getarraysize(.@line$)] = "- " + callfunc("F_InsertComma", .@zeny) + " zeny (you have "
@@ -170,7 +170,7 @@ function	script	F_HatNeeds	{
 function	script	F_HatReady	{
 	explode(.@mats$, getelementofarray(getvariableofnpc(.Mats$, "Hatter#camp"), getarg(0)), ",");
 	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2) {
-		if (countitem(atoi(.@mats$[.@m])) < atoi(.@mats$[.@m + 1]))
+		if (F_Have(atoi(.@mats$[.@m])) < atoi(.@mats$[.@m + 1]))
 			return 0;
 	}
 	return Zeny >= getelementofarray(getvariableofnpc(.Zeny, "Hatter#camp"), getarg(0));

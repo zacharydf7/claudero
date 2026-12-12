@@ -57,12 +57,12 @@
 	case 2:
 		.@item = #ExpRecItem[.@i];
 		mes "I'm stuck out here without supplies. Bring me " + #ExpRecNeed[.@i] + " " + getitemname(.@item)
-			+ " and I'll join your crew. You have " + countitem(.@item) + ".";
-		if (countitem(.@item) < #ExpRecNeed[.@i])
+			+ " and I'll join your crew. You have " + F_Have(.@item) + ".";
+		if (F_Have(.@item) < #ExpRecNeed[.@i])
 			close;
 		if (select("Hand them over:Not now") == 2)
 			close;
-		delitem .@item, #ExpRecNeed[.@i];
+		F_Take(.@item, #ExpRecNeed[.@i]);
 		#ExpRecDone[.@i] = 1;
 		next;
 		mes .@name$;
