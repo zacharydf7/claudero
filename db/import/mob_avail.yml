@@ -734,3 +734,20 @@ Body:
     Sprite: HYDRA
   - Mob: A3_WAR_TOTEM
     Sprite: STING
+  # The Webwood's monsters (mob_db.yml).
+  - Mob: A3_SILK_MOTH
+    Sprite: CREMY_FEAR
+  - Mob: A3_BLOOD_GNAT
+    Sprite: ANOPHELES
+  - Mob: A3_WEBWOOD_WEAVER
+    Sprite: ARGOS
+  - Mob: A3_WEBWOOD_CENTIPEDE
+    Sprite: CENTIPEDE_LARVA
+  - Mob: A3_WEBBED_TREANT
+    Sprite: LIVE_PEACH_TREE
+  - Mob: A3_LICHENBACK_TORTOISE
+    Sprite: GALAPAGO
+  - Mob: A3_SILK_MATRIARCH
+    Sprite: ARGIOPE
+  - Mob: A3_COCOON_IMP
+    Sprite: HODREMLIN

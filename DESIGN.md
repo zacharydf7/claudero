@@ -557,6 +557,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Crossbow from the Wootan Hunters, the Ape-Tail Belt from the Canopy Apes, the Viperfang Gladius from the Jungle
   Vipers, the Vinebound Morning Star from the Vine Orcs, the Mudback Hide Coat from the Mudback Bears and Totem War
   Paint from the War Totems.
+- The Webwood (levels 61 to 64) has eight monsters of its own, each with a card: Silk Moths that put their prey to
+  sleep and strike with wind, Blood Gnats that drink blood and strike twice, Webwood Weavers that poison and web their
+  prey in place, Webwood Centipedes that poison and pierce armor, Webbed Treants that stun from range, Lichenback
+  Tortoises that strike with earth, Silk Matriarchs that poison, web their prey and call Weavers, and Cocoon Imps that
+  curse and blind. The Silk Matriarch and Cocoon Imp cards are the Webwood's chase cards, and the Silk Moth, Webwood
+  Weaver and Webwood Centipede cards make the Silkbinder set.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

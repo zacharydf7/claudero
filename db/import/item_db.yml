@@ -4872,6 +4872,122 @@ Body:
       bonus bMaxHPrate,10;
       bonus2 bSubRace,RC_DemiHuman,10;
       bonus2 bSubRace,RC_Player_Human,10;
+  - Id: 4998
+    AegisName: Silk_Moth_Card
+    Name: Silk Moth Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus2 bResEff,Eff_Sleep,5000;
+      bonus bMdef,3;
+  - Id: 4999
+    AegisName: Blood_Gnat_Card
+    Name: Blood Gnat Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
+      bonus bCritical,5;
+      bonus2 bHPDrainRate,50,5;
+  - Id: 32001
+    AegisName: Webwood_Weaver_Card
+    Name: Webwood Weaver Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,20;
+      bonus bVit,2;
+      bonus bMaxHPrate,3;
+  - Id: 32002
+    AegisName: Webwood_Centipede_Card
+    Name: Webwood Centipede Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddRace,RC_Insect,20;
+      bonus bBaseAtk,10;
+  - Id: 32003
+    AegisName: Webbed_Treant_Card
+    Name: Webbed Treant Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bVit,1;
+  - Id: 32004
+    AegisName: Lichenback_Tortoise_Card
+    Name: Lichenback Tortoise Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus bVit,2;
+      bonus bMaxHPrate,4;
+  - Id: 32005
+    AegisName: Silk_Matriarch_Card
+    Name: Silk Matriarch Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Poison,5000;
+  - Id: 32006
+    AegisName: Cocoon_Imp_Card
+    Name: Cocoon Imp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEff,Eff_Curse,1000;
+      bonus2 bAddRace,RC_Demon,20;
+      bonus bInt,3;
+      bonus bDex,3;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

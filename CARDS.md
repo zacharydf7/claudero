@@ -509,7 +509,7 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, the Rootdeep and the Deep Jungle, and the other acts follow.
+with Strangler's Path, the Rootdeep, the Deep Jungle and the Webwood, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -698,6 +698,14 @@ with Strangler's Path, the Rootdeep and the Deep Jungle, and the other acts foll
 | Bog Hydra (chase) | Deep Jungle | Weapon | Damage against Earth and Fire monsters +15%; Attacks have a 10% chance to cast Cold Bolt level 3 |
 | War Totem (chase) | Deep Jungle | Accessory | STR +3; ATK +10; Attacks have a 10% chance to Stun the target; Damage against Demi-Human monsters and players +20% |
 | Chief Ironhide | Deep Jungle | Footgear | STR +4; ATK +5%; Max HP +10%; Damage taken from Demi-Human monsters and players -10% |
+| Silk Moth | Webwood | Headgear | INT +2; Resistance to Sleep +50%; MDEF +3 |
+| Blood Gnat | Webwood | Accessory | AGI +4; FLEE +10; Critical +5; Attacks have a 5% chance to restore 5% of the damage dealt as HP |
+| Webwood Weaver | Webwood | Shield | Damage taken from Poison attacks -20%; VIT +2; Max HP +3% |
+| Webwood Centipede | Webwood | Weapon | Attacks have a 5% chance to Poison the target; Damage against Insect monsters +20%; ATK +10 |
+| Webbed Treant | Webwood | Armor | Max HP +8%; Damage taken from Earth attacks -10%; VIT +1 |
+| Lichenback Tortoise | Webwood | Footgear | DEF +3; VIT +2; Max HP +4% |
+| Silk Matriarch (chase) | Webwood | Garment | Damage taken from Insect monsters -20%; Max HP +5%; Resistance to Poison +50% |
+| Cocoon Imp (chase) | Webwood | Accessory | Attacks have a 10% chance to Curse the target; Damage against Demon monsters +20%; INT +3; DEX +3 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -725,6 +733,7 @@ cards and the bonus.
 | Path Strider | Strangler's Path | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
 | Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
 | Wootan Raider | Deep Jungle | Wootan Warrior, Wootan Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
+| Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
 
 ## Next
 

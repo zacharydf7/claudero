@@ -165,7 +165,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[192], 32, 367, 137, 44; setarray $@StarSpotY[192], 253, 135, 77, 128; $@StarSpots[48] = 4;
 	$@StarMaps$[25] = "a3_fild03"; $@StarNames$[25] = "Webwood";
 	$@StarRegion[25] = 3; $@StarHunt[25] = 500; $@StarTier[25] = 2;
-	$@StarMobs$[25] = " 1293 1300 1304 1294 ";
+	$@StarMobs$[25] = " 31278 31279 31280 31281 31282 31283 31284 31285 ";
 	$@StarChests[25] = 1;
 	setarray $@StarSpotX[200], 113, 350, 88, 317; setarray $@StarSpotY[200], 358, 135, 45, 325; $@StarSpots[50] = 4;
 	$@StarMaps$[26] = "a3_nest"; $@StarNames$[26] = "Spider Grotto";

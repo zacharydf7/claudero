@@ -1829,3 +1829,11 @@
 4995#Bog#
 4996#Totemic#
 4997#Warlord#
+4998#Dreaming#
+4999#Bloodsucking#
+32001#Weaving#
+32002#Many-Legged#
+32003#Barkbound#
+32004#Lichenback#
+32005#Matriarchal#
+32006#Cocoonborn#

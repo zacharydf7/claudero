@@ -166,11 +166,19 @@ a3_fild02,0,0	monster	Bog Hydra	31276,4
 a3_fild02,0,0	monster	War Totem	31277,4
 a3_fild02,0,0	monster	Chief Ironhide	31019,1,1800000,600000
 
-// Webwood (61-64)
-a3_fild03,0,0	monster	Cremy Fear	1293,25
-a3_fild03,0,0	monster	Caterpillar	1300,25
-a3_fild03,0,0	monster	Giant Spider	1304,20
-a3_fild03,0,0	monster	Killer Mantis	1294,15
+// Webwood (61-64): its own monsters (db/import/mob_db.yml), the moths, spiders and worse that live among the silk.
+// Silk Moths put their prey to sleep and strike with wind, Blood Gnats drink blood and strike twice, Webwood Weavers
+// poison and web their prey in place, Webwood Centipedes poison and pierce armor, Webbed Treants strike from range
+// and stun, Lichenback Tortoises strike with earth, Silk Matriarchs poison, web their prey and call Weavers, and
+// Cocoon Imps curse and blind.
+a3_fild03,0,0	monster	Silk Moth	31278,15
+a3_fild03,0,0	monster	Blood Gnat	31279,12
+a3_fild03,0,0	monster	Webwood Weaver	31280,15
+a3_fild03,0,0	monster	Webwood Centipede	31281,12
+a3_fild03,0,0	monster	Webbed Treant	31282,10
+a3_fild03,0,0	monster	Lichenback Tortoise	31283,12
+a3_fild03,0,0	monster	Silk Matriarch	31284,4
+a3_fild03,0,0	monster	Cocoon Imp	31285,5
 
 // Spider Grotto (63-66)
 a3_nest,0,0	monster	Grotto Spider	31015,30
