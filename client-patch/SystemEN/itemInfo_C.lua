@@ -3384,6 +3384,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61319] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Weevil-Shell Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "They click on stone like something with too many legs.", "^C47A00VIT +3, Max HP +500^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +50~100^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 58^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61320] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Borer Fist",
+		identifiedResourceName = "피스트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It turns a full circle every time it lands.", "^C47A00STR +3, ATK +15^000000", "^C47A00Damage against Earth monsters +15%^000000", "^C47A00Critical +5^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 130^000000", "Weight:^009900 65^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 59^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 81,
+		costume = false
+	},
+	[61321] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Nymph's Moldering Robe",
+		identifiedResourceName = "실크로브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It smells of old flowers, and nobody dares say so.", "^C47A00INT +2, Max SP +5%^000000", "^C47A00Damage taken from Dark attacks -15%^000000", "^C47A00Magic attacks have a 5% chance to put the target to Sleep^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00MDEF +1~3^000000", "MDEF +10", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 61^000000", "Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61322] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Digger's Work Gloves",
+		identifiedResourceName = "글러브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Worn through at the fingertips, from the inside.", "^C47A00STR +2, VIT +2^000000", "^C47A00Damage against Undead monsters +15%^000000", "^C47A00Damage taken from Undead monsters -15%^000000", "^C47A00STR +1~2^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "DEX +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61323] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gnome's Pointed Cap",
+		identifiedResourceName = "두건",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The point always leans toward buried things.", "^C47A00INT +2, DEX +2^000000", "^C47A00Cast time -5%^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00INT +1~2^000000", "^C47A00DEX +1~2^000000", "^C47A00Cast time -2~4%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 6,
+		costume = false
+	},
+	[61324] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rootworm's Trident",
+		identifiedResourceName = "트라이던트",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Three tines, and something still writhes on each.", "^C47A00STR +3, ATK +20^000000", "^C47A00Damage against Plant monsters +15%^000000", "^C47A00Attacks have a 5% chance to cast Earth Spike Lv 3 on the target^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 2,
+		ClassNum = 54,
+		costume = false
+	},
+	[61325] = {
+		unidentifiedDisplayName = "Unique Mask",
+		unidentifiedResourceName = "스마일",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Collector's Gas Mask",
+		identifiedResourceName = "가스마스크",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "What it filters out, it keeps.", "^C47A00VIT +3, MDEF +5^000000", "^C47A00Resistance to Poison and Curse +50%^000000", "^C47A00Damage taken from Undead monsters -15%^000000", "^C47A00VIT +1~2^000000", "^C47A00MDEF +1~3^000000", "^C47A00Max HP +50~100^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Middle, Lower^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 91,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

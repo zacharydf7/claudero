@@ -1656,6 +1656,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Neutral attacks -5%', 'bonus2 bSubEle,Ele_Neutral,5;'),
         ('When hit, 5% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,500;'),
     ], [(1, 50, 100), (21, 1, 3), (5, 1, 2)], exclusive=True),
+    # The Rootdeep (npc/custom/act3.txt): the Root Weevils drop the sandals, the Rootborers the fist, the Rot Nymphs
+    # the robe, the Lost Diggers the gloves, the Root Gnomes the cap, the Elder Rootworm the trident,
+    # and the Grave Collector drops the mask. The Rotheart keeps its bark.
+    Unique(61319, 'Weevil-Shell Sandals', 2401, 58, [], 'They click on stone like something with too many legs.', [
+        ('VIT +3, Max HP +500', 'bonus bVit,3; bonus bMaxHP,500;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+    ], [(5, 1, 2), (22, 3, 6), (1, 50, 100)], exclusive=True),
+    Unique(61320, 'Borer Fist', 1807, 59, [], 'It turns a full circle every time it lands.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Earth monsters +15%', 'bonus2 bAddEle,Ele_Earth,15;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True, stats={'Attack': 130}),
+    Unique(61321, "Nymph's Moldering Robe", 2321, 61, [], 'It smells of old flowers, and nobody dares say so.', [
+        ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
+        ('Damage taken from Dark attacks -15%', 'bonus2 bSubEle,Ele_Dark,15;'),
+        ('Magic attacks have a 5% chance to put the target to Sleep', 'bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;'),
+    ], [(6, 1, 2), (2, 50, 100), (21, 1, 3)], exclusive=True),
+    Unique(61322, "Digger's Work Gloves", 2604, 62, [], 'Worn through at the fingertips, from the inside.', [
+        ('STR +2, VIT +2', 'bonus bStr,2; bonus bVit,2;'),
+        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+        ('Damage taken from Undead monsters -15%', 'bonus2 bSubRace,RC_Undead,15;'),
+    ], [(3, 1, 2), (5, 1, 2), (1, 50, 100)], exclusive=True),
+    Unique(61323, "Gnome's Pointed Cap", 2211, 62, [], 'The point always leans toward buried things.', [
+        ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+    ], [(6, 1, 2), (7, 1, 2), (170, 2, 4)], exclusive=True),
+    Unique(61324, "Rootworm's Trident", 1460, 63, [], 'Three tines, and something still writhes on each.', [
+        ('STR +3, ATK +20', 'bonus bStr,3; bonus bBaseAtk,20;'),
+        ('Damage against Plant monsters +15%', 'bonus2 bAddRace,RC_Plant,15;'),
+        ('Attacks have a 5% chance to cast Earth Spike Lv 3 on the target',
+         'bonus3 bAutoSpell,"WZ_EARTHSPIKE",3,50;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61325, "Collector's Gas Mask", 5087, 64, [], 'What it filters out, it keeps.', [
+        ('VIT +3, MDEF +5', 'bonus bVit,3; bonus bMdef,5;'),
+        ('Resistance to Poison and Curse +50%', 'bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000;'),
+        ('Damage taken from Undead monsters -15%', 'bonus2 bSubRace,RC_Undead,15;'),
+    ], [(5, 1, 2), (21, 1, 3), (1, 50, 100)], exclusive=True, look=5005),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

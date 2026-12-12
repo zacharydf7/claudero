@@ -12520,6 +12520,185 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61319
+    AegisName: Weevil_Shell_Sandals
+    Name: Weevil-Shell Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 58
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHP,500;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Insect,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61320
+    AegisName: Borer_Fist
+    Name: Borer Fist
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 130
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 59
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Earth,15;
+      bonus bCritical,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61321
+    AegisName: Nymphs_Moldering_Robe
+    Name: Nymph's Moldering Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61322
+    AegisName: Diggers_Work_Gloves
+    Name: Digger's Work Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bSubRace,RC_Undead,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61323
+    AegisName: Gnomes_Pointed_Cap
+    Name: Gnome's Pointed Cap
+    Type: Armor
+    Buy: 400
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 6
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bDex,2;
+      bonus bCastrate,-5;
+      bonus2 bSubEle,Ele_Earth,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61324
+    AegisName: Rootworms_Trident
+    Name: Rootworm's Trident
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 3
+    Slots: 2
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Plant,15;
+      bonus3 bAutoSpell,"WZ_EARTHSPIKE",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61325
+    AegisName: Collectors_Gas_Mask
+    Name: Collector's Gas Mask
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 1
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 91
+    EquipLevelMin: 64
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMdef,5;
+      bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bSubRace,RC_Undead,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

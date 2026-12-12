@@ -13379,6 +13379,8 @@ Body:
       - Item: Root_Weevil_Card
         Rate: 1
         StealProtected: true
+      - Item: Weevil_Shell_Sandals
+        Rate: 25
   - Id: 31263
     AegisName: A3_ROOTBORER
     Name: Rootborer
@@ -13423,6 +13425,8 @@ Body:
       - Item: Rootborer_Card
         Rate: 1
         StealProtected: true
+      - Item: Borer_Fist
+        Rate: 25
   - Id: 31264
     AegisName: A3_BLINDROOT_MOLE
     Name: Blindroot Mole
@@ -13513,6 +13517,8 @@ Body:
       - Item: Rot_Nymph_Card
         Rate: 1
         StealProtected: true
+      - Item: Nymphs_Moldering_Robe
+        Rate: 25
   - Id: 31266
     AegisName: A3_LOST_DIGGER
     Name: Lost Digger
@@ -13559,6 +13565,8 @@ Body:
       - Item: Lost_Digger_Card
         Rate: 1
         StealProtected: true
+      - Item: Diggers_Work_Gloves
+        Rate: 25
   - Id: 31267
     AegisName: A3_ROOT_GNOME
     Name: Root Gnome
@@ -13601,6 +13609,8 @@ Body:
       - Item: Root_Gnome_Card
         Rate: 1
         StealProtected: true
+      - Item: Gnomes_Pointed_Cap
+        Rate: 25
   - Id: 31268
     AegisName: A3_BLOODROOT
     Name: Bloodroot
@@ -13734,6 +13744,8 @@ Body:
       - Item: Elder_Rootworm_Card
         Rate: 1
         StealProtected: true
+      - Item: Rootworms_Trident
+        Rate: 300
   - Id: 31271
     AegisName: A3_GRAVE_COLLECTOR
     Name: Grave Collector
@@ -13778,3 +13790,5 @@ Body:
       - Item: Grave_Collector_Card
         Rate: 1
         StealProtected: true
+      - Item: Collectors_Gas_Mask
+        Rate: 300

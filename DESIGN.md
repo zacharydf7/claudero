@@ -540,7 +540,11 @@ to the next, so a new player always knows where to go and never has to look up a
   drop Borer Grit, Rotsilk and Deep Ore, which Arrow Crafting turns into Stone Arrows, Cursed Arrows and Steel
   Arrows. Two rare monsters respawn slowly: the Elder Rootworm on F1 every 20 to 30 minutes and the Grave Collector
   on F2 every 30 to 50. The Elder Rootworm strikes with earth, casts Earth Spike and calls Root Weevils at half HP,
-  and the Grave Collector curses, stuns and calls Lost Diggers at half HP. Each has a card of its own.
+  and the Grave Collector curses, stuns and calls Lost Diggers at half HP. Each has a card of its own. Besides
+  Rotheart's Bark, seven uniques drop only in the Rootdeep: Weevil-Shell Sandals from the Root Weevils, the Borer Fist
+  from the Rootborers, the Nymph's Moldering Robe from the Rot Nymphs, Digger's Work Gloves from the Lost Diggers, the
+  Gnome's Pointed Cap from the Root Gnomes, the Rootworm's Trident from the Elder Rootworm and the Collector's Gas Mask
+  from the Grave Collector.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
