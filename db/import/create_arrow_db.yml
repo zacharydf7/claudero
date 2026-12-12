@@ -212,3 +212,15 @@ Body:
     Make:
       - Item: Oridecon_Arrow
         Amount: 5
+  - Source: Ember_Mote
+    Make:
+      - Item: Fire_Arrow
+        Amount: 20
+  - Source: Ashen_Scale
+    Make:
+      - Item: Stun_Arrow
+        Amount: 10
+  - Source: Brimstone_Lump
+    Make:
+      - Item: Poison_Arrow
+        Amount: 8

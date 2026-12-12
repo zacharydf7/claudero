@@ -7274,6 +7274,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60096] = {
+		unidentifiedDisplayName = "Ember Mote",
+		unidentifiedResourceName = "·¹µåºí·¯µå",
+		unidentifiedDescriptionName = { "A spark that refuses to go out. Ember Wisps are made of them, and Sun Djinns leave them where they cast.", "Arrow Crafting: 20 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ember Mote",
+		identifiedResourceName = "·¹µåºí·¯µå",
+		identifiedDescriptionName = { "A spark that refuses to go out. Ember Wisps are made of them, and Sun Djinns leave them where they cast.", "Arrow Crafting: 20 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60097] = {
+		unidentifiedDisplayName = "Ashen Scale",
+		unidentifiedResourceName = "¹ìÀÇºñ´Ã",
+		unidentifiedDescriptionName = { "A scale gone gray with soot. Ash Drakes shed them, and Cinder Scorpions wear a crust of them.", "Arrow Crafting: 10 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ashen Scale",
+		identifiedResourceName = "¹ìÀÇºñ´Ã",
+		identifiedDescriptionName = { "A scale gone gray with soot. Ash Drakes shed them, and Cinder Scorpions wear a crust of them.", "Arrow Crafting: 10 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60098] = {
+		unidentifiedDisplayName = "Brimstone Lump",
+		unidentifiedResourceName = "¿»·Î¿ìÁª½ºÅæ",
+		unidentifiedDescriptionName = { "A yellow lump that reeks of the deep fires. Furnace Hounds dig it up, and Brand Imps chew on it.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brimstone Lump",
+		identifiedResourceName = "¿»·Î¿ìÁª½ºÅæ",
+		identifiedDescriptionName = { "A yellow lump that reeks of the deep fires. Furnace Hounds dig it up, and Brand Imps chew on it.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

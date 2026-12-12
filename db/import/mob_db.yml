@@ -12376,6 +12376,8 @@ Body:
         Rate: 15
       - Item: Old_Blue_Box
         Rate: 5
+      - Item: Ember_Mote
+        Rate: 3000
       - Item: Ember_Wisp_Card
         Rate: 1
         StealProtected: true
@@ -12422,6 +12424,8 @@ Body:
         Rate: 150
       - Item: Katar_Of_Thornbush
         Rate: 5
+      - Item: Ashen_Scale
+        Rate: 1500
       - Item: Cinder_Scorpion_Card
         Rate: 1
         StealProtected: true
@@ -12468,6 +12472,8 @@ Body:
         Rate: 70
       - Item: Brigan
         Rate: 600
+      - Item: Brimstone_Lump
+        Rate: 3000
       - Item: Furnace_Hound_Card
         Rate: 1
         StealProtected: true
@@ -12514,6 +12520,8 @@ Body:
         Rate: 30
       - Item: Fire_Scroll_1_3
         Rate: 100
+      - Item: Ember_Mote
+        Rate: 1500
       - Item: Sun_Djinn_Card
         Rate: 1
         StealProtected: true
@@ -12560,6 +12568,8 @@ Body:
         Rate: 8
       - Item: Flame_Heart
         Rate: 30
+      - Item: Ashen_Scale
+        Rate: 3000
       - Item: Ash_Drake_Card
         Rate: 1
         StealProtected: true
@@ -12652,6 +12662,8 @@ Body:
         Rate: 2
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Brimstone_Lump
+        Rate: 1500
       - Item: Brand_Imp_Card
         Rate: 1
         StealProtected: true

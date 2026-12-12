@@ -1651,6 +1651,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Sun King's Descent's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60096
+    AegisName: Ember_Mote
+    Name: Ember Mote
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60097
+    AegisName: Ashen_Scale
+    Name: Ashen Scale
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60098
+    AegisName: Brimstone_Lump
+    Name: Brimstone Lump
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051
