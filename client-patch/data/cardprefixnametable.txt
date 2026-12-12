@@ -1931,3 +1931,12 @@
 32098#Dueling#
 32099#Sanguine#
 32100#Warden#
+32101#Seared#
+32102#Cindering#
+32103#Emberbone#
+32104#Infernal#
+32105#Forged#
+32106#Slagged#
+32107#Flickering#
+32108#Pyre#
+32109#Ashbound#

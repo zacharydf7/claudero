@@ -936,3 +936,16 @@ Body:
     Sprite: LOLI_RURI
   - Mob: A4_HELL_WARDEN
     Sprite: ZAKUDAM
+  # The monsters of the Burning Deep (mob_db.yml).
+  - Mob: A4_HELLFIRE_MULE
+    Sprite: HEADLESS_MULE
+  - Mob: A4_FORGE_BULL
+    Sprite: MAJORUROS
+  - Mob: A4_SLAG_CONSTRUCT
+    Sprite: DIMIK_4
+  - Mob: A4_MAGMA_SPRITE
+    Sprite: GAJOMART
+  - Mob: A4_PYRE_KNIGHT
+    Sprite: YGNIZEM
+  - Mob: A4_ASHBOUND_RONIN
+    Sprite: INCANTATION_SAMURAI

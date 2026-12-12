@@ -3605,7 +3605,7 @@ Body:
         Rate: 20
       - Item: Horrendous_Mouth
         Rate: 6000
-      - Item: Flame_Skull_Card
+      - Item: Ember_Skull_Card
         Rate: 1
         StealProtected: true
   - Id: 31026
@@ -3693,7 +3693,7 @@ Body:
         Rate: 800
       - Item: Fruit_Of_Mastela
         Rate: 400
-      - Item: Explosion_Card
+      - Item: Hellhound_Card
         Rate: 1
         StealProtected: true
   - Id: 31028
@@ -3787,7 +3787,7 @@ Body:
         Rate: 20
       - Item: Unholy_Touch
         Rate: 10
-      - Item: Diabolic_Card
+      - Item: Cinder_Fiend_Card
         Rate: 1
         StealProtected: true
   # The Ash Necromancer (npc/custom/act4.txt): the Necromancer scaled down to the Ashen Cathedral's second floor,
@@ -18484,5 +18484,273 @@ Body:
       - Item: Sellsword_Rivet
         Rate: 1500
       - Item: Hell_Warden_Card
+        Rate: 1
+        StealProtected: true
+  # Burning Deep (npc/custom/act4.txt): its own monsters for levels 79 to 84, hellfire mules and forge bulls
+  # on the first floor and slag constructs and magma sprites on the second, with a rarer pyre knight and
+  # ashbound ronin (mob_avail.yml, mob_skill_db.txt), each with its own card. Hellhounds, Cinder Fiends and
+  # Ember Skulls stay.
+  - Id: 31372
+    AegisName: A4_HELLFIRE_MULE
+    Name: Hellfire Mule
+    Level: 80
+    Hp: 29000
+    BaseExp: 9280
+    JobExp: 5800
+    Attack: 1350
+    Attack2: 1850
+    Defense: 33
+    MagicDefense: 44
+    Str: 68
+    Agi: 51
+    Vit: 50
+    Int: 35
+    Dex: 67
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1216
+    AttackMotion: 816
+    ClientAttackMotion: 288
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Burning_Horse_Shoe
+        Rate: 4000
+      - Item: Burning_Heart
+        Rate: 1000
+      - Item: Hot_Hair
+        Rate: 1000
+      - Item: Plate_Armor_
+        Rate: 5
+      - Item: Jamadhar_
+        Rate: 2
+      - Item: Hellfire_Mule_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31373
+    AegisName: A4_FORGE_BULL
+    Name: Forge Bull
+    Level: 81
+    Hp: 31000
+    BaseExp: 9920
+    JobExp: 6200
+    Attack: 1400
+    Attack2: 1900
+    Defense: 10
+    MagicDefense: 25
+    Str: 80
+    Agi: 61
+    Vit: 92
+    Int: 61
+    Dex: 104
+    Luk: 59
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 1728
+    DamageMotion: 780
+    Ai: 04
+    Drops:
+      - Item: Nose_Ring
+        Rate: 4413
+      - Item: White_Herb
+        Rate: 1850
+      - Item: Star_Crumb
+        Rate: 250
+      - Item: Oridecon
+        Rate: 16
+      - Item: Two_Handed_Axe_
+        Rate: 4
+      - Item: Forge_Bull_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31374
+    AegisName: A4_SLAG_CONSTRUCT
+    Name: Slag Construct
+    Level: 82
+    Hp: 36000
+    BaseExp: 11520
+    JobExp: 7200
+    Attack: 1300
+    Attack2: 1800
+    Defense: 45
+    MagicDefense: 28
+    Str: 15
+    Agi: 20
+    Vit: 20
+    Int: 10
+    Dex: 120
+    Luk: 30
+    AttackRange: 5
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 576
+    AttackMotion: 720
+    ClientAttackMotion: 336
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Old_Steel_Plate
+        Rate: 2000
+      - Item: Steel
+        Rate: 300
+      - Item: Mystery_Piece
+        Rate: 300
+      - Item: Oridecon
+        Rate: 10
+      - Item: Transparent_Plate04
+        Rate: 50
+      - Item: Slag_Construct_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31375
+    AegisName: A4_MAGMA_SPRITE
+    Name: Magma Sprite
+    Level: 81
+    Hp: 22000
+    BaseExp: 7040
+    JobExp: 4400
+    Attack: 1250
+    Attack2: 1700
+    Defense: 40
+    MagicDefense: 50
+    Str: 6
+    Agi: 44
+    Vit: 13
+    Int: 6
+    Dex: 96
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 1000
+    AttackMotion: 1152
+    ClientAttackMotion: 552
+    DamageMotion: 828
+    Ai: 04
+    Drops:
+      - Item: Stone_Heart
+        Rate: 6500
+      - Item: Zargon
+        Rate: 2300
+      - Item: Yellow_Herb
+        Rate: 870
+      - Item: Flame_Heart
+        Rate: 180
+      - Item: Bomb_Wick
+        Rate: 8
+      - Item: Magma_Sprite_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31376
+    AegisName: A4_PYRE_KNIGHT
+    Name: Pyre Knight
+    Level: 83
+    Hp: 36000
+    BaseExp: 11520
+    JobExp: 7200
+    Attack: 1500
+    Attack2: 2050
+    Defense: 35
+    MagicDefense: 8
+    Str: 86
+    Agi: 50
+    Vit: 74
+    Int: 26
+    Dex: 113
+    Luk: 29
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 145
+    AttackDelay: 576
+    AttackMotion: 432
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Slayer_
+        Rate: 80
+      - Item: Two_Hand_Sword_
+        Rate: 20
+      - Item: Saber_
+        Rate: 20
+      - Item: Padded_Armor_
+        Rate: 10
+      - Item: Katzbalger
+        Rate: 1
+      - Item: Pyre_Knight_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31377
+    AegisName: A4_ASHBOUND_RONIN
+    Name: Ashbound Ronin
+    Level: 84
+    Hp: 37000
+    BaseExp: 11840
+    JobExp: 7400
+    Attack: 1550
+    Attack2: 2100
+    Defense: 10
+    MagicDefense: 51
+    Str: 108
+    Agi: 101
+    Vit: 35
+    Int: 101
+    Dex: 177
+    Luk: 71
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 135
+    AttackDelay: 874
+    AttackMotion: 1344
+    ClientAttackMotion: 1152
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Steel
+        Rate: 3000
+      - Item: Elunium
+        Rate: 500
+      - Item: Yggdrasilberry
+        Rate: 300
+      - Item: Assassin_Mask_
+        Rate: 50
+      - Item: Masamune
+        Rate: 2
+      - Item: Ashbound_Ronin_Card
         Rate: 1
         StealProtected: true

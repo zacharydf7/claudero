@@ -252,13 +252,13 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[316], 261, 267, 276; setarray $@StarSpotY[316], 128, 59, 191; $@StarSpots[79] = 3;
 	$@StarMaps$[40] = "a4_fire01"; $@StarNames$[40] = "Burning Deep F1";
 	$@StarRegion[40] = 4; $@StarHunt[40] = 500; $@StarTier[40] = 3;
-	$@StarMobs$[40] = " 31027 1366 1379 31025 ";
+	$@StarMobs$[40] = " 31027 31372 31373 31025 31376 ";
 	$@StarChests[40] = 2;
 	setarray $@StarSpotX[320], 224, 33, 82, 145; setarray $@StarSpotY[320], 153, 18, 217, 87; $@StarSpots[80] = 4;
 	setarray $@StarSpotX[324], 196, 234, 201; setarray $@StarSpotY[324], 242, 54, 107; $@StarSpots[81] = 3;
 	$@StarMaps$[41] = "a4_fire02"; $@StarNames$[41] = "Burning Deep F2";
 	$@StarRegion[41] = 4; $@StarHunt[41] = 500; $@StarTier[41] = 3;
-	$@StarMobs$[41] = " 31029 1379 1366 31027 ";
+	$@StarMobs$[41] = " 31029 31374 31375 31027 31377 ";
 	$@StarBosses$[41] = " 31032 ";
 	$@StarChests[41] = 2;
 	setarray $@StarSpotX[328], 190, 218, 67, 159; setarray $@StarSpotY[328], 206, 32, 120, 137; $@StarSpots[82] = 4;

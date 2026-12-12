@@ -771,6 +771,14 @@ to the next, so a new player always knows where to go and never has to look up a
   the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
   so their cards keep a source. The city's monsters also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs,
   which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows.
+- The Burning Deep (levels 79 to 84) has monsters of its own beside the Hellhounds, Cinder Fiends and Ember Skulls, and
+  all of them have cards. Every monster in the Deep strikes with fire. On the first floor, Hellfire Mules breathe fire
+  and Forge Bulls stun and cast Magnum Break. On the second, Slag Constructs guard against arrows and Magma Sprites cast
+  Fire Bolt. Pyre Knights on the first floor and Ashbound Ronin on the second spawn in smaller numbers and drop the
+  Deep's chase cards. Pyre Knights cast Bowling Bash; Ashbound Ronin land critical slashes and cast Fire Ball. The
+  Hellhound, Cinder Fiend and Ember Skull cards make the Brimstone set, and the Ember Skulls in the Ashen Cathedral drop
+  their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
+  rifts, so their cards keep a source.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

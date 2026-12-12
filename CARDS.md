@@ -800,6 +800,15 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Ash Duelist | Damned City | Garment | Perfect Dodge +4; DEX +3; Damage taken from melee attacks -10% |
 | Blood Countess (chase) | Damned City | Accessory | Physical attacks have a 10% chance to restore 5% of the damage dealt as HP; Attack speed +5%; STR +3; Damage against Demi-Human monsters +15% |
 | Hell Warden (chase) | Damned City | Weapon | ATK +20; Damage against large monsters +20%; Physical attacks have a 5% chance to Stun the target |
+| Hellhound | Burning Deep | Footgear | Max HP +5%; Damage taken from Fire attacks -15%; VIT +2 |
+| Cinder Fiend | Burning Deep | Weapon | Damage against Water monsters +10%; Damage against Demon monsters +10%; ATK +20 |
+| Ember Skull | Burning Deep | Shield | Damage taken from Fire attacks -15%; Damage taken from Demon monsters -15%; MDEF +3 |
+| Hellfire Mule | Burning Deep | Accessory | STR +2; VIT +2; Max HP +5%; Damage taken from Demon monsters -10% |
+| Forge Bull | Burning Deep | Garment | Damage taken from Fire attacks -10%; DEF +2; Resistance to Stun +30%; VIT +1 |
+| Slag Construct | Burning Deep | Armor | DEF +2; Max HP +5%; Damage taken from large monsters -10% |
+| Magma Sprite | Burning Deep | Headgear | INT +2; MATK +5%; Max SP +5% |
+| Pyre Knight (chase) | Burning Deep | Armor | Max HP +5%; Damage taken from Fire attacks -20%; STR +3; DEF +1 |
+| Ashbound Ronin (chase) | Burning Deep | Weapon | Critical +10; Critical damage +15%; Damage against Demi-Human monsters +10% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -840,6 +849,7 @@ cards and the bonus.
 | Shore | Nameless Shore | Drowned Dead, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
 | Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |
 | Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
+| Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 
 ## Next
 

@@ -6828,6 +6828,137 @@ Body:
       bonus bBaseAtk,20;
       bonus2 bAddSize,Size_Large,20;
       bonus2 bAddEff,Eff_Stun,500;
+  - Id: 32101
+    AegisName: Hellhound_Card
+    Name: Hellhound Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bVit,2;
+  - Id: 32102
+    AegisName: Cinder_Fiend_Card
+    Name: Cinder Fiend Card
+    Type: Card
+    Buy: 16400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Water,10;
+      bonus2 bAddRace,RC_Demon,10;
+      bonus bBaseAtk,20;
+  - Id: 32103
+    AegisName: Ember_Skull_Card
+    Name: Ember Skull Card
+    Type: Card
+    Buy: 15600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_Demon,15;
+      bonus bMdef,3;
+  - Id: 32104
+    AegisName: Hellfire_Mule_Card
+    Name: Hellfire Mule Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus2 bSubRace,RC_Demon,10;
+  - Id: 32105
+    AegisName: Forge_Bull_Card
+    Name: Forge Bull Card
+    Type: Card
+    Buy: 16200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bDef,2;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bVit,1;
+  - Id: 32106
+    AegisName: Slag_Construct_Card
+    Name: Slag Construct Card
+    Type: Card
+    Buy: 16400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus bMaxHPrate,5;
+      bonus2 bSubSize,Size_Large,10;
+  - Id: 32107
+    AegisName: Magma_Sprite_Card
+    Name: Magma Sprite Card
+    Type: Card
+    Buy: 16200
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,5;
+      bonus bMaxSPrate,5;
+  - Id: 32108
+    AegisName: Pyre_Knight_Card
+    Name: Pyre Knight Card
+    Type: Card
+    Buy: 16600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bStr,3;
+      bonus bDef,1;
+  - Id: 32109
+    AegisName: Ashbound_Ronin_Card
+    Name: Ashbound Ronin Card
+    Type: Card
+    Buy: 16800
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,10;
+      bonus bCritAtkRate,15;
+      bonus2 bAddRace,RC_DemiHuman,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

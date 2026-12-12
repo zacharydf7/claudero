@@ -203,15 +203,20 @@ a4_dun03,0,0	monster	Gate Hound	31367,18
 a4_dun03,0,0	monster	Pit Imp	31028,15
 a4_dun03,0,0	monster	Hell Warden	31371,3
 
-// Burning Deep (79-84), with the Emberlord every 10 to 15 minutes in the second floor's wide cave at its west end.
-a4_fire01,0,0	monster	Hellhound	31027,30
-a4_fire01,0,0	monster	Lava Golem	1366,25
-a4_fire01,0,0	monster	Nightmare Terror	1379,20
+// Burning Deep (79-84), with the Emberlord every 10 to 15 minutes in the second floor's wide cave at its west
+// end. Every monster strikes with fire. Hellfire Mules breathe it, Forge Bulls stun and cast Magnum Break,
+// Slag Constructs guard against arrows and Magma Sprites cast Fire Bolt. The rarer Pyre Knights (first floor)
+// cast Bowling Bash, and Ashbound Ronin (second floor) land critical slashes and cast Fire Ball.
+a4_fire01,0,0	monster	Hellhound	31027,25
+a4_fire01,0,0	monster	Hellfire Mule	31372,22
+a4_fire01,0,0	monster	Forge Bull	31373,22
 a4_fire01,0,0	monster	Ember Skull	31025,15
-a4_fire02,0,0	monster	Cinder Fiend	31029,30
-a4_fire02,0,0	monster	Nightmare Terror	1379,20
-a4_fire02,0,0	monster	Lava Golem	1366,20
+a4_fire01,0,0	monster	Pyre Knight	31376,3
+a4_fire02,0,0	monster	Cinder Fiend	31029,25
+a4_fire02,0,0	monster	Slag Construct	31374,22
+a4_fire02,0,0	monster	Magma Sprite	31375,20
 a4_fire02,0,0	monster	Hellhound	31027,15
+a4_fire02,0,0	monster	Ashbound Ronin	31377,3
 a4_fire02,70,80,15,15	monster	Emberlord	31032,1,600000,300000
 
 // The Pale Throne (84-86): the act's boss every 10 to 15 minutes, in the hall past the throne room's north stair.
