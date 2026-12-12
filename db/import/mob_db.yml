@@ -14866,6 +14866,8 @@ Body:
         Rate: 40
       - Item: Bastard_Sword_
         Rate: 8
+      - Item: Tarnished_Sigil
+        Rate: 3000
       - Item: Temple_Warden_Card
         Rate: 1
         StealProtected: true
@@ -14954,6 +14956,8 @@ Body:
         Rate: 1200
       - Item: Oridecon_Stone
         Rate: 300
+      - Item: Crumbled_Masonry
+        Rate: 3000
       - Item: Rubble_Crawler_Card
         Rate: 1
         StealProtected: true
@@ -14998,6 +15002,8 @@ Body:
         Rate: 250
       - Item: Elunium
         Rate: 163
+      - Item: Crumbled_Masonry
+        Rate: 1500
       - Item: Mossy_Colossus_Card
         Rate: 1
         StealProtected: true
@@ -15042,6 +15048,8 @@ Body:
         Rate: 300
       - Item: Illusion_Flower
         Rate: 50
+      - Item: Glowmoss
+        Rate: 3000
       - Item: Vine_Dryad_Card
         Rate: 1
         StealProtected: true
@@ -15086,6 +15094,8 @@ Body:
         Rate: 61
       - Item: Old_Violet_Box
         Rate: 1
+      - Item: Glowmoss
+        Rate: 1500
       - Item: Vine_Statue_Card
         Rate: 1
         StealProtected: true
@@ -15174,6 +15184,8 @@ Body:
         Rate: 50
       - Item: Vidar's_Boots
         Rate: 10
+      - Item: Tarnished_Sigil
+        Rate: 1500
       - Item: Cursed_Scripture_Card
         Rate: 1
         StealProtected: true

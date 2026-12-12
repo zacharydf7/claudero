@@ -1826,6 +1826,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Overgrown Ruins' materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60117
+    AegisName: Crumbled_Masonry
+    Name: Crumbled Masonry
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60118
+    AegisName: Tarnished_Sigil
+    Name: Tarnished Sigil
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60119
+    AegisName: Glowmoss
+    Name: Glowmoss
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

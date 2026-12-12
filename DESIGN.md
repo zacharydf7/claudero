@@ -586,7 +586,9 @@ to the next, so a new player always knows where to go and never has to look up a
   never move and throw blinding stones, Lost Temple Blades that strike with wind and land critical slashes, and Cursed
   Scriptures that curse and silence. The Lost Temple Blade and Cursed Scripture cards are the ruins' chase cards, and
   the Temple Warden, Mossy Colossus and Vine-Choked Statue cards make the Templeguard set. Temple Wardens drop the
-  Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3 hats need.
+  Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3 hats need. The ruins' monsters also
+  drop Crumbled Masonry, Tarnished Sigils and Glowmoss, which Arrow Crafting turns into Stone Arrows, Cursed
+  Arrows and Flash Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

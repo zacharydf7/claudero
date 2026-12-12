@@ -296,3 +296,15 @@ Body:
     Make:
       - Item: Incisive_Arrow
         Amount: 20
+  - Source: Crumbled_Masonry
+    Make:
+      - Item: Stone_Arrow
+        Amount: 30
+  - Source: Tarnished_Sigil
+    Make:
+      - Item: Curse_Arrow
+        Amount: 20
+  - Source: Glowmoss
+    Make:
+      - Item: Flash_Arrow
+        Amount: 20

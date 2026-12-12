@@ -8000,6 +8000,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60117] = {
+		unidentifiedDisplayName = "Crumbled Masonry",
+		unidentifiedResourceName = "흑운모",
+		unidentifiedDescriptionName = { "A carved chunk of temple wall, still showing half a glyph. Rubble Crawlers are made of it, and Mossy Colossi shed it as they walk.", "Arrow Crafting: 30 Stone Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Crumbled Masonry",
+		identifiedResourceName = "흑운모",
+		identifiedDescriptionName = { "A carved chunk of temple wall, still showing half a glyph. Rubble Crawlers are made of it, and Mossy Colossi shed it as they walk.", "Arrow Crafting: 30 Stone Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60118] = {
+		unidentifiedDisplayName = "Tarnished Sigil",
+		unidentifiedResourceName = "저주받은인",
+		unidentifiedDescriptionName = { "A temple guard's badge, black with age and cold to hold. Temple Wardens still wear them, and Cursed Scriptures keep them pressed between their pages.", "Arrow Crafting: 20 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tarnished Sigil",
+		identifiedResourceName = "저주받은인",
+		identifiedDescriptionName = { "A temple guard's badge, black with age and cold to hold. Temple Wardens still wear them, and Cursed Scriptures keep them pressed between their pages.", "Arrow Crafting: 20 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60119] = {
+		unidentifiedDisplayName = "Glowmoss",
+		unidentifiedResourceName = "아침이슬이끼",
+		unidentifiedDescriptionName = { "Pale moss that flares bright when it's crushed. Vine Dryads wear it in their hair, and it grows thick on the Vine-Choked Statues.", "Arrow Crafting: 20 Flash Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Glowmoss",
+		identifiedResourceName = "아침이슬이끼",
+		identifiedDescriptionName = { "Pale moss that flares bright when it's crushed. Vine Dryads wear it in their hair, and it grows thick on the Vine-Choked Statues.", "Arrow Crafting: 20 Flash Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
