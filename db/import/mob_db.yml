@@ -18809,6 +18809,10 @@ Body:
         Rate: 20
       - Item: Orleans_Gown
         Rate: 10
+      - Item: Widows_Lace
+        Rate: 3000
+      - Item: Grief_Mote
+        Rate: 1500
       - Item: Wailing_Matron_Card
         Rate: 1
         StealProtected: true
@@ -18853,6 +18857,10 @@ Body:
         Rate: 200
       - Item: Yggdrasilberry
         Rate: 100
+      - Item: Widows_Lace
+        Rate: 1500
+      - Item: Pale_Crest
+        Rate: 3000
       - Item: Throne_Guard_Card
         Rate: 1
         StealProtected: true
@@ -18897,6 +18905,8 @@ Body:
         Rate: 10
       - Item: Old_White_Cloth
         Rate: 2000
+      - Item: Grief_Mote
+        Rate: 3000
       - Item: Grief_Shade_Card
         Rate: 1
         StealProtected: true
@@ -18941,6 +18951,8 @@ Body:
         Rate: 10
       - Item: Elunium
         Rate: 500
+      - Item: Pale_Crest
+        Rate: 1500
       - Item: Despair_Card
         Rate: 1
         StealProtected: true

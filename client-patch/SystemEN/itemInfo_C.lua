@@ -8946,6 +8946,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60163] = {
+		unidentifiedDisplayName = "Widow's Lace",
+		unidentifiedResourceName = "³Ê´ú°Å¸®´Â¸ÁÅä",
+		unidentifiedDescriptionName = { "A strip of black lace soaked in old tears. Wailing Matrons trail them as they drift, and Throne Guards wear them for the king they still serve.", "Arrow Crafting: 35 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Widow's Lace",
+		identifiedResourceName = "³Ê´ú°Å¸®´Â¸ÁÅä",
+		identifiedDescriptionName = { "A strip of black lace soaked in old tears. Wailing Matrons trail them as they drift, and Throne Guards wear them for the king they still serve.", "Arrow Crafting: 35 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60164] = {
+		unidentifiedDisplayName = "Pale Crest",
+		unidentifiedResourceName = "³°ÀºÆæ´øÆ®",
+		unidentifiedDescriptionName = { "A silver crest of the Pale Court, black with age. Throne Guards wear them on their breastplates, and Despairs carry them off from the guards they haunt.", "Arrow Crafting: 30 Silver Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pale Crest",
+		identifiedResourceName = "³°ÀºÆæ´øÆ®",
+		identifiedDescriptionName = { "A silver crest of the Pale Court, black with age. Throne Guards wear them on their breastplates, and Despairs carry them off from the guards they haunt.", "Arrow Crafting: 30 Silver Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60165] = {
+		unidentifiedDisplayName = "Grief Mote",
+		unidentifiedResourceName = "¿ëÀÇº¸ÁÖ_Ã»",
+		unidentifiedDescriptionName = { "A cold, faint light left behind when a Grief Shade fades, drifting through whatever it touches. Wailing Matrons gather them as they wail.", "Arrow Crafting: 30 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grief Mote",
+		identifiedResourceName = "¿ëÀÇº¸ÁÖ_Ã»",
+		identifiedDescriptionName = { "A cold, faint light left behind when a Grief Shade fades, drifting through whatever it touches. Wailing Matrons gather them as they wail.", "Arrow Crafting: 30 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

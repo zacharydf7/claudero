@@ -428,3 +428,15 @@ Body:
     Make:
       - Item: Stun_Arrow
         Amount: 30
+  - Source: Widows_Lace
+    Make:
+      - Item: Arrow_Of_Shadow
+        Amount: 35
+  - Source: Pale_Crest
+    Make:
+      - Item: Silver_Arrow
+        Amount: 30
+  - Source: Grief_Mote
+    Make:
+      - Item: Immatrial_Arrow
+        Amount: 30

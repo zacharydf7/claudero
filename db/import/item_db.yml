@@ -2122,6 +2122,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Pale Throne materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60163
+    AegisName: Widows_Lace
+    Name: Widow's Lace
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60164
+    AegisName: Pale_Crest
+    Name: Pale Crest
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60165
+    AegisName: Grief_Mote
+    Name: Grief Mote
+    Type: Etc
+    Buy: 860
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
