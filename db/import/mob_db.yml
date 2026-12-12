@@ -9094,6 +9094,8 @@ Body:
         Rate: 1
       - Item: Hypnotist's_Staff_
         Rate: 5
+      - Item: Whirlwind_Grit
+        Rate: 1500
       - Item: Dune_Crawler_Card
         Rate: 1
         StealProtected: true
@@ -9142,6 +9144,8 @@ Body:
         Rate: 800
       - Item: Zargon
         Rate: 120
+      - Item: Sunscale_Plate
+        Rate: 3000
       - Item: Sunscale_Lizard_Card
         Rate: 1
         StealProtected: true
@@ -9284,6 +9288,8 @@ Body:
         Rate: 200
       - Item: Lusty_Iron
         Rate: 20
+      - Item: Glass_Barb
+        Rate: 3000
       - Item: Glass_Scorpion_Card
         Rate: 1
         StealProtected: true
@@ -9372,6 +9378,8 @@ Body:
         Rate: 10
       - Item: Red_Herb
         Rate: 1200
+      - Item: Whirlwind_Grit
+        Rate: 3000
       - Item: Dust_Devil_Card
         Rate: 1
         StealProtected: true

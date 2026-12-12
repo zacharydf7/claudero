@@ -389,7 +389,9 @@ to the next, so a new player always knows where to go and never has to look up a
   they chase, Dust Devils that blind with whirling sand, and Carrion Bats that drain blood. They keep the drops of the
   official monsters they look like, so the Well Digger's Grit and Blue Hair still drop here, and Glass Scorpions and
   Heat Shimmers now also drop the Hatter's Scorpion Tails and Fabric. The Glass Scorpion and Carrion Bat cards are the
-  map's chase cards, and the Dune Crawler, Sunscale Lizard and Dust Devil cards make the Desert Walker set.
+  map's chase cards, and the Dune Crawler, Sunscale Lizard and Dust Devil cards make the Desert Walker set. The flats'
+  monsters also drop Sunscale Plates, Glass Barbs and Whirlwind Grit, which Arrow Crafting turns into Fire and Poison
+  Arrows and Arrows of Wind.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

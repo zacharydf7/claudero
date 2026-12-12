@@ -1476,6 +1476,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Sunscorch Flats' materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60075
+    AegisName: Sunscale_Plate
+    Name: Sunscale Plate
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60076
+    AegisName: Glass_Barb
+    Name: Glass Barb
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60077
+    AegisName: Whirlwind_Grit
+    Name: Whirlwind Grit
+    Type: Etc
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

@@ -6515,6 +6515,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60075] = {
+		unidentifiedDisplayName = "Sunscale Plate",
+		unidentifiedResourceName = "도마뱀의목덜미",
+		unidentifiedDescriptionName = { "A hard scale from a Sunscale Lizard's back that holds the desert's heat long after dark.", "Arrow Crafting: 15 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sunscale Plate",
+		identifiedResourceName = "도마뱀의목덜미",
+		identifiedDescriptionName = { "A hard scale from a Sunscale Lizard's back that holds the desert's heat long after dark.", "Arrow Crafting: 15 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60076] = {
+		unidentifiedDisplayName = "Glass Barb",
+		unidentifiedResourceName = "전갈의꼬리",
+		unidentifiedDescriptionName = { "A Glass Scorpion's stinger, clear as glass and still wet with venom.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Glass Barb",
+		identifiedResourceName = "전갈의꼬리",
+		identifiedDescriptionName = { "A Glass Scorpion's stinger, clear as glass and still wet with venom.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60077] = {
+		unidentifiedDisplayName = "Whirlwind Grit",
+		unidentifiedResourceName = "별의가루",
+		unidentifiedDescriptionName = { "Sand a Dust Devil carried so long that it ground itself into a fine, sharp powder.", "Arrow Crafting: 15 Arrows of Wind.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Whirlwind Grit",
+		identifiedResourceName = "별의가루",
+		identifiedDescriptionName = { "Sand a Dust Devil carried so long that it ground itself into a fine, sharp powder.", "Arrow Crafting: 15 Arrows of Wind.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
