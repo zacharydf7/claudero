@@ -1872,3 +1872,11 @@
 32039#Piking#
 32040#Smuggled#
 32041#Brawny#
+32042#Pilgrim#
+32043#Hymnless#
+32044#Bonefin#
+32045#Saltmarsh#
+32046#Briny#
+32047#Gunner's#
+32048#Faithless#
+32049#Tyrant#

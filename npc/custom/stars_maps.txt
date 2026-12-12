@@ -193,7 +193,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[236], 154, 123, 167; setarray $@StarSpotY[236], 204, 254, 149; $@StarSpots[59] = 3;
 	$@StarMaps$[30] = "a3_isle"; $@StarNames$[30] = "Drowned Isle";
 	$@StarRegion[30] = 3; $@StarHunt[30] = 500; $@StarTier[30] = 2;
-	$@StarMobs$[30] = " 1321 1314 1318 1316 ";
+	$@StarMobs$[30] = " 31318 31319 31320 31321 31322 31323 31324 31325 ";
 	$@StarChests[30] = 1;
 	setarray $@StarSpotX[240], 145, 73, 212, 78; setarray $@StarSpotY[240], 241, 54, 121, 181; $@StarSpots[60] = 4;
 	$@StarMaps$[31] = "a3_dun01"; $@StarNames$[31] = "Drowned Temple F1";

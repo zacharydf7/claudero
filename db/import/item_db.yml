@@ -5616,6 +5616,121 @@ Body:
       bonus bStr,5;
       bonus bMaxHPrate,10;
       bonus2 bAddEff,Eff_Stun,500;
+  - Id: 32042
+    AegisName: Drowned_Pilgrim_Card
+    Name: Drowned Pilgrim Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,5000;
+  - Id: 32043
+    AegisName: Hymnless_Acolyte_Card
+    Name: Hymnless Acolyte Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMdef,3;
+      bonus2 bResEff,Eff_Silence,5000;
+  - Id: 32044
+    AegisName: Bonefin_Card
+    Name: Bonefin Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus bHit,10;
+  - Id: 32045
+    AegisName: Saltmarsh_Toad_Card
+    Name: Saltmarsh Toad Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Poison,5000;
+  - Id: 32046
+    AegisName: Brine_Whelp_Card
+    Name: Brine Whelp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee,8;
+      bonus2 bResEff,Eff_Freeze,5000;
+  - Id: 32047
+    AegisName: Drowned_Gunner_Card
+    Name: Drowned Gunner Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bHit,10;
+      bonus bLongAtkRate,5;
+  - Id: 32048
+    AegisName: Faithless_Templar_Card
+    Name: Faithless Templar Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bIgnoreDefRaceRate,RC_Undead,30;
+  - Id: 32049
+    AegisName: Tyrants_Hound_Card
+    Name: Tyrant's Hound Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bAspdRate,5;
+      bonus bFlee,10;
+      bonus2 bAddEff,Eff_Freeze,500;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

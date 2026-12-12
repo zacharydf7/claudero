@@ -15963,3 +15963,357 @@ Body:
       - Item: Cargo_Brute_Card
         Rate: 1
         StealProtected: true
+  # The Drowned Isle (npc/custom/act3.txt): its own monsters for levels 67 to 70, the drowned order and the
+  # Tyrant's sea creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31318
+    AegisName: A3_DROWNED_PILGRIM
+    Name: Drowned Pilgrim
+    Level: 67
+    Hp: 13500
+    BaseExp: 6210
+    JobExp: 3375
+    Attack: 700
+    Attack2: 880
+    Defense: 25
+    MagicDefense: 35
+    Str: 1
+    Agi: 69
+    Vit: 22
+    Int: 9
+    Dex: 90
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1960
+    AttackMotion: 576
+    ClientAttackMotion: 336
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 4500
+      - Item: Holy_Water
+        Rate: 1500
+      - Item: Blue_Gemstone
+        Rate: 300
+      - Item: Elunium
+        Rate: 100
+      - Item: Rosary
+        Rate: 5
+      - Item: Drowned_Pilgrim_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31319
+    AegisName: A3_HYMNLESS_ACOLYTE
+    Name: Hymnless Acolyte
+    Level: 68
+    Hp: 13000
+    BaseExp: 5980
+    JobExp: 3250
+    Attack: 720
+    Attack2: 900
+    Defense: 35
+    MagicDefense: 40
+    Str: 1
+    Agi: 26
+    Vit: 44
+    Int: 1
+    Dex: 66
+    Luk: 31
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 676
+    AttackMotion: 648
+    ClientAttackMotion: 432
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 3000
+      - Item: Yellow_Gemstone
+        Rate: 700
+      - Item: Blue_Potion
+        Rate: 300
+      - Item: Oridecon
+        Rate: 80
+      - Item: Bible
+        Rate: 5
+      - Item: Hymnless_Acolyte_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31320
+    AegisName: A3_BONEFIN
+    Name: Bonefin
+    Level: 67
+    Hp: 12500
+    BaseExp: 5750
+    JobExp: 3125
+    Attack: 720
+    Attack2: 880
+    Defense: 0
+    MagicDefense: 15
+    Str: 3
+    Agi: 34
+    Vit: 67
+    Int: 0
+    Dex: 73
+    Luk: 14
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 2492
+    AttackMotion: 792
+    ClientAttackMotion: 696
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Fin
+        Rate: 4000
+      - Item: Skel_Bone
+        Rate: 3000
+      - Item: Gill
+        Rate: 1500
+      - Item: Cyfar
+        Rate: 800
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Bonefin_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31321
+    AegisName: A3_SALTMARSH_TOAD
+    Name: Saltmarsh Toad
+    Level: 67
+    Hp: 13500
+    BaseExp: 6210
+    JobExp: 3375
+    Attack: 680
+    Attack2: 840
+    Defense: 0
+    MagicDefense: 10
+    Str: 3
+    Agi: 67
+    Vit: 67
+    Int: 15
+    Dex: 100
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 2016
+    AttackMotion: 816
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Scales_Shell
+        Rate: 4500
+      - Item: Turtle_Shell
+        Rate: 2500
+      - Item: Green_Herb
+        Rate: 1500
+      - Item: Azure_Jewel
+        Rate: 50
+      - Item: Guard_
+        Rate: 5
+      - Item: Saltmarsh_Toad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31322
+    AegisName: A3_BRINE_WHELP
+    Name: Brine Whelp
+    Level: 68
+    Hp: 13000
+    BaseExp: 5980
+    JobExp: 3250
+    Attack: 720
+    Attack2: 900
+    Defense: 34
+    MagicDefense: 13
+    Str: 50
+    Agi: 33
+    Vit: 62
+    Int: 61
+    Dex: 95
+    Luk: 33
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 879
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 4000
+      - Item: Zargon
+        Rate: 2000
+      - Item: Sharpened_Cuspid
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 150
+      - Item: Muffler_
+        Rate: 5
+      - Item: Brine_Whelp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31323
+    AegisName: A3_DROWNED_GUNNER
+    Name: Drowned Gunner
+    Level: 68
+    Hp: 12500
+    BaseExp: 5750
+    JobExp: 3125
+    Attack: 740
+    Attack2: 920
+    Defense: 10
+    MagicDefense: 10
+    Str: 22
+    Agi: 51
+    Vit: 42
+    Int: 22
+    Dex: 100
+    Luk: 60
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1084
+    AttackMotion: 2304
+    ClientAttackMotion: 480
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 3500
+      - Item: Brigan
+        Rate: 2000
+      - Item: Iron
+        Rate: 1000
+      - Item: Elunium
+        Rate: 80
+      - Item: Boots_
+        Rate: 5
+      - Item: Drowned_Gunner_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31324
+    AegisName: A3_FAITHLESS_TEMPLAR
+    Name: Faithless Templar
+    Level: 70
+    Hp: 18500
+    BaseExp: 8510
+    JobExp: 4625
+    Attack: 800
+    Attack2: 1000
+    Defense: 35
+    MagicDefense: 30
+    Str: 115
+    Agi: 58
+    Vit: 54
+    Int: 0
+    Dex: 97
+    Luk: 48
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 770
+    AttackMotion: 720
+    ClientAttackMotion: 540
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Iron
+        Rate: 3000
+      - Item: Steel
+        Rate: 600
+      - Item: Oridecon
+        Rate: 150
+      - Item: Elunium
+        Rate: 150
+      - Item: Full_Plate_Armor_
+        Rate: 3
+      - Item: Faithless_Templar_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31325
+    AegisName: A3_TYRANTS_HOUND
+    Name: Tyrant's Hound
+    Level: 70
+    Hp: 19000
+    BaseExp: 8740
+    JobExp: 4750
+    Attack: 800
+    Attack2: 1000
+    Defense: 45
+    MagicDefense: 40
+    Str: 67
+    Agi: 40
+    Vit: 57
+    Int: 5
+    Dex: 65
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 1452
+    AttackMotion: 483
+    ClientAttackMotion: 540
+    DamageMotion: 528
+    Ai: 04
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 4000
+      - Item: White_Herb
+        Rate: 1800
+      - Item: Mistic_Frozen
+        Rate: 150
+      - Item: Oridecon
+        Rate: 100
+      - Item: Hood_
+        Rate: 3
+      - Item: Tyrants_Hound_Card
+        Rate: 1
+        StealProtected: true

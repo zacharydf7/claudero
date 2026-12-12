@@ -476,3 +476,12 @@ Body:
       bonus bAgi,4;
       bonus bFlee,12;
       bonus2 bSubEle,Ele_Water,10;
+  - Combos:
+      - Combo:
+          - Drowned_Pilgrim_Card
+          - Hymnless_Acolyte_Card
+          - Drowned_Gunner_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMdef,3;

@@ -510,7 +510,7 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
 with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto, the Overgrown Ruins, the
-Wreckers' Coast and Smugglers' Cove, and the other acts follow.
+Wreckers' Coast, Smugglers' Cove and the Drowned Isle, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -742,6 +742,14 @@ Wreckers' Coast and Smugglers' Cove, and the other acts follow.
 | Grotto Pike | Smugglers' Cove | Weapon | ATK +20; Attacks have a 5% chance to make the target Bleed; HIT +10; Damage against Fish monsters +10% |
 | Drowned Smuggler (chase) | Smugglers' Cove | Garment | Damage taken from Undead monsters -20%; Max SP +10%; Resistance to Confusion +50% |
 | Cargo Brute (chase) | Smugglers' Cove | Armor | STR +5; Max HP +10%; Attacks have a 5% chance to Stun the target |
+| Drowned Pilgrim | Drowned Isle | Armor | VIT +2; Max HP +4%; Resistance to Curse +50% |
+| Hymnless Acolyte | Drowned Isle | Headgear | INT +3; MDEF +3; Resistance to Silence +50% |
+| Bonefin | Drowned Isle | Weapon | ATK +20; Damage against Undead monsters +10%; HIT +10 |
+| Saltmarsh Toad | Drowned Isle | Footgear | AGI +2; Max HP +5%; Resistance to Poison +50% |
+| Brine Whelp | Drowned Isle | Garment | AGI +2; FLEE +8; Resistance to Freeze +50% |
+| Drowned Gunner | Drowned Isle | Accessory | DEX +3; HIT +10; Ranged physical damage +5% |
+| Faithless Templar (chase) | Drowned Isle | Weapon | STR +3; Damage against Undead monsters +15%; Ignores 30% of Undead monsters' DEF |
+| Tyrant's Hound (chase) | Drowned Isle | Footgear | AGI +4; ASPD +5%; FLEE +10; Attacks have a 5% chance to Freeze the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -774,6 +782,7 @@ cards and the bonus.
 | Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |
 | Wreckers | Wreckers' Coast | Wrecker Cutthroat, Bull Seal, Barnacle Crawler | Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
 | Smugglers' Run | Smugglers' Cove | Drowned Pirate, Reef Merman, Smuggler Lookout | AGI +4, FLEE +12, damage taken from Water attacks -10% |
+| Drowned Order | Drowned Isle | Drowned Pilgrim, Hymnless Acolyte, Drowned Gunner | Max HP +6%, damage taken from Undead monsters -10%, MDEF +3 |
 
 ## Next
 

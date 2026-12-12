@@ -620,6 +620,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Powder-Burnt Clip from the Powder Imps, the Otterskin Muffler from the Cove Otters, the Clamshell Guard from the
   Bilge Clams, Mine-Plate Boots from the Smugglers' Mines, the Pike-Tooth Pike from the Grotto Pikes and the Drowned
   Smuggler's Saber from the Drowned Smugglers.
+- The Drowned Isle (levels 67 to 70) has eight monsters of its own, each with a card: Drowned Pilgrims that curse and
+  strike with water, Hymnless Acolytes that silence and blind, Bonefins that strike twice and cause bleeding,
+  Saltmarsh Toads that poison and strike with water, Brine Whelps that freeze and strike with water, Drowned Gunners
+  that shoot from range with fire, Faithless Templars that stun and break armor, and Tyrant's Hounds that freeze and
+  cast cold bolts. The Faithless Templar and Tyrant's Hound cards are the isle's chase cards, and the Drowned Pilgrim,
+  Hymnless Acolyte and Drowned Gunner cards make the Drowned Order set.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

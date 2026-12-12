@@ -240,11 +240,18 @@ a3_cove,0,0	monster	Drowned Smuggler	31316,3
 a3_cove,0,0	monster	Cargo Brute	31317,3
 a3_cove,80,70,15,8	monster	Captain Saltbones	31020,1,600000,300000
 
-// Drowned Isle (67-70)
-a3_isle,0,0	monster	Dragon Tail	1321,25
-a3_isle,0,0	monster	Permeter	1314,25
-a3_isle,0,0	monster	Heater	1318,15
-a3_isle,0,0	monster	Solider	1316,15
+// Drowned Isle (67-70): the drowned order and the Tyrant's sea creatures (db/import/mob_db.yml). Drowned Pilgrims
+// curse and strike with water, Hymnless Acolytes silence and blind, Bonefins strike twice and cause bleeding,
+// Saltmarsh Toads poison and strike with water, Brine Whelps freeze and strike with water, Drowned Gunners shoot
+// from range with fire, Faithless Templars stun and break armor, and Tyrant's Hounds freeze and cast cold bolts.
+a3_isle,0,0	monster	Drowned Pilgrim	31318,14
+a3_isle,0,0	monster	Hymnless Acolyte	31319,10
+a3_isle,0,0	monster	Bonefin	31320,12
+a3_isle,0,0	monster	Saltmarsh Toad	31321,12
+a3_isle,0,0	monster	Brine Whelp	31322,10
+a3_isle,0,0	monster	Drowned Gunner	31323,8
+a3_isle,0,0	monster	Faithless Templar	31324,4
+a3_isle,0,0	monster	Tyrant's Hound	31325,4
 
 // Drowned Temple (68-72)
 a3_dun01,0,0	monster	Solider	1316,35

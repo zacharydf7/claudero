@@ -819,3 +819,20 @@ Body:
     Sprite: WRAITH_DEAD
   - Mob: A3_CARGO_BRUTE
     Sprite: RYBIO
+  # The monsters of the Drowned Isle (mob_db.yml).
+  - Mob: A3_DROWNED_PILGRIM
+    Sprite: RAGGED_ZOMBIE
+  - Mob: A3_HYMNLESS_ACOLYTE
+    Sprite: ZOMBIE_SLAUGHTER
+  - Mob: A3_BONEFIN
+    Sprite: MEGALODON
+  - Mob: A3_SALTMARSH_TOAD
+    Sprite: THARA_FROG
+  - Mob: A3_BRINE_WHELP
+    Sprite: GARM_BABY
+  - Mob: A3_DROWNED_GUNNER
+    Sprite: ANTIQUE_FIRELOCK
+  - Mob: A3_FAITHLESS_TEMPLAR
+    Sprite: INJUSTICE
+  - Mob: A3_TYRANTS_HOUND
+    Sprite: FREEZER
