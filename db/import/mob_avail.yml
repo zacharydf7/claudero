@@ -322,6 +322,10 @@ Body:
     Sprite: KNIGHT_OF_WINDSTORM
   - Mob: XM_KRAMPUS
     Sprite: BAPHOMET
+  - Mob: XM_WICKED_SNOWMAN
+    Sprite: SIROMA
+  - Mob: XM_PATCHWORK_BEAR
+    Sprite: TEDDY_BEAR
   # Expedition recruits' duel forms (mob_db.yml): each looks like a player of the recruit's class.
   - Mob: EXP_DUEL_NOVICE
     Sprite: JOB_NOVICE

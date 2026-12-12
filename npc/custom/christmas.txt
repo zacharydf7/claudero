@@ -6,7 +6,9 @@
 //= two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a few kills. The event's quest
 //= kills count for the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts
 //= double in December. The event monsters drop materials of the event's own, which the Workshop Elf by Santa makes
-//= into treats and gear, also in December only.
+//= into treats and gear, also in December only. Two rare monsters respawn slowly: the Wicked Snowman on the snowfield
+//= and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight or Krampus earns a trophy in
+//= the Guild Hall (hall.txt).
 //=
 //= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
 //= the monsters are clones in db/import/mob_db.yml, each with a card of its own (db/import/item_db.yml), and the
@@ -62,14 +64,17 @@ xm_toy01,129,130,0	warp	xm_toy01_toy02	1,1,xm_toy02,131,130
 xm_toy02,129,130,0	warp	xm_toy02_toy01	1,1,xm_toy01,132,130
 
 //===== Monsters =============================================
+// The rare ones respawn slowly: the Wicked Snowman and the Patchwork Bear every 30 minutes.
 
 xm_fild01,0,0	monster	Snowdrop Jelly	31056,40
 xm_fild01,0,0	monster	Present Thief	31057,40
 xm_fild01,0,0	monster	Frostback Yeti	31059,25
+xm_fild01,0,0	monster	Wicked Snowman	31166,1,1800000
 xm_fild01,0,0	boss_monster	Blizzard Knight	31064,1,600000,300000
 xm_toy01,0,0	monster	Gingerbread Man	31058,40
 xm_toy01,0,0	monster	Frosted Cookie	31060,35
 xm_toy01,0,0	monster	Jack-in-the-Box	31061,25
+xm_toy01,0,0	monster	Patchwork Bear	31167,1,1800000
 xm_toy02,0,0	monster	Toy Soldier	31062,35
 xm_toy02,0,0	monster	Clockwork Doll	31063,30
 xm_toy02,0,0	monster	Jack-in-the-Box	31061,25

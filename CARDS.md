@@ -28,9 +28,9 @@ when in doubt a card takes the stronger version.
 
 Every card drops at 0.1% from normal monsters, 0.5% from minibosses and 1% from MVPs (`item_rate_card*` in
 [conf/import/battle_conf.txt](conf/import/battle_conf.txt); official rates are 0.01%). The fusion cards' extra chance
-in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top. The Christmas event's own cards (4855 to 4864) drop more
-often, so they can be collected within the month: 0.2% from its regular monsters and 10% from the Blizzard Knight and
-Krampus.
+in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top. The Christmas event's own cards (4855 to 4866) drop more
+often, so they can be collected within the month: 0.2% from its regular monsters and 10% from its two rare monsters and
+its two bosses, the Blizzard Knight and Krampus.
 
 ## Reworked cards
 

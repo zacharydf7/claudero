@@ -2575,6 +2575,36 @@ Body:
       bonus2 bAddRace,RC_Player_Human,30;
       bonus bAtkRate,5;
       bonus3 bAutoSpell,"MG_FROSTDIVER",10,100;
+  - Id: 4865
+    AegisName: Wicked_Snowman_Card
+    Name: Wicked Snowman Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,10;
+      bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,100;
+  - Id: 4866
+    AegisName: Patchwork_Bear_Card
+    Name: Patchwork Bear Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,4;
+      bonus bMaxHPrate,8;
+      bonus4 bAutoSpellWhenHit,"AL_HEAL",5,100,0;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

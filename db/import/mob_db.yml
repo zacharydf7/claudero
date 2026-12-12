@@ -5490,6 +5490,105 @@ Body:
       - Item: Krampus_Card
         Rate: 10
         StealProtected: true
+  # The event's rare monsters, one on Lutie's snowfield and one in the Toy Factory: tougher than the regulars but not
+  # bosses, on a long respawn (npc/custom/christmas.txt). Each always drops two Candy Canes and a few materials, and its
+  # card drops 10% of the time.
+  - Id: 31166
+    AegisName: XM_WICKED_SNOWMAN
+    Name: Wicked Snowman
+    Level: 46
+    Hp: 16000
+    BaseExp: 4800
+    JobExp: 3100
+    Attack: 430
+    Attack2: 580
+    Defense: 25
+    MagicDefense: 30
+    Str: 60
+    Agi: 35
+    Vit: 70
+    Int: 50
+    Dex: 70
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 432
+    AttackMotion: 648
+    ClientAttackMotion: 432
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Frost_Gel
+        Rate: 10000
+      - Item: Frost_Gel
+        Rate: 2500
+      - Item: Yeti_Fur
+        Rate: 10000
+      - Item: Stolen_Ribbon
+        Rate: 2500
+      - Item: Frost_Tonic
+        Rate: 1000
+      - Item: Wicked_Snowman_Card
+        Rate: 100
+        StealProtected: true
+  - Id: 31167
+    AegisName: XM_PATCHWORK_BEAR
+    Name: Patchwork Bear
+    Level: 48
+    Hp: 18000
+    BaseExp: 5400
+    JobExp: 3500
+    Attack: 450
+    Attack2: 620
+    Defense: 20
+    MagicDefense: 35
+    Str: 55
+    Agi: 80
+    Vit: 55
+    Int: 45
+    Dex: 90
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 512
+    AttackMotion: 780
+    ClientAttackMotion: 600
+    DamageMotion: 504
+    Ai: 21
+    Drops:
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Festive_Candy_Cane
+        Rate: 10000
+      - Item: Clockwork_Cog
+        Rate: 10000
+      - Item: Clockwork_Cog
+        Rate: 2500
+      - Item: Stolen_Ribbon
+        Rate: 10000
+      - Item: Sugar_Frosting
+        Rate: 2500
+      - Item: Gingerbread_Cookie
+        Rate: 1000
+      - Item: Patchwork_Bear_Card
+        Rate: 100
+        StealProtected: true
   # Expedition recruits who want a duel first (npc/custom/expedition_recruits.txt), one for each class, looking like a
   # player of it (mob_avail.yml). The script sets the level, HP, attack, defense and stats from the map's strongest
   # monster when it spawns one, so they're left out here. They give no experience and drop nothing.

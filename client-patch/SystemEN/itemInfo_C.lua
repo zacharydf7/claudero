@@ -15677,4 +15677,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4865] = {
+		unidentifiedDisplayName = "Wicked Snowman Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +5", "Max HP +10%", "When hit, 10% chance to cast Frost Nova level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wicked Snowman Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +5", "Max HP +10%", "When hit, 10% chance to cast Frost Nova level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4866] = {
+		unidentifiedDisplayName = "Patchwork Bear Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "Max HP +8%", "When hit, 10% chance to cast Heal level 5 on yourself", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Patchwork Bear Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "Max HP +8%", "When hit, 10% chance to cast Heal level 5 on yourself", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

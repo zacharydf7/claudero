@@ -404,20 +404,24 @@ to the next, so a new player always knows where to go and never has to look up a
 
 ## Events
 
-- Christmas runs through December for levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to
-  Lutie, where Santa Claus gives four quests: the Present Thieves in the snowfield, the Jacks-in-the-Box of the Toy
-  Factory, the Blizzard Knight and Krampus. Every event monster drops candy canes, which Santa trades for costume
-  hats and random uniques, and he hands out a daily present. Krampus drops his Bell, a unique, and always two of his
-  Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
-  beating Krampus. Each event monster also drops a card of its own instead of an official one, 0.2% of the time from
-  the regular monsters and 10% from the Blizzard Knight and Krampus, so all ten can be collected within the month.
-  The Blizzard Knight comes back every 10 to 15 minutes and Krampus every 15 to 20. For now, the gift boxes are the only
-  official drops left on the event monsters. Besides candy canes and their cards, each drops one or two of six materials
-  of the event's own (Frost Gel, Stolen Ribbons, Gingerbread Crumbs, Yeti Fur, Clockwork Cogs and Sugar Frosting), 30%
-  to 75% of the time for each player, and now and then a treat; the two bosses drop several materials. For a little
-  zeny, the Workshop Elf by Santa makes the materials into Hot Cocoa, Gingerbread Cookies and Frost Tonics, and for 20
-  candy canes and 5,000 zeny more, into an Elfspun Scarf, Nutcracker Boots or a Candied Holly Ring, each with two random
-  bonuses. A piece of gear takes about an evening's drops.
+- Christmas runs through December for levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie,
+  where Santa Claus gives four quests: the Present Thieves in the snowfield, the Jacks-in-the-Box of the Toy Factory,
+  the Blizzard Knight and Krampus. Every event monster drops candy canes, which Santa trades for costume hats and random
+  uniques, and he hands out a daily present. Krampus drops his Bell, a unique, and always two of his Horns; five Horns
+  buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for beating Krampus. Two rare
+  monsters, tougher than the regulars but not bosses, come back every 30 minutes: the Wicked Snowman on the snowfield,
+  which freezes its prey and calls Snowdrop Jellies at half HP, and the Patchwork Bear on the Toy Factory's first floor,
+  which stuns, calls Jacks-in-the-Box at half HP and lashes out once badly hurt. Each event monster also drops a card of
+  its own instead of an official one, 0.2% of the time from the regular monsters and 10% from the rare monsters and the
+  two bosses, the Blizzard Knight and Krampus, so all twelve can be collected within the month. The Blizzard Knight
+  comes back every 10 to 15 minutes and Krampus every 15 to 20, and killing each earns a trophy in the Guild Hall. For
+  now, the gift boxes are the only official drops left on the event monsters. Besides candy canes and their cards, each
+  drops one or two of six materials of the event's own (Frost Gel, Stolen Ribbons, Gingerbread Crumbs, Yeti Fur,
+  Clockwork Cogs and Sugar Frosting), 30% to 75% of the time for each player, and now and then a treat; the rare
+  monsters and the two bosses drop several materials and at least two candy canes. For a little zeny, the Workshop Elf
+  by Santa makes the materials into Hot Cocoa, Gingerbread Cookies and Frost Tonics, and for 20 candy canes and 5,000
+  zeny more, into an Elfspun Scarf, Nutcracker Boots or a Candied Holly Ring, each with two random bonuses. A piece of
+  gear takes about an evening's drops.
 
 ## Direction
 
@@ -532,10 +536,10 @@ in depth; a few starting points:
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss, side-quest boss and field boss (the Haunted Woods', Greenwood Road's, Spore Hollow's and the Rotwood
-  Den's) the account has killed, each adding +1% damage against its race (+2% for an MVP), with +1% against all bosses
-  for every 5. The refine, forging and Prepare Potion bonuses come from engine edits that read variables the hall sets
-  (HALL_*_VAR in src/map/pc.hpp).
+  every act boss, side-quest boss, field boss (the Haunted Woods', Greenwood Road's, Spore Hollow's and the Rotwood
+  Den's) and Christmas boss (the Blizzard Knight and Krampus) the account has killed, each adding +1% damage against its
+  race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and Prepare Potion bonuses come
+  from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror

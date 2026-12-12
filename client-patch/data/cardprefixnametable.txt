@@ -1696,3 +1696,5 @@
 4862#Kindled#
 4863#Tempest#
 4864#Punishing#
+4865#Chilling#
+4866#Stitched#
