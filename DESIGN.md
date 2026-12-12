@@ -694,7 +694,9 @@ to the next, so a new player always knows where to go and never has to look up a
   curse and drain blood, and Lantern Lads that strike with fire and shadow. Gallows Witches, which cast Soul Strike and
   curse, and Heath Nightmares, which put their targets to sleep, spawn in smaller numbers and drop the heath's chase
   cards. The Gallows Trees now hold their prey in place and curse, and the Headless Knights stun and strike with
-  shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set.
+  shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set. The heath's monsters also
+  drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
+  Arrows and 25 Steel Arrows.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

@@ -364,3 +364,15 @@ Body:
     Make:
       - Item: Crystal_Arrow
         Amount: 25
+  - Source: Hallowed_Earth
+    Make:
+      - Item: Holy_Arrow
+        Amount: 12
+  - Source: Lantern_Wick
+    Make:
+      - Item: Fire_Arrow
+        Amount: 35
+  - Source: Cleaver_Shard
+    Make:
+      - Item: Steel_Arrow
+        Amount: 25

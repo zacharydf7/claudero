@@ -8627,6 +8627,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60134] = {
+		unidentifiedDisplayName = "Hallowed Earth",
+		unidentifiedResourceName = "¸ð·¡µ¢¾î¸®",
+		unidentifiedDescriptionName = { "A clump of churchyard soil, blessed long ago and never quite gone bad. Grave Robbers dig it up, and Gallows Witches keep it in their pockets.", "Arrow Crafting: 12 Holy Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hallowed Earth",
+		identifiedResourceName = "¸ð·¡µ¢¾î¸®",
+		identifiedDescriptionName = { "A clump of churchyard soil, blessed long ago and never quite gone bad. Grave Robbers dig it up, and Gallows Witches keep it in their pockets.", "Arrow Crafting: 12 Holy Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60135] = {
+		unidentifiedDisplayName = "Lantern Wick",
+		unidentifiedResourceName = "ºÒ¾¾",
+		unidentifiedDescriptionName = { "A wick that keeps burning after the lantern is broken. Lantern Lads carry them, and Heath Nightmares trail their sparks.", "Arrow Crafting: 35 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lantern Wick",
+		identifiedResourceName = "ºÒ¾¾",
+		identifiedDescriptionName = { "A wick that keeps burning after the lantern is broken. Lantern Lads carry them, and Heath Nightmares trail their sparks.", "Arrow Crafting: 35 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60136] = {
+		unidentifiedDisplayName = "Cleaver Shard",
+		unidentifiedResourceName = "³°ÀºÃ¶ÆÇ",
+		unidentifiedDescriptionName = { "A chip of notched steel off a butcher's cleaver. Heath Butchers break them off, and Headless Knights carry the same steel.", "Arrow Crafting: 25 Steel Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cleaver Shard",
+		identifiedResourceName = "³°ÀºÃ¶ÆÇ",
+		identifiedDescriptionName = { "A chip of notched steel off a butcher's cleaver. Heath Butchers break them off, and Headless Knights carry the same steel.", "Arrow Crafting: 25 Steel Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

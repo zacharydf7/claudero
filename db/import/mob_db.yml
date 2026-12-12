@@ -3511,6 +3511,8 @@ Body:
         Rate: 13
       - Item: Manteau_
         Rate: 1
+      - Item: Cleaver_Shard
+        Rate: 1500
       - Item: Headless_Knight_Card
         Rate: 1
         StealProtected: true
@@ -17053,6 +17055,8 @@ Body:
         Rate: 100
       - Item: Mama's_Knife
         Rate: 3
+      - Item: Cleaver_Shard
+        Rate: 3000
       - Item: Heath_Butcher_Card
         Rate: 1
         StealProtected: true
@@ -17097,6 +17101,8 @@ Body:
         Rate: 150
       - Item: Oridecon_Stone
         Rate: 110
+      - Item: Hallowed_Earth
+        Rate: 3000
       - Item: Grave_Robber_Card
         Rate: 1
         StealProtected: true
@@ -17185,6 +17191,8 @@ Body:
         Rate: 100
       - Item: Spirit_Chain
         Rate: 10
+      - Item: Lantern_Wick
+        Rate: 3000
       - Item: Lantern_Lad_Card
         Rate: 1
         StealProtected: true
@@ -17229,6 +17237,8 @@ Body:
         Rate: 100
       - Item: Lunatic_Brooch
         Rate: 5
+      - Item: Hallowed_Earth
+        Rate: 1500
       - Item: Gallows_Witch_Card
         Rate: 1
         StealProtected: true
@@ -17273,6 +17283,8 @@ Body:
         Rate: 60
       - Item: Old_Blue_Box
         Rate: 30
+      - Item: Lantern_Wick
+        Rate: 1500
       - Item: Heath_Nightmare_Card
         Rate: 1
         StealProtected: true
