@@ -445,7 +445,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Scrub Drakes that stun, Thornwhip Vines that never move but lash whoever comes near, Sky Drakes that strike with
   wind, Howling Shades that curse and Stormmane Wolves that strike twice. Gravel Vipers drop the Hatter's Snake Scales
   and the Camp Cook's Shining Scales. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the
-  Gravel Viper, Scrub Drake and Sky Drake cards make the Wastes Wanderer set.
+  Gravel Viper, Scrub Drake and Sky Drake cards make the Wastes Wanderer set. The Wastes' monsters also drop Viper
+  Fangs, Drakescale Flakes and Gale Wisps, which Arrow Crafting turns into Rusty Arrows, Stone Arrows and Arrows of
+  Wind.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

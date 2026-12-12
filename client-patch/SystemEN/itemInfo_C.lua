@@ -6944,6 +6944,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60087] = {
+		unidentifiedDisplayName = "Viper Fang",
+		unidentifiedResourceName = "독송곳니",
+		unidentifiedDescriptionName = { "A hollow fang still wet with venom. Gravel Vipers shed them, and Thornwhip Vines snag them from passing snakes.", "Arrow Crafting: 10 Rusty Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Viper Fang",
+		identifiedResourceName = "독송곳니",
+		identifiedDescriptionName = { "A hollow fang still wet with venom. Gravel Vipers shed them, and Thornwhip Vines snag them from passing snakes.", "Arrow Crafting: 10 Rusty Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60088] = {
+		unidentifiedDisplayName = "Drakescale Flake",
+		unidentifiedResourceName = "드래곤의껍질",
+		unidentifiedDescriptionName = { "A flake of hide shed by a drake of the Windswept Wastes, as hard as stone.", "Arrow Crafting: 15 Stone Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Drakescale Flake",
+		identifiedResourceName = "드래곤의껍질",
+		identifiedDescriptionName = { "A flake of hide shed by a drake of the Windswept Wastes, as hard as stone.", "Arrow Crafting: 15 Stone Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60089] = {
+		unidentifiedDisplayName = "Gale Wisp",
+		unidentifiedResourceName = "옐로우라이브",
+		unidentifiedDescriptionName = { "A knot of wind that won't come undone. Howling Shades leave them behind, and so do the Stormmane Wolves.", "Arrow Crafting: 15 Arrows of Wind.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gale Wisp",
+		identifiedResourceName = "옐로우라이브",
+		identifiedDescriptionName = { "A knot of wind that won't come undone. Howling Shades leave them behind, and so do the Stormmane Wolves.", "Arrow Crafting: 15 Arrows of Wind.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

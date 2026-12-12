@@ -10881,6 +10881,8 @@ Body:
         Rate: 100
       - Item: Glaive_
         Rate: 5
+      - Item: Viper_Fang
+        Rate: 3000
       - Item: Gravel_Viper_Card
         Rate: 1
         StealProtected: true
@@ -11019,6 +11021,8 @@ Body:
         Rate: 140
       - Item: Flail
         Rate: 50
+      - Item: Drakescale_Flake
+        Rate: 3000
       - Item: Scrub_Drake_Card
         Rate: 1
         StealProtected: true
@@ -11065,6 +11069,8 @@ Body:
         Rate: 300
       - Item: Bladed_Whip
         Rate: 5
+      - Item: Viper_Fang
+        Rate: 1500
       - Item: Thornwhip_Vine_Card
         Rate: 1
         StealProtected: true
@@ -11111,6 +11117,8 @@ Body:
         Rate: 60
       - Item: Khukri
         Rate: 5
+      - Item: Drakescale_Flake
+        Rate: 1500
       - Item: Sky_Drake_Card
         Rate: 1
         StealProtected: true
@@ -11157,6 +11165,8 @@ Body:
         Rate: 80
       - Item: Bone_Wand
         Rate: 5
+      - Item: Gale_Wisp
+        Rate: 3000
       - Item: Howling_Shade_Card
         Rate: 1
         StealProtected: true
@@ -11203,6 +11213,8 @@ Body:
         Rate: 100
       - Item: Rough_Wind
         Rate: 50
+      - Item: Gale_Wisp
+        Rate: 1500
       - Item: Stormmane_Wolf_Card
         Rate: 1
         StealProtected: true

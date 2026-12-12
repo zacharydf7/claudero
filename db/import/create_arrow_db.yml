@@ -176,3 +176,15 @@ Body:
     Make:
       - Item: Oridecon_Arrow
         Amount: 5
+  - Source: Viper_Fang
+    Make:
+      - Item: Rusty_Arrow
+        Amount: 10
+  - Source: Drakescale_Flake
+    Make:
+      - Item: Stone_Arrow
+        Amount: 15
+  - Source: Gale_Wisp
+    Make:
+      - Item: Arrow_Of_Wind
+        Amount: 15

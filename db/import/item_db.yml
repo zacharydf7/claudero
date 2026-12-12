@@ -1576,6 +1576,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Windswept Wastes' materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60087
+    AegisName: Viper_Fang
+    Name: Viper Fang
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60088
+    AegisName: Drakescale_Flake
+    Name: Drakescale Flake
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60089
+    AegisName: Gale_Wisp
+    Name: Gale Wisp
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051
