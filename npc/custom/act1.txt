@@ -135,9 +135,10 @@ a1_den,0,0	monster	Delver Foreman	31151,1,1200000,600000
 a1_den,0,0	boss_monster	Brood Queen	31152,1,2700000,900000
 
 // Wolfrun Hills (18-24): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
-// hunt them, with the Pack Leader every 30 to 40 minutes. Hill Wolves come to the aid of their own kind and Scrub
-// Raccoons pick up loot and throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind;
-// Poachers shoot from range, and the Cairn Golems stand slow and hard as rock.
+// hunt them. Hill Wolves come to the aid of their own kind and Scrub Raccoons pick up loot and throw stones; Cave
+// Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from range, and the Cairn
+// Golems stand slow and hard as rock. Two rare ones respawn slowly: the Poacher Chief every 20 to 30 minutes and
+// Old Greyback every 30 to 50. The hills' boss, the Pack Leader, comes every 30 to 40 minutes.
 a1_fild03,0,0	monster	Hill Wolf	31153,25
 a1_fild03,0,0	monster	Cave Bear	31154,10
 a1_fild03,0,0	monster	Rock Adder	31155,15
@@ -145,7 +146,9 @@ a1_fild03,0,0	monster	Scrub Raccoon	31156,18
 a1_fild03,0,0	monster	Crag Condor	31157,12
 a1_fild03,0,0	monster	Poacher	31158,10
 a1_fild03,0,0	monster	Cairn Golem	31159,8
-a1_fild03,0,0	monster	Pack Leader	31002,1,1800000,600000
+a1_fild03,0,0	monster	Poacher Chief	31160,1,1200000,600000
+a1_fild03,0,0	monster	Old Greyback	31161,1,1800000,1200000
+a1_fild03,0,0	boss_monster	Pack Leader	31002,1,1800000,600000
 
 // Haunted Woods (18-28): official monsters retuned to the woods, with new names, elements and behaviors
 // (db/import/mob_db.yml). Ghost Wolves hunt in packs of three and Grave Spores grow in clusters, each kept to a

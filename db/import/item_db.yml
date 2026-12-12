@@ -2087,6 +2087,32 @@ Body:
     Script: |
       bonus bDef,2;
       bonus bMaxHP,150;
+  - Id: 4844
+    AegisName: Poacher_Chief_Card
+    Name: Poacher Chief Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEff,Eff_Sleep,1500;
+      bonus bDex,2;
+  - Id: 4845
+    AegisName: Old_Greyback_Card
+    Name: Old Greyback Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubRace,RC_Brute,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

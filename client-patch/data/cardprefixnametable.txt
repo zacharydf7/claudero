@@ -1675,3 +1675,5 @@
 4841#Soaring#
 4842#Trapping#
 4843#Stony#
+4844#Lulling#
+4845#Grizzled#

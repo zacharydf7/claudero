@@ -500,5 +500,7 @@ OnInit:
 	$@AlbCard[4841] = 15;
 	$@AlbCard[4842] = 1;
 	$@AlbCard[4843] = 21;
+	$@AlbCard[4844] = 11;
+	$@AlbCard[4845] = 23;
 	end;
 }

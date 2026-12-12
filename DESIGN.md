@@ -224,9 +224,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Cave Bears, Rock Adders, Scrub Raccoons and Crag Condors, the beasts of the hills, with the Poachers who hunt them and
   the Cairn Golems, old waymarkers that woke. Hill Wolves come to the aid of their own kind, and Scrub Raccoons pick up
   loot and throw stones; Cave Bears stun, Rock Adders poison and Crag Condors strike with the wind; Poachers shoot from
-  range, and the slow Cairn Golems are hard as rock. The Pack Leader, a rare great wolf, brings a pack of Hill Wolves
-  with it. Each of the seven has a card of its own. The hills' monsters also drop Cairn Shards, Bear Sinew and Condor
-  Plumes, which Arrow Crafting turns into Steel, Stun and Sharp Arrows.
+  range, and the slow Cairn Golems are hard as rock. Two rare monsters respawn slowly: the Poacher Chief, who drugs
+  his prey to sleep and calls Poachers at half HP, and Old Greyback, a grizzly that stuns and lashes out in a short
+  fury once badly hurt. The hills' boss, the Pack Leader, a great wolf, comes every 30 to 40 minutes and brings a pack
+  of Hill Wolves with it. The regular and rare monsters each have a card of their own, and the Pack Leader drops the
+  Vagabond Wolf Card. The hills' monsters also drop Cairn Shards, Bear Sinew and Condor Plumes, which Arrow Crafting
+  turns into Steel, Stun and Sharp Arrows.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has

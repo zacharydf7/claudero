@@ -502,3 +502,10 @@
 31157,Crag Condor@NPC_WINDATTACK,angry,187,1,1000,0,5000,yes,target,always,0,,,,,,,
 31158,Poacher@AC_DOUBLE,attack,46,3,1000,0,5000,yes,target,always,0,,,,,,,
 31158,Poacher@AC_DOUBLE,angry,46,3,1000,0,5000,yes,target,always,0,,,,,,,
+// Wolfrun Hills' rare monsters (npc/custom/act1.txt).
+31160,Poacher Chief@NPC_SLEEPATTACK,attack,182,2,500,0,5000,yes,target,always,0,,,,,,,
+31160,Poacher Chief@NPC_SLEEPATTACK,angry,182,2,500,0,5000,yes,target,always,0,,,,,,,
+31160,Poacher Chief@NPC_SUMMONSLAVE,anytarget,196,2,10000,1000,600000,no,self,myhpltmaxrate,50,31158,,,,,,
+31161,Old Greyback@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
+31161,Old Greyback@NPC_STUNATTACK,angry,179,2,500,0,5000,yes,target,always,0,,,,,,,
+31161,Old Greyback@NPC_POWERUP,attack,349,1,10000,0,600000,yes,self,myhpltmaxrate,30,,,,,,,

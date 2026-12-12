@@ -479,3 +479,7 @@ Body:
     Sprite: GOBLIN_ARCHER
   - Mob: A1_CAIRN_GOLEM
     Sprite: GOLEM
+  - Mob: A1_POACHER_CHIEF
+    Sprite: GOBLIN_LEADER
+  - Mob: A1_OLD_GREYBACK
+    Sprite: GRIZZLY

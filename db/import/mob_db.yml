@@ -8461,3 +8461,104 @@ Body:
         StealProtected: true
       - Item: Cairn_Shard
         Rate: 1500
+  # Wolfrun Hills' rare monsters (npc/custom/act1.txt); the Pack Leader is the hills' boss. The Poacher Chief drugs
+  # his prey to sleep and calls Poachers at half HP, and Old Greyback, a grizzly, stuns and lashes out in a short fury
+  # once badly hurt (mob_skill_db.txt).
+  - Id: 31160
+    AegisName: A1_POACHER_CHIEF
+    Name: Poacher Chief
+    Level: 23
+    Hp: 2600
+    BaseExp: 300
+    JobExp: 220
+    Attack: 75
+    Attack2: 95
+    Defense: 10
+    MagicDefense: 10
+    Str: 25
+    Agi: 45
+    Vit: 25
+    Int: 10
+    Dex: 55
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1120
+    AttackMotion: 620
+    ClientAttackMotion: 1056
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 4000
+      - Item: Claw_Of_Wolves
+        Rate: 3000
+      - Item: Bear's_Foot
+        Rate: 1500
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Poacher_Chief_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31161
+    AegisName: A1_OLD_GREYBACK
+    Name: Old Greyback
+    Level: 24
+    Hp: 3400
+    BaseExp: 340
+    JobExp: 250
+    Attack: 120
+    Attack2: 150
+    Defense: 20
+    MagicDefense: 5
+    Str: 50
+    Agi: 15
+    Vit: 45
+    Int: 5
+    Dex: 25
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 165
+    AttackDelay: 1492
+    AttackMotion: 1092
+    ClientAttackMotion: 840
+    DamageMotion: 192
+    Ai: 04
+    Drops:
+      - Item: Bear's_Foot
+        Rate: 5000
+      - Item: Bear_Sinew
+        Rate: 3000
+      - Item: Animal's_Skin
+        Rate: 3000
+      - Item: Honey
+        Rate: 2000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 500
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 300
+      - Item: Old_Greyback_Card
+        Rate: 1
+        StealProtected: true

@@ -15183,4 +15183,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4844] = {
+		unidentifiedDisplayName = "Poacher Chief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "15% chance to put the target to Sleep on attack", "DEX +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Poacher Chief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "15% chance to put the target to Sleep on attack", "DEX +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4845] = {
+		unidentifiedDisplayName = "Old Greyback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "Damage taken from Brute monsters -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Old Greyback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "Damage taken from Brute monsters -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }
