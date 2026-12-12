@@ -1019,7 +1019,7 @@ OnInit:
 // A journal page on a fallen explorer on each of the Moonlit Hollows' first three floors (bits 0 to 2 of A1Pages, the
 // number after each explorer's #). The last page leads to the expedition's cache on the third floor.
 
-a1_camp,41,130,6	script	Scholar#a1side	1_M_LIBRARYMASTER,{
+a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 	mes "[Scholar]";
 	switch (checkquest(91008)) {
 	case -1:

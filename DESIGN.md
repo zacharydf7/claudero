@@ -253,11 +253,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
   Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
-  Each camp has one, by the Artisan, that opens onto copies of the official maps whose levels fit the act, kept
-  apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
-  its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay collectible. A rift opens
-  onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5 has only seven, so its
-  rift opens onto every one); its menu gives each map's average monster level and whether an MVP lives there.
+  Each camp has one, reached in Act 1 through the Old Delver, that opens onto copies of the official maps whose levels
+  fit the act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act
+  5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay
+  collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5
+  has only seven, so its rift opens onto every one); its menu gives each map's average monster level and whether an MVP
+  lives there.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
   someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging

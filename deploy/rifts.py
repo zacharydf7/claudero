@@ -4,7 +4,7 @@ its act's camp. Players arrive where an official warp from a neighboring map lan
 official warp back to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
 Official warps from one spot on a map to another, like the Labyrinth Forest's, are copied too, but not the script NPCs
 that move players around a map when stepped on. Warp Portal can't save a copy (nomemo), and a player who logs out in
-one comes back next to the camp's rift (nosave), so neither gets around the weekly rotation.
+one comes back next to the camp's rift, or Act 1's Old Delver (nosave), so neither gets around the weekly rotation.
 
 It also lists each act's maps for the rift, in the order the weekly rotation works through them: shuffled, seeded by
 the act, so a week's maps come from all over the act's levels.
@@ -29,8 +29,9 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/rift_maps.txt'
-# Where each act's exits land: next to the camp's Memory Rift (rifts.txt).
-CAMPS = {1: (88, 140), 2: (347, 207), 3: (164, 94), 4: (211, 194), 5: (111, 157)}
+# Where each act's exits land: next to the camp's Memory Rift (rifts.txt), or in Act 1 beside the Old Delver, who
+# opens it.
+CAMPS = {1: (49, 127), 2: (347, 207), 3: (164, 94), 4: (211, 194), 5: (111, 157)}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
 # The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are

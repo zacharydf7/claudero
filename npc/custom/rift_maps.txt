@@ -308,8 +308,8 @@ OnInit:
 
 // a1_rift: prt_fild08
 a1_rift	mapflag	nomemo
-a1_rift	mapflag	nosave	a1_camp,88,140
-a1_rift,170,378,0	warp	a1_rift_camp	3,2,a1_camp,88,140
+a1_rift	mapflag	nosave	a1_camp,49,127
+a1_rift,170,378,0	warp	a1_rift_camp	3,2,a1_camp,49,127
 a1_rift,0,0	monster	Lunatic	1063,40
 a1_rift,0,0	monster	Pupa	1008,20
 a1_rift,0,0	monster	Poring	1002,70
@@ -317,8 +317,8 @@ a1_rift,0,0	monster	Drops	1113,10
 
 // a1_rift001: gef_fild00
 a1_rift001	mapflag	nomemo
-a1_rift001	mapflag	nosave	a1_camp,88,140
-a1_rift001,40,199,0	warp	a1_rift001_camp	2,7,a1_camp,88,140
+a1_rift001	mapflag	nosave	a1_camp,49,127
+a1_rift001,40,199,0	warp	a1_rift001_camp	2,7,a1_camp,49,127
 a1_rift001,0,0	monster	Poring	1002,50
 a1_rift001,0,0	monster	Fabre	1007,50
 a1_rift001,0,0	monster	Pupa	1008,20
@@ -330,8 +330,8 @@ a1_rift001,54,186,5,5	monster	Green Plant	1080,3,360000,180000
 
 // a1_rift002: gef_fild07
 a1_rift002	mapflag	nomemo
-a1_rift002	mapflag	nosave	a1_camp,88,140
-a1_rift002,339,187,0	warp	a1_rift002_camp	2,4,a1_camp,88,140
+a1_rift002	mapflag	nosave	a1_camp,49,127
+a1_rift002,339,187,0	warp	a1_rift002_camp	2,4,a1_camp,49,127
 a1_rift002,0,0	monster	Poring	1002,20
 a1_rift002,0,0	monster	Chonchon	1011,30
 a1_rift002,0,0	monster	Pupa	1008,10
@@ -343,8 +343,8 @@ a1_rift002,269,289,3,3	monster	Green Plant	1080,3,360000,180000
 
 // a1_rift003: pay_fild03
 a1_rift003	mapflag	nomemo
-a1_rift003	mapflag	nosave	a1_camp,88,140
-a1_rift003,392,63,0	warp	a1_rift003_camp	2,7,a1_camp,88,140
+a1_rift003	mapflag	nosave	a1_camp,49,127
+a1_rift003,392,63,0	warp	a1_rift003_camp	2,7,a1_camp,49,127
 a1_rift003,0,0	monster	Poring	1002,30
 a1_rift003,0,0	monster	Willow	1010,30
 a1_rift003,0,0	monster	Pupa	1008,50
@@ -354,8 +354,8 @@ a1_rift003,372,64,15,15	monster	Green Plant	1080,4,180000,90000
 
 // a1_rift004: prt_fild05
 a1_rift004	mapflag	nomemo
-a1_rift004	mapflag	nosave	a1_camp,88,140
-a1_rift004,373,205,0	warp	a1_rift004_camp	3,3,a1_camp,88,140
+a1_rift004	mapflag	nosave	a1_camp,49,127
+a1_rift004,373,205,0	warp	a1_rift004_camp	3,3,a1_camp,49,127
 a1_rift004,0,0	monster	Poring	1002,70
 a1_rift004,0,0	monster	Thief Bug Egg	1048,20
 a1_rift004,0,0	monster	Lunatic	1063,30
@@ -366,8 +366,8 @@ a1_rift004,208,37,10,10	monster	Blue Plant	1079,1,900000,450000
 
 // a1_rift005: prt_fild06
 a1_rift005	mapflag	nomemo
-a1_rift005	mapflag	nosave	a1_camp,88,140
-a1_rift005,23,193,0	warp	a1_rift005_camp	2,3,a1_camp,88,140
+a1_rift005	mapflag	nosave	a1_camp,49,127
+a1_rift005,23,193,0	warp	a1_rift005_camp	2,3,a1_camp,49,127
 a1_rift005,0,0	monster	Lunatic	1063,60
 a1_rift005,0,0	monster	Thief Bug Egg	1048,20
 a1_rift005,0,0	monster	Thief Bug	1051,10
@@ -377,8 +377,8 @@ a1_rift005,222,30,40,10	monster	Green Plant	1080,15,900000,450000
 
 // a1_rift006: yuno_fild04
 a1_rift006	mapflag	nomemo
-a1_rift006	mapflag	nosave	a1_camp,88,140
-a1_rift006,231,288,0	warp	a1_rift006_camp	1,1,a1_camp,88,140
+a1_rift006	mapflag	nosave	a1_camp,49,127
+a1_rift006,231,288,0	warp	a1_rift006_camp	1,1,a1_camp,49,127
 a1_rift006,0,0	monster	Poring	1002,60
 a1_rift006,0,0	monster	Drops	1113,40
 a1_rift006,0,0	monster	Condor	1009,20
@@ -390,8 +390,8 @@ a1_rift006,0,0	monster	Green Plant	1080,10,1800000,900000
 
 // a1_rift007: gef_fild04
 a1_rift007	mapflag	nomemo
-a1_rift007	mapflag	nosave	a1_camp,88,140
-a1_rift007,187,39,0	warp	a1_rift007_camp	4,2,a1_camp,88,140
+a1_rift007	mapflag	nosave	a1_camp,49,127
+a1_rift007,187,39,0	warp	a1_rift007_camp	4,2,a1_camp,49,127
 a1_rift007,0,0	monster	Poring	1002,30
 a1_rift007,0,0	monster	Chonchon	1011,30
 a1_rift007,0,0	monster	Pupa	1008,60
@@ -402,8 +402,8 @@ a1_rift007,152,82,5,2	monster	Green Plant	1080,3,360000,180000
 
 // a1_rift008: moc_fild07
 a1_rift008	mapflag	nomemo
-a1_rift008	mapflag	nosave	a1_camp,88,140
-a1_rift008,198,21,0	warp	a1_rift008_camp	2,2,a1_camp,88,140
+a1_rift008	mapflag	nosave	a1_camp,49,127
+a1_rift008,198,21,0	warp	a1_rift008_camp	2,2,a1_camp,49,127
 a1_rift008,0,0	monster	Drops	1113,70
 a1_rift008,0,0	monster	Peco Peco Egg	1047,50
 a1_rift008,0,0	monster	Picky	1050,30
@@ -412,8 +412,8 @@ a1_rift008,162,333,12,12	monster	Yellow Plant	1081,5,360000,180000
 
 // a1_rift009: moc_fild12
 a1_rift009	mapflag	nomemo
-a1_rift009	mapflag	nosave	a1_camp,88,140
-a1_rift009,159,381,0	warp	a1_rift009_camp	2,2,a1_camp,88,140
+a1_rift009	mapflag	nosave	a1_camp,49,127
+a1_rift009,159,381,0	warp	a1_rift009_camp	2,2,a1_camp,49,127
 a1_rift009,0,0	monster	Picky	1050,50
 a1_rift009,0,0	monster	Picky	1049,50
 a1_rift009,0,0	monster	Peco Peco Egg	1047,35
@@ -422,8 +422,8 @@ a1_rift009,181,336,40,20	monster	Yellow Plant	1081,10,180000,90000
 
 // a1_rift010: prt_fild01
 a1_rift010	mapflag	nomemo
-a1_rift010	mapflag	nosave	a1_camp,88,140
-a1_rift010,136,373,0	warp	a1_rift010_camp	1,1,a1_camp,88,140
+a1_rift010	mapflag	nosave	a1_camp,49,127
+a1_rift010,136,373,0	warp	a1_rift010_camp	1,1,a1_camp,49,127
 a1_rift010,0,0	monster	Thief Bug	1051,30
 a1_rift010,0,0	monster	Fabre	1007,20
 a1_rift010,0,0	monster	Pupa	1008,10
@@ -434,8 +434,8 @@ a1_rift010,199,266,3,3	monster	Blue Plant	1079,1,900000,450000
 
 // a1_rift011: moc_fild01
 a1_rift011	mapflag	nomemo
-a1_rift011	mapflag	nosave	a1_camp,88,140
-a1_rift011,301,16,0	warp	a1_rift011_camp	10,1,a1_camp,88,140
+a1_rift011	mapflag	nosave	a1_camp,49,127
+a1_rift011,301,16,0	warp	a1_rift011_camp	10,1,a1_camp,49,127
 a1_rift011,0,0	monster	Baby Desert Wolf	1107,70
 a1_rift011,0,0	monster	Ant Egg	1097,20
 a1_rift011,0,0	monster	Peco Peco Egg	1047,20
@@ -446,8 +446,8 @@ a1_rift011,194,51,10,10	monster	Yellow Plant	1081,10,900000,450000
 
 // a1_rift012: prt_fild00
 a1_rift012	mapflag	nomemo
-a1_rift012	mapflag	nosave	a1_camp,88,140
-a1_rift012,159,383,0	warp	a1_rift012_camp	4,2,a1_camp,88,140
+a1_rift012	mapflag	nosave	a1_camp,49,127
+a1_rift012,159,383,0	warp	a1_rift012_camp	4,2,a1_camp,49,127
 a1_rift012,0,0	monster	Creamy	1018,10
 a1_rift012,0,0	monster	Fabre	1007,20
 a1_rift012,0,0	monster	Pupa	1008,30
@@ -459,8 +459,8 @@ a1_rift012,285,138,10,10	monster	Green Plant	1080,5,360000,180000
 
 // a1_rift013: prt_sewb1
 a1_rift013	mapflag	nomemo
-a1_rift013	mapflag	nosave	a1_camp,88,140
-a1_rift013,188,247,0	warp	a1_rift013_camp	1,3,a1_camp,88,140
+a1_rift013	mapflag	nosave	a1_camp,49,127
+a1_rift013,188,247,0	warp	a1_rift013_camp	1,3,a1_camp,49,127
 a1_rift013,0,0	monster	Thief Bug Egg	1048,80
 a1_rift013,0,0	monster	Thief Bug	1051,30
 a1_rift013,0,0	monster	Familiar	1005,10
@@ -468,8 +468,8 @@ a1_rift013,0,0	monster	Tarou	1175,10
 
 // a1_rift014: prt_fild02
 a1_rift014	mapflag	nomemo
-a1_rift014	mapflag	nosave	a1_camp,88,140
-a1_rift014,173,382,0	warp	a1_rift014_camp	4,2,a1_camp,88,140
+a1_rift014	mapflag	nosave	a1_camp,49,127
+a1_rift014,173,382,0	warp	a1_rift014_camp	4,2,a1_camp,49,127
 a1_rift014,0,0	monster	Mandragora	1020,70
 a1_rift014,0,0	monster	Fabre	1007,50
 a1_rift014,0,0	monster	Pupa	1008,20
@@ -481,8 +481,8 @@ a1_rift014,0,0	monster	Shining Plant	1083,2,1800000,900000
 
 // a1_rift015: prt_fild09
 a1_rift015	mapflag	nomemo
-a1_rift015	mapflag	nosave	a1_camp,88,140
-a1_rift015,383,223,0	warp	a1_rift015_camp	2,15,a1_camp,88,140
+a1_rift015	mapflag	nosave	a1_camp,49,127
+a1_rift015,383,223,0	warp	a1_rift015_camp	2,15,a1_camp,49,127
 a1_rift015,0,0	monster	Savage Babe	1167,70
 a1_rift015,0,0	monster	Baby Desert Wolf	1107,20
 a1_rift015,0,0	monster	Peco Peco Egg	1047,20
@@ -492,8 +492,8 @@ a1_rift015,237,115,5,5	monster	Yellow Plant	1081,3,360000,180000
 
 // a1_rift016: gef_fild01
 a1_rift016	mapflag	nomemo
-a1_rift016	mapflag	nosave	a1_camp,88,140
-a1_rift016,69,17,0	warp	a1_rift016_camp	4,2,a1_camp,88,140
+a1_rift016	mapflag	nosave	a1_camp,49,127
+a1_rift016,69,17,0	warp	a1_rift016_camp	4,2,a1_camp,49,127
 a1_rift016,0,0	monster	Roda Frog	1012,50
 a1_rift016,0,0	monster	Poporing	1031,20
 a1_rift016,0,0	monster	Toad	1089,1,3600000,1800000
@@ -501,8 +501,8 @@ a1_rift016,215,225,10,10	monster	Green Plant	1080,5,360000,180000
 
 // a1_rift017: pay_fild04
 a1_rift017	mapflag	nomemo
-a1_rift017	mapflag	nosave	a1_camp,88,140
-a1_rift017,17,165,0	warp	a1_rift017_camp	2,8,a1_camp,88,140
+a1_rift017	mapflag	nosave	a1_camp,49,127
+a1_rift017,17,165,0	warp	a1_rift017_camp	2,8,a1_camp,49,127
 a1_rift017,0,0	monster	Poring	1002,40
 a1_rift017,0,0	monster	Drops	1113,40
 a1_rift017,0,0	monster	Poporing	1031,40
@@ -516,8 +516,8 @@ a1_rift017,254,193,10,10	monster	Green Plant	1080,5,360000,180000
 
 // a1_rift018: pay_fild08
 a1_rift018	mapflag	nomemo
-a1_rift018	mapflag	nosave	a1_camp,88,140
-a1_rift018,17,75,0	warp	a1_rift018_camp	1,1,a1_camp,88,140
+a1_rift018	mapflag	nosave	a1_camp,49,127
+a1_rift018,17,75,0	warp	a1_rift018_camp	1,1,a1_camp,49,127
 a1_rift018,0,0	monster	Poring	1002,30
 a1_rift018,0,0	monster	Willow	1010,50
 a1_rift018,0,0	monster	Pupa	1008,20
@@ -527,8 +527,8 @@ a1_rift018,143,156,40,40	monster	Shining Plant	1083,1,3600000,1800000
 
 // a1_rift019: ra_fild11
 a1_rift019	mapflag	nomemo
-a1_rift019	mapflag	nosave	a1_camp,88,140
-a1_rift019,360,226,0	warp	a1_rift019_camp	1,1,a1_camp,88,140
+a1_rift019	mapflag	nosave	a1_camp,49,127
+a1_rift019,360,226,0	warp	a1_rift019_camp	1,1,a1_camp,49,127
 a1_rift019,0,0	monster	Drops	1113,100
 a1_rift019,0,0	monster	Stapo	1784,40
 a1_rift019,0,0	monster	Roween	1782,2
@@ -537,8 +537,8 @@ a1_rift019,0,0	monster	Red Plant	1078,5
 
 // a1_rift020: ra_fild12
 a1_rift020	mapflag	nomemo
-a1_rift020	mapflag	nosave	a1_camp,88,140
-a1_rift020,36,225,0	warp	a1_rift020_camp	1,1,a1_camp,88,140
+a1_rift020	mapflag	nosave	a1_camp,49,127
+a1_rift020,36,225,0	warp	a1_rift020_camp	1,1,a1_camp,49,127
 a1_rift020,0,0	monster	Drops	1113,100
 a1_rift020,0,0	monster	Stapo	1784,40
 a1_rift020,0,0	monster	Poporing	1031,5
@@ -547,8 +547,8 @@ a1_rift020,0,0	monster	Red Plant	1078,5
 
 // a1_rift021: ein_fild08
 a1_rift021	mapflag	nomemo
-a1_rift021	mapflag	nosave	a1_camp,88,140
-a1_rift021,164,380,0	warp	a1_rift021_camp	1,1,a1_camp,88,140
+a1_rift021	mapflag	nosave	a1_camp,49,127
+a1_rift021,164,380,0	warp	a1_rift021_camp	1,1,a1_camp,49,127
 a1_rift021,0,0	monster	Poring	1002,25
 a1_rift021,0,0	monster	Drops	1113,25
 a1_rift021,0,0	monster	Poporing	1031,25
@@ -561,8 +561,8 @@ a1_rift021,0,0	monster	Red Mushroom	1085,10,120000,60000
 
 // a1_rift022: moc_fild02
 a1_rift022	mapflag	nomemo
-a1_rift022	mapflag	nosave	a1_camp,88,140
-a1_rift022,378,272,0	warp	a1_rift022_camp	1,1,a1_camp,88,140
+a1_rift022	mapflag	nosave	a1_camp,49,127
+a1_rift022,378,272,0	warp	a1_rift022_camp	1,1,a1_camp,49,127
 a1_rift022,0,0	monster	Peco Peco	1019,70
 a1_rift022,0,0	monster	Ant Egg	1097,10
 a1_rift022,0,0	monster	Peco Peco Egg	1047,40
@@ -585,8 +585,8 @@ a1_rift022,337,35	monster	Green Plant	1080,1,180000,90000
 
 // a1_rift023: prt_fild04
 a1_rift023	mapflag	nomemo
-a1_rift023	mapflag	nosave	a1_camp,88,140
-a1_rift023,17,114,0	warp	a1_rift023_camp	2,10,a1_camp,88,140
+a1_rift023	mapflag	nosave	a1_camp,49,127
+a1_rift023,17,114,0	warp	a1_rift023_camp	2,10,a1_camp,49,127
 a1_rift023,0,0	monster	Rocker	1052,70
 a1_rift023,0,0	monster	Creamy	1018,40
 a1_rift023,0,0	monster	Pupa	1008,10
@@ -596,8 +596,8 @@ a1_rift023,350,114,10,10	monster	Green Plant	1080,5,900000,450000
 
 // a1_rift024: prt_sewb2
 a1_rift024	mapflag	nomemo
-a1_rift024	mapflag	nosave	a1_camp,88,140
-a1_rift024,180,24,0	warp	a1_rift024_camp	4,2,a1_camp,88,140
+a1_rift024	mapflag	nosave	a1_camp,49,127
+a1_rift024,180,24,0	warp	a1_rift024_camp	4,2,a1_camp,49,127
 a1_rift024,100,176,0	warp	a1_rift024_w0	4,2,a1_rift024,140,28
 a1_rift024,140,24,0	warp	a1_rift024_w1	4,2,a1_rift024,100,172
 a1_rift024,19,175,0	warp	a1_rift024_w2	4,2,a1_rift024,60,28
@@ -612,8 +612,8 @@ a1_rift024,0,0	monster	Tarou	1175,60
 
 // a1_rift025: cmd_fild07
 a1_rift025	mapflag	nomemo
-a1_rift025	mapflag	nosave	a1_camp,88,140
-a1_rift025,193,117,0	warp	a1_rift025_camp	1,1,a1_camp,88,140
+a1_rift025	mapflag	nosave	a1_camp,49,127
+a1_rift025,193,117,0	warp	a1_rift025_camp	1,1,a1_camp,49,127
 a1_rift025,242,108,40,90	monster	Aster	1266,2,60000
 a1_rift025,102,177,60,90	monster	Aster	1266,3,60000
 a1_rift025,240,107,40,90	monster	Crab	1073,3,60000
@@ -628,15 +628,15 @@ a1_rift025,104,180,40,90	monster	Shellfish	1074,3,60000
 
 // a1_rift026: moc_pryd01
 a1_rift026	mapflag	nomemo
-a1_rift026	mapflag	nosave	a1_camp,88,140
-a1_rift026,195,9,0	warp	a1_rift026_camp	2,5,a1_camp,88,140
+a1_rift026	mapflag	nosave	a1_camp,49,127
+a1_rift026,195,9,0	warp	a1_rift026_camp	2,5,a1_camp,49,127
 a1_rift026,0,0	monster	Familiar	1005,50
 a1_rift026,0,0	monster	Poporing	1031,20
 
 // a1_rift027: pay_dun00
 a1_rift027	mapflag	nomemo
-a1_rift027	mapflag	nosave	a1_camp,88,140
-a1_rift027,21,186,0	warp	a1_rift027_camp	2,2,a1_camp,88,140
+a1_rift027	mapflag	nosave	a1_camp,49,127
+a1_rift027,21,186,0	warp	a1_rift027_camp	2,2,a1_camp,49,127
 a1_rift027,0,0	monster	Familiar	1005,15
 a1_rift027,0,0	monster	Zombie	1015,20
 a1_rift027,0,0	monster	Skeleton	1076,35
@@ -646,8 +646,8 @@ a1_rift027,140,140,5,5	monster	Black Mushroom	1084,3,360000,180000
 
 // a1_rift028: prt_fild07
 a1_rift028	mapflag	nomemo
-a1_rift028	mapflag	nosave	a1_camp,88,140
-a1_rift028,17,145,0	warp	a1_rift028_camp	3,12,a1_camp,88,140
+a1_rift028	mapflag	nosave	a1_camp,49,127
+a1_rift028,17,145,0	warp	a1_rift028_camp	3,12,a1_camp,49,127
 a1_rift028,0,0	monster	Rocker	1052,80
 a1_rift028,0,0	monster	Poporing	1031,30
 a1_rift028,0,0	monster	Vocal	1088,1,1800000,1200000
@@ -655,8 +655,8 @@ a1_rift028,225,110,5,5	monster	Black Mushroom	1084,3,360000,180000
 
 // a1_rift029: yuno_fild01
 a1_rift029	mapflag	nomemo
-a1_rift029	mapflag	nosave	a1_camp,88,140
-a1_rift029,26,246,0	warp	a1_rift029_camp	1,1,a1_camp,88,140
+a1_rift029	mapflag	nosave	a1_camp,49,127
+a1_rift029,26,246,0	warp	a1_rift029_camp	1,1,a1_camp,49,127
 a1_rift029,0,0	monster	Dustiness	1114,50
 a1_rift029,0,0	monster	Poring	1002,20
 a1_rift029,0,0	monster	Poporing	1031,20
@@ -672,8 +672,8 @@ a1_rift029,0,0	monster	Green Plant	1080,20,1800000,900000
 
 // a1_rift030: yuno_fild03
 a1_rift030	mapflag	nomemo
-a1_rift030	mapflag	nosave	a1_camp,88,140
-a1_rift030,32,139,0	warp	a1_rift030_camp	1,1,a1_camp,88,140
+a1_rift030	mapflag	nosave	a1_camp,49,127
+a1_rift030,32,139,0	warp	a1_rift030_camp	1,1,a1_camp,49,127
 a1_rift030,0,0	monster	Poporing	1031,50
 a1_rift030,0,0	monster	Drops	1113,40
 a1_rift030,0,0	monster	Poring	1002,30
@@ -690,16 +690,16 @@ a1_rift030,358,215,10,10	monster	Blue Plant	1079,4,1800000,900000
 
 // a1_rift031: mjo_dun01
 a1_rift031	mapflag	nomemo
-a1_rift031	mapflag	nosave	a1_camp,88,140
-a1_rift031,14,283,0	warp	a1_rift031_camp	2,4,a1_camp,88,140
+a1_rift031	mapflag	nosave	a1_camp,49,127
+a1_rift031,14,283,0	warp	a1_rift031_camp	2,4,a1_camp,49,127
 a1_rift031,0,0	monster	Familiar	1005,30
 a1_rift031,0,0	monster	Tarou	1175,60
 a1_rift031,0,0	monster	Martin	1145,20
 
 // a1_rift032: anthell01
 a1_rift032	mapflag	nomemo
-a1_rift032	mapflag	nosave	a1_camp,88,140
-a1_rift032,35,267,0	warp	a1_rift032_camp	1,1,a1_camp,88,140
+a1_rift032	mapflag	nosave	a1_camp,49,127
+a1_rift032,35,267,0	warp	a1_rift032_camp	1,1,a1_camp,49,127
 a1_rift032,0,0	monster	Familiar	1005,20
 a1_rift032,0,0	monster	Andre	1095,15
 a1_rift032,0,0	monster	Piere	1160,50
@@ -797,8 +797,8 @@ a1_rift032,105,124	monster	Ant Egg	1097,1,60000,30000
 
 // a1_rift033: gef_fild09
 a1_rift033	mapflag	nomemo
-a1_rift033	mapflag	nosave	a1_camp,88,140
-a1_rift033,368,95,0	warp	a1_rift033_camp	4,2,a1_camp,88,140
+a1_rift033	mapflag	nosave	a1_camp,49,127
+a1_rift033,368,95,0	warp	a1_rift033_camp	4,2,a1_camp,49,127
 a1_rift033,0,0	monster	Ambernite	1094,60
 a1_rift033,0,0	monster	Poporing	1031,10
 a1_rift033,0,0	monster	Poison Spore	1077,10
@@ -816,8 +816,8 @@ a1_rift033,277,201,5,5	monster	Blue Plant	1079,3,900000,450000
 
 // a1_rift034: pay_fild01
 a1_rift034	mapflag	nomemo
-a1_rift034	mapflag	nosave	a1_camp,88,140
-a1_rift034,333,360,0	warp	a1_rift034_camp	5,3,a1_camp,88,140
+a1_rift034	mapflag	nosave	a1_camp,49,127
+a1_rift034,333,360,0	warp	a1_rift034_camp	5,3,a1_camp,49,127
 a1_rift034,0,0	monster	Willow	1010,10
 a1_rift034,0,0	monster	Poporing	1031,10
 a1_rift034,0,0	monster	Poring	1002,10
@@ -841,8 +841,8 @@ a1_rift034,0,0	monster	Green Plant	1080,5,180000,90000
 
 // a1_rift035: pay_fild06
 a1_rift035	mapflag	nomemo
-a1_rift035	mapflag	nosave	a1_camp,88,140
-a1_rift035,305,375,0	warp	a1_rift035_camp	6,2,a1_camp,88,140
+a1_rift035	mapflag	nosave	a1_camp,49,127
+a1_rift035,305,375,0	warp	a1_rift035_camp	6,2,a1_camp,49,127
 a1_rift035,0,0	monster	Wormtail	1024,90
 a1_rift035,0,0	monster	Spore	1014,20
 a1_rift035,0,0	monster	Poporing	1031,20
@@ -853,8 +853,8 @@ a1_rift035,268,155,20,20	monster	Shining Plant	1083,1,1800000,900000
 
 // a1_rift036: prt_sewb3
 a1_rift036	mapflag	nomemo
-a1_rift036	mapflag	nosave	a1_camp,88,140
-a1_rift036,180,173,0	warp	a1_rift036_camp	4,2,a1_camp,88,140
+a1_rift036	mapflag	nosave	a1_camp,49,127
+a1_rift036,180,173,0	warp	a1_rift036_camp	4,2,a1_camp,49,127
 a1_rift036,0,0	monster	Thief Bug Egg	1048,10
 a1_rift036,0,0	monster	Thief Bug	1051,20
 a1_rift036,0,0	monster	Thief Bug Female	1053,65
@@ -865,8 +865,8 @@ a1_rift036,0,0	monster	Familiar	1005,20
 
 // a1_rift037: iz_dun00
 a1_rift037	mapflag	nomemo
-a1_rift037	mapflag	nosave	a1_camp,88,140
-a1_rift037,168,173,0	warp	a1_rift037_camp	3,3,a1_camp,88,140
+a1_rift037	mapflag	nosave	a1_camp,49,127
+a1_rift037,168,173,0	warp	a1_rift037_camp	3,3,a1_camp,49,127
 a1_rift037,0,0	monster	Plankton	1161,65
 a1_rift037,0,0	monster	Marina	1141,45
 a1_rift037,0,0	monster	Kukre	1070,15
@@ -876,8 +876,8 @@ a1_rift037,0,0	monster	Black Mushroom	1084,5,180000,90000
 
 // a1_rift038: moc_fild18
 a1_rift038	mapflag	nomemo
-a1_rift038	mapflag	nosave	a1_camp,88,140
-a1_rift038,51,170,0	warp	a1_rift038_camp	1,3,a1_camp,88,140
+a1_rift038	mapflag	nosave	a1_camp,49,127
+a1_rift038,51,170,0	warp	a1_rift038_camp	1,3,a1_camp,49,127
 a1_rift038,0,0	monster	Steel Chonchon	1042,70
 a1_rift038,0,0	monster	Chonchon	1011,40
 a1_rift038,0,0	monster	Muka	1055,80
@@ -896,8 +896,8 @@ a1_rift038,325,272	monster	Yellow Plant	1081,1,180000,90000
 
 // a1_rift039: moc_fild20
 a1_rift039	mapflag	nomemo
-a1_rift039	mapflag	nosave	a1_camp,88,140
-a1_rift039,35,173,0	warp	a1_rift039_camp	1,1,a1_camp,88,140
+a1_rift039	mapflag	nosave	a1_camp,49,127
+a1_rift039,35,173,0	warp	a1_rift039_camp	1,1,a1_camp,49,127
 a1_rift039,0,0	monster	Ant Egg	1097,10
 a1_rift039,0,0	monster	Andre	1095,20
 a1_rift039,0,0	monster	Deniro	1105,20
@@ -914,8 +914,8 @@ a1_rift039,0,0	monster	Incarnation of Morocc	1921,1,30000,0,0
 
 // a1_rift040: ein_fild10
 a1_rift040	mapflag	nomemo
-a1_rift040	mapflag	nosave	a1_camp,88,140
-a1_rift040,194,372,0	warp	a1_rift040_camp	1,1,a1_camp,88,140
+a1_rift040	mapflag	nosave	a1_camp,49,127
+a1_rift040,194,372,0	warp	a1_rift040_camp	1,1,a1_camp,49,127
 a1_rift040,0,0	monster	Geographer	1368,5
 a1_rift040,0,0	monster	Porcellio	1619,20
 a1_rift040,152,314,130,30	monster	Porcellio	1619,10
@@ -929,16 +929,16 @@ a1_rift040,320,130,40,40	monster	Flora	1118,10,300000,120000
 
 // a1_rift041: gef_fild13
 a1_rift041	mapflag	nomemo
-a1_rift041	mapflag	nosave	a1_camp,88,140
-a1_rift041,210,75,0	warp	a1_rift041_camp	1,1,a1_camp,88,140
+a1_rift041	mapflag	nosave	a1_camp,49,127
+a1_rift041,210,75,0	warp	a1_rift041_camp	1,1,a1_camp,49,127
 a1_rift041,0,0	monster	Poporing	1031,20
 a1_rift041,0,0	monster	Creamy	1018,40
 a1_rift041,0,0	monster	Ambernite	1094,30
 
 // a1_rift042: iz_dun01
 a1_rift042	mapflag	nomemo
-a1_rift042	mapflag	nosave	a1_camp,88,140
-a1_rift042,253,258,0	warp	a1_rift042_camp	2,2,a1_camp,88,140
+a1_rift042	mapflag	nosave	a1_camp,49,127
+a1_rift042,253,258,0	warp	a1_rift042_camp	2,2,a1_camp,49,127
 a1_rift042,0,0	monster	Plankton	1161,10
 a1_rift042,0,0	monster	Marina	1141,15
 a1_rift042,0,0	monster	Kukre	1070,50
@@ -949,8 +949,8 @@ a1_rift042,0,0	monster	Black Mushroom	1084,10,180000,90000
 
 // a1_rift043: mjolnir_07
 a1_rift043	mapflag	nomemo
-a1_rift043	mapflag	nosave	a1_camp,88,140
-a1_rift043,214,383,0	warp	a1_rift043_camp	4,2,a1_camp,88,140
+a1_rift043	mapflag	nosave	a1_camp,49,127
+a1_rift043,214,383,0	warp	a1_rift043_camp	4,2,a1_camp,49,127
 a1_rift043,0,0	monster	Poison Spore	1077,60
 a1_rift043,0,0	monster	Ambernite	1094,30
 a1_rift043,0,0	monster	Coco	1104,20
@@ -970,8 +970,8 @@ a1_rift043,249,214	monster	Blue Plant	1079,2,360000,180000
 
 // a1_rift044: prt_maze01
 a1_rift044	mapflag	nomemo
-a1_rift044	mapflag	nosave	a1_camp,88,140
-a1_rift044,98,169,0	warp	a1_rift044_camp	1,1,a1_camp,88,140
+a1_rift044	mapflag	nosave	a1_camp,49,127
+a1_rift044,98,169,0	warp	a1_rift044_camp	1,1,a1_camp,49,127
 a1_rift044,22,194,0	warp	a1_rift044_w0	1,1,a1_rift044,16,31
 a1_rift044,5,186,0	warp	a1_rift044_w1	1,1,a1_rift044,182,88
 a1_rift044,58,194,0	warp	a1_rift044_w2	1,1,a1_rift044,23,128
@@ -1078,8 +1078,8 @@ a1_rift044,168,60,3,3	monster	Red Mushroom	1085,2,180000,90000
 
 // a1_rift045: anthell02
 a1_rift045	mapflag	nomemo
-a1_rift045	mapflag	nosave	a1_camp,88,140
-a1_rift045,172,169,0	warp	a1_rift045_camp	1,1,a1_camp,88,140
+a1_rift045	mapflag	nosave	a1_camp,49,127
+a1_rift045,172,169,0	warp	a1_rift045_camp	1,1,a1_camp,49,127
 a1_rift045,0,0	monster	Ant Egg	1097,15
 a1_rift045,0,0	monster	Familiar	1005,20
 a1_rift045,0,0	monster	Andre	1095,50
@@ -1091,8 +1091,8 @@ a1_rift045,0,0,0,0	boss_monster	Maya	1147,1,7200000,600000,1
 
 // a1_rift046: cmd_fild09
 a1_rift046	mapflag	nomemo
-a1_rift046	mapflag	nosave	a1_camp,88,140
-a1_rift046,12,170,0	warp	a1_rift046_camp	1,4,a1_camp,88,140
+a1_rift046	mapflag	nosave	a1_camp,49,127
+a1_rift046,12,170,0	warp	a1_rift046_camp	1,4,a1_camp,49,127
 a1_rift046,0,0	monster	Steel Chonchon	1042,20
 a1_rift046,0,0	monster	Drops	1113,20
 a1_rift046,0,0	monster	Anacondaq	1030,60
@@ -1102,8 +1102,8 @@ a1_rift046,140,323,40,50	monster	Gargoyle	1253,2,150000
 
 // a1_rift047: mjolnir_06
 a1_rift047	mapflag	nomemo
-a1_rift047	mapflag	nosave	a1_camp,88,140
-a1_rift047,366,383,0	warp	a1_rift047_camp	4,2,a1_camp,88,140
+a1_rift047	mapflag	nosave	a1_camp,49,127
+a1_rift047,366,383,0	warp	a1_rift047_camp	4,2,a1_camp,49,127
 a1_rift047,0,0	monster	Stainer	1174,70
 a1_rift047,0,0	monster	Horn	1128,20
 a1_rift047,0,0	monster	Coco	1104,20
@@ -1122,8 +1122,8 @@ a1_rift047,55,276	monster	Red Mushroom	1085,1,180000,90000
 
 // a1_rift048: prt_fild10
 a1_rift048	mapflag	nomemo
-a1_rift048	mapflag	nosave	a1_camp,88,140
-a1_rift048,227,299,0	warp	a1_rift048_camp	5,2,a1_camp,88,140
+a1_rift048	mapflag	nosave	a1_camp,49,127
+a1_rift048,227,299,0	warp	a1_rift048_camp	5,2,a1_camp,49,127
 a1_rift048,0,0	monster	Savage	1166,70
 a1_rift048,0,0	monster	Savage Babe	1167,40
 a1_rift048,0,0	monster	Poporing	1031,20
@@ -1133,16 +1133,16 @@ a1_rift048,155,179,10,10	monster	Shining Plant	1083,1,1800000,900000
 
 // a1_rift049: ra_fild13
 a1_rift049	mapflag	nomemo
-a1_rift049	mapflag	nosave	a1_camp,88,140
-a1_rift049,295,346,0	warp	a1_rift049_camp	1,1,a1_camp,88,140
+a1_rift049	mapflag	nosave	a1_camp,49,127
+a1_rift049,295,346,0	warp	a1_rift049_camp	1,1,a1_camp,49,127
 a1_rift049,0,0	monster	Stapo	1784,60
 a1_rift049,0,0	monster	Drops	1113,40
 a1_rift049,0,0	monster	Roween	1782,5
 
 // a1_rift050: ve_fild01
 a1_rift050	mapflag	nomemo
-a1_rift050	mapflag	nosave	a1_camp,88,140
-a1_rift050,243,368,0	warp	a1_rift050_camp	1,1,a1_camp,88,140
+a1_rift050	mapflag	nosave	a1_camp,49,127
+a1_rift050,243,368,0	warp	a1_rift050_camp	1,1,a1_camp,49,127
 a1_rift050,0,0	monster	Drops	1113,10
 a1_rift050,0,0	monster	Stapo	1784,20
 a1_rift050,0,0	monster	Muka	1055,70
@@ -1155,8 +1155,8 @@ a1_rift050,270,80,20,7	monster	Shining Plant	1083,1,960000
 
 // a1_rift051: yuno_fild05
 a1_rift051	mapflag	nomemo
-a1_rift051	mapflag	nosave	a1_camp,88,140
-a1_rift051,41,350,0	warp	a1_rift051_camp	1,1,a1_camp,88,140
+a1_rift051	mapflag	nosave	a1_camp,49,127
+a1_rift051,41,350,0	warp	a1_rift051_camp	1,1,a1_camp,49,127
 a1_rift051,0,0	monster	Rafflesia	1162,70
 a1_rift051,0,0	monster	Dustiness	1114,30
 a1_rift051,0,0	monster	Horn	1128,30
@@ -1170,8 +1170,8 @@ a1_rift051,300,280,5,5	monster	Blue Plant	1079,2,180000,90000
 
 // a1_rift052: mjolnir_01
 a1_rift052	mapflag	nomemo
-a1_rift052	mapflag	nosave	a1_camp,88,140
-a1_rift052,378,256,0	warp	a1_rift052_camp	2,2,a1_camp,88,140
+a1_rift052	mapflag	nosave	a1_camp,49,127
+a1_rift052,378,256,0	warp	a1_rift052_camp	2,2,a1_camp,49,127
 a1_rift052,0,0	monster	Horn	1128,20
 a1_rift052,0,0	monster	Creamy	1018,20
 a1_rift052,0,0	monster	Coco	1104,70
@@ -1185,8 +1185,8 @@ a1_rift052,311,271,25,25	monster	Blue Plant	1079,5,360000,180000
 
 // a1_rift053: mjolnir_04
 a1_rift053	mapflag	nomemo
-a1_rift053	mapflag	nosave	a1_camp,88,140
-a1_rift053,122,208,0	warp	a1_rift053_camp	1,1,a1_camp,88,140
+a1_rift053	mapflag	nosave	a1_camp,49,127
+a1_rift053,122,208,0	warp	a1_rift053_camp	1,1,a1_camp,49,127
 a1_rift053,0,0	monster	Mantis	1139,20
 a1_rift053,0,0	monster	Hornet	1004,70
 a1_rift053,0,0	monster	Poporing	1031,10
@@ -1214,8 +1214,8 @@ a1_rift053,205,33	monster	Green Plant	1080,1,180000,90000
 
 // a1_rift054: mjolnir_09
 a1_rift054	mapflag	nomemo
-a1_rift054	mapflag	nosave	a1_camp,88,140
-a1_rift054,194,367,0	warp	a1_rift054_camp	8,2,a1_camp,88,140
+a1_rift054	mapflag	nosave	a1_camp,49,127
+a1_rift054,194,367,0	warp	a1_rift054_camp	8,2,a1_camp,49,127
 a1_rift054,0,0	monster	Coco	1104,10
 a1_rift054,0,0	monster	Stainer	1174,20
 a1_rift054,0,0	monster	Horn	1128,70
@@ -1235,8 +1235,8 @@ a1_rift054,125,82	monster	Red Mushroom	1085,1,180000,90000
 
 // a1_rift055: prt_fild03
 a1_rift055	mapflag	nomemo
-a1_rift055	mapflag	nosave	a1_camp,88,140
-a1_rift055,16,249,0	warp	a1_rift055_camp	2,10,a1_camp,88,140
+a1_rift055	mapflag	nosave	a1_camp,49,127
+a1_rift055,16,249,0	warp	a1_rift055_camp	2,10,a1_camp,49,127
 a1_rift055,0,0	monster	Yoyo	1057,80
 a1_rift055,0,0	monster	Smokie	1056,40
 a1_rift055,0,0	monster	Choco	1214,1
@@ -1249,8 +1249,8 @@ a1_rift055,148,107,5,5	monster	Green Plant	1080,5,360000,180000
 
 // a1_rift056: prt_sewb4
 a1_rift056	mapflag	nomemo
-a1_rift056	mapflag	nosave	a1_camp,88,140
-a1_rift056,100,96,0	warp	a1_rift056_camp	3,2,a1_camp,88,140
+a1_rift056	mapflag	nosave	a1_camp,49,127
+a1_rift056,100,96,0	warp	a1_rift056_camp	3,2,a1_camp,49,127
 a1_rift056,0,0	monster	Thief Bug Egg	1048,10
 a1_rift056,0,0	monster	Thief Bug	1051,20
 a1_rift056,0,0	monster	Thief Bug Female	1053,20
@@ -1261,8 +1261,8 @@ a1_rift056,0,0,0,0	boss_monster	Golden Thief Bug	1086,1,3600000,600000,1
 
 // a1_rift057: ayo_fild01
 a1_rift057	mapflag	nomemo
-a1_rift057	mapflag	nosave	a1_camp,88,140
-a1_rift057,32,240,0	warp	a1_rift057_camp	1,1,a1_camp,88,140
+a1_rift057	mapflag	nosave	a1_camp,49,127
+a1_rift057,32,240,0	warp	a1_rift057_camp	1,1,a1_camp,49,127
 a1_rift057,0,0	monster	Coco	1104,30
 a1_rift057,0,0	monster	Yoyo	1057,30
 a1_rift057,0,0	monster	Smokie	1056,30
@@ -1271,8 +1271,8 @@ a1_rift057,0,0	monster	Green Plant	1080,10
 
 // a1_rift058: ein_fild09
 a1_rift058	mapflag	nomemo
-a1_rift058	mapflag	nosave	a1_camp,88,140
-a1_rift058,329,346,0	warp	a1_rift058_camp	1,1,a1_camp,88,140
+a1_rift058	mapflag	nosave	a1_camp,49,127
+a1_rift058,329,346,0	warp	a1_rift058_camp	1,1,a1_camp,49,127
 a1_rift058,0,0	monster	Metaling	1613,10
 a1_rift058,0,0	monster	Porcellio	1619,70
 a1_rift058,0,0	monster	Thief Bug	1051,20
@@ -1284,8 +1284,8 @@ a1_rift058,260,85,50,20	monster	Flora	1118,5,300000,120000
 
 // a1_rift059: moc_fild13
 a1_rift059	mapflag	nomemo
-a1_rift059	mapflag	nosave	a1_camp,88,140
-a1_rift059,298,370,0	warp	a1_rift059_camp	4,2,a1_camp,88,140
+a1_rift059	mapflag	nosave	a1_camp,49,127
+a1_rift059,298,370,0	warp	a1_rift059_camp	4,2,a1_camp,49,127
 a1_rift059,0,0	monster	Desert Wolf	1106,30
 a1_rift059,0,0	monster	Anacondaq	1030,75
 a1_rift059,0,0	monster	Boa	1025,30
@@ -1317,8 +1317,8 @@ a1_rift059,161,273,5,5	monster	Yellow Plant	1081,3,180000,90000
 
 // a1_rift060: pay_fild07
 a1_rift060	mapflag	nomemo
-a1_rift060	mapflag	nosave	a1_camp,88,140
-a1_rift060,16,200,0	warp	a1_rift060_camp	3,3,a1_camp,88,140
+a1_rift060	mapflag	nosave	a1_camp,49,127
+a1_rift060,16,200,0	warp	a1_rift060_camp	3,3,a1_camp,49,127
 a1_rift060,0,0	monster	Elder Willow	1033,70
 a1_rift060,0,0	monster	Eggyra	1116,40
 a1_rift060,0,0	monster	Poporing	1031,20
@@ -1328,8 +1328,8 @@ a1_rift060,171,331,20,20	monster	Green Plant	1080,8,900000,450000
 
 // a1_rift061: prt_maze02
 a1_rift061	mapflag	nomemo
-a1_rift061	mapflag	nosave	a1_camp,88,140
-a1_rift061,93,16,0	warp	a1_rift061_camp	1,1,a1_camp,88,140
+a1_rift061	mapflag	nosave	a1_camp,49,127
+a1_rift061,93,16,0	warp	a1_rift061_camp	1,1,a1_camp,49,127
 a1_rift061,0,0	monster	Poporing	1031,25
 a1_rift061,0,0	monster	Bigfoot	1060,5
 a1_rift061,0,0	monster	Sasquatch	1243,1,900000,40000
@@ -1337,8 +1337,8 @@ a1_rift061,0,0	monster	Leib Olmai	1306,1,1800000,900000
 
 // a1_rift062: ein_fild07
 a1_rift062	mapflag	nomemo
-a1_rift062	mapflag	nosave	a1_camp,88,140
-a1_rift062,382,263,0	warp	a1_rift062_camp	1,1,a1_camp,88,140
+a1_rift062	mapflag	nosave	a1_camp,49,127
+a1_rift062,382,263,0	warp	a1_rift062_camp	1,1,a1_camp,49,127
 a1_rift062,0,0	monster	Poring	1002,40
 a1_rift062,0,0	monster	Poporing	1031,20
 a1_rift062,0,0	monster	Metaling	1613,60
@@ -1351,8 +1351,8 @@ a1_rift062,0,0	monster	Ungoliant	1618,1,86400000,86000000
 
 // a1_rift063: gef_fild02
 a1_rift063	mapflag	nomemo
-a1_rift063	mapflag	nosave	a1_camp,88,140
-a1_rift063,14,78,0	warp	a1_rift063_camp	2,4,a1_camp,88,140
+a1_rift063	mapflag	nosave	a1_camp,49,127
+a1_rift063,14,78,0	warp	a1_rift063_camp	2,4,a1_camp,49,127
 a1_rift063,0,0	monster	Yoyo	1057,10
 a1_rift063,0,0	monster	Orc Warrior	1023,60
 a1_rift063,0,0	monster	Coco	1104,10
@@ -1368,8 +1368,8 @@ a1_rift063,164,194,1,1	monster	Shining Plant	1083,1,1800000,900000
 
 // a1_rift064: mjolnir_11
 a1_rift064	mapflag	nomemo
-a1_rift064	mapflag	nosave	a1_camp,88,140
-a1_rift064,20,220,0	warp	a1_rift064_camp	2,4,a1_camp,88,140
+a1_rift064	mapflag	nosave	a1_camp,49,127
+a1_rift064,20,220,0	warp	a1_rift064_camp	2,4,a1_camp,49,127
 a1_rift064,0,0	monster	Argiope	1099,10
 a1_rift064,0,0	monster	Mandragora	1020,50
 a1_rift064,0,0	monster	Flora	1118,60
@@ -1391,8 +1391,8 @@ a1_rift064,295,271	monster	Green Plant	1080,1,180000,90000
 
 // a1_rift065: orcsdun01
 a1_rift065	mapflag	nomemo
-a1_rift065	mapflag	nosave	a1_camp,88,140
-a1_rift065,32,172,0	warp	a1_rift065_camp	3,1,a1_camp,88,140
+a1_rift065	mapflag	nosave	a1_camp,49,127
+a1_rift065,32,172,0	warp	a1_rift065_camp	3,1,a1_camp,49,127
 a1_rift065,0,0	monster	Steel Chonchon	1042,10
 a1_rift065,0,0	monster	Familiar	1005,15
 a1_rift065,0,0	monster	Drainliar	1111,5
@@ -1407,8 +1407,8 @@ a1_rift065,58,67,10,10	monster	White Plant	1082,3,180000,90000
 
 // a1_rift066: pay_fild02
 a1_rift066	mapflag	nomemo
-a1_rift066	mapflag	nosave	a1_camp,88,140
-a1_rift066,83,386,0	warp	a1_rift066_camp	13,2,a1_camp,88,140
+a1_rift066	mapflag	nosave	a1_camp,49,127
+a1_rift066,83,386,0	warp	a1_rift066_camp	13,2,a1_camp,49,127
 a1_rift066,0,0	monster	Boa	1025,30
 a1_rift066,0,0	monster	Wolf	1013,70
 a1_rift066,0,0	monster	Spore	1014,10
@@ -1418,8 +1418,8 @@ a1_rift066,105,256,10,10	monster	Red Mushroom	1085,4,360000,180000
 
 // a1_rift067: pay_fild05
 a1_rift067	mapflag	nomemo
-a1_rift067	mapflag	nosave	a1_camp,88,140
-a1_rift067,127,378,0	warp	a1_rift067_camp	4,2,a1_camp,88,140
+a1_rift067	mapflag	nosave	a1_camp,49,127
+a1_rift067,127,378,0	warp	a1_rift067_camp	4,2,a1_camp,49,127
 a1_rift067,0,0	monster	Dragon Tail	1321,5
 a1_rift067,0,0	monster	Poporing	1031,20
 a1_rift067,0,0	monster	Poison Spore	1077,65
@@ -1428,8 +1428,8 @@ a1_rift067,86,90,5,5	monster	Green Plant	1080,4,900000,450000
 
 // a1_rift068: pay_fild09
 a1_rift068	mapflag	nomemo
-a1_rift068	mapflag	nosave	a1_camp,88,140
-a1_rift068,16,91,0	warp	a1_rift068_camp	2,4,a1_camp,88,140
+a1_rift068	mapflag	nosave	a1_camp,49,127
+a1_rift068,16,91,0	warp	a1_rift068_camp	2,4,a1_camp,49,127
 a1_rift068,0,0	monster	Poporing	1031,20
 a1_rift068,0,0	monster	Smokie	1056,80
 a1_rift068,0,0	monster	Bigfoot	1060,70
@@ -1438,8 +1438,8 @@ a1_rift068,198,217,30,30	monster	Shining Plant	1083,1,1800000,900000
 
 // a1_rift069: treasure01
 a1_rift069	mapflag	nomemo
-a1_rift069	mapflag	nosave	a1_camp,88,140
-a1_rift069,69,22,0	warp	a1_rift069_camp	4,1,a1_camp,88,140
+a1_rift069	mapflag	nosave	a1_camp,49,127
+a1_rift069,69,22,0	warp	a1_rift069_camp	4,1,a1_camp,49,127
 a1_rift069,112,164,0	warp	a1_rift069_w0	1,4,a1_rift069,97,164
 a1_rift069,125,161,0	warp	a1_rift069_w1	1,3,a1_rift069,144,161
 a1_rift069,142,161,0	warp	a1_rift069_w2	1,3,a1_rift069,123,161
@@ -1550,8 +1550,8 @@ a1_rift069,169,40	monster	Hydra	1068,1,300000,100000
 
 // a1_rift070: gef_fild03
 a1_rift070	mapflag	nomemo
-a1_rift070	mapflag	nosave	a1_camp,88,140
-a1_rift070,66,382,0	warp	a1_rift070_camp	4,2,a1_camp,88,140
+a1_rift070	mapflag	nosave	a1_camp,49,127
+a1_rift070,66,382,0	warp	a1_rift070_camp	4,2,a1_camp,49,127
 a1_rift070,0,0	monster	Orc Warrior	1023,60
 a1_rift070,0,0	monster	High Orc	1213,1
 a1_rift070,0,0	monster	Savage	1166,40
@@ -1580,8 +1580,8 @@ a1_rift070,44,133,3,3	monster	Green Plant	1080,1,180000,90000
 
 // a1_rift071: lhz_fild02
 a1_rift071	mapflag	nomemo
-a1_rift071	mapflag	nosave	a1_camp,88,140
-a1_rift071,166,367,0	warp	a1_rift071_camp	1,1,a1_camp,88,140
+a1_rift071	mapflag	nosave	a1_camp,49,127
+a1_rift071,166,367,0	warp	a1_rift071_camp	1,1,a1_camp,49,127
 a1_rift071,0,0	monster	Metaling	1613,50
 a1_rift071,0,0	monster	Caramel	1103,30
 a1_rift071,0,0	monster	Horn	1128,10
@@ -1592,8 +1592,8 @@ a1_rift071,0,0	monster	Green Plant	1080,15,60000,30000
 
 // a1_rift072: moc_fild03
 a1_rift072	mapflag	nomemo
-a1_rift072	mapflag	nosave	a1_camp,88,140
-a1_rift072,70,341,0	warp	a1_rift072_camp	5,2,a1_camp,88,140
+a1_rift072	mapflag	nosave	a1_camp,49,127
+a1_rift072,70,341,0	warp	a1_rift072_camp	5,2,a1_camp,49,127
 a1_rift072,0,0	monster	Elder Willow	1033,70
 a1_rift072,0,0	monster	Greatest General	1277,30
 a1_rift072,0,0	monster	Poporing	1031,20
@@ -1610,8 +1610,8 @@ a1_rift072,200,263,5,5	monster	Green Plant	1080,2,180000,90000
 
 // a1_rift073: xmas_dun01
 a1_rift073	mapflag	nomemo
-a1_rift073	mapflag	nosave	a1_camp,88,140
-a1_rift073,205,13,0	warp	a1_rift073_camp	1,1,a1_camp,88,140
+a1_rift073	mapflag	nosave	a1_camp,49,127
+a1_rift073,205,13,0	warp	a1_rift073_camp	1,1,a1_camp,49,127
 a1_rift073,0,0	monster	Marin	1242,20
 a1_rift073,0,0	monster	Poring	1002,10
 a1_rift073,0,0	monster	Drops	1113,10
@@ -1625,8 +1625,8 @@ a1_rift073,0,0	monster	Angeling	1096,1,3600000,1800000
 
 // a1_rift074: beach_dun3
 a1_rift074	mapflag	nomemo
-a1_rift074	mapflag	nosave	a1_camp,88,140
-a1_rift074,17,265,0	warp	a1_rift074_camp	1,1,a1_camp,88,140
+a1_rift074	mapflag	nosave	a1_camp,49,127
+a1_rift074,17,265,0	warp	a1_rift074_camp	1,1,a1_camp,49,127
 a1_rift074,0,0	monster	Nereid	1255,1,200000,100000
 a1_rift074,0,0	monster	Thara Frog	1034,50
 a1_rift074,0,0	monster	Hydra	1068,30
@@ -1634,8 +1634,8 @@ a1_rift074,0,0	monster	Megalodon	1064,30
 
 // a1_rift075: gef_fild11
 a1_rift075	mapflag	nomemo
-a1_rift075	mapflag	nosave	a1_camp,88,140
-a1_rift075,111,364,0	warp	a1_rift075_camp	6,3,a1_camp,88,140
+a1_rift075	mapflag	nosave	a1_camp,49,127
+a1_rift075,111,364,0	warp	a1_rift075_camp	6,3,a1_camp,49,127
 a1_rift075,0,0	monster	Goblin Leader	1299,1,1800000,1200000
 a1_rift075,0,0	monster	Goblin	1122,30
 a1_rift075,0,0	monster	Goblin	1123,20
@@ -1655,8 +1655,8 @@ a1_rift075,283,100,4,1	monster	Black Mushroom	1084,3,360000,180000
 
 // a1_rift076: mjolnir_02
 a1_rift076	mapflag	nomemo
-a1_rift076	mapflag	nosave	a1_camp,88,140
-a1_rift076,79,365,0	warp	a1_rift076_camp	2,1,a1_camp,88,140
+a1_rift076	mapflag	nosave	a1_camp,49,127
+a1_rift076,79,365,0	warp	a1_rift076_camp	2,1,a1_camp,49,127
 a1_rift076,0,0	monster	Hornet	1004,30
 a1_rift076,0,0	monster	Creamy	1018,20
 a1_rift076,0,0	monster	Petite	1155,50
@@ -1699,8 +1699,8 @@ a1_rift076,188,192,10,10	monster	Blue Plant	1079,2,360000,180000
 
 // a1_rift077: moc_fild11
 a1_rift077	mapflag	nomemo
-a1_rift077	mapflag	nosave	a1_camp,88,140
-a1_rift077,26,161,0	warp	a1_rift077_camp	2,10,a1_camp,88,140
+a1_rift077	mapflag	nosave	a1_camp,49,127
+a1_rift077,26,161,0	warp	a1_rift077_camp	2,10,a1_camp,49,127
 a1_rift077,0,0	monster	Hode	1127,10
 a1_rift077,0,0	monster	Golem	1040,70
 a1_rift077,0,0	monster	Andre	1095,10
@@ -1713,8 +1713,8 @@ a1_rift077,197,216	monster	Shining Plant	1083,1,1800000,900000
 
 // a1_rift078: mosk_fild02
 a1_rift078	mapflag	nomemo
-a1_rift078	mapflag	nosave	a1_camp,88,140
-a1_rift078,190,257,0	warp	a1_rift078_camp	1,1,a1_camp,88,140
+a1_rift078	mapflag	nosave	a1_camp,49,127
+a1_rift078,190,257,0	warp	a1_rift078_camp	1,1,a1_camp,49,127
 a1_rift078,0,0	monster	Bigfoot	1060,40
 a1_rift078,0,0	monster	Caramel	1103,20
 a1_rift078,0,0	monster	Mantis	1139,30
@@ -1724,16 +1724,16 @@ a1_rift078,0,0	monster	White Plant	1082,5,10000
 
 // a1_rift079: ra_fild08
 a1_rift079	mapflag	nomemo
-a1_rift079	mapflag	nosave	a1_camp,88,140
-a1_rift079,287,370,0	warp	a1_rift079_camp	1,1,a1_camp,88,140
+a1_rift079	mapflag	nosave	a1_camp,49,127
+a1_rift079,287,370,0	warp	a1_rift079_camp	1,1,a1_camp,49,127
 a1_rift079,0,0	monster	Stapo	1784,100
 a1_rift079,0,0	monster	Drops	1113,40
 a1_rift079,0,0	monster	Drosera	1781,20
 
 // a1_rift080: yuno_fild09
 a1_rift080	mapflag	nomemo
-a1_rift080	mapflag	nosave	a1_camp,88,140
-a1_rift080,234,133,0	warp	a1_rift080_camp	1,1,a1_camp,88,140
+a1_rift080	mapflag	nosave	a1_camp,49,127
+a1_rift080,234,133,0	warp	a1_rift080_camp	1,1,a1_camp,49,127
 a1_rift080,0,0	monster	Beetle King	1494,40
 a1_rift080,0,0	monster	Horn	1128,40
 a1_rift080,0,0	monster	Stainer	1174,20
@@ -1746,8 +1746,8 @@ a1_rift080,0,0	monster	Yellow Plant	1081,10,180000,90000
 
 // a1_rift081: gef_dun00
 a1_rift081	mapflag	nomemo
-a1_rift081	mapflag	nosave	a1_camp,88,140
-a1_rift081,104,103,0	warp	a1_rift081_camp	3,3,a1_camp,88,140
+a1_rift081	mapflag	nosave	a1_camp,49,127
+a1_rift081,104,103,0	warp	a1_rift081_camp	3,3,a1_camp,49,127
 a1_rift081,0,0	monster	Hunter Fly	1035,30,60000,30000
 a1_rift081,0,0	monster	Poporing	1031,15
 a1_rift081,0,0	monster	Poison Spore	1077,25
@@ -1762,8 +1762,8 @@ a1_rift081,121,109,3,3	monster	Black Mushroom	1084,3,180000,90000
 
 // a1_rift082: gef_fild05
 a1_rift082	mapflag	nomemo
-a1_rift082	mapflag	nosave	a1_camp,88,140
-a1_rift082,364,309,0	warp	a1_rift082_camp	2,8,a1_camp,88,140
+a1_rift082	mapflag	nosave	a1_camp,49,127
+a1_rift082,364,309,0	warp	a1_rift082_camp	2,8,a1_camp,49,127
 a1_rift082,0,0	monster	Poring	1002,30
 a1_rift082,0,0	monster	Kobold Archer	1282,10
 a1_rift082,0,0	monster	Wild Rose	1261,50
@@ -1786,8 +1786,8 @@ a1_rift082,130,293	monster	Red Plant	1078,1,180000,90000
 
 // a1_rift083: hu_fild06
 a1_rift083	mapflag	nomemo
-a1_rift083	mapflag	nosave	a1_camp,88,140
-a1_rift083,200,372,0	warp	a1_rift083_camp	1,1,a1_camp,88,140
+a1_rift083	mapflag	nosave	a1_camp,49,127
+a1_rift083,200,372,0	warp	a1_rift083_camp	1,1,a1_camp,49,127
 a1_rift083,0,0	monster	Holden	1628,50
 a1_rift083,0,0	monster	Caramel	1103,20
 a1_rift083,0,0	monster	Poring	1002,10
@@ -1798,8 +1798,8 @@ a1_rift083,234,251,14,120	monster	Yellow Plant	1081,10,600000
 
 // a1_rift084: xmas_fild01
 a1_rift084	mapflag	nomemo
-a1_rift084	mapflag	nosave	a1_camp,88,140
-a1_rift084,69,252,0	warp	a1_rift084_camp	10,2,a1_camp,88,140
+a1_rift084	mapflag	nosave	a1_camp,49,127
+a1_rift084,69,252,0	warp	a1_rift084_camp	10,2,a1_camp,49,127
 a1_rift084,0,0	monster	Marin	1242,35
 a1_rift084,0,0	monster	Sasquatch	1243,20
 a1_rift084,0,0	monster	Garm Baby	1515,1,1800000
@@ -1807,8 +1807,8 @@ a1_rift084,0,0,0,0	boss_monster	Garm	1252,1,7200000,600000,1
 
 // a1_rift085: yuno_fild02
 a1_rift085	mapflag	nomemo
-a1_rift085	mapflag	nosave	a1_camp,88,140
-a1_rift085,18,337,0	warp	a1_rift085_camp	1,1,a1_camp,88,140
+a1_rift085	mapflag	nosave	a1_camp,49,127
+a1_rift085,18,337,0	warp	a1_rift085_camp	1,1,a1_camp,49,127
 a1_rift085,0,0	monster	Beetle King	1494,40
 a1_rift085,0,0	monster	Horn	1128,40
 a1_rift085,0,0	monster	Dustiness	1114,20
@@ -1822,8 +1822,8 @@ a1_rift085,0,0	monster	Green Plant	1080,10,1800000,900000
 
 // a1_rift086: cmd_fild06
 a1_rift086	mapflag	nomemo
-a1_rift086	mapflag	nosave	a1_camp,88,140
-a1_rift086,21,285,0	warp	a1_rift086_camp	1,1,a1_camp,88,140
+a1_rift086	mapflag	nosave	a1_camp,49,127
+a1_rift086,21,285,0	warp	a1_rift086_camp	1,1,a1_camp,49,127
 a1_rift086,0,0	monster	Kobold Archer	1282,5
 a1_rift086,0,0	monster	Kobold Archer	1282,5,300000
 a1_rift086,357,299,80,70	monster	Kobold Archer	1282,2
@@ -1859,8 +1859,8 @@ a1_rift086,84,375,10,10	monster	Yellow Plant	1081,3,1800000,900000
 
 // a1_rift087: iz_dun02
 a1_rift087	mapflag	nomemo
-a1_rift087	mapflag	nosave	a1_camp,88,140
-a1_rift087,236,198,0	warp	a1_rift087_camp	5,3,a1_camp,88,140
+a1_rift087	mapflag	nosave	a1_camp,49,127
+a1_rift087,236,198,0	warp	a1_rift087_camp	5,3,a1_camp,49,127
 a1_rift087,0,0	monster	Hydra	1068,40
 a1_rift087,0,0	monster	Cornutus	1067,60
 a1_rift087,0,0	monster	Marse	1144,40
@@ -1870,8 +1870,8 @@ a1_rift087,0,0	monster	Black Mushroom	1084,15,180000,90000
 
 // a1_rift088: lhz_fild01
 a1_rift088	mapflag	nomemo
-a1_rift088	mapflag	nosave	a1_camp,88,140
-a1_rift088,210,18,0	warp	a1_rift088_camp	1,1,a1_camp,88,140
+a1_rift088	mapflag	nosave	a1_camp,49,127
+a1_rift088,210,18,0	warp	a1_rift088_camp	1,1,a1_camp,49,127
 a1_rift088,0,0	monster	Metaling	1613,70
 a1_rift088,0,0	monster	Holden	1628,30
 a1_rift088,0,0	monster	Caramel	1103,20
@@ -1881,8 +1881,8 @@ a1_rift088,0,0	monster	Green Plant	1080,10,60000,30000
 
 // a1_rift089: mjolnir_10
 a1_rift089	mapflag	nomemo
-a1_rift089	mapflag	nosave	a1_camp,88,140
-a1_rift089,235,381,0	warp	a1_rift089_camp	4,2,a1_camp,88,140
+a1_rift089	mapflag	nosave	a1_camp,49,127
+a1_rift089,235,381,0	warp	a1_rift089_camp	4,2,a1_camp,49,127
 a1_rift089,0,0	monster	Mantis	1139,20
 a1_rift089,0,0	monster	Flora	1118,30
 a1_rift089,0,0	monster	Argos	1100,60
@@ -1893,16 +1893,16 @@ a1_rift089,0,0	monster	Green Plant	1080,10,180000,90000
 
 // a1_rift090: mjolnir_12
 a1_rift090	mapflag	nomemo
-a1_rift090	mapflag	nosave	a1_camp,88,140
-a1_rift090,199,378,0	warp	a1_rift090_camp	2,2,a1_camp,88,140
+a1_rift090	mapflag	nosave	a1_camp,49,127
+a1_rift090,199,378,0	warp	a1_rift090_camp	2,2,a1_camp,49,127
 a1_rift090,0,0	monster	Stem Worm	1215,20
 a1_rift090,0,0	monster	Dustiness	1114,50
 a1_rift090,0,0	monster	Thief Bug Female	1053,20
 
 // a1_rift091: moc_fild17
 a1_rift091	mapflag	nomemo
-a1_rift091	mapflag	nosave	a1_camp,88,140
-a1_rift091,218,369,0	warp	a1_rift091_camp	5,2,a1_camp,88,140
+a1_rift091	mapflag	nosave	a1_camp,49,127
+a1_rift091,218,369,0	warp	a1_rift091_camp	5,2,a1_camp,49,127
 a1_rift091,0,0	monster	Hode	1127,100
 a1_rift091,0,0	monster	Steel Chonchon	1042,30
 a1_rift091,0,0	monster	Magnolia	1138,15
@@ -1920,8 +1920,8 @@ a1_rift091,359,258	monster	Yellow Plant	1081,1,180000,90000
 
 // a1_rift092: pay_dun02
 a1_rift092	mapflag	nomemo
-a1_rift092	mapflag	nosave	a1_camp,88,140
-a1_rift092,16,63,0	warp	a1_rift092_camp	2,7,a1_camp,88,140
+a1_rift092	mapflag	nosave	a1_camp,49,127
+a1_rift092,16,63,0	warp	a1_rift092_camp	2,7,a1_camp,49,127
 a1_rift092,0,0	monster	Soldier Skeleton	1028,15,180000,90000
 a1_rift092,0,0	monster	Munak	1026,40
 a1_rift092,0,0	monster	Bongun	1188,30
@@ -1972,8 +1972,8 @@ a1_rift092,55,254,10,10	monster	Red Plant	1078,4,180000,90000
 
 // a1_rift093: ve_fild02
 a1_rift093	mapflag	nomemo
-a1_rift093	mapflag	nosave	a1_camp,88,140
-a1_rift093,191,21,0	warp	a1_rift093_camp	1,1,a1_camp,88,140
+a1_rift093	mapflag	nosave	a1_camp,49,127
+a1_rift093,191,21,0	warp	a1_rift093_camp	1,1,a1_camp,49,127
 a1_rift093,0,0	monster	Stapo	1784,20
 a1_rift093,0,0	monster	Savage	1166,30
 a1_rift093,220,215,135,180	monster	Savage	1166,30
@@ -1987,8 +1987,8 @@ a1_rift093,0,0	monster	Yellow Plant	1081,10
 
 // a1_rift094: mjo_dun02
 a1_rift094	mapflag	nomemo
-a1_rift094	mapflag	nosave	a1_camp,88,140
-a1_rift094,384,343,0	warp	a1_rift094_camp	2,4,a1_camp,88,140
+a1_rift094	mapflag	nosave	a1_camp,49,127
+a1_rift094,384,343,0	warp	a1_rift094_camp	2,4,a1_camp,49,127
 a1_rift094,0,0	monster	Martin	1145,60
 a1_rift094,0,0	monster	Drainliar	1111,20
 a1_rift094,0,0	monster	Skeleton Worker	1169,20
@@ -1996,8 +1996,8 @@ a1_rift094,0,0	monster	Giearth	1121,35,30000,10000
 
 // a1_rift095: mjolnir_08
 a1_rift095	mapflag	nomemo
-a1_rift095	mapflag	nosave	a1_camp,88,140
-a1_rift095,159,373,0	warp	a1_rift095_camp	1,1,a1_camp,88,140
+a1_rift095	mapflag	nosave	a1_camp,49,127
+a1_rift095,159,373,0	warp	a1_rift095_camp	1,1,a1_camp,49,127
 a1_rift095,0,0	monster	Mantis	1139,60
 a1_rift095,0,0	monster	Argiope	1099,30
 a1_rift095,0,0	monster	Argos	1100,20
@@ -2013,8 +2013,8 @@ a1_rift095,149,328	monster	Green Plant	1080,1,180000,90000
 
 // a1_rift096: pay_dun03
 a1_rift096	mapflag	nomemo
-a1_rift096	mapflag	nosave	a1_camp,88,140
-a1_rift096,155,161,0	warp	a1_rift096_camp	2,1,a1_camp,88,140
+a1_rift096	mapflag	nosave	a1_camp,49,127
+a1_rift096,155,161,0	warp	a1_rift096_camp	2,1,a1_camp,49,127
 a1_rift096,0,0	monster	Sohee	1170,50
 a1_rift096,0,0	monster	Munak	1026,3
 a1_rift096,0,0	monster	Bongun	1188,3
@@ -2073,8 +2073,8 @@ a1_rift096,52,262,10,4	monster	White Plant	1082,2,180000,90000
 
 // a1_rift097: gef_fild10
 a1_rift097	mapflag	nomemo
-a1_rift097	mapflag	nosave	a1_camp,88,140
-a1_rift097,223,205,0	warp	a1_rift097_camp	1,1,a1_camp,88,140
+a1_rift097	mapflag	nosave	a1_camp,49,127
+a1_rift097,223,205,0	warp	a1_rift097_camp	1,1,a1_camp,49,127
 a1_rift097,0,0,0,0	boss_monster	Orc Lord	1190,1,7200000,600000,0
 a1_rift097,0,0	monster	Orc Warrior	1023,20
 a1_rift097,0,0	monster	Orc Lady	1273,70
@@ -2086,8 +2086,8 @@ a1_rift097,300,253,5,5	monster	Green Plant	1080,3,360000,180000
 
 // a1_rift098: pay_dun01
 a1_rift098	mapflag	nomemo
-a1_rift098	mapflag	nosave	a1_camp,88,140
-a1_rift098,15,33,0	warp	a1_rift098_camp	2,6,a1_camp,88,140
+a1_rift098	mapflag	nosave	a1_camp,49,127
+a1_rift098,15,33,0	warp	a1_rift098_camp	2,6,a1_camp,49,127
 a1_rift098,0,0	monster	Drainliar	1111,5
 a1_rift098,0,0	monster	Eggyra	1116,15
 a1_rift098,0,0	monster	Soldier Skeleton	1028,50,300000,150000
@@ -2097,8 +2097,8 @@ a1_rift098,0,0	monster	Red Plant	1078,10,180000,90000
 
 // a1_rift099: prt_fild11
 a1_rift099	mapflag	nomemo
-a1_rift099	mapflag	nosave	a1_camp,88,140
-a1_rift099,302,301,0	warp	a1_rift099_camp	5,2,a1_camp,88,140
+a1_rift099	mapflag	nosave	a1_camp,49,127
+a1_rift099,302,301,0	warp	a1_rift099_camp	5,2,a1_camp,49,127
 a1_rift099,0,0	monster	Goblin	1122,10
 a1_rift099,0,0	monster	Goblin	1123,20
 a1_rift099,0,0	monster	Goblin	1124,20
@@ -2111,8 +2111,8 @@ a1_rift099,0,0	monster	Red Mushroom	1085,10,180000,90000
 
 // a1_rift100: gef_fild08
 a1_rift100	mapflag	nomemo
-a1_rift100	mapflag	nosave	a1_camp,88,140
-a1_rift100,200,355,0	warp	a1_rift100_camp	4,2,a1_camp,88,140
+a1_rift100	mapflag	nosave	a1_camp,49,127
+a1_rift100,200,355,0	warp	a1_rift100_camp	4,2,a1_camp,49,127
 a1_rift100,0,0	monster	Kobold	1133,20
 a1_rift100,0,0	monster	Kobold	1134,40
 a1_rift100,0,0	monster	Kobold	1135,20
@@ -2130,8 +2130,8 @@ a1_rift100,162,247	monster	Blue Plant	1079,1,900000,450000
 
 // a1_rift101: orcsdun02
 a1_rift101	mapflag	nomemo
-a1_rift101	mapflag	nosave	a1_camp,88,140
-a1_rift101,180,15,0	warp	a1_rift101_camp	2,1,a1_camp,88,140
+a1_rift101	mapflag	nosave	a1_camp,49,127
+a1_rift101,180,15,0	warp	a1_rift101_camp	2,1,a1_camp,49,127
 a1_rift101,0,0	monster	Steel Chonchon	1042,20
 a1_rift101,0,0	monster	Drainliar	1111,20
 a1_rift101,0,0	monster	Orc Skeleton	1152,10,3000,5000
@@ -2146,8 +2146,8 @@ a1_rift101,37,44,10,10	monster	White Plant	1082,3,180000,90000
 
 // a1_rift102: cmd_fild01
 a1_rift102	mapflag	nomemo
-a1_rift102	mapflag	nosave	a1_camp,88,140
-a1_rift102,26,318,0	warp	a1_rift102_camp	1,1,a1_camp,88,140
+a1_rift102	mapflag	nosave	a1_camp,49,127
+a1_rift102,26,318,0	warp	a1_rift102_camp	1,1,a1_camp,49,127
 a1_rift102,0,0	monster	Alligator	1271,60
 a1_rift102,0,0	monster	Savage	1166,30
 a1_rift102,0,0	monster	Poporing	1031,30
@@ -2161,8 +2161,8 @@ a1_rift102,0,0	monster	Green Plant	1080,5,1800000,900000
 
 // a1_rift103: ein_fild03
 a1_rift103	mapflag	nomemo
-a1_rift103	mapflag	nosave	a1_camp,88,140
-a1_rift103,363,257,0	warp	a1_rift103_camp	1,1,a1_camp,88,140
+a1_rift103	mapflag	nosave	a1_camp,49,127
+a1_rift103,363,257,0	warp	a1_rift103_camp	1,1,a1_camp,49,127
 a1_rift103,0,0	monster	Metaling	1613,30
 a1_rift103,0,0	monster	Geographer	1368,5
 a1_rift103,0,0	monster	Holden	1628,40
@@ -2175,8 +2175,8 @@ a1_rift103,0,0	monster	Green Plant	1080,15,60000,30000
 
 // a1_rift104: gon_fild01
 a1_rift104	mapflag	nomemo
-a1_rift104	mapflag	nosave	a1_camp,88,140
-a1_rift104,192,265,0	warp	a1_rift104_camp	1,1,a1_camp,88,140
+a1_rift104	mapflag	nosave	a1_camp,49,127
+a1_rift104,192,265,0	warp	a1_rift104_camp	1,1,a1_camp,49,127
 a1_rift104,0,0	monster	Baby Leopard	1415,40,600000,300000
 a1_rift104,0,0	monster	Zipper Bear	1417,20
 a1_rift104,0,0	monster	Poporing	1031,20
@@ -2187,8 +2187,8 @@ a1_rift104,0,0	monster	Shining Plant	1083,1
 
 // a1_rift105: in_sphinx1
 a1_rift105	mapflag	nomemo
-a1_rift105	mapflag	nosave	a1_camp,88,140
-a1_rift105,80,191,0	warp	a1_rift105_camp	2,1,a1_camp,88,140
+a1_rift105	mapflag	nosave	a1_camp,49,127
+a1_rift105,80,191,0	warp	a1_rift105_camp	2,1,a1_camp,49,127
 a1_rift105,0,0	monster	Drainliar	1111,40
 a1_rift105,0,0	monster	Requiem	1164,20
 a1_rift105,0,0	monster	Zerom	1178,20
@@ -2196,8 +2196,8 @@ a1_rift105,0,0	monster	Matyr	1146,10
 
 // a1_rift106: iz_dun03
 a1_rift106	mapflag	nomemo
-a1_rift106	mapflag	nosave	a1_camp,88,140
-a1_rift106,29,63,0	warp	a1_rift106_camp	2,2,a1_camp,88,140
+a1_rift106	mapflag	nosave	a1_camp,49,127
+a1_rift106,29,63,0	warp	a1_rift106_camp	2,2,a1_camp,49,127
 a1_rift106,0,0	monster	Hydra	1068,10
 a1_rift106,0,0	monster	Phen	1158,45
 a1_rift106,0,0	monster	Marine Sphere	1142,20
@@ -2237,8 +2237,8 @@ a1_rift106,0,0	monster	Merman	1264,3,1800000,1200000
 
 // a1_rift107: lhz_fild03
 a1_rift107	mapflag	nomemo
-a1_rift107	mapflag	nosave	a1_camp,88,140
-a1_rift107,158,349,0	warp	a1_rift107_camp	1,1,a1_camp,88,140
+a1_rift107	mapflag	nosave	a1_camp,49,127
+a1_rift107,158,349,0	warp	a1_rift107_camp	1,1,a1_camp,49,127
 a1_rift107,262,233,74,140	monster	Stem Worm	1215,50,600000
 a1_rift107,262,233,74,140	monster	Metaling	1613,20
 a1_rift107,127,248,45,140	monster	Caramel	1103,20
@@ -2251,8 +2251,8 @@ a1_rift107,0,0	monster	Green Plant	1080,10,60000,30000
 
 // a1_rift108: moc_fild16
 a1_rift108	mapflag	nomemo
-a1_rift108	mapflag	nosave	a1_camp,88,140
-a1_rift108,205,296,0	warp	a1_rift108_camp	2,2,a1_camp,88,140
+a1_rift108	mapflag	nosave	a1_camp,49,127
+a1_rift108,205,296,0	warp	a1_rift108_camp	2,2,a1_camp,49,127
 a1_rift108,0,0	monster	Sandman	1165,70
 a1_rift108,0,0	monster	Hode	1127,30
 a1_rift108,0,0	monster	Magnolia	1138,25
@@ -2262,8 +2262,8 @@ a1_rift108,0,0	monster	Ant Egg	1097,10
 
 // a1_rift109: ve_fild04
 a1_rift109	mapflag	nomemo
-a1_rift109	mapflag	nosave	a1_camp,88,140
-a1_rift109,174,339,0	warp	a1_rift109_camp	1,1,a1_camp,88,140
+a1_rift109	mapflag	nosave	a1_camp,49,127
+a1_rift109,174,339,0	warp	a1_rift109_camp	1,1,a1_camp,49,127
 a1_rift109,0,0	monster	Stapo	1784,20
 a1_rift109,0,0	monster	Desert Wolf	1106,60
 a1_rift109,0,0	monster	Roween	1782,20
@@ -2273,8 +2273,8 @@ a1_rift109,288,273,4,4	monster	Blue Plant	1079,3,660000
 
 // a1_rift110: cmd_fild05
 a1_rift110	mapflag	nomemo
-a1_rift110	mapflag	nosave	a1_camp,88,140
-a1_rift110,21,163,0	warp	a1_rift110_camp	1,1,a1_camp,88,140
+a1_rift110	mapflag	nosave	a1_camp,49,127
+a1_rift110,21,163,0	warp	a1_rift110_camp	1,1,a1_camp,49,127
 a1_rift110,0,0	monster	Frilldora	1119,45
 a1_rift110,0,0	monster	Alligator	1271,20
 a1_rift110,0,0	monster	Stem Worm	1215,5
@@ -2287,8 +2287,8 @@ a1_rift110,0,0	monster	Green Plant	1080,5,1800000,900000
 
 // a1_rift111: glast_01
 a1_rift111	mapflag	nomemo
-a1_rift111	mapflag	nosave	a1_camp,88,140
-a1_rift111,377,304,0	warp	a1_rift111_camp	3,3,a1_camp,88,140
+a1_rift111	mapflag	nosave	a1_camp,49,127
+a1_rift111,377,304,0	warp	a1_rift111_camp	3,3,a1_camp,49,127
 a1_rift111,0,0	monster	Abysmal Knight	1219,2,600000,300000
 a1_rift111,0,0	monster	Gargoyle	1253,10
 a1_rift111,233,209,15,15	monster	Green Plant	1080,8,360000,180000
@@ -2297,8 +2297,8 @@ a1_rift111,233,209,15,15	monster	Shining Plant	1083,1,1800000,900000
 
 // a1_rift112: lou_fild01
 a1_rift112	mapflag	nomemo
-a1_rift112	mapflag	nosave	a1_camp,88,140
-a1_rift112,233,356,0	warp	a1_rift112_camp	1,1,a1_camp,88,140
+a1_rift112	mapflag	nosave	a1_camp,49,127
+a1_rift112,233,356,0	warp	a1_rift112_camp	1,1,a1_camp,49,127
 a1_rift112,224,315,100,50	monster	Bigfoot	1060,7
 a1_rift112,203,225,110,35	monster	Bigfoot	1060,4,60000,30000
 a1_rift112,273,128,75,50	monster	Bigfoot	1060,4
@@ -2319,8 +2319,8 @@ a1_rift112,0,0	monster	Yellow Plant	1081,10
 
 // a1_rift113: mjolnir_05
 a1_rift113	mapflag	nomemo
-a1_rift113	mapflag	nosave	a1_camp,88,140
-a1_rift113,16,171,0	warp	a1_rift113_camp	2,2,a1_camp,88,140
+a1_rift113	mapflag	nosave	a1_camp,49,127
+a1_rift113,16,171,0	warp	a1_rift113_camp	2,2,a1_camp,49,127
 a1_rift113,0,0	monster	Mantis	1139,40
 a1_rift113,0,0	monster	Poporing	1031,10
 a1_rift113,0,0	monster	Flora	1118,20
@@ -2334,8 +2334,8 @@ a1_rift113,0,0	monster	Red Plant	1078,10,180000,90000
 
 // a1_rift114: um_fild04
 a1_rift114	mapflag	nomemo
-a1_rift114	mapflag	nosave	a1_camp,88,140
-a1_rift114,182,13,0	warp	a1_rift114_camp	1,1,a1_camp,88,140
+a1_rift114	mapflag	nosave	a1_camp,49,127
+a1_rift114,182,13,0	warp	a1_rift114_camp	1,1,a1_camp,49,127
 a1_rift114,0,0	monster	Beetle King	1494,30
 a1_rift114,0,0	monster	Horn	1128,15
 a1_rift114,0,0	monster	Choco	1214,2
@@ -2362,8 +2362,8 @@ a1_rift114,0,0	monster	Yellow Plant	1081,5,180000,90000
 
 // a1_rift115: ve_fild03
 a1_rift115	mapflag	nomemo
-a1_rift115	mapflag	nosave	a1_camp,88,140
-a1_rift115,168,240,0	warp	a1_rift115_camp	1,1,a1_camp,88,140
+a1_rift115	mapflag	nosave	a1_camp,49,127
+a1_rift115,168,240,0	warp	a1_rift115_camp	1,1,a1_camp,49,127
 a1_rift115,0,0	monster	Stapo	1784,10
 a1_rift115,200,212,114,60	monster	Magmaring	1836,10
 a1_rift115,0,0	monster	Sandman	1165,20
@@ -2374,8 +2374,8 @@ a1_rift115,0,0	monster	Yellow Plant	1081,10
 
 // a1_rift116: cmd_fild04
 a1_rift116	mapflag	nomemo
-a1_rift116	mapflag	nosave	a1_camp,88,140
-a1_rift116,21,275,0	warp	a1_rift116_camp	1,1,a1_camp,88,140
+a1_rift116	mapflag	nosave	a1_camp,49,127
+a1_rift116,21,275,0	warp	a1_rift116_camp	1,1,a1_camp,49,127
 a1_rift116,221,120,120,40	monster	Aster	1266,45
 a1_rift116,0,0	monster	Alligator	1271,40
 a1_rift116,0,0	monster	Crab	1073,20
@@ -2385,8 +2385,8 @@ a1_rift116,221,120,120,40	monster	Sea Otter	1323,20
 
 // a1_rift117: in_sphinx2
 a1_rift117	mapflag	nomemo
-a1_rift117	mapflag	nosave	a1_camp,88,140
-a1_rift117,149,77,0	warp	a1_rift117_camp	3,2,a1_camp,88,140
+a1_rift117	mapflag	nosave	a1_camp,49,127
+a1_rift117,149,77,0	warp	a1_rift117_camp	3,2,a1_camp,49,127
 a1_rift117,0,0	monster	Drainliar	1111,15
 a1_rift117,0,0	monster	Requiem	1164,50
 a1_rift117,0,0	monster	Zerom	1178,50
@@ -2394,8 +2394,8 @@ a1_rift117,0,0	monster	Matyr	1146,20
 
 // a1_rift118: moc_pryd02
 a1_rift118	mapflag	nomemo
-a1_rift118	mapflag	nosave	a1_camp,88,140
-a1_rift118,10,195,0	warp	a1_rift118_camp	5,2,a1_camp,88,140
+a1_rift118	mapflag	nosave	a1_camp,49,127
+a1_rift118,10,195,0	warp	a1_rift118_camp	5,2,a1_camp,49,127
 a1_rift118,0,0	monster	Poporing	1031,20
 a1_rift118,0,0	monster	Drainliar	1111,20
 a1_rift118,0,0	monster	Mummy	1041,30
@@ -2405,8 +2405,8 @@ a1_rift118,0,0	monster	Archer Skeleton	1016,30
 
 // a1_rift119: prt_maze03
 a1_rift119	mapflag	nomemo
-a1_rift119	mapflag	nosave	a1_camp,88,140
-a1_rift119,182,85,0	warp	a1_rift119_camp	1,1,a1_camp,88,140
+a1_rift119	mapflag	nosave	a1_camp,49,127
+a1_rift119,182,85,0	warp	a1_rift119_camp	1,1,a1_camp,49,127
 a1_rift119,22,194,0	warp	a1_rift119_w0	1,1,a1_rift119,175,48
 a1_rift119,5,186,0	warp	a1_rift119_w1	1,1,a1_rift119,151,134
 a1_rift119,102,165,0	warp	a1_rift119_w2	1,1,a1_rift119,137,71
@@ -2496,8 +2496,8 @@ a1_rift119,174,187,3,3	monster	Red Mushroom	1085,3,180000,90000
 
 // a1_rift120: ve_fild07
 a1_rift120	mapflag	nomemo
-a1_rift120	mapflag	nosave	a1_camp,88,140
-a1_rift120,147,371,0	warp	a1_rift120_camp	1,1,a1_camp,88,140
+a1_rift120	mapflag	nosave	a1_camp,49,127
+a1_rift120,147,371,0	warp	a1_rift120_camp	1,1,a1_camp,49,127
 a1_rift120,0,0	monster	Stapo	1784,30
 a1_rift120,64,126,35,55	monster	Aster	1266,3
 a1_rift120,256,76,75,37	monster	Aster	1266,7
@@ -2511,8 +2511,8 @@ a1_rift120,0,0	monster	White Plant	1082,10,600000
 
 // a1_rift121: ama_fild01
 a1_rift121	mapflag	nomemo
-a1_rift121	mapflag	nosave	a1_camp,88,140
-a1_rift121,75,30,0	warp	a1_rift121_camp	1,1,a1_camp,88,140
+a1_rift121	mapflag	nosave	a1_camp,49,127
+a1_rift121,75,30,0	warp	a1_rift121_camp	1,1,a1_camp,49,127
 a1_rift121,0,0	monster	Karakasa	1400,50
 a1_rift121,174,207,20,20	monster	Kapha	1406,5,1200000,600000
 a1_rift121,241,310,10,10	monster	Kapha	1406,5,600000,300000
@@ -2541,8 +2541,8 @@ a1_rift121,0,0	monster	Bigfoot	1060,15,60000,30000
 
 // a1_rift122: gef_fild12
 a1_rift122	mapflag	nomemo
-a1_rift122	mapflag	nosave	a1_camp,88,140
-a1_rift122,221,374,0	warp	a1_rift122_camp	1,1,a1_camp,88,140
+a1_rift122	mapflag	nosave	a1_camp,49,127
+a1_rift122,221,374,0	warp	a1_rift122_camp	1,1,a1_camp,49,127
 a1_rift122,0,0	monster	Kobold	1133,20
 a1_rift122,0,0	monster	Kobold	1134,30
 a1_rift122,0,0	monster	Kobold	1135,30
@@ -2552,8 +2552,8 @@ a1_rift122,0,0	monster	Kobold Leader	1296,1,1800000,1200000
 
 // a1_rift123: mjolnir_03
 a1_rift123	mapflag	nomemo
-a1_rift123	mapflag	nosave	a1_camp,88,140
-a1_rift123,21,258,0	warp	a1_rift123_camp	2,2,a1_camp,88,140
+a1_rift123	mapflag	nosave	a1_camp,49,127
+a1_rift123,21,258,0	warp	a1_rift123_camp	2,2,a1_camp,49,127
 a1_rift123,0,0	monster	Mantis	1139,30
 a1_rift123,0,0	monster	Creamy	1018,10
 a1_rift123,0,0	monster	Petite	1156,70
@@ -2578,8 +2578,8 @@ a1_rift123,91,161	monster	Green Plant	1080,1,180000,90000
 
 // a1_rift124: cmd_fild02
 a1_rift124	mapflag	nomemo
-a1_rift124	mapflag	nosave	a1_camp,88,140
-a1_rift124,222,376,0	warp	a1_rift124_camp	1,1,a1_camp,88,140
+a1_rift124	mapflag	nosave	a1_camp,49,127
+a1_rift124,222,376,0	warp	a1_rift124_camp	1,1,a1_camp,49,127
 a1_rift124,73,100,40,100	monster	Aster	1266,5
 a1_rift124,200,130,150,50	monster	Aster	1266,5
 a1_rift124,0,0	monster	Crab	1073,20
@@ -2597,8 +2597,8 @@ a1_rift124,0,0	monster	Galapago	1391,20
 
 // a1_rift125: gef_dun03
 a1_rift125	mapflag	nomemo
-a1_rift125	mapflag	nosave	a1_camp,88,140
-a1_rift125,115,119,0	warp	a1_rift125_camp	1,1,a1_camp,88,140
+a1_rift125	mapflag	nosave	a1_camp,49,127
+a1_rift125,115,119,0	warp	a1_rift125_camp	1,1,a1_camp,49,127
 a1_rift125,0,0	monster	Hellion Revenant	1626,1,600000,300000
 a1_rift125,0,0	monster	Wraith	1192,8,60000,30000
 a1_rift125,0,0	monster	Wraith Dead	1291,2,60000,30000
@@ -2608,8 +2608,8 @@ a1_rift125,0,0	monster	White Plant	1082,10,180000,90000
 
 // a1_rift126: pay_fild10
 a1_rift126	mapflag	nomemo
-a1_rift126	mapflag	nosave	a1_camp,88,140
-a1_rift126,16,290,0	warp	a1_rift126_camp	2,5,a1_camp,88,140
+a1_rift126	mapflag	nosave	a1_camp,49,127
+a1_rift126,16,290,0	warp	a1_rift126_camp	2,5,a1_camp,49,127
 a1_rift126,99,13,0	warp	a1_rift126_w0	1,1,a1_rift126,148,252
 a1_rift126,0,0	monster	Greatest General	1277,65
 a1_rift126,0,0	monster	Dokebi	1110,70
@@ -2626,8 +2626,8 @@ a1_rift126,66,332,10,10	monster	Blue Plant	1079,1,360000,180000
 
 // a1_rift127: ra_fild04
 a1_rift127	mapflag	nomemo
-a1_rift127	mapflag	nosave	a1_camp,88,140
-a1_rift127,322,378,0	warp	a1_rift127_camp	1,1,a1_camp,88,140
+a1_rift127	mapflag	nosave	a1_camp,49,127
+a1_rift127,322,378,0	warp	a1_rift127_camp	1,1,a1_camp,49,127
 a1_rift127,0,0	monster	Roween	1782,60
 a1_rift127,0,0	monster	Stapo	1784,20
 a1_rift127,0,0	monster	Wild Rose	1261,10
@@ -2636,16 +2636,16 @@ a1_rift127,0,0,0,0	boss_monster	Atroce	1785,1,18000000,600000,1
 
 // a1_rift128: ra_fild10
 a1_rift128	mapflag	nomemo
-a1_rift128	mapflag	nosave	a1_camp,88,140
-a1_rift128,384,287,0	warp	a1_rift128_camp	1,1,a1_camp,88,140
+a1_rift128	mapflag	nosave	a1_camp,49,127
+a1_rift128,384,287,0	warp	a1_rift128_camp	1,1,a1_camp,49,127
 a1_rift128,0,0	monster	Stapo	1784,30
 a1_rift128,0,0	monster	Galion	1783,20
 a1_rift128,0,0	monster	Roween	1782,10
 
 // a1_rift129: cmd_fild08
 a1_rift129	mapflag	nomemo
-a1_rift129	mapflag	nosave	a1_camp,88,140
-a1_rift129,335,355,0	warp	a1_rift129_camp	3,4,a1_camp,88,140
+a1_rift129	mapflag	nosave	a1_camp,49,127
+a1_rift129,335,355,0	warp	a1_rift129_camp	3,4,a1_camp,49,127
 a1_rift129,127,279,30,50	monster	Kobold Archer	1282,5,60000
 a1_rift129,130,192,110,150	monster	Kobold Archer	1282,5
 a1_rift129,146,136,30,80	monster	Kobold Archer	1282,5
@@ -2705,8 +2705,8 @@ a1_rift129,130,201,10,10	monster	Yellow Plant	1081,4,1800000,900000
 
 // a1_rift130: gef_dun01
 a1_rift130	mapflag	nomemo
-a1_rift130	mapflag	nosave	a1_camp,88,140
-a1_rift130,115,240,0	warp	a1_rift130_camp	2,2,a1_camp,88,140
+a1_rift130	mapflag	nosave	a1_camp,49,127
+a1_rift130,115,240,0	warp	a1_rift130_camp	2,2,a1_camp,49,127
 a1_rift130,0,0	monster	Drainliar	1111,20
 a1_rift130,0,0	monster	Nightmare	1061,30
 a1_rift130,0,0	monster	Ogretooth	1204,1,1800000,1200000
@@ -2723,8 +2723,8 @@ a1_rift130,150,237,10,10	monster	White Plant	1082,2,180000,90000
 
 // a1_rift131: mjo_dun03
 a1_rift131	mapflag	nomemo
-a1_rift131	mapflag	nosave	a1_camp,88,140
-a1_rift131,302,264,0	warp	a1_rift131_camp	1,1,a1_camp,88,140
+a1_rift131	mapflag	nosave	a1_camp,49,127
+a1_rift131,302,264,0	warp	a1_rift131_camp	1,1,a1_camp,49,127
 a1_rift131,0,0	monster	Martin	1145,5
 a1_rift131,0,0	monster	Skeleton Worker	1169,70
 a1_rift131,0,0	monster	Giearth	1121,5
@@ -2734,8 +2734,8 @@ a1_rift131,0,0	monster	Cramp	1209,1,50000,25000
 
 // a1_rift132: yuno_fild12
 a1_rift132	mapflag	nomemo
-a1_rift132	mapflag	nosave	a1_camp,88,140
-a1_rift132,375,239,0	warp	a1_rift132_camp	1,1,a1_camp,88,140
+a1_rift132	mapflag	nosave	a1_camp,49,127
+a1_rift132,375,239,0	warp	a1_rift132_camp	1,1,a1_camp,49,127
 a1_rift132,0,0	monster	Dustiness	1114,30
 a1_rift132,0,0	monster	Demon Pungus	1378,20
 a1_rift132,0,0	monster	Poporing	1031,15
@@ -2743,16 +2743,16 @@ a1_rift132,0,0	monster	Geographer	1368,5
 
 // a1_rift133: ra_fild07
 a1_rift133	mapflag	nomemo
-a1_rift133	mapflag	nosave	a1_camp,88,140
-a1_rift133,215,27,0	warp	a1_rift133_camp	1,1,a1_camp,88,140
+a1_rift133	mapflag	nosave	a1_camp,49,127
+a1_rift133,215,27,0	warp	a1_rift133_camp	1,1,a1_camp,49,127
 a1_rift133,0,0	monster	Roween	1782,50
 a1_rift133,0,0	monster	Galion	1783,20
 a1_rift133,0,0	monster	Stapo	1784,10
 
 // a1_rift134: um_fild02
 a1_rift134	mapflag	nomemo
-a1_rift134	mapflag	nosave	a1_camp,88,140
-a1_rift134,22,272,0	warp	a1_rift134_camp	1,1,a1_camp,88,140
+a1_rift134	mapflag	nosave	a1_camp,49,127
+a1_rift134,22,272,0	warp	a1_rift134_camp	1,1,a1_camp,49,127
 a1_rift134,0,0	monster	Coco	1104,10
 a1_rift134,0,0	monster	Choco	1214,5
 a1_rift134,0,0	monster	Beetle King	1494,30
@@ -2789,8 +2789,8 @@ a1_rift134,0,0	monster	Yellow Plant	1081,5,180000,90000
 
 // a1_rift135: yuno_fild10
 a1_rift135	mapflag	nomemo
-a1_rift135	mapflag	nosave	a1_camp,88,140
-a1_rift135,39,183,0	warp	a1_rift135_camp	1,1,a1_camp,88,140
+a1_rift135	mapflag	nosave	a1_camp,49,127
+a1_rift135,39,183,0	warp	a1_rift135_camp	1,1,a1_camp,49,127
 a1_rift135,0,0	monster	Beetle King	1494,40
 a1_rift135,0,0	monster	Stainer	1174,20
 a1_rift135,0,0	monster	Dustiness	1114,20
@@ -2799,8 +2799,8 @@ a1_rift135,0,0	monster	Hunter Fly	1035,10
 
 // a1_rift136: ayo_fild02
 a1_rift136	mapflag	nomemo
-a1_rift136	mapflag	nosave	a1_camp,88,140
-a1_rift136,285,149,0	warp	a1_rift136_camp	1,1,a1_camp,88,140
+a1_rift136	mapflag	nosave	a1_camp,49,127
+a1_rift136,285,149,0	warp	a1_rift136_camp	1,1,a1_camp,49,127
 a1_rift136,0,0	monster	Leaf Cat	1586,50
 a1_rift136,0,0	monster	Wootan Fighter	1499,20
 a1_rift136,0,0	monster	Beetle King	1494,30
@@ -2808,8 +2808,8 @@ a1_rift136,0,0	monster	Yellow Plant	1081,10
 
 // a1_rift137: gef_fild06
 a1_rift137	mapflag	nomemo
-a1_rift137	mapflag	nosave	a1_camp,88,140
-a1_rift137,20,304,0	warp	a1_rift137_camp	3,3,a1_camp,88,140
+a1_rift137	mapflag	nosave	a1_camp,49,127
+a1_rift137,20,304,0	warp	a1_rift137_camp	3,3,a1_camp,49,127
 a1_rift137,0,0	monster	Kobold	1133,20
 a1_rift137,0,0	monster	Kobold	1134,10
 a1_rift137,0,0	monster	Kobold	1135,10
@@ -2820,8 +2820,8 @@ a1_rift137,0,0	monster	Shining Plant	1083,4,1800000,900000
 
 // a1_rift138: pay_dun04
 a1_rift138	mapflag	nomemo
-a1_rift138	mapflag	nosave	a1_camp,88,140
-a1_rift138,112,112,0	warp	a1_rift138_camp	1,1,a1_camp,88,140
+a1_rift138	mapflag	nosave	a1_camp,49,127
+a1_rift138,112,112,0	warp	a1_rift138_camp	1,1,a1_camp,49,127
 a1_rift138,0,0	monster	Dokebi	1110,40
 a1_rift138,0,0	monster	Horong	1129,30
 a1_rift138,120,115,0,0	boss_monster	Moonlight Flower	1150,1,3600000,600000,1
@@ -2840,8 +2840,8 @@ a1_rift138,190,207,5,5	monster	White Plant	1082,2,180000,90000
 
 // a1_rift139: xmas_dun02
 a1_rift139	mapflag	nomemo
-a1_rift139	mapflag	nosave	a1_camp,88,140
-a1_rift139,129,130,0	warp	a1_rift139_camp	1,1,a1_camp,88,140
+a1_rift139	mapflag	nosave	a1_camp,49,127
+a1_rift139,129,130,0	warp	a1_rift139_camp	1,1,a1_camp,49,127
 a1_rift139,0,0	monster	Christmas Cookie	1246,20
 a1_rift139,0,0	monster	Cookie	1265,20
 a1_rift139,0,0	monster	Cruiser	1248,35

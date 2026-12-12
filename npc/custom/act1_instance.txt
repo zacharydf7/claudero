@@ -28,6 +28,18 @@ function	script	F_DeepSpawn	{
 
 a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 	mes "[Old Delver]";
+	mes "I can take you down into the caverns under the Rotwood Den, or open the Memory Rift for you.";
+	next;
+	switch (select("Go down to the Rotwood Depths:Step into the Memory Rift:Not now")) {
+	case 2:
+		close2;
+		// doevent runs once this script ends.
+		doevent "Memory Rift#a1::OnTalk";
+		end;
+	case 3:
+		close;
+	}
+	mes "[Old Delver]";
 	if (BaseLevel < 15) {
 		mes "There are caverns under the Rotwood Den, half drowned and crawling. Come back at level 15, and I'll " +
 			"lower you down.";
