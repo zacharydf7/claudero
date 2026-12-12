@@ -383,6 +383,8 @@ Body:
         Price: 300
       - Item: Gilded_Star_Charm
         Price: 250
+      - Item: Twinfang_Charm
+        Price: 200
       - Item: Hearthfire_Charm
         Price: 100
       - Item: Sparkfang_Charm

@@ -2,7 +2,7 @@
 than only how hard it hits. deploy/uniques/build.py writes them into the game; see its docstring for where.
 
 Each Unique has:
-- id: from 61104 up, after the hand-written uniques;
+- id: from 61104 up, after the hand-written uniques, skipping 61354 (the hand-written Twinfang Charm);
 - name, and base: the official item whose stats, sprite, jobs and own bonuses it keeps;
 - level: the lowest monster level that drops it, which is also its level requirement. A skill's unique drops from
   around the level the skill can be learned;

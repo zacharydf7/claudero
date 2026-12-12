@@ -86,8 +86,9 @@ and exciting to see.
   it.
 - Unique charms, like Diablo 2's Annihilus or Gheed's Fortune, are uniques for the charm slots: a mechanic and
   rolled bonuses that sit next to whatever gear a build wears. Bloodlust charges on kill, Assumptio when hit, a
-  Magnum Break pulse on kill, Second Wind at low HP, Lord of Vermilion off bolt spells and shards from kills, plus
-  two level 1 charms for leveling (healing on kill, Lightning Bolt on attack). They drop and roll like any unique.
+  Magnum Break pulse on kill, Second Wind at low HP, Lord of Vermilion off bolt spells, shards from kills and double
+  attack with any weapon (more with the Double Attack skill), plus two level 1 charms for leveling (healing on kill,
+  Lightning Bolt on attack). They drop and roll like any unique.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.

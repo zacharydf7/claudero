@@ -754,6 +754,7 @@ OnInit:
 	.Rolls$[61101] = "244 10 20 243 30 60 8 3 6";
 	.Rolls$[61102] = "242 4 8 1 50 100 5 1 3";
 	.Rolls$[61103] = "17 5 10 19 5 10 7 1 3";
+	.Rolls$[61354] = "17 5 10 4 1 3 18 3 6";
 	// Skill uniques' rolls, written by deploy/uniques/build.py.
 	.Rolls$[61104] = "6 3 6 14 4 8 170 4 8";
 	.Rolls$[61105] = "6 3 6 7 3 6 2 40 80";

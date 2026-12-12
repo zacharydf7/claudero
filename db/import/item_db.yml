@@ -966,7 +966,7 @@ Body:
     Name: Health Potion
     Type: Healing
     Buy: 20
-    Weight: 50
+    Weight: 20
     Script: |
       itemheal rand(45,65),0;
       specialeffect2 EF_POTION1;
@@ -975,7 +975,7 @@ Body:
     Name: Medium Health Potion
     Type: Healing
     Buy: 60
-    Weight: 80
+    Weight: 30
     Script: |
       itemheal rand(175,235),0;
       specialeffect2 EF_POTION1;
@@ -984,7 +984,7 @@ Body:
     Name: Large Health Potion
     Type: Healing
     Buy: 120
-    Weight: 100
+    Weight: 40
     Script: |
       itemheal rand(325,405),0;
       specialeffect2 EF_POTION1;
@@ -993,7 +993,7 @@ Body:
     Name: Mana Potion
     Type: Healing
     Buy: 20
-    Weight: 50
+    Weight: 20
     Script: |
       itemheal 0,rand(20,30);
       specialeffect2 EF_POTION5;
@@ -1002,7 +1002,7 @@ Body:
     Name: Medium Mana Potion
     Type: Healing
     Buy: 60
-    Weight: 80
+    Weight: 30
     Script: |
       itemheal 0,rand(40,60);
       specialeffect2 EF_POTION5;
@@ -1011,7 +1011,7 @@ Body:
     Name: Large Mana Potion
     Type: Healing
     Buy: 120
-    Weight: 100
+    Weight: 40
     Script: |
       itemheal 0,rand(70,100);
       specialeffect2 EF_POTION5;
@@ -7534,6 +7534,22 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61354
+    AegisName: Twinfang_Charm
+    Name: Twinfang Charm
+    Type: ShadowGear
+    Buy: 20
+    Weight: 0
+    Locations:
+      Shadow_Weapon: true
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDoubleRate,10 + 5 * getskilllv("TF_DOUBLE");
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -522,7 +522,7 @@ def write_doc():
     # Hand-written uniques count for the skills their scripts name.
     for block in re.split(r'\n  - Id: ', db):
         m = re.match(r'(61\d{3})\n.*?\n    Name: (.*?)\n', block, re.S)
-        if not m or int(m[1]) >= UNIQUES[0].id:
+        if not m or int(m[1]) in {u.id for u in UNIQUES}:
             continue
         for skill in set(re.findall(r'"([A-Z]{2,3}_[A-Z0-9_]+)"', block)):
             support.setdefault(skill, []).append(m[2])
@@ -558,6 +558,8 @@ def main():
     text = ITEM_DB.read_text(encoding='utf-8')
     if DB_START in text:
         text = text[:text.index(DB_START)] + text[text.index(DB_END) + len(DB_END):]
+    assert not set(ids) & {int(n) for n in re.findall(r'^  - Id: (\d+)$', text, re.M)}, \
+        'spec.py reuses a hand-written id'
     at = text.index(DB_BEFORE)
     text = text[:at] + item_db_block(equip) + text[at:]
     if SET_DB_START in text:
