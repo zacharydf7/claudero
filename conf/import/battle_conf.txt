@@ -25,8 +25,10 @@ item_rate_card_mvp: 10000
 // --- Quality of life ---
 // Max characters that drop is calculated against; leave defaults otherwise.
 // Tweak any of the above and restart the map-server to apply.
-// Kafra, guild and premium storage open sorted by item number, so like items sit together. Unlike upstream,
-// sending the inventory or cart list doesn't sort storage too (src/map/clif.cpp).
+// Kafra, guild and premium storage open sorted, in the order each account picks with @storagesort or at a camp
+// Kafra: by kind then name (the default), by name, or by item number (src/map/storage.cpp). Unlike upstream,
+// sending the inventory or cart list doesn't sort storage too (src/map/clif.cpp), which would move items under
+// an open storage window.
 client_sort_storage: yes
 
 // --- Loot ---

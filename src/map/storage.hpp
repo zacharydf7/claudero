@@ -60,7 +60,17 @@ void storage_storageaddfromcart(map_session_data *sd, struct s_storage *stor, in
 void storage_storagegettocart(map_session_data *sd, struct s_storage *stor, int32 index, int32 amount);
 void storage_storagesave(map_session_data *sd);
 void storage_storageclose(map_session_data *sd);
-void storage_sortitem(struct item* items, uint32 size);
+// The account variable that holds the order storage opens in, which npc/custom/commands.txt (F_StorageSort) sets.
+#define STORAGE_SORT_VAR "#StorageSort"
+
+// The orders storage can open in, the values of STORAGE_SORT_VAR.
+enum e_storage_sort : int64 {
+	STORAGE_SORT_KIND = 0, // by kind, then name
+	STORAGE_SORT_NAME = 1, // by name
+	STORAGE_SORT_ID = 2, // by item number
+};
+
+void storage_sortitem(map_session_data& sd, struct item* items, uint32 size);
 void do_init_storage(void);
 void do_final_storage(void);
 void do_reconnect_storage(void);

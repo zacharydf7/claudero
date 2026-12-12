@@ -3,6 +3,7 @@
 
 #include "storage.hpp"
 
+#include <algorithm>
 #include <cstdlib>
 #include <cstring>
 #include <map>
@@ -56,39 +57,79 @@ bool storage_exists(uint8 id) {
 }
 
 /**
- * Storage item comparator (for qsort)
- * sort by itemid and amount
- * @param _i1 : item a
- * @param _i2 : item b
- * @return i1<=>i2
+ * The group an item sorts into when storage is sorted by kind: usables, ammunition, materials, weapons, armor, cards,
+ * pet eggs and pet armor, then items missing from the item database.
  */
-static int32 storage_comp_item(const void *_i1, const void *_i2)
-{
-	struct item *i1 = (struct item *)_i1;
-	struct item *i2 = (struct item *)_i2;
+static int32 storage_kind_rank( const std::shared_ptr<item_data>& data ){
+	if( data == nullptr )
+		return 7;
 
-	if (i1->nameid == i2->nameid)
-		return 0;
-	else if (!(i1->nameid) || !(i1->amount))
-		return 1;
-	else if (!(i2->nameid) || !(i2->amount))
-		return -1;
-
-	return i1->nameid - i2->nameid;
+	switch( static_cast<item_types>( data->type ) ){
+		case IT_HEALING:
+		case IT_USABLE:
+		case IT_DELAYCONSUME:
+		case IT_CASH:
+			return 0;
+		case IT_AMMO:
+			return 1;
+		case IT_ETC:
+			return 2;
+		case IT_WEAPON:
+			return 3;
+		case IT_ARMOR:
+		case IT_SHADOWGEAR:
+			return 4;
+		case IT_CARD:
+			return 5;
+		default:
+			return 6;
+	}
 }
 
 /**
- * Sort item by storage_comp_item (nameid)
- * used when we open up our storage or guild_storage
+ * Sorts a storage the player is opening, if client_sort_storage is on, in the order the account chose
+ * (STORAGE_SORT_VAR, e_storage_sort). The client hides an unidentified item's name, so when sorting by kind or by
+ * name, unidentified items follow the identified ones (of their kind, when sorting by kind), by item number. Empty
+ * slots go last, and stacks that tie keep their order.
+ * @param sd : the player opening the storage
  * @param items : list of items to sort
  * @param size : number of item in list
  */
-void storage_sortitem(struct item* items, uint32 size)
-{
+void storage_sortitem( map_session_data& sd, struct item* items, uint32 size ){
 	nullpo_retv(items);
 
-	if( battle_config.client_sort_storage )
-		qsort(items, size, sizeof(struct item), storage_comp_item);
+	if( !battle_config.client_sort_storage )
+		return;
+
+	int64 mode = pc_readaccountreg( &sd, add_str( STORAGE_SORT_VAR ) );
+
+	std::stable_sort( items, items + size, [mode]( const struct item& a, const struct item& b ){
+		bool a_empty = a.nameid == 0 || a.amount == 0;
+		bool b_empty = b.nameid == 0 || b.amount == 0;
+
+		if( a_empty || b_empty )
+			return !a_empty && b_empty;
+		if( mode == STORAGE_SORT_ID || ( a.nameid == b.nameid && a.identify == b.identify ) )
+			return a.nameid < b.nameid;
+
+		std::shared_ptr<item_data> a_data = item_db.find( a.nameid );
+		std::shared_ptr<item_data> b_data = item_db.find( b.nameid );
+		int32 a_rank = storage_kind_rank( a_data );
+		int32 b_rank = storage_kind_rank( b_data );
+
+		if( mode == STORAGE_SORT_KIND && a_rank != b_rank )
+			return a_rank < b_rank;
+		if( a.identify != b.identify )
+			return a.identify > b.identify;
+		if( !a.identify )
+			return a.nameid < b.nameid;
+
+		const char* a_name = a_data == nullptr ? "" : a_data->ename.c_str();
+		const char* b_name = b_data == nullptr ? "" : b_data->ename.c_str();
+		int32 by_name = strcmpi( a_name, b_name );
+
+		return by_name != 0 ? by_name < 0 : a.nameid < b.nameid;
+	} );
 }
 
 /**
@@ -143,7 +184,7 @@ int32 storage_storageopen(map_session_data *sd)
 	}
 
 	sd->state.storage_flag = 1;
-	storage_sortitem(sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage));
+	storage_sortitem(*sd, sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage));
 	clif_storagelist(sd, sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage), storage_getName(0));
 	clif_updatestorageamount(*sd, sd->storage.amount, sd->storage.max_amount);
 
@@ -605,7 +646,7 @@ char storage_guild_storageopen(map_session_data* sd)
 
 	gstor->status = true;
 	sd->state.storage_flag = 2;
-	storage_sortitem(gstor->u.items_guild, ARRAYLENGTH(gstor->u.items_guild));
+	storage_sortitem(*sd, gstor->u.items_guild, ARRAYLENGTH(gstor->u.items_guild));
 	clif_storagelist(sd, gstor->u.items_guild, ARRAYLENGTH(gstor->u.items_guild), "Guild Storage");
 	clif_updatestorageamount(*sd, gstor->amount, gstor->max_amount);
 
@@ -1119,7 +1160,7 @@ void storage_premiumStorage_open(map_session_data *sd) {
 	nullpo_retv(sd);
 
 	sd->state.storage_flag = 3;
-	storage_sortitem(sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
+	storage_sortitem(*sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
 	clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
 	clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
 }

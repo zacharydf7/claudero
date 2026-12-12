@@ -9,6 +9,7 @@ OnInit:
 	bindatcmd "arealoot", strnpcinfo(3) + "::OnAreaLoot";
 	bindatcmd "rareloot", strnpcinfo(3) + "::OnRareLoot";
 	bindatcmd "magnify", strnpcinfo(3) + "::OnMagnify";
+	bindatcmd "storagesort", strnpcinfo(3) + "::OnStorageSort";
 	bindatcmd "rates", strnpcinfo(3) + "::OnRates";
 	bindatcmd "qamode", strnpcinfo(3) + "::OnQAMode";
 	bindatcmd "setexprate", strnpcinfo(3) + "::OnSetRate";
@@ -45,6 +46,11 @@ OnRareLoot:
 // @magnify: identifies everything in the inventory at once (F_Magnify).
 OnMagnify:
 	dispbottom callfunc("F_Magnify");
+	end;
+
+// @storagesort: picks the order storage opens in (F_StorageSort).
+OnStorageSort:
+	dispbottom callfunc("F_StorageSort");
 	end;
 
 // @rates: the server's rates (the GM command, lent to everyone), then this character's own multipliers in QA mode.
@@ -166,4 +172,20 @@ function	script	F_Magnify	{
 	return "Identified " + .@count + " item" + (.@count > 1 ? "s" : "") + " for " +
 		(.@magnifiers ? .@magnifiers + " Magnifier" + (.@magnifiers > 1 ? "s" : "") : "") +
 		(.@magnifiers && .@cost ? " and " : "") + (.@cost ? .@cost + " zeny" : "") + ".";
+}
+
+// F_StorageSort: lets the attached player pick the order their storage opens in, for the whole account, and returns a
+// message for the player. src/map/storage.cpp reads #StorageSort, whose values follow e_storage_sort in
+// src/map/storage.hpp: 0 by kind then name, 1 by name, 2 by item number.
+// @storagesort and the camp Kafras use it.
+function	script	F_StorageSort	{
+	setarray .@orders$, "By kind, then A to Z", "A to Z", "By item number";
+	setarray .@sorted$, "by kind, then A to Z", "A to Z", "by item number";
+	for (.@i = 0; .@i < getarraysize(.@orders$); .@i++)
+		.@menu$ += (.@i == #StorageSort ? "^0000FF" + .@orders$[.@i] + " (now)^000000" : .@orders$[.@i]) + ":";
+	.@pick = select(.@menu$ + "Keep it as it is") - 1;
+	if (.@pick == getarraysize(.@orders$))
+		return "Your storage still opens sorted " + .@sorted$[#StorageSort] + ".";
+	#StorageSort = .@pick;
+	return "Your storage now opens sorted " + .@sorted$[#StorageSort] + ".";
 }
