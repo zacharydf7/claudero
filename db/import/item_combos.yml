@@ -530,3 +530,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Water,10;
       bonus2 bAddRace,RC_Undead,10;
+  - Combos:
+      - Combo:
+          - Charred_Monk_Card
+          - Cinder_Nun_Card
+          - Flagellant_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bSubRace,RC_Undead,10;

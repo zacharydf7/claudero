@@ -6522,6 +6522,107 @@ Body:
       bonus bCastrate,-5;
       bonus bMaxSPrate,5;
       bonus5 bAutoSpell,"MG_COLDBOLT",3,50,BF_MAGIC,1;
+  - Id: 32086
+    AegisName: Charred_Monk_Card
+    Name: Charred Monk Card
+    Type: Card
+    Buy: 15800
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bStr,2;
+  - Id: 32087
+    AegisName: Cinder_Nun_Card
+    Name: Cinder Nun Card
+    Type: Card
+    Buy: 15600
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus bInt,2;
+      bonus bMaxSPrate,5;
+  - Id: 32088
+    AegisName: Flagellant_Card
+    Name: Flagellant Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bAgi,2;
+      bonus bFlee,10;
+  - Id: 32089
+    AegisName: Soot_Gargoyle_Card
+    Name: Soot Gargoyle Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,10;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bDex,3;
+  - Id: 32090
+    AegisName: Relic_Keeper_Card
+    Name: Relic Keeper Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bResEff,Eff_Stone,3000;
+  - Id: 32091
+    AegisName: Censer_Bearer_Card
+    Name: Censer Bearer Card
+    Type: Card
+    Buy: 16400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Demon,20;
+      bonus2 bAddEle,Ele_Dark,10;
+  - Id: 32092
+    AegisName: Ashen_Saint_Card
+    Name: Ashen Saint Card
+    Type: Card
+    Buy: 16400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus bMaxSPrate,5;
+      bonus5 bAutoSpell,"MG_FIREBALL",3,50,BF_MAGIC,1;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

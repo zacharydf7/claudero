@@ -785,6 +785,13 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Salt Wight | Nameless Shore | Garment | Damage taken from Water attacks -10%; Resistance to Blind +50%; FLEE +10 |
 | Tide Revenant (chase) | Nameless Shore | Weapon | ATK +20; Damage against Undead monsters +20%; Attacks have a 3% chance to cast Fire Bolt level 3 on the target |
 | Bell Siren (chase) | Nameless Shore | Accessory | INT +3; Cast time -5%; Max SP +5%; Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target |
+| Charred Monk | Ashen Cathedral | Armor | Max HP +5%; Damage taken from Fire attacks -15%; STR +2 |
+| Cinder Nun | Ashen Cathedral | Headgear | Resistance to Blind and Curse +30%; INT +2; Max SP +5% |
+| Flagellant | Ashen Cathedral | Footgear | Max HP +6%; AGI +2; FLEE +10 |
+| Soot Gargoyle | Ashen Cathedral | Garment | Damage taken from ranged attacks -10%; Damage taken from Wind attacks -15%; DEX +3 |
+| Relic Keeper | Ashen Cathedral | Shield | DEF +2; Damage taken from Undead monsters -15%; Resistance to Stone +30% |
+| Censer Bearer (chase) | Ashen Cathedral | Weapon | ATK +20; Damage against Demon monsters +20%; Damage against Shadow monsters +10% |
+| Ashen Saint (chase) | Ashen Cathedral | Accessory | INT +3; Fire magic damage +15%; Max SP +5%; Magic attacks have a 5% chance to cast Fire Ball level 3 on the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -823,6 +830,7 @@ cards and the bonus.
 | Gallows | Gallows Heath | Gallows Tree, Headless Knight, Heath Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Mourning | Weeping Fields | Veiled Mourner, Weeping Widow, Grief Willow | Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10% |
 | Shore | Nameless Shore | Drowned Dead, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
+| Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |
 
 ## Next
 

@@ -20891,4 +20891,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32086] = {
+		unidentifiedDisplayName = "Charred Monk Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "Damage taken from Fire attacks -15%", "STR +2", "^2E8B57Cathedral set, with the Cinder Nun and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Charred Monk Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "Damage taken from Fire attacks -15%", "STR +2", "^2E8B57Cathedral set, with the Cinder Nun and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32087] = {
+		unidentifiedDisplayName = "Cinder Nun Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Blind and Curse +30%", "INT +2", "Max SP +5%", "^2E8B57Cathedral set, with the Charred Monk and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cinder Nun Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Blind and Curse +30%", "INT +2", "Max SP +5%", "^2E8B57Cathedral set, with the Charred Monk and Flagellant Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32088] = {
+		unidentifiedDisplayName = "Flagellant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "AGI +2", "FLEE +10", "^2E8B57Cathedral set, with the Charred Monk and Cinder Nun Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Flagellant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "AGI +2", "FLEE +10", "^2E8B57Cathedral set, with the Charred Monk and Cinder Nun Cards: Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32089] = {
+		unidentifiedDisplayName = "Soot Gargoyle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged attacks -10%", "Damage taken from Wind attacks -15%", "DEX +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Soot Gargoyle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged attacks -10%", "Damage taken from Wind attacks -15%", "DEX +3", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32090] = {
+		unidentifiedDisplayName = "Relic Keeper Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Undead monsters -15%", "Resistance to Stone +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Relic Keeper Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Undead monsters -15%", "Resistance to Stone +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32091] = {
+		unidentifiedDisplayName = "Censer Bearer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "Damage against Demon monsters +20%", "Damage against Shadow monsters +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Censer Bearer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "Damage against Demon monsters +20%", "Damage against Shadow monsters +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32092] = {
+		unidentifiedDisplayName = "Ashen Saint Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Fire magic damage +15%", "Max SP +5%", "Magic attacks have a 5% chance to cast Fire Ball level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ashen Saint Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Fire magic damage +15%", "Max SP +5%", "Magic attacks have a 5% chance to cast Fire Ball level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

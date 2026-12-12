@@ -735,9 +735,17 @@ to the next, so a new player always knows where to go and never has to look up a
   blind. Tide Revenants, which strike with shadow, drain blood and swing Brandish Spear, and Bell Sirens, which sing
   their targets to sleep and cast Water Ball and Frost Diver, spawn in smaller numbers and drop the shore's chase
   cards. The Drowned Dead, Shore Ghoul and Wailing Wife cards make the Shore set. The Zombie Slaughters, Ragged Zombies
-  and Banshees have left the shore; they still walk the Ashen Cathedral and the rifts, so their cards keep a source.
+  and Banshees have left the shore; they still walk the rifts, so their cards keep a source.
   The shore's monsters also drop Sea Glass and Grave Rime, which Arrow Crafting turns into 30 Crystal Arrows and 25
   Frozen Arrows.
+- The Ashen Cathedral (levels 78 to 82) has monsters of its own beside the Ember Skulls, each with a card. On the first
+  floor, Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt, and Flagellants strike
+  with undeath and grow stronger when badly hurt. On the second, Soot Gargoyles strike with wind and shoot Double
+  Strafe, Relic Keepers curse and petrify, and Flagellants walk there too. Ashen Saints on the first floor and Censer
+  Bearers on the second spawn in smaller numbers and drop the Cathedral's chase cards. Ashen Saints strike with fire
+  and cast Fire Ball; Censer Bearers strike with shadow, put their targets to sleep and silence them. The Charred
+  Monk, Cinder Nun and Flagellant cards make the Cathedral set. The Zombie Slaughters, Banshees and Ragged Zombies have
+  left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

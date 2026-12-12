@@ -233,13 +233,13 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[288], 73, 245, 125, 209; setarray $@StarSpotY[288], 109, 156, 253, 72; $@StarSpots[72] = 4;
 	$@StarMaps$[37] = "a4_abbey01"; $@StarNames$[37] = "Ashen Cathedral F1";
 	$@StarRegion[37] = 4; $@StarHunt[37] = 500; $@StarTier[37] = 3;
-	$@StarMobs$[37] = " 1864 1867 31025 1865 ";
+	$@StarMobs$[37] = " 31025 31359 31360 31361 31365 ";
 	$@StarChests[37] = 2;
 	setarray $@StarSpotX[296], 132, 19, 98, 57; setarray $@StarSpotY[296], 53, 99, 103, 90; $@StarSpots[74] = 4;
 	setarray $@StarSpotX[300], 133, 118, 128; setarray $@StarSpotY[300], 93, 72, 110; $@StarSpots[75] = 3;
 	$@StarMaps$[38] = "a4_abbey02"; $@StarNames$[38] = "Ashen Cathedral F2";
 	$@StarRegion[38] = 4; $@StarHunt[38] = 500; $@StarTier[38] = 3;
-	$@StarMobs$[38] = " 1867 1864 31025 ";
+	$@StarMobs$[38] = " 31025 31362 31363 31361 31364 ";
 	$@StarBosses$[38] = " 31080 31031 ";
 	$@StarChests[38] = 2;
 	setarray $@StarSpotX[304], 113, 264, 54, 275; setarray $@StarSpotY[304], 236, 47, 35, 228; $@StarSpots[76] = 4;

@@ -908,3 +908,18 @@ Body:
     Sprite: KHALITZBURG
   - Mob: A4_BELL_SIREN
     Sprite: MARINA
+  # The monsters of the Ashen Cathedral (mob_db.yml).
+  - Mob: A4_CHARRED_MONK
+    Sprite: ZOMBIE_MASTER
+  - Mob: A4_CINDER_NUN
+    Sprite: AUNOE
+  - Mob: A4_FLAGELLANT
+    Sprite: FANAT
+  - Mob: A4_SOOT_GARGOYLE
+    Sprite: GARGOYLE
+  - Mob: A4_RELIC_KEEPER
+    Sprite: ANCIENT_MUMMY
+  - Mob: A4_CENSER_BEARER
+    Sprite: EVIL_DRUID
+  - Mob: A4_ASHEN_SAINT
+    Sprite: RAWREL

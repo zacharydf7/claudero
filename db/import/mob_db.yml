@@ -17883,3 +17883,315 @@ Body:
       - Item: Bell_Siren_Card
         Rate: 1
         StealProtected: true
+  # Ashen Cathedral (npc/custom/act4.txt): its own monsters for levels 78 to 82, the burned abbey's monks, nuns
+  # and flagellants on the first floor, soot gargoyles, relic keepers and more flagellants on the second, and a
+  # rarer ashen saint and censer bearer (mob_avail.yml, mob_skill_db.txt), each with its own card. Ember Skulls
+  # haunt both floors.
+  - Id: 31359
+    AegisName: A4_CHARRED_MONK
+    Name: Charred Monk
+    Level: 79
+    Hp: 27000
+    BaseExp: 8640
+    JobExp: 5400
+    Attack: 1150
+    Attack2: 1600
+    Defense: 37
+    MagicDefense: 26
+    Str: 32
+    Agi: 25
+    Vit: 38
+    Int: 6
+    Dex: 98
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 2612
+    AttackMotion: 912
+    ClientAttackMotion: 816
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Tatters_Clothes
+        Rate: 4413
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Horrendous_Mouth
+        Rate: 1500
+      - Item: Cardinal_Jewel
+        Rate: 200
+      - Item: Scapulare_
+        Rate: 2
+      - Item: Charred_Monk_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31360
+    AegisName: A4_CINDER_NUN
+    Name: Cinder Nun
+    Level: 78
+    Hp: 26000
+    BaseExp: 8320
+    JobExp: 5200
+    Attack: 1100
+    Attack2: 1550
+    Defense: 11
+    MagicDefense: 19
+    Str: 1
+    Agi: 35
+    Vit: 15
+    Int: 122
+    Dex: 72
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 768
+    AttackMotion: 432
+    ClientAttackMotion: 360
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Bloody_Rune
+        Rate: 4000
+      - Item: White_Mask
+        Rate: 2500
+      - Item: Holy_Arrow_Quiver
+        Rate: 50
+      - Item: Musika
+        Rate: 5
+      - Item: High_Fashion_Sandals
+        Rate: 2
+      - Item: Cinder_Nun_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31361
+    AegisName: A4_FLAGELLANT
+    Name: Flagellant
+    Level: 80
+    Hp: 28500
+    BaseExp: 9120
+    JobExp: 5700
+    Attack: 1200
+    Attack2: 1650
+    Defense: 11
+    MagicDefense: 19
+    Str: 1
+    Agi: 36
+    Vit: 15
+    Int: 125
+    Dex: 74
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 768
+    AttackMotion: 432
+    ClientAttackMotion: 576
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Bloody_Rune
+        Rate: 4000
+      - Item: White_Mask
+        Rate: 2500
+      - Item: Holy_Arrow_Quiver
+        Rate: 50
+      - Item: Kandura
+        Rate: 10
+      - Item: Memorize_Book
+        Rate: 1
+      - Item: Flagellant_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31362
+    AegisName: A4_SOOT_GARGOYLE
+    Name: Soot Gargoyle
+    Level: 80
+    Hp: 28000
+    BaseExp: 8960
+    JobExp: 5600
+    Attack: 1150
+    Attack2: 1600
+    Defense: 10
+    MagicDefense: 10
+    Str: 25
+    Agi: 102
+    Vit: 33
+    Int: 33
+    Dex: 210
+    Luk: 67
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1020
+    AttackMotion: 720
+    ClientAttackMotion: 600
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Zargon
+        Rate: 3880
+      - Item: Silence_Arrow
+        Rate: 2000
+      - Item: Petite_DiablOfs_Wing
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 238
+      - Item: Thimble_Of_Archer
+        Rate: 1
+      - Item: Soot_Gargoyle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31363
+    AegisName: A4_RELIC_KEEPER
+    Name: Relic Keeper
+    Level: 81
+    Hp: 30000
+    BaseExp: 9600
+    JobExp: 6000
+    Attack: 1200
+    Attack2: 1700
+    Defense: 27
+    MagicDefense: 27
+    Str: 35
+    Agi: 24
+    Vit: 40
+    Int: 6
+    Dex: 105
+    Luk: 44
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 1772
+    AttackMotion: 120
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 4413
+      - Item: Mementos
+        Rate: 1800
+      - Item: Yellow_Herb
+        Rate: 650
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Silver_Ring
+        Rate: 150
+      - Item: Relic_Keeper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31364
+    AegisName: A4_CENSER_BEARER
+    Name: Censer Bearer
+    Level: 82
+    Hp: 34000
+    BaseExp: 10880
+    JobExp: 6800
+    Attack: 1400
+    Attack2: 1950
+    Defense: 5
+    MagicDefense: 60
+    Str: 1
+    Agi: 41
+    Vit: 82
+    Int: 113
+    Dex: 96
+    Luk: 42
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 2276
+    AttackMotion: 576
+    ClientAttackMotion: 168
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: White_Herb
+        Rate: 2000
+      - Item: Leaf_Of_Yggdrasil
+        Rate: 200
+      - Item: Bible
+        Rate: 10
+      - Item: Biretta_
+        Rate: 10
+      - Item: Ragamuffin_Cape
+        Rate: 2
+      - Item: Censer_Bearer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31365
+    AegisName: A4_ASHEN_SAINT
+    Name: Ashen Saint
+    Level: 82
+    Hp: 33000
+    BaseExp: 10560
+    JobExp: 6600
+    Attack: 1350
+    Attack2: 1900
+    Defense: 8
+    MagicDefense: 48
+    Str: 1
+    Agi: 55
+    Vit: 7
+    Int: 161
+    Dex: 60
+    Luk: 13
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 576
+    AttackMotion: 432
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Mementos
+        Rate: 1000
+      - Item: Staff_
+        Rate: 50
+      - Item: Silver_Robe_
+        Rate: 30
+      - Item: Silk_Robe_
+        Rate: 10
+      - Item: Guard_
+        Rate: 5
+      - Item: Ashen_Saint_Card
+        Rate: 1
+        StealProtected: true

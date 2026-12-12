@@ -1916,3 +1916,10 @@
 32083#Saltworn#
 32084#Riptide#
 32085#Siren's#
+32086#Charred#
+32087#Pious#
+32088#Scourging#
+32089#Sooty#
+32090#Vigilant#
+32091#Censing#
+32092#Haloed#
