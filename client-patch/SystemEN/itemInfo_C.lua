@@ -4011,6 +4011,83 @@ tbl_custom = {
 		ClassNum = 3,
 		costume = false
 	},
+	[61376] = {
+		unidentifiedDisplayName = "Unique Book",
+		unidentifiedResourceName = "북",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chorister's Hymnbook",
+		identifiedResourceName = "북",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every page is blotted, and the choir sings from it anyway.", "^C47A00INT +3, DEX +2^000000", "^C47A00Cast time -5%^000000", "^C47A00Magic attacks have a 5% chance to put the target to Sleep^000000", "^C47A00INT +1~2^000000", "^C47A00DEX +1~2^000000", "^C47A00MATK +5~10^000000", "Class:^6666CC Book^000000", "Attack:^CC0000 115^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 69^000000", "Jobs:^6666CC Priest, Sage and Taekwon Master^000000" },
+		slotCount = 3,
+		ClassNum = 15,
+		costume = false
+	},
+	[61377] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bell-Bound Rosary",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Each bead is a tiny bell, and none of them ring.", "^C47A00VIT +1, MDEF +3^000000", "^C47A00Resistance to Silence and Curse +20%^000000", "^C47A00Damage taken from Demon monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 69^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61378] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ossuary Sabatons",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Plated in finger bones, laid neatly in rows.", "^C47A00VIT +2, Max HP +5%^000000", "^C47A00Resistance to Stun +30%^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00FLEE +3~6^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61379] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Abyssal Stole",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Black as the trench, and just as cold to wear.", "^C47A00INT +2, MATK +5%^000000", "^C47A00Damage taken from Shadow attacks -10%^000000", "^C47A00Damage against Demon monsters +10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61380] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Reliquary Stiletto",
+		identifiedResourceName = "스틸레토",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was kept in a saint's reliquary. The saint is missing.", "^C47A00DEX +2, LUK +3^000000", "^C47A00Critical +7^000000", "^C47A00Attacks have a 3% chance to Stone Curse the target^000000", "^C47A00DEX +1~2^000000", "^C47A00LUK +1~2^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 130^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 71^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 32,
+		costume = false
+	},
+	[61381] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Belfry Clapper",
+		identifiedResourceName = "스터너",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Torn from the temple bell. The bell has been quiet since.", "^C47A00STR +3, ATK +10^000000", "^C47A00Attacks have a 5% chance to Stun the target^000000", "^C47A00Damage against Demon monsters +15%^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "10% chance to cause stun when attacking", "Class:^6666CC Mace^000000", "Attack:^CC0000 145^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 72^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 0,
+		ClassNum = 65,
+		costume = false
+	},
+	[61382] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Font-Stone Buckler",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Cut from the rim of the font. It is always wet.", "^C47A00Max HP +6%^000000", "^C47A00Damage taken from Water attacks -15%^000000", "^C47A00Resistance to Poison +50%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00FLEE +3~6^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 72^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

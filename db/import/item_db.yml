@@ -15332,6 +15332,229 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61376
+    AegisName: Choristers_Hymnbook
+    Name: Chorister's Hymnbook
+    Type: Weapon
+    SubType: Book
+    Buy: 30000
+    Weight: 600
+    Attack: 115
+    Range: 1
+    Slots: 3
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 69
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bDex,2;
+      bonus bCastrate,-5;
+      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61377
+    AegisName: Bell_Bound_Rosary
+    Name: Bell-Bound Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 69
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bVit,1; bonus bMdef,3;
+      bonus2 bResEff,Eff_Silence,2000; bonus2 bResEff,Eff_Curse,2000;
+      bonus2 bSubRace,RC_Demon,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61378
+    AegisName: Ossuary_Sabatons
+    Name: Ossuary Sabatons
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus2 bSubRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61379
+    AegisName: Abyssal_Stole
+    Name: Abyssal Stole
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61380
+    AegisName: Reliquary_Stiletto
+    Name: Reliquary Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 130
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 71
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bLuk,3;
+      bonus bCritical,7;
+      bonus2 bAddEff,Eff_Stone,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61381
+    AegisName: Belfry_Clapper
+    Name: Belfry Clapper
+    Type: Weapon
+    SubType: Mace
+    Buy: 60000
+    Weight: 2000
+    Attack: 145
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 72
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_Demon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61382
+    AegisName: Font_Stone_Buckler
+    Name: Font-Stone Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 72
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus2 bResEff,Eff_Poison,5000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

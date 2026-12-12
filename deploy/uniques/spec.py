@@ -1969,6 +1969,44 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
         ("Ignores 15% of Undead monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_Undead,15;'),
     ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 190}),
+    # The Drowned Temple (npc/custom/act3.txt): the Drowned Choristers drop the hymnbook, the Bell-Bound Penitents the
+    # rosary, the Ossuary Hoppers the sabatons, the Abyssal Deacons the stole and the Reliquary Dolls the stiletto. The
+    # Belfry Gremlin drops the clapper and the Font Devourer the buckler.
+    Unique(61376, "Chorister's Hymnbook", 1550, 69, [], 'Every page is blotted, and the choir sings from it anyway.', [
+        ('INT +3, DEX +2', 'bonus bInt,3; bonus bDex,2;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Magic attacks have a 5% chance to put the target to Sleep', 'bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;'),
+    ], [(6, 1, 2), (7, 1, 2), (19, 5, 10)], exclusive=True, stats={'Attack': 115}),
+    Unique(61377, 'Bell-Bound Rosary', 2608, 69, [], 'Each bead is a tiny bell, and none of them ring.', [
+        ('VIT +1, MDEF +3', 'bonus bVit,1; bonus bMdef,3;'),
+        ('Resistance to Silence and Curse +20%', 'bonus2 bResEff,Eff_Silence,2000; bonus2 bResEff,Eff_Curse,2000;'),
+        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61378, 'Ossuary Sabatons', 2405, 70, [], 'Plated in finger bones, laid neatly in rows.', [
+        ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61379, 'Abyssal Stole', 2503, 70, [], 'Black as the trench, and just as cold to wear.', [
+        ('INT +2, MATK +5%', 'bonus bInt,2; bonus bMatkRate,5;'),
+        ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;'),
+    ], [(6, 1, 2), (2, 50, 100), (21, 1, 3)], exclusive=True),
+    Unique(61380, 'Reliquary Stiletto', 1216, 71, [], 'It was kept in a saint\'s reliquary. The saint is missing.', [
+        ('DEX +2, LUK +3', 'bonus bDex,2; bonus bLuk,3;'),
+        ('Critical +7', 'bonus bCritical,7;'),
+        ('Attacks have a 3% chance to Stone Curse the target', 'bonus2 bAddEff,Eff_Stone,300;'),
+    ], [(7, 1, 2), (8, 1, 2), (24, 2, 4)], exclusive=True, stats={'Attack': 130}),
+    Unique(61381, 'Belfry Clapper', 1522, 72, [], 'Torn from the temple bell. The bell has been quiet since.', [
+        ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+        ('Damage against Demon monsters +15%', 'bonus2 bAddRace,RC_Demon,15;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 145}),
+    Unique(61382, 'Font-Stone Buckler', 2103, 72, [], 'Cut from the rim of the font. It is always wet.', [
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
+        ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
+    ], [(5, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

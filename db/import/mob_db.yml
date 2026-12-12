@@ -16390,6 +16390,8 @@ Body:
       - Item: Drowned_Chorister_Card
         Rate: 1
         StealProtected: true
+      - Item: Choristers_Hymnbook
+        Rate: 25
   - Id: 31327
     AegisName: A3_BELLBOUND_PENITENT
     Name: Bell-Bound Penitent
@@ -16436,6 +16438,8 @@ Body:
       - Item: Bellbound_Penitent_Card
         Rate: 1
         StealProtected: true
+      - Item: Bell_Bound_Rosary
+        Rate: 25
   - Id: 31328
     AegisName: A3_OSSUARY_HOPPER
     Name: Ossuary Hopper
@@ -16480,6 +16484,8 @@ Body:
       - Item: Ossuary_Hopper_Card
         Rate: 1
         StealProtected: true
+      - Item: Ossuary_Sabatons
+        Rate: 25
   - Id: 31329
     AegisName: A3_FONT_HORROR
     Name: Font Horror
@@ -16572,6 +16578,8 @@ Body:
       - Item: Abyssal_Deacon_Card
         Rate: 1
         StealProtected: true
+      - Item: Abyssal_Stole
+        Rate: 25
   - Id: 31331
     AegisName: A3_RELIQUARY_DOLL
     Name: Reliquary Doll
@@ -16618,6 +16626,8 @@ Body:
       - Item: Reliquary_Doll_Card
         Rate: 1
         StealProtected: true
+      - Item: Reliquary_Stiletto
+        Rate: 25
   - Id: 31332
     AegisName: A3_TIDEBOUND_KNIGHT
     Name: Tidebound Knight
@@ -16757,6 +16767,8 @@ Body:
       - Item: Belfry_Gremlin_Card
         Rate: 1
         StealProtected: true
+      - Item: Belfry_Clapper
+        Rate: 300
   - Id: 31335
     AegisName: A3_FONT_DEVOURER
     Name: Font Devourer
@@ -16801,3 +16813,5 @@ Body:
       - Item: Font_Devourer_Card
         Rate: 1
         StealProtected: true
+      - Item: Font_Stone_Buckler
+        Rate: 300
