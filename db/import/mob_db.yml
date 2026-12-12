@@ -16815,3 +16815,181 @@ Body:
         StealProtected: true
       - Item: Font_Stone_Buckler
         Rate: 300
+  # The Tyrant's Throne (npc/custom/act3.txt): its own monsters for levels 70 to 72, the Drowned Tyrant's
+  # court (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31336
+    AegisName: A3_SHELL_VANGUARD
+    Name: Shell Vanguard
+    Level: 71
+    Hp: 15500
+    BaseExp: 7130
+    JobExp: 3875
+    Attack: 800
+    Attack2: 980
+    Defense: 35
+    MagicDefense: 28
+    Str: 85
+    Agi: 74
+    Vit: 10
+    Int: 35
+    Dex: 100
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: DemiHuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 155
+    AttackDelay: 1000
+    AttackMotion: 900
+    ClientAttackMotion: 540
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Turtle_Shell
+        Rate: 4400
+      - Item: Broken_Armor_Piece
+        Rate: 1200
+      - Item: Rust_Suriken
+        Rate: 800
+      - Item: Elunium_Stone
+        Rate: 150
+      - Item: Huuma_Bird_Wing
+        Rate: 5
+      - Item: Shell_Vanguard_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31337
+    AegisName: A3_CORAL_BULWARK
+    Name: Coral Bulwark
+    Level: 71
+    Hp: 17000
+    BaseExp: 7820
+    JobExp: 4250
+    Attack: 760
+    Attack2: 940
+    Defense: 45
+    MagicDefense: 40
+    Str: 78
+    Agi: 66
+    Vit: 68
+    Int: 6
+    Dex: 78
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1100
+    AttackMotion: 483
+    ClientAttackMotion: 720
+    DamageMotion: 528
+    Ai: 04
+    Drops:
+      - Item: Turtle_Shell
+        Rate: 4400
+      - Item: Zargon
+        Rate: 1200
+      - Item: Red_Herb
+        Rate: 2400
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Fruit_Of_Mastela
+        Rate: 25
+      - Item: Coral_Bulwark_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31338
+    AegisName: A3_DEEP_KNIGHT
+    Name: Knight of the Deep
+    Level: 72
+    Hp: 22000
+    BaseExp: 10120
+    JobExp: 5500
+    Attack: 880
+    Attack2: 1080
+    Defense: 45
+    MagicDefense: 40
+    Str: 60
+    Agi: 62
+    Vit: 58
+    Int: 23
+    Dex: 100
+    Luk: 46
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 1500
+    AttackMotion: 500
+    ClientAttackMotion: 720
+    DamageMotion: 1000
+    Ai: 04
+    Drops:
+      - Item: Reins
+        Rate: 5000
+      - Item: Elunium
+        Rate: 300
+      - Item: Oridecon
+        Rate: 200
+      - Item: Battle_Hook
+        Rate: 25
+      - Item: Broad_Sword_
+        Rate: 1
+      - Item: Deep_Knight_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31339
+    AegisName: A3_TIDE_ELEMENTAL
+    Name: Tide Elemental
+    Level: 72
+    Hp: 21000
+    BaseExp: 9660
+    JobExp: 5250
+    Attack: 820
+    Attack2: 1000
+    Defense: 8
+    MagicDefense: 12
+    Str: 1
+    Agi: 20
+    Vit: 16
+    Int: 75
+    Dex: 67
+    Luk: 2
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 230
+    AttackDelay: 1000
+    AttackMotion: 960
+    ClientAttackMotion: 480
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Fluorescent_Liquid
+        Rate: 5000
+      - Item: Crystalized_Teardrop
+        Rate: 1000
+      - Item: Tiny_Waterbottle
+        Rate: 100
+      - Item: Oridecon
+        Rate: 150
+      - Item: Elunium
+        Rate: 150
+      - Item: Tide_Elemental_Card
+        Rate: 1
+        StealProtected: true

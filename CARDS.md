@@ -508,9 +508,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
   stronger skill or damage against a whole race. They're marked below.
 - A rare monster's or boss's card is a step above the map's regular cards.
 
-Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto, the Overgrown Ruins, the
-Wreckers' Coast, Smugglers' Cove, the Drowned Isle and the Drowned Temple, and the other acts follow.
+Acts 1, 2 and 3 are done; the Haunted Woods' cards were already at this level and didn't change. The other acts
+follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -760,6 +759,10 @@ Wreckers' Coast, Smugglers' Cove, the Drowned Isle and the Drowned Temple, and t
 | Drowned Abbess (chase) | Drowned Temple | Accessory | INT +2; MATK +5%; Cast time -8% |
 | Belfry Gremlin | Drowned Temple | Garment | AGI +3; FLEE +15; Damage taken from Demon monsters -20%; Resistance to Silence +50% |
 | Font Devourer | Drowned Temple | Weapon | STR +3; Damage against Water monsters +25%; Damage against Demon monsters +15%; Gain 20 HP for each monster you kill |
+| Shell Vanguard | Tyrant's Throne | Footgear | AGI +3; FLEE +10; Max HP +5% |
+| Coral Bulwark | Tyrant's Throne | Shield | DEF +3; VIT +1; Damage taken from Water attacks -15% |
+| Knight of the Deep (chase) | Tyrant's Throne | Weapon | STR +2; ATK +15; Damage against Large monsters +10%; Damage against Water monsters +15% |
+| Tide Elemental (chase) | Tyrant's Throne | Headgear | INT +3; MATK +6%; Water magic damage +15% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -794,6 +797,7 @@ cards and the bonus.
 | Smugglers' Run | Smugglers' Cove | Drowned Pirate, Reef Merman, Smuggler Lookout | AGI +4, FLEE +12, damage taken from Water attacks -10% |
 | Drowned Order | Drowned Isle | Drowned Pilgrim, Hymnless Acolyte, Drowned Gunner | Max HP +6%, damage taken from Undead monsters -10%, MDEF +3 |
 | Temple Choir | Drowned Temple | Drowned Chorister, Bell-Bound Penitent, Abyssal Deacon | Max SP +8%, INT +3, Resistance to Silence +50% |
+| Tyrant's Court | Tyrant's Throne | Shell Vanguard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |
 
 ## Next
 

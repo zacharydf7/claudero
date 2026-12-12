@@ -858,3 +858,12 @@ Body:
     Sprite: GREMLIN
   - Mob: A3_FONT_DEVOURER
     Sprite: AM_MUT
+  # The monsters of the Tyrant's Throne (mob_db.yml).
+  - Mob: A3_SHELL_VANGUARD
+    Sprite: ASSULTER
+  - Mob: A3_CORAL_BULWARK
+    Sprite: PERMETER
+  - Mob: A3_DEEP_KNIGHT
+    Sprite: KNIGHT_OF_ABYSS
+  - Mob: A3_TIDE_ELEMENTAL
+    Sprite: AQUA_ELEMENTAL

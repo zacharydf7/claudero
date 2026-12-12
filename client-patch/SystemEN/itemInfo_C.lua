@@ -20249,4 +20249,52 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32060] = {
+		unidentifiedDisplayName = "Shell Vanguard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "FLEE +10", "Max HP +5%", "^2E8B57Tyrant's Court set, with the Coral Bulwark and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shell Vanguard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "FLEE +10", "Max HP +5%", "^2E8B57Tyrant's Court set, with the Coral Bulwark and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32061] = {
+		unidentifiedDisplayName = "Coral Bulwark Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "VIT +1", "Damage taken from Water attacks -15%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Coral Bulwark Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "VIT +1", "Damage taken from Water attacks -15%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Knight of the Deep Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32062] = {
+		unidentifiedDisplayName = "Knight of the Deep Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +2", "ATK +15", "Damage against Large monsters +10%", "Damage against Water monsters +15%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Coral Bulwark Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Knight of the Deep Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +2", "ATK +15", "Damage against Large monsters +10%", "Damage against Water monsters +15%", "^2E8B57Tyrant's Court set, with the Shell Vanguard and Coral Bulwark Cards: Max HP +8%, DEF +5, Damage taken from Water attacks -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32063] = {
+		unidentifiedDisplayName = "Tide Elemental Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "MATK +6%", "Water magic damage +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tide Elemental Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "MATK +6%", "Water magic damage +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

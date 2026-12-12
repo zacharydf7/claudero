@@ -1890,3 +1890,7 @@
 32057#Abbess's#
 32058#Belfry#
 32059#Devouring#
+32060#Vanguard#
+32061#Coral#
+32062#Abyssal#
+32063#Tidal#

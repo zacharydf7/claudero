@@ -209,8 +209,8 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[256], 36, 217, 95, 186; setarray $@StarSpotY[256], 27, 216, 158, 84; $@StarSpots[64] = 4;
 	setarray $@StarSpotX[260], 37, 27, 27; setarray $@StarSpotY[260], 209, 172, 54; $@StarSpots[65] = 3;
 	$@StarMaps$[33] = "a3_dun03"; $@StarNames$[33] = "Tyrant's Throne";
-	$@StarRegion[33] = 3; $@StarHunt[33] = 460; $@StarTier[33] = 3;
-	$@StarMobs$[33] = " 1315 1319 1318 ";
+	$@StarRegion[33] = 3; $@StarHunt[33] = 500; $@StarTier[33] = 3;
+	$@StarMobs$[33] = " 31336 31337 31338 31339 ";
 	$@StarBosses$[33] = " 31021 ";
 	$@StarChests[33] = 2;
 	setarray $@StarSpotX[264], 39, 166, 141, 73; setarray $@StarSpotY[264], 69, 169, 22, 145; $@StarSpots[66] = 4;

@@ -5927,6 +5927,65 @@ Body:
       bonus bHPGainValue,20;
       bonus bLongHPGainValue,20;
       bonus bMagicHPGainValue,20;
+  - Id: 32060
+    AegisName: Shell_Vanguard_Card
+    Name: Shell Vanguard Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,10;
+      bonus bMaxHPrate,5;
+  - Id: 32061
+    AegisName: Coral_Bulwark_Card
+    Name: Coral Bulwark Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus bVit,1;
+      bonus2 bSubEle,Ele_Water,15;
+  - Id: 32062
+    AegisName: Deep_Knight_Card
+    Name: Knight of the Deep Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus2 bAddEle,Ele_Water,15;
+  - Id: 32063
+    AegisName: Tide_Elemental_Card
+    Name: Tide Elemental Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,6;
+      bonus2 bMagicAtkEle,Ele_Water,15;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
