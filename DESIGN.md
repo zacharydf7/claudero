@@ -253,6 +253,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the Artisan and the
   Refiners, and the Artisan's trade of shards for Marks. They take from the inventory first, then from storage. Every
   new hand-in works the same way (npc/custom/fetch.txt).
+- Each account has a Gear Locker beside its Kafra storage: 100 more slots shared by its characters. It's meant for
+  gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
+  Kafra, though not during the War of Emperium or on PvP and GvG maps.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

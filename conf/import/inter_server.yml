@@ -56,3 +56,8 @@ Body:
     Name: "Hall Storage 3"
     Table: hall_storage3
     Max: 300
+  # The Gear Locker (npc/custom/commands.txt): 100 more slots for the account, beside Kafra storage.
+  - ID: 4
+    Name: "Gear Locker"
+    Table: gear_locker
+    Max: 100
