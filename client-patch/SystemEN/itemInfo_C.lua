@@ -4088,6 +4088,50 @@ tbl_custom = {
 		ClassNum = 2,
 		costume = false
 	},
+	[61383] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Riptide Katar",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It strikes twice before the tide has turned once.", "^C47A00AGI +2, ASPD +5%^000000", "^C47A00Attacks have a 3% chance to bring on a Riptide for 6 seconds: ASPD +15%^000000", "^C47A00HIT +10, Perfect Dodge +3^000000", "^C47A00AGI +1~2^000000", "^C47A00HIT +5~10^000000", "^C47A00Perfect Dodge +2~4^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 135^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 71^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
+	[61384] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "아머",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Coral-Grown Plate",
+		identifiedResourceName = "플레이트",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Coral has grown through every joint, and it still bends.", "^C47A00VIT +2, Max HP +5%^000000", "^C47A00Damage taken from ranged physical attacks -10%^000000", "^C47A00Damage taken from Water attacks -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 450^000000", "Level Requirement:^009900 71^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61385] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "바스타드소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Deepsworn Broadsword",
+		identifiedResourceName = "브로드소드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Sworn to a king beneath the waves, and it keeps the oath.", "^C47A00STR +2, VIT +2^000000", "^C47A00Ignores 10% of monsters' DEF^000000", "^C47A00Damage against Water monsters +10%^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00VIT +1~2^000000", "DEF +5", "Indestructible", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 145^000000", "Weight:^009900 200^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 72^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 50,
+		costume = false
+	},
+	[61386] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Undertow Rod",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Hold it near water, and the water pulls away.", "^C47A00INT +3, MATK +5%^000000", "^C47A00Cold Bolt and Frost Diver damage +15%^000000", "^C47A00Cast time -5%^000000", "^C47A00INT +1~2^000000", "^C47A00MATK +2~4%^000000", "^C47A00Max SP +30~60^000000", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 72^000000", "Jobs:^6666CC Novice, Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

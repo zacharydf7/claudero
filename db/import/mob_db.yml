@@ -16861,6 +16861,8 @@ Body:
       - Item: Shell_Vanguard_Card
         Rate: 1
         StealProtected: true
+      - Item: Riptide_Katar
+        Rate: 25
   - Id: 31337
     AegisName: A3_CORAL_BULWARK
     Name: Coral Bulwark
@@ -16905,6 +16907,8 @@ Body:
       - Item: Coral_Bulwark_Card
         Rate: 1
         StealProtected: true
+      - Item: Coral_Grown_Plate
+        Rate: 25
   - Id: 31338
     AegisName: A3_DEEP_KNIGHT
     Name: Knight of the Deep
@@ -16949,6 +16953,8 @@ Body:
       - Item: Deep_Knight_Card
         Rate: 1
         StealProtected: true
+      - Item: Deepsworn_Broadsword
+        Rate: 25
   - Id: 31339
     AegisName: A3_TIDE_ELEMENTAL
     Name: Tide Elemental
@@ -16993,3 +16999,5 @@ Body:
       - Item: Tide_Elemental_Card
         Rate: 1
         StealProtected: true
+      - Item: Undertow_Rod
+        Rate: 25

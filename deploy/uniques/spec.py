@@ -2007,6 +2007,30 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
         ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
     ], [(5, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    # The Tyrant's Throne (npc/custom/act3.txt): the Shell Vanguards drop the katar, the Coral Bulwarks the plate, the
+    # Knights of the Deep the broadsword and the Tide Elementals the rod.
+    Unique(61383, 'Riptide Katar', 1250, 71, [], 'It strikes twice before the tide has turned once.', [
+        ('AGI +2, ASPD +5%', 'bonus bAgi,2; bonus bAspdRate,5;'),
+        ('Attacks have a 3% chance to bring on a Riptide for 6 seconds: ASPD +15%',
+         'autobonus "{ bonus bAspdRate,15; }",30,6000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";'),
+        ('HIT +10, Perfect Dodge +3', 'bonus bHit,10; bonus bFlee2,3;'),
+    ], [(4, 1, 2), (18, 5, 10), (23, 2, 4)], exclusive=True, stats={'Attack': 135}),
+    Unique(61384, 'Coral-Grown Plate', 2317, 71, [], 'Coral has grown through every joint, and it still bends.', [
+        ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
+        ('Damage taken from ranged physical attacks -10%', 'bonus bLongAtkDef,10;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61385, 'Deepsworn Broadsword', 1160, 72, [], 'Sworn to a king beneath the waves, and it keeps the oath.', [
+        ('STR +2, VIT +2', 'bonus bStr,2; bonus bVit,2;'),
+        ("Ignores 10% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,10;'),
+        ('Damage against Water monsters +10%', 'bonus2 bAddEle,Ele_Water,10;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 145}),
+    Unique(61386, 'Undertow Rod', 1601, 72, [], 'Hold it near water, and the water pulls away.', [
+        ('INT +3, MATK +5%', 'bonus bInt,3; bonus bMatkRate,5;'),
+        ('Cold Bolt and Frost Diver damage +15%',
+         'bonus2 bSkillAtk,"MG_COLDBOLT",15; bonus2 bSkillAtk,"MG_FROSTDIVER",15;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+    ], [(6, 1, 2), (14, 2, 4), (2, 30, 60)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

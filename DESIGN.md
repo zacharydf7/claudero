@@ -663,11 +663,13 @@ to the next, so a new player always knows where to go and never has to look up a
   from the Abyssal Deacons, the Reliquary Stiletto from the Reliquary Dolls, the Belfry Clapper from the Belfry
   Gremlin and the Font-Stone Buckler from the Font Devourer.
 - The Tyrant's Throne (levels 70 to 72) has four monsters of its own, each with a card: Shell Vanguards that strike
-  twice and stun, Coral Bulwarks that strike with water and brace against ranged attacks, Knights of the Deep that
-  break armor and strike with shadow, and Tide Elementals that cast Water Ball and Frost Diver. The Knights of the Deep
-  and Tide Elementals spawn in smaller numbers and drop the throne's chase cards, and the Shell Vanguard, Coral
-  Bulwark and Knight of the Deep cards make the Tyrant's Court set. The Drowned Tyrant, the act's boss, comes every
-  10 to 15 minutes.
+  twice and stun, Coral Bulwarks that strike with water and brace against ranged attacks, Knights of the Deep that break
+  armor and strike with shadow, and Tide Elementals that cast Water Ball and Frost Diver. The Knights of the Deep and
+  Tide Elementals spawn in smaller numbers and drop the throne's chase cards, and the Shell Vanguard, Coral Bulwark and
+  Knight of the Deep cards make the Tyrant's Court set. Four uniques drop only in the throne room: the Riptide Katar
+  from the Shell Vanguards, the Coral-Grown Plate from the Coral Bulwarks, the Deepsworn Broadsword from the Knights
+  of the Deep and the Undertow Rod from the Tide Elementals. The katar is built for attack speed, HIT and Perfect
+  Dodge rather than critical hits. The Drowned Tyrant, the act's boss, comes every 10 to 15 minutes.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
