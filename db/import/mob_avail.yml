@@ -751,3 +751,20 @@ Body:
     Sprite: ARGIOPE
   - Mob: A3_COCOON_IMP
     Sprite: HODREMLIN
+  # The Spider Grotto's monsters (mob_db.yml).
+  - Mob: A3_BROOD_CRAWLER
+    Sprite: THIEF_BUG_
+  - Mob: A3_SILKFLY
+    Sprite: STEEL_CHONCHON
+  - Mob: A3_GROTTO_CENTIPEDE
+    Sprite: CENTIPEDE
+  - Mob: A3_GROTTO_HORNET
+    Sprite: LUCIOLA_VESPA
+  - Mob: A3_VENOM_SPORE
+    Sprite: DEMON_PUNGUS
+  - Mob: A3_SPIDER_EGG_SAC
+    Sprite: THIEF_BUG_EGG
+  - Mob: A3_PITCHER_TRAP
+    Sprite: NEPENTHES
+  - Mob: A3_GROTTO_MIASMA
+    Sprite: MYST

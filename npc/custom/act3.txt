@@ -180,11 +180,20 @@ a3_fild03,0,0	monster	Lichenback Tortoise	31283,12
 a3_fild03,0,0	monster	Silk Matriarch	31284,4
 a3_fild03,0,0	monster	Cocoon Imp	31285,5
 
-// Spider Grotto (63-66)
-a3_nest,0,0	monster	Grotto Spider	31015,30
-a3_nest,0,0	monster	Caterpillar	1300,20
-a3_nest,0,0	monster	Ancient Worm	1305,15
-a3_nest,0,0	monster	Ungoliant	1618,3
+// Spider Grotto (63-66): the Grotto Spiders and the brood that nests with them (db/import/mob_db.yml). Brood
+// Crawlers strike with shadow and blind, Silkflies strike with wind and silence, Grotto Centipedes poison and pierce
+// armor, Grotto Hornets strike twice and poison, Venom Spores poison and confuse, Spider Egg Sacs never move and
+// hatch Grotto Spiders when hit, Pitcher Traps never move and spit acid from range, and Grotto Miasmas poison and
+// curse.
+a3_nest,0,0	monster	Grotto Spider	31015,20
+a3_nest,0,0	monster	Brood Crawler	31286,8
+a3_nest,0,0	monster	Silkfly	31287,8
+a3_nest,0,0	monster	Grotto Centipede	31288,8
+a3_nest,0,0	monster	Grotto Hornet	31289,6
+a3_nest,0,0	monster	Venom Spore	31290,8
+a3_nest,0,0	monster	Spider Egg Sac	31291,4
+a3_nest,0,0	monster	Pitcher Trap	31292,3
+a3_nest,0,0	monster	Grotto Miasma	31293,3
 
 // Overgrown Ruins (64-68)
 a3_fild04,0,0	monster	Tengu	1405,25

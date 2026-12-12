@@ -1837,3 +1837,12 @@
 32004#Lichenback#
 32005#Matriarchal#
 32006#Cocoonborn#
+32007#Cavern#
+32008#Brooding#
+32009#Silkwinged#
+32010#Hundred-Legged#
+32011#Waspish#
+32012#Sporeborn#
+32013#Hatching#
+32014#Devouring#
+32015#Gaseous#

@@ -568,6 +568,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Weaver's Silk Muffler from the Webwood Weavers, the Hundred-Leg Jur from the Webwood Centipedes, the Webbed Bark
   Guard from the Webbed Treants, the Lichenback Shell Mail from the Lichenback Tortoises and the Silkstring Bow from
   the Silk Matriarchs.
+- The Spider Grotto (levels 63 to 66) keeps its Grotto Spiders and adds eight monsters of its own, each with a card:
+  Brood Crawlers that strike with shadow and blind, Silkflies that strike with wind and silence, Grotto Centipedes
+  that poison and pierce armor, Grotto Hornets that strike twice and poison, Venom Spores that poison and confuse,
+  Spider Egg Sacs that never move and hatch Grotto Spiders when hit, Pitcher Traps that never move and spit acid from
+  range, and Grotto Miasmas that poison and curse. The Grotto Spiders now drop a card of their own instead of the
+  official Giant Spider Card. The Pitcher Trap and Grotto Miasma cards are the grotto's chase cards, and the Grotto
+  Spider, Brood Crawler and Spider Egg Sac cards make the Broodkeeper set.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

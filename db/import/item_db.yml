@@ -5013,6 +5013,135 @@ Body:
       bonus2 bAddRace,RC_Demon,20;
       bonus bInt,3;
       bonus bDex,3;
+  - Id: 32007
+    AegisName: Grotto_Spider_Card
+    Name: Grotto Spider Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,10;
+      bonus bMaxHPrate,5;
+  - Id: 32008
+    AegisName: Brood_Crawler_Card
+    Name: Brood Crawler Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEff,Eff_Blind,500;
+      bonus2 bAddEle,Ele_Dark,20;
+      bonus bBaseAtk,10;
+  - Id: 32009
+    AegisName: Silkfly_Card
+    Name: Silkfly Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus bAgi,3;
+      bonus bFlee,8;
+  - Id: 32010
+    AegisName: Grotto_Centipede_Card
+    Name: Grotto Centipede Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,15;
+      bonus bMaxHPrate,7;
+      bonus bVit,1;
+  - Id: 32011
+    AegisName: Grotto_Hornet_Card
+    Name: Grotto Hornet Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bAspdRate,5;
+      bonus bHit,10;
+  - Id: 32012
+    AegisName: Venom_Spore_Card
+    Name: Venom Spore Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Demon,15;
+      bonus2 bResEff,Eff_Confusion,5000;
+      bonus bVit,1;
+  - Id: 32013
+    AegisName: Spider_Egg_Sac_Card
+    Name: Spider Egg Sac Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bHPrecovRate,30;
+      bonus bVit,3;
+  - Id: 32014
+    AegisName: Pitcher_Trap_Card
+    Name: Pitcher Trap Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Insect,25;
+      bonus bBaseAtk,20;
+      bonus2 bAddEff,Eff_Poison,1000;
+  - Id: 32015
+    AegisName: Grotto_Miasma_Card
+    Name: Grotto Miasma Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,20;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus bMaxHPrate,3;
+      bonus bVit,1;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

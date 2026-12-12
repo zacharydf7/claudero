@@ -509,7 +509,7 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, the Rootdeep, the Deep Jungle and the Webwood, and the other acts follow.
+with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood and the Spider Grotto, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -706,6 +706,15 @@ with Strangler's Path, the Rootdeep, the Deep Jungle and the Webwood, and the ot
 | Lichenback Tortoise | Webwood | Footgear | DEF +3; VIT +2; Max HP +4% |
 | Silk Matriarch (chase) | Webwood | Garment | Damage taken from Insect monsters -20%; Max HP +5%; Resistance to Poison +50% |
 | Cocoon Imp (chase) | Webwood | Accessory | Attacks have a 10% chance to Curse the target; Damage against Demon monsters +20%; INT +3; DEX +3 |
+| Grotto Spider | Spider Grotto | Footgear | AGI +3; FLEE +10; Max HP +5% |
+| Brood Crawler | Spider Grotto | Weapon | Attacks have a 5% chance to Blind the target; Damage against Shadow monsters +20%; ATK +10 |
+| Silkfly | Spider Grotto | Headgear | Resistance to Silence +50%; AGI +3; FLEE +8 |
+| Grotto Centipede | Spider Grotto | Armor | Damage taken from Poison attacks -15%; Max HP +7%; VIT +1 |
+| Grotto Hornet | Spider Grotto | Accessory | DEX +3; ASPD +5%; HIT +10 |
+| Venom Spore | Spider Grotto | Shield | Damage taken from Demon monsters -15%; Resistance to Confusion +50%; VIT +1 |
+| Spider Egg Sac | Spider Grotto | Garment | Max HP +7%; Natural HP recovery +30%; VIT +3 |
+| Pitcher Trap (chase) | Spider Grotto | Weapon | Damage against Insect monsters +25%; ATK +20; Attacks have a 10% chance to Poison the target |
+| Grotto Miasma (chase) | Spider Grotto | Armor | Damage taken from Poison attacks -20%; Resistance to Curse +50%; Max HP +3%; VIT +1 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -734,6 +743,7 @@ cards and the bonus.
 | Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
 | Wootan Raider | Deep Jungle | Wootan Warrior, Wootan Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
 | Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
+| Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
 
 ## Next
 

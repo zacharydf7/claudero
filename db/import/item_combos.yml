@@ -440,3 +440,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Poison,10;
       bonus2 bAddRace,RC_Insect,10;
+  - Combos:
+      - Combo:
+          - Grotto_Spider_Card
+          - Brood_Crawler_Card
+          - Spider_Egg_Sac_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10;

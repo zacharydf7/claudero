@@ -3140,7 +3140,7 @@ Body:
         Rate: 680
       - Item: Cyfar
         Rate: 800
-      - Item: Giant_Spider_Card
+      - Item: Grotto_Spider_Card
         Rate: 1
         StealProtected: true
   - Id: 31016
@@ -14457,5 +14457,352 @@ Body:
       - Item: Boots_
         Rate: 2
       - Item: Cocoon_Imp_Card
+        Rate: 1
+        StealProtected: true
+  # The Spider Grotto (npc/custom/act3.txt): its own monsters for levels 63 to 66, the brood that nests
+  # beside the Grotto Spiders (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31286
+    AegisName: A3_BROOD_CRAWLER
+    Name: Brood Crawler
+    Level: 63
+    Hp: 10800
+    BaseExp: 4860
+    JobExp: 2592
+    Attack: 600
+    Attack2: 760
+    Defense: 5
+    MagicDefense: 5
+    Str: 6
+    Agi: 94
+    Vit: 63
+    Int: 32
+    Dex: 95
+    Luk: 32
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 988
+    AttackMotion: 288
+    ClientAttackMotion: 720
+    DamageMotion: 768
+    Ai: 04
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 5000
+      - Item: Insect_Feeler
+        Rate: 1500
+      - Item: Garlet
+        Rate: 1500
+      - Item: Red_Gemstone
+        Rate: 300
+      - Item: Blade_
+        Rate: 10
+      - Item: Brood_Crawler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31287
+    AegisName: A3_SILKFLY
+    Name: Silkfly
+    Level: 63
+    Hp: 9800
+    BaseExp: 4410
+    JobExp: 2352
+    Attack: 600
+    Attack2: 740
+    Defense: 15
+    MagicDefense: 0
+    Str: 4
+    Agi: 90
+    Vit: 63
+    Int: 19
+    Dex: 95
+    Luk: 37
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1076
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Shell
+        Rate: 9000
+      - Item: Garlet
+        Rate: 2400
+      - Item: Iron_Ore
+        Rate: 1000
+      - Item: Wind_Of_Verdure
+        Rate: 300
+      - Item: Steel
+        Rate: 150
+      - Item: Silkfly_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31288
+    AegisName: A3_GROTTO_CENTIPEDE
+    Name: Grotto Centipede
+    Level: 64
+    Hp: 11800
+    BaseExp: 5310
+    JobExp: 2832
+    Attack: 640
+    Attack2: 800
+    Defense: 40
+    MagicDefense: 25
+    Str: 65
+    Agi: 25
+    Vit: 17
+    Int: 3
+    Dex: 76
+    Luk: 7
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 792
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Worm_Peelings
+        Rate: 9000
+      - Item: Short_Leg
+        Rate: 5335
+      - Item: Zargon
+        Rate: 3000
+      - Item: Solid_Shell
+        Rate: 2500
+      - Item: Cursed_Lyre
+        Rate: 5
+      - Item: Grotto_Centipede_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31289
+    AegisName: A3_GROTTO_HORNET
+    Name: Grotto Hornet
+    Level: 65
+    Hp: 11200
+    BaseExp: 5040
+    JobExp: 2688
+    Attack: 660
+    Attack2: 820
+    Defense: 29
+    MagicDefense: 5
+    Str: 65
+    Agi: 35
+    Vit: 19
+    Int: 12
+    Dex: 72
+    Luk: 2
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 110
+    AttackDelay: 1000
+    AttackMotion: 864
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Bee_Sting
+        Rate: 9000
+      - Item: Honey
+        Rate: 1000
+      - Item: Royal_Jelly
+        Rate: 500
+      - Item: Wind_Of_Verdure
+        Rate: 300
+      - Item: Sprint_Ring
+        Rate: 2
+      - Item: Grotto_Hornet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31290
+    AegisName: A3_VENOM_SPORE
+    Name: Venom Spore
+    Level: 64
+    Hp: 10600
+    BaseExp: 4770
+    JobExp: 2544
+    Attack: 620
+    Attack2: 780
+    Defense: 48
+    MagicDefense: 31
+    Str: 1
+    Agi: 95
+    Vit: 63
+    Int: 67
+    Dex: 72
+    Luk: 39
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1260
+    AttackMotion: 960
+    ClientAttackMotion: 672
+    DamageMotion: 672
+    Ai: 04
+    Drops:
+      - Item: Mould_Powder
+        Rate: 4559
+      - Item: Spawns
+        Rate: 4074
+      - Item: Yellow_Gemstone
+        Rate: 2000
+      - Item: Starsand_Of_Witch
+        Rate: 2000
+      - Item: Venom_Spore_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31291
+    AegisName: A3_SPIDER_EGG_SAC
+    Name: Spider Egg Sac
+    Level: 63
+    Hp: 6000
+    BaseExp: 2700
+    JobExp: 1440
+    Attack: 0
+    Attack2: 0
+    Defense: 40
+    MagicDefense: 0
+    Str: 16
+    Agi: 10
+    Vit: 63
+    Int: 0
+    Dex: 60
+    Luk: 40
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 701
+    AttackMotion: 1
+    ClientAttackMotion: 288
+    DamageMotion: 1
+    Ai: 06
+    Drops:
+      - Item: Chrysalis
+        Rate: 5000
+      - Item: Sticky_Mucus
+        Rate: 3000
+      - Item: Phracon
+        Rate: 1000
+      - Item: Spiderweb
+        Rate: 3000
+      - Item: Spider_Egg_Sac_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31292
+    AegisName: A3_PITCHER_TRAP
+    Name: Pitcher Trap
+    Level: 66
+    Hp: 16000
+    BaseExp: 7200
+    JobExp: 3840
+    Attack: 700
+    Attack2: 880
+    Defense: 25
+    MagicDefense: 10
+    Str: 66
+    Agi: 18
+    Vit: 26
+    Int: 4
+    Dex: 57
+    Luk: 4
+    AttackRange: 5
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 1300
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 504
+    Ai: 10
+    Drops:
+      - Item: Stem
+        Rate: 9000
+      - Item: Strong_Bine
+        Rate: 3000
+      - Item: Yellow_Live
+        Rate: 150
+      - Item: Mandragora_Cap
+        Rate: 5
+      - Item: Pitcher_Trap_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31293
+    AegisName: A3_GROTTO_MIASMA
+    Name: Grotto Miasma
+    Level: 66
+    Hp: 15500
+    BaseExp: 6975
+    JobExp: 3720
+    Attack: 700
+    Attack2: 860
+    Defense: 0
+    MagicDefense: 40
+    Str: 2
+    Agi: 66
+    Vit: 31
+    Int: 0
+    Dex: 92
+    Luk: 17
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1576
+    AttackMotion: 576
+    ClientAttackMotion: 336
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Wooden_Block
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Elunium_Stone
+        Rate: 200
+      - Item: Anodyne
+        Rate: 200
+      - Item: Gas_Mask
+        Rate: 5
+      - Item: Grotto_Miasma_Card
         Rate: 1
         StealProtected: true
