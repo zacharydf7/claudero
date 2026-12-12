@@ -1814,6 +1814,43 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Insect monsters -15%', 'bonus2 bSubRace,RC_Insect,15;'),
         ('Damage taken from Plant monsters -10%', 'bonus2 bSubRace,RC_Plant,10;'),
     ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    # The Overgrown Ruins (npc/custom/act3.txt): the Temple Wardens drop the helm, the Ruin Raiders the hatchet, the
+    # Rubble Crawlers the bracer, the Mossy Colossi the shield, the Vine Dryads the whip, the Vine-Choked Statues the
+    # brooch, and the Lost Temple Blades drop the katana.
+    Unique(61347, "Warden's Temple Helm", 2228, 67, [], 'Its eye slits are packed with moss, and it still sees fine.', [
+        ('VIT +3, Max HP +3%', 'bonus bVit,3; bonus bMaxHPrate,3;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61348, "Raider's Hatchet", 1301, 65, [], 'Chipped from prying open tombs.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+        ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 130}),
+    Unique(61349, 'Bedrock Bracer', 2604, 64, [], 'Grit works its way into every joint, and the joints hold.', [
+        ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),
+        ('Damage taken from Earth attacks -15%', 'bonus2 bSubEle,Ele_Earth,15;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61350, 'Colossus Moss Shield', 2105, 68, [], 'A slab of the colossus, moss and all.', [
+        ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),
+        ('Damage taken from Formless monsters -15%', 'bonus2 bSubRace,RC_Formless,15;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61351, "Dryad's Vine Whip", 1950, 66, [], 'It hums a little when it cracks, and listeners get sleepy.', [
+        ('INT +3, DEX +3', 'bonus bInt,3; bonus bDex,3;'),
+        ('Attacks have a 5% chance to put the target to Sleep', 'bonus2 bAddEff,Eff_Sleep,500;'),
+        ('Damage against Earth monsters +10%', 'bonus2 bAddEle,Ele_Earth,10;'),
+    ], [(7, 1, 2), (2, 30, 60), (18, 3, 6)], exclusive=True, stats={'Attack': 125}),
+    Unique(61352, 'Statue-Eye Brooch', 2605, 64, [],
+           "A carved stone eye. It's always looking where you're about to aim.", [
+        ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
+        ('Resistance to Blind +50%', 'bonus2 bResEff,Eff_Blind,5000;'),
+        ('Damage taken from ranged physical attacks -5%', 'bonus bLongAtkDef,5;'),
+    ], [(7, 1, 2), (18, 3, 6), (22, 3, 6)], exclusive=True),
+    Unique(61353, 'Lost Temple Katana', 1116, 68, [], 'Its last owner never left the temple. The blade did.', [
+        ('AGI +3, Critical +8', 'bonus bAgi,3; bonus bCritical,8;'),
+        ('Damage against Demon monsters +15%', 'bonus2 bAddRace,RC_Demon,15;'),
+        ('ASPD +3%', 'bonus bAspdRate,3;'),
+    ], [(4, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 175}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

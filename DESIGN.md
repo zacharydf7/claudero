@@ -588,7 +588,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the Temple Warden, Mossy Colossus and Vine-Choked Statue cards make the Templeguard set. Temple Wardens drop the
   Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3 hats need. The ruins' monsters also
   drop Crumbled Masonry, Tarnished Sigils and Glowmoss, which Arrow Crafting turns into Stone Arrows, Cursed
-  Arrows and Flash Arrows.
+  Arrows and Flash Arrows. Seven uniques drop only there: Warden's Temple Helm from the Temple Wardens,
+  Raider's Hatchet from the Ruin Raiders, the Bedrock Bracer from the Rubble Crawlers, the Colossus Moss Shield from
+  the Mossy Colossi, Dryad's Vine Whip from the Vine Dryads, the Statue-Eye Brooch from the Vine-Choked Statues
+  and the Lost Temple Katana from the Lost Temple Blades.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

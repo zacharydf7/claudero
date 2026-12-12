@@ -14871,6 +14871,8 @@ Body:
       - Item: Temple_Warden_Card
         Rate: 1
         StealProtected: true
+      - Item: Wardens_Temple_Helm
+        Rate: 25
   - Id: 31295
     AegisName: A3_RUIN_RAIDER
     Name: Ruin Raider
@@ -14915,6 +14917,8 @@ Body:
       - Item: Ruin_Raider_Card
         Rate: 1
         StealProtected: true
+      - Item: Raiders_Hatchet
+        Rate: 25
   - Id: 31296
     AegisName: A3_RUBBLE_CRAWLER
     Name: Rubble Crawler
@@ -14961,6 +14965,8 @@ Body:
       - Item: Rubble_Crawler_Card
         Rate: 1
         StealProtected: true
+      - Item: Bedrock_Bracer
+        Rate: 25
   - Id: 31297
     AegisName: A3_MOSSY_COLOSSUS
     Name: Mossy Colossus
@@ -15007,6 +15013,8 @@ Body:
       - Item: Mossy_Colossus_Card
         Rate: 1
         StealProtected: true
+      - Item: Colossus_Moss_Shield
+        Rate: 25
   - Id: 31298
     AegisName: A3_VINE_DRYAD
     Name: Vine Dryad
@@ -15053,6 +15061,8 @@ Body:
       - Item: Vine_Dryad_Card
         Rate: 1
         StealProtected: true
+      - Item: Dryads_Vine_Whip
+        Rate: 25
   - Id: 31299
     AegisName: A3_VINE_STATUE
     Name: Vine-Choked Statue
@@ -15099,6 +15109,8 @@ Body:
       - Item: Vine_Statue_Card
         Rate: 1
         StealProtected: true
+      - Item: Statue_Eye_Brooch
+        Rate: 25
   - Id: 31300
     AegisName: A3_LOST_TEMPLE_BLADE
     Name: Lost Temple Blade
@@ -15143,6 +15155,8 @@ Body:
       - Item: Lost_Temple_Blade_Card
         Rate: 1
         StealProtected: true
+      - Item: Lost_Temple_Katana
+        Rate: 25
   - Id: 31301
     AegisName: A3_CURSED_SCRIPTURE
     Name: Cursed Scripture

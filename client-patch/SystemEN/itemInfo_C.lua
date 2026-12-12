@@ -3692,6 +3692,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61347] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Warden's Temple Helm",
+		identifiedResourceName = "헬름",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Its eye slits are packed with moss, and it still sees fine.", "^C47A00VIT +3, Max HP +3%^000000", "^C47A00Resistance to Stun +30%^000000", "^C47A00Damage taken from Demon monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 40,
+		costume = false
+	},
+	[61348] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Raider's Hatchet",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Chipped from prying open tombs.", "^C47A00STR +3, ATK +15^000000", "^C47A00Attacks have a 5% chance to make the target bleed^000000", "^C47A00Damage against Demi-Human monsters +10%^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 130^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 65^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 6,
+		costume = false
+	},
+	[61349] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bedrock Bracer",
+		identifiedResourceName = "글러브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Grit works its way into every joint, and the joints hold.", "^C47A00VIT +3, Max HP +5%^000000", "^C47A00Damage taken from Earth attacks -15%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "DEX +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61350] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Colossus Moss Shield",
+		identifiedResourceName = "쉴드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A slab of the colossus, moss and all.", "^C47A00VIT +3, Max HP +5%^000000", "^C47A00Damage taken from Formless monsters -15%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[61351] = {
+		unidentifiedDisplayName = "Unique Whip",
+		unidentifiedResourceName = "로프",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Dryad's Vine Whip",
+		identifiedResourceName = "로프",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It hums a little when it cracks, and listeners get sleepy.", "^C47A00INT +3, DEX +3^000000", "^C47A00Attacks have a 5% chance to put the target to Sleep^000000", "^C47A00Damage against Earth monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Whip^000000", "Attack:^CC0000 125^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC Dancer^000000" },
+		slotCount = 3,
+		ClassNum = 14,
+		costume = false
+	},
+	[61352] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Statue-Eye Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A carved stone eye. It's always looking where you're about to aim.", "^C47A00DEX +2, HIT +10^000000", "^C47A00Resistance to Blind +50%^000000", "^C47A00Damage taken from ranged physical attacks -5%^000000", "^C47A00DEX +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00FLEE +3~6^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61353] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "바스타드소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Lost Temple Katana",
+		identifiedResourceName = "카타나",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Its last owner never left the temple. The blade did.", "^C47A00AGI +3, Critical +8^000000", "^C47A00Damage against Demon monsters +15%^000000", "^C47A00ASPD +3%^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 175^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 48,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
