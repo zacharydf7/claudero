@@ -595,7 +595,7 @@ Sunscorch Flats, and the other acts follow.
 | Jackal Warden (chase) | Embalmer's Crypt | Weapon | Damage against Undead monsters +30%; HIT +10 |
 | Asp Matron (chase) | Embalmer's Crypt | Garment | Immune to Poison and Curse; FLEE +10 |
 | Sun Priest | Embalmer's Crypt | Accessory | INT +2; MATK +3%; Fire magic damage +10% |
-| Crypt Mummy | Embalmer's Crypt | Armor | Max HP +10%; Damage taken from Dark attacks -15% |
+| Crypt Mummy | Embalmer's Crypt | Armor | Max HP +10%; Damage taken from Shadow attacks -15% |
 | Bound Servant | Embalmer's Crypt | Footgear | VIT +3; Max HP +400; 5% chance to Curse the attacker when hit by a physical attack |
 | Crypt Ghoul | Embalmer's Crypt | Shield | Max HP +8%; Damage taken from Undead monsters -15%; 5% chance to Poison the attacker when hit by a physical attack |
 | Jackal Lord | Embalmer's Crypt | Accessory | STR +2; AGI +2; ASPD +5% |
