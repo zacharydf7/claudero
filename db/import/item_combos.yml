@@ -485,3 +485,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubRace,RC_Undead,10;
       bonus bMdef,3;
+  - Combos:
+      - Combo:
+          - Drowned_Chorister_Card
+          - Bellbound_Penitent_Card
+          - Abyssal_Deacon_Card
+    Script: |
+      bonus bMaxSPrate,8;
+      bonus bInt,3;
+      bonus2 bResEff,Eff_Silence,5000;

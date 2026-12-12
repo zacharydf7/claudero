@@ -635,6 +635,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Acolytes, the Bonefin Katar from the Bonefins, the Toadstone Ring from the Saltmarsh Toads, the Whelp-Pelt Manteau
   from the Brine Whelps, the Drowned Gunner's Firelock from the Drowned Gunners and the Oathbreaker's Claymore from the
   Faithless Templars.
+- The Drowned Temple (levels 68 to 72) has eight monsters of its own, each with a card: Drowned Choristers that put
+  their prey to sleep and strike with water, Bell-Bound Penitents that silence and curse, Ossuary Hoppers that stun and
+  strike twice, Font Horrors that poison and cast cold bolts, Abyssal Deacons that cast soul strikes and blind,
+  Reliquary Dolls that petrify and strike with shadow, Tidebound Knights that break armor and cause bleeding, and
+  Drowned Abbesses that drain blood and curse. The Tidebound Knight and Drowned Abbess cards are the temple's chase
+  cards, and the Drowned Chorister, Bell-Bound Penitent and Abyssal Deacon cards make the Temple Choir set.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

@@ -5756,6 +5756,120 @@ Body:
       bonus bAspdRate,5;
       bonus bFlee,10;
       bonus2 bAddEff,Eff_Freeze,500;
+  - Id: 32050
+    AegisName: Drowned_Chorister_Card
+    Name: Drowned Chorister Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Sleep,5000;
+  - Id: 32051
+    AegisName: Bellbound_Penitent_Card
+    Name: Bell-Bound Penitent Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMdef,3;
+      bonus2 bResEff,Eff_Curse,5000;
+  - Id: 32052
+    AegisName: Ossuary_Hopper_Card
+    Name: Ossuary Hopper Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Stun,3000;
+  - Id: 32053
+    AegisName: Font_Horror_Card
+    Name: Font Horror Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Poison,5000;
+  - Id: 32054
+    AegisName: Abyssal_Deacon_Card
+    Name: Abyssal Deacon Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,4;
+      bonus bMdef,3;
+  - Id: 32055
+    AegisName: Reliquary_Doll_Card
+    Name: Reliquary Doll Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddRace,RC_Demon,10;
+      bonus bCritical,5;
+  - Id: 32056
+    AegisName: Tidebound_Knight_Card
+    Name: Tidebound Knight Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,10;
+      bonus bShortWeaponDamageReturn,10;
+  - Id: 32057
+    AegisName: Drowned_Abbess_Card
+    Name: Drowned Abbess Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,5;
+      bonus bCastrate,-8;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

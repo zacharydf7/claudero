@@ -1880,3 +1880,11 @@
 32047#Gunner's#
 32048#Faithless#
 32049#Tyrant#
+32050#Choral#
+32051#Penitent#
+32052#Hopping#
+32053#Baptismal#
+32054#Abyssal#
+32055#Reliquary#
+32056#Tidebound#
+32057#Abbess's#

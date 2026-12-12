@@ -836,3 +836,20 @@ Body:
     Sprite: INJUSTICE
   - Mob: A3_TYRANTS_HOUND
     Sprite: FREEZER
+  # The monsters of the Drowned Temple (mob_db.yml).
+  - Mob: A3_DROWNED_CHORISTER
+    Sprite: MUNAK
+  - Mob: A3_BELLBOUND_PENITENT
+    Sprite: QUVE
+  - Mob: A3_OSSUARY_HOPPER
+    Sprite: BON_GUN
+  - Mob: A3_FONT_HORROR
+    Sprite: MAGNOLIA
+  - Mob: A3_ABYSSAL_DEACON
+    Sprite: DARK_FRAME
+  - Mob: A3_RELIQUARY_DOLL
+    Sprite: HYLOZOIST
+  - Mob: A3_TIDEBOUND_KNIGHT
+    Sprite: BLOODY_KNIGHT
+  - Mob: A3_DROWNED_ABBESS
+    Sprite: LOLI_RURI

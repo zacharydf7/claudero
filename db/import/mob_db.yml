@@ -16343,3 +16343,358 @@ Body:
       - Item: Tyrants_Hound_Card
         Rate: 1
         StealProtected: true
+  # The Drowned Temple (npc/custom/act3.txt): its own monsters for levels 68 to 72 on F1 and F2, the drowned
+  # order's clergy and the things that took their temple (mob_avail.yml, mob_skill_db.txt), each with its
+  # own card.
+  - Id: 31326
+    AegisName: A3_DROWNED_CHORISTER
+    Name: Drowned Chorister
+    Level: 69
+    Hp: 14500
+    BaseExp: 6670
+    JobExp: 3625
+    Attack: 740
+    Attack2: 920
+    Defense: 0
+    MagicDefense: 0
+    Str: 2
+    Agi: 34
+    Vit: 46
+    Int: 12
+    Dex: 100
+    Luk: 34
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 2468
+    AttackMotion: 768
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Danggie
+        Rate: 4500
+      - Item: Holy_Water
+        Rate: 1500
+      - Item: Blue_Gemstone
+        Rate: 300
+      - Item: Elunium
+        Rate: 100
+      - Item: Munak_Turban
+        Rate: 3
+      - Item: Drowned_Chorister_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31327
+    AegisName: A3_BELLBOUND_PENITENT
+    Name: Bell-Bound Penitent
+    Level: 69
+    Hp: 14000
+    BaseExp: 6440
+    JobExp: 3500
+    Attack: 760
+    Attack2: 940
+    Defense: 12
+    MagicDefense: 12
+    Str: 0
+    Agi: 100
+    Vit: 41
+    Int: 33
+    Dex: 64
+    Luk: 41
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 912
+    AttackMotion: 1248
+    ClientAttackMotion: 420
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Piece_Of_Black_Cloth
+        Rate: 3500
+      - Item: Ectoplasm
+        Rate: 3000
+      - Item: Yellow_Gemstone
+        Rate: 700
+      - Item: Oridecon
+        Rate: 80
+      - Item: Rosary
+        Rate: 5
+      - Item: Bellbound_Penitent_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31328
+    AegisName: A3_OSSUARY_HOPPER
+    Name: Ossuary Hopper
+    Level: 69
+    Hp: 15000
+    BaseExp: 6900
+    JobExp: 3750
+    Attack: 760
+    Attack2: 940
+    Defense: 0
+    MagicDefense: 0
+    Str: 97
+    Agi: 32
+    Vit: 78
+    Int: 22
+    Dex: 100
+    Luk: 32
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1720
+    AttackMotion: 500
+    ClientAttackMotion: 960
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Short_Daenggie
+        Rate: 4500
+      - Item: Old_Portrait
+        Rate: 300
+      - Item: Yellow_Herb
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 150
+      - Item: Bongun_Hat
+        Rate: 3
+      - Item: Ossuary_Hopper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31329
+    AegisName: A3_FONT_HORROR
+    Name: Font Horror
+    Level: 70
+    Hp: 15500
+    BaseExp: 7130
+    JobExp: 3875
+    Attack: 740
+    Attack2: 920
+    Defense: 5
+    MagicDefense: 30
+    Str: 3
+    Agi: 70
+    Vit: 70
+    Int: 50
+    Dex: 100
+    Luk: 13
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 1560
+    AttackMotion: 360
+    ClientAttackMotion: 192
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Garlet
+        Rate: 3000
+      - Item: Scell
+        Rate: 1500
+      - Item: Zargon
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Black_Ladle
+        Rate: 10
+      - Item: Font_Horror_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31330
+    AegisName: A3_ABYSSAL_DEACON
+    Name: Abyssal Deacon
+    Level: 70
+    Hp: 14500
+    BaseExp: 6670
+    JobExp: 3625
+    Attack: 780
+    Attack2: 960
+    Defense: 10
+    MagicDefense: 40
+    Str: 1
+    Agi: 85
+    Vit: 50
+    Int: 53
+    Dex: 100
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 920
+    AttackMotion: 720
+    ClientAttackMotion: 360
+    DamageMotion: 200
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 4000
+      - Item: Red_Frame
+        Rate: 1000
+      - Item: Star_Crumb
+        Rate: 300
+      - Item: Elunium
+        Rate: 100
+      - Item: Crystal_Mirror
+        Rate: 5
+      - Item: Abyssal_Deacon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31331
+    AegisName: A3_RELIQUARY_DOLL
+    Name: Reliquary Doll
+    Level: 70
+    Hp: 15000
+    BaseExp: 6900
+    JobExp: 3750
+    Attack: 760
+    Attack2: 940
+    Defense: 16
+    MagicDefense: 40
+    Str: 0
+    Agi: 38
+    Vit: 36
+    Int: 65
+    Dex: 91
+    Luk: 19
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 155
+    AttackDelay: 741
+    AttackMotion: 1536
+    ClientAttackMotion: 540
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Spool
+        Rate: 4000
+      - Item: Broken_Needle
+        Rate: 3000
+      - Item: Stuffed_Doll
+        Rate: 300
+      - Item: Elunium_Stone
+        Rate: 150
+      - Item: Needle_Pouch
+        Rate: 1000
+      - Item: Reliquary_Doll_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31332
+    AegisName: A3_TIDEBOUND_KNIGHT
+    Name: Tidebound Knight
+    Level: 72
+    Hp: 21000
+    BaseExp: 9660
+    JobExp: 5250
+    Attack: 840
+    Attack2: 1040
+    Defense: 45
+    MagicDefense: 40
+    Str: 77
+    Agi: 66
+    Vit: 61
+    Int: 68
+    Dex: 100
+    Luk: 48
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 828
+    AttackMotion: 528
+    ClientAttackMotion: 288
+    DamageMotion: 192
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 4000
+      - Item: Steel
+        Rate: 600
+      - Item: Elunium
+        Rate: 300
+      - Item: Strong_Shield
+        Rate: 10
+      - Item: Helm_
+        Rate: 5
+      - Item: Tidebound_Knight_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31333
+    AegisName: A3_DROWNED_ABBESS
+    Name: Drowned Abbess
+    Level: 72
+    Hp: 20500
+    BaseExp: 9430
+    JobExp: 5125
+    Attack: 840
+    Attack2: 1040
+    Defense: 39
+    MagicDefense: 40
+    Str: 0
+    Agi: 67
+    Vit: 55
+    Int: 75
+    Dex: 82
+    Luk: 44
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 125
+    AttackDelay: 747
+    AttackMotion: 1632
+    ClientAttackMotion: 1440
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Bat_Cage
+        Rate: 4000
+      - Item: Striped_Socks
+        Rate: 2000
+      - Item: Black_Kitty_Doll
+        Rate: 300
+      - Item: Oridecon
+        Rate: 150
+      - Item: Lunatic_Brooch
+        Rate: 3
+      - Item: Drowned_Abbess_Card
+        Rate: 1
+        StealProtected: true

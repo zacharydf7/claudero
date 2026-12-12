@@ -510,7 +510,7 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
 with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto, the Overgrown Ruins, the
-Wreckers' Coast, Smugglers' Cove and the Drowned Isle, and the other acts follow.
+Wreckers' Coast, Smugglers' Cove, the Drowned Isle and the Drowned Temple, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -750,6 +750,14 @@ Wreckers' Coast, Smugglers' Cove and the Drowned Isle, and the other acts follow
 | Drowned Gunner | Drowned Isle | Accessory | DEX +3; HIT +10; Ranged physical damage +5% |
 | Faithless Templar (chase) | Drowned Isle | Weapon | STR +3; Damage against Undead monsters +15%; Ignores 30% of Undead monsters' DEF |
 | Tyrant's Hound (chase) | Drowned Isle | Footgear | AGI +4; ASPD +5%; FLEE +10; Attacks have a 5% chance to Freeze the target |
+| Drowned Chorister | Drowned Temple | Headgear | INT +2; Max SP +5%; Resistance to Sleep +50% |
+| Bell-Bound Penitent | Drowned Temple | Garment | VIT +2; MDEF +3; Resistance to Curse +50% |
+| Ossuary Hopper | Drowned Temple | Footgear | VIT +2; Max HP +5%; Resistance to Stun +30% |
+| Font Horror | Drowned Temple | Shield | Max HP +4%; Damage taken from Water attacks -10%; Resistance to Poison +50% |
+| Abyssal Deacon | Drowned Temple | Accessory | INT +3; MATK +4%; MDEF +3 |
+| Reliquary Doll | Drowned Temple | Weapon | ATK +25; Damage against Demon monsters +10%; Critical +5 |
+| Tidebound Knight (chase) | Drowned Temple | Armor | VIT +4; Max HP +10%; Reflects 10% of melee damage taken |
+| Drowned Abbess (chase) | Drowned Temple | Accessory | INT +2; MATK +5%; Cast time -8% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -783,6 +791,7 @@ cards and the bonus.
 | Wreckers | Wreckers' Coast | Wrecker Cutthroat, Bull Seal, Barnacle Crawler | Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
 | Smugglers' Run | Smugglers' Cove | Drowned Pirate, Reef Merman, Smuggler Lookout | AGI +4, FLEE +12, damage taken from Water attacks -10% |
 | Drowned Order | Drowned Isle | Drowned Pilgrim, Hymnless Acolyte, Drowned Gunner | Max HP +6%, damage taken from Undead monsters -10%, MDEF +3 |
+| Temple Choir | Drowned Temple | Drowned Chorister, Bell-Bound Penitent, Abyssal Deacon | Max SP +8%, INT +3, Resistance to Silence +50% |
 
 ## Next
 

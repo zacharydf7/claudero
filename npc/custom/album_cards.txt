@@ -704,5 +704,13 @@ OnInit:
 	$@AlbCard[32047] = 20;
 	$@AlbCard[32048] = 18;
 	$@AlbCard[32049] = 12;
+	$@AlbCard[32050] = 12;
+	$@AlbCard[32051] = 20;
+	$@AlbCard[32052] = 20;
+	$@AlbCard[32053] = 12;
+	$@AlbCard[32054] = 18;
+	$@AlbCard[32055] = 8;
+	$@AlbCard[32056] = 28;
+	$@AlbCard[32057] = 18;
 	end;
 }
