@@ -461,7 +461,11 @@ to the next, so a new player always knows where to go and never has to look up a
   foes to sleep and cast Cold Bolt, and Bladefins that strike with water and pierce armor. Oasis Sundews drop the
   Hatter's Maneater Roots. The Reed Siren and Bladefin cards are the Oasis's chase cards, and the Mire Toad, Shore Crab
   and Date Thief cards make the Oasis Dweller set. The Oasis's monsters also drop Mire Venom, Brine Pearls and Mirage
-  Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and Frozen Arrows.
+  Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and Frozen Arrows. Two rare monsters respawn
+  slowly: the Grand Toad every 20 to 30 minutes and the Oasis Leviathan every 30 to 50. The Grand Toad poisons, strikes
+  with water and calls Mire Toads at half HP, and the Oasis Leviathan strikes with water, casts Frost Diver, pierces
+  armor and calls Bladefins at half HP. Each has a card of its own, and so does Old Sawtooth, the Oasis's quest boss,
+  which also comes every 30 to 40 minutes.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

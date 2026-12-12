@@ -628,3 +628,8 @@ Body:
     Sprite: OBEAUNE
   - Mob: A2_BLADEFIN
     Sprite: SWORD_FISH
+  # The Mirage Oasis's rare monsters (mob_db.yml).
+  - Mob: A2_GRAND_TOAD
+    Sprite: TOAD
+  - Mob: A2_OASIS_LEVIATHAN
+    Sprite: DEVIACE

@@ -2133,6 +2133,9 @@ Body:
         Rate: 1000
       - Item: Old_Blue_Box
         Rate: 500
+      - Item: Old_Sawtooth_Card
+        Rate: 1
+        StealProtected: true
   # Act 2's boss, the Osiris scaled down to the end of the act and burning: fire spells, Meteor Storm and Mummies.
   - Id: 31006
     AegisName: A2_SUN_KING
@@ -11745,5 +11748,92 @@ Body:
       - Item: Brine_Pearl
         Rate: 1500
       - Item: Bladefin_Card
+        Rate: 1
+        StealProtected: true
+  # The Mirage Oasis's rare monsters (npc/custom/act2.txt). The Grand Toad poisons, strikes with water and
+  # calls Mire Toads at half HP; the Oasis Leviathan strikes with water, casts Frost Diver, pierces armor
+  # and calls Bladefins at half HP (mob_skill_db.txt).
+  - Id: 31229
+    AegisName: A2_GRAND_TOAD
+    Name: Grand Toad
+    Level: 47
+    Hp: 10500
+    BaseExp: 2310
+    JobExp: 2520
+    Attack: 340
+    Attack2: 430
+    Defense: 20
+    MagicDefense: 15
+    Str: 45
+    Agi: 24
+    Vit: 47
+    Int: 47
+    Dex: 70
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 336
+    ClientAttackMotion: 168
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Poison_Toad's_Skin
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Boots_
+        Rate: 50
+      - Item: Grand_Toad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31230
+    AegisName: A2_OASIS_LEVIATHAN
+    Name: Oasis Leviathan
+    Level: 49
+    Hp: 11500
+    BaseExp: 2530
+    JobExp: 2760
+    Attack: 360
+    Attack2: 450
+    Defense: 25
+    MagicDefense: 25
+    Str: 50
+    Agi: 49
+    Vit: 65
+    Int: 50
+    Dex: 70
+    Luk: 26
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 1400
+    AttackMotion: 480
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Fin
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Muffler_
+        Rate: 50
+      - Item: Oasis_Leviathan_Card
         Rate: 1
         StealProtected: true

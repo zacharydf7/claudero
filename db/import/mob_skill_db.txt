@@ -666,3 +666,11 @@
 31228,Bladefin@NPC_WATERATTACK,attack,184,2,500,0,5000,yes,target,always,0,,,,,,,
 31228,Bladefin@NPC_WATERATTACK,angry,184,2,500,0,5000,yes,target,always,0,,,,,,,
 31228,Bladefin@NPC_PIERCINGATT,attack,158,2,500,0,5000,yes,target,always,0,,,,,,,
+// The Mirage Oasis's rare monsters (npc/custom/act2.txt).
+31229,Grand Toad@NPC_POISON,attack,176,3,1000,0,5000,yes,target,always,0,,,,,,,
+31229,Grand Toad@NPC_WATERATTACK,attack,184,2,1000,0,5000,yes,target,always,0,,,,,,,
+31229,Grand Toad@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31221,,,,,,
+31230,Oasis Leviathan@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31230,Oasis Leviathan@MG_FROSTDIVER,attack,15,3,500,800,5000,yes,target,always,0,,,,,,,
+31230,Oasis Leviathan@NPC_PIERCINGATT,attack,158,3,500,0,5000,yes,target,always,0,,,,,,,
+31230,Oasis Leviathan@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31228,,,,,,

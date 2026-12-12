@@ -85,7 +85,7 @@ a2_dun04,24,22,0	warp	a2_dun04_dun03	1,1,a2_dun03,240,64
 a2_dun04,276,22,0	warp	a2_dun04_dun03b	1,1,a2_dun03,240,64
 
 //===== Spawns ===============================================
-// The act's bosses are in db/import/mob_db.yml, and Old Sawtooth comes out only for a player on its quest
+// The act's bosses are in db/import/mob_db.yml. Old Sawtooth also comes out for a player on its quest
 // (act2_quests.txt).
 
 // Sunscorch Flats (33-38): its own monsters (db/import/mob_db.yml), the creatures of the open desert and the
@@ -190,6 +190,11 @@ a2_fild04,0,0	monster	Date Thief	31225,15
 a2_fild04,0,0	monster	Miasma Cloud	31226,10
 a2_fild04,0,0	monster	Reed Siren	31227,8
 a2_fild04,0,0	monster	Bladefin	31228,8
+// Two rare ones respawn slowly: the Grand Toad every 20 to 30 minutes and the Oasis Leviathan every 30 to 50.
+a2_fild04,0,0	monster	Grand Toad	31229,1,1200000,600000
+a2_fild04,0,0	monster	Oasis Leviathan	31230,1,1800000,1200000
+// Old Sawtooth, the quest boss, also comes every 30 to 40 minutes.
+a2_fild04,0,0	monster	Old Sawtooth	31005,1,1800000,600000
 
 // Valley of Kings (47-52)
 a2_fild05,0,0	monster	Isis	1029,30

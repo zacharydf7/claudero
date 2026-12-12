@@ -1772,3 +1772,6 @@
 4938#Miasmic#
 4939#Siren#
 4940#Bladed#
+4941#Croaking#
+4942#Abyssal#
+4943#Sawtoothed#

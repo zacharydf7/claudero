@@ -3891,6 +3891,49 @@ Body:
     Script: |
       bonus2 bAddEle,Ele_Fire,25;
       bonus bBaseAtk,10;
+  - Id: 4941
+    AegisName: Grand_Toad_Card
+    Name: Grand Toad Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,4;
+      bonus bHit,15;
+      bonus bMaxHPrate,5;
+      bonus2 bAddEff,Eff_Poison,1000;
+  - Id: 4942
+    AegisName: Oasis_Leviathan_Card
+    Name: Oasis Leviathan Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bFlee,12;
+      autobonus2 "{ bonus bFlee,30; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FROSTWEAPON; }";
+  - Id: 4943
+    AegisName: Old_Sawtooth_Card
+    Name: Old Sawtooth Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus2 bAddEle,Ele_Water,30;
+      bonus2 bAddEff,Eff_Stun,1000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

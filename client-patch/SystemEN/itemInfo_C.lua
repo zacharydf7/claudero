@@ -17359,4 +17359,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4941] = {
+		unidentifiedDisplayName = "Grand Toad Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "HIT +15", "Max HP +5%", "Attacks have a 10% chance to Poison the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grand Toad Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "HIT +15", "Max HP +5%", "Attacks have a 10% chance to Poison the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4942] = {
+		unidentifiedDisplayName = "Oasis Leviathan Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "FLEE +12", "When hit, 10% chance to gain FLEE +30 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Oasis Leviathan Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "FLEE +12", "When hit, 10% chance to gain FLEE +30 for 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4943] = {
+		unidentifiedDisplayName = "Old Sawtooth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Damage against Water monsters +30%", "Attacks have a 10% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Old Sawtooth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Damage against Water monsters +30%", "Attacks have a 10% chance to Stun the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

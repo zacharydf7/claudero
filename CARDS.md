@@ -641,6 +641,9 @@ Sunscorch Flats, and the other acts follow.
 | Miasma Cloud | Mirage Oasis | Armor | INT +2; MDEF +5; Damage taken from Poison attacks -15% |
 | Reed Siren (chase) | Mirage Oasis | Accessory | INT +3; Cast time -5%; Magic attacks have a 10% chance to put the target to Sleep |
 | Bladefin (chase) | Mirage Oasis | Weapon | Damage against Fire monsters +25%; ATK +10 |
+| Grand Toad | Mirage Oasis | Armor | STR +4; HIT +15; Max HP +5%; Attacks have a 10% chance to Poison the target |
+| Oasis Leviathan | Mirage Oasis | Garment | DEX +4; FLEE +12; When hit, 10% chance to gain FLEE +30 for 5 seconds |
+| Old Sawtooth | Mirage Oasis | Weapon | STR +3; Damage against Water monsters +30%; Attacks have a 10% chance to Stun the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
