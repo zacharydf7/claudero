@@ -458,3 +458,12 @@ Body:
       bonus bDef,3;
       bonus2 bResEff,Eff_Stun,3000;
       bonus2 bSubRace,RC_Formless,10;
+  - Combos:
+      - Combo:
+          - Wrecker_Cutthroat_Card
+          - Bull_Seal_Card
+          - Barnacle_Crawler_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bAddRace,RC_Fish,10;

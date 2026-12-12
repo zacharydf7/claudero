@@ -5308,6 +5308,121 @@ Body:
       bonus bInt,3;
       bonus bMatkRate,5;
       bonus2 bResEff,Eff_Curse,5000;
+  - Id: 32024
+    AegisName: Wrecker_Cutthroat_Card
+    Name: Wrecker Cutthroat Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_DemiHuman,15;
+      bonus bCritical,5;
+  - Id: 32025
+    AegisName: Bull_Seal_Card
+    Name: Bull Seal Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bVit,3;
+  - Id: 32026
+    AegisName: Rockpool_Star_Card
+    Name: Rockpool Star Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Freeze,5000;
+      bonus bAgi,2;
+      bonus bFlee,8;
+  - Id: 32027
+    AegisName: Barnacle_Crawler_Card
+    Name: Barnacle Crawler Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Fish,15;
+      bonus bDef,3;
+      bonus bVit,2;
+  - Id: 32028
+    AegisName: Tidewrack_Lurker_Card
+    Name: Tidewrack Lurker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bSubEle,Ele_Poison,10;
+      bonus bMaxHPrate,3;
+  - Id: 32029
+    AegisName: Wreck_Gull_Card
+    Name: Wreck Gull Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bHit,10;
+      bonus bAgi,2;
+      bonus bCritical,3;
+  - Id: 32030
+    AegisName: Beacon_Keeper_Card
+    Name: Beacon Keeper Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,7;
+      bonus2 bSkillAtk,MG_FIREBOLT,10;
+  - Id: 32031
+    AegisName: Drift_Kraken_Card
+    Name: Drift Kraken Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,20;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus bMaxHPrate,5;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

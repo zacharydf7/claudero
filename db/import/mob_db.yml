@@ -15203,3 +15203,357 @@ Body:
       - Item: Cursed_Scripture_Card
         Rate: 1
         StealProtected: true
+  # The Wreckers' Coast (npc/custom/act3.txt): its own monsters for levels 63 to 67, the wreckers and the
+  # shore's creatures (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31302
+    AegisName: A3_WRECKER_CUTTHROAT
+    Name: Wrecker Cutthroat
+    Level: 65
+    Hp: 12500
+    BaseExp: 5625
+    JobExp: 3000
+    Attack: 680
+    Attack2: 860
+    Defense: 52
+    MagicDefense: 36
+    Str: 1
+    Agi: 55
+    Vit: 107
+    Int: 58
+    Dex: 68
+    Luk: 59
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 175
+    AttackDelay: 1744
+    AttackMotion: 1344
+    ClientAttackMotion: 960
+    DamageMotion: 600
+    Ai: 04
+    Drops:
+      - Item: Thin_N'_Long_Tongue
+        Rate: 3880
+      - Item: White_Herb
+        Rate: 1800
+      - Item: Oridecon
+        Rate: 150
+      - Item: Electric_Wire
+        Rate: 100
+      - Item: Executioner's_Mitten
+        Rate: 4
+      - Item: Wrecker_Cutthroat_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31303
+    AegisName: A3_BULL_SEAL
+    Name: Bull Seal
+    Level: 64
+    Hp: 12000
+    BaseExp: 5400
+    JobExp: 2880
+    Attack: 640
+    Attack2: 800
+    Defense: 25
+    MagicDefense: 33
+    Str: 5
+    Agi: 28
+    Vit: 22
+    Int: 15
+    Dex: 70
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1612
+    AttackMotion: 622
+    ClientAttackMotion: 576
+    DamageMotion: 583
+    Ai: 04
+    Drops:
+      - Item: Zargon
+        Rate: 4365
+      - Item: Cyfar
+        Rate: 1200
+      - Item: Blue_Herb
+        Rate: 250
+      - Item: Panacea
+        Rate: 200
+      - Item: Coat_
+        Rate: 5
+      - Item: Bull_Seal_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31304
+    AegisName: A3_ROCKPOOL_STAR
+    Name: Rockpool Star
+    Level: 63
+    Hp: 9500
+    BaseExp: 4275
+    JobExp: 2280
+    Attack: 600
+    Attack2: 760
+    Defense: 0
+    MagicDefense: 10
+    Str: 4
+    Agi: 66
+    Vit: 52
+    Int: 0
+    Dex: 100
+    Luk: 18
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1264
+    AttackMotion: 864
+    ClientAttackMotion: 336
+    DamageMotion: 216
+    Ai: 04
+    Drops:
+      - Item: Single_Cell
+        Rate: 1200
+      - Item: Sticky_Mucus
+        Rate: 500
+      - Item: Yellow_Herb
+        Rate: 200
+      - Item: Coral_Reef
+        Rate: 40
+      - Item: Zargon
+        Rate: 60
+      - Item: Rockpool_Star_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31305
+    AegisName: A3_BARNACLE_CRAWLER
+    Name: Barnacle Crawler
+    Level: 64
+    Hp: 12500
+    BaseExp: 5625
+    JobExp: 3000
+    Attack: 620
+    Attack2: 780
+    Defense: 30
+    MagicDefense: 0
+    Str: 3
+    Agi: 64
+    Vit: 64
+    Int: 14
+    Dex: 100
+    Luk: 33
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1248
+    AttackMotion: 48
+    ClientAttackMotion: 192
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Conch
+        Rate: 5500
+      - Item: Solid_Shell
+        Rate: 1000
+      - Item: Scell
+        Rate: 800
+      - Item: Blue_Gemstone
+        Rate: 100
+      - Item: Shield_
+        Rate: 5
+      - Item: Barnacle_Crawler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31306
+    AegisName: A3_TIDEWRACK_LURKER
+    Name: Tidewrack Lurker
+    Level: 66
+    Hp: 11000
+    BaseExp: 4950
+    JobExp: 2640
+    Attack: 640
+    Attack2: 800
+    Defense: 5
+    MagicDefense: 40
+    Str: 1
+    Agi: 6
+    Vit: 41
+    Int: 17
+    Dex: 100
+    Luk: 35
+    AttackRange: 5
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 832
+    AttackMotion: 500
+    ClientAttackMotion: 336
+    DamageMotion: 600
+    Ai: 04
+    Drops:
+      - Item: Tentacle
+        Rate: 8000
+      - Item: Sticky_Mucus
+        Rate: 7000
+      - Item: Coral_Reef
+        Rate: 4850
+      - Item: Red_Gemstone
+        Rate: 550
+      - Item: Violet_Jewel
+        Rate: 15
+      - Item: Tidewrack_Lurker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31307
+    AegisName: A3_WRECK_GULL
+    Name: Wreck Gull
+    Level: 63
+    Hp: 9000
+    BaseExp: 4050
+    JobExp: 2160
+    Attack: 600
+    Attack2: 760
+    Defense: 0
+    MagicDefense: 5
+    Str: 54
+    Agi: 30
+    Vit: 96
+    Int: 60
+    Dex: 100
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 900
+    ClientAttackMotion: 252
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Feather_Of_Birds
+        Rate: 5000
+      - Item: Cyfar
+        Rate: 3000
+      - Item: Center_Potion
+        Rate: 200
+      - Item: Wind_Of_Verdure
+        Rate: 90
+      - Item: Goggle_
+        Rate: 7
+      - Item: Wreck_Gull_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31308
+    AegisName: A3_BEACON_KEEPER
+    Name: Beacon Keeper
+    Level: 67
+    Hp: 15500
+    BaseExp: 6975
+    JobExp: 3720
+    Attack: 700
+    Attack2: 880
+    Defense: 45
+    MagicDefense: 40
+    Str: 1
+    Agi: 80
+    Vit: 71
+    Int: 113
+    Dex: 75
+    Luk: 60
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 1552
+    AttackMotion: 1152
+    ClientAttackMotion: 720
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Old_Magic_Circle
+        Rate: 4000
+      - Item: Rent_Spell_Book
+        Rate: 1500
+      - Item: Rent_Scroll
+        Rate: 1500
+      - Item: Encyclopedia
+        Rate: 10
+      - Item: Wizardy_Staff
+        Rate: 1
+      - Item: Beacon_Keeper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31309
+    AegisName: A3_DRIFT_KRAKEN
+    Name: Drift Kraken
+    Level: 66
+    Hp: 15000
+    BaseExp: 6750
+    JobExp: 3600
+    Attack: 720
+    Attack2: 900
+    Defense: 5
+    MagicDefense: 40
+    Str: 66
+    Agi: 100
+    Vit: 1
+    Int: 87
+    Dex: 99
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 1152
+    AttackMotion: 1536
+    ClientAttackMotion: 384
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Zargon
+        Rate: 3500
+      - Item: Bamboo_Basket
+        Rate: 4850
+      - Item: Leaflet_Of_Aloe
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 10
+      - Item: Guard_
+        Rate: 1
+      - Item: Drift_Kraken_Card
+        Rate: 1
+        StealProtected: true

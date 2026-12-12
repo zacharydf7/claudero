@@ -785,3 +785,20 @@ Body:
     Sprite: WANDER_MAN
   - Mob: A3_CURSED_SCRIPTURE
     Sprite: DEATHWORD
+  # The monsters of the Wreckers' Coast (mob_db.yml).
+  - Mob: A3_WRECKER_CUTTHROAT
+    Sprite: PHENDARK
+  - Mob: A3_BULL_SEAL
+    Sprite: FUR_SEAL
+  - Mob: A3_ROCKPOOL_STAR
+    Sprite: ASTER
+  - Mob: A3_BARNACLE_CRAWLER
+    Sprite: CORNUTUS
+  - Mob: A3_TIDEWRACK_LURKER
+    Sprite: PENOMENA
+  - Mob: A3_WRECK_GULL
+    Sprite: RAGGLER
+  - Mob: A3_BEACON_KEEPER
+    Sprite: ELDER
+  - Mob: A3_DRIFT_KRAKEN
+    Sprite: KRABEN

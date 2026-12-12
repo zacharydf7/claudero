@@ -593,6 +593,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Raider's Hatchet from the Ruin Raiders, the Bedrock Bracer from the Rubble Crawlers, the Colossus Moss Shield from
   the Mossy Colossi, Dryad's Vine Whip from the Vine Dryads, the Statue-Eye Brooch from the Vine-Choked Statues
   and the Lost Temple Katana from the Lost Temple Blades.
+- The Wreckers' Coast (levels 63 to 67) has eight monsters of its own, each with a card: Wrecker Cutthroats that
+  strike twice and cause bleeding, Bull Seals that stun and strike with water, Rockpool Stars that freeze, Barnacle
+  Crawlers that break armor, Tidewrack Lurkers that poison from range and hold prey that comes close, Wreck Gulls
+  that strike twice with wind, Beacon Keepers that cast fire from range, and Drift Krakens that curse and drain
+  blood. The Beacon Keeper and Drift Kraken cards are the coast's chase cards, and the Wrecker Cutthroat, Bull Seal
+  and Barnacle Crawler cards make the Wreckers set. Bull Seals, Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
+  Tidewrack Lurkers make up the three waves at the wreckers' beacon.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

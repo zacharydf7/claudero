@@ -509,8 +509,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto and the Overgrown Ruins, and the
-other acts follow.
+with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto, the Overgrown Ruins and the
+Wreckers' Coast, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -724,6 +724,14 @@ other acts follow.
 | Vine-Choked Statue | Overgrown Ruins | Garment | Damage taken from ranged attacks -10%; Resistance to Blind +50%; VIT +1 |
 | Lost Temple Blade (chase) | Overgrown Ruins | Weapon | Critical +12; ATK +15; Damage against Demon monsters +20% |
 | Cursed Scripture (chase) | Overgrown Ruins | Accessory | INT +3; MATK +5%; Resistance to Curse +50% |
+| Wrecker Cutthroat | Wreckers' Coast | Weapon | ATK +20; Damage against Demi-Human monsters +15%; Critical +5 |
+| Bull Seal | Wreckers' Coast | Armor | Max HP +6%; Damage taken from Water attacks -10%; VIT +3 |
+| Rockpool Star | Wreckers' Coast | Footgear | Resistance to Freeze +50%; AGI +2; FLEE +8 |
+| Barnacle Crawler | Wreckers' Coast | Shield | Damage taken from Fish monsters -15%; DEF +3; VIT +2 |
+| Tidewrack Lurker | Wreckers' Coast | Garment | Resistance to Poison +50%; Damage taken from Poison attacks -10%; Max HP +3% |
+| Wreck Gull | Wreckers' Coast | Headgear | DEX +4; HIT +10; AGI +2; Critical +3 |
+| Beacon Keeper (chase) | Wreckers' Coast | Accessory | INT +4; MATK +7%; Fire Bolt damage +10% |
+| Drift Kraken (chase) | Wreckers' Coast | Armor | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; Max HP +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -754,6 +762,7 @@ cards and the bonus.
 | Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
 | Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
 | Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |
+| Wreckers | Wreckers' Coast | Wrecker Cutthroat, Bull Seal, Barnacle Crawler | Max HP +6%, damage taken from Water attacks -10%, damage against Fish monsters +10% |
 
 ## Next
 

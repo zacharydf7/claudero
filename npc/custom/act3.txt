@@ -209,12 +209,19 @@ a3_fild04,0,0	monster	Vine-Choked Statue	31299,10
 a3_fild04,0,0	monster	Lost Temple Blade	31300,4
 a3_fild04,0,0	monster	Cursed Scripture	31301,4
 
-// Wreckers' Coast (63-67)
-a3_fild05,0,0	monster	Fur Seal	1317,25
-a3_fild05,0,0	monster	Anolian	1206,20
-a3_fild05,0,0	monster	Permeter	1314,20
-a3_fild05,0,0	monster	Galapago	1391,15
-a3_fild05,0,0	monster	Heater	1318,10
+// Wreckers' Coast (63-67): the wreckers and the shore's creatures (db/import/mob_db.yml). Wrecker
+// Cutthroats strike twice and cause bleeding, Bull Seals stun and strike with water, Rockpool Stars
+// freeze, Barnacle Crawlers break armor, Tidewrack Lurkers poison from range and hold prey that comes
+// close, Wreck Gulls strike twice with wind, Beacon Keepers cast fire from range, and Drift Krakens curse
+// and drain blood.
+a3_fild05,0,0	monster	Wrecker Cutthroat	31302,14
+a3_fild05,0,0	monster	Bull Seal	31303,14
+a3_fild05,0,0	monster	Rockpool Star	31304,14
+a3_fild05,0,0	monster	Barnacle Crawler	31305,12
+a3_fild05,0,0	monster	Tidewrack Lurker	31306,10
+a3_fild05,0,0	monster	Wreck Gull	31307,14
+a3_fild05,0,0	monster	Beacon Keeper	31308,4
+a3_fild05,0,0	monster	Drift Kraken	31309,4
 
 // Smugglers' Cove (66-69), with Captain Saltbones every 10 to 15 minutes in the wide cave at its southwest end.
 a3_cove,0,0	monster	Drowned Pirate	31016,30

@@ -1854,3 +1854,11 @@
 32021#Overgrown#
 32022#Forsaken#
 32023#Heretical#
+32024#Cutthroat#
+32025#Blubbered#
+32026#Tidal#
+32027#Barnacled#
+32028#Tangling#
+32029#Gull-Eyed#
+32030#Beaconlit#
+32031#Driftborne#
