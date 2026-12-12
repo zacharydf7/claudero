@@ -333,7 +333,7 @@ S_Unique:
 			.@pick[getarraysize(.@pick)] = .Uniques[.@i];
 	if (!getarraysize(.@pick))
 		copyarray .@pick, .Uniques, getarraysize(.Uniques);
-	.@reward = .@pick[callfunc("F_RandIndex", getarraysize(.@pick))];
+	.@reward = .@pick[rand(getarraysize(.@pick))];
 	callfunc "F_RollUnique", .@reward, .@id, .@value;
 	getitem3 .@reward, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	if (getarg(0))

@@ -168,7 +168,7 @@ OnTalk:
 
 	if (.@shard == 60004) {
 		// The bonus that goes is any but the locked one.
-		.@removed = callfunc("F_RandIndex", .@count - (.@lock >= 0));
+		.@removed = rand(.@count - (.@lock >= 0));
 		if (.@lock >= 0 && .@removed >= .@lock)
 			.@removed++;
 		deletearray .@id[.@removed], 1;

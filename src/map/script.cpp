@@ -5618,19 +5618,14 @@ BUILDIN_FUNC(rand)
 		// The range version is exclusive maximum
 		maximum -= 1;
 
-		if( maximum < 1 ){
-			ShowError( "buildin_rand: range (%" PRId64 ") is too small. No randomness possible.\n", maximum );
+		if( maximum < 0 ){
+			ShowError( "buildin_rand: range (0) has no values to pick from.\n" );
 			st->state = END;
 			return SCRIPT_CMD_FAILURE;
 		}
 	}
 
-	if( minimum == maximum ){
-		ShowError( "buildin_rand: minimum (%" PRId64 ") and maximum (%" PRId64 ") are equal. No randomness possible.\n", minimum, maximum );
-		st->state = END;
-		return SCRIPT_CMD_FAILURE;
-	}
-
+	// Unlike upstream rAthena, one possible value (rand(1), rand(5, 5)) is returned rather than ending the script.
 	script_pushint64( st, rnd_value( minimum, maximum ) );
 
 	return SCRIPT_CMD_SUCCESS;

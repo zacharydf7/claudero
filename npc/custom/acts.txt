@@ -314,9 +314,9 @@ function	script	F_QuestReward	{
 			.@wearable[getarraysize(.@wearable)] = .@item;
 	}
 	if (getarraysize(.@wearable))
-		.@reward = .@wearable[callfunc("F_RandIndex", getarraysize(.@wearable))];
+		.@reward = .@wearable[rand(getarraysize(.@wearable))];
 	else
-		.@reward = .@eligible[callfunc("F_RandIndex", getarraysize(.@eligible))];
+		.@reward = .@eligible[rand(getarraysize(.@eligible))];
 	if (callfunc("F_RollUnique", .@reward, .@id, .@value))
 		getitem3 .@reward, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	else

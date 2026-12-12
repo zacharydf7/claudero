@@ -34,7 +34,7 @@ function	script	F_SideGear	{
 		if (canwear(.@base))
 			.@pool[getarraysize(.@pool)] = .@base;
 	}
-	.@item = .@pool[callfunc("F_RandIndex", getarraysize(.@pool))];
+	.@item = .@pool[rand(getarraysize(.@pool))];
 	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0);
 	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	return;
