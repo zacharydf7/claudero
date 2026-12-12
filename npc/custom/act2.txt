@@ -196,11 +196,19 @@ a2_fild04,0,0	monster	Oasis Leviathan	31230,1,1800000,1200000
 // Old Sawtooth, the quest boss, also comes every 30 to 40 minutes.
 a2_fild04,0,0	monster	Old Sawtooth	31005,1,1800000,600000
 
-// Valley of Kings (47-52)
-a2_fild05,0,0	monster	Isis	1029,30
-a2_fild05,0,0	monster	Minorous	1149,20
-a2_fild05,0,0	monster	Dusk Nightmare	31077,20
-a2_fild05,0,0	monster	Wraith	1192,20
+// Valley of Kings (47-52): its own monsters (db/import/mob_db.yml), the dead and the guardians of the
+// royal tombs. Tomb Legionnaires stun, Bone Archers shoot twice, Burial Dolls cast Soul Strike and blind,
+// Obelisk Golems strike with earth and stun, Tomb Wraiths curse and strike with darkness, Tomb Chargers strike
+// with darkness and put their prey to sleep, Gorgons poison their prey and turn them to stone, and Royal Guards
+// strike twice and pierce armor.
+a2_fild05,0,0	monster	Tomb Legionnaire	31231,15
+a2_fild05,0,0	monster	Bone Archer	31232,12
+a2_fild05,0,0	monster	Burial Doll	31233,12
+a2_fild05,0,0	monster	Obelisk Golem	31234,10
+a2_fild05,0,0	monster	Tomb Wraith	31235,12
+a2_fild05,0,0	monster	Tomb Charger	31236,12
+a2_fild05,0,0	monster	Gorgon	31237,8
+a2_fild05,0,0	monster	Royal Guard	31238,8
 
 // Sun King's Descent (49-54)
 a2_dun01,0,0	monster	Blazer	1367,25

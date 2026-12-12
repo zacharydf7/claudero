@@ -1710,8 +1710,7 @@ Body:
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels and drop cards of their own, and the Bound Servant curses rather
-  # than poisons. The Dusk Nightmare is Shadow rather than Ghost so any weapon hurts it, and the Royal Mummy and
-  # Gilded Mimic in the Sun King's Sanctum pay the act's best experience.
+  # than poisons. The Royal Mummy and Gilded Mimic in the Sun King's Sanctum pay the act's best experience.
   - Id: 31074
     AegisName: A2_CRYPT_MUMMY
     Name: Crypt Mummy
@@ -1858,54 +1857,6 @@ Body:
         StealProtected: true
       - Item: Gravecloth_Coat
         Rate: 25
-  - Id: 31077
-    AegisName: A2_DUSK_NIGHTMARE
-    Name: Dusk Nightmare
-    Level: 49
-    Hp: 6000
-    BaseExp: 2400
-    JobExp: 1860
-    Attack: 447
-    Attack2: 529
-    MagicDefense: 40
-    Agi: 74
-    Vit: 25
-    Int: 15
-    Dex: 64
-    Luk: 10
-    AttackRange: 1
-    SkillRange: 10
-    ChaseRange: 12
-    Size: Large
-    Race: Demon
-    Element: Dark
-    ElementLevel: 2
-    WalkSpeed: 150
-    AttackDelay: 1816
-    AttackMotion: 816
-    ClientAttackMotion: 720
-    DamageMotion: 432
-    Ai: 20
-    Modes:
-      Detector: true
-    Drops:
-      - Item: Horseshoe
-        Rate: 6000
-      - Item: Blue_Herb
-        Rate: 500
-      - Item: Rosary
-        Rate: 2
-      - Item: Old_Blue_Box
-        Rate: 30
-      - Item: Blue_Potion
-        Rate: 100
-      - Item: Infiltrator
-        Rate: 1
-      - Item: Oridecon
-        Rate: 60
-      - Item: Nightmare_Card
-        Rate: 1
-        StealProtected: true
   - Id: 31078
     AegisName: A2_ROYAL_MUMMY
     Name: Royal Mummy
@@ -11851,3 +11802,373 @@ Body:
         StealProtected: true
       - Item: Leviathans_Trident
         Rate: 300
+  # The Valley of Kings (npc/custom/act2.txt): its own monsters for levels 47 to 52, the dead and the
+  # guardians of its royal tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31231
+    AegisName: A2_TOMB_LEGIONNAIRE
+    Name: Tomb Legionnaire
+    Level: 47
+    Hp: 6200
+    BaseExp: 1860
+    JobExp: 1736
+    Attack: 350
+    Attack2: 430
+    Defense: 10
+    MagicDefense: 15
+    Str: 2
+    Agi: 24
+    Vit: 36
+    Int: 8
+    Dex: 65
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 576
+    ClientAttackMotion: 216
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 5000
+      - Item: Mementos
+        Rate: 1500
+      - Item: Red_Herb
+        Rate: 700
+      - Item: Oridecon_Stone
+        Rate: 80
+      - Item: Stiletto
+        Rate: 20
+      - Item: Old_Blue_Box
+        Rate: 5
+      - Item: Tomb_Legionnaire_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31232
+    AegisName: A2_BONE_ARCHER
+    Name: Bone Archer
+    Level: 48
+    Hp: 5800
+    BaseExp: 1740
+    JobExp: 1624
+    Attack: 360
+    Attack2: 450
+    Defense: 0
+    MagicDefense: 0
+    Str: 2
+    Agi: 12
+    Vit: 22
+    Int: 8
+    Dex: 90
+    Luk: 20
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1600
+    AttackMotion: 864
+    ClientAttackMotion: 672
+    DamageMotion: 576
+    Ai: 05
+    Drops:
+      - Item: Skel_Bone
+        Rate: 4500
+      - Item: Fire_Arrow
+        Rate: 1000
+      - Item: Red_Herb
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 70
+      - Item: Great_Bow_
+        Rate: 20
+      - Item: Apple_Of_Archer
+        Rate: 3
+      - Item: Bone_Archer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31233
+    AegisName: A2_BURIAL_DOLL
+    Name: Burial Doll
+    Level: 48
+    Hp: 6000
+    BaseExp: 1800
+    JobExp: 1680
+    Attack: 340
+    Attack2: 440
+    Defense: 0
+    MagicDefense: 25
+    Str: 1
+    Agi: 73
+    Vit: 42
+    Int: 52
+    Dex: 81
+    Luk: 53
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1480
+    AttackMotion: 480
+    ClientAttackMotion: 240
+    DamageMotion: 1056
+    Ai: 04
+    Drops:
+      - Item: Golden_Hair
+        Rate: 5000
+      - Item: Fire_Scroll_3_5
+        Rate: 100
+      - Item: Star_Dust
+        Rate: 20
+      - Item: Chain_
+        Rate: 15
+      - Item: Marionette_Doll
+        Rate: 5
+      - Item: Brooch
+        Rate: 2
+      - Item: Burial_Doll_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31234
+    AegisName: A2_OBELISK_GOLEM
+    Name: Obelisk Golem
+    Level: 49
+    Hp: 7600
+    BaseExp: 2280
+    JobExp: 2128
+    Attack: 360
+    Attack2: 440
+    Defense: 40
+    MagicDefense: 0
+    Str: 2
+    Agi: 29
+    Vit: 49
+    Int: 0
+    Dex: 50
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1500
+    AttackMotion: 816
+    ClientAttackMotion: 912
+    DamageMotion: 396
+    Ai: 17
+    Drops:
+      - Item: Stone_Heart
+        Rate: 5000
+      - Item: Iron
+        Rate: 800
+      - Item: Coal
+        Rate: 500
+      - Item: Yellow_Gemstone
+        Rate: 300
+      - Item: Steel
+        Rate: 200
+      - Item: Elunium_Stone
+        Rate: 80
+      - Item: Obelisk_Golem_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31235
+    AegisName: A2_TOMB_WRAITH
+    Name: Tomb Wraith
+    Level: 49
+    Hp: 6800
+    BaseExp: 2040
+    JobExp: 1904
+    Attack: 380
+    Attack2: 470
+    Defense: 5
+    MagicDefense: 30
+    Str: 1
+    Agi: 88
+    Vit: 28
+    Int: 60
+    Dex: 88
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1816
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Transparent_Cloth
+        Rate: 5000
+      - Item: Wing_Of_Butterfly
+        Rate: 1300
+      - Item: Red_Gemstone
+        Rate: 650
+      - Item: Manteau
+        Rate: 10
+      - Item: Wedding_Veil
+        Rate: 10
+      - Item: Crystal_Jewel_
+        Rate: 5
+      - Item: Tomb_Wraith_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31236
+    AegisName: A2_TOMB_CHARGER
+    Name: Tomb Charger
+    Level: 50
+    Hp: 7200
+    BaseExp: 2160
+    JobExp: 2016
+    Attack: 390
+    Attack2: 480
+    Defense: 37
+    MagicDefense: 37
+    Str: 1
+    Agi: 49
+    Vit: 35
+    Int: 38
+    Dex: 49
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 1216
+    AttackMotion: 816
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Horseshoe
+        Rate: 5000
+      - Item: Burning_Horse_Shoe
+        Rate: 800
+      - Item: Blue_Herb
+        Rate: 300
+      - Item: Blue_Potion
+        Rate: 100
+      - Item: Rosary
+        Rate: 20
+      - Item: Infiltrator
+        Rate: 2
+      - Item: Tomb_Charger_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31237
+    AegisName: A2_GORGON
+    Name: Gorgon
+    Level: 51
+    Hp: 7600
+    BaseExp: 2280
+    JobExp: 2128
+    Attack: 400
+    Attack2: 500
+    Defense: 28
+    MagicDefense: 18
+    Str: 1
+    Agi: 48
+    Vit: 32
+    Int: 37
+    Dex: 50
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1720
+    AttackMotion: 1320
+    ClientAttackMotion: 1080
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Slender_Snake
+        Rate: 5000
+      - Item: Turtle_Shell
+        Rate: 2000
+      - Item: Animal_Blood
+        Rate: 200
+      - Item: Scarlet_Jewel
+        Rate: 100
+      - Item: Whip_Of_Red_Flame
+        Rate: 30
+      - Item: Sea_Witch_Foot
+        Rate: 10
+      - Item: Gorgon_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31238
+    AegisName: A2_ROYAL_GUARD
+    Name: Royal Guard
+    Level: 52
+    Hp: 8200
+    BaseExp: 2460
+    JobExp: 2296
+    Attack: 420
+    Attack2: 520
+    Defense: 40
+    MagicDefense: 15
+    Str: 58
+    Agi: 47
+    Vit: 42
+    Int: 5
+    Dex: 69
+    Luk: 26
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1300
+    AttackMotion: 780
+    ClientAttackMotion: 384
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 5000
+      - Item: Katana
+        Rate: 100
+      - Item: Elunium
+        Rate: 50
+      - Item: Patriotism_Marks
+        Rate: 10
+      - Item: Chain_Mail_
+        Rate: 2
+      - Item: Two_Hand_Sword_
+        Rate: 2
+      - Item: Royal_Guard_Card
+        Rate: 1
+        StealProtected: true

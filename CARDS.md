@@ -644,6 +644,14 @@ Sunscorch Flats, and the other acts follow.
 | Grand Toad | Mirage Oasis | Armor | STR +4; HIT +15; Max HP +5%; Attacks have a 10% chance to Poison the target |
 | Oasis Leviathan | Mirage Oasis | Garment | DEX +4; FLEE +12; When hit, 10% chance to gain FLEE +30 for 5 seconds |
 | Old Sawtooth | Mirage Oasis | Weapon | STR +3; Damage against Water monsters +30%; Attacks have a 10% chance to Stun the target |
+| Tomb Legionnaire | Valley of Kings | Accessory | STR +2; Max HP +200; Damage taken from Undead monsters -10% |
+| Bone Archer | Valley of Kings | Garment | Damage taken from ranged physical attacks -10%; DEX +2; AGI +1 |
+| Burial Doll | Valley of Kings | Accessory | INT +2; DEX +2; Max SP +100 |
+| Obelisk Golem | Valley of Kings | Shield | DEF +3; VIT +2; Damage taken from Earth attacks -10% |
+| Tomb Wraith | Valley of Kings | Headgear | Immune to Curse; INT +2; Max SP +5% |
+| Tomb Charger | Valley of Kings | Footgear | AGI +2; FLEE +5; Damage taken from Dark attacks -15% |
+| Gorgon (chase) | Valley of Kings | Weapon | ATK +15; Attacks have a 10% chance to Stone Curse the target; Damage against Demi-Human monsters and players +15% |
+| Royal Guard (chase) | Valley of Kings | Armor | VIT +3; Reflects 15% of melee physical damage taken; Damage taken from Demi-Human monsters and players -15% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -665,6 +673,7 @@ cards and the bonus.
 | Hive Guard | The Burrow | Burrow Roller, Hive Drone, Hive Soldier | DEF +5, ATK +5%, damage taken from Insect monsters -10% |
 | Wastes Wanderer | Windswept Wastes | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
 | Oasis Dweller | Mirage Oasis | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
+| Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 
 ## Next
 

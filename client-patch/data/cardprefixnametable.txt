@@ -1775,3 +1775,11 @@
 4941#Croaking#
 4942#Abyssal#
 4943#Sawtoothed#
+4944#Legion#
+4945#Bony#
+4946#Porcelain#
+4947#Monolithic#
+4948#Wraithlike#
+4949#Galloping#
+4950#Petrifying#
+4951#Royal#

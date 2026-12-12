@@ -469,6 +469,12 @@ to the next, so a new player always knows where to go and never has to look up a
   the Crabshell Buckler from the Shore Crabs, the Mirage Earring from the Mirage Motes, the Date Thief's Hood from the
   Date Thieves, the Miasma Mask from the Miasma Clouds, the Bullfrog Hide from the Grand Toad and the Leviathan's
   Trident from the Oasis Leviathan.
+- The Valley of Kings (levels 47 to 52) has eight monsters of its own, each with a card: Tomb Legionnaires that stun,
+  Bone Archers that shoot twice, Burial Dolls that cast Soul Strike and blind, Obelisk Golems that strike with earth and
+  stun, Tomb Wraiths that curse and strike with darkness, Tomb Chargers that strike with darkness and put their foes to
+  sleep, Gorgons that poison their foes and turn them to stone, and Royal Guards that strike twice and pierce armor.
+  Tomb Chargers drop the Hatter's Horseshoes. The Gorgon and Royal Guard cards are the Valley's chase cards, and the
+  Tomb Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

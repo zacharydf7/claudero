@@ -166,8 +166,6 @@ Body:
     Sprite: VERIT
   - Mob: A2_CRYPT_GHOUL
     Sprite: GHOUL
-  - Mob: A2_DUSK_NIGHTMARE
-    Sprite: NIGHTMARE
   - Mob: A2_ROYAL_MUMMY
     Sprite: ANCIENT_MUMMY
   - Mob: A2_GILDED_MIMIC
@@ -633,3 +631,20 @@ Body:
     Sprite: TOAD
   - Mob: A2_OASIS_LEVIATHAN
     Sprite: DEVIACE
+  # The Valley of Kings' monsters (mob_db.yml).
+  - Mob: A2_TOMB_LEGIONNAIRE
+    Sprite: SOLDIER_SKELETON
+  - Mob: A2_BONE_ARCHER
+    Sprite: ARCHER_SKELETON
+  - Mob: A2_BURIAL_DOLL
+    Sprite: MARIONETTE
+  - Mob: A2_OBELISK_GOLEM
+    Sprite: GOLEM
+  - Mob: A2_TOMB_WRAITH
+    Sprite: WRAITH
+  - Mob: A2_TOMB_CHARGER
+    Sprite: NIGHTMARE_TERROR
+  - Mob: A2_GORGON
+    Sprite: MEDUSA
+  - Mob: A2_ROYAL_GUARD
+    Sprite: RAYDRIC

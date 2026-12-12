@@ -377,3 +377,12 @@ Body:
       bonus bMaxHPrate,8;
       bonus bDef,3;
       bonus2 bSubEle,Ele_Water,10;
+  - Combos:
+      - Combo:
+          - Tomb_Legionnaire_Card
+          - Bone_Archer_Card
+          - Tomb_Wraith_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10;

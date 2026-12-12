@@ -3934,6 +3934,120 @@ Body:
       bonus bStr,3;
       bonus2 bAddEle,Ele_Water,30;
       bonus2 bAddEff,Eff_Stun,1000;
+  - Id: 4944
+    AegisName: Tomb_Legionnaire_Card
+    Name: Tomb Legionnaire Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bMaxHP,200;
+      bonus2 bSubRace,RC_Undead,10;
+  - Id: 4945
+    AegisName: Bone_Archer_Card
+    Name: Bone Archer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,10;
+      bonus bDex,2;
+      bonus bAgi,1;
+  - Id: 4946
+    AegisName: Burial_Doll_Card
+    Name: Burial Doll Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bDex,2;
+      bonus bMaxSP,100;
+  - Id: 4947
+    AegisName: Obelisk_Golem_Card
+    Name: Obelisk Golem Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus bVit,2;
+      bonus2 bSubEle,Ele_Earth,10;
+  - Id: 4948
+    AegisName: Tomb_Wraith_Card
+    Name: Tomb Wraith Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Curse,10000;
+      bonus bInt,2;
+      bonus bMaxSPrate,5;
+  - Id: 4949
+    AegisName: Tomb_Charger_Card
+    Name: Tomb Charger Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee,5;
+      bonus2 bSubEle,Ele_Dark,15;
+  - Id: 4950
+    AegisName: Gorgon_Card
+    Name: Gorgon Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,15;
+      bonus2 bAddEff,Eff_Stone,1000;
+      bonus2 bAddRace,RC_DemiHuman,15;
+  - Id: 4951
+    AegisName: Royal_Guard_Card
+    Name: Royal Guard Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bShortWeaponDamageReturn,15;
+      bonus2 bSubRace,RC_DemiHuman,15;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
