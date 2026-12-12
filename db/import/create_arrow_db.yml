@@ -332,3 +332,15 @@ Body:
     Make:
       - Item: Arrow_Of_Shadow
         Amount: 25
+  - Source: Blessed_Salt
+    Make:
+      - Item: Holy_Arrow
+        Amount: 10
+  - Source: Rime_Fur
+    Make:
+      - Item: Freezing_Arrow
+        Amount: 15
+  - Source: Blotted_Hymnal
+    Make:
+      - Item: Silence_Arrow
+        Amount: 20

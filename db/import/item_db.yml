@@ -1901,6 +1901,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Drowned Isle materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60126
+    AegisName: Blessed_Salt
+    Name: Blessed Salt
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60127
+    AegisName: Rime_Fur
+    Name: Rime Fur
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60128
+    AegisName: Blotted_Hymnal
+    Name: Blotted Hymnal
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

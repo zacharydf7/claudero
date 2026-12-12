@@ -8341,6 +8341,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60126] = {
+		unidentifiedDisplayName = "Blessed Salt",
+		unidentifiedResourceName = "별의가루",
+		unidentifiedDescriptionName = { "Coarse salt the drowned order blessed for its rites. Drowned Pilgrims carry pouches of it, and Drowned Gunners still pack it with their shot.", "Arrow Crafting: 10 Holy Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Blessed Salt",
+		identifiedResourceName = "별의가루",
+		identifiedDescriptionName = { "Coarse salt the drowned order blessed for its rites. Drowned Pilgrims carry pouches of it, and Drowned Gunners still pack it with their shot.", "Arrow Crafting: 10 Holy Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60127] = {
+		unidentifiedDisplayName = "Rime Fur",
+		unidentifiedResourceName = "모피",
+		unidentifiedDescriptionName = { "Fur stiff with salty frost. Brine Whelps shed it on the rocks, and Tyrant's Hounds leave whole tufts behind.", "Arrow Crafting: 15 Frozen Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rime Fur",
+		identifiedResourceName = "모피",
+		identifiedDescriptionName = { "Fur stiff with salty frost. Brine Whelps shed it on the rocks, and Tyrant's Hounds leave whole tufts behind.", "Arrow Crafting: 15 Frozen Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60128] = {
+		unidentifiedDisplayName = "Blotted Hymnal",
+		unidentifiedResourceName = "낡은책장",
+		unidentifiedDescriptionName = { "A hymnal page with every verse scrubbed away. Hymnless Acolytes tear the pages from their books, and Faithless Templars carry them off to burn.", "Arrow Crafting: 20 Silence Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Blotted Hymnal",
+		identifiedResourceName = "낡은책장",
+		identifiedDescriptionName = { "A hymnal page with every verse scrubbed away. Hymnless Acolytes tear the pages from their books, and Faithless Templars carry them off to burn.", "Arrow Crafting: 20 Silence Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

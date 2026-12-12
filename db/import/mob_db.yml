@@ -16006,6 +16006,8 @@ Body:
         Rate: 100
       - Item: Rosary
         Rate: 5
+      - Item: Blessed_Salt
+        Rate: 3000
       - Item: Drowned_Pilgrim_Card
         Rate: 1
         StealProtected: true
@@ -16050,6 +16052,8 @@ Body:
         Rate: 80
       - Item: Bible
         Rate: 5
+      - Item: Blotted_Hymnal
+        Rate: 3000
       - Item: Hymnless_Acolyte_Card
         Rate: 1
         StealProtected: true
@@ -16182,6 +16186,8 @@ Body:
         Rate: 150
       - Item: Muffler_
         Rate: 5
+      - Item: Rime_Fur
+        Rate: 3000
       - Item: Brine_Whelp_Card
         Rate: 1
         StealProtected: true
@@ -16226,6 +16232,8 @@ Body:
         Rate: 80
       - Item: Boots_
         Rate: 5
+      - Item: Blessed_Salt
+        Rate: 1500
       - Item: Drowned_Gunner_Card
         Rate: 1
         StealProtected: true
@@ -16270,6 +16278,8 @@ Body:
         Rate: 150
       - Item: Full_Plate_Armor_
         Rate: 3
+      - Item: Blotted_Hymnal
+        Rate: 1500
       - Item: Faithless_Templar_Card
         Rate: 1
         StealProtected: true
@@ -16314,6 +16324,8 @@ Body:
         Rate: 100
       - Item: Hood_
         Rate: 3
+      - Item: Rime_Fur
+        Rate: 1500
       - Item: Tyrants_Hound_Card
         Rate: 1
         StealProtected: true
