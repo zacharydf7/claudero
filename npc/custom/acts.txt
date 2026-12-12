@@ -348,3 +348,90 @@ function	script	F_QuestRoom	{
 	}
 	return checkweight(.@heaviest, 1);
 }
+
+// @act {<act>}: how far the player has come in an act: the one they're in, or the act they name. Waypoints, map stars,
+// the monsters of the act's areas in the bestiary (those that live in no other act's areas) and its quests, with an
+// overall percentage complete.
+-	script	Act Progress	-1,{
+	end;
+
+OnInit:
+	bindatcmd "act", strnpcinfo(3) + "::OnCommand";
+	// Each act's main quests count up from 90001 (90101 for Act 2, and so on) and its side quests from 91001 (92001 for
+	// Act 2). The counts below say how many of each there are, and deploy/test_act_quests.py checks them against
+	// db/import/quest_db.yml.
+	setarray .Main[1], 4, 4, 4, 4, 4;
+	setarray .Side[1], 17, 8, 8, 8, 8;
+	end;
+
+OnCommand:
+	.@act = atoi(.@atcmd_parameters$[0]);
+	if (.@act < 1 || .@act > $@Acts) {
+		.@map$ = strcharinfo(3);
+		.@act = charat(.@map$, 0) == "a" && charat(.@map$, 2) == "_" ? atoi(charat(.@map$, 1)) : 0;
+	}
+	if (.@act < 1 || .@act > $@Acts) {
+		message strcharinfo(0), "Use @act <1 to " + $@Acts + ">, or use it on an act's map.";
+		end;
+	}
+	freeloop(1);	// the bestiary and star loops take more steps than the runaway-loop guard allows
+	.@wp = callfunc("F_BitCount", getd("#A" + .@act + "Waypoints"));
+	.@wps = getarraysize(getd("$@A" + .@act + "WaypointMaps$"));
+	for (.@m = 0; .@m < getarraysize($@StarMaps$); .@m++) {
+		if ($@StarRegion[.@m] == .@act) {
+			.@stars += callfunc("F_BitCount", callfunc("F_StarAll", .@m));
+			.@got += callfunc("F_BitCount", callfunc("F_StarGot", .@m));
+		}
+	}
+	// Each act's own monsters (those in no other act's areas) depend only on spawn data, so the lists are built once,
+	// on the first call.
+	if (!.Built) {
+		// Every act's areas: its maps with monsters (a level range), not its camp or its rifts.
+		for (.@a = 1; .@a <= $@Acts; .@a++) {
+			for (.@m = 0; .@m < getarraysize(getd("$@A" + .@a + "Maps$")); .@m++) {
+				if (getd("$@A" + .@a + "MinLevel[" + .@m + "]")) {
+					.@area$[.@n] = " " + getd("$@A" + .@a + "Maps$[" + .@m + "]") + " ";
+					.@areaAct[.@n] = .@a;
+					.@n++;
+				}
+			}
+		}
+		// .@only ends as the one act whose areas the monster lives in, 0 for none and -1 for more than one.
+		for (.@i = 0; .@i < getarraysize($@BestMobs); .@i++) {
+			.@mob = $@BestMobs[.@i];
+			.@only = 0;
+			for (.@k = 0; .@k < .@n; .@k++) {
+				if (compare($@BestMaps$[.@mob], .@area$[.@k]))
+					.@only = .@only == 0 || .@only == .@areaAct[.@k] ? .@areaAct[.@k] : -1;
+			}
+			if (.@only > 0) {
+				setd ".A" + .@only + "Mobs[" + .Mobs[.@only] + "]", .@mob;
+				.Mobs[.@only]++;
+			}
+		}
+		.Built = 1;
+	}
+	.@mobs = .Mobs[.@act];
+	for (.@i = 0; .@i < .@mobs; .@i++) {
+		.@mob = getd(".A" + .@act + "Mobs[" + .@i + "]");
+		.@tier = callfunc("F_BestTier", .@mob, #BestKill[.@mob]);
+		.@seen += .@tier > 0;
+		.@mastered += .@tier >= 3;
+	}
+	for (.@q = 1; .@q <= .Main[.@act]; .@q++)
+		.@main += checkquest(90000 + (.@act - 1) * 100 + .@q) == 2;
+	// Side quest 5 is the daily bounty, which the Bounty Board erases and sets again for each new bounty; it counts as
+	// done once the first one is handed in.
+	for (.@q = 1; .@q <= .Side[.@act]; .@q++)
+		.@side += checkquest((90 + .@act) * 1000 + .@q) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay");
+	.@done = .@wp + .@got + .@seen + .@main + .@side;
+	.@all = .@wps + .@stars + .@mobs + .Main[.@act] + .Side[.@act];
+	mes "[Act " + .@act + "]";
+	mes "Waypoints: " + .@wp + " of " + .@wps;
+	mes "Map stars: " + .@got + " of " + .@stars;
+	mes "Monsters only in this act: " + .@seen + " of " + .@mobs + " discovered, " + .@mastered + " mastered";
+	mes "Act quests: " + .@main + " of " + .Main[.@act];
+	mes "Side quests: " + .@side + " of " + .Side[.@act];
+	mes "In all: " + (.@done * 100 / .@all) + "%";
+	close;
+}
