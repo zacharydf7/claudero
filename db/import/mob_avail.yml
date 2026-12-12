@@ -582,3 +582,8 @@ Body:
     Sprite: METALLER
   - Mob: A2_IRONCLAW_SCORPION
     Sprite: IRON_FIST
+  # The Burrow's rare monsters (mob_db.yml).
+  - Mob: A2_CRIMSON_MOTH
+    Sprite: BLOOD_BUTTERFLY
+  - Mob: A2_BROODMAW
+    Sprite: UNGOLIANT

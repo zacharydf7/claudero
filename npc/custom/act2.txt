@@ -149,11 +149,15 @@ a2_hive01,0,0	monster	Burrow Roller	31201,30
 a2_hive01,0,0	monster	Hive Drone	31202,25
 a2_hive01,0,0	monster	Brood Pupa	31203,10
 a2_hive01,0,0	monster	Glowback Beetle	31204,20
+// A rare one on each floor respawns slowly: the Crimson Moth every 20 to 30 minutes on the first and the
+// Broodmaw every 30 to 50 on the second.
+a2_hive01,0,0	monster	Crimson Moth	31208,1,1200000,600000
 a2_hive02,0,0	monster	Burrow Roller	31201,15
 a2_hive02,0,0	monster	Glowback Beetle	31204,15
 a2_hive02,0,0	monster	Chitin Thief	31205,20
 a2_hive02,0,0	monster	Hive Soldier	31206,20
 a2_hive02,0,0	monster	Ironclaw Scorpion	31207,15
+a2_hive02,0,0	monster	Broodmaw	31209,1,1800000,1200000
 a2_hive02,219,34,10,6	monster	Hive Mother	31004,1,600000,300000
 
 // Windswept Wastes (41-46)

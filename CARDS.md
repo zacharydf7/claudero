@@ -619,6 +619,9 @@ Sunscorch Flats, and the other acts follow.
 | Chitin Thief | The Burrow | Footgear | AGI +2; LUK +3; FLEE +8 |
 | Hive Soldier | The Burrow | Weapon | Damage against Earth monsters +15%; ATK +10 |
 | Ironclaw Scorpion (chase) | The Burrow | Armor | STR +3; VIT +3; DEF +5; Damage taken from Insect monsters -10% |
+| Crimson Moth | The Burrow | Garment | INT +3; Immune to Sleep; Damage taken from Wind attacks -20% |
+| Broodmaw | The Burrow | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -25% |
+| Hive Mother | The Burrow | Accessory | All stats +2; Damage taken from Insect monsters -15%; Damage against Insect monsters +15% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

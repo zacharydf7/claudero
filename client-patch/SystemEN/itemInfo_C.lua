@@ -16875,4 +16875,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4919] = {
+		unidentifiedDisplayName = "Crimson Moth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Immune to Sleep", "Damage taken from Wind attacks -20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Crimson Moth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Immune to Sleep", "Damage taken from Wind attacks -20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4920] = {
+		unidentifiedDisplayName = "Broodmaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +4", "Max HP +10%", "Damage taken from Poison attacks -25%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Broodmaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +4", "Max HP +10%", "Damage taken from Poison attacks -25%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4921] = {
+		unidentifiedDisplayName = "Hive Mother Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +2", "Damage taken from Insect monsters -15%", "Damage against Insect monsters +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hive Mother Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +2", "Damage taken from Insect monsters -15%", "Damage against Insect monsters +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

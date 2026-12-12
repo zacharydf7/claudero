@@ -2091,6 +2091,9 @@ Body:
         Rate: 800
       - Item: Old_Blue_Box
         Rate: 400
+      - Item: Hive_Mother_Card
+        Rate: 1
+        StealProtected: true
   # Old Sawtooth, the Alligator a player on the Poisoned Spring quest draws out at the Mirage Oasis.
   - Id: 31005
     AegisName: A2_SAWTOOTH
@@ -10730,5 +10733,92 @@ Body:
       - Item: Iron_Stinger
         Rate: 3000
       - Item: Ironclaw_Scorpion_Card
+        Rate: 1
+        StealProtected: true
+  # The Burrow's rare monsters (npc/custom/act2.txt). The Crimson Moth puts its prey to sleep, casts Lightning
+  # Bolt and calls Hive Drones at half HP; the Broodmaw poisons, pierces armor and calls Burrow Rollers at
+  # half HP (mob_skill_db.txt).
+  - Id: 31208
+    AegisName: A2_CRIMSON_MOTH
+    Name: Crimson Moth
+    Level: 45
+    Hp: 10000
+    BaseExp: 2300
+    JobExp: 2400
+    Attack: 320
+    Attack2: 400
+    Defense: 15
+    MagicDefense: 30
+    Str: 1
+    Agi: 48
+    Vit: 11
+    Int: 45
+    Dex: 70
+    Luk: 12
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 145
+    AttackDelay: 1400
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Powder_Of_Butterfly
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Silk_Robe_
+        Rate: 50
+      - Item: Crimson_Moth_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31209
+    AegisName: A2_BROODMAW
+    Name: Broodmaw
+    Level: 47
+    Hp: 11500
+    BaseExp: 2600
+    JobExp: 2760
+    Attack: 360
+    Attack2: 450
+    Defense: 25
+    MagicDefense: 15
+    Str: 22
+    Agi: 35
+    Vit: 39
+    Int: 17
+    Dex: 70
+    Luk: 29
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 350
+    AttackDelay: 1500
+    AttackMotion: 576
+    ClientAttackMotion: 240
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Spiderweb
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Bark_Shorts
+        Rate: 50
+      - Item: Broodmaw_Card
         Rate: 1
         StealProtected: true

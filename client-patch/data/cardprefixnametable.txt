@@ -1750,3 +1750,6 @@
 4916#Thieving#
 4917#Soldierly#
 4918#Ironclad#
+4919#Crimson#
+4920#Broodmaw#
+4921#Matronly#

@@ -616,3 +616,12 @@
 31207,Ironclaw Scorpion@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31207,Ironclaw Scorpion@NPC_STUNATTACK,angry,179,2,500,0,5000,yes,target,always,0,,,,,,,
 31207,Ironclaw Scorpion@NPC_PIERCINGATT,attack,158,1,500,0,5000,yes,target,always,0,,,,,,,
+// The Burrow's rare monsters (npc/custom/act2.txt).
+31208,Crimson Moth@NPC_SLEEPATTACK,attack,182,2,1000,0,5000,yes,target,always,0,,,,,,,
+31208,Crimson Moth@NPC_SLEEPATTACK,angry,182,2,1000,0,5000,yes,target,always,0,,,,,,,
+31208,Crimson Moth@MG_LIGHTNINGBOLT,attack,20,3,1000,1000,5000,yes,target,always,0,,,,,,,
+31208,Crimson Moth@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31202,,,,,,
+31209,Broodmaw@NPC_POISON,attack,176,3,1000,0,5000,yes,target,always,0,,,,,,,
+31209,Broodmaw@NPC_POISON,angry,176,3,1000,0,5000,yes,target,always,0,,,,,,,
+31209,Broodmaw@NPC_PIERCINGATT,attack,158,2,500,0,5000,yes,target,always,0,,,,,,,
+31209,Broodmaw@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31201,,,,,,

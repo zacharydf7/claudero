@@ -432,7 +432,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Rollers, Glowbacks, Thieves, Soldiers and Ironclaws. The Glowback Beetle and Ironclaw Scorpion cards are the
   Burrow's chase cards, and the Burrow Roller, Hive Drone and Hive Soldier cards make the Hive Guard set. The Hive
   Mother now hatches Burrow Rollers. The Burrow's monsters also drop Glow Ichor, Hive Wax and Iron Stingers, which
-  Arrow Crafting turns into Flash Arrows, Silence Arrows and Oridecon Arrows.
+  Arrow Crafting turns into Flash Arrows, Silence Arrows and Oridecon Arrows. Two rare monsters respawn slowly: the
+  Crimson Moth on the first floor every 20 to 30 minutes and the Broodmaw on the second every 30 to 50. The Crimson
+  Moth puts its prey to sleep, casts Lightning Bolt and calls Hive Drones at half HP, and the Broodmaw poisons,
+  pierces armor and calls Burrow Rollers at half HP. Each has a card of its own, and so does the Hive Mother now.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the
