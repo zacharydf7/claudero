@@ -164,3 +164,15 @@ Body:
     Make:
       - Item: Stun_Arrow
         Amount: 10
+  - Source: Glow_Ichor
+    Make:
+      - Item: Flash_Arrow
+        Amount: 10
+  - Source: Hive_Wax
+    Make:
+      - Item: Silence_Arrow
+        Amount: 10
+  - Source: Iron_Stinger
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 5

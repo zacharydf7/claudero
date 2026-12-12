@@ -1551,6 +1551,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Burrow's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60084
+    AegisName: Glow_Ichor
+    Name: Glow Ichor
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60085
+    AegisName: Hive_Wax
+    Name: Hive Wax
+    Type: Etc
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60086
+    AegisName: Iron_Stinger
+    Name: Iron Stinger
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

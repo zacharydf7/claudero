@@ -10488,6 +10488,8 @@ Body:
         Rate: 2500
       - Item: Wing_Of_Fly
         Rate: 300
+      - Item: Hive_Wax
+        Rate: 3000
       - Item: Hive_Drone_Card
         Rate: 1
         StealProtected: true
@@ -10533,6 +10535,8 @@ Body:
         Rate: 30
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Hive_Wax
+        Rate: 1500
       - Item: Brood_Pupa_Card
         Rate: 1
         StealProtected: true
@@ -10579,6 +10583,8 @@ Body:
         Rate: 50
       - Item: Elunium_Stone
         Rate: 80
+      - Item: Glow_Ichor
+        Rate: 3000
       - Item: Glowback_Beetle_Card
         Rate: 1
         StealProtected: true
@@ -10625,6 +10631,8 @@ Body:
         Rate: 100
       - Item: Katar
         Rate: 5
+      - Item: Glow_Ichor
+        Rate: 1500
       - Item: Chitin_Thief_Card
         Rate: 1
         StealProtected: true
@@ -10671,6 +10679,8 @@ Body:
         Rate: 120
       - Item: Singing_Plant
         Rate: 20
+      - Item: Iron_Stinger
+        Rate: 1500
       - Item: Hive_Soldier_Card
         Rate: 1
         StealProtected: true
@@ -10717,6 +10727,8 @@ Body:
         Rate: 150
       - Item: Oridecon_Stone
         Rate: 150
+      - Item: Iron_Stinger
+        Rate: 3000
       - Item: Ironclaw_Scorpion_Card
         Rate: 1
         StealProtected: true

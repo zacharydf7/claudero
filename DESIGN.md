@@ -431,7 +431,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Ironclaw Scorpions that stun. The first floor has the Rollers, Drones, Pupae and Glowbacks, and the second the
   Rollers, Glowbacks, Thieves, Soldiers and Ironclaws. The Glowback Beetle and Ironclaw Scorpion cards are the
   Burrow's chase cards, and the Burrow Roller, Hive Drone and Hive Soldier cards make the Hive Guard set. The Hive
-  Mother now hatches Burrow Rollers.
+  Mother now hatches Burrow Rollers. The Burrow's monsters also drop Glow Ichor, Hive Wax and Iron Stingers, which
+  Arrow Crafting turns into Flash Arrows, Silence Arrows and Oridecon Arrows.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

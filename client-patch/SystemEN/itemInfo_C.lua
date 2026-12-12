@@ -6834,6 +6834,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60084] = {
+		unidentifiedDisplayName = "Glow Ichor",
+		unidentifiedResourceName = "Çü±¤¾×Ã¼",
+		unidentifiedDescriptionName = { "Bright fluid from a Glowback Beetle's lamp. It keeps glowing for days in a jar.", "Arrow Crafting: 10 Flash Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Glow Ichor",
+		identifiedResourceName = "Çü±¤¾×Ã¼",
+		identifiedDescriptionName = { "Bright fluid from a Glowback Beetle's lamp. It keeps glowing for days in a jar.", "Arrow Crafting: 10 Flash Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60085] = {
+		unidentifiedDisplayName = "Hive Wax",
+		unidentifiedResourceName = "·Î¾âÁ¦¸®",
+		unidentifiedDescriptionName = { "Pale wax from the Burrow's brood cells. The Hive Drones build with it and the Brood Pupae sleep in it.", "Arrow Crafting: 10 Silence Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hive Wax",
+		identifiedResourceName = "·Î¾âÁ¦¸®",
+		identifiedDescriptionName = { "Pale wax from the Burrow's brood cells. The Hive Drones build with it and the Brood Pupae sleep in it.", "Arrow Crafting: 10 Silence Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60086] = {
+		unidentifiedDisplayName = "Iron Stinger",
+		unidentifiedResourceName = "°­Ã¶Àü°¥ÀÇ²¿¸®",
+		unidentifiedDescriptionName = { "A stinger as hard as forged iron, from an Ironclaw Scorpion or a Hive Soldier.", "Arrow Crafting: 5 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Iron Stinger",
+		identifiedResourceName = "°­Ã¶Àü°¥ÀÇ²¿¸®",
+		identifiedDescriptionName = { "A stinger as hard as forged iron, from an Ironclaw Scorpion or a Hive Soldier.", "Arrow Crafting: 5 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
