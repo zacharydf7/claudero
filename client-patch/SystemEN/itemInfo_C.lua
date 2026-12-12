@@ -107,10 +107,10 @@ tbl_custom = {
 	},
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
-		unidentifiedResourceName = "별의가루",
+		unidentifiedResourceName = "빛나는수정",
 		unidentifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in Hunter's Rest trades it for crafting shards.", "Weight:^009900 0^000000" },
 		identifiedDisplayName = "Shard Dust",
-		identifiedResourceName = "별의가루",
+		identifiedResourceName = "빛나는수정",
 		identifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager in Hunter's Rest trades it for crafting shards.", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 0,

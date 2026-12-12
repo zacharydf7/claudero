@@ -874,9 +874,9 @@ Body:
     Script: |
       bonus bStr,1;
       bonus2 bGetZenyNum,300,20;
-  # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPCs
-  # pay little for them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar of
-  # light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
+  # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
+  # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
+  # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
   - Id: 60001
     AegisName: Awakening_Shard
     Name: Awakening Shard
@@ -885,6 +885,8 @@ Body:
     Weight: 1
     Flags:
       DropEffect: BLUE_PILLAR
+    Trade:
+      NoSell: true
   - Id: 60002
     AegisName: Growth_Shard
     Name: Growth Shard
@@ -893,6 +895,8 @@ Body:
     Weight: 1
     Flags:
       DropEffect: GREEN_PILLAR
+    Trade:
+      NoSell: true
   - Id: 60003
     AegisName: Ascension_Shard
     Name: Ascension Shard
@@ -901,6 +905,8 @@ Body:
     Weight: 1
     Flags:
       DropEffect: GREEN_PILLAR
+    Trade:
+      NoSell: true
   - Id: 60004
     AegisName: Turmoil_Shard
     Name: Turmoil Shard
@@ -909,6 +915,8 @@ Body:
     Weight: 1
     Flags:
       DropEffect: GREEN_PILLAR
+    Trade:
+      NoSell: true
   - Id: 60005
     AegisName: Radiant_Shard
     Name: Radiant Shard
@@ -917,6 +925,8 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
   - Id: 60007
     AegisName: Corruption_Shard
     Name: Corruption Shard
@@ -925,6 +935,8 @@ Body:
     Weight: 1
     Flags:
       DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
   - Id: 60008
     AegisName: Socket_Shard
     Name: Socket Shard
@@ -933,13 +945,18 @@ Body:
     Weight: 1
     Flags:
       DropEffect: GREEN_PILLAR
-  # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards.
+    Trade:
+      NoSell: true
+  # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards. NPC shops don't
+  # buy it.
   - Id: 60006
     AegisName: Shard_Dust
     Name: Shard Dust
     Type: Etc
     Buy: 10
     Weight: 0
+    Trade:
+      NoSell: true
 
   # Health and Mana Potions, dropped by npc/custom/loot.txt in sizes that grow with the monster's level, in place of the
   # official potions (Blue Potions especially), so drops don't flood the market. NPCs pay little for them. Client names

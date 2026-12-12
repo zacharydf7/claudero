@@ -130,7 +130,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
   Results are random, but for zeny the Artificer can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,
   so the more a player chases one perfect piece, the more zeny it drains.
-- Shards are also the currency between players, so NPCs pay little for them.
+- Shards are also the currency between players, so NPC shops don't buy them or Shard Dust.
 - The Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble on any item, uniques, set items and fused
   weapons included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its
   range (20%), every bonus rerolled (10%) or a curse (10%). Its line takes the item's fifth bonus slot, shows in the
