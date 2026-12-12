@@ -9045,6 +9045,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60172] = {
+		unidentifiedDisplayName = "Hatchling Tooth",
+		unidentifiedResourceName = "제노크의이빨",
+		unidentifiedDescriptionName = { "A baby tooth shed by a Roost Wyrmling, already harder than steel. Goldscale Drakes hoard them in their nests.", "Arrow Crafting: 35 Steel Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hatchling Tooth",
+		identifiedResourceName = "제노크의이빨",
+		identifiedDescriptionName = { "A baby tooth shed by a Roost Wyrmling, already harder than steel. Goldscale Drakes hoard them in their nests.", "Arrow Crafting: 35 Steel Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60173] = {
+		unidentifiedDisplayName = "Goldscale Pearl",
+		unidentifiedResourceName = "용의보주_황",
+		unidentifiedDescriptionName = { "A warm golden pearl that a Goldscale Drake keeps under its tongue. Roost Tyrants take them by force.", "Arrow Crafting: 20 Holy Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Goldscale Pearl",
+		identifiedResourceName = "용의보주_황",
+		identifiedDescriptionName = { "A warm golden pearl that a Goldscale Drake keeps under its tongue. Roost Tyrants take them by force.", "Arrow Crafting: 20 Holy Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60174] = {
+		unidentifiedDisplayName = "Tyrant Scale",
+		unidentifiedResourceName = "화룡의비늘조각",
+		unidentifiedDescriptionName = { "A red scale from a Roost Tyrant's throat, still hot from its fire.", "Arrow Crafting: 20 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tyrant Scale",
+		identifiedResourceName = "화룡의비늘조각",
+		identifiedDescriptionName = { "A red scale from a Roost Tyrant's throat, still hot from its fire.", "Arrow Crafting: 20 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

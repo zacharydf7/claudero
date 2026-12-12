@@ -829,7 +829,8 @@ to the next, so a new player always knows where to go and never has to look up a
   and Goldscale Drakes on the second strike with holy power and stun. Roost Tyrants spawn in smaller numbers on the
   second floor and drop the Roost's chase card; they cast Magnum Break and Fire Ball. The Roost Drake, Venom Wyrm and
   Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these monsters dropped before still drop in
-  the rifts.
+  the rifts. The Roost's own monsters also drop Hatchling Teeth, Goldscale Pearls and Tyrant Scales, which Arrow
+  Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows.
 
 ## Events
 

@@ -19335,6 +19335,8 @@ Body:
         Rate: 200
       - Item: Dragon's_Skin
         Rate: 100
+      - Item: Hatchling_Tooth
+        Rate: 3000
       - Item: Roost_Wyrmling_Card
         Rate: 1
         StealProtected: true
@@ -19379,6 +19381,10 @@ Body:
         Rate: 30
       - Item: Inverse_Scale
         Rate: 5
+      - Item: Hatchling_Tooth
+        Rate: 1500
+      - Item: Goldscale_Pearl
+        Rate: 3000
       - Item: Goldscale_Drake_Card
         Rate: 1
         StealProtected: true
@@ -19423,6 +19429,10 @@ Body:
         Rate: 50
       - Item: Dragon_Breath
         Rate: 20
+      - Item: Goldscale_Pearl
+        Rate: 1500
+      - Item: Tyrant_Scale
+        Rate: 3000
       - Item: Roost_Tyrant_Card
         Rate: 1
         StealProtected: true

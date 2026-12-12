@@ -464,3 +464,15 @@ Body:
     Make:
       - Item: Incisive_Arrow
         Amount: 35
+  - Source: Hatchling_Tooth
+    Make:
+      - Item: Steel_Arrow
+        Amount: 35
+  - Source: Goldscale_Pearl
+    Make:
+      - Item: Holy_Arrow
+        Amount: 20
+  - Source: Tyrant_Scale
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 20

@@ -2197,6 +2197,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Wyrm's Roost materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60172
+    AegisName: Hatchling_Tooth
+    Name: Hatchling Tooth
+    Type: Etc
+    Buy: 1020
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60173
+    AegisName: Goldscale_Pearl
+    Name: Goldscale Pearl
+    Type: Etc
+    Buy: 940
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60174
+    AegisName: Tyrant_Scale
+    Name: Tyrant Scale
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
