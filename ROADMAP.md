@@ -9,14 +9,10 @@ item on the board.
   map, starting with Act 1.
 - New system ideas (#44): folding them into the design notes, then a random encounter system that replaces some of
   the existing rare spawns.
-- Fewer NPCs (#44): one crafter per camp who handles every gear action, one NPC per act for instances and rifts, and one
-  place per area for its side quests, so the maps feel less crowded before anything new is added to them.
+- Acts 2 to 5, in order: the same treatment Act 1 got, with their cards, crypt-style dungeon content, side quests and
+  fewer NPCs, starting with Act 2's Sunscorch Flats.
 
 ## Next
 
-- Power Level, phase 1 (#45): a number for how strong a character is, from level and gear, with a command that breaks
-  it down, a line on each area's banner and a column on the portal's character list.
-- Acts 2 to 5, in order: the same treatment Act 1 got, with their cards, crypt-style dungeon content, side quests,
-  fewer NPCs and a recommended power for each area.
 - Phase 1 of the new systems (#44), after the encounter system: combat shrines, cursed chests and mimics, kill streaks
   and session summaries, and monster hunt chains.
