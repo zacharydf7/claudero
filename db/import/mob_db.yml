@@ -5044,8 +5044,8 @@ Body:
   # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
   # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml). They drop the event's own things
   # (item_db.yml): Candy Canes, a card of their own, materials for the Workshop Elf, a few of her treats and one or two
-  # of the event's uniques (deploy/uniques/spec.py), each 1% of the time. Of the originals' drops only the gift boxes
-  # are left.
+  # of the event's uniques (deploy/uniques/spec.py), each 1% of the time. Some drop the event's Christmas Present now
+  # and then, in place of the originals' gift boxes.
   - Id: 31056
     AegisName: XM_SNOWDROP_JELLY
     Name: Snowdrop Jelly
@@ -5127,7 +5127,7 @@ Body:
         Rate: 100
       - Item: Sleighrunner_Boots
         Rate: 50
-      - Item: Gift_Box
+      - Item: Christmas_Present
         Rate: 10
       - Item: Present_Thief_Card
         Rate: 2
@@ -5259,7 +5259,7 @@ Body:
         Rate: 100
       - Item: Gingersnap_Cap
         Rate: 50
-      - Item: Gift_Box
+      - Item: Christmas_Present
         Rate: 5
       - Item: Frosted_Cookie_Card
         Rate: 2
@@ -5303,7 +5303,7 @@ Body:
         Rate: 1000
       - Item: Mistletoe_Ring
         Rate: 50
-      - Item: Old_Blue_Box
+      - Item: Christmas_Present
         Rate: 20
       - Item: Jack_In_The_Box_Card
         Rate: 2
@@ -5441,7 +5441,7 @@ Body:
         Rate: 10000
       - Item: Icicle_Shiv
         Rate: 1000
-      - Item: Old_Blue_Box
+      - Item: Christmas_Present
         Rate: 500
       - Item: Blizzard_Knight_Card
         Rate: 20
@@ -5483,10 +5483,8 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Old_Violet_Box
-        Rate: 1000
-      - Item: Gift_Box
-        Rate: 5000
+      - Item: Christmas_Present
+        Rate: 5500
     Drops:
       - Item: Krampuss_Bell
         Rate: 1000
@@ -5504,7 +5502,7 @@ Body:
         Rate: 10000
       - Item: Sleighrunner_Boots
         Rate: 1000
-      - Item: Old_Blue_Box
+      - Item: Christmas_Present
         Rate: 1500
       - Item: Krampus_Card
         Rate: 10

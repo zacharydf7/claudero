@@ -302,10 +302,15 @@ function	script	F_StarKeys	{
 // materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Each can also hold
 // uniques and set pieces whose minimum monster level the map's strongest monster meets (F_ChaseItem in loot.txt):
 // Bronze a 3% chance of Tier 1, Silver 5% of Tier 1 and 3% of Tier 2, and Gold 5% of Tier 2, 2% of Tier 3 and 0.2% of
-// Tier 4. Set pieces get a separate roll at the Loot NPC's .SetRate percent of the chance.
+// Tier 4. Set pieces get a separate roll at the Loot NPC's .SetRate percent of the chance. The Christmas event's
+// hunting maps give the event's own loot instead (F_XmasChest in christmas.txt).
 S_Loot:
 	.@i = getarg(0);
 	.@tier = getarg(1);
+	if (callfunc("F_XmasMap", $@StarMaps$[.@i])) {
+		callfunc "F_XmasChest";
+		return;
+	}
 	explode(.@ids$, $@StarMobs$[.@i], " ");
 	.@n = getarraysize(.@ids$);
 	for (.@m = 0; .@m < .@n; .@m++) {

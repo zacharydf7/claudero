@@ -159,6 +159,13 @@ S_Roll:
 		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + callfunc("F_StarFind");
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
+	// The Christmas event's hunting maps (christmas.txt) give only the event's own loot (F_XmasLoot) and chest keys.
+	if (callfunc("F_XmasMap", strcharinfo(3))) {
+		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
+		callfunc "F_XmasLoot", .@mob, .@elite, .@findboost, .@chaseboost * (100 + .@itemfind) / 100, .@x, .@y;
+		return;
+	}
+
 	// Coinsplitter doubles the chance of coins.
 	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
 		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,

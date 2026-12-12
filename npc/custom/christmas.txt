@@ -2,15 +2,18 @@
 //= A December event for about levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie in
 //= December, and the one in Lutie rides back, all year round, to any camp the account has opened, so nobody gets stuck.
 //= In December, Santa Claus gives four quests, hands out a daily present and trades the candy canes every event monster
-//= drops for costume hats, gift boxes and the event's uniques. Krampus, at the bottom of the Toy Factory, drops his
-//= Bell, a unique, and always two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a few
-//= kills. The event has six more uniques of its own (deploy/uniques/spec.py), which its monsters drop, the rare ones
-//= and the bosses more often, and which Santa gives for his second and third quests. The event's quest kills count for
-//= the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts double in December
-//= and gives two of the event's uniques. The event monsters drop materials of the event's own, which the Workshop Elf
-//= by Santa makes into treats and gear, also in December only. Two rare monsters respawn slowly: the Wicked Snowman on
-//= the snowfield and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight or Krampus earns
-//= a trophy in the Guild Hall (hall.txt).
+//= drops for costume hats, Christmas Presents and the event's uniques. Krampus, at the bottom of the Toy Factory, drops
+//= his Bell, a unique, and always two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a
+//= few kills. The event has six more uniques of its own (deploy/uniques/spec.py), which its monsters drop, the rare
+//= ones and the bosses more often, and which Santa gives for his second and third quests. The event's quest kills count
+//= for the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts double in
+//= December and gives two of the event's uniques. The event monsters drop materials of the event's own, which the
+//= Workshop Elf by Santa makes into treats and gear, also in December only. Two rare monsters respawn slowly: the
+//= Wicked Snowman on the snowfield and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight
+//= or Krampus earns a trophy in the Guild Hall (hall.txt). Besides the Map Stars keys every map drops, everything the
+//= event's monsters, quests and chests give is its own: the Christmas Present (F_XmasPresent) holds only the event's
+//= things, and on its hunting maps the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt) come from
+//= F_XmasLoot and F_XmasChest below.
 //=
 //= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
 //= the monsters are clones in db/import/mob_db.yml, each with a card of its own (db/import/item_db.yml), and the
@@ -176,14 +179,14 @@ xm_town,150,135,4	script	Santa Claus#xm	4_M_SANTA,{
 				next;
 				break;
 			}
-			if (!checkweight(60016, 10, 644, 1)) {
+			if (!checkweight(60016, 10, 60069, 1)) {
 				mes "Your bag's too full for a present. Make some room first.";
 				next;
 				break;
 			}
 			#XmasPresent = gettime(DT_YYYYMMDD);
 			getitem 60016, 10;	// Candy Cane
-			getitem 644, 1;	// Gift Box
+			getitem 60069, 1;	// Christmas Present
 			mes "Here's today's. One present a day for every helper's household, that's the rule.";
 			next;
 			break;
@@ -274,12 +277,12 @@ S_Reward:
 	}
 	return;
 
-// S_Shop: trades candy canes for costume hats, the event's uniques and gift boxes.
+// S_Shop: trades candy canes for costume hats, the event's uniques and Christmas Presents.
 S_Shop:
-	setarray .@items, 60018, 60019, 60020, 0, 644;
+	setarray .@items, 60018, 60019, 60020, 0, 60069;
 	setarray .@costs, 60, 100, 100, 40, 5;
 	setarray .@names$, "Costume Antlers", "Costume Snowman Hat", "Costume Rudolph Santa Hat",
-		"Santa's Gift (a unique)", "Gift Box";
+		"Santa's Gift (a unique)", "Christmas Present";
 	.@canes = countitem(60016);
 	for (.@i = 0; .@i < getarraysize(.@items); .@i++)
 		.@menu$[.@i] = .@names$[.@i] + " - " + .@costs[.@i] + " canes";
@@ -444,4 +447,98 @@ OnInit:
 	setarray .Zeny, 300, 300, 500, 5000, 5000, 5000;
 	setarray .Bonuses, 0, 0, 0, 2, 2, 2;
 	end;
+}
+
+//===== Event loot ===========================================
+// On the event's hunting maps, the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt) come from here,
+// so that, chest keys aside, they give only the event's own things. The Christmas Present (db/import/item_db.yml) opens
+// here too.
+
+// F_XmasMap "<map>": whether the map is one of the event's hunting maps.
+function	script	F_XmasMap	{
+	.@map$ = getarg(0);
+	return .@map$ == "xm_fild01" || .@map$ == "xm_toy01" || .@map$ == "xm_toy02";
+}
+
+// F_XmasUnique: announces that the attached player found one of the event's uniques (Santa Claus's .Uniques), picked
+// at random, and returns it for the caller to give.
+function	script	F_XmasUnique	{
+	.@n = getarraysize(getvariableofnpc(.Uniques, "Santa Claus#xm"));
+	.@unique = getelementofarray(getvariableofnpc(.Uniques, "Santa Claus#xm"), rand(.@n));
+	announce strcharinfo(0) + " found a Christmas unique: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
+	return .@unique;
+}
+
+// F_XmasCard: one of the cards of the event's regular and rare monsters (not the two bosses') at random.
+function	script	F_XmasCard	{
+	setarray .@cards, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862, 4865, 4866;
+	return .@cards[rand(getarraysize(.@cards))];
+}
+
+// F_XmasPresent: opens a Christmas Present for the attached player. Out of 1000: 450 for 3 to 5 of one of the six
+// materials, 270 for 2 or 3 of one of the three treats, 240 for 3 to 6 Candy Canes, 30 for one of the event's uniques,
+// given unidentified with rolled bonuses by F_GetUnique (uniques.txt), and 10 for a card (F_XmasCard).
+function	script	F_XmasPresent	{
+	.@roll = rand(1000);
+	if (.@roll < 450)
+		getitem rand(60057, 60062), rand(3, 5);
+	else if (.@roll < 720)
+		getitem rand(60063, 60065), rand(2, 3);
+	else if (.@roll < 960)
+		getitem 60016, rand(3, 6);	// Candy Cane
+	else if (.@roll < 990)
+		callfunc "F_GetUnique", callfunc("F_XmasUnique");
+	else
+		getitem callfunc("F_XmasCard"), 1;
+	return;
+}
+
+// F_XmasLoot <monster>, <elite>, <boost>, <unique boost>, <x>, <y>: drops a kill's extra loot (S_Roll in loot.txt) on
+// the event's hunting maps for the attached player, as their personal loot, in place of the usual coins, potions,
+// shards, gear and act uniques. <boost> is the kill's drop boost with Item Find (S_Roll's .@findboost) and
+// <unique boost> the same without an elite's own drop rate, both in percent. A treat drops 10% of the time (in place
+// of potions, which Lutie's Tool Dealer sells), 1 to 3 of a material 4% (the usual gear chance) and one of the event's
+// uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP, close to the tier rolls it replaces.
+// An elite (not a minion) always drops a Christmas Present in place of its gear.
+function	script	F_XmasLoot	{
+	.@mob = getarg(0);
+	.@x = getarg(4);
+	.@y = getarg(5);
+	.@owner = getcharid(0);
+	if (rand(10000) < 1000 * getarg(2) / 100)
+		makeitem rand(60063, 60065), 1, "this", .@x, .@y, true, .@owner, 1000;
+	if (rand(10000) < 400 * getarg(2) / 100)
+		makeitem rand(60057, 60062), rand(1, 3), "this", .@x, .@y, true, .@owner, 400;
+	if (getarg(1) == 1)
+		makeitem 60069, 1, "this", .@x, .@y, true, .@owner;	// Christmas Present
+	.@chance = 1000;	// out of 1000000
+	if (getarg(1) == 1)
+		.@chance = 50000;
+	if (getmonsterinfo(.@mob, MOB_MODE) & MD_STATUSIMMUNE)
+		.@chance = 150000;
+	if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
+		.@chance = 300000;
+	if (rand(1000000) < .@chance * getarg(3) / 100) {
+		.@unique = callfunc("F_XmasUnique");
+		callfunc "F_RollUnique", .@unique, .@id, .@value;
+		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner,
+			max(1, .@chance / 100);
+	}
+	return;
+}
+
+// F_XmasChest: gives the attached player a Map Stars chest's loot (S_Loot in stars.txt) on the event's hunting maps,
+// in place of the usual: 2 to 4 of each of two materials, 3 to 6 Candy Canes, 2 or 3 of a treat and a Christmas
+// Present, plus one of the event's uniques 5% of the time and a card (F_XmasCard) 1%.
+function	script	F_XmasChest	{
+	for (.@k = 0; .@k < 2; .@k++)
+		getitem rand(60057, 60062), rand(2, 4);
+	getitem 60016, rand(3, 6);	// Candy Cane
+	getitem rand(60063, 60065), rand(2, 3);
+	getitem 60069, 1;	// Christmas Present
+	if (rand(100) < 5)
+		callfunc "F_GetUnique", callfunc("F_XmasUnique");
+	if (rand(100) < 1)
+		getitem callfunc("F_XmasCard"), 1;
+	return;
 }

@@ -6383,6 +6383,17 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60069] = {
+		unidentifiedDisplayName = "Christmas Present",
+		unidentifiedResourceName = "선물상자_4",
+		unidentifiedDescriptionName = { "A present wrapped in holly paper, with a tag from Santa's workshop.", "Holds Christmas materials, treats or Candy Canes, and now and then one of the event's uniques or one of its monsters' cards.", "Weight:^009900 20^000000" },
+		identifiedDisplayName = "Christmas Present",
+		identifiedResourceName = "선물상자_4",
+		identifiedDescriptionName = { "A present wrapped in holly paper, with a tag from Santa's workshop.", "Holds Christmas materials, treats or Candy Canes, and now and then one of the event's uniques or one of its monsters' cards.", "Weight:^009900 20^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

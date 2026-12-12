@@ -1180,6 +1180,19 @@ Body:
     EquipLevelMin: 40
     Script: |
       bonus bMdef,3;
+  # The Christmas event's own gift box (F_XmasPresent in npc/custom/christmas.txt), in Xmas Gift's look: it holds only
+  # the event's own things. Some event monsters drop it, elites on the event's maps always do, Santa Claus sells it and
+  # gives one with his daily present, and the Christmas album set's full tier adds it to every monster's drops.
+  - Id: 60069
+    AegisName: Christmas_Present
+    Name: Christmas Present
+    Type: Usable
+    Buy: 1000
+    Weight: 200
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_XmasPresent";
 
   # Map Stars' chest keys (npc/custom/stars.txt): any monster can drop them, and each opens chests of its tier.
   - Id: 60022

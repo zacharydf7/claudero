@@ -196,7 +196,7 @@ OnInit:
 	callsub S_Set, "Haunted Woods", "Ghostwalker", 14, 0, 0, 4786, 4787, 4788, 4789, 4790, 4791, 4792, 4793, 4794,
 		4795, 4796, 4797, 4798, 4799, 4800;
 	callsub S_Text, "+10% damage against Demi-Human and Formless.",
-		"a 1% chance on each kill of a Gift Box, and +20% healing from items.", "immunity to Freezing.";
+		"a 1% chance on each kill of a Christmas Present, and +20% healing from items.", "immunity to Freezing.";
 	callsub S_Text, "Item Find +3%.", "Item Find +5% more.", "";
 	callsub S_Text, "+10% damage against Orcs.", "ATK +5% and Max HP +500.",
 		"+10% more damage against Orcs, and Max HP +500 more.";
@@ -273,7 +273,7 @@ OnPCStatCalcEvent:
 		bonus2 bMagicAddRace, RC_Formless, 10 * .@x;
 	}
 	if (.@t[0] >= 2) {
-		bonus2 bAddMonsterDropItem, 644, 100 * .@x;
+		bonus2 bAddMonsterDropItem, 60069, 100 * .@x;	// Christmas Present
 		bonus bAddItemHealRate, 20 * .@x;
 		bonus bAddItemSPHealRate, 20 * .@x;
 	}
