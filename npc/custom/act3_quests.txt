@@ -47,9 +47,9 @@ a3_camp,148,91,3	script	Shaman#a3	4_M_UMOLDMAN,{
 			mes "[Shaman]";
 			mes "You will find everything the other camps have, close to the south gate. The Kafra, Healer and Job " +
 				"Master are up the east lane, and the Tool Dealer, Gambler and Camp Cook up the west lane. Both " +
-				"lanes lead to the square. The Artisan is at its east end, and the Caravan Master, who can take you " +
-				"to the other camps, at its west end. The Mastery Keeper, Collector and the other keepers are up the " +
-				"lane north of the square.";
+				"lanes lead to the square. The Artisan and Hatter are at its east end, and the Caravan Master, " +
+				"who can take you to the other camps, at its west end. The Mastery Keeper, Collector and the " +
+				"other keepers are up the lane north of the square.";
 			next;
 			break;
 		case 3:

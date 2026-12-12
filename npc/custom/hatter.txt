@@ -1,25 +1,29 @@
 //===== Hatter ===============================================
-//= The Hatter, one of the Artisan's jobs (crafting.txt), sews favorite headgear from monster drops plus zeny, the way
-//= the classic headgear quests work (#29 on the request board). Each hat is one entry in OnInit, so adding a hat means
-//= adding an entry, a quest in db/import/quest_db.yml and its text in deploy/client/quests.lua. Tracking a hat puts it
-//= in the quest log, and @hats lists the tracked hats' materials against what the player has.
+//= The Hatter, who stands beside the Artisan in every camp (below), sews favorite headgear from monster drops plus
+//= zeny, the way the classic headgear quests work (#29 on the request board), and turns a plain hat into its costume
+//= (L_Costume), which shows over the wearer's real headgear. Each hat is one entry in OnInit, so adding a hat means
+//= adding an entry and its .Costume, a quest in db/import/quest_db.yml and its text in deploy/client/quests.lua, and
+//= the costume item in db/import/item_db.yml with its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat
+//= puts it in the quest log, and @hats lists the tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //============================================================
 
 -	script	Hatter#camp	-1,{
 OnTalk:
-	mes "[Artisan]";
+	mes "[Hatter]";
 	mes "A good hat tells folk who you are before you say a word. Bring me the makings and I'll sew you one.";
 	next;
 	.@count = getarraysize(.Hats);
 	for (.@i = 0; .@i < .@count; .@i++)
 		.@menu$ += getitemname(.Hats[.@i]) + " (" + .Where$[.@i] + ")"
 			+ (checkquest(.Quest + .@i) >= 0 ? ", tracked" : "") + ":";
-	.@i = select(.@menu$ + "Never mind") - 1;
-	if (.@i == .@count)
+	.@i = select(.@menu$ + "Make a costume of a hat:Never mind") - 1;
+	if (.@i == .@count + 1)
 		close;
+	if (.@i == .@count)
+		goto L_Costume;
 	.@tracked = checkquest(.Quest + .@i) >= 0;
-	mes "[Artisan]";
+	mes "[Hatter]";
 	mes "For a " + getitemname(.Hats[.@i]) + " I need:";
 	callfunc "F_HatNeeds", .@i, 0;
 	next;
@@ -31,13 +35,13 @@ OnTalk:
 			erasequest .Quest + .@i;
 		else
 			setquest .Quest + .@i;
-		mes "[Artisan]";
+		mes "[Hatter]";
 		mes .@tracked ? "As you like." : "It's in your quest log now, and @hats will show you how close you are.";
 		close;
 	default:
 		close;
 	}
-	mes "[Artisan]";
+	mes "[Hatter]";
 	// Checked after the menu, so nothing can change between the check and the trade.
 	if (!callfunc("F_HatReady", .@i)) {
 		mes "You're a little short. Come back when you have it all.";
@@ -57,16 +61,57 @@ OnTalk:
 	mes "There you are. Wear it well.";
 	close;
 
+// A hat for its costume. Only a plain hat (no refine, cards or crafted bonuses) is taken, so nothing put into one
+// is lost; .@none is an empty array for the bonus checks.
+L_Costume:
+	mes "[Hatter]";
+	mes "Give me one of my hats and I'll make it a costume. It shows over whatever you wear on your head,";
+	mes "but it has none of the hat's own bonuses.";
+	next;
+	.@menu$ = "";
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@has = countitem3(.Hats[.@i], 1, 0, 0, 0, 0, 0, 0, .@none, .@none, .@none);
+		.@menu$ += (.@has ? getitemname(.Hats[.@i]) : "") + ":";
+		.@any += .@has;
+	}
+	if (!.@any) {
+		mes "[Hatter]";
+		mes "You have none of my hats with you, or none that's plain. I can't make a costume of one that's been";
+		mes "refined, carded or crafted on.";
+		close;
+	}
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == .@count)
+		close;
+	mes "[Hatter]";
+	mes "Your " + getitemname(.Hats[.@i]) + " goes into the costume, and you can't have it back. Go ahead?";
+	next;
+	if (select("Make the costume:Never mind") == 2)
+		close;
+	mes "[Hatter]";
+	if (!countitem3(.Hats[.@i], 1, 0, 0, 0, 0, 0, 0, .@none, .@none, .@none)) {
+		mes "Where did it go? Come back when you have it.";
+		close;
+	}
+	if (!checkweight(.Costume[.@i], 1)) {
+		mes "You couldn't carry it. Make room in your pack first.";
+		close;
+	}
+	delitem3 .Hats[.@i], 1, 1, 0, 0, 0, 0, 0, 0, .@none, .@none, .@none;
+	getitem .Costume[.@i], 1;
+	mes "There. Wear it over anything you like.";
+	close;
+
 OnHats:
 	for (.@i = 0; .@i < getarraysize(.Hats); .@i++) {
 		if (checkquest(.Quest + .@i) < 0)
 			continue;
-		dispbottom getitemname(.Hats[.@i]) + (callfunc("F_HatReady", .@i) ? ", ready for the Artisan:" : ":");
+		dispbottom getitemname(.Hats[.@i]) + (callfunc("F_HatReady", .@i) ? ", ready for the Hatter:" : ":");
 		callfunc "F_HatNeeds", .@i, 1;
 		.@any = 1;
 	}
 	if (!.@any)
-		dispbottom "You aren't tracking any hats. The Artisan in any camp can track one for you.";
+		dispbottom "You aren't tracking any hats. The Hatter in any camp can track one for you.";
 	end;
 
 OnInit:
@@ -87,6 +132,8 @@ OnInit:
 		"1033,40,7159,10,7158,20",	// Sakkat: Maneater Root, Tengu Nose, Broken Liquor Jar
 		"932,30,7053,30,7158,20";	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
 	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000;
+	// Each hat's costume (db/import/item_db.yml), in the same order.
+	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145;
 	end;
 }
 
@@ -121,3 +168,15 @@ function	script	F_HatReady	{
 	}
 	return Zeny >= getelementofarray(getvariableofnpc(.Zeny, "Hatter#camp"), getarg(0));
 }
+
+// The Hatter stands beside the Artisan in every camp (checked walkable, within about 21 steps of the waypoint).
+// Hatter#camp above holds the hats and @hats; each Hatter here opens its menu.
+-	script	Hatter	-1,{
+	doevent "Hatter#camp::OnTalk";
+	end;
+}
+a1_camp,83,141,4	duplicate(Hatter)	Hatter#a1	2_M_DYEINGER
+a2_camp,346,204,4	duplicate(Hatter)	Hatter#a2	2_M_DYEINGER
+a3_camp,158,92,4	duplicate(Hatter)	Hatter#a3	2_M_DYEINGER
+a4_camp,204,201,4	duplicate(Hatter)	Hatter#a4	2_M_DYEINGER
+a5_camp,113,172,4	duplicate(Hatter)	Hatter#a5	2_M_DYEINGER

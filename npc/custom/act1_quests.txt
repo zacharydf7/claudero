@@ -53,7 +53,8 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
 			mes "^0000FFGambler^000000, southwest: a gamble on rare gear for Marks or zeny.";
 			mes "^0000FFArtisan^000000, east of the fire: every gear job, from crafting with shards to refining, " +
-				"salvaging, card fusion, hat sewing and trading shards for Marks.";
+				"salvaging, card fusion and trading shards for Marks.";
+			mes "^0000FFHatter^000000, beside the Artisan: sews hats from monster drops and makes costumes of them.";
 			next;
 			break;
 		case 3:

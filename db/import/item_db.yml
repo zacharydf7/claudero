@@ -1993,6 +1993,89 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
+  # and the Hatter makes it from a plain copy of that hat.
+  - Id: 60137
+    AegisName: C_Baseball_Cap
+    Name: Costume Baseball Cap
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 216
+  - Id: 60138
+    AegisName: C_Bunny_Band
+    Name: Costume Bunny Band
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 15
+  - Id: 60139
+    AegisName: C_Kitty_Band
+    Name: Costume Kitty Band
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 2
+  - Id: 60140
+    AegisName: C_Detective_Hat
+    Name: Costume Renown Detective's Cap
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 189
+  - Id: 60141
+    AegisName: C_Cowboy_Hat
+    Name: Costume Cowboy Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 159
+  - Id: 60142
+    AegisName: C_Panda_Hat
+    Name: Costume Panda Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 115
+  - Id: 60143
+    AegisName: C_Minstrel_Hat
+    Name: Costume Wandering Minstrel Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 240
+  - Id: 60144
+    AegisName: C_Sakkat
+    Name: Costume Sakkat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 67
+  - Id: 60145
+    AegisName: C_Pirate_Bandana
+    Name: Costume Pirate Bandana
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 74
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

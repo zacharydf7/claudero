@@ -9,7 +9,8 @@
 //============================================================
 
 // The Artisan in each camp does every gear job from one menu: shard crafting and salvaging (below), refining
-// (refiner.txt), card fusion (fusion.txt), selling shards for Marks (marks.txt) and sewing hats (hatter.txt).
+// (refiner.txt), card fusion (fusion.txt) and selling shards for Marks (marks.txt). The Hatter
+// beside it (hatter.txt) handles hats and costumes.
 // Each job is a floating NPC that the Artisan hands the player to at its OnTalk label.
 -	script	Artisan	-1,{
 	mes "[Artisan]";
@@ -27,10 +28,9 @@
 	end;
 
 OnInit:
-	setarray .Npc$, "Artificer#camp", "Refiner#camp", "Salvager#camp", "Card Fuser#camp", "Shard Broker#camp",
-		"Hatter#camp";
+	setarray .Npc$, "Artificer#camp", "Refiner#camp", "Salvager#camp", "Card Fuser#camp", "Shard Broker#camp";
 	setarray .Job$, "Craft with shards", "Refine gear", "Salvage gear for Shard Dust", "Fuse or pull cards",
-		"Sell shards for Marks", "Sew a hat";
+		"Sell shards for Marks";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
