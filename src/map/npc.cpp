@@ -5846,6 +5846,24 @@ void npc_script_statcalc( map_session_data& sd ){
 }
 
 /**
+ * Runs the OnNPCKillEvent labels at once for the kill in sd's KILLEDRID and KILLEDGID, even while sd has a script
+ * open. Queued like other events, kills past the queue's two slots would be dropped, and the queued ones would read
+ * the last kill's KILLEDRID and KILLEDGID when they ran. Custom. The labels must not pause.
+ */
+void npc_script_killevent( map_session_data& sd ){
+	// Running a label resets these for sd's open dialog, so they're put back after.
+	int32 item_flag = sd.npc_item_flag;
+	bool no_commands = sd.state.disable_atcommand_on_npc;
+
+	for( struct script_event_s& evt : script_event[NPCE_KILLNPC] ){
+		if( !evt.event->nd->is_invisible )
+			run_script( evt.event->nd->u.scr.script, evt.event->pos, sd.id, evt.event->nd->id );
+	}
+	sd.npc_item_flag = item_flag;
+	sd.state.disable_atcommand_on_npc = no_commands;
+}
+
+/**
  * Duplicates a NPC.
  * nd: Original NPC data
  * name: Duplicate NPC name

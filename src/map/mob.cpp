@@ -3901,7 +3901,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		} else if( first_sd != nullptr && !md->state.npc_killmonster ) {
 			pc_setparam(first_sd, SP_KILLEDGID, md->id);
 			pc_setparam(first_sd, SP_KILLEDRID, md->mob_id);
-			npc_script_event( *first_sd, NPCE_KILLNPC );
+			npc_script_killevent( *first_sd ); // Custom: at once, not queued
 		}
 	}
 
