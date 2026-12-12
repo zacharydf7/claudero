@@ -33,6 +33,7 @@
 #include "itemdb.hpp"
 #include "log.hpp"
 #include "map.hpp"
+#include "mapreg.hpp"
 #include "mercenary.hpp"
 #include "npc.hpp"
 #include "party.hpp"
@@ -3605,6 +3606,14 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				std::shared_ptr<item_data> it = item_db.find(entry->nameid);
 
 				if (it == nullptr)
+					continue;
+
+				// The loot script (npc/custom/loot.txt) drops the items it marks in $@ScriptDrop itself, with their
+				// bonuses rolled, and announces them. It runs on OnNPCKillEvent, so only kills that raise that event
+				// (below) leave them out here.
+				static const int32 script_drop = add_str("$@ScriptDrop");
+				if (md->npc_event[0] == '\0' && first_sd != nullptr && !md->state.npc_killmonster
+					&& mapreg_readreg(reference_uid(script_drop, entry->nameid)) != 0)
 					continue;
 
 				drop_rate = mob_getdroprate(roller != nullptr ? roller : src, md->db, entry->rate, roll_modifier, md);

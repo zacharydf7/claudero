@@ -89,9 +89,9 @@ function	script	F_ChaseItem	{
 }
 
 // F_ChaseFound <item>, <tier>, <set>: announces the attached player's find of a unique or set piece of the tier, in
-// the tier's color. A unique also resets the account's bad-luck count for its tier.
+// the tier's color. A unique from the tier's own pool also resets the account's bad-luck count for its tier.
 function	script	F_ChaseFound	{
-	if (!getarg(2))
+	if (!getarg(2) && !getelementofarray(getvariableofnpc(.Exclusive, "Loot"), getarg(0)))
 		#ChasePity[getarg(1)] = 0;
 	announce strcharinfo(0) + " found a Tier " + getarg(1) + " "
 		+ getelementofarray(getvariableofnpc(.ChaseName$, "Loot"), getarg(1)) + (getarg(2) ? " set item: " : " unique: ")
@@ -158,6 +158,30 @@ S_Roll:
 	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2) + 3 * #CollSets + callfunc("F_AlbumFind")
 		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + callfunc("F_StarFind");
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
+
+	// The map server leaves exclusive uniques on the monster's own drop list (db/import/mob_db.yml) to this script
+	// ($@ScriptDrop in mob.cpp), so they drop with their bonuses rolled and are announced like the tier rolls. Their
+	// chance is the list's, raised by Item Find, the bestiary's drop bonus for the monster and the other drop bonuses
+	// mob_getdroprate adds: a Camp Cook meal (SC_ITEMBOOST), the Shrine of Plenty's blessing (SC_PERIOD_RECEIVEITEM_2ND)
+	// and the Witching Hour (MF_DROPBONUS). @setdroprate uses SC_ITEMBOOST too, and .@boost already counts its rate, so
+	// the status is ignored while @setdroprate is on. Monsters spawned with a kill event of their own, such as quest
+	// waves, still drop them unrolled through the map server.
+	getmobdrops(.@mob);
+	.@bestdrop = $@BestDrop[callfunc("F_BestTier", .@mob, #BestKill[.@mob])];
+	.@dropbonus = (QADropRate > 1 ? 0 : getstatus(SC_ITEMBOOST, 1)) + getstatus(SC_PERIOD_RECEIVEITEM_2ND, 1)
+		+ getmapflag(strcharinfo(3), MF_DROPBONUS);
+	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+		.@unique = $@MobDrop_item[.@d];
+		.@chance = $@MobDrop_rate[.@d] * .@boost / 100 * (100 + .@itemfind + .@bestdrop + .@dropbonus) / 100;
+		if (!.Exclusive[.@unique] || rand(10000) >= .@chance)
+			continue;
+		deletearray .@uid;
+		deletearray .@uvalue;
+		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner,
+			max(1, .@chance);
+		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
+	}
 
 	// The Christmas event's hunting maps (christmas.txt) give only the event's own loot (F_XmasLoot) and chest keys.
 	if (callfunc("F_XmasMap", strcharinfo(3))) {
@@ -621,6 +645,10 @@ OnInit:
 	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++) {
 		if (!.Exclusive[.Uniques[.@i]])
 			callsub S_AddChase, .Uniques[.@i], .UniqueMinLevel[.@i], .UniqueLow;
+		else {
+			.ExclusiveTier[.Uniques[.@i]] = callsub(S_ChaseTier, .UniqueMinLevel[.@i]);
+			$@ScriptDrop[.Uniques[.@i]] = 1;
+		}
 	}
 	.ChaseSets = getarraysize(.Chase);
 	for (.@i = 0; .@i < getarraysize(.SetItems); .@i++)
@@ -683,9 +711,7 @@ OnInit:
 // S_AddChase <item>, <minimum monster level>, <lowest levels>: adds the item to .Chase with its level and tier, and
 // lowers its tier's entry in <lowest levels> to its level.
 S_AddChase:
-	.@tier = 1;
-	while (.@tier < getarraysize(.ChaseTierLevel) - 1 && getarg(1) >= .ChaseTierLevel[.@tier + 1])
-		.@tier++;
+	.@tier = callsub(S_ChaseTier, getarg(1));
 	.@n = getarraysize(.Chase);
 	.Chase[.@n] = getarg(0);
 	.ChaseLevel[.@n] = getarg(1);
@@ -693,4 +719,11 @@ S_AddChase:
 	if (!getelementofarray(getarg(2), .@tier) || getarg(1) < getelementofarray(getarg(2), .@tier))
 		set getelementofarray(getarg(2), .@tier), getarg(1);
 	return;
+
+// S_ChaseTier <minimum monster level>: the tier of a unique or set piece that drops from monsters of that level up.
+S_ChaseTier:
+	.@tier = 1;
+	while (.@tier < getarraysize(.ChaseTierLevel) - 1 && getarg(0) >= .ChaseTierLevel[.@tier + 1])
+		.@tier++;
+	return .@tier;
 }
