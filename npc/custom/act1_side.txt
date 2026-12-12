@@ -124,7 +124,7 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && BaseLevel >= 10";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && Power >= 200";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && countitem(921) >= 20 && countitem(7033) >= 10";
 	end;
 }
@@ -168,7 +168,7 @@ a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91009) == -1 && BaseLevel >= 12";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91009) == -1 && Power >= 240";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && countitem(60044) >= 5";
 	end;
 }
@@ -209,7 +209,7 @@ a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91010) == -1 && BaseLevel >= 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91010) == -1 && Power >= 300";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91010) == 1 && checkquest(91010, HUNTING) == 2";
 	end;
 }
@@ -339,7 +339,7 @@ a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91011) == -1 && BaseLevel >= 5";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91011) == -1 && Power >= 100";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91011) == 1 && checkquest(91011, HUNTING) == 2";
 	end;
 }
@@ -386,7 +386,7 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && BaseLevel >= 8";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && Power >= 160";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && countitem(60040) >= 5";
 	end;
 }
@@ -436,7 +436,7 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91004) == -1 && BaseLevel >= 12";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91004) == -1 && Power >= 240";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91004) == 1 && countitem(6076) >= 1";
 	end;
 }
@@ -522,7 +522,7 @@ a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91013) == -1 && BaseLevel >= 15";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91013) == -1 && Power >= 300";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91013) == 1 && checkquest(91013, HUNTING) == 2";
 	end;
 }
@@ -569,7 +569,7 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && BaseLevel >= 13";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && Power >= 260";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && countitem(60045) >= 12";
 	end;
 }
@@ -830,9 +830,9 @@ OnTimer5000:
 
 OnInit:
 	.WaveTime = 120;
-	// By act: the level its quest marker shows from, the player variable set on a win, each wave's monster IDs and
+	// By act: the power its quest marker shows from, the player variable set on a win, each wave's monster IDs and
 	// counts, and the boss.
-	setarray .MarkLevel[1], 18, 45, 63, 77, 88;
+	setarray .MarkPower[1], 360, 900, 1260, 1540, 1760;
 	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon", "A4Bell", "A5Signal";
 	// Lost Woodsman and Grave Spores; Mire Toads; Bull Seals; Ragged Zombies; Storm Harpies
 	setarray .Wave1$[1], "31100,1,31101,2", "31221,5", "31303,5", "1865,6", "31034,5";
@@ -896,7 +896,7 @@ OnInit:
 	if (!.@act)
 		end;
 	.@quest$ = "checkquest(" + (90006 + .@act * 1000) + ")";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, .@quest$ + " == -1 && BaseLevel >= " + .MarkLevel[.@act];
+	questinfo QTYPE_QUEST, QMARK_YELLOW, .@quest$ + " == -1 && Power >= " + .MarkPower[.@act];
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, .@quest$ + " == 1 && " + .Won$[.@act];
 	end;
 }
@@ -942,7 +942,7 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(91007) == 1 && countitem(920) >= 20 && countitem(948) >= 10 && countitem(907) >= 15";
 	end;
@@ -984,7 +984,7 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91015) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91015) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91015) == 1 && checkquest(91015, HUNTING) == 2";
 	end;
 }
@@ -1030,7 +1030,7 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && Power >= 360";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && countitem(60048) >= 4";
 	end;
 }
@@ -1097,7 +1097,7 @@ a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == -1 && BaseLevel >= 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == -1 && Power >= 500";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == 2 && checkquest(91017) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91017) == 1 && checkquest(91017, HUNTING) == 2";
 	end;

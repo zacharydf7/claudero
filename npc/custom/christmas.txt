@@ -59,7 +59,7 @@ OnPCLoadMapEvent:
 	.@i = inarray($@A6Maps$, .@map$);
 	if (.@i < 0)
 		end;
-	announce $@A6Names$[.@i] + callfunc("F_ActLevels", 6, .@i), bc_self, 0xFFE070;
+	announce $@A6Names$[.@i], bc_self, 0xFFE070;
 	callfunc "F_AreaPower", $@A6MinLevel[.@i], $@A6MaxLevel[.@i];
 	end;
 }

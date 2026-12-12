@@ -40,9 +40,10 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 		close;
 	}
 	mes "[Old Delver]";
-	if (BaseLevel < 15) {
-		mes "There are caverns under the Rotwood Den, half drowned and crawling. Come back at level 15, and I'll " +
+	if (callfunc("F_Power", 0) < 300) {
+		mes "There are caverns under the Rotwood Den, half drowned and crawling. Come back at power 300, and I'll " +
 			"lower you down.";
+		mes "^777777(@power shows yours.)^000000";
 		close;
 	}
 	.@today = gettime(DT_YYYYMMDD);

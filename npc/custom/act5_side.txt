@@ -53,7 +53,7 @@ a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95001) == -1 && BaseLevel >= 87";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95001) == -1 && Power >= 1740";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && countitem(7115) >= 20 && countitem(7116) >= 12 " +
 		"&& countitem(7106) >= 15";
 	end;
@@ -101,7 +101,7 @@ a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95002) == -1 && BaseLevel >= 88";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95002) == -1 && Power >= 1760";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95002) == 1 && A5Climbers == 15";
 	end;
 }
@@ -188,7 +188,7 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95003) == -1 && BaseLevel >= 89";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95003) == -1 && Power >= 1780";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && countitem(7561) >= 15 && countitem(7066) >= 15 " +
 		"&& countitem(1036) >= 8";
 	end;
@@ -241,7 +241,7 @@ a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95004) == -1 && BaseLevel >= 92";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95004) == -1 && Power >= 1840";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95004, HUNTING) == 2";
 	end;
 }
@@ -367,7 +367,7 @@ a5_camp,102,179,4	script	Featherwright	4_F_DESERT,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95007) == -1 && BaseLevel >= 91";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95007) == -1 && Power >= 1820";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95007) == 1 && A5Feathers == 15";
 	end;
 }
@@ -436,7 +436,7 @@ a5_tem01,109,152,4	script	Skald	4_M_JOB_KNIGHT1,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95008) == -1 && BaseLevel >= 95";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95008) == -1 && Power >= 1900";
 	end;
 }
 

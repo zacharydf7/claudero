@@ -202,11 +202,16 @@ refine, its cards and its rolled bonuses, weighted by deploy/power/weights.py).
 
 - Each act area and event hunting map recommends 20 power per level at the midpoint of its level range, shown under
   its name on entry with the character's own power and a word for the match: Extremely Dangerous, Dangerous,
-  Challenging, Recommended, Comfortable or Trivial. Quests, the instance and the event stones offer the same line
-  for the levels they suit, in place of a level range.
-- @power lists the parts slot by slot. Builds and skills still matter, so it's a guide, not a gate.
-- The portal's online list shows each character's power as of their last act area or event map entry, quest,
-  instance or event offer, or @power, once the server has saved the character (every few minutes).
+  Challenging, Recommended, Comfortable or Trivial. The waypoint menu shows the same number beside each area. Quests,
+  the instance and the event stones offer the same line for the levels they suit, in place of a level range.
+- Side quests show their "!" by power instead of level, 20 power for each level they used to need, and the Old
+  Delver lowers players into his caverns from power 300. Power is recalculated at login and on each level-up, so the
+  quest markers keep up; a gear change shows at the next area entry or @power. Equipment, job changes and mastery ranks
+  still go by base level.
+- @power lists the parts slot by slot. Builds and skills still matter, so power is only a rough guide to how hard
+  an area is.
+- The portal's online list shows each character's power as of their last login, level-up, act area or event map
+  entry, quest, instance or event offer, or @power, once the server has saved the character (every few minutes).
 
 ## Acts
 
@@ -325,7 +330,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Hermit and the Warden's Shroud from the Crypt Warden.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
-- Each area shows its name and level range when a player walks in.
+- Each area shows its name and recommended power when a player walks in.
 - Waypoints work like Diablo 2's, but every map has one near its entrance: touching one discovers it for the whole
   account, and any waypoint travels to the ones discovered in its own act, so each act feels like its own place; the
   Caravan Masters travel between the camps. Entering any map of an act makes its camp the save point, so dying or

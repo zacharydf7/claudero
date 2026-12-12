@@ -1,8 +1,8 @@
 //===== Acts =================================================
-//= What the acts share (act1.txt to act5.txt): area names and level ranges shown on entering a map, and the
+//= What the acts share (act1.txt to act5.txt): area names and recommended power shown on entering a map, and the
 //= waypoints. Each act keeps its data in $@A<act> arrays, set by its own OnInit:
-//= - $@A<act>Maps$, $@A<act>Names$, $@A<act>MinLevel and $@A<act>MaxLevel: its maps in order, with the name and level
-//=   range shown on entering each (a minimum of 0 for a camp, which has no monsters)
+//= - $@A<act>Maps$, $@A<act>Names$, $@A<act>MinLevel and $@A<act>MaxLevel: its maps in order, with each one's name
+//=   and the level range its recommended power comes from (a minimum of 0 for a camp, which has no monsters)
 //= - $@A<act>WaypointMaps$, $@A<act>WaypointX and $@A<act>WaypointY: its waypoints, in the order of their bits in
 //=   #A<act>Waypoints (new ones go at the end, so accounts keep the ones they found), and where travel to each lands
 //= The account remembers which of each act's areas it has reached, in #A<act>Reached (a bit for each area's index in
@@ -30,8 +30,7 @@ OnPCLoadMapEvent:
 			// Dying or a Butterfly Wing anywhere in an act returns to its camp, by its waypoint (waypoint 0).
 			.@p$ = "$@A" + .@act;
 			savepoint getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
-			announce getd("$@A" + .@act + "Names$[" + .@i + "]") + callfunc("F_ActLevels", .@act, .@i), bc_self,
-				0xFFE070;
+			announce getd("$@A" + .@act + "Names$[" + .@i + "]"), bc_self, 0xFFE070;
 			callfunc "F_AreaPower", getd(.@p$ + "MinLevel[" + .@i + "]"), getd(.@p$ + "MaxLevel[" + .@i + "]");
 			end;
 		}
@@ -47,11 +46,16 @@ function	script	F_AreaPower	{
 	return;
 }
 
+// F_RecPower <min level>, <max level>: the recommended power for a level range, 20 per level at its midpoint
+// (deploy/power/weights.py).
+function	script	F_RecPower	{
+	return (getarg(0) + getarg(1)) * 10;
+}
+
 // F_PowerLine <min level>, <max level>: the recommended power for a level range, the player's power and how they
 // compare, for area banners and quest offers.
 function	script	F_PowerLine	{
-	// An area recommends 20 power per level at the midpoint of its level range (deploy/power/weights.py).
-	.@rec = (getarg(0) + getarg(1)) * 10;
+	.@rec = callfunc("F_RecPower", getarg(0), getarg(1));
 	.@power = callfunc("F_Power", 0);
 	return "Recommended power " + .@rec + ". Yours: " + .@power + ", " + callfunc("F_PowerWord", .@power, .@rec) + ".";
 }
@@ -186,11 +190,11 @@ function	script	F_ActGate	{
 	return;
 }
 
-// F_ActLevels <act>, <area>: the level range shown after an area's name, or nothing for a camp.
-function	script	F_ActLevels	{
+// F_ActPower <act>, <area>: the recommended power shown after an area's name, or nothing for a camp.
+function	script	F_ActPower	{
 	.@p$ = "$@A" + getarg(0);
 	.@min = getd(.@p$ + "MinLevel[" + getarg(1) + "]");
-	return .@min ? "  (Level " + .@min + "-" + getd(.@p$ + "MaxLevel[" + getarg(1) + "]") + ")" : "";
+	return .@min ? "  (Power " + callfunc("F_RecPower", .@min, getd(.@p$ + "MaxLevel[" + getarg(1) + "]")) + ")" : "";
 }
 
 //===== Waypoints ============================================
@@ -265,7 +269,7 @@ function	script	F_Waypoints	{
 		if (.@w < 0 || !(.@found & 1 << .@w) || .@id == getarg(1))
 			continue;
 		set getelementofarray(getarg(2), .@n), .@id;
-		set getelementofarray(getarg(3), .@n), getd(.@p$ + "Names$[" + .@a + "]") + callfunc("F_ActLevels", .@act, .@a);
+		set getelementofarray(getarg(3), .@n), getd(.@p$ + "Names$[" + .@a + "]") + callfunc("F_ActPower", .@act, .@a);
 		.@n++;
 	}
 	return .@n;

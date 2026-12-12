@@ -55,7 +55,7 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93001) == -1 && BaseLevel >= 57";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93001) == -1 && Power >= 1140";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93001) == 1 && countitem(7565) >= 12 && countitem(518) >= 8 " +
 		"&& countitem(903) >= 8";
 	end;
@@ -106,7 +106,7 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93002) == -1 && BaseLevel >= 59";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93002) == -1 && Power >= 1180";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93002) == 1 && countitem(7196) >= 15 && countitem(7200) >= 15 " +
 		"&& countitem(7198) >= 8";
 	end;
@@ -153,7 +153,7 @@ a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93003) == -1 && BaseLevel >= 63";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93003) == -1 && Power >= 1260";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93003) == 1 && A3Cocoons == 15";
 	end;
 }
@@ -244,7 +244,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93004) == -1 && BaseLevel >= 65";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93004) == -1 && Power >= 1300";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93004) == 1 && countitem(1029) >= 1";
 	end;
 }
@@ -335,7 +335,7 @@ a3_fild05,69,354,4	script	Wreck Diver	4_M_SEAMAN,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93007) == -1 && BaseLevel >= 63";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93007) == -1 && Power >= 1260";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93007) == 1 && A3Wrecks == 15";
 	end;
 }
@@ -409,7 +409,7 @@ a3_isle,152,45,4	script	Pilgrim	4_M_OLDFRIAR,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93008) == -1 && BaseLevel >= 68";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93008) == -1 && Power >= 1360";
 	end;
 }
 

@@ -52,7 +52,7 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92001) == -1 && BaseLevel >= 33";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92001) == -1 && Power >= 660";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92001) == 1 && countitem(1056) >= 20 && countitem(1034) >= 15";
 	end;
 }
@@ -102,7 +102,7 @@ a2_crypt,127,15,3	script	Crypt Keeper	1_M_PASTOR,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92002) == -1 && BaseLevel >= 35";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92002) == -1 && Power >= 700";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92002) == 1 && A2Lamps == 15";
 	end;
 }
@@ -206,7 +206,7 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92003) == -1 && BaseLevel >= 38";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92003) == -1 && Power >= 760";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(92003) == 1 && countitem(919) >= 10 && countitem(7012) >= 8 && countitem(943) >= 10";
 	end;
@@ -259,7 +259,7 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92004) == -1 && BaseLevel >= 47";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92004) == -1 && Power >= 940";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92004) == 1 && countitem(7113) >= 1";
 	end;
 }
@@ -376,7 +376,7 @@ a2_fild03,192,31,2	script	Cartographer	4_M_MIDDLE1,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92007) == -1 && BaseLevel >= 41";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92007) == -1 && Power >= 820";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(92007) == 1 && A2Cairns == 15";
 	end;
 }
@@ -444,7 +444,7 @@ a2_camp,345,222,4	script	Archivist	4_M_ORIENT01,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92008) == -1 && BaseLevel >= 49";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92008) == -1 && Power >= 980";
 	end;
 }
 

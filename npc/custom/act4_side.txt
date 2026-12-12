@@ -53,7 +53,7 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94001) == -1 && BaseLevel >= 73";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94001) == -1 && Power >= 1460";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94001) == 1 && countitem(7218) >= 20 && countitem(7207) >= 12 " +
 		"&& countitem(7212) >= 8";
 	end;
@@ -104,7 +104,7 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94002) == -1 && BaseLevel >= 75";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94002) == -1 && Power >= 1500";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94002) == 1 && countitem(7209) >= 15 && countitem(7210) >= 15 " +
 		"&& countitem(7221) >= 10";
 	end;
@@ -147,7 +147,7 @@ a4_shore,250,205,4	script	Shore Warden	4_M_NFDEADSWDMAN,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94003) == -1 && BaseLevel >= 77";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94003) == -1 && Power >= 1540";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94003, HUNTING) == 2";
 	end;
 }
@@ -197,7 +197,7 @@ a4_dun02,198,39,4	script	Grieving Grandmother	4_F_HUGRANMA,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94004) == -1 && BaseLevel >= 81";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94004) == -1 && Power >= 1620";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94004, HUNTING) == 2";
 	end;
 }
@@ -309,7 +309,7 @@ a4_camp,182,177,4	script	Lamplighter	4_M_03,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94007) == -1 && BaseLevel >= 79";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94007) == -1 && Power >= 1580";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94007) == 1 && A4Lanterns == 15";
 	end;
 }
@@ -390,7 +390,7 @@ a4_dun01,48,96,4	script	Chronicler	1_M_LIBRARYMASTER,{
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94008) == -1 && BaseLevel >= 82";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94008) == -1 && Power >= 1640";
 	end;
 }
 

@@ -4,7 +4,9 @@
 //= for each job tier. Gear part: each worn piece's value (OnInit, written by deploy/power/build.py), its
 //= refine, its cards and its rolled bonuses. It's computed on request, when entering an act area or an event hunting
 //= map, and when a quest, instance or event offer opens (F_PowerLine in acts.txt shows it), never in combat.
-//= @power prints it with a breakdown by slot. The Power character variable keeps the last value for the portal.
+//= It's also computed at login and on every level-up or job change, so side quests' markers, which check the Power
+//= character variable, stay current; a gear change reaches them the next time power is computed. @power prints it
+//= with a breakdown by slot, and the portal shows the last value.
 //============================================================
 
 -	script	Power	-1,{
@@ -3809,6 +3811,13 @@ OnPower:
 	dispbottom "Power is an estimate of combat strength from level and gear. Builds and skills still matter.";
 	end;
 
+OnPCLoginEvent:
+OnPCBaseLvUpEvent:
+OnPCJobLvUpEvent:
+OnPCJobChangeEvent:
+	callfunc "F_Power", 0;
+	end;
+
 }
 
 // F_Power <breakdown>: the attached character's power, also saved in Power. With <breakdown> 1, @power_slot$ gets a
@@ -3858,7 +3867,11 @@ function	script	F_Power	{
 			@power_slot$[getarraysize(@power_slot$)] = getelementofarray(getvariableofnpc(.SlotName$, "Power"), .@slot)
 				+ ": " + getitemname(.@id) + (.@refine ? " +" + .@refine : "") + ", " + .@p;
 	}
-	Power = .@total;
+	if (Power != .@total) {
+		Power = .@total;
+		// Quest marks check Power, so they're redrawn when it changes.
+		questinfo_refresh;
+	}
 	return .@total;
 }
 
