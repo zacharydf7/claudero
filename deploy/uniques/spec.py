@@ -1523,6 +1523,44 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Fish monsters +10%', 'bonus2 bAddRace,RC_Fish,10;'),
         ('Attacks have a 5% chance to cast Frost Diver Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;'),
     ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    # The Valley of Kings (npc/custom/act2.txt): the Tomb Legionnaires drop the gloves, the Bone Archers the bow, the
+    # Obelisk Golems the brooch, the Tomb Chargers the shoes, the Tomb Champion the flamberge, the Tomb Hierophant the
+    # rod, and Pharaoh's Shade drops the diadem.
+    Unique(61295, 'Gravebone Gloves', 2604, 47, [], "Every knuckle in them was someone else's.", [
+        ('STR +2, Max HP +150', 'bonus bStr,2; bonus bMaxHP,150;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('Attacks have a 3% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,300;'),
+    ], [(3, 1, 2), (1, 30, 60), (18, 3, 6)], exclusive=True),
+    Unique(61296, 'Bonestring Bow', 1704, 48, [], 'The string was a tendon once. Best not to ask whose.', [
+        ('DEX +2, ATK +10', 'bonus bDex,2; bonus bBaseAtk,10;'),
+        ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+    ], [(7, 1, 2), (166, 2, 4), (24, 2, 4)], exclusive=True),
+    Unique(61297, 'Obelisk Brooch', 2605, 49, [], 'Carved with a name nobody can read anymore.', [
+        ('VIT +2, DEF +1', 'bonus bVit,2; bonus bDef,1;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Damage taken from Undead monsters -5%', 'bonus2 bSubRace,RC_Undead,5;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 2)], exclusive=True),
+    Unique(61298, "Charger's Horseshoes", 2403, 50, [], 'They leave scorch marks on cold stone.', [
+        ('AGI +2, Max HP +200', 'bonus bAgi,2; bonus bMaxHP,200;'),
+        ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('Resistance to Sleep +50%', 'bonus2 bResEff,Eff_Sleep,5000;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 30, 60)], exclusive=True),
+    Unique(61299, "Champion's Flamberge", 1129, 50, [], 'It won a hundred duels and lost only once.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+        ('When hit, 5% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,500;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61300, "Hierophant's Rod", 1601, 51, [], 'Its prayers were answered, just not by anything holy.', [
+        ('INT +3, Max SP +100', 'bonus bInt,3; bonus bMaxSP,100;'),
+        ('Ghost magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Ghost,10;'),
+        ('Magic attacks have a 5% chance to Curse the target', 'bonus3 bAddEff,Eff_Curse,500,ATF_MAGIC;'),
+    ], [(6, 1, 2), (2, 50, 100), (170, 2, 4)], exclusive=True),
+    Unique(61301, "Pharaoh's Diadem", 2234, 52, [], 'The face beneath it is calm. The eyes are not.', [
+        ('INT +2, VIT +2', 'bonus bInt,2; bonus bVit,2;'),
+        ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('Damage taken from Demi-Human monsters -10%', 'bonus2 bSubRace,RC_DemiHuman,10;'),
+    ], [(6, 1, 2), (1, 50, 100), (21, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

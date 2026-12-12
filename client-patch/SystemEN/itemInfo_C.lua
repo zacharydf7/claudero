@@ -3120,6 +3120,83 @@ tbl_custom = {
 		ClassNum = 54,
 		costume = false
 	},
+	[61295] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gravebone Gloves",
+		identifiedResourceName = "글러브",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Every knuckle in them was someone else's.", "^C47A00STR +2, Max HP +150^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have a 3% chance to Stun the target^000000", "^C47A00STR +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00HIT +3~6^000000", "DEX +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 47^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61296] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bonestring Bow",
+		identifiedResourceName = "컴포지트보우",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "The string was a tendon once. Best not to ask whose.", "^C47A00DEX +2, ATK +10^000000", "^C47A00Ranged physical damage +5%^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00Ranged physical damage +2~4%^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 29^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 48^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[61297] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Obelisk Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Carved with a name nobody can read anymore.", "^C47A00VIT +2, DEF +1^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00Damage taken from Undead monsters -5%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~2^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 49^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61298] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Charger's Horseshoes",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "They leave scorch marks on cold stone.", "^C47A00AGI +2, Max HP +200^000000", "^C47A00Damage taken from Dark attacks -10%^000000", "^C47A00Resistance to Sleep +50%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61299] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Champion's Flamberge",
+		identifiedResourceName = "프람베르그",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It won a hundred duels and lost only once.", "^C47A00STR +3, ATK +15^000000", "^C47A00Damage against Undead monsters +15%^000000", "^C47A00When hit, 5% chance to Stun the attacker^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 150^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC Knight and Crusader^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61300] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hierophant's Rod",
+		identifiedResourceName = "롯드",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Its prayers were answered, just not by anything holy.", "^C47A00INT +3, Max SP +100^000000", "^C47A00Ghost magic damage +10%^000000", "^C47A00Magic attacks have a 5% chance to Curse the target^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00Cast time -2~4%^000000", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 51^000000", "Jobs:^6666CC Novice, Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
+	[61301] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pharaoh's Diadem",
+		identifiedResourceName = "티아라",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "The face beneath it is calm. The eyes are not.", "^C47A00INT +2, VIT +2^000000", "^C47A00Damage taken from Dark attacks -10%^000000", "^C47A00Damage taken from Demi-Human monsters -10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00MDEF +1~3^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 19,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

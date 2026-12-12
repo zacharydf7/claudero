@@ -11852,6 +11852,8 @@ Body:
       - Item: Tomb_Legionnaire_Card
         Rate: 1
         StealProtected: true
+      - Item: Gravebone_Gloves
+        Rate: 25
   - Id: 31232
     AegisName: A2_BONE_ARCHER
     Name: Bone Archer
@@ -11898,6 +11900,8 @@ Body:
       - Item: Bone_Archer_Card
         Rate: 1
         StealProtected: true
+      - Item: Bonestring_Bow
+        Rate: 25
   - Id: 31233
     AegisName: A2_BURIAL_DOLL
     Name: Burial Doll
@@ -11994,6 +11998,8 @@ Body:
       - Item: Obelisk_Golem_Card
         Rate: 1
         StealProtected: true
+      - Item: Obelisk_Brooch
+        Rate: 25
   - Id: 31235
     AegisName: A2_TOMB_WRAITH
     Name: Tomb Wraith
@@ -12090,6 +12096,8 @@ Body:
       - Item: Tomb_Charger_Card
         Rate: 1
         StealProtected: true
+      - Item: Chargers_Horseshoes
+        Rate: 25
   - Id: 31237
     AegisName: A2_GORGON
     Name: Gorgon
@@ -12230,6 +12238,8 @@ Body:
       - Item: Tomb_Champion_Card
         Rate: 1
         StealProtected: true
+      - Item: Champions_Flamberge
+        Rate: 300
   - Id: 31240
     AegisName: A2_TOMB_HIEROPHANT
     Name: Tomb Hierophant
@@ -12272,6 +12282,8 @@ Body:
       - Item: Tomb_Hierophant_Card
         Rate: 1
         StealProtected: true
+      - Item: Hierophants_Rod
+        Rate: 300
   - Id: 31241
     AegisName: A2_PHARAOHS_SHADE
     Name: Pharaoh's Shade
@@ -12317,3 +12329,5 @@ Body:
       - Item: Pharaohs_Shade_Card
         Rate: 1
         StealProtected: true
+      - Item: Pharaohs_Diadem
+        Rate: 1000

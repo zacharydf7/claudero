@@ -11248,6 +11248,197 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61295
+    AegisName: Gravebone_Gloves
+    Name: Gravebone Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,2; bonus bMaxHP,150;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Stun,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61296
+    AegisName: Bonestring_Bow
+    Name: Bonestring Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 29
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bBaseAtk,10;
+      bonus bLongAtkRate,5;
+      bonus2 bAddRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61297
+    AegisName: Obelisk_Brooch
+    Name: Obelisk Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2; bonus bDef,1;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Undead,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61298
+    AegisName: Chargers_Horseshoes
+    Name: Charger's Horseshoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bMaxHP,200;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Sleep,5000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61299
+    AegisName: Champions_Flamberge
+    Name: Champion's Flamberge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61300
+    AegisName: Hierophants_Rod
+    Name: Hierophant's Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 51
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSP,100;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+      bonus3 bAddEff,Eff_Curse,500,ATF_MAGIC;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61301
+    AegisName: Pharaohs_Diadem
+    Name: Pharaoh's Diadem
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bSubRace,RC_DemiHuman,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

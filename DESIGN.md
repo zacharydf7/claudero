@@ -480,7 +480,10 @@ to the next, so a new player always knows where to go and never has to look up a
   50. The Tomb Champion stuns, strikes hard and calls Tomb Legionnaires at half HP, and the Tomb Hierophant casts Soul
   Strike, curses and calls Tomb Wraiths at half HP. The Valley's boss, Pharaoh's Shade, comes every 45 to 60 minutes,
   strikes with darkness, casts Soul Strike, curses, turns its foes to stone and calls Royal Guards at half HP. Each of
-  the three has a card of its own, and Pharaoh's Shade has a trophy in the Guild Hall.
+  the three has a card of its own, and Pharaoh's Shade has a trophy in the Guild Hall. Seven uniques drop only in the
+  Valley: Gravebone Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from
+  the Obelisk Golems, Charger's Horseshoes from the Tomb Chargers, the Champion's Flamberge from the Tomb Champion, the
+  Hierophant's Rod from the Tomb Hierophant and the Pharaoh's Diadem from Pharaoh's Shade.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the
