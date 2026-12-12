@@ -72,6 +72,15 @@ OnTouch:
 	callfunc "F_ActGate", 2, "a2_fild05", 191, 26;
 	end;
 }
+// Signs at both ends of that road, so the Valley's south portal reads as the way back to camp.
+a2_fild05,195,23,4	script	To Dunewatch#a2	2_BOARD1,{
+	mes "^777777South: Dunewatch, the camp.^000000";
+	close;
+}
+a2_camp,149,268,4	script	To the Valley of Kings#a2	2_BOARD1,{
+	mes "^777777North: the Valley of Kings, and past it the Sun King's Descent.^000000";
+	close;
+}
 
 // The Sun King's Descent, from the Valley's north road, and the portal down to his sanctum.
 a2_fild05,195,382,0	warp	a2_fild05_dun01	1,1,a2_dun01,21,229
