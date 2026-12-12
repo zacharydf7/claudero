@@ -416,3 +416,15 @@ Body:
     Make:
       - Item: Rusty_Arrow
         Amount: 20
+  - Source: Molten_Nail
+    Make:
+      - Item: Fire_Arrow
+        Amount: 40
+  - Source: Slag_Ingot
+    Make:
+      - Item: Steel_Arrow
+        Amount: 30
+  - Source: Magma_Spark
+    Make:
+      - Item: Stun_Arrow
+        Amount: 30

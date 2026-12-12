@@ -2097,6 +2097,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Burning Deep materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60160
+    AegisName: Molten_Nail
+    Name: Molten Nail
+    Type: Etc
+    Buy: 980
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60161
+    AegisName: Slag_Ingot
+    Name: Slag Ingot
+    Type: Etc
+    Buy: 1340
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60162
+    AegisName: Magma_Spark
+    Name: Magma Spark
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

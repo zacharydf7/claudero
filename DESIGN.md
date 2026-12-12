@@ -778,7 +778,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Deep's chase cards. Pyre Knights cast Bowling Bash; Ashbound Ronin land critical slashes and cast Fire Ball. The
   Hellhound, Cinder Fiend and Ember Skull cards make the Brimstone set, and the Ember Skulls in the Ashen Cathedral drop
   their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
-  rifts, so their cards keep a source.
+  rifts, so their cards keep a source. The Deep's monsters also drop Molten Nails, Slag Ingots and Magma Sparks,
+  which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

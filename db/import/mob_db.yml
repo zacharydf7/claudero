@@ -18531,6 +18531,8 @@ Body:
         Rate: 5
       - Item: Jamadhar_
         Rate: 2
+      - Item: Molten_Nail
+        Rate: 3000
       - Item: Hellfire_Mule_Card
         Rate: 1
         StealProtected: true
@@ -18575,6 +18577,8 @@ Body:
         Rate: 16
       - Item: Two_Handed_Axe_
         Rate: 4
+      - Item: Slag_Ingot
+        Rate: 1500
       - Item: Forge_Bull_Card
         Rate: 1
         StealProtected: true
@@ -18619,6 +18623,8 @@ Body:
         Rate: 10
       - Item: Transparent_Plate04
         Rate: 50
+      - Item: Slag_Ingot
+        Rate: 3000
       - Item: Slag_Construct_Card
         Rate: 1
         StealProtected: true
@@ -18663,6 +18669,8 @@ Body:
         Rate: 180
       - Item: Bomb_Wick
         Rate: 8
+      - Item: Magma_Spark
+        Rate: 3000
       - Item: Magma_Sprite_Card
         Rate: 1
         StealProtected: true
@@ -18707,6 +18715,8 @@ Body:
         Rate: 10
       - Item: Katzbalger
         Rate: 1
+      - Item: Molten_Nail
+        Rate: 1500
       - Item: Pyre_Knight_Card
         Rate: 1
         StealProtected: true
@@ -18751,6 +18761,8 @@ Body:
         Rate: 50
       - Item: Masamune
         Rate: 2
+      - Item: Magma_Spark
+        Rate: 1500
       - Item: Ashbound_Ronin_Card
         Rate: 1
         StealProtected: true

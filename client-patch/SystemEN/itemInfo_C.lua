@@ -8913,6 +8913,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60160] = {
+		unidentifiedDisplayName = "Molten Nail",
+		unidentifiedResourceName = "부러진바늘",
+		unidentifiedDescriptionName = { "A horseshoe nail that never cools, still glowing from the Deep's lava. Hellfire Mules shed them as they charge, and Pyre Knights hammer them into their shields.", "Arrow Crafting: 40 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Molten Nail",
+		identifiedResourceName = "부러진바늘",
+		identifiedDescriptionName = { "A horseshoe nail that never cools, still glowing from the Deep's lava. Hellfire Mules shed them as they charge, and Pyre Knights hammer them into their shields.", "Arrow Crafting: 40 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60161] = {
+		unidentifiedDisplayName = "Slag Ingot",
+		unidentifiedResourceName = "굳어버린용암",
+		unidentifiedDescriptionName = { "A lump of iron fused from the Deep's slag. Slag Constructs are built of them, and Forge Bulls carry them in their hides.", "Arrow Crafting: 30 Steel Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Slag Ingot",
+		identifiedResourceName = "굳어버린용암",
+		identifiedDescriptionName = { "A lump of iron fused from the Deep's slag. Slag Constructs are built of them, and Forge Bulls carry them in their hides.", "Arrow Crafting: 30 Steel Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60162] = {
+		unidentifiedDisplayName = "Magma Spark",
+		unidentifiedResourceName = "열화석",
+		unidentifiedDescriptionName = { "A spark left behind when a Magma Sprite burns out, still stinging whatever it touches. Ashbound Ronin carry them to light their blades.", "Arrow Crafting: 30 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Magma Spark",
+		identifiedResourceName = "열화석",
+		identifiedDescriptionName = { "A spark left behind when a Magma Sprite burns out, still stinging whatever it touches. Ashbound Ronin carry them to light their blades.", "Arrow Crafting: 30 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
