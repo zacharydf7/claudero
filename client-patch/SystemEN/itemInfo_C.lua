@@ -7450,6 +7450,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60102] = {
+		unidentifiedDisplayName = "Quill Barb",
+		unidentifiedResourceName = "½Ã°è¹Ù´Ã",
+		unidentifiedDescriptionName = { "A barbed quill that works its way deeper the harder you pull. Quillbacks shed them, and Thornroses grow something very like them.", "Arrow Crafting: 15 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Quill Barb",
+		identifiedResourceName = "½Ã°è¹Ù´Ã",
+		identifiedDescriptionName = { "A barbed quill that works its way deeper the harder you pull. Quillbacks shed them, and Thornroses grow something very like them.", "Arrow Crafting: 15 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60103] = {
+		unidentifiedDisplayName = "Mandrake Sap",
+		unidentifiedResourceName = "ºóÆ÷¼Çº´",
+		unidentifiedDescriptionName = { "Thick, pale sap that numbs the tongue. Mandrake Shriekers bleed it, and Strangler Vines are full of it.", "Arrow Crafting: 15 Silence Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mandrake Sap",
+		identifiedResourceName = "ºóÆ÷¼Çº´",
+		identifiedDescriptionName = { "Thick, pale sap that numbs the tongue. Mandrake Shriekers bleed it, and Strangler Vines are full of it.", "Arrow Crafting: 15 Silence Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60104] = {
+		unidentifiedDisplayName = "Canopy Carapace",
+		unidentifiedResourceName = "°ÅºÏÀÌµî²®Áú",
+		unidentifiedDescriptionName = { "A shell plate hard enough to ring when struck. Canopy Beetles shed them, and Vine Iguanas wear crusts of them.", "Arrow Crafting: 15 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Canopy Carapace",
+		identifiedResourceName = "°ÅºÏÀÌµî²®Áú",
+		identifiedDescriptionName = { "A shell plate hard enough to ring when struck. Canopy Beetles shed them, and Vine Iguanas wear crusts of them.", "Arrow Crafting: 15 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

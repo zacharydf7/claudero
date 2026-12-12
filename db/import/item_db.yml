@@ -1701,6 +1701,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Strangler's Path's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60102
+    AegisName: Quill_Barb
+    Name: Quill Barb
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60103
+    AegisName: Mandrake_Sap
+    Name: Mandrake Sap
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60104
+    AegisName: Canopy_Carapace
+    Name: Canopy Carapace
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

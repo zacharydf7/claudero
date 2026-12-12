@@ -236,3 +236,15 @@ Body:
     Make:
       - Item: Arrow_Of_Shadow
         Amount: 15
+  - Source: Quill_Barb
+    Make:
+      - Item: Incisive_Arrow
+        Amount: 15
+  - Source: Mandrake_Sap
+    Make:
+      - Item: Silence_Arrow
+        Amount: 15
+  - Source: Canopy_Carapace
+    Make:
+      - Item: Stun_Arrow
+        Amount: 15

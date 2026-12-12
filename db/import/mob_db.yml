@@ -12977,6 +12977,8 @@ Body:
         Rate: 90
       - Item: Aloebera
         Rate: 30
+      - Item: Canopy_Carapace
+        Rate: 1500
       - Item: Vine_Iguana_Card
         Rate: 1
         StealProtected: true
@@ -13069,6 +13071,8 @@ Body:
         Rate: 5
       - Item: Old_Blue_Box
         Rate: 5
+      - Item: Quill_Barb
+        Rate: 3000
       - Item: Quillback_Card
         Rate: 1
         StealProtected: true
@@ -13115,6 +13119,8 @@ Body:
         Rate: 5
       - Item: Worm_Peelings
         Rate: 500
+      - Item: Canopy_Carapace
+        Rate: 3000
       - Item: Canopy_Beetle_Card
         Rate: 1
         StealProtected: true
@@ -13161,6 +13167,8 @@ Body:
         Rate: 1500
       - Item: Old_Blue_Box
         Rate: 5
+      - Item: Quill_Barb
+        Rate: 1500
       - Item: Thornrose_Card
         Rate: 1
         StealProtected: true
@@ -13207,6 +13215,8 @@ Body:
         Rate: 10
       - Item: Four_Leaf_Clover
         Rate: 5
+      - Item: Mandrake_Sap
+        Rate: 3000
       - Item: Mandrake_Shrieker_Card
         Rate: 1
         StealProtected: true
@@ -13253,6 +13263,8 @@ Body:
         Rate: 10
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Mandrake_Sap
+        Rate: 1500
       - Item: Strangler_Vine_Card
         Rate: 1
         StealProtected: true

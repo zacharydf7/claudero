@@ -526,6 +526,8 @@ to the next, so a new player always knows where to go and never has to look up a
   strike twice and strike with wind, Mandrake Shriekers that silence but never move, Strangler Vines that poison and
   hold their prey in place, and Bramble Bears that stun and strike twice. The Strangler Vine and Bramble Bear cards
   are the Path's chase cards, and the Vine Iguana, Leafcat Stalker and Thornrose cards make the Path Strider set.
+  The Path's monsters also drop Quill Barbs, Mandrake Sap and Canopy Carapaces, which Arrow Crafting turns into Sharp
+  Arrows, Silence Arrows and Stun Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
