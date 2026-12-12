@@ -11418,6 +11418,8 @@ Body:
       - Item: Mire_Toad_Card
         Rate: 1
         StealProtected: true
+      - Item: Toadskin_Sandals
+        Rate: 25
   - Id: 31222
     AegisName: A2_OASIS_SUNDEW
     Name: Oasis Sundew
@@ -11512,6 +11514,8 @@ Body:
       - Item: Shore_Crab_Card
         Rate: 1
         StealProtected: true
+      - Item: Crabshell_Buckler
+        Rate: 25
   - Id: 31224
     AegisName: A2_MIRAGE_MOTE
     Name: Mirage Mote
@@ -11560,6 +11564,8 @@ Body:
       - Item: Mirage_Mote_Card
         Rate: 1
         StealProtected: true
+      - Item: Mirage_Earring
+        Rate: 25
   - Id: 31225
     AegisName: A2_DATE_THIEF
     Name: Date Thief
@@ -11606,6 +11612,8 @@ Body:
       - Item: Date_Thief_Card
         Rate: 1
         StealProtected: true
+      - Item: Date_Thiefs_Hood
+        Rate: 25
   - Id: 31226
     AegisName: A2_MIASMA_CLOUD
     Name: Miasma Cloud
@@ -11654,6 +11662,8 @@ Body:
       - Item: Miasma_Cloud_Card
         Rate: 1
         StealProtected: true
+      - Item: Miasma_Mask
+        Rate: 25
   - Id: 31227
     AegisName: A2_REED_SIREN
     Name: Reed Siren
@@ -11795,6 +11805,8 @@ Body:
       - Item: Grand_Toad_Card
         Rate: 1
         StealProtected: true
+      - Item: Bullfrog_Hide
+        Rate: 300
   - Id: 31230
     AegisName: A2_OASIS_LEVIATHAN
     Name: Oasis Leviathan
@@ -11837,3 +11849,5 @@ Body:
       - Item: Oasis_Leviathan_Card
         Rate: 1
         StealProtected: true
+      - Item: Leviathans_Trident
+        Rate: 300

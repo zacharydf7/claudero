@@ -3043,6 +3043,83 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61288] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Toadskin Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "They squelch with every step, even in the desert.", "^C47A00VIT +2, Max HP +200^000000", "^C47A00Damage taken from Water attacks -10%^000000", "^C47A00Damage taken from Poison attacks -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00FLEE +3~6^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61289] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Crabshell Buckler",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It pinches anyone who grabs it by the wrong edge.", "^C47A00DEF +2, VIT +1^000000", "^C47A00Damage taken from Fish monsters -10%^000000", "^C47A00Damage taken from ranged physical attacks -5%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 46^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61290] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mirage Earring",
+		identifiedResourceName = "이어링",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "You keep seeing it in the mirror after you take it off.", "^C47A00INT +2, DEX +1^000000", "^C47A00Water magic damage +10%^000000", "^C47A00Max SP +5%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00Cast time -2~4%^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 46^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61291] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Date Thief's Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It smells of dates, and none of them were paid for.", "^C47A00LUK +2, Perfect Dodge +2^000000", "^C47A00AGI +2, CRIT +3^000000", "^C47A00Attacks have a 3% chance to Stun the target^000000", "^C47A00LUK +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 47^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61292] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "스마일",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Miasma Mask",
+		identifiedResourceName = "가스마스크",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Breathe through it and the swamp smells sweet.", "^C47A00INT +1, VIT +1^000000", "^C47A00Damage taken from Poison attacks -10%^000000", "^C47A00Attacks have a 3% chance to Blind the target^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00MDEF +1~2^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 48^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 91,
+		costume = false
+	},
+	[61293] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bullfrog Hide",
+		identifiedResourceName = "어드밴쳐슈츠",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It is wet to the touch, and it always will be.", "^C47A00VIT +2, MDEF +3^000000", "^C47A00Damage taken from Water attacks -15%^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 47^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61294] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Leviathan's Trident",
+		identifiedResourceName = "트라이던트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It was a fin bone once. The Leviathan wants it back.", "^C47A00STR +2, ATK +15^000000", "^C47A00Damage against Fish monsters +10%^000000", "^C47A00Attacks have a 5% chance to cast Frost Diver Lv 3 on the target^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 150^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 49^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 2,
+		ClassNum = 54,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

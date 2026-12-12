@@ -465,7 +465,10 @@ to the next, so a new player always knows where to go and never has to look up a
   slowly: the Grand Toad every 20 to 30 minutes and the Oasis Leviathan every 30 to 50. The Grand Toad poisons, strikes
   with water and calls Mire Toads at half HP, and the Oasis Leviathan strikes with water, casts Frost Diver, pierces
   armor and calls Bladefins at half HP. Each has a card of its own, and so does Old Sawtooth, the Oasis's quest boss,
-  which also comes every 30 to 40 minutes.
+  which also comes every 30 to 40 minutes. Seven uniques drop only in the Oasis: Toadskin Sandals from the Mire Toads,
+  the Crabshell Buckler from the Shore Crabs, the Mirage Earring from the Mirage Motes, the Date Thief's Hood from the
+  Date Thieves, the Miasma Mask from the Miasma Clouds, the Bullfrog Hide from the Grand Toad and the Leviathan's
+  Trident from the Oasis Leviathan.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

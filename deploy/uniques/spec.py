@@ -1485,6 +1485,44 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Wind magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Wind,10;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
     ], [(6, 1, 2), (2, 50, 100), (21, 1, 3)], exclusive=True),
+    # The Mirage Oasis (npc/custom/act2.txt): the Mire Toads drop the sandals, the Shore Crabs the buckler, the Mirage
+    # Motes the earring, the Date Thieves the hood, the Miasma Clouds the mask, the Grand Toad the hide, and the Oasis
+    # Leviathan drops the trident.
+    Unique(61288, 'Toadskin Sandals', 2401, 45, [], 'They squelch with every step, even in the desert.', [
+        ('VIT +2, Max HP +200', 'bonus bVit,2; bonus bMaxHP,200;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('Damage taken from Poison attacks -10%', 'bonus2 bSubEle,Ele_Poison,10;'),
+    ], [(5, 1, 2), (1, 30, 60), (22, 3, 6)], exclusive=True),
+    Unique(61289, 'Crabshell Buckler', 2103, 46, [], 'It pinches anyone who grabs it by the wrong edge.', [
+        ('DEF +2, VIT +1', 'bonus bDef,2; bonus bVit,1;'),
+        ('Damage taken from Fish monsters -10%', 'bonus2 bSubRace,RC_Fish,10;'),
+        ('Damage taken from ranged physical attacks -5%', 'bonus bLongAtkDef,5;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    Unique(61290, 'Mirage Earring', 2602, 46, [], 'You keep seeing it in the mirror after you take it off.', [
+        ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
+        ('Water magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Water,10;'),
+        ('Max SP +5%', 'bonus bMaxSPrate,5;'),
+    ], [(6, 1, 2), (2, 30, 60), (170, 2, 4)], exclusive=True),
+    Unique(61291, "Date Thief's Hood", 2501, 47, [], 'It smells of dates, and none of them were paid for.', [
+        ('LUK +2, Perfect Dodge +2', 'bonus bLuk,2; bonus bFlee2,2;'),
+        ('AGI +2, CRIT +3', 'bonus bAgi,2; bonus bCritical,3;'),
+        ('Attacks have a 3% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,300;'),
+    ], [(8, 1, 2), (22, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61292, 'Miasma Mask', 2203, 48, [], 'Breathe through it and the swamp smells sweet.', [
+        ('INT +1, VIT +1', 'bonus bInt,1; bonus bVit,1;'),
+        ('Damage taken from Poison attacks -10%', 'bonus2 bSubEle,Ele_Poison,10;'),
+        ('Attacks have a 3% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,300;'),
+    ], [(5, 1, 2), (1, 30, 60), (21, 1, 2)], exclusive=True, look=5005),
+    Unique(61293, 'Bullfrog Hide', 2305, 47, [], 'It is wet to the touch, and it always will be.', [
+        ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
+        ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(5, 1, 2), (1, 50, 100), (21, 1, 3)], exclusive=True),
+    Unique(61294, "Leviathan's Trident", 1460, 49, [], 'It was a fin bone once. The Leviathan wants it back.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Fish monsters +10%', 'bonus2 bAddRace,RC_Fish,10;'),
+        ('Attacks have a 5% chance to cast Frost Diver Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

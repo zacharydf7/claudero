@@ -10893,6 +10893,177 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61288
+    AegisName: Toadskin_Sandals
+    Name: Toadskin Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHP,200;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Poison,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61289
+    AegisName: Crabshell_Buckler
+    Name: Crabshell Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 46
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bVit,1;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bLongAtkDef,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61290
+    AegisName: Mirage_Earring
+    Name: Mirage Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 46
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,2; bonus bDex,1;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus bMaxSPrate,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61291
+    AegisName: Date_Thiefs_Hood
+    Name: Date Thief's Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 47
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2; bonus bFlee2,2;
+      bonus bAgi,2; bonus bCritical,3;
+      bonus2 bAddEff,Eff_Stun,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61292
+    AegisName: Miasma_Mask
+    Name: Miasma Mask
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 91
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1; bonus bVit,1;
+      bonus2 bSubEle,Ele_Poison,10;
+      bonus2 bAddEff,Eff_Blind,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61293
+    AegisName: Bullfrog_Hide
+    Name: Bullfrog Hide
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 47
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61294
+    AegisName: Leviathans_Trident
+    Name: Leviathan's Trident
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 150
+    Range: 3
+    Slots: 2
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Fish,10;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
