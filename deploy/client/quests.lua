@@ -591,3 +591,31 @@ QuestInfoList[96009] = {
 	},
 	Summary = "Act 3"
 }
+QuestInfoList[96010] = {
+	Title = "Hat: Romantic Leaf",
+	Description = {
+		"The Hatter in any camp will make you a Romantic Leaf for 5 Huge Leaf, 30 Soft Blade of Grass, 30 Stem and 60,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 2"
+}
+QuestInfoList[96011] = {
+	Title = "Hat: Romantic Flower",
+	Description = {
+		"The Hatter in any camp will make you a Romantic Flower for 5 Singing Plant, 30 Maneater Blossom, 20 Hinalle Leaflet and 100,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 3"
+}
+QuestInfoList[96012] = {
+	Title = "Hat: Evil Wing Ears",
+	Description = {
+		"The Hatter in any camp will make you a pair of Evil Wing Ears for 30 Little Evil Wing, 30 Little Evil Horn, 30 Wing of Red Bat and 150,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 4"
+}
+QuestInfoList[96013] = {
+	Title = "Hat: Angel Wing Ears",
+	Description = {
+		"The Hatter in any camp will make you a pair of Angel Wing Ears for 30 Harpy Feather, 20 Soft Feather, 3 Valhalla's Flower and 200,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "Act 5"
+}

@@ -24,7 +24,7 @@ OnTalk:
 		goto L_Costume;
 	.@tracked = checkquest(.Quest + .@i) >= 0;
 	mes "[Hatter]";
-	mes "For a " + getitemname(.Hats[.@i]) + " I need:";
+	mes "For the " + getitemname(.Hats[.@i]) + " I need:";
 	callfunc "F_HatNeeds", .@i, 0;
 	next;
 	switch (select("Sew it:" + (.@tracked ? "Stop tracking it" : "Track it in my quest log") + ":Not now")) {
@@ -84,7 +84,7 @@ L_Costume:
 	if (.@i == .@count)
 		close;
 	mes "[Hatter]";
-	mes "Your " + getitemname(.Hats[.@i]) + " goes into the costume, and you can't have it back. Go ahead?";
+	mes "Your " + getitemname(.Hats[.@i]) + " will go into the costume, and you can't have it back. Go ahead?";
 	next;
 	if (select("Make the costume:Never mind") == 2)
 		close;
@@ -119,8 +119,9 @@ OnInit:
 	// Each hat, where its materials come from, the materials as "item,amount,item,amount,...", and its zeny.
 	// Tracking hat i uses quest .Quest + i. New hats go at the end: quest IDs are saved on characters.
 	.Quest = 96001;
-	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287;
-	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3";
+	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287, 2270, 2269, 5068, 5074;
+	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 2",
+		"Act 3", "Act 4", "Act 5";
 	setarray .Mats$,
 		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
 		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
@@ -130,10 +131,16 @@ OnInit:
 		"7012,50,1012,20,7193,30",	// Panda Hat: Tough Scalelike Stem, Frill, Sprout
 		"1059,30,1012,30,934,5",	// Wandering Minstrel Hat: Fabric, Frill, Memento
 		"1033,40,7159,10,7158,20",	// Sakkat: Maneater Root, Tengu Nose, Broken Liquor Jar
-		"932,30,7053,30,7158,20";	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
-	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000;
+		"932,30,7053,30,7158,20",	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
+		"7198,5,7194,30,905,30",	// Romantic Leaf: Huge Leaf, Soft Blade of Grass, Stem
+		"707,5,1032,30,520,20",	// Romantic Flower: Singing Plant, Maneater Blossom, Hinalle Leaflet
+		"1039,30,1038,30,7006,30",	// Evil Wing Ears: Little Evil Wing, Little Evil Horn, Wing of Red Bat
+		"7115,30,7063,20,7510,3";	// Angel Wing Ears: Harpy Feather, Soft Feather, Valhalla's Flower
+	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000, 60000, 100000,
+		150000, 200000;
 	// Each hat's costume (db/import/item_db.yml), in the same order.
-	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145;
+	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150,
+		60151;
 	end;
 }
 

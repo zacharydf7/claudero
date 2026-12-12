@@ -874,6 +874,26 @@ Body:
     Script: |
       bonus bStr,1;
       bonus2 bGetZenyNum,300,20;
+  - Id: 2270
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,3;
+      bonus2 bSubRace,RC_Plant,5;
+  - Id: 2269
+    Script: |
+      bonus bInt,1;
+      bonus bSPrecovRate,10;
+      bonus2 bSubRace,RC_Plant,5;
+  - Id: 5068
+    Script: |
+      bonus bStr,1;
+      bonus bBaseAtk,5;
+      bonus2 bAddRace,RC_Angel,5;
+  - Id: 5074
+    Script: |
+      bonus bStr,1;
+      bonus bMdef,3;
+      bonus2 bAddRace,RC_Demon,5;
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
   # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
   # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
@@ -2093,6 +2113,42 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 74
+  - Id: 60148
+    AegisName: C_Romantic_Leaf
+    Name: Costume Romantic Leaf
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 57
+  - Id: 60149
+    AegisName: C_Romantic_Flower
+    Name: Costume Romantic Flower
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 56
+  - Id: 60150
+    AegisName: C_Evil_Wing_Ears
+    Name: Costume Evil Wing Ears
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 152
+  - Id: 60151
+    AegisName: C_Angel_Wing_Ears
+    Name: Costume Angel Wing Ears
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 158
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

@@ -8760,6 +8760,50 @@ tbl_custom = {
 		ClassNum = 74,
 		costume = true
 	},
+	[60148] = {
+		unidentifiedDisplayName = "Costume Romantic Leaf",
+		unidentifiedResourceName = "«Æ¿Ÿ",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Romantic Leaf.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Romantic Leaf",
+		identifiedResourceName = "«Æ¿Ÿ",
+		identifiedDescriptionName = { "A costume the Hatter made from a Romantic Leaf.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 57,
+		costume = true
+	},
+	[60149] = {
+		unidentifiedDisplayName = "Costume Romantic Flower",
+		unidentifiedResourceName = "≤…¿Ÿ",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Romantic Flower.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Romantic Flower",
+		identifiedResourceName = "≤…¿Ÿ",
+		identifiedDescriptionName = { "A costume the Hatter made from a Romantic Flower.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Lower^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 56,
+		costume = true
+	},
+	[60150] = {
+		unidentifiedDisplayName = "Costume Evil Wing Ears",
+		unidentifiedResourceName = "æ«∏∂≥Ø∞≥±Õ",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a pair of Evil Wing Ears.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Evil Wing Ears",
+		identifiedResourceName = "æ«∏∂≥Ø∞≥±Õ",
+		identifiedDescriptionName = { "A costume the Hatter made from a pair of Evil Wing Ears.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 152,
+		costume = true
+	},
+	[60151] = {
+		unidentifiedDisplayName = "Costume Angel Wing Ears",
+		unidentifiedResourceName = "√µªÁ≥Ø∞≥±Õ",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a pair of Angel Wing Ears.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Angel Wing Ears",
+		identifiedResourceName = "√µªÁ≥Ø∞≥±Õ",
+		identifiedDescriptionName = { "A costume the Hatter made from a pair of Angel Wing Ears.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Middle^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 158,
+		costume = true
+	},
 	[60146] = {
 		unidentifiedDisplayName = "Black Crepe",
 		unidentifiedResourceName = "∞À¿∫√µ¡∂∞¢",
@@ -9190,6 +9234,50 @@ tbl_override = {
 		identifiedDescriptionName = { "A bandana with a skull on it, the mark of a sea robber. Any camp's Hatter can sew one.", "STR +1", "Plunder: a 20% chance to loot 1 to 300 zeny from each monster you defeat", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 0,
 		ClassNum = 74,
+		costume = false
+	},
+	[2270] = {
+		unidentifiedDisplayName = "Mask",
+		unidentifiedResourceName = "∏∂Ω∫≈©",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Romantic Leaf",
+		identifiedResourceName = "«Æ¿Ÿ",
+		identifiedDescriptionName = { "A sprig of leaves held between the teeth, from one of the desert's few green places. Any camp's Hatter can make one.", "AGI +1", "FLEE +3", "Damage taken from Plant monsters -5%", "Class:^6666CC Headgear^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 57,
+		costume = false
+	},
+	[2269] = {
+		unidentifiedDisplayName = "Mask",
+		unidentifiedResourceName = "∏∂Ω∫≈©",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Romantic Flower",
+		identifiedResourceName = "≤…¿Ÿ",
+		identifiedDescriptionName = { "A flower held between the teeth, picked where the jungle sings. Any camp's Hatter can make one.", "INT +1", "SP recovery +10%", "Damage taken from Plant monsters -5%", "Class:^6666CC Headgear^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 56,
+		costume = false
+	},
+	[5068] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±€∑°Ω∫",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Evil Wing Ears",
+		identifiedResourceName = "æ«∏∂≥Ø∞≥±Õ",
+		identifiedDescriptionName = { "Small dark wings worn over the ears, cut from the imps of the burning pits. Any camp's Hatter can make a pair.", "STR +1", "ATK +5", "Damage against Angel monsters +5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 152,
+		costume = false
+	},
+	[5074] = {
+		unidentifiedDisplayName = "Glasses",
+		unidentifiedResourceName = "±€∑°Ω∫",
+		unidentifiedDescriptionName = { "" },
+		identifiedDisplayName = "Angel Wing Ears",
+		identifiedResourceName = "√µªÁ≥Ø∞≥±Õ",
+		identifiedDescriptionName = { "Small white wings worn over the ears, made from feathers the storm brought down. Any camp's Hatter can make a pair.", "STR +1", "MDEF +3", "Damage against Demon monsters +5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 158,
 		costume = false
 	},
 	[2628] = {
