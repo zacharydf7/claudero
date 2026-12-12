@@ -10570,8 +10570,10 @@ BUILDIN_FUNC(end)
 
 	if (sd){
 		if (sd->state.callshop == 0){
-			// If a menu/select/prompt is active, close it.
-			clif_scriptclose( *sd, st->oid );
+			// If a menu/select/prompt is active, close it. Custom: not when this script runs nested over another,
+			// such as a kill event during a dialog (npc_script_killevent); the dialog is the other script's to close.
+			if (st->bk_st == nullptr)
+				clif_scriptclose( *sd, st->oid );
 		}else
 			sd->state.callshop = 0;
 	}
