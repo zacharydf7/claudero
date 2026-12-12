@@ -13,6 +13,13 @@ TIER4 = uniques.tiers()[0][4]  # the lowest monster level of Tier 4
 
 
 class FloorsTests(unittest.TestCase):
+    def setUp(self):
+        # No lower-tier items to lift the floors, so the tables apply.
+        uniques._lift = {}
+
+    def tearDown(self):
+        uniques._lift = None
+
     def test_floors_should_raise_attack_and_weapon_level_when_given_weapon_under_tier_floor(self):
         bow = {'Type': 'Weapon', 'SubType': 'Bow', 'WeaponLevel': 2, 'Attack': 60}
 
@@ -32,6 +39,22 @@ class FloorsTests(unittest.TestCase):
         ring = {'Type': 'Armor', 'Locations': {'Both_Accessory': True}}
 
         self.assertEqual(uniques.floors(ring, TIER4), {})
+
+
+class LiftedTests(unittest.TestCase):
+    SPEAR = ('Attack', '2hSpear')
+
+    def test_lifted_should_raise_higher_tiers_to_strongest_lower_item_when_given_strong_lower_tier_item(self):
+        lift = uniques.lifted([(2, self.SPEAR, 185), (4, self.SPEAR, 170)])
+        self.assertEqual((lift[self.SPEAR, 2], lift[self.SPEAR, 4]), (uniques.table_floor(self.SPEAR, 2), 185))
+
+    def test_lifted_should_keep_table_floor_when_given_lower_tier_items_under_it(self):
+        lift = uniques.lifted([(1, self.SPEAR, 10), (3, self.SPEAR, 10)])
+        self.assertEqual(lift[self.SPEAR, 3], uniques.table_floor(self.SPEAR, 3))
+
+    def test_lifted_should_ignore_other_types_when_given_strong_item_of_another_type(self):
+        lift = uniques.lifted([(1, ('Attack', 'Dagger'), 999), (4, self.SPEAR, 170)])
+        self.assertEqual(lift[self.SPEAR, 4], uniques.table_floor(self.SPEAR, 4))
 
 
 class StatLinesTests(unittest.TestCase):

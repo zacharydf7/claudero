@@ -65,10 +65,12 @@ and exciting to see.
   minimum level requirement of its items. Each tier also sets floors for base stats (deploy/uniques/build.py): a
   weapon's level is at least its tier, its attack is at least a set amount for its type, mostly about the median of
   official weapons of that type at that level, and an armor piece's defense (accessories aside) is at least a set amount
-  for its slot. No floor is below the same floor of the tier under it. A kill rolls once for each tier its monster's
-  level allows, from about one Tier 1 unique in 2,000 kills to one Tier 4 in 100,000. Elites have far better odds at
-  every tier, mini-bosses from Tier 2 and MVPs from Tier 3. Map Stars chests can hold uniques and set pieces too. Set
-  pieces get a separate roll at 1.5 times the chance. More uniques in a tier share its drops rather than adding to them.
+  for its slot. No floor is below the same floor of the tier under it, and no unique or set piece has less base attack
+  or defense than one of its type in a lower tier: the floors rise to the strongest of them. A kill rolls once for each
+  tier its monster's level allows, from about one Tier 1 unique in 2,000 kills to one Tier 4 in 100,000. Elites have
+  far better odds at every tier, mini-bosses from Tier 2 and MVPs from Tier 3. Map Stars chests can hold uniques and
+  set pieces too. Set pieces get a separate roll at 1.5 times the chance. More uniques in a tier share its drops rather
+  than adding to them.
   A tier's chance doubles after twice its expected kills without a unique, and one drops for sure at three times. At
   least 60% of drops are ones the finder's job can wear, and the tier shows in the description and in the announcement,
   which only the finder sees. Uniques that drop only from their own monsters also come with their bonuses rolled and are

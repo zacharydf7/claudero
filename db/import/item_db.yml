@@ -8843,7 +8843,7 @@ Body:
     SubType: Mace
     Buy: 23000
     Weight: 800
-    Attack: 84
+    Attack: 110
     Range: 1
     Slots: 2
     Jobs:
@@ -9239,7 +9239,7 @@ Body:
     Type: Armor
     Buy: 9000
     Weight: 100
-    Defense: 4
+    Defense: 6
     Jobs:
       Acolyte: true
       Monk: true
@@ -9508,7 +9508,7 @@ Body:
     SubType: Dagger
     Buy: 3000
     Weight: 600
-    Attack: 73
+    Attack: 87
     Range: 1
     Slots: 2
     Jobs:
@@ -9534,7 +9534,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
-    Defense: 2
+    Defense: 6
     Locations:
       Head_Low: true
     ArmorLevel: 1
@@ -9659,7 +9659,7 @@ Body:
     Type: Armor
     Buy: 7500
     Weight: 300
-    Defense: 4
+    Defense: 6
     Jobs:
       Acolyte: true
       Mage: true
@@ -10372,7 +10372,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 2
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -10430,7 +10430,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -10609,7 +10609,7 @@ Body:
     Type: Armor
     Buy: 5500
     Weight: 1000
-    Defense: 5
+    Defense: 8
     Slots: 1
     Jobs:
       Alchemist: true
@@ -10910,7 +10910,7 @@ Body:
     SubType: Book
     Buy: 35000
     Weight: 750
-    Attack: 90
+    Attack: 125
     Range: 1
     Jobs:
       Priest: true
@@ -11131,7 +11131,7 @@ Body:
     SubType: 2hSpear
     Buy: 54000
     Weight: 2500
-    Attack: 170
+    Attack: 185
     Range: 3
     Slots: 1
     Jobs:
@@ -11215,7 +11215,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 9
+    Defense: 10
     Slots: 1
     Jobs:
       Acolyte: true
@@ -11463,7 +11463,7 @@ Body:
     SubType: Knuckle
     Buy: 58000
     Weight: 500
-    Attack: 120
+    Attack: 130
     Range: 1
     Slots: 1
     Jobs:
@@ -11518,7 +11518,7 @@ Body:
     Type: Armor
     Buy: 74000
     Weight: 100
-    Defense: 9
+    Defense: 10
     Jobs:
       Assassin: true
       Ninja: true
@@ -11808,7 +11808,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 100
-    Defense: 2
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -11855,7 +11855,7 @@ Body:
     SubType: Dagger
     Buy: 3000
     Weight: 600
-    Attack: 73
+    Attack: 87
     Range: 1
     Slots: 2
     Jobs:
@@ -11880,7 +11880,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -11904,7 +11904,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 5
+    Defense: 6
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -11940,7 +11940,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 4
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -11966,7 +11966,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 9
+    Defense: 10
     Jobs:
       All: true
       Novice: false
@@ -11991,7 +11991,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 4
+    Defense: 6
     Locations:
       Head_Mid: true
       Head_Top: true
@@ -12165,7 +12165,7 @@ Body:
     SubType: 2hSpear
     Buy: 20
     Weight: 2500
-    Attack: 180
+    Attack: 185
     Range: 3
     Jobs:
       Crusader: true
@@ -12193,7 +12193,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 300
-    Defense: 4
+    Defense: 6
     Jobs:
       Archer: true
       BardDancer: true
@@ -12220,7 +12220,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 2300
-    Defense: 9
+    Defense: 10
     Slots: 1
     Jobs:
       All: true
@@ -12360,7 +12360,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 2300
-    Defense: 6
+    Defense: 8
     Slots: 1
     Jobs:
       All: true
@@ -12386,7 +12386,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Slots: 1
     Jobs:
       All: true
@@ -12412,7 +12412,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -12453,7 +12453,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 2
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -12473,7 +12473,7 @@ Body:
     Name: Moonlit Lady's Veil
     Type: Armor
     Weight: 200
-    Defense: 3
+    Defense: 6
     Locations:
       Head_Mid: true
       Head_Top: true
@@ -12498,7 +12498,7 @@ Body:
     Type: Armor
     Buy: 45000
     Weight: 100
-    Defense: 2
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -12523,7 +12523,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 4
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -12759,7 +12759,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Slots: 1
     Jobs:
       All: true
@@ -13586,7 +13586,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -13675,7 +13675,7 @@ Body:
     Type: Armor
     Buy: 54000
     Weight: 600
-    Defense: 6
+    Defense: 8
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -13704,7 +13704,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -13729,7 +13729,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 3
+    Defense: 4
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -13779,7 +13779,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -13854,7 +13854,7 @@ Body:
     Type: Armor
     Buy: 9000
     Weight: 100
-    Defense: 4
+    Defense: 6
     Jobs:
       Acolyte: true
       Monk: true
@@ -14045,7 +14045,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 2300
-    Defense: 6
+    Defense: 8
     Slots: 1
     Jobs:
       All: true
@@ -14107,7 +14107,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -14132,7 +14132,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -14207,7 +14207,7 @@ Body:
     Type: Armor
     Buy: 7500
     Weight: 300
-    Defense: 3
+    Defense: 6
     Jobs:
       Acolyte: true
       Mage: true
@@ -14271,7 +14271,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 3
+    Defense: 4
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -14293,7 +14293,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 2
+    Defense: 4
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -14319,7 +14319,7 @@ Body:
     ArmorLevel: 1
     View: 1
     EquipLevelMin: 45
-    Defense: 3
+    Defense: 6
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14406,7 +14406,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 7
+    Defense: 10
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -14463,7 +14463,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -14542,7 +14542,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 3
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -14591,7 +14591,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 7
+    Defense: 10
     Jobs:
       All: true
       Novice: false
@@ -14616,7 +14616,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 4
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -14643,7 +14643,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 200
-    Defense: 3
+    Defense: 4
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -14664,7 +14664,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 5
+    Defense: 6
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -14724,7 +14724,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 3
+    Defense: 4
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -14750,7 +14750,7 @@ Body:
     ArmorLevel: 1
     View: 91
     EquipLevelMin: 48
-    Defense: 3
+    Defense: 6
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14766,7 +14766,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 7
+    Defense: 10
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -14788,7 +14788,7 @@ Body:
     SubType: 2hSpear
     Buy: 51000
     Weight: 1200
-    Attack: 165
+    Attack: 185
     Range: 3
     Slots: 2
     Jobs:
@@ -14893,7 +14893,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 3
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -14979,7 +14979,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 4
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -15092,7 +15092,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 5
+    Defense: 6
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -15114,7 +15114,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 3
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -15166,7 +15166,7 @@ Body:
     Type: Armor
     Buy: 800
     Weight: 100
-    Defense: 3
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -15189,7 +15189,7 @@ Body:
     Type: Armor
     Buy: 65000
     Weight: 3300
-    Defense: 8
+    Defense: 10
     Jobs:
       Alchemist: true
       Assassin: true
@@ -15380,7 +15380,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 5
+    Defense: 6
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -15492,7 +15492,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 200
-    Defense: 3
+    Defense: 4
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -15539,7 +15539,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 9
+    Defense: 10
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -15599,7 +15599,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 100
-    Defense: 4
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -15622,7 +15622,7 @@ Body:
     SubType: 2hSpear
     Buy: 51000
     Weight: 1200
-    Attack: 170
+    Attack: 185
     Range: 3
     Slots: 2
     Jobs:
@@ -15649,7 +15649,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
-    Defense: 4
+    Defense: 6
     Locations:
       Head_Low: true
       Head_Mid: true
@@ -15753,7 +15753,7 @@ Body:
     SubType: Dagger
     Buy: 43000
     Weight: 700
-    Attack: 114
+    Attack: 118
     Range: 1
     Slots: 2
     Jobs:
@@ -15828,7 +15828,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 9
+    Defense: 10
     Slots: 1
     Jobs:
       All: true
@@ -15859,7 +15859,7 @@ Body:
     ArmorLevel: 1
     View: 125
     EquipLevelMin: 63
-    Defense: 4
+    Defense: 6
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -15875,7 +15875,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 4
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -15898,7 +15898,7 @@ Body:
     SubType: Dagger
     Buy: 14000
     Weight: 600
-    Attack: 114
+    Attack: 118
     Range: 1
     Slots: 2
     Jobs:
@@ -15968,7 +15968,7 @@ Body:
     SubType: Katar
     Buy: 19500
     Weight: 800
-    Attack: 140
+    Attack: 165
     Range: 1
     Slots: 3
     Jobs:
@@ -16015,7 +16015,7 @@ Body:
     Type: Armor
     Buy: 65000
     Weight: 3300
-    Defense: 9
+    Defense: 10
     Jobs:
       Alchemist: true
       Assassin: true
@@ -16164,7 +16164,7 @@ Body:
     SubType: Knuckle
     Buy: 25000
     Weight: 450
-    Attack: 120
+    Attack: 130
     Range: 1
     Slots: 2
     Jobs:
@@ -16191,7 +16191,7 @@ Body:
     SubType: 1hSword
     Buy: 100
     Weight: 500
-    Attack: 140
+    Attack: 150
     Range: 1
     Slots: 3
     Jobs:
@@ -16260,7 +16260,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 9
+    Defense: 10
     Slots: 1
     Jobs:
       Acolyte: true
@@ -16487,7 +16487,7 @@ Body:
     SubType: Dagger
     Buy: 50
     Weight: 400
-    Attack: 114
+    Attack: 118
     Range: 1
     Slots: 3
     Jobs:
@@ -16531,7 +16531,7 @@ Body:
     Type: Armor
     Buy: 200
     Weight: 200
-    Defense: 9
+    Defense: 10
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -16627,7 +16627,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
-    Defense: 4
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -16850,7 +16850,7 @@ Body:
     SubType: 1hSword
     Buy: 49000
     Weight: 1000
-    Attack: 140
+    Attack: 150
     Range: 1
     Slots: 3
     Jobs:
@@ -16884,7 +16884,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 9
+    Defense: 10
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -16940,7 +16940,7 @@ Body:
     SubType: Katar
     Buy: 19500
     Weight: 800
-    Attack: 140
+    Attack: 165
     Range: 1
     Slots: 2
     Jobs:
@@ -17299,7 +17299,7 @@ Body:
     SubType: Katar
     Buy: 19500
     Weight: 800
-    Attack: 140
+    Attack: 165
     Range: 1
     Slots: 2
     Jobs:
@@ -17507,7 +17507,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 2
+    Defense: 4
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -17526,7 +17526,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 3
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -17546,7 +17546,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 7
+    Defense: 10
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -17609,7 +17609,7 @@ Body:
     ArmorLevel: 1
     View: 8
     EquipLevelMin: 68
-    Defense: 4
+    Defense: 6
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -17624,7 +17624,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 4
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -17665,7 +17665,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 9
+    Defense: 10
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -17724,7 +17724,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 5
+    Defense: 6
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -17919,7 +17919,7 @@ Body:
     SubType: 2hSpear
     Buy: 54000
     Weight: 2500
-    Attack: 170
+    Attack: 185
     Range: 3
     Slots: 1
     Jobs:
@@ -18142,7 +18142,7 @@ Body:
     SubType: Knuckle
     Buy: 67000
     Weight: 500
-    Attack: 120
+    Attack: 130
     Range: 1
     Slots: 1
     Jobs:
@@ -18200,7 +18200,7 @@ Body:
     Type: Armor
     Buy: 65000
     Weight: 3300
-    Defense: 9
+    Defense: 10
     Jobs:
       Alchemist: true
       Assassin: true
@@ -18231,7 +18231,7 @@ Body:
     Type: Armor
     Buy: 54000
     Weight: 600
-    Defense: 9
+    Defense: 10
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -18259,7 +18259,7 @@ Body:
     Type: Armor
     Buy: 74000
     Weight: 100
-    Defense: 9
+    Defense: 10
     Jobs:
       Assassin: true
       Ninja: true
@@ -18285,7 +18285,7 @@ Body:
     Type: Armor
     Buy: 71000
     Weight: 500
-    Defense: 9
+    Defense: 10
     Jobs:
       Archer: true
       BardDancer: true
@@ -18311,7 +18311,7 @@ Body:
     Type: Armor
     Buy: 50000
     Weight: 500
-    Defense: 4
+    Defense: 6
     Jobs:
       Alchemist: true
       Assassin: true
@@ -18445,7 +18445,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 9
+    Defense: 10
     Jobs:
       All: true
       Novice: false
@@ -18512,7 +18512,7 @@ Body:
     Type: Armor
     Buy: 4500
     Weight: 300
-    Defense: 3
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -18552,7 +18552,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -18574,7 +18574,7 @@ Body:
     Type: Armor
     Buy: 10000
     Weight: 100
-    Defense: 2
+    Defense: 6
     Locations:
       Head_Mid: true
     ArmorLevel: 1
@@ -18643,7 +18643,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
-    Defense: 2
+    Defense: 6
     Jobs:
       All: true
       Novice: false
@@ -18666,7 +18666,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 5
+    Defense: 8
     Jobs:
       All: true
       Novice: false
@@ -19016,7 +19016,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 500
-    Defense: 5
+    Defense: 6
     Jobs:
       Alchemist: true
       Assassin: true
@@ -19047,7 +19047,7 @@ Body:
     Type: Armor
     Buy: 65000
     Weight: 3300
-    Defense: 8
+    Defense: 10
     Jobs:
       Alchemist: true
       Assassin: true
@@ -19075,7 +19075,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 3
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -19118,7 +19118,7 @@ Body:
     Type: Armor
     Buy: 7500
     Weight: 300
-    Defense: 3
+    Defense: 6
     Jobs:
       Acolyte: true
       Mage: true
@@ -19147,7 +19147,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 7
+    Defense: 10
     Slots: 1
     Jobs:
       Acolyte: true
@@ -19180,7 +19180,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 3
+    Defense: 4
     Slots: 1
     Jobs:
       All: true
@@ -19345,7 +19345,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 9
+    Defense: 10
     Jobs:
       All: true
       Novice: false

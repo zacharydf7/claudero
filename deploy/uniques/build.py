@@ -149,21 +149,74 @@ def tier(level):
     return max(t for t in range(1, len(levels)) if level >= levels[t])
 
 
+def floor_stat(item):
+    """The stat the tier floors set for item, and the type they go by: ('Attack', weapon type), ('Defense', slot), or
+    None."""
+    if item['Type'] == 'Weapon':
+        return 'Attack', item['SubType']
+    if item['Type'] == 'Armor':
+        slots = list(item.get('Locations', {}))
+        return 'Defense', 'Head' if any(s.startswith('Head') for s in slots) else slots[0]
+    return None
+
+
+def table_floor(stat, t):
+    """The floor ATTACK_FLOOR or DEFENSE_FLOOR gives stat (a floor_stat) in tier t."""
+    table = ATTACK_FLOOR if stat[0] == 'Attack' else DEFENSE_FLOOR
+    return table.get(stat[1], (0, 0, 0, 0))[t - 1]
+
+
+def lifted(items):
+    """The floor of each (floor_stat, tier) among items, a list of (tier, floor_stat, base value): the higher of its
+    table floor and the strongest lower-tier item of the same floor_stat, counting that item as already raised to its
+    own floor."""
+    out, best = {}, {}
+    for t, stat, value in sorted(items, key=lambda i: i[0]):
+        if (stat, t) not in out:
+            strongest_lower = max([v for (s, u), v in best.items() if s == stat and u < t], default=0)
+            out[stat, t] = max(table_floor(stat, t), strongest_lower)
+        best[stat, t] = max(best.get((stat, t), 0), value, out[stat, t])
+    return out
+
+
+def hand_written_levels():
+    """The lowest monster level of each hand-written unique and set piece (in loot.txt's drop arrays but not
+    generated), by item ID."""
+    loot = LOOT.read_text(encoding='utf-8')
+    generated = {u.id for u in UNIQUES} | {p.id for s in SETS for p in s.pieces}
+    return {item_id: level for item_id, level in drop_pairs(loot, 'Uniques', 'UniqueMinLevel')
+            + drop_pairs(loot, 'SetItems', 'SetItemMinLevel') if item_id not in generated}
+
+
+def tier_items():
+    """Every unique and set piece, as (tier, floor_stat, base value) for lifted(), skipping those without a stat to
+    floor. Hand-written ones come from item_db.yml as the last build left them, so a raise written there stays even
+    after the item that caused it is weakened or moved: lower such an entry by hand if it should go back down."""
+    equip = equip_db()
+    items = [({**equip[u.base], **u.stats}, u.level) for u in UNIQUES]
+    items += [(equip[p.base], s.level) for s in SETS for p in s.pieces]
+    levels = hand_written_levels()
+    items += [(i, levels[i['Id']]) for i in yaml.safe_load(ITEM_DB.read_text(encoding='utf-8'))['Body']
+              if i['Id'] in levels]
+    return [(tier(level), floor_stat(item), item.get(floor_stat(item)[0], 0)) for item, level in items
+            if floor_stat(item)]
+
+
+_lift = None
+
+
 def floors(item, level):
     """The item_db fields of item (an item_db entry, or a base with its replacements) that are under the floors of
-    tier(level), with the floors' values."""
-    t, out = tier(level), {}
-    if item['Type'] == 'Weapon':
-        if item.get('WeaponLevel', 1) < t:
-            out['WeaponLevel'] = t
-        if item.get('Attack', 0) < ATTACK_FLOOR[item['SubType']][t - 1]:
-            out['Attack'] = ATTACK_FLOOR[item['SubType']][t - 1]
-    elif item['Type'] == 'Armor':
-        slots = list(item.get('Locations', {}))
-        slot = 'Head' if any(s.startswith('Head') for s in slots) else slots[0]
-        least = DEFENSE_FLOOR.get(slot, (0, 0, 0, 0))[t - 1]
-        if item.get('Defense', 0) < least:
-            out['Defense'] = least
+    tier(level), with the floors' values. A weapon's level is at least its tier; its Attack, or an armor piece's
+    Defense, is at least the table floor and at least the strongest lower-tier unique or set piece of its type."""
+    global _lift
+    if _lift is None:
+        _lift = lifted(tier_items())
+    t, out, stat = tier(level), {}, floor_stat(item)
+    if item['Type'] == 'Weapon' and item.get('WeaponLevel', 1) < t:
+        out['WeaponLevel'] = t
+    if stat and item.get(stat[0], 0) < _lift.get((stat, t), table_floor(stat, t)):
+        out[stat[0]] = _lift.get((stat, t), table_floor(stat, t))
     return out
 
 
@@ -485,10 +538,7 @@ def write_loot():
 def write_tiers():
     """Gives the hand-written uniques and set pieces their tier, as the generated ones have theirs: a level requirement
     of at least the tier's lowest level, base stats of at least the tier's floors, and the tier in their descriptions."""
-    loot = LOOT.read_text(encoding='utf-8')
-    generated = {u.id for u in UNIQUES} | {p.id for s in SETS for p in s.pieces}
-    levels = {item_id: level for item_id, level in drop_pairs(loot, 'Uniques', 'UniqueMinLevel')
-              + drop_pairs(loot, 'SetItems', 'SetItemMinLevel') if item_id not in generated}
+    levels = hand_written_levels()
     required, raised = {}, {}
 
     def db_entry(m):
