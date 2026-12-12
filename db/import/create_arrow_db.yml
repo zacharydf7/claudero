@@ -140,3 +140,15 @@ Body:
     Make:
       - Item: Arrow_Of_Wind
         Amount: 15
+  - Source: Sunstone_Chip
+    Make:
+      - Item: Silver_Arrow
+        Amount: 15
+  - Source: Embalming_Resin
+    Make:
+      - Item: Arrow_Of_Shadow
+        Amount: 10
+  - Source: Binding_Cord
+    Make:
+      - Item: Curse_Arrow
+        Amount: 10

@@ -6614,6 +6614,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60078] = {
+		unidentifiedDisplayName = "Sunstone Chip",
+		unidentifiedResourceName = "³ë¶õ»öº¸¼®",
+		unidentifiedDescriptionName = { "A chip of the yellow stone the Sun Priests carry, warm to the touch even in the crypt's cold.", "Arrow Crafting: 15 Silver Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sunstone Chip",
+		identifiedResourceName = "³ë¶õ»öº¸¼®",
+		identifiedDescriptionName = { "A chip of the yellow stone the Sun Priests carry, warm to the touch even in the crypt's cold.", "Arrow Crafting: 15 Silver Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60079] = {
+		unidentifiedDisplayName = "Embalming Resin",
+		unidentifiedResourceName = "²öÀû²öÀûÇÑ¾×Ã¼",
+		unidentifiedDescriptionName = { "Dark, sticky resin the Embalmer's Acolytes seal the dead with. It smells of myrrh and smoke.", "Arrow Crafting: 10 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Embalming Resin",
+		identifiedResourceName = "²öÀû²öÀûÇÑ¾×Ã¼",
+		identifiedDescriptionName = { "Dark, sticky resin the Embalmer's Acolytes seal the dead with. It smells of myrrh and smoke.", "Arrow Crafting: 10 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60080] = {
+		unidentifiedDisplayName = "Binding Cord",
+		unidentifiedResourceName = "½âÀººØ´ë",
+		unidentifiedDescriptionName = { "A length of the cord that holds the Bound Servants to their masters' tombs.", "Arrow Crafting: 10 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Binding Cord",
+		identifiedResourceName = "½âÀººØ´ë",
+		identifiedDescriptionName = { "A length of the cord that holds the Bound Servants to their masters' tombs.", "Arrow Crafting: 10 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

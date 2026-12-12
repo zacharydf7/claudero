@@ -1756,6 +1756,8 @@ Body:
         Rate: 250
       - Item: Yellow_Herb
         Rate: 850
+      - Item: Embalming_Resin
+        Rate: 1500
       - Item: Crypt_Mummy_Card
         Rate: 1
         StealProtected: true
@@ -1802,6 +1804,8 @@ Body:
         Rate: 200
       - Item: Armlet_Of_Obedience
         Rate: 20
+      - Item: Binding_Cord
+        Rate: 3000
       - Item: Bound_Servant_Card
         Rate: 1
         StealProtected: true
@@ -9616,6 +9620,8 @@ Body:
         Rate: 800
       - Item: Old_Blue_Box
         Rate: 20
+      - Item: Embalming_Resin
+        Rate: 3000
       - Item: Embalmers_Acolyte_Card
         Rate: 1
         StealProtected: true
@@ -9662,6 +9668,8 @@ Body:
         Rate: 80
       - Item: Matyr's_Flea_Guard
         Rate: 10
+      - Item: Binding_Cord
+        Rate: 1500
       - Item: Jackal_Warden_Card
         Rate: 1
         StealProtected: true
@@ -9754,6 +9762,8 @@ Body:
         Rate: 15
       - Item: Staff_
         Rate: 8
+      - Item: Sunstone_Chip
+        Rate: 3000
       - Item: Sun_Priest_Card
         Rate: 1
         StealProtected: true

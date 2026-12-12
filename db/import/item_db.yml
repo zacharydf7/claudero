@@ -1501,6 +1501,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Embalmer's Crypt's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60078
+    AegisName: Sunstone_Chip
+    Name: Sunstone Chip
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60079
+    AegisName: Embalming_Resin
+    Name: Embalming Resin
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60080
+    AegisName: Binding_Cord
+    Name: Binding Cord
+    Type: Etc
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051
