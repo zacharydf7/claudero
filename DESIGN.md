@@ -391,10 +391,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Heat Shimmers now also drop the Hatter's Scorpion Tails and Fabric. The Glass Scorpion and Carrion Bat cards are the
   map's chase cards, and the Dune Crawler, Sunscale Lizard and Dust Devil cards make the Desert Walker set. The flats'
   monsters also drop Sunscale Plates, Glass Barbs and Whirlwind Grit, which Arrow Crafting turns into Fire and Poison
-  Arrows and Arrows of Wind. Two rare monsters respawn slowly: the Old Sunback, a scarred old desert wolf, every 20
-  to 30 minutes, and the Gilded Scarab, which skitters away when hit, every 30 to 50. The flats' boss, the Dune Wyrm,
-  comes every 45 to 60 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its
-  own, and the Dune Wyrm has a trophy in the Guild Hall.
+  Arrows and Arrows of Wind. Two rare monsters respawn slowly: the Old Sunback, a scarred old desert wolf, every 20 to
+  30 minutes, and the Gilded Scarab, which skitters away when hit, every 30 to 50. The flats' boss, the Dune Wyrm, comes
+  every 45 to 60 minutes, stuns its prey and calls Dune Crawlers at half HP. Each of the three has a card of its own,
+  and the Dune Wyrm has a trophy in the Guild Hall. Six uniques drop only on the flats: the Dunewalker Wraps from the
+  Dune Crawlers, the Sunscale Guard from the Sunscale Lizards, the Glass Stinger from the Glass Scorpions, Sunback's
+  Mane from the Old Sunback, the Gilded Carapace from the Gilded Scarab and the Wyrmscale Mail from the Dune Wyrm.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

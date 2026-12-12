@@ -9086,6 +9086,156 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61254
+    AegisName: Dunewalker_Wraps
+    Name: Dunewalker Wraps
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 33
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1; bonus bMaxHP,200;
+      bonus2 bSubEle,Ele_Earth,10;
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61255
+    AegisName: Sunscale_Guard
+    Name: Sunscale Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 34
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,1; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61256
+    AegisName: Glass_Stinger
+    Name: Glass Stinger
+    Type: Weapon
+    SubType: Katar
+    Buy: 41000
+    Weight: 1200
+    Attack: 148
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 36
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bStr,1; bonus bCritical,5;
+      bonus2 bAddRace,RC_Insect,10;
+      bonus bCritAtkRate,10;
+      bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61257
+    AegisName: Sunbacks_Mane
+    Name: Sunback's Mane
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 39
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bFlee,3;
+      bonus2 bSubEle,Ele_Fire,10;
+      autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61258
+    AegisName: Gilded_Carapace
+    Name: Gilded Carapace
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 38
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bLuk,3; bonus bCritical,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61259
+    AegisName: Wyrmscale_Mail
+    Name: Wyrmscale Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 8
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
+      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

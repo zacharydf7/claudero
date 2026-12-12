@@ -1293,6 +1293,43 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,EVENT;'),
     ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)],
         event='callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;', exclusive=True),
+    # Sunscorch Flats (npc/custom/act2.txt): the Dune Crawlers drop the wraps, the Sunscale Lizards the guard, the
+    # Glass Scorpions the katar, the Old Sunback the mane, the Gilded Scarab the carapace, and the flats' boss, the
+    # Dune Wyrm, drops the mail.
+    Unique(61254, 'Dunewalker Wraps', 2403, 33, [], 'Bound the way the desert folk bind theirs, and just as cool.', [
+        ('AGI +1, Max HP +200', 'bonus bAgi,1; bonus bMaxHP,200;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('When hit, 3% chance to gain movement speed +25% and FLEE +15 for 5 seconds',
+         'autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,'
+         '"{ specialeffect2 EF_INCAGILITY; }";'),
+    ], [(4, 1, 2), (1, 50, 100), (22, 2, 4)], exclusive=True),
+    Unique(61255, 'Sunscale Guard', 2101, 34, [], 'It is still warm, even at night.', [
+        ('VIT +1, DEF +2', 'bonus bVit,1; bonus bDef,2;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('When hit, 3% chance to cast Heal Lv 3 on yourself', 'bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;'),
+    ], [(5, 1, 2), (20, 1, 3), (1, 30, 60)], exclusive=True),
+    Unique(61256, 'Glass Stinger', 1253, 36, [], 'Clear as glass, and the venom shows through.', [
+        ('STR +1, Critical +5', 'bonus bStr,1; bonus bCritical,5;'),
+        ('Damage against Insect monsters +10%', 'bonus2 bAddRace,RC_Insect,10;'),
+        ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61257, "Sunback's Mane", 2503, 39, [], 'Bleached white by forty summers.', [
+        ('VIT +2, FLEE +3', 'bonus bVit,2; bonus bFlee,3;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('When hit, 3% chance to howl for 5 seconds: ATK +15%',
+         'autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
+    ], [(5, 1, 2), (22, 2, 4), (1, 50, 100)], exclusive=True),
+    Unique(61258, 'Gilded Carapace', 2607, 38, [], "Rubbing it hasn't made anyone rich. Yet.", [
+        ('LUK +3, Critical +3', 'bonus bLuk,3; bonus bCritical,3;'),
+        ('Kills have a 10% chance to pocket 100 to 300 zeny', None),
+    ], [(8, 1, 2), (21, 1, 3), (244, 10, 20)], kill='if (rand(100) < 10)\n\tZeny += rand(100, 300);', exclusive=True),
+    Unique(61259, 'Wyrmscale Mail', 2314, 40, [], 'Scales from something that swims through sand.', [
+        ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
+        ('Damage taken from Earth and Wind attacks -10%', 'bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;'),
+        ('When hit, 3% chance to harden its scales for 5 seconds: DEF +20',
+         'autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

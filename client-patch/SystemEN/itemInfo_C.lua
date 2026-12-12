@@ -2669,6 +2669,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61254] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Dunewalker Wraps",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Bound the way the desert folk bind theirs, and just as cool.", "^C47A00AGI +1, Max HP +200^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00When hit, 3% chance to gain movement speed +25% and FLEE +15 for 5 seconds^000000", "^C47A00AGI +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00FLEE +2~4^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 33^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61255] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunscale Guard",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It is still warm, even at night.", "^C47A00VIT +1, DEF +2^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00When hit, 3% chance to cast Heal Lv 3 on yourself^000000", "^C47A00VIT +1~2^000000", "^C47A00DEF +1~3^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 34^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61256] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Glass Stinger",
+		identifiedResourceName = "카타르",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Clear as glass, and the venom shows through.", "^C47A00STR +1, Critical +5^000000", "^C47A00Damage against Insect monsters +10%^000000", "^C47A00Critical damage +10%^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "DEX +1", "Class:^6666CC Katar^000000", "Attack:^CC0000 148^000000", "Weight:^009900 120^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 36^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
+	[61257] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunback's Mane",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Bleached white by forty summers.", "^C47A00VIT +2, FLEE +3^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00When hit, 3% chance to howl for 5 seconds: ATK +15%^000000", "^C47A00VIT +1~2^000000", "^C47A00FLEE +2~4^000000", "^C47A00Max HP +50~100^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 39^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61258] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gilded Carapace",
+		identifiedResourceName = "클립",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Rubbing it hasn't made anyone rich. Yet.", "^C47A00LUK +3, Critical +3^000000", "^C47A00Kills have a 10% chance to pocket 100 to 300 zeny^000000", "^C47A00LUK +1~2^000000", "^C47A00MDEF +1~3^000000", "^C47A00Item Find +10~20%^000000", "Max SP +10", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 38^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61259] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "아머",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wyrmscale Mail",
+		identifiedResourceName = "메일",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Scales from something that swims through sand.", "^C47A00VIT +2, MDEF +3^000000", "^C47A00Damage taken from Earth and Wind attacks -10%^000000", "^C47A00When hit, 3% chance to harden its scales for 5 seconds: DEF +20^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 330^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

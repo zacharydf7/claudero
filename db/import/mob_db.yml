@@ -9099,6 +9099,8 @@ Body:
       - Item: Dune_Crawler_Card
         Rate: 1
         StealProtected: true
+      - Item: Dunewalker_Wraps
+        Rate: 25
   - Id: 31174
     AegisName: A2_SUNSCALE_LIZARD
     Name: Sunscale Lizard
@@ -9149,6 +9151,8 @@ Body:
       - Item: Sunscale_Lizard_Card
         Rate: 1
         StealProtected: true
+      - Item: Sunscale_Guard
+        Rate: 25
   - Id: 31175
     AegisName: A2_SCRAPPER_KOBOLD
     Name: Scrapper Kobold
@@ -9293,6 +9297,8 @@ Body:
       - Item: Glass_Scorpion_Card
         Rate: 1
         StealProtected: true
+      - Item: Glass_Stinger
+        Rate: 25
   - Id: 31178
     AegisName: A2_HEAT_SHIMMER
     Name: Heat Shimmer
@@ -9474,6 +9480,8 @@ Body:
       - Item: Old_Sunback_Card
         Rate: 1
         StealProtected: true
+      - Item: Sunbacks_Mane
+        Rate: 300
   - Id: 31182
     AegisName: A2_GILDED_SCARAB
     Name: Gilded Scarab
@@ -9514,6 +9522,8 @@ Body:
       - Item: Gilded_Scarab_Card
         Rate: 1
         StealProtected: true
+      - Item: Gilded_Carapace
+        Rate: 300
   - Id: 31183
     AegisName: A2_DUNE_WYRM
     Name: Dune Wyrm
@@ -9557,3 +9567,5 @@ Body:
       - Item: Dune_Wyrm_Card
         Rate: 1
         StealProtected: true
+      - Item: Wyrmscale_Mail
+        Rate: 1000
