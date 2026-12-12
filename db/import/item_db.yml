@@ -1676,6 +1676,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Sun King's Sanctum's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60099
+    AegisName: Courtly_Silk
+    Name: Courtly Silk
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60100
+    AegisName: Gilt_Rivet
+    Name: Gilt Rivet
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60101
+    AegisName: Royal_Resin
+    Name: Royal Resin
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

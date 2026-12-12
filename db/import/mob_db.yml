@@ -1903,6 +1903,8 @@ Body:
         Rate: 150
       - Item: Elunium_Stone
         Rate: 100
+      - Item: Royal_Resin
+        Rate: 3000
       - Item: Royal_Mummy_Card
         Rate: 1
         StealProtected: true
@@ -1951,6 +1953,8 @@ Body:
         Rate: 1
       - Item: Elunium_Stone
         Rate: 270
+      - Item: Gilt_Rivet
+        Rate: 1500
       - Item: Gilded_Mimic_Card
         Rate: 1
         StealProtected: true
@@ -12865,6 +12869,10 @@ Body:
         Rate: 100
       - Item: Diamond_Ring
         Rate: 20
+      - Item: Courtly_Silk
+        Rate: 3000
+      - Item: Royal_Resin
+        Rate: 1500
       - Item: Sun_Courtier_Card
         Rate: 1
         StealProtected: true
@@ -12911,6 +12919,8 @@ Body:
         Rate: 100
       - Item: Manteau_
         Rate: 5
+      - Item: Gilt_Rivet
+        Rate: 3000
       - Item: Gilded_Sentinel_Card
         Rate: 1
         StealProtected: true

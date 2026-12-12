@@ -224,3 +224,15 @@ Body:
     Make:
       - Item: Poison_Arrow
         Amount: 8
+  - Source: Courtly_Silk
+    Make:
+      - Item: Sleep_Arrow
+        Amount: 15
+  - Source: Gilt_Rivet
+    Make:
+      - Item: Silver_Arrow
+        Amount: 20
+  - Source: Royal_Resin
+    Make:
+      - Item: Arrow_Of_Shadow
+        Amount: 15

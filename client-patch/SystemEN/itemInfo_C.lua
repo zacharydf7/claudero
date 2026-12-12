@@ -7373,6 +7373,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60099] = {
+		unidentifiedDisplayName = "Courtly Silk",
+		unidentifiedResourceName = "½ÇÆÐ",
+		unidentifiedDescriptionName = { "Fine silk spun for a court that never left the dark. Sun Courtiers wear it, and it smells faintly of sleep.", "Arrow Crafting: 15 Sleep Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Courtly Silk",
+		identifiedResourceName = "½ÇÆÐ",
+		identifiedDescriptionName = { "Fine silk spun for a court that never left the dark. Sun Courtiers wear it, and it smells faintly of sleep.", "Arrow Crafting: 15 Sleep Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60100] = {
+		unidentifiedDisplayName = "Gilt Rivet",
+		unidentifiedResourceName = "È²±Ý",
+		unidentifiedDescriptionName = { "A rivet of gold over iron. Gilded Sentinels shed them as they march, and Gilded Mimics hoard them.", "Arrow Crafting: 20 Silver Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gilt Rivet",
+		identifiedResourceName = "È²±Ý",
+		identifiedDescriptionName = { "A rivet of gold over iron. Gilded Sentinels shed them as they march, and Gilded Mimics hoard them.", "Arrow Crafting: 20 Silver Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60101] = {
+		unidentifiedDisplayName = "Royal Resin",
+		unidentifiedResourceName = "²Ü",
+		unidentifiedDescriptionName = { "Golden resin the embalmers kept for kings. Royal Mummies are sealed in it, and Sun Courtiers carry it as perfume.", "Arrow Crafting: 15 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Royal Resin",
+		identifiedResourceName = "²Ü",
+		identifiedDescriptionName = { "Golden resin the embalmers kept for kings. Royal Mummies are sealed in it, and Sun Courtiers carry it as perfume.", "Arrow Crafting: 15 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
