@@ -2147,6 +2147,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Cloudbreak Ridge materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60166
+    AegisName: Stormquill
+    Name: Stormquill
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60167
+    AegisName: Cliffstone_Chip
+    Name: Cliffstone Chip
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60168
+    AegisName: Stormglass_Lens
+    Name: Stormglass Lens
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

@@ -8979,6 +8979,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60166] = {
+		unidentifiedDisplayName = "Stormquill",
+		unidentifiedResourceName = "ÆäÄÚ³¯°³±êÅÐ",
+		unidentifiedDescriptionName = { "A long, stiff tail feather that crackles when it is bent. Thunderbeaks shed them in flight, and they catch in the manes of Cliffhoofs.", "Arrow Crafting: 25 Arrows of Wind.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Stormquill",
+		identifiedResourceName = "ÆäÄÚ³¯°³±êÅÐ",
+		identifiedDescriptionName = { "A long, stiff tail feather that crackles when it is bent. Thunderbeaks shed them in flight, and they catch in the manes of Cliffhoofs.", "Arrow Crafting: 25 Arrows of Wind.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60167] = {
+		unidentifiedDisplayName = "Cliffstone Chip",
+		unidentifiedResourceName = "ÈÖ¼®",
+		unidentifiedDescriptionName = { "A sharp flake of the Ridge's dark rock. Cliffhoofs split them from the cliffs with their hooves, and Thunderbeaks pick them up as they peck.", "Arrow Crafting: 35 Stone Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cliffstone Chip",
+		identifiedResourceName = "ÈÖ¼®",
+		identifiedDescriptionName = { "A sharp flake of the Ridge's dark rock. Cliffhoofs split them from the cliffs with their hooves, and Thunderbeaks pick them up as they peck.", "Arrow Crafting: 35 Stone Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60168] = {
+		unidentifiedDisplayName = "Stormglass Lens",
+		unidentifiedResourceName = "¼öÁ¤°Å¿ï",
+		unidentifiedDescriptionName = { "A clear, hard lens left behind when a Storm Eye falls, still cold from the storms it watched.", "Arrow Crafting: 15 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Stormglass Lens",
+		identifiedResourceName = "¼öÁ¤°Å¿ï",
+		identifiedDescriptionName = { "A clear, hard lens left behind when a Storm Eye falls, still cold from the storms it watched.", "Arrow Crafting: 15 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

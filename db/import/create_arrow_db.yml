@@ -440,3 +440,15 @@ Body:
     Make:
       - Item: Immatrial_Arrow
         Amount: 30
+  - Source: Stormquill
+    Make:
+      - Item: Arrow_Of_Wind
+        Amount: 25
+  - Source: Cliffstone_Chip
+    Make:
+      - Item: Stone_Arrow
+        Amount: 35
+  - Source: Stormglass_Lens
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 15

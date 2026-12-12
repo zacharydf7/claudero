@@ -19000,6 +19000,10 @@ Body:
         Rate: 200
       - Item: Blue_Herb
         Rate: 500
+      - Item: Stormquill
+        Rate: 1500
+      - Item: Cliffstone_Chip
+        Rate: 3000
       - Item: Cliffhoof_Card
         Rate: 1
         StealProtected: true
@@ -19044,6 +19048,10 @@ Body:
         Rate: 50
       - Item: Oridecon
         Rate: 150
+      - Item: Stormquill
+        Rate: 3000
+      - Item: Cliffstone_Chip
+        Rate: 1500
       - Item: Thunderbeak_Card
         Rate: 1
         StealProtected: true
@@ -19088,6 +19096,8 @@ Body:
         Rate: 10
       - Item: Old_Blue_Box
         Rate: 5
+      - Item: Stormglass_Lens
+        Rate: 3000
       - Item: Storm_Eye_Card
         Rate: 1
         StealProtected: true

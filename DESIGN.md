@@ -812,7 +812,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Cliffhoofs cast Jupiter Thunder and Thunderbeaks cast Thunderstorm. Storm Eyes spawn in smaller numbers and drop the
   Ridge's chase card; they cast Jupiter Thunder and can turn their targets to stone. The Storm Harpy, Thundergoat and
   Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
-  in the rifts.
+  in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and Stormglass Lenses, which Arrow
+  Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows.
 
 ## Events
 
