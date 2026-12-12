@@ -9870,3 +9870,373 @@ Body:
         StealProtected: true
       - Item: Guardians_Falchion
         Rate: 300
+  # Chittering Canyon (npc/custom/act2.txt): its own monsters for levels 38 to 43, the insects, cacti and
+  # beasts of the canyon (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31190
+    AegisName: A2_CANYON_CHITTERER
+    Name: Canyon Chitterer
+    Level: 38
+    Hp: 4000
+    BaseExp: 1200
+    JobExp: 1080
+    Attack: 250
+    Attack2: 300
+    Defense: 10
+    MagicDefense: 15
+    Str: 1
+    Agi: 48
+    Vit: 3
+    Int: 3
+    Dex: 48
+    Luk: 32
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 100
+    AttackDelay: 960
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Solid_Shell
+        Rate: 4000
+      - Item: Round_Shell
+        Rate: 2000
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Zargon
+        Rate: 1000
+      - Item: Red_Gemstone
+        Rate: 100
+      - Item: Great_Nature
+        Rate: 20
+      - Item: Canyon_Chitterer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31191
+    AegisName: A2_SPINE_CACTUS
+    Name: Spine Cactus
+    Level: 38
+    Hp: 3000
+    BaseExp: 900
+    JobExp: 810
+    Attack: 200
+    Attack2: 250
+    Defense: 5
+    MagicDefense: 5
+    Str: 34
+    Agi: 34
+    Vit: 67
+    Int: 11
+    Dex: 45
+    Luk: 22
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1960
+    AttackMotion: 960
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 10
+    Drops:
+      - Item: Tough_Scalelike_Stem
+        Rate: 4000
+      - Item: Cactus_Needle
+        Rate: 3000
+      - Item: Empty_Bottle
+        Rate: 1000
+      - Item: Green_Herb
+        Rate: 800
+      - Item: Yellow_Live
+        Rate: 300
+      - Item: Guisarme
+        Rate: 10
+      - Item: Spine_Cactus_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31192
+    AegisName: A2_CLIFF_HORNET
+    Name: Cliff Hornet
+    Level: 39
+    Hp: 3500
+    BaseExp: 1050
+    JobExp: 950
+    Attack: 260
+    Attack2: 320
+    Defense: 38
+    MagicDefense: 43
+    Str: 24
+    Agi: 26
+    Vit: 22
+    Int: 7
+    Dex: 49
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 155
+    AttackDelay: 1292
+    AttackMotion: 792
+    ClientAttackMotion: 648
+    DamageMotion: 340
+    Ai: 04
+    Drops:
+      - Item: Bee_Sting
+        Rate: 3000
+      - Item: Honey
+        Rate: 1500
+      - Item: Royal_Jelly
+        Rate: 200
+      - Item: Wind_Of_Verdure
+        Rate: 100
+      - Item: Fruit_Of_Mastela
+        Rate: 20
+      - Item: Staff_
+        Rate: 5
+      - Item: Cliff_Hornet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31193
+    AegisName: A2_SHELLBACK_BEETLE
+    Name: Shellback Beetle
+    Level: 39
+    Hp: 4400
+    BaseExp: 1320
+    JobExp: 1190
+    Attack: 230
+    Attack2: 280
+    Defense: 40
+    MagicDefense: 0
+    Str: 2
+    Agi: 98
+    Vit: 39
+    Int: 12
+    Dex: 73
+    Luk: 12
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1688
+    AttackMotion: 1188
+    ClientAttackMotion: 720
+    DamageMotion: 612
+    Ai: 04
+    Drops:
+      - Item: Solid_Shell
+        Rate: 3000
+      - Item: Garlet
+        Rate: 1500
+      - Item: Colorful_Shell
+        Rate: 1000
+      - Item: Iron_Ore
+        Rate: 800
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Emveretarcon
+        Rate: 50
+      - Item: Shellback_Beetle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31194
+    AegisName: A2_DUSTWING
+    Name: Dustwing
+    Level: 41
+    Hp: 4400
+    BaseExp: 1320
+    JobExp: 1190
+    Attack: 280
+    Attack2: 340
+    Defense: 25
+    MagicDefense: 19
+    Str: 7
+    Agi: 46
+    Vit: 10
+    Int: 3
+    Dex: 45
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 862
+    AttackMotion: 534
+    ClientAttackMotion: 360
+    DamageMotion: 312
+    Ai: 04
+    Drops:
+      - Item: Dragon_Fly_Wing
+        Rate: 3000
+      - Item: Round_Shell
+        Rate: 1500
+      - Item: Wing_Of_Fly
+        Rate: 300
+      - Item: Wing_Of_Butterfly
+        Rate: 50
+      - Item: Fancy_Flower
+        Rate: 20
+      - Item: Cap
+        Rate: 5
+      - Item: Dustwing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31195
+    AegisName: A2_CANYON_STRIDER
+    Name: Canyon Strider
+    Level: 41
+    Hp: 4800
+    BaseExp: 1440
+    JobExp: 1300
+    Attack: 300
+    Attack2: 370
+    Defense: 37
+    MagicDefense: 30
+    Str: 1
+    Agi: 47
+    Vit: 47
+    Int: 35
+    Dex: 50
+    Luk: 36
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 165
+    AttackDelay: 1460
+    AttackMotion: 960
+    ClientAttackMotion: 2304
+    DamageMotion: 432
+    Ai: 03
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 3000
+      - Item: Peco_Wing_Feather
+        Rate: 2500
+      - Item: Meat
+        Rate: 1500
+      - Item: Orange
+        Rate: 1000
+      - Item: Wind_Of_Verdure
+        Rate: 200
+      - Item: Fruit_Of_Mastela
+        Rate: 10
+      - Item: Canyon_Strider_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31196
+    AegisName: A2_RIDGE_MANTIS
+    Name: Ridge Mantis
+    Level: 42
+    Hp: 4900
+    BaseExp: 1470
+    JobExp: 1320
+    Attack: 320
+    Attack2: 390
+    Defense: 35
+    MagicDefense: 20
+    Str: 4
+    Agi: 20
+    Vit: 18
+    Int: 4
+    Dex: 56
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 175
+    AttackDelay: 1528
+    AttackMotion: 660
+    ClientAttackMotion: 240
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Limb_Of_Mantis
+        Rate: 3000
+      - Item: Solid_Shell
+        Rate: 2000
+      - Item: Grape
+        Rate: 800
+      - Item: White_Herb
+        Rate: 500
+      - Item: Azure_Jewel
+        Rate: 50
+      - Item: Mirror_Shield_
+        Rate: 3
+      - Item: Ridge_Mantis_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31197
+    AegisName: A2_CANYON_BRUTE
+    Name: Canyon Brute
+    Level: 43
+    Hp: 5400
+    BaseExp: 1620
+    JobExp: 1460
+    Attack: 340
+    Attack2: 420
+    Defense: 15
+    MagicDefense: 5
+    Str: 54
+    Agi: 35
+    Vit: 50
+    Int: 55
+    Dex: 43
+    Luk: 21
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1360
+    AttackMotion: 960
+    ClientAttackMotion: 576
+    DamageMotion: 432
+    Ai: 09
+    Drops:
+      - Item: Nose_Ring
+        Rate: 3000
+      - Item: Sweet_Potato
+        Rate: 1500
+      - Item: Lemon
+        Rate: 800
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Axe
+        Rate: 30
+      - Item: Two_Handed_Axe_
+        Rate: 5
+      - Item: Canyon_Brute_Card
+        Rate: 1
+        StealProtected: true

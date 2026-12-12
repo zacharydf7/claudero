@@ -601,6 +601,14 @@ Sunscorch Flats, and the other acts follow.
 | Jackal Lord | Embalmer's Crypt | Accessory | STR +2; AGI +2; ASPD +5% |
 | Tomb Guardian | Embalmer's Crypt | Weapon | ATK +20; 5% chance to cast Magnum Break level 5 on attack |
 | Embalmer | Embalmer's Crypt | Armor | VIT +3; Max HP +10%; Restores 1% of Max HP every 5 seconds |
+| Canyon Chitterer | Chittering Canyon | Armor | AGI +2; VIT +2; Max HP +8% |
+| Spine Cactus | Chittering Canyon | Shield | Reflects 5% of melee damage taken; DEF +3; Damage taken from Insect monsters -15% |
+| Cliff Hornet | Chittering Canyon | Garment | AGI +3; FLEE +10; Damage taken from Wind attacks -15% |
+| Shellback Beetle | Chittering Canyon | Footgear | VIT +3; DEF +4; Max HP +300 |
+| Dustwing | Chittering Canyon | Headgear | Immune to Sleep; AGI +2; FLEE +5 |
+| Canyon Strider | Chittering Canyon | Accessory | AGI +3; ASPD +3%; HIT +10 |
+| Ridge Mantis (chase) | Chittering Canyon | Weapon | Damage against Brute monsters +30%; Critical +8 |
+| Canyon Brute (chase) | Chittering Canyon | Garment | STR +4; ATK +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -618,6 +626,7 @@ cards and the bonus.
 | Moonsworn | Moonlit Hollows F4 | Moon Fox, Foxfire, Lady's Sworn | Damage against Demon monsters +15%, FLEE +10, Max HP +5% |
 | Desert Walker | Sunscorch Flats | Dune Crawler, Sunscale Lizard, Dust Devil | Movement speed +10%, damage taken from Fire and Earth attacks -10% |
 | Rites of the Embalmer | Embalmer's Crypt | Embalmer's Acolyte, Sun Priest, Bound Servant | Cast time -10%, SP cost -10%, INT +2 |
+| Canyon Hunter | Chittering Canyon | Canyon Chitterer, Cliff Hornet, Shellback Beetle | HIT +10, FLEE +10, damage against Insect monsters +10% |
 
 ## Next
 

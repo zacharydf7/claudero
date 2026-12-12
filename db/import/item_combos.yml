@@ -341,3 +341,12 @@ Body:
       bonus bCastrate,-10;
       bonus bUseSPrate,-10;
       bonus bInt,2;
+  - Combos:
+      - Combo:
+          - Canyon_Chitterer_Card
+          - Cliff_Hornet_Card
+          - Shellback_Beetle_Card
+    Script: |
+      bonus bHit,10;
+      bonus bFlee,10;
+      bonus2 bAddRace,RC_Insect,10;

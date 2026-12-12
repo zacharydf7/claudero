@@ -3229,6 +3229,118 @@ Body:
       bonus bVit,3;
       bonus bMaxHPrate,10;
       bonus2 bRegenPercentHP,1,5000;
+  - Id: 4901
+    AegisName: Canyon_Chitterer_Card
+    Name: Canyon Chitterer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2;
+      bonus bMaxHPrate,8;
+  - Id: 4902
+    AegisName: Spine_Cactus_Card
+    Name: Spine Cactus Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bShortWeaponDamageReturn,5;
+      bonus bDef,3;
+      bonus2 bSubRace,RC_Insect,15;
+  - Id: 4903
+    AegisName: Cliff_Hornet_Card
+    Name: Cliff Hornet Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,10;
+      bonus2 bSubEle,Ele_Wind,15;
+  - Id: 4904
+    AegisName: Shellback_Beetle_Card
+    Name: Shellback Beetle Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bDef,4;
+      bonus bMaxHP,300;
+  - Id: 4905
+    AegisName: Dustwing_Card
+    Name: Dustwing Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus bAgi,2;
+      bonus bFlee,5;
+  - Id: 4906
+    AegisName: Canyon_Strider_Card
+    Name: Canyon Strider Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bAspdRate,3;
+      bonus bHit,10;
+  - Id: 4907
+    AegisName: Ridge_Mantis_Card
+    Name: Ridge Mantis Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Brute,30;
+      bonus bCritical,8;
+  - Id: 4908
+    AegisName: Canyon_Brute_Card
+    Name: Canyon Brute Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,4;
+      bonus bAtkRate,5;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -543,3 +543,20 @@ Body:
     Sprite: ANUBIS
   - Mob: A2_TOMB_GUARDIAN
     Sprite: PASANA
+  # Chittering Canyon's monsters (mob_db.yml).
+  - Mob: A2_CANYON_CHITTERER
+    Sprite: ARCLOUSE
+  - Mob: A2_SPINE_CACTUS
+    Sprite: MUKA
+  - Mob: A2_CLIFF_HORNET
+    Sprite: GIANT_HONET
+  - Mob: A2_SHELLBACK_BEETLE
+    Sprite: STAINER
+  - Mob: A2_DUSTWING
+    Sprite: DRAGON_TAIL
+  - Mob: A2_CANYON_STRIDER
+    Sprite: GRAND_PECO
+  - Mob: A2_RIDGE_MANTIS
+    Sprite: KILLER_MANTIS
+  - Mob: A2_CANYON_BRUTE
+    Sprite: MINOROUS

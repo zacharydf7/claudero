@@ -409,6 +409,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp Necklace from the
   Asp Matrons, the Sun Priest's Wand from the Sun Priests, the Jackal Lord's Morning Star from the Jackal Lord, the
   Guardian's Falchion from the Tomb Guardian and the Gravecloth Coat from the Crypt Ghouls.
+- Chittering Canyon (levels 38 to 43) has eight monsters of its own, each with a card: Canyon Chitterers that come to
+  each other's aid, Spine Cacti that never move but shoot needles at whoever comes near, Cliff Hornets that poison,
+  Shellback Beetles that strike the ground, Dustwings that put their prey to sleep, Canyon Striders that breathe fire,
+  Ridge Mantises that strike twice and Canyon Brutes that stun. The Ridge Mantis and Canyon Brute cards are the
+  canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the Canyon Hunter set.
+  The Tanner now asks for Animal's Skins from the Canyon Striders, Tough Scalelike Stems from the Spine Cacti and
+  Solid Shells from the Canyon Chitterers and Shellback Beetles.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

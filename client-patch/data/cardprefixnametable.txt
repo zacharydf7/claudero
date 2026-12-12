@@ -1732,3 +1732,11 @@
 4898#Jackal's#
 4899#Guardian's#
 4900#Preserved#
+4901#Chittering#
+4902#Spined#
+4903#Stinging#
+4904#Shellbacked#
+4905#Dusty#
+4906#Striding#
+4907#Mantis'#
+4908#Brutish#

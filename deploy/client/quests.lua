@@ -169,7 +169,7 @@ QuestInfoList[92002] = {
 QuestInfoList[92003] = {
 	Title = "The Tanner's Hides",
 	Description = {
-		"The Tanner needs leather and shell for her armor. Bring her 15 Snake Scales, 15 Tough Scalelike Stems and 10 Solid Shells from Chittering Canyon."
+		"The Tanner needs hide, stem fiber and shell for her armor. Bring her 15 Animal's Skins from the Canyon Striders, 15 Tough Scalelike Stems from the Spine Cacti and 10 Solid Shells from the Canyon Chitterers or Shellback Beetles, all in Chittering Canyon."
 	},
 	Summary = "Chittering Canyon"
 }

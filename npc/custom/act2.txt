@@ -123,11 +123,18 @@ a2_crypt,0,0	monster	Jackal Lord	31188,1,1200000,600000
 a2_crypt,0,0	monster	Tomb Guardian	31189,1,1800000,1200000
 a2_crypt,119,213,40,3	monster	Embalmer	31003,1,300000,180000
 
-// Chittering Canyon (38-43)
-a2_fild02,0,0	monster	Argiope	1099,30
-a2_fild02,0,0	monster	Hunter Fly	1035,20
-a2_fild02,0,0	monster	Side Winder	1037,25
-a2_fild02,0,0	monster	Stem Worm	1215,25
+// Chittering Canyon (38-43): its own monsters (db/import/mob_db.yml), the insects, cacti and beasts of the
+// canyon. Canyon Chitterers come to each other's aid, Spine Cacti never move but shoot needles at whoever comes
+// near, Cliff Hornets poison, Shellback Beetles strike the ground, Dustwings put their prey to sleep, Canyon
+// Striders breathe fire, Ridge Mantises strike twice and Canyon Brutes stun.
+a2_fild02,0,0	monster	Canyon Chitterer	31190,14
+a2_fild02,0,0	monster	Spine Cactus	31191,8
+a2_fild02,0,0	monster	Cliff Hornet	31192,12
+a2_fild02,0,0	monster	Shellback Beetle	31193,12
+a2_fild02,0,0	monster	Dustwing	31194,12
+a2_fild02,0,0	monster	Canyon Strider	31195,12
+a2_fild02,0,0	monster	Ridge Mantis	31196,10
+a2_fild02,0,0	monster	Canyon Brute	31197,10
 
 // The Burrow (43-48), with the Hive Mother every 10 to 15 minutes on the second floor.
 a2_hive01,0,0	monster	Porcellio	1625,35
