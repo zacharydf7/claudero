@@ -5895,6 +5895,38 @@ Body:
       bonus bInt,2;
       bonus bMatkRate,5;
       bonus bCastrate,-8;
+  - Id: 32058
+    AegisName: Belfry_Gremlin_Card
+    Name: Belfry Gremlin Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,15;
+      bonus2 bSubRace,RC_Demon,20;
+      bonus2 bResEff,Eff_Silence,5000;
+  - Id: 32059
+    AegisName: Font_Devourer_Card
+    Name: Font Devourer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus2 bAddEle,Ele_Water,25;
+      bonus2 bAddRace,RC_Demon,15;
+      bonus bHPGainValue,20;
+      bonus bLongHPGainValue,20;
+      bonus bMagicHPGainValue,20;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -20148,4 +20148,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32058] = {
+		unidentifiedDisplayName = "Belfry Gremlin Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "FLEE +15", "Damage taken from Demon monsters -20%", "Resistance to Silence +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Belfry Gremlin Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "FLEE +15", "Damage taken from Demon monsters -20%", "Resistance to Silence +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32059] = {
+		unidentifiedDisplayName = "Font Devourer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Damage against Water monsters +25%", "Damage against Demon monsters +15%", "Gain 20 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Font Devourer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Damage against Water monsters +25%", "Damage against Demon monsters +15%", "Gain 20 HP for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

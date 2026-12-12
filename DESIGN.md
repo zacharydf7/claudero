@@ -648,7 +648,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Drowned Abbesses that drain blood and curse. The Tidebound Knight and Drowned Abbess cards are the temple's chase
   cards, and the Drowned Chorister, Bell-Bound Penitent and Abyssal Deacon cards make the Temple Choir set. The
   temple's monsters also drop Reliquary Silver, Font Bile and Dirge Candles, which Arrow Crafting turns into Silver
-  Arrows, Poison Arrows and Cursed Arrows.
+  Arrows, Poison Arrows and Cursed Arrows. Two rare monsters respawn slowly: the Belfry Gremlin on F1 every 20 to 30
+  minutes and the Font Devourer on F2 every 30 to 50. The Belfry Gremlin silences, stuns and rings for the Bell-Bound
+  Penitents at half HP, and the Font Devourer poisons, strikes with water and calls Font Horrors at half HP. Each has
+  a card of its own.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

@@ -16710,3 +16710,94 @@ Body:
       - Item: Drowned_Abbess_Card
         Rate: 1
         StealProtected: true
+  # The Drowned Temple's rare monsters (npc/custom/act3.txt). The Belfry Gremlin silences, stuns and rings for
+  # the Bell-Bound Penitents at half HP; the Font Devourer poisons, strikes with water and calls Font Horrors at
+  # half HP (mob_skill_db.txt).
+  - Id: 31334
+    AegisName: A3_BELFRY_GREMLIN
+    Name: Belfry Gremlin
+    Level: 71
+    Hp: 26000
+    BaseExp: 5720
+    JobExp: 6240
+    Attack: 800
+    Attack2: 980
+    Defense: 42
+    MagicDefense: 38
+    Str: 107
+    Agi: 55
+    Vit: 79
+    Int: 100
+    Dex: 83
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1400
+    AttackMotion: 540
+    ClientAttackMotion: 240
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Will_Of_Darkness
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Morning_Star_
+        Rate: 50
+      - Item: Dirge_Candle
+        Rate: 3000
+      - Item: Belfry_Gremlin_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31335
+    AegisName: A3_FONT_DEVOURER
+    Name: Font Devourer
+    Level: 72
+    Hp: 28000
+    BaseExp: 6160
+    JobExp: 6720
+    Attack: 840
+    Attack2: 1020
+    Defense: 45
+    MagicDefense: 40
+    Str: 59
+    Agi: 77
+    Vit: 47
+    Int: 41
+    Dex: 98
+    Luk: 53
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1156
+    AttackMotion: 456
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Heart_Of_Mermaid
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Rosary_
+        Rate: 50
+      - Item: Font_Bile
+        Rate: 3000
+      - Item: Font_Devourer_Card
+        Rate: 1
+        StealProtected: true

@@ -1888,3 +1888,5 @@
 32055#Reliquary#
 32056#Tidebound#
 32057#Abbess's#
+32058#Belfry#
+32059#Devouring#

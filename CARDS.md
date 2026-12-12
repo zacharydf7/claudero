@@ -758,6 +758,8 @@ Wreckers' Coast, Smugglers' Cove, the Drowned Isle and the Drowned Temple, and t
 | Reliquary Doll | Drowned Temple | Weapon | ATK +25; Damage against Demon monsters +10%; Critical +5 |
 | Tidebound Knight (chase) | Drowned Temple | Armor | VIT +4; Max HP +10%; Reflects 10% of melee damage taken |
 | Drowned Abbess (chase) | Drowned Temple | Accessory | INT +2; MATK +5%; Cast time -8% |
+| Belfry Gremlin | Drowned Temple | Garment | AGI +3; FLEE +15; Damage taken from Demon monsters -20%; Resistance to Silence +50% |
+| Font Devourer | Drowned Temple | Weapon | STR +3; Damage against Water monsters +25%; Damage against Demon monsters +15%; Gain 20 HP for each monster you kill |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

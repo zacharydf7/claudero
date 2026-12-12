@@ -853,3 +853,8 @@ Body:
     Sprite: BLOODY_KNIGHT
   - Mob: A3_DROWNED_ABBESS
     Sprite: LOLI_RURI
+  # The Drowned Temple's rare monsters (mob_db.yml).
+  - Mob: A3_BELFRY_GREMLIN
+    Sprite: GREMLIN
+  - Mob: A3_FONT_DEVOURER
+    Sprite: AM_MUT
