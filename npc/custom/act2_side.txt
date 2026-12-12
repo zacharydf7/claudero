@@ -162,7 +162,7 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 	case -1:
 		mes "Desert armor has to breathe and still turn a blade. Hide for the outside, stem fiber for the lining, " +
 			"shell for the plates.";
-		mes "15 " + getitemname(919) + "s from the Canyon Striders, 15 " + getitemname(7012) + "s from the Spine " +
+		mes "10 " + getitemname(919) + "s from the Canyon Striders, 8 " + getitemname(7012) + "s from the Spine " +
 			"Cacti and 10 " + getitemname(943) + "s from the Canyon Chitterers or Shellback Beetles. I'll pay you in " +
 			"armor.";
 		mes "^777777(" + callfunc("F_PowerLine", 38, 43) + ")^000000";
@@ -174,8 +174,8 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 		mes "Mind the Ridge Mantises' claws. They ruin a good hide, and a good hunter.";
 		close;
 	case 1:
-		if (countitem(919) < 15 || countitem(7012) < 15 || countitem(943) < 10) {
-			mes "15 " + getitemname(919) + "s, 15 " + getitemname(7012) + "s and 10 " + getitemname(943) + "s. You " +
+		if (countitem(919) < 10 || countitem(7012) < 8 || countitem(943) < 10) {
+			mes "10 " + getitemname(919) + "s, 8 " + getitemname(7012) + "s and 10 " + getitemname(943) + "s. You " +
 				"have " + countitem(919) + ", " + countitem(7012) + " and " + countitem(943) + ".";
 			close;
 		}
@@ -183,8 +183,8 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 919, 15;	// Animal's Skin
-		delitem 7012, 15;	// Tough Scalelike Stem
+		delitem 919, 10;	// Animal's Skin
+		delitem 7012, 8;	// Tough Scalelike Stem
 		delitem 943, 10;	// Solid Shell
 		completequest 92003;
 		mes "Fine hides. Here, the pick of my stock, and something to see what you've got.";
@@ -202,7 +202,7 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(92003) == -1 && BaseLevel >= 38";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
-		"checkquest(92003) == 1 && countitem(919) >= 15 && countitem(7012) >= 15 && countitem(943) >= 10";
+		"checkquest(92003) == 1 && countitem(919) >= 10 && countitem(7012) >= 8 && countitem(943) >= 10";
 	end;
 }
 

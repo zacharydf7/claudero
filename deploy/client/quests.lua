@@ -104,49 +104,49 @@ QuestInfoList[91009] = {
 QuestInfoList[91010] = {
 	Title = "Lights Out",
 	Description = {
-		"Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 30 Glowflies and the Glowfly Queen, then return to the Woodcutter."
+		"Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 15 Glowflies and the Glowfly Queen, then return to the Woodcutter."
 	},
 	Summary = "Spore Hollow"
 }
 QuestInfoList[91011] = {
 	Title = "Cutpurses on the Road",
 	Description = {
-		"Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 20 Roadside Cutpurses, then return to the Peddler."
+		"Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 10 Roadside Cutpurses, then return to the Peddler."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91012] = {
 	Title = "Silk for the Weaver",
 	Description = {
-		"The Weaver on Greenwood Road needs Briar Silk for her cloaks. Bring her 15 Briar Silk from the Briar Spiders."
+		"The Weaver on Greenwood Road needs Briar Silk for her cloaks. Bring her 5 Briar Silk from the Briar Spiders."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91013] = {
 	Title = "Laid to Rest",
 	Description = {
-		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 25 Dead Delvers and the Delver Foreman, then return to the Old Prospector."
+		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman, then return to the Old Prospector."
 	},
 	Summary = "Rotwood Den"
 }
 QuestInfoList[91014] = {
 	Title = "Chitin for the Shieldwright",
 	Description = {
-		"The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 20 Brood Chitin from the den's ants and Root Lurkers."
+		"The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants and Root Lurkers."
 	},
 	Summary = "Rotwood Den"
 }
 QuestInfoList[91015] = {
 	Title = "Poachers in the Hills",
 	Description = {
-		"Poachers have moved into Wolfrun Hills. Defeat 20 Poachers and the Poacher Chief, then return to the Game Warden by the hills' waypoint."
+		"Poachers have moved into Wolfrun Hills. Defeat 10 Poachers and the Poacher Chief, then return to the Game Warden by the hills' waypoint."
 	},
 	Summary = "Wolfrun Hills"
 }
 QuestInfoList[91016] = {
 	Title = "Mending the Cairns",
 	Description = {
-		"The cairns that marked the safe ways through Wolfrun Hills have woken and wandered off. Bring 15 Cairn Shards from the Cairn Golems to the Stonecutter by the hills' waypoint."
+		"The cairns that marked the safe ways through Wolfrun Hills have woken and wandered off. Bring 4 Cairn Shards from the Cairn Golems to the Stonecutter by the hills' waypoint."
 	},
 	Summary = "Wolfrun Hills"
 }
@@ -169,7 +169,7 @@ QuestInfoList[92002] = {
 QuestInfoList[92003] = {
 	Title = "The Tanner's Hides",
 	Description = {
-		"The Tanner needs hide, stem fiber and shell for her armor. Bring her 15 Animal's Skins from the Canyon Striders, 15 Tough Scalelike Stems from the Spine Cacti and 10 Solid Shells from the Canyon Chitterers or Shellback Beetles, all in Chittering Canyon."
+		"The Tanner needs hide, stem fiber and shell for her armor. Bring her 10 Animal's Skins from the Canyon Striders, 8 Tough Scalelike Stems from the Spine Cacti and 10 Solid Shells from the Canyon Chitterers or Shellback Beetles, all in Chittering Canyon."
 	},
 	Summary = "Chittering Canyon"
 }
@@ -285,7 +285,7 @@ QuestInfoList[94002] = {
 QuestInfoList[94003] = {
 	Title = "Still the Dead",
 	Description = {
-		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 30 Zombie Slaughters and 30 Ragged Zombies, then return to the Shore Warden."
+		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 30 Zombie Slaughters and 20 Ragged Zombies, then return to the Shore Warden."
 	},
 	Summary = "Nameless Shore"
 }

@@ -354,6 +354,9 @@ to the next, so a new player always knows where to go and never has to look up a
   each one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking
   to the marks, not combing whole maps. Where the right spot is one of several, or the spots must be used in the right
   order, all of them stay marked until that step is done. Act 2's tomb robber trail marks only the next tomb.
+- Side quests should take about one sweep of their map, not a farm. A kill quest asks for about as many of a monster
+  as spawn there, and a fetch quest for about what that many kills drop at the server's rates. When the item comes
+  from a rare monster, the quest asks for just one.
 - Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
   Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
   Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone

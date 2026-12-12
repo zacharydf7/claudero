@@ -119,7 +119,7 @@ a4_shore,250,205,4	script	Shore Warden	4_M_NFDEADSWDMAN,{
 	case -1:
 		mes "I keep this shore for the Ferryman. Every soul he brings over should walk up to the cathedral on its " +
 			"own two feet, but the zombies here drag them down first.";
-		mes "Put 30 Zombie Slaughters and 30 Ragged Zombies back in the sand, and the new arrivals might make it.";
+		mes "Put 30 Zombie Slaughters and 20 Ragged Zombies back in the sand, and the new arrivals might make it.";
 		mes "^777777(" + callfunc("F_PowerLine", 77, 80) + ")^000000";
 		next;
 		if (select("I'll thin them out:Not now") == 2)

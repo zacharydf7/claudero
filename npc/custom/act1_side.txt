@@ -181,7 +181,7 @@ a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
 	case -1:
 		mes "Every dusk the Glowflies drift into our camp, and every dusk the whole crew nods off where they " +
 			"stand. We haven't felled a tree in a week.";
-		mes "Thin them out, 30 of them, and put out their queen. She's the big one, and she brings more of them " +
+		mes "Thin them out, 15 of them, and put out their queen. She's the big one, and she brings more of them " +
 			"wherever she goes.";
 		mes "^777777(" + callfunc("F_PowerLine", 16, 20) + ")^000000";
 		next;
@@ -193,7 +193,7 @@ a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
 		close;
 	case 1:
 		if (checkquest(91010, HUNTING) != 2) {
-			mes "The Glowflies are still coming. 30 of them, and the queen.";
+			mes "The Glowflies are still coming. 15 of them, and the queen.";
 			close;
 		}
 		completequest 91010;
@@ -308,7 +308,7 @@ a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
 	case -1:
 		mes "Third time this month! I'd barely left Hunter's Rest when a pack of cutpurses jumped out of the " +
 			"hedges and helped themselves.";
-		mes "I can't sell on a road where I get robbed. Teach 20 of those Roadside Cutpurses a lesson, would " +
+		mes "I can't sell on a road where I get robbed. Teach 10 of those Roadside Cutpurses a lesson, would " +
 			"you? I'll make it worth your while.";
 		mes "^777777(" + callfunc("F_PowerLine", 6, 10) + ")^000000";
 		next;
@@ -320,7 +320,7 @@ a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
 		close;
 	case 1:
 		if (checkquest(91011, HUNTING) != 2) {
-			mes "The road's still crawling with cutpurses. 20 of them, please.";
+			mes "The road's still crawling with cutpurses. 10 of them, please.";
 			close;
 		}
 		completequest 91011;
@@ -348,7 +348,7 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 	case -1:
 		mes "Briar Silk is the finest thread on the road. It never frays, never fades, and every hunter in camp " +
 			"wants a cloak of it.";
-		mes "The trouble is the spiders it comes from. Bring me 15 " + getitemname(60040) + " and you can have " +
+		mes "The trouble is the spiders it comes from. Bring me 5 " + getitemname(60040) + " and you can have " +
 			"the best piece in my stock.";
 		mes "^777777(" + callfunc("F_PowerLine", 9, 12) + ")^000000";
 		next;
@@ -359,15 +359,15 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 		mes "Mind the Briar Spiders. They'll come at you before you see them.";
 		close;
 	case 1:
-		if (countitem(60040) < 15) {
-			mes "15 " + getitemname(60040) + ". You have " + countitem(60040) + ".";
+		if (countitem(60040) < 5) {
+			mes "5 " + getitemname(60040) + ". You have " + countitem(60040) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 60040, 15;	// Briar Silk
+		delitem 60040, 5;	// Briar Silk
 		completequest 91012;
 		mes "Lovely, every strand of it. Take this, and a Magnifier to see what it can do.";
 		callfunc "F_SideGear", 1;
@@ -383,7 +383,7 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && BaseLevel >= 8";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && countitem(60040) >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && countitem(60040) >= 5";
 	end;
 }
 
@@ -489,7 +489,7 @@ a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
 	case -1:
 		mes "My crew went down after the ore under these roots. The rot got into the tunnels while we were still " +
 			"down there, and I'm the only one who made it back.";
-		mes "They still walk down there with their lamps lit. Put 25 of them to rest, and their foreman too. He " +
+		mes "They still walk down there with their lamps lit. Put 10 of them to rest, and their foreman too. He " +
 			"won't stop digging until someone stops him.";
 		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
 		next;
@@ -501,7 +501,7 @@ a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
 		close;
 	case 1:
 		if (checkquest(91013, HUNTING) != 2) {
-			mes "Their lamps are still burning down there. 25 of them, and the foreman.";
+			mes "Their lamps are still burning down there. 10 of them, and the foreman.";
 			close;
 		}
 		completequest 91013;
@@ -531,7 +531,7 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 	case -1:
 		mes "Brood chitin is lighter than iron and turns a blade just as well. I came all the way out here for it, " +
 			"and I'm not going in there myself.";
-		mes "Bring me 20 " + getitemname(60045) + " from the ants and the Root Lurkers, and I'll pay you in " +
+		mes "Bring me 12 " + getitemname(60045) + " from the ants and the Root Lurkers, and I'll pay you in " +
 			"something better than coin.";
 		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
 		next;
@@ -542,15 +542,15 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 		mes "Mind the soldiers. When one of them fights, the rest come running.";
 		close;
 	case 1:
-		if (countitem(60045) < 20) {
-			mes "20 " + getitemname(60045) + ". You have " + countitem(60045) + ".";
+		if (countitem(60045) < 12) {
+			mes "12 " + getitemname(60045) + ". You have " + countitem(60045) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 60045, 20;	// Brood Chitin
+		delitem 60045, 12;	// Brood Chitin
 		completequest 91014;
 		mes "Good plates, hardly cracked. Take this from my last batch, and a Magnifier to see what it can do.";
 		callfunc "F_SideGear", 2;
@@ -566,7 +566,7 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && BaseLevel >= 13";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && countitem(60045) >= 20";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && countitem(60045) >= 12";
 	end;
 }
 
@@ -908,7 +908,7 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 		mes "Every hunter in Hunter's Rest wants a new bow, and I'm out of everything. Claws for the nocks, hide for " +
 			"the grips, resin for the glue.";
 		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from these hills, and 15 " +
-			getitemname(907) + " from the Hollow Elders in the Haunted Woods. I pay well.";
+			getitemname(907) + " from the Withered Willows and Hollow Elders in the Haunted Woods. I pay well.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 26) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
@@ -952,7 +952,7 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 	case -1:
 		mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the " +
 			"wolves finish off.";
-		mes "Run off 20 of them, and their chief too. He drugs his blade, and he's the one who keeps them here.";
+		mes "Run off 10 of them, and their chief too. He drugs his blade, and he's the one who keeps them here.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll run them off:Not now") == 2)
@@ -963,7 +963,7 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 		close;
 	case 1:
 		if (checkquest(91015, HUNTING) != 2) {
-			mes "I can still hear their snares snapping. 20 of them, and the chief.";
+			mes "I can still hear their snares snapping. 10 of them, and the chief.";
 			close;
 		}
 		completequest 91015;
@@ -992,7 +992,7 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 	case -1:
 		mes "These cairns marked the safe ways through the hills. Now they've woken up and wander off on their own, " +
 			"and travelers walk straight into the wolves.";
-		mes "Bring me 15 " + getitemname(60048) + "s from the Cairn Golems, and I'll raise new markers that stay put.";
+		mes "Bring me 4 " + getitemname(60048) + "s from the Cairn Golems, and I'll raise new markers that stay put.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll bring the stone:Not now") == 2)
@@ -1002,15 +1002,15 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 		mes "They're slow, but they hit like a rockslide. Don't stand still in front of one.";
 		close;
 	case 1:
-		if (countitem(60048) < 15) {
-			mes "15 " + getitemname(60048) + "s. You have " + countitem(60048) + ".";
+		if (countitem(60048) < 4) {
+			mes "4 " + getitemname(60048) + "s. You have " + countitem(60048) + ".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
 			mes "You're carrying too much to take your reward. Make some room and come back.";
 			close;
 		}
-		delitem 60048, 15;	// Cairn Shard
+		delitem 60048, 4;	// Cairn Shard
 		completequest 91016;
 		mes "Good stone, and it knows the way. Here, something a traveler left with me, and a Magnifier to go with it.";
 		callfunc "F_SideGear", 2;
@@ -1026,7 +1026,7 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && BaseLevel >= 18";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && countitem(60048) >= 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && countitem(60048) >= 4";
 	end;
 }
 
