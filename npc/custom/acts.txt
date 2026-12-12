@@ -32,18 +32,23 @@ OnPCLoadMapEvent:
 			savepoint getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
 			announce getd("$@A" + .@act + "Names$[" + .@i + "]") + callfunc("F_ActLevels", .@act, .@i), bc_self,
 				0xFFE070;
-			.@min = getd(.@p$ + "MinLevel[" + .@i + "]");
-			if (.@min) {
-				// An area recommends 20 power per level at the midpoint of its level range (deploy/power/weights.py).
-				.@rec = (.@min + getd(.@p$ + "MaxLevel[" + .@i + "]")) * 10;
-				.@power = callfunc("F_Power", 0);
-				announce "Recommended power " + .@rec + ". Yours: " + .@power + ", "
-					+ callfunc("F_PowerWord", .@power, .@rec) + ".", bc_self, 0xFFE070;
-			}
+			callfunc "F_AreaPower", getd(.@p$ + "MinLevel[" + .@i + "]"), getd(.@p$ + "MaxLevel[" + .@i + "]");
 			end;
 		}
 	}
 	end;
+}
+
+// F_AreaPower <min level>, <max level>: the area banner's power line, for an area with a level range.
+function	script	F_AreaPower	{
+	if (!getarg(0))
+		return;
+	// An area recommends 20 power per level at the midpoint of its level range (deploy/power/weights.py).
+	.@rec = (getarg(0) + getarg(1)) * 10;
+	.@power = callfunc("F_Power", 0);
+	announce "Recommended power " + .@rec + ". Yours: " + .@power + ", " + callfunc("F_PowerWord", .@power, .@rec)
+		+ ".", bc_self, 0xFFE070;
+	return;
 }
 
 // F_ActArea <act>, "<map>": the map's index in the act's $@A<act>Maps$, or -1.

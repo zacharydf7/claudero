@@ -125,6 +125,13 @@ OnInit:
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31034, 2;	// Storm Harpy
 	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(95002) == 1 && !(A5Climbers & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
 }
 
 a5_fild02,308,200,4	duplicate(Snowdrift)	Snowdrift#0	4_ENERGY_WHITE
@@ -291,6 +298,9 @@ OnGiantDead:
 	end;
 
 OnInit:
+	// A mark over each stone until the Rune Warden falls (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95004) == 1 && checkquest(95004, HUNTING) != 2";
 	// Wind, ice, stone, fire: the numbers after the stones' #.
 	setarray .Order, 1, 0, 2, 3;
 	end;
@@ -366,8 +376,16 @@ OnTouch:
 	if (checkquest(95007) != 1 || A5Feathers & 1 << .@bit)
 		end;
 	A5Feathers |= 1 << .@bit;
+	questinfo_refresh;
 	dispbottom "You pick up a golden feather. Valkyrie feathers found: " + callfunc("F_BitCount", A5Feathers) +
 		" of 4.";
+	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(95007) == 1 && !(A5Feathers & " + (1 << atoi(strnpcinfo(2))) + ")";
 	end;
 }
 
@@ -425,6 +443,7 @@ OnInit:
 		close;
 	}
 	A5Tablets |= 1 << .@bit;
+	questinfo_refresh;
 	mes "A stone tablet cut with runes, worn smooth by a thousand hands. You read:";
 	switch (.@bit) {
 	case 0:
@@ -442,6 +461,13 @@ OnInit:
 	}
 	dispbottom "Rune tablets read: " + callfunc("F_BitCount", A5Tablets) + " of 3.";
 	close;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(95008) == 1 && !(A5Tablets & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
 }
 
 a5_tem01,294,250,4	duplicate(RuneTablet)	Rune Tablet#0	2_BOARD1

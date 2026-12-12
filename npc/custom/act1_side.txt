@@ -273,6 +273,7 @@ OnInit:
 	if (select("Pry it open:Leave it") == 2)
 		close;
 	A1Crates |= 1 << .@bit;
+	questinfo_refresh;
 	mes "You find the caravan's papers and a little coin.";
 	Zeny += 500;
 	close2;
@@ -284,6 +285,13 @@ OnInit:
 		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", .@ambush[.@bit], 3;
 		dispbottom "The noise drew company!";
 	}
+	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(91003) == 1 && !(A1Crates & " + (1 << atoi(strnpcinfo(2))) + ")";
 	end;
 }
 
@@ -460,6 +468,12 @@ OnInit:
 	monster .@map$, .@x, .@y, "--ja--", 31081, 1;
 	$@A1Thief = $@mobid[0];
 	unittalk $@A1Thief, "Den Thief : Mine! It's all mine!";
+	end;
+
+OnInit:
+	// A mark over each stash until the toolbox is found (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91004) == 1 && !countitem(6076)";
 	end;
 }
 
@@ -1110,6 +1124,13 @@ OnInit:
 	}
 	dispbottom "Journal pages found: " + callfunc("F_BitCount", A1Pages) + " of 3.";
 	close;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(91008) == 1 && !(A1Pages & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
 }
 
 a1_dun01,150,150,4	duplicate(FallenExplorer)	Fallen Explorer#0	4_M_DSTMANDEAD

@@ -54,6 +54,7 @@ OnPCLoadMapEvent:
 		end;
 	.@levels$ = .MinLevel[.@i] ? "  (Level " + .MinLevel[.@i] + "-" + .MaxLevel[.@i] + ")" : "";
 	announce .Names$[.@i] + .@levels$, bc_self, 0xFFE070;
+	callfunc "F_AreaPower", .MinLevel[.@i], .MaxLevel[.@i];
 	end;
 }
 

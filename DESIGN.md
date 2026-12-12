@@ -198,12 +198,12 @@ Power (npc/custom/power.txt, #45) is one number for how ready a character is: a 
 level, 50 for a second job and 100 for a rebirth) plus a gear part (each worn piece's ATK or DEF and bonuses, its
 refine, its cards and its rolled bonuses, weighted by deploy/power/weights.py).
 
-- Each act area recommends 20 power per level at the midpoint of its level range, shown under its name on entry with the
-  character's own power and a word for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable
-  or Trivial.
+- Each act area and event hunting map recommends 20 power per level at the midpoint of its level range, shown under
+  its name on entry with the character's own power and a word for the match: Extremely Dangerous, Dangerous,
+  Challenging, Recommended, Comfortable or Trivial.
 - @power lists the parts slot by slot. Builds and skills still matter, so it's a guide, not a gate.
-- The portal's online list shows each character's power as of their last act area entry or @power, once the server
-  has saved the character (every few minutes).
+- The portal's online list shows each character's power as of their last act area or event map entry or @power, once
+  the server has saved the character (every few minutes).
 
 ## Acts
 
@@ -349,6 +349,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Herbalist, and the Peddler and the Weaver beside the Caravan Hand, so the fields feel lived in. The Old Prospector and
   the Shieldwright stand beside the Salvager's Apprentice in the Rotwood Den, and the Game Warden and the Stonecutter
   beside the Fletcher in Wolfrun Hills.
+- Side quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark
+  each one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking
+  to the marks, not combing whole maps. Where the right spot is one of several, or the spots must be used in the right
+  order, all of them stay marked until that step is done. Act 2's tomb robber trail marks only the next tomb.
 - Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
   Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
   Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone
