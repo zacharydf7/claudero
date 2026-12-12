@@ -883,7 +883,7 @@ cards and the bonus.
 | Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
 | Rimebound | Rimeholt | Frost Troll, Hoarfrost Wraith, Rime Giant | Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Roostbound | Wyrm's Roost | Roost Drake, Venom Wyrm, Roost Wyrmling | Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10% |
-| Templeguard | Allfather's Temple | Einherjar Thrall, Shieldmaiden, Storm Spirit | Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10% |
+| Allfather's Guard | Allfather's Temple | Einherjar Thrall, Shieldmaiden, Storm Spirit | Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10% |
 
 ## Next
 

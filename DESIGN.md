@@ -842,9 +842,9 @@ to the next, so a new player always knows where to go and never has to look up a
   second, less often than before. Runeblades strike with shadow and slash hard on the first and second floors, and
   Temple Heralds cast Holy Light and heal themselves on the second and third. Greedwolves spawn in smaller numbers on
   the third floor and drop the Temple's chase card; they drain blood and stun. The Thrall, Shieldmaiden and Storm Spirit
-  cards make the Templeguard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in the
-  rifts. The Temple's own monsters also drop Runeblade Shards, Herald's Plumes and Greedwolf Fangs, which Arrow Crafting
-  turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows.
+  cards make the Allfather's Guard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in
+  the rifts. The Temple's own monsters also drop Runeblade Shards, Herald's Plumes and Greedwolf Fangs, which Arrow
+  Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows.
 
 ## Events
 
