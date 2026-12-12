@@ -119,11 +119,18 @@ a3_isle,160,36,4	duplicate(Ferryman)	Ferryman#a3isle	4_M_SEAMAN
 // The act's own monsters and bosses are in db/import/mob_db.yml. Chief Ironhide also comes out for a player on his
 // quest (act3_quests.txt).
 
-// Strangler's Path (57-60)
-a3_fild01,0,0	monster	Green Iguana	1687,30
-a3_fild01,0,0	monster	Killer Mantis	1294,25
-a3_fild01,0,0	monster	Muscipular	1780,25
-a3_fild01,0,0	monster	Giant Hornet	1303,20
+// Strangler's Path (57-60): its own monsters (db/import/mob_db.yml), the creatures at the jungle's edge.
+// Vine Iguanas strike with earth, Leafcat Stalkers strike twice, Quillbacks pierce armor, Canopy Beetles stun,
+// Thornroses strike twice and strike with wind, Mandrake Shriekers silence but never move, Strangler Vines poison
+// and hold their prey in place, and Bramble Bears stun and strike twice.
+a3_fild01,0,0	monster	Vine Iguana	31254,20
+a3_fild01,0,0	monster	Leafcat Stalker	31255,15
+a3_fild01,0,0	monster	Quillback	31256,15
+a3_fild01,0,0	monster	Canopy Beetle	31257,15
+a3_fild01,0,0	monster	Thornrose	31258,10
+a3_fild01,0,0	monster	Mandrake Shrieker	31259,10
+a3_fild01,0,0	monster	Strangler Vine	31260,6
+a3_fild01,0,0	monster	Bramble Bear	31261,5
 
 // The Rootdeep (58-64), with the Rotheart every 5 to 8 minutes at the far end of the second floor.
 a3_root01,0,0	monster	Geographer	1368,30

@@ -141,7 +141,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[164], 69, 143, 204; setarray $@StarSpotY[164], 230, 264, 188; $@StarSpots[41] = 3;
 	$@StarMaps$[21] = "a3_fild01"; $@StarNames$[21] = "Strangler's Path";
 	$@StarRegion[21] = 3; $@StarHunt[21] = 500; $@StarTier[21] = 2;
-	$@StarMobs$[21] = " 1687 1294 1780 1303 ";
+	$@StarMobs$[21] = " 31254 31255 31256 31257 31258 31259 31260 31261 ";
 	$@StarChests[21] = 1;
 	setarray $@StarSpotX[168], 297, 247, 54, 131; setarray $@StarSpotY[168], 88, 337, 175, 15; $@StarSpots[42] = 4;
 	$@StarMaps$[22] = "a3_root01"; $@StarNames$[22] = "The Rootdeep F1";

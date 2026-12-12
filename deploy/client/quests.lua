@@ -213,7 +213,7 @@ QuestInfoList[92008] = {
 QuestInfoList[93001] = {
 	Title = "The Antivenom",
 	Description = {
-		"The Jungle Medic on Strangler's Path needs the makings of an antivenom. Bring 20 Sticky Poison from the Muscipulars, 8 Honey from the Giant Hornets and 8 Reptile Tongues from the Green Iguanas."
+		"The Jungle Medic on Strangler's Path needs the makings of an antivenom. Bring 12 Sticky Poison from the Mandrake Shriekers and Strangler Vines, 8 Honey from the Leafcat Stalkers and Bramble Bears and 8 Reptile Tongues from the Vine Iguanas."
 	},
 	Summary = "Strangler's Path"
 }

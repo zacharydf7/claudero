@@ -18,10 +18,11 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 	mes "[Jungle Medic]";
 	switch (checkquest(93001)) {
 	case -1:
-		mes "Half of Vinehaven's scouts come back from this path with a Muscipular's poison in them. I can make an " +
-			"antivenom, if I have the makings.";
-		mes "20 " + getitemname(7565) + " from the Muscipulars, 8 " + getitemname(518) + " from the Giant Hornets to " +
-			"bind it and 8 " + getitemname(903) + "s from the Green Iguanas.";
+		mes "Half of Vinehaven's scouts come back from this path with a Strangler Vine's poison in them. I can " +
+			"make an antivenom, if I have the makings.";
+		mes "12 " + getitemname(7565) + " from the Mandrake Shriekers and Strangler Vines, 8 " + getitemname(518) +
+			" from the Leafcat Stalkers and Bramble Bears to bind it and 8 " + getitemname(903) +
+			"s from the Vine Iguanas.";
 		mes "^777777(Suits about level 57 to 61.)^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
@@ -31,12 +32,12 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 		mes "Don't let the flowers bite you while you're at it. I'd have to use the first batch on you.";
 		close;
 	case 1:
-		if (countitem(7565) < 20 || countitem(518) < 8 || countitem(903) < 8) {
-			mes "20 " + getitemname(7565) + ", 8 " + getitemname(518) + " and 8 " + getitemname(903) + "s. You have " +
+		if (countitem(7565) < 12 || countitem(518) < 8 || countitem(903) < 8) {
+			mes "12 " + getitemname(7565) + ", 8 " + getitemname(518) + " and 8 " + getitemname(903) + "s. You have " +
 				countitem(7565) + ", " + countitem(518) + " and " + countitem(903) + ".";
 			close;
 		}
-		delitem 7565, 20;	// Sticky Poison
+		delitem 7565, 12;	// Sticky Poison
 		delitem 518, 8;	// Honey
 		delitem 903, 8;	// Reptile Tongue
 		completequest 93001;
@@ -55,7 +56,7 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(93001) == -1 && BaseLevel >= 57";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93001) == 1 && countitem(7565) >= 20 && countitem(518) >= 8 " +
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(93001) == 1 && countitem(7565) >= 12 && countitem(518) >= 8 " +
 		"&& countitem(903) >= 8";
 	end;
 }

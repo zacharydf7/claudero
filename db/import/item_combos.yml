@@ -404,3 +404,12 @@ Body:
       bonus bMaxSPrate,8;
       bonus2 bSubEle,Ele_Fire,10;
       bonus2 bAddRace,RC_Undead,10;
+  - Combos:
+      - Combo:
+          - Vine_Iguana_Card
+          - Leafcat_Stalker_Card
+          - Thornrose_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bSubRace,RC_Brute,10;

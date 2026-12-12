@@ -1801,3 +1801,11 @@
 4967#Entombed#
 4968#Counterfeit#
 4969#Enthroned#
+4970#Vinescaled#
+4971#Stalking#
+4972#Quilled#
+4973#Carapaced#
+4974#Rosethorn#
+4975#Shrieking#
+4976#Strangling#
+4977#Brambled#

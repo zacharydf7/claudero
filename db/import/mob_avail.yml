@@ -682,3 +682,20 @@ Body:
     Sprite: INCUBUS
   - Mob: A2_GILDED_SENTINEL
     Sprite: APOCALIPS
+  # Strangler's Path's monsters (mob_db.yml).
+  - Mob: A3_VINE_IGUANA
+    Sprite: GREEN_IGUANA
+  - Mob: A3_LEAFCAT_STALKER
+    Sprite: LEAF_CAT
+  - Mob: A3_QUILLBACK
+    Sprite: CARAMEL
+  - Mob: A3_CANOPY_BEETLE
+    Sprite: KIND_OF_BEETLE
+  - Mob: A3_THORNROSE
+    Sprite: WILD_ROSE
+  - Mob: A3_MANDRAKE_SHRIEKER
+    Sprite: MANDRAGORA
+  - Mob: A3_STRANGLER_VINE
+    Sprite: MUSCIPULAR
+  - Mob: A3_BRAMBLE_BEAR
+    Sprite: LEIB_OLMAI

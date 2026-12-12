@@ -4384,6 +4384,121 @@ Body:
       bonus bAtkRate,5;
       bonus2 bAddRace,RC_Undead,20;
       bonus3 bAutoSpell,"MG_FIREBOLT",5,50;
+  - Id: 4970
+    AegisName: Vine_Iguana_Card
+    Name: Vine Iguana Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bMaxHPrate,6;
+      bonus bFlee,5;
+  - Id: 4971
+    AegisName: Leafcat_Stalker_Card
+    Name: Leafcat Stalker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bCritical,8;
+      bonus2 bAddRace,RC_Brute,15;
+  - Id: 4972
+    AegisName: Quillback_Card
+    Name: Quillback Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bDef,4;
+      bonus2 bAddEffWhenHit,Eff_Bleeding,500;
+  - Id: 4973
+    AegisName: Canopy_Beetle_Card
+    Name: Canopy Beetle Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,1;
+      bonus2 bSubRace,RC_Insect,20;
+      bonus bMaxHPrate,4;
+  - Id: 4974
+    AegisName: Thornrose_Card
+    Name: Thornrose Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bFlee,8;
+      bonus bAgi,2;
+  - Id: 4975
+    AegisName: Mandrake_Shrieker_Card
+    Name: Mandrake Shrieker Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus bMaxSPrate,5;
+  - Id: 4976
+    AegisName: Strangler_Vine_Card
+    Name: Strangler Vine Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bDex,3;
+      bonus2 bAddEff,Eff_Poison,1000;
+      bonus2 bAddRace,RC_Plant,20;
+  - Id: 4977
+    AegisName: Bramble_Bear_Card
+    Name: Bramble Bear Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubRace,RC_Brute,15;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

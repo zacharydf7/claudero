@@ -508,8 +508,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
   stronger skill or damage against a whole race. They're marked below.
 - A rare monster's or boss's card is a step above the map's regular cards.
 
-Act 1 is done; the Haunted Woods' cards were already at this level and didn't change. Act 2 has started with
-Sunscorch Flats, and the other acts follow.
+Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
+with Strangler's Path, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -670,6 +670,14 @@ Sunscorch Flats, and the other acts follow.
 | Royal Mummy (chase) | Sun King's Sanctum | Garment | Max HP +8%; Damage taken from Undead monsters -20%; When hit, 5% chance to Curse the attacker |
 | Gilded Mimic (chase) | Sun King's Sanctum | Accessory | LUK +4; Critical +8; Damage against Formless monsters +20% |
 | Sun King | Sun King's Sanctum | Weapon | STR +3; ATK +5%; Damage against Undead monsters +20%; Attacks have a 5% chance to cast Fire Bolt level 5 |
+| Vine Iguana | Strangler's Path | Footgear | AGI +3; Max HP +6%; FLEE +5 |
+| Leafcat Stalker | Strangler's Path | Weapon | AGI +2; Critical +8; Damage against Brute monsters +15% |
+| Quillback | Strangler's Path | Armor | VIT +3; DEF +4; When hit, 5% chance to make the attacker bleed |
+| Canopy Beetle | Strangler's Path | Shield | DEF +1; Damage taken from Insect monsters -20%; Max HP +4% |
+| Thornrose | Strangler's Path | Garment | Damage taken from Wind attacks -20%; FLEE +8; AGI +2 |
+| Mandrake Shrieker | Strangler's Path | Headgear | INT +2; Resistance to Silence +50%; Max SP +5% |
+| Strangler Vine (chase) | Strangler's Path | Accessory | STR +3; DEX +3; Attacks have a 10% chance to Poison the target; Damage against Plant monsters +20% |
+| Bramble Bear (chase) | Strangler's Path | Armor | VIT +3; Max HP +8%; Damage taken from Brute monsters -15% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -694,6 +702,7 @@ cards and the bonus.
 | Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
 | Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |
+| Path Strider | Strangler's Path | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
 
 ## Next
 
