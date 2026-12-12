@@ -248,7 +248,7 @@ a5_camp,92,166,5	script	Kafra Employee::kaf_a5_camp	112,{
 	savepoint "a5_camp",100,157,1,1;
 	callfunc "F_KafEnd",0,1,"at Skyreach";
 }
-a5_camp,76,174,5	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a5	105
+a5_camp,76,174,5	duplicate(Rental Master#camp)	Rental Master#a5	105
 a5_camp,104,167,3	duplicate(Healer)	Healer#a5	909
 a5_camp,92,159,7	duplicate(Job Master)	Job Master#a5	123
 a5_camp,96,151,0	duplicate(Mastery Keeper)	Mastery Keeper#a5	4_M_SAGE_A

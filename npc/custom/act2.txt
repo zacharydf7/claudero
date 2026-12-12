@@ -346,7 +346,7 @@ a2_camp,329,209,5	script	Kafra Employee::kaf_a2_camp	112,{
 	savepoint "a2_camp",335,205,1,1;
 	callfunc "F_KafEnd",0,1,"at Dunewatch";
 }
-a2_camp,352,206,2	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a2	105
+a2_camp,352,206,2	duplicate(Rental Master#camp)	Rental Master#a2	105
 a2_camp,341,209,3	duplicate(Healer)	Healer#a2	909
 a2_camp,329,203,7	duplicate(Job Master)	Job Master#a2	123
 a2_camp,330,222,4	duplicate(Mastery Keeper)	Mastery Keeper#a2	4_M_SAGE_A

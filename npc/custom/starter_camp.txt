@@ -1,6 +1,6 @@
 //===== Starter camp =========================================
 //= New characters start in Hunter's Rest (a1_camp, start_point_pre in char_conf.txt), the Act 1 camp (act1.txt),
-//= with everything they need in small groups around its fire, like a Diablo 2 town: this Kafra, Peco Peco Breeder and
+//= with everything they need in small groups around its fire, like a Diablo 2 town: this Kafra, Rental Master and
 //= Tool Dealer to the west, the Healer (healer.txt) and Job Master (jobmaster.txt) by the fire, the Artisan
 //= (crafting.txt), who does every gear job, to the east, and the Gambler (marks.txt) to the southwest.
 //============================================================
@@ -50,35 +50,67 @@ a1_camp,54,136,6	script	Kafra Employee::kaf_a1_camp	112,{
 	callfunc "F_KafEnd",0,1,"at Hunter's Rest";
 }
 
-// Rents Peco Pecos to Knights and Crusaders at the prices of Prontera's two breeders (npc/merchants/renters.txt).
-a1_camp,48,140,5	script	Peco Peco Breeder#camp	105,{
-	mes "[Peco Peco Breeder]";
-	if (Class >= Job_Rune_Knight || (BaseJob != Job_Knight && BaseJob != Job_Crusader)) {
-		mes "Sorry, my Peco Pecos";
-		mes "are only for Knights";
-		mes "and Crusaders.";
+// Rents what each job can use: Peco Pecos for Knights and Crusaders at the prices of Prontera's two breeders, falcons
+// for Hunters at the Hunter Guild's price (npc/merchants/renters.txt), and pushcarts at the camp Kafra's price.
+a1_camp,48,140,5	script	Rental Master#camp	105,{
+	mes "[Rental Master]";
+	.@peco = Class < Job_Rune_Knight && (BaseJob == Job_Knight || BaseJob == Job_Crusader);
+	.@falcon = Class < Job_Rune_Knight && BaseJob == Job_Hunter;
+	.@cart = getskilllv("MC_PUSHCART") > 0;
+	if (!.@peco && !.@falcon && !.@cart) {
+		mes "I rent Peco Pecos to Knights and Crusaders, falcons to Hunters and pushcarts to anyone who has learned Pushcart.";
+		mes "There's nothing here for you yet.";
 		close;
 	}
-	.@price = BaseJob == Job_Knight ? 2500 : 3500;
-	mes "Would you like to rent";
-	mes "a Peco Peco? The rental";
-	mes "fee is " + .@price + " zeny.";
+	.@peco_price = BaseJob == Job_Knight ? 2500 : 3500;
+	.@falcon_price = 2500;
+	.@cart_price = 800;
+	mes "What would you like to rent?";
 	next;
-	if (select("Rent a Peco Peco:Cancel") == 2)
-		close;
-	mes "[Peco Peco Breeder]";
-	if (getskilllv("KN_RIDING") == 0)
-		mes "Please learn the Peco Peco Ride skill first.";
-	else if (checkriding())
-		mes "You're already riding a Peco Peco.";
-	else if (ismounting())
-		mes "Please remove your cash mount first.";
-	else if (Zeny < .@price)
-		mes "You don't have enough zeny.";
-	else {
-		Zeny -= .@price;
-		setriding;
-		mes "Here you go. Ride safely!";
+	.@choice = select((.@peco ? "Peco Peco (" + .@peco_price + " zeny)" : "") + ":"
+		+ (.@falcon ? "Falcon (" + .@falcon_price + " zeny)" : "") + ":"
+		+ (.@cart ? "Pushcart (" + .@cart_price + " zeny)" : "") + ":Cancel");
+	mes "[Rental Master]";
+	switch (.@choice) {
+	case 1:
+		if (!getskilllv("KN_RIDING"))
+			mes "Please learn Peco Peco Ride first.";
+		else if (checkriding())
+			mes "You're already riding a Peco Peco.";
+		else if (ismounting())
+			mes "Please remove your cash mount first.";
+		else if (Zeny < .@peco_price)
+			mes "You don't have enough zeny.";
+		else {
+			Zeny -= .@peco_price;
+			setriding;
+			mes "Here you go. Ride safely!";
+		}
+		break;
+	case 2:
+		if (!getskilllv("HT_FALCON"))
+			mes "Please learn Falcon Mastery first.";
+		else if (checkfalcon())
+			mes "You already have a falcon.";
+		else if (Zeny < .@falcon_price)
+			mes "You don't have enough zeny.";
+		else {
+			Zeny -= .@falcon_price;
+			setfalcon;
+			mes "Here you go. Treat it well!";
+		}
+		break;
+	case 3:
+		if (checkcart())
+			mes "You already have a pushcart.";
+		else if (Zeny < .@cart_price)
+			mes "You don't have enough zeny.";
+		else {
+			Zeny -= .@cart_price;
+			setcart;
+			mes "Here you go. Mind the weight limit!";
+		}
+		break;
 	}
 	close;
 }

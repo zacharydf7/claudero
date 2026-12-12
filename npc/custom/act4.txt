@@ -299,7 +299,7 @@ a4_camp,184,190,5	script	Kafra Employee::kaf_a4_camp	4_F_NFDEADKAFRA,{
 	savepoint "a4_camp",192,183,1,1;
 	callfunc "F_KafEnd",0,1,"at Lanternhold";
 }
-a4_camp,196,172,1	duplicate(Peco Peco Breeder#camp)	Peco Peco Breeder#a4	105
+a4_camp,196,172,1	duplicate(Rental Master#camp)	Rental Master#a4	105
 a4_camp,196,190,3	duplicate(Healer)	Healer#a4	909
 a4_camp,184,182,7	duplicate(Job Master)	Job Master#a4	123
 a4_camp,185,201,4	duplicate(Mastery Keeper)	Mastery Keeper#a4	4_M_SAGE_A
