@@ -176,6 +176,10 @@ instead of bigger numbers, and brings boss and MVP cards closer to a unique. The
 rules, and each map has one or two chase cards that a build can be made around, plus a set of three cards that gives a
 bonus when worn together.
 
+The server's own cards sell for about as much as the best regular drop (a listed drop rate of 1% or more) of the
+monsters that drop them, kept between 100 and 300 zeny per monster level. Boss cards sell for twice that. Official
+cards keep their official 10 zeny.
+
 ## Card Fusion
 
 Card fusion gives common cards a purpose and gives players recipes to work toward, like Diablo 2's runewords. It

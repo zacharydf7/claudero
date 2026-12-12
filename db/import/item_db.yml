@@ -2183,7 +2183,7 @@ Body:
     AegisName: Withered_Willow_Card
     Name: Withered Willow Card
     Type: Card
-    Buy: 20
+    Buy: 3600
     Weight: 10
     Locations:
       Armor: true
@@ -2196,7 +2196,7 @@ Body:
     AegisName: Lost_Woodsman_Card
     Name: Lost Woodsman Card
     Type: Card
-    Buy: 20
+    Buy: 3800
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2209,7 +2209,7 @@ Body:
     AegisName: Grave_Spore_Card
     Name: Grave Spore Card
     Type: Card
-    Buy: 20
+    Buy: 4000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2222,7 +2222,7 @@ Body:
     AegisName: Wisp_Card
     Name: Wisp Card
     Type: Card
-    Buy: 20
+    Buy: 4200
     Weight: 10
     Locations:
       Garment: true
@@ -2235,7 +2235,7 @@ Body:
     AegisName: Ghost_Wolf_Card
     Name: Ghost Wolf Card
     Type: Card
-    Buy: 20
+    Buy: 4400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2247,7 +2247,7 @@ Body:
     AegisName: Pumpkin_Wraith_Card
     Name: Pumpkin Wraith Card
     Type: Card
-    Buy: 20
+    Buy: 4600
     Weight: 10
     Locations:
       Shoes: true
@@ -2260,7 +2260,7 @@ Body:
     AegisName: Hollow_Elder_Card
     Name: Hollow Elder Card
     Type: Card
-    Buy: 20
+    Buy: 4800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2273,7 +2273,7 @@ Body:
     AegisName: Weeping_Maiden_Card
     Name: Weeping Maiden Card
     Type: Card
-    Buy: 20
+    Buy: 5000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2286,7 +2286,7 @@ Body:
     AegisName: Jack_Lurker_Card
     Name: Jack-o'-Lurker Card
     Type: Card
-    Buy: 20
+    Buy: 5200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2298,7 +2298,7 @@ Body:
     AegisName: Hanging_Tree_Card
     Name: Hanging Tree Card
     Type: Card
-    Buy: 20
+    Buy: 5400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2311,7 +2311,7 @@ Body:
     AegisName: Lantern_Ghost_Card
     Name: Lantern Ghost Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2324,7 +2324,7 @@ Body:
     AegisName: Night_Mare_Card
     Name: Night Mare Card
     Type: Card
-    Buy: 20
+    Buy: 16200
     Weight: 10
     Locations:
       Shoes: true
@@ -2337,7 +2337,7 @@ Body:
     AegisName: Forest_Wraith_Card
     Name: Forest Wraith Card
     Type: Card
-    Buy: 20
+    Buy: 5600
     Weight: 10
     Locations:
       Armor: true
@@ -2350,7 +2350,7 @@ Body:
     AegisName: Wailing_Banshee_Card
     Name: Wailing Banshee Card
     Type: Card
-    Buy: 20
+    Buy: 5600
     Weight: 10
     Locations:
       Garment: true
@@ -2364,7 +2364,7 @@ Body:
     AegisName: Hollow_King_Card
     Name: Hollow King Card
     Type: Card
-    Buy: 20
+    Buy: 15200
     Weight: 10
     Locations:
       Head_Top: true
@@ -2381,7 +2381,7 @@ Body:
     AegisName: Dew_Slime_Card
     Name: Dew Slime Card
     Type: Card
-    Buy: 20
+    Buy: 200
     Weight: 10
     Locations:
       Armor: true
@@ -2397,7 +2397,7 @@ Body:
     AegisName: Clover_Grub_Card
     Name: Clover Grub Card
     Type: Card
-    Buy: 20
+    Buy: 400
     Weight: 10
     Locations:
       Head_Top: true
@@ -2413,7 +2413,7 @@ Body:
     AegisName: Hedge_Piglet_Card
     Name: Hedge Piglet Card
     Type: Card
-    Buy: 20
+    Buy: 600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2427,7 +2427,7 @@ Body:
     AegisName: Dust_Moth_Card
     Name: Dust Moth Card
     Type: Card
-    Buy: 20
+    Buy: 800
     Weight: 10
     Locations:
       Garment: true
@@ -2441,7 +2441,7 @@ Body:
     AegisName: Brook_Toad_Card
     Name: Brook Toad Card
     Type: Card
-    Buy: 20
+    Buy: 1000
     Weight: 10
     Locations:
       Shoes: true
@@ -2455,7 +2455,7 @@ Body:
     AegisName: Thornback_Beetle_Card
     Name: Thornback Beetle Card
     Type: Card
-    Buy: 20
+    Buy: 1200
     Weight: 10
     Locations:
       Armor: true
@@ -2469,7 +2469,7 @@ Body:
     AegisName: Nettle_Wasp_Card
     Name: Nettle Wasp Card
     Type: Card
-    Buy: 20
+    Buy: 1400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2482,7 +2482,7 @@ Body:
     AegisName: Roadside_Cutpurse_Card
     Name: Roadside Cutpurse Card
     Type: Card
-    Buy: 20
+    Buy: 1600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2496,7 +2496,7 @@ Body:
     AegisName: Burrow_Mole_Card
     Name: Burrow Mole Card
     Type: Card
-    Buy: 20
+    Buy: 1800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2509,7 +2509,7 @@ Body:
     AegisName: Grove_Monkey_Card
     Name: Grove Monkey Card
     Type: Card
-    Buy: 20
+    Buy: 2000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2522,7 +2522,7 @@ Body:
     AegisName: Briar_Spider_Card
     Name: Briar Spider Card
     Type: Card
-    Buy: 20
+    Buy: 2400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2536,7 +2536,7 @@ Body:
     AegisName: Lucky_Hare_Card
     Name: Lucky Hare Card
     Type: Card
-    Buy: 20
+    Buy: 6000
     Weight: 10
     Locations:
       Shoes: true
@@ -2551,7 +2551,7 @@ Body:
     AegisName: Old_Tusker_Card
     Name: Old Tusker Card
     Type: Card
-    Buy: 20
+    Buy: 8400
     Weight: 10
     Locations:
       Armor: true
@@ -2565,7 +2565,7 @@ Body:
     AegisName: Briar_Matron_Card
     Name: Briar Matron Card
     Type: Card
-    Buy: 20
+    Buy: 19200
     Weight: 10
     Locations:
       Garment: true
@@ -2582,7 +2582,7 @@ Body:
     AegisName: Capspore_Card
     Name: Capspore Card
     Type: Card
-    Buy: 20
+    Buy: 2400
     Weight: 10
     Locations:
       Head_Top: true
@@ -2598,7 +2598,7 @@ Body:
     AegisName: Rot_Roach_Card
     Name: Rot Roach Card
     Type: Card
-    Buy: 20
+    Buy: 2400
     Weight: 10
     Locations:
       Garment: true
@@ -2611,7 +2611,7 @@ Body:
     AegisName: Mosshopper_Card
     Name: Mosshopper Card
     Type: Card
-    Buy: 20
+    Buy: 2600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2625,7 +2625,7 @@ Body:
     AegisName: Nutthief_Card
     Name: Nutthief Card
     Type: Card
-    Buy: 20
+    Buy: 2600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2639,7 +2639,7 @@ Body:
     AegisName: Glowfly_Card
     Name: Glowfly Card
     Type: Card
-    Buy: 20
+    Buy: 2800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2653,7 +2653,7 @@ Body:
     AegisName: Rootworm_Card
     Name: Rootworm Card
     Type: Card
-    Buy: 20
+    Buy: 3000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2666,7 +2666,7 @@ Body:
     AegisName: Shriekroot_Card
     Name: Shriekroot Card
     Type: Card
-    Buy: 20
+    Buy: 3000
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2680,7 +2680,7 @@ Body:
     AegisName: Bloomtrap_Card
     Name: Bloomtrap Card
     Type: Card
-    Buy: 20
+    Buy: 3400
     Weight: 10
     Locations:
       Armor: true
@@ -2694,7 +2694,7 @@ Body:
     AegisName: Hollow_Bat_Card
     Name: Hollow Bat Card
     Type: Card
-    Buy: 20
+    Buy: 3600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2707,7 +2707,7 @@ Body:
     AegisName: Pearl_Snail_Card
     Name: Pearl Snail Card
     Type: Card
-    Buy: 20
+    Buy: 9600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2721,7 +2721,7 @@ Body:
     AegisName: Bloodwing_Card
     Name: Bloodwing Card
     Type: Card
-    Buy: 20
+    Buy: 10800
     Weight: 10
     Locations:
       Garment: true
@@ -2735,7 +2735,7 @@ Body:
     AegisName: Glowfly_Queen_Card
     Name: Glowfly Queen Card
     Type: Card
-    Buy: 20
+    Buy: 20000
     Weight: 10
     Locations:
       Head_Top: true
@@ -2754,7 +2754,7 @@ Body:
     AegisName: Brood_Worker_Card
     Name: Brood Worker Card
     Type: Card
-    Buy: 20
+    Buy: 3000
     Weight: 10
     Locations:
       Shoes: true
@@ -2767,7 +2767,7 @@ Body:
     AegisName: Corpse_Bloom_Card
     Name: Corpse Bloom Card
     Type: Card
-    Buy: 20
+    Buy: 3200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2780,7 +2780,7 @@ Body:
     AegisName: Brood_Soldier_Card
     Name: Brood Soldier Card
     Type: Card
-    Buy: 20
+    Buy: 3400
     Weight: 10
     Locations:
       Armor: true
@@ -2793,7 +2793,7 @@ Body:
     AegisName: Brood_Nurse_Card
     Name: Brood Nurse Card
     Type: Card
-    Buy: 20
+    Buy: 3400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2807,7 +2807,7 @@ Body:
     AegisName: Dead_Delver_Card
     Name: Dead Delver Card
     Type: Card
-    Buy: 20
+    Buy: 3600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2820,7 +2820,7 @@ Body:
     AegisName: Root_Lurker_Card
     Name: Root Lurker Card
     Type: Card
-    Buy: 20
+    Buy: 3800
     Weight: 10
     Locations:
       Garment: true
@@ -2834,7 +2834,7 @@ Body:
     AegisName: Carrion_Fly_Card
     Name: Carrion Fly Card
     Type: Card
-    Buy: 20
+    Buy: 4000
     Weight: 10
     Locations:
       Head_Top: true
@@ -2850,7 +2850,7 @@ Body:
     AegisName: Amber_Egg_Sac_Card
     Name: Amber Egg Sac Card
     Type: Card
-    Buy: 20
+    Buy: 10800
     Weight: 10
     Locations:
       Armor: true
@@ -2865,7 +2865,7 @@ Body:
     AegisName: Delver_Foreman_Card
     Name: Delver Foreman Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2878,7 +2878,7 @@ Body:
     AegisName: Brood_Queen_Card
     Name: Brood Queen Card
     Type: Card
-    Buy: 20
+    Buy: 26000
     Weight: 10
     Locations:
       Shoes: true
@@ -2894,7 +2894,7 @@ Body:
     AegisName: Hill_Wolf_Card
     Name: Hill Wolf Card
     Type: Card
-    Buy: 20
+    Buy: 4000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -2908,7 +2908,7 @@ Body:
     AegisName: Cave_Bear_Card
     Name: Cave Bear Card
     Type: Card
-    Buy: 20
+    Buy: 4400
     Weight: 10
     Locations:
       Armor: true
@@ -2921,7 +2921,7 @@ Body:
     AegisName: Rock_Adder_Card
     Name: Rock Adder Card
     Type: Card
-    Buy: 20
+    Buy: 3800
     Weight: 10
     Locations:
       Garment: true
@@ -2934,7 +2934,7 @@ Body:
     AegisName: Scrub_Raccoon_Card
     Name: Scrub Raccoon Card
     Type: Card
-    Buy: 20
+    Buy: 3600
     Weight: 10
     Locations:
       Shoes: true
@@ -2948,7 +2948,7 @@ Body:
     AegisName: Crag_Condor_Card
     Name: Crag Condor Card
     Type: Card
-    Buy: 20
+    Buy: 4200
     Weight: 10
     Locations:
       Head_Top: true
@@ -2964,7 +2964,7 @@ Body:
     AegisName: Poacher_Card
     Name: Poacher Card
     Type: Card
-    Buy: 20
+    Buy: 4400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -2978,7 +2978,7 @@ Body:
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
     Type: Card
-    Buy: 20
+    Buy: 4800
     Weight: 10
     Locations:
       Left_Hand: true
@@ -2991,7 +2991,7 @@ Body:
     AegisName: Poacher_Chief_Card
     Name: Poacher Chief Card
     Type: Card
-    Buy: 20
+    Buy: 13800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3005,7 +3005,7 @@ Body:
     AegisName: Old_Greyback_Card
     Name: Old Greyback Card
     Type: Card
-    Buy: 20
+    Buy: 14400
     Weight: 10
     Locations:
       Armor: true
@@ -3021,7 +3021,7 @@ Body:
     AegisName: Pale_Newt_Card
     Name: Pale Newt Card
     Type: Card
-    Buy: 20
+    Buy: 3200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3035,7 +3035,7 @@ Body:
     AegisName: Bog_Rat_Card
     Name: Bog Rat Card
     Type: Card
-    Buy: 20
+    Buy: 3400
     Weight: 10
     Locations:
       Shoes: true
@@ -3048,7 +3048,7 @@ Body:
     AegisName: Moon_Jelly_Card
     Name: Moon Jelly Card
     Type: Card
-    Buy: 20
+    Buy: 3600
     Weight: 10
     Locations:
       Head_Top: true
@@ -3064,7 +3064,7 @@ Body:
     AegisName: Silt_Crab_Card
     Name: Silt Crab Card
     Type: Card
-    Buy: 20
+    Buy: 3800
     Weight: 10
     Locations:
       Left_Hand: true
@@ -3077,7 +3077,7 @@ Body:
     AegisName: Ink_Squid_Card
     Name: Ink Squid Card
     Type: Card
-    Buy: 20
+    Buy: 4000
     Weight: 10
     Locations:
       Garment: true
@@ -3091,7 +3091,7 @@ Body:
     AegisName: Gloom_Eel_Card
     Name: Gloom Eel Card
     Type: Card
-    Buy: 20
+    Buy: 4200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3105,7 +3105,7 @@ Body:
     AegisName: Mire_Kappa_Card
     Name: Mire Kappa Card
     Type: Card
-    Buy: 20
+    Buy: 4400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3118,7 +3118,7 @@ Body:
     AegisName: Mossback_Turtle_Card
     Name: Mossback Turtle Card
     Type: Card
-    Buy: 20
+    Buy: 4600
     Weight: 10
     Locations:
       Armor: true
@@ -3132,7 +3132,7 @@ Body:
     AegisName: Fen_Drake_Card
     Name: Fen Drake Card
     Type: Card
-    Buy: 20
+    Buy: 4800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3148,7 +3148,7 @@ Body:
     AegisName: Snowdrop_Jelly_Card
     Name: Snowdrop Jelly Card
     Type: Card
-    Buy: 20
+    Buy: 8000
     Weight: 10
     Locations:
       Head_Top: true
@@ -3164,7 +3164,7 @@ Body:
     AegisName: Present_Thief_Card
     Name: Present Thief Card
     Type: Card
-    Buy: 20
+    Buy: 8400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3180,7 +3180,7 @@ Body:
     AegisName: Gingerbread_Man_Card
     Name: Gingerbread Man Card
     Type: Card
-    Buy: 20
+    Buy: 8600
     Weight: 10
     Locations:
       Shoes: true
@@ -3194,7 +3194,7 @@ Body:
     AegisName: Frostback_Yeti_Card
     Name: Frostback Yeti Card
     Type: Card
-    Buy: 20
+    Buy: 8800
     Weight: 10
     Locations:
       Armor: true
@@ -3208,7 +3208,7 @@ Body:
     AegisName: Frosted_Cookie_Card
     Name: Frosted Cookie Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3221,7 +3221,7 @@ Body:
     AegisName: Jack_In_The_Box_Card
     Name: Jack-in-the-Box Card
     Type: Card
-    Buy: 20
+    Buy: 9200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3235,7 +3235,7 @@ Body:
     AegisName: Toy_Soldier_Card
     Name: Toy Soldier Card
     Type: Card
-    Buy: 20
+    Buy: 9600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -3249,7 +3249,7 @@ Body:
     AegisName: Clockwork_Doll_Card
     Name: Clockwork Doll Card
     Type: Card
-    Buy: 20
+    Buy: 9800
     Weight: 10
     Locations:
       Garment: true
@@ -3263,7 +3263,7 @@ Body:
     AegisName: Blizzard_Knight_Card
     Name: Blizzard Knight Card
     Type: Card
-    Buy: 20
+    Buy: 56000
     Weight: 10
     Locations:
       Garment: true
@@ -3277,7 +3277,7 @@ Body:
     AegisName: Krampus_Card
     Name: Krampus Card
     Type: Card
-    Buy: 20
+    Buy: 60000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3292,7 +3292,7 @@ Body:
     AegisName: Wicked_Snowman_Card
     Name: Wicked Snowman Card
     Type: Card
-    Buy: 20
+    Buy: 26000
     Weight: 10
     Locations:
       Armor: true
@@ -3306,7 +3306,7 @@ Body:
     AegisName: Patchwork_Bear_Card
     Name: Patchwork Bear Card
     Type: Card
-    Buy: 20
+    Buy: 20000
     Weight: 10
     Locations:
       Head_Top: true
@@ -3324,7 +3324,7 @@ Body:
     AegisName: Tomb_Hopper_Card
     Name: Tomb Hopper Card
     Type: Card
-    Buy: 20
+    Buy: 5800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3337,7 +3337,7 @@ Body:
     AegisName: Drowned_Prisoner_Card
     Name: Drowned Prisoner Card
     Type: Card
-    Buy: 20
+    Buy: 5600
     Weight: 10
     Locations:
       Shoes: true
@@ -3351,7 +3351,7 @@ Body:
     AegisName: Funeral_Puppet_Card
     Name: Funeral Puppet Card
     Type: Card
-    Buy: 20
+    Buy: 6000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3365,7 +3365,7 @@ Body:
     AegisName: Moonstone_Sentinel_Card
     Name: Moonstone Sentinel Card
     Type: Card
-    Buy: 20
+    Buy: 6200
     Weight: 10
     Locations:
       Left_Hand: true
@@ -3379,7 +3379,7 @@ Body:
     AegisName: Moon_Acolyte_Card
     Name: Moon Acolyte Card
     Type: Card
-    Buy: 20
+    Buy: 6200
     Weight: 10
     Locations:
       Head_Top: true
@@ -3395,7 +3395,7 @@ Body:
     AegisName: Chained_Mourner_Card
     Name: Chained Mourner Card
     Type: Card
-    Buy: 20
+    Buy: 5800
     Weight: 10
     Locations:
       Armor: true
@@ -3409,7 +3409,7 @@ Body:
     AegisName: Moon_Fox_Card
     Name: Moon Fox Card
     Type: Card
-    Buy: 20
+    Buy: 6600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3423,7 +3423,7 @@ Body:
     AegisName: Foxfire_Card
     Name: Foxfire Card
     Type: Card
-    Buy: 20
+    Buy: 6600
     Weight: 10
     Locations:
       Garment: true
@@ -3437,7 +3437,7 @@ Body:
     AegisName: Masked_Dancer_Card
     Name: Masked Dancer Card
     Type: Card
-    Buy: 20
+    Buy: 6800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3451,7 +3451,7 @@ Body:
     AegisName: Ladys_Sworn_Card
     Name: Lady's Sworn Card
     Type: Card
-    Buy: 20
+    Buy: 7000
     Weight: 10
     Locations:
       Armor: true
@@ -3465,7 +3465,7 @@ Body:
     AegisName: Deadeye_Warden_Card
     Name: Deadeye Warden Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Garment: true
@@ -3479,7 +3479,7 @@ Body:
     AegisName: Moon_Hermit_Card
     Name: Moon Hermit Card
     Type: Card
-    Buy: 20
+    Buy: 19200
     Weight: 10
     Locations:
       Shoes: true
@@ -3493,7 +3493,7 @@ Body:
     AegisName: Crypt_Warden_Card
     Name: Crypt Warden Card
     Type: Card
-    Buy: 20
+    Buy: 40000
     Weight: 10
     Locations:
       Armor: true
@@ -3508,7 +3508,7 @@ Body:
     AegisName: Dune_Crawler_Card
     Name: Dune Crawler Card
     Type: Card
-    Buy: 20
+    Buy: 6600
     Weight: 10
     Locations:
       Armor: true
@@ -3522,7 +3522,7 @@ Body:
     AegisName: Sunscale_Lizard_Card
     Name: Sunscale Lizard Card
     Type: Card
-    Buy: 20
+    Buy: 6800
     Weight: 10
     Locations:
       Shoes: true
@@ -3536,7 +3536,7 @@ Body:
     AegisName: Scrapper_Kobold_Card
     Name: Scrapper Kobold Card
     Type: Card
-    Buy: 20
+    Buy: 7000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3549,7 +3549,7 @@ Body:
     AegisName: Kobold_Slinger_Card
     Name: Kobold Slinger Card
     Type: Card
-    Buy: 20
+    Buy: 7000
     Weight: 10
     Locations:
       Garment: true
@@ -3563,7 +3563,7 @@ Body:
     AegisName: Glass_Scorpion_Card
     Name: Glass Scorpion Card
     Type: Card
-    Buy: 20
+    Buy: 7200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3577,7 +3577,7 @@ Body:
     AegisName: Heat_Shimmer_Card
     Name: Heat Shimmer Card
     Type: Card
-    Buy: 20
+    Buy: 7200
     Weight: 10
     Locations:
       Head_Top: true
@@ -3592,7 +3592,7 @@ Body:
     AegisName: Dust_Devil_Card
     Name: Dust Devil Card
     Type: Card
-    Buy: 20
+    Buy: 7400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -3606,7 +3606,7 @@ Body:
     AegisName: Carrion_Bat_Card
     Name: Carrion Bat Card
     Type: Card
-    Buy: 20
+    Buy: 7600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3619,7 +3619,7 @@ Body:
     AegisName: Old_Sunback_Card
     Name: Old Sunback Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Armor: true
@@ -3633,7 +3633,7 @@ Body:
     AegisName: Gilded_Scarab_Card
     Name: Gilded Scarab Card
     Type: Card
-    Buy: 20
+    Buy: 22000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3647,7 +3647,7 @@ Body:
     AegisName: Dune_Wyrm_Card
     Name: Dune Wyrm Card
     Type: Card
-    Buy: 20
+    Buy: 48000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3661,7 +3661,7 @@ Body:
     AegisName: Embalmers_Acolyte_Card
     Name: Embalmer's Acolyte Card
     Type: Card
-    Buy: 20
+    Buy: 7000
     Weight: 10
     Locations:
       Head_Top: true
@@ -3677,7 +3677,7 @@ Body:
     AegisName: Jackal_Warden_Card
     Name: Jackal Warden Card
     Type: Card
-    Buy: 20
+    Buy: 7200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3690,7 +3690,7 @@ Body:
     AegisName: Asp_Matron_Card
     Name: Asp Matron Card
     Type: Card
-    Buy: 20
+    Buy: 7600
     Weight: 10
     Locations:
       Garment: true
@@ -3704,7 +3704,7 @@ Body:
     AegisName: Sun_Priest_Card
     Name: Sun Priest Card
     Type: Card
-    Buy: 20
+    Buy: 7800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3718,7 +3718,7 @@ Body:
     AegisName: Crypt_Mummy_Card
     Name: Crypt Mummy Card
     Type: Card
-    Buy: 20
+    Buy: 7400
     Weight: 10
     Locations:
       Armor: true
@@ -3731,7 +3731,7 @@ Body:
     AegisName: Bound_Servant_Card
     Name: Bound Servant Card
     Type: Card
-    Buy: 20
+    Buy: 7600
     Weight: 10
     Locations:
       Shoes: true
@@ -3745,7 +3745,7 @@ Body:
     AegisName: Crypt_Ghoul_Card
     Name: Crypt Ghoul Card
     Type: Card
-    Buy: 20
+    Buy: 8000
     Weight: 10
     Locations:
       Left_Hand: true
@@ -3759,7 +3759,7 @@ Body:
     AegisName: Jackal_Lord_Card
     Name: Jackal Lord Card
     Type: Card
-    Buy: 20
+    Buy: 24000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3773,7 +3773,7 @@ Body:
     AegisName: Tomb_Guardian_Card
     Name: Tomb Guardian Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3786,7 +3786,7 @@ Body:
     AegisName: Embalmer_Card
     Name: Embalmer Card
     Type: Card
-    Buy: 20
+    Buy: 20000
     Weight: 10
     Locations:
       Armor: true
@@ -3800,7 +3800,7 @@ Body:
     AegisName: Canyon_Chitterer_Card
     Name: Canyon Chitterer Card
     Type: Card
-    Buy: 20
+    Buy: 7600
     Weight: 10
     Locations:
       Armor: true
@@ -3814,7 +3814,7 @@ Body:
     AegisName: Spine_Cactus_Card
     Name: Spine Cactus Card
     Type: Card
-    Buy: 20
+    Buy: 7600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -3828,7 +3828,7 @@ Body:
     AegisName: Cliff_Hornet_Card
     Name: Cliff Hornet Card
     Type: Card
-    Buy: 20
+    Buy: 7800
     Weight: 10
     Locations:
       Garment: true
@@ -3842,7 +3842,7 @@ Body:
     AegisName: Shellback_Beetle_Card
     Name: Shellback Beetle Card
     Type: Card
-    Buy: 20
+    Buy: 7800
     Weight: 10
     Locations:
       Shoes: true
@@ -3856,7 +3856,7 @@ Body:
     AegisName: Dustwing_Card
     Name: Dustwing Card
     Type: Card
-    Buy: 20
+    Buy: 8200
     Weight: 10
     Locations:
       Head_Top: true
@@ -3872,7 +3872,7 @@ Body:
     AegisName: Canyon_Strider_Card
     Name: Canyon Strider Card
     Type: Card
-    Buy: 20
+    Buy: 8200
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3886,7 +3886,7 @@ Body:
     AegisName: Ridge_Mantis_Card
     Name: Ridge Mantis Card
     Type: Card
-    Buy: 20
+    Buy: 8400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3899,7 +3899,7 @@ Body:
     AegisName: Canyon_Brute_Card
     Name: Canyon Brute Card
     Type: Card
-    Buy: 20
+    Buy: 8600
     Weight: 10
     Locations:
       Garment: true
@@ -3912,7 +3912,7 @@ Body:
     AegisName: Scythe_Matriarch_Card
     Name: Scythe Matriarch Card
     Type: Card
-    Buy: 20
+    Buy: 24000
     Weight: 10
     Locations:
       Head_Top: true
@@ -3925,7 +3925,7 @@ Body:
     AegisName: Chirring_Elder_Card
     Name: Chirring Elder Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Shoes: true
@@ -3939,7 +3939,7 @@ Body:
     AegisName: Canyon_Chimera_Card
     Name: Canyon Chimera Card
     Type: Card
-    Buy: 20
+    Buy: 52000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -3953,7 +3953,7 @@ Body:
     AegisName: Burrow_Roller_Card
     Name: Burrow Roller Card
     Type: Card
-    Buy: 20
+    Buy: 8600
     Weight: 10
     Locations:
       Armor: true
@@ -3967,7 +3967,7 @@ Body:
     AegisName: Hive_Drone_Card
     Name: Hive Drone Card
     Type: Card
-    Buy: 20
+    Buy: 8600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -3981,7 +3981,7 @@ Body:
     AegisName: Brood_Pupa_Card
     Name: Brood Pupa Card
     Type: Card
-    Buy: 20
+    Buy: 8800
     Weight: 10
     Locations:
       Head_Top: true
@@ -3997,7 +3997,7 @@ Body:
     AegisName: Glowback_Beetle_Card
     Name: Glowback Beetle Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Garment: true
@@ -4011,7 +4011,7 @@ Body:
     AegisName: Chitin_Thief_Card
     Name: Chitin Thief Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Shoes: true
@@ -4025,7 +4025,7 @@ Body:
     AegisName: Hive_Soldier_Card
     Name: Hive Soldier Card
     Type: Card
-    Buy: 20
+    Buy: 9200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4038,7 +4038,7 @@ Body:
     AegisName: Ironclaw_Scorpion_Card
     Name: Ironclaw Scorpion Card
     Type: Card
-    Buy: 20
+    Buy: 9600
     Weight: 10
     Locations:
       Armor: true
@@ -4053,7 +4053,7 @@ Body:
     AegisName: Crimson_Moth_Card
     Name: Crimson Moth Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Garment: true
@@ -4067,7 +4067,7 @@ Body:
     AegisName: Broodmaw_Card
     Name: Broodmaw Card
     Type: Card
-    Buy: 20
+    Buy: 28000
     Weight: 10
     Locations:
       Armor: true
@@ -4081,7 +4081,7 @@ Body:
     AegisName: Hive_Mother_Card
     Name: Hive Mother Card
     Type: Card
-    Buy: 20
+    Buy: 28000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4095,7 +4095,7 @@ Body:
     AegisName: Gravel_Viper_Card
     Name: Gravel Viper Card
     Type: Card
-    Buy: 20
+    Buy: 8200
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4109,7 +4109,7 @@ Body:
     AegisName: Dune_Runner_Card
     Name: Dune Runner Card
     Type: Card
-    Buy: 20
+    Buy: 8400
     Weight: 10
     Locations:
       Shoes: true
@@ -4123,7 +4123,7 @@ Body:
     AegisName: Gale_Hound_Card
     Name: Gale Hound Card
     Type: Card
-    Buy: 20
+    Buy: 8400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4137,7 +4137,7 @@ Body:
     AegisName: Scrub_Drake_Card
     Name: Scrub Drake Card
     Type: Card
-    Buy: 20
+    Buy: 8600
     Weight: 10
     Locations:
       Armor: true
@@ -4151,7 +4151,7 @@ Body:
     AegisName: Thornwhip_Vine_Card
     Name: Thornwhip Vine Card
     Type: Card
-    Buy: 20
+    Buy: 8800
     Weight: 10
     Locations:
       Head_Top: true
@@ -4166,7 +4166,7 @@ Body:
     AegisName: Sky_Drake_Card
     Name: Sky Drake Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Garment: true
@@ -4180,7 +4180,7 @@ Body:
     AegisName: Howling_Shade_Card
     Name: Howling Shade Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4193,7 +4193,7 @@ Body:
     AegisName: Stormmane_Wolf_Card
     Name: Stormmane Wolf Card
     Type: Card
-    Buy: 20
+    Buy: 9200
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4207,7 +4207,7 @@ Body:
     AegisName: Old_Galefang_Card
     Name: Old Galefang Card
     Type: Card
-    Buy: 20
+    Buy: 26000
     Weight: 10
     Locations:
       Shoes: true
@@ -4221,7 +4221,7 @@ Body:
     AegisName: Tempest_Drake_Card
     Name: Tempest Drake Card
     Type: Card
-    Buy: 20
+    Buy: 22000
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4235,7 +4235,7 @@ Body:
     AegisName: Gale_Serpent_Card
     Name: Gale Serpent Card
     Type: Card
-    Buy: 20
+    Buy: 20000
     Weight: 10
     Locations:
       Garment: true
@@ -4249,7 +4249,7 @@ Body:
     AegisName: Mire_Toad_Card
     Name: Mire Toad Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Shoes: true
@@ -4263,7 +4263,7 @@ Body:
     AegisName: Oasis_Sundew_Card
     Name: Oasis Sundew Card
     Type: Card
-    Buy: 20
+    Buy: 9000
     Weight: 10
     Locations:
       Head_Top: true
@@ -4279,7 +4279,7 @@ Body:
     AegisName: Shore_Crab_Card
     Name: Shore Crab Card
     Type: Card
-    Buy: 20
+    Buy: 9200
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4293,7 +4293,7 @@ Body:
     AegisName: Mirage_Mote_Card
     Name: Mirage Mote Card
     Type: Card
-    Buy: 20
+    Buy: 9200
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4307,7 +4307,7 @@ Body:
     AegisName: Date_Thief_Card
     Name: Date Thief Card
     Type: Card
-    Buy: 20
+    Buy: 9400
     Weight: 10
     Locations:
       Garment: true
@@ -4321,7 +4321,7 @@ Body:
     AegisName: Miasma_Cloud_Card
     Name: Miasma Cloud Card
     Type: Card
-    Buy: 20
+    Buy: 9600
     Weight: 10
     Locations:
       Armor: true
@@ -4335,7 +4335,7 @@ Body:
     AegisName: Reed_Siren_Card
     Name: Reed Siren Card
     Type: Card
-    Buy: 20
+    Buy: 9800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4349,7 +4349,7 @@ Body:
     AegisName: Bladefin_Card
     Name: Bladefin Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4362,7 +4362,7 @@ Body:
     AegisName: Grand_Toad_Card
     Name: Grand Toad Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Armor: true
@@ -4377,7 +4377,7 @@ Body:
     AegisName: Oasis_Leviathan_Card
     Name: Oasis Leviathan Card
     Type: Card
-    Buy: 20
+    Buy: 28000
     Weight: 10
     Locations:
       Garment: true
@@ -4391,7 +4391,7 @@ Body:
     AegisName: Old_Sawtooth_Card
     Name: Old Sawtooth Card
     Type: Card
-    Buy: 20
+    Buy: 20000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4405,7 +4405,7 @@ Body:
     AegisName: Tomb_Legionnaire_Card
     Name: Tomb Legionnaire Card
     Type: Card
-    Buy: 20
+    Buy: 9400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4419,7 +4419,7 @@ Body:
     AegisName: Bone_Archer_Card
     Name: Bone Archer Card
     Type: Card
-    Buy: 20
+    Buy: 9600
     Weight: 10
     Locations:
       Garment: true
@@ -4433,7 +4433,7 @@ Body:
     AegisName: Burial_Doll_Card
     Name: Burial Doll Card
     Type: Card
-    Buy: 20
+    Buy: 9600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4447,7 +4447,7 @@ Body:
     AegisName: Obelisk_Golem_Card
     Name: Obelisk Golem Card
     Type: Card
-    Buy: 20
+    Buy: 9800
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4461,7 +4461,7 @@ Body:
     AegisName: Tomb_Wraith_Card
     Name: Tomb Wraith Card
     Type: Card
-    Buy: 20
+    Buy: 9800
     Weight: 10
     Locations:
       Head_Top: true
@@ -4477,7 +4477,7 @@ Body:
     AegisName: Tomb_Charger_Card
     Name: Tomb Charger Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Shoes: true
@@ -4491,7 +4491,7 @@ Body:
     AegisName: Gorgon_Card
     Name: Gorgon Card
     Type: Card
-    Buy: 20
+    Buy: 10200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4505,7 +4505,7 @@ Body:
     AegisName: Royal_Guard_Card
     Name: Royal Guard Card
     Type: Card
-    Buy: 20
+    Buy: 10400
     Weight: 10
     Locations:
       Armor: true
@@ -4519,7 +4519,7 @@ Body:
     AegisName: Tomb_Champion_Card
     Name: Tomb Champion Card
     Type: Card
-    Buy: 20
+    Buy: 30000
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4534,7 +4534,7 @@ Body:
     AegisName: Tomb_Hierophant_Card
     Name: Tomb Hierophant Card
     Type: Card
-    Buy: 20
+    Buy: 10200
     Weight: 10
     Locations:
       Head_Top: true
@@ -4549,7 +4549,7 @@ Body:
     AegisName: Pharaohs_Shade_Card
     Name: Pharaoh's Shade Card
     Type: Card
-    Buy: 20
+    Buy: 22000
     Weight: 10
     Locations:
       Armor: true
@@ -4564,7 +4564,7 @@ Body:
     AegisName: Ember_Wisp_Card
     Name: Ember Wisp Card
     Type: Card
-    Buy: 20
+    Buy: 9800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4578,7 +4578,7 @@ Body:
     AegisName: Cinder_Scorpion_Card
     Name: Cinder Scorpion Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Garment: true
@@ -4592,7 +4592,7 @@ Body:
     AegisName: Furnace_Hound_Card
     Name: Furnace Hound Card
     Type: Card
-    Buy: 20
+    Buy: 10000
     Weight: 10
     Locations:
       Shoes: true
@@ -4606,7 +4606,7 @@ Body:
     AegisName: Sun_Djinn_Card
     Name: Sun Djinn Card
     Type: Card
-    Buy: 20
+    Buy: 10200
     Weight: 10
     Locations:
       Head_Top: true
@@ -4622,7 +4622,7 @@ Body:
     AegisName: Ash_Drake_Card
     Name: Ash Drake Card
     Type: Card
-    Buy: 20
+    Buy: 10400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4636,7 +4636,7 @@ Body:
     AegisName: Pyre_Spirit_Card
     Name: Pyre Spirit Card
     Type: Card
-    Buy: 20
+    Buy: 10400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4650,7 +4650,7 @@ Body:
     AegisName: Brand_Imp_Card
     Name: Brand Imp Card
     Type: Card
-    Buy: 20
+    Buy: 10600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4664,7 +4664,7 @@ Body:
     AegisName: Magma_Colossus_Card
     Name: Magma Colossus Card
     Type: Card
-    Buy: 20
+    Buy: 10800
     Weight: 10
     Locations:
       Armor: true
@@ -4678,7 +4678,7 @@ Body:
     AegisName: Molten_Salamander_Card
     Name: Molten Salamander Card
     Type: Card
-    Buy: 20
+    Buy: 10600
     Weight: 10
     Locations:
       Garment: true
@@ -4692,7 +4692,7 @@ Body:
     AegisName: Ember_Wyrm_Card
     Name: Ember Wyrm Card
     Type: Card
-    Buy: 20
+    Buy: 32000
     Weight: 10
     Locations:
       Shoes: true
@@ -4707,7 +4707,7 @@ Body:
     AegisName: Sun_Courtier_Card
     Name: Sun Courtier Card
     Type: Card
-    Buy: 20
+    Buy: 30000
     Weight: 10
     Locations:
       Head_Top: true
@@ -4723,7 +4723,7 @@ Body:
     AegisName: Gilded_Sentinel_Card
     Name: Gilded Sentinel Card
     Type: Card
-    Buy: 20
+    Buy: 11000
     Weight: 10
     Locations:
       Armor: true
@@ -4737,7 +4737,7 @@ Body:
     AegisName: Royal_Mummy_Card
     Name: Royal Mummy Card
     Type: Card
-    Buy: 20
+    Buy: 20000
     Weight: 10
     Locations:
       Garment: true
@@ -4751,7 +4751,7 @@ Body:
     AegisName: Gilded_Mimic_Card
     Name: Gilded Mimic Card
     Type: Card
-    Buy: 20
+    Buy: 10800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4765,7 +4765,7 @@ Body:
     AegisName: Sun_King_Card
     Name: Sun King Card
     Type: Card
-    Buy: 20
+    Buy: 24000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4780,7 +4780,7 @@ Body:
     AegisName: Vine_Iguana_Card
     Name: Vine Iguana Card
     Type: Card
-    Buy: 20
+    Buy: 11400
     Weight: 10
     Locations:
       Shoes: true
@@ -4794,7 +4794,7 @@ Body:
     AegisName: Leafcat_Stalker_Card
     Name: Leafcat Stalker Card
     Type: Card
-    Buy: 20
+    Buy: 11400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4808,7 +4808,7 @@ Body:
     AegisName: Quillback_Card
     Name: Quillback Card
     Type: Card
-    Buy: 20
+    Buy: 11600
     Weight: 10
     Locations:
       Armor: true
@@ -4822,7 +4822,7 @@ Body:
     AegisName: Canopy_Beetle_Card
     Name: Canopy Beetle Card
     Type: Card
-    Buy: 20
+    Buy: 11600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4836,7 +4836,7 @@ Body:
     AegisName: Thornrose_Card
     Name: Thornrose Card
     Type: Card
-    Buy: 20
+    Buy: 34000
     Weight: 10
     Locations:
       Garment: true
@@ -4850,7 +4850,7 @@ Body:
     AegisName: Mandrake_Shrieker_Card
     Name: Mandrake Shrieker Card
     Type: Card
-    Buy: 20
+    Buy: 11800
     Weight: 10
     Locations:
       Head_Top: true
@@ -4866,7 +4866,7 @@ Body:
     AegisName: Strangler_Vine_Card
     Name: Strangler Vine Card
     Type: Card
-    Buy: 20
+    Buy: 12000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4881,7 +4881,7 @@ Body:
     AegisName: Bramble_Bear_Card
     Name: Bramble Bear Card
     Type: Card
-    Buy: 20
+    Buy: 12000
     Weight: 10
     Locations:
       Armor: true
@@ -4895,7 +4895,7 @@ Body:
     AegisName: Root_Weevil_Card
     Name: Root Weevil Card
     Type: Card
-    Buy: 20
+    Buy: 11600
     Weight: 10
     Locations:
       Shoes: true
@@ -4909,7 +4909,7 @@ Body:
     AegisName: Rootborer_Card
     Name: Rootborer Card
     Type: Card
-    Buy: 20
+    Buy: 11800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -4924,7 +4924,7 @@ Body:
     AegisName: Blindroot_Mole_Card
     Name: Blindroot Mole Card
     Type: Card
-    Buy: 20
+    Buy: 11600
     Weight: 10
     Locations:
       Head_Top: true
@@ -4940,7 +4940,7 @@ Body:
     AegisName: Rot_Nymph_Card
     Name: Rot Nymph Card
     Type: Card
-    Buy: 20
+    Buy: 12200
     Weight: 10
     Locations:
       Garment: true
@@ -4954,7 +4954,7 @@ Body:
     AegisName: Lost_Digger_Card
     Name: Lost Digger Card
     Type: Card
-    Buy: 20
+    Buy: 12400
     Weight: 10
     Locations:
       Armor: true
@@ -4968,7 +4968,7 @@ Body:
     AegisName: Root_Gnome_Card
     Name: Root Gnome Card
     Type: Card
-    Buy: 20
+    Buy: 12400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -4982,7 +4982,7 @@ Body:
     AegisName: Bloodroot_Card
     Name: Bloodroot Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -4997,7 +4997,7 @@ Body:
     AegisName: Rot_Miasma_Card
     Name: Rot Miasma Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5013,7 +5013,7 @@ Body:
     AegisName: Rotheart_Card
     Name: Rotheart Card
     Type: Card
-    Buy: 20
+    Buy: 44000
     Weight: 10
     Locations:
       Armor: true
@@ -5028,7 +5028,7 @@ Body:
     AegisName: Elder_Rootworm_Card
     Name: Elder Rootworm Card
     Type: Card
-    Buy: 20
+    Buy: 36000
     Weight: 10
     Locations:
       Garment: true
@@ -5043,7 +5043,7 @@ Body:
     AegisName: Grave_Collector_Card
     Name: Grave Collector Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5059,7 +5059,7 @@ Body:
     AegisName: Wootan_Warrior_Card
     Name: Wootan Warrior Card
     Type: Card
-    Buy: 20
+    Buy: 12200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5075,7 +5075,7 @@ Body:
     AegisName: Wootan_Hunter_Card
     Name: Wootan Hunter Card
     Type: Card
-    Buy: 20
+    Buy: 12000
     Weight: 10
     Locations:
       Head_Top: true
@@ -5091,7 +5091,7 @@ Body:
     AegisName: Canopy_Ape_Card
     Name: Canopy Ape Card
     Type: Card
-    Buy: 20
+    Buy: 11800
     Weight: 10
     Locations:
       Shoes: true
@@ -5105,7 +5105,7 @@ Body:
     AegisName: Jungle_Viper_Card
     Name: Jungle Viper Card
     Type: Card
-    Buy: 20
+    Buy: 12000
     Weight: 10
     Locations:
       Garment: true
@@ -5119,7 +5119,7 @@ Body:
     AegisName: Vine_Orc_Card
     Name: Vine Orc Card
     Type: Card
-    Buy: 20
+    Buy: 12200
     Weight: 10
     Locations:
       Armor: true
@@ -5133,7 +5133,7 @@ Body:
     AegisName: Mudback_Bear_Card
     Name: Mudback Bear Card
     Type: Card
-    Buy: 20
+    Buy: 12400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5147,7 +5147,7 @@ Body:
     AegisName: Bog_Hydra_Card
     Name: Bog Hydra Card
     Type: Card
-    Buy: 20
+    Buy: 12400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5161,7 +5161,7 @@ Body:
     AegisName: War_Totem_Card
     Name: War Totem Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5177,7 +5177,7 @@ Body:
     AegisName: Chief_Ironhide_Card
     Name: Chief Ironhide Card
     Type: Card
-    Buy: 20
+    Buy: 26000
     Weight: 10
     Locations:
       Shoes: true
@@ -5193,7 +5193,7 @@ Body:
     AegisName: Silk_Moth_Card
     Name: Silk Moth Card
     Type: Card
-    Buy: 20
+    Buy: 12200
     Weight: 10
     Locations:
       Head_Top: true
@@ -5209,7 +5209,7 @@ Body:
     AegisName: Blood_Gnat_Card
     Name: Blood Gnat Card
     Type: Card
-    Buy: 20
+    Buy: 12200
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5224,7 +5224,7 @@ Body:
     AegisName: Webwood_Weaver_Card
     Name: Webwood Weaver Card
     Type: Card
-    Buy: 20
+    Buy: 12400
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5238,7 +5238,7 @@ Body:
     AegisName: Webwood_Centipede_Card
     Name: Webwood Centipede Card
     Type: Card
-    Buy: 20
+    Buy: 12400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5252,7 +5252,7 @@ Body:
     AegisName: Webbed_Treant_Card
     Name: Webbed Treant Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Armor: true
@@ -5266,7 +5266,7 @@ Body:
     AegisName: Lichenback_Tortoise_Card
     Name: Lichenback Tortoise Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Shoes: true
@@ -5280,7 +5280,7 @@ Body:
     AegisName: Silk_Matriarch_Card
     Name: Silk Matriarch Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Garment: true
@@ -5294,7 +5294,7 @@ Body:
     AegisName: Cocoon_Imp_Card
     Name: Cocoon Imp Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5309,7 +5309,7 @@ Body:
     AegisName: Grotto_Spider_Card
     Name: Grotto Spider Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Shoes: true
@@ -5323,7 +5323,7 @@ Body:
     AegisName: Brood_Crawler_Card
     Name: Brood Crawler Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5337,7 +5337,7 @@ Body:
     AegisName: Silkfly_Card
     Name: Silkfly Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Head_Top: true
@@ -5353,7 +5353,7 @@ Body:
     AegisName: Grotto_Centipede_Card
     Name: Grotto Centipede Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Armor: true
@@ -5367,7 +5367,7 @@ Body:
     AegisName: Grotto_Hornet_Card
     Name: Grotto Hornet Card
     Type: Card
-    Buy: 20
+    Buy: 13000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5381,7 +5381,7 @@ Body:
     AegisName: Venom_Spore_Card
     Name: Venom Spore Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5395,7 +5395,7 @@ Body:
     AegisName: Spider_Egg_Sac_Card
     Name: Spider Egg Sac Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Garment: true
@@ -5409,7 +5409,7 @@ Body:
     AegisName: Pitcher_Trap_Card
     Name: Pitcher Trap Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5423,7 +5423,7 @@ Body:
     AegisName: Grotto_Miasma_Card
     Name: Grotto Miasma Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Armor: true
@@ -5438,7 +5438,7 @@ Body:
     AegisName: Temple_Warden_Card
     Name: Temple Warden Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Armor: true
@@ -5452,7 +5452,7 @@ Body:
     AegisName: Ruin_Raider_Card
     Name: Ruin Raider Card
     Type: Card
-    Buy: 20
+    Buy: 13000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5467,7 +5467,7 @@ Body:
     AegisName: Rubble_Crawler_Card
     Name: Rubble Crawler Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Shoes: true
@@ -5481,7 +5481,7 @@ Body:
     AegisName: Mossy_Colossus_Card
     Name: Mossy Colossus Card
     Type: Card
-    Buy: 20
+    Buy: 13600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5495,7 +5495,7 @@ Body:
     AegisName: Vine_Dryad_Card
     Name: Vine Dryad Card
     Type: Card
-    Buy: 20
+    Buy: 38000
     Weight: 10
     Locations:
       Head_Top: true
@@ -5512,7 +5512,7 @@ Body:
     AegisName: Vine_Statue_Card
     Name: Vine-Choked Statue Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Garment: true
@@ -5526,7 +5526,7 @@ Body:
     AegisName: Lost_Temple_Blade_Card
     Name: Lost Temple Blade Card
     Type: Card
-    Buy: 20
+    Buy: 13600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5540,7 +5540,7 @@ Body:
     AegisName: Cursed_Scripture_Card
     Name: Cursed Scripture Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5554,7 +5554,7 @@ Body:
     AegisName: Wrecker_Cutthroat_Card
     Name: Wrecker Cutthroat Card
     Type: Card
-    Buy: 20
+    Buy: 13000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5568,7 +5568,7 @@ Body:
     AegisName: Bull_Seal_Card
     Name: Bull Seal Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Armor: true
@@ -5582,7 +5582,7 @@ Body:
     AegisName: Rockpool_Star_Card
     Name: Rockpool Star Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Shoes: true
@@ -5596,7 +5596,7 @@ Body:
     AegisName: Barnacle_Crawler_Card
     Name: Barnacle Crawler Card
     Type: Card
-    Buy: 20
+    Buy: 12800
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5610,7 +5610,7 @@ Body:
     AegisName: Tidewrack_Lurker_Card
     Name: Tidewrack Lurker Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Garment: true
@@ -5624,7 +5624,7 @@ Body:
     AegisName: Wreck_Gull_Card
     Name: Wreck Gull Card
     Type: Card
-    Buy: 20
+    Buy: 12600
     Weight: 10
     Locations:
       Head_Top: true
@@ -5641,7 +5641,7 @@ Body:
     AegisName: Beacon_Keeper_Card
     Name: Beacon Keeper Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5655,7 +5655,7 @@ Body:
     AegisName: Drift_Kraken_Card
     Name: Drift Kraken Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Armor: true
@@ -5669,7 +5669,7 @@ Body:
     AegisName: Drowned_Pirate_Card
     Name: Drowned Pirate Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5683,7 +5683,7 @@ Body:
     AegisName: Reef_Merman_Card
     Name: Reef Merman Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5697,7 +5697,7 @@ Body:
     AegisName: Smuggler_Lookout_Card
     Name: Smuggler Lookout Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Head_Top: true
@@ -5713,7 +5713,7 @@ Body:
     AegisName: Powder_Imp_Card
     Name: Powder Imp Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Garment: true
@@ -5727,7 +5727,7 @@ Body:
     AegisName: Cove_Otter_Card
     Name: Cove Otter Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Shoes: true
@@ -5741,7 +5741,7 @@ Body:
     AegisName: Bilge_Clam_Card
     Name: Bilge Clam Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Armor: true
@@ -5755,7 +5755,7 @@ Body:
     AegisName: Smugglers_Mine_Card
     Name: Smugglers' Mine Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5769,7 +5769,7 @@ Body:
     AegisName: Grotto_Pike_Card
     Name: Grotto Pike Card
     Type: Card
-    Buy: 20
+    Buy: 13200
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5784,7 +5784,7 @@ Body:
     AegisName: Drowned_Smuggler_Card
     Name: Drowned Smuggler Card
     Type: Card
-    Buy: 20
+    Buy: 13800
     Weight: 10
     Locations:
       Garment: true
@@ -5798,7 +5798,7 @@ Body:
     AegisName: Cargo_Brute_Card
     Name: Cargo Brute Card
     Type: Card
-    Buy: 20
+    Buy: 13800
     Weight: 10
     Locations:
       Armor: true
@@ -5812,7 +5812,7 @@ Body:
     AegisName: Drowned_Pilgrim_Card
     Name: Drowned Pilgrim Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Armor: true
@@ -5826,7 +5826,7 @@ Body:
     AegisName: Hymnless_Acolyte_Card
     Name: Hymnless Acolyte Card
     Type: Card
-    Buy: 20
+    Buy: 13600
     Weight: 10
     Locations:
       Head_Top: true
@@ -5842,7 +5842,7 @@ Body:
     AegisName: Bonefin_Card
     Name: Bonefin Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5856,7 +5856,7 @@ Body:
     AegisName: Saltmarsh_Toad_Card
     Name: Saltmarsh Toad Card
     Type: Card
-    Buy: 20
+    Buy: 13400
     Weight: 10
     Locations:
       Shoes: true
@@ -5870,7 +5870,7 @@ Body:
     AegisName: Brine_Whelp_Card
     Name: Brine Whelp Card
     Type: Card
-    Buy: 20
+    Buy: 13600
     Weight: 10
     Locations:
       Garment: true
@@ -5884,7 +5884,7 @@ Body:
     AegisName: Drowned_Gunner_Card
     Name: Drowned Gunner Card
     Type: Card
-    Buy: 20
+    Buy: 13600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5898,7 +5898,7 @@ Body:
     AegisName: Faithless_Templar_Card
     Name: Faithless Templar Card
     Type: Card
-    Buy: 20
+    Buy: 14000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -5912,7 +5912,7 @@ Body:
     AegisName: Tyrants_Hound_Card
     Name: Tyrant's Hound Card
     Type: Card
-    Buy: 20
+    Buy: 14000
     Weight: 10
     Locations:
       Shoes: true
@@ -5927,7 +5927,7 @@ Body:
     AegisName: Drowned_Chorister_Card
     Name: Drowned Chorister Card
     Type: Card
-    Buy: 20
+    Buy: 13800
     Weight: 10
     Locations:
       Head_Top: true
@@ -5943,7 +5943,7 @@ Body:
     AegisName: Bellbound_Penitent_Card
     Name: Bell-Bound Penitent Card
     Type: Card
-    Buy: 20
+    Buy: 13800
     Weight: 10
     Locations:
       Garment: true
@@ -5957,7 +5957,7 @@ Body:
     AegisName: Ossuary_Hopper_Card
     Name: Ossuary Hopper Card
     Type: Card
-    Buy: 20
+    Buy: 13800
     Weight: 10
     Locations:
       Shoes: true
@@ -5971,7 +5971,7 @@ Body:
     AegisName: Font_Horror_Card
     Name: Font Horror Card
     Type: Card
-    Buy: 20
+    Buy: 14000
     Weight: 10
     Locations:
       Left_Hand: true
@@ -5985,7 +5985,7 @@ Body:
     AegisName: Abyssal_Deacon_Card
     Name: Abyssal Deacon Card
     Type: Card
-    Buy: 20
+    Buy: 14000
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -5999,7 +5999,7 @@ Body:
     AegisName: Reliquary_Doll_Card
     Name: Reliquary Doll Card
     Type: Card
-    Buy: 20
+    Buy: 14000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -6013,7 +6013,7 @@ Body:
     AegisName: Tidebound_Knight_Card
     Name: Tidebound Knight Card
     Type: Card
-    Buy: 20
+    Buy: 14400
     Weight: 10
     Locations:
       Armor: true
@@ -6027,7 +6027,7 @@ Body:
     AegisName: Drowned_Abbess_Card
     Name: Drowned Abbess Card
     Type: Card
-    Buy: 20
+    Buy: 14400
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -6041,7 +6041,7 @@ Body:
     AegisName: Belfry_Gremlin_Card
     Name: Belfry Gremlin Card
     Type: Card
-    Buy: 20
+    Buy: 42000
     Weight: 10
     Locations:
       Garment: true
@@ -6056,7 +6056,7 @@ Body:
     AegisName: Font_Devourer_Card
     Name: Font Devourer Card
     Type: Card
-    Buy: 20
+    Buy: 14400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -6073,7 +6073,7 @@ Body:
     AegisName: Shell_Vanguard_Card
     Name: Shell Vanguard Card
     Type: Card
-    Buy: 20
+    Buy: 14200
     Weight: 10
     Locations:
       Shoes: true
@@ -6087,7 +6087,7 @@ Body:
     AegisName: Coral_Bulwark_Card
     Name: Coral Bulwark Card
     Type: Card
-    Buy: 20
+    Buy: 14200
     Weight: 10
     Locations:
       Left_Hand: true
@@ -6101,7 +6101,7 @@ Body:
     AegisName: Deep_Knight_Card
     Name: Knight of the Deep Card
     Type: Card
-    Buy: 20
+    Buy: 14400
     Weight: 10
     Locations:
       Right_Hand: true
@@ -6116,7 +6116,7 @@ Body:
     AegisName: Tide_Elemental_Card
     Name: Tide Elemental Card
     Type: Card
-    Buy: 20
+    Buy: 14400
     Weight: 10
     Locations:
       Head_Top: true
@@ -6132,7 +6132,7 @@ Body:
     AegisName: Gallows_Tree_Card
     Name: Gallows Tree Card
     Type: Card
-    Buy: 20
+    Buy: 14800
     Weight: 10
     Locations:
       Garment: true
@@ -6146,7 +6146,7 @@ Body:
     AegisName: Headless_Knight_Card
     Name: Headless Knight Card
     Type: Card
-    Buy: 20
+    Buy: 15200
     Weight: 10
     Locations:
       Armor: true
@@ -6160,7 +6160,7 @@ Body:
     AegisName: Heath_Butcher_Card
     Name: Heath Butcher Card
     Type: Card
-    Buy: 20
+    Buy: 15000
     Weight: 10
     Locations:
       Right_Hand: true
@@ -6174,7 +6174,7 @@ Body:
     AegisName: Grave_Robber_Card
     Name: Grave Robber Card
     Type: Card
-    Buy: 20
+    Buy: 14600
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -6188,7 +6188,7 @@ Body:
     AegisName: Hanged_Man_Card
     Name: Hanged Man Card
     Type: Card
-    Buy: 20
+    Buy: 14800
     Weight: 10
     Locations:
       Head_Top: true
@@ -6204,7 +6204,7 @@ Body:
     AegisName: Lantern_Lad_Card
     Name: Lantern Lad Card
     Type: Card
-    Buy: 20
+    Buy: 14600
     Weight: 10
     Locations:
       Left_Hand: true
@@ -6218,7 +6218,7 @@ Body:
     AegisName: Gallows_Witch_Card
     Name: Gallows Witch Card
     Type: Card
-    Buy: 20
+    Buy: 15200
     Weight: 10
     Locations:
       Both_Accessory: true
@@ -6232,7 +6232,7 @@ Body:
     AegisName: Heath_Nightmare_Card
     Name: Heath Nightmare Card
     Type: Card
-    Buy: 20
+    Buy: 15200
     Weight: 10
     Locations:
       Shoes: true
@@ -6247,7 +6247,7 @@ Body:
     AegisName: Veiled_Mourner_Card
     Name: Veiled Mourner Card
     Type: Card
-    Buy: 20
+    Buy: 15400
     Weight: 10
     Locations:
       Garment: true
@@ -6261,7 +6261,7 @@ Body:
     AegisName: Weeping_Widow_Card
     Name: Weeping Widow Card
     Type: Card
-    Buy: 20
+    Buy: 15200
     Weight: 10
     Locations:
       Head_Top: true
@@ -6277,7 +6277,7 @@ Body:
     AegisName: River_Wraith_Card
     Name: River Wraith Card
     Type: Card
-    Buy: 20
+    Buy: 15400
     Weight: 10
     Locations:
       Armor: true
@@ -6291,7 +6291,7 @@ Body:
     AegisName: Grief_Willow_Card
     Name: Grief Willow Card
     Type: Card
-    Buy: 20
+    Buy: 15000
     Weight: 10
     Locations:
       Left_Hand: true
@@ -6305,7 +6305,7 @@ Body:
     AegisName: Mire_Pilgrim_Card
     Name: Mire Pilgrim Card
     Type: Card
-    Buy: 20
+    Buy: 15200
     Weight: 10
     Locations:
       Shoes: true
@@ -6319,7 +6319,7 @@ Body:
     AegisName: Lady_Of_Sorrows_Card
     Name: Lady of Sorrows Card
     Type: Card
-    Buy: 20
+    Buy: 15600
     Weight: 10
     Locations:
       Right_Hand: true
@@ -6334,7 +6334,7 @@ Body:
     AegisName: Ferrymans_Shade_Card
     Name: Ferryman's Shade Card
     Type: Card
-    Buy: 20
+    Buy: 15600
     Weight: 10
     Locations:
       Both_Accessory: true
