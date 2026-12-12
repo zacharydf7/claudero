@@ -302,7 +302,7 @@ OnInit:
 	$@AlbCard[4300] = 24;
 	$@AlbCard[4301] = 13;
 	$@AlbCard[4302] = 51;
-	$@AlbCard[4303] = 10;
+	$@AlbCard[4303] = 9;
 	$@AlbCard[4304] = 28;
 	$@AlbCard[4305] = 53;
 	$@AlbCard[4306] = 12;
@@ -523,5 +523,15 @@ OnInit:
 	$@AlbCard[4864] = 58;
 	$@AlbCard[4865] = 22;
 	$@AlbCard[4866] = 11;
+	$@AlbCard[4867] = 20;
+	$@AlbCard[4868] = 12;
+	$@AlbCard[4869] = 9;
+	$@AlbCard[4870] = 13;
+	$@AlbCard[4871] = 28;
+	$@AlbCard[4872] = 20;
+	$@AlbCard[4873] = 14;
+	$@AlbCard[4874] = 4;
+	$@AlbCard[4875] = 18;
+	$@AlbCard[4876] = 28;
 	end;
 }

@@ -305,3 +305,21 @@ Body:
       bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
       bonus bMaxHPrate,8;
+  - Combos:
+      - Combo:
+          - Tomb_Hopper_Card
+          - Chained_Mourner_Card
+          - Drowned_Prisoner_Card
+    Script: |
+      bonus bStr,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubRace,RC_Undead,15;
+  - Combos:
+      - Combo:
+          - Moon_Fox_Card
+          - Foxfire_Card
+          - Ladys_Sworn_Card
+    Script: |
+      bonus2 bAddRace,RC_Demon,15;
+      bonus bFlee,10;
+      bonus bMaxHPrate,5;

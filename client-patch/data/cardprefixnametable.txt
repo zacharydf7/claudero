@@ -1698,3 +1698,13 @@
 4864#Punishing#
 4865#Chilling#
 4866#Stitched#
+4867#Hopping#
+4868#Drowned#
+4869#Puppeteer's#
+4870#Sentinel#
+4871#Acolyte's#
+4872#Chained#
+4873#Vulpine#
+4874#Foxfire#
+4875#Masked#
+4876#Sworn#

@@ -1149,8 +1149,8 @@ Header:
 
 # The server's own monsters use IDs from 31001, past the official ones, and borrow official sprites (mob_avail.yml).
 Body:
-  # Act 1's boss (npc/custom/act1.txt): the Moonlight Flower scaled down to the end of the act, with Dokebis instead of
-  # Nine Tails for minions (mob_skill_db.txt).
+  # Act 1's boss (npc/custom/act1.txt): the Moonlight Flower scaled down to the end of the act, with Moon Foxes for
+  # minions (mob_skill_db.txt).
   - Id: 31001
     AegisName: A1_MOONLIT_LADY
     Name: Moonlit Lady
@@ -2636,27 +2636,28 @@ Body:
       - Item: Dragon_Fly_Card
         Rate: 1
         StealProtected: true
-  # Moonlit Hollows F2 to F4 (npc/custom/act1.txt): the official crypt monsters there, which are tougher than their
-  # levels suggest, retuned for levels 28-33: a step up from F1's swamp but well below the originals. Each borrows the
-  # official sprite (mob_avail.yml) and drops. They pay more Job experience for their HP than anything else in the act,
-  # so its last areas are where Job levels come fastest.
+  # Moonlit Hollows F2 to F4 (npc/custom/act1.txt): the drowned crypt below the first floor (F2 and F3, levels
+  # 28-32) and the Moonlit Lady's court (F4, 32-36), each monster borrowing an official sprite (mob_avail.yml).
+  # They pay more Job experience for their HP than anything else in the act, so its last areas are where Job
+  # levels come fastest. Tomb Hopper through Foxfire keep the IDs of the official clones they replaced
+  # (31066-31073), so bestiary kills carry over; Masked Dancer and Lady's Sworn are new, at 31168 and 31169.
   - Id: 31066
-    AegisName: A1_HOLLOW_SOLDIER
-    Name: Hollow Soldier
-    Level: 28
-    Hp: 2600
-    BaseExp: 570
-    JobExp: 680
-    Attack: 130
-    Attack2: 175
+    AegisName: A1_TOMB_HOPPER
+    Name: Tomb Hopper
+    Level: 29
+    Hp: 2800
+    BaseExp: 600
+    JobExp: 720
+    Attack: 135
+    Attack2: 185
     Defense: 10
     MagicDefense: 10
-    Str: 28
-    Agi: 20
-    Vit: 22
+    Str: 30
+    Agi: 22
+    Vit: 24
     Int: 5
     Dex: 40
-    Luk: 15
+    Luk: 10
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
@@ -2664,42 +2665,127 @@ Body:
     Race: Undead
     Element: Undead
     ElementLevel: 1
-    WalkSpeed: 200
-    AttackDelay: 2276
-    AttackMotion: 576
-    ClientAttackMotion: 216
-    DamageMotion: 432
+    WalkSpeed: 180
+    AttackDelay: 890
+    AttackMotion: 1320
+    ClientAttackMotion: 1080
+    DamageMotion: 720
     Ai: 04
     Drops:
       - Item: Skel_Bone
-        Rate: 5500
-      - Item: Oridecon_Stone
-        Rate: 60
-      - Item: Dagger_
-        Rate: 12
+        Rate: 5000
+      - Item: Mementos
+        Rate: 300
       - Item: Red_Herb
         Rate: 700
-      - Item: Mementos
-        Rate: 10
-      - Item: Knife
-        Rate: 150
-      - Item: Stiletto
-        Rate: 50
-      - Item: Soldier_Skeleton_Card
+      - Item: Oridecon_Stone
+        Rate: 60
+      - Item: Yellow_Herb
+        Rate: 300
+      - Item: Tomb_Hopper_Card
         Rate: 1
         StealProtected: true
   - Id: 31067
-    AegisName: A1_HOLLOW_ARCHER
-    Name: Hollow Archer
+    AegisName: A1_DROWNED_PRISONER
+    Name: Drowned Prisoner
     Level: 28
-    Hp: 2100
-    BaseExp: 460
-    JobExp: 550
-    Attack: 105
-    Attack2: 140
-    Str: 20
+    Hp: 2600
+    BaseExp: 560
+    JobExp: 670
+    Attack: 125
+    Attack2: 170
+    Defense: 5
+    MagicDefense: 10
+    Str: 28
+    Agi: 15
+    Vit: 26
+    Int: 5
+    Dex: 36
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 350
+    AttackDelay: 1768
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 192
+    Ai: 07
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 5000
+      - Item: Manacles
+        Rate: 800
+      - Item: Iron
+        Rate: 300
+      - Item: Red_Herb
+        Rate: 900
+      - Item: Old_Portrait
+        Rate: 30
+      - Item: Drowned_Prisoner_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31068
+    AegisName: A1_FUNERAL_PUPPET
+    Name: Funeral Puppet
+    Level: 30
+    Hp: 2400
+    BaseExp: 610
+    JobExp: 730
+    Attack: 110
+    Attack2: 150
+    MagicDefense: 25
+    Str: 15
+    Agi: 35
+    Vit: 15
+    Int: 35
+    Dex: 45
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1480
+    AttackMotion: 480
+    ClientAttackMotion: 240
+    DamageMotion: 1056
+    Ai: 21
+    Drops:
+      - Item: Transparent_Cloth
+        Rate: 4500
+      - Item: Long_Hair
+        Rate: 2000
+      - Item: Sparkling_Dust
+        Rate: 150
+      - Item: Blue_Herb
+        Rate: 150
+      - Item: Worn_Out_Scroll
+        Rate: 60
+      - Item: Funeral_Puppet_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31069
+    AegisName: A1_MOONSTONE_SENTINEL
+    Name: Moonstone Sentinel
+    Level: 31
+    Hp: 3600
+    BaseExp: 700
+    JobExp: 830
+    Attack: 120
+    Attack2: 160
+    Defense: 25
+    MagicDefense: 15
+    Str: 25
     Agi: 10
-    Vit: 16
+    Vit: 35
     Int: 5
     Dex: 60
     Luk: 5
@@ -2707,318 +2793,203 @@ Body:
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
-    Race: Undead
-    Element: Undead
-    ElementLevel: 1
-    WalkSpeed: 300
-    AttackDelay: 2864
-    AttackMotion: 864
-    ClientAttackMotion: 672
-    DamageMotion: 576
-    Ai: 05
-    Drops:
-      - Item: Skel_Bone
-        Rate: 4500
-      - Item: Oridecon_Stone
-        Rate: 70
-      - Item: Apple_Of_Archer
-        Rate: 3
-      - Item: Great_Bow_
-        Rate: 35
-      - Item: Fire_Arrow
-        Rate: 1000
-      - Item: Red_Herb
-        Rate: 1800
-      - Item: Bow
-        Rate: 150
-      - Item: Archer_Skeleton_Card
-        Rate: 1
-        StealProtected: true
-  - Id: 31068
-    AegisName: A1_HOLLOW_MUNAK
-    Name: Hollow Munak
-    Level: 29
-    Hp: 2800
-    BaseExp: 620
-    JobExp: 730
-    Attack: 135
-    Attack2: 190
-    Defense: 5
-    MagicDefense: 10
-    Str: 28
-    Agi: 18
-    Vit: 22
-    Int: 5
-    Dex: 42
-    Luk: 15
-    AttackRange: 1
-    SkillRange: 10
-    ChaseRange: 12
-    Size: Medium
-    Race: Undead
-    Element: Undead
-    ElementLevel: 1
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
     WalkSpeed: 200
-    AttackDelay: 2468
-    AttackMotion: 768
-    ClientAttackMotion: 480
-    DamageMotion: 288
-    Ai: 04
+    AttackDelay: 1020
+    AttackMotion: 720
+    ClientAttackMotion: 600
+    DamageMotion: 384
+    Ai: 10
     Drops:
-      - Item: Danggie
-        Rate: 9000
-      - Item: Munak_Turban
-        Rate: 2
-      - Item: Shoes_
-        Rate: 15
-      - Item: Amulet
-        Rate: 20
-      - Item: Ninja_Suit
-        Rate: 1
-      - Item: Adventure_Suit
-        Rate: 100
-      - Item: Girl's_Diary
+      - Item: Stone_Heart
+        Rate: 4500
+      - Item: Mud_Lump
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 120
+      - Item: Zargon
+        Rate: 400
+      - Item: Old_Card_Album
         Rate: 5
-      - Item: Munak_Card
-        Rate: 1
-        StealProtected: true
-  - Id: 31069
-    AegisName: A1_HOLLOW_SOHEE
-    Name: Hollow Sohee
-    Level: 31
-    Hp: 3300
-    BaseExp: 730
-    JobExp: 860
-    Attack: 150
-    Attack2: 200
-    Defense: 5
-    MagicDefense: 15
-    Str: 30
-    Agi: 30
-    Vit: 26
-    Int: 10
-    Dex: 48
-    Luk: 15
-    AttackRange: 1
-    SkillRange: 10
-    ChaseRange: 12
-    Size: Medium
-    Race: Demon
-    Element: Water
-    ElementLevel: 1
-    WalkSpeed: 250
-    AttackDelay: 2112
-    AttackMotion: 912
-    ClientAttackMotion: 324
-    DamageMotion: 576
-    Ai: 17
-    Modes:
-      Detector: true
-    Drops:
-      - Item: Long_Hair
-        Rate: 9000
-      - Item: Skirt_Of_Virgin
-        Rate: 50
-      - Item: Nurse_Cap
-        Rate: 1
-      - Item: Muffler_
-        Rate: 5
-      - Item: Stiletto_
-        Rate: 5
-      - Item: Red_Herb
-        Rate: 1000
-      - Item: Inspector_Certificate
-        Rate: 350
-      - Item: Sohee_Card
+      - Item: Moonstone_Sentinel_Card
         Rate: 1
         StealProtected: true
   - Id: 31070
-    AegisName: A1_HOLLOW_WHISPER
-    Name: Hollow Whisper
-    Level: 32
-    Hp: 3000
-    BaseExp: 660
-    JobExp: 780
-    Attack: 145
-    Attack2: 195
+    AegisName: A1_MOON_ACOLYTE
+    Name: Moon Acolyte
+    Level: 31
+    Hp: 3200
+    BaseExp: 690
+    JobExp: 820
+    Attack: 130
+    Attack2: 175
+    Defense: 10
     MagicDefense: 30
     Str: 25
-    Agi: 40
-    Vit: 18
-    Int: 10
-    Dex: 50
-    Luk: 10
+    Agi: 20
+    Vit: 25
+    Int: 40
+    Dex: 45
+    Luk: 15
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
-    Size: Small
-    Race: Demon
-    Element: Undead
+    Size: Large
+    Race: Demihuman
+    Element: Dark
     ElementLevel: 1
-    WalkSpeed: 250
-    AttackDelay: 2536
-    AttackMotion: 1536
-    ClientAttackMotion: 1344
-    DamageMotion: 672
+    WalkSpeed: 300
+    AttackDelay: 2276
+    AttackMotion: 576
+    ClientAttackMotion: 168
+    DamageMotion: 336
     Ai: 21
-    Modes:
-      Detector: true
     Drops:
-      - Item: Sparkling_Dust
-        Rate: 150
-      - Item: Transparent_Cloth
-        Rate: 5335
-      - Item: Spirit_Chain
-        Rate: 1
-      - Item: Silver_Robe_
-        Rate: 10
-      - Item: Whisper_Boss_Card
+      - Item: Holy_Water
+        Rate: 1500
+      - Item: Worn_Out_Scroll
+        Rate: 400
+      - Item: Amulet
+        Rate: 30
+      - Item: Blue_Herb
+        Rate: 300
+      - Item: Moon_Cake
+        Rate: 200
+      - Item: Moon_Acolyte_Card
         Rate: 1
         StealProtected: true
   - Id: 31071
-    AegisName: A1_HOLLOW_DOKEBI
-    Name: Hollow Dokebi
-    Level: 32
-    Hp: 3000
-    BaseExp: 660
-    JobExp: 780
-    Attack: 150
-    Attack2: 200
-    Defense: 5
+    AegisName: A1_CHAINED_MOURNER
+    Name: Chained Mourner
+    Level: 29
+    Hp: 2900
+    BaseExp: 620
+    JobExp: 740
+    Attack: 140
+    Attack2: 190
+    Defense: 10
     MagicDefense: 10
     Str: 30
-    Agi: 40
+    Agi: 18
     Vit: 25
-    Int: 20
-    Dex: 50
-    Luk: 25
+    Int: 5
+    Dex: 40
+    Luk: 10
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
-    Size: Small
-    Race: Demon
-    Element: Dark
+    Size: Medium
+    Race: Undead
+    Element: Undead
     ElementLevel: 1
-    WalkSpeed: 250
-    AttackDelay: 1156
-    AttackMotion: 456
-    ClientAttackMotion: 288
-    DamageMotion: 384
-    Ai: 17
-    Modes:
-      Detector: true
+    WalkSpeed: 350
+    AttackDelay: 1848
+    AttackMotion: 500
+    ClientAttackMotion: 864
+    DamageMotion: 576
+    Ai: 04
     Drops:
-      - Item: Dokkaebi_Horn
-        Rate: 9000
-      - Item: Elunium_Stone
-        Rate: 150
-      - Item: Sword_Mace_
-        Rate: 2
-      - Item: Mighty_Staff
-        Rate: 1
-      - Item: Gold
-        Rate: 1
-      - Item: Club
-        Rate: 300
-      - Item: Hammer_Of_Blacksmith
-        Rate: 5
-      - Item: Dokebi_Card
+      - Item: Manacles
+        Rate: 3000
+      - Item: Skel_Bone
+        Rate: 3000
+      - Item: Mementos
+        Rate: 400
+      - Item: Yellow_Herb
+        Rate: 800
+      - Item: Oridecon_Stone
+        Rate: 50
+      - Item: Chained_Mourner_Card
         Rate: 1
         StealProtected: true
   - Id: 31072
-    AegisName: A1_HOLLOW_HORONG
-    Name: Hollow Horong
+    AegisName: A1_MOON_FOX
+    Name: Moon Fox
     Level: 33
-    Hp: 2700
-    BaseExp: 600
-    JobExp: 700
+    Hp: 3400
+    BaseExp: 760
+    JobExp: 900
     Attack: 155
-    Attack2: 205
-    Defense: 20
-    MagicDefense: 30
+    Attack2: 210
+    Defense: 10
+    MagicDefense: 15
     Str: 30
+    Agi: 45
+    Vit: 24
+    Int: 15
+    Dex: 50
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 840
+    AttackMotion: 540
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Fox_Tail
+        Rate: 4500
+      - Item: Live_Coal
+        Rate: 1200
+      - Item: Elunium_Stone
+        Rate: 120
+      - Item: Yellow_Herb
+        Rate: 900
+      - Item: Moon_Cake
+        Rate: 300
+      - Item: Moon_Fox_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31073
+    AegisName: A1_FOXFIRE
+    Name: Foxfire
+    Level: 33
+    Hp: 2800
+    BaseExp: 700
+    JobExp: 830
+    Attack: 140
+    Attack2: 190
+    Defense: 15
+    MagicDefense: 35
+    Str: 20
     Agi: 30
     Vit: 15
-    Int: 10
-    Dex: 48
-    Luk: 10
-    AttackRange: 1
+    Int: 40
+    Dex: 50
+    Luk: 20
+    AttackRange: 2
     SkillRange: 10
     ChaseRange: 12
     Size: Small
     Race: Formless
     Element: Fire
     ElementLevel: 2
-    WalkSpeed: 400
-    AttackDelay: 1888
-    AttackMotion: 1152
-    ClientAttackMotion: 552
-    DamageMotion: 828
-    Ai: 13
+    WalkSpeed: 180
+    AttackDelay: 1732
+    AttackMotion: 1332
+    ClientAttackMotion: 468
+    DamageMotion: 540
+    Ai: 21
     Drops:
-      - Item: Stone_Heart
-        Rate: 6500
+      - Item: Burning_Heart
+        Rate: 3500
+      - Item: Live_Coal
+        Rate: 2000
       - Item: Zargon
         Rate: 500
-      - Item: Bomb_Wick
-        Rate: 5
-      - Item: Fire_Arrow
-        Rate: 10000
       - Item: Elunium_Stone
-        Rate: 118
-      - Item: Baked_Yam
-        Rate: 20
-      - Item: Alchol
-        Rate: 50
-      - Item: Horong_Card
-        Rate: 1
-        StealProtected: true
-  - Id: 31073
-    AegisName: A1_HOLLOW_BONGUN
-    Name: Hollow Bongun
-    Level: 33
-    Hp: 3700
-    BaseExp: 810
-    JobExp: 960
-    Attack: 160
-    Attack2: 215
-    Defense: 10
-    MagicDefense: 10
-    Str: 35
-    Agi: 18
-    Vit: 30
-    Int: 10
-    Dex: 45
-    Luk: 15
-    AttackRange: 1
-    SkillRange: 10
-    ChaseRange: 12
-    Size: Medium
-    Race: Undead
-    Element: Undead
-    ElementLevel: 1
-    WalkSpeed: 200
-    AttackDelay: 1720
-    AttackMotion: 500
-    ClientAttackMotion: 960
-    DamageMotion: 420
-    Ai: 09
-    Drops:
-      - Item: Short_Daenggie
-        Rate: 5500
-      - Item: Old_Portrait
-        Rate: 40
-      - Item: Worn_Out_Scroll
-        Rate: 60
-      - Item: Bongun_Hat
-        Rate: 1
-      - Item: Amulet
-        Rate: 15
-      - Item: Yellow_Herb
-        Rate: 1000
-      - Item: Yellow_Herb
-        Rate: 1250
-      - Item: Bon_Gun_Card
+        Rate: 110
+      - Item: Blue_Herb
+        Rate: 200
+      - Item: Foxfire_Card
         Rate: 1
         StealProtected: true
   # Act 3's own monsters (npc/custom/act3.txt): monsters from lower levels scaled up to about level 60-67,
@@ -5613,6 +5584,95 @@ Body:
         Rate: 250
       - Item: Patchwork_Bear_Card
         Rate: 100
+        StealProtected: true
+  # Moonlit Hollows F4's Masked Dancer and Lady's Sworn (see the F2 to F4 note above Id 31066).
+  - Id: 31168
+    AegisName: A1_MASKED_DANCER
+    Name: Masked Dancer
+    Level: 34
+    Hp: 3300
+    BaseExp: 780
+    JobExp: 920
+    Attack: 150
+    Attack2: 205
+    Defense: 5
+    MagicDefense: 30
+    Str: 25
+    Agi: 50
+    Vit: 20
+    Int: 30
+    Dex: 55
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 250
+    AttackDelay: 1938
+    AttackMotion: 2112
+    ClientAttackMotion: 1920
+    DamageMotion: 768
+    Ai: 21
+    Drops:
+      - Item: Long_Hair
+        Rate: 3500
+      - Item: Shining_Scales
+        Rate: 600
+      - Item: Sparkling_Dust
+        Rate: 200
+      - Item: Moon_Cake
+        Rate: 300
+      - Item: Old_Portrait
+        Rate: 40
+      - Item: Masked_Dancer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31169
+    AegisName: A1_LADYS_SWORN
+    Name: Lady's Sworn
+    Level: 35
+    Hp: 4200
+    BaseExp: 900
+    JobExp: 1060
+    Attack: 170
+    Attack2: 230
+    Defense: 25
+    MagicDefense: 15
+    Str: 40
+    Agi: 20
+    Vit: 35
+    Int: 10
+    Dex: 45
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 824
+    AttackMotion: 780
+    ClientAttackMotion: 384
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Broken_Armor_Piece
+        Rate: 3500
+      - Item: Iron
+        Rate: 800
+      - Item: Oridecon_Stone
+        Rate: 90
+      - Item: Elunium_Stone
+        Rate: 90
+      - Item: Yellow_Herb
+        Rate: 1000
+      - Item: Ladys_Sworn_Card
+        Rate: 1
         StealProtected: true
   # Expedition recruits who want a duel first (npc/custom/expedition_recruits.txt), one for each class, looking like a
   # player of it (mob_avail.yml). The script sets the level, HP, attack, defense and stats from the map's strongest

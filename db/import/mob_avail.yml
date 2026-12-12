@@ -193,23 +193,27 @@ Body:
     Sprite: SOLIDER
   - Mob: A1_GIANT_DRAGONFLY
     Sprite: DRAGON_FLY
-  # Moonlit Hollows F2 to F4's crypt monsters (mob_db.yml).
-  - Mob: A1_HOLLOW_SOLDIER
-    Sprite: SOLDIER_SKELETON
-  - Mob: A1_HOLLOW_ARCHER
-    Sprite: ARCHER_SKELETON
-  - Mob: A1_HOLLOW_MUNAK
-    Sprite: MUNAK
-  - Mob: A1_HOLLOW_SOHEE
-    Sprite: SOHEE
-  - Mob: A1_HOLLOW_WHISPER
-    Sprite: WHISPER_BOSS
-  - Mob: A1_HOLLOW_DOKEBI
-    Sprite: DOKEBI
-  - Mob: A1_HOLLOW_HORONG
-    Sprite: HORONG
-  - Mob: A1_HOLLOW_BONGUN
-    Sprite: BON_GUN
+  # Moonlit Hollows F2 to F4's monsters (mob_db.yml).
+  - Mob: A1_TOMB_HOPPER
+    Sprite: HYEGUN
+  - Mob: A1_DROWNED_PRISONER
+    Sprite: ZOMBIE_PRISONER
+  - Mob: A1_FUNERAL_PUPPET
+    Sprite: MARIONETTE
+  - Mob: A1_MOONSTONE_SENTINEL
+    Sprite: GARGOYLE
+  - Mob: A1_MOON_ACOLYTE
+    Sprite: EVIL_DRUID
+  - Mob: A1_CHAINED_MOURNER
+    Sprite: SKEL_PRISONER
+  - Mob: A1_MOON_FOX
+    Sprite: NINE_TAIL
+  - Mob: A1_FOXFIRE
+    Sprite: BLAZZER
+  - Mob: A1_MASKED_DANCER
+    Sprite: MIYABI_NINGYO
+  - Mob: A1_LADYS_SWORN
+    Sprite: RAYDRIC
   # Act 3's own monsters and bosses (mob_db.yml).
   - Mob: A3_WOOTAN_WARRIOR
     Sprite: WOOTAN_FIGHTER

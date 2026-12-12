@@ -285,6 +285,13 @@ to the next, so a new player always knows where to go and never has to look up a
   curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a shock; the slow
   Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost. The Giant Dragonfly
   still comes every 10 to 15 minutes. Each of the nine has a card of its own.
+- Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old
+  moon-worshipping court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners
+  that pick up loot, help their own kind and slow their prey; Funeral Puppets that cast Soul Strike; Moon Acolytes
+  that silence casters; and Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4
+  (levels 32 to 36) has her Moon Foxes, which come to each other's aid; Foxfires that cast Fire Bolt; Masked Dancers
+  that put their prey to sleep; and her dead knights, the Lady's Sworn, who stun. Each of the ten has a card of its
+  own, and all ten pay the act's best Job experience.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.

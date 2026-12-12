@@ -566,6 +566,16 @@ Act 1 is done; the Haunted Woods' cards were already at this level and didn't ch
 | Mire Kappa | Moonlit Hollows | Accessory | STR +4; Melee physical damage +8% |
 | Mossback Turtle | Moonlit Hollows | Armor | DEF +6; Damage taken from Water attacks -20%; Max HP +5% |
 | Fen Drake (chase) | Moonlit Hollows | Accessory | INT +3; Cold Bolt and Frost Diver damage +25% |
+| Tomb Hopper | Moonlit Hollows F2 and F3 | Weapon | ATK +25; 15% chance to Stun the target on attack |
+| Drowned Prisoner | Moonlit Hollows F2 and F3 | Footgear | Max HP +12%; Damage taken from Water attacks -20%; AGI +3 |
+| Funeral Puppet (chase) | Moonlit Hollows F2 and F3 | Accessory | INT +3; Soul Strike and Napalm Beat damage +40% |
+| Moonstone Sentinel | Moonlit Hollows F2 and F3 | Shield | DEF +6; Damage taken from ranged attacks, spells included, -25%; Max HP +500 |
+| Moon Acolyte (chase) | Moonlit Hollows F2 and F3 | Headgear | INT +3; Healing skills heal 20% more; Max SP +10% |
+| Chained Mourner | Moonlit Hollows F2 and F3 | Armor | Max HP +10%; VIT +4; When hit, 10% chance to Curse the attacker |
+| Moon Fox (chase) | Moonlit Hollows F4 | Weapon | ATK +15; 10% chance on attack to gain ASPD +20% and Critical +20 for 5 seconds |
+| Foxfire | Moonlit Hollows F4 | Garment | Damage taken from Fire attacks -40%; FLEE +15; When hit, 10% chance to cast Fire Bolt level 3 on the attacker |
+| Masked Dancer (chase) | Moonlit Hollows F4 | Accessory | AGI +4; Perfect Dodge +6; When hit, 5% chance to gain Perfect Dodge +30 for 5 seconds |
+| Lady's Sworn | Moonlit Hollows F4 | Armor | DEF +5; Max HP +12%; Damage taken from Demon monsters -15% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -579,6 +589,8 @@ cards and the bonus.
 | Hillstalker | Wolfrun Hills | Hill Wolf, Poacher, Crag Condor | DEX +3, ranged physical damage +8%, HIT +10 |
 | Witchwalker | Haunted Woods | Withered Willow, Wisp, Pumpkin Wraith | AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15% |
 | Tidewalker | Moonlit Hollows | Mossback Turtle, Silt Crab, Bog Rat | DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8% |
+| Gravebound | Moonlit Hollows F2 and F3 | Tomb Hopper, Chained Mourner, Drowned Prisoner | STR +3, Max HP +8%, damage taken from Undead monsters -15% |
+| Moonsworn | Moonlit Hollows F4 | Moon Fox, Foxfire, Lady's Sworn | Damage against Demon monsters +15%, FLEE +10, Max HP +5% |
 
 ## Next
 

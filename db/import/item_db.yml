@@ -2661,6 +2661,149 @@ Body:
       bonus bMaxHPrate,8;
       bonus4 bAutoSpellWhenHit,"AL_HEAL",5,100,0;
 
+  # Moonlit Hollows F2 to F4's cards (npc/custom/act1.txt), on free official card IDs like F1's above.
+  - Id: 4867
+    AegisName: Tomb_Hopper_Card
+    Name: Tomb Hopper Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddEff,Eff_Stun,1500;
+  - Id: 4868
+    AegisName: Drowned_Prisoner_Card
+    Name: Drowned Prisoner Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus bAgi,3;
+  - Id: 4869
+    AegisName: Funeral_Puppet_Card
+    Name: Funeral Puppet Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",40;
+      bonus2 bSkillAtk,"MG_NAPALMBEAT",40;
+  - Id: 4870
+    AegisName: Moonstone_Sentinel_Card
+    Name: Moonstone Sentinel Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,6;
+      bonus bLongAtkDef,25;
+      bonus bMaxHP,500;
+  - Id: 4871
+    AegisName: Moon_Acolyte_Card
+    Name: Moon Acolyte Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bHealPower,20;
+      bonus bMaxSPrate,10;
+  - Id: 4872
+    AegisName: Chained_Mourner_Card
+    Name: Chained Mourner Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bVit,4;
+      bonus2 bAddEffWhenHit,Eff_Curse,1000;
+  - Id: 4873
+    AegisName: Moon_Fox_Card
+    Name: Moon Fox Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,15;
+      autobonus "{ bonus bAspdRate,20; bonus bCritical,20; }",100,5000,BF_WEAPON,
+        "{ specialeffect2 EF_TWOHANDQUICKEN; }";
+  - Id: 4874
+    AegisName: Foxfire_Card
+    Name: Foxfire Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,40;
+      bonus bFlee,15;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,100;
+  - Id: 4875
+    AegisName: Masked_Dancer_Card
+    Name: Masked Dancer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee2,6;
+      autobonus2 "{ bonus bFlee2,30; }",50,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_WIND; }";
+  - Id: 4876
+    AegisName: Ladys_Sworn_Card
+    Name: Lady's Sworn Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,5;
+      bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Demon,15;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.

@@ -194,22 +194,28 @@ a1_dun01,0,0	monster	Mossback Turtle	31165,10
 a1_dun01,0,0	monster	Fen Drake	31007,9
 a1_dun01,0,0	monster	Giant Dragonfly	31012,1,600000,300000
 
-// The crypt below it (28-32): the official crypt monsters, retuned for the act's last levels and paying its best
-// Job experience (db/import/mob_db.yml).
-a1_dun02,0,0	monster	Hollow Soldier	31066,35
-a1_dun02,0,0	monster	Hollow Archer	31067,15
-a1_dun02,0,0	monster	Hollow Munak	31068,20
-a1_dun03,0,0	monster	Hollow Munak	31068,20
-a1_dun03,0,0	monster	Hollow Archer	31067,15
-a1_dun03,0,0	monster	Hollow Soldier	31066,15
-a1_dun03,0,0	monster	Hollow Sohee	31069,10
-a1_dun03,0,0	monster	Hollow Whisper	31070,8
+// The drowned crypt below it (F2 and F3, 28-32) has its own monsters (db/import/mob_db.yml), the dead of an old
+// moon-worshipping court and their keepers: Tomb Hoppers stun; Chained Mourners curse; Drowned Prisoners pick up
+// loot, come to their own kind's aid and slow their prey; Funeral Puppets cast Soul Strike; Moon Acolytes silence
+// casters; and Moonstone Sentinels never move but shoot from range. They pay the act's best Job experience.
+a1_dun02,0,0	monster	Tomb Hopper	31066,25
+a1_dun02,0,0	monster	Drowned Prisoner	31067,20
+a1_dun02,0,0	monster	Chained Mourner	31071,20
+a1_dun02,0,0	monster	Funeral Puppet	31068,10
+a1_dun03,0,0	monster	Chained Mourner	31071,12
+a1_dun03,0,0	monster	Tomb Hopper	31066,12
+a1_dun03,0,0	monster	Funeral Puppet	31068,12
+a1_dun03,0,0	monster	Moonstone Sentinel	31069,10
+a1_dun03,0,0	monster	Moon Acolyte	31070,12
+a1_dun03,0,0	monster	Drowned Prisoner	31067,10
 
-// The Moonlit Lady's floor (32-36): the act's boss (db/import/mob_db.yml) every 10 to 15 minutes, in the far corner.
-a1_dun04,0,0	monster	Hollow Dokebi	31071,15
-a1_dun04,0,0	monster	Hollow Horong	31072,12
-a1_dun04,0,0	monster	Hollow Sohee	31069,12
-a1_dun04,0,0	monster	Hollow Bongun	31073,12
+// The Moonlit Lady's court (F4, 32-36): her Moon Foxes come to each other's aid, Foxfires cast Fire Bolt, Masked
+// Dancers put their prey to sleep, and Lady's Sworn, her dead knights, stun. The act's boss (db/import/mob_db.yml)
+// comes every 10 to 15 minutes, in the far corner.
+a1_dun04,0,0	monster	Moon Fox	31072,15
+a1_dun04,0,0	monster	Foxfire	31073,12
+a1_dun04,0,0	monster	Masked Dancer	31168,12
+a1_dun04,0,0	monster	Lady's Sworn	31169,12
 a1_dun04,55,247,15,7	boss_monster	Moonlit Lady	31001,1,600000,300000
 
 //===== Areas ================================================
