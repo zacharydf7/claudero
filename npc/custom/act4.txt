@@ -130,11 +130,18 @@ a4_fild01,0,0	monster	Gallows Witch	31344,3
 a4_fild01,0,0	monster	Heath Nightmare	31345,3
 a4_fild01,0,0	monster	Headless Rider	31030,1,1800000,600000
 
-// Weeping Fields (75-78)
-a4_fild02,0,0	monster	Veiled Mourner	31024,30
-a4_fild02,0,0	monster	Headless Knight	31023,25
-a4_fild02,0,0	monster	Ragged Zombie	1865,20
-a4_fild02,0,0	monster	Gallows Tree	31022,10
+// Weeping Fields (75-78). Veiled Mourners silence and strike with shadow, Weeping Widows curse and slow,
+// River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and
+// Mire Pilgrims poison and stun. Ladies of Sorrows silence and drain blood, and Ferryman's Shades strike
+// twice and vanish when badly hurt.
+a4_fild02,0,0	monster	Veiled Mourner	31024,22
+a4_fild02,0,0	monster	Weeping Widow	31346,15
+a4_fild02,0,0	monster	River Wraith	31347,14
+a4_fild02,0,0	monster	Grief Willow	31348,14
+a4_fild02,0,0	monster	Mire Pilgrim	31349,15
+a4_fild02,0,0	monster	Headless Knight	31023,12
+a4_fild02,0,0	monster	Lady of Sorrows	31350,3
+a4_fild02,0,0	monster	Ferryman's Shade	31351,3
 
 // Nameless Shore (77-80)
 a4_shore,0,0	monster	Zombie Slaughter	1864,30

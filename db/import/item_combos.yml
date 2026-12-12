@@ -512,3 +512,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bAddRace,RC_Undead,10;
       bonus2 bSubRace,RC_Undead,10;
+  - Combos:
+      - Combo:
+          - Veiled_Mourner_Card
+          - Weeping_Widow_Card
+          - Grief_Willow_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bAddRace,RC_Undead,10;

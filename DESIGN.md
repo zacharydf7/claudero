@@ -700,6 +700,13 @@ to the next, so a new player always knows where to go and never has to look up a
   shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set. The heath's monsters also
   drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
   Arrows and 25 Steel Arrows.
+- The Weeping Fields (levels 75 to 78) have monsters of their own beside the Veiled Mourners and Headless Knights, each
+  with a card: Weeping Widows that curse and slow, River Wraiths that strike with water and drain blood, Grief Willows
+  that hold their prey in place and blind, and Mire Pilgrims that poison and stun. Ladies of Sorrows, which silence and
+  drain blood, and Ferryman's Shades, which strike twice and vanish when badly hurt, spawn in smaller numbers and drop
+  the fields' chase cards. The Veiled Mourners now silence and strike with shadow, and the Veiled Mourner, Weeping Widow
+  and Grief Willow cards make the Mourning set. The Gallows Trees and Ragged Zombies have left the fields, and fewer
+  Headless Knights walk them.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

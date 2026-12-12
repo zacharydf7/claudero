@@ -6226,6 +6226,107 @@ Body:
       bonus bFlee,12;
       bonus bMaxHPrate,5;
       bonus2 bAddEff,Eff_Sleep,1000;
+  - Id: 32072
+    AegisName: Veiled_Mourner_Card
+    Name: Veiled Mourner Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus bMaxHPrate,4;
+      bonus bFlee,12;
+  - Id: 32073
+    AegisName: Weeping_Widow_Card
+    Name: Weeping Widow Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxSPrate,5;
+      bonus bInt,2;
+  - Id: 32074
+    AegisName: River_Wraith_Card
+    Name: River Wraith Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bVit,2;
+  - Id: 32075
+    AegisName: Grief_Willow_Card
+    Name: Grief Willow Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bDef,3;
+      bonus bMaxHPrate,3;
+  - Id: 32076
+    AegisName: Mire_Pilgrim_Card
+    Name: Mire Pilgrim Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Poison,3000;
+  - Id: 32077
+    AegisName: Lady_Of_Sorrows_Card
+    Name: Lady of Sorrows Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Undead,25;
+      bonus2 bHPDrainRate,50,5;
+      bonus2 bAddEff,Eff_Silence,1000;
+  - Id: 32078
+    AegisName: Ferrymans_Shade_Card
+    Name: Ferryman's Shade Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bAspdRate,5;
+      bonus3 bAutoSpell,"MG_SOULSTRIKE",3,30;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -508,8 +508,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
   stronger skill or damage against a whole race. They're marked below.
 - A rare monster's or boss's card is a step above the map's regular cards.
 
-Acts 1, 2 and 3 are done, and Act 4 has begun with Gallows Heath; the Haunted Woods' cards were already at this
-level and didn't change. The other acts follow.
+Acts 1, 2 and 3 are done, and Act 4 has begun with Gallows Heath and the Weeping Fields; the Haunted Woods' cards
+were already at this level and didn't change. The other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -771,6 +771,13 @@ level and didn't change. The other acts follow.
 | Lantern Lad | Gallows Heath | Shield | Damage taken from Undead monsters -15%; DEF +3; VIT +2 |
 | Gallows Witch (chase) | Gallows Heath | Accessory | INT +4; MATK +5%; Shadow magic damage +15% |
 | Heath Nightmare (chase) | Gallows Heath | Footgear | AGI +4; FLEE +12; Max HP +5%; Attacks have a 10% chance to put the target to Sleep |
+| Veiled Mourner | Weeping Fields | Garment | Damage taken from Earth attacks -15%; Max HP +4%; FLEE +12 |
+| Weeping Widow | Weeping Fields | Headgear | Resistance to Curse and Blind +30%; Max SP +5%; INT +2 |
+| River Wraith | Weeping Fields | Armor | Max HP +6%; Damage taken from Undead monsters -10%; VIT +2 |
+| Grief Willow | Weeping Fields | Shield | Damage taken from Water attacks -15%; DEF +3; Max HP +3% |
+| Mire Pilgrim | Weeping Fields | Footgear | VIT +3; Max HP +5%; Resistance to Poison +30% |
+| Lady of Sorrows (chase) | Weeping Fields | Weapon | ATK +20; Damage against Undead monsters +25%; Attacks have a 5% chance to turn 5% of the damage dealt into HP; Attacks have a 10% chance to Silence the target |
+| Ferryman's Shade (chase) | Weeping Fields | Accessory | AGI +3; ASPD +5%; Attacks have a 3% chance to cast Soul Strike level 3 on the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -807,6 +814,7 @@ cards and the bonus.
 | Temple Choir | Drowned Temple | Drowned Chorister, Bell-Bound Penitent, Abyssal Deacon | Max SP +8%, INT +3, Resistance to Silence +50% |
 | Tyrant's Court | Tyrant's Throne | Shell Vanguard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |
 | Gallows | Gallows Heath | Gallows Tree, Headless Knight, Heath Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
+| Mourning | Weeping Fields | Veiled Mourner, Weeping Widow, Grief Willow | Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10% |
 
 ## Next
 

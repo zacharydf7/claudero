@@ -20591,4 +20591,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32072] = {
+		unidentifiedDisplayName = "Veiled Mourner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Earth attacks -15%", "Max HP +4%", "FLEE +12", "^2E8B57Mourning set, with the Weeping Widow and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Veiled Mourner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Earth attacks -15%", "Max HP +4%", "FLEE +12", "^2E8B57Mourning set, with the Weeping Widow and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32073] = {
+		unidentifiedDisplayName = "Weeping Widow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Curse and Blind +30%", "Max SP +5%", "INT +2", "^2E8B57Mourning set, with the Veiled Mourner and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Weeping Widow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Curse and Blind +30%", "Max SP +5%", "INT +2", "^2E8B57Mourning set, with the Veiled Mourner and Grief Willow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32074] = {
+		unidentifiedDisplayName = "River Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Undead monsters -10%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "River Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Undead monsters -10%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32075] = {
+		unidentifiedDisplayName = "Grief Willow Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -15%", "DEF +3", "Max HP +3%", "^2E8B57Mourning set, with the Veiled Mourner and Weeping Widow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grief Willow Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -15%", "DEF +3", "Max HP +3%", "^2E8B57Mourning set, with the Veiled Mourner and Weeping Widow Cards: Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32076] = {
+		unidentifiedDisplayName = "Mire Pilgrim Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +5%", "Resistance to Poison +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mire Pilgrim Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +5%", "Resistance to Poison +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32077] = {
+		unidentifiedDisplayName = "Lady of Sorrows Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "Damage against Undead monsters +25%", "Attacks have a 5% chance to turn 5% of the damage dealt into HP", "Attacks have a 10% chance to Silence the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lady of Sorrows Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "Damage against Undead monsters +25%", "Attacks have a 5% chance to turn 5% of the damage dealt into HP", "Attacks have a 10% chance to Silence the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32078] = {
+		unidentifiedDisplayName = "Ferryman's Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "ASPD +5%", "Attacks have a 3% chance to cast Soul Strike level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ferryman's Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "ASPD +5%", "Attacks have a 3% chance to cast Soul Strike level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

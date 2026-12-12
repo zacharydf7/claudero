@@ -3561,7 +3561,7 @@ Body:
         Rate: 2
       - Item: Rider_Insignia
         Rate: 5
-      - Item: Disguise_Card
+      - Item: Veiled_Mourner_Card
         Rate: 1
         StealProtected: true
   - Id: 31025
@@ -17286,5 +17286,273 @@ Body:
       - Item: Lantern_Wick
         Rate: 1500
       - Item: Heath_Nightmare_Card
+        Rate: 1
+        StealProtected: true
+  # Weeping Fields (npc/custom/act4.txt): their own monsters for levels 75 to 78, the fields' widows, river
+  # wraiths, grief willows and mire pilgrims and a rarer lady of sorrows and ferryman's shade (mob_avail.yml,
+  # mob_skill_db.txt), each with its own card. They share the fields with the Veiled Mourners and Headless
+  # Knights.
+  - Id: 31346
+    AegisName: A4_WEEPING_WIDOW
+    Name: Weeping Widow
+    Level: 76
+    Hp: 22000
+    BaseExp: 7040
+    JobExp: 4400
+    Attack: 1000
+    Attack2: 1400
+    Defense: 0
+    MagicDefense: 10
+    Str: 2
+    Agi: 76
+    Vit: 76
+    Int: 23
+    Dex: 100
+    Luk: 35
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 2112
+    AttackMotion: 912
+    ClientAttackMotion: 324
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Long_Hair
+        Rate: 9000
+      - Item: Red_Herb
+        Rate: 1000
+      - Item: Inspector_Certificate
+        Rate: 350
+      - Item: Skirt_Of_Virgin
+        Rate: 50
+      - Item: Muffler_
+        Rate: 5
+      - Item: Weeping_Widow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31347
+    AegisName: A4_RIVER_WRAITH
+    Name: River Wraith
+    Level: 77
+    Hp: 24000
+    BaseExp: 7680
+    JobExp: 4800
+    Attack: 1080
+    Attack2: 1520
+    Defense: 25
+    MagicDefense: 30
+    Str: 5
+    Agi: 100
+    Vit: 57
+    Int: 78
+    Dex: 100
+    Luk: 47
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 175
+    AttackDelay: 1816
+    AttackMotion: 576
+    ClientAttackMotion: 720
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Transparent_Cloth
+        Rate: 4413
+      - Item: Red_Gemstone
+        Rate: 700
+      - Item: Lemon
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Wedding_Veil
+        Rate: 10
+      - Item: River_Wraith_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31348
+    AegisName: A4_GRIEF_WILLOW
+    Name: Grief Willow
+    Level: 75
+    Hp: 25000
+    BaseExp: 8000
+    JobExp: 5000
+    Attack: 950
+    Attack2: 1300
+    Defense: 10
+    MagicDefense: 30
+    Str: 4
+    Agi: 75
+    Vit: 94
+    Int: 131
+    Dex: 100
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1372
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 432
+    Ai: 17
+    Drops:
+      - Item: Resin
+        Rate: 9000
+      - Item: Wooden_Block
+        Rate: 350
+      - Item: Fire_Scroll_1_3
+        Rate: 100
+      - Item: Branch_Of_Dead_Tree
+        Rate: 100
+      - Item: Elunium_Stone
+        Rate: 40
+      - Item: Grief_Willow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31349
+    AegisName: A4_MIRE_PILGRIM
+    Name: Mire Pilgrim
+    Level: 76
+    Hp: 23500
+    BaseExp: 7520
+    JobExp: 4700
+    Attack: 1050
+    Attack2: 1450
+    Defense: 25
+    MagicDefense: 35
+    Str: 1
+    Agi: 78
+    Vit: 25
+    Int: 10
+    Dex: 100
+    Luk: 51
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1960
+    AttackMotion: 576
+    ClientAttackMotion: 336
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 4500
+      - Item: Clattering_Skull
+        Rate: 3000
+      - Item: Mementos
+        Rate: 1500
+      - Item: Tidal_Shoes
+        Rate: 15
+      - Item: Wasteland_Outlaw
+        Rate: 10
+      - Item: Mire_Pilgrim_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31350
+    AegisName: A4_LADY_OF_SORROWS
+    Name: Lady of Sorrows
+    Level: 78
+    Hp: 29500
+    BaseExp: 9440
+    JobExp: 5900
+    Attack: 1250
+    Attack2: 1750
+    Defense: 30
+    MagicDefense: 40
+    Str: 29
+    Agi: 71
+    Vit: 1
+    Int: 116
+    Dex: 72
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 576
+    AttackMotion: 504
+    ClientAttackMotion: 432
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 5335
+      - Item: Old_White_Cloth
+        Rate: 3000
+      - Item: Mementos
+        Rate: 1500
+      - Item: Orleans_Gown
+        Rate: 10
+      - Item: Wool_Scarf
+        Rate: 10
+      - Item: Lady_Of_Sorrows_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31351
+    AegisName: A4_FERRYMANS_SHADE
+    Name: Ferryman's Shade
+    Level: 78
+    Hp: 30000
+    BaseExp: 9600
+    JobExp: 6000
+    Attack: 1300
+    Attack2: 1800
+    Defense: 45
+    MagicDefense: 40
+    Str: 5
+    Agi: 100
+    Vit: 41
+    Int: 101
+    Dex: 98
+    Luk: 41
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 145
+    AttackDelay: 1024
+    AttackMotion: 768
+    ClientAttackMotion: 5280
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 5335
+      - Item: White_Herb
+        Rate: 1550
+      - Item: Fruit_Of_Mastela
+        Rate: 120
+      - Item: Ragamuffin_Cape
+        Rate: 3
+      - Item: Bone_Wand
+        Rate: 3
+      - Item: Ferrymans_Shade_Card
         Rate: 1
         StealProtected: true

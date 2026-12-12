@@ -1902,3 +1902,10 @@
 32069#Lanternlit#
 32070#Hexing#
 32071#Night-Ridden#
+32072#Veiled#
+32073#Widowed#
+32074#Riverborn#
+32075#Grief-Rooted#
+32076#Wayworn#
+32077#Sorrowing#
+32078#Ferried#

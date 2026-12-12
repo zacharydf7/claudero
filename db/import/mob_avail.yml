@@ -880,3 +880,16 @@ Body:
     Sprite: LOLI_RURI
   - Mob: A4_HEATH_NIGHTMARE
     Sprite: NIGHTMARE
+  # The monsters of the Weeping Fields (mob_db.yml).
+  - Mob: A4_WEEPING_WIDOW
+    Sprite: SOHEE
+  - Mob: A4_RIVER_WRAITH
+    Sprite: WRAITH_DEAD
+  - Mob: A4_GRIEF_WILLOW
+    Sprite: ELDER_WILOW
+  - Mob: A4_MIRE_PILGRIM
+    Sprite: RAGGED_ZOMBIE
+  - Mob: A4_LADY_OF_SORROWS
+    Sprite: BANSHEE
+  - Mob: A4_FERRYMANS_SHADE
+    Sprite: DARK_ILLUSION

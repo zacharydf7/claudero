@@ -223,7 +223,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[272], 58, 140, 358, 27; setarray $@StarSpotY[272], 100, 277, 144, 311; $@StarSpots[68] = 4;
 	$@StarMaps$[35] = "a4_fild02"; $@StarNames$[35] = "Weeping Fields";
 	$@StarRegion[35] = 4; $@StarHunt[35] = 500; $@StarTier[35] = 3;
-	$@StarMobs$[35] = " 31024 31023 1865 31022 ";
+	$@StarMobs$[35] = " 31024 31346 31347 31348 31349 31023 31350 31351 ";
 	$@StarChests[35] = 1;
 	setarray $@StarSpotX[280], 312, 134, 112, 212; setarray $@StarSpotY[280], 75, 354, 131, 240; $@StarSpots[70] = 4;
 	$@StarMaps$[36] = "a4_shore"; $@StarNames$[36] = "Nameless Shore";
