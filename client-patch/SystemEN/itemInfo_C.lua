@@ -9012,6 +9012,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60169] = {
+		unidentifiedDisplayName = "Rime Splinter",
+		unidentifiedResourceName = "구름조각",
+		unidentifiedDescriptionName = { "A sliver of ice that never melts, broken from a Rime Shard. Snow Maidens wear them in their hair.", "Arrow Crafting: 35 Crystal Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rime Splinter",
+		identifiedResourceName = "구름조각",
+		identifiedDescriptionName = { "A sliver of ice that never melts, broken from a Rime Shard. Snow Maidens wear them in their hair.", "Arrow Crafting: 35 Crystal Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60170] = {
+		unidentifiedDisplayName = "Winter Tear",
+		unidentifiedResourceName = "어머니의악몽",
+		unidentifiedDescriptionName = { "A tear frozen as it fell, so cold it numbs the hand. Frost Hags weep them into their pots, and Rime Shards hold them in their hearts.", "Arrow Crafting: 30 Frozen Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Winter Tear",
+		identifiedResourceName = "어머니의악몽",
+		identifiedDescriptionName = { "A tear frozen as it fell, so cold it numbs the hand. Frost Hags weep them into their pots, and Rime Shards hold them in their hearts.", "Arrow Crafting: 30 Frozen Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60171] = {
+		unidentifiedDisplayName = "Tusk Sliver",
+		unidentifiedResourceName = "고대어의이빨",
+		unidentifiedDescriptionName = { "A sharp sliver of tusk, chipped off when a Rime Mammoth charges into the ice. Snow Maidens carve them into combs.", "Arrow Crafting: 35 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tusk Sliver",
+		identifiedResourceName = "고대어의이빨",
+		identifiedDescriptionName = { "A sharp sliver of tusk, chipped off when a Rime Mammoth charges into the ice. Snow Maidens carve them into combs.", "Arrow Crafting: 35 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

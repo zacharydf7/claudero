@@ -452,3 +452,15 @@ Body:
     Make:
       - Item: Oridecon_Arrow
         Amount: 15
+  - Source: Rime_Splinter
+    Make:
+      - Item: Crystal_Arrow
+        Amount: 35
+  - Source: Winter_Tear
+    Make:
+      - Item: Freezing_Arrow
+        Amount: 30
+  - Source: Tusk_Sliver
+    Make:
+      - Item: Incisive_Arrow
+        Amount: 35

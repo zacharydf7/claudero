@@ -820,7 +820,9 @@ to the next, so a new player always knows where to go and never has to look up a
   before. On the first floor, Frost Hags cast Water Ball and Rime Shards cast Frost Nova; Rime Mammoths stun on the
   second and third. Snow Maidens spawn in smaller numbers on the third floor and drop Rimeholt's chase card; they cast
   Frost Diver and Storm Gust. The Frost Troll, Hoarfrost Wraith and Rime Giant cards make the Rimebound set. The
-  Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts.
+  Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts. Rimeholt's own monsters
+  also drop Rime Splinters, Winter Tears and Tusk Slivers, which Arrow Crafting turns into 35 Crystal Arrows, 30
+  Frozen Arrows and 35 Sharp Arrows.
 
 ## Events
 

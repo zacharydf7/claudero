@@ -2172,6 +2172,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Rimeholt materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60169
+    AegisName: Rime_Splinter
+    Name: Rime Splinter
+    Type: Etc
+    Buy: 1200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60170
+    AegisName: Winter_Tear
+    Name: Winter Tear
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60171
+    AegisName: Tusk_Sliver
+    Name: Tusk Sliver
+    Type: Etc
+    Buy: 1200
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

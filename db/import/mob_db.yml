@@ -19146,6 +19146,8 @@ Body:
         Rate: 200
       - Item: Pill
         Rate: 150
+      - Item: Winter_Tear
+        Rate: 3000
       - Item: Frost_Hag_Card
         Rate: 1
         StealProtected: true
@@ -19188,6 +19190,10 @@ Body:
         Rate: 300
       - Item: Crystal_Blue
         Rate: 300
+      - Item: Rime_Splinter
+        Rate: 3000
+      - Item: Winter_Tear
+        Rate: 1500
       - Item: Rime_Shard_Card
         Rate: 1
         StealProtected: true
@@ -19232,6 +19238,8 @@ Body:
         Rate: 10
       - Item: Snowy_Horn
         Rate: 5
+      - Item: Tusk_Sliver
+        Rate: 3000
       - Item: Rime_Mammoth_Card
         Rate: 1
         StealProtected: true
@@ -19276,6 +19284,10 @@ Body:
         Rate: 500
       - Item: Tiara
         Rate: 5
+      - Item: Rime_Splinter
+        Rate: 1500
+      - Item: Tusk_Sliver
+        Rate: 1500
       - Item: Snow_Maiden_Card
         Rate: 1
         StealProtected: true
