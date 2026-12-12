@@ -7606,7 +7606,7 @@ Body:
     SubType: Mace
     Buy: 120
     Weight: 700
-    Attack: 23
+    Attack: 37
     Range: 1
     Slots: 3
     Jobs:
@@ -7642,7 +7642,7 @@ Body:
     SubType: Dagger
     Buy: 50
     Weight: 400
-    Attack: 17
+    Attack: 39
     Range: 1
     Slots: 3
     Jobs:
@@ -7761,7 +7761,7 @@ Body:
     SubType: Bow
     Buy: 1000
     Weight: 500
-    Attack: 15
+    Attack: 145
     Range: 5
     Slots: 3
     Jobs:
@@ -7772,7 +7772,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -7793,7 +7793,7 @@ Body:
     SubType: Dagger
     Buy: 50
     Weight: 400
-    Attack: 17
+    Attack: 39
     Range: 1
     Slots: 3
     Jobs:
@@ -7838,7 +7838,7 @@ Body:
     Type: Armor
     Buy: 10
     Weight: 100
-    Defense: 1
+    Defense: 3
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -7899,7 +7899,7 @@ Body:
     Type: Armor
     Buy: 200
     Weight: 200
-    Defense: 2
+    Defense: 3
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -7939,7 +7939,7 @@ Body:
     SubType: Dagger
     Buy: 1250
     Weight: 500
-    Attack: 30
+    Attack: 39
     Range: 1
     Slots: 3
     Jobs:
@@ -8318,6 +8318,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 100
+    Defense: 1
     Locations:
       Head_Mid: true
     ArmorLevel: 1
@@ -8338,6 +8339,7 @@ Body:
     Type: Armor
     Buy: 10000
     Weight: 100
+    Defense: 1
     Locations:
       Head_Mid: true
     ArmorLevel: 1
@@ -8355,6 +8357,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
+    Defense: 1
     Jobs:
       All: true
       Novice: false
@@ -8383,6 +8386,7 @@ Body:
     Type: Armor
     Buy: 300
     Weight: 100
+    Defense: 1
     Locations:
       Head_Low: true
     ArmorLevel: 1
@@ -8523,7 +8527,7 @@ Body:
     SubType: 1hSpear
     Buy: 3450
     Weight: 1000
-    Attack: 60
+    Attack: 102
     Range: 3
     Jobs:
       Crusader: true
@@ -8531,7 +8535,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     EquipLevelMin: 30
     Refineable: true
     Flags:
@@ -8756,7 +8760,7 @@ Body:
     SubType: Bow
     Buy: 10000
     Weight: 1000
-    Attack: 50
+    Attack: 57
     Range: 5
     Slots: 2
     Jobs:
@@ -9276,6 +9280,7 @@ Body:
     Type: Armor
     Buy: 23000
     Weight: 100
+    Defense: 1
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -9361,7 +9366,7 @@ Body:
     SubType: Revolver
     Buy: 20000
     Weight: 450
-    Attack: 45
+    Attack: 57
     Range: 7
     Slots: 1
     Jobs:
@@ -9388,14 +9393,14 @@ Body:
     SubType: Dagger
     Buy: 3000
     Weight: 600
-    Attack: 50
+    Attack: 73
     Range: 1
     Slots: 2
     Jobs:
       Ninja: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     EquipLevelMin: 30
     Refineable: true
     Flags:
@@ -9414,6 +9419,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
+    Defense: 2
     Locations:
       Head_Low: true
     ArmorLevel: 1
@@ -9505,7 +9511,7 @@ Body:
     SubType: Mace
     Buy: 41000
     Weight: 1500
-    Attack: 110
+    Attack: 130
     Range: 1
     Slots: 1
     Jobs:
@@ -9538,7 +9544,7 @@ Body:
     Type: Armor
     Buy: 7500
     Weight: 300
-    Defense: 3
+    Defense: 4
     Jobs:
       Acolyte: true
       Mage: true
@@ -9596,7 +9602,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -9622,14 +9628,14 @@ Body:
     SubType: 2hSword
     Buy: 74000
     Weight: 2500
-    Attack: 180
+    Attack: 195
     Range: 1
     Jobs:
       Crusader: true
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -10131,7 +10137,7 @@ Body:
     SubType: 1hSpear
     Buy: 3450
     Weight: 1000
-    Attack: 60
+    Attack: 102
     Range: 3
     Slots: 3
     Jobs:
@@ -10140,7 +10146,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 35
     Flags:
@@ -10488,7 +10494,7 @@ Body:
     Type: Armor
     Buy: 5500
     Weight: 1000
-    Defense: 4
+    Defense: 5
     Slots: 1
     Jobs:
       Alchemist: true
@@ -10606,7 +10612,7 @@ Body:
     SubType: Musical
     Buy: 4000
     Weight: 700
-    Attack: 50
+    Attack: 97
     Range: 1
     Slots: 3
     Jobs:
@@ -10614,7 +10620,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 40
     Flags:
@@ -10644,7 +10650,7 @@ Body:
     SubType: Whip
     Buy: 2500
     Weight: 400
-    Attack: 45
+    Attack: 87
     Range: 2
     Slots: 3
     Jobs:
@@ -10652,7 +10658,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 40
     Flags:
@@ -10818,7 +10824,7 @@ Body:
     SubType: 1hAxe
     Buy: 500
     Weight: 800
-    Attack: 38
+    Attack: 115
     Range: 1
     Slots: 3
     Jobs:
@@ -10835,7 +10841,7 @@ Body:
       Thief: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 40
     Flags:
@@ -10983,7 +10989,7 @@ Body:
     SubType: 2hSword
     Buy: 60000
     Weight: 2200
-    Attack: 160
+    Attack: 195
     Range: 1
     Slots: 1
     Jobs:
@@ -10992,7 +10998,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11010,7 +11016,7 @@ Body:
     SubType: 2hSpear
     Buy: 54000
     Weight: 2500
-    Attack: 165
+    Attack: 170
     Range: 3
     Slots: 1
     Jobs:
@@ -11019,7 +11025,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11052,7 +11058,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11094,7 +11100,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 3
+    Defense: 9
     Slots: 1
     Jobs:
       Acolyte: true
@@ -11131,7 +11137,7 @@ Body:
     SubType: Bow
     Buy: 42000
     Weight: 1100
-    Attack: 100
+    Attack: 145
     Range: 5
     Slots: 1
     Jobs:
@@ -11142,7 +11148,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11183,7 +11189,7 @@ Body:
     SubType: 2hAxe
     Buy: 55000
     Weight: 2500
-    Attack: 185
+    Attack: 200
     Range: 1
     Slots: 1
     Jobs:
@@ -11195,7 +11201,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11219,7 +11225,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11236,7 +11242,7 @@ Body:
     Type: Armor
     Buy: 60000
     Weight: 1000
-    Defense: 4
+    Defense: 6
     Jobs:
       Crusader: true
       Knight: true
@@ -11289,7 +11295,7 @@ Body:
     SubType: Book
     Buy: 60000
     Weight: 1000
-    Attack: 115
+    Attack: 125
     Range: 1
     Slots: 2
     Jobs:
@@ -11298,7 +11304,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11342,7 +11348,7 @@ Body:
     SubType: Knuckle
     Buy: 58000
     Weight: 500
-    Attack: 97
+    Attack: 120
     Range: 1
     Slots: 1
     Jobs:
@@ -11350,7 +11356,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11368,7 +11374,7 @@ Body:
     SubType: 2hAxe
     Buy: 5400
     Weight: 1500
-    Attack: 80
+    Attack: 200
     Range: 1
     Slots: 3
     Jobs:
@@ -11380,7 +11386,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 75
     Flags:
@@ -11397,7 +11403,7 @@ Body:
     Type: Armor
     Buy: 74000
     Weight: 100
-    Defense: 6
+    Defense: 9
     Jobs:
       Assassin: true
       Ninja: true
@@ -11511,7 +11517,7 @@ Body:
     SubType: Staff
     Buy: 50
     Weight: 400
-    Attack: 15
+    Attack: 60
     Range: 1
     Slots: 3
     Jobs:
@@ -11526,7 +11532,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 45
     Flags:
@@ -11549,14 +11555,14 @@ Body:
     SubType: Gatling
     Buy: 80000
     Weight: 2300
-    Attack: 50
+    Attack: 75
     Range: 9
     Slots: 1
     Jobs:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 45
     Flags:
@@ -11573,14 +11579,14 @@ Body:
     SubType: Shotgun
     Buy: 12000
     Weight: 900
-    Attack: 135
+    Attack: 195
     Range: 9
     Slots: 1
     Jobs:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 30
     Flags:
@@ -11687,7 +11693,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 100
-    Defense: 1
+    Defense: 2
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -11734,14 +11740,14 @@ Body:
     SubType: Dagger
     Buy: 3000
     Weight: 600
-    Attack: 50
+    Attack: 73
     Range: 1
     Slots: 2
     Jobs:
       Ninja: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 40
     Flags:
@@ -11783,7 +11789,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 4
+    Defense: 5
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -11845,7 +11851,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 5
+    Defense: 9
     Jobs:
       All: true
       Novice: false
@@ -11870,7 +11876,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 400
-    Defense: 2
+    Defense: 4
     Locations:
       Head_Mid: true
       Head_Top: true
@@ -11930,7 +11936,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 3
+    Defense: 6
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -11999,7 +12005,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 80
     Flags:
@@ -12099,7 +12105,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 2300
-    Defense: 6
+    Defense: 9
     Slots: 1
     Jobs:
       All: true
@@ -12152,14 +12158,14 @@ Body:
     SubType: 2hSword
     Buy: 74000
     Weight: 2500
-    Attack: 180
+    Attack: 195
     Range: 1
     Jobs:
       Crusader: true
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 98
     Flags:
@@ -12377,7 +12383,7 @@ Body:
     Type: Armor
     Buy: 45000
     Weight: 100
-    Defense: 1
+    Defense: 2
     Jobs:
       All: true
       Novice: false
@@ -12494,6 +12500,7 @@ Body:
     ArmorLevel: 1
     View: 194
     EquipLevelMin: 23
+    Defense: 1
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -12564,6 +12571,7 @@ Body:
     Refineable: true
     View: 61
     EquipLevelMin: 24
+    Defense: 1
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -12685,7 +12693,7 @@ Body:
     SubType: Dagger
     Buy: 50
     Weight: 400
-    Attack: 17
+    Attack: 39
     Range: 1
     Slots: 3
     Jobs:
@@ -12728,7 +12736,7 @@ Body:
     SubType: Bow
     Buy: 1000
     Weight: 500
-    Attack: 15
+    Attack: 29
     Range: 5
     Slots: 3
     Jobs:
@@ -12851,7 +12859,7 @@ Body:
     SubType: Mace
     Buy: 120
     Weight: 700
-    Attack: 23
+    Attack: 37
     Range: 1
     Slots: 3
     Jobs:
@@ -13500,7 +13508,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 31
     Flags:
@@ -13887,7 +13895,7 @@ Body:
     SubType: 1hSword
     Buy: 1500
     Weight: 600
-    Attack: 39
+    Attack: 85
     Range: 1
     Slots: 4
     Jobs:
@@ -13904,7 +13912,7 @@ Body:
       Thief: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 39
     Flags:
@@ -14170,7 +14178,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 1
+    Defense: 2
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -14196,6 +14204,7 @@ Body:
     ArmorLevel: 1
     View: 1
     EquipLevelMin: 45
+    Defense: 3
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14255,7 +14264,7 @@ Body:
     SubType: 1hSpear
     Buy: 3450
     Weight: 1000
-    Attack: 60
+    Attack: 160
     Range: 3
     Slots: 3
     Jobs:
@@ -14264,7 +14273,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 46
     Flags:
@@ -14282,7 +14291,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 3
+    Defense: 7
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -14389,7 +14398,7 @@ Body:
     SubType: Bow
     Buy: 1000
     Weight: 500
-    Attack: 15
+    Attack: 57
     Range: 5
     Slots: 3
     Jobs:
@@ -14400,7 +14409,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 2
     Refineable: true
     EquipLevelMin: 44
     Flags:
@@ -14418,7 +14427,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 3
     Jobs:
       All: true
       Novice: false
@@ -14467,7 +14476,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 5
+    Defense: 7
     Jobs:
       All: true
       Novice: false
@@ -14519,7 +14528,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 200
-    Defense: 1
+    Defense: 3
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -14540,7 +14549,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 4
+    Defense: 5
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -14600,7 +14609,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 1
+    Defense: 3
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -14626,6 +14635,7 @@ Body:
     ArmorLevel: 1
     View: 91
     EquipLevelMin: 48
+    Defense: 3
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -14641,7 +14651,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 3
+    Defense: 7
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -14663,7 +14673,7 @@ Body:
     SubType: 2hSpear
     Buy: 51000
     Weight: 1200
-    Attack: 150
+    Attack: 165
     Range: 3
     Slots: 2
     Jobs:
@@ -14715,7 +14725,7 @@ Body:
     SubType: Bow
     Buy: 2500
     Weight: 600
-    Attack: 29
+    Attack: 100
     Range: 5
     Slots: 3
     Jobs:
@@ -14726,7 +14736,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 48
     Flags:
@@ -14768,7 +14778,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 2
+    Defense: 3
     Jobs:
       All: true
       Novice: false
@@ -14820,7 +14830,7 @@ Body:
     SubType: Staff
     Buy: 50
     Weight: 400
-    Attack: 15
+    Attack: 60
     Range: 1
     Slots: 3
     Jobs:
@@ -14835,7 +14845,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 51
     Flags:
@@ -14967,7 +14977,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 3
+    Defense: 5
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -14989,7 +14999,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 3
     Jobs:
       All: true
       Novice: false
@@ -15041,7 +15051,7 @@ Body:
     Type: Armor
     Buy: 800
     Weight: 100
-    Defense: 1
+    Defense: 3
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -15184,7 +15194,7 @@ Body:
     SubType: Dagger
     Buy: 19500
     Weight: 700
-    Attack: 87
+    Attack: 114
     Range: 1
     Jobs:
       Alchemist: true
@@ -15208,7 +15218,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 57
     Flags:
@@ -15237,7 +15247,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 3
     Refineable: true
     EquipLevelMin: 58
     Flags:
@@ -15255,7 +15265,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 4
+    Defense: 5
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -15367,7 +15377,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 200
-    Defense: 1
+    Defense: 3
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -15414,7 +15424,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 3
+    Defense: 9
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -15474,7 +15484,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 100
-    Defense: 1
+    Defense: 4
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -15497,7 +15507,7 @@ Body:
     SubType: 2hSpear
     Buy: 51000
     Weight: 1200
-    Attack: 150
+    Attack: 170
     Range: 3
     Slots: 2
     Jobs:
@@ -15506,7 +15516,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 63
     Flags:
@@ -15524,7 +15534,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
-    Defense: 1
+    Defense: 4
     Locations:
       Head_Low: true
       Head_Mid: true
@@ -15547,7 +15557,7 @@ Body:
     SubType: 2hAxe
     Buy: 55000
     Weight: 2500
-    Attack: 185
+    Attack: 200
     Range: 1
     Slots: 2
     Jobs:
@@ -15559,7 +15569,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 61
     Flags:
@@ -15578,7 +15588,7 @@ Body:
     SubType: Bow
     Buy: 17000
     Weight: 900
-    Attack: 125
+    Attack: 145
     Range: 5
     Slots: 3
     Jobs:
@@ -15589,7 +15599,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 60
     Flags:
@@ -15628,7 +15638,7 @@ Body:
     SubType: Dagger
     Buy: 43000
     Weight: 700
-    Attack: 105
+    Attack: 114
     Range: 1
     Slots: 2
     Jobs:
@@ -15651,7 +15661,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 60
     Flags:
@@ -15670,7 +15680,7 @@ Body:
     SubType: Mace
     Buy: 41000
     Weight: 1500
-    Attack: 130
+    Attack: 140
     Range: 1
     Slots: 1
     Jobs:
@@ -15685,7 +15695,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 61
     Flags:
@@ -15703,7 +15713,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 5
+    Defense: 9
     Slots: 1
     Jobs:
       All: true
@@ -15734,6 +15744,7 @@ Body:
     ArmorLevel: 1
     View: 125
     EquipLevelMin: 63
+    Defense: 4
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -15749,7 +15760,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 2
+    Defense: 4
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -15772,7 +15783,7 @@ Body:
     SubType: Dagger
     Buy: 14000
     Weight: 600
-    Attack: 110
+    Attack: 114
     Range: 1
     Slots: 2
     Jobs:
@@ -15797,7 +15808,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 61
     Flags:
@@ -15815,7 +15826,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Slots: 1
     Jobs:
       All: true
@@ -15842,14 +15853,14 @@ Body:
     SubType: Katar
     Buy: 19500
     Weight: 800
-    Attack: 125
+    Attack: 140
     Range: 1
     Slots: 3
     Jobs:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 62
     Flags:
@@ -15867,7 +15878,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 3
+    Defense: 6
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -15889,7 +15900,7 @@ Body:
     Type: Armor
     Buy: 65000
     Weight: 3300
-    Defense: 8
+    Defense: 9
     Jobs:
       Alchemist: true
       Assassin: true
@@ -15921,7 +15932,7 @@ Body:
     SubType: Bow
     Buy: 2500
     Weight: 600
-    Attack: 120
+    Attack: 145
     Range: 5
     Slots: 4
     Jobs:
@@ -15932,7 +15943,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 64
     Flags:
@@ -15989,7 +16000,7 @@ Body:
     SubType: 1hSpear
     Buy: 1700
     Weight: 850
-    Attack: 120
+    Attack: 160
     Range: 3
     Slots: 3
     Jobs:
@@ -15998,7 +16009,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 63
     Flags:
@@ -16038,7 +16049,7 @@ Body:
     SubType: Knuckle
     Buy: 25000
     Weight: 450
-    Attack: 110
+    Attack: 120
     Range: 1
     Slots: 2
     Jobs:
@@ -16046,7 +16057,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 64
     Flags:
@@ -16065,7 +16076,7 @@ Body:
     SubType: 1hSword
     Buy: 100
     Weight: 500
-    Attack: 120
+    Attack: 140
     Range: 1
     Slots: 3
     Jobs:
@@ -16082,7 +16093,7 @@ Body:
       Thief: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 65
     Flags:
@@ -16114,7 +16125,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 64
     Flags:
@@ -16134,7 +16145,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 3
+    Defense: 9
     Slots: 1
     Jobs:
       Acolyte: true
@@ -16198,7 +16209,7 @@ Body:
     SubType: 1hAxe
     Buy: 500
     Weight: 800
-    Attack: 130
+    Attack: 140
     Range: 1
     Slots: 3
     Jobs:
@@ -16215,7 +16226,7 @@ Body:
       Thief: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 65
     Flags:
@@ -16282,7 +16293,7 @@ Body:
     SubType: Whip
     Buy: 2500
     Weight: 400
-    Attack: 125
+    Attack: 127
     Range: 2
     Slots: 3
     Jobs:
@@ -16290,7 +16301,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 66
     Flags:
@@ -16333,7 +16344,7 @@ Body:
     SubType: 2hSword
     Buy: 2000
     Weight: 1000
-    Attack: 175
+    Attack: 195
     Range: 1
     Slots: 3
     Jobs:
@@ -16342,7 +16353,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 68
     Flags:
@@ -16361,7 +16372,7 @@ Body:
     SubType: Dagger
     Buy: 50
     Weight: 400
-    Attack: 110
+    Attack: 114
     Range: 1
     Slots: 3
     Jobs:
@@ -16386,7 +16397,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 65
     Flags:
@@ -16405,7 +16416,7 @@ Body:
     Type: Armor
     Buy: 200
     Weight: 200
-    Defense: 2
+    Defense: 9
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -16425,7 +16436,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 200
-    Defense: 1
+    Defense: 4
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -16445,7 +16456,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 4
+    Defense: 6
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -16480,7 +16491,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 1
+    Defense: 4
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -16501,7 +16512,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -16527,7 +16538,7 @@ Body:
     SubType: Staff
     Buy: 50
     Weight: 400
-    Attack: 15
+    Attack: 60
     Range: 1
     Slots: 3
     Jobs:
@@ -16542,7 +16553,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 67
     Flags:
@@ -16561,7 +16572,7 @@ Body:
     SubType: Bow
     Buy: 1000
     Weight: 500
-    Attack: 120
+    Attack: 145
     Range: 5
     Slots: 3
     Jobs:
@@ -16572,7 +16583,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 67
     Flags:
@@ -16611,7 +16622,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -16636,7 +16647,7 @@ Body:
     Type: Armor
     Buy: 500
     Weight: 300
-    Defense: 3
+    Defense: 6
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -16696,7 +16707,7 @@ Body:
     SubType: 1hSpear
     Buy: 3450
     Weight: 1000
-    Attack: 125
+    Attack: 160
     Range: 3
     Slots: 3
     Jobs:
@@ -16705,7 +16716,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 66
     Flags:
@@ -16724,7 +16735,7 @@ Body:
     SubType: 1hSword
     Buy: 49000
     Weight: 1000
-    Attack: 115
+    Attack: 140
     Range: 1
     Slots: 3
     Jobs:
@@ -16739,7 +16750,7 @@ Body:
       Thief: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 69
     Flags:
@@ -16758,7 +16769,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 3
+    Defense: 9
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -16780,7 +16791,7 @@ Body:
     SubType: Mace
     Buy: 23000
     Weight: 800
-    Attack: 120
+    Attack: 140
     Range: 1
     Slots: 2
     Jobs:
@@ -16795,7 +16806,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 68
     Flags:
@@ -16814,14 +16825,14 @@ Body:
     SubType: Katar
     Buy: 19500
     Weight: 800
-    Attack: 135
+    Attack: 140
     Range: 1
     Slots: 2
     Jobs:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 68
     Flags:
@@ -16898,14 +16909,14 @@ Body:
     SubType: Rifle
     Buy: 3000
     Weight: 500
-    Attack: 110
+    Attack: 160
     Range: 9
     Slots: 3
     Jobs:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 69
     Flags:
@@ -16924,14 +16935,14 @@ Body:
     SubType: 2hSword
     Buy: 74000
     Weight: 2500
-    Attack: 190
+    Attack: 195
     Range: 1
     Jobs:
       Crusader: true
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 70
     Flags:
@@ -16950,7 +16961,7 @@ Body:
     SubType: Book
     Buy: 30000
     Weight: 600
-    Attack: 115
+    Attack: 125
     Range: 1
     Slots: 3
     Jobs:
@@ -16959,7 +16970,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 69
     Flags:
@@ -17039,7 +17050,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -17090,7 +17101,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 71
     Flags:
@@ -17117,7 +17128,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 72
     Flags:
@@ -17136,7 +17147,7 @@ Body:
     Type: Armor
     Buy: 14000
     Weight: 600
-    Defense: 4
+    Defense: 6
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -17173,14 +17184,14 @@ Body:
     SubType: Katar
     Buy: 19500
     Weight: 800
-    Attack: 135
+    Attack: 140
     Range: 1
     Slots: 2
     Jobs:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 2
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 71
     Flags:
@@ -17225,7 +17236,7 @@ Body:
     SubType: 2hSword
     Buy: 65000
     Weight: 2000
-    Attack: 145
+    Attack: 195
     Range: 1
     Slots: 1
     Jobs:
@@ -17234,7 +17245,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 72
     Flags:
@@ -17255,7 +17266,7 @@ Body:
     SubType: Staff
     Buy: 50
     Weight: 400
-    Attack: 15
+    Attack: 60
     Range: 1
     Slots: 3
     Jobs:
@@ -17270,7 +17281,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 1
+    WeaponLevel: 4
     Refineable: true
     EquipLevelMin: 72
     Flags:
@@ -17348,6 +17359,7 @@ Body:
     ArmorLevel: 1
     View: 3
     EquipLevelMin: 28
+    Defense: 1
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -17419,7 +17431,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 5
+    Defense: 7
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -17458,7 +17470,7 @@ Body:
     Type: Armor
     Buy: 400
     Weight: 200
-    Defense: 3
+    Defense: 4
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -17482,6 +17494,7 @@ Body:
     ArmorLevel: 1
     View: 8
     EquipLevelMin: 68
+    Defense: 4
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -17517,7 +17530,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 3
+    Defense: 4
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -17537,7 +17550,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 300
-    Defense: 7
+    Defense: 9
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -17760,7 +17773,7 @@ Body:
     SubType: 2hSword
     Buy: 65000
     Weight: 2000
-    Attack: 140
+    Attack: 195
     Range: 1
     Slots: 1
     Jobs:
@@ -17769,7 +17782,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17791,7 +17804,7 @@ Body:
     SubType: 2hSpear
     Buy: 54000
     Weight: 2500
-    Attack: 165
+    Attack: 170
     Range: 3
     Slots: 1
     Jobs:
@@ -17800,7 +17813,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17842,7 +17855,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17862,7 +17875,7 @@ Body:
     SubType: Bow
     Buy: 48000
     Weight: 1000
-    Attack: 90
+    Attack: 145
     Range: 5
     Slots: 1
     Jobs:
@@ -17873,7 +17886,7 @@ Body:
       Thief: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17893,7 +17906,7 @@ Body:
     SubType: Musical
     Buy: 62000
     Weight: 900
-    Attack: 114
+    Attack: 115
     Range: 1
     Slots: 1
     Jobs:
@@ -17901,7 +17914,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17921,7 +17934,7 @@ Body:
     SubType: Whip
     Buy: 41000
     Weight: 700
-    Attack: 105
+    Attack: 127
     Range: 2
     Slots: 1
     Jobs:
@@ -17929,7 +17942,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17949,7 +17962,7 @@ Body:
     SubType: Staff
     Buy: 85000
     Weight: 1000
-    Attack: 50
+    Attack: 60
     Range: 1
     Jobs:
       Acolyte: true
@@ -17961,7 +17974,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -17984,7 +17997,7 @@ Body:
     SubType: Book
     Buy: 60000
     Weight: 1000
-    Attack: 115
+    Attack: 125
     Range: 1
     Slots: 2
     Jobs:
@@ -17993,7 +18006,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -18014,7 +18027,7 @@ Body:
     SubType: Knuckle
     Buy: 67000
     Weight: 500
-    Attack: 86
+    Attack: 120
     Range: 1
     Slots: 1
     Jobs:
@@ -18022,7 +18035,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -18041,7 +18054,7 @@ Body:
     SubType: 2hAxe
     Buy: 55000
     Weight: 2500
-    Attack: 185
+    Attack: 200
     Range: 1
     Slots: 1
     Jobs:
@@ -18053,7 +18066,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 3
+    WeaponLevel: 4
     EquipLevelMin: 60
     Refineable: true
     Flags:
@@ -18072,7 +18085,7 @@ Body:
     Type: Armor
     Buy: 65000
     Weight: 3300
-    Defense: 8
+    Defense: 9
     Jobs:
       Alchemist: true
       Assassin: true
@@ -18103,7 +18116,7 @@ Body:
     Type: Armor
     Buy: 54000
     Weight: 600
-    Defense: 6
+    Defense: 9
     Jobs:
       Acolyte: true
       Alchemist: true
@@ -18131,7 +18144,7 @@ Body:
     Type: Armor
     Buy: 74000
     Weight: 100
-    Defense: 6
+    Defense: 9
     Jobs:
       Assassin: true
       Ninja: true
@@ -18157,7 +18170,7 @@ Body:
     Type: Armor
     Buy: 71000
     Weight: 500
-    Defense: 6
+    Defense: 9
     Jobs:
       Archer: true
       BardDancer: true
@@ -18213,7 +18226,7 @@ Body:
     Type: Armor
     Buy: 60000
     Weight: 1000
-    Defense: 4
+    Defense: 6
     Jobs:
       Crusader: true
       Knight: true
@@ -18317,7 +18330,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 5
+    Defense: 9
     Jobs:
       All: true
       Novice: false
@@ -18340,7 +18353,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -18362,7 +18375,7 @@ Body:
     Type: Armor
     Buy: 3500
     Weight: 400
-    Defense: 2
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -18446,6 +18459,7 @@ Body:
     Type: Armor
     Buy: 10000
     Weight: 100
+    Defense: 2
     Locations:
       Head_Mid: true
     ArmorLevel: 1
@@ -18514,6 +18528,7 @@ Body:
     Type: Armor
     Buy: 20
     Weight: 100
+    Defense: 2
     Jobs:
       All: true
       Novice: false
@@ -18717,7 +18732,7 @@ Body:
     Type: Armor
     Buy: 10
     Weight: 100
-    Defense: 1
+    Defense: 3
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -18836,7 +18851,7 @@ Body:
     Type: Armor
     Buy: 200
     Weight: 200
-    Defense: 2
+    Defense: 3
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -18945,7 +18960,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 3
     Jobs:
       All: true
       Novice: false
@@ -19017,7 +19032,7 @@ Body:
     Type: Armor
     Buy: 8000
     Weight: 400
-    Defense: 3
+    Defense: 7
     Slots: 1
     Jobs:
       Acolyte: true
@@ -19050,7 +19065,7 @@ Body:
     Type: Armor
     Buy: 5000
     Weight: 400
-    Defense: 2
+    Defense: 3
     Slots: 1
     Jobs:
       All: true
@@ -19191,7 +19206,7 @@ Body:
     Type: Armor
     Buy: 1000
     Weight: 200
-    Defense: 1
+    Defense: 4
     Jobs:
       All: true
       Novice: false
@@ -19215,7 +19230,7 @@ Body:
     Type: Armor
     Buy: 22000
     Weight: 1200
-    Defense: 5
+    Defense: 9
     Jobs:
       All: true
       Novice: false

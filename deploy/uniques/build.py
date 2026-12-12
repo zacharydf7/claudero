@@ -91,6 +91,21 @@ STAT_LINES = ('Class:', 'Attack:', 'Defense:', 'Position:', 'Weight:', 'Weapon L
 # Stat lines for the item_db fields a unique's stats can replace.
 STAT_TEXT = {'Attack': lambda v: 'Attack:^CC0000 %d^000000' % v, 'Defense': lambda v: 'Defense:^0000FF %d^000000' % v,
              'WeaponLevel': lambda v: 'Weapon Level:^009900 %d^000000' % v}
+# The minimum base Attack for a weapon, by weapon type and tier (1 to 4): mostly about the median Attack of official
+# pre-renewal weapons of that type at the tier's weapon level, set by hand where there are few of them, and never below
+# the tier under it. A weapon's level is likewise at least its tier.
+ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114), '1hSword': (39, 85, 120, 140), '2hSword': (60, 115, 160, 195),
+                '1hSpear': (44, 102, 160, 160), '2hSpear': (52, 104, 165, 170), '1hAxe': (38, 115, 115, 140),
+                '2hAxe': (80, 120, 185, 200), 'Mace': (37, 69, 130, 140), 'Staff': (15, 40, 60, 60),
+                '2hStaff': (15, 40, 60, 120), 'Bow': (29, 57, 100, 145), 'Knuckle': (30, 57, 83, 120),
+                'Musical': (50, 97, 112, 115), 'Whip': (45, 87, 110, 127), 'Book': (45, 85, 90, 125),
+                'Katar': (105, 125, 125, 140), 'Revolver': (30, 57, 68, 68), 'Rifle': (50, 120, 160, 160),
+                'Gatling': (30, 50, 75, 75), 'Shotgun': (135, 195, 195, 200), 'Grenade': (150, 220, 220, 220),
+                'Huuma': (30, 45, 55, 55)}
+# The minimum Defense for an armor piece, by slot and tier. Official armor barely rises with level, so these values
+# make the step between tiers. Accessories have none.
+DEFENSE_FLOOR = {'Armor': (3, 5, 7, 9), 'Left_Hand': (2, 3, 5, 6), 'Garment': (1, 2, 3, 4), 'Shoes': (1, 2, 3, 4),
+                 'Head': (1, 2, 3, 4)}
 
 
 _skills = None
@@ -132,6 +147,30 @@ def tier(level):
     """The tier of a unique or set that drops from monsters of the given level and up."""
     levels, _ = tiers()
     return max(t for t in range(1, len(levels)) if level >= levels[t])
+
+
+def floors(item, level):
+    """The item_db fields of item (an item_db entry, or a base with its replacements) that are under the floors of
+    tier(level), with the floors' values."""
+    t, out = tier(level), {}
+    if item['Type'] == 'Weapon':
+        if item.get('WeaponLevel', 1) < t:
+            out['WeaponLevel'] = t
+        if item.get('Attack', 0) < ATTACK_FLOOR[item['SubType']][t - 1]:
+            out['Attack'] = ATTACK_FLOOR[item['SubType']][t - 1]
+    elif item['Type'] == 'Armor':
+        slots = list(item.get('Locations', {}))
+        slot = 'Head' if any(s.startswith('Head') for s in slots) else slots[0]
+        least = DEFENSE_FLOOR.get(slot, (0, 0, 0, 0))[t - 1]
+        if item.get('Defense', 0) < least:
+            out['Defense'] = least
+    return out
+
+
+def unique_stats(u):
+    """A unique's replacements for its base's fields: its own stats, raised to its tier's floors."""
+    base = equip_db()[u.base]
+    return {**u.stats, **floors({**base, **u.stats}, u.level)}
 
 
 def required_level(level, own):
@@ -206,7 +245,7 @@ def item_db_block(equip):
             if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags', 'EquipLevelMin', 'Trade'):
                 item[key] = value
         item['EquipLevelMin'] = u.level
-        item.update(u.stats)
+        item.update(unique_stats(u))
         if u.look and 'View' in equip[u.look]:
             item['View'] = equip[u.look]['View']
         item['Flags'] = {'DropEffect': 'RED_PILLAR'}
@@ -228,6 +267,7 @@ def set_db_block(equip):
                     item['Jobs'] = JOBS[s.jobs]
                 if key not in ('Id', 'AegisName', 'Name', 'Script', 'Flags') and not (key == 'Jobs' and s.jobs):
                     item[key] = value
+            item.update(floors(item, s.level))
             level = required_level(s.level, item.get('EquipLevelMin'))
             if level > 1:
                 item['EquipLevelMin'] = level
@@ -297,7 +337,7 @@ def set_info_block(official):
             lines += [GRAY + p.name + E for p in s.pieces]
             lines += [G + '%d pieces: %s' % (n, ', '.join(text for text, _ in bonuses if text)) + E
                       for n, bonuses in sorted(s.bonuses.items())]
-            lines += base.stats
+            lines += stat_lines(base.stats, floors(equip_db()[piece.base], s.level))
             level = required_level(s.level, equip_db()[piece.base].get('EquipLevelMin'))
             lines += ['Level Requirement:^009900 %d^000000' % level] if level > 1 else []
             lines += [JOBS_TEXT[s.jobs]] if s.jobs else base.jobs
@@ -312,6 +352,16 @@ def stat_line(line, stats):
     return STAT_TEXT[key](stats[key]) if key in stats and key in STAT_TEXT else line
 
 
+def stat_lines(lines, stats):
+    """The base's stat lines with stats' fields replaced, plus a line before the Weight line for each of stats' fields
+    they lack."""
+    out = [stat_line(line, stats) for line in lines]
+    have = {line.split(':')[0].replace(' ', '') for line in lines}
+    extra = [STAT_TEXT[key](value) for key, value in stats.items() if key in STAT_TEXT and key not in have]
+    at = next((i for i, line in enumerate(out) if line.startswith('Weight:')), len(out))
+    return out[:at] + extra + out[at:]
+
+
 def item_info_block(official):
     out = []
     for u in UNIQUES:
@@ -320,7 +370,7 @@ def item_info_block(official):
         # Bonuses for wearing another item (isequipped) get the sets' green to stand out from the unique's effects.
         lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
-        lines += base_text(u, equip_db()[u.base]) + [stat_line(line, u.stats) for line in base.stats]
+        lines += base_text(u, equip_db()[u.base]) + stat_lines(base.stats, unique_stats(u))
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
         lines += base_jobs(base, equip_db()[u.base])
@@ -434,18 +484,27 @@ def write_loot():
 
 def write_tiers():
     """Gives the hand-written uniques and set pieces their tier, as the generated ones have theirs: a level requirement
-    of at least the tier's lowest level, and the tier in their descriptions."""
+    of at least the tier's lowest level, base stats of at least the tier's floors, and the tier in their descriptions."""
     loot = LOOT.read_text(encoding='utf-8')
     generated = {u.id for u in UNIQUES} | {p.id for s in SETS for p in s.pieces}
     levels = {item_id: level for item_id, level in drop_pairs(loot, 'Uniques', 'UniqueMinLevel')
               + drop_pairs(loot, 'SetItems', 'SetItemMinLevel') if item_id not in generated}
-    required = {}
+    required, raised = {}, {}
 
     def db_entry(m):
         item_id = int(m[1])
         if item_id not in levels:
             return m[0]
         entry = m[0]
+        raised[item_id] = floors(yaml.safe_load(entry)[0], levels[item_id])
+        for key, value in raised[item_id].items():
+            line = '    %s: %d\n' % (key, value)
+            own = re.search(r'^    %s: \d+\n' % key, entry, re.M)
+            if own:
+                entry = entry.replace(own[0], line)
+            else:
+                assert '    Weight: ' in entry, item_id
+                entry = re.sub(r'^(    Weight: \d+\n)', lambda w: w[1] + line, entry, count=1, flags=re.M)
         own = re.search(r'^    EquipLevelMin: (\d+)\n', entry, re.M)
         required[item_id] = required_level(levels[item_id], own and int(own[1]))
         line = '    EquipLevelMin: %d\n' % required[item_id]
@@ -473,6 +532,14 @@ def write_tiers():
         title = tier_title(level, 'Set: ' + re.search(r'Set(?: item)?: (.*?)\^000000', first)[1] if is_set
                            else 'Unique')
         entry = entry.replace('{ "%s"' % first, '{ "%s"' % title, 1)
+        for key, value in raised[item_id].items():
+            label = STAT_TEXT[key](value).split(':')[0]
+            new = lua_string(STAT_TEXT[key](value))
+            if re.search(r'"%s:' % label, entry):
+                entry = re.sub(r'"%s:[^"]*"' % label, new, entry)
+            else:
+                entry, n = re.subn(r'(, "Weight:)', lambda w: ', ' + new + w[1], entry)
+                assert n, item_id
         line = '"Level Requirement:^009900 %d^000000"' % required[item_id]
         if 'Level Requirement:' in entry:
             entry = re.sub(r'"Level Requirement:\^009900 \d+\^000000"', line, entry)
