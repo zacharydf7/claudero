@@ -3,10 +3,10 @@
 //= (crafting.txt) in every camp. Gear goes up to +10, and each level adds 10% of every bonus on a custom item (bonuses
 //= that refining scales, pc_refine_scale in src/map/pc.cpp) on top of the usual ATK or DEF.
 //= Each try costs one Tempering Stone of the tier for the level it aims at, plus zeny that grows with that level. Up
-//= to +4 it can't fail. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it:
-//= then the seal is used up and the item drops one level instead. The Guild Hall's refine bonus (@HallRefine,
-//= hall.txt) adds to the chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust
-//= for stones.
+//= to +4 it can't fail, so the Refiner offers to take an item there in one go, with the player paying for every level
+//= at once. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it: then the seal
+//= is used up and the item drops one level instead. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the
+//= chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for stones.
 //= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
 //= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
 //= job level past 50, as the official skill gives.
@@ -145,6 +145,55 @@ L_Pick:
 			mes "Your " + .@name$ + " is +" + .Max + ". That's as far as it goes.";
 		close;
 	}
+	// Every level up to .Safe works, so an item two or more levels short of it can be taken there in one go.
+	.@safe = min(.Safe, .@max);
+	if (.@lv + 1 < .@safe) {
+		for (.@l = .@lv + 1; .@l <= .@safe; .@l++) {
+			.@need[.StoneTier[.@l]]++;
+			.@all += .@ws ? 0 : .Fee * .@l * .@l;
+		}
+		for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
+			if (.@need[.@t])
+				.@cost$ += (.@cost$ == "" ? "" : ", ") + .@need[.@t] + " " + getitemname(.Stones[.@t])
+					+ (.@need[.@t] > 1 ? "s" : "");
+		}
+		.@cost$ += .@all ? " and " + callfunc("F_InsertComma", .@all) + " zeny" : "";
+		mes .@npc$;
+		mes "I can take the +" + .@lv + " " + .@name$ + " straight to +" + .@safe + " for " + .@cost$
+			+ ", or one level at a time.";
+		next;
+		switch (select("Refine to +" + .@safe + " in one go:Refine one level:Never mind")) {
+		case 1:
+			break;
+		case 2:
+			goto L_One;
+		default:
+			close;
+		}
+		for (.@t = 0; .@t < getarraysize(.Stones); .@t++)
+			.@short += countitem(.Stones[.@t]) < .@need[.@t];
+		if (.@short || Zeny < .@all) {
+			mes .@npc$;
+			mes "That takes " + .@cost$ + ".";
+			close;
+		}
+		if (getequipid(.@part) != .@id || getequipuniqueid(.@part) != .@uid$ || getequiprefinerycnt(.@part) != .@lv) {
+			mes .@npc$;
+			mes "Your gear changed while you were choosing, so nothing was refined or used.";
+			close;
+		}
+		for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
+			if (.@need[.@t])
+				delitem .Stones[.@t], .@need[.@t];
+		}
+		Zeny -= .@all;
+		successrefitem .@part, .@safe - .@lv;
+		mes .@npc$;
+		mes "Done: the " + .@name$ + " is +" + .@safe + ".";
+		close;
+	}
+
+L_One:
 	.@next = .@lv + 1;
 	.@stone = .Stones[.StoneTier[.@next]];
 	.@fee = .Fee * .@next * .@next;
@@ -236,7 +285,8 @@ L_Help:
 	}
 	next;
 	mes .@npc$;
-	mes "Up to +" + .Safe + " it always works. After that, the chance to reach each level is:";
+	mes "Up to +" + .Safe + " it always works, and I can take an item there in one go. After that, the chance to reach";
+	mes "each level is:";
 	for (.@l = .Safe + 1; .@l <= .Max; .@l++)
 		.@chances$ += (.@l > .Safe + 1 ? ", " : "") + "+" + .@l + " " + .Chance[.@l] + "%";
 	mes .@chances$ + ".";
