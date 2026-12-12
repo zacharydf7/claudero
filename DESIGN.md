@@ -497,6 +497,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the Cinder Stinger from the Cinder Scorpions, Hound-Hide Boots from the Furnace Hounds, the Djinn's Earring from
   the Sun Djinns, the Ashscale Guard from the Ash Drakes, the Salamander Muffler from the Molten Salamander and the
   Wyrmfang Lance from the Ember Wyrm.
+- The Sun King's Sanctum (levels 53 to 56) at the bottom of the Descent pays the act's best experience. Its Sun
+  Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and pierce armor. The Royal Mummy and
+  Gilded Mimic, with fewer spawns, drop the Sanctum's chase cards. The Sun King, the act's boss, comes every 10 to 15
+  minutes. Every monster there has a card of its own, and the Sun Courtier, Gilded Sentinel and Royal Mummy cards
+  make the Sun Court set.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

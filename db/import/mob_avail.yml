@@ -677,3 +677,8 @@ Body:
     Sprite: SALAMANDER
   - Mob: A2_EMBER_WYRM
     Sprite: DELETER
+  # The Sun King's Sanctum's monsters (mob_db.yml).
+  - Mob: A2_SUN_COURTIER
+    Sprite: INCUBUS
+  - Mob: A2_GILDED_SENTINEL
+    Sprite: APOCALIPS

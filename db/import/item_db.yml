@@ -4286,6 +4286,79 @@ Body:
       bonus bDex,2;
       bonus bMaxHPrate,8;
       bonus bMaxSPrate,8;
+  - Id: 4965
+    AegisName: Sun_Courtier_Card
+    Name: Sun Courtier Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus2 bResEff,Eff_Sleep,5000;
+      bonus bMaxSPrate,5;
+  - Id: 4966
+    AegisName: Gilded_Sentinel_Card
+    Name: Gilded Sentinel Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 4967
+    AegisName: Royal_Mummy_Card
+    Name: Royal Mummy Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubRace,RC_Undead,20;
+      bonus2 bAddEffWhenHit,Eff_Curse,500;
+  - Id: 4968
+    AegisName: Gilded_Mimic_Card
+    Name: Gilded Mimic Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,4;
+      bonus bCritical,8;
+      bonus2 bAddRace,RC_Formless,20;
+  - Id: 4969
+    AegisName: Sun_King_Card
+    Name: Sun King Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bAtkRate,5;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,50;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

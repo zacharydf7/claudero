@@ -665,6 +665,11 @@ Sunscorch Flats, and the other acts follow.
 | Magma Colossus (chase) | Sun King's Descent | Armor | Armor becomes Fire element; VIT +3; Max HP +5% |
 | Molten Salamander | Sun King's Descent | Garment | Damage taken from Fire attacks -25%; Max HP +8%; FLEE +10 |
 | Ember Wyrm | Sun King's Descent | Footgear | AGI +3; DEX +2; Max HP +8%; Max SP +8% |
+| Sun Courtier | Sun King's Sanctum | Headgear | INT +2; Resistance to Sleep +50%; Max SP +5% |
+| Gilded Sentinel | Sun King's Sanctum | Armor | VIT +2; DEF +2; Damage taken from Neutral attacks -5% |
+| Royal Mummy (chase) | Sun King's Sanctum | Garment | Max HP +8%; Damage taken from Undead monsters -20%; When hit, 5% chance to Curse the attacker |
+| Gilded Mimic (chase) | Sun King's Sanctum | Accessory | LUK +4; Critical +8; Damage against Formless monsters +20% |
+| Sun King | Sun King's Sanctum | Weapon | STR +3; ATK +5%; Damage against Undead monsters +20%; Attacks have a 5% chance to cast Fire Bolt level 5 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -688,6 +693,7 @@ cards and the bonus.
 | Oasis Dweller | Mirage Oasis | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
 | Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
+| Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |
 
 ## Next
 

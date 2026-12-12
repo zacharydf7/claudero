@@ -134,7 +134,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[156], 112, 40, 261; setarray $@StarSpotY[156], 90, 114, 123; $@StarSpots[39] = 3;
 	$@StarMaps$[20] = "a2_dun04"; $@StarNames$[20] = "Sun King's Sanctum";
 	$@StarRegion[20] = 2; $@StarHunt[20] = 500; $@StarTier[20] = 2;
-	$@StarMobs$[20] = " 1029 1192 31079 31078 ";
+	$@StarMobs$[20] = " 31252 31253 31079 31078 ";
 	$@StarBosses$[20] = " 31006 ";
 	$@StarChests[20] = 2;
 	setarray $@StarSpotX[160], 250, 50, 248, 151; setarray $@StarSpotY[160], 253, 72, 67, 162; $@StarSpots[40] = 4;

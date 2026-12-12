@@ -738,3 +738,13 @@
 31251,Ember Wyrm@NPC_FIREBREATH,attack,654,2,500,1000,8000,no,target,always,0,,,,,,,
 31251,Ember Wyrm@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
 31251,Ember Wyrm@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31246,,,,,,
+// The Sun King's Sanctum's monsters (npc/custom/act2.txt).
+31252,Sun Courtier@MG_FIREBOLT,attack,19,4,1000,1000,5000,yes,target,always,0,,,,,,,
+31252,Sun Courtier@MG_FIREBOLT,angry,19,4,1000,1000,5000,yes,target,always,0,,,,,,,
+31252,Sun Courtier@MG_FIREBOLT,chase,19,4,1000,1000,5000,yes,target,always,0,,,,,,,
+31252,Sun Courtier@NPC_SLEEPATTACK,attack,182,2,500,0,5000,yes,target,always,0,,,,,,,
+31252,Sun Courtier@NPC_SLEEPATTACK,angry,182,2,500,0,5000,yes,target,always,0,,,,,,,
+31253,Gilded Sentinel@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
+31253,Gilded Sentinel@NPC_STUNATTACK,angry,179,3,500,0,5000,yes,target,always,0,,,,,,,
+31253,Gilded Sentinel@NPC_PIERCINGATT,attack,158,3,500,0,5000,yes,target,always,0,,,,,,,
+31253,Gilded Sentinel@NPC_PIERCINGATT,angry,158,3,500,0,5000,yes,target,always,0,,,,,,,

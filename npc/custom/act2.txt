@@ -237,9 +237,10 @@ a2_dun02,0,0	monster	Molten Salamander	31250,1,1200000,600000
 a2_dun03,0,0	monster	Ember Wyrm	31251,1,1800000,1200000
 
 // The Sun King's Sanctum (53-56), the act's best experience, with the act's boss every 10 to 15 minutes at the
-// top of the hall.
-a2_dun04,0,0	monster	Isis	1029,20
-a2_dun04,0,0	monster	Wraith	1192,20
+// top of the hall. Its own Sun Courtiers cast Fire Bolt and put foes to sleep, and its Gilded Sentinels stun and
+// pierce armor (db/import/mob_db.yml).
+a2_dun04,0,0	monster	Sun Courtier	31252,20
+a2_dun04,0,0	monster	Gilded Sentinel	31253,20
 a2_dun04,0,0	monster	Gilded Mimic	31079,15
 a2_dun04,0,0	monster	Royal Mummy	31078,10
 a2_dun04,148,238,15,10	boss_monster	Sun King	31006,1,600000,300000

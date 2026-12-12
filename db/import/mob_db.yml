@@ -1710,7 +1710,8 @@ Body:
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
   # the Embalmer's Crypt come down to its levels and drop cards of their own, and the Bound Servant curses rather
-  # than poisons. The Royal Mummy and Gilded Mimic in the Sun King's Sanctum pay the act's best experience.
+  # than poisons. The Royal Mummy and Gilded Mimic in the Sun King's Sanctum pay the act's best experience and drop
+  # cards of their own.
   - Id: 31074
     AegisName: A2_CRYPT_MUMMY
     Name: Crypt Mummy
@@ -1902,7 +1903,7 @@ Body:
         Rate: 150
       - Item: Elunium_Stone
         Rate: 100
-      - Item: Ancient_Mummy_Card
+      - Item: Royal_Mummy_Card
         Rate: 1
         StealProtected: true
   - Id: 31079
@@ -1950,7 +1951,7 @@ Body:
         Rate: 1
       - Item: Elunium_Stone
         Rate: 270
-      - Item: Mimic_Card
+      - Item: Gilded_Mimic_Card
         Rate: 1
         StealProtected: true
   # Act 2's bosses (npc/custom/act2.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
@@ -2138,6 +2139,9 @@ Body:
         Rate: 2000
       - Item: Old_Card_Album
         Rate: 50
+      - Item: Sun_King_Card
+        Rate: 1
+        StealProtected: true
   # Moonlit Hollows F1 (npc/custom/act1.txt): its own monsters for levels 16 to 24, the creatures of a flooded,
   # moonlit cave (mob_avail.yml, mob_skill_db.txt), each with its own card. Its old official monsters now live on in
   # Act 1's Memory Rift. The Giant Dragonfly, its mini-boss, borrows an official sprite and drops. The first five
@@ -12816,3 +12820,97 @@ Body:
         StealProtected: true
       - Item: Wyrmfang_Lance
         Rate: 300
+  # The Sun King's Sanctum (npc/custom/act2.txt): its own monsters for levels 53 to 56, the Sun King's court
+  # (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31252
+    AegisName: A2_SUN_COURTIER
+    Name: Sun Courtier
+    Level: 54
+    Hp: 9800
+    BaseExp: 4508
+    JobExp: 3234
+    Attack: 480
+    Attack2: 640
+    Defense: 58
+    MagicDefense: 46
+    Str: 1
+    Agi: 60
+    Vit: 68
+    Int: 70
+    Dex: 70
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 1300
+    AttackMotion: 600
+    ClientAttackMotion: 420
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 4000
+      - Item: White_Herb
+        Rate: 2200
+      - Item: Fruit_Of_Mastela
+        Rate: 300
+      - Item: Gold_Ring
+        Rate: 150
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Diamond_Ring
+        Rate: 20
+      - Item: Sun_Courtier_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31253
+    AegisName: A2_GILDED_SENTINEL
+    Name: Gilded Sentinel
+    Level: 55
+    Hp: 12000
+    BaseExp: 5520
+    JobExp: 3960
+    Attack: 520
+    Attack2: 700
+    Defense: 62
+    MagicDefense: 49
+    Str: 1
+    Agi: 40
+    Vit: 70
+    Int: 40
+    Dex: 55
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 400
+    AttackDelay: 1840
+    AttackMotion: 1440
+    ClientAttackMotion: 720
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Broken_Steel_Piece
+        Rate: 5000
+      - Item: Mystery_Piece
+        Rate: 2000
+      - Item: Steel
+        Rate: 1500
+      - Item: Wheel
+        Rate: 1000
+      - Item: Oridecon_Stone
+        Rate: 100
+      - Item: Manteau_
+        Rate: 5
+      - Item: Gilded_Sentinel_Card
+        Rate: 1
+        StealProtected: true

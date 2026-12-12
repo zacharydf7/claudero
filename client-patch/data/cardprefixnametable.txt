@@ -1796,3 +1796,8 @@
 4962#Molten#
 4963#Salamandrine#
 4964#Wyrmling#
+4965#Courtly#
+4966#Gilt#
+4967#Entombed#
+4968#Counterfeit#
+4969#Enthroned#

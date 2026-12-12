@@ -395,3 +395,12 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Fire,10;
       bonus2 bAddRace,RC_Demon,10;
+  - Combos:
+      - Combo:
+          - Sun_Courtier_Card
+          - Gilded_Sentinel_Card
+          - Royal_Mummy_Card
+    Script: |
+      bonus bMaxSPrate,8;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bAddRace,RC_Undead,10;

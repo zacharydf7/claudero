@@ -17933,4 +17933,64 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4965] = {
+		unidentifiedDisplayName = "Sun Courtier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +2", "Resistance to Sleep +50%", "Max SP +5%", "^2E8B57Sun Court set, with the Gilded Sentinel and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sun Courtier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +2", "Resistance to Sleep +50%", "Max SP +5%", "^2E8B57Sun Court set, with the Gilded Sentinel and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4966] = {
+		unidentifiedDisplayName = "Gilded Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +2", "DEF +2", "Damage taken from Neutral attacks -5%", "^2E8B57Sun Court set, with the Sun Courtier and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gilded Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +2", "DEF +2", "Damage taken from Neutral attacks -5%", "^2E8B57Sun Court set, with the Sun Courtier and Royal Mummy Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4967] = {
+		unidentifiedDisplayName = "Royal Mummy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Undead monsters -20%", "When hit, 5% chance to Curse the attacker", "^2E8B57Sun Court set, with the Sun Courtier and Gilded Sentinel Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Royal Mummy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Undead monsters -20%", "When hit, 5% chance to Curse the attacker", "^2E8B57Sun Court set, with the Sun Courtier and Gilded Sentinel Cards: Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4968] = {
+		unidentifiedDisplayName = "Gilded Mimic Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +4", "Critical +8", "Damage against Formless monsters +20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gilded Mimic Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +4", "Critical +8", "Damage against Formless monsters +20%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4969] = {
+		unidentifiedDisplayName = "Sun King Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "ATK +5%", "Damage against Undead monsters +20%", "Attacks have a 5% chance to cast Fire Bolt level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sun King Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "ATK +5%", "Damage against Undead monsters +20%", "Attacks have a 5% chance to cast Fire Bolt level 5", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }
