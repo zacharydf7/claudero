@@ -1926,6 +1926,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Drowned Temple materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60129
+    AegisName: Reliquary_Silver
+    Name: Reliquary Silver
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60130
+    AegisName: Font_Bile
+    Name: Font Bile
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60131
+    AegisName: Dirge_Candle
+    Name: Dirge Candle
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

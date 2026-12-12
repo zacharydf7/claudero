@@ -646,7 +646,9 @@ to the next, so a new player always knows where to go and never has to look up a
   strike twice, Font Horrors that poison and cast cold bolts, Abyssal Deacons that cast soul strikes and blind,
   Reliquary Dolls that petrify and strike with shadow, Tidebound Knights that break armor and cause bleeding, and
   Drowned Abbesses that drain blood and curse. The Tidebound Knight and Drowned Abbess cards are the temple's chase
-  cards, and the Drowned Chorister, Bell-Bound Penitent and Abyssal Deacon cards make the Temple Choir set.
+  cards, and the Drowned Chorister, Bell-Bound Penitent and Abyssal Deacon cards make the Temple Choir set. The
+  temple's monsters also drop Reliquary Silver, Font Bile and Dirge Candles, which Arrow Crafting turns into Silver
+  Arrows, Poison Arrows and Cursed Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

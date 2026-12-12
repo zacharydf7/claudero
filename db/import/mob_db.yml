@@ -16431,6 +16431,8 @@ Body:
         Rate: 80
       - Item: Rosary
         Rate: 5
+      - Item: Dirge_Candle
+        Rate: 3000
       - Item: Bellbound_Penitent_Card
         Rate: 1
         StealProtected: true
@@ -16519,6 +16521,8 @@ Body:
         Rate: 150
       - Item: Black_Ladle
         Rate: 10
+      - Item: Font_Bile
+        Rate: 3000
       - Item: Font_Horror_Card
         Rate: 1
         StealProtected: true
@@ -16563,6 +16567,8 @@ Body:
         Rate: 100
       - Item: Crystal_Mirror
         Rate: 5
+      - Item: Dirge_Candle
+        Rate: 1500
       - Item: Abyssal_Deacon_Card
         Rate: 1
         StealProtected: true
@@ -16607,6 +16613,8 @@ Body:
         Rate: 150
       - Item: Needle_Pouch
         Rate: 1000
+      - Item: Reliquary_Silver
+        Rate: 3000
       - Item: Reliquary_Doll_Card
         Rate: 1
         StealProtected: true
@@ -16651,6 +16659,8 @@ Body:
         Rate: 10
       - Item: Helm_
         Rate: 5
+      - Item: Reliquary_Silver
+        Rate: 1500
       - Item: Tidebound_Knight_Card
         Rate: 1
         StealProtected: true
@@ -16695,6 +16705,8 @@ Body:
         Rate: 150
       - Item: Lunatic_Brooch
         Rate: 3
+      - Item: Font_Bile
+        Rate: 1500
       - Item: Drowned_Abbess_Card
         Rate: 1
         StealProtected: true

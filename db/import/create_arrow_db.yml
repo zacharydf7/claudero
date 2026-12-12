@@ -344,3 +344,15 @@ Body:
     Make:
       - Item: Silence_Arrow
         Amount: 20
+  - Source: Reliquary_Silver
+    Make:
+      - Item: Silver_Arrow
+        Amount: 25
+  - Source: Font_Bile
+    Make:
+      - Item: Poison_Arrow
+        Amount: 15
+  - Source: Dirge_Candle
+    Make:
+      - Item: Curse_Arrow
+        Amount: 25

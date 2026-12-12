@@ -8451,6 +8451,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60129] = {
+		unidentifiedDisplayName = "Reliquary Silver",
+		unidentifiedResourceName = "ÀºÀå½Ä",
+		unidentifiedDescriptionName = { "Silver pried from the temple's reliquaries. Reliquary Dolls are stuffed with it, and Tidebound Knights wear it on their mail.", "Arrow Crafting: 25 Silver Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Reliquary Silver",
+		identifiedResourceName = "ÀºÀå½Ä",
+		identifiedDescriptionName = { "Silver pried from the temple's reliquaries. Reliquary Dolls are stuffed with it, and Tidebound Knights wear it on their mail.", "Arrow Crafting: 25 Silver Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60130] = {
+		unidentifiedDisplayName = "Font Bile",
+		unidentifiedResourceName = "²öÀû²öÀûÇÑµ¶",
+		unidentifiedDescriptionName = { "Green slime from the bottom of a baptismal font. Font Horrors sweat it, and the Drowned Abbess keeps a vial of it.", "Arrow Crafting: 15 Poison Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Font Bile",
+		identifiedResourceName = "²öÀû²öÀûÇÑµ¶",
+		identifiedDescriptionName = { "Green slime from the bottom of a baptismal font. Font Horrors sweat it, and the Drowned Abbess keeps a vial of it.", "Arrow Crafting: 15 Poison Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60131] = {
+		unidentifiedDisplayName = "Dirge Candle",
+		unidentifiedResourceName = "ÁÙ¹«´ÌÃÊ",
+		unidentifiedDescriptionName = { "A black candle lit for the drowned. Bell-Bound Penitents carry them, and Abyssal Deacons light them.", "Arrow Crafting: 25 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dirge Candle",
+		identifiedResourceName = "ÁÙ¹«´ÌÃÊ",
+		identifiedDescriptionName = { "A black candle lit for the drowned. Bell-Bound Penitents carry them, and Abyssal Deacons light them.", "Arrow Crafting: 25 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
