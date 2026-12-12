@@ -16049,7 +16049,7 @@ Body:
       Head_Top: true
     ArmorLevel: 1
     Refineable: true
-    View: 434
+    View: 237
     EquipLevelMin: 95
     Flags:
       DropEffect: RED_PILLAR

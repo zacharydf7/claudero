@@ -2201,7 +2201,7 @@ if (.@race != @trophyrace || .@n != @trophy) {
 	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; bonus bAspdRate,10; bonus bCastrate,-10; }", 10,
 		1|8|1024, 1;
 	specialeffect2 EF_GLORIA;
-}''', look=5433, stats={'Defense': 5}),
+}''', look=5185, stats={'Defense': 5}),
 ]
 
 # Skills that hand-written uniques support from npc/custom/uniques.txt rather than their item scripts.

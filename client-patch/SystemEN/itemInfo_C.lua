@@ -4313,10 +4313,10 @@ tbl_custom = {
 		unidentifiedResourceName = "캡",
 		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
 		identifiedDisplayName = "Ascendant's Laurel",
-		identifiedResourceName = "황금월계수",
+		identifiedResourceName = "월계수관",
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Worn by those who have nothing left to prove, and prove it.", "^C47A00All stats +5^000000", "^C47A00Experience from monsters +10%^000000", "^C47A00Kills have a 10% chance to give Ascendance for 10 seconds: ATK +10%, MATK +10%, ASPD +10% and cast time -10%^000000", "^C47A00Max HP +6~10%^000000", "^C47A00Max SP +6~10%^000000", "^C47A00Experience from monsters +5~10%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 5^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 95^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
-		ClassNum = 434,
+		ClassNum = 237,
 		costume = false
 	},
 	-- End of skill uniques.
@@ -8146,10 +8146,10 @@ tbl_custom = {
 	},
 	[60090] = {
 		unidentifiedDisplayName = "Mire Venom",
-		unidentifiedResourceName = "독약병",
+		unidentifiedResourceName = "먹물",
 		unidentifiedDescriptionName = { "Venom wrung from the oasis mud and stoppered in a vial. Mire Toads carry it, and so do the Miasma Clouds.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Mire Venom",
-		identifiedResourceName = "독약병",
+		identifiedResourceName = "먹물",
 		identifiedDescriptionName = { "Venom wrung from the oasis mud and stoppered in a vial. Mire Toads carry it, and so do the Miasma Clouds.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
@@ -8157,10 +8157,10 @@ tbl_custom = {
 	},
 	[60091] = {
 		unidentifiedDisplayName = "Brine Pearl",
-		unidentifiedResourceName = "진주",
+		unidentifiedResourceName = "분홍색보석",
 		unidentifiedDescriptionName = { "A pearl grown in the salt pools at the water's edge. Shore Crabs hoard them, and Bladefins swallow them.", "Arrow Crafting: 5 Crystal Arrows.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Brine Pearl",
-		identifiedResourceName = "진주",
+		identifiedResourceName = "분홍색보석",
 		identifiedDescriptionName = { "A pearl grown in the salt pools at the water's edge. Shore Crabs hoard them, and Bladefins swallow them.", "Arrow Crafting: 5 Crystal Arrows.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
