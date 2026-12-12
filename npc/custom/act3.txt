@@ -152,11 +152,18 @@ a3_root01,0,0	monster	Elder Rootworm	31270,1,1200000,600000
 a3_root02,0,0	monster	Grave Collector	31271,1,1800000,1200000
 a3_root02,125,160,10,10	monster	Rotheart	31018,1,300000,180000
 
-// Deep Jungle (59-63), with Chief Ironhide every 30 to 40 minutes.
-a3_fild02,0,0	monster	Wootan Warrior	31013,30
-a3_fild02,0,0	monster	Wootan Hunter	31014,25
-a3_fild02,0,0	monster	Giant Hornet	1303,15
-a3_fild02,0,0	monster	Muscipular	1780,15
+// Deep Jungle (59-63): the Wootans, plus its own monsters (db/import/mob_db.yml), the creatures of the
+// jungle's heart. Chief Ironhide comes every 30 to 40 minutes. Canopy Apes strike twice and strike with
+// fire, Jungle Vipers poison, Vine Orcs strike with earth and power up when hurt, Mudback Bears stun and
+// strike with earth, Bog Hydras cast Cold Bolt but never move, and War Totems stun and break armor.
+a3_fild02,0,0	monster	Wootan Warrior	31013,20
+a3_fild02,0,0	monster	Wootan Hunter	31014,15
+a3_fild02,0,0	monster	Canopy Ape	31272,12
+a3_fild02,0,0	monster	Jungle Viper	31273,12
+a3_fild02,0,0	monster	Vine Orc	31274,10
+a3_fild02,0,0	monster	Mudback Bear	31275,8
+a3_fild02,0,0	monster	Bog Hydra	31276,4
+a3_fild02,0,0	monster	War Totem	31277,4
 a3_fild02,0,0	monster	Chief Ironhide	31019,1,1800000,600000
 
 // Webwood (61-64)

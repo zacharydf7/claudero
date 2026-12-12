@@ -509,7 +509,7 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path and the Rootdeep, and the other acts follow.
+with Strangler's Path, the Rootdeep and the Deep Jungle, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -689,6 +689,15 @@ with Strangler's Path and the Rootdeep, and the other acts follow.
 | Elder Rootworm | The Rootdeep | Garment | AGI +1; Max HP +8%; Damage taken from Earth attacks -25%; Damage taken from Plant monsters -15% |
 | Grave Collector | The Rootdeep | Accessory | STR +3; DEX +3; Damage against Undead monsters +20%; Attacks have a 10% chance to Curse the target; Gain 30 HP for each monster you kill |
 | Rotheart | The Rootdeep | Armor | VIT +3; Max HP +10%; Damage taken from Earth attacks -20%; When hit, 5% chance to cast Heaven's Drive level 3 on the attacker |
+| Wootan Warrior | Deep Jungle | Weapon | STR +2; ATK +10; HIT +10; Damage against Demi-Human monsters and players +10% |
+| Wootan Hunter | Deep Jungle | Headgear | DEX +4; Ranged physical damage +5%; HIT +5 |
+| Canopy Ape | Deep Jungle | Footgear | AGI +4; FLEE +10; Critical +5 |
+| Jungle Viper | Deep Jungle | Garment | Damage taken from Poison attacks -20%; Resistance to Poison +50%; AGI +1 |
+| Vine Orc | Deep Jungle | Armor | VIT +3; Max HP +6%; DEF +1 |
+| Mudback Bear | Deep Jungle | Shield | Damage taken from Brute monsters -20%; Max HP +4%; VIT +1 |
+| Bog Hydra (chase) | Deep Jungle | Weapon | Damage against Earth and Fire monsters +15%; Attacks have a 10% chance to cast Cold Bolt level 3 |
+| War Totem (chase) | Deep Jungle | Accessory | STR +3; ATK +10; Attacks have a 10% chance to Stun the target; Damage against Demi-Human monsters and players +20% |
+| Chief Ironhide | Deep Jungle | Footgear | STR +4; ATK +5%; Max HP +10%; Damage taken from Demi-Human monsters and players -10% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -715,6 +724,7 @@ cards and the bonus.
 | Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |
 | Path Strider | Strangler's Path | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
 | Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
+| Wootan Raider | Deep Jungle | Wootan Warrior, Wootan Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
 
 ## Next
 

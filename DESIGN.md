@@ -545,6 +545,13 @@ to the next, so a new player always knows where to go and never has to look up a
   from the Rootborers, the Nymph's Moldering Robe from the Rot Nymphs, Digger's Work Gloves from the Lost Diggers, the
   Gnome's Pointed Cap from the Root Gnomes, the Rootworm's Trident from the Elder Rootworm and the Collector's Gas Mask
   from the Grave Collector.
+- The Deep Jungle (levels 59 to 63) keeps its Wootan Warriors and Wootan Hunters and adds six monsters of its own,
+  each with a card: Canopy Apes that strike twice and strike with fire, Jungle Vipers that poison, Vine Orcs that
+  strike with earth and power up when hurt, Mudback Bears that stun and strike with earth, Bog Hydras that cast Cold
+  Bolt but never move, and War Totems that stun and break armor. The Wootans now drop cards of their own instead of
+  the official Wootan cards. The Bog Hydra and War Totem cards are the jungle's chase cards, and the Wootan Warrior,
+  Wootan Hunter and Vine Orc cards make the Wootan Raider set. Chief Ironhide, the boss who comes every 30 to 40
+  minutes, has a card of his own too.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

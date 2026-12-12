@@ -3040,7 +3040,7 @@ Body:
         Rate: 1000
       - Item: Banana_Hat
         Rate: 5
-      - Item: Wootan_Fighter_Card
+      - Item: Wootan_Warrior_Card
         Rate: 1
         StealProtected: true
   - Id: 31014
@@ -3088,7 +3088,7 @@ Body:
         Rate: 100
       - Item: Banana_Hat
         Rate: 10
-      - Item: Wootan_Shooter_Card
+      - Item: Wootan_Hunter_Card
         Rate: 1
         StealProtected: true
   - Id: 31015
@@ -3321,6 +3321,9 @@ Body:
         Rate: 1500
       - Item: Old_Blue_Box
         Rate: 600
+      - Item: Chief_Ironhide_Card
+        Rate: 1
+        StealProtected: true
   # Captain Saltbones, the Drake scaled down to the cove off the Wreckers' Coast: calls his drowned crew.
   - Id: 31020
     AegisName: A3_SALTBONES
@@ -13792,3 +13795,265 @@ Body:
         StealProtected: true
       - Item: Collectors_Gas_Mask
         Rate: 300
+  # The Deep Jungle (npc/custom/act3.txt): its own monsters for levels 59 to 63, the creatures of the jungle's
+  # heart that live beside the Wootans (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31272
+    AegisName: A3_CANOPY_APE
+    Name: Canopy Ape
+    Level: 59
+    Hp: 8200
+    BaseExp: 3690
+    JobExp: 1968
+    Attack: 520
+    Attack2: 650
+    Defense: 5
+    MagicDefense: 5
+    Str: 89
+    Agi: 93
+    Vit: 75
+    Int: 62
+    Dex: 89
+    Luk: 34
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 500
+    ClientAttackMotion: 360
+    DamageMotion: 1000
+    Ai: 04
+    Drops:
+      - Item: Claw_Of_Monkey
+        Rate: 5000
+      - Item: Yoyo_Tail
+        Rate: 3000
+      - Item: Banana
+        Rate: 2000
+      - Item: Banana_Juice
+        Rate: 500
+      - Item: Elunium
+        Rate: 50
+      - Item: Yggdrasilberry
+        Rate: 25
+      - Item: Canopy_Ape_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31273
+    AegisName: A3_JUNGLE_VIPER
+    Name: Jungle Viper
+    Level: 60
+    Hp: 7800
+    BaseExp: 3510
+    JobExp: 1872
+    Attack: 540
+    Attack2: 680
+    Defense: 15
+    MagicDefense: 0
+    Str: 60
+    Agi: 60
+    Vit: 60
+    Int: 40
+    Dex: 95
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1576
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Scale_Of_Snakes
+        Rate: 5000
+      - Item: Posionous_Canine
+        Rate: 2000
+      - Item: Red_Herb
+        Rate: 900
+      - Item: Katana_
+        Rate: 15
+      - Item: Jungle_Viper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31274
+    AegisName: A3_VINE_ORC
+    Name: Vine Orc
+    Level: 61
+    Hp: 9800
+    BaseExp: 4410
+    JobExp: 2352
+    Attack: 580
+    Attack2: 720
+    Defense: 15
+    MagicDefense: 5
+    Str: 65
+    Agi: 54
+    Vit: 65
+    Int: 41
+    Dex: 96
+    Luk: 47
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1500
+    AttackMotion: 500
+    ClientAttackMotion: 336
+    DamageMotion: 1000
+    Ai: 04
+    Drops:
+      - Item: Ogre_Tooth
+        Rate: 2500
+      - Item: Orcish_Voucher
+        Rate: 3000
+      - Item: Zargon
+        Rate: 1300
+      - Item: Oridecon_Stone
+        Rate: 150
+      - Item: Orcish_Axe
+        Rate: 10
+      - Item: Vine_Orc_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31275
+    AegisName: A3_MUDBACK_BEAR
+    Name: Mudback Bear
+    Level: 62
+    Hp: 9600
+    BaseExp: 4320
+    JobExp: 2304
+    Attack: 560
+    Attack2: 700
+    Defense: 10
+    MagicDefense: 5
+    Str: 53
+    Agi: 44
+    Vit: 97
+    Int: 27
+    Dex: 50
+    Luk: 44
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 155
+    AttackDelay: 1100
+    AttackMotion: 1008
+    ClientAttackMotion: 288
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Black_Bear's_Skin
+        Rate: 4500
+      - Item: Mystery_Iron_Bit
+        Rate: 2000
+      - Item: Honey
+        Rate: 900
+      - Item: Royal_Jelly
+        Rate: 300
+      - Item: Mudback_Bear_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31276
+    AegisName: A3_BOG_HYDRA
+    Name: Bog Hydra
+    Level: 62
+    Hp: 12000
+    BaseExp: 5400
+    JobExp: 2880
+    Attack: 560
+    Attack2: 720
+    Defense: 10
+    MagicDefense: 40
+    Str: 50
+    Agi: 62
+    Vit: 62
+    Int: 40
+    Dex: 100
+    Luk: 9
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 1200
+    AttackMotion: 432
+    ClientAttackMotion: 336
+    DamageMotion: 600
+    Ai: 10
+    Drops:
+      - Item: Tentacle
+        Rate: 5500
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Meat
+        Rate: 700
+      - Item: Old_Blue_Box
+        Rate: 10
+      - Item: Bog_Hydra_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31277
+    AegisName: A3_WAR_TOTEM
+    Name: War Totem
+    Level: 63
+    Hp: 13500
+    BaseExp: 6075
+    JobExp: 3240
+    Attack: 620
+    Attack2: 780
+    Defense: 5
+    MagicDefense: 30
+    Str: 59
+    Agi: 46
+    Vit: 57
+    Int: 5
+    Dex: 95
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 1300
+    AttackMotion: 500
+    ClientAttackMotion: 336
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Mud_Lump
+        Rate: 4850
+      - Item: Stone_Arrow
+        Rate: 1500
+      - Item: Coal
+        Rate: 150
+      - Item: Great_Nature
+        Rate: 50
+      - Item: Old_Blue_Box
+        Rate: 10
+      - Item: War_Totem_Card
+        Rate: 1
+        StealProtected: true

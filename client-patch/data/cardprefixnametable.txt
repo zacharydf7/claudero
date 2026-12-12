@@ -1820,3 +1820,12 @@
 4986#Heartrot#
 4987#Wormwood#
 4988#Gravebound#
+4989#Tribal#
+4990#Slingshot#
+4991#Swinging#
+4992#Viperine#
+4993#Orcish#
+4994#Mudback#
+4995#Bog#
+4996#Totemic#
+4997#Warlord#

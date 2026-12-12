@@ -4713,6 +4713,140 @@ Body:
       bonus2 bAddRace,RC_Undead,20;
       bonus2 bAddEff,Eff_Curse,1000;
       bonus bHPGainValue,30;
+  - Id: 4989
+    AegisName: Wootan_Warrior_Card
+    Name: Wootan Warrior Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,10;
+      bonus bHit,10;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddRace,RC_Player_Human,10;
+  - Id: 4990
+    AegisName: Wootan_Hunter_Card
+    Name: Wootan Hunter Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bLongAtkRate,5;
+      bonus bHit,5;
+  - Id: 4991
+    AegisName: Canopy_Ape_Card
+    Name: Canopy Ape Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
+      bonus bCritical,5;
+  - Id: 4992
+    AegisName: Jungle_Viper_Card
+    Name: Jungle Viper Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Poison,20;
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus bAgi,1;
+  - Id: 4993
+    AegisName: Vine_Orc_Card
+    Name: Vine Orc Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,6;
+      bonus bDef,1;
+  - Id: 4994
+    AegisName: Mudback_Bear_Card
+    Name: Mudback Bear Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Brute,20;
+      bonus bMaxHPrate,4;
+      bonus bVit,1;
+  - Id: 4995
+    AegisName: Bog_Hydra_Card
+    Name: Bog Hydra Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Earth,15;
+      bonus2 bAddEle,Ele_Fire,15;
+      bonus3 bAutoSpell,"MG_COLDBOLT",3,100;
+  - Id: 4996
+    AegisName: War_Totem_Card
+    Name: War Totem Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Stun,1000;
+      bonus2 bAddRace,RC_DemiHuman,20;
+      bonus2 bAddRace,RC_Player_Human,20;
+  - Id: 4997
+    AegisName: Chief_Ironhide_Card
+    Name: Chief Ironhide Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,4;
+      bonus bAtkRate,5;
+      bonus bMaxHPrate,10;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -721,3 +721,16 @@ Body:
     Sprite: WORM_TAIL
   - Mob: A3_GRAVE_COLLECTOR
     Sprite: REMOVAL
+  # The Deep Jungle's monsters (mob_db.yml).
+  - Mob: A3_CANOPY_APE
+    Sprite: CHOCO
+  - Mob: A3_JUNGLE_VIPER
+    Sprite: SNAKE
+  - Mob: A3_VINE_ORC
+    Sprite: HIGH_ORC
+  - Mob: A3_MUDBACK_BEAR
+    Sprite: ZIPPER_BEAR
+  - Mob: A3_BOG_HYDRA
+    Sprite: HYDRA
+  - Mob: A3_WAR_TOTEM
+    Sprite: STING

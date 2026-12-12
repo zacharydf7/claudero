@@ -422,3 +422,12 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bAddEle,Ele_Earth,10;
       bonus2 bSubEle,Ele_Earth,10;
+  - Combos:
+      - Combo:
+          - Wootan_Warrior_Card
+          - Wootan_Hunter_Card
+          - Vine_Orc_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddRace,RC_Player_Human,10;

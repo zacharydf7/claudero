@@ -159,7 +159,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[188], 114, 236, 115; setarray $@StarSpotY[188], 271, 263, 191; $@StarSpots[47] = 3;
 	$@StarMaps$[24] = "a3_fild02"; $@StarNames$[24] = "Deep Jungle";
 	$@StarRegion[24] = 3; $@StarHunt[24] = 500; $@StarTier[24] = 2;
-	$@StarMobs$[24] = " 31013 31014 1303 1780 ";
+	$@StarMobs$[24] = " 31013 31014 31272 31273 31274 31275 31276 31277 ";
 	$@StarBosses$[24] = " 31019 ";
 	$@StarChests[24] = 1;
 	setarray $@StarSpotX[192], 32, 367, 137, 44; setarray $@StarSpotY[192], 253, 135, 77, 128; $@StarSpots[48] = 4;

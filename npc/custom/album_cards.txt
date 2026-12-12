@@ -644,5 +644,14 @@ OnInit:
 	$@AlbCard[4986] = 23;
 	$@AlbCard[4987] = 13;
 	$@AlbCard[4988] = 20;
+	$@AlbCard[4989] = 14;
+	$@AlbCard[4990] = 13;
+	$@AlbCard[4991] = 4;
+	$@AlbCard[4992] = 13;
+	$@AlbCard[4993] = 23;
+	$@AlbCard[4994] = 13;
+	$@AlbCard[4995] = 2;
+	$@AlbCard[4996] = 13;
+	$@AlbCard[4997] = 14;
 	end;
 }
