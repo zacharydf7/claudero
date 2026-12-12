@@ -8,7 +8,8 @@
 //= that, just after login (so characters who finished a quest before it gave points get them) and when a quest is
 //= handed in.
 //= Rebirth and the Baby change reset stat points (jobmaster.txt), so they call F_QuestRebirth, which gives back the
-//= quests' stat points.
+//= quests' stat points. They also take the act quests' skill points (one in each act), which F_ActSkillPoints gives
+//= back once the character reaches its second class (or an expanded Baby class).
 //============================================================
 
 // callfunc "F_QuestPoints": gives the stat points the attached character's finished quests owe it.
@@ -26,18 +27,36 @@ function	script	F_QuestPoints	{
 function	script	F_QuestRebirth	{
 	QuestStatPoints = 0;
 	callfunc "F_QuestPoints";
+	// The act quests' skill points (one for each finished act quest) wait in ActSkillOwed until F_ActSkillPoints gives
+	// them back.
+	ActSkillOwed = (checkquest(90002) == 2) + (checkquest(90101) == 2) + (checkquest(90201) == 2)
+		+ (checkquest(90302) == 2) + (checkquest(90402) == 2);
+	return;
+}
+
+// callfunc "F_ActSkillPoints": gives back the act quests' skill points that rebirth or the Baby change took
+// (ActSkillOwed, F_QuestRebirth). A Novice High or Baby can't spend them, and not every first class can either (a
+// transcendent Archer's tree is full by job level 50). Since the jobmaster won't change the job of anyone with points
+// left, they wait for a class past the six first classes: a second class, or an expanded Baby class such as Baby
+// Taekwon or Super Baby, whose trees have room.
+function	script	F_ActSkillPoints	{
+	if (ActSkillOwed && (eaclass() & EAJ_UPPERMASK) > EAJ_THIEF) {
+		SkillPoint += ActSkillOwed;
+		ActSkillOwed = 0;
+	}
 	return;
 }
 
 -	script	QuestBoons	-1,{
 // The quest log can arrive after the login event and after the first stat calculation, so this waits a second for
-// it, then gives any stat points owed and recalculates.
+// it, then gives any stat and skill points owed and recalculates.
 OnPCLoginEvent:
 	addtimer 1000, strnpcinfo(3) + "::OnQuestCheck";
 	end;
 
 OnQuestCheck:
 	callfunc "F_QuestPoints";
+	callfunc "F_ActSkillPoints";
 	if (checkquest(92001) == 2 || checkquest(94007) == 2 || checkquest(95008) == 2)
 		recalculatestat;
 	end;

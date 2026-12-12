@@ -253,7 +253,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Bird: The Herbalist's Satchel (Act 1) 2 stat points, The Silted Well (Act 2) Max HP +3%, The Drowned Hymns (Act 3)
   5 stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all stats +1. They last
   through job changes and rebirth. A character who finished one of these quests before it had a permanent reward
-  gets the reward at its next login (npc/custom/boons.txt).
+  gets the reward at its next login (npc/custom/boons.txt). The act quests' skill points last too: rebirth and the
+  Baby change take them with the rest, and they come back with the second class (or an expanded Baby class such as
+  Baby Taekwon).
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage too, so players don't have to carry
   materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits and Santa's
   Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the Artisan and the

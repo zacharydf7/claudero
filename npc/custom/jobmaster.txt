@@ -363,6 +363,9 @@ function	Job_Change	{
 		set SkillPoint,0;
 		callfunc "F_QuestRebirth";
 	}
+	// The act quests' skill points come back with the second class (or an expanded Baby class) after rebirth or the
+	// Baby change.
+	callfunc "F_ActSkillPoints";
 	specialeffect2 EF_ANGEL2;
 	specialeffect2 EF_ELECTRIC;
 	if (.@previous_class != Class) {
