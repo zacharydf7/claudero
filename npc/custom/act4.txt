@@ -116,11 +116,18 @@ a4_shore,259,213,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4shore	
 // The act's own monsters and bosses are in db/import/mob_db.yml. The Headless Rider also comes out for a player on
 // his quest (act4_quests.txt).
 
-// Gallows Heath (73-76), with the Headless Rider every 30 to 40 minutes.
-a4_fild01,0,0	monster	Gallows Tree	31022,30
-a4_fild01,0,0	monster	Bloody Murderer	1507,20
-a4_fild01,0,0	monster	Loli Ruri	1505,20
-a4_fild01,0,0	monster	Headless Knight	31023,15
+// Gallows Heath (73-76), with the Headless Rider every 30 to 40 minutes. Gallows Trees hold and curse,
+// Headless Knights stun and strike with shadow, Heath Butchers strike twice and make wounds bleed,
+// Grave Robbers poison and stun, Hanged Men curse and drain blood, and Lantern Lads strike with fire and
+// shadow. Gallows Witches cast Soul Strike and curse, and Heath Nightmares put their targets to sleep.
+a4_fild01,0,0	monster	Gallows Tree	31022,20
+a4_fild01,0,0	monster	Heath Butcher	31340,15
+a4_fild01,0,0	monster	Grave Robber	31341,15
+a4_fild01,0,0	monster	Hanged Man	31342,12
+a4_fild01,0,0	monster	Lantern Lad	31343,12
+a4_fild01,0,0	monster	Headless Knight	31023,12
+a4_fild01,0,0	monster	Gallows Witch	31344,3
+a4_fild01,0,0	monster	Heath Nightmare	31345,3
 a4_fild01,0,0	monster	Headless Rider	31030,1,1800000,600000
 
 // Weeping Fields (75-78)

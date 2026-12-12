@@ -689,6 +689,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Socket Shards) and three epitaphs that spell the Pale King's forgotten name, typed in at his tomb (a unique, once
   per account). The Lamplighter and the Bounty Board are in Lanternhold; every other giver stands by a waypoint on
   its own map.
+- Gallows Heath (levels 73 to 76) has monsters of its own beside its Gallows Trees and Headless Knights, each with a
+  card: Heath Butchers that strike twice and make wounds bleed, Grave Robbers that poison and stun, Hanged Men that
+  curse and drain blood, and Lantern Lads that strike with fire and shadow. Gallows Witches, which cast Soul Strike and
+  curse, and Heath Nightmares, which put their targets to sleep, spawn in smaller numbers and drop the heath's chase
+  cards. The Gallows Trees now hold their prey in place and curse, and the Headless Knights stun and strike with
+  shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

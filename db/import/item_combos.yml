@@ -503,3 +503,12 @@ Body:
       bonus bMaxHPrate,8;
       bonus bDef,5;
       bonus2 bSubEle,Ele_Water,10;
+  - Combos:
+      - Combo:
+          - Gallows_Tree_Card
+          - Headless_Knight_Card
+          - Heath_Butcher_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10;

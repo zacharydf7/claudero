@@ -867,3 +867,16 @@ Body:
     Sprite: KNIGHT_OF_ABYSS
   - Mob: A3_TIDE_ELEMENTAL
     Sprite: AQUA_ELEMENTAL
+  # The monsters of Gallows Heath (mob_db.yml).
+  - Mob: A4_HEATH_BUTCHER
+    Sprite: BLOODY_MURDERER
+  - Mob: A4_GRAVE_ROBBER
+    Sprite: GHOUL
+  - Mob: A4_HANGED_MAN
+    Sprite: WRAITH
+  - Mob: A4_LANTERN_LAD
+    Sprite: LUDE
+  - Mob: A4_GALLOWS_WITCH
+    Sprite: LOLI_RURI
+  - Mob: A4_HEATH_NIGHTMARE
+    Sprite: NIGHTMARE

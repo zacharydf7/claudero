@@ -508,8 +508,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
   stronger skill or damage against a whole race. They're marked below.
 - A rare monster's or boss's card is a step above the map's regular cards.
 
-Acts 1, 2 and 3 are done; the Haunted Woods' cards were already at this level and didn't change. The other acts
-follow.
+Acts 1, 2 and 3 are done, and Act 4 has begun with Gallows Heath; the Haunted Woods' cards were already at this
+level and didn't change. The other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -763,6 +763,14 @@ follow.
 | Coral Bulwark | Tyrant's Throne | Shield | DEF +3; VIT +1; Damage taken from Water attacks -15% |
 | Knight of the Deep (chase) | Tyrant's Throne | Weapon | STR +2; ATK +15; Damage against Large monsters +10%; Damage against Water monsters +15% |
 | Tide Elemental (chase) | Tyrant's Throne | Headgear | INT +3; MATK +6%; Water magic damage +15% |
+| Gallows Tree | Gallows Heath | Garment | Resistance to Curse +50%; Max HP +4%; Damage taken from Shadow attacks -10% |
+| Headless Knight | Gallows Heath | Armor | VIT +3; Max HP +5%; Resistance to Stun +30% |
+| Heath Butcher | Gallows Heath | Weapon | ATK +20; Damage against Undead monsters +15%; Attacks have a 5% chance to make the target Bleed |
+| Grave Robber | Gallows Heath | Accessory | Resistance to Poison +50%; VIT +2; Max HP +4% |
+| Hanged Man | Gallows Heath | Headgear | Resistance to Curse and Silence +30%; INT +2; MDEF +3 |
+| Lantern Lad | Gallows Heath | Shield | Damage taken from Undead monsters -15%; DEF +3; VIT +2 |
+| Gallows Witch (chase) | Gallows Heath | Accessory | INT +4; MATK +5%; Shadow magic damage +15% |
+| Heath Nightmare (chase) | Gallows Heath | Footgear | AGI +4; FLEE +12; Max HP +5%; Attacks have a 10% chance to put the target to Sleep |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -798,6 +806,7 @@ cards and the bonus.
 | Drowned Order | Drowned Isle | Drowned Pilgrim, Hymnless Acolyte, Drowned Gunner | Max HP +6%, damage taken from Undead monsters -10%, MDEF +3 |
 | Temple Choir | Drowned Temple | Drowned Chorister, Bell-Bound Penitent, Abyssal Deacon | Max SP +8%, INT +3, Resistance to Silence +50% |
 | Tyrant's Court | Tyrant's Throne | Shell Vanguard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |
+| Gallows | Gallows Heath | Gallows Tree, Headless Knight, Heath Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 
 ## Next
 

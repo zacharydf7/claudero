@@ -271,7 +271,7 @@ QuestInfoList[93008] = {
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
 	Description = {
-		"The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Bloody Murderers and 8 Hung Dolls."
+		"The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Heath Butchers and 8 Hung Dolls."
 	},
 	Summary = "Gallows Heath"
 }

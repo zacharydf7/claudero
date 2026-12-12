@@ -6003,6 +6003,121 @@ Body:
       bonus bInt,3;
       bonus bMatkRate,6;
       bonus2 bMagicAtkEle,Ele_Water,15;
+  - Id: 32064
+    AegisName: Gallows_Tree_Card
+    Name: Gallows Tree Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Dark,10;
+  - Id: 32065
+    AegisName: Headless_Knight_Card
+    Name: Headless Knight Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Stun,3000;
+  - Id: 32066
+    AegisName: Heath_Butcher_Card
+    Name: Heath Butcher Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bAddEff,Eff_Bleeding,500;
+  - Id: 32067
+    AegisName: Grave_Robber_Card
+    Name: Grave Robber Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus bVit,2;
+      bonus bMaxHPrate,4;
+  - Id: 32068
+    AegisName: Hanged_Man_Card
+    Name: Hanged Man Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Silence,3000;
+      bonus bInt,2;
+      bonus bMdef,3;
+  - Id: 32069
+    AegisName: Lantern_Lad_Card
+    Name: Lantern Lad Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Undead,15;
+      bonus bDef,3;
+      bonus bVit,2;
+  - Id: 32070
+    AegisName: Gallows_Witch_Card
+    Name: Gallows Witch Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,5;
+      bonus2 bMagicAtkEle,Ele_Dark,15;
+  - Id: 32071
+    AegisName: Heath_Nightmare_Card
+    Name: Heath Nightmare Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,12;
+      bonus bMaxHPrate,5;
+      bonus2 bAddEff,Eff_Sleep,1000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

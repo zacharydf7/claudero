@@ -3467,7 +3467,7 @@ Body:
         Rate: 100
       - Item: Branch_Of_Dead_Tree
         Rate: 10
-      - Item: Gibbet_Card
+      - Item: Gallows_Tree_Card
         Rate: 1
         StealProtected: true
   - Id: 31023
@@ -3511,7 +3511,7 @@ Body:
         Rate: 13
       - Item: Manteau_
         Rate: 1
-      - Item: Dullahan_Card
+      - Item: Headless_Knight_Card
         Rate: 1
         StealProtected: true
   - Id: 31024
@@ -17009,3 +17009,270 @@ Body:
         StealProtected: true
       - Item: Undertow_Rod
         Rate: 25
+  # Gallows Heath (npc/custom/act4.txt): its own monsters for levels 73 to 76, the heath's butchers, grave robbers,
+  # hanged men and lantern lads and a rarer witch and nightmare (mob_avail.yml, mob_skill_db.txt), each with its own
+  # card. They share the heath with the Gallows Trees and Headless Knights.
+  - Id: 31340
+    AegisName: A4_HEATH_BUTCHER
+    Name: Heath Butcher
+    Level: 75
+    Hp: 22500
+    BaseExp: 7200
+    JobExp: 4500
+    Attack: 1050
+    Attack2: 1450
+    Defense: 37
+    MagicDefense: 40
+    Str: 0
+    Agi: 31
+    Vit: 94
+    Int: 16
+    Dex: 54
+    Luk: 12
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: DemiHuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 914
+    AttackMotion: 1344
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Old_Manteau
+        Rate: 4171
+      - Item: Rusty_Cleaver
+        Rate: 2000
+      - Item: Distorted_Portrait
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 100
+      - Item: Mama's_Knife
+        Rate: 3
+      - Item: Heath_Butcher_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31341
+    AegisName: A4_GRAVE_ROBBER
+    Name: Grave Robber
+    Level: 73
+    Hp: 20000
+    BaseExp: 6400
+    JobExp: 4000
+    Attack: 950
+    Attack2: 1300
+    Defense: 5
+    MagicDefense: 20
+    Str: 2
+    Agi: 36
+    Vit: 53
+    Int: 0
+    Dex: 82
+    Luk: 36
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 2456
+    AttackMotion: 912
+    ClientAttackMotion: 408
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Horrendous_Mouth
+        Rate: 6000
+      - Item: Green_Herb
+        Rate: 800
+      - Item: White_Herb
+        Rate: 700
+      - Item: Mementos
+        Rate: 150
+      - Item: Oridecon_Stone
+        Rate: 110
+      - Item: Grave_Robber_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31342
+    AegisName: A4_HANGED_MAN
+    Name: Hanged Man
+    Level: 74
+    Hp: 21000
+    BaseExp: 6720
+    JobExp: 4200
+    Attack: 980
+    Attack2: 1380
+    Defense: 5
+    MagicDefense: 30
+    Str: 1
+    Agi: 100
+    Vit: 42
+    Int: 91
+    Dex: 100
+    Luk: 49
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 300
+    AttackDelay: 1816
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Transparent_Cloth
+        Rate: 5820
+      - Item: Wing_Of_Butterfly
+        Rate: 1300
+      - Item: Red_Gemstone
+        Rate: 650
+      - Item: Wedding_Veil
+        Rate: 10
+      - Item: Manteau
+        Rate: 10
+      - Item: Hanged_Man_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31343
+    AegisName: A4_LANTERN_LAD
+    Name: Lantern Lad
+    Level: 73
+    Hp: 19500
+    BaseExp: 6240
+    JobExp: 3900
+    Attack: 900
+    Attack2: 1250
+    Defense: 14
+    MagicDefense: 10
+    Str: 0
+    Agi: 100
+    Vit: 43
+    Int: 36
+    Dex: 73
+    Luk: 43
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 890
+    AttackMotion: 960
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Ectoplasm
+        Rate: 5723
+      - Item: Pumpkin_Bucket
+        Rate: 3200
+      - Item: Transparent_Cloth
+        Rate: 1000
+      - Item: Holy_Scroll_1_3
+        Rate: 100
+      - Item: Spirit_Chain
+        Rate: 10
+      - Item: Lantern_Lad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31344
+    AegisName: A4_GALLOWS_WITCH
+    Name: Gallows Witch
+    Level: 76
+    Hp: 27500
+    BaseExp: 8800
+    JobExp: 5500
+    Attack: 1150
+    Attack2: 1650
+    Defense: 39
+    MagicDefense: 40
+    Str: 0
+    Agi: 71
+    Vit: 58
+    Int: 79
+    Dex: 87
+    Luk: 46
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 125
+    AttackDelay: 747
+    AttackMotion: 1632
+    ClientAttackMotion: 1440
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Bat_Cage
+        Rate: 5044
+      - Item: Striped_Socks
+        Rate: 3000
+      - Item: Black_Kitty_Doll
+        Rate: 800
+      - Item: Elunium
+        Rate: 100
+      - Item: Lunatic_Brooch
+        Rate: 5
+      - Item: Gallows_Witch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31345
+    AegisName: A4_HEATH_NIGHTMARE
+    Name: Heath Nightmare
+    Level: 76
+    Hp: 27000
+    BaseExp: 8640
+    JobExp: 5400
+    Attack: 1200
+    Attack2: 1700
+    Defense: 0
+    MagicDefense: 40
+    Str: 2
+    Agi: 100
+    Vit: 39
+    Int: 23
+    Dex: 99
+    Luk: 16
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1816
+    AttackMotion: 816
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Horseshoe
+        Rate: 6000
+      - Item: Blue_Herb
+        Rate: 500
+      - Item: Blue_Potion
+        Rate: 100
+      - Item: Oridecon
+        Rate: 60
+      - Item: Old_Blue_Box
+        Rate: 30
+      - Item: Heath_Nightmare_Card
+        Rate: 1
+        StealProtected: true

@@ -1894,3 +1894,11 @@
 32061#Coral#
 32062#Abyssal#
 32063#Tidal#
+32064#Noosed#
+32065#Headless#
+32066#Butchering#
+32067#Grave-Dug#
+32068#Gibbeted#
+32069#Lanternlit#
+32070#Hexing#
+32071#Night-Ridden#

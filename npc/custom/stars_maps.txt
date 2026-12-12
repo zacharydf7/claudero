@@ -217,7 +217,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[268], 82, 26, 80; setarray $@StarSpotY[268], 41, 13, 96; $@StarSpots[67] = 3;
 	$@StarMaps$[34] = "a4_fild01"; $@StarNames$[34] = "Gallows Heath";
 	$@StarRegion[34] = 4; $@StarHunt[34] = 500; $@StarTier[34] = 3;
-	$@StarMobs$[34] = " 31022 1507 1505 31023 ";
+	$@StarMobs$[34] = " 31022 31340 31341 31342 31343 31023 31344 31345 ";
 	$@StarBosses$[34] = " 31030 ";
 	$@StarChests[34] = 1;
 	setarray $@StarSpotX[272], 58, 140, 358, 27; setarray $@StarSpotY[272], 100, 277, 144, 311; $@StarSpots[68] = 4;
