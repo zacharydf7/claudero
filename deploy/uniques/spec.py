@@ -1446,6 +1446,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Poison attacks -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
         ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
     ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    # The Windswept Wastes (npc/custom/act2.txt): the Gravel Vipers drop the boots, the Gale Hounds the collar, the
+    # Thornwhip Vines the bow, the Sky Drakes the muffler, the Old Galefang the ring, the Tempest Drake the coat, and
+    # the Gale Serpent drops the crown.
+    Unique(61281, 'Viperskin Boots', 2403, 41, [], 'They still shed every spring.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Damage taken from Poison attacks -10%', 'bonus2 bSubEle,Ele_Poison,10;'),
+        ('Attacks have a 3% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,300;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 30, 60)], exclusive=True),
+    Unique(61282, 'Gale Hound Collar', 2603, 42, [], 'Whoever named it Good Boy never met it.', [
+        ('AGI +1, DEX +2', 'bonus bAgi,1; bonus bDex,2;'),
+        ('Damage against Brute monsters +5%', 'bonus2 bAddRace,RC_Brute,5;'),
+        ('ASPD +3%', 'bonus bAspdRate,3;'),
+    ], [(7, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61283, 'Thornwood Bow', 1701, 44, [], 'Strung with a vine that is still growing.', [
+        ('DEX +2, ATK +10', 'bonus bDex,2; bonus bBaseAtk,10;'),
+        ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
+        ('Damage against Wind monsters +10%', 'bonus2 bAddEle,Ele_Wind,10;'),
+    ], [(7, 1, 2), (166, 2, 4), (24, 2, 4)], exclusive=True),
+    Unique(61284, 'Skyscale Muffler', 2503, 45, [], 'It flaps on its own, even when the air is still.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('Damage taken from Dragon monsters -10%', 'bonus2 bSubRace,RC_Dragon,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (21, 1, 2)], exclusive=True),
+    Unique(61285, 'Galefang Ring', 2601, 44, [], 'Set with a fang that whistles when you swing.', [
+        ('STR +2, AGI +2', 'bonus bStr,2; bonus bAgi,2;'),
+        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
+        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+    ], [(4, 1, 2), (1, 50, 100), (24, 2, 4)], exclusive=True),
+    Unique(61286, 'Tempest Scale Coat', 2309, 46, [], 'Every scale hums before a storm.', [
+        ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
+        ('Damage taken from Wind attacks -15%', 'bonus2 bSubEle,Ele_Wind,15;'),
+        ('When hit, 5% chance to cast Lightning Bolt Lv 3 at the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    Unique(61287, "Gale Serpent's Crown", 2235, 47, [], 'It coils tighter when the wind picks up.', [
+        ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
+        ('Wind magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Wind,10;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+    ], [(6, 1, 2), (2, 50, 100), (21, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

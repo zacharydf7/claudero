@@ -2966,6 +2966,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61281] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Viperskin Boots",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "They still shed every spring.", "^C47A00AGI +2, FLEE +5^000000", "^C47A00Damage taken from Poison attacks -10%^000000", "^C47A00Attacks have a 3% chance to Poison the target^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 41^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61282] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gale Hound Collar",
+		identifiedResourceName = "네클리스",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Whoever named it Good Boy never met it.", "^C47A00AGI +1, DEX +2^000000", "^C47A00Damage against Brute monsters +5%^000000", "^C47A00ASPD +3%^000000", "^C47A00DEX +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 42^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61283] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thornwood Bow",
+		identifiedResourceName = "보우",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Strung with a vine that is still growing.", "^C47A00DEX +2, ATK +10^000000", "^C47A00Ranged physical damage +5%^000000", "^C47A00Damage against Wind monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00Ranged physical damage +2~4%^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 15^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 44^000000", "Jobs:^6666CC Archer Class, Thief and Rogue jobs^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[61284] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Skyscale Muffler",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It flaps on its own, even when the air is still.", "^C47A00AGI +2, FLEE +5^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00Damage taken from Dragon monsters -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +1~2^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61285] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Galefang Ring",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Set with a fang that whistles when you swing.", "^C47A00STR +2, AGI +2^000000", "^C47A00Damage against Brute monsters +10%^000000", "^C47A00Attacks have a 5% chance to Stun the target^000000", "^C47A00AGI +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00Critical +2~4^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 44^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61286] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tempest Scale Coat",
+		identifiedResourceName = "롱코트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Every scale hums before a storm.", "^C47A00VIT +2, MDEF +3^000000", "^C47A00Damage taken from Wind attacks -15%^000000", "^C47A00When hit, 5% chance to cast Lightning Bolt Lv 3 at the attacker^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 5^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 46^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61287] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gale Serpent's Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It coils tighter when the wind picks up.", "^C47A00INT +2, DEX +2^000000", "^C47A00Wind magic damage +10%^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00MDEF +1~3^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 47^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 45,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

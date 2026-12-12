@@ -451,7 +451,10 @@ to the next, so a new player always knows where to go and never has to look up a
   50. The Old Galefang strikes with wind, strikes twice and calls Gale Hounds at half HP, and the Tempest Drake
   strikes with wind, casts Lightning Bolt and calls Sky Drakes at half HP. The Wastes' boss, the Gale Serpent, comes
   every 45 to 60 minutes, strikes with wind, casts Lightning Bolt, poisons, stuns and calls Gravel Vipers at half HP.
-  Each of the three has a card of its own, and the Gale Serpent has a trophy in the Guild Hall.
+  Each of the three has a card of its own, and the Gale Serpent has a trophy in the Guild Hall. Seven uniques drop
+  only in the Wastes: Viperskin Boots from the Gravel Vipers, the Gale Hound Collar from the Gale Hounds, the
+  Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky Drakes, the Galefang Ring from the Old
+  Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown from the Gale Serpent.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

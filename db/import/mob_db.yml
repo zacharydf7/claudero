@@ -10886,6 +10886,8 @@ Body:
       - Item: Gravel_Viper_Card
         Rate: 1
         StealProtected: true
+      - Item: Viperskin_Boots
+        Rate: 25
   - Id: 31211
     AegisName: A2_DUNE_RUNNER
     Name: Dune Runner
@@ -10978,6 +10980,8 @@ Body:
       - Item: Gale_Hound_Card
         Rate: 1
         StealProtected: true
+      - Item: Gale_Hound_Collar
+        Rate: 25
   - Id: 31213
     AegisName: A2_SCRUB_DRAKE
     Name: Scrub Drake
@@ -11074,6 +11078,8 @@ Body:
       - Item: Thornwhip_Vine_Card
         Rate: 1
         StealProtected: true
+      - Item: Thornwood_Bow
+        Rate: 25
   - Id: 31215
     AegisName: A2_SKY_DRAKE
     Name: Sky Drake
@@ -11122,6 +11128,8 @@ Body:
       - Item: Sky_Drake_Card
         Rate: 1
         StealProtected: true
+      - Item: Skyscale_Muffler
+        Rate: 25
   - Id: 31216
     AegisName: A2_HOWLING_SHADE
     Name: Howling Shade
@@ -11264,6 +11272,8 @@ Body:
       - Item: Old_Galefang_Card
         Rate: 1
         StealProtected: true
+      - Item: Galefang_Ring
+        Rate: 300
   - Id: 31219
     AegisName: A2_TEMPEST_DRAKE
     Name: Tempest Drake
@@ -11306,6 +11316,8 @@ Body:
       - Item: Tempest_Drake_Card
         Rate: 1
         StealProtected: true
+      - Item: Tempest_Scale_Coat
+        Rate: 300
   - Id: 31220
     AegisName: A2_GALE_SERPENT
     Name: Gale Serpent
@@ -11351,3 +11363,5 @@ Body:
       - Item: Gale_Serpent_Card
         Rate: 1
         StealProtected: true
+      - Item: Gale_Serpents_Crown
+        Rate: 1000
