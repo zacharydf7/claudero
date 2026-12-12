@@ -70,10 +70,10 @@ and exciting to see.
   every tier, mini-bosses from Tier 2 and MVPs from Tier 3. Map Stars chests can hold uniques and set pieces too. Set
   pieces get a separate roll at 1.5 times the chance. More uniques in a tier share its drops rather than adding to them.
   A tier's chance doubles after twice its expected kills without a unique, and one drops for sure at three times. At
-  least 60% of drops are ones the finder's job can wear, and the tier shows in the description and the announcement.
-  Uniques that drop only from their own monsters also come with their bonuses rolled and are announced the same way,
-  though not when they drop from quest waves. Finding one doesn't reset the bad-luck count. All of a player's Item Find
-  raises their chance, not only what they wear.
+  least 60% of drops are ones the finder's job can wear, and the tier shows in the description and in the announcement,
+  which only the finder sees. Uniques that drop only from their own monsters also come with their bonuses rolled and are
+  announced the same way, though not when they drop from quest waves. Finding one doesn't reset the bad-luck count. All
+  of a player's Item Find raises their chance, not only what they wear.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can

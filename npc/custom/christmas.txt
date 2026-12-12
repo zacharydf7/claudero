@@ -473,12 +473,12 @@ function	script	F_XmasMap	{
 	return .@map$ == "xm_fild01" || .@map$ == "xm_toy01" || .@map$ == "xm_toy02";
 }
 
-// F_XmasUnique: announces that the attached player found one of the event's uniques (Santa Claus's .Uniques), picked
+// F_XmasUnique: tells the attached player they found one of the event's uniques (Santa Claus's .Uniques), picked
 // at random, and returns it for the caller to give.
 function	script	F_XmasUnique	{
 	.@n = getarraysize(getvariableofnpc(.Uniques, "Santa Claus#xm"));
 	.@unique = getelementofarray(getvariableofnpc(.Uniques, "Santa Claus#xm"), rand(.@n));
-	announce strcharinfo(0) + " found a Christmas unique: " + getitemname(.@unique) + "!", bc_all, 0xFFAA00;
+	announce strcharinfo(0) + " found a Christmas unique: " + getitemname(.@unique) + "!", bc_self, 0xFFAA00;
 	return .@unique;
 }
 
