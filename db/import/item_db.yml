@@ -4118,6 +4118,120 @@ Body:
       bonus bMdef,5;
       bonus bMaxHPrate,8;
       bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,100;
+  - Id: 4955
+    AegisName: Ember_Wisp_Card
+    Name: Ember Wisp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,3;
+      bonus bMaxSP,50;
+  - Id: 4956
+    AegisName: Cinder_Scorpion_Card
+    Name: Cinder Scorpion Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bAgi,2;
+      bonus bFlee,5;
+  - Id: 4957
+    AegisName: Furnace_Hound_Card
+    Name: Furnace Hound Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bMaxHPrate,5;
+      bonus bDex,1;
+  - Id: 4958
+    AegisName: Sun_Djinn_Card
+    Name: Sun Djinn Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus bMdef,2;
+  - Id: 4959
+    AegisName: Ash_Drake_Card
+    Name: Ash Drake Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bBaseAtk,10;
+      bonus2 bAddRace,RC_Dragon,15;
+  - Id: 4960
+    AegisName: Pyre_Spirit_Card
+    Name: Pyre Spirit Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bMdef,3;
+      bonus bInt,1;
+  - Id: 4961
+    AegisName: Brand_Imp_Card
+    Name: Brand Imp Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,10;
+      bonus2 bAddEle,Ele_Earth,20;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,50;
+  - Id: 4962
+    AegisName: Magma_Colossus_Card
+    Name: Magma Colossus Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDefEle,Ele_Fire;
+      bonus bVit,3;
+      bonus bMaxHPrate,5;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -1786,3 +1786,11 @@
 4952#Championed#
 4953#Hierophantic#
 4954#Pharaonic#
+4955#Smoldering#
+4956#Scorched#
+4957#Kindled#
+4958#Djinni#
+4959#Ashen#
+4960#Pyric#
+4961#Branding#
+4962#Molten#

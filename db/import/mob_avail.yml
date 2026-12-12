@@ -655,3 +655,20 @@ Body:
     Sprite: DARK_PRIEST
   - Mob: A2_PHARAOHS_SHADE
     Sprite: PHARAOH
+  # The Sun King's Descent's monsters (mob_db.yml).
+  - Mob: A2_EMBER_WISP
+    Sprite: MAGMARING
+  - Mob: A2_CINDER_SCORPION
+    Sprite: GIG
+  - Mob: A2_FURNACE_HOUND
+    Sprite: HEATER
+  - Mob: A2_SUN_DJINN
+    Sprite: KAHO
+  - Mob: A2_ASH_DRAKE
+    Sprite: DELETER_
+  - Mob: A2_PYRE_SPIRIT
+    Sprite: KASA
+  - Mob: A2_BRAND_IMP
+    Sprite: IMP
+  - Mob: A2_MAGMA_COLOSSUS
+    Sprite: LAVA_GOLEM

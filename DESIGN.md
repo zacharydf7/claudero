@@ -484,6 +484,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Valley: Gravebone Gloves from the Tomb Legionnaires, the Bonestring Bow from the Bone Archers, the Obelisk Brooch from
   the Obelisk Golems, Charger's Horseshoes from the Tomb Chargers, the Champion's Flamberge from the Tomb Champion, the
   Hierophant's Rod from the Tomb Hierophant and the Pharaoh's Diadem from Pharaoh's Shade.
+- The Sun King's Descent (levels 49 to 54) has eight monsters of its own over its three floors, each with a card: Ember
+  Wisps that strike with fire, Cinder Scorpions that poison and strike with fire, Furnace Hounds that strike twice and
+  strike with fire, Sun Djinns that cast Fire Bolt, Ash Drakes that breathe fire and stun, Pyre Spirits that cast Fire
+  Ball and blind, Brand Imps that strike with fire and cast Fire Wall, and Magma Colossi that strike with fire, stun and
+  pierce armor. The Brand Imp and Magma Colossus cards are the Descent's chase cards, and the Ember Wisp, Cinder
+  Scorpion and Furnace Hound cards make the Descent Walker set.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

@@ -655,6 +655,14 @@ Sunscorch Flats, and the other acts follow.
 | Tomb Champion | Valley of Kings | Shield | DEF +4; MDEF +3; Damage taken from Undead monsters -20%; When hit, 10% chance to Stun the attacker |
 | Tomb Hierophant | Valley of Kings | Headgear | INT +4; MATK +6%; Max SP +8%; Magic attacks have a 10% chance to Curse the target |
 | Pharaoh's Shade | Valley of Kings | Armor | VIT +3; MDEF +5; Max HP +8%; When hit, 10% chance to cast Soul Strike level 5 on the attacker |
+| Ember Wisp | Sun King's Descent | Accessory | DEX +2; MATK +3%; Max SP +50 |
+| Cinder Scorpion | Sun King's Descent | Garment | Damage taken from Fire attacks -15%; AGI +2; FLEE +5 |
+| Furnace Hound | Sun King's Descent | Footgear | AGI +2; Max HP +5%; DEX +1 |
+| Sun Djinn | Sun King's Descent | Headgear | INT +2; Attacks have a 5% chance to cast Fire Bolt level 3; MDEF +2 |
+| Ash Drake | Sun King's Descent | Weapon | STR +2; ATK +10; Damage against Dragon monsters +15% |
+| Pyre Spirit | Sun King's Descent | Shield | Damage taken from Fire attacks -20%; MDEF +3; INT +1 |
+| Brand Imp (chase) | Sun King's Descent | Weapon | ATK +10; Damage against Earth monsters +20%; Attacks have a 5% chance to cast Fire Bolt level 5 |
+| Magma Colossus (chase) | Sun King's Descent | Armor | Armor becomes Fire element; VIT +3; Max HP +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -677,6 +685,7 @@ cards and the bonus.
 | Wastes Wanderer | Windswept Wastes | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
 | Oasis Dweller | Mirage Oasis | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
 | Valley Delver | Valley of Kings | Tomb Legionnaire, Bone Archer, Tomb Wraith | Max HP +8%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
+| Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
 
 ## Next
 

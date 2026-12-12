@@ -12331,3 +12331,373 @@ Body:
         StealProtected: true
       - Item: Pharaohs_Diadem
         Rate: 1000
+  # The Sun King's Descent (npc/custom/act2.txt): its own monsters for levels 49 to 54, the fire that
+  # guards the way down to the Sun King (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31242
+    AegisName: A2_EMBER_WISP
+    Name: Ember Wisp
+    Level: 49
+    Hp: 6400
+    BaseExp: 1920
+    JobExp: 1856
+    Attack: 360
+    Attack2: 440
+    Defense: 25
+    MagicDefense: 24
+    Str: 49
+    Agi: 74
+    Vit: 37
+    Int: 12
+    Dex: 74
+    Luk: 21
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1472
+    AttackMotion: 384
+    ClientAttackMotion: 336
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 5000
+      - Item: Red_Herb
+        Rate: 1000
+      - Item: Elunium_Stone
+        Rate: 80
+      - Item: Fire_Scroll_1_3
+        Rate: 100
+      - Item: Flame_Heart
+        Rate: 15
+      - Item: Old_Blue_Box
+        Rate: 5
+      - Item: Ember_Wisp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31243
+    AegisName: A2_CINDER_SCORPION
+    Name: Cinder Scorpion
+    Level: 50
+    Hp: 6800
+    BaseExp: 2040
+    JobExp: 1972
+    Attack: 370
+    Attack2: 450
+    Defense: 60
+    MagicDefense: 28
+    Str: 1
+    Agi: 51
+    Vit: 67
+    Int: 44
+    Dex: 49
+    Luk: 38
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1264
+    AttackMotion: 864
+    ClientAttackMotion: 384
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Scorpion's_Tail
+        Rate: 5000
+      - Item: Scropion's_Nipper
+        Rate: 3000
+      - Item: Panacea
+        Rate: 1000
+      - Item: Flame_Heart
+        Rate: 40
+      - Item: Red_Gemstone
+        Rate: 150
+      - Item: Katar_Of_Thornbush
+        Rate: 5
+      - Item: Cinder_Scorpion_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31244
+    AegisName: A2_FURNACE_HOUND
+    Name: Furnace Hound
+    Level: 50
+    Hp: 7000
+    BaseExp: 2100
+    JobExp: 2030
+    Attack: 380
+    Attack2: 470
+    Defense: 40
+    MagicDefense: 42
+    Str: 51
+    Agi: 35
+    Vit: 18
+    Int: 4
+    Dex: 52
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1452
+    AttackMotion: 483
+    ClientAttackMotion: 1200
+    DamageMotion: 528
+    Ai: 04
+    Drops:
+      - Item: Burn_Tree
+        Rate: 5000
+      - Item: Zargon
+        Rate: 1500
+      - Item: Royal_Jelly
+        Rate: 100
+      - Item: Fire_Scroll_2_5
+        Rate: 100
+      - Item: Oridecon_Stone
+        Rate: 70
+      - Item: Brigan
+        Rate: 600
+      - Item: Furnace_Hound_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31245
+    AegisName: A2_SUN_DJINN
+    Name: Sun Djinn
+    Level: 51
+    Hp: 7400
+    BaseExp: 2220
+    JobExp: 2146
+    Attack: 390
+    Attack2: 480
+    Defense: 5
+    MagicDefense: 50
+    Str: 1
+    Agi: 47
+    Vit: 37
+    Int: 75
+    Dex: 68
+    Luk: 39
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1700
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 500
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 5000
+      - Item: Coal
+        Rate: 500
+      - Item: Red_Gemstone
+        Rate: 300
+      - Item: Elunium_Stone
+        Rate: 90
+      - Item: Flame_Heart
+        Rate: 30
+      - Item: Fire_Scroll_1_3
+        Rate: 100
+      - Item: Sun_Djinn_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31246
+    AegisName: A2_ASH_DRAKE
+    Name: Ash Drake
+    Level: 52
+    Hp: 7800
+    BaseExp: 2340
+    JobExp: 2262
+    Attack: 400
+    Attack2: 500
+    Defense: 52
+    MagicDefense: 53
+    Str: 1
+    Agi: 53
+    Vit: 32
+    Int: 52
+    Dex: 58
+    Luk: 54
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 175
+    AttackDelay: 1024
+    AttackMotion: 624
+    ClientAttackMotion: 336
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Dragon's_Skin
+        Rate: 5000
+      - Item: Dragon_Canine
+        Rate: 2500
+      - Item: Dragon_Scale
+        Rate: 1000
+      - Item: Oridecon_Stone
+        Rate: 90
+      - Item: Old_Blue_Box
+        Rate: 8
+      - Item: Flame_Heart
+        Rate: 30
+      - Item: Ash_Drake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31247
+    AegisName: A2_PYRE_SPIRIT
+    Name: Pyre Spirit
+    Level: 52
+    Hp: 8000
+    BaseExp: 2400
+    JobExp: 2320
+    Attack: 400
+    Attack2: 500
+    Defense: 23
+    MagicDefense: 70
+    Str: 28
+    Agi: 70
+    Vit: 19
+    Int: 70
+    Dex: 80
+    Luk: 18
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1300
+    AttackMotion: 600
+    ClientAttackMotion: 540
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Hot_Hair
+        Rate: 5000
+      - Item: Burning_Heart
+        Rate: 2500
+      - Item: Flame_Heart
+        Rate: 40
+      - Item: Elunium_Stone
+        Rate: 90
+      - Item: Burning_Bow
+        Rate: 5
+      - Item: Flame_Sprits_Armor
+        Rate: 3
+      - Item: Pyre_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31248
+    AegisName: A2_BRAND_IMP
+    Name: Brand Imp
+    Level: 53
+    Hp: 8200
+    BaseExp: 2460
+    JobExp: 2378
+    Attack: 420
+    Attack2: 520
+    Defense: 27
+    MagicDefense: 50
+    Str: 26
+    Agi: 53
+    Vit: 21
+    Int: 80
+    Dex: 80
+    Luk: 7
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1300
+    AttackMotion: 432
+    ClientAttackMotion: 360
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Hot_Hair
+        Rate: 5000
+      - Item: Live_Coal
+        Rate: 2500
+      - Item: Flame_Heart
+        Rate: 50
+      - Item: Heart_Breaker
+        Rate: 5
+      - Item: Huuma_Blaze
+        Rate: 2
+      - Item: Old_Blue_Box
+        Rate: 10
+      - Item: Brand_Imp_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31249
+    AegisName: A2_MAGMA_COLOSSUS
+    Name: Magma Colossus
+    Level: 54
+    Hp: 9600
+    BaseExp: 2880
+    JobExp: 2784
+    Attack: 430
+    Attack2: 540
+    Defense: 65
+    MagicDefense: 50
+    Str: 1
+    Agi: 40
+    Vit: 81
+    Int: 49
+    Dex: 53
+    Luk: 48
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 400
+    AttackDelay: 1700
+    AttackMotion: 2040
+    ClientAttackMotion: 720
+    DamageMotion: 336
+    Ai: 09
+    Drops:
+      - Item: Cold_Magma
+        Rate: 5000
+      - Item: Burning_Heart
+        Rate: 3000
+      - Item: White_Herb
+        Rate: 1500
+      - Item: Flame_Heart
+        Rate: 60
+      - Item: Magma_Fist
+        Rate: 10
+      - Item: Plate_Armor
+        Rate: 2
+      - Item: Magma_Colossus_Card
+        Rate: 1
+        StealProtected: true
