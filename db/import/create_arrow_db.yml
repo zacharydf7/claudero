@@ -392,3 +392,15 @@ Body:
     Make:
       - Item: Freezing_Arrow
         Amount: 25
+  - Source: Votive_Ash
+    Make:
+      - Item: Holy_Arrow
+        Amount: 15
+  - Source: Scourge_Barb
+    Make:
+      - Item: Incisive_Arrow
+        Amount: 30
+  - Source: Bell_Bronze
+    Make:
+      - Item: Stun_Arrow
+        Amount: 25

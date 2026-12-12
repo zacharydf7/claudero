@@ -2047,6 +2047,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Ashen Cathedral materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60154
+    AegisName: Votive_Ash
+    Name: Votive Ash
+    Type: Etc
+    Buy: 1280
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60155
+    AegisName: Scourge_Barb
+    Name: Scourge Barb
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60156
+    AegisName: Bell_Bronze
+    Name: Bell Bronze
+    Type: Etc
+    Buy: 820
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

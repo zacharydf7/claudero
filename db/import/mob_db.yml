@@ -17928,6 +17928,8 @@ Body:
         Rate: 200
       - Item: Scapulare_
         Rate: 2
+      - Item: Votive_Ash
+        Rate: 3000
       - Item: Charred_Monk_Card
         Rate: 1
         StealProtected: true
@@ -18016,6 +18018,8 @@ Body:
         Rate: 10
       - Item: Memorize_Book
         Rate: 1
+      - Item: Scourge_Barb
+        Rate: 3000
       - Item: Flagellant_Card
         Rate: 1
         StealProtected: true
@@ -18060,6 +18064,8 @@ Body:
         Rate: 238
       - Item: Thimble_Of_Archer
         Rate: 1
+      - Item: Bell_Bronze
+        Rate: 3000
       - Item: Soot_Gargoyle_Card
         Rate: 1
         StealProtected: true
@@ -18104,6 +18110,8 @@ Body:
         Rate: 150
       - Item: Silver_Ring
         Rate: 150
+      - Item: Bell_Bronze
+        Rate: 1500
       - Item: Relic_Keeper_Card
         Rate: 1
         StealProtected: true
@@ -18148,6 +18156,8 @@ Body:
         Rate: 10
       - Item: Ragamuffin_Cape
         Rate: 2
+      - Item: Scourge_Barb
+        Rate: 1500
       - Item: Censer_Bearer_Card
         Rate: 1
         StealProtected: true
@@ -18192,6 +18202,8 @@ Body:
         Rate: 10
       - Item: Guard_
         Rate: 5
+      - Item: Votive_Ash
+        Rate: 1500
       - Item: Ashen_Saint_Card
         Rate: 1
         StealProtected: true

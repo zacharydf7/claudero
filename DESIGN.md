@@ -749,6 +749,8 @@ to the next, so a new player always knows where to go and never has to look up a
   and cast Fire Ball; Censer Bearers strike with shadow, put their targets to sleep and silence them. The Charred
   Monk, Cinder Nun and Flagellant cards make the Cathedral set. The Zombie Slaughters, Banshees and Ragged Zombies have
   left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
+  The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15
+  Holy Arrows, 30 Sharp Arrows and 25 Stun Arrows.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

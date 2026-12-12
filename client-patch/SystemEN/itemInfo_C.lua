@@ -8847,6 +8847,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60154] = {
+		unidentifiedDisplayName = "Votive Ash",
+		unidentifiedResourceName = "Å¸´Ù¸¸ÀåÀÛ",
+		unidentifiedDescriptionName = { "Ash from candles lit for the dead, still faintly warm. Charred Monks are coated in it, and Ashen Saints leave it wherever they pray.", "Arrow Crafting: 15 Holy Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Votive Ash",
+		identifiedResourceName = "Å¸´Ù¸¸ÀåÀÛ",
+		identifiedDescriptionName = { "Ash from candles lit for the dead, still faintly warm. Charred Monks are coated in it, and Ashen Saints leave it wherever they pray.", "Arrow Crafting: 15 Holy Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60155] = {
+		unidentifiedDisplayName = "Scourge Barb",
+		unidentifiedResourceName = "¾ô¾î¸Ç»ç½½",
+		unidentifiedDescriptionName = { "An iron hook from a penitent's scourge, rusted with old blood. Flagellants wear their scourges to rags, and Censer Bearers hang them from their censers.", "Arrow Crafting: 30 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Scourge Barb",
+		identifiedResourceName = "¾ô¾î¸Ç»ç½½",
+		identifiedDescriptionName = { "An iron hook from a penitent's scourge, rusted with old blood. Flagellants wear their scourges to rags, and Censer Bearers hang them from their censers.", "Arrow Crafting: 30 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60156] = {
+		unidentifiedDisplayName = "Bell Bronze",
+		unidentifiedResourceName = "³°ÀºÃ¶ÆÇ",
+		unidentifiedDescriptionName = { "A shard of the Cathedral's great bell, cracked when the tower burned. Soot Gargoyles hoard the pieces, and Relic Keepers guard them as relics.", "Arrow Crafting: 25 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bell Bronze",
+		identifiedResourceName = "³°ÀºÃ¶ÆÇ",
+		identifiedDescriptionName = { "A shard of the Cathedral's great bell, cracked when the tower burned. Soot Gargoyles hoard the pieces, and Relic Keepers guard them as relics.", "Arrow Crafting: 25 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
