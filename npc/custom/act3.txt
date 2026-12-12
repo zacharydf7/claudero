@@ -274,8 +274,4 @@ a3_camp,131,102,4	duplicate(Mastery Keeper)	Mastery Keeper#a3	4_M_SAGE_A
 a3_camp,132,106,4	duplicate(Collector)	Collector#a3	4_M_EINOLD
 a3_camp,125,90,5	duplicate(Gambler#camp)	Gambler#a3	4_M_ROGUE
 a3_camp,125,86,6	duplicate(Tool Dealer#camp)	Tool Dealer#a3	53
-a3_camp,153,92,3	duplicate(Artificer#camp)	Artificer#a3	63
-a3_camp,157,92,3	duplicate(Salvager#camp)	Salvager#a3	4_M_DWARF
-a3_camp,161,94,3	duplicate(Card Fuser#camp)	Card Fuser#a3	4_M_JOB_BLACKSMITH
-a3_camp,125,94,5	duplicate(Shard Broker#camp)	Shard Broker#a3	4_M_HUMERCHANT
 a3_camp,120,93,5	duplicate(Caravan Master)	Caravan Master#a3	4_M_DESERT

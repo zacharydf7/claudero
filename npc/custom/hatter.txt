@@ -1,13 +1,14 @@
 //===== Hatter ===============================================
-//= The Hatter in Act 1's camp sews favorite headgear from monster drops plus zeny, the way the classic headgear
-//= quests work (#29 on the request board). Each hat is one entry in OnInit, so adding a hat means adding an entry, a
-//= quest in db/import/quest_db.yml and its text in deploy/client/quests.lua. Tracking a hat puts it in the quest log,
-//= and @hats lists the tracked hats' materials against what the player has.
+//= The Hatter, one of the Artisan's jobs (crafting.txt), sews favorite headgear from monster drops plus zeny, the way
+//= the classic headgear quests work (#29 on the request board). Each hat is one entry in OnInit, so adding a hat means
+//= adding an entry, a quest in db/import/quest_db.yml and its text in deploy/client/quests.lua. Tracking a hat puts it
+//= in the quest log, and @hats lists the tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //============================================================
 
-a1_camp,46,124,6	script	Hatter#camp	1_F_MERCHANT_02,{
-	mes "[Hatter]";
+-	script	Hatter#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
 	mes "A good hat tells folk who you are before you say a word. Bring me the makings and I'll sew you one.";
 	next;
 	.@count = getarraysize(.Hats);
@@ -18,7 +19,7 @@ a1_camp,46,124,6	script	Hatter#camp	1_F_MERCHANT_02,{
 	if (.@i == .@count)
 		close;
 	.@tracked = checkquest(.Quest + .@i) >= 0;
-	mes "[Hatter]";
+	mes "[Artisan]";
 	mes "For a " + getitemname(.Hats[.@i]) + " I need:";
 	callfunc "F_HatNeeds", .@i, 0;
 	next;
@@ -30,13 +31,13 @@ a1_camp,46,124,6	script	Hatter#camp	1_F_MERCHANT_02,{
 			erasequest .Quest + .@i;
 		else
 			setquest .Quest + .@i;
-		mes "[Hatter]";
+		mes "[Artisan]";
 		mes .@tracked ? "As you like." : "It's in your quest log now, and @hats will show you how close you are.";
 		close;
 	default:
 		close;
 	}
-	mes "[Hatter]";
+	mes "[Artisan]";
 	// Checked after the menu, so nothing can change between the check and the trade.
 	if (!callfunc("F_HatReady", .@i)) {
 		mes "You're a little short. Come back when you have it all.";
@@ -60,12 +61,12 @@ OnHats:
 	for (.@i = 0; .@i < getarraysize(.Hats); .@i++) {
 		if (checkquest(.Quest + .@i) < 0)
 			continue;
-		dispbottom getitemname(.Hats[.@i]) + (callfunc("F_HatReady", .@i) ? ", ready for the Hatter:" : ":");
+		dispbottom getitemname(.Hats[.@i]) + (callfunc("F_HatReady", .@i) ? ", ready for the Artisan:" : ":");
 		callfunc "F_HatNeeds", .@i, 1;
 		.@any = 1;
 	}
 	if (!.@any)
-		dispbottom "You aren't tracking any hats. The Hatter in Hunter's Rest can track one for you.";
+		dispbottom "You aren't tracking any hats. The Artisan in any camp can track one for you.";
 	end;
 
 OnInit:

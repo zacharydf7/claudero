@@ -44,9 +44,9 @@ a2_camp,341,213,3	script	Sheriff	4_M_COWRAIDERS1,{
 		case 2:
 			mes "[Sheriff]";
 			mes "We've got everything Hunter's Rest has. The Kafra, Healer and Job Master are by the waypoint, the " +
-				"Tool Dealer, Shard Broker, Gambler and Camp Cook to the west, and the Artificer, Salvager and Card " +
-				"Fuser to the southeast. The Mastery Keeper, Collector and the other keepers are up north, and the " +
-				"Caravan Master, to the east, takes you back west.";
+				"Tool Dealer, Gambler and Camp Cook to the west, and the Artisan to the southeast. The Mastery " +
+				"Keeper, Collector and the other keepers are up north, and the Caravan Master, to the east, takes " +
+				"you back west.";
 			next;
 			break;
 		case 3:

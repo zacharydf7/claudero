@@ -1,12 +1,13 @@
 //===== Marks ================================================
-//= Marks are the Cash Shop's currency (#CASHPOINTS, shared by an account's characters). The Shard Broker trades them
-//= for crafting shards, one way, and they buy uniques, set items and shards in the Cash Shop (db/import/item_cash.yml)
-//= or a gamble with the Gambler. The Gambler also takes zeny: Marks always win a unique or set item, zeny usually
-//= wins plain gear.
+//= Marks are the Cash Shop's currency (#CASHPOINTS, shared by an account's characters). The Shard Broker, one of the
+//= Artisan's jobs (crafting.txt), trades them for crafting shards, one way, and they buy uniques, set items and shards
+//= in the Cash Shop (db/import/item_cash.yml) or a gamble with the Gambler. The Gambler also takes zeny: Marks always
+//= win a unique or set item, zeny usually wins plain gear.
 //============================================================
 
-a1_camp,50,124,7	script	Shard Broker#camp	4_M_HUMERCHANT,{
-	mes "[Shard Broker]";
+-	script	Shard Broker#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
 	mes "I pay Marks for crafting shards. Spend them in the Cash Shop or with the Gambler.";
 	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
 	next;
@@ -17,7 +18,7 @@ a1_camp,50,124,7	script	Shard Broker#camp	4_M_HUMERCHANT,{
 		close;
 	.@shard = .Shards[.@choice];
 	.@have = countitem(.@shard);
-	mes "[Shard Broker]";
+	mes "[Artisan]";
 	if (.@have == 0) {
 		mes "You don't have any " + getitemname(.@shard) + "s.";
 		close;
@@ -25,13 +26,13 @@ a1_camp,50,124,7	script	Shard Broker#camp	4_M_HUMERCHANT,{
 	mes "How many " + getitemname(.@shard) + "s will you trade? You have " + .@have + ".";
 	next;
 	if (input(.@amount, 1, .@have) != 0) {
-		mes "[Shard Broker]";
+		mes "[Artisan]";
 		mes "Come back when you've made up your mind.";
 		close;
 	}
 	delitem .@shard, .@amount;
 	#CASHPOINTS += .@amount * .Marks[.@choice];
-	mes "[Shard Broker]";
+	mes "[Artisan]";
 	mes "A pleasure. Here are " + (.@amount * .Marks[.@choice]) + " Marks.";
 	mes "You now have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
 	close;

@@ -1,15 +1,17 @@
 //===== Card Fusion ==========================================
-//= The Card Fuser in the starter camp fuses weapons and armor with cards, in the spirit of Diablo 2's runewords (see
-//= DESIGN.md). A plain weapon or piece of armor (no bonuses) of a recipe's family, with the recipe's cards in order in
-//= its first slots and the rest empty, becomes the recipe's fused item (IDs 63000-63999 in db/import/item_db.yml),
-//= keeping its refine. Weapon families are weapon types; armor families are where it's worn, and the loot's armor
-//= gets its slots from the Socket Shard (sockets.txt). The fusion cards are twelve common cards that fit any equipment; npc/custom/loot.txt makes them drop more.
+//= The Card Fuser, one of the Artisan's jobs (crafting.txt), fuses weapons and armor with cards, in the spirit of
+//= Diablo 2's runewords (see DESIGN.md). A plain weapon or piece of armor (no bonuses) of a recipe's family, with the
+//= recipe's cards in order in its first slots and the rest empty, becomes the recipe's fused item (IDs 63000-63999 in
+//= db/import/item_db.yml), keeping its refine. Weapon families are weapon types; armor families are where it's worn,
+//= and the loot's armor gets its slots from the Socket Shard (sockets.txt). The fusion cards are twelve common cards
+//= that fit any equipment; npc/custom/loot.txt makes them drop more.
 //= Recipes are under OnInit. The Card Fuser also pulls cards back out of worn gear for zeny (L_Extract), so a card can
 //= move to a better piece instead of staying locked in the first one.
 //============================================================
 
-a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
-	mes "[Card Fuser]";
+-	script	Card Fuser#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
 	mes "Socket cards into a plain weapon or piece of armor in the order one of my recipes calls for, starting from "
 		+ "its first slot.";
 	mes "Take it off, and I'll fuse the item and its cards into something stronger than the cards alone.";
@@ -23,7 +25,7 @@ a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	case 3:
 	case 4:
 		.@armor = @menu == 4;
-		mes "[Card Fuser]";
+		mes "[Artisan]";
 		for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
 			if (.Armor[.@w] != .@armor)
 				continue;
@@ -47,7 +49,7 @@ a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 		.@menu$ += getitemname(.Words[.@w]) + " from your " + getitemname(@inventorylist_id[.@i]) + ":";
 	}
 	if (getarraysize(.@pick) == 0) {
-		mes "[Card Fuser]";
+		mes "[Artisan]";
 		mes "Nothing you're carrying matches a recipe.";
 		mes "The item has to be plain, of the right kind, with the cards in order from its first slot.";
 		close;
@@ -58,7 +60,7 @@ a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 	.@id = @inventorylist_id[.@pick[.@choice]];
 	.@idx = @inventorylist_idx[.@pick[.@choice]];
 	.@w = callsub(S_Match, .@pick[.@choice]);
-	mes "[Card Fuser]";
+	mes "[Artisan]";
 	mes "Your " + getitemname(.@id) + " and its cards will become " + getitemname(.Words[.@w]) + ". Shall I?";
 	next;
 	if (select("Forge it:Never mind") == 2)
@@ -72,12 +74,12 @@ a1_camp,86,132,2	script	Card Fuser#camp	4_M_JOB_BLACKSMITH,{
 			getitem2 .Words[.@w], 1, 1, .@refine, 0, 0, 0, 0, 0;
 			specialeffect2 EF_REFINEOK;
 			announce strcharinfo(0) + " fused " + getitemname(.Words[.@w]) + "!", bc_all, 0xD07A20;
-			mes "[Card Fuser]";
+			mes "[Artisan]";
 			mes "It's done. " + getitemname(.Words[.@w]) + " is yours.";
 			close;
 		}
 	}
-	mes "[Card Fuser]";
+	mes "[Artisan]";
 	mes "Where did it go? Bring it back and we'll try again.";
 	close;
 
@@ -94,7 +96,7 @@ L_Extract:
 		.@menu$ += ":";
 	}
 	if (!.@carded) {
-		mes "[Card Fuser]";
+		mes "[Artisan]";
 		mes "You aren't wearing anything with cards in it. Put the piece on and come back.";
 		close;
 	}
@@ -106,7 +108,7 @@ L_Extract:
 	.@count = getequipcardcnt(.@slot);
 	.@quick = .@count * BaseLevel * BaseLevel * .ExtractRate;
 	.@safe = .@quick * .SafeFactor;
-	mes "[Card Fuser]";
+	mes "[Artisan]";
 	mes "Your " + getitemname(.@item) + " has " + .@count + (.@count == 1 ? " card" : " cards") + " in it.";
 	mes "A quick pull costs " + callfunc("F_InsertComma", .@quick) + " zeny, but " + .CrumbleChance + "% of the time "
 		+ "the cards crumble, and " + .BreakChance + "% of the time the item breaks, though the cards come out whole.";
@@ -117,12 +119,12 @@ L_Extract:
 		close;
 	.@price = .@pick == 1 ? .@quick : .@safe;
 	if (Zeny < .@price) {
-		mes "[Card Fuser]";
+		mes "[Artisan]";
 		mes "That's " + callfunc("F_InsertComma", .@price) + " zeny, and you don't have it.";
 		close;
 	}
 	if (getequipid(.@slot) != .@item || getequipcardcnt(.@slot) != .@count) {
-		mes "[Card Fuser]";
+		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
 		close;
 	}
@@ -135,13 +137,13 @@ L_Extract:
 		}
 	}
 	if (!checkweight2(.@cards, .@ones)) {
-		mes "[Card Fuser]";
+		mes "[Artisan]";
 		mes "You're carrying too much to take the cards. Make some room first.";
 		close;
 	}
 	Zeny -= .@price;
 	.@roll = .@pick == 2 ? 100 : rand(100);
-	mes "[Card Fuser]";
+	mes "[Artisan]";
 	if (.@roll < .CrumbleChance) {
 		failedremovecards .@slot, 1;
 		mes "Ah... the cards crumbled as they came out. Your " + getitemname(.@item) + " is fine, at least, and back in "

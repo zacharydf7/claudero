@@ -51,10 +51,9 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFJob Master^000000, just north of the fire: changes your job when you're ready.";
 			mes "^0000FFKafra^000000, west of the fire: storage.";
 			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
-			mes "^0000FFShard Broker^000000 and ^0000FFGambler^000000, southwest: Marks, and a gamble on rare gear.";
-			mes "^0000FFArtificer^000000 and ^0000FFSalvager^000000, east of the fire: crafting with shards.";
-			mes "^0000FFCard Fuser^000000, east of the fire: fuses gear with its cards into something better, " +
-				"and pulls cards out of worn gear for a fee.";
+			mes "^0000FFGambler^000000, southwest: a gamble on rare gear for Marks or zeny.";
+			mes "^0000FFArtisan^000000, east of the fire: every gear job, from crafting with shards to refining, " +
+				"salvaging, card fusion, hat sewing and trading shards for Marks.";
 			next;
 			break;
 		case 3:
@@ -100,7 +99,7 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			break;
 		case 6:
 			mes "[Camp Elder]";
-			mes "Shards drop as loot, and the Artificer spends them on the gear you're wearing. An Awakening Shard " +
+			mes "Shards drop as loot, and the Artisan spends them on the gear you're wearing. An Awakening Shard " +
 				"gives plain gear a bonus, a Growth or Ascension Shard adds another, a Turmoil Shard rerolls one and " +
 				"a Radiant Shard rerolls their values.";
 			next;
@@ -110,7 +109,7 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 				"corrupted item again.";
 			next;
 			mes "[Camp Elder]";
-			mes "The Salvager breaks gear you don't need into Shard Dust and trades the dust for shards, so every " +
+			mes "The Artisan also breaks gear you don't need into Shard Dust and trades the dust for shards, so every " +
 				"drop is worth something.";
 			next;
 			mes "[Camp Elder]";
@@ -121,17 +120,17 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 		case 7:
 			mes "[Camp Elder]";
 			mes "Twelve common cards are fusion cards, numbered 1 to 12 in their descriptions. Only their own " +
-				"monsters drop them, and the higher the number, the rarer. The Memory Rift by the Card Fuser leads " +
+				"monsters drop them, and the higher the number, the rarer. The Memory Rift by the Artisan leads " +
 				"to those monsters' old haunts, a different few each week.";
 			next;
 			mes "[Camp Elder]";
-			mes "Socket the right cards into a plain weapon, in order, and the Card Fuser turns it into a named " +
-				"weapon far stronger than the one you started with. He'll tell you his recipes.";
+			mes "Socket the right cards into a plain weapon, in order, and the Artisan turns it into a named " +
+				"weapon far stronger than the one you started with. He'll tell you the recipes.";
 			next;
 			break;
 		case 8:
 			mes "[Camp Elder]";
-			mes "Marks are the Cash Shop's coin, shared by all your characters. The Shard Broker pays them for " +
+			mes "Marks are the Cash Shop's coin, shared by all your characters. The Artisan pays them for " +
 				"shards. Spend them in the Cash Shop on uniques, set items and shards, or with the Gambler, whose " +
 				"gambles for Marks always win a unique or set item.";
 			next;

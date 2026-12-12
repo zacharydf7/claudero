@@ -31,10 +31,10 @@ tbl_custom = {
 	[60001] = {
 		unidentifiedDisplayName = "Awakening Shard",
 		unidentifiedResourceName = "인디고포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to give an item with no bonuses 1 random bonus." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to give an item with no bonuses 1 random bonus." },
 		identifiedDisplayName = "Awakening Shard",
 		identifiedResourceName = "인디고포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to give an item with no bonuses 1 random bonus." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to give an item with no bonuses 1 random bonus." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -42,10 +42,10 @@ tbl_custom = {
 	[60002] = {
 		unidentifiedDisplayName = "Growth Shard",
 		unidentifiedResourceName = "라임그린포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a second random bonus to an item with 1 bonus." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to add a second random bonus to an item with 1 bonus." },
 		identifiedDisplayName = "Growth Shard",
 		identifiedResourceName = "라임그린포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a second random bonus to an item with 1 bonus." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to add a second random bonus to an item with 1 bonus." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -53,10 +53,10 @@ tbl_custom = {
 	[60003] = {
 		unidentifiedDisplayName = "Ascension Shard",
 		unidentifiedResourceName = "옐로우위시포인트",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 or 3 bonuses." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to add a random bonus to an item with 2 or 3 bonuses." },
 		identifiedDisplayName = "Ascension Shard",
 		identifiedResourceName = "옐로우위시포인트",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to add a random bonus to an item with 2 or 3 bonuses." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to add a random bonus to an item with 2 or 3 bonuses." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -64,10 +64,10 @@ tbl_custom = {
 	[60004] = {
 		unidentifiedDisplayName = "Turmoil Shard",
 		unidentifiedResourceName = "어스름한별빛",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to remove a random bonus from an item and roll a new one." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to remove a random bonus from an item and roll a new one." },
 		identifiedDisplayName = "Turmoil Shard",
 		identifiedResourceName = "어스름한별빛",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to remove a random bonus from an item and roll a new one." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to remove a random bonus from an item and roll a new one." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -75,10 +75,10 @@ tbl_custom = {
 	[60005] = {
 		unidentifiedDisplayName = "Radiant Shard",
 		unidentifiedResourceName = "축복의별",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to reroll the values of all of an item's bonuses." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to reroll the values of all of an item's bonuses." },
 		identifiedDisplayName = "Radiant Shard",
 		identifiedResourceName = "축복의별",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to reroll the values of all of an item's bonuses." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to reroll the values of all of an item's bonuses." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -86,10 +86,10 @@ tbl_custom = {
 	[60007] = {
 		unidentifiedDisplayName = "Corruption Shard",
 		unidentifiedResourceName = "저주받은파편",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, twist its bonuses, curse it or do nothing at all. Whatever happens, nothing can change a corrupted item again." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to corrupt an item: a gamble that can push it past its normal limits, twist its bonuses, curse it or do nothing at all. Whatever happens, nothing can change a corrupted item again." },
 		identifiedDisplayName = "Corruption Shard",
 		identifiedResourceName = "저주받은파편",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to corrupt an item: a gamble that can push it past its normal limits, twist its bonuses, curse it or do nothing at all. Whatever happens, nothing can change a corrupted item again." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to corrupt an item: a gamble that can push it past its normal limits, twist its bonuses, curse it or do nothing at all. Whatever happens, nothing can change a corrupted item again." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -97,10 +97,10 @@ tbl_custom = {
 	[60008] = {
 		unidentifiedDisplayName = "Socket Shard",
 		unidentifiedResourceName = "거인의끌",
-		unidentifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to open another card slot in armor that monsters drop: up to 3 in body armor and shields, 2 in anything else." },
+		unidentifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to open another card slot in armor that monsters drop: up to 3 in body armor and shields, 2 in anything else." },
 		identifiedDisplayName = "Socket Shard",
 		identifiedResourceName = "거인의끌",
-		identifiedDescriptionName = { "A crafting shard.", "The Artificer in Hunter's Rest uses it to open another card slot in armor that monsters drop: up to 3 in body armor and shields, 2 in anything else." },
+		identifiedDescriptionName = { "A crafting shard.", "The Artisan in any camp uses it to open another card slot in armor that monsters drop: up to 3 in body armor and shields, 2 in anything else." },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -108,10 +108,10 @@ tbl_custom = {
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
 		unidentifiedResourceName = "빛나는수정",
-		unidentifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager trades it for crafting shards, and the Refiner for Tempering Stones.", "Weight:^009900 0^000000" },
+		unidentifiedDescriptionName = { "Dust from salvaged gear.", "The Artisan in any camp trades it for crafting shards or Tempering Stones, and a town Refiner for Tempering Stones.", "Weight:^009900 0^000000" },
 		identifiedDisplayName = "Shard Dust",
 		identifiedResourceName = "빛나는수정",
-		identifiedDescriptionName = { "Dust from salvaged gear.", "The Salvager trades it for crafting shards, and the Refiner for Tempering Stones.", "Weight:^009900 0^000000" },
+		identifiedDescriptionName = { "Dust from salvaged gear.", "The Artisan in any camp trades it for crafting shards or Tempering Stones, and a town Refiner for Tempering Stones.", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -6255,10 +6255,10 @@ tbl_custom = {
 	[60051] = {
 		unidentifiedDisplayName = "Rough Tempering Stone",
 		unidentifiedResourceName = "프라콘",
-		unidentifiedDescriptionName = { "A coarse stone that hardens gear in the forge.", "Refines gear to +1 through +4 at a Refiner. Drops from monsters of any level.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A coarse stone that hardens gear in the forge.", "Refines gear to +1 through +4 at the Artisan in any camp or a town Refiner. Drops from monsters of any level.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Rough Tempering Stone",
 		identifiedResourceName = "프라콘",
-		identifiedDescriptionName = { "A coarse stone that hardens gear in the forge.", "Refines gear to +1 through +4 at a Refiner. Drops from monsters of any level.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A coarse stone that hardens gear in the forge.", "Refines gear to +1 through +4 at the Artisan in any camp or a town Refiner. Drops from monsters of any level.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -6266,10 +6266,10 @@ tbl_custom = {
 	[60052] = {
 		unidentifiedDisplayName = "Tempering Stone",
 		unidentifiedResourceName = "엠베르타콘",
-		unidentifiedDescriptionName = { "A dense stone that hardens gear in the forge.", "Refines gear to +5 or +6 at a Refiner. Drops from monsters of level 31 and up.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A dense stone that hardens gear in the forge.", "Refines gear to +5 or +6 at the Artisan in any camp or a town Refiner. Drops from monsters of level 31 and up.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Tempering Stone",
 		identifiedResourceName = "엠베르타콘",
-		identifiedDescriptionName = { "A dense stone that hardens gear in the forge.", "Refines gear to +5 or +6 at a Refiner. Drops from monsters of level 31 and up.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A dense stone that hardens gear in the forge.", "Refines gear to +5 or +6 at the Artisan in any camp or a town Refiner. Drops from monsters of level 31 and up.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -6277,10 +6277,10 @@ tbl_custom = {
 	[60053] = {
 		unidentifiedDisplayName = "Fine Tempering Stone",
 		unidentifiedResourceName = "오리데오콘",
-		unidentifiedDescriptionName = { "A polished stone that hardens gear in the forge.", "Refines gear to +7 or +8 at a Refiner. Drops from monsters of level 57 and up.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A polished stone that hardens gear in the forge.", "Refines gear to +7 or +8 at the Artisan in any camp or a town Refiner. Drops from monsters of level 57 and up.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Fine Tempering Stone",
 		identifiedResourceName = "오리데오콘",
-		identifiedDescriptionName = { "A polished stone that hardens gear in the forge.", "Refines gear to +7 or +8 at a Refiner. Drops from monsters of level 57 and up.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A polished stone that hardens gear in the forge.", "Refines gear to +7 or +8 at the Artisan in any camp or a town Refiner. Drops from monsters of level 57 and up.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -6288,10 +6288,10 @@ tbl_custom = {
 	[60054] = {
 		unidentifiedDisplayName = "Flawless Tempering Stone",
 		unidentifiedResourceName = "카르늄",
-		unidentifiedDescriptionName = { "A flawless stone that hardens gear in the forge.", "Refines gear to +9 at a Refiner. Drops from monsters of level 73 and up.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A flawless stone that hardens gear in the forge.", "Refines gear to +9 at the Artisan in any camp or a town Refiner. Drops from monsters of level 73 and up.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Flawless Tempering Stone",
 		identifiedResourceName = "카르늄",
-		identifiedDescriptionName = { "A flawless stone that hardens gear in the forge.", "Refines gear to +9 at a Refiner. Drops from monsters of level 73 and up.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A flawless stone that hardens gear in the forge.", "Refines gear to +9 at the Artisan in any camp or a town Refiner. Drops from monsters of level 73 and up.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -6299,10 +6299,10 @@ tbl_custom = {
 	[60055] = {
 		unidentifiedDisplayName = "Divine Tempering Stone",
 		unidentifiedResourceName = "브라디움",
-		unidentifiedDescriptionName = { "A stone that glows with a god's own fire.", "Refines gear to +10 at a Refiner. Drops from monsters of level 87 and up.", "Weight:^009900 1^000000" },
+		unidentifiedDescriptionName = { "A stone that glows with a god's own fire.", "Refines gear to +10 at the Artisan in any camp or a town Refiner. Drops from monsters of level 87 and up.", "Weight:^009900 1^000000" },
 		identifiedDisplayName = "Divine Tempering Stone",
 		identifiedResourceName = "브라디움",
-		identifiedDescriptionName = { "A stone that glows with a god's own fire.", "Refines gear to +10 at a Refiner. Drops from monsters of level 87 and up.", "Weight:^009900 1^000000" },
+		identifiedDescriptionName = { "A stone that glows with a god's own fire.", "Refines gear to +10 at the Artisan in any camp or a town Refiner. Drops from monsters of level 87 and up.", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -6542,7 +6542,7 @@ tbl_override = {
 			"Perfect Dodge +6",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 1 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6561,7 +6561,7 @@ tbl_override = {
 			"Max HP +400",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 2 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6580,7 +6580,7 @@ tbl_override = {
 			"HIT +12",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 3 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6600,7 +6600,7 @@ tbl_override = {
 			"Perfect Dodge +3",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 4 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6619,7 +6619,7 @@ tbl_override = {
 			"FLEE +12",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 5 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6638,7 +6638,7 @@ tbl_override = {
 			"ATK +30",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 6 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6657,7 +6657,7 @@ tbl_override = {
 			"Natural SP recovery +30%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 7 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6676,7 +6676,7 @@ tbl_override = {
 			"FLEE +12",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 8 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6695,7 +6695,7 @@ tbl_override = {
 			"ATK +20",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 9 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6715,7 +6715,7 @@ tbl_override = {
 			"10% chance to Poison the target on attack",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 10 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6734,7 +6734,7 @@ tbl_override = {
 			"MATK +8%",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 11 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6753,7 +6753,7 @@ tbl_override = {
 			"Max SP +150",
 			"Class:^6666CC Card^000000",
 			"Compound on:^6666CC Any equipment^000000",
-			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon or armor in the order of one of the Card Fuser\'s recipes (Hunter's Rest) to fuse it.",
+			"^B05A00Fusion card 12 of 12^000000: socket cards into a weapon or armor in the order of one of the Artisan\'s recipes (any camp) to fuse it.",
 			"Weight:^009900 1^000000"
 		},
 		slotCount = 0,
@@ -6833,7 +6833,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Baseball Cap",
 		identifiedResourceName = "야구모자",
-		identifiedDescriptionName = { "A well-worn cap that has seen a lot of innings. Sewn by the Hatter in Hunter's Rest.", "DEX +1, LUK +1", "Damage taken from ranged attacks, spells included, -5%", "Home run: a 2% chance on each weapon attack to gain Critical +30 for 5 seconds", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "A well-worn cap that has seen a lot of innings. Any camp's Artisan can sew one.", "DEX +1, LUK +1", "Damage taken from ranged attacks, spells included, -5%", "Home run: a 2% chance on each weapon attack to gain Critical +30 for 5 seconds", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 216,
 		costume = false
@@ -6844,7 +6844,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Bunny Band",
 		identifiedResourceName = "토끼머리띠",
-		identifiedDescriptionName = { "A hairband with a pair of floppy rabbit ears. Sewn by the Hatter in Hunter's Rest.", "LUK +2", "Perfect Dodge +3", "Carrots restore 100% more HP", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "A hairband with a pair of floppy rabbit ears. Any camp's Artisan can sew one.", "LUK +2", "Perfect Dodge +3", "Carrots restore 100% more HP", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 15,
 		costume = false
@@ -6855,7 +6855,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Kitty Band",
 		identifiedResourceName = "고양이머리띠",
-		identifiedDescriptionName = { "A hairband with a pair of pointed cat ears. Sewn by the Hatter in Hunter's Rest.", "AGI +1", "Critical +5", "Damage against Fish monsters +10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "A hairband with a pair of pointed cat ears. Any camp's Artisan can sew one.", "AGI +1", "Critical +5", "Damage against Fish monsters +10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 2,
 		costume = false
@@ -6866,7 +6866,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Renown Detective's Cap",
 		identifiedResourceName = "탐정모자",
-		identifiedDescriptionName = { "The cap of a famous detective. Nothing stays hidden for long. Sewn by the Hatter in Hunter's Rest.", "DEX +1", "HIT +5", "Reveals hidden and cloaked enemies", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 35^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "The cap of a famous detective. Nothing stays hidden for long. Any camp's Artisan can sew one.", "DEX +1", "HIT +5", "Reveals hidden and cloaked enemies", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 35^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 189,
 		costume = false
@@ -6877,7 +6877,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Cowboy Hat",
 		identifiedResourceName = "카우보이모자",
-		identifiedDescriptionName = { "A wide-brimmed hat that smells of dust and long rides. Sewn by the Hatter in Hunter's Rest.", "Ranged physical damage +3%", "ASPD +3%", "Damage against Brute monsters +5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "A wide-brimmed hat that smells of dust and long rides. Any camp's Artisan can sew one.", "Ranged physical damage +3%", "ASPD +3%", "Damage against Brute monsters +5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 159,
 		costume = false
@@ -6888,7 +6888,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Panda Hat",
 		identifiedResourceName = "팬더곰모자",
-		identifiedDescriptionName = { "A sleepy panda that never quite lets go of its bamboo. Sewn by the Hatter in Hunter's Rest.", "VIT +2", "Max HP +5%", "Bamboo snack: a 3% chance when hit to recover 3% of Max HP", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 80^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		identifiedDescriptionName = { "A sleepy panda that never quite lets go of its bamboo. Any camp's Artisan can sew one.", "VIT +2", "Max HP +5%", "Bamboo snack: a 3% chance when hit to recover 3% of Max HP", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 80^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 0,
 		ClassNum = 115,
 		costume = false
@@ -6899,7 +6899,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Wandering Minstrel Hat",
 		identifiedResourceName = "음유시인모자",
-		identifiedDescriptionName = { "A minstrel's hat that has heard a thousand songs on the road. Sewn by the Hatter in Hunter's Rest.", "INT +1, DEX +1", "Cast time -5%", "SP cost of skills -5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "A minstrel's hat that has heard a thousand songs on the road. Any camp's Artisan can sew one.", "INT +1, DEX +1", "Cast time -5%", "SP cost of skills -5%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 240,
 		costume = false
@@ -6910,7 +6910,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Sakkat",
 		identifiedResourceName = "삿갓",
-		identifiedDescriptionName = { "A woven reed hat worn by wandering poets, broad enough to keep off the rain. Sewn by the Hatter in Hunter's Rest.", "AGI +1", "FLEE +5", "Damage taken from Water attacks -10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All^000000" },
+		identifiedDescriptionName = { "A woven reed hat worn by wandering poets, broad enough to keep off the rain. Any camp's Artisan can sew one.", "AGI +1", "FLEE +5", "Damage taken from Water attacks -10%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 67,
 		costume = false
@@ -6921,7 +6921,7 @@ tbl_override = {
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Pirate Bandana",
 		identifiedResourceName = "해적두건",
-		identifiedDescriptionName = { "A bandana with a skull on it, the mark of a sea robber. Sewn by the Hatter in Hunter's Rest.", "STR +1", "Plunder: a 20% chance to loot 1 to 300 zeny from each monster you defeat", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
+		identifiedDescriptionName = { "A bandana with a skull on it, the mark of a sea robber. Any camp's Artisan can sew one.", "STR +1", "Plunder: a 20% chance to loot 1 to 300 zeny from each monster you defeat", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 0,
 		ClassNum = 74,
 		costume = false

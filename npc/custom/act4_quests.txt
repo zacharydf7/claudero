@@ -47,8 +47,8 @@ a4_camp,190,193,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
 		case 2:
 			mes "[Lantern Warden]";
 			mes "You will find everything the other camps have, around the waypoint. The Kafra, Healer and Job " +
-				"Master are right by it, the Tool Dealer, Shard Broker, Gambler and Camp Cook to the west, and the " +
-				"Artificer, Salvager and Card Fuser to the northeast. The Mastery Keeper, Collector and the other " +
+				"Master are right by it, the Tool Dealer, Gambler and Camp Cook to the west, and the Artisan to the " +
+				"northeast. The Mastery Keeper, Collector and the other " +
 				"keepers are to the north, and the Caravan Master, to the south, can take you to the other camps.";
 			next;
 			break;

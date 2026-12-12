@@ -1,6 +1,6 @@
 //===== Refiner ==============================================
-//= Replaces the official refiners, which are hidden, with a Refiner in each one's place, plus one by the crafters
-//= in every camp. Gear goes up to +10, and each level adds 10% of every bonus on a custom item (bonuses
+//= Replaces the official refiners, which are hidden, with a Refiner in each one's place, and refines for the Artisan
+//= (crafting.txt) in every camp. Gear goes up to +10, and each level adds 10% of every bonus on a custom item (bonuses
 //= that refining scales, pc_refine_scale in src/map/pc.cpp) on top of the usual ATK or DEF.
 //= Each try costs one Tempering Stone of the tier for the level it aims at, plus zeny that grows with that level. Up
 //= to +4 it can't fail. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it:
@@ -79,8 +79,10 @@ function	script	F_RefinedBonuses	{
 	close;
 }
 
-a1_camp,75,132,6	script	Refiner#camp	4_M_03,{
-	.@npc$ = "[Refiner]";
+-	script	Refiner#camp	-1,{
+OnTalk:
+	// Refiner#camp itself is only reached through the Artisan; the town Refiners are its duplicates.
+	.@npc$ = strnpcinfo(3) == "Refiner#camp" ? "[Artisan]" : "[Refiner]";
 	mes .@npc$;
 	mes "I refine gear up to +10. On top of the usual ATK or DEF, every level adds a tenth of an item's own bonuses,";
 	mes "so at +10 they're doubled.";
@@ -273,11 +275,6 @@ OnInit:
 		disablenpc .@official$[.@i];
 	end;
 }
-
-a2_camp,341,203,1	duplicate(Refiner#camp)	Refiner#a2	4_M_03
-a3_camp,164,92,3	duplicate(Refiner#camp)	Refiner#a3	4_M_03
-a4_camp,205,193,3	duplicate(Refiner#camp)	Refiner#a4	4_M_03
-a5_camp,106,163,6	duplicate(Refiner#camp)	Refiner#a5	4_M_03
 
 // In the official refiners' places, with their looks
 prt_in,63,60,0	duplicate(Refiner#camp)	Refiner#prt	4_M_03

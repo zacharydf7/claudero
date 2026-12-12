@@ -1,15 +1,47 @@
 //===== Crafting =============================================
-//= The Artificer in the starter camp spends crafting shards (db/import/item_db.yml, dropped by loot.txt) to add random
-//= bonuses (bonuses.txt) to an equipped item, in the spirit of Path of Exile 2's currencies (see DESIGN.md). An item is
-//= Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, up to 4. The Corruption Shard, like Path of
-//= Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused items: it writes a corruption
-//= (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which nothing else uses, and no shard
-//= changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot in the loot's armor
-//= (sockets.txt). The Salvager, below, breaks gear into Shard Dust that buys shards.
+//= The Artificer, one of the Artisan's jobs (below), spends crafting shards (db/import/item_db.yml, dropped by
+//= loot.txt) to add random bonuses (bonuses.txt) to an equipped item, in the spirit of Path of Exile 2's currencies
+//= (see DESIGN.md). An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or more, up to 4. The
+//= Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused
+//= items: it writes a corruption (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which
+//= nothing else uses, and no shard changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot
+//= in the loot's armor (sockets.txt). The Salvager, below, breaks gear into Shard Dust that buys shards.
 //============================================================
 
-a1_camp,80,136,2	script	Artificer#camp	63,{
-	mes "[Artificer]";
+// The Artisan in each camp does every gear job from one menu: shard crafting and salvaging (below), refining
+// (refiner.txt), card fusion (fusion.txt), selling shards for Marks (marks.txt) and sewing hats (hatter.txt).
+// Each job is a floating NPC that the Artisan hands the player to at its OnTalk label.
+-	script	Artisan	-1,{
+	mes "[Artisan]";
+	mes "Whatever your gear needs, I can do it here.";
+	next;
+	.@n = getarraysize(.Npc$);
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@menu$ += .Job$[.@i] + ":";
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == .@n)
+		close;
+	close2;
+	// doevent runs once this script ends.
+	doevent .Npc$[.@i] + "::OnTalk";
+	end;
+
+OnInit:
+	setarray .Npc$, "Artificer#camp", "Refiner#camp", "Salvager#camp", "Card Fuser#camp", "Shard Broker#camp",
+		"Hatter#camp";
+	setarray .Job$, "Craft with shards", "Refine gear", "Salvage gear for Shard Dust", "Fuse or pull cards",
+		"Sell shards for Marks", "Sew a hat";
+	end;
+}
+a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
+a2_camp,343,199,1	duplicate(Artisan)	Artisan#a2	4_M_JOB_BLACKSMITH
+a3_camp,153,92,3	duplicate(Artisan)	Artisan#a3	4_M_JOB_BLACKSMITH
+a4_camp,201,196,3	duplicate(Artisan)	Artisan#a4	4_M_JOB_BLACKSMITH
+a5_camp,110,167,2	duplicate(Artisan)	Artisan#a5	4_M_JOB_BLACKSMITH
+
+-	script	Artificer#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
 	mes "Shards wake the power sleeping in gear. Wear the piece you want me to work on, and bring the shards to spend.";
 	next;
 	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
@@ -23,7 +55,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 		.@menu$ += ":";
 	}
 	if (!.@equipped) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "You aren't wearing anything I can work on.";
 		close;
 	}
@@ -33,7 +65,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 	.@slot = .@slots[.@choice];
 	.@item = getequipid(.@slot);
 	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "That " + getequipname(.@slot) + " is corrupted. Nothing I do will change it now.";
 		close;
 	}
@@ -50,7 +82,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 	.@count = getarraysize(.@id);
 	.@rarity$ = .@count == 0 ? "Normal" : (.@count <= 2 ? "Magic" : "Rare");
 
-	mes "[Artificer]";
+	mes "[Artisan]";
 	mes "Your " + getequipname(.@slot) + " is " + .@rarity$ + ", with " + .@count + (.@count == 1 ? " bonus." : " bonuses.");
 	mes "Which shard should I use?";
 	next;
@@ -68,7 +100,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 	// the cap was 4 can have a fifth bonus, and can't be corrupted.
 	if (.@shard == 60007) {
 		if (getequiprandomoption(.@slot, 4, ROA_ID)) {
-			mes "[Artificer]";
+			mes "[Artisan]";
 			mes "That " + getequipname(.@slot) + " has no room left for corruption.";
 			close;
 		}
@@ -92,12 +124,12 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 		.@rule$ = "an item with bonuses";
 	}
 	if (!.@usable) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "A " + getitemname(.@shard) + " only works on " + .@rule$ + ".";
 		close;
 	}
 	if (countitem(.@shard) < 1) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "You don't have a " + getitemname(.@shard) + ".";
 		close;
 	}
@@ -112,7 +144,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 		setarray .@ord$, "1st", "2nd", "3rd", "4th", "5th";
 		for (.@i = 0; .@i < .@count; .@i++)
 			.@lockmenu$ += "Lock the " + .@ord$[.@i] + " bonus (" + .@value[.@i] + "):";
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "For " + callfunc("F_InsertComma", .@price) + " zeny I can lock one bonus so the shard leaves it alone. "
 			+ "Bonuses count from the top of the item's list. Each lock on this item doubles the price of the next.";
 		next;
@@ -121,7 +153,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 			close;
 		if (.@pick < .@count) {
 			if (Zeny < .@price) {
-				mes "[Artificer]";
+				mes "[Artisan]";
 				mes "You don't have " + callfunc("F_InsertComma", .@price) + " zeny.";
 				close;
 			}
@@ -129,7 +161,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 		}
 	}
 	if (getequipid(.@slot) != .@item) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
 		close;
 	}
@@ -159,7 +191,7 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 	for (.@i = 0; .@i < .@count; .@i++)
 		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], .@i == 0 ? .@locks : 0);
 	specialeffect2 EF_REFINEOK;
-	mes "[Artificer]";
+	mes "[Artisan]";
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
 	close;
 
@@ -167,18 +199,18 @@ a1_camp,80,136,2	script	Artificer#camp	63,{
 L_Socket:
 	.@next = callfunc("F_NextSocket", .@item);
 	if (!.@next) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "A " + getitemname(60008) + " opens a slot in armor that monsters drop, up to 3 in body armor and shields "
 			+ "and 2 in anything else. Your " + getequipname(.@slot) + " can't take another.";
 		close;
 	}
 	if (countitem(60008) < 1) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "You don't have a " + getitemname(60008) + ".";
 		close;
 	}
 	if (getequipid(.@slot) != .@item) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
 		close;
 	}
@@ -203,7 +235,7 @@ L_Socket:
 	if (.@alone)
 		equip .@next;
 	specialeffect2 EF_REFINEOK;
-	mes "[Artificer]";
+	mes "[Artisan]";
 	mes "Done. It has " + getitemslots(.@next) + (getitemslots(.@next) == 1 ? " slot" : " slots") + " now"
 		+ (.@alone ? "." : ". Put it back on when you're ready.");
 	close;
@@ -213,7 +245,7 @@ L_Socket:
 L_Special:
 	.@kind$ = .@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "fused item");
 	.@rolled = .@item < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item) != "";
-	mes "[Artificer]";
+	mes "[Artisan]";
 	mes "That's a " + .@kind$ + ". Its power is set, and most of my shards won't take to it"
 		+ (.@rolled ? ", but a " + getitemname(60005) + " can reroll its bonuses within their ranges." : ".")
 		+ " A " + getitemname(60007) + " takes to anything, though.";
@@ -224,14 +256,14 @@ L_Special:
 		close;
 	.@shard = .@shard == 1 ? 60005 : 60007;
 	if (countitem(.@shard) < 1) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "You don't have a " + getitemname(.@shard) + ".";
 		close;
 	}
 	if (.@shard == 60007)
 		goto L_Corrupt;
 	if (getequipid(.@slot) != .@item) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
 		close;
 	}
@@ -240,32 +272,32 @@ L_Special:
 	for (.@i = 0; .@i < .@count; .@i++)
 		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
 	specialeffect2 EF_REFINEOK;
-	mes "[Artificer]";
+	mes "[Artisan]";
 	mes "Done. Take a look.";
 	close;
 
 // The Corruption Shard: a warning first, since there's no going back.
 L_Corrupt:
 	if (countitem(60007) < 1) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "You don't have a " + getitemname(60007) + ".";
 		close;
 	}
-	mes "[Artificer]";
+	mes "[Artisan]";
 	mes "Corruption is a gamble. Your " + getequipname(.@slot) + " might come out stronger than any I could make, "
 		+ "come out cursed, or not change at all, and whatever happens, no shard will ever change it again.";
 	next;
 	if (select("Corrupt it:Never mind") == 2)
 		close;
 	if (getequipid(.@slot) != .@item) {
-		mes "[Artificer]";
+		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
 		close;
 	}
 	delitem 60007, 1;
 	.@outcome = callfunc("F_Corrupt", .@slot);
 	specialeffect2 .@outcome == 4 ? EF_CURSEATTACK : EF_REFINEOK;
-	mes "[Artificer]";
+	mes "[Artisan]";
 	switch (.@outcome) {
 	case 0: mes "It's corrupted, and... nothing. Well, that's corruption for you."; break;
 	case 1: mes "It's corrupted, and something dark has woken in it. Take a look."; break;
@@ -399,7 +431,8 @@ function	script	F_DustTrade	{
 // The Salvager breaks unwanted gear into Shard Dust and trades the dust for shards, so plain drops are worth picking
 // up. It only takes the loot's own gear (Loot's .Bases in loot.txt), never uniques or set items, and leaves anything
 // worn, marked as a favorite, refined, carded or rented. An item gives its tier (F_ItemTier) times 1 plus its bonuses.
-a1_camp,80,128,2	script	Salvager#camp	4_M_DWARF,{
+-	script	Salvager#camp	-1,{
+OnTalk:
 	// Salvaging a full inventory takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	// Loot's gear list and charms, read here rather than in OnInit, since NPCs don't run OnInit in file order.
@@ -413,7 +446,7 @@ a1_camp,80,128,2	script	Salvager#camp	4_M_DWARF,{
 		}
 		.BasesRead = .@bases > 0;
 	}
-	mes "[Salvager]";
+	mes "[Artisan]";
 	mes "I break gear down into Shard Dust, and trade dust for shards.";
 	mes "I leave alone anything you're wearing, have marked as a favorite, refined or put cards in.";
 	next;
@@ -449,7 +482,7 @@ a1_camp,80,128,2	script	Salvager#camp	4_M_DWARF,{
 		}
 		if (.@pass == 1)
 			break;
-		mes "[Salvager]";
+		mes "[Artisan]";
 		if (.@items == 0) {
 			mes "You aren't carrying anything like that I can salvage.";
 			close;
@@ -474,7 +507,7 @@ L_One:
 			+ ", " + .@yield + " dust):";
 	}
 	if (getarraysize(.@pick) == 0) {
-		mes "[Salvager]";
+		mes "[Artisan]";
 		mes "You aren't carrying anything I can salvage.";
 		close;
 	}
@@ -484,7 +517,7 @@ L_One:
 	.@id = @inventorylist_id[.@pick[.@choice]];
 	.@idx = @inventorylist_idx[.@pick[.@choice]];
 	.@dust = callsub(S_Yield, .@pick[.@choice]);
-	mes "[Salvager]";
+	mes "[Artisan]";
 	mes "Salvage your " + getitemname(.@id) + " for " + .@dust + " Shard Dust? There's no getting it back.";
 	next;
 	if (select("Salvage it:Never mind") == 2)
@@ -498,12 +531,12 @@ L_One:
 			close;
 		}
 	}
-	mes "[Salvager]";
+	mes "[Artisan]";
 	mes "Where did it go? Bring it back and we'll try again.";
 	close;
 
 L_Trade:
-	callfunc "F_DustTrade", "[Salvager]", .Shards, .ShardPrice, "shard";
+	callfunc "F_DustTrade", "[Artisan]", .Shards, .ShardPrice, "shard";
 	end;
 
 // Shard Dust that inventory entry <getarg(0)> (from getinventorylist) gives, or 0 if it can't be salvaged.
@@ -528,7 +561,7 @@ S_Bonuses:
 S_Give:
 	getitem .Dust, getarg(1);
 	specialeffect2 EF_REFINEOK;
-	mes "[Salvager]";
+	mes "[Artisan]";
 	mes "Done: " + getarg(0) + (getarg(0) == 1 ? " item" : " items") + " into " + getarg(1) + " Shard Dust. You have "
 		+ countitem(.Dust) + " now.";
 	return;

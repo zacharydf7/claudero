@@ -257,8 +257,4 @@ a2_camp,329,203,7	duplicate(Job Master)	Job Master#a2	123
 a2_camp,330,222,4	duplicate(Mastery Keeper)	Mastery Keeper#a2	4_M_SAGE_A
 a2_camp,335,220,4	duplicate(Collector)	Collector#a2	4_M_EINOLD
 a2_camp,323,206,6	duplicate(Tool Dealer#camp)	Tool Dealer#a2	53
-a2_camp,343,199,1	duplicate(Artificer#camp)	Artificer#a2	63
-a2_camp,348,199,1	duplicate(Salvager#camp)	Salvager#a2	4_M_DWARF
-a2_camp,346,203,2	duplicate(Card Fuser#camp)	Card Fuser#a2	4_M_JOB_BLACKSMITH
-a2_camp,319,202,6	duplicate(Shard Broker#camp)	Shard Broker#a2	4_M_HUMERCHANT
 a2_camp,319,210,6	duplicate(Gambler#camp)	Gambler#a2	4_M_ROGUE

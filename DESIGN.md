@@ -82,7 +82,8 @@ and exciting to see.
 - Charms, like Diablo 2's, are small items that only carry bonuses. They go in the six shadow gear slots, which
   pre-renewal leaves empty, so they add power without replacing gear: Fang (weapon, offense), Ward (shield, defense),
   Heart (armor, life), Stride (shoes, speed), Whisper (earring, spellcasting) and Star (pendant, fortune). Each has
-  its own bonus pool, drops in the monster's tier with 1 to 3 bonuses, and works with the Artificer and Salvager.
+  its own bonus pool, drops in the monster's tier with 1 to 3 bonuses, and the Artisan can use shards on it or salvage
+  it.
 - Unique charms, like Diablo 2's Annihilus or Gheed's Fortune, are uniques for the charm slots: a mechanic and
   rolled bonuses that sit next to whatever gear a build wears. Bloodlust charges on kill, Assumptio when hit, a
   Magnum Break pulse on kill, Second Wind at low HP, Lord of Vermilion off bolt spells and shards from kills, plus
@@ -110,7 +111,7 @@ Elites should feel like Diablo 2's champion and unique packs: a rare, tougher gr
 
 Marks give players agency over rare finds: a lucky shard can be traded toward something they choose.
 
-- Marks are the Cash Shop's currency, shared by an account's characters. The Shard Broker pays them for crafting
+- Marks are the Cash Shop's currency, shared by an account's characters. The Artisan in each camp pays them for crafting
   shards, one way, by rarity.
 - The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items.
 - The Gambler, like Diablo 2's gambling, sells a random unidentified item of a type the player picks. For Marks it's
@@ -127,7 +128,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
   should be worth having, even at the bottom of its range (no stat below +5), and a Rare rolls each value twice and
   keeps the better.
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
-  Results are random, but for zeny the Artificer can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
+  Results are random, but for zeny the Artisan can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,
   so the more a player chases one perfect piece, the more zeny it drains.
 - Shards are also the currency between players, so NPC shops don't buy them or Shard Dust.
@@ -137,24 +138,26 @@ random, so gear keeps improving between drops and there's a reason to keep every
   item's bonuses as "Corrupted", and no shard changes a corrupted item again.
 - Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
   gear with 1 bonus), green for rarer ones and red for the rarest.
-- For now the Artificer in the starter camp works on equipped items. A proper item window can come later.
-- The Salvager breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the dust
-  for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
+- One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, card fusion,
+  hat sewing and trading shards for Marks. Shard crafting works on equipped items for now; a proper item window can come
+  later.
+- The Artisan also breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the
+  dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
 
 ## Refining
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.
 
-- The Refiner in every camp, and in each town refiner's place, takes gear to +10. Each level adds 10% of every bonus
-  on a custom item (affixes, uniques' bonuses, set bonuses and their effects) on top of the usual ATK or DEF, so +10
-  doubles them. Proc chances stay the same; their effects scale. Cards keep their values.
+- The Artisan in every camp, and a Refiner in each town refiner's place, take gear to +10. Each level adds 10% of every
+  bonus on a custom item (affixes, uniques' bonuses, set bonuses and their effects) on top of the usual ATK or DEF, so
+  +10 doubles them. Proc chances stay the same; their effects scale. Cards keep their values.
 - Each try costs a Tempering Stone and zeny that grows with the level. The stone's tier, one for each act, follows the
   level aimed at: Rough to +4, then plain, Fine, Flawless and Divine, so the last levels wait for the late acts.
 - Up to +4 it can't fail. Past that the chance falls from 75% to 25%, and a failure breaks the item, so spare copies
   are worth keeping. A Warding Seal, mostly from elites and bosses, saves it: the item drops one level instead.
-- The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Refiner trades Shard Dust for
-  them.
-- The item tooltip always shows base values, so the Refiner and @refined list the gear's refined bonuses.
+- The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Artisan and the Refiners trade
+  Shard Dust for them.
+- The item tooltip always shows base values, so the Artisan, the Refiners and @refined list the gear's refined bonuses.
 
 ## Cards
 
@@ -173,18 +176,18 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 - Twelve common cards are fusion cards, numbered 1 to 12. They fit any equipment and still give their own bonuses.
   Only their own monsters drop them, as RO players expect, but more often than other cards: an extra chance on top
   of every card's 0.1% makes card 1 drop about once in 170 kills and card 12 once in 670. The top four are announced.
-- The Card Fuser turns a plain weapon or piece of armor of a recipe's family with its cards in order from the first
+- The Artisan turns a plain weapon or piece of armor of a recipe's family with its cards in order from the first
   slot into a named fused item: its own item with a stronger base's stats and sprite, the cards' bonuses and a bigger
-  one of its own. It keeps the refine. Fused items never drop, and the Artificer won't change them.
+  one of its own. It keeps the refine. Fused items never drop, and only a Corruption Shard changes them.
 - A weapon's family is its type; an armor piece's is where it's worn. Fused armor gives the same fusion cards a
   second use, with 3-card recipes for body armor and shields and 2-card ones for the rest, and its own bonuses lean
   on mechanics: Heal when hit, reflected spells, no knockback. deploy/fusion/build.py writes them from one list.
 - Cheap weapons have the most slots, so card fusion turns plain early bases into endgame-worthy weapons.
-- The Card Fuser also pulls cards out of worn gear for zeny, so a card can move on to better gear. Each card costs 5
+- The Artisan also pulls cards out of worn gear for zeny, so a card can move on to better gear. Each card costs 5
   times the square of the player's level. A quick pull crumbles the cards 15% of the time, and 10% of the time breaks
   the item but saves the cards; a safe pull costs four times as much and always works. It's a zeny sink.
 - The loot's armor has no slots, so the Socket Shard, like Path of Exile's Jeweller's Orb, opens one at a time at the
-  Artificer: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
+  Artisan: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
   bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per
   slot count, using the official one-slot item where there is one.
 
@@ -197,7 +200,7 @@ to the next, so a new player always knows where to go and never has to look up a
   to 86 and Act 5 to 99. Each level takes longer than the last, so the later acts cover fewer levels in about as much
   play.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
-  the Kafra, Healer, Job Master, shops, crafting and the Card Fuser in small groups around its fire, and
+  the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.
   Every exit a minimap marks leads somewhere, so the act has side ways too: Rotwood Den is a cave passage from Spore
   Hollow to Wolfrun Hills.
@@ -250,7 +253,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
   Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
-  Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
+  Each camp has one, by the Artisan, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
   its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay collectible. A rift opens
   onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5 has only seven, so its
@@ -342,7 +345,7 @@ to the next, so a new player always knows where to go and never has to look up a
   zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a
   feast gives +25% of both and also takes an Elunium or Oridecon. Prices and the stat and resist boosts grow with the
   act.
-- The Hatter in Act 1's camp (npc/custom/hatter.txt) sews favorite official headgear from monster drops plus zeny,
+- The Artisan in every camp (npc/custom/hatter.txt) sews favorite official headgear from monster drops plus zeny,
   each hat with a small bonus of its own and materials from one act: the Baseball Cap, Bunny Band, Kitty Band and
   Renown Detective's Cap from Act 1, the Cowboy Hat, Panda Hat and Wandering Minstrel Hat from Act 2, and the Sakkat
   and Pirate Bandana from Act 3. The Baseball Cap, for example, takes 30 Animal Skin, 50 Fluff, 20 Cobweb and 20,000
