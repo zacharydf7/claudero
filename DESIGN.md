@@ -574,7 +574,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Spider Egg Sacs that never move and hatch Grotto Spiders when hit, Pitcher Traps that never move and spit acid from
   range, and Grotto Miasmas that poison and curse. The Grotto Spiders now drop a card of their own instead of the
   official Giant Spider Card. The Pitcher Trap and Grotto Miasma cards are the grotto's chase cards, and the Grotto
-  Spider, Brood Crawler and Spider Egg Sac cards make the Broodkeeper set.
+  Spider, Brood Crawler and Spider Egg Sac cards make the Broodkeeper set. The grotto's monsters also drop Black
+  Eggshells, Silkfly Wings and Grotto Mandibles, which Arrow Crafting turns into Arrows of Shadow, Arrows of Wind and
+  Sharp Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

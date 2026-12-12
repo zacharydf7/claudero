@@ -1801,6 +1801,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Spider Grotto's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60114
+    AegisName: Black_Eggshell
+    Name: Black Eggshell
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60115
+    AegisName: Silkfly_Wing
+    Name: Silkfly Wing
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60116
+    AegisName: Grotto_Mandible
+    Name: Grotto Mandible
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

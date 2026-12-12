@@ -14502,6 +14502,8 @@ Body:
         Rate: 300
       - Item: Blade_
         Rate: 10
+      - Item: Black_Eggshell
+        Rate: 3000
       - Item: Brood_Crawler_Card
         Rate: 1
         StealProtected: true
@@ -14546,6 +14548,8 @@ Body:
         Rate: 300
       - Item: Steel
         Rate: 150
+      - Item: Silkfly_Wing
+        Rate: 3000
       - Item: Silkfly_Card
         Rate: 1
         StealProtected: true
@@ -14590,6 +14594,8 @@ Body:
         Rate: 2500
       - Item: Cursed_Lyre
         Rate: 5
+      - Item: Grotto_Mandible
+        Rate: 3000
       - Item: Grotto_Centipede_Card
         Rate: 1
         StealProtected: true
@@ -14634,6 +14640,8 @@ Body:
         Rate: 300
       - Item: Sprint_Ring
         Rate: 2
+      - Item: Silkfly_Wing
+        Rate: 1500
       - Item: Grotto_Hornet_Card
         Rate: 1
         StealProtected: true
@@ -14717,6 +14725,8 @@ Body:
         Rate: 1000
       - Item: Spiderweb
         Rate: 3000
+      - Item: Black_Eggshell
+        Rate: 1500
       - Item: Spider_Egg_Sac_Card
         Rate: 1
         StealProtected: true
@@ -14759,6 +14769,8 @@ Body:
         Rate: 150
       - Item: Mandragora_Cap
         Rate: 5
+      - Item: Grotto_Mandible
+        Rate: 1500
       - Item: Pitcher_Trap_Card
         Rate: 1
         StealProtected: true

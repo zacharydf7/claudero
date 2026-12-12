@@ -7890,6 +7890,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60114] = {
+		unidentifiedDisplayName = "Black Eggshell",
+		unidentifiedResourceName = "검은수정조각",
+		unidentifiedDescriptionName = { "A shard of black, glassy eggshell. Brood Crawlers carry pieces of it off, and Spider Egg Sacs shed it when they hatch.", "Arrow Crafting: 20 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Black Eggshell",
+		identifiedResourceName = "검은수정조각",
+		identifiedDescriptionName = { "A shard of black, glassy eggshell. Brood Crawlers carry pieces of it off, and Spider Egg Sacs shed it when they hatch.", "Arrow Crafting: 20 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60115] = {
+		unidentifiedDisplayName = "Silkfly Wing",
+		unidentifiedResourceName = "나방의날개",
+		unidentifiedDescriptionName = { "A wing stiff with silk. It still hums when the air moves. Grotto Hornets tear the wings off Silkflies.", "Arrow Crafting: 20 Arrows of Wind.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Silkfly Wing",
+		identifiedResourceName = "나방의날개",
+		identifiedDescriptionName = { "A wing stiff with silk. It still hums when the air moves. Grotto Hornets tear the wings off Silkflies.", "Arrow Crafting: 20 Arrows of Wind.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60116] = {
+		unidentifiedDisplayName = "Grotto Mandible",
+		unidentifiedResourceName = "개미의턱뼈",
+		unidentifiedDescriptionName = { "A Grotto Centipede's curved jaw, sharper than any knife the smiths sell. Pitcher Traps leave the jaws behind after a meal.", "Arrow Crafting: 20 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grotto Mandible",
+		identifiedResourceName = "개미의턱뼈",
+		identifiedDescriptionName = { "A Grotto Centipede's curved jaw, sharper than any knife the smiths sell. Pitcher Traps leave the jaws behind after a meal.", "Arrow Crafting: 20 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
