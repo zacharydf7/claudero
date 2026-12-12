@@ -1,4 +1,5 @@
-"""Writes socketed versions of the loot's armor, which the Artificer's Socket Shard turns a piece into one at a time.
+"""Writes socketed versions of the loot's armor and of uniques and set items. The Artificer's Socket Shard turns a piece
+into the next one, a slot at a time, and uniques and set items can also drop as one (F_RandomSlots in uniques.txt).
 
 An item's slot count comes from its entry in the item database, so each extra slot needs an item of its own. For
 every armor base in loot.txt's .Bases, this keeps the official one-slot version where there is one (Cotton Shirt [1]
@@ -7,7 +8,13 @@ is 2302) and otherwise writes a copy of the base with the slots changed, numbere
 - client-patch/SystemEN/itemInfo_C.lua: their client entries in tbl_custom, copied from the translation's;
 - npc/custom/sockets.txt: each piece's next step, which crafting.txt reads through F_NextSocket.
 
-Run it from anywhere after changing the bases or MAX_SLOTS: python deploy/sockets/build.py
+A unique's or set item's copies are its ID with the slot count after it (61001 with 2 slots is 610012), so they keep
+their IDs as items are added. Each names the item it was copied from as its Original, so the engine counts it as the
+original for sets and isequipped, and scripts look the original up through originalitem. Their item database entries
+and client entries are copied from the original's, between UNIQUE_DB_START and UNIQUE_DB_END and in tbl_custom.
+
+deploy/uniques/build.py runs it, so a new or changed unique or set item gets its copies. Run it from anywhere after
+changing the bases or MAX_SLOTS: python deploy/sockets/build.py
 """
 import re
 import sys
@@ -29,9 +36,15 @@ DB_START = '\n  # Socketed armor: '
 DB_END = '\n  # End of socketed armor.\n'
 INFO_START = '\t-- Socketed armor, written by deploy/sockets/build.py.\r\n'
 INFO_END = '\t-- End of socketed armor.\r\n'
+UNIQUES = range(61000, 63000)
+UNIQUE_DB_START = '\n  # Socketed uniques: '
+UNIQUE_DB_END = '\n  # End of socketed uniques.\n'
+UNIQUE_INFO_START = '\t-- Socketed uniques and set items, written by deploy/sockets/build.py.\r\n'
+UNIQUE_INFO_END = '\t-- End of socketed uniques and set items.\r\n'
 # The most slots a piece can reach, by where it's worn. Body armor and shields take the most cards, like Diablo 2's.
 MAX_SLOTS = {'Armor': 3, 'Left_Hand': 3, 'Head_Top': 2, 'Head_Mid': 2, 'Head_Low': 2, 'Garment': 2, 'Shoes': 2,
              'Both_Accessory': 2, 'Left_Accessory': 2, 'Right_Accessory': 2}
+MAX_WEAPON_SLOTS = 4
 
 
 def loot_bases():
@@ -60,6 +73,19 @@ def chains(equip):
     return out
 
 
+def unique_chains(custom):
+    """[(unique, [(slots, id, False)...])] for each unique and set item, its steps from one more slot than it has."""
+    out = []
+    for item_id, item in custom.items():
+        if item_id not in UNIQUES or item['Type'] not in ('Weapon', 'Armor'):
+            continue
+        most = MAX_WEAPON_SLOTS if item['Type'] == 'Weapon' else max(MAX_SLOTS[l] for l in item['Locations'])
+        steps = [(slots, item_id * 10 + slots, False) for slots in range(item.get('Slots', 0) + 1, most + 1)]
+        if steps:
+            out.append((item_id, steps))
+    return out
+
+
 class Literal(str):
     pass
 
@@ -68,43 +94,77 @@ yaml.SafeDumper.add_representer(Literal, lambda dumper, s: dumper.represent_scal
                                                                                     style='|'))
 
 
-def item_db_block(equip, built):
-    out = ['', '  # Socketed armor: the loot\'s armor bases with more slots, for the Socket Shard (npc/custom/sockets.txt).',
-           '  # Written by deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.']
-    for base, steps in built:
+def copies(items, chains, original):
+    """The item database lines of each chain's copies, named <AegisName>_S<slots>, naming their base as their Original
+    if <original>."""
+    out = []
+    for base, steps in chains:
         for slots, item_id, official in steps:
             if official:
                 continue
             item = {}
-            for key, value in equip[base].items():
+            for key, value in items[base].items():
                 if key == 'Locations':
                     item['Slots'] = slots
                 if key != 'Slots':
-                    item[key] = Literal(value) if key == 'Script' else value
-            item['Id'] = item_id
-            item['AegisName'] = '%s_S%d' % (equip[base]['AegisName'], slots)
-            item = {'Id': item.pop('Id'), 'AegisName': item.pop('AegisName'), **item}
+                    item[key] = Literal(value) if key in ('Script', 'OnEquipScript', 'OnUnequipScript') else value
+            head = {'Id': item_id, 'AegisName': '%s_S%d' % (items[base]['AegisName'], slots)}
+            if original:
+                head['Original'] = items[base]['AegisName']
+            item = {**head, **{key: value for key, value in item.items() if key not in ('Id', 'AegisName')}}
             dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
             out += ['  ' + line for line in dumped.rstrip('\n').split('\n')]
-    return '\n'.join(out) + DB_END
+    return out
+
+
+def item_db_block(equip, built):
+    out = ['', '  # Socketed armor: the loot\'s armor bases with more slots, for the Socket Shard (npc/custom/sockets.txt).',
+           '  # Written by deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.']
+    return '\n'.join(out + copies(equip, built, False)) + DB_END
+
+
+def unique_db_block(custom, chains):
+    out = ['', '  # Socketed uniques: uniques and set items with more slots, from the Socket Shard',
+           '  # (npc/custom/sockets.txt) or a drop (F_RandomSlots in npc/custom/uniques.txt). Written by',
+           '  # deploy/sockets/build.py; their client entries are in tbl_custom in itemInfo_C.lua.']
+    return '\n'.join(out + copies(custom, chains, True)) + UNIQUE_DB_END
+
+
+def client_entry(source, item_id):
+    """Item <item_id>'s entry in the client item info <source>, from its ID to its closing brace, with \\n line ends."""
+    entry = re.search(r'\n\t?\[%d\] = \{\r?\n.*?\r?\n\t\},' % item_id, source, re.S).group(0)
+    return entry.strip('\r\n\t').replace('\r\n', '\n')
+
+
+def entry_copies(entry, base, steps):
+    """Client entries for the copies in <steps>, copied from their base's <entry> with the slot count changed."""
+    out = []
+    for slots, item_id, is_official in steps:
+        if is_official:
+            continue
+        copy = re.sub(r'^\[%d\]' % base, '[%d]' % item_id, entry)
+        copy, count = re.subn(r'slotCount = \d+', 'slotCount = %d' % slots, copy)
+        assert count == 1
+        out.append('\t' + copy.replace('\n', '\r\n') + '\r\n')
+    return out
 
 
 def item_info_block(official, built, equip):
     out = [INFO_START]
     for base, steps in built:
-        entry = re.search(r'\n\t?\[%d\] = \{\r?\n.*?\r?\n\t\},' % base, official, re.S).group(0).strip('\r\n\t')
-        entry = entry.replace('\r\n', '\n')
+        entry = client_entry(official, base)
         if 'Gender' not in equip[base]:
             # The translation says "Female Only" or "Male Only" on some gear anyone can wear, such as the Wedding Veil.
             entry = re.sub(r'"Jobs:\^6666CC (?:Fe)?[Mm]ale Only",\s*"', '"Jobs:^6666CC ', entry)
-        for slots, item_id, is_official in steps:
-            if is_official:
-                continue
-            copy = re.sub(r'^\[%d\]' % base, '[%d]' % item_id, entry)
-            copy, count = re.subn(r'slotCount = \d+', 'slotCount = %d' % slots, copy)
-            assert count == 1
-            out.append('\t' + copy.replace('\n', '\r\n') + '\r\n')
+        out += entry_copies(entry, base, steps)
     return ''.join(out) + INFO_END
+
+
+def unique_info_block(info, chains):
+    out = [UNIQUE_INFO_START]
+    for base, steps in chains:
+        out += entry_copies(client_entry(info, base), base, steps)
+    return ''.join(out) + UNIQUE_INFO_END
 
 
 def sockets_script(built):
@@ -116,7 +176,8 @@ def sockets_script(built):
             previous = item_id
     lines = ['//===== Sockets ==============================================',
              '//= Written by deploy/sockets/build.py; change that, not this file. The Socket Shard (crafting.txt) turns a',
-             '//= piece of the loot\'s armor (loot.txt) into the version with one more slot: .From[i] into .To[i].',
+             '//= piece of the loot\'s armor (loot.txt), or a unique or set item, into the version with one more slot:',
+             '//= .From[i] into .To[i].',
              '//============================================================',
              '',
              '-\tscript\tSockets\t-1,{',
@@ -125,14 +186,23 @@ def sockets_script(built):
         values = [str(pair[column]) for pair in pairs]
         rows = [', '.join(values[i:i + 16]) for i in range(0, len(values), 16)]
         lines.append('\tsetarray %s, %s;' % (name, (',\n\t\t').join(rows)))
-    lines += ['\tfor (.@i = 0; .@i < getarraysize(.From); .@i++)', '\t\t.Next[.From[.@i]] = .To[.@i];', '\tend;', '}',
+    # Over a thousand steps is more loop jumps than one script run allows.
+    lines += ['\tfreeloop(1);', '\tfor (.@i = 0; .@i < getarraysize(.From); .@i++)', '\t\t.Next[.From[.@i]] = .To[.@i];',
+              '\tend;', '}',
               '',
               '// callfunc("F_NextSocket", <item>): the version of <item> with one more slot, or 0 if it has no room for',
-              '// another or isn\'t the loot\'s armor.',
+              '// another or isn\'t the loot\'s armor or a unique or set item.',
               'function\tscript\tF_NextSocket\t{',
               '\treturn getelementofarray(getvariableofnpc(.Next, "Sockets"), getarg(0));',
               '}', '']
     return '\n'.join(lines)
+
+
+def put_block(text, start, end, block, at):
+    """<text> with its block from <start> to <end> replaced by <block>, or <block> put at index <at> if it has none."""
+    if start in text:
+        return text[:text.index(start)] + block + text[text.index(end) + len(end):]
+    return text[:at] + block + text[at:]
 
 
 def main():
@@ -141,22 +211,24 @@ def main():
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
 
     text = ITEM_DB.read_text(encoding='utf-8')
-    if DB_START in text:
-        text = text[:text.index(DB_START)] + text[text.index(DB_END) + len(DB_END):]
-    text = text.rstrip('\n') + '\n' + item_db_block(equip, built)
+    custom = {item['Id']: item for item in yaml.safe_load(text)['Body']}
+    uniques = unique_chains(custom)
+    text = put_block(text, DB_START, DB_END, item_db_block(equip, built), len(text.rstrip('\n')))
+    text = put_block(text, UNIQUE_DB_START, UNIQUE_DB_END, unique_db_block(custom, uniques), len(text.rstrip('\n')))
     ITEM_DB.write_text(text, encoding='utf-8', newline='')
 
     info = ITEM_INFO.read_bytes().decode('cp949')
-    if INFO_START in info:
-        info = info[:info.index(INFO_START)] + info[info.index(INFO_END) + len(INFO_END):]
     end = info.index('}\r\n\r\n-- Table for Official Overrides')
-    info = info[:end] + item_info_block(official.decode('cp949'), built, equip) + info[end:]
+    info = put_block(info, INFO_START, INFO_END, item_info_block(official.decode('cp949'), built, equip), end)
+    end = info.index('}\r\n\r\n-- Table for Official Overrides')
+    info = put_block(info, UNIQUE_INFO_START, UNIQUE_INFO_END, unique_info_block(info, uniques), end)
     ITEM_INFO.write_bytes(info.encode('cp949'))
 
-    SOCKETS.write_text(sockets_script(built), encoding='utf-8', newline='\n')
+    SOCKETS.write_text(sockets_script(built + uniques), encoding='utf-8', newline='\n')
     new = sum(1 for _, steps in built for step in steps if not step[2])
-    print('%d armor bases, %d socketed versions written (%d official ones used)'
-          % (len(built), new, sum(len(steps) for _, steps in built) - new))
+    print('%d armor bases, %d socketed versions written (%d official ones used); %d uniques and set items, %d '
+          'socketed versions' % (len(built), new, sum(len(steps) for _, steps in built) - new, len(uniques),
+                                 sum(len(steps) for _, steps in uniques)))
 
 
 if __name__ == '__main__':

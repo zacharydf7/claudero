@@ -11981,7 +11981,7 @@ static int32 pc_checkcombo(map_session_data *sd, item_data *data) {
 					continue;
 
 				if (itemdb_type(id) != IT_CARD) {
-					if (sd->inventory_data[index]->nameid != id)
+					if (itemdb_original(sd->inventory_data[index]) != id)
 						continue;
 
 					if (j > 0) { // Check if this item not already used

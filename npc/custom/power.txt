@@ -3932,7 +3932,8 @@ function	script	F_Power	{
 	}
 	for (.@s = 0; .@s < .@n; .@s++) {
 		.@slot = .@slots[.@s];
-		.@id = getequipid(.@slot);
+		// A unique or set item with more card slots is a copy of it (sockets.txt).
+		.@id = originalitem(getequipid(.@slot));
 		.@p = getelementofarray(getvariableofnpc(.Item, "Power"), .@id);
 		.@refine = getequiprefinerycnt(.@slot);
 		if (.@refine) {

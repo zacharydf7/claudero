@@ -233,6 +233,12 @@ AliasName: Use the AegisName of another item which will be sent to the client in
 
 ---------------------------------------
 
+Original: The AegisName of the item this one is a copy of, with more card slots. Combos and the
+          isequipped script command count the copy as the original, and the originalitem script
+          command returns the original's ID. The original must come before the copy.
+
+---------------------------------------
+
 Flags: Different types of flags for an item.
 
 BuyingStore  - If the item is available to Buying Stores.

@@ -163,7 +163,8 @@ S_Match:
 	.@e = getarg(0);
 	.@id = @inventorylist_id[.@e];
 	.@type = getiteminfo(.@id, ITEMINFO_TYPE);
-	if (@inventorylist_equip[.@e] || (.@type != IT_WEAPON && .@type != IT_ARMOR) || (.@id >= 61000 && .@id < 64000)
+	.@base = originalitem(.@id);
+	if (@inventorylist_equip[.@e] || (.@type != IT_WEAPON && .@type != IT_ARMOR) || (.@base >= 61000 && .@base < 64000)
 		|| @inventorylist_option_id1[.@e] || @inventorylist_option_id5[.@e] || @inventorylist_card4[.@e])
 		return -1;
 	.@armor = .@type == IT_ARMOR;

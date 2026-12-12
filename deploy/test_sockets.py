@@ -1,0 +1,68 @@
+"""Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+import yaml
+
+DEPLOY = Path(__file__).resolve().parent
+sys.path.insert(0, str(DEPLOY))
+_spec = importlib.util.spec_from_file_location('sockets_build', DEPLOY / 'sockets' / 'build.py')
+sockets = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sockets)
+
+
+def item(item_id, kind, slots=0, *locations):
+    return {'Id': item_id, 'AegisName': 'Item_%d' % item_id, 'Type': kind, 'Slots': slots,
+            'Locations': {location: True for location in locations or ('Right_Hand',)}}
+
+
+class UniqueChainsTests(unittest.TestCase):
+    def test_unique_chains_should_number_copies_by_slot_count_when_given_weapon(self):
+        chains = sockets.unique_chains({61001: item(61001, 'Weapon', 2)})
+
+        self.assertEqual(chains, [(61001, [(3, 610013, False), (4, 610014, False)])])
+
+    def test_unique_chains_should_stop_at_three_slots_when_given_body_armor(self):
+        chains = sockets.unique_chains({62001: item(62001, 'Armor', 0, 'Armor')})
+
+        self.assertEqual([slots for slots, _, _ in chains[0][1]], [1, 2, 3])
+
+    def test_unique_chains_should_stop_at_two_slots_when_given_accessory(self):
+        chains = sockets.unique_chains({61002: item(61002, 'Armor', 1, 'Both_Accessory')})
+
+        self.assertEqual(chains, [(61002, [(2, 610022, False)])])
+
+    def test_unique_chains_should_skip_item_when_given_shadow_gear_full_weapon_or_other_item(self):
+        custom = {61003: item(61003, 'ShadowGear', 0, 'Shadow_Armor'), 61004: item(61004, 'Weapon', 4),
+                  60001: item(60001, 'Weapon')}
+
+        self.assertEqual(sockets.unique_chains(custom), [])
+
+
+class CopiesTests(unittest.TestCase):
+    def test_copies_should_name_original_after_aegis_name_when_given_unique(self):
+        lines = sockets.copies({61001: item(61001, 'Weapon', 3)}, [(61001, [(4, 610014, False)])], True)
+
+        self.assertEqual(lines[:3], ['  - Id: 610014', '    AegisName: Item_61001_S4', '    Original: Item_61001'])
+
+    def test_copies_should_leave_out_original_when_given_armor_base(self):
+        lines = sockets.copies({2301: item(2301, 'Armor', 0, 'Armor')}, [(2301, [(1, 65001, False)])], False)
+
+        self.assertFalse(any('Original' in line for line in lines))
+
+
+class SocketedUniquesTests(unittest.TestCase):
+    def test_item_db_should_have_every_unique_copy_when_called(self):
+        # deploy/uniques/build.py runs deploy/sockets/build.py, so a new unique or set piece gets its copies there.
+        custom = {entry['Id']: entry for entry in
+                  yaml.safe_load(sockets.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        for base, steps in sockets.unique_chains(custom):
+            for _, copy, _ in steps:
+                with self.subTest(copy=copy):
+                    self.assertEqual(custom.get(copy, {}).get('Original'), custom[base]['AegisName'])
+
+
+if __name__ == '__main__':
+    unittest.main()

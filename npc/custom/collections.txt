@@ -105,10 +105,12 @@ function	script	F_CollScan	{
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@id = @inventorylist_id[.@i];
-		if (@inventorylist_identify[.@i] && .@id >= $@CollFirst[0] && .@id < $@CollFirst[0] + .@uniques)
-			.@new += callfunc("F_CollLog", 0, .@id, getarg(0));
-		else if (@inventorylist_identify[.@i] && .@id >= $@CollSetFirst[0] && .@id < $@CollSetFirst[$@CollSets])
-			.@new += callfunc("F_CollLog", 1, .@id, getarg(0));
+		// A unique or set item with more card slots logs as itself (sockets.txt).
+		.@base = originalitem(.@id);
+		if (@inventorylist_identify[.@i] && .@base >= $@CollFirst[0] && .@base < $@CollFirst[0] + .@uniques)
+			.@new += callfunc("F_CollLog", 0, .@base, getarg(0));
+		else if (@inventorylist_identify[.@i] && .@base >= $@CollSetFirst[0] && .@base < $@CollSetFirst[$@CollSets])
+			.@new += callfunc("F_CollLog", 1, .@base, getarg(0));
 		// Forged, brewed and named items and pet eggs keep other data in their card slots.
 		.@check[0] = .@id;
 		.@checks = 1;

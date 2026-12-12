@@ -14813,6 +14813,21 @@ BUILDIN_FUNC(getitemslots)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/*==========================================
+ * Returns the item a copy with more card slots was made from (Original in the item database), or the ID given.
+ *------------------------------------------*/
+BUILDIN_FUNC(originalitem)
+{
+	int32 item_id = script_getnum(st, 2);
+	std::shared_ptr<item_data> i_data = item_db.find(item_id);
+
+	if (i_data == nullptr)
+		script_pushint(st, item_id);
+	else
+		script_pushint(st, itemdb_original(i_data));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // TODO: add matk here if needed/once we get rid of RENEWAL
 
 /*==========================================
@@ -16879,7 +16894,7 @@ BUILDIN_FUNC(isequipped)
 				continue;
 
 			if (itemdb_type(id) != IT_CARD) {
-				if (sd->inventory_data[index]->nameid != id)
+				if (itemdb_original(sd->inventory_data[index]) != id)
 					continue;
 				flag = 1;
 				break;
@@ -28354,6 +28369,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(warppartner,"sii"),
 	BUILDIN_DEF(getitemname,"v"),
 	BUILDIN_DEF(getitemslots,"i"),
+	BUILDIN_DEF(originalitem,"i"),
 	BUILDIN_DEF(makepet,"i"),
 	BUILDIN_DEF(getexp,"ii?"),
 	BUILDIN_DEF(getinventorylist,"?"),

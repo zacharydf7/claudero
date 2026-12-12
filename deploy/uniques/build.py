@@ -15,10 +15,14 @@ lowest level.
 Its sets go to the same files: after the hand-written sets in item_db.yml and itemInfo_C.lua, their full-set kills
 and timer labels in uniques.txt, their IDs in loot.txt's .SetItems and their entries in the Cash Shop's set tab.
 
+Then it runs deploy/sockets/build.py, which gives every unique and set piece, hand-written ones too, its copies with
+more card slots (#50); run deploy/power/build.py after it.
+
 Rerunning it replaces what it wrote before. Run it from anywhere after changing the spec:
 python deploy/uniques/build.py
 """
 import re
+import runpy
 import sys
 from pathlib import Path
 
@@ -704,6 +708,7 @@ def main():
     missing = write_doc()
     print('%d skill uniques and %d sets written; %d tracked skills have no unique yet'
           % (len(UNIQUES), len(SETS), missing))
+    runpy.run_path(str(ROOT / 'deploy/sockets/build.py'), run_name='__main__')
 
 
 if __name__ == '__main__':

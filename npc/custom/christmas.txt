@@ -534,8 +534,8 @@ function	script	F_XmasLoot	{
 	if (rand(1000000) < .@chance * getarg(3) / 100) {
 		.@unique = callfunc("F_XmasUnique");
 		callfunc "F_RollUnique", .@unique, .@id, .@value;
-		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param, true, .@owner,
-			max(1, .@chance / 100);
+		makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@id, .@value,
+			.@param, true, .@owner, max(1, .@chance / 100);
 	}
 	return;
 }

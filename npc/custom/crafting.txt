@@ -5,7 +5,8 @@
 //= Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused
 //= items: it writes a corruption (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which
 //= nothing else uses, and no shard changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot
-//= in the loot's armor (sockets.txt). The Salvager, below, breaks gear into Shard Dust that buys shards.
+//= in the loot's armor and in uniques and set items (sockets.txt). The Salvager, below, breaks gear into Shard Dust
+//= that buys shards.
 //============================================================
 
 // The Artisan in each camp does every gear job from one menu: shard crafting and salvaging (below), refining
@@ -64,12 +65,14 @@ OnTalk:
 		close;
 	.@slot = .@slots[.@choice];
 	.@item = getequipid(.@slot);
+	// A unique or set item with more card slots is a copy of it (sockets.txt).
+	.@base = originalitem(.@item);
 	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {
 		mes "[Artisan]";
 		mes "That " + getequipname(.@slot) + " is corrupted. Nothing I do will change it now.";
 		close;
 	}
-	if (.@item >= 61000 && .@item < 64000)
+	if (.@base >= 61000 && .@base < 64000)
 		goto L_Special;
 
 	// Bonuses fill the item's random option slots from the first.
@@ -195,13 +198,15 @@ OnTalk:
 	mes "Done. It has " + .@count + (.@count == 1 ? " bonus" : " bonuses") + " now. Take a look.";
 	close;
 
-// The Socket Shard: the loot's armor gets one more slot (sockets.txt), keeping its refine, cards and bonuses.
+// The Socket Shard: the loot's armor, or a unique or set item, gets one more slot (sockets.txt), keeping its refine,
+// cards and bonuses.
 L_Socket:
 	.@next = callfunc("F_NextSocket", .@item);
 	if (!.@next) {
 		mes "[Artisan]";
-		mes "A " + getitemname(60008) + " opens a slot in armor that monsters drop, up to 3 in body armor and shields "
-			+ "and 2 in anything else. Your " + getequipname(.@slot) + " can't take another.";
+		mes "A " + getitemname(60008) + " opens a slot in armor that monsters drop, and in uniques and set items: up "
+			+ "to 4 in a weapon, 3 in body armor and shields and 2 in anything else. Your " + getequipname(.@slot)
+			+ " can't take another.";
 		close;
 	}
 	if (countitem(60008) < 1) {
@@ -241,21 +246,26 @@ L_Socket:
 	close;
 
 // A unique's, set item's or fused item's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
-// their ranges (uniques.txt), each keeping the higher of its old and new value. A Corruption Shard takes to anything.
+// their ranges (uniques.txt), each keeping the higher of its old and new value, and a Socket Shard opens another card
+// slot in a unique or set item. A Corruption Shard takes to anything.
 L_Special:
-	.@kind$ = .@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "fused item");
-	.@rolled = .@item < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item) != "";
+	.@kind$ = .@base < 62000 ? "unique" : (.@base < 63000 ? "set item" : "fused item");
+	.@rolled = .@base < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base) != "";
+	.@socket = callfunc("F_NextSocket", .@item) != 0;
 	mes "[Artisan]";
 	mes "That's a " + .@kind$ + ". Its power is set, and most of my shards won't take to it"
 		+ (.@rolled ? ", but a " + getitemname(60005) + " can reroll its bonuses within their ranges, and none will"
 			+ " come out lower." : ".")
+		+ (.@socket ? " A " + getitemname(60008) + " can open another card slot in it." : "")
 		+ " A " + getitemname(60007) + " takes to anything, though.";
 	next;
-	.@shard = select((.@rolled ? "Use a " + getitemname(60005) + " (you have " + countitem(60005) + ")" : "")
-		+ ":Use a " + getitemname(60007) + " (you have " + countitem(60007) + "):Never mind");
-	if (.@shard == 3)
+	setarray .@shards, 60005, 60008, 60007;
+	.@pick = select((.@rolled ? "Use a " + getitemname(60005) + " (you have " + countitem(60005) + ")" : "") + ":"
+		+ (.@socket ? "Use a " + getitemname(60008) + " (you have " + countitem(60008) + ")" : "")
+		+ ":Use a " + getitemname(60007) + " (you have " + countitem(60007) + "):Never mind") - 1;
+	if (.@pick == 3)
 		close;
-	.@shard = .@shard == 1 ? 60005 : 60007;
+	.@shard = .@shards[.@pick];
 	if (countitem(.@shard) < 1) {
 		mes "[Artisan]";
 		mes "You don't have a " + getitemname(.@shard) + ".";
@@ -263,13 +273,15 @@ L_Special:
 	}
 	if (.@shard == 60007)
 		goto L_Corrupt;
+	if (.@shard == 60008)
+		goto L_Socket;
 	if (getequipid(.@slot) != .@item) {
 		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
 		close;
 	}
 	// A reroll can't raise a bonus already at the top of its range, so the shard isn't spent when all of them are.
-	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item), " ");
+	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base), " ");
 	.@count = getarraysize(.@range$) / 3;
 	for (.@i = 0; .@i < .@count; .@i++) {
 		if (getequiprandomoption(.@slot, .@i, ROA_ID) == atoi(.@range$[.@i * 3])
@@ -282,7 +294,7 @@ L_Special:
 		close;
 	}
 	delitem 60005, 1;
-	.@count = callfunc("F_RollUnique", .@item, .@id, .@value);
+	.@count = callfunc("F_RollUnique", .@base, .@id, .@value);
 	for (.@i = 0; .@i < .@count; .@i++) {
 		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i])
 			.@value[.@i] = max(.@value[.@i], getequiprandomoption(.@slot, .@i, ROA_VALUE));
@@ -337,7 +349,8 @@ function	script	F_IsCorrupted	{
 // the item's tier: a unique's or set item's is the tier of the monster level it drops from.
 function	script	F_Corrupt	{
 	.@slot = getarg(0);
-	.@item = getequipid(.@slot);
+	// A unique's or set item's tier and rolls are its own, whatever its card slots (sockets.txt).
+	.@item = originalitem(getequipid(.@slot));
 	for (.@i = 0; .@i < 4; .@i++) {
 		if (getequiprandomoption(.@slot, .@i, ROA_ID) == 0)
 			break;

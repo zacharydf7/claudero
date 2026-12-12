@@ -3479,6 +3479,7 @@ struct item_data
 	uint16 weapon_level;
 	uint16 armor_level;
 	t_itemid view_id;
+	t_itemid original; ///< The item this one is a copy of with more card slots (Original), or 0
 	uint16 elvmax; ///< Maximum level for this item
 #ifdef RENEWAL
 	uint32 matk;
@@ -3808,6 +3809,8 @@ std::shared_ptr<item_data> itemdb_exists(t_itemid nameid);
 #define itemdb_name(n) itemdb_search(n)->name.c_str()
 #define itemdb_ename(n) itemdb_search(n)->ename.c_str()
 #define itemdb_type(n) itemdb_search(n)->type
+/// The item a copy with more card slots was made from, or the item itself
+#define itemdb_original(data) ((data)->original ? (data)->original : (data)->nameid)
 #define itemdb_subtype(n) itemdb_search(n)->subtype
 #define itemdb_atk(n) itemdb_search(n)->atk
 #define itemdb_def(n) itemdb_search(n)->def

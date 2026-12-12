@@ -18,7 +18,8 @@ OnRollEquipped:
 		EQI_HEAD_MID, EQI_HEAD_LOW, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES,
 		EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L;
 	for (.@s = 0; .@s < getarraysize(.@slots); .@s++) {
-		.@item = getequipid(.@slots[.@s]);
+		// A socketed copy rolls as its unique (sockets.txt).
+		.@item = originalitem(getequipid(.@slots[.@s]));
 		// The script engine evaluates both sides of ||, and an empty slot's -1 isn't a valid index, so check the
 		// range first.
 		if (.@item < 61000 || .@item >= 62000)
@@ -44,15 +45,16 @@ OnRollInventory:
 	getinventorylist;
 	for (.@e = 0; .@e < @inventorylist_count; .@e++) {
 		.@item = @inventorylist_id[.@e];
-		if (.@item < 61000 || .@item >= 62000)
+		.@base = originalitem(.@item);
+		if (.@base < 61000 || .@base >= 62000)
 			continue;
-		if (.Rolls$[.@item] == "" || @inventorylist_option_id1[.@e] || @inventorylist_equip[.@e]
+		if (.Rolls$[.@base] == "" || @inventorylist_option_id1[.@e] || @inventorylist_equip[.@e]
 			|| @inventorylist_expire[.@e])
 			continue;
 		deletearray .@id;
 		deletearray .@value;
 		deletearray .@param;
-		callfunc "F_RollUnique", .@item, .@id, .@value;
+		callfunc "F_RollUnique", .@base, .@id, .@value;
 		delitemidx @inventorylist_idx[.@e], 1;
 		getitembound3 .@item, 1, @inventorylist_identify[.@e], @inventorylist_refine[.@e],
 			@inventorylist_attribute[.@e], @inventorylist_card1[.@e], @inventorylist_card2[.@e],
@@ -1064,6 +1066,22 @@ function	script	F_GetUnique	{
 	else
 		getitem2 getarg(0), 1, 0, 0, 0, 0, 0, 0, 0;
 	return;
+}
+
+// callfunc("F_RandomSlots", <item>): what a monster drops for a unique or set item: 1 time in 25 its copy with 2
+// more card slots, 4 times in 25 its copy with 1 more, and otherwise the item itself, never past the most the Socket
+// Shard could give it (sockets.txt).
+function	script	F_RandomSlots	{
+	.@item = getarg(0);
+	.@roll = rand(25);
+	.@more = .@roll == 0 ? 2 : (.@roll < 5 ? 1 : 0);
+	for (.@i = 0; .@i < .@more; .@i++) {
+		.@next = callfunc("F_NextSocket", .@item);
+		if (!.@next)
+			break;
+		.@item = .@next;
+	}
+	return .@item;
 }
 
 // F_UniqueCharge <unique>, <max>, <seconds>, "<name>": gives the attached player one more of the unique's charges, up

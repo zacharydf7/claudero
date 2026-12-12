@@ -3132,6 +3132,17 @@ Example:
 
 ---------------------------------------
 
+*originalitem(<item ID>)
+
+Returns the ID of the item that the given item is a copy of, with more card slots (Original in the
+item database), or the given ID itself if it isn't a copy.
+
+Example:
+
+	.@base = originalitem(getequipid(EQI_ARMOR));
+
+---------------------------------------
+
 *getiteminfo(<item ID>,<type>)
 *getiteminfo(<item name>,<type>)
 *getiteminfo(<aegis item name>,<type>)

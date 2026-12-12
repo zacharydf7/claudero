@@ -624,6 +624,26 @@ uint64 ItemDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			item->view_id = 0;
 	}
 
+	if (this->nodeExists(node, "Original")) {
+		std::string name;
+
+		if (!this->asString(node, "Original", name))
+			return 0;
+
+		std::shared_ptr<item_data> original = item_db.search_aegisname( name.c_str() );
+
+		if (original == nullptr) {
+			this->invalidWarning(node["Original"], "Unable to set the original because %s is an unknown item.\n",
+				name.c_str());
+			return 0;
+		}
+
+		item->original = itemdb_original(original);
+	} else {
+		if (!exists)
+			item->original = 0;
+	}
+
 	if (this->nodeExists(node, "Flags")) {
 		const auto& flagNode = node["Flags"];
 
@@ -3939,6 +3959,17 @@ void ComboDatabase::loadingFinished() {
 			if (it != nullptr)
 				it->combos.push_back(combo.second);
 		}
+	}
+
+	// A copy with more card slots completes the original's combos.
+	for (const auto &entry : item_db) {
+		if (entry.second->original == 0)
+			continue;
+
+		std::shared_ptr<item_data> original = item_db.find(entry.second->original);
+
+		if (original != nullptr)
+			entry.second->combos = original->combos;
 	}
 
 	TypesafeYamlDatabase::loadingFinished();

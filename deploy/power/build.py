@@ -142,7 +142,8 @@ def main():
     out = {'Item': {}, 'Scale': {}, 'Card': {}}
     for i, item in db.items():
         kind = item.get('Type')
-        if kind not in ('Weapon', 'Armor', 'Card', 'ShadowGear'):
+        # A copy with more card slots counts as its original (originalitem in power.txt).
+        if kind not in ('Weapon', 'Armor', 'Card', 'ShadowGear') or 'Original' in item:
             continue
         p = script_power(item.get('Script'), unknown)
         if kind == 'Card':

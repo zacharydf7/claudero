@@ -53,6 +53,11 @@ and exciting to see.
   trade-off like an element change or a drawback. A plain stat bonus isn't a unique; stats come on top, big enough to
   matter, since a stat point or two does little in RO. They roll within ranges, like Diablo 2's, so a second copy can
   still be an upgrade, and a Radiant Shard rerolls them, each keeping the higher of its old and new value.
+- Uniques and set items take cards too. When a monster drops one, it has one more card slot than usual 4 times in 25
+  and two more 1 time in 25. The Socket Shard opens more: up to 4 in a weapon, 3 in body armor and shields and 2 in
+  anything else. Each slot count is a copy of the item (deploy/sockets/build.py) that names it as its Original, so
+  sets and scripts count the copy as the item itself. deploy/uniques/build.py runs that build, so every unique and
+  set item, new ones too, gets its copies.
 - The level 1 uniques are for leveling, when a new character or an alt has no gear yet: each should make early
   progress faster or more fun (a key skill at max level, AoE, sustain without sitting, speed, experience), or make you
   want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few.
@@ -217,7 +222,8 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 - The loot's armor has no slots, so the Socket Shard, like Path of Exile's Jeweller's Orb, opens one at a time at the
   Artisan: up to 3 in body armor and shields and 2 in anything else, keeping the piece's refine, cards and
   bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per
-  slot count, using the official one-slot item where there is one.
+  slot count, using the official one-slot item where there is one. The Socket Shard opens slots in uniques and set
+  items too (see Loot).
 
 ## Power
 

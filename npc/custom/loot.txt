@@ -179,8 +179,8 @@ S_Roll:
 		deletearray .@uid;
 		deletearray .@uvalue;
 		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
-		makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner,
-			max(1, .@chance);
+		makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue,
+			.@uparam, true, .@owner, max(1, .@chance);
 		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
 	}
 
@@ -256,14 +256,15 @@ S_Roll:
 				deletearray .@uid;
 				deletearray .@uvalue;
 				callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
-				makeitem3 .@unique, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue, .@uparam, true, .@owner,
-					max(1, .@chance / 100);
+				makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid,
+					.@uvalue, .@uparam, true, .@owner, max(1, .@chance / 100);
 				callfunc "F_ChaseFound", .@unique, .@t, false;
 			}
 		}
 		if (.SetLow[.@t] && .@level >= .SetLow[.@t] && rand(1000000) < .@chance * .SetRate / 100) {
 			.@setitem = callfunc("F_ChaseItem", .@t, .@level, true);
-			makeitem2 .@setitem, 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner, max(1, .@chance / 100);
+			makeitem2 callfunc("F_RandomSlots", .@setitem), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, true, .@owner,
+				max(1, .@chance / 100);
 			callfunc "F_ChaseFound", .@setitem, .@t, true;
 		}
 	}
