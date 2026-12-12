@@ -792,6 +792,14 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Relic Keeper | Ashen Cathedral | Shield | DEF +2; Damage taken from Undead monsters -15%; Resistance to Stone +30% |
 | Censer Bearer (chase) | Ashen Cathedral | Weapon | ATK +20; Damage against Demon monsters +20%; Damage against Shadow monsters +10% |
 | Ashen Saint (chase) | Ashen Cathedral | Accessory | INT +3; Fire magic damage +15%; Max SP +5%; Magic attacks have a 5% chance to cast Fire Ball level 3 on the target |
+| Fallen Seraph | Damned City | Shield | DEF +2; Damage taken from Demon monsters -15%; Resistance to Silence +30% |
+| Pit Imp | Damned City | Headgear | Resistance to Confusion and Sleep +30%; DEX +2; Max SP +5% |
+| Damned Sellsword | Damned City | Armor | Max HP +5%; Resistance to Bleeding +30%; STR +2; VIT +1 |
+| Gate Hound | Damned City | Footgear | Max HP +5%; Damage taken from Fire attacks -15%; AGI +2 |
+| Hell's Jester | Damned City | Accessory | LUK +3; Perfect Dodge +4; Resistance to Curse +30%; Critical +5 |
+| Ash Duelist | Damned City | Garment | Perfect Dodge +4; DEX +3; Damage taken from melee attacks -10% |
+| Blood Countess (chase) | Damned City | Accessory | Physical attacks have a 10% chance to restore 5% of the damage dealt as HP; Attack speed +5%; STR +3; Damage against Demi-Human monsters +15% |
+| Hell Warden (chase) | Damned City | Weapon | ATK +20; Damage against large monsters +20%; Physical attacks have a 5% chance to Stun the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -831,6 +839,7 @@ cards and the bonus.
 | Mourning | Weeping Fields | Veiled Mourner, Weeping Widow, Grief Willow | Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10% |
 | Shore | Nameless Shore | Drowned Dead, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
 | Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |
+| Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
 
 ## Next
 

@@ -246,7 +246,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[308], 198, 195, 173; setarray $@StarSpotY[308], 272, 32, 213; $@StarSpots[77] = 3;
 	$@StarMaps$[39] = "a4_dun01"; $@StarNames$[39] = "Damned City F1";
 	$@StarRegion[39] = 4; $@StarHunt[39] = 500; $@StarTier[39] = 3;
-	$@StarMobs$[39] = " 31026 31028 1374 1219 ";
+	$@StarMobs$[39] = " 31026 31028 31366 31367 ";
 	$@StarChests[39] = 2;
 	setarray $@StarSpotX[312], 263, 41, 161, 220; setarray $@StarSpotY[312], 232, 25, 122, 40; $@StarSpots[78] = 4;
 	setarray $@StarSpotX[316], 261, 267, 276; setarray $@StarSpotY[316], 128, 59, 191; $@StarSpots[79] = 3;
@@ -265,13 +265,13 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[332], 243, 143, 223; setarray $@StarSpotY[332], 73, 185, 182; $@StarSpots[83] = 3;
 	$@StarMaps$[42] = "a4_dun02"; $@StarNames$[42] = "Damned City F2";
 	$@StarRegion[42] = 4; $@StarHunt[42] = 500; $@StarTier[42] = 3;
-	$@StarMobs$[42] = " 31028 1219 31026 1370 1374 ";
+	$@StarMobs$[42] = " 31028 31026 31368 31366 31370 ";
 	$@StarChests[42] = 2;
 	setarray $@StarSpotX[336], 121, 25, 230, 151; setarray $@StarSpotY[336], 118, 255, 184, 263; $@StarSpots[84] = 4;
 	setarray $@StarSpotX[340], 47, 96, 89; setarray $@StarSpotY[340], 160, 209, 267; $@StarSpots[85] = 3;
 	$@StarMaps$[43] = "a4_dun03"; $@StarNames$[43] = "Damned City F3";
 	$@StarRegion[43] = 4; $@StarHunt[43] = 500; $@StarTier[43] = 3;
-	$@StarMobs$[43] = " 1370 1219 31028 1268 ";
+	$@StarMobs$[43] = " 31369 31366 31367 31028 31371 ";
 	$@StarChests[43] = 2;
 	setarray $@StarSpotX[344], 80, 30, 163, 57; setarray $@StarSpotY[344], 264, 27, 126, 173; $@StarSpots[86] = 4;
 	setarray $@StarSpotX[348], 25, 25, 132; setarray $@StarSpotY[348], 229, 125, 274; $@StarSpots[87] = 3;

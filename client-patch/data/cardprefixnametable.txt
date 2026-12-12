@@ -1923,3 +1923,11 @@
 32090#Vigilant#
 32091#Censing#
 32092#Haloed#
+32093#Fallen#
+32094#Impish#
+32095#Mercenary#
+32096#Hounding#
+32097#Jesting#
+32098#Dueling#
+32099#Sanguine#
+32100#Warden#

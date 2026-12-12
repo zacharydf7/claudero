@@ -923,3 +923,16 @@ Body:
     Sprite: EVIL_DRUID
   - Mob: A4_ASHEN_SAINT
     Sprite: RAWREL
+  # The monsters of the Damned City (mob_db.yml).
+  - Mob: A4_DAMNED_SELLSWORD
+    Sprite: AGAV
+  - Mob: A4_GATE_HOUND
+    Sprite: HELL_POODLE
+  - Mob: A4_HELLS_JESTER
+    Sprite: JOKER
+  - Mob: A4_ASH_DUELIST
+    Sprite: ECHIO
+  - Mob: A4_BLOOD_COUNTESS
+    Sprite: LOLI_RURI
+  - Mob: A4_HELL_WARDEN
+    Sprite: ZAKUDAM

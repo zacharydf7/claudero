@@ -3649,7 +3649,7 @@ Body:
         Rate: 1000
       - Item: Carrot_Whip
         Rate: 20
-      - Item: Fake_Angel_Card
+      - Item: Fallen_Seraph_Card
         Rate: 1
         StealProtected: true
   - Id: 31027
@@ -3741,7 +3741,7 @@ Body:
         Rate: 10
       - Item: Ahlspiess
         Rate: 5
-      - Item: Mini_Demon_Card
+      - Item: Pit_Imp_Card
         Rate: 1
         StealProtected: true
   - Id: 31029
@@ -18205,5 +18205,272 @@ Body:
       - Item: Votive_Ash
         Rate: 1500
       - Item: Ashen_Saint_Card
+        Rate: 1
+        StealProtected: true
+  # Damned City (npc/custom/act4.txt): its own monsters for levels 80 to 85, dead sellswords, gate hounds,
+  # hell's jesters and ash duelists, and a rarer blood countess on the second floor and hell warden on the
+  # third (mob_avail.yml, mob_skill_db.txt), each with its own card. Fallen Seraphs and Pit Imps stay.
+  - Id: 31366
+    AegisName: A4_DAMNED_SELLSWORD
+    Name: Damned Sellsword
+    Level: 81
+    Hp: 30000
+    BaseExp: 9600
+    JobExp: 6000
+    Attack: 1250
+    Attack2: 1700
+    Defense: 15
+    MagicDefense: 35
+    Str: 1
+    Agi: 36
+    Vit: 30
+    Int: 146
+    Dex: 77
+    Luk: 17
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 768
+    AttackMotion: 360
+    ClientAttackMotion: 300
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Suspicious_Hat
+        Rate: 2500
+      - Item: Bloody_Rune
+        Rate: 4000
+      - Item: Holy_Arrow_Quiver
+        Rate: 50
+      - Item: High_Fashion_Sandals
+        Rate: 2
+      - Item: Memorize_Book
+        Rate: 1
+      - Item: Damned_Sellsword_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31367
+    AegisName: A4_GATE_HOUND
+    Name: Gate Hound
+    Level: 80
+    Hp: 29000
+    BaseExp: 9280
+    JobExp: 5800
+    Attack: 1200
+    Attack2: 1650
+    Defense: 35
+    MagicDefense: 20
+    Str: 6
+    Agi: 29
+    Vit: 16
+    Int: 6
+    Dex: 44
+    Luk: 11
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 824
+    AttackMotion: 432
+    ClientAttackMotion: 336
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Monster's_Feed
+        Rate: 5000
+      - Item: Animal's_Skin
+        Rate: 5500
+      - Item: Skel_Bone
+        Rate: 4500
+      - Item: Well_Dried_Bone
+        Rate: 20
+      - Item: Tooth_Blade
+        Rate: 10
+      - Item: Gate_Hound_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31368
+    AegisName: A4_HELLS_JESTER
+    Name: Hell's Jester
+    Level: 82
+    Hp: 31000
+    BaseExp: 9920
+    JobExp: 6200
+    Attack: 1250
+    Attack2: 1750
+    Defense: 10
+    MagicDefense: 35
+    Str: 1
+    Agi: 95
+    Vit: 68
+    Int: 108
+    Dex: 141
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 1364
+    AttackMotion: 864
+    ClientAttackMotion: 312
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Zargon
+        Rate: 2000
+      - Item: Yellow_Herb
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 100
+      - Item: Contracts_In_Shadow
+        Rate: 20
+      - Item: Katar_Of_Piercing_Wind
+        Rate: 1
+      - Item: Hells_Jester_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31369
+    AegisName: A4_ASH_DUELIST
+    Name: Ash Duelist
+    Level: 84
+    Hp: 32500
+    BaseExp: 10400
+    JobExp: 6500
+    Attack: 1300
+    Attack2: 1800
+    Defense: 33
+    MagicDefense: 11
+    Str: 90
+    Agi: 90
+    Vit: 63
+    Int: 43
+    Dex: 72
+    Luk: 68
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 768
+    AttackMotion: 360
+    ClientAttackMotion: 300
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Suspicious_Hat
+        Rate: 2500
+      - Item: Bloody_Rune
+        Rate: 4000
+      - Item: Beret
+        Rate: 20
+      - Item: Divine_Cloth
+        Rate: 20
+      - Item: Seed_Of_Yggdrasil
+        Rate: 10
+      - Item: Ash_Duelist_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31370
+    AegisName: A4_BLOOD_COUNTESS
+    Name: Blood Countess
+    Level: 84
+    Hp: 36000
+    BaseExp: 11520
+    JobExp: 7200
+    Attack: 1450
+    Attack2: 2000
+    Defense: 39
+    MagicDefense: 44
+    Str: 0
+    Agi: 78
+    Vit: 64
+    Int: 88
+    Dex: 96
+    Luk: 51
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 125
+    AttackDelay: 747
+    AttackMotion: 1632
+    ClientAttackMotion: 1440
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Bat_Cage
+        Rate: 5044
+      - Item: Striped_Socks
+        Rate: 3000
+      - Item: Black_Kitty_Doll
+        Rate: 800
+      - Item: Elunium
+        Rate: 100
+      - Item: Lunatic_Brooch
+        Rate: 5
+      - Item: Blood_Countess_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31371
+    AegisName: A4_HELL_WARDEN
+    Name: Hell Warden
+    Level: 85
+    Hp: 37000
+    BaseExp: 11840
+    JobExp: 7400
+    Attack: 1500
+    Attack2: 2050
+    Defense: 30
+    MagicDefense: 30
+    Str: 67
+    Agi: 67
+    Vit: 36
+    Int: 78
+    Dex: 83
+    Luk: 16
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 580
+    AttackMotion: 288
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Screw
+        Rate: 5000
+      - Item: Steel
+        Rate: 500
+      - Item: Oridecon
+        Rate: 200
+      - Item: Elunium
+        Rate: 200
+      - Item: Gate_Keeper
+        Rate: 5
+      - Item: Hell_Warden_Card
         Rate: 1
         StealProtected: true

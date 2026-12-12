@@ -751,6 +751,15 @@ to the next, so a new player always knows where to go and never has to look up a
   left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
   The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15
   Holy Arrows, 30 Sharp Arrows and 25 Stun Arrows.
+- The Damned City (levels 80 to 85) has monsters of its own beside the Fallen Seraphs and Pit Imps, and all of them have
+  cards. Fallen Seraphs strike with holy light and silence, and Pit Imps strike with fire and make their targets see
+  things. On every floor, Damned Sellswords strike twice and make wounds bleed. Gate Hounds (first and third floors)
+  bite with fire and provoke, Hell's Jesters (second) make their targets see things and curse them, and Ash Duelists
+  (third) land critical slashes and guard against arrows. Blood Countesses on the second floor and Hell Wardens on the
+  third spawn in smaller numbers and drop the city's chase cards. Blood Countesses drain blood, curse and blind; Hell
+  Wardens strike with fire, stun and swing Brandish Spear. The Fallen Seraph, Pit Imp and Damned Sellsword cards make
+  the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
+  so their cards keep a source.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

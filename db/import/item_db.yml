@@ -6686,6 +6686,123 @@ Body:
       bonus2 bMagicAtkEle,Ele_Fire,15;
       bonus bMaxSPrate,5;
       bonus5 bAutoSpell,"MG_FIREBALL",3,50,BF_MAGIC,1;
+  - Id: 32093
+    AegisName: Fallen_Seraph_Card
+    Name: Fallen Seraph Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubRace,RC_Demon,15;
+      bonus2 bResEff,Eff_Silence,3000;
+  - Id: 32094
+    AegisName: Pit_Imp_Card
+    Name: Pit Imp Card
+    Type: Card
+    Buy: 16200
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Confusion,3000; bonus2 bResEff,Eff_Sleep,3000;
+      bonus bDex,2;
+      bonus bMaxSPrate,5;
+  - Id: 32095
+    AegisName: Damned_Sellsword_Card
+    Name: Damned Sellsword Card
+    Type: Card
+    Buy: 16200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Bleeding,3000;
+      bonus bStr,2;
+      bonus bVit,1;
+  - Id: 32096
+    AegisName: Gate_Hound_Card
+    Name: Gate Hound Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bAgi,2;
+  - Id: 32097
+    AegisName: Hells_Jester_Card
+    Name: Hell's Jester Card
+    Type: Card
+    Buy: 16400
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bFlee2,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bCritical,5;
+  - Id: 32098
+    AegisName: Ash_Duelist_Card
+    Name: Ash Duelist Card
+    Type: Card
+    Buy: 16800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee2,4;
+      bonus bDex,3;
+      bonus bNearAtkDef,10;
+  - Id: 32099
+    AegisName: Blood_Countess_Card
+    Name: Blood Countess Card
+    Type: Card
+    Buy: 16800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bHPDrainRate,100,5;
+      bonus bAspdRate,5;
+      bonus bStr,3;
+      bonus2 bAddRace,RC_DemiHuman,15;
+  - Id: 32100
+    AegisName: Hell_Warden_Card
+    Name: Hell Warden Card
+    Type: Card
+    Buy: 17000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddSize,Size_Large,20;
+      bonus2 bAddEff,Eff_Stun,500;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
