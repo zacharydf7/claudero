@@ -30,6 +30,8 @@ deploy/render-config.sh
 [ "$before" = "$(cat deploy/generated/*.txt | sha256sum)" ] || restart=1
 (set -a; . deploy/.env; set +a; python3 -I deploy/build-patch.py)
 mkdir -p /srv/claudero/downloads
+# The portal mounts this folder, so it has to exist before `up` creates the portal container.
+mkdir -p deploy/generated/updates
 
 # Rebuilding an image gives it a new ID even when nothing changed, and `up` then recreates every container using
 # it (disconnecting players), so only rebuild the images whose inputs changed.
@@ -58,4 +60,11 @@ if [ "$restart" = 1 ]; then
     dc restart login char web
     dc start map
 fi
+# What the portal's Updates page shows, written once the deploy succeeded. Each file is replaced in one rename, so the
+# portal never reads half of one.
+updates=deploy/generated/updates
+git log -20 --format='%cI%x09%s' HEAD >"$updates/released.tsv.tmp"
+mv "$updates/released.tsv.tmp" "$updates/released.tsv"
+cp ROADMAP.md "$updates/ROADMAP.md.tmp"
+mv "$updates/ROADMAP.md.tmp" "$updates/ROADMAP.md"
 echo ">> Deployed $(git log -1 --format='%h %s')"

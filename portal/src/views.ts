@@ -6,6 +6,7 @@ import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } f
 import { jobName } from "./jobs.ts";
 import type { ServerState } from "./probe.ts";
 import type { OnlineCharacter } from "./store.ts";
+import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
   :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e3e6eb;
@@ -106,7 +107,8 @@ export function layout(serverName: string, title: string, userid: string | null,
   <header>
     <a class="name" href="/">${serverName}</a>
     ${userid
-      ? html`<a href="/download">Download</a>
+      ? html`<a href="/updates">Updates</a>
+        <a href="/download">Download</a>
         <a href="/account">${userid}</a>
         <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
       : ""}
@@ -295,6 +297,42 @@ export function downloadPage(serverName: string, files: DownloadFile[]) {
     <p>Alternatively, run <strong>Setup.exe</strong> and play full screen at a lower resolution. Setup is in Korean:
       해상도 is the resolution, the first checkbox under it is full screen, and the leftmost button at the bottom is
       OK.</p>
+  </div>`;
+}
+
+const NOTHING_RECORDED = html`<p class="muted">Nothing recorded yet.</p>`;
+
+function roadmapCard(title: string, lines: string[]) {
+  return html`<div class="card">
+    <h2>${title}</h2>
+    ${lines.length
+      ? html`<ul>${lines.map((line) => html`<li>${splitIssueReferences(line).map((part) =>
+          typeof part === "number" ? html`<a href="/issues/${part}">#${part}</a>` : part)}</li>`)}</ul>`
+      : NOTHING_RECORDED}
+  </div>`;
+}
+
+export function updatesPage({ released, roadmap }: Updates, waiting: Issue[]) {
+  return html`<div class="card">
+    <h1>Recently released</h1>
+    ${released.length
+      ? html`<ul class="issues">${released.map((release) => html`<li>
+          <div>${release.subject}</div>
+          <div class="muted">${time(release.date)}</div>
+        </li>`)}</ul>`
+      : NOTHING_RECORDED}
+  </div>
+  ${roadmapCard("In progress", roadmap.inProgress)}
+  ${roadmapCard("Next", roadmap.next)}
+  <div class="card">
+    <h2>${statusLabel("awaiting_feedback")}</h2>
+    <p class="muted">Board items waiting on an answer from the player who posted them.</p>
+    ${waiting.length
+      ? html`<ul class="issues">${waiting.map((issue) => html`<li>
+          <div class="row">${kindPill(issue.kind)}<a href="/issues/${issue.id}">${issue.title}</a></div>
+          <div class="muted">#${issue.id} · ${issue.authorName} · updated ${time(issue.updatedAt)}</div>
+        </li>`)}</ul>`
+      : html`<p class="muted">Nothing is awaiting feedback.</p>`}
   </div>`;
 }
 

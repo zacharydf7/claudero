@@ -11,8 +11,9 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
+import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, boardPage, downloadPage, issuePage, layout, loginPage, messagePage, newIssuePage,
+  accountPage, boardPage, downloadPage, issuePage, layout, loginPage, messagePage, newIssuePage, updatesPage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -20,6 +21,8 @@ export interface AppOptions {
   probe: Probe;
   /** The files Caddy serves under /downloads/ to signed-in players. */
   listDownloads: ListDownloads;
+  /** The recent releases and roadmap that deploy/update.sh writes on each deploy. */
+  readUpdates: ReadUpdates;
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -35,7 +38,7 @@ type Env = { Variables: { account: Account } };
 const SESSION_COOKIE = "session";
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, serverName, secret } = options;
+  const { store, probe, listDownloads, readUpdates, serverName, secret } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -96,6 +99,11 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/auth/check", (c) => c.body(null, 204));
 
   app.get("/download", async (c) => page(c, "Download", downloadPage(serverName, await listDownloads())));
+
+  app.get("/updates", async (c) => {
+    const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
+    return page(c, "Updates", updatesPage(updates, issues.filter((issue) => issue.status === "awaiting_feedback")));
+  });
 
   app.get("/", async (c) => {
     const [issues, servers, online] = await Promise.all([store.listIssues(), probe(), store.onlineCharacters()]);

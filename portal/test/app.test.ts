@@ -1,18 +1,23 @@
 import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
+import { updatesReader } from "../src/updates.ts";
 import { MemoryStore } from "./memoryStore.ts";
 
 const ORIGIN = "https://portal.test";
 
-function setup() {
+function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
   const store = new MemoryStore();
   store.addAccount("zach", "correct-horse");
   const app = createApp({
     store,
     probe: async () => [{ name: "Login", up: true }, { name: "Map", up: false }],
     listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
+    readUpdates: updatesReader(updatesDirectory),
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -150,6 +155,48 @@ test("downloadPage_ShouldListFilesAndInstructions_WhenSignedIn", async () => {
   assert.match(body, /Add an exclusion/);
   assert.match(body, /Fixing a missing game/);
   assert.match(body, /Override high DPI scaling behavior/);
+});
+
+test("updatesPage_ShouldShowReleasesRoadmapAndWaitingItems_WhenFilesExist", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "updates-"));
+  try {
+    await writeFile(join(directory, "released.tsv"),
+      "2026-12-11T23:35:26-05:00\tAdd a Christmas <Present>\n2026-12-10T09:00:00-05:00\tFix the Act 1 camp\n");
+    await writeFile(join(directory, "ROADMAP.md"),
+      "# Roadmap\n\n## In progress\n\n- Act cards (#22)\n\n## Next\n\n- Combat shrines (#44)\n");
+    const { get, post, signIn } = setup(directory);
+    const cookie = await signIn();
+    await post("/issues", { kind: "bug", title: "Poring bites" }, cookie);
+    await post("/issues/1/comments", { body: "Fixed, please check", status: "awaiting_feedback" }, cookie);
+    await post("/issues", { kind: "feature", title: "Still open" }, cookie);
+
+    const body = await (await get("/updates", cookie)).text();
+    assert.match(body, /<a href="\/updates">Updates<\/a>/);
+    assert.match(body,
+      /Add a Christmas &lt;Present&gt;<\/div>\s*<div class="muted"><time datetime="2026-12-12T04:35:26.000Z">/);
+    assert.ok(body.indexOf("Add a Christmas") < body.indexOf("Fix the Act 1 camp"));
+    assert.match(body, /<h2>In progress<\/h2>\s*<ul><li>Act cards \(<a href="\/issues\/22">#22<\/a>\)<\/li><\/ul>/);
+    assert.match(body, /<h2>Next<\/h2>\s*<ul><li>Combat shrines \(<a href="\/issues\/44">#44<\/a>\)<\/li><\/ul>/);
+    assert.match(body, /<a href="\/issues\/1">Poring bites<\/a>/);
+    assert.doesNotMatch(body, /Still open/);
+    assert.doesNotMatch(body, /Nothing recorded yet/);
+  } finally {
+    await rm(directory, { recursive: true });
+  }
+});
+
+test("updatesPage_ShouldShowFallbacks_WhenFilesAreMissing", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/updates", await signIn())).text();
+  assert.equal(body.match(/Nothing recorded yet\./g)?.length, 3);
+  assert.match(body, /Nothing is awaiting feedback\./);
+});
+
+test("updatesPage_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  const response = await get("/updates");
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/login");
 });
 
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);

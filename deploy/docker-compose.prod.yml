@@ -55,8 +55,12 @@ services:
             SERVER_NAME: ${SERVER_NAME:?}
             PUBLIC_ORIGIN: "https://${PORTAL_HOST:?}"
             DOWNLOADS_DIR: /downloads
+            UPDATES_DIR: /updates
         volumes:
             - "/srv/claudero/downloads:/downloads:ro"
+            # deploy/update.sh replaces these files by renaming new copies over them; a file mount would keep showing
+            # the old copy, so mount the folder.
+            - "../../deploy/generated/updates:/updates:ro"
         depends_on:
             - db
         restart: unless-stopped

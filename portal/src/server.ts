@@ -4,6 +4,7 @@ import { createApp } from "./app.ts";
 import { directoryListing } from "./downloads.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 import { tcpProbe } from "./probe.ts";
+import { updatesReader } from "./updates.ts";
 
 const secret = process.env.PORTAL_SECRET ?? "";
 if (secret.length < 32) throw new Error("Set PORTAL_SECRET to a random string of at least 32 characters.");
@@ -26,6 +27,7 @@ const app = createApp({
   store,
   probe: tcpProbe(process.env),
   listDownloads: directoryListing(process.env.DOWNLOADS_DIR ?? "/downloads"),
+  readUpdates: updatesReader(process.env.UPDATES_DIR ?? "/updates"),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

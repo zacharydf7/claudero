@@ -1,7 +1,7 @@
 export const KINDS = ["bug", "feature"] as const;
 export type Kind = (typeof KINDS)[number];
 
-/** Board statuses in workflow order. "awaiting_feedback" means a fix is live and waits for a player to confirm it. */
+/** Board statuses in workflow order. "awaiting_feedback" means an item waits on an answer from its owner. */
 export const STATUSES = ["open", "in_progress", "awaiting_feedback", "done", "wont_fix"] as const;
 export type Status = (typeof STATUSES)[number];
 
