@@ -2682,6 +2682,8 @@ Body:
         Rate: 60
       - Item: Yellow_Herb
         Rate: 300
+      - Item: Tarnished_Silver
+        Rate: 1500
       - Item: Tomb_Hopper_Card
         Rate: 1
         StealProtected: true
@@ -2726,6 +2728,8 @@ Body:
         Rate: 900
       - Item: Old_Portrait
         Rate: 30
+      - Item: Mourning_Veil
+        Rate: 800
       - Item: Drowned_Prisoner_Card
         Rate: 1
         StealProtected: true
@@ -2769,6 +2773,8 @@ Body:
         Rate: 150
       - Item: Worn_Out_Scroll
         Rate: 60
+      - Item: Mourning_Veil
+        Rate: 1500
       - Item: Funeral_Puppet_Card
         Rate: 1
         StealProtected: true
@@ -2813,6 +2819,8 @@ Body:
         Rate: 400
       - Item: Old_Card_Album
         Rate: 5
+      - Item: Moonstone_Chip
+        Rate: 2500
       - Item: Moonstone_Sentinel_Card
         Rate: 1
         StealProtected: true
@@ -2857,6 +2865,8 @@ Body:
         Rate: 300
       - Item: Moon_Cake
         Rate: 200
+      - Item: Mourning_Veil
+        Rate: 1500
       - Item: Moon_Acolyte_Card
         Rate: 1
         StealProtected: true
@@ -2901,6 +2911,8 @@ Body:
         Rate: 800
       - Item: Oridecon_Stone
         Rate: 50
+      - Item: Tarnished_Silver
+        Rate: 1500
       - Item: Chained_Mourner_Card
         Rate: 1
         StealProtected: true
@@ -2945,6 +2957,8 @@ Body:
         Rate: 900
       - Item: Moon_Cake
         Rate: 300
+      - Item: Foxfire_Ember
+        Rate: 1200
       - Item: Moon_Fox_Card
         Rate: 1
         StealProtected: true
@@ -2989,6 +3003,8 @@ Body:
         Rate: 110
       - Item: Blue_Herb
         Rate: 200
+      - Item: Foxfire_Ember
+        Rate: 2000
       - Item: Foxfire_Card
         Rate: 1
         StealProtected: true
@@ -5627,6 +5643,8 @@ Body:
         Rate: 300
       - Item: Old_Portrait
         Rate: 40
+      - Item: Lacquer_Shard
+        Rate: 2000
       - Item: Masked_Dancer_Card
         Rate: 1
         StealProtected: true
@@ -5670,6 +5688,8 @@ Body:
       - Item: Elunium_Stone
         Rate: 90
       - Item: Yellow_Herb
+        Rate: 1000
+      - Item: Tarnished_Silver
         Rate: 1000
       - Item: Ladys_Sworn_Card
         Rate: 1

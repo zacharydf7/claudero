@@ -108,3 +108,23 @@ Body:
     Make:
       - Item: Sleep_Arrow
         Amount: 20
+  - Source: Tarnished_Silver
+    Make:
+      - Item: Silver_Arrow
+        Amount: 15
+  - Source: Mourning_Veil
+    Make:
+      - Item: Curse_Arrow
+        Amount: 10
+  - Source: Moonstone_Chip
+    Make:
+      - Item: Crystal_Arrow
+        Amount: 5
+  - Source: Foxfire_Ember
+    Make:
+      - Item: Fire_Arrow
+        Amount: 10
+  - Source: Lacquer_Shard
+    Make:
+      - Item: Sleep_Arrow
+        Amount: 5

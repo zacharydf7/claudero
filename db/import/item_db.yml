@@ -1435,6 +1435,47 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Moonlit Hollows' crypt and court materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60070
+    AegisName: Tarnished_Silver
+    Name: Tarnished Silver
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60071
+    AegisName: Mourning_Veil
+    Name: Mourning Veil
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60072
+    AegisName: Moonstone_Chip
+    Name: Moonstone Chip
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60073
+    AegisName: Foxfire_Ember
+    Name: Foxfire Ember
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60074
+    AegisName: Lacquer_Shard
+    Name: Lacquer Shard
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

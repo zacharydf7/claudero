@@ -6394,6 +6394,61 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60070] = {
+		unidentifiedDisplayName = "Tarnished Silver",
+		unidentifiedResourceName = "은장식",
+		unidentifiedDescriptionName = { "A blackened silver clasp from a court burial, still fine under the tarnish.", "Arrow Crafting: 15 Silver Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tarnished Silver",
+		identifiedResourceName = "은장식",
+		identifiedDescriptionName = { "A blackened silver clasp from a court burial, still fine under the tarnish.", "Arrow Crafting: 15 Silver Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60071] = {
+		unidentifiedDisplayName = "Mourning Veil",
+		unidentifiedResourceName = "면사포",
+		unidentifiedDescriptionName = { "A scrap of black funeral gauze that never quite dries.", "Arrow Crafting: 10 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mourning Veil",
+		identifiedResourceName = "면사포",
+		identifiedDescriptionName = { "A scrap of black funeral gauze that never quite dries.", "Arrow Crafting: 10 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60072] = {
+		unidentifiedDisplayName = "Moonstone Chip",
+		unidentifiedResourceName = "월석",
+		unidentifiedDescriptionName = { "A pale chip of a Moonstone Sentinel, cold to the touch and faintly glowing.", "Arrow Crafting: 5 Crystal Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Moonstone Chip",
+		identifiedResourceName = "월석",
+		identifiedDescriptionName = { "A pale chip of a Moonstone Sentinel, cold to the touch and faintly glowing.", "Arrow Crafting: 5 Crystal Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60073] = {
+		unidentifiedDisplayName = "Foxfire Ember",
+		unidentifiedResourceName = "불씨",
+		unidentifiedDescriptionName = { "A blue-white ember that burns without wood and never quite goes out.", "Arrow Crafting: 10 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foxfire Ember",
+		identifiedResourceName = "불씨",
+		identifiedDescriptionName = { "A blue-white ember that burns without wood and never quite goes out.", "Arrow Crafting: 10 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60074] = {
+		unidentifiedDisplayName = "Lacquer Shard",
+		unidentifiedResourceName = "가면",
+		unidentifiedDescriptionName = { "A glossy red shard of a dancer's mask, painted with a sleeping eye.", "Arrow Crafting: 5 Sleep Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lacquer Shard",
+		identifiedResourceName = "가면",
+		identifiedDescriptionName = { "A glossy red shard of a dancer's mask, painted with a sleeping eye.", "Arrow Crafting: 5 Sleep Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

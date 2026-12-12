@@ -291,7 +291,9 @@ to the next, so a new player always knows where to go and never has to look up a
   that silence casters; and Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4
   (levels 32 to 36) has her Moon Foxes, which come to each other's aid; Foxfires that cast Fire Bolt; Masked Dancers
   that put their prey to sleep; and her dead knights, the Lady's Sworn, who stun. Each of the ten has a card of its
-  own, and all ten pay the act's best Job experience.
+  own, and all ten pay the act's best Job experience. They also drop Tarnished Silver, Mourning Veils, Moonstone
+  Chips, Foxfire Embers and Lacquer Shards, which Arrow Crafting turns into Silver, Cursed, Crystal, Fire and Sleep
+  Arrows.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
