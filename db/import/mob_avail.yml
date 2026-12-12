@@ -587,3 +587,20 @@ Body:
     Sprite: BLOOD_BUTTERFLY
   - Mob: A2_BROODMAW
     Sprite: UNGOLIANT
+  # The Windswept Wastes' monsters (mob_db.yml).
+  - Mob: A2_GRAVEL_VIPER
+    Sprite: ANACONDAQ
+  - Mob: A2_DUNE_RUNNER
+    Sprite: PECOPECO
+  - Mob: A2_GALE_HOUND
+    Sprite: HILL_WIND
+  - Mob: A2_SCRUB_DRAKE
+    Sprite: PETIT
+  - Mob: A2_THORNWHIP_VINE
+    Sprite: PARASITE
+  - Mob: A2_SKY_DRAKE
+    Sprite: PETIT_
+  - Mob: A2_HOWLING_SHADE
+    Sprite: WIND_GHOST
+  - Mob: A2_STORMMANE_WOLF
+    Sprite: GALION

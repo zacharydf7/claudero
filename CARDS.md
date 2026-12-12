@@ -622,6 +622,14 @@ Sunscorch Flats, and the other acts follow.
 | Crimson Moth | The Burrow | Garment | INT +3; Immune to Sleep; Damage taken from Wind attacks -20% |
 | Broodmaw | The Burrow | Armor | VIT +4; Max HP +10%; Damage taken from Poison attacks -25% |
 | Hive Mother | The Burrow | Accessory | All stats +2; Damage taken from Insect monsters -15%; Damage against Insect monsters +15% |
+| Gravel Viper | Windswept Wastes | Shield | VIT +2; Damage taken from Poison attacks -20%; Max HP +200 |
+| Dune Runner | Windswept Wastes | Footgear | AGI +3; FLEE +8; Max SP +50 |
+| Gale Hound | Windswept Wastes | Accessory | AGI +2; DEX +2; Damage against Brute monsters +5% |
+| Scrub Drake | Windswept Wastes | Armor | VIT +3; Damage taken from Dragon monsters -15%; Max HP +5% |
+| Thornwhip Vine | Windswept Wastes | Headgear | DEX +3; Ranged physical damage +5% |
+| Sky Drake | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; FLEE +5 |
+| Howling Shade (chase) | Windswept Wastes | Weapon | Damage against Wind monsters +25%; ATK +10 |
+| Stormmane Wolf (chase) | Windswept Wastes | Accessory | STR +3; AGI +3; ASPD +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -641,6 +649,7 @@ cards and the bonus.
 | Rites of the Embalmer | Embalmer's Crypt | Embalmer's Acolyte, Sun Priest, Bound Servant | Cast time -10%, SP cost -10%, INT +2 |
 | Canyon Hunter | Chittering Canyon | Canyon Chitterer, Cliff Hornet, Shellback Beetle | HIT +10, FLEE +10, damage against Insect monsters +10% |
 | Hive Guard | The Burrow | Burrow Roller, Hive Drone, Hive Soldier | DEF +5, ATK +5%, damage taken from Insect monsters -10% |
+| Wastes Wanderer | Windswept Wastes | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
 
 ## Next
 

@@ -160,11 +160,18 @@ a2_hive02,0,0	monster	Ironclaw Scorpion	31207,15
 a2_hive02,0,0	monster	Broodmaw	31209,1,1800000,1200000
 a2_hive02,219,34,10,6	monster	Hive Mother	31004,1,600000,300000
 
-// Windswept Wastes (41-46)
-a2_fild03,0,0	monster	Hill Wind	1629,35
-a2_fild03,0,0	monster	Side Winder	1037,25
-a2_fild03,0,0	monster	Petite	1155,20
-a2_fild03,0,0	monster	Petite	1156,20
+// Windswept Wastes (41-46): its own monsters (db/import/mob_db.yml), the creatures of the windy hills.
+// Gravel Vipers poison, Dune Runners peck with fire, Gale Hounds come to each other's aid and strike with gusts
+// of wind, Scrub Drakes stun, Thornwhip Vines never move but lash whoever comes near, Sky Drakes strike with
+// wind, Howling Shades curse and Stormmane Wolves strike twice.
+a2_fild03,0,0	monster	Gravel Viper	31210,15
+a2_fild03,0,0	monster	Dune Runner	31211,15
+a2_fild03,0,0	monster	Gale Hound	31212,15
+a2_fild03,0,0	monster	Scrub Drake	31213,12
+a2_fild03,0,0	monster	Thornwhip Vine	31214,10
+a2_fild03,0,0	monster	Sky Drake	31215,12
+a2_fild03,0,0	monster	Howling Shade	31216,8
+a2_fild03,0,0	monster	Stormmane Wolf	31217,8
 
 // Mirage Oasis (45-50)
 a2_fild04,0,0	monster	Alligator	1271,30

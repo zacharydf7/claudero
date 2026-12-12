@@ -440,6 +440,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Hive Drones, Glowback Goggles from the Glowback Beetles, the Thief's Chitin Damascus from the Chitin Thieves, the
   Hive Soldier's Pike from the Hive Soldiers, the Crimson Moth's Robe from the Crimson Moth and the Broodmaw Fang Clip
   from the Broodmaw.
+- The Windswept Wastes (levels 41 to 46) have eight monsters of their own, each with a card: Gravel Vipers that
+  poison, Dune Runners that peck with fire, Gale Hounds that come to each other's aid and strike with gusts of wind,
+  Scrub Drakes that stun, Thornwhip Vines that never move but lash whoever comes near, Sky Drakes that strike with
+  wind, Howling Shades that curse and Stormmane Wolves that strike twice. Gravel Vipers drop the Hatter's Snake Scales
+  and the Camp Cook's Shining Scales. The Howling Shade and Stormmane Wolf cards are the Wastes' chase cards, and the
+  Gravel Viper, Scrub Drake and Sky Drake cards make the Wastes Wanderer set.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

@@ -359,3 +359,12 @@ Body:
       bonus bDef,5;
       bonus bAtkRate,5;
       bonus2 bSubRace,RC_Insect,10;
+  - Combos:
+      - Combo:
+          - Gravel_Viper_Card
+          - Scrub_Drake_Card
+          - Sky_Drake_Card
+    Script: |
+      bonus bAgi,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;

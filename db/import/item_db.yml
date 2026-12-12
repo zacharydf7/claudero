@@ -3574,6 +3574,118 @@ Body:
       bonus bAllStats,2;
       bonus2 bSubRace,RC_Insect,15;
       bonus2 bAddRace,RC_Insect,15;
+  - Id: 4922
+    AegisName: Gravel_Viper_Card
+    Name: Gravel Viper Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus2 bSubEle,Ele_Poison,20;
+      bonus bMaxHP,200;
+  - Id: 4923
+    AegisName: Dune_Runner_Card
+    Name: Dune Runner Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,8;
+      bonus bMaxSP,50;
+  - Id: 4924
+    AegisName: Gale_Hound_Card
+    Name: Gale Hound Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bDex,2;
+      bonus2 bAddRace,RC_Brute,5;
+  - Id: 4925
+    AegisName: Scrub_Drake_Card
+    Name: Scrub Drake Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus bMaxHPrate,5;
+  - Id: 4926
+    AegisName: Thornwhip_Vine_Card
+    Name: Thornwhip Vine Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bLongAtkRate,5;
+  - Id: 4927
+    AegisName: Sky_Drake_Card
+    Name: Sky Drake Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bFlee,5;
+  - Id: 4928
+    AegisName: Howling_Shade_Card
+    Name: Howling Shade Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Wind,25;
+      bonus bBaseAtk,10;
+  - Id: 4929
+    AegisName: Stormmane_Wolf_Card
+    Name: Stormmane Wolf Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bAgi,3;
+      bonus bAspdRate,5;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

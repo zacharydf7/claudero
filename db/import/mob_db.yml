@@ -10836,3 +10836,373 @@ Body:
         StealProtected: true
       - Item: Broodmaw_Fang_Clip
         Rate: 300
+  # The Windswept Wastes (npc/custom/act2.txt): its own monsters for levels 41 to 46, the creatures of the windy
+  # hills (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31210
+    AegisName: A2_GRAVEL_VIPER
+    Name: Gravel Viper
+    Level: 41
+    Hp: 4200
+    BaseExp: 1260
+    JobExp: 1176
+    Attack: 260
+    Attack2: 320
+    Defense: 0
+    MagicDefense: 0
+    Str: 2
+    Agi: 41
+    Vit: 50
+    Int: 18
+    Dex: 64
+    Luk: 9
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1576
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 17
+    Drops:
+      - Item: Scale_Of_Snakes
+        Rate: 5000
+      - Item: Shining_Scales
+        Rate: 3000
+      - Item: Posionous_Canine
+        Rate: 2000
+      - Item: Zargon
+        Rate: 1000
+      - Item: Oridecon_Stone
+        Rate: 100
+      - Item: Glaive_
+        Rate: 5
+      - Item: Gravel_Viper_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31211
+    AegisName: A2_DUNE_RUNNER
+    Name: Dune Runner
+    Level: 42
+    Hp: 4400
+    BaseExp: 1320
+    JobExp: 1232
+    Attack: 290
+    Attack2: 350
+    Defense: 0
+    MagicDefense: 0
+    Str: 2
+    Agi: 29
+    Vit: 29
+    Int: 55
+    Dex: 60
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1564
+    AttackMotion: 864
+    ClientAttackMotion: 480
+    DamageMotion: 576
+    Ai: 03
+    Drops:
+      - Item: Bill_Of_Birds
+        Rate: 4000
+      - Item: Meat
+        Rate: 2000
+      - Item: Peco_Wing_Feather
+        Rate: 1500
+      - Item: Orange
+        Rate: 1000
+      - Item: Yellow_Herb
+        Rate: 800
+      - Item: Sandals_
+        Rate: 10
+      - Item: Dune_Runner_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31212
+    AegisName: A2_GALE_HOUND
+    Name: Gale Hound
+    Level: 42
+    Hp: 4300
+    BaseExp: 1290
+    JobExp: 1204
+    Attack: 300
+    Attack2: 360
+    Defense: 10
+    MagicDefense: 15
+    Str: 21
+    Agi: 41
+    Vit: 30
+    Int: 49
+    Dex: 40
+    Luk: 22
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1200
+    AttackMotion: 540
+    ClientAttackMotion: 360
+    DamageMotion: 432
+    Ai: 13
+    Drops:
+      - Item: Meat
+        Rate: 3000
+      - Item: Monster's_Feed
+        Rate: 3000
+      - Item: Animal's_Skin
+        Rate: 1500
+      - Item: Zargon
+        Rate: 800
+      - Item: White_Herb
+        Rate: 500
+      - Item: Rough_Wind
+        Rate: 30
+      - Item: Gale_Hound_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31213
+    AegisName: A2_SCRUB_DRAKE
+    Name: Scrub Drake
+    Level: 43
+    Hp: 5000
+    BaseExp: 1500
+    JobExp: 1400
+    Attack: 320
+    Attack2: 390
+    Defense: 30
+    MagicDefense: 30
+    Str: 1
+    Agi: 43
+    Vit: 61
+    Int: 54
+    Dex: 77
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1624
+    AttackMotion: 620
+    ClientAttackMotion: 336
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Dragon_Canine
+        Rate: 4000
+      - Item: Zargon
+        Rate: 1500
+      - Item: White_Herb
+        Rate: 1000
+      - Item: Dragon_Train
+        Rate: 300
+      - Item: Oridecon_Stone
+        Rate: 140
+      - Item: Flail
+        Rate: 50
+      - Item: Scrub_Drake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31214
+    AegisName: A2_THORNWHIP_VINE
+    Name: Thornwhip Vine
+    Level: 44
+    Hp: 4600
+    BaseExp: 1380
+    JobExp: 1288
+    Attack: 280
+    Attack2: 360
+    Defense: 10
+    MagicDefense: 19
+    Str: 1
+    Agi: 36
+    Vit: 27
+    Int: 27
+    Dex: 81
+    Luk: 45
+    AttackRange: 8
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1300
+    AttackMotion: 864
+    ClientAttackMotion: 288
+    DamageMotion: 672
+    Ai: 10
+    Drops:
+      - Item: Thin_Stem
+        Rate: 3000
+      - Item: Soft_Leaf
+        Rate: 2000
+      - Item: Germinating_Sprout
+        Rate: 1500
+      - Item: Shoot
+        Rate: 500
+      - Item: Great_Leaf
+        Rate: 300
+      - Item: Bladed_Whip
+        Rate: 5
+      - Item: Thornwhip_Vine_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31215
+    AegisName: A2_SKY_DRAKE
+    Name: Sky Drake
+    Level: 45
+    Hp: 5400
+    BaseExp: 1620
+    JobExp: 1512
+    Attack: 330
+    Attack2: 400
+    Defense: 20
+    MagicDefense: 45
+    Str: 1
+    Agi: 100
+    Vit: 45
+    Int: 55
+    Dex: 73
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1420
+    AttackMotion: 1080
+    ClientAttackMotion: 336
+    DamageMotion: 528
+    Ai: 04
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 4000
+      - Item: Zargon
+        Rate: 1500
+      - Item: White_Herb
+        Rate: 1000
+      - Item: Dragon_Train
+        Rate: 300
+      - Item: Elunium
+        Rate: 60
+      - Item: Khukri
+        Rate: 5
+      - Item: Sky_Drake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31216
+    AegisName: A2_HOWLING_SHADE
+    Name: Howling Shade
+    Level: 45
+    Hp: 5200
+    BaseExp: 1560
+    JobExp: 1456
+    Attack: 360
+    Attack2: 440
+    Defense: 0
+    MagicDefense: 45
+    Str: 1
+    Agi: 79
+    Vit: 13
+    Int: 79
+    Dex: 75
+    Luk: 22
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1056
+    AttackMotion: 1056
+    ClientAttackMotion: 720
+    DamageMotion: 336
+    Ai: 21
+    Drops:
+      - Item: Skel_Bone
+        Rate: 2000
+      - Item: Skull
+        Rate: 1500
+      - Item: Zargon
+        Rate: 1500
+      - Item: Rough_Wind
+        Rate: 100
+      - Item: Elunium_Stone
+        Rate: 80
+      - Item: Bone_Wand
+        Rate: 5
+      - Item: Howling_Shade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31217
+    AegisName: A2_STORMMANE_WOLF
+    Name: Stormmane Wolf
+    Level: 46
+    Hp: 6200
+    BaseExp: 1860
+    JobExp: 1736
+    Attack: 380
+    Attack2: 470
+    Defense: 11
+    MagicDefense: 12
+    Str: 53
+    Agi: 54
+    Vit: 62
+    Int: 26
+    Dex: 75
+    Luk: 33
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 624
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 3000
+      - Item: Claw_Of_Wolves
+        Rate: 2000
+      - Item: Rotten_Meat
+        Rate: 2000
+      - Item: Meat
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Rough_Wind
+        Rate: 50
+      - Item: Stormmane_Wolf_Card
+        Rate: 1
+        StealProtected: true

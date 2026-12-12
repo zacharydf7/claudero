@@ -1753,3 +1753,11 @@
 4919#Crimson#
 4920#Broodmaw#
 4921#Matronly#
+4922#Scaled#
+4923#Fleet#
+4924#Gusting#
+4925#Drakehide#
+4926#Thorned#
+4927#Skyborne#
+4928#Howling#
+4929#Stormmaned#
