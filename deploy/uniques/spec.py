@@ -1369,6 +1369,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Poison attacks -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
         ('Restores 1% of Max HP every 10 seconds', 'bonus2 bRegenPercentHP,1,10000;'),
     ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    # Chittering Canyon (npc/custom/act2.txt): the Shellback Beetles drop the buckler, the Cliff Hornets the muffler,
+    # the Canyon Striders the shoes, the Ridge Mantises the katar, the Scythe Matriarch the ring, the Chirring Elder
+    # the circlet, and the canyon's boss, the Canyon Chimera, drops the manteau.
+    Unique(61267, 'Shellback Buckler', 2103, 38, [], 'Knock on it. Something inside knocks back.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Reflects 5% of melee damage back to the attacker', 'bonus bShortWeaponDamageReturn,5;'),
+    ], [(5, 1, 2), (1, 30, 60), (20, 1, 2)], exclusive=True),
+    Unique(61268, 'Hornet-Wing Muffler', 2503, 39, [], 'It hums when the wind picks up.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(4, 1, 2), (22, 2, 4), (1, 30, 60)], exclusive=True),
+    Unique(61269, "Strider's Shoes", 2403, 40, [], 'Worn down at the heel by a thousand miles of canyon.', [
+        ('AGI +1, VIT +1, Max HP +300', 'bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
+    ], [(4, 1, 2), (1, 30, 60), (22, 2, 4)], exclusive=True),
+    Unique(61270, 'Mantis Claw', 1250, 41, [], 'It was still twitching when they took it.', [
+        ('AGI +2, CRIT +3', 'bonus bAgi,2; bonus bCritical,3;'),
+        ('Damage against Insect monsters +10%', 'bonus2 bAddRace,RC_Insect,10;'),
+        ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
+    ], [(4, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61271, "Matriarch's Carapace Ring", 2601, 42, [], 'Cut from the plate over her heart.', [
+        ('STR +1, DEX +1, CRIT +5', 'bonus bStr,1; bonus bDex,1; bonus bCritical,5;'),
+        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
+        ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61272, 'Cricket-Song Circlet', 2232, 41, [], 'Put it on and the canyon goes quiet.', [
+        ('INT +1, DEX +1, Max SP +5%', 'bonus bInt,1; bonus bDex,1; bonus bMaxSPrate,5;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Immune to Sleep', 'bonus2 bResEff,Eff_Sleep,10000;'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 2)], exclusive=True),
+    Unique(61273, 'Chimera-Mane Manteau', 2505, 44, [], 'Three beasts, one coat, no agreement.', [
+        ('STR +2, Max HP +5%', 'bonus bStr,2; bonus bMaxHPrate,5;'),
+        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
+        ('When hit, 3% chance to gain ATK +10% for 5 seconds',
+         'autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
+    ], [(3, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

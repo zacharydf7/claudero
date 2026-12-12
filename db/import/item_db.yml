@@ -9795,6 +9795,206 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61267
+    AegisName: Shellback_Buckler
+    Name: Shellback Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 38
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus bShortWeaponDamageReturn,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61268
+    AegisName: Hornet_Wing_Muffler
+    Name: Hornet-Wing Muffler
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 39
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61269
+    AegisName: Striders_Shoes
+    Name: Strider's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bSubRace,RC_Brute,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61270
+    AegisName: Mantis_Claw
+    Name: Mantis Claw
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 125
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 41
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bCritical,3;
+      bonus2 bAddRace,RC_Insect,10;
+      bonus bCritAtkRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61271
+    AegisName: Matriarchs_Carapace_Ring
+    Name: Matriarch's Carapace Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,1; bonus bDex,1; bonus bCritical,5;
+      bonus2 bAddRace,RC_Brute,10;
+      bonus bCritAtkRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61272
+    AegisName: Cricket_Song_Circlet
+    Name: Cricket-Song Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 41
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bInt,1; bonus bDex,1; bonus bMaxSPrate,5;
+      bonus bCastrate,-5;
+      bonus2 bResEff,Eff_Sleep,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61273
+    AegisName: Chimera_Mane_Manteau
+    Name: Chimera-Mane Manteau
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 44
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,15;
+      autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

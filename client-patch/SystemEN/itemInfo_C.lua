@@ -2812,6 +2812,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61267] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shellback Buckler",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Knock on it. Something inside knocks back.", "^C47A00VIT +2, DEF +2^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00Reflects 5% of melee damage back to the attacker^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 38^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61268] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hornet-Wing Muffler",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It hums when the wind picks up.", "^C47A00AGI +2, FLEE +5^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +2~4^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 39^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61269] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Strider's Shoes",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Worn down at the heel by a thousand miles of canyon.", "^C47A00AGI +1, VIT +1, Max HP +300^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00Damage taken from Brute monsters -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00FLEE +2~4^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61270] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mantis Claw",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It was still twitching when they took it.", "^C47A00AGI +2, CRIT +3^000000", "^C47A00Damage against Insect monsters +10%^000000", "^C47A00Critical damage +10%^000000", "^C47A00AGI +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 125^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 41^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
+	[61271] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Matriarch's Carapace Ring",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Cut from the plate over her heart.", "^C47A00STR +1, DEX +1, CRIT +5^000000", "^C47A00Damage against Brute monsters +10%^000000", "^C47A00Critical damage +10%^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 42^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61272] = {
+		unidentifiedDisplayName = "Unique Hairband",
+		unidentifiedResourceName = "머리띠",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cricket-Song Circlet",
+		identifiedResourceName = "서클릿",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Put it on and the canyon goes quiet.", "^C47A00INT +1, DEX +1, Max SP +5%^000000", "^C47A00Cast time -5%^000000", "^C47A00Immune to Sleep^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MDEF +1~2^000000", "MDEF +3", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Position:^6666CC Upper^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 41^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 0,
+		ClassNum = 18,
+		costume = false
+	},
+	[61273] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chimera-Mane Manteau",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Three beasts, one coat, no agreement.", "^C47A00STR +2, Max HP +5%^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00When hit, 3% chance to gain ATK +10% for 5 seconds^000000", "^C47A00STR +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 44^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

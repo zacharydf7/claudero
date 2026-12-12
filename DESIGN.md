@@ -421,7 +421,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Scythe Matriarch strikes twice and calls Ridge Mantises at half HP, and the Chirring Elder puts its prey to sleep,
   heals itself and calls Canyon Chitterers at half HP. The canyon's boss, the Canyon Chimera, comes every 45 to 60
   minutes, breathes fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP. Each of the three has a card of
-  its own, and the Canyon Chimera has a trophy in the Guild Hall.
+  its own, and the Canyon Chimera has a trophy in the Guild Hall. Seven uniques drop only in the canyon: the Shellback
+  Buckler from the Shellback Beetles, the Hornet-Wing Muffler from the Cliff Hornets, Strider's Shoes from the Canyon
+  Striders, the Mantis Claw from the Ridge Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the
+  Cricket-Song Circlet from the Chirring Elder and the Chimera-Mane Manteau from the Canyon Chimera.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

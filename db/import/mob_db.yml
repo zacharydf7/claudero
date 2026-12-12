@@ -10016,6 +10016,8 @@ Body:
       - Item: Cliff_Hornet_Card
         Rate: 1
         StealProtected: true
+      - Item: Hornet_Wing_Muffler
+        Rate: 25
   - Id: 31193
     AegisName: A2_SHELLBACK_BEETLE
     Name: Shellback Beetle
@@ -10062,6 +10064,8 @@ Body:
       - Item: Shellback_Beetle_Card
         Rate: 1
         StealProtected: true
+      - Item: Shellback_Buckler
+        Rate: 25
   - Id: 31194
     AegisName: A2_DUSTWING
     Name: Dustwing
@@ -10154,6 +10158,8 @@ Body:
       - Item: Canyon_Strider_Card
         Rate: 1
         StealProtected: true
+      - Item: Striders_Shoes
+        Rate: 25
   - Id: 31196
     AegisName: A2_RIDGE_MANTIS
     Name: Ridge Mantis
@@ -10202,6 +10208,8 @@ Body:
       - Item: Ridge_Mantis_Card
         Rate: 1
         StealProtected: true
+      - Item: Mantis_Claw
+        Rate: 25
   - Id: 31197
     AegisName: A2_CANYON_BRUTE
     Name: Canyon Brute
@@ -10296,6 +10304,8 @@ Body:
       - Item: Scythe_Matriarch_Card
         Rate: 1
         StealProtected: true
+      - Item: Matriarchs_Carapace_Ring
+        Rate: 300
   - Id: 31199
     AegisName: A2_CHIRRING_ELDER
     Name: Chirring Elder
@@ -10338,6 +10348,8 @@ Body:
       - Item: Chirring_Elder_Card
         Rate: 1
         StealProtected: true
+      - Item: Cricket_Song_Circlet
+        Rate: 300
   - Id: 31200
     AegisName: A2_CANYON_CHIMERA
     Name: Canyon Chimera
@@ -10383,3 +10395,5 @@ Body:
       - Item: Canyon_Chimera_Card
         Rate: 1
         StealProtected: true
+      - Item: Chimera_Mane_Manteau
+        Rate: 1000
