@@ -1,0 +1,172 @@
+"""Writes the power values (#45 on the request board) that npc/custom/power.txt adds up into its OnInit, between
+POWER_START and POWER_END: one for each piece of equipment (its ATK or DEF and its bonuses), each card and each random
+option, plus the part of a custom item's value that refining scales. Weights are in weights.py. A bonus the weights
+can't score (an autospell, a bonus under an if) counts DEFAULT_MECHANIC, and a bonus type with no weight is listed so
+it can get one.
+
+Rerun it after changing item, card or option scripts, from anywhere:
+python deploy/power/build.py
+"""
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).parent))
+from weights import BONUS, BONUS2, DEFAULT_MECHANIC, OPTION_PER_POINT  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+NPC = ROOT / 'npc/custom/power.txt'
+POWER_START = '\t// Power values, written by deploy/power/build.py.\n'
+POWER_END = '\t// End of power values.\n'
+# Refining scales the script bonuses of items from this ID up (REFINE_SCALE_FIRST_ID in src/map/pc.hpp).
+REFINE_SCALE_FIRST_ID = 60000
+
+PLAIN = re.compile(r'^bonus\s+(\w+)\s*(?:,\s*(-?\d+))?$')
+PLAIN2 = re.compile(r'^bonus2\s+(\w+)\s*,\s*(\w+)\s*,\s*(-?\d+)$')
+STATEMENT = re.compile(r'\b(?:bonus[2-5]?|autobonus[23]?)\s')
+CONDITION = re.compile(r'^(?:else\b\s*)?(?:if\s*\((.*)|else\b)(.*)$', re.S)
+# Bonus names are case-insensitive in item scripts (bMaxHPrate and bMaxHPRate are the same bonus).
+WEIGHT = {k.lower(): v for k, v in BONUS.items()}
+WEIGHT2 = {k.lower(): v for k, v in BONUS2.items()}
+
+
+def load(path):
+    return {i['Id']: i for i in (yaml.safe_load(path.read_text(encoding='utf-8')) or {}).get('Body') or []}
+
+
+def items():
+    merged = {}
+    for name in ('item_db_equip.yml', 'item_db_etc.yml'):
+        merged.update(load(ROOT / 'db/pre-re' / name))
+    for i, item in load(ROOT / 'db/import/item_db.yml').items():
+        merged[i] = {**merged.get(i, {}), **item}
+    return merged
+
+
+def strip_condition(text):
+    """(statement, True) with an if (...) or else in front taken off, or (text, False) when there is none."""
+    m = CONDITION.match(text)
+    if not m:
+        return text, False
+    if m.group(1) is None:
+        return m.group(2).strip(), True
+    rest, depth = m.group(1), 1
+    for n, ch in enumerate(rest):
+        depth += {'(': 1, ')': -1}.get(ch, 0)
+        if depth == 0:
+            return rest[n + 1:].strip(), True
+    return '', True
+
+
+def statement_power(statement, unknown):
+    """Power of one unconditional statement: a weighted plain bonus, or DEFAULT_MECHANIC for anything else."""
+    m = PLAIN.match(statement)
+    if m:
+        weight = WEIGHT.get(m.group(1).lower())
+        if weight is None:
+            unknown[m.group(1)] = unknown.get(m.group(1), 0) + 1
+            return 0
+        return weight * int(m.group(2) or 1)
+    m = PLAIN2.match(statement)
+    if m:
+        table = WEIGHT2.get(m.group(1).lower())
+        if table is None:
+            unknown[m.group(1)] = unknown.get(m.group(1), 0) + 1
+            return 0
+        return table.get(m.group(2), table.get('*', 0)) * int(m.group(3))
+    return DEFAULT_MECHANIC * len(STATEMENT.findall(statement))
+
+
+def script_power(script, unknown):
+    """Power of an item script. A bonus under an if or else counts DEFAULT_MECHANIC, since it doesn't always apply."""
+    total = 0.0
+    # Quoted scripts (autobonus bodies, autospell skill names) are part of their statement, not statements of their own.
+    script = re.sub(r'//[^\n]*', '', re.sub(r'"[^"]*"', '""', script or ''))
+    blocks = []  # for each open brace, whether everything in it is under an if or else
+    pending = False  # an if or else whose statement or block comes next
+    for piece in re.split(r'([{};])', script):
+        if piece == '{':
+            blocks.append(pending or bool(blocks) and blocks[-1])
+            pending = False
+        elif piece == '}':
+            if blocks:
+                blocks.pop()
+        elif piece != ';':
+            text, guarded, stripped = ' '.join(piece.split()), False, True
+            while stripped:
+                text, stripped = strip_condition(text)
+                guarded = guarded or stripped
+            if not text:
+                pending = pending or guarded
+                continue
+            conditional = pending or guarded or bool(blocks) and blocks[-1]
+            pending = False
+            if conditional:
+                total += DEFAULT_MECHANIC * len(STATEMENT.findall(text + ' '))
+            else:
+                total += statement_power(text, unknown)
+    return total
+
+
+OPTION = re.compile(r'bonus(2?)\s+(\w+)\s*,\s*(?:(\w+)\s*,\s*)?(-?)\(?\s*getrandomoptinfo\(ROA_VALUE\)')
+
+
+def options():
+    """Two dicts by option id: power per 100 points of the option's value, and a flat power for options with no value
+    (weapon element)."""
+    per100, flat = {}, {}
+    body = yaml.safe_load((ROOT / 'db/import/item_randomopt_db.yml').read_text(encoding='utf-8'))['Body']
+    for o in body:
+        script = o.get('Script') or ''
+        if o['Id'] in OPTION_PER_POINT:
+            per100[o['Id']] = round(OPTION_PER_POINT[o['Id']] * 100)
+            continue
+        total = 0.0
+        for two, kind, target, minus in OPTION.findall(script):
+            w = WEIGHT2.get(kind.lower(), {}) if two else WEIGHT.get(kind.lower())
+            w = w.get(target, w.get('*')) if two else w
+            assert w is not None, (o['Id'], kind)
+            total += -w if minus else w
+        if total:
+            per100[o['Id']] = round(total * 100)
+        elif 'bAtkEle' in script:
+            flat[o['Id']] = DEFAULT_MECHANIC
+    return per100, flat
+
+
+def main():
+    db = items()
+    unknown = {}
+    out = {'Item': {}, 'Scale': {}, 'Card': {}}
+    for i, item in db.items():
+        kind = item.get('Type')
+        if kind not in ('Weapon', 'Armor', 'Card', 'ShadowGear'):
+            continue
+        p = script_power(item.get('Script'), unknown)
+        if kind == 'Card':
+            out['Card'][i] = round(p)
+            continue
+        if i >= REFINE_SCALE_FIRST_ID:
+            out['Scale'][i] = round(p)
+        if kind == 'Weapon':
+            p += item.get('Attack', 0) + item.get('MagicAttack', 0)
+        else:
+            p += WEIGHT['bdef'] * item.get('Defense', 0)
+        out['Item'][i] = round(p)
+    out['Opt'], out['OptFlat'] = options()
+    lines = [POWER_START]
+    for table, values in out.items():
+        lines += ['\t.%s[%d] = %d;\n' % (table, i, v) for i, v in sorted(values.items()) if v]
+    lines.append(POWER_END)
+    text = NPC.read_text(encoding='utf-8')
+    start, end = text.index(POWER_START), text.index(POWER_END) + len(POWER_END)
+    NPC.write_text(text[:start] + ''.join(lines) + text[end:], encoding='utf-8', newline='\n')
+    print(f"{len(out['Item'])} items, {len(out['Card'])} cards, {len(out['Opt']) + len(out['OptFlat'])} options")
+    if unknown:
+        print('Bonus types with no weight:', ', '.join(f'{k} ({n})' for k, n in sorted(unknown.items())))
+
+
+if __name__ == '__main__':
+    main()

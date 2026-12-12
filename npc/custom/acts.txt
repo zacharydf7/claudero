@@ -32,6 +32,14 @@ OnPCLoadMapEvent:
 			savepoint getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
 			announce getd("$@A" + .@act + "Names$[" + .@i + "]") + callfunc("F_ActLevels", .@act, .@i), bc_self,
 				0xFFE070;
+			.@min = getd(.@p$ + "MinLevel[" + .@i + "]");
+			if (.@min) {
+				// An area recommends 20 power per level at the midpoint of its level range (deploy/power/weights.py).
+				.@rec = (.@min + getd(.@p$ + "MaxLevel[" + .@i + "]")) * 10;
+				.@power = callfunc("F_Power", 0);
+				announce "Recommended power " + .@rec + ". Yours: " + .@power + ", "
+					+ callfunc("F_PowerWord", .@power, .@rec) + ".", bc_self, 0xFFE070;
+			}
 			end;
 		}
 	}

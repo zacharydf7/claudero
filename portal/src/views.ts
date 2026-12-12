@@ -145,7 +145,8 @@ export function boardPage(issues: Issue[], showClosed: boolean, servers: ServerS
       <p class="muted" style="margin-bottom: 0;">
         ${online.length
           ? html`Online: ${online.map((c, i) => html`${i ? ", " : ""}<strong>${c.name}</strong>
-              (${jobName(c.classId)} ${c.baseLevel}/${c.jobLevel}, ${c.map})`)}`
+              (${jobName(c.classId)} ${c.baseLevel}/${c.jobLevel}${c.power === null ? "" : `, power ${c.power}`},
+              ${c.map})`)}`
           : "Nobody is online."}
       </p>
     </div>

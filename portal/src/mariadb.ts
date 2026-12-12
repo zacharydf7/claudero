@@ -224,9 +224,12 @@ export class MariaDbStore implements Store {
 
   async onlineCharacters(): Promise<OnlineCharacter[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT name, class, base_level, job_level, last_map FROM `char` WHERE online = 1 ORDER BY name");
+      "SELECT c.name, c.class, c.base_level, c.job_level, c.last_map, r.value AS power FROM `char` c "
+      + "LEFT JOIN char_reg_num r ON r.char_id = c.char_id AND r.`key` = 'Power' AND r.`index` = 0 "
+      + "WHERE c.online = 1 ORDER BY c.name");
     return rows.map((row) => ({
       name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level, map: row.last_map,
+      power: row.power === null ? null : Number(row.power),
     }));
   }
 }

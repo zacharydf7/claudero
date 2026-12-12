@@ -191,6 +191,19 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
   bonuses. Each slot count needs an item of its own, so deploy/sockets/build.py writes a copy of each armor base per
   slot count, using the official one-slot item where there is one.
 
+## Power
+
+Power (npc/custom/power.txt, #45) is one number for how ready a character is: a level part (base level x 10, the job
+level, 50 for a second job and 100 for a rebirth) plus a gear part (each worn piece's ATK or DEF and bonuses, its
+refine, its cards and its rolled bonuses, weighted by deploy/power/weights.py).
+
+- Each act area recommends 20 power per level at the midpoint of its level range, shown under its name on entry with the
+  character's own power and a word for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable
+  or Trivial.
+- @power lists the parts slot by slot. Builds and skills still matter, so it's a guide, not a gate.
+- The portal's online list shows each character's power as of their last act area entry or @power, once the server
+  has saved the character (every few minutes).
+
 ## Acts
 
 The early game should play like Diablo 2's acts: a camp with every service, then connected areas that lead from one

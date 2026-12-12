@@ -48,14 +48,16 @@ test("board_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 test("login_ShouldSetSessionAndShowBoard_WhenGivenCorrectPassword", async () => {
   const { get, signIn, store } = setup();
-  store.online = [{ name: "Zeny<Hoarder>", classId: 4010, baseLevel: 99, jobLevel: 70, map: "prontera" }];
+  store.online = [{ name: "Zeny<Hoarder>", classId: 4010, baseLevel: 99, jobLevel: 70, map: "prontera", power: 2450 },
+    { name: "Fresh", classId: 0, baseLevel: 1, jobLevel: 1, map: "a1_camp", power: null }];
   const cookie = await signIn();
   assert.match(cookie, /^session=/);
 
   const body = await (await get("/", cookie)).text();
   assert.match(body, /TestRO/);
   assert.match(body, /Map down/);
-  assert.match(body, /Zeny&lt;Hoarder&gt;<\/strong>\s*\(High Wizard 99\/70, prontera\)/);
+  assert.match(body, /Zeny&lt;Hoarder&gt;<\/strong>\s*\(High Wizard 99\/70, power 2450,\s*prontera\)/);
+  assert.match(body, /Fresh<\/strong>\s*\(Novice 1\/1,\s*a1_camp\)/);
 });
 
 test("login_ShouldRejectAndThenRateLimit_WhenGivenWrongPasswords", async () => {

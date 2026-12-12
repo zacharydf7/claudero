@@ -19,6 +19,8 @@ export interface OnlineCharacter {
   baseLevel: number;
   jobLevel: number;
   map: string;
+  /** Power from the last act area entry or @power, once the character is saved (every few minutes), else null. */
+  power: number | null;
 }
 
 export type Author = { accountId: number | null; name: string };
