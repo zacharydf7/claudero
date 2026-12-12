@@ -6,7 +6,8 @@
 //= to +4 it can't fail, so the Refiner offers to take an item there in one go, with the player paying for every level
 //= at once. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it: then the seal
 //= is used up and the item keeps its level. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the
-//= chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for stones.
+//= chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for stones. It also
+//= counts and takes stones and seals from Kafra storage, after the inventory (F_Have and F_Take, fetch.txt).
 //= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
 //= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
 //= job level past 50, as the official skill gives.
@@ -171,7 +172,7 @@ L_Pick:
 			close;
 		}
 		for (.@t = 0; .@t < getarraysize(.Stones); .@t++)
-			.@short += countitem(.Stones[.@t]) < .@need[.@t];
+			.@short += F_Have(.Stones[.@t]) < .@need[.@t];
 		if (.@short || Zeny < .@all) {
 			mes .@npc$;
 			mes "That takes " + .@cost$ + ".";
@@ -184,7 +185,7 @@ L_Pick:
 		}
 		for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
 			if (.@need[.@t])
-				delitem .Stones[.@t], .@need[.@t];
+				F_Take(.Stones[.@t], .@need[.@t]);
 		}
 		Zeny -= .@all;
 		successrefitem .@part, .@safe - .@lv;
@@ -209,11 +210,11 @@ L_One:
 		+ "% of the time.";
 	if (.@chance < 100) {
 		mes "If it fails, it breaks. A Warding Seal saves it: the seal is used up and the item stays +" + .@lv
-			+ ". You have " + countitem(.Seal) + " seal" + (countitem(.Seal) == 1 ? "" : "s") + ".";
+			+ ". You have " + F_Have(.Seal) + " seal" + (F_Have(.Seal) == 1 ? "" : "s") + ".";
 	}
 	next;
 	.@seal = 0;
-	if (.@chance < 100 && countitem(.Seal) > 0) {
+	if (.@chance < 100 && F_Have(.Seal) > 0) {
 		switch (select("Refine, and use a Warding Seal if it fails:Refine without a seal:Never mind")) {
 		case 1:
 			.@seal = 1;
@@ -225,7 +226,7 @@ L_One:
 		}
 	} else if (select("Refine:Never mind") == 2)
 		close;
-	if (countitem(.@stone) < 1 || Zeny < .@fee) {
+	if (F_Have(.@stone) < 1 || Zeny < .@fee) {
 		mes .@npc$;
 		mes "That takes one " + getitemname(.@stone) + (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny"
 			: "") + ".";
@@ -237,7 +238,7 @@ L_One:
 		mes "Your gear changed while you were choosing, so nothing was refined or used.";
 		close;
 	}
-	delitem .@stone, 1;
+	F_Take(.@stone, 1);
 	Zeny -= .@fee;
 	if (rand(100) < .@chance) {
 		successrefitem .@part;
@@ -248,7 +249,7 @@ L_One:
 		close;
 	}
 	if (.@seal) {
-		delitem .Seal, 1;
+		F_Take(.Seal, 1);
 		mes .@npc$;
 		mes "It failed, but the seal held. The " + .@name$ + " is still +" + .@lv + ".";
 		close;

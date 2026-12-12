@@ -254,8 +254,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage too, so players don't have to carry
   materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits and Santa's
   Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the Artisan and the
-  Refiners, and the Artisan's trade of shards for Marks. They take from the inventory first, then from storage. Every
-  new hand-in works the same way (npc/custom/fetch.txt).
+  Refiners, the Artisan's trade of shards for Marks, and the Tempering Stones and Warding Seals that refining uses.
+  They take from the inventory first, then from storage. Every new hand-in works the same way (npc/custom/fetch.txt).
 - Each account has a Gear Locker beside its Kafra storage: 100 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
