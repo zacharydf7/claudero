@@ -813,6 +813,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Throne Guard | Pale Throne | Shield | DEF +2; Damage taken from Undead monsters -15%; Max HP +5% |
 | Grief Shade | Pale Throne | Garment | Damage taken from Ghost attacks -15%; Flee +10; AGI +3 |
 | Despair (chase) | Pale Throne | Weapon | Damage against Undead monsters +15%; Damage against Ghost monsters +15%; STR +2; ATK +15 |
+| Storm Harpy | Windscar Heights | Garment | Damage taken from Wind attacks -15%; Flee +10; AGI +2; Max HP +3% |
+| Thundergoat | Windscar Heights and Cloudbreak Ridge | Armor | Max HP +6%; DEF +2; Damage taken from Wind attacks -10% |
+| Gale Spirit | Windscar Heights, Cloudbreak Ridge and the Allfather's Temple | Accessory | ASPD +5%; AGI +2; DEX +2; Flee +3 |
+| Cliffhoof | Cloudbreak Ridge | Footgear | Max HP +7%; AGI +3; Flee +8 |
+| Thunderbeak | Cloudbreak Ridge | Weapon | Damage against Water monsters +15%; Damage against Brute monsters +10%; ATK +15 |
+| Storm Eye (chase) | Cloudbreak Ridge | Headgear | DEX +3; INT +3; Ranged physical damage +10% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -855,6 +861,7 @@ cards and the bonus.
 | Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
 | Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Pale Court | Pale Throne | Wailing Matron, Throne Guard, Grief Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
+| Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
 
 ## Next
 

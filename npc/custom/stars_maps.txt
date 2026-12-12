@@ -289,7 +289,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[360], 144, 297, 130, 244; setarray $@StarSpotY[360], 53, 288, 255, 142; $@StarSpots[90] = 4;
 	$@StarMaps$[46] = "a5_fild02"; $@StarNames$[46] = "Cloudbreak Ridge";
 	$@StarRegion[46] = 5; $@StarHunt[46] = 500; $@StarTier[46] = 3;
-	$@StarMobs$[46] = " 31035 31036 31034 ";
+	$@StarMobs$[46] = " 31382 31383 31035 31036 31384 ";
 	$@StarBosses$[46] = " 31052 ";
 	$@StarChests[46] = 1;
 	setarray $@StarSpotX[368], 73, 294, 329, 89; setarray $@StarSpotY[368], 271, 71, 298, 43; $@StarSpots[92] = 4;

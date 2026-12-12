@@ -21491,4 +21491,76 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32114] = {
+		unidentifiedDisplayName = "Storm Harpy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -15%", "Flee +10", "AGI +2", "Max HP +3%", "^2E8B57Windscar set, with the Thundergoat and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Storm Harpy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -15%", "Flee +10", "AGI +2", "Max HP +3%", "^2E8B57Windscar set, with the Thundergoat and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32115] = {
+		unidentifiedDisplayName = "Thundergoat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "DEF +2", "Damage taken from Wind attacks -10%", "^2E8B57Windscar set, with the Storm Harpy and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Thundergoat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "DEF +2", "Damage taken from Wind attacks -10%", "^2E8B57Windscar set, with the Storm Harpy and Gale Spirit Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32116] = {
+		unidentifiedDisplayName = "Gale Spirit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ASPD +5%", "AGI +2", "DEX +2", "Flee +3", "^2E8B57Windscar set, with the Storm Harpy and Thundergoat Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gale Spirit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ASPD +5%", "AGI +2", "DEX +2", "Flee +3", "^2E8B57Windscar set, with the Storm Harpy and Thundergoat Cards: ASPD +3%, damage taken from Wind attacks -10%, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32117] = {
+		unidentifiedDisplayName = "Cliffhoof Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "AGI +3", "Flee +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cliffhoof Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "AGI +3", "Flee +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32118] = {
+		unidentifiedDisplayName = "Thunderbeak Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Water monsters +15%", "Damage against Brute monsters +10%", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Thunderbeak Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Water monsters +15%", "Damage against Brute monsters +10%", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32119] = {
+		unidentifiedDisplayName = "Storm Eye Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +3", "INT +3", "Ranged physical damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Storm Eye Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +3", "INT +3", "Ranged physical damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

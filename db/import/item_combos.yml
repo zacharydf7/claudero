@@ -566,3 +566,12 @@ Body:
       bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Dark,12;
+  - Combos:
+      - Combo:
+          - Storm_Harpy_Card
+          - Thundergoat_Card
+          - Gale_Spirit_Card
+    Script: |
+      bonus bAspdRate,3;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,5;

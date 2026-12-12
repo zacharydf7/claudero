@@ -4058,7 +4058,7 @@ Body:
         Rate: 20
       - Item: Electric_Fist
         Rate: 20
-      - Item: Harpy_Card
+      - Item: Storm_Harpy_Card
         Rate: 1
         StealProtected: true
   - Id: 31035
@@ -4106,7 +4106,7 @@ Body:
         Rate: 2500
       - Item: Green_Herb
         Rate: 5500
-      - Item: Goat_Card
+      - Item: Thundergoat_Card
         Rate: 1
         StealProtected: true
   - Id: 31036
@@ -4134,7 +4134,7 @@ Body:
     Element: Wind
     ElementLevel: 4
     WalkSpeed: 100
-    AttackDelay: 140
+    AttackDelay: 1000
     AttackMotion: 384
     ClientAttackMotion: 288
     DamageMotion: 504
@@ -4154,7 +4154,7 @@ Body:
         Rate: 10
       - Item: Rough_Wind
         Rate: 10
-      - Item: Breeze_Card
+      - Item: Gale_Spirit_Card
         Rate: 1
         StealProtected: true
   - Id: 31037
@@ -18954,5 +18954,140 @@ Body:
       - Item: Pale_Crest
         Rate: 1500
       - Item: Despair_Card
+        Rate: 1
+        StealProtected: true
+  # Cloudbreak Ridge (npc/custom/act5.txt): its own monsters for levels 88 to 90, cliffhoofs and
+  # thunderbeaks, with a rarer storm eye (mob_avail.yml, mob_skill_db.txt), each with its own card. Storm
+  # Harpies have left the Ridge; Thundergoats and Gale Spirits stay.
+  - Id: 31382
+    AegisName: A5_CLIFFHOOF
+    Name: Cliffhoof
+    Level: 89
+    Hp: 44000
+    BaseExp: 24200
+    JobExp: 15840
+    Attack: 1750
+    Attack2: 2350
+    Defense: 45
+    MagicDefense: 35
+    Str: 91
+    Agi: 70
+    Vit: 66
+    Int: 60
+    Dex: 90
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 624
+    ClientAttackMotion: 192
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Horseshoe
+        Rate: 4000
+      - Item: Wind_Of_Verdure
+        Rate: 1500
+      - Item: Rough_Wind
+        Rate: 300
+      - Item: Elunium
+        Rate: 200
+      - Item: Blue_Herb
+        Rate: 500
+      - Item: Cliffhoof_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31383
+    AegisName: A5_THUNDERBEAK
+    Name: Thunderbeak
+    Level: 88
+    Hp: 42000
+    BaseExp: 23100
+    JobExp: 15120
+    Attack: 1700
+    Attack2: 2300
+    Defense: 40
+    MagicDefense: 30
+    Str: 68
+    Agi: 70
+    Vit: 50
+    Int: 44
+    Dex: 95
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 155
+    AttackDelay: 960
+    AttackMotion: 1440
+    ClientAttackMotion: 300
+    DamageMotion: 960
+    Ai: 04
+    Drops:
+      - Item: Talon
+        Rate: 3000
+      - Item: Cyfar
+        Rate: 1000
+      - Item: Yellow_Herb
+        Rate: 500
+      - Item: Flower_Ring
+        Rate: 50
+      - Item: Oridecon
+        Rate: 150
+      - Item: Thunderbeak_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31384
+    AegisName: A5_STORM_EYE
+    Name: Storm Eye
+    Level: 90
+    Hp: 52000
+    BaseExp: 28600
+    JobExp: 18720
+    Attack: 1900
+    Attack2: 2600
+    Defense: 35
+    MagicDefense: 40
+    Str: 77
+    Agi: 80
+    Vit: 32
+    Int: 100
+    Dex: 100
+    Luk: 41
+    AttackRange: 6
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Wind
+    ElementLevel: 4
+    WalkSpeed: 190
+    AttackDelay: 1000
+    AttackMotion: 840
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Prickly_Fruit
+        Rate: 3000
+      - Item: Rough_Wind
+        Rate: 500
+      - Item: Elunium
+        Rate: 300
+      - Item: Chameleon_Armor
+        Rate: 10
+      - Item: Old_Blue_Box
+        Rate: 5
+      - Item: Storm_Eye_Card
         Rate: 1
         StealProtected: true

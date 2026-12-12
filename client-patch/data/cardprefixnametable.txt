@@ -1944,3 +1944,9 @@
 32111#Warded#
 32112#Grieving#
 32113#Despairing#
+32114#Feathered#
+32115#Hornhide#
+32116#Galeborne#
+32117#Surefooted#
+32118#Thunderous#
+32119#Farseeing#

@@ -805,6 +805,14 @@ to the next, so a new player always knows where to go and never has to look up a
   Temple (zeny, Socket Shards and a Corruption Shard) and three rune tablets in the temple whose story answers the
   questions of the Allfather's Hoard in the Hall of the Slain (a unique, once per account). The Featherwright and the
   Bounty Board are in Skyreach; every other giver stands by a waypoint on its own map.
+- Windscar Heights (levels 87 to 89) keeps its Storm Harpies, Thundergoats and Gale Spirits, whose cards are now their
+  own. Cloudbreak Ridge (88 to 90) keeps its Thundergoats and Gale Spirits, and monsters of its own take the Storm
+  Harpies' place. Every monster on both maps strikes with wind. Storm Harpies silence, Thundergoats stun and Gale
+  Spirits strike twice, though they now attack about once a second instead of two or three times. On the Ridge,
+  Cliffhoofs cast Jupiter Thunder and Thunderbeaks cast Thunderstorm. Storm Eyes spawn in smaller numbers and drop the
+  Ridge's chase card; they cast Jupiter Thunder and can turn their targets to stone. The Storm Harpy, Thundergoat and
+  Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
+  in the rifts.
 
 ## Events
 

@@ -958,3 +958,10 @@ Body:
     Sprite: THA_MAERO
   - Mob: A4_DESPAIR
     Sprite: THA_DESPERO
+  # The monsters of Cloudbreak Ridge (mob_db.yml).
+  - Mob: A5_CLIFFHOOF
+    Sprite: CORNUS
+  - Mob: A5_THUNDERBEAK
+    Sprite: TOUCAN
+  - Mob: A5_STORM_EYE
+    Sprite: BEHOLDER_MASTER
