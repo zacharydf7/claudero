@@ -16645,4 +16645,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4909] = {
+		unidentifiedDisplayName = "Scythe Matriarch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +3", "Critical damage +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Scythe Matriarch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +3", "Critical damage +15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4910] = {
+		unidentifiedDisplayName = "Chirring Elder Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "FLEE +8", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Chirring Elder Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "FLEE +8", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4911] = {
+		unidentifiedDisplayName = "Canyon Chimera Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "Damage against Insect monsters +20%", "10% chance to cast Fire Ball level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Canyon Chimera Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "Damage against Insect monsters +20%", "10% chance to cast Fire Ball level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

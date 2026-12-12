@@ -80,6 +80,7 @@ function	script	F_StarData	{
 	$@StarMaps$[11] = "a2_fild02"; $@StarNames$[11] = "Chittering Canyon";
 	$@StarRegion[11] = 2; $@StarHunt[11] = 500; $@StarTier[11] = 2;
 	$@StarMobs$[11] = " 31190 31191 31192 31193 31194 31195 31196 31197 ";
+	$@StarBosses$[11] = " 31200 ";
 	$@StarChests[11] = 1;
 	setarray $@StarSpotX[88], 273, 149, 87, 279; setarray $@StarSpotY[88], 103, 325, 154, 274; $@StarSpots[22] = 4;
 	$@StarMaps$[12] = "a2_hive01"; $@StarNames$[12] = "The Burrow F1";

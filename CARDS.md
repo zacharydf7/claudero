@@ -609,6 +609,9 @@ Sunscorch Flats, and the other acts follow.
 | Canyon Strider | Chittering Canyon | Accessory | AGI +3; ASPD +3%; HIT +10 |
 | Ridge Mantis (chase) | Chittering Canyon | Weapon | Damage against Brute monsters +30%; Critical +8 |
 | Canyon Brute (chase) | Chittering Canyon | Garment | STR +4; ATK +5% |
+| Scythe Matriarch | Chittering Canyon | Headgear | DEX +3; Critical damage +15% |
+| Chirring Elder | Chittering Canyon | Footgear | AGI +4; FLEE +8; Max HP +5% |
+| Canyon Chimera | Chittering Canyon | Weapon | ATK +20; Damage against Insect monsters +20%; 10% chance to cast Fire Ball level 5 on attack |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

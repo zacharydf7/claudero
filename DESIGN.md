@@ -416,7 +416,12 @@ to the next, so a new player always knows where to go and never has to look up a
   canyon's chase cards, and the Canyon Chitterer, Cliff Hornet and Shellback Beetle cards make the Canyon Hunter set.
   The canyon's monsters also drop Canyon Spines, Chitin Edges and Brute Horns, which Arrow Crafting turns into Sharp
   Arrows, Steel Arrows and Stun Arrows. The Tanner now asks for Animal's Skins from the Canyon Striders, Tough
-  Scalelike Stems from the Spine Cacti and Solid Shells from the Canyon Chitterers and Shellback Beetles.
+  Scalelike Stems from the Spine Cacti and Solid Shells from the Canyon Chitterers and Shellback Beetles. Two rare
+  monsters respawn slowly: the Scythe Matriarch every 20 to 30 minutes and the Chirring Elder every 30 to 50. The
+  Scythe Matriarch strikes twice and calls Ridge Mantises at half HP, and the Chirring Elder puts its prey to sleep,
+  heals itself and calls Canyon Chitterers at half HP. The canyon's boss, the Canyon Chimera, comes every 45 to 60
+  minutes, breathes fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP. Each of the three has a card of
+  its own, and the Canyon Chimera has a trophy in the Guild Hall.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

@@ -135,6 +135,11 @@ a2_fild02,0,0	monster	Dustwing	31194,12
 a2_fild02,0,0	monster	Canyon Strider	31195,12
 a2_fild02,0,0	monster	Ridge Mantis	31196,10
 a2_fild02,0,0	monster	Canyon Brute	31197,10
+// Two rare ones respawn slowly: the Scythe Matriarch every 20 to 30 minutes and the Chirring Elder every 30
+// to 50. The canyon's boss, the Canyon Chimera, comes every 45 to 60 minutes.
+a2_fild02,0,0	monster	Scythe Matriarch	31198,1,1200000,600000
+a2_fild02,0,0	monster	Chirring Elder	31199,1,1800000,1200000
+a2_fild02,0,0	boss_monster	Canyon Chimera	31200,1,2700000,900000
 
 // The Burrow (43-48), with the Hive Mother every 10 to 15 minutes on the second floor.
 a2_hive01,0,0	monster	Porcellio	1625,35

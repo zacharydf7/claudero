@@ -10250,3 +10250,136 @@ Body:
       - Item: Canyon_Brute_Card
         Rate: 1
         StealProtected: true
+  # Chittering Canyon's rare monsters and boss (npc/custom/act2.txt). The Scythe Matriarch strikes twice,
+  # lands critical slashes and calls Ridge Mantises at half HP; the Chirring Elder puts its prey to sleep,
+  # heals itself and calls Canyon Chitterers at half HP; and the Canyon Chimera, the canyon's boss, breathes
+  # fire, casts Fire Ball, stuns and calls Canyon Brutes at half HP (mob_skill_db.txt).
+  - Id: 31198
+    AegisName: A2_SCYTHE_MATRIARCH
+    Name: Scythe Matriarch
+    Level: 42
+    Hp: 9500
+    BaseExp: 2100
+    JobExp: 2280
+    Attack: 300
+    Attack2: 370
+    Defense: 20
+    MagicDefense: 15
+    Str: 2
+    Agi: 42
+    Vit: 39
+    Int: 8
+    Dex: 73
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1528
+    AttackMotion: 660
+    ClientAttackMotion: 336
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Chitin_Edge
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Jamadhar
+        Rate: 50
+      - Item: Scythe_Matriarch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31199
+    AegisName: A2_CHIRRING_ELDER
+    Name: Chirring Elder
+    Level: 41
+    Hp: 8500
+    BaseExp: 1900
+    JobExp: 2040
+    Attack: 260
+    Attack2: 320
+    Defense: 15
+    MagicDefense: 30
+    Str: 40
+    Agi: 40
+    Vit: 40
+    Int: 40
+    Dex: 75
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1080
+    AttackMotion: 648
+    ClientAttackMotion: 600
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Grasshopper's_Leg
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Boots_
+        Rate: 50
+      - Item: Chirring_Elder_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31200
+    AegisName: A2_CANYON_CHIMERA
+    Name: Canyon Chimera
+    Level: 44
+    Hp: 32000
+    BaseExp: 4800
+    JobExp: 7680
+    Attack: 350
+    Attack2: 440
+    Defense: 30
+    MagicDefense: 25
+    Str: 1
+    Agi: 45
+    Vit: 69
+    Int: 55
+    Dex: 47
+    Luk: 53
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 672
+    ClientAttackMotion: 384
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elunium
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Flame_Heart
+        Rate: 2000
+      - Item: Brute_Horn
+        Rate: 5000
+      - Item: Canyon_Chimera_Card
+        Rate: 1
+        StealProtected: true

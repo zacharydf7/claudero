@@ -3366,6 +3366,47 @@ Body:
     Script: |
       bonus bStr,4;
       bonus bAtkRate,5;
+  - Id: 4909
+    AegisName: Scythe_Matriarch_Card
+    Name: Scythe Matriarch Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bCritAtkRate,15;
+  - Id: 4910
+    AegisName: Chirring_Elder_Card
+    Name: Chirring Elder Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,8;
+      bonus bMaxHPrate,5;
+  - Id: 4911
+    AegisName: Canyon_Chimera_Card
+    Name: Canyon Chimera Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Insect,20;
+      bonus3 bAutoSpell,"MG_FIREBALL",5,100;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
