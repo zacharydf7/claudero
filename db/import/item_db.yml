@@ -5167,6 +5167,122 @@ Body:
       bonus2 bResEff,Eff_Curse,5000;
       bonus bMaxHPrate,3;
       bonus bVit,1;
+  - Id: 32016
+    AegisName: Temple_Warden_Card
+    Name: Temple Warden Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Stun,5000;
+      bonus bMaxHPrate,3;
+      bonus bDef,2;
+  - Id: 32017
+    AegisName: Ruin_Raider_Card
+    Name: Ruin Raider Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus bCritical,5;
+      bonus bAspdRate,3;
+      bonus2 bAddEff,Eff_Bleeding,500;
+  - Id: 32018
+    AegisName: Rubble_Crawler_Card
+    Name: Rubble Crawler Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus bVit,3;
+      bonus bMaxHPrate,4;
+  - Id: 32019
+    AegisName: Mossy_Colossus_Card
+    Name: Mossy Colossus Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Formless,15;
+      bonus bDef,3;
+      bonus bVit,2;
+  - Id: 32020
+    AegisName: Vine_Dryad_Card
+    Name: Vine Dryad Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Sleep,5000;
+      bonus bInt,3;
+      bonus bSPrecovRate,20;
+      bonus bMaxSPrate,3;
+  - Id: 32021
+    AegisName: Vine_Statue_Card
+    Name: Vine-Choked Statue Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,10;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bVit,1;
+  - Id: 32022
+    AegisName: Lost_Temple_Blade_Card
+    Name: Lost Temple Blade Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,12;
+      bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Demon,20;
+  - Id: 32023
+    AegisName: Cursed_Scripture_Card
+    Name: Cursed Scripture Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,5;
+      bonus2 bResEff,Eff_Curse,5000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

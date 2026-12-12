@@ -509,7 +509,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood and the Spider Grotto, and the other acts follow.
+with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood, the Spider Grotto and the Overgrown Ruins, and the
+other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -715,6 +716,14 @@ with Strangler's Path, the Rootdeep, the Deep Jungle, the Webwood and the Spider
 | Spider Egg Sac | Spider Grotto | Garment | Max HP +7%; Natural HP recovery +30%; VIT +3 |
 | Pitcher Trap (chase) | Spider Grotto | Weapon | Damage against Insect monsters +25%; ATK +20; Attacks have a 10% chance to Poison the target |
 | Grotto Miasma (chase) | Spider Grotto | Armor | Damage taken from Poison attacks -20%; Resistance to Curse +50%; Max HP +3%; VIT +1 |
+| Temple Warden | Overgrown Ruins | Armor | Resistance to Stun +50%; Max HP +3%; DEF +2 |
+| Ruin Raider | Overgrown Ruins | Weapon | ATK +20; Critical +5; ASPD +3%; Attacks have a 5% chance to make the target Bleed |
+| Rubble Crawler | Overgrown Ruins | Footgear | Damage taken from Earth attacks -15%; VIT +3; Max HP +4% |
+| Mossy Colossus | Overgrown Ruins | Shield | Damage taken from Formless monsters -15%; DEF +3; VIT +2 |
+| Vine Dryad | Overgrown Ruins | Headgear | Resistance to Sleep +50%; INT +3; Natural SP recovery +20%; Max SP +3% |
+| Vine-Choked Statue | Overgrown Ruins | Garment | Damage taken from ranged attacks -10%; Resistance to Blind +50%; VIT +1 |
+| Lost Temple Blade (chase) | Overgrown Ruins | Weapon | Critical +12; ATK +15; Damage against Demon monsters +20% |
+| Cursed Scripture (chase) | Overgrown Ruins | Accessory | INT +3; MATK +5%; Resistance to Curse +50% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -744,6 +753,7 @@ cards and the bonus.
 | Wootan Raider | Deep Jungle | Wootan Warrior, Wootan Hunter, Vine Orc | Max HP +8%, damage against Demi-Human monsters and players +10% |
 | Silkbinder | Webwood | Silk Moth, Webwood Weaver, Webwood Centipede | Max HP +6%, damage taken from Poison attacks -10%, damage against Insect monsters +10% |
 | Broodkeeper | Spider Grotto | Grotto Spider, Brood Crawler, Spider Egg Sac | Max HP +6%, damage taken from Insect monsters -10%, damage against Insect monsters +10% |
+| Templeguard | Overgrown Ruins | Temple Warden, Mossy Colossus, Vine-Choked Statue | DEF +3, Resistance to Stun +30%, damage taken from Formless monsters -10% |
 
 ## Next
 

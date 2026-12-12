@@ -5955,8 +5955,8 @@ Body:
   # Official monsters' experience. Only the fields listed change, and the change applies on every map the monster
   # spawns on. Act 2's monsters pay Job experience that climbs from about 0.24 per point of HP at Sunscorch Flats to
   # 0.33 in the Sun King's Sanctum: the act never pays less than the end of Act 1, its last area pays best, and Hill
-  # Wind no longer outpays the act's later areas. The monsters of Act 3's Overgrown Ruins, Act 3's Ungoliant and
-  # Act 4's Bloody Knight come up to what the monsters around them pay.
+  # Wind no longer outpays the act's later areas. The Tengu, the Ungoliant and Act 4's Bloody Knight come up to what
+  # the monsters around them pay.
   - Id: 1029   # Isis
     JobExp: 2310
   - Id: 1035   # Hunter Fly
@@ -6021,15 +6021,6 @@ Body:
     JobExp: 2020
   - Id: 1836   # Magmaring
     JobExp: 1800
-  - Id: 2072   # Jaguar
-    BaseExp: 4780
-    JobExp: 2770
-  - Id: 2073   # Toucan
-    BaseExp: 4010
-    JobExp: 2320
-  - Id: 2074   # Curupira
-    BaseExp: 3290
-    JobExp: 1910
 
   # The Haunted Woods (npc/custom/act1.txt): official monsters retuned to the woods' levels
   # (18 to 28), with new names, elements and behaviors (mob_skill_db.txt, mob_chat_db.yml) and their own cards.
@@ -14830,5 +14821,359 @@ Body:
       - Item: Gas_Mask
         Rate: 5
       - Item: Grotto_Miasma_Card
+        Rate: 1
+        StealProtected: true
+  # The Overgrown Ruins (npc/custom/act3.txt): its own monsters for levels 64 to 68, the temple's guards,
+  # raiders and overgrowth (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31294
+    AegisName: A3_TEMPLE_WARDEN
+    Name: Temple Warden
+    Level: 67
+    Hp: 13000
+    BaseExp: 5850
+    JobExp: 3120
+    Attack: 680
+    Attack2: 860
+    Defense: 15
+    MagicDefense: 35
+    Str: 103
+    Agi: 80
+    Vit: 49
+    Int: 97
+    Dex: 93
+    Luk: 19
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 512
+    AttackMotion: 1152
+    ClientAttackMotion: 384
+    DamageMotion: 672
+    Ai: 04
+    Drops:
+      - Item: Sword_Accessory
+        Rate: 4850
+      - Item: Tengu's_Nose
+        Rate: 3500
+      - Item: Broken_Armor_Piece
+        Rate: 3000
+      - Item: Katana_
+        Rate: 40
+      - Item: Bastard_Sword_
+        Rate: 8
+      - Item: Temple_Warden_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31295
+    AegisName: A3_RUIN_RAIDER
+    Name: Ruin Raider
+    Level: 65
+    Hp: 11000
+    BaseExp: 4950
+    JobExp: 2640
+    Attack: 660
+    Attack2: 840
+    Defense: 42
+    MagicDefense: 6
+    Str: 5
+    Agi: 35
+    Vit: 49
+    Int: 15
+    Dex: 88
+    Luk: 59
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 120
+    AttackDelay: 576
+    AttackMotion: 432
+    ClientAttackMotion: 240
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Broken_Wine_Vessel
+        Rate: 5500
+      - Item: Meat
+        Rate: 3000
+      - Item: Armlet_Of_Prisoner
+        Rate: 1000
+      - Item: Axe_
+        Rate: 80
+      - Item: Muffler_
+        Rate: 1
+      - Item: Ruin_Raider_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31296
+    AegisName: A3_RUBBLE_CRAWLER
+    Name: Rubble Crawler
+    Level: 64
+    Hp: 11500
+    BaseExp: 5175
+    JobExp: 2760
+    Attack: 640
+    Attack2: 800
+    Defense: 49
+    MagicDefense: 35
+    Str: 1
+    Agi: 46
+    Vit: 96
+    Int: 54
+    Dex: 72
+    Luk: 27
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 195
+    AttackDelay: 1350
+    AttackMotion: 1200
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Grit
+        Rate: 5335
+      - Item: Sand_Lump
+        Rate: 4947
+      - Item: Great_Nature
+        Rate: 2500
+      - Item: Fine_Sand
+        Rate: 1200
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Rubble_Crawler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31297
+    AegisName: A3_MOSSY_COLOSSUS
+    Name: Mossy Colossus
+    Level: 68
+    Hp: 17000
+    BaseExp: 7650
+    JobExp: 4080
+    Attack: 720
+    Attack2: 900
+    Defense: 50
+    MagicDefense: 5
+    Str: 83
+    Agi: 51
+    Vit: 96
+    Int: 6
+    Dex: 102
+    Luk: 28
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1264
+    AttackMotion: 864
+    ClientAttackMotion: 720
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 4850
+      - Item: Mud_Lump
+        Rate: 2000
+      - Item: Star_Crumb
+        Rate: 250
+      - Item: Elunium_Stone
+        Rate: 250
+      - Item: Elunium
+        Rate: 163
+      - Item: Mossy_Colossus_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31298
+    AegisName: A3_VINE_DRYAD
+    Name: Vine Dryad
+    Level: 66
+    Hp: 12000
+    BaseExp: 5400
+    JobExp: 2880
+    Attack: 620
+    Attack2: 780
+    Defense: 32
+    MagicDefense: 19
+    Str: 1
+    Agi: 44
+    Vit: 58
+    Int: 37
+    Dex: 93
+    Luk: 60
+    AttackRange: 5
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1536
+    AttackMotion: 504
+    ClientAttackMotion: 384
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Blue_Herb
+        Rate: 3000
+      - Item: Crystal_Mirror
+        Rate: 1500
+      - Item: Singing_Plant
+        Rate: 300
+      - Item: Witherless_Rose
+        Rate: 300
+      - Item: Illusion_Flower
+        Rate: 50
+      - Item: Vine_Dryad_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31299
+    AegisName: A3_VINE_STATUE
+    Name: Vine-Choked Statue
+    Level: 64
+    Hp: 9000
+    BaseExp: 4050
+    JobExp: 2160
+    Attack: 600
+    Attack2: 760
+    Defense: 50
+    MagicDefense: 25
+    Str: 1
+    Agi: 64
+    Vit: 85
+    Int: 7
+    Dex: 100
+    Luk: 7
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1332
+    AttackMotion: 1332
+    ClientAttackMotion: 936
+    DamageMotion: 672
+    Ai: 10
+    Drops:
+      - Item: Stone
+        Rate: 1000
+      - Item: Zargon
+        Rate: 1000
+      - Item: Elunium_Stone
+        Rate: 207
+      - Item: Elunium
+        Rate: 61
+      - Item: Old_Violet_Box
+        Rate: 1
+      - Item: Vine_Statue_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31300
+    AegisName: A3_LOST_TEMPLE_BLADE
+    Name: Lost Temple Blade
+    Level: 68
+    Hp: 15500
+    BaseExp: 6975
+    JobExp: 3720
+    Attack: 760
+    Attack2: 960
+    Defense: 5
+    MagicDefense: 5
+    Str: 1
+    Agi: 100
+    Vit: 35
+    Int: 41
+    Dex: 100
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 672
+    AttackMotion: 500
+    ClientAttackMotion: 672
+    DamageMotion: 192
+    Ai: 04
+    Drops:
+      - Item: Skull
+        Rate: 4850
+      - Item: Leaf_Of_Yggdrasil
+        Rate: 650
+      - Item: Oridecon
+        Rate: 217
+      - Item: Hakujin_
+        Rate: 5
+      - Item: Muramasa
+        Rate: 1
+      - Item: Lost_Temple_Blade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31301
+    AegisName: A3_CURSED_SCRIPTURE
+    Name: Cursed Scripture
+    Level: 67
+    Hp: 16000
+    BaseExp: 7200
+    JobExp: 3840
+    Attack: 720
+    Attack2: 900
+    Defense: 10
+    MagicDefense: 40
+    Str: 52
+    Agi: 77
+    Vit: 10
+    Int: 21
+    Dex: 100
+    Luk: 46
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 912
+    ClientAttackMotion: 528
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Worn_Out_Page
+        Rate: 4000
+      - Item: Bloody_Page
+        Rate: 500
+      - Item: Bookclip_In_Memory
+        Rate: 300
+      - Item: Legend_Of_Kafra01
+        Rate: 50
+      - Item: Vidar's_Boots
+        Rate: 10
+      - Item: Cursed_Scripture_Card
         Rate: 1
         StealProtected: true

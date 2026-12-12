@@ -195,11 +195,19 @@ a3_nest,0,0	monster	Spider Egg Sac	31291,4
 a3_nest,0,0	monster	Pitcher Trap	31292,3
 a3_nest,0,0	monster	Grotto Miasma	31293,3
 
-// Overgrown Ruins (64-68)
-a3_fild04,0,0	monster	Tengu	1405,25
-a3_fild04,0,0	monster	Curupira	2074,25
-a3_fild04,0,0	monster	Toucan	2073,20
-a3_fild04,0,0	monster	Jaguar	2072,15
+// Overgrown Ruins (64-68): the old temple's guards, raiders and overgrowth (db/import/mob_db.yml).
+// Temple Wardens stun and break armor, Ruin Raiders strike twice and cause bleeding, Rubble Crawlers
+// strike with earth and raise Earth Spikes, Mossy Colossi stun, Vine Dryads put their prey to sleep from
+// range, Vine-Choked Statues never move and throw blinding stones, Lost Temple Blades strike with wind
+// and land critical slashes, and Cursed Scriptures curse and silence.
+a3_fild04,0,0	monster	Temple Warden	31294,12
+a3_fild04,0,0	monster	Ruin Raider	31295,16
+a3_fild04,0,0	monster	Rubble Crawler	31296,16
+a3_fild04,0,0	monster	Mossy Colossus	31297,10
+a3_fild04,0,0	monster	Vine Dryad	31298,12
+a3_fild04,0,0	monster	Vine-Choked Statue	31299,10
+a3_fild04,0,0	monster	Lost Temple Blade	31300,4
+a3_fild04,0,0	monster	Cursed Scripture	31301,4
 
 // Wreckers' Coast (63-67)
 a3_fild05,0,0	monster	Fur Seal	1317,25

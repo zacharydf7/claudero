@@ -580,6 +580,13 @@ to the next, so a new player always knows where to go and never has to look up a
   the Brood Crawlers, the Silkfly Wingclip from the Silkflies, Centipede Knuckles from the Grotto Centipedes, the
   Hornet-Sting Sword from the Grotto Hornets, the Sporecloud Wand from the Venom Spores and the Pitcher-Vine Robe from
   the Pitcher Traps.
+- The Overgrown Ruins (levels 64 to 68) have eight monsters of their own, each with a card: Temple Wardens that stun
+  and break armor, Ruin Raiders that strike twice and cause bleeding, Rubble Crawlers that strike with earth and raise
+  Earth Spikes, Mossy Colossi that stun, Vine Dryads that put their prey to sleep from range, Vine-Choked Statues that
+  never move and throw blinding stones, Lost Temple Blades that strike with wind and land critical slashes, and Cursed
+  Scriptures that curse and silence. The Lost Temple Blade and Cursed Scripture cards are the ruins' chase cards, and
+  the Temple Warden, Mossy Colossus and Vine-Choked Statue cards make the Templeguard set. Temple Wardens drop the
+  Tengu Noses and Ruin Raiders the Broken Liquor Jars that the Hatter's Act 3 hats need.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

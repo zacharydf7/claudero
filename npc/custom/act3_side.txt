@@ -199,7 +199,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 			"traps without springing one.";
 		mes "Its feeding ground is an old hunters' camp deep in the ruins, to the northeast. Lay out 5 " +
 			getitemname(517) + " there and it'll come. Bring me its skin.";
-		mes "^777777(Suits about level 65 to 69. The Wootans and Curupiras carry meat.)^000000";
+		mes "^777777(Suits about level 65 to 69. The Wootans and Ruin Raiders carry meat.)^000000";
 		next;
 		if (select("I'll hunt it:Not now") == 2)
 			close;

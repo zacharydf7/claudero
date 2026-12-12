@@ -1846,3 +1846,11 @@
 32013#Hatching#
 32014#Devouring#
 32015#Gaseous#
+32016#Warding#
+32017#Plundering#
+32018#Bedrock#
+32019#Mossgrown#
+32020#Vinebound#
+32021#Overgrown#
+32022#Forsaken#
+32023#Heretical#
