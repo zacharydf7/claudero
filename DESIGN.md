@@ -161,7 +161,8 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
 Cards should stay worth wanting next to uniques and rolled gear. Every card drops at 0.1% from normal monsters, 0.5%
 from minibosses and 1% from MVPs, ten to a hundred times the official rate. A pass over every card, tracked in
 [CARDS.md](CARDS.md), makes each worth about two or three top rolls of its monster's tier, often with a new mechanic
-instead of bigger numbers, and brings boss and MVP cards closer to a unique.
+instead of bigger numbers, and brings boss and MVP cards closer to a unique. The act maps' own cards follow the same
+rules, and each map has one or two chase cards that a build can be made around.
 
 ## Card Fusion
 

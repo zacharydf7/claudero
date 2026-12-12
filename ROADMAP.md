@@ -12,6 +12,8 @@ item on the board.
 
 ## Next
 
+- Fewer NPCs (#44): one crafter per camp who handles every gear action, one NPC per act for instances and rifts, and one
+  place per area for its side quests, so the maps feel less crowded before anything new is added to them.
 - The rest of the Moonlit Hollows (#22): crypt floors 2 to 4, with their materials, rare monsters, uniques and quests.
 - Phase 1 of the new systems (#44), after the encounter system: combat shrines, cursed chests and mimics, kill streaks
   and session summaries, and monster hunt chains.

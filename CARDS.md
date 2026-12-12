@@ -497,6 +497,76 @@ copies its cards' bonuses, so all thirteen grew with them; their own bonuses did
 | Baby Desert Wolf | 11 | INT +1 | INT +5; MATK +8% |
 | Roda Frog | 12 | Max HP +400, Max SP +50 | Max HP +1000; Max SP +150 |
 
+## Act cards
+
+Monsters native to the act maps have their own cards, defined in full in [db/import/item_db.yml](db/import/item_db.yml)
+with their descriptions in `tbl_override` in
+[client-patch/SystemEN/itemInfo_C.lua](client-patch/SystemEN/itemInfo_C.lua). They follow the rules of thumb above,
+measured against the reworked cards of monsters at the same levels, plus two more:
+
+- Every map has one or two chase cards, each something a build can be made around, such as a proc, lifesteal, a
+  stronger skill or damage against a whole race. They're marked below.
+- A rare monster's or boss's card is a step above the map's regular cards.
+
+Act 1 is done; the Haunted Woods' cards were already at this level and didn't change. The other acts come next.
+
+| Card | Map | Slot | Bonuses |
+|---|---|---|---|
+| Dew Slime | Greenwood Road | Armor | Max HP +10%; Natural HP recovery +50%; Gain 30 HP for each monster you kill |
+| Clover Grub | Greenwood Road | Headgear | LUK +5; Critical +5; Perfect Dodge +3 |
+| Hedge Piglet | Greenwood Road | Shield | Damage taken from Brute monsters and Doram players -30%; Max HP +500 |
+| Dust Moth | Greenwood Road | Garment | FLEE +15; Damage taken from Wind attacks -25%; When hit, 10% chance to Blind the attacker |
+| Brook Toad | Greenwood Road | Footgear | Max SP +12%; Natural SP recovery +40%; AGI +2 |
+| Thornback Beetle (chase) | Greenwood Road | Armor | DEF +4; Reflects 15% of melee physical damage taken; Max HP +300 |
+| Nettle Wasp | Greenwood Road | Weapon | ATK +20; 15% chance to Poison the target on attack |
+| Roadside Cutpurse | Greenwood Road | Accessory | AGI +3; DEX +3; 20% chance to gain 1 to 100 zeny for each monster you kill |
+| Burrow Mole | Greenwood Road | Weapon | Damage against small monsters +25%; ATK +10 |
+| Grove Monkey | Greenwood Road | Accessory | AGI +4; ASPD +5% |
+| Briar Spider | Greenwood Road | Shield | Damage taken from Poison attacks -35%; When hit, 10% chance to Poison the attacker; DEF +2 |
+| Lucky Hare (chase) | Greenwood Road | Footgear | AGI +5; Perfect Dodge +5; When hit, 5% chance to gain movement speed +25% and FLEE +30 for 5 seconds |
+| Old Tusker | Greenwood Road | Armor | Max HP +15%; VIT +4; Cannot be knocked back |
+| Briar Matron | Greenwood Road | Garment | Damage taken from Insect monsters -30%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Decrease AGI level 5 on the attacker |
+| Capspore | Spore Hollow | Headgear | Resistance to Poison +60%; DEF +3; Max HP +300 |
+| Rot Roach | Spore Hollow | Garment | Damage taken from Poison attacks -40%; FLEE +15 |
+| Mosshopper | Spore Hollow | Shield | Max HP +10%; Damage taken from Earth attacks -20%; DEF +2 |
+| Nutthief | Spore Hollow | Accessory | DEX +5; AGI +2; HIT +5 |
+| Glowfly | Spore Hollow | Weapon | ATK +15; INT +2; 15% chance to put the target to Sleep on attack |
+| Rootworm | Spore Hollow | Weapon | Damage against Plant monsters +30%; ATK +10 |
+| Shriekroot | Spore Hollow | Shield | Damage taken from Plant monsters -35%; MDEF +5; When hit, 10% chance to Silence the attacker |
+| Bloomtrap | Spore Hollow | Armor | Max HP +800; DEF +3; When hit, 10% chance to Stun the attacker |
+| Hollow Bat (chase) | Spore Hollow | Weapon | ATK +10; 15% chance to drain 8% of damage dealt as HP |
+| Pearl Snail | Spore Hollow | Shield | DEF +5; Damage taken from ranged attacks, spells included, -35%; Max HP +500 |
+| Bloodwing | Spore Hollow | Garment | Damage taken from Shadow attacks -30%; FLEE +15; 5% chance to drain 10% of damage dealt as HP |
+| Glowfly Queen (chase) | Spore Hollow | Headgear | Immune to Sleep; INT +4; Cast time -8%; When hit, 10% chance to put the attacker to Sleep |
+| Brood Worker | Rotwood Den | Footgear | Weight limit +1000; Max HP +10% |
+| Corpse Bloom | Rotwood Den | Weapon | Damage against Undead monsters +30%; 10% chance to Poison the target on attack |
+| Brood Soldier | Rotwood Den | Armor | STR +4; DEF +5 |
+| Brood Nurse | Rotwood Den | Accessory | Potions and food heal 25% more; VIT +3; Natural HP recovery +25% |
+| Dead Delver (chase) | Rotwood Den | Weapon | Critical +12; Critical damage +20% |
+| Root Lurker | Rotwood Den | Garment | FLEE +15; Damage taken from Brute monsters -20%; Enables Hiding |
+| Carrion Fly | Rotwood Den | Headgear | Resistance to Blind +60%; DEX +3; DEF +3 |
+| Amber Egg Sac | Rotwood Den | Armor | MDEF +5; Damage taken from Earth attacks -30%; Max HP +12%; VIT +3 |
+| Delver Foreman | Rotwood Den | Weapon | Damage against medium monsters +25%; ATK +15 |
+| Brood Queen (chase) | Rotwood Den | Footgear | Max HP +12%; Max SP +12%; When hit, 10% chance to Stun the attacker |
+| Hill Wolf (chase) | Wolfrun Hills | Weapon | Damage against Brute monsters and Doram players +30%; HIT +10 |
+| Cave Bear | Wolfrun Hills | Armor | VIT +5; Max HP +10% |
+| Rock Adder | Wolfrun Hills | Garment | Immune to Poison; FLEE +15 |
+| Scrub Raccoon | Wolfrun Hills | Footgear | AGI +3; LUK +5; Enables Stone Fling |
+| Crag Condor | Wolfrun Hills | Headgear | HIT +10; Damage taken from Wind attacks -20%; DEX +2 |
+| Poacher (chase) | Wolfrun Hills | Accessory | DEX +3; Ranged physical damage +12%; Double Strafe damage +25% |
+| Cairn Golem | Wolfrun Hills | Shield | DEF +6; Max HP +8% |
+| Poacher Chief | Wolfrun Hills | Weapon | ATK +25; DEX +4; 15% chance to put the target to Sleep on attack |
+| Old Greyback | Wolfrun Hills | Armor | Max HP +12%; Damage taken from Brute monsters -20%; When hit, 5% chance to gain ATK +20% for 10 seconds |
+| Pale Newt | Moonlit Hollows | Weapon | ATK +15; 15% chance to Poison the target on attack; HIT +5 |
+| Bog Rat | Moonlit Hollows | Footgear | AGI +4; FLEE +10 |
+| Moon Jelly | Moonlit Hollows | Headgear | Resistance to Sleep +60%; Max SP +10%; INT +2 |
+| Silt Crab | Moonlit Hollows | Shield | Damage taken from Fish monsters -35%; DEF +4 |
+| Ink Squid | Moonlit Hollows | Garment | Resistance to Blind +60%; Damage taken from ranged attacks, spells included, -15%; FLEE +10 |
+| Gloom Eel (chase) | Moonlit Hollows | Weapon | Damage against Water monsters +30%; Critical +5; 10% chance to cast Lightning Bolt level 5 on attack |
+| Mire Kappa | Moonlit Hollows | Accessory | STR +4; Melee physical damage +8% |
+| Mossback Turtle | Moonlit Hollows | Armor | DEF +6; Damage taken from Water attacks -20%; Max HP +5% |
+| Fen Drake (chase) | Moonlit Hollows | Accessory | INT +3; Cold Bolt and Frost Diver damage +25% |
+
 ## Next
 
 - Playtesting, then tuning. Cards with no monster to drop them (89) are left as they are.

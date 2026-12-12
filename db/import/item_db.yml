@@ -1730,8 +1730,11 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxHPrate,8;
-      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,10;
+      bonus bHPrecovRate,50;
+      bonus bHPGainValue,30;
+      bonus bLongHPGainValue,30;
+      bonus bMagicHPGainValue,30;
   - Id: 4802
     AegisName: Clover_Grub_Card
     Name: Clover Grub Card
@@ -1745,8 +1748,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bLuk,4;
-      bonus bCritical,2;
+      bonus bLuk,5;
+      bonus bCritical,5;
+      bonus bFlee2,3;
   - Id: 4803
     AegisName: Hedge_Piglet_Card
     Name: Hedge Piglet Card
@@ -1758,8 +1762,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubRace,RC_Brute,20;
-      bonus bMaxHP,100;
+      bonus2 bSubRace,RC_Brute,30;
+      bonus2 bSubRace,RC_Player_Doram,30;
+      bonus bMaxHP,500;
   - Id: 4804
     AegisName: Dust_Moth_Card
     Name: Dust Moth Card
@@ -1771,8 +1776,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bFlee,8;
-      bonus2 bSubEle,Ele_Wind,10;
+      bonus bFlee,15;
+      bonus2 bSubEle,Ele_Wind,25;
+      bonus2 bAddEffWhenHit,Eff_Blind,1000;
   - Id: 4805
     AegisName: Brook_Toad_Card
     Name: Brook Toad Card
@@ -1784,8 +1790,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxSPrate,8;
-      bonus bSPrecovRate,20;
+      bonus bMaxSPrate,12;
+      bonus bSPrecovRate,40;
+      bonus bAgi,2;
   - Id: 4806
     AegisName: Thornback_Beetle_Card
     Name: Thornback Beetle Card
@@ -1797,8 +1804,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bDef,3;
-      bonus bShortWeaponDamageReturn,5;
+      bonus bDef,4;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMaxHP,300;
   - Id: 4807
     AegisName: Nettle_Wasp_Card
     Name: Nettle Wasp Card
@@ -1810,8 +1818,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bBaseAtk,10;
-      bonus2 bAddEff,Eff_Poison,1000;
+      bonus bBaseAtk,20;
+      bonus2 bAddEff,Eff_Poison,1500;
   - Id: 4808
     AegisName: Roadside_Cutpurse_Card
     Name: Roadside Cutpurse Card
@@ -1823,9 +1831,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAgi,2;
-      bonus bDex,2;
-      bonus2 bGetZenyNum,50,10;
+      bonus bAgi,3;
+      bonus bDex,3;
+      bonus2 bGetZenyNum,100,20;
   - Id: 4809
     AegisName: Burrow_Mole_Card
     Name: Burrow Mole Card
@@ -1837,8 +1845,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddSize,Size_Small,15;
-      bonus bBaseAtk,5;
+      bonus2 bAddSize,Size_Small,25;
+      bonus bBaseAtk,10;
   - Id: 4810
     AegisName: Grove_Monkey_Card
     Name: Grove Monkey Card
@@ -1850,8 +1858,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAgi,3;
-      bonus bAspdRate,3;
+      bonus bAgi,4;
+      bonus bAspdRate,5;
   - Id: 4811
     AegisName: Briar_Spider_Card
     Name: Briar Spider Card
@@ -1863,8 +1871,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubEle,Ele_Poison,30;
-      bonus2 bAddEffWhenHit,Eff_Poison,500;
+      bonus2 bSubEle,Ele_Poison,35;
+      bonus2 bAddEffWhenHit,Eff_Poison,1000;
+      bonus bDef,2;
   - Id: 4812
     AegisName: Lucky_Hare_Card
     Name: Lucky Hare Card
@@ -1876,8 +1885,10 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAgi,2;
-      bonus bFlee2,3;
+      bonus bAgi,5;
+      bonus bFlee2,5;
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,30; }",50,5000,BF_WEAPON|BF_MAGIC,
+        "{ specialeffect2 EF_INCAGILITY; }";
   - Id: 4813
     AegisName: Old_Tusker_Card
     Name: Old Tusker Card
@@ -1889,8 +1900,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxHP,400;
-      bonus bVit,2;
+      bonus bMaxHPrate,15;
+      bonus bVit,4;
+      bonus bNoKnockback;
   - Id: 4814
     AegisName: Briar_Matron_Card
     Name: Briar Matron Card
@@ -1902,8 +1914,10 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubRace,RC_Insect,20;
-      bonus3 bAutoSpellWhenHit,"AL_DECAGI",3,50;
+      bonus2 bSubRace,RC_Insect,30;
+      bonus bFlee,15;
+      bonus bMaxHPrate,8;
+      bonus3 bAutoSpellWhenHit,"AL_DECAGI",5,100;
 
   # Spore Hollow's cards (npc/custom/act1.txt), on free official card IDs like Greenwood Road's above.
   - Id: 4815
@@ -1919,8 +1933,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bResEff,Eff_Poison,3000;
-      bonus bMaxHP,100;
+      bonus2 bResEff,Eff_Poison,6000;
+      bonus bDef,3;
+      bonus bMaxHP,300;
   - Id: 4816
     AegisName: Rot_Roach_Card
     Name: Rot Roach Card
@@ -1932,8 +1947,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubEle,Ele_Poison,15;
-      bonus bFlee,5;
+      bonus2 bSubEle,Ele_Poison,40;
+      bonus bFlee,15;
   - Id: 4817
     AegisName: Mosshopper_Card
     Name: Mosshopper Card
@@ -1945,8 +1960,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxHPrate,5;
-      bonus2 bSubEle,Ele_Earth,10;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Earth,20;
+      bonus bDef,2;
   - Id: 4818
     AegisName: Nutthief_Card
     Name: Nutthief Card
@@ -1958,8 +1974,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAgi,1;
-      bonus bDex,3;
+      bonus bDex,5;
+      bonus bAgi,2;
+      bonus bHit,5;
   - Id: 4819
     AegisName: Glowfly_Card
     Name: Glowfly Card
@@ -1971,8 +1988,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
+      bonus bBaseAtk,15;
       bonus bInt,2;
-      bonus2 bAddEff,Eff_Sleep,1000;
+      bonus2 bAddEff,Eff_Sleep,1500;
   - Id: 4820
     AegisName: Rootworm_Card
     Name: Rootworm Card
@@ -1984,8 +2002,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddRace,RC_Plant,20;
-      bonus bBaseAtk,5;
+      bonus2 bAddRace,RC_Plant,30;
+      bonus bBaseAtk,10;
   - Id: 4821
     AegisName: Shriekroot_Card
     Name: Shriekroot Card
@@ -1997,8 +2015,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubRace,RC_Plant,20;
-      bonus bMdef,3;
+      bonus2 bSubRace,RC_Plant,35;
+      bonus bMdef,5;
+      bonus2 bAddEffWhenHit,Eff_Silence,1000;
   - Id: 4822
     AegisName: Bloomtrap_Card
     Name: Bloomtrap Card
@@ -2010,8 +2029,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxHP,300;
-      bonus bDef,1;
+      bonus bMaxHP,800;
+      bonus bDef,3;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
   - Id: 4823
     AegisName: Hollow_Bat_Card
     Name: Hollow Bat Card
@@ -2023,8 +2043,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bBaseAtk,5;
-      bonus2 bHPDrainRate,50,3;
+      bonus bBaseAtk,10;
+      bonus2 bHPDrainRate,150,8;
   - Id: 4824
     AegisName: Pearl_Snail_Card
     Name: Pearl Snail Card
@@ -2036,8 +2056,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bDef,2;
-      bonus bLongAtkDef,10;
+      bonus bDef,5;
+      bonus bLongAtkDef,35;
+      bonus bMaxHP,500;
   - Id: 4825
     AegisName: Bloodwing_Card
     Name: Bloodwing Card
@@ -2049,8 +2070,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubEle,Ele_Dark,15;
-      bonus bFlee,3;
+      bonus2 bSubEle,Ele_Dark,30;
+      bonus bFlee,15;
+      bonus2 bHPDrainRate,50,10;
   - Id: 4826
     AegisName: Glowfly_Queen_Card
     Name: Glowfly Queen Card
@@ -2065,7 +2087,9 @@ Body:
       BuyingStore: true
     Script: |
       bonus2 bResEff,Eff_Sleep,10000;
-      bonus bInt,2;
+      bonus bInt,4;
+      bonus bCastrate,-8;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
 
   # Rotwood Den's cards (npc/custom/act1.txt), on free official card IDs like Spore Hollow's above.
   - Id: 4827
@@ -2079,8 +2103,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAddMaxWeight,1000;
-      bonus bMaxHP,150;
+      bonus bAddMaxWeight,10000;
+      bonus bMaxHPrate,10;
   - Id: 4828
     AegisName: Corpse_Bloom_Card
     Name: Corpse Bloom Card
@@ -2092,8 +2116,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddRace,RC_Undead,15;
-      bonus bBaseAtk,5;
+      bonus2 bAddRace,RC_Undead,30;
+      bonus2 bAddEff,Eff_Poison,1000;
   - Id: 4829
     AegisName: Brood_Soldier_Card
     Name: Brood Soldier Card
@@ -2105,8 +2129,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bStr,1;
-      bonus bDef,2;
+      bonus bStr,4;
+      bonus bDef,5;
   - Id: 4830
     AegisName: Brood_Nurse_Card
     Name: Brood Nurse Card
@@ -2118,8 +2142,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAddItemHealRate,15;
-      bonus bVit,1;
+      bonus bAddItemHealRate,25;
+      bonus bVit,3;
+      bonus bHPrecovRate,25;
   - Id: 4831
     AegisName: Dead_Delver_Card
     Name: Dead Delver Card
@@ -2131,8 +2156,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bCritical,5;
-      bonus bCritAtkRate,10;
+      bonus bCritical,12;
+      bonus bCritAtkRate,20;
   - Id: 4832
     AegisName: Root_Lurker_Card
     Name: Root Lurker Card
@@ -2144,8 +2169,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bFlee,5;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus bFlee,15;
+      bonus2 bSubRace,RC_Brute,20;
+      skill "TF_HIDING",1;
   - Id: 4833
     AegisName: Carrion_Fly_Card
     Name: Carrion Fly Card
@@ -2159,8 +2185,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bResEff,Eff_Blind,5000;
-      bonus bDex,2;
+      bonus2 bResEff,Eff_Blind,6000;
+      bonus bDex,3;
+      bonus bDef,3;
   - Id: 4834
     AegisName: Amber_Egg_Sac_Card
     Name: Amber Egg Sac Card
@@ -2172,8 +2199,10 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMdef,3;
-      bonus2 bSubEle,Ele_Earth,10;
+      bonus bMdef,5;
+      bonus2 bSubEle,Ele_Earth,30;
+      bonus bMaxHPrate,12;
+      bonus bVit,3;
   - Id: 4835
     AegisName: Delver_Foreman_Card
     Name: Delver Foreman Card
@@ -2185,8 +2214,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddSize,Size_Medium,15;
-      bonus bBaseAtk,5;
+      bonus2 bAddSize,Size_Medium,25;
+      bonus bBaseAtk,15;
   - Id: 4836
     AegisName: Brood_Queen_Card
     Name: Brood Queen Card
@@ -2198,8 +2227,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxHPrate,8;
-      bonus bMaxSPrate,8;
+      bonus bMaxHPrate,12;
+      bonus bMaxSPrate,12;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
 
   # Wolfrun Hills' cards (npc/custom/act1.txt), on free official card IDs like the Rotwood Den's above.
   - Id: 4837
@@ -2213,8 +2243,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddRace,RC_Brute,15;
-      bonus bHit,5;
+      bonus2 bAddRace,RC_Brute,30;
+      bonus2 bAddRace,RC_Player_Doram,30;
+      bonus bHit,10;
   - Id: 4838
     AegisName: Cave_Bear_Card
     Name: Cave Bear Card
@@ -2226,8 +2257,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bVit,2;
-      bonus bMaxHPrate,3;
+      bonus bVit,5;
+      bonus bMaxHPrate,10;
   - Id: 4839
     AegisName: Rock_Adder_Card
     Name: Rock Adder Card
@@ -2239,8 +2270,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bResEff,Eff_Poison,5000;
-      bonus bFlee,3;
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus bFlee,15;
   - Id: 4840
     AegisName: Scrub_Raccoon_Card
     Name: Scrub Raccoon Card
@@ -2252,8 +2283,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAgi,1;
-      bonus bLuk,2;
+      bonus bAgi,3;
+      bonus bLuk,5;
+      skill "TF_THROWSTONE",1;
   - Id: 4841
     AegisName: Crag_Condor_Card
     Name: Crag Condor Card
@@ -2267,8 +2299,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bHit,5;
-      bonus2 bSubEle,Ele_Wind,10;
+      bonus bHit,10;
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bDex,2;
   - Id: 4842
     AegisName: Poacher_Card
     Name: Poacher Card
@@ -2280,8 +2313,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bDex,1;
-      bonus bLongAtkRate,5;
+      bonus bDex,3;
+      bonus bLongAtkRate,12;
+      bonus2 bSkillAtk,"AC_DOUBLE",25;
   - Id: 4843
     AegisName: Cairn_Golem_Card
     Name: Cairn Golem Card
@@ -2293,8 +2327,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bDef,2;
-      bonus bMaxHP,150;
+      bonus bDef,6;
+      bonus bMaxHPrate,8;
   - Id: 4844
     AegisName: Poacher_Chief_Card
     Name: Poacher Chief Card
@@ -2306,8 +2340,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
+      bonus bBaseAtk,25;
+      bonus bDex,4;
       bonus2 bAddEff,Eff_Sleep,1500;
-      bonus bDex,2;
   - Id: 4845
     AegisName: Old_Greyback_Card
     Name: Old Greyback Card
@@ -2319,8 +2354,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bMaxHPrate,5;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Brute,20;
+      autobonus2 "{ bonus bAtkRate,20; }",50,10000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
 
   # Moonlit Hollows F1's cards (npc/custom/act1.txt), on free official card IDs like Wolfrun Hills' above.
   - Id: 4846
@@ -2334,8 +2370,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddEff,Eff_Poison,500;
-      bonus bHit,3;
+      bonus bBaseAtk,15;
+      bonus2 bAddEff,Eff_Poison,1500;
+      bonus bHit,5;
   - Id: 4847
     AegisName: Bog_Rat_Card
     Name: Bog Rat Card
@@ -2347,8 +2384,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bAgi,1;
-      bonus bFlee,5;
+      bonus bAgi,4;
+      bonus bFlee,10;
   - Id: 4848
     AegisName: Moon_Jelly_Card
     Name: Moon Jelly Card
@@ -2362,8 +2399,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bResEff,Eff_Sleep,5000;
-      bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Sleep,6000;
+      bonus bMaxSPrate,10;
+      bonus bInt,2;
   - Id: 4849
     AegisName: Silt_Crab_Card
     Name: Silt Crab Card
@@ -2375,8 +2413,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bSubRace,RC_Fish,15;
-      bonus bDef,1;
+      bonus2 bSubRace,RC_Fish,35;
+      bonus bDef,4;
   - Id: 4850
     AegisName: Ink_Squid_Card
     Name: Ink Squid Card
@@ -2388,8 +2426,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bResEff,Eff_Blind,5000;
-      bonus bLongAtkDef,5;
+      bonus2 bResEff,Eff_Blind,6000;
+      bonus bLongAtkDef,15;
+      bonus bFlee,10;
   - Id: 4851
     AegisName: Gloom_Eel_Card
     Name: Gloom Eel Card
@@ -2401,8 +2440,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus2 bAddEle,Ele_Water,15;
-      bonus bCritical,3;
+      bonus2 bAddEle,Ele_Water,30;
+      bonus bCritical,5;
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",5,100;
   - Id: 4852
     AegisName: Mire_Kappa_Card
     Name: Mire Kappa Card
@@ -2414,8 +2454,8 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bStr,1;
-      bonus bShortAtkRate,5;
+      bonus bStr,4;
+      bonus bShortAtkRate,8;
   - Id: 4853
     AegisName: Mossback_Turtle_Card
     Name: Mossback Turtle Card
@@ -2427,8 +2467,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bDef,2;
-      bonus2 bSubEle,Ele_Water,10;
+      bonus bDef,6;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus bMaxHPrate,5;
   - Id: 4854
     AegisName: Fen_Drake_Card
     Name: Fen Drake Card
@@ -2440,8 +2481,9 @@ Body:
     Flags:
       BuyingStore: true
     Script: |
-      bonus bInt,1;
-      bonus bMatkRate,3;
+      bonus bInt,3;
+      bonus2 bSkillAtk,"MG_COLDBOLT",25;
+      bonus2 bSkillAtk,"MG_FROSTDIVER",25;
 
   # The Christmas event's cards (npc/custom/christmas.txt), on free official card IDs like the act cards above.
   - Id: 4855
