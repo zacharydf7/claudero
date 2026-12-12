@@ -48,7 +48,7 @@ QuestInfoList[91002] = {
 QuestInfoList[91003] = {
 	Title = "The Lost Caravan",
 	Description = {
-		"A supply caravan was scattered on its way to Hunter's Rest. Find its four wrecked crates, one each on Greenwood Road, in Spore Hollow, on Wolfrun Hills and in the Haunted Woods, then return to the Caravan Hand."
+		"A supply caravan was scattered on its way to Hunter's Rest. Find its four wrecked crates, one each in the north-east of Greenwood Road, the north-west of Spore Hollow, the north-east of Wolfrun Hills and the north-east of the Haunted Woods, then return to the Caravan Hand."
 	},
 	Summary = "Act 1 fields"
 }
@@ -90,7 +90,7 @@ QuestInfoList[91008] = {
 QuestInfoList[91017] = {
 	Title = "The Crypt Warden",
 	Description = {
-		"The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the Moonlit Hollows' third floor every 40 to 60 minutes. Defeat it and return to the Scholar in Hunter's Rest."
+		"The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the north-west halls of the Moonlit Hollows' third floor every 40 to 60 minutes. Defeat it and return to the Scholar in Hunter's Rest."
 	},
 	Summary = "Moonlit Hollows F3"
 }
@@ -104,7 +104,7 @@ QuestInfoList[91009] = {
 QuestInfoList[91010] = {
 	Title = "Lights Out",
 	Description = {
-		"Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 15 Glowflies and the Glowfly Queen, then return to the Woodcutter."
+		"Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 15 Glowflies and the Glowfly Queen, who keeps to the north-west of the hollow's middle, then return to the Woodcutter."
 	},
 	Summary = "Spore Hollow"
 }
@@ -125,7 +125,7 @@ QuestInfoList[91012] = {
 QuestInfoList[91013] = {
 	Title = "Laid to Rest",
 	Description = {
-		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman, then return to the Old Prospector."
+		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman, who keeps to the den's south-west workings, then return to the Old Prospector."
 	},
 	Summary = "Rotwood Den"
 }
@@ -139,7 +139,7 @@ QuestInfoList[91014] = {
 QuestInfoList[91015] = {
 	Title = "Poachers in the Hills",
 	Description = {
-		"Poachers have moved into Wolfrun Hills. Defeat 10 Poachers and the Poacher Chief, then return to the Game Warden by the hills' waypoint."
+		"Poachers have moved into Wolfrun Hills. Defeat 10 Poachers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint."
 	},
 	Summary = "Wolfrun Hills"
 }

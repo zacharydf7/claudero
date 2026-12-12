@@ -293,6 +293,7 @@ a4_camp,182,177,4	script	Lamplighter	4_M_03,{
 		.@lit = callfunc("F_BitCount", A4Lanterns);
 		if (.@lit < 4) {
 			mes "You've relit " + .@lit + " of the 4 road lanterns. Each needs a " + getitemname(7097) + ".";
+			mes "Still dark: " + callfunc("F_PiecesLeft", 94007) + ".";
 			close;
 		}
 		completequest 94007;
@@ -336,6 +337,8 @@ OnInit:
 	questinfo_refresh;
 	mes "The heart catches, and the lantern blazes up red and gold.";
 	dispbottom "Road lanterns relit: " + callfunc("F_BitCount", A4Lanterns) + " of 4.";
+	if (A4Lanterns != 15)
+		dispbottom "Still dark: " + callfunc("F_PiecesLeft", 94007) + ".";
 	close;
 
 OnInit:
@@ -375,7 +378,8 @@ a4_dun01,48,96,4	script	Chronicler	1_M_LIBRARYMASTER,{
 	case 1:
 		.@found = callfunc("F_BitCount", A4Epitaphs);
 		if (.@found < 3) {
-			mes "You've read " + .@found + " of the 3 epitaphs. One on each floor of the city.";
+			mes "You've read " + .@found + " of the 3 epitaphs. Still to read: " + callfunc("F_PiecesLeft", 94008) +
+				".";
 			close;
 		}
 		mes "You have the whole name? Then say it at his tomb in the Pale Throne.";
@@ -418,6 +422,8 @@ OnInit:
 		break;
 	}
 	dispbottom "Epitaphs read: " + callfunc("F_BitCount", A4Epitaphs) + " of 3.";
+	if (A4Epitaphs != 7)
+		dispbottom "Still to read: " + callfunc("F_PiecesLeft", 94008) + ".";
 	close;
 
 OnInit:

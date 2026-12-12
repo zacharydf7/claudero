@@ -115,7 +115,7 @@ a1_fild02,0,0	monster	Bloomtrap	31138,8
 a1_fild02,0,0	monster	Hollow Bat	31139,10
 a1_fild02,0,0	monster	Pearl Snail	31140,1,1800000,1200000
 a1_fild02,0,0	monster	Bloodwing	31141,1,1200000,600000
-a1_fild02,0,0	boss_monster	Glowfly Queen	31142,1,2700000,900000
+a1_fild02,165,260,15,15	boss_monster	Glowfly Queen	31142,1,2700000,900000
 
 // Rotwood Den (15-20): its own monsters (db/import/mob_db.yml), an ant brood nesting among dead miners and scavengers.
 // Each brood caste comes to the aid of its own kind, and the Brood Nurses heal the hurt; Corpse
@@ -131,7 +131,7 @@ a1_den,0,0	monster	Dead Delver	31147,10
 a1_den,0,0	monster	Root Lurker	31148,8
 a1_den,0,0	monster	Carrion Fly	31149,8
 a1_den,0,0	monster	Amber Egg Sac	31150,1,1800000,1200000
-a1_den,0,0	monster	Delver Foreman	31151,1,1200000,600000
+a1_den,60,65,12,12	monster	Delver Foreman	31151,1,1200000,600000
 a1_den,0,0	boss_monster	Brood Queen	31152,1,2700000,900000
 
 // Wolfrun Hills (18-24): its own monsters (db/import/mob_db.yml), the beasts of the rocky hills and the poachers who
@@ -146,7 +146,7 @@ a1_fild03,0,0	monster	Scrub Raccoon	31156,18
 a1_fild03,0,0	monster	Crag Condor	31157,12
 a1_fild03,0,0	monster	Poacher	31158,10
 a1_fild03,0,0	monster	Cairn Golem	31159,8
-a1_fild03,0,0	monster	Poacher Chief	31160,1,1200000,600000
+a1_fild03,220,125,15,15	monster	Poacher Chief	31160,1,1200000,600000
 a1_fild03,0,0	monster	Old Greyback	31161,1,1800000,1200000
 a1_fild03,0,0	boss_monster	Pack Leader	31002,1,1800000,600000
 
@@ -212,7 +212,7 @@ a1_dun03,0,0	monster	Drowned Prisoner	31067,10
 // the crypt's boss, the Crypt Warden, comes to F3 every 40 to 60 minutes.
 a1_dun02,0,0	monster	Deadeye Warden	31170,1,1200000,600000
 a1_dun03,0,0	monster	Moon Hermit	31171,1,1200000,600000
-a1_dun03,0,0	boss_monster	Crypt Warden	31172,1,2400000,1200000
+a1_dun03,40,268,12,12	boss_monster	Crypt Warden	31172,1,2400000,1200000
 
 // The Moonlit Lady's court (F4, 32-36): her Moon Foxes come to each other's aid, Foxfires cast Fire Bolt, Masked
 // Dancers put their prey to sleep, and Lady's Sworn, her dead knights, stun. The act's boss (db/import/mob_db.yml)

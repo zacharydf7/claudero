@@ -77,12 +77,14 @@ a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
 			close;
 		setquest 95002;
 		mes "[Mountain Guide]";
-		mes "Dig with your hands near the top. A shovel can do as much harm as the snow.";
+		mes "They're buried in " + callfunc("F_PiecesLeft", 95002) + ". Dig with your hands near the top. A shovel " +
+			"can do as much harm as the snow.";
 		close;
 	case 1:
 		.@found = callfunc("F_BitCount", A5Climbers);
 		if (.@found < 4) {
-			mes "You've dug out " + .@found + " of the 4 climbers. The rest are still under the snow.";
+			mes "You've dug out " + .@found + " of the 4 climbers. Still buried: " + callfunc("F_PiecesLeft", 95002) +
+				".";
 			close;
 		}
 		completequest 95002;
@@ -122,6 +124,8 @@ OnInit:
 	A5Climbers |= 1 << .@bit;
 	questinfo_refresh;	// the Mountain Guide's marker, on the same map
 	dispbottom "You dig out " + .@who$[.@bit] + ". Climbers found: " + callfunc("F_BitCount", A5Climbers) + " of 4.";
+	if (A5Climbers != 15)
+		dispbottom "Still buried: " + callfunc("F_PiecesLeft", 95002) + ".";
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31034, 2;	// Storm Harpy
 	end;
@@ -345,7 +349,8 @@ a5_camp,102,179,4	script	Featherwright	4_F_DESERT,{
 	case 1:
 		.@found = callfunc("F_BitCount", A5Feathers);
 		if (.@found < 4) {
-			mes "You've found " + .@found + " of the 4 feathers. Keep climbing.";
+			mes "You've found " + .@found + " of the 4 feathers. Still to find: " + callfunc("F_PiecesLeft", 95007) +
+				".";
 			close;
 		}
 		completequest 95007;
@@ -379,6 +384,8 @@ OnTouch:
 	questinfo_refresh;
 	dispbottom "You pick up a golden feather. Valkyrie feathers found: " + callfunc("F_BitCount", A5Feathers) +
 		" of 4.";
+	if (A5Feathers != 15)
+		dispbottom "Still to find: " + callfunc("F_PiecesLeft", 95007) + ".";
 	end;
 
 OnInit:
@@ -417,7 +424,8 @@ a5_tem01,109,152,4	script	Skald	4_M_JOB_KNIGHT1,{
 	case 1:
 		.@found = callfunc("F_BitCount", A5Tablets);
 		if (.@found < 3) {
-			mes "You've read " + .@found + " of the 3 tablets. One on each floor of the temple.";
+			mes "You've read " + .@found + " of the 3 tablets. Still to read: " + callfunc("F_PiecesLeft", 95008) +
+				".";
 			close;
 		}
 		mes "You know the whole story? Then go to the Hall of the Slain and answer the hoard.";
@@ -460,6 +468,8 @@ OnInit:
 		break;
 	}
 	dispbottom "Rune tablets read: " + callfunc("F_BitCount", A5Tablets) + " of 3.";
+	if (A5Tablets != 7)
+		dispbottom "Still to read: " + callfunc("F_PiecesLeft", 95008) + ".";
 	close;
 
 OnInit:

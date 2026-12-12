@@ -56,6 +56,79 @@ function	script	F_PowerLine	{
 	return "Recommended power " + .@rec + ". Yours: " + .@power + ", " + callfunc("F_PowerWord", .@power, .@rec) + ".";
 }
 
+// F_PiecesLeft <quest id>: where a collection side quest's unfound pieces are, as "A", "A and B" or "A, B and C".
+// Both the quest-giver and the pieces call it. Each quest lists its places in bit order (the number after each
+// piece's #).
+function	script	F_PiecesLeft	{
+	switch (getarg(0)) {
+	case 91003:	// The Lost Caravan
+		.@bits = A1Crates;
+		setarray .@at$, "the north-east of Greenwood Road", "the north-west of Spore Hollow",
+			"the north-east of Wolfrun Hills", "the north-east of the Haunted Woods";
+		break;
+	case 91008:	// The Lost Expedition
+		.@bits = A1Pages;
+		setarray .@at$, "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3";
+		break;
+	case 92002:	// the Embalmer's Crypt's braziers
+		.@bits = A2Lamps;
+		setarray .@at$, "the south-west corner", "the south-east corner", "the north-west corner",
+			"the north-east corner";
+		break;
+	case 92007:	// the survey cairns
+		.@bits = A2Cairns;
+		setarray .@at$, "Chittering Canyon", "the Windswept Wastes", "the Mirage Oasis", "the Valley of Kings";
+		break;
+	case 92008:	// the chronicle tablets
+		.@bits = A2Tablets;
+		setarray .@at$, "Sun King's Descent F1", "Sun King's Descent F2", "Sun King's Descent F3";
+		break;
+	case 93003:	// the Spider Grotto's cocoons
+		.@bits = A3Cocoons;
+		setarray .@at$, "the north-east of the grotto", "the north-west of the grotto", "the south-west of the grotto",
+			"the south-east of the grotto";
+		break;
+	case 93007:	// the shipwrecks' nameboards
+		.@bits = A3Wrecks;
+		setarray .@at$, "the south-west of the Wreckers' Coast", "the north-east of the Wreckers' Coast",
+			"Smugglers' Cove", "the Drowned Isle";
+		break;
+	case 93008:	// the hymn stones
+		.@bits = A3Hymns;
+		setarray .@at$, "the Drowned Isle", "Drowned Temple F1", "Drowned Temple F2";
+		break;
+	case 94007:	// the road lanterns
+		.@bits = A4Lanterns;
+		setarray .@at$, "Gallows Heath", "the Weeping Fields", "the Nameless Shore", "Ashen Cathedral F1";
+		break;
+	case 94008:	// the epitaphs
+		.@bits = A4Epitaphs;
+		setarray .@at$, "Damned City F1", "Damned City F2", "Damned City F3";
+		break;
+	case 95002:	// the buried climbers
+		.@bits = A5Climbers;
+		setarray .@at$, "the east", "the north-east", "the south", "the north-west";
+		break;
+	case 95007:	// the Valkyrie feathers
+		.@bits = A5Feathers;
+		setarray .@at$, "Wyrm's Roost F1", "Wyrm's Roost F2", "Rimeholt F2", "Allfather's Temple F3";
+		break;
+	case 95008:	// the rune tablets
+		.@bits = A5Tablets;
+		setarray .@at$, "Allfather's Temple F1", "Allfather's Temple F2", "Allfather's Temple F3";
+		break;
+	}
+	for (.@i = 0; .@i < getarraysize(.@at$); .@i++)
+		if (!(.@bits & 1 << .@i))
+			.@left$[getarraysize(.@left$)] = .@at$[.@i];
+	.@n = getarraysize(.@left$);
+	if (.@n < 2)
+		return .@left$[0];
+	.@last$ = .@left$[.@n - 1];
+	deletearray .@left$[.@n - 1], 1;
+	return implode(.@left$, ", ") + " and " + .@last$;
+}
+
 // F_ActArea <act>, "<map>": the map's index in the act's $@A<act>Maps$, or -1.
 function	script	F_ActArea	{
 	.@maps$ = "$@A" + getarg(0) + "Maps$";

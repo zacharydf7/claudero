@@ -357,6 +357,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - Side quests should take about one sweep of their map, not a farm. A kill quest asks for about as many of a monster
   as spawn there, and a fetch quest for about what that many kills drop at the server's rates. When the item comes
   from a rare monster, the quest asks for just one.
+- A side quest's rare monster keeps to one part of its map, and the quest-giver and the quest log say which. A quest
+  that sends players to several places names the ones still left, at its quest-giver and each time the player
+  finds a piece.
 - Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
   Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
   Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone

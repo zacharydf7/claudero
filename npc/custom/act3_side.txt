@@ -129,12 +129,14 @@ a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
 			close;
 		setquest 93003;
 		mes "[Webwood Ranger]";
-		mes "The grotto's mouth is at the west end of the Webwood. Take a sharp blade.";
+		mes "The grotto's mouth is at the west end of the Webwood. They hang one in each quarter of the grotto. " +
+			"Take a sharp blade.";
 		close;
 	case 1:
 		.@freed = callfunc("F_BitCount", A3Cocoons);
 		if (.@freed < 4) {
-			mes "You've cut down " + .@freed + " of the 4 travelers. The rest are still hanging in the grotto.";
+			mes "You've cut down " + .@freed + " of the 4 travelers. Still hanging: " +
+				callfunc("F_PiecesLeft", 93003) + ".";
 			close;
 		}
 		completequest 93003;
@@ -177,6 +179,8 @@ OnInit:
 	close2;
 	dispbottom "Travelers cut down: " + callfunc("F_BitCount", A3Cocoons) + " of 4."
 		+ (A3Cocoons == 15 ? " Return to the Webwood Ranger." : "");
+	if (A3Cocoons != 15)
+		dispbottom "Still hanging: " + callfunc("F_PiecesLeft", 93003) + ".";
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31015, 3;	// Grotto Spider
 	end;
@@ -314,7 +318,8 @@ a3_fild05,69,354,4	script	Wreck Diver	4_M_SEAMAN,{
 	case 1:
 		.@found = callfunc("F_BitCount", A3Wrecks);
 		if (.@found < 4) {
-			mes "You've found " + .@found + " of the 4 nameboards. Keep looking.";
+			mes "You've found " + .@found + " of the 4 nameboards. Still to find: " + callfunc("F_PiecesLeft", 93007) +
+				".";
 			close;
 		}
 		completequest 93007;
@@ -351,6 +356,8 @@ OnInit:
 	mes "Broken planks and a split cargo crate, washed up from some wreck. Under the planks you find the ship's " +
 		"nameboard: " + .@ship$[.@bit] + ".";
 	dispbottom "Nameboards found: " + callfunc("F_BitCount", A3Wrecks) + " of 4.";
+	if (A3Wrecks != 15)
+		dispbottom "Still to find: " + callfunc("F_PiecesLeft", 93007) + ".";
 	close;
 
 OnInit:
@@ -390,8 +397,8 @@ a3_isle,152,45,4	script	Pilgrim	4_M_OLDFRIAR,{
 	case 1:
 		.@found = callfunc("F_BitCount", A3Hymns);
 		if (.@found < 3) {
-			mes "You've read " + .@found + " of the 3 hymn stones: one here on the isle and one on each floor of the " +
-				"temple.";
+			mes "You've read " + .@found + " of the 3 hymn stones. Still to read: " + callfunc("F_PiecesLeft", 93008) +
+				".";
 			close;
 		}
 		mes "All three words! Speak them in their order at the reliquary below the Tyrant's throne.";
@@ -434,6 +441,8 @@ OnInit:
 		break;
 	}
 	dispbottom "Hymn stones read: " + callfunc("F_BitCount", A3Hymns) + " of 3.";
+	if (A3Hymns != 7)
+		dispbottom "Still to read: " + callfunc("F_PiecesLeft", 93008) + ".";
 	close;
 
 OnInit:

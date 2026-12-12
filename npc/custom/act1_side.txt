@@ -182,7 +182,7 @@ a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
 		mes "Every dusk the Glowflies drift into our camp, and every dusk the whole crew nods off where they " +
 			"stand. We haven't felled a tree in a week.";
 		mes "Thin them out, 15 of them, and put out their queen. She's the big one, and she brings more of them " +
-			"wherever she goes.";
+			"wherever she goes. She keeps to the north-west of the hollow's middle.";
 		mes "^777777(" + callfunc("F_PowerLine", 16, 20) + ")^000000";
 		next;
 		if (select("I'll put them out:Not now") == 2)
@@ -193,7 +193,7 @@ a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
 		close;
 	case 1:
 		if (checkquest(91010, HUNTING) != 2) {
-			mes "The Glowflies are still coming. 15 of them, and the queen.";
+			mes "The Glowflies are still coming. 15 of them, and the queen, north-west of the hollow's middle.";
 			close;
 		}
 		completequest 91010;
@@ -231,12 +231,14 @@ a1_fild01,36,72,2	script	Caravan Hand	4_M_03,{
 			close;
 		setquest 91003;
 		mes "[Caravan Hand]";
-		mes "Look off the road. They'll have rolled somewhere awkward.";
+		mes "Look off the road. They'll have rolled somewhere awkward, one each in " +
+			callfunc("F_PiecesLeft", 91003) + ".";
 		close;
 	case 1:
 		.@found = callfunc("F_BitCount", A1Crates);
 		if (.@found < 4) {
-			mes "You've found " + .@found + " of the 4 crates. Keep looking.";
+			mes "You've found " + .@found + " of the 4 crates. Still out there: " + callfunc("F_PiecesLeft", 91003) +
+				".";
 			close;
 		}
 		if (!callfunc("F_QuestRoom")) {
@@ -278,6 +280,8 @@ OnInit:
 	Zeny += 500;
 	close2;
 	dispbottom "Lost crates found: " + callfunc("F_BitCount", A1Crates) + " of 4.";
+	if (A1Crates != 15)
+		dispbottom "Still out there: " + callfunc("F_PiecesLeft", 91003) + ".";
 	if (rand(100) < 40) {
 		// Thornback Beetles, Capspores, Hill Wolves and Lost Woodsmen, by crate
 		setarray .@ambush, 31122, 31131, 31153, 31100;
@@ -490,7 +494,7 @@ a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
 		mes "My crew went down after the ore under these roots. The rot got into the tunnels while we were still " +
 			"down there, and I'm the only one who made it back.";
 		mes "They still walk down there with their lamps lit. Put 10 of them to rest, and their foreman too. He " +
-			"won't stop digging until someone stops him.";
+			"won't stop digging until someone stops him. He'll be in the south-west workings.";
 		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
 		next;
 		if (select("I'll lay them to rest:Not now") == 2)
@@ -501,7 +505,7 @@ a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
 		close;
 	case 1:
 		if (checkquest(91013, HUNTING) != 2) {
-			mes "Their lamps are still burning down there. 10 of them, and the foreman.";
+			mes "Their lamps are still burning down there. 10 of them, and the foreman in the south-west workings.";
 			close;
 		}
 		completequest 91013;
@@ -952,7 +956,8 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 	case -1:
 		mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the " +
 			"wolves finish off.";
-		mes "Run off 10 of them, and their chief too. He drugs his blade, and he's the one who keeps them here.";
+		mes "Run off 10 of them, and their chief too. He drugs his blade, and he's the one who keeps them here. " +
+			"Their camp is in the south-east of the hills.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll run them off:Not now") == 2)
@@ -963,7 +968,7 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 		close;
 	case 1:
 		if (checkquest(91015, HUNTING) != 2) {
-			mes "I can still hear their snares snapping. 10 of them, and the chief.";
+			mes "I can still hear their snares snapping. 10 of them, and the chief at their camp in the south-east.";
 			close;
 		}
 		completequest 91015;
@@ -1052,7 +1057,8 @@ a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 	case 1:
 		.@found = callfunc("F_BitCount", A1Pages);
 		if (.@found < 3) {
-			mes "You've found " + .@found + " of the 3 pages. They'd have gone floor by floor.";
+			mes "You've found " + .@found + " of the 3 pages. Still to find: " + callfunc("F_PiecesLeft", 91008) +
+				".";
 			close;
 		}
 		mes "A cache? Then they hoped to come back for it. Go and find it. It's yours, with my blessing.";
@@ -1063,7 +1069,7 @@ a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 	case -1:
 		mes "So that's how it ended. Thank you for bringing them home, in a way.";
 		mes "The last page mentions something singing. The crypt had a warden once. I think it still does, and "
-			+ "that it comes to the third floor now and then.";
+			+ "that it comes to the north-west halls of the third floor now and then.";
 		mes "^777777(" + callfunc("F_PowerLine", 30, 36) + ")^000000";
 		next;
 		if (select("I'll put it to rest:Not now") == 2)
@@ -1074,7 +1080,8 @@ a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 		close;
 	case 1:
 		if (checkquest(91017, HUNTING) != 2) {
-			mes "The warden comes to the third floor every 40 to 60 minutes. Nobody has seen it leave.";
+			mes "The warden comes to the north-west halls of the third floor every 40 to 60 minutes. Nobody has seen " +
+				"it leave.";
 			close;
 		}
 		completequest 91017;
@@ -1124,6 +1131,8 @@ OnInit:
 		break;
 	}
 	dispbottom "Journal pages found: " + callfunc("F_BitCount", A1Pages) + " of 3.";
+	if (A1Pages != 7)
+		dispbottom "Still to find: " + callfunc("F_PiecesLeft", 91008) + ".";
 	close;
 
 OnInit:

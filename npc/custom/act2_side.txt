@@ -79,8 +79,13 @@ a2_crypt,127,15,3	script	Crypt Keeper	1_M_PASTOR,{
 		mes "They stand in the far corners of the crypt. Be quick once you start.";
 		close;
 	case 1:
+		if (A2Lamps != 15 && A2Lamps && gettimetick(2) > A2LampsEnd) {
+			mes "The braziers you lit have burned out. You'll have to light all four again, and be quicker.";
+			close;
+		}
 		if (A2Lamps != 15) {
-			mes "The crypt's still dark. You've lit " + callfunc("F_BitCount", A2Lamps) + " of the 4 braziers.";
+			mes "The crypt's still dark. You've lit " + callfunc("F_BitCount", A2Lamps) + " of the 4 braziers. " +
+				"Still unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
 			close;
 		}
 		completequest 92002;
@@ -134,6 +139,7 @@ OnInit:
 		.@left = (A2LampsEnd - gettimetick(2) + 59) / 60;
 		dispbottom "Braziers lit: " + .@lit + " of 4, with " + .@left + " minute" + (.@left == 1 ? "" : "s") +
 			" left.";
+		dispbottom "Still unlit: " + callfunc("F_PiecesLeft", 92002) + ".";
 	}
 	getmapxy(.@map$, .@x, .@y, BL_NPC);
 	areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31074, 3;	// Crypt Mummy
@@ -353,7 +359,8 @@ a2_fild03,192,31,2	script	Cartographer	4_M_MIDDLE1,{
 	case 1:
 		.@found = callfunc("F_BitCount", A2Cairns);
 		if (.@found < 4) {
-			mes "You've checked " + .@found + " of the 4 cairns. Keep looking.";
+			mes "You've checked " + .@found + " of the 4 cairns. Still to check: " + callfunc("F_PiecesLeft", 92007) +
+				".";
 			close;
 		}
 		completequest 92007;
@@ -385,6 +392,8 @@ OnTouch:
 	A2Cairns |= 1 << .@bit;
 	questinfo_refresh;	// the Cartographer's marker, on the same map as one of the cairns
 	dispbottom "Survey cairns checked: " + callfunc("F_BitCount", A2Cairns) + " of 4.";
+	if (A2Cairns != 15)
+		dispbottom "Still to check: " + callfunc("F_PiecesLeft", 92007) + ".";
 	end;
 
 OnInit:
@@ -423,7 +432,8 @@ a2_camp,345,222,4	script	Archivist	4_M_ORIENT01,{
 	case 1:
 		.@found = callfunc("F_BitCount", A2Tablets);
 		if (.@found < 3) {
-			mes "You've read " + .@found + " of the 3 tablets. One on each floor of the Descent.";
+			mes "You've read " + .@found + " of the 3 tablets. Still to read: " + callfunc("F_PiecesLeft", 92008) +
+				".";
 			close;
 		}
 		mes "The vault's real, then! Go and open it. Whatever's sealed in there is yours.";
@@ -466,6 +476,8 @@ OnInit:
 		break;
 	}
 	dispbottom "Chronicle tablets read: " + callfunc("F_BitCount", A2Tablets) + " of 3.";
+	if (A2Tablets != 7)
+		dispbottom "Still to read: " + callfunc("F_PiecesLeft", 92008) + ".";
 	close;
 
 OnInit:
