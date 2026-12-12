@@ -8605,6 +8605,28 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60132] = {
+		unidentifiedDisplayName = "Tortoise Scute",
+		unidentifiedResourceName = "´Ü´ÜÇÑ²®Áú",
+		unidentifiedDescriptionName = { "A plate of shell as hard as forged steel. Shell Vanguards shed them, and Knights of the Deep bolt them onto their armor.", "Arrow Crafting: 10 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tortoise Scute",
+		identifiedResourceName = "´Ü´ÜÇÑ²®Áú",
+		identifiedDescriptionName = { "A plate of shell as hard as forged steel. Shell Vanguards shed them, and Knights of the Deep bolt them onto their armor.", "Arrow Crafting: 10 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60133] = {
+		unidentifiedDisplayName = "Abyssal Brine",
+		unidentifiedResourceName = "¹Ì½ºÆ½ÇÁ·ÎÁð",
+		unidentifiedDescriptionName = { "Seawater from the bottom of the trench, so cold it glows. Coral Bulwarks are soaked in it, and Tide Elementals are made of it.", "Arrow Crafting: 25 Crystal Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Abyssal Brine",
+		identifiedResourceName = "¹Ì½ºÆ½ÇÁ·ÎÁð",
+		identifiedDescriptionName = { "Seawater from the bottom of the trench, so cold it glows. Coral Bulwarks are soaked in it, and Tide Elementals are made of it.", "Arrow Crafting: 25 Crystal Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

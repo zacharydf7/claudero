@@ -356,3 +356,11 @@ Body:
     Make:
       - Item: Curse_Arrow
         Amount: 25
+  - Source: Tortoise_Scute
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 10
+  - Source: Abyssal_Brine
+    Make:
+      - Item: Crystal_Arrow
+        Amount: 25

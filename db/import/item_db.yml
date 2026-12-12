@@ -1951,6 +1951,23 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Tyrant's Throne materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60132
+    AegisName: Tortoise_Scute
+    Name: Tortoise Scute
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60133
+    AegisName: Abyssal_Brine
+    Name: Abyssal Brine
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

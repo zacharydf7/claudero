@@ -16858,6 +16858,8 @@ Body:
         Rate: 150
       - Item: Huuma_Bird_Wing
         Rate: 5
+      - Item: Tortoise_Scute
+        Rate: 3000
       - Item: Shell_Vanguard_Card
         Rate: 1
         StealProtected: true
@@ -16904,6 +16906,8 @@ Body:
         Rate: 150
       - Item: Fruit_Of_Mastela
         Rate: 25
+      - Item: Abyssal_Brine
+        Rate: 3000
       - Item: Coral_Bulwark_Card
         Rate: 1
         StealProtected: true
@@ -16950,6 +16954,8 @@ Body:
         Rate: 25
       - Item: Broad_Sword_
         Rate: 1
+      - Item: Tortoise_Scute
+        Rate: 1500
       - Item: Deep_Knight_Card
         Rate: 1
         StealProtected: true
@@ -16996,6 +17002,8 @@ Body:
         Rate: 150
       - Item: Elunium
         Rate: 150
+      - Item: Abyssal_Brine
+        Rate: 1500
       - Item: Tide_Elemental_Card
         Rate: 1
         StealProtected: true
