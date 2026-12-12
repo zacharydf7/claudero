@@ -450,8 +450,8 @@ OnTalk:
 	mes "I break gear down into Shard Dust, and trade dust for shards.";
 	mes "I leave alone anything you're wearing, have marked as a favorite, refined or put cards in.";
 	next;
-	switch (select("Salvage all plain gear:Salvage all plain and Magic gear (up to 2 bonuses):Salvage one item:"
-		+ "Trade Shard Dust for shards:Never mind")) {
+	switch (select("Salvage all plain gear:Salvage all plain and Magic gear (up to 2 bonuses):"
+		+ "Salvage all gear, Rare included:Salvage one item:Trade Shard Dust for shards:Never mind")) {
 	case 1:
 		.@max = 0;
 		break;
@@ -459,8 +459,11 @@ OnTalk:
 		.@max = 2;
 		break;
 	case 3:
-		goto L_One;
+		.@max = 5;
+		break;
 	case 4:
+		goto L_One;
+	case 5:
 		goto L_Trade;
 	default:
 		close;
