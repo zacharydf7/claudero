@@ -14126,6 +14126,8 @@ Body:
         Rate: 50
       - Item: Silver_Robe_
         Rate: 10
+      - Item: Sleepmoth_Powder
+        Rate: 3000
       - Item: Silk_Moth_Card
         Rate: 1
         StealProtected: true
@@ -14168,6 +14170,8 @@ Body:
         Rate: 900
       - Item: Yggdrasilberry
         Rate: 25
+      - Item: Sleepmoth_Powder
+        Rate: 1500
       - Item: Blood_Gnat_Card
         Rate: 1
         StealProtected: true
@@ -14212,6 +14216,8 @@ Body:
         Rate: 61
       - Item: Bark_Shorts
         Rate: 15
+      - Item: Venom_Silk
+        Rate: 3000
       - Item: Webwood_Weaver_Card
         Rate: 1
         StealProtected: true
@@ -14256,6 +14262,8 @@ Body:
         Rate: 2000
       - Item: Boots_
         Rate: 9
+      - Item: Venom_Silk
+        Rate: 1500
       - Item: Webwood_Centipede_Card
         Rate: 1
         StealProtected: true
@@ -14298,6 +14306,8 @@ Body:
         Rate: 400
       - Item: Old_Blue_Box
         Rate: 5
+      - Item: Lichenback_Scute
+        Rate: 1500
       - Item: Webbed_Treant_Card
         Rate: 1
         StealProtected: true
@@ -14342,6 +14352,8 @@ Body:
         Rate: 100
       - Item: Galapago_Cap
         Rate: 1
+      - Item: Lichenback_Scute
+        Rate: 3000
       - Item: Lichenback_Tortoise_Card
         Rate: 1
         StealProtected: true

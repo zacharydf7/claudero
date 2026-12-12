@@ -272,3 +272,15 @@ Body:
     Make:
       - Item: Oridecon_Arrow
         Amount: 8
+  - Source: Sleepmoth_Powder
+    Make:
+      - Item: Sleep_Arrow
+        Amount: 25
+  - Source: Venom_Silk
+    Make:
+      - Item: Rusty_Arrow
+        Amount: 15
+  - Source: Lichenback_Scute
+    Make:
+      - Item: Iron_Arrow
+        Amount: 25

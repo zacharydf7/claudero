@@ -1776,6 +1776,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Webwood's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60111
+    AegisName: Sleepmoth_Powder
+    Name: Sleepmoth Powder
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60112
+    AegisName: Venom_Silk
+    Name: Venom Silk
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60113
+    AegisName: Lichenback_Scute
+    Name: Lichenback Scute
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

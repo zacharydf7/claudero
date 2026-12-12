@@ -7780,6 +7780,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60111] = {
+		unidentifiedDisplayName = "Sleepmoth Powder",
+		unidentifiedResourceName = "나방의날개가루",
+		unidentifiedDescriptionName = { "Pale powder shaken from a Silk Moth's wings. One breath of it and the woods go quiet. Blood Gnats carry it too.", "Arrow Crafting: 25 Sleep Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sleepmoth Powder",
+		identifiedResourceName = "나방의날개가루",
+		identifiedDescriptionName = { "Pale powder shaken from a Silk Moth's wings. One breath of it and the woods go quiet. Blood Gnats carry it too.", "Arrow Crafting: 25 Sleep Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60112] = {
+		unidentifiedDisplayName = "Venom Silk",
+		unidentifiedResourceName = "투명한천조각",
+		unidentifiedDescriptionName = { "Silk spun wet with poison. Webwood Weavers trail it, and Webwood Centipedes wear old strands of it.", "Arrow Crafting: 15 Rusty Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Venom Silk",
+		identifiedResourceName = "투명한천조각",
+		identifiedDescriptionName = { "Silk spun wet with poison. Webwood Weavers trail it, and Webwood Centipedes wear old strands of it.", "Arrow Crafting: 15 Rusty Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60113] = {
+		unidentifiedDisplayName = "Lichenback Scute",
+		unidentifiedResourceName = "돌",
+		unidentifiedDescriptionName = { "A plate of shell grown over with lichen, the kind Lichenback Tortoises shed and Webbed Treants grow around.", "Arrow Crafting: 25 Iron Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Lichenback Scute",
+		identifiedResourceName = "돌",
+		identifiedDescriptionName = { "A plate of shell grown over with lichen, the kind Lichenback Tortoises shed and Webbed Treants grow around.", "Arrow Crafting: 25 Iron Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
