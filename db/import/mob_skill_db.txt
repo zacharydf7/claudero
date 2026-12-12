@@ -731,3 +731,10 @@
 31249,Magma Colossus@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
 31249,Magma Colossus@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
 31249,Magma Colossus@NPC_PIERCINGATT,attack,158,3,500,0,5000,yes,target,always,0,,,,,,,
+// The Sun King's Descent's rare monsters (npc/custom/act2.txt).
+31250,Molten Salamander@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31250,Molten Salamander@MG_FIREBALL,attack,17,5,1000,1000,5000,yes,target,always,0,,,,,,,
+31250,Molten Salamander@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31242,,,,,,
+31251,Ember Wyrm@NPC_FIREBREATH,attack,654,2,500,1000,8000,no,target,always,0,,,,,,,
+31251,Ember Wyrm@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
+31251,Ember Wyrm@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31246,,,,,,

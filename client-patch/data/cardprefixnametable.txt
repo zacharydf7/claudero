@@ -1794,3 +1794,5 @@
 4960#Pyric#
 4961#Branding#
 4962#Molten#
+4963#Salamandrine#
+4964#Wyrmling#

@@ -231,6 +231,10 @@ a2_dun03,0,0	monster	Ash Drake	31246,20
 a2_dun03,0,0	monster	Pyre Spirit	31247,15
 a2_dun03,0,0	monster	Brand Imp	31248,8
 a2_dun03,0,0	monster	Magma Colossus	31249,6
+// Two rare ones respawn slowly: the Molten Salamander on F2 every 20 to 30 minutes and the Ember Wyrm on F3
+// every 30 to 50.
+a2_dun02,0,0	monster	Molten Salamander	31250,1,1200000,600000
+a2_dun03,0,0	monster	Ember Wyrm	31251,1,1800000,1200000
 
 // The Sun King's Sanctum (53-56), the act's best experience, with the act's boss every 10 to 15 minutes at the
 // top of the hall.

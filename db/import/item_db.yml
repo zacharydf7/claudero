@@ -4257,6 +4257,35 @@ Body:
       bonus bDefEle,Ele_Fire;
       bonus bVit,3;
       bonus bMaxHPrate,5;
+  - Id: 4963
+    AegisName: Molten_Salamander_Card
+    Name: Molten Salamander Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,25;
+      bonus bMaxHPrate,8;
+      bonus bFlee,10;
+  - Id: 4964
+    AegisName: Ember_Wyrm_Card
+    Name: Ember Wyrm Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bDex,2;
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

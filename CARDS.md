@@ -663,6 +663,8 @@ Sunscorch Flats, and the other acts follow.
 | Pyre Spirit | Sun King's Descent | Shield | Damage taken from Fire attacks -20%; MDEF +3; INT +1 |
 | Brand Imp (chase) | Sun King's Descent | Weapon | ATK +10; Damage against Earth monsters +20%; Attacks have a 5% chance to cast Fire Bolt level 5 |
 | Magma Colossus (chase) | Sun King's Descent | Armor | Armor becomes Fire element; VIT +3; Max HP +5% |
+| Molten Salamander | Sun King's Descent | Garment | Damage taken from Fire attacks -25%; Max HP +8%; FLEE +10 |
+| Ember Wyrm | Sun King's Descent | Footgear | AGI +3; DEX +2; Max HP +8%; Max SP +8% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

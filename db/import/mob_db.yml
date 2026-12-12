@@ -12713,3 +12713,94 @@ Body:
       - Item: Magma_Colossus_Card
         Rate: 1
         StealProtected: true
+  # The Sun King's Descent's rare monsters (npc/custom/act2.txt). The Molten Salamander strikes with fire,
+  # casts Fire Ball and calls Ember Wisps at half HP; the Ember Wyrm breathes fire, stuns and calls Ash Drakes
+  # at half HP (mob_skill_db.txt).
+  - Id: 31250
+    AegisName: A2_MOLTEN_SALAMANDER
+    Name: Molten Salamander
+    Level: 53
+    Hp: 12500
+    BaseExp: 2750
+    JobExp: 2990
+    Attack: 390
+    Attack2: 480
+    Defense: 35
+    MagicDefense: 30
+    Str: 52
+    Agi: 60
+    Vit: 26
+    Int: 26
+    Dex: 80
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1500
+    AttackMotion: 384
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Burning_Bow
+        Rate: 50
+      - Item: Ember_Mote
+        Rate: 3000
+      - Item: Molten_Salamander_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31251
+    AegisName: A2_EMBER_WYRM
+    Name: Ember Wyrm
+    Level: 54
+    Hp: 13000
+    BaseExp: 2860
+    JobExp: 3120
+    Attack: 400
+    Attack2: 500
+    Defense: 45
+    MagicDefense: 35
+    Str: 1
+    Agi: 85
+    Vit: 33
+    Int: 53
+    Dex: 59
+    Luk: 44
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 175
+    AttackDelay: 1400
+    AttackMotion: 720
+    ClientAttackMotion: 336
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Dragon_Canine
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Haedonggum
+        Rate: 50
+      - Item: Ashen_Scale
+        Rate: 3000
+      - Item: Ember_Wyrm_Card
+        Rate: 1
+        StealProtected: true

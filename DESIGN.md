@@ -490,7 +490,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Ball and blind, Brand Imps that strike with fire and cast Fire Wall, and Magma Colossi that strike with fire, stun and
   pierce armor. The Brand Imp and Magma Colossus cards are the Descent's chase cards, and the Ember Wisp, Cinder
   Scorpion and Furnace Hound cards make the Descent Walker set. The Descent's monsters also drop Ember Motes, Ashen
-  Scales and Brimstone Lumps, which Arrow Crafting turns into Fire Arrows, Stun Arrows and Poison Arrows.
+  Scales and Brimstone Lumps, which Arrow Crafting turns into Fire Arrows, Stun Arrows and Poison Arrows. Two rare
+  monsters respawn slowly: the Molten Salamander on F2 every 20 to 30 minutes and the Ember Wyrm on F3 every 30 to 50.
+  The Molten Salamander strikes with fire, casts Fire Ball and calls Ember Wisps at half HP, and the Ember Wyrm breathes
+  fire, stuns and calls Ash Drakes at half HP. Each has a card of its own.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the
