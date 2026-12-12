@@ -1950,3 +1950,10 @@
 32117#Surefooted#
 32118#Thunderous#
 32119#Farseeing#
+32120#Frostbitten#
+32121#Wintry#
+32122#Icebound#
+32123#Witching#
+32124#Glinting#
+32125#Tuskborn#
+32126#Snowbound#

@@ -814,6 +814,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
   in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and Stormglass Lenses, which Arrow
   Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows.
+- Rimeholt (levels 89 to 93) keeps its Frost Trolls, Hoarfrost Wraiths and Rime Giants, whose cards are now their own,
+  and has monsters of its own besides. Every monster in Rimeholt strikes with water. Frost Trolls cast Hammer Fall,
+  Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast Frost Diver; the Wraiths also attack about half as often as
+  before. On the first floor, Frost Hags cast Water Ball and Rime Shards cast Frost Nova; Rime Mammoths stun on the
+  second and third. Snow Maidens spawn in smaller numbers on the third floor and drop Rimeholt's chase card; they cast
+  Frost Diver and Storm Gust. The Frost Troll, Hoarfrost Wraith and Rime Giant cards make the Rimebound set. The
+  Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts.
 
 ## Events
 

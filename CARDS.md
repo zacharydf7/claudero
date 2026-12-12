@@ -819,6 +819,13 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Cliffhoof | Cloudbreak Ridge | Footgear | Max HP +7%; AGI +3; Flee +8 |
 | Thunderbeak | Cloudbreak Ridge | Weapon | Damage against Water monsters +15%; Damage against Brute monsters +10%; ATK +15 |
 | Storm Eye (chase) | Cloudbreak Ridge | Headgear | DEX +3; INT +3; Ranged physical damage +10% |
+| Frost Troll | Rimeholt | Shield | DEF +2; Damage taken from Water attacks -15%; Max HP +5% |
+| Hoarfrost Wraith | Rimeholt | Garment | Damage taken from Water attacks -15%; Damage taken from Demon monsters -10%; Flee +8; AGI +2 |
+| Rime Giant | Rimeholt | Armor | Max HP +8%; VIT +2; Damage taken from Water attacks -10% |
+| Frost Hag | Rimeholt | Headgear | INT +3; MATK +6%; Max SP +5% |
+| Rime Shard | Rimeholt | Accessory | INT +2; DEX +3; Cast time -5%; Max SP +3% |
+| Rime Mammoth | Rimeholt | Weapon | Damage against Fire monsters +15%; Damage against large monsters +10%; ATK +10 |
+| Snow Maiden (chase) | Rimeholt | Footgear | Max HP +7%; Max SP +7%; AGI +3; Damage taken from Water attacks -10% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -862,6 +869,7 @@ cards and the bonus.
 | Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Pale Court | Pale Throne | Wailing Matron, Throne Guard, Grief Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
 | Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
+| Rimebound | Rimeholt | Frost Troll, Hoarfrost Wraith, Rime Giant | Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 
 ## Next
 

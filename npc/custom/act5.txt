@@ -115,15 +115,23 @@ a5_wyrm02,0,0	monster	Venom Wyrm	31041,35
 a5_wyrm02,0,0	monster	Roost Drake	31040,25
 a5_wyrm02,100,150,15,10	monster	Elder Wyrm	31054,1,600000,300000
 
-// Rimeholt (89-93), with Rimefang every 5 to 8 minutes in the third floor's great hall.
-a5_ice01,0,0	monster	Frost Troll	31037,40
-a5_ice01,0,0	monster	Hoarfrost Wraith	31038,30
-a5_ice02,0,0	monster	Hoarfrost Wraith	31038,35
-a5_ice02,0,0	monster	Frost Troll	31037,30
+// Rimeholt (89-93), with Rimefang every 5 to 8 minutes in the third floor's great hall. Every monster here
+// strikes with water. Frost Trolls cast Hammer Fall, Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast
+// Frost Diver. Frost Hags cast Water Ball and Rime Shards cast Frost Nova on the first floor, and Rime
+// Mammoths stun on the second and third. The rarer Snow Maidens on the third cast Frost Diver and Storm Gust.
+a5_ice01,0,0	monster	Frost Troll	31037,25
+a5_ice01,0,0	monster	Hoarfrost Wraith	31038,15
+a5_ice01,0,0	monster	Frost Hag	31385,20
+a5_ice01,0,0	monster	Rime Shard	31386,12
+a5_ice02,0,0	monster	Frost Troll	31037,25
+a5_ice02,0,0	monster	Hoarfrost Wraith	31038,20
 a5_ice02,0,0	monster	Rime Giant	31039,15
-a5_ice03,0,0	monster	Rime Giant	31039,40
-a5_ice03,0,0	monster	Hoarfrost Wraith	31038,25
-a5_ice03,0,0	monster	Frost Troll	31037,15
+a5_ice02,0,0	monster	Rime Mammoth	31387,20
+a5_ice03,0,0	monster	Rime Giant	31039,35
+a5_ice03,0,0	monster	Hoarfrost Wraith	31038,20
+a5_ice03,0,0	monster	Rime Mammoth	31387,15
+a5_ice03,0,0	monster	Frost Troll	31037,7
+a5_ice03,0,0	monster	Snow Maiden	31388,3
 a5_ice03,145,181,15,4	monster	Rimefang	31053,1,300000,180000
 
 // The Allfather's Temple (92-96)

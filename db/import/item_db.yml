@@ -7182,6 +7182,109 @@ Body:
       bonus bDex,3;
       bonus bInt,3;
       bonus bLongAtkRate,10;
+  - Id: 32120
+    AegisName: Frost_Troll_Card
+    Name: Frost Troll Card
+    Type: Card
+    Buy: 17800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,5;
+  - Id: 32121
+    AegisName: Hoarfrost_Wraith_Card
+    Name: Hoarfrost Wraith Card
+    Type: Card
+    Buy: 18000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,15;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus bFlee,8;
+      bonus bAgi,2;
+  - Id: 32122
+    AegisName: Rime_Giant_Card
+    Name: Rime Giant Card
+    Type: Card
+    Buy: 18200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bVit,2;
+      bonus2 bSubEle,Ele_Water,10;
+  - Id: 32123
+    AegisName: Frost_Hag_Card
+    Name: Frost Hag Card
+    Type: Card
+    Buy: 18000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,6;
+      bonus bMaxSPrate,5;
+  - Id: 32124
+    AegisName: Rime_Shard_Card
+    Name: Rime Shard Card
+    Type: Card
+    Buy: 17800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bDex,3;
+      bonus bCastrate,-5;
+      bonus bMaxSPrate,3;
+  - Id: 32125
+    AegisName: Rime_Mammoth_Card
+    Name: Rime Mammoth Card
+    Type: Card
+    Buy: 18200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Fire,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus bBaseAtk,10;
+  - Id: 32126
+    AegisName: Snow_Maiden_Card
+    Name: Snow Maiden Card
+    Type: Card
+    Buy: 18600
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bMaxSPrate,7;
+      bonus bAgi,3;
+      bonus2 bSubEle,Ele_Water,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

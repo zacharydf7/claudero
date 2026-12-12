@@ -575,3 +575,12 @@ Body:
       bonus bAspdRate,3;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,5;
+  - Combos:
+      - Combo:
+          - Frost_Troll_Card
+          - Hoarfrost_Wraith_Card
+          - Rime_Giant_Card
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,5;
+      bonus2 bAddEle,Ele_Fire,10;

@@ -21596,4 +21596,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32120] = {
+		unidentifiedDisplayName = "Frost Troll Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Water attacks -15%", "Max HP +5%", "^2E8B57Rimebound set, with the Hoarfrost Wraith and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Frost Troll Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Water attacks -15%", "Max HP +5%", "^2E8B57Rimebound set, with the Hoarfrost Wraith and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32121] = {
+		unidentifiedDisplayName = "Hoarfrost Wraith Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -15%", "Damage taken from Demon monsters -10%", "Flee +8", "AGI +2", "^2E8B57Rimebound set, with the Frost Troll and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hoarfrost Wraith Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -15%", "Damage taken from Demon monsters -10%", "Flee +8", "AGI +2", "^2E8B57Rimebound set, with the Frost Troll and Rime Giant Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32122] = {
+		unidentifiedDisplayName = "Rime Giant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "VIT +2", "Damage taken from Water attacks -10%", "^2E8B57Rimebound set, with the Frost Troll and Hoarfrost Wraith Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rime Giant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "VIT +2", "Damage taken from Water attacks -10%", "^2E8B57Rimebound set, with the Frost Troll and Hoarfrost Wraith Cards: Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32123] = {
+		unidentifiedDisplayName = "Frost Hag Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "MATK +6%", "Max SP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Frost Hag Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "MATK +6%", "Max SP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32124] = {
+		unidentifiedDisplayName = "Rime Shard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +2", "DEX +3", "Cast time -5%", "Max SP +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rime Shard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +2", "DEX +3", "Cast time -5%", "Max SP +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32125] = {
+		unidentifiedDisplayName = "Rime Mammoth Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Fire monsters +15%", "Damage against large monsters +10%", "ATK +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rime Mammoth Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Fire monsters +15%", "Damage against large monsters +10%", "ATK +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32126] = {
+		unidentifiedDisplayName = "Snow Maiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +7%", "Max SP +7%", "AGI +3", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Snow Maiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +7%", "Max SP +7%", "AGI +3", "Damage taken from Water attacks -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }
