@@ -154,6 +154,7 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
   are worth keeping. A Warding Seal, mostly from elites and bosses, saves it: the item drops one level instead.
 - The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Refiner trades Shard Dust for
   them.
+- The item tooltip always shows base values, so the Refiner and @refined list the gear's refined bonuses.
 
 ## Cards
 
