@@ -5035,6 +5035,8 @@ void MapServer::finalize(){
 	for( map_session_data* sd = (TBL_PC*)mapit_first(iter); mapit_exists(iter); sd = (TBL_PC*)mapit_next(iter) )
 		map_quit(sd);
 	mapit_free(iter);
+	// Send the players' quit saves now, so a cleanup that stalls past Docker's stop timeout can't lose them.
+	chrif_flush_fifo();
 
 	for (int32 i = 0; i < map_num; i++) {
 		map_free_questinfo(map_getmapdata(i));
