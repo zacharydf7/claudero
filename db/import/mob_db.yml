@@ -8223,6 +8223,8 @@ Body:
       - Item: Cave_Bear_Card
         Rate: 1
         StealProtected: true
+      - Item: Bear_Sinew
+        Rate: 1500
   - Id: 31155
     AegisName: A1_ROCK_ADDER
     Name: Rock Adder
@@ -8361,6 +8363,8 @@ Body:
       - Item: Crag_Condor_Card
         Rate: 1
         StealProtected: true
+      - Item: Condor_Plume
+        Rate: 1500
   - Id: 31158
     AegisName: A1_POACHER
     Name: Poacher
@@ -8455,3 +8459,5 @@ Body:
       - Item: Cairn_Golem_Card
         Rate: 1
         StealProtected: true
+      - Item: Cairn_Shard
+        Rate: 1500

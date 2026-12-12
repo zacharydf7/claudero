@@ -70,6 +70,18 @@ Body:
     Make:
       - Item: Arrow_Of_Wind
         Amount: 10
+  - Source: Cairn_Shard
+    Make:
+      - Item: Steel_Arrow
+        Amount: 15
+  - Source: Bear_Sinew
+    Make:
+      - Item: Stun_Arrow
+        Amount: 5
+  - Source: Condor_Plume
+    Make:
+      - Item: Incisive_Arrow
+        Amount: 5
   - Source: Cursed_Bark
     Make:
       - Item: Arrow

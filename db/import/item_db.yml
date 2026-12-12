@@ -1264,6 +1264,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Wolfrun Hills' materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60048
+    AegisName: Cairn_Shard
+    Name: Cairn Shard
+    Type: Etc
+    Buy: 30
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60049
+    AegisName: Bear_Sinew
+    Name: Bear Sinew
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60050
+    AegisName: Condor_Plume
+    Name: Condor Plume
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Stolen Stash's quest item (npc/custom/act1_side.txt), dropped by Nutthieves only for players on the quest.
   - Id: 60044
     AegisName: Foragers_Pouch

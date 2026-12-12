@@ -6042,6 +6042,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60048] = {
+		unidentifiedDisplayName = "Cairn Shard",
+		unidentifiedResourceName = "倒",
+		unidentifiedDescriptionName = { "A flat, heavy chip of a Cairn Golem, worn smooth by the wind.", "Arrow Crafting: 15 Steel Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cairn Shard",
+		identifiedResourceName = "倒",
+		identifiedDescriptionName = { "A flat, heavy chip of a Cairn Golem, worn smooth by the wind.", "Arrow Crafting: 15 Steel Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60049] = {
+		unidentifiedDisplayName = "Bear Sinew",
+		unidentifiedResourceName = "锄包",
+		unidentifiedDescriptionName = { "A cord of a Cave Bear's sinew, tough enough to string a bow.", "Arrow Crafting: 5 Stun Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bear Sinew",
+		identifiedResourceName = "锄包",
+		identifiedDescriptionName = { "A cord of a Cave Bear's sinew, tough enough to string a bow.", "Arrow Crafting: 5 Stun Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60050] = {
+		unidentifiedDisplayName = "Condor Plume",
+		unidentifiedResourceName = "何靛矾款标判",
+		unidentifiedDescriptionName = { "A long flight feather from a Crag Condor, perfectly straight.", "Arrow Crafting: 5 Sharp Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Condor Plume",
+		identifiedResourceName = "何靛矾款标判",
+		identifiedDescriptionName = { "A long flight feather from a Crag Condor, perfectly straight.", "Arrow Crafting: 5 Sharp Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
