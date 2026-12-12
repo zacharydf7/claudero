@@ -7054,6 +7054,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60090] = {
+		unidentifiedDisplayName = "Mire Venom",
+		unidentifiedResourceName = "독약병",
+		unidentifiedDescriptionName = { "Venom wrung from the oasis mud and stoppered in a vial. Mire Toads carry it, and so do the Miasma Clouds.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mire Venom",
+		identifiedResourceName = "독약병",
+		identifiedDescriptionName = { "Venom wrung from the oasis mud and stoppered in a vial. Mire Toads carry it, and so do the Miasma Clouds.", "Arrow Crafting: 8 Poison Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60091] = {
+		unidentifiedDisplayName = "Brine Pearl",
+		unidentifiedResourceName = "진주",
+		unidentifiedDescriptionName = { "A pearl grown in the salt pools at the water's edge. Shore Crabs hoard them, and Bladefins swallow them.", "Arrow Crafting: 5 Crystal Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brine Pearl",
+		identifiedResourceName = "진주",
+		identifiedDescriptionName = { "A pearl grown in the salt pools at the water's edge. Shore Crabs hoard them, and Bladefins swallow them.", "Arrow Crafting: 5 Crystal Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60092] = {
+		unidentifiedDisplayName = "Mirage Frost",
+		unidentifiedResourceName = "얼음조각",
+		unidentifiedDescriptionName = { "A sliver of cold that the desert sun can't melt. Mirage Motes leave them behind, and so do the Reed Sirens.", "Arrow Crafting: 8 Frozen Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mirage Frost",
+		identifiedResourceName = "얼음조각",
+		identifiedDescriptionName = { "A sliver of cold that the desert sun can't melt. Mirage Motes leave them behind, and so do the Reed Sirens.", "Arrow Crafting: 8 Frozen Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

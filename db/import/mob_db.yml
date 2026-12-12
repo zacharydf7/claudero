@@ -11410,6 +11410,8 @@ Body:
         Rate: 50
       - Item: Cinquedea_
         Rate: 5
+      - Item: Mire_Venom
+        Rate: 3000
       - Item: Mire_Toad_Card
         Rate: 1
         StealProtected: true
@@ -11502,6 +11504,8 @@ Body:
         Rate: 60
       - Item: Sparkling_Dust
         Rate: 20
+      - Item: Brine_Pearl
+        Rate: 3000
       - Item: Shore_Crab_Card
         Rate: 1
         StealProtected: true
@@ -11548,6 +11552,8 @@ Body:
         Rate: 50
       - Item: Crystal_Jewel_
         Rate: 5
+      - Item: Mirage_Frost
+        Rate: 3000
       - Item: Mirage_Mote_Card
         Rate: 1
         StealProtected: true
@@ -11640,6 +11646,8 @@ Body:
         Rate: 80
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Mire_Venom
+        Rate: 1500
       - Item: Miasma_Cloud_Card
         Rate: 1
         StealProtected: true
@@ -11686,6 +11694,8 @@ Body:
         Rate: 10
       - Item: Fin_Helm
         Rate: 3
+      - Item: Mirage_Frost
+        Rate: 1500
       - Item: Reed_Siren_Card
         Rate: 1
         StealProtected: true
@@ -11732,6 +11742,8 @@ Body:
         Rate: 30
       - Item: Katana_
         Rate: 10
+      - Item: Brine_Pearl
+        Rate: 1500
       - Item: Bladefin_Card
         Rate: 1
         StealProtected: true

@@ -460,7 +460,8 @@ to the next, so a new player always knows where to go and never has to look up a
   with water and cast Cold Bolt, Date Thieves that stun, Miasma Clouds that poison and blind, Reed Sirens that put their
   foes to sleep and cast Cold Bolt, and Bladefins that strike with water and pierce armor. Oasis Sundews drop the
   Hatter's Maneater Roots. The Reed Siren and Bladefin cards are the Oasis's chase cards, and the Mire Toad, Shore Crab
-  and Date Thief cards make the Oasis Dweller set.
+  and Date Thief cards make the Oasis Dweller set. The Oasis's monsters also drop Mire Venom, Brine Pearls and Mirage
+  Frost, which Arrow Crafting turns into Poison Arrows, Crystal Arrows and Frozen Arrows.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

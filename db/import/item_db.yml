@@ -1601,6 +1601,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Mirage Oasis's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60090
+    AegisName: Mire_Venom
+    Name: Mire Venom
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60091
+    AegisName: Brine_Pearl
+    Name: Brine Pearl
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60092
+    AegisName: Mirage_Frost
+    Name: Mirage Frost
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051
