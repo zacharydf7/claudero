@@ -10448,6 +10448,8 @@ Body:
       - Item: Burrow_Roller_Card
         Rate: 1
         StealProtected: true
+      - Item: Rolled_Shell_Guard
+        Rate: 25
   - Id: 31202
     AegisName: A2_HIVE_DRONE
     Name: Hive Drone
@@ -10496,6 +10498,8 @@ Body:
       - Item: Hive_Drone_Card
         Rate: 1
         StealProtected: true
+      - Item: Drone_Wing_Hood
+        Rate: 25
   - Id: 31203
     AegisName: A2_BROOD_PUPA
     Name: Brood Pupa
@@ -10591,6 +10595,8 @@ Body:
       - Item: Glowback_Beetle_Card
         Rate: 1
         StealProtected: true
+      - Item: Glowback_Goggles
+        Rate: 25
   - Id: 31205
     AegisName: A2_CHITIN_THIEF
     Name: Chitin Thief
@@ -10639,6 +10645,8 @@ Body:
       - Item: Chitin_Thief_Card
         Rate: 1
         StealProtected: true
+      - Item: Thiefs_Chitin_Damascus
+        Rate: 25
   - Id: 31206
     AegisName: A2_HIVE_SOLDIER
     Name: Hive Soldier
@@ -10687,6 +10695,8 @@ Body:
       - Item: Hive_Soldier_Card
         Rate: 1
         StealProtected: true
+      - Item: Hive_Soldiers_Pike
+        Rate: 25
   - Id: 31207
     AegisName: A2_IRONCLAW_SCORPION
     Name: Ironclaw Scorpion
@@ -10780,6 +10790,8 @@ Body:
       - Item: Crimson_Moth_Card
         Rate: 1
         StealProtected: true
+      - Item: Crimson_Moths_Robe
+        Rate: 300
   - Id: 31209
     AegisName: A2_BROODMAW
     Name: Broodmaw
@@ -10822,3 +10834,5 @@ Body:
       - Item: Broodmaw_Card
         Rate: 1
         StealProtected: true
+      - Item: Broodmaw_Fang_Clip
+        Rate: 300

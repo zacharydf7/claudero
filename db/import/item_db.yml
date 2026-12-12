@@ -10162,6 +10162,197 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61274
+    AegisName: Rolled_Shell_Guard
+    Name: Rolled-Shell Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 43
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,3;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus bLongAtkDef,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61275
+    AegisName: Drone_Wing_Hood
+    Name: Drone-Wing Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 43
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bAspdRate,3;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bHit,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61276
+    AegisName: Glowback_Goggles
+    Name: Glowback Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bDex,1;
+      bonus2 bResEff,Eff_Blind,10000;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61277
+    AegisName: Thiefs_Chitin_Damascus
+    Name: Thief's Chitin Damascus
+    Type: Weapon
+    SubType: Dagger
+    Buy: 49000
+    Weight: 800
+    Attack: 118
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bAgi,2; bonus bLuk,2;
+      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddEff,Eff_Blind,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61278
+    AegisName: Hive_Soldiers_Pike
+    Name: Hive Soldier's Pike
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 60
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 46
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Earth,10;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61279
+    AegisName: Crimson_Moths_Robe
+    Name: Crimson Moth's Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMdef,5;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus2 bResEff,Eff_Sleep,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61280
+    AegisName: Broodmaw_Fang_Clip
+    Name: Broodmaw Fang Clip
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 47
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Poison,15;
+      bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

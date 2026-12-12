@@ -436,6 +436,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Crimson Moth on the first floor every 20 to 30 minutes and the Broodmaw on the second every 30 to 50. The Crimson
   Moth puts its prey to sleep, casts Lightning Bolt and calls Hive Drones at half HP, and the Broodmaw poisons,
   pierces armor and calls Burrow Rollers at half HP. Each has a card of its own, and so does the Hive Mother now.
+  Seven uniques drop only in the Burrow: the Rolled-Shell Guard from the Burrow Rollers, the Drone-Wing Hood from the
+  Hive Drones, Glowback Goggles from the Glowback Beetles, the Thief's Chitin Damascus from the Chitin Thieves, the
+  Hive Soldier's Pike from the Hive Soldiers, the Crimson Moth's Robe from the Crimson Moth and the Broodmaw Fang Clip
+  from the Broodmaw.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

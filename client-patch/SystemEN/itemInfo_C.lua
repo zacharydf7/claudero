@@ -2889,6 +2889,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61274] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rolled-Shell Guard",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Curl up behind it and wait for the noise to stop.", "^C47A00VIT +2, DEF +3^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00Damage taken from ranged physical attacks -5%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 43^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61275] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Drone-Wing Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "The wings still buzz when you run.", "^C47A00AGI +2, ASPD +3%^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00HIT +10^000000", "^C47A00AGI +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 43^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61276] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Glowback Goggles",
+		identifiedResourceName = "고글",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Everything looks a little greener through them.", "^C47A00INT +2, DEX +1^000000", "^C47A00Immune to Blind^000000", "^C47A00Fire magic damage +10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MDEF +1~2^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61277] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thief's Chitin Damascus",
+		identifiedResourceName = "다마스커스",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Light enough to steal, sharp enough to keep.", "^C47A00AGI +2, LUK +2^000000", "^C47A00Damage against Insect monsters +10%^000000", "^C47A00Attacks have a 3% chance to Blind the target^000000", "^C47A00AGI +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Indestructible", "Class:^6666CC Dagger^000000", "Attack:^CC0000 118^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 1,
+		ClassNum = 1,
+		costume = false
+	},
+	[61278] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hive Soldier's Pike",
+		identifiedResourceName = "파이크",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Forged in a furnace no one has found.", "^C47A00STR +2, ATK +15^000000", "^C47A00Damage against Earth monsters +10%^000000", "^C47A005% chance to cast Fire Bolt Lv 3 on attack^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Spear^000000", "Attack:^CC0000 60^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 46^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 4,
+		costume = false
+	},
+	[61279] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Crimson Moth's Robe",
+		identifiedResourceName = "실크로브",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Shake it out and red dust settles on everything.", "^C47A00INT +2, MDEF +5^000000", "^C47A00Damage taken from Wind attacks -15%^000000", "^C47A00Immune to Sleep^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00MDEF +1~3^000000", "MDEF +10", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61280] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Broodmaw Fang Clip",
+		identifiedResourceName = "클립",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It was a tooth. It still might be.", "^C47A00VIT +2, Max HP +5%^000000", "^C47A00Damage taken from Poison attacks -15%^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Max SP +10", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 47^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

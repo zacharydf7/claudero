@@ -1408,6 +1408,44 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 3% chance to gain ATK +10% for 5 seconds',
          'autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    # The Burrow (npc/custom/act2.txt): the Burrow Rollers drop the guard, the Hive Drones the hood, the Glowback
+    # Beetles the goggles, the Chitin Thieves the damascus, the Hive Soldiers the pike, the Crimson Moth the robe, and
+    # the Broodmaw drops the clip. The Hive Mother keeps her own, the Hive Mother's Carapace.
+    Unique(61274, 'Rolled-Shell Guard', 2101, 43, [], 'Curl up behind it and wait for the noise to stop.', [
+        ('VIT +2, DEF +3', 'bonus bVit,2; bonus bDef,3;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Damage taken from ranged physical attacks -5%', 'bonus bLongAtkDef,5;'),
+    ], [(5, 1, 2), (1, 30, 60), (20, 1, 2)], exclusive=True),
+    Unique(61275, 'Drone-Wing Hood', 2501, 43, [], 'The wings still buzz when you run.', [
+        ('AGI +2, ASPD +3%', 'bonus bAgi,2; bonus bAspdRate,3;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('HIT +10', 'bonus bHit,10;'),
+    ], [(4, 1, 2), (18, 3, 6), (1, 30, 60)], exclusive=True),
+    Unique(61276, 'Glowback Goggles', 2203, 45, [], 'Everything looks a little greener through them.', [
+        ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
+        ('Immune to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
+        ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 2)], exclusive=True, look=2224),
+    Unique(61277, "Thief's Chitin Damascus", 1222, 45, [], 'Light enough to steal, sharp enough to keep.', [
+        ('AGI +2, LUK +2', 'bonus bAgi,2; bonus bLuk,2;'),
+        ('Damage against Insect monsters +10%', 'bonus2 bAddRace,RC_Insect,10;'),
+        ('Attacks have a 3% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,300;'),
+    ], [(4, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61278, "Hive Soldier's Pike", 1407, 46, [], 'Forged in a furnace no one has found.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Earth monsters +10%', 'bonus2 bAddEle,Ele_Earth,10;'),
+        ('5% chance to cast Fire Bolt Lv 3 on attack', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,50;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61279, "Crimson Moth's Robe", 2321, 45, [], 'Shake it out and red dust settles on everything.', [
+        ('INT +2, MDEF +5', 'bonus bInt,2; bonus bMdef,5;'),
+        ('Damage taken from Wind attacks -15%', 'bonus2 bSubEle,Ele_Wind,15;'),
+        ('Immune to Sleep', 'bonus2 bResEff,Eff_Sleep,10000;'),
+    ], [(6, 1, 2), (2, 50, 100), (21, 1, 3)], exclusive=True),
+    Unique(61280, 'Broodmaw Fang Clip', 2607, 47, [], 'It was a tooth. It still might be.', [
+        ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
+        ('Damage taken from Poison attacks -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
