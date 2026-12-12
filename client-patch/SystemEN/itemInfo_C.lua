@@ -3263,6 +3263,50 @@ tbl_custom = {
 		ClassNum = 52,
 		costume = false
 	},
+	[61308] = {
+		unidentifiedDisplayName = "Unique Ribbon",
+		unidentifiedResourceName = "리본",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Courtier's Ribbon",
+		identifiedResourceName = "리본",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Tied in a knot no living hand at court remembers how to undo.", "^C47A00INT +2, Max SP +5%^000000", "^C47A00Fire magic damage +10%^000000", "^C47A00Magic attacks have a 5% chance to put the target to Sleep^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00Cast time -2~4%^000000", "MDEF +3", "Class:^6666CC Headgear^000000", "Defense:^0000FF 1^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 54^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 17,
+		costume = false
+	},
+	[61309] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "아머",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sentinel's Gilded Mail",
+		identifiedResourceName = "메일",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "The gold is only leaf. The iron under it is not.", "^C47A00VIT +2, DEF +2^000000", "^C47A00Damage taken from Demi-Human monsters and players -10%^000000", "^C47A00When hit, 5% chance to Stun the attacker^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 330^000000", "Level Requirement:^009900 55^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61310] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Royal Funeral Beads",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Counted once for every year of the reign, and once more.", "^C47A00Max HP +5%^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00Immune to Curse^000000", "^C47A00Max HP +50~100^000000", "^C47A00MDEF +1~3^000000", "^C47A00VIT +1~2^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 56^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61311] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Snapjaw Knuckles",
+		identifiedResourceName = "피스트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "They bite down harder than they hit, and they hit hard.", "^C47A00LUK +3, ATK +15^000000", "^C47A00Critical +8^000000", "^C47A00Damage against Formless monsters +10%^000000", "^C47A00LUK +1~2^000000", "^C47A00Critical +2~4^000000", "^C47A00ATK +5~10^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 115^000000", "Weight:^009900 65^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 54^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 81,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

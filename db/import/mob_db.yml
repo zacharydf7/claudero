@@ -1908,6 +1908,8 @@ Body:
       - Item: Royal_Mummy_Card
         Rate: 1
         StealProtected: true
+      - Item: Royal_Funeral_Beads
+        Rate: 25
   - Id: 31079
     AegisName: A2_GILDED_MIMIC
     Name: Gilded Mimic
@@ -1958,6 +1960,8 @@ Body:
       - Item: Gilded_Mimic_Card
         Rate: 1
         StealProtected: true
+      - Item: Snapjaw_Knuckles
+        Rate: 25
   # Act 2's bosses (npc/custom/act2.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
   # The Embalmer, the Ancient Mummy in charge of the crypt off Sunscorch Flats: raises Mummies (mob_skill_db.txt).
   - Id: 31003
@@ -12876,6 +12880,8 @@ Body:
       - Item: Sun_Courtier_Card
         Rate: 1
         StealProtected: true
+      - Item: Courtiers_Ribbon
+        Rate: 25
   - Id: 31253
     AegisName: A2_GILDED_SENTINEL
     Name: Gilded Sentinel
@@ -12924,3 +12930,5 @@ Body:
       - Item: Gilded_Sentinel_Card
         Rate: 1
         StealProtected: true
+      - Item: Sentinels_Gilded_Mail
+        Rate: 25

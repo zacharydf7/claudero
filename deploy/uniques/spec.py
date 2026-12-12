@@ -1595,6 +1595,29 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Dragon monsters +15%', 'bonus2 bAddRace,RC_Dragon,15;'),
         ('Attacks have a 5% chance to cast Fire Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,50;'),
     ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    # The Sun King's Sanctum (npc/custom/act2.txt): the Sun Courtiers drop the ribbon, the Gilded Sentinels the mail,
+    # the Royal Mummies the beads, and the Gilded Mimics drop the knuckles. The Sun King keeps its crown.
+    Unique(61308, "Courtier's Ribbon", 2208, 54, [], 'Tied in a knot no living hand at court remembers how to undo.', [
+        ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
+        ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
+        ('Magic attacks have a 5% chance to put the target to Sleep', 'bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;'),
+    ], [(6, 1, 2), (2, 50, 100), (170, 2, 4)], exclusive=True),
+    Unique(61309, "Sentinel's Gilded Mail", 2314, 55, [], 'The gold is only leaf. The iron under it is not.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Demi-Human monsters and players -10%',
+         'bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;'),
+        ('When hit, 5% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,500;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 2)], exclusive=True),
+    Unique(61310, 'Royal Funeral Beads', 2608, 56, [], 'Counted once for every year of the reign, and once more.', [
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Immune to Curse', 'bonus2 bResEff,Eff_Curse,10000;'),
+    ], [(1, 50, 100), (21, 1, 3), (5, 1, 2)], exclusive=True),
+    Unique(61311, 'Snapjaw Knuckles', 1807, 54, [], 'They bite down harder than they hit, and they hit hard.', [
+        ('LUK +3, ATK +15', 'bonus bLuk,3; bonus bBaseAtk,15;'),
+        ('Critical +8', 'bonus bCritical,8;'),
+        ('Damage against Formless monsters +10%', 'bonus2 bAddRace,RC_Formless,10;'),
+    ], [(8, 1, 2), (24, 2, 4), (17, 5, 10)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
