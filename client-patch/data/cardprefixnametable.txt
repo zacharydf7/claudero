@@ -1969,3 +1969,9 @@
 32136#Runed#
 32137#Heralding#
 32138#Ravenous#
+32139#Valiant#
+32140#Shadowed#
+32141#Smithing#
+32142#Blessed#
+32143#Farshot#
+32144#Arcane#

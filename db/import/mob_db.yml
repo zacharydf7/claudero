@@ -4596,7 +4596,7 @@ Body:
     Element: Fire
     ElementLevel: 3
     WalkSpeed: 170
-    AttackDelay: 76
+    AttackDelay: 1000
     AttackMotion: 384
     ClientAttackMotion: 288
     DamageMotion: 288
@@ -4616,7 +4616,9 @@ Body:
         Rate: 1
       - Item: Ruber
         Rate: 1
-      - Item: Seyren_Card
+      - Item: Forge_Heartcoal
+        Rate: 3000
+      - Item: Einherjar_Knight_Card
         Rate: 1
         StealProtected: true
   - Id: 31047
@@ -4644,7 +4646,7 @@ Body:
     Element: Poison
     ElementLevel: 4
     WalkSpeed: 180
-    AttackDelay: 76
+    AttackDelay: 1000
     AttackMotion: 384
     ClientAttackMotion: 288
     DamageMotion: 288
@@ -4664,7 +4666,9 @@ Body:
         Rate: 110
       - Item: Thief_Clothes_
         Rate: 2
-      - Item: Eremes_Card
+      - Item: Venom_Pouch
+        Rate: 3000
+      - Item: Einherjar_Assassin_Card
         Rate: 1
         StealProtected: true
   - Id: 31048
@@ -4692,7 +4696,7 @@ Body:
     Element: Water
     ElementLevel: 4
     WalkSpeed: 180
-    AttackDelay: 76
+    AttackDelay: 1000
     AttackMotion: 384
     ClientAttackMotion: 240
     DamageMotion: 288
@@ -4712,7 +4716,9 @@ Body:
         Rate: 1
       - Item: Old_Blue_Box
         Rate: 50
-      - Item: Harword_Card
+      - Item: Forge_Heartcoal
+        Rate: 3000
+      - Item: Einherjar_Smith_Card
         Rate: 1
         StealProtected: true
   - Id: 31049
@@ -4760,7 +4766,9 @@ Body:
         Rate: 50
       - Item: Muffler_
         Rate: 10
-      - Item: Magaleta_Card
+      - Item: Fallen_Memory
+        Rate: 3000
+      - Item: Einherjar_Priestess_Card
         Rate: 1
         StealProtected: true
   - Id: 31050
@@ -4788,7 +4796,7 @@ Body:
     Element: Wind
     ElementLevel: 3
     WalkSpeed: 180
-    AttackDelay: 76
+    AttackDelay: 1000
     AttackMotion: 384
     ClientAttackMotion: 288
     DamageMotion: 288
@@ -4808,7 +4816,9 @@ Body:
         Rate: 50
       - Item: Falken_Blitz
         Rate: 1
-      - Item: Shecil_Card
+      - Item: Venom_Pouch
+        Rate: 3000
+      - Item: Einherjar_Archer_Card
         Rate: 1
         StealProtected: true
   - Id: 31051
@@ -4856,7 +4866,9 @@ Body:
         Rate: 1
       - Item: Shoes_
         Rate: 20
-      - Item: Katrinn_Card
+      - Item: Fallen_Memory
+        Rate: 3000
+      - Item: Einherjar_Sorceress_Card
         Rate: 1
         StealProtected: true
   # Act 5's bosses (npc/custom/act5.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.

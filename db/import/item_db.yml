@@ -2247,6 +2247,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Einherjar Forge materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60178
+    AegisName: Forge_Heartcoal
+    Name: Forge Heartcoal
+    Type: Etc
+    Buy: 980
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60179
+    AegisName: Venom_Pouch
+    Name: Venom Pouch
+    Type: Etc
+    Buy: 960
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60180
+    AegisName: Fallen_Memory
+    Name: Fallen Memory
+    Type: Etc
+    Buy: 980
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137
@@ -7538,6 +7563,96 @@ Body:
       bonus2 bAddSize,Size_Medium,10;
       bonus bStr,2;
       bonus bBaseAtk,15;
+  - Id: 32139
+    AegisName: Einherjar_Knight_Card
+    Name: Einherjar Knight Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus bDef,1;
+  - Id: 32140
+    AegisName: Einherjar_Assassin_Card
+    Name: Einherjar Assassin Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,6;
+      bonus bAgi,3;
+      bonus bFlee,5;
+      bonus bAspdRate,3;
+  - Id: 32141
+    AegisName: Einherjar_Smith_Card
+    Name: Einherjar Smith Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,15;
+      bonus bStr,2;
+      bonus2 bAddSize,Size_Large,8;
+      bonus bMaxHPrate,3;
+  - Id: 32142
+    AegisName: Einherjar_Priestess_Card
+    Name: Einherjar Priestess Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bHealPower,8;
+      bonus bInt,2;
+      bonus bMaxSPrate,6;
+      bonus bMdef,4;
+  - Id: 32143
+    AegisName: Einherjar_Archer_Card
+    Name: Einherjar Archer Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkRate,8;
+      bonus bDex,3;
+      bonus bHit,6;
+  - Id: 32144
+    AegisName: Einherjar_Sorceress_Card
+    Name: Einherjar Sorceress Card
+    Type: Card
+    Buy: 19400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMatkRate,7;
+      bonus2 bSkillAtk,"WZ_JUPITEL",25;
+      bonus bInt,3;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

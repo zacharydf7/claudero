@@ -300,7 +300,7 @@ OnNPCKillEvent:
 	// Valkyrie Queen's Brand
 	if (isequipped(61190)) {
 		if (rand(100) < 15)
-			callfunc "F_UniqueSummon", "@einherjar", 2, 31046, 30000;
+			callfunc "F_UniqueSummon", "@einherjar", 3, 31046, 30000;
 	}
 	// Krampus's Bell
 	if (isequipped(61191)) {

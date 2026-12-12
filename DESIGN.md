@@ -845,6 +845,17 @@ to the next, so a new player always knows where to go and never has to look up a
   cards make the Allfather's Guard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in
   the rifts. The Temple's own monsters also drop Runeblade Shards, Herald's Plumes and Greedwolf Fangs, which Arrow
   Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows.
+- The Einherjar Forge (levels 96 to 98) keeps its six Einherjar, and each now drops a card of its own in place of the
+  official one (Seyren, Eremes, Howard, Margaretha, Cecil and Kathryne still drop theirs in the Biolab rift). Knights
+  strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Sonic Blow and
+  Grimtooth; Smiths strike with water, cast Mammonite and use Adrenaline Rush; Archers strike with wind and cast Double
+  Strafe and Arrow Shower; Priestesses strike with holy power, cast Holy Light and Lex Divina and heal themselves; and
+  Sorceresses strike with ghost power and cast Jupitel Thunder and Frost Diver. Knights, Assassins, Smiths and Archers
+  now attack about once a second, far less often than before, though Smiths attack faster while Adrenaline Rush lasts.
+  Sorceresses spawn in smaller numbers and drop the Forge's chase card. The Knight, Assassin and Smith cards make the
+  Forgeborn set. The Einherjar also drop Forge Heartcoals, Venom Pouches and Fallen Memories, which Arrow Crafting turns
+  into 45 Fire Arrows, 20 Poison Arrows and 35 Immaterial Arrows. Einherjar Knights guard the Hall of the Slain too, and
+  Valkyrie Queen's Brand, a unique, now raises up to three of them, since they attack less often.
 
 ## Events
 

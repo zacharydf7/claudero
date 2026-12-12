@@ -488,3 +488,15 @@ Body:
     Make:
       - Item: Curse_Arrow
         Amount: 35
+  - Source: Forge_Heartcoal
+    Make:
+      - Item: Fire_Arrow
+        Amount: 45
+  - Source: Venom_Pouch
+    Make:
+      - Item: Poison_Arrow
+        Amount: 20
+  - Source: Fallen_Memory
+    Make:
+      - Item: Immatrial_Arrow
+        Amount: 35

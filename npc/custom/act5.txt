@@ -160,13 +160,17 @@ a5_tem03,0,0	monster	Valkyrie Sentinel	31045,12
 a5_tem03,0,0	monster	Temple Herald	31393,18
 a5_tem03,0,0	monster	Greedwolf	31394,3
 
-// The Einherjar Forge (96-98)
+// The Einherjar Forge (96-98). Einherjar Knights strike with fire and cast Bowling Bash and Spear Boomerang;
+// Assassins strike with poison and cast Sonic Blow and Grimtooth; Smiths strike with water, cast Mammonite and use
+// Adrenaline Rush; Archers strike with wind and cast Double Strafe and Arrow Shower; Priestesses strike with holy
+// power, cast Holy Light and Lex Divina and heal themselves; and the rarer Sorceresses strike with ghost power and
+// cast Jupitel Thunder and Frost Diver.
 a5_forge,0,0	monster	Einherjar Knight	31046,25
 a5_forge,0,0	monster	Einherjar Assassin	31047,20
 a5_forge,0,0	monster	Einherjar Smith	31048,20
-a5_forge,0,0	monster	Einherjar Archer	31050,20
-a5_forge,0,0	monster	Einherjar Priestess	31049,15
-a5_forge,0,0	monster	Einherjar Sorceress	31051,15
+a5_forge,0,0	monster	Einherjar Archer	31050,25
+a5_forge,0,0	monster	Einherjar Priestess	31049,20
+a5_forge,0,0	monster	Einherjar Sorceress	31051,5
 
 // The Hall of the Slain (98-99): the act's boss every 10 to 15 minutes, in the long hall below the upper room.
 a5_dun04,0,0	monster	Valkyrie Sentinel	31045,8

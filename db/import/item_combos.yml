@@ -602,3 +602,12 @@ Body:
       bonus2 bSubRace,RC_Demon,10;
       bonus bMaxHPrate,5;
       bonus2 bAddRace,RC_Angel,10;
+  - Combos:
+      - Combo:
+          - Einherjar_Knight_Card
+          - Einherjar_Assassin_Card
+          - Einherjar_Smith_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bAtkRate,3;
+      bonus bDef,2;

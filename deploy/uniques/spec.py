@@ -946,9 +946,9 @@ OnLastBreath:
         ('Damage against Boss monsters +10%', 'bonus2 bAddClass,Class_Boss,10;'),
         ('Attacks have a 5% chance to cast Bowling Bash Lv 5 on the target',
          'bonus3 bAutoSpell,"KN_BOWLINGBASH",5,50;'),
-        ('Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 2)', None),
+        ('Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 3)', None),
     ], [(3, 3, 6), (13, 3, 6), (164, 5, 10)],
-        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@einherjar", 2, 31046, 30000;', exclusive=True),
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@einherjar", 3, 31046, 30000;', exclusive=True),
 
     # The Christmas event's boss, Krampus (npc/custom/christmas.txt), the only monster that drops it. Santa Claus also
     # trades it for five of Krampus's Horns.
