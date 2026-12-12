@@ -508,7 +508,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
   stronger skill or damage against a whole race. They're marked below.
 - A rare monster's or boss's card is a step above the map's regular cards.
 
-Act 1 is done; the Haunted Woods' cards were already at this level and didn't change. The other acts come next.
+Act 1 is done; the Haunted Woods' cards were already at this level and didn't change. Act 2 has started with
+Sunscorch Flats, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -579,6 +580,14 @@ Act 1 is done; the Haunted Woods' cards were already at this level and didn't ch
 | Deadeye Warden | Moonlit Hollows F2 | Garment | DEX +3; Ranged physical damage +12%; FLEE +10 |
 | Moon Hermit | Moonlit Hollows F3 | Footgear | INT +3; DEX +3; Cast time -10% |
 | Crypt Warden | Moonlit Hollows F3 | Armor | Max HP +15%; DEF +5; Damage taken from Shadow and Undead attacks -25% |
+| Dune Crawler | Sunscorch Flats | Armor | Max HP +12%; DEF +4; Damage taken from Earth attacks -25% |
+| Sunscale Lizard | Sunscorch Flats | Footgear | AGI +5; FLEE +12; ASPD +5% |
+| Scrapper Kobold | Sunscorch Flats | Weapon | ATK +15; Damage against Insect monsters +30% |
+| Kobold Slinger | Sunscorch Flats | Garment | Damage taken from ranged physical attacks -25%; DEX +3; FLEE +8 |
+| Glass Scorpion (chase) | Sunscorch Flats | Weapon | Critical +12; Critical damage +20%; 10% chance to Poison the target on attack |
+| Heat Shimmer | Sunscorch Flats | Headgear | FLEE +15; Perfect Dodge +4 |
+| Dust Devil | Sunscorch Flats | Shield | Cannot be knocked back; DEF +4; Max HP +500 |
+| Carrion Bat (chase) | Sunscorch Flats | Accessory | AGI +4; 15% chance to drain 6% of damage dealt as HP |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -594,6 +603,7 @@ cards and the bonus.
 | Tidewalker | Moonlit Hollows | Mossback Turtle, Silt Crab, Bog Rat | DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8% |
 | Gravebound | Moonlit Hollows F2 and F3 | Tomb Hopper, Chained Mourner, Drowned Prisoner | STR +3, Max HP +8%, damage taken from Undead monsters -15% |
 | Moonsworn | Moonlit Hollows F4 | Moon Fox, Foxfire, Lady's Sworn | Damage against Demon monsters +15%, FLEE +10, Max HP +5% |
+| Desert Walker | Sunscorch Flats | Dune Crawler, Sunscale Lizard, Dust Devil | Movement speed +10%, damage taken from Fire and Earth attacks -10% |
 
 ## Next
 

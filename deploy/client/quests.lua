@@ -155,7 +155,7 @@ QuestInfoList[91016] = {
 QuestInfoList[92001] = {
 	Title = "The Silted Well",
 	Description = {
-		"Dunewatch's well keeps silting up. Bring the Well Digger 20 Grit from the Sandmen and 15 Blue Hairs from the Kobolds of Sunscorch Flats."
+		"Dunewatch's well keeps silting up. Bring the Well Digger 20 Grit from the Dune Crawlers and 15 Blue Hairs from the Kobolds of Sunscorch Flats."
 	},
 	Summary = "Sunscorch Flats"
 }

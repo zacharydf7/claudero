@@ -1711,3 +1711,11 @@
 4877#Deadeye#
 4878#Hermit's#
 4879#Warden#
+4880#Dune#
+4881#Sunscale#
+4882#Scrapper's#
+4883#Slinger's#
+4884#Glass#
+4885#Shimmering#
+4886#Whirling#
+4887#Carrion#

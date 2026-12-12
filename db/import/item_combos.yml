@@ -323,3 +323,12 @@ Body:
       bonus2 bAddRace,RC_Demon,15;
       bonus bFlee,10;
       bonus bMaxHPrate,5;
+  - Combos:
+      - Combo:
+          - Dune_Crawler_Card
+          - Sunscale_Lizard_Card
+          - Dust_Devil_Card
+    Script: |
+      bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Earth,10;

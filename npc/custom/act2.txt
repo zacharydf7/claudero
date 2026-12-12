@@ -88,12 +88,19 @@ a2_dun04,276,22,0	warp	a2_dun04_dun03b	1,1,a2_dun03,240,64
 // The act's bosses are in db/import/mob_db.yml, and Old Sawtooth comes out only for a player on its quest
 // (act2_quests.txt).
 
-// Sunscorch Flats (33-38)
-a2_fild01,0,0	monster	Sandman	1165,40
-a2_fild01,0,0	monster	Frilldora	1119,25
-a2_fild01,0,0	monster	Kobold	1133,20
-a2_fild01,0,0	monster	Kobold Archer	1282,20
-a2_fild01,0,0	monster	Kobold	1134,15
+// Sunscorch Flats (33-38): its own monsters (db/import/mob_db.yml), the creatures of the open desert and the
+// Kobolds who scavenge it. Dune Crawlers strike the ground and throw sand, Sunscale Lizards bite twice and
+// breathe fire, Scrapper Kobolds come to the aid of their own kind and Kobold Slingers shoot twice; Glass
+// Scorpions poison, Heat Shimmers snap to whoever they chase, Dust Devils blind with whirling sand, and
+// Carrion Bats drain blood.
+a2_fild01,0,0	monster	Dune Crawler	31173,25
+a2_fild01,0,0	monster	Sunscale Lizard	31174,20
+a2_fild01,0,0	monster	Scrapper Kobold	31175,18
+a2_fild01,0,0	monster	Kobold Slinger	31176,15
+a2_fild01,0,0	monster	Glass Scorpion	31177,12
+a2_fild01,0,0	monster	Heat Shimmer	31178,12
+a2_fild01,0,0	monster	Dust Devil	31179,12
+a2_fild01,0,0	monster	Carrion Bat	31180,10
 
 // Embalmer's Crypt (35-40), its undead retuned for these levels (db/import/mob_db.yml), with the Embalmer every 5
 // to 8 minutes at the far end.

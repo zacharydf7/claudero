@@ -18,8 +18,8 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 	mes "[Well Digger]";
 	switch (checkquest(92001)) {
 	case -1:
-		mes "Dunewatch's well silts up faster than I can dig it out. The Sandmen out here are half grit, and the pump " +
-			"needs a proper filter.";
+		mes "Dunewatch's well silts up faster than I can dig it out. The Dune Crawlers out here are half grit, and " +
+			"the pump needs a proper filter.";
 		mes "Bring me 20 " + getitemname(1056) + " to test the sieve and 15 " + getitemname(1034) + "s from the " +
 			"Kobolds to weave the filter.";
 		mes "^777777(Suits about level 33 to 38.)^000000";

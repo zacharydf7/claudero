@@ -2887,6 +2887,117 @@ Body:
       bonus bDef,5;
       bonus2 bSubEle,Ele_Dark,25;
       bonus2 bSubEle,Ele_Undead,25;
+  - Id: 4880
+    AegisName: Dune_Crawler_Card
+    Name: Dune Crawler Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bDef,4;
+      bonus2 bSubEle,Ele_Earth,25;
+  - Id: 4881
+    AegisName: Sunscale_Lizard_Card
+    Name: Sunscale Lizard Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,12;
+      bonus bAspdRate,5;
+  - Id: 4882
+    AegisName: Scrapper_Kobold_Card
+    Name: Scrapper Kobold Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Insect,30;
+  - Id: 4883
+    AegisName: Kobold_Slinger_Card
+    Name: Kobold Slinger Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,25;
+      bonus bDex,3;
+      bonus bFlee,8;
+  - Id: 4884
+    AegisName: Glass_Scorpion_Card
+    Name: Glass Scorpion Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritical,12;
+      bonus bCritAtkRate,20;
+      bonus2 bAddEff,Eff_Poison,1000;
+  - Id: 4885
+    AegisName: Heat_Shimmer_Card
+    Name: Heat Shimmer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,15;
+      bonus bFlee2,4;
+  - Id: 4886
+    AegisName: Dust_Devil_Card
+    Name: Dust Devil Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bNoKnockback;
+      bonus bDef,4;
+      bonus bMaxHP,500;
+  - Id: 4887
+    AegisName: Carrion_Bat_Card
+    Name: Carrion Bat Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus2 bHPDrainRate,150,6;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

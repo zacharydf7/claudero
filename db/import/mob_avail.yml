@@ -505,3 +505,20 @@ Body:
     Sprite: GOBLIN_LEADER
   - Mob: A1_OLD_GREYBACK
     Sprite: GRIZZLY
+  # Sunscorch Flats' monsters (mob_db.yml).
+  - Mob: A2_DUNE_CRAWLER
+    Sprite: SAND_MAN
+  - Mob: A2_SUNSCALE_LIZARD
+    Sprite: FRILLDORA
+  - Mob: A2_SCRAPPER_KOBOLD
+    Sprite: KOBOLD_1
+  - Mob: A2_KOBOLD_SLINGER
+    Sprite: KOBOLD_ARCHER
+  - Mob: A2_GLASS_SCORPION
+    Sprite: SCORPION
+  - Mob: A2_HEAT_SHIMMER
+    Sprite: WHISPER
+  - Mob: A2_DUST_DEVIL
+    Sprite: DUSTINESS
+  - Mob: A2_CARRION_BAT
+    Sprite: DRAINLIAR

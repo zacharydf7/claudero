@@ -9046,3 +9046,378 @@ Body:
         StealProtected: true
       - Item: Greyback_Hide
         Rate: 300
+  # Sunscorch Flats (npc/custom/act2.txt): its own monsters for levels 33 to 38, the creatures of the open
+  # desert and the Kobolds who scavenge it (mob_avail.yml, mob_skill_db.txt), each with its own card. They
+  # keep the drops of the official monsters they look like, which the Hatter and the Well Digger use.
+  - Id: 31173
+    AegisName: A2_DUNE_CRAWLER
+    Name: Dune Crawler
+    Level: 33
+    Hp: 3250
+    BaseExp: 772
+    JobExp: 780
+    Attack: 175
+    Attack2: 199
+    Defense: 10
+    MagicDefense: 25
+    Str: 23
+    Agi: 33
+    Vit: 56
+    Int: 37
+    Dex: 58
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1672
+    AttackMotion: 720
+    ClientAttackMotion: 576
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Great_Nature
+        Rate: 35
+      - Item: Grit
+        Rate: 5335
+      - Item: Elunium_Stone
+        Rate: 118
+      - Item: Fine_Sand
+        Rate: 350
+      - Item: Sparkling_Dust
+        Rate: 200
+      - Item: Katar_Of_Thornbush
+        Rate: 1
+      - Item: Hypnotist's_Staff_
+        Rate: 5
+      - Item: Dune_Crawler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31174
+    AegisName: A2_SUNSCALE_LIZARD
+    Name: Sunscale Lizard
+    Level: 34
+    Hp: 2470
+    BaseExp: 646
+    JobExp: 590
+    Attack: 227
+    Attack2: 271
+    Defense: 0
+    MagicDefense: 10
+    Str: 40
+    Agi: 34
+    Vit: 43
+    Int: 17
+    Dex: 60
+    Luk: 34
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1540
+    AttackMotion: 720
+    ClientAttackMotion: 324
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Lizard_Scruff
+        Rate: 5500
+      - Item: Elunium_Stone
+        Rate: 90
+      - Item: Reptile_Tongue
+        Rate: 1500
+      - Item: Azure_Jewel
+        Rate: 15
+      - Item: Yellow_Gemstone
+        Rate: 200
+      - Item: Red_Herb
+        Rate: 800
+      - Item: Zargon
+        Rate: 120
+      - Item: Sunscale_Lizard_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31175
+    AegisName: A2_SCRAPPER_KOBOLD
+    Name: Scrapper Kobold
+    Level: 35
+    Hp: 3720
+    BaseExp: 944
+    JobExp: 890
+    Attack: 258
+    Attack2: 309
+    Defense: 15
+    MagicDefense: 10
+    Str: 1
+    Agi: 88
+    Vit: 35
+    Int: 29
+    Dex: 51
+    Luk: 19
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1028
+    AttackMotion: 528
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Steel
+        Rate: 100
+      - Item: Cobold_Hair
+        Rate: 5335
+      - Item: Zargon
+        Rate: 700
+      - Item: Elunium_Stone
+        Rate: 25
+      - Item: Gladius_
+        Rate: 2
+      - Item: Buckler_
+        Rate: 5
+      - Item: Scrapper_Kobold_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31176
+    AegisName: A2_KOBOLD_SLINGER
+    Name: Kobold Slinger
+    Level: 35
+    Hp: 2810
+    BaseExp: 812
+    JobExp: 670
+    Attack: 164
+    Attack2: 196
+    Defense: 10
+    MagicDefense: 5
+    Str: 11
+    Agi: 21
+    Vit: 16
+    Int: 32
+    Dex: 106
+    Luk: 27
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1008
+    AttackMotion: 1008
+    ClientAttackMotion: 504
+    DamageMotion: 384
+    Ai: 05
+    Drops:
+      - Item: Zargon
+        Rate: 250
+      - Item: Steel
+        Rate: 60
+      - Item: Cobold_Hair
+        Rate: 4850
+      - Item: Ear_Of_Puppy
+        Rate: 50
+      - Item: Poison_Arrow
+        Rate: 2000
+      - Item: CrossBow_
+        Rate: 5
+      - Item: Oridecon_Stone
+        Rate: 79
+      - Item: Kobold_Slinger_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31177
+    AegisName: A2_GLASS_SCORPION
+    Name: Glass Scorpion
+    Level: 36
+    Hp: 2120
+    BaseExp: 549
+    JobExp: 510
+    Attack: 120
+    Attack2: 202
+    Defense: 30
+    MagicDefense: 0
+    Str: 2
+    Agi: 36
+    Vit: 36
+    Int: 8
+    Dex: 78
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1564
+    AttackMotion: 864
+    ClientAttackMotion: 384
+    DamageMotion: 576
+    Ai: 09
+    Drops:
+      - Item: Boody_Red
+        Rate: 70
+      - Item: Scorpion's_Tail
+        Rate: 5500
+      - Item: Elunium_Stone
+        Rate: 57
+      - Item: Solid_Shell
+        Rate: 210
+      - Item: Fine_Grit
+        Rate: 100
+      - Item: Yellow_Herb
+        Rate: 200
+      - Item: Lusty_Iron
+        Rate: 20
+      - Item: Glass_Scorpion_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31178
+    AegisName: A2_HEAT_SHIMMER
+    Name: Heat Shimmer
+    Level: 36
+    Hp: 1970
+    BaseExp: 648
+    JobExp: 470
+    Attack: 191
+    Attack2: 234
+    Defense: 0
+    MagicDefense: 45
+    Str: 1
+    Agi: 54
+    Vit: 15
+    Int: 0
+    Dex: 64
+    Luk: 0
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1960
+    AttackMotion: 960
+    ClientAttackMotion: 720
+    DamageMotion: 504
+    Ai: 09
+    Drops:
+      - Item: Sparkling_Dust
+        Rate: 150
+      - Item: Transparent_Cloth
+        Rate: 5335
+      - Item: Spirit_Chain
+        Rate: 1
+      - Item: Silver_Robe_
+        Rate: 10
+      - Item: Heat_Shimmer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31179
+    AegisName: A2_DUST_DEVIL
+    Name: Dust Devil
+    Level: 37
+    Hp: 2580
+    BaseExp: 540
+    JobExp: 620
+    Attack: 141
+    Attack2: 180
+    Defense: 0
+    MagicDefense: 10
+    Str: 2
+    Agi: 93
+    Vit: 30
+    Int: 0
+    Dex: 67
+    Luk: 9
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1004
+    AttackMotion: 504
+    ClientAttackMotion: 252
+    DamageMotion: 384
+    Ai: 17
+    Drops:
+      - Item: Moth_Dust
+        Rate: 9000
+      - Item: Wing_Of_Moth
+        Rate: 500
+      - Item: Masquerade
+        Rate: 4
+      - Item: Insect_Feeler
+        Rate: 2000
+      - Item: Sparkling_Dust
+        Rate: 10
+      - Item: Red_Herb
+        Rate: 1200
+      - Item: Dust_Devil_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31180
+    AegisName: A2_CARRION_BAT
+    Name: Carrion Bat
+    Level: 38
+    Hp: 2420
+    BaseExp: 899
+    JobExp: 580
+    Attack: 117
+    Attack2: 133
+    Defense: 0
+    MagicDefense: 0
+    Str: 2
+    Agi: 57
+    Vit: 38
+    Int: 0
+    Dex: 124
+    Luk: 0
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 250
+    AttackDelay: 1276
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 09
+    Drops:
+      - Item: Emveretarcon
+        Rate: 60
+      - Item: Tooth_Of_Bat
+        Rate: 3000
+      - Item: Red_Jewel
+        Rate: 20
+      - Item: Red_Herb
+        Rate: 1000
+      - Item: Wing_Of_Red_Bat
+        Rate: 5500
+      - Item: Oridecon_Stone
+        Rate: 40
+      - Item: Carrion_Bat_Card
+        Rate: 1
+        StealProtected: true
