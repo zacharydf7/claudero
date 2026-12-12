@@ -2735,6 +2735,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61260] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Myrrh-Soaked Biretta",
+		identifiedResourceName = "ºñ·¹Å¸",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It still smells of the embalming room.", "^C47A00INT +2, Max SP +5%^000000", "^C47A00Healing done +5%^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 4^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 35^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 0,
+		ClassNum = 11,
+		costume = false
+	},
+	[61261] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Jackal-Hide Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "They never make a sound on stone.", "^C47A00AGI +2, FLEE +5^000000", "^C47A00Damage taken from Shadow attacks -10%^000000", "^C47A00When hit, 3% chance to gain movement speed +25% for 5 seconds^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +2~4^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 36^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61262] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Coiled Asp Necklace",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "The asp around it was carved. Probably.", "^C47A00VIT +1, INT +1^000000", "^C47A00Damage taken from Demon monsters -10%^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +30~60^000000", "^C47A00DEF +1~2^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 38^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61263] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "·Ôµå",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sun Priest's Wand",
+		identifiedResourceName = "¾ÆÅ©¿Ïµå",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It glows faintly when no one is holding it.", "^C47A00INT +2, MATK +5%^000000", "^C47A00Fire magic damage +10%^000000", "^C47A00Magic damage against Undead monsters +10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MDEF +1~2^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 39^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 2,
+		ClassNum = 69,
+		costume = false
+	},
+	[61264] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "Å¬·´",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Jackal Lord's Morning Star",
+		identifiedResourceName = "¸ð´×½ºÅ¸",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Its spikes are filed into teeth.", "^C47A00STR +2, ATK +15^000000", "^C47A00Damage against Undead monsters +15%^000000", "^C47A00Attacks have a 3% chance to Blind the target^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 110^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 1,
+		ClassNum = 8,
+		costume = false
+	},
+	[61265] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "¼Òµå",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Guardian's Falchion",
+		identifiedResourceName = "ÆúÃÅ",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Sworn to a tomb that no longer has a king in it.", "^C47A00STR +1, DEX +1, ATK +10^000000", "^C47A00Damage against Fire monsters +10%^000000", "^C47A00Attacks have a 5% chance to cast Magnum Break Lv 3^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 39^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 39^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 4,
+		ClassNum = 2,
+		costume = false
+	},
+	[61266] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gravecloth Coat",
+		identifiedResourceName = "¹ÖÅ©ÄÚÆ®",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It smells of the grave, and it always will.", "^C47A00VIT +2, Max HP +5%^000000", "^C47A00Damage taken from Poison attacks -15%^000000", "^C47A00Restores 1% of Max HP every 10 seconds^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 6^000000", "Weight:^009900 230^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "ÈÄµå",

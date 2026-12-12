@@ -405,7 +405,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Arrow Crafting turns into Silver Arrows, Arrows of Shadow and Cursed Arrows. Two rare monsters respawn slowly: the
   Jackal Lord every 20 to 30 minutes and the Tomb Guardian every 30 to 50. The Jackal Lord calls Jackal Wardens at
   half HP, and the Tomb Guardian bashes and swings Magnum Break. Each has a card of its own, and so does the Embalmer,
-  the crypt's boss.
+  the crypt's boss. Besides the Embalmer's Wrappings, seven more uniques drop only in the crypt: the Myrrh-Soaked
+  Biretta from the Embalmer's Acolytes, the Jackal-Hide Boots from the Jackal Wardens, the Coiled Asp Necklace from the
+  Asp Matrons, the Sun Priest's Wand from the Sun Priests, the Jackal Lord's Morning Star from the Jackal Lord, the
+  Guardian's Falchion from the Tomb Guardian and the Gravecloth Coat from the Crypt Ghouls.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

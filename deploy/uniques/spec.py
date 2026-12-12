@@ -1330,6 +1330,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 3% chance to harden its scales for 5 seconds: DEF +20',
          'autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    # The Embalmer's Crypt (npc/custom/act2.txt): the Embalmer's Acolytes drop the biretta, the Jackal Wardens the
+    # boots, the Asp Matrons the necklace, the Sun Priests the wand, the Jackal Lord the morning star, the Tomb
+    # Guardian the falchion and the Crypt Ghouls the coat. The Embalmer keeps his own, the Embalmer's Wrappings.
+    Unique(61260, 'Myrrh-Soaked Biretta', 2216, 35, [], 'It still smells of the embalming room.', [
+        ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
+        ('Healing done +5%', 'bonus bHealPower,5;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+    ], [(6, 1, 2), (2, 30, 60), (20, 1, 2)], exclusive=True),
+    Unique(61261, 'Jackal-Hide Boots', 2405, 36, [], 'They never make a sound on stone.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('When hit, 3% chance to gain movement speed +25% for 5 seconds',
+         'autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";'),
+    ], [(4, 1, 2), (22, 2, 4), (1, 30, 60)], exclusive=True),
+    Unique(61262, 'Coiled Asp Necklace', 2603, 38, [], 'The asp around it was carved. Probably.', [
+        ('VIT +1, INT +1', 'bonus bVit,1; bonus bInt,1;'),
+        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(5, 1, 2), (1, 30, 60), (20, 1, 2)], exclusive=True),
+    Unique(61263, "Sun Priest's Wand", 1611, 39, [], 'It glows faintly when no one is holding it.', [
+        ('INT +2, MATK +5%', 'bonus bInt,2; bonus bMatkRate,5;'),
+        ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
+        ('Magic damage against Undead monsters +10%', 'bonus2 bMagicAddRace,RC_Undead,10;'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 2)], exclusive=True),
+    Unique(61264, "Jackal Lord's Morning Star", 1513, 40, [], 'Its spikes are filed into teeth.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+        ('Attacks have a 3% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,300;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61265, "Guardian's Falchion", 1105, 39, [], 'Sworn to a tomb that no longer has a king in it.', [
+        ('STR +1, DEX +1, ATK +10', 'bonus bStr,1; bonus bDex,1; bonus bBaseAtk,10;'),
+        ('Damage against Fire monsters +10%', 'bonus2 bAddEle,Ele_Fire,10;'),
+        ('Attacks have a 5% chance to cast Magnum Break Lv 3', 'bonus3 bAutoSpell,"SM_MAGNUM",3,50;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61266, 'Gravecloth Coat', 2311, 40, [], 'It smells of the grave, and it always will.', [
+        ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
+        ('Damage taken from Poison attacks -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
+        ('Restores 1% of Max HP every 10 seconds', 'bonus2 bRegenPercentHP,1,10000;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

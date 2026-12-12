@@ -9400,6 +9400,223 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61260
+    AegisName: Myrrh_Soaked_Biretta
+    Name: Myrrh-Soaked Biretta
+    Type: Armor
+    Buy: 9000
+    Weight: 100
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 11
+    EquipLevelMin: 35
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus bHealPower,5;
+      bonus2 bSubRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61261
+    AegisName: Jackal_Hide_Boots
+    Name: Jackal-Hide Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 36
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61262
+    AegisName: Coiled_Asp_Necklace
+    Name: Coiled Asp Necklace
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 38
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,1; bonus bInt,1;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61263
+    AegisName: Sun_Priests_Wand
+    Name: Sun Priest's Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 39
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bMagicAddRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61264
+    AegisName: Jackal_Lords_Morning_Star
+    Name: Jackal Lord's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 110
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bAddEff,Eff_Blind,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61265
+    AegisName: Guardians_Falchion
+    Name: Guardian's Falchion
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 1500
+    Weight: 600
+    Attack: 39
+    Range: 1
+    Slots: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 39
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1; bonus bDex,1; bonus bBaseAtk,10;
+      bonus2 bAddEle,Ele_Fire,10;
+      bonus3 bAutoSpell,"SM_MAGNUM",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61266
+    AegisName: Gravecloth_Coat
+    Name: Gravecloth Coat
+    Type: Armor
+    Buy: 20
+    Weight: 2300
+    Defense: 6
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Poison,15;
+      bonus2 bRegenPercentHP,1,10000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

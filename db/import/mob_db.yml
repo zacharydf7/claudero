@@ -1856,6 +1856,8 @@ Body:
       - Item: Crypt_Ghoul_Card
         Rate: 1
         StealProtected: true
+      - Item: Gravecloth_Coat
+        Rate: 25
   - Id: 31077
     AegisName: A2_DUSK_NIGHTMARE
     Name: Dusk Nightmare
@@ -9628,6 +9630,8 @@ Body:
       - Item: Embalmers_Acolyte_Card
         Rate: 1
         StealProtected: true
+      - Item: Myrrh_Soaked_Biretta
+        Rate: 25
   - Id: 31185
     AegisName: A2_JACKAL_WARDEN
     Name: Jackal Warden
@@ -9676,6 +9680,8 @@ Body:
       - Item: Jackal_Warden_Card
         Rate: 1
         StealProtected: true
+      - Item: Jackal_Hide_Boots
+        Rate: 25
   - Id: 31186
     AegisName: A2_ASP_MATRON
     Name: Asp Matron
@@ -9722,6 +9728,8 @@ Body:
       - Item: Asp_Matron_Card
         Rate: 1
         StealProtected: true
+      - Item: Coiled_Asp_Necklace
+        Rate: 25
   - Id: 31187
     AegisName: A2_SUN_PRIEST
     Name: Sun Priest
@@ -9770,6 +9778,8 @@ Body:
       - Item: Sun_Priest_Card
         Rate: 1
         StealProtected: true
+      - Item: Sun_Priests_Wand
+        Rate: 25
   # The Embalmer's Crypt's rare monsters (npc/custom/act2.txt). The Jackal Lord strikes with darkness and
   # calls Jackal Wardens at half HP; the Tomb Guardian bashes and swings Magnum Break (mob_skill_db.txt).
   - Id: 31188
@@ -9814,6 +9824,8 @@ Body:
       - Item: Jackal_Lord_Card
         Rate: 1
         StealProtected: true
+      - Item: Jackal_Lords_Morning_Star
+        Rate: 300
   - Id: 31189
     AegisName: A2_TOMB_GUARDIAN
     Name: Tomb Guardian
@@ -9856,3 +9868,5 @@ Body:
       - Item: Tomb_Guardian_Card
         Rate: 1
         StealProtected: true
+      - Item: Guardians_Falchion
+        Rate: 300
