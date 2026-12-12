@@ -1066,8 +1066,8 @@ OnInit:
 	mes "An explorer, dead for weeks. A journal page is tucked in the satchel:";
 	switch (.@bit) {
 	case 0:
-		mes "^555555\"Day 3. The first floor is all water and frogs. Maren says the crypt below is older than the " +
-			"camp, old enough to be rich.\"^000000";
+		mes "^555555\"Day 3. The first floor is all water, newts and eels. Maren says the crypt below is older " +
+			"than the camp, old enough to be rich.\"^000000";
 		break;
 	case 1:
 		mes "^555555\"Day 5. Soldiers in rusted mail on the second floor, and they don't stay down. Toller took a " +

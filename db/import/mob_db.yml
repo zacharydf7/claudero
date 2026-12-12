@@ -2171,243 +2171,420 @@ Body:
         Rate: 2000
       - Item: Old_Card_Album
         Rate: 50
-  # Moonlit Hollows F1, a swamp (npc/custom/act1.txt): swamp monsters scaled down to about level 20-24, each borrowing
-  # an official sprite (mob_avail.yml) and drops. The Giant Dragonfly is its mini-boss.
+  # Moonlit Hollows F1 (npc/custom/act1.txt): its own monsters for levels 16 to 24, the creatures of a flooded,
+  # moonlit cave (mob_avail.yml, mob_skill_db.txt), each with its own card. Its old official monsters now live on in
+  # Act 1's Memory Rift. The Giant Dragonfly, its mini-boss, borrows an official sprite and drops. The first five
+  # took over the old swamp monsters' IDs, so bestiary kills of those count for them.
   - Id: 31007
-    AegisName: A1_SWAMP_ALLIGATOR
-    Name: Swamp Alligator
-    Level: 23
-    Hp: 2300
-    BaseExp: 280
-    JobExp: 170
-    Attack: 120
-    Attack2: 150
-    Defense: 2
-    MagicDefense: 5
-    Str: 20
-    Agi: 22
-    Vit: 30
-    Int: 5
-    Dex: 35
-    Luk: 15
-    AttackRange: 1
-    SkillRange: 10
-    ChaseRange: 12
-    Size: Medium
-    Race: Brute
-    Element: Water
-    ElementLevel: 1
-    WalkSpeed: 200
-    AttackDelay: 1100
-    AttackMotion: 900
-    ClientAttackMotion: 540
-    DamageMotion: 480
-    Ai: 17
-    Drops:
-      - Item: Zargon
-        Rate: 1000
-      - Item: Worn_Out_Prison_Uniform
-        Rate: 600
-      - Item: Anolian_Skin
-        Rate: 2000
-      - Item: Seed_Of_Yggdrasil
-        Rate: 50
-      - Item: Oridecon_Stone
-        Rate: 129
-      - Item: Alligator_Card
-        Rate: 1
-        StealProtected: true
-  - Id: 31008
-    AegisName: A1_SWAMP_VIPER
-    Name: Swamp Viper
-    Level: 21
-    Hp: 1300
-    BaseExp: 230
-    JobExp: 130
-    Attack: 110
-    Attack2: 140
-    Defense: 5
+    AegisName: A1_FEN_DRAKE
+    Name: Fen Drake
+    Level: 24
+    Hp: 1650
+    BaseExp: 168
+    JobExp: 132
+    Attack: 74
+    Attack2: 92
+    Defense: 12
     MagicDefense: 10
-    Str: 15
-    Agi: 25
-    Vit: 20
-    Int: 5
-    Dex: 40
+    Str: 30
+    Agi: 20
+    Vit: 25
+    Int: 20
+    Dex: 28
     Luk: 10
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
-    Size: Medium
+    Size: Large
+    Race: Dragon
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1272
+    AttackMotion: 72
+    ClientAttackMotion: 216
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Gill
+        Rate: 4500
+      - Item: Fin
+        Rate: 1000
+      - Item: White_Herb
+        Rate: 500
+      - Item: Blue_Gemstone
+        Rate: 150
+      - Item: Oridecon_Stone
+        Rate: 60
+      - Item: Mistic_Frozen
+        Rate: 10
+      - Item: Fin_Helm
+        Rate: 3
+      - Item: Fen_Drake_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31008
+    AegisName: A1_PALE_NEWT
+    Name: Pale Newt
+    Level: 16
+    Hp: 560
+    BaseExp: 80
+    JobExp: 64
+    Attack: 38
+    Attack2: 48
+    Defense: 3
+    MagicDefense: 5
+    Str: 12
+    Agi: 18
+    Vit: 10
+    Int: 5
+    Dex: 18
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
     Race: Brute
     Element: Poison
     ElementLevel: 1
     WalkSpeed: 200
-    AttackDelay: 1576
+    AttackDelay: 776
     AttackMotion: 576
-    ClientAttackMotion: 288
-    DamageMotion: 576
-    Ai: 09
+    ClientAttackMotion: 384
+    DamageMotion: 288
+    Ai: 01
     Drops:
-      - Item: Shining_Scales
-        Rate: 5335
-      - Item: Zargon
-        Rate: 1400
-      - Item: Oridecon_Stone
-        Rate: 134
-      - Item: Tsurugi_
-        Rate: 2
-      - Item: Posionous_Canine
+      - Item: Sticky_Webfoot
+        Rate: 3500
+      - Item: Spawn
         Rate: 2500
-      - Item: Scale_Of_Snakes
-        Rate: 5000
-      - Item: White_Herb
-        Rate: 1000
-      - Item: Side_Winder_Card
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Green_Herb
+        Rate: 700
+      - Item: Blue_Herb
+        Rate: 100
+      - Item: Emveretarcon
+        Rate: 20
+      - Item: Pale_Newt_Card
         Rate: 1
         StealProtected: true
   - Id: 31009
-    AegisName: A1_SWAMP_PARASITE
-    Name: Swamp Parasite
-    Level: 22
-    Hp: 1500
-    BaseExp: 250
-    JobExp: 190
-    Attack: 90
-    Attack2: 130
+    AegisName: A1_INK_SQUID
+    Name: Ink Squid
+    Level: 20
+    Hp: 720
+    BaseExp: 110
+    JobExp: 88
+    Attack: 46
+    Attack2: 58
     Defense: 5
-    MagicDefense: 15
+    MagicDefense: 10
+    Str: 10
     Agi: 20
-    Vit: 20
-    Int: 20
-    Dex: 45
-    Luk: 20
+    Vit: 10
+    Int: 15
+    Dex: 30
+    Luk: 5
     AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
-    Size: Medium
-    Race: Plant
-    Element: Wind
+    Size: Small
+    Race: Fish
+    Element: Dark
     ElementLevel: 1
-    WalkSpeed: 400
-    AttackDelay: 864
-    AttackMotion: 864
-    ClientAttackMotion: 288
-    DamageMotion: 672
-    Ai: 10
+    WalkSpeed: 300
+    AttackDelay: 1956
+    AttackMotion: 756
+    ClientAttackMotion: 468
+    DamageMotion: 528
+    Ai: 04
     Drops:
-      - Item: Germinating_Sprout
-        Rate: 5500
-      - Item: Soft_Leaf
-        Rate: 2000
-      - Item: Thin_Stem
-        Rate: 3880
-      - Item: Great_Leaf
-        Rate: 500
-      - Item: Rante_
-        Rate: 1
-      - Item: Bladed_Whip
-        Rate: 1
-      - Item: Shoot
-        Rate: 500
-      - Item: Parasite_Card
+      - Item: Chinese_Ink
+        Rate: 5000
+      - Item: Tentacle
+        Rate: 3000
+      - Item: Grape
+        Rate: 300
+      - Item: Blue_Gemstone
+        Rate: 150
+      - Item: Skyblue_Jewel
+        Rate: 10
+      - Item: Mistic_Frozen
+        Rate: 5
+      - Item: Ink_Squid_Card
         Rate: 1
         StealProtected: true
   - Id: 31010
-    AegisName: A1_SWAMP_MERMAN
-    Name: Swamp Merman
-    Level: 24
-    Hp: 2600
-    BaseExp: 330
-    JobExp: 200
-    Attack: 130
-    Attack2: 200
-    Defense: 5
-    MagicDefense: 15
-    Str: 30
-    Agi: 25
-    Vit: 25
-    Int: 15
-    Dex: 35
-    Luk: 25
-    AttackRange: 2
-    SkillRange: 10
-    ChaseRange: 12
-    Size: Medium
-    Race: Demihuman
-    Element: Water
-    ElementLevel: 2
-    WalkSpeed: 220
-    AttackDelay: 916
-    AttackMotion: 816
-    ClientAttackMotion: 384
-    DamageMotion: 336
-    Ai: 21
-    Drops:
-      - Item: Lip_Of_Ancient_Fish
-        Rate: 1300
-      - Item: Holy_Water
-        Rate: 300
-      - Item: Lemon
-        Rate: 400
-      - Item: Skyblue_Jewel
-        Rate: 40
-      - Item: Mistic_Frozen
-        Rate: 35
-      - Item: Trident
-        Rate: 3
-      - Item: Oridecon_Stone
-        Rate: 203
-      - Item: Merman_Card
-        Rate: 1
-        StealProtected: true
-  - Id: 31011
-    AegisName: A1_SWAMP_ARCLOUZE
-    Name: Swamp Arclouze
-    Level: 20
-    Hp: 1100
-    BaseExp: 200
-    JobExp: 120
-    Attack: 95
-    Attack2: 120
-    Defense: 15
-    MagicDefense: 5
-    Str: 10
-    Agi: 20
-    Vit: 20
-    Int: 5
-    Dex: 30
+    AegisName: A1_MIRE_KAPPA
+    Name: Mire Kappa
+    Level: 22
+    Hp: 1200
+    BaseExp: 136
+    JobExp: 108
+    Attack: 62
+    Attack2: 78
+    Defense: 10
+    MagicDefense: 10
+    Str: 25
+    Agi: 18
+    Vit: 22
+    Int: 10
+    Dex: 22
     Luk: 10
     AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
-    Race: Insect
+    Race: Demon
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 2012
+    AttackMotion: 1728
+    ClientAttackMotion: 576
+    DamageMotion: 672
+    Ai: 04
+    Drops:
+      - Item: Yellow_Plate
+        Rate: 4000
+      - Item: Cyfar
+        Rate: 2000
+      - Item: Leaflet_Of_Aloe
+        Rate: 1500
+      - Item: Zargon
+        Rate: 300
+      - Item: Elunium_Stone
+        Rate: 40
+      - Item: Mire_Kappa_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31011
+    AegisName: A1_SILT_CRAB
+    Name: Silt Crab
+    Level: 19
+    Hp: 760
+    BaseExp: 100
+    JobExp: 80
+    Attack: 48
+    Attack2: 60
+    Defense: 20
+    MagicDefense: 0
+    Str: 18
+    Agi: 12
+    Vit: 18
+    Int: 0
+    Dex: 18
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1632
+    AttackMotion: 432
+    ClientAttackMotion: 420
+    DamageMotion: 540
+    Ai: 03
+    Drops:
+      - Item: Nipper
+        Rate: 5000
+      - Item: Garlet
+        Rate: 2000
+      - Item: Solid_Shell
+        Rate: 150
+      - Item: Crystal_Blue
+        Rate: 30
+      - Item: Elunium_Stone
+        Rate: 40
+      - Item: Padded_Armor_
+        Rate: 5
+      - Item: Silt_Crab_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31162
+    AegisName: A1_BOG_RAT
+    Name: Bog Rat
+    Level: 17
+    Hp: 540
+    BaseExp: 84
+    JobExp: 68
+    Attack: 40
+    Attack2: 50
+    Defense: 3
+    MagicDefense: 0
+    Str: 12
+    Agi: 25
+    Vit: 8
+    Int: 0
+    Dex: 20
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
     Element: Earth
     ElementLevel: 1
-    WalkSpeed: 100
-    AttackDelay: 960
+    WalkSpeed: 150
+    AttackDelay: 1000
     AttackMotion: 500
-    ClientAttackMotion: 480
-    DamageMotion: 480
-    Ai: 09
-    Modes:
-      Detector: true
+    ClientAttackMotion: 648
+    DamageMotion: 1000
+    Ai: 07
     Drops:
-      - Item: Round_Shell
-        Rate: 3500
+      - Item: Claw_Of_Rat
+        Rate: 4500
+      - Item: Monster's_Feed
+        Rate: 1000
+      - Item: Garlet
+        Rate: 1200
+      - Item: Lemon
+        Rate: 250
+      - Item: Glass_Bead
+        Rate: 100
+      - Item: Blue_Herb
+        Rate: 50
+      - Item: Bog_Rat_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31163
+    AegisName: A1_MOON_JELLY
+    Name: Moon Jelly
+    Level: 18
+    Hp: 680
+    BaseExp: 92
+    JobExp: 76
+    Attack: 36
+    Attack2: 46
+    Defense: 0
+    MagicDefense: 20
+    Str: 5
+    Agi: 10
+    Vit: 12
+    Int: 20
+    Dex: 20
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 2280
+    AttackMotion: 1080
+    ClientAttackMotion: 720
+    DamageMotion: 864
+    Ai: 01
+    Drops:
+      - Item: Single_Cell
+        Rate: 4500
       - Item: Sticky_Mucus
-        Rate: 3000
-      - Item: Solid_Shell
+        Rate: 2000
+      - Item: Blue_Gemstone
+        Rate: 150
+      - Item: Crystal_Blue
+        Rate: 40
+      - Item: Mistic_Frozen
+        Rate: 2
+      - Item: Moon_Jelly_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31164
+    AegisName: A1_GLOOM_EEL
+    Name: Gloom Eel
+    Level: 21
+    Hp: 880
+    BaseExp: 120
+    JobExp: 96
+    Attack: 56
+    Attack2: 70
+    Defense: 5
+    MagicDefense: 5
+    Str: 20
+    Agi: 30
+    Vit: 12
+    Int: 5
+    Dex: 25
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 2544
+    AttackMotion: 1344
+    ClientAttackMotion: 432
+    DamageMotion: 1152
+    Ai: 05
+    Drops:
+      - Item: Fish_Tail
+        Rate: 4500
+      - Item: Sharp_Scale
+        Rate: 2000
+      - Item: Meat
+        Rate: 800
+      - Item: Fin
+        Rate: 400
+      - Item: Oridecon_Stone
+        Rate: 25
+      - Item: Gloom_Eel_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31165
+    AegisName: A1_MOSSBACK_TURTLE
+    Name: Mossback Turtle
+    Level: 23
+    Hp: 1750
+    BaseExp: 152
+    JobExp: 64
+    Attack: 72
+    Attack2: 90
+    Defense: 30
+    MagicDefense: 5
+    Str: 30
+    Agi: 5
+    Vit: 40
+    Int: 0
+    Dex: 15
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 400
+    AttackDelay: 1452
+    AttackMotion: 483
+    ClientAttackMotion: 1248
+    DamageMotion: 528
+    Ai: 01
+    Drops:
+      - Item: Turtle_Shell
+        Rate: 4000
+      - Item: Stone_Piece
         Rate: 800
       - Item: Zargon
-        Rate: 450
-      - Item: Red_Gemstone
+        Rate: 400
+      - Item: Yellow_Herb
         Rate: 300
-      - Item: Great_Nature
-        Rate: 20
-      - Item: Zargon
-        Rate: 2500
-      - Item: Arclouse_Card
+      - Item: Broken_Shell
+        Rate: 60
+      - Item: Elunium_Stone
+        Rate: 50
+      - Item: Guard_
+        Rate: 5
+      - Item: Mossback_Turtle_Card
         Rate: 1
         StealProtected: true
   - Id: 31012
@@ -5482,20 +5659,14 @@ Body:
   # Official monsters' experience. Only the fields listed change, and the change applies on every map the monster
   # spawns on. Act 2's monsters pay Job experience that climbs from about 0.24 per point of HP at Sunscorch Flats to
   # 0.33 in the Sun King's Sanctum: the act never pays less than the end of Act 1, its last area pays best, and Hill
-  # Wind no longer outpays the act's later areas. Act 1's Thara Frog and Hydra, the monsters of Act 3's Overgrown
-  # Ruins, Act 3's Ungoliant and Act 4's Bloody Knight come up to what the monsters around them pay.
+  # Wind no longer outpays the act's later areas. The monsters of Act 3's Overgrown Ruins, Act 3's Ungoliant and
+  # Act 4's Bloody Knight come up to what the monsters around them pay.
   - Id: 1029   # Isis
     JobExp: 2310
-  - Id: 1034   # Thara Frog
-    BaseExp: 370
-    JobExp: 260
   - Id: 1035   # Hunter Fly
     JobExp: 1420
   - Id: 1037   # Side Winder
     JobExp: 1330
-  - Id: 1068   # Hydra
-    BaseExp: 110
-    JobExp: 80
   - Id: 1072   # Kaho
     JobExp: 2610
   - Id: 1099   # Argiope

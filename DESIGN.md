@@ -276,6 +276,13 @@ to the next, so a new player always knows where to go and never has to look up a
   monsters give 25% more base EXP and drop items 25% more often, and every 50 kills earn a token that the hermit trades
   for a Silver Chest Key or a costume Witch's Hat. Graves, a broken wagon and the old chapel's ruins in the King's
   clearing dress the map.
+- The Moonlit Hollows' first floor (levels 16 to 24), a flooded cave past the Haunted Woods, has nine monsters of its
+  own: Pale Newts, Bog Rats, Silt Crabs and Mossback Turtles in the shallows, Moon Jellies, Ink Squids and Gloom Eels
+  in the dark water, and the Mire Kappas and Fen Drakes that hunt them all. Bog Rats pick up loot and, like the Silt
+  Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep and Mire Kappas
+  curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a shock; the slow
+  Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost. The Giant Dragonfly
+  still comes every 10 to 15 minutes. Each of the nine has a card of its own.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.

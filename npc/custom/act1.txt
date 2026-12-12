@@ -178,17 +178,20 @@ a1_fild04,0,0	monster	Wailing Banshee	31112,1,1800000,900000
 a1_fild04,0,0	boss_monster	Headless Horseman	31113,1,3600000,1800000
 a1_fild04,204,152,10,10	boss_monster	Hollow King	31114,1,14400000,1800000
 
-// Moonlit Hollows. The first floor, a flooded cave, is a swamp (16-24): official monsters of its level, swamp
-// monsters scaled down to it (db/import/mob_db.yml), and a Giant Dragonfly every 10 to 15 minutes.
-a1_dun01,0,0	monster	Thara Frog	1034,20
-a1_dun01,0,0	monster	Poporing	1031,15
-a1_dun01,0,0	monster	Hydra	1068,15
-a1_dun01,0,0	monster	Anacondaq	1030,10
-a1_dun01,0,0	monster	Swamp Alligator	31007,15
-a1_dun01,0,0	monster	Swamp Viper	31008,10
-a1_dun01,0,0	monster	Swamp Parasite	31009,10
-a1_dun01,0,0	monster	Swamp Merman	31010,10
-a1_dun01,0,0	monster	Swamp Arclouze	31011,15
+// Moonlit Hollows. The first floor (16-24), a flooded cave, has its own monsters (db/import/mob_db.yml), the
+// creatures of its shallows and dark water, and a Giant Dragonfly every 10 to 15 minutes. Bog Rats pick up loot and,
+// like the Silt Crabs, come to the aid of their own kind; Pale Newts poison, Moon Jellies sting their prey to sleep
+// and Mire Kappas curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a
+// shock; the slow Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost.
+a1_dun01,0,0	monster	Pale Newt	31008,20
+a1_dun01,0,0	monster	Bog Rat	31162,16
+a1_dun01,0,0	monster	Moon Jelly	31163,14
+a1_dun01,0,0	monster	Silt Crab	31011,15
+a1_dun01,0,0	monster	Ink Squid	31009,12
+a1_dun01,0,0	monster	Gloom Eel	31164,12
+a1_dun01,0,0	monster	Mire Kappa	31010,12
+a1_dun01,0,0	monster	Mossback Turtle	31165,10
+a1_dun01,0,0	monster	Fen Drake	31007,9
 a1_dun01,0,0	monster	Giant Dragonfly	31012,1,600000,300000
 
 // The crypt below it (28-32): the official crypt monsters, retuned for the act's last levels and paying its best

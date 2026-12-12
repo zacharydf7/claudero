@@ -172,17 +172,25 @@ Body:
     Sprite: ANCIENT_MUMMY
   - Mob: A2_GILDED_MIMIC
     Sprite: MIMIC
-  # Moonlit Hollows F1's swamp monsters (mob_db.yml).
-  - Mob: A1_SWAMP_ALLIGATOR
-    Sprite: ALLIGATOR
-  - Mob: A1_SWAMP_VIPER
-    Sprite: SIDE_WINDER
-  - Mob: A1_SWAMP_PARASITE
-    Sprite: PARASITE
-  - Mob: A1_SWAMP_MERMAN
-    Sprite: MERMAN
-  - Mob: A1_SWAMP_ARCLOUZE
-    Sprite: ARCLOUSE
+  # Moonlit Hollows F1's monsters (mob_db.yml).
+  - Mob: A1_FEN_DRAKE
+    Sprite: MARC
+  - Mob: A1_PALE_NEWT
+    Sprite: NERAID
+  - Mob: A1_INK_SQUID
+    Sprite: MARSE
+  - Mob: A1_MIRE_KAPPA
+    Sprite: KAPHA
+  - Mob: A1_SILT_CRAB
+    Sprite: VADON
+  - Mob: A1_BOG_RAT
+    Sprite: CRAMP
+  - Mob: A1_MOON_JELLY
+    Sprite: MARINA
+  - Mob: A1_GLOOM_EEL
+    Sprite: PHEN
+  - Mob: A1_MOSSBACK_TURTLE
+    Sprite: SOLIDER
   - Mob: A1_GIANT_DRAGONFLY
     Sprite: DRAGON_FLY
   # Moonlit Hollows F2 to F4's crypt monsters (mob_db.yml).

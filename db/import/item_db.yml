@@ -2193,6 +2193,127 @@ Body:
       bonus bMaxHPrate,5;
       bonus2 bSubRace,RC_Brute,10;
 
+  # Moonlit Hollows F1's cards (npc/custom/act1.txt), on free official card IDs like Wolfrun Hills' above.
+  - Id: 4846
+    AegisName: Pale_Newt_Card
+    Name: Pale Newt Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus bHit,3;
+  - Id: 4847
+    AegisName: Bog_Rat_Card
+    Name: Bog Rat Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,1;
+      bonus bFlee,5;
+  - Id: 4848
+    AegisName: Moon_Jelly_Card
+    Name: Moon Jelly Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Sleep,5000;
+      bonus bMaxSPrate,5;
+  - Id: 4849
+    AegisName: Silt_Crab_Card
+    Name: Silt Crab Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Fish,15;
+      bonus bDef,1;
+  - Id: 4850
+    AegisName: Ink_Squid_Card
+    Name: Ink Squid Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bLongAtkDef,5;
+  - Id: 4851
+    AegisName: Gloom_Eel_Card
+    Name: Gloom Eel Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Water,15;
+      bonus bCritical,3;
+  - Id: 4852
+    AegisName: Mire_Kappa_Card
+    Name: Mire Kappa Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,1;
+      bonus bShortAtkRate,5;
+  - Id: 4853
+    AegisName: Mossback_Turtle_Card
+    Name: Mossback Turtle Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Water,10;
+  - Id: 4854
+    AegisName: Fen_Drake_Card
+    Name: Fen Drake Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,3;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.

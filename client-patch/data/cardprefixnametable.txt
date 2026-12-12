@@ -1677,3 +1677,12 @@
 4843#Stony#
 4844#Lulling#
 4845#Grizzled#
+4846#Toxic#
+4847#Scurrying#
+4848#Drifting#
+4849#Hardshell#
+4850#Inky#
+4851#Shocking#
+4852#Wrestling#
+4853#Sheltered#
+4854#Misty#
