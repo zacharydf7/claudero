@@ -474,7 +474,9 @@ to the next, so a new player always knows where to go and never has to look up a
   stun, Tomb Wraiths that curse and strike with darkness, Tomb Chargers that strike with darkness and put their foes to
   sleep, Gorgons that poison their foes and turn them to stone, and Royal Guards that strike twice and pierce armor.
   Tomb Chargers drop the Hatter's Horseshoes. The Gorgon and Royal Guard cards are the Valley's chase cards, and the
-  Tomb Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set.
+  Tomb Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The Valley's monsters also drop Grave
+  Linen, Puppet Strings and Obelisk Shards, which Arrow Crafting turns into Holy Arrows, Immaterial Arrows and Oridecon
+  Arrows.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

@@ -1626,6 +1626,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Valley of Kings' materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60093
+    AegisName: Grave_Linen
+    Name: Grave Linen
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60094
+    AegisName: Puppet_String
+    Name: Puppet String
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60095
+    AegisName: Obelisk_Shard
+    Name: Obelisk Shard
+    Type: Etc
+    Buy: 50
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

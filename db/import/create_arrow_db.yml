@@ -200,3 +200,15 @@ Body:
     Make:
       - Item: Freezing_Arrow
         Amount: 8
+  - Source: Grave_Linen
+    Make:
+      - Item: Holy_Arrow
+        Amount: 5
+  - Source: Puppet_String
+    Make:
+      - Item: Immatrial_Arrow
+        Amount: 10
+  - Source: Obelisk_Shard
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 5

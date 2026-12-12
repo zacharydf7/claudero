@@ -11847,6 +11847,8 @@ Body:
         Rate: 20
       - Item: Old_Blue_Box
         Rate: 5
+      - Item: Grave_Linen
+        Rate: 1500
       - Item: Tomb_Legionnaire_Card
         Rate: 1
         StealProtected: true
@@ -11939,6 +11941,8 @@ Body:
         Rate: 5
       - Item: Brooch
         Rate: 2
+      - Item: Puppet_String
+        Rate: 3000
       - Item: Burial_Doll_Card
         Rate: 1
         StealProtected: true
@@ -11985,6 +11989,8 @@ Body:
         Rate: 200
       - Item: Elunium_Stone
         Rate: 80
+      - Item: Obelisk_Shard
+        Rate: 3000
       - Item: Obelisk_Golem_Card
         Rate: 1
         StealProtected: true
@@ -12031,6 +12037,8 @@ Body:
         Rate: 10
       - Item: Crystal_Jewel_
         Rate: 5
+      - Item: Grave_Linen
+        Rate: 3000
       - Item: Tomb_Wraith_Card
         Rate: 1
         StealProtected: true
@@ -12077,6 +12085,8 @@ Body:
         Rate: 20
       - Item: Infiltrator
         Rate: 2
+      - Item: Puppet_String
+        Rate: 1500
       - Item: Tomb_Charger_Card
         Rate: 1
         StealProtected: true
@@ -12169,6 +12179,8 @@ Body:
         Rate: 2
       - Item: Two_Hand_Sword_
         Rate: 2
+      - Item: Obelisk_Shard
+        Rate: 1500
       - Item: Royal_Guard_Card
         Rate: 1
         StealProtected: true

@@ -7164,6 +7164,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60093] = {
+		unidentifiedDisplayName = "Grave Linen",
+		unidentifiedResourceName = "Ω‚¿∫∫ÿ¥Î",
+		unidentifiedDescriptionName = { "A strip of burial linen gone gray with age. Tomb Wraiths trail it, and Tomb Legionnaires are still wrapped in it.", "Arrow Crafting: 5 Holy Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grave Linen",
+		identifiedResourceName = "Ω‚¿∫∫ÿ¥Î",
+		identifiedDescriptionName = { "A strip of burial linen gone gray with age. Tomb Wraiths trail it, and Tomb Legionnaires are still wrapped in it.", "Arrow Crafting: 5 Holy Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60094] = {
+		unidentifiedDisplayName = "Puppet String",
+		unidentifiedResourceName = "Ω«≈∏∑°",
+		unidentifiedDescriptionName = { "A tangle of string that still twitches. Burial Dolls dangle from it, and Tomb Chargers drag it in their manes.", "Arrow Crafting: 10 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Puppet String",
+		identifiedResourceName = "Ω«≈∏∑°",
+		identifiedDescriptionName = { "A tangle of string that still twitches. Burial Dolls dangle from it, and Tomb Chargers drag it in their manes.", "Arrow Crafting: 10 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60095] = {
+		unidentifiedDisplayName = "Obelisk Shard",
+		unidentifiedResourceName = "ºÆ∆«",
+		unidentifiedDescriptionName = { "A carved chip of obelisk stone. Obelisk Golems shed them, and Royal Guards carry them as badges of rank.", "Arrow Crafting: 5 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Obelisk Shard",
+		identifiedResourceName = "ºÆ∆«",
+		identifiedDescriptionName = { "A carved chip of obelisk stone. Obelisk Golems shed them, and Royal Guards carry them as badges of rank.", "Arrow Crafting: 5 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 
