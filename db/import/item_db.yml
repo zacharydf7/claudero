@@ -12110,6 +12110,227 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61312
+    AegisName: Vinescale_Boots
+    Name: Vinescale Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 57
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bMaxHP,300;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Brute,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61313
+    AegisName: Stalkers_Stiletto
+    Name: Stalker's Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 87
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 57
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,15;
+      bonus bCritical,8;
+      bonus2 bAddRace,RC_Brute,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61314
+    AegisName: Quillshot_Bow
+    Name: Quillshot Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 10000
+    Weight: 1000
+    Attack: 120
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 58
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,15;
+      bonus bLongAtkRate,8;
+      bonus2 bAddEff,Eff_Bleeding,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61315
+    AegisName: Carapace_Buckler
+    Name: Carapace Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 58
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Insect,15;
+      bonus bLongAtkDef,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61316
+    AegisName: Thornrose_Ring
+    Name: Thornrose Ring
+    Type: Armor
+    Buy: 1500
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 59
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bLuk,2;
+      bonus bShortWeaponDamageReturn,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61317
+    AegisName: Shrieking_Root_Necklace
+    Name: Shrieking Root Necklace
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 59
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,2; bonus bMaxSP,100;
+      bonus2 bMagicAtkEle,Ele_Earth,10;
+      bonus3 bAddEff,Eff_Silence,500,ATF_MAGIC;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61318
+    AegisName: Bramblehide_Manteau
+    Name: Bramblehide Manteau
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,6; bonus bDef,1;
+      bonus2 bSubEle,Ele_Neutral,5;
+      bonus2 bAddEffWhenHit,Eff_Stun,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

@@ -1618,6 +1618,44 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Critical +8', 'bonus bCritical,8;'),
         ('Damage against Formless monsters +10%', 'bonus2 bAddRace,RC_Formless,10;'),
     ], [(8, 1, 2), (24, 2, 4), (17, 5, 10)], exclusive=True),
+    # Strangler's Path (npc/custom/act3.txt): the Vine Iguanas drop the boots, the Leafcat Stalkers the stiletto, the
+    # Quillbacks the bow, the Canopy Beetles the buckler, the Thornroses the ring, the Mandrake Shriekers the necklace
+    # and the Bramble Bears drop the manteau.
+    Unique(61312, 'Vinescale Boots', 2405, 57, [], 'Green when you put them on, and greener every week.', [
+        ('AGI +2, Max HP +300', 'bonus bAgi,2; bonus bMaxHP,300;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 50, 100)], exclusive=True),
+    Unique(61313, "Stalker's Stiletto", 1218, 57, [], 'You never hear it coming. Neither did the last owner.', [
+        ('AGI +2, ATK +15', 'bonus bAgi,2; bonus bBaseAtk,15;'),
+        ('Critical +8', 'bonus bCritical,8;'),
+        ('Damage against Brute monsters +15%', 'bonus2 bAddRace,RC_Brute,15;'),
+    ], [(4, 1, 2), (24, 2, 4), (17, 5, 10)], exclusive=True),
+    Unique(61314, 'Quillshot Bow', 1709, 58, [], 'Every arrow it looses comes out barbed.', [
+        ('DEX +3, ATK +15', 'bonus bDex,3; bonus bBaseAtk,15;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+    ], [(7, 1, 2), (166, 2, 4), (24, 2, 4)], exclusive=True, stats={'Attack': 120}),
+    Unique(61315, 'Carapace Buckler', 2103, 58, [], 'Arrows ring off it like rain on a tin roof.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Insect monsters -15%', 'bonus2 bSubRace,RC_Insect,15;'),
+        ('Damage taken from ranged physical attacks -10%', 'bonus bLongAtkDef,10;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 2)], exclusive=True),
+    Unique(61316, 'Thornrose Ring', 2612, 59, [], 'It pricks whoever tries to take it off you.', [
+        ('DEX +3, LUK +2', 'bonus bDex,3; bonus bLuk,2;'),
+        ('Reflects 10% of melee damage back to the attacker', 'bonus bShortWeaponDamageReturn,10;'),
+        ('Damage against Brute and Plant monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10;'),
+    ], [(7, 1, 2), (8, 1, 2), (1, 50, 100)], exclusive=True),
+    Unique(61317, 'Shrieking Root Necklace', 2603, 59, [], 'Wear it under your collar, or it will wake the camp.', [
+        ('INT +2, Max SP +100', 'bonus bInt,2; bonus bMaxSP,100;'),
+        ('Earth magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Earth,10;'),
+        ('Magic attacks have a 5% chance to Silence the target', 'bonus3 bAddEff,Eff_Silence,500,ATF_MAGIC;'),
+    ], [(6, 1, 2), (2, 50, 100), (170, 2, 4)], exclusive=True),
+    Unique(61318, 'Bramblehide Manteau', 2505, 60, [], 'The thorns grew through the hide, and the bear never minded.', [
+        ('Max HP +6%, DEF +1', 'bonus bMaxHPrate,6; bonus bDef,1;'),
+        ('Damage taken from Neutral attacks -5%', 'bonus2 bSubEle,Ele_Neutral,5;'),
+        ('When hit, 5% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,500;'),
+    ], [(1, 50, 100), (21, 1, 3), (5, 1, 2)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

@@ -12982,6 +12982,8 @@ Body:
       - Item: Vine_Iguana_Card
         Rate: 1
         StealProtected: true
+      - Item: Vinescale_Boots
+        Rate: 25
   - Id: 31255
     AegisName: A3_LEAFCAT_STALKER
     Name: Leafcat Stalker
@@ -13028,6 +13030,8 @@ Body:
       - Item: Leafcat_Stalker_Card
         Rate: 1
         StealProtected: true
+      - Item: Stalkers_Stiletto
+        Rate: 25
   - Id: 31256
     AegisName: A3_QUILLBACK
     Name: Quillback
@@ -13076,6 +13080,8 @@ Body:
       - Item: Quillback_Card
         Rate: 1
         StealProtected: true
+      - Item: Quillshot_Bow
+        Rate: 25
   - Id: 31257
     AegisName: A3_CANOPY_BEETLE
     Name: Canopy Beetle
@@ -13124,6 +13130,8 @@ Body:
       - Item: Canopy_Beetle_Card
         Rate: 1
         StealProtected: true
+      - Item: Carapace_Buckler
+        Rate: 25
   - Id: 31258
     AegisName: A3_THORNROSE
     Name: Thornrose
@@ -13172,6 +13180,8 @@ Body:
       - Item: Thornrose_Card
         Rate: 1
         StealProtected: true
+      - Item: Thornrose_Ring
+        Rate: 25
   - Id: 31259
     AegisName: A3_MANDRAKE_SHRIEKER
     Name: Mandrake Shrieker
@@ -13220,6 +13230,8 @@ Body:
       - Item: Mandrake_Shrieker_Card
         Rate: 1
         StealProtected: true
+      - Item: Shrieking_Root_Necklace
+        Rate: 25
   - Id: 31260
     AegisName: A3_STRANGLER_VINE
     Name: Strangler Vine
@@ -13314,3 +13326,5 @@ Body:
       - Item: Bramble_Bear_Card
         Rate: 1
         StealProtected: true
+      - Item: Bramblehide_Manteau
+        Rate: 25

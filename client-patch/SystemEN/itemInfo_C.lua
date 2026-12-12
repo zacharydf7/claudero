@@ -3307,6 +3307,83 @@ tbl_custom = {
 		ClassNum = 81,
 		costume = false
 	},
+	[61312] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Vinescale Boots",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Green when you put them on, and greener every week.", "^C47A00AGI +2, Max HP +300^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00Damage taken from Brute monsters -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +50~100^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 57^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61313] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stalker's Stiletto",
+		identifiedResourceName = "스틸레토",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "You never hear it coming. Neither did the last owner.", "^C47A00AGI +2, ATK +15^000000", "^C47A00Critical +8^000000", "^C47A00Damage against Brute monsters +15%^000000", "^C47A00AGI +1~2^000000", "^C47A00Critical +2~4^000000", "^C47A00ATK +5~10^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 57^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 0,
+		ClassNum = 32,
+		costume = false
+	},
+	[61314] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Quillshot Bow",
+		identifiedResourceName = "그레이트보우",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Every arrow it looses comes out barbed.", "^C47A00DEX +3, ATK +15^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Attacks have a 5% chance to make the target bleed^000000", "^C47A00DEX +1~2^000000", "^C47A00Ranged physical damage +2~4%^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 120^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 58^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 11,
+		costume = false
+	},
+	[61315] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Carapace Buckler",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Arrows ring off it like rain on a tin roof.", "^C47A00VIT +2, DEF +2^000000", "^C47A00Damage taken from Insect monsters -15%^000000", "^C47A00Damage taken from ranged physical attacks -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 58^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61316] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thornrose Ring",
+		identifiedResourceName = "꽃반지",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It pricks whoever tries to take it off you.", "^C47A00DEX +3, LUK +2^000000", "^C47A00Reflects 10% of melee damage back to the attacker^000000", "^C47A00Damage against Brute and Plant monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00LUK +1~2^000000", "^C47A00Max HP +50~100^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 59^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61317] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Shrieking Root Necklace",
+		identifiedResourceName = "네클리스",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Wear it under your collar, or it will wake the camp.", "^C47A00INT +2, Max SP +100^000000", "^C47A00Earth magic damage +10%^000000", "^C47A00Magic attacks have a 5% chance to Silence the target^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00Cast time -2~4%^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 59^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61318] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bramblehide Manteau",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The thorns grew through the hide, and the bear never minded.", "^C47A00Max HP +6%, DEF +1^000000", "^C47A00Damage taken from Neutral attacks -5%^000000", "^C47A00When hit, 5% chance to Stun the attacker^000000", "^C47A00Max HP +50~100^000000", "^C47A00MDEF +1~3^000000", "^C47A00VIT +1~2^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
