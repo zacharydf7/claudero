@@ -29,6 +29,9 @@ services:
     map:
         volumes: *rathena-conf
         restart: unless-stopped
+        # Its map cleanup at shutdown runs past Docker's default 10 seconds, and a kill there cuts off the rest of
+        # its shutdown, so every stop gives it a minute.
+        stop_grace_period: 1m
 
     # rAthena's HTTP API, which the client calls for settings saved to the account and for guild emblems.
     web:
