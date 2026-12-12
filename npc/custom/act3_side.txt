@@ -23,7 +23,7 @@ a3_fild01,214,327,4	script	Jungle Medic	2_M_ALCHE,{
 		mes "12 " + getitemname(7565) + " from the Mandrake Shriekers and Strangler Vines, 8 " + getitemname(518) +
 			" from the Leafcat Stalkers and Bramble Bears to bind it and 8 " + getitemname(903) +
 			"s from the Vine Iguanas.";
-		mes "^777777(Suits about level 57 to 61.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 57, 61) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -71,7 +71,7 @@ a3_fild02,199,364,4	script	Outfitter	4_M_COWRAIDERS1,{
 			"with what they drop.";
 		mes "15 " + getitemname(7196) + "s from the Wootan Warriors, 15 " + getitemname(7200) + "s from the Hunters " +
 			"and 8 Huge Leaves. I'll pay you in armor.";
-		mes "^777777(Suits about level 59 to 63.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 59, 63) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -123,7 +123,7 @@ a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
 		mes "Four travelers went missing on the Webwood road this month. I followed the silk to the Spider Grotto, " +
 			"and there they hang, wrapped up for later.";
 		mes "Cut them down, all four, before the spiders get hungry. Cutting a cocoon will wake its guards, mind.";
-		mes "^777777(Suits about level 63 to 66.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 66) + ")^000000";
 		next;
 		if (select("I'll cut them down:Not now") == 2)
 			close;
@@ -207,7 +207,7 @@ a3_fild04,45,144,4	script	Big-Game Hunter	4_M_JOB_HUNTER,{
 			"traps without springing one.";
 		mes "Its feeding ground is an old hunters' camp deep in the ruins, to the northeast. Lay out 5 " +
 			getitemname(517) + " there and it'll come. Bring me its skin.";
-		mes "^777777(Suits about level 65 to 69. The Wootans and Ruin Raiders carry meat.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 65, 69) + " The Wootans and Ruin Raiders carry meat.)^000000";
 		next;
 		if (select("I'll hunt it:Not now") == 2)
 			close;
@@ -302,7 +302,7 @@ a3_fild05,69,354,4	script	Wreck Diver	4_M_SEAMAN,{
 			"happened. I'd like to tell them, and claim the salvage while I'm at it.";
 		mes "Four wrecks I know of: two on this coast, one in Smugglers' Cove and one on the Drowned Isle. Find each " +
 			"ship's nameboard.";
-		mes "^777777(Suits about level 63 to 69.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 63, 69) + ")^000000";
 		next;
 		if (select("I'll find them:Not now") == 2)
 			close;
@@ -379,7 +379,7 @@ a3_isle,152,45,4	script	Pilgrim	4_M_OLDFRIAR,{
 			"still carved on the old stones, if anyone can reach them.";
 		mes "There's one here on the isle and one on each floor of the temple. Together they're the words that open " +
 			"our reliquary, below the Tyrant's throne.";
-		mes "^777777(Suits about level 68 to 72.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 68, 72) + ")^000000";
 		next;
 		if (select("I'll read them:Not now") == 2)
 			close;

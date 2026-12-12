@@ -2,8 +2,8 @@
 //= A character's power (#45 on the request board): an estimate of combat strength from level and worn gear, so areas
 //= can recommend a power and players can see how ready they are. Level part: base level x 10, job level, and a step
 //= for each job tier. Gear part: each worn piece's value (OnInit, written by deploy/power/build.py), its
-//= refine, its cards and its rolled bonuses. It's computed on request and when entering an act area or an event
-//= hunting map (F_AreaPower in acts.txt shows it under the area's name), never in combat.
+//= refine, its cards and its rolled bonuses. It's computed on request, when entering an act area or an event hunting
+//= map, and when a quest, instance or event offer opens (F_PowerLine in acts.txt shows it), never in combat.
 //= @power prints it with a breakdown by slot. The Power character variable keeps the last value for the portal.
 //============================================================
 

@@ -22,7 +22,7 @@ a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
 			"and horn for their bows.";
 		mes "20 " + getitemname(7115) + "s and 12 " + getitemname(7116) + "s from the Storm Harpies, and 15 " +
 			getitemname(7106) + "s from the Thundergoats.";
-		mes "^777777(Suits about level 87 to 89.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 87, 89) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -71,7 +71,7 @@ a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
 		mes "An avalanche came down the ridge last night with my climbing party under it. Four of them. Snow holds " +
 			"air for a while, if you're lucky.";
 		mes "Find the drifts and dig them out. It's slow work, and the harpies come to any noise.";
-		mes "^777777(Suits about level 88 to 90.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
 		next;
 		if (select("I'll dig them out:Not now") == 2)
 			close;
@@ -149,7 +149,7 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 			"that live here.";
 		mes "15 " + getitemname(7561) + "s, 15 " + getitemname(7066) + "s and 8 " + getitemname(1036) + "s from " +
 			"the Wyrm's Roost for the grips. I'll pay you in steel.";
-		mes "^777777(Suits about level 89 to 93.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 89, 93) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -205,7 +205,7 @@ a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
 			"a vault the giants sealed. In the wrong order, they wake the giants.";
 		mes "The order is in an old verse: ^0000FF\"First the wind that carries the snow, then the ice the snow " +
 			"becomes, then the stone the ice splits, and last the fire under the stone.\"^000000";
-		mes "^777777(Suits about level 92 to 95. Something guards the vault.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 92, 95) + " Something guards the vault.)^000000";
 		next;
 		if (select("I'll touch the runes:Not now") == 2)
 			close;
@@ -334,7 +334,7 @@ a5_camp,102,179,4	script	Featherwright	4_F_DESERT,{
 			"Each one is worth a fortune to the right buyer.";
 		mes "I know where four of them lie: one on each floor of the Wyrm's Roost, one on Rimeholt's second floor " +
 			"and one at the top of the Allfather's Temple.";
-		mes "^777777(Suits about level 91 to 96.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 91, 96) + ")^000000";
 		next;
 		if (select("I'll find them:Not now") == 2)
 			close;
@@ -406,7 +406,7 @@ a5_tem01,109,152,4	script	Skald	4_M_JOB_KNIGHT1,{
 		mes "The Allfather left a hoard in the Hall of the Slain, for the one who knows his story. His priests cut " +
 			"that story into three tablets, one on each floor of this temple.";
 		mes "Read them all. The hoard asks questions, and it won't open for a wrong answer.";
-		mes "^777777(Suits about level 95 to 99.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 95, 99) + ")^000000";
 		next;
 		if (select("I'll read them:Not now") == 2)
 			close;

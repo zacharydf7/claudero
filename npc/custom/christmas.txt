@@ -228,22 +228,22 @@ S_Task:
 	case 0:
 		mes "Goblins in Christmas hats have been carrying the presents off into the snowfield south of town. Teach " +
 			"thirty of those Present Thieves a lesson.";
-		mes "^777777(Suits about level 40 to 44.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 40, 44) + ")^000000";
 		break;
 	case 1:
 		mes "The Toy Factory at the north end of town has gone wrong. The gift boxes have started walking about and " +
 			"biting the elves. Break twenty Jacks-in-the-Box on either floor.";
-		mes "^777777(Suits about level 43 to 48.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 43, 48) + ")^000000";
 		break;
 	case 2:
 		mes "A knight made of storm wind rides the snowfield now, freezing anyone he finds. Somebody sent him to " +
 			"keep my helpers away. Bring him down.";
-		mes "^777777(Suits about level 45 to 48. Better with a friend.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 45, 48) + " Better with a friend.)^000000";
 		break;
 	case 3:
 		mes "Now I know who's behind it all. Krampus has moved into the factory's second floor and wants Christmas " +
 			"for himself. Ring his bell for good.";
-		mes "^777777(Suits about level 48 to 50. Bring a friend.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 48, 50) + " Bring a friend.)^000000";
 		break;
 	}
 	if (.@started) {

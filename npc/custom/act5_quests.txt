@@ -83,23 +83,23 @@ S_Task:
 		mes "A roc the size of a house nests on Cloudbreak Ridge. Her name is Stormwing, and she takes travelers " +
 			"off the path like a hawk takes mice. Lift the egg from her eyrie on the ridge's high ground, and she " +
 			"will come down for you. Make sure she does not go back up.";
-		mes "^777777(Suits about level 88 to 90.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
 		break;
 	case 1:
 		mes "The way to the temple goes up through Rimeholt, and something old guards the top of it. Rimefang, " +
 			"the hunters call it, for the frost on its teeth. Kill it, and I will teach you something the mountain " +
 			"taught me.";
-		mes "^777777(Suits about level 91 to 93.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 91, 93) + ")^000000";
 		break;
 	case 2:
 		mes "Below the ridge, the Wyrm's Roost goes down to where the oldest dragon on the mountain sleeps. The " +
 			"Queen wants it awake for her war. Make sure it never wakes for anyone again.";
-		mes "^777777(Suits about level 93 to 95.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 93, 95) + ")^000000";
 		break;
 	case 3:
 		mes "This is what I saw you coming for. Climb through the temple, cross the forge, and face the Valkyrie " +
 			"Queen in the Hall of the Slain. End her choosing.";
-		mes "^777777(Suits about level 97 to 99. Bring friends.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 97, 99) + " Bring friends.)^000000";
 		break;
 	}
 	if (.@started) {

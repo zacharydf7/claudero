@@ -159,18 +159,18 @@ S_Task:
 		mes "There's a cave west of Spore Hollow, the Rotwood Den, where something has been nesting, and more poison " +
 			"comes out of it every week. Clear it out, 50 of them, and I'll teach you something you can't learn " +
 			"anywhere else.";
-		mes "^777777(Suits about level 15 to 20.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
 		break;
 	case 2:
 		mes "The wolves of Wolfrun Hills follow a leader, a Vagabond Wolf bigger than any I've seen. One of our " +
 			"hunters went after it and didn't come back. Find where he fell, in the middle of the hills, and the " +
 			"beast won't be far. Bring it down and I'll give you something from our stores you'll want to keep.";
-		mes "^777777(Suits about level 20 to 25.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 25) + ")^000000";
 		break;
 	case 3:
 		mes "The dead in the Moonlit Hollows, past the Haunted Woods, answer to someone: the Moonlit Lady, deep " +
 			"below the third floor. Until she falls, this camp will never be safe.";
-		mes "^777777(Suits about level 30 to 35. Bring friends.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 30, 35) + " Bring friends.)^000000";
 		break;
 	}
 	if (.@started) {

@@ -53,7 +53,7 @@ a1_camp,54,128,6	script	Camp Cook	1_F_MERCHANT_01,{
 		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to " +
 			"feed them.";
 		mes "The Hedge Piglets and Brook Toads on Greenwood Road are meaty enough. Bring me 10 good cuts?";
-		mes "^777777(Suits about level 3 to 10.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 3, 10) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -95,7 +95,7 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 			"poisoned.";
 		mes "Bring me 20 Mushroom Spores from around this hollow and 10 Poison Spores from the Rotwood Den, and " +
 			"I'll pay in remedies.";
-		mes "^777777(Suits about level 12 to 18.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 12, 18) + ")^000000";
 		next;
 		if (select("I'll gather them:Not now") == 2)
 			close;
@@ -139,7 +139,7 @@ a1_fild02,362,208,4	script	Forager	4_F_HUGRANMA,{
 			"Nutthieves found it.";
 		mes "They carried off my pouches, the lot of them. Get me back 5 " + getitemname(60044) + "es, dearie. " +
 			"The little thieves still have them.";
-		mes "^777777(Suits about level 13 to 18.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 13, 18) + ")^000000";
 		next;
 		if (select("I'll get them back:Not now") == 2)
 			close;
@@ -183,7 +183,7 @@ a1_fild02,361,203,6	script	Woodcutter	4_M_MIDDLE1,{
 			"stand. We haven't felled a tree in a week.";
 		mes "Thin them out, 30 of them, and put out their queen. She's the big one, and she brings more of them " +
 			"wherever she goes.";
-		mes "^777777(Suits about level 16 to 20.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 16, 20) + ")^000000";
 		next;
 		if (select("I'll put them out:Not now") == 2)
 			close;
@@ -310,7 +310,7 @@ a1_fild01,37,76,4	script	Peddler	1_M_MERCHANT,{
 			"hedges and helped themselves.";
 		mes "I can't sell on a road where I get robbed. Teach 20 of those Roadside Cutpurses a lesson, would " +
 			"you? I'll make it worth your while.";
-		mes "^777777(Suits about level 6 to 10.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 6, 10) + ")^000000";
 		next;
 		if (select("I'll deal with them:Not now") == 2)
 			close;
@@ -350,7 +350,7 @@ a1_fild01,33,67,2	script	Weaver	4_F_01,{
 			"wants a cloak of it.";
 		mes "The trouble is the spiders it comes from. Bring me 15 " + getitemname(60040) + " and you can have " +
 			"the best piece in my stock.";
-		mes "^777777(Suits about level 9 to 12.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 9, 12) + ")^000000";
 		next;
 		if (select("I'll bring the silk:Not now") == 2)
 			close;
@@ -403,7 +403,7 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 			"one with clever little hands.";
 		mes "He keeps stashes around the den. Find the right one and wait for him, please, before the master " +
 			"finds out.";
-		mes "^777777(Suits about level 15 to 21.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 15, 21) + ")^000000";
 		next;
 		if (select("I'll find him:Not now") == 2)
 			close;
@@ -491,7 +491,7 @@ a1_den,31,160,6	script	Old Prospector	4_M_EINMINER,{
 			"down there, and I'm the only one who made it back.";
 		mes "They still walk down there with their lamps lit. Put 25 of them to rest, and their foreman too. He " +
 			"won't stop digging until someone stops him.";
-		mes "^777777(Suits about level 17 to 21.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
 		next;
 		if (select("I'll lay them to rest:Not now") == 2)
 			close;
@@ -533,7 +533,7 @@ a1_den,46,157,2	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 			"and I'm not going in there myself.";
 		mes "Bring me 20 " + getitemname(60045) + " from the ants and the Root Lurkers, and I'll pay you in " +
 			"something better than coin.";
-		mes "^777777(Suits about level 15 to 20.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
 		next;
 		if (select("I'll bring the chitin:Not now") == 2)
 			close;
@@ -697,8 +697,8 @@ a1_camp,72,128,1	duplicate(BountyBoard)	Bounty Board#a1	2_BULLETIN_BOARD
 		close;
 	}
 	mes .Look$[.@act];
-	mes "^777777(Suits about level " + .Suits$[.@act] + ". Three waves, then something worse. " + .Stay$[.@act] + ")" +
-		"^000000";
+	mes "^777777(" + callfunc("F_PowerLine", .MinLevel[.@act], .MaxLevel[.@act]) + " Three waves, then something " +
+		"worse. " + .Stay$[.@act] + ")^000000";
 	next;
 	if (select(.Start$[.@act] + ":Leave it") == 2)
 		close;
@@ -854,7 +854,8 @@ OnInit:
 			"shore.",
 		"A signal fire laid on the ridge, wood and pitch under a hide. Lit, its smoke would call every storm-born " +
 			"thing on the heights.";
-	setarray .Suits$[1], "20 to 26", "45 to 50", "63 to 68", "77 to 82", "88 to 92";
+	setarray .MinLevel[1], 20, 45, 63, 77, 88;
+	setarray .MaxLevel[1], 26, 50, 68, 82, 92;
 	setarray .Stay$[1], "Stay alive and stay in the woods.", "Stay alive and stay at the oasis.",
 		"Stay alive and stay on the coast.", "Stay alive and stay on the shore.",
 		"Stay alive and stay on the ridge.";
@@ -908,7 +909,7 @@ a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 			"the grips, resin for the glue.";
 		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from these hills, and 15 " +
 			getitemname(907) + " from the Hollow Elders in the Haunted Woods. I pay well.";
-		mes "^777777(Suits about level 20 to 26.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 26) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -952,7 +953,7 @@ a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 		mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the " +
 			"wolves finish off.";
 		mes "Run off 20 of them, and their chief too. He drugs his blade, and he's the one who keeps them here.";
-		mes "^777777(Suits about level 20 to 24.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll run them off:Not now") == 2)
 			close;
@@ -992,7 +993,7 @@ a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
 		mes "These cairns marked the safe ways through the hills. Now they've woken up and wander off on their own, " +
 			"and travelers walk straight into the wolves.";
 		mes "Bring me 15 " + getitemname(60048) + "s from the Cairn Golems, and I'll raise new markers that stay put.";
-		mes "^777777(Suits about level 20 to 24.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll bring the stone:Not now") == 2)
 			close;
@@ -1040,7 +1041,7 @@ a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 		mes "Three of my colleagues went down into the Moonlit Hollows to map the old crypt. That was a month ago.";
 		mes "They kept a journal, a page a day. If you go down there, look for them, and for the pages. I need to " +
 			"know what happened.";
-		mes "^777777(Suits about level 28 to 34.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 28, 34) + ")^000000";
 		next;
 		if (select("I'll look for them:Not now") == 2)
 			close;
@@ -1063,7 +1064,7 @@ a1_camp,57,125,7	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 		mes "So that's how it ended. Thank you for bringing them home, in a way.";
 		mes "The last page mentions something singing. The crypt had a warden once. I think it still does, and "
 			+ "that it comes to the third floor now and then.";
-		mes "^777777(Suits about level 30 to 36.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 30, 36) + ")^000000";
 		next;
 		if (select("I'll put it to rest:Not now") == 2)
 			close;

@@ -200,10 +200,11 @@ refine, its cards and its rolled bonuses, weighted by deploy/power/weights.py).
 
 - Each act area and event hunting map recommends 20 power per level at the midpoint of its level range, shown under
   its name on entry with the character's own power and a word for the match: Extremely Dangerous, Dangerous,
-  Challenging, Recommended, Comfortable or Trivial.
+  Challenging, Recommended, Comfortable or Trivial. Quests, the instance and the event stones offer the same line
+  for the levels they suit, in place of a level range.
 - @power lists the parts slot by slot. Builds and skills still matter, so it's a guide, not a gate.
-- The portal's online list shows each character's power as of their last act area or event map entry or @power, once
-  the server has saved the character (every few minutes).
+- The portal's online list shows each character's power as of their last act area or event map entry, quest,
+  instance or event offer, or @power, once the server has saved the character (every few minutes).
 
 ## Acts
 

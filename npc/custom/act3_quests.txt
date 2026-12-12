@@ -84,24 +84,24 @@ S_Task:
 		mes "The great tree's roots run deep under the village, and something down there has rotted. The Rotheart " +
 			"is poisoning the roots, and us with them. Go down from the north end of the village, find it at the far " +
 			"end of the second level, and cut it out. I will teach you what the elders taught me.";
-		mes "^777777(Suits about level 60 to 64.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 60, 64) + ")^000000";
 		break;
 	case 1:
 		mes "The Wootan tribes of the Deep Jungle have joined under a war chief they call Ironhide, and their raids " +
 			"come closer every moon. Their war fire burns at the jungle's south end. Feed it, and he will come to " +
 			"answer the challenge. Defeat him, and the village's stores are yours.";
-		mes "^777777(Suits about level 60 to 63.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 60, 63) + ")^000000";
 		break;
 	case 2:
 		mes "Smugglers have taken the cove at the coast's west end. Their captain, Saltbones, drowned years ago and " +
 			"kept sailing anyway, and he sinks our fishing boats. Send him to the bottom for good, and you may keep " +
 			"what he stole.";
-		mes "^777777(Suits about level 66 to 69.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 66, 69) + ")^000000";
 		break;
 	case 3:
 		mes "All of it rots from the sea. Out on the Drowned Isle, in the temple's deepest hall, the Drowned Tyrant " +
 			"has woken, and the jungle sickens with him. The ferryman on the coast will row you out. End him.";
-		mes "^777777(Suits about level 70 to 72. Bring friends.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 70, 72) + " Bring friends.)^000000";
 		break;
 	}
 	if (.@started) {

@@ -50,7 +50,7 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 	mes "Under the Rotwood Den the roots go down into flooded caverns. Something new stirs there every time I " +
 		"look.";
 	mes "Go down alone or with your party, and do what Rook asks at the bottom. There's a chest in it for you.";
-	mes "^777777(Suits about level 18 to 30. Your bonus rewards left today: " + .@bonus + ".)^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 18, 30) + " Your bonus rewards left today: " + .@bonus + ".)^000000";
 	next;
 	if (select("Go down:Not now") == 2)
 		close;

@@ -22,7 +22,7 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 			"Murderers wear what's left of their cloaks.";
 		mes "Bring me 20 " + getitemname(7218) + "s from the Gallows Trees, 12 " + getitemname(7207) + "s from the " +
 			"Bloody Murderers for shrouds and 8 " + getitemname(7212) + "s. I'll give them a proper grave.";
-		mes "^777777(Suits about level 73 to 77.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 73, 77) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -69,7 +69,7 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 			"Melted down, it makes armor no blade down here can cut.";
 		mes "15 Helms of Dullahan, 15 Armor Pieces of Dullahan from the knights and 10 " + getitemname(7221) +
 			" from the Veiled Mourners to bind it. I'll pay you in armor.";
-		mes "^777777(Suits about level 75 to 79.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 75, 79) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -120,7 +120,7 @@ a4_shore,250,205,4	script	Shore Warden	4_M_NFDEADSWDMAN,{
 		mes "I keep this shore for the Ferryman. Every soul he brings over should walk up to the cathedral on its " +
 			"own two feet, but the zombies here drag them down first.";
 		mes "Put 30 Zombie Slaughters and 30 Ragged Zombies back in the sand, and the new arrivals might make it.";
-		mes "^777777(Suits about level 77 to 80.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 77, 80) + ")^000000";
 		next;
 		if (select("I'll thin them out:Not now") == 2)
 			close;
@@ -166,7 +166,7 @@ a4_dun02,198,39,4	script	Grieving Grandmother	4_F_HUGRANMA,{
 		mes "My grandson followed me down here when I died. He was only seven. Something in this city chained him " +
 			"up somewhere in the dark, and I can hear him crying, but I can't find him.";
 		mes "There are lights on this floor, faint ones, scattered around it. He's behind one of them. Please.";
-		mes "^777777(Suits about level 81 to 85. Whatever holds him won't let go easily.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 81, 85) + " Whatever holds him won't let go easily.)^000000";
 		next;
 		if (select("I'll find him:Not now") == 2)
 			close;
@@ -281,7 +281,7 @@ a4_camp,182,177,4	script	Lamplighter	4_M_03,{
 			"same for travelers, until they went out one by one.";
 		mes "Four of them: on Gallows Heath, in the Weeping Fields, on the Nameless Shore and inside the Ashen " +
 			"Cathedral. Each needs a " + getitemname(7097) + " to burn again. The Burning Deep has plenty.";
-		mes "^777777(Suits about level 79 to 84.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 79, 84) + ")^000000";
 		next;
 		if (select("I'll relight them:Not now") == 2)
 			close;
@@ -364,7 +364,7 @@ a4_dun01,48,96,4	script	Chronicler	1_M_LIBRARYMASTER,{
 			"every wall in this city so no one could call him by it.";
 		mes "He missed three: an epitaph on each floor of the city. Read them, and you'll have his name. His tomb " +
 			"below the throne opens to it, they say.";
-		mes "^777777(Suits about level 82 to 86.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 82, 86) + ")^000000";
 		next;
 		if (select("I'll find his name:Not now") == 2)
 			close;

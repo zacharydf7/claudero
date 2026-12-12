@@ -85,23 +85,23 @@ S_Task:
 		mes "A rider without a head hunts Gallows Heath, and he takes our dead before the lanterns can find them. " +
 			"There is an empty coffin under the old gallows that he keeps for himself. Close its lid, and he will " +
 			"come for whoever did it. Make sure he does not leave.";
-		mes "^777777(Suits about level 74 to 77.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 74, 77) + ")^000000";
 		break;
 	case 1:
 		mes "The cathedral on the Nameless Shore had a bishop once. He still preaches up on its second floor, to a " +
 			"congregation of ash. Every soul he converts is one the Pale King keeps. Silence him, and I will teach " +
 			"you something the dead remember.";
-		mes "^777777(Suits about level 79 to 82.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 79, 82) + ")^000000";
 		break;
 	case 2:
 		mes "Below the Damned City's first floor, the Burning Deep feeds the fires that keep the city warm for its " +
 			"demons. The Emberlord tends them, at the very bottom. Put him out.";
-		mes "^777777(Suits about level 82 to 85.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 82, 85) + ")^000000";
 		break;
 	case 3:
 		mes "This is the one that matters. The Pale King sits on his throne past the Damned City, and every soul " +
 			"that forgets itself goes to him. Go through the city and end him.";
-		mes "^777777(Suits about level 84 to 86. Bring friends.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 84, 86) + " Bring friends.)^000000";
 		break;
 	}
 	if (.@started) {

@@ -22,7 +22,7 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 			"the pump needs a proper filter.";
 		mes "Bring me 20 " + getitemname(1056) + " to test the sieve and 15 " + getitemname(1034) + "s from the " +
 			"Kobolds to weave the filter.";
-		mes "^777777(Suits about level 33 to 38.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 33, 38) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -70,7 +70,7 @@ a2_crypt,127,15,3	script	Crypt Keeper	1_M_PASTOR,{
 			"Embalmer let them go cold.";
 		mes "Light them again, all four, before the first burns out. A quarter of an hour, no more. The dead won't " +
 			"like it.";
-		mes "^777777(Suits about level 35 to 40.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 35, 40) + ")^000000";
 		next;
 		if (select("I'll light them:Not now") == 2)
 			close;
@@ -165,7 +165,7 @@ a2_fild02,57,244,1	script	Tanner	4_F_DESERT,{
 		mes "15 " + getitemname(919) + "s from the Canyon Striders, 15 " + getitemname(7012) + "s from the Spine " +
 			"Cacti and 10 " + getitemname(943) + "s from the Canyon Chitterers or Shellback Beetles. I'll pay you in " +
 			"armor.";
-		mes "^777777(Suits about level 38 to 43.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 38, 43) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
 			close;
@@ -220,7 +220,7 @@ a2_fild05,44,257,1	script	Tomb Warden	4_M_MOC_SOLDIER,{
 		mes "Somebody broke into a pharaoh's tomb last night and walked off with the royal emblem. Left a trail a " +
 			"child could follow, too.";
 		mes "It starts at the first tomb east of here, up the valley. Follow his tracks and bring that emblem back.";
-		mes "^777777(Suits about level 47 to 52. He won't be alone at the end.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 47, 52) + " He won't be alone at the end.)^000000";
 		next;
 		if (select("I'll track him:Not now") == 2)
 			close;
@@ -342,7 +342,7 @@ a2_fild03,192,31,2	script	Cartographer	4_M_MIDDLE1,{
 			"them checked before I trust a single line on this map.";
 		mes "Four of them: in Chittering Canyon, here in the Wastes, at the Mirage Oasis and in the Valley of Kings. " +
 			"Walk up to each one and note its mark.";
-		mes "^777777(Suits about level 41 to 48.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 41, 48) + ")^000000";
 		next;
 		if (select("I'll check them:Not now") == 2)
 			close;
@@ -412,7 +412,7 @@ a2_camp,345,222,4	script	Archivist	4_M_ORIENT01,{
 			"to copy it came back short of breath, or didn't come back.";
 		mes "Read the chronicle tablets for me, one on each of the first three floors. The legend says the last one " +
 			"tells where his vault is sealed.";
-		mes "^777777(Suits about level 49 to 54.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 49, 54) + ")^000000";
 		next;
 		if (select("I'll read them:Not now") == 2)
 			close;

@@ -80,25 +80,25 @@ S_Task:
 		mes "There's a crypt under Sunscorch Flats, just south of the road. Somebody down there keeps wrapping the " +
 			"dead and sending them out at us. Find the Embalmer at the far end and finish it, and I'll teach you a " +
 			"thing or two.";
-		mes "^777777(Suits about level 35 to 40.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 35, 40) + ")^000000";
 		break;
 	case 1:
 		mes "The bugs in Chittering Canyon come out of a burrow at its south end, and there are more every week. " +
 			"Down on its second floor there's a Hive Mother laying them. Kill her, and I'll open the town's stores " +
 			"to you.";
-		mes "^777777(Suits about level 45 to 48.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 45, 48) + ")^000000";
 		break;
 	case 2:
 		mes "Our water carrier went out to the Mirage Oasis and never came back. The traders say an alligator as old " +
 			"as the town lives in that water. Find where he fell, by the water's west side, and the beast won't be " +
 			"far.";
-		mes "^777777(Suits about level 45 to 50.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 45, 50) + ")^000000";
 		break;
 	case 3:
 		mes "All of it comes back to the Valley of Kings. Under it, down through the three floors of the Sun King's " +
 			"Descent, the Sun King has risen in his sanctum, and every dead thing in this desert answers to him. " +
 			"End him.";
-		mes "^777777(Suits about level 53 to 56. Bring friends.)^000000";
+		mes "^777777(" + callfunc("F_PowerLine", 53, 56) + " Bring friends.)^000000";
 		break;
 	}
 	if (.@started) {

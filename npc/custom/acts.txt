@@ -43,12 +43,17 @@ OnPCLoadMapEvent:
 function	script	F_AreaPower	{
 	if (!getarg(0))
 		return;
+	announce callfunc("F_PowerLine", getarg(0), getarg(1)), bc_self, 0xFFE070;
+	return;
+}
+
+// F_PowerLine <min level>, <max level>: the recommended power for a level range, the player's power and how they
+// compare, for area banners and quest offers.
+function	script	F_PowerLine	{
 	// An area recommends 20 power per level at the midpoint of its level range (deploy/power/weights.py).
 	.@rec = (getarg(0) + getarg(1)) * 10;
 	.@power = callfunc("F_Power", 0);
-	announce "Recommended power " + .@rec + ". Yours: " + .@power + ", " + callfunc("F_PowerWord", .@power, .@rec)
-		+ ".", bc_self, 0xFFE070;
-	return;
+	return "Recommended power " + .@rec + ". Yours: " + .@power + ", " + callfunc("F_PowerWord", .@power, .@rec) + ".";
 }
 
 // F_ActArea <act>, "<map>": the map's index in the act's $@A<act>Maps$, or -1.
