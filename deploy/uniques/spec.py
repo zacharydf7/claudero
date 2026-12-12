@@ -1695,6 +1695,46 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Resistance to Poison and Curse +50%', 'bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000;'),
         ('Damage taken from Undead monsters -15%', 'bonus2 bSubRace,RC_Undead,15;'),
     ], [(5, 1, 2), (21, 1, 3), (1, 50, 100)], exclusive=True, look=5005),
+    # The Deep Jungle (npc/custom/act3.txt): the Wootan Warriors drop the axe, the Wootan Hunters the crossbow, the
+    # Canopy Apes the belt, the Jungle Vipers the gladius, the Vine Orcs the morning star, the Mudback Bears the coat,
+    # and the War Totems drop the war paint. Chief Ironhide keeps his mask.
+    Unique(61326, 'Wootan War Axe', 1361, 61, [], 'Notched once for every raid, and there is no room left.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Demi-Human monsters and players +10%',
+         'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Player_Human,10;'),
+        ('HIT +10', 'bonus bHit,10;'),
+    ], [(3, 1, 2), (17, 5, 15), (24, 2, 4)], exclusive=True),
+    Unique(61327, 'Wootan Hunting Crossbow', 1711, 60, [], 'Strung with vine, and it has never once snapped.', [
+        ('DEX +3, AGI +1', 'bonus bDex,3; bonus bAgi,1;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
+    ], [(7, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True, stats={'Attack': 125}),
+    Unique(61328, 'Ape-Tail Belt', 2627, 59, [], 'It still curls around things when nobody is looking.', [
+        ('AGI +3, FLEE +10', 'bonus bAgi,3; bonus bFlee,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61329, 'Viperfang Gladius', 1219, 60, [], 'The blade sweats when it is drawn.', [
+        ('AGI +3, DEX +3', 'bonus bAgi,3; bonus bDex,3;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+        ('Damage against Brute monsters +15%', 'bonus2 bAddRace,RC_Brute,15;'),
+    ], [(4, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True),
+    Unique(61330, 'Vinebound Morning Star', 1513, 61, [], 'The vines grew into the iron, and they are still growing.', [
+        ('STR +2, VIT +2', 'bonus bStr,2; bonus bVit,2;'),
+        ('Damage against Earth monsters +10%', 'bonus2 bAddEle,Ele_Earth,10;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+    ], [(3, 1, 2), (5, 1, 2), (17, 5, 10)], exclusive=True, stats={'Attack': 130}),
+    Unique(61331, 'Mudback Hide Coat', 2310, 62, [], 'Wash it as often as you like. The mud stays.', [
+        ('VIT +3, Max HP +6%', 'bonus bVit,3; bonus bMaxHPrate,6;'),
+        ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61332, 'Totem War Paint', 5040, 63, [], 'Three stripes for war. Nobody remembers what the fourth was for.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+        ('Damage against Demi-Human monsters and players +15%',
+         'bonus2 bAddRace,RC_DemiHuman,15; bonus2 bAddRace,RC_Player_Human,15;'),
+    ], [(3, 1, 2), (17, 5, 10), (18, 3, 6)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

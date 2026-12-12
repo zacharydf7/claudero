@@ -12858,6 +12858,209 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61326
+    AegisName: Wootan_War_Axe
+    Name: Wootan War Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 185
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Player_Human,10;
+      bonus bHit,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61327
+    AegisName: Wootan_Hunting_Crossbow
+    Name: Wootan Hunting Crossbow
+    Type: Weapon
+    SubType: Bow
+    Buy: 17000
+    Weight: 900
+    Attack: 125
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bAgi,1;
+      bonus bLongAtkRate,8;
+      bonus2 bAddRace,RC_Brute,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61328
+    AegisName: Ape_Tail_Belt
+    Name: Ape-Tail Belt
+    Type: Armor
+    Buy: 20000
+    Weight: 1200
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 59
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,10;
+      bonus bCritical,5;
+      bonus2 bAddRace,RC_Brute,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61329
+    AegisName: Viperfang_Gladius
+    Name: Viperfang Gladius
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 105
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddRace,RC_Brute,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61330
+    AegisName: Vinebound_Morning_Star
+    Name: Vinebound Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 130
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 61
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bAddEle,Ele_Earth,10;
+      bonus bMaxHPrate,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61331
+    AegisName: Mudback_Hide_Coat
+    Name: Mudback Hide Coat
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 5
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 62
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bSubEle,Ele_Earth,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61332
+    AegisName: Totem_War_Paint
+    Name: Totem War Paint
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 125
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_DemiHuman,15; bonus2 bAddRace,RC_Player_Human,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

@@ -3461,6 +3461,83 @@ tbl_custom = {
 		ClassNum = 91,
 		costume = false
 	},
+	[61326] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "배틀액스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wootan War Axe",
+		identifiedResourceName = "투핸드액스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Notched once for every raid, and there is no room left.", "^C47A00STR +3, ATK +15^000000", "^C47A00Damage against Demi-Human monsters and players +10%^000000", "^C47A00HIT +10^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~15^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Two-Handed Axe^000000", "Attack:^CC0000 185^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 61^000000", "Jobs:^6666CC Swordman and Merchant^000000" },
+		slotCount = 2,
+		ClassNum = 7,
+		costume = false
+	},
+	[61327] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wootan Hunting Crossbow",
+		identifiedResourceName = "크로스보우",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Strung with vine, and it has never once snapped.", "^C47A00DEX +3, AGI +1^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Damage against Brute monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 125^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[61328] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ape-Tail Belt",
+		identifiedResourceName = "벨트",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It still curls around things when nobody is looking.", "^C47A00AGI +3, FLEE +10^000000", "^C47A00Critical +5^000000", "^C47A00Damage against Brute monsters +10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 59^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61329] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Viperfang Gladius",
+		identifiedResourceName = "그라디우스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The blade sweats when it is drawn.", "^C47A00AGI +3, DEX +3^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00Damage against Brute monsters +15%^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 105^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 33,
+		costume = false
+	},
+	[61330] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Vinebound Morning Star",
+		identifiedResourceName = "모닝스타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The vines grew into the iron, and they are still growing.", "^C47A00STR +2, VIT +2^000000", "^C47A00Damage against Earth monsters +10%^000000", "^C47A00Max HP +5%^000000", "^C47A00STR +1~2^000000", "^C47A00VIT +1~2^000000", "^C47A00ATK +5~10^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 130^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 61^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 1,
+		ClassNum = 8,
+		costume = false
+	},
+	[61331] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mudback Hide Coat",
+		identifiedResourceName = "롱코트",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Wash it as often as you like. The mud stays.", "^C47A00VIT +3, Max HP +6%^000000", "^C47A00Damage taken from Brute monsters -10%^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 5^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61332] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Totem War Paint",
+		identifiedResourceName = "발그레",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Three stripes for war. Nobody remembers what the fourth was for.", "^C47A00STR +3, ATK +15^000000", "^C47A00Attacks have a 5% chance to Stun the target^000000", "^C47A00Damage against Demi-Human monsters and players +15%^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 125,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

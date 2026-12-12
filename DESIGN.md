@@ -552,7 +552,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the official Wootan cards. The Bog Hydra and War Totem cards are the jungle's chase cards, and the Wootan Warrior,
   Wootan Hunter and Vine Orc cards make the Wootan Raider set. Chief Ironhide, the boss who comes every 30 to 40
   minutes, has a card of his own too. The jungle's monsters also drop Jungle Venom, Smoldering Fur and Ironwood
-  Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows.
+  Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows. Besides Ironhide's War
+  Mask, seven uniques drop only in the Deep Jungle: the Wootan War Axe from the Wootan Warriors, the Wootan Hunting
+  Crossbow from the Wootan Hunters, the Ape-Tail Belt from the Canopy Apes, the Viperfang Gladius from the Jungle
+  Vipers, the Vinebound Morning Star from the Vine Orcs, the Mudback Hide Coat from the Mudback Bears and Totem War
+  Paint from the War Totems.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

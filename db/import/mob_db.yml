@@ -3043,6 +3043,8 @@ Body:
       - Item: Wootan_Warrior_Card
         Rate: 1
         StealProtected: true
+      - Item: Wootan_War_Axe
+        Rate: 25
   - Id: 31014
     AegisName: A3_WOOTAN_HUNTER
     Name: Wootan Hunter
@@ -3091,6 +3093,8 @@ Body:
       - Item: Wootan_Hunter_Card
         Rate: 1
         StealProtected: true
+      - Item: Wootan_Hunting_Crossbow
+        Rate: 25
   - Id: 31015
     AegisName: A3_GROTTO_SPIDER
     Name: Grotto Spider
@@ -13845,6 +13849,8 @@ Body:
       - Item: Canopy_Ape_Card
         Rate: 1
         StealProtected: true
+      - Item: Ape_Tail_Belt
+        Rate: 25
   - Id: 31273
     AegisName: A3_JUNGLE_VIPER
     Name: Jungle Viper
@@ -13889,6 +13895,8 @@ Body:
       - Item: Jungle_Viper_Card
         Rate: 1
         StealProtected: true
+      - Item: Viperfang_Gladius
+        Rate: 25
   - Id: 31274
     AegisName: A3_VINE_ORC
     Name: Vine Orc
@@ -13935,6 +13943,8 @@ Body:
       - Item: Vine_Orc_Card
         Rate: 1
         StealProtected: true
+      - Item: Vinebound_Morning_Star
+        Rate: 25
   - Id: 31275
     AegisName: A3_MUDBACK_BEAR
     Name: Mudback Bear
@@ -13979,6 +13989,8 @@ Body:
       - Item: Mudback_Bear_Card
         Rate: 1
         StealProtected: true
+      - Item: Mudback_Hide_Coat
+        Rate: 25
   - Id: 31276
     AegisName: A3_BOG_HYDRA
     Name: Bog Hydra
@@ -14069,3 +14081,5 @@ Body:
       - Item: War_Totem_Card
         Rate: 1
         StealProtected: true
+      - Item: Totem_War_Paint
+        Rate: 25
