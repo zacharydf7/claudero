@@ -99,8 +99,8 @@ a5_fild01,0,0	monster	Storm Harpy	31034,35
 a5_fild01,0,0	monster	Thundergoat	31035,30
 a5_fild01,0,0	monster	Gale Spirit	31036,20
 
-// Cloudbreak Ridge (88-90), with Stormwing every 30 to 40 minutes. Cliffhoofs cast Jupiter Thunder and Thunderbeaks
-// cast Thunderstorm. The rarer Storm Eyes cast Jupiter Thunder and can turn their targets to stone.
+// Cloudbreak Ridge (88-90), with Stormwing every 30 to 40 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
+// cast Thunderstorm. The rarer Storm Eyes cast Jupitel Thunder and can turn their targets to stone.
 a5_fild02,0,0	monster	Cliffhoof	31382,25
 a5_fild02,0,0	monster	Thunderbeak	31383,25
 a5_fild02,0,0	monster	Thundergoat	31035,12

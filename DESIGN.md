@@ -817,8 +817,8 @@ to the next, so a new player always knows where to go and never has to look up a
   own. Cloudbreak Ridge (88 to 90) keeps its Thundergoats and Gale Spirits, and monsters of its own take the Storm
   Harpies' place. Every monster on both maps strikes with wind. Storm Harpies silence, Thundergoats stun and Gale
   Spirits strike twice, though they now attack about once a second instead of two or three times. On the Ridge,
-  Cliffhoofs cast Jupiter Thunder and Thunderbeaks cast Thunderstorm. Storm Eyes spawn in smaller numbers and drop the
-  Ridge's chase card; they cast Jupiter Thunder and can turn their targets to stone. The Storm Harpy, Thundergoat and
+  Cliffhoofs cast Jupitel Thunder and Thunderbeaks cast Thunderstorm. Storm Eyes spawn in smaller numbers and drop the
+  Ridge's chase card; they cast Jupitel Thunder and can turn their targets to stone. The Storm Harpy, Thundergoat and
   Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
   in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and Stormglass Lenses, which Arrow
   Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows.
