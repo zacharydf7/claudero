@@ -2072,6 +2072,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Damned City materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60157
+    AegisName: Sellsword_Rivet
+    Name: Sellsword Rivet
+    Type: Etc
+    Buy: 1280
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60158
+    AegisName: Hexed_Soulstone
+    Name: Hexed Soulstone
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60159
+    AegisName: Hellfire_Fang
+    Name: Hellfire Fang
+    Type: Etc
+    Buy: 820
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

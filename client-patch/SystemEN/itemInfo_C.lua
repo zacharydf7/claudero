@@ -8880,6 +8880,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60157] = {
+		unidentifiedDisplayName = "Sellsword Rivet",
+		unidentifiedResourceName = "나사",
+		unidentifiedDescriptionName = { "A rivet torn from a dead mercenary's armor, black with old fires. Damned Sellswords shed them as they fight, and Hell Wardens hammer them into their chains.", "Arrow Crafting: 12 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sellsword Rivet",
+		identifiedResourceName = "나사",
+		identifiedDescriptionName = { "A rivet torn from a dead mercenary's armor, black with old fires. Damned Sellswords shed them as they fight, and Hell Wardens hammer them into their chains.", "Arrow Crafting: 12 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60158] = {
+		unidentifiedDisplayName = "Hexed Soulstone",
+		unidentifiedResourceName = "암흑의의지",
+		unidentifiedDescriptionName = { "A dark stone that holds a sliver of a damned soul. Hell's Jesters juggle them, and Blood Countesses wear them as jewels.", "Arrow Crafting: 30 Cursed Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hexed Soulstone",
+		identifiedResourceName = "암흑의의지",
+		identifiedDescriptionName = { "A dark stone that holds a sliver of a damned soul. Hell's Jesters juggle them, and Blood Countesses wear them as jewels.", "Arrow Crafting: 30 Cursed Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60159] = {
+		unidentifiedDisplayName = "Hellfire Fang",
+		unidentifiedResourceName = "날카로운송곳니",
+		unidentifiedDescriptionName = { "A fang still hot from the pits. Gate Hounds shed them, and Pit Imps carry them as trinkets.", "Arrow Crafting: 20 Rusty Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hellfire Fang",
+		identifiedResourceName = "날카로운송곳니",
+		identifiedDescriptionName = { "A fang still hot from the pits. Gate Hounds shed them, and Pit Imps carry them as trinkets.", "Arrow Crafting: 20 Rusty Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

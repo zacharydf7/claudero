@@ -404,3 +404,15 @@ Body:
     Make:
       - Item: Stun_Arrow
         Amount: 25
+  - Source: Sellsword_Rivet
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 12
+  - Source: Hexed_Soulstone
+    Make:
+      - Item: Curse_Arrow
+        Amount: 30
+  - Source: Hellfire_Fang
+    Make:
+      - Item: Rusty_Arrow
+        Amount: 20

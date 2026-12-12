@@ -3741,6 +3741,8 @@ Body:
         Rate: 10
       - Item: Ahlspiess
         Rate: 5
+      - Item: Hellfire_Fang
+        Rate: 1500
       - Item: Pit_Imp_Card
         Rate: 1
         StealProtected: true
@@ -18251,6 +18253,8 @@ Body:
         Rate: 2
       - Item: Memorize_Book
         Rate: 1
+      - Item: Sellsword_Rivet
+        Rate: 3000
       - Item: Damned_Sellsword_Card
         Rate: 1
         StealProtected: true
@@ -18295,6 +18299,8 @@ Body:
         Rate: 20
       - Item: Tooth_Blade
         Rate: 10
+      - Item: Hellfire_Fang
+        Rate: 3000
       - Item: Gate_Hound_Card
         Rate: 1
         StealProtected: true
@@ -18339,6 +18345,8 @@ Body:
         Rate: 20
       - Item: Katar_Of_Piercing_Wind
         Rate: 1
+      - Item: Hexed_Soulstone
+        Rate: 3000
       - Item: Hells_Jester_Card
         Rate: 1
         StealProtected: true
@@ -18427,6 +18435,8 @@ Body:
         Rate: 100
       - Item: Lunatic_Brooch
         Rate: 5
+      - Item: Hexed_Soulstone
+        Rate: 1500
       - Item: Blood_Countess_Card
         Rate: 1
         StealProtected: true
@@ -18471,6 +18481,8 @@ Body:
         Rate: 200
       - Item: Gate_Keeper
         Rate: 5
+      - Item: Sellsword_Rivet
+        Rate: 1500
       - Item: Hell_Warden_Card
         Rate: 1
         StealProtected: true

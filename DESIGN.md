@@ -759,7 +759,8 @@ to the next, so a new player always knows where to go and never has to look up a
   third spawn in smaller numbers and drop the city's chase cards. Blood Countesses drain blood, curse and blind; Hell
   Wardens strike with fire, stun and swing Brandish Spear. The Fallen Seraph, Pit Imp and Damned Sellsword cards make
   the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
-  so their cards keep a source.
+  so their cards keep a source. The city's monsters also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs,
+  which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,
