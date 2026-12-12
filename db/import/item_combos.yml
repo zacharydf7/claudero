@@ -413,3 +413,12 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bAddRace,RC_Brute,10;
       bonus2 bSubRace,RC_Brute,10;
+  - Combos:
+      - Combo:
+          - Root_Weevil_Card
+          - Rootborer_Card
+          - Lost_Digger_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bAddEle,Ele_Earth,10;
+      bonus2 bSubEle,Ele_Earth,10;

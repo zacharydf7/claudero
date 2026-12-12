@@ -509,7 +509,7 @@ measured against the reworked cards of monsters at the same levels, plus two mor
 - A rare monster's or boss's card is a step above the map's regular cards.
 
 Acts 1 and 2 are done; the Haunted Woods' cards were already at this level and didn't change. Act 3 has started
-with Strangler's Path, and the other acts follow.
+with Strangler's Path and the Rootdeep, and the other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -678,6 +678,15 @@ with Strangler's Path, and the other acts follow.
 | Mandrake Shrieker | Strangler's Path | Headgear | INT +2; Resistance to Silence +50%; Max SP +5% |
 | Strangler Vine (chase) | Strangler's Path | Accessory | STR +3; DEX +3; Attacks have a 10% chance to Poison the target; Damage against Plant monsters +20% |
 | Bramble Bear (chase) | Strangler's Path | Armor | VIT +3; Max HP +8%; Damage taken from Brute monsters -15% |
+| Root Weevil | The Rootdeep | Footgear | VIT +3; Max HP +6%; DEF +1 |
+| Rootborer | The Rootdeep | Weapon | STR +2; Damage against Earth monsters +15%; ATK +10; HIT +5 |
+| Blindroot Mole | The Rootdeep | Headgear | DEX +3; Resistance to Blind +50%; HIT +5 |
+| Rot Nymph | The Rootdeep | Garment | Damage taken from Dark attacks -20%; MDEF +3; INT +2 |
+| Lost Digger | The Rootdeep | Armor | VIT +2; DEF +3; Damage taken from Undead monsters -10% |
+| Root Gnome | The Rootdeep | Shield | Damage taken from Earth attacks -20%; Max HP +4%; VIT +1 |
+| Bloodroot (chase) | The Rootdeep | Accessory | VIT +4; Max HP +8%; Attacks have a 10% chance to restore 10% of the damage dealt as HP; Damage taken from Fire attacks -10% |
+| Rot Miasma (chase) | The Rootdeep | Weapon | STR +2; Attacks have a 10% chance to Poison the target and a 5% chance to Curse it; Damage against Plant and Brute monsters +15% |
+| Rotheart | The Rootdeep | Armor | VIT +3; Max HP +10%; Damage taken from Earth attacks -20%; When hit, 5% chance to cast Heaven's Drive level 3 on the attacker |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -703,6 +712,7 @@ cards and the bonus.
 | Descent Walker | Sun King's Descent | Ember Wisp, Cinder Scorpion, Furnace Hound | Max HP +8%, damage taken from Fire attacks -10%, damage against Demon monsters +10% |
 | Sun Court | Sun King's Sanctum | Sun Courtier, Gilded Sentinel, Royal Mummy | Max SP +8%, damage taken from Fire attacks -10%, damage against Undead monsters +10% |
 | Path Strider | Strangler's Path | Vine Iguana, Leafcat Stalker, Thornrose | Max HP +8%, damage against Brute monsters +10%, damage taken from Brute monsters -10% |
+| Rootdeep Digger | The Rootdeep | Root Weevil, Rootborer, Lost Digger | Max HP +8%, damage against Earth monsters +10%, damage taken from Earth attacks -10% |
 
 ## Next
 

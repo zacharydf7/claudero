@@ -699,3 +699,20 @@ Body:
     Sprite: MUSCIPULAR
   - Mob: A3_BRAMBLE_BEAR
     Sprite: LEIB_OLMAI
+  # The Rootdeep's monsters (mob_db.yml).
+  - Mob: A3_ROOT_WEEVIL
+    Sprite: TRI_JOINT
+  - Mob: A3_ROOTBORER
+    Sprite: DRILLER
+  - Mob: A3_BLINDROOT_MOLE
+    Sprite: MOLE
+  - Mob: A3_ROT_NYMPH
+    Sprite: WICKED_NYMPH
+  - Mob: A3_LOST_DIGGER
+    Sprite: PITMAN
+  - Mob: A3_ROOT_GNOME
+    Sprite: GIEARTH
+  - Mob: A3_BLOODROOT
+    Sprite: WILD_GINSENG
+  - Mob: A3_ROT_MIASMA
+    Sprite: NOXIOUS

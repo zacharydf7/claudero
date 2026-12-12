@@ -1809,3 +1809,12 @@
 4975#Shrieking#
 4976#Strangling#
 4977#Brambled#
+4978#Weevil#
+4979#Drilling#
+4980#Blindroot#
+4981#Rotting#
+4982#Digging#
+4983#Gnomish#
+4984#Bloodroot#
+4985#Fetid#
+4986#Heartrot#

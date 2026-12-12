@@ -4524,6 +4524,139 @@ Body:
       bonus bVit,3;
       bonus bMaxHPrate,8;
       bonus2 bSubRace,RC_Brute,15;
+  - Id: 4978
+    AegisName: Root_Weevil_Card
+    Name: Root Weevil Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,6;
+      bonus bDef,1;
+  - Id: 4979
+    AegisName: Rootborer_Card
+    Name: Rootborer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus2 bAddEle,Ele_Earth,15;
+      bonus bBaseAtk,10;
+      bonus bHit,5;
+  - Id: 4980
+    AegisName: Blindroot_Mole_Card
+    Name: Blindroot Mole Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bHit,5;
+  - Id: 4981
+    AegisName: Rot_Nymph_Card
+    Name: Rot Nymph Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus bMdef,3;
+      bonus bInt,2;
+  - Id: 4982
+    AegisName: Lost_Digger_Card
+    Name: Lost Digger Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bDef,3;
+      bonus2 bSubRace,RC_Undead,10;
+  - Id: 4983
+    AegisName: Root_Gnome_Card
+    Name: Root Gnome Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Earth,20;
+      bonus bMaxHPrate,4;
+      bonus bVit,1;
+  - Id: 4984
+    AegisName: Bloodroot_Card
+    Name: Bloodroot Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,8;
+      bonus2 bHPDrainRate,100,10;
+      bonus2 bSubEle,Ele_Fire,10;
+  - Id: 4985
+    AegisName: Rot_Miasma_Card
+    Name: Rot Miasma Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus2 bAddEff,Eff_Poison,1000;
+      bonus2 bAddEff,Eff_Curse,500;
+      bonus2 bAddRace,RC_Plant,15;
+      bonus2 bAddRace,RC_Brute,15;
+  - Id: 4986
+    AegisName: Rotheart_Card
+    Name: Rotheart Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Earth,20;
+      bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",3,50;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

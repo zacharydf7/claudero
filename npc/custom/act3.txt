@@ -132,13 +132,20 @@ a3_fild01,0,0	monster	Mandrake Shrieker	31259,10
 a3_fild01,0,0	monster	Strangler Vine	31260,6
 a3_fild01,0,0	monster	Bramble Bear	31261,5
 
-// The Rootdeep (58-64), with the Rotheart every 5 to 8 minutes at the far end of the second floor.
-a3_root01,0,0	monster	Geographer	1368,30
-a3_root01,0,0	monster	Muscipular	1780,25
-a3_root01,0,0	monster	Wicked Nymph	1416,15
-a3_root02,0,0	monster	Mavka	1884,25
-a3_root02,0,0	monster	Wicked Nymph	1416,25
-a3_root02,0,0	monster	Geographer	1368,20
+// The Rootdeep (58-64): its own monsters (db/import/mob_db.yml), the things that live and rot among the
+// roots. The Rotheart comes every 5 to 8 minutes at the far end of the second floor. Root Weevils strike
+// with earth, Rootborers pierce and break armor, Blindroot Moles blind, Rot Nymphs put their prey to
+// sleep and curse it, Lost Diggers stun, Root Gnomes cast Earth Spike, Bloodroots drink blood but never
+// move, and Rot Miasmas poison and curse.
+a3_root01,0,0	monster	Root Weevil	31262,20
+a3_root01,0,0	monster	Rootborer	31263,20
+a3_root01,0,0	monster	Blindroot Mole	31264,15
+a3_root01,0,0	monster	Rot Nymph	31265,15
+a3_root02,0,0	monster	Rot Nymph	31265,20
+a3_root02,0,0	monster	Lost Digger	31266,20
+a3_root02,0,0	monster	Root Gnome	31267,15
+a3_root02,0,0	monster	Bloodroot	31268,6
+a3_root02,0,0	monster	Rot Miasma	31269,5
 a3_root02,125,160,10,10	monster	Rotheart	31018,1,300000,180000
 
 // Deep Jungle (59-63), with Chief Ironhide every 30 to 40 minutes.

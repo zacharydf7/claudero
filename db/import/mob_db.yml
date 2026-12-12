@@ -3277,6 +3277,9 @@ Body:
         Rate: 1500
       - Item: Old_Blue_Box
         Rate: 600
+      - Item: Rotheart_Card
+        Rate: 1
+        StealProtected: true
   # Chief Ironhide, the Wootan war chief a player on his quest calls out at the Deep Jungle's war fire.
   - Id: 31019
     AegisName: A3_IRONHIDE
@@ -13328,3 +13331,347 @@ Body:
         StealProtected: true
       - Item: Bramblehide_Manteau
         Rate: 25
+  # The Rootdeep (npc/custom/act3.txt): its own monsters for levels 58 to 64, the things that live and rot
+  # among the jungle's roots (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  - Id: 31262
+    AegisName: A3_ROOT_WEEVIL
+    Name: Root Weevil
+    Level: 58
+    Hp: 8600
+    BaseExp: 3870
+    JobExp: 2064
+    Attack: 500
+    Attack2: 630
+    Defense: 20
+    MagicDefense: 5
+    Str: 45
+    Agi: 87
+    Vit: 44
+    Int: 18
+    Dex: 95
+    Luk: 36
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 660
+    ClientAttackMotion: 540
+    DamageMotion: 624
+    Ai: 04
+    Drops:
+      - Item: Solid_Shell
+        Rate: 3000
+      - Item: Cyfar
+        Rate: 1000
+      - Item: Aloebera
+        Rate: 500
+      - Item: Yellow_Live
+        Rate: 160
+      - Item: Elunium_Stone
+        Rate: 106
+      - Item: Root_Weevil_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31263
+    AegisName: A3_ROOTBORER
+    Name: Rootborer
+    Level: 59
+    Hp: 9400
+    BaseExp: 4230
+    JobExp: 2256
+    Attack: 540
+    Attack2: 680
+    Defense: 48
+    MagicDefense: 31
+    Str: 65
+    Agi: 75
+    Vit: 66
+    Int: 57
+    Dex: 68
+    Luk: 53
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 1300
+    AttackMotion: 900
+    ClientAttackMotion: 540
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Lizard_Scruff
+        Rate: 5000
+      - Item: Yellow_Gemstone
+        Rate: 2000
+      - Item: Red_Gemstone
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 100
+      - Item: Rootborer_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31264
+    AegisName: A3_BLINDROOT_MOLE
+    Name: Blindroot Mole
+    Level: 58
+    Hp: 8200
+    BaseExp: 3690
+    JobExp: 1968
+    Attack: 480
+    Attack2: 600
+    Defense: 15
+    MagicDefense: 5
+    Str: 55
+    Agi: 29
+    Vit: 37
+    Int: 48
+    Dex: 72
+    Luk: 8
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 240
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Moustache_Of_Mole
+        Rate: 5000
+      - Item: Nail_Of_Mole
+        Rate: 3000
+      - Item: Super_Novice_Hat_
+        Rate: 5
+      - Item: Oridecon_Stone
+        Rate: 100
+      - Item: Blindroot_Mole_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31265
+    AegisName: A3_ROT_NYMPH
+    Name: Rot Nymph
+    Level: 61
+    Hp: 9800
+    BaseExp: 4410
+    JobExp: 2352
+    Attack: 520
+    Attack2: 660
+    Defense: 12
+    MagicDefense: 40
+    Str: 40
+    Agi: 62
+    Vit: 12
+    Int: 67
+    Dex: 97
+    Luk: 77
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 1008
+    ClientAttackMotion: 576
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Soft_Silk_Cloth
+        Rate: 1500
+      - Item: Limpid_Celestial_Robe
+        Rate: 1000
+      - Item: Holy_Scroll_1_5
+        Rate: 100
+      - Item: Oridecon
+        Rate: 10
+      - Item: Mandolin_
+        Rate: 4
+      - Item: Rot_Nymph_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31266
+    AegisName: A3_LOST_DIGGER
+    Name: Lost Digger
+    Level: 62
+    Hp: 10500
+    BaseExp: 4725
+    JobExp: 2520
+    Attack: 580
+    Attack2: 720
+    Defense: 30
+    MagicDefense: 26
+    Str: 65
+    Agi: 22
+    Vit: 50
+    Int: 20
+    Dex: 75
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 180
+    AttackDelay: 960
+    AttackMotion: 336
+    ClientAttackMotion: 240
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Old_Pick
+        Rate: 3000
+      - Item: Iron
+        Rate: 800
+      - Item: Steel
+        Rate: 500
+      - Item: Lantern
+        Rate: 500
+      - Item: Headlamp
+        Rate: 10
+      - Item: Lost_Digger_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31267
+    AegisName: A3_ROOT_GNOME
+    Name: Root Gnome
+    Level: 62
+    Hp: 9600
+    BaseExp: 4320
+    JobExp: 2304
+    Attack: 540
+    Attack2: 680
+    Defense: 10
+    MagicDefense: 50
+    Str: 53
+    Agi: 62
+    Vit: 98
+    Int: 90
+    Dex: 100
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1296
+    ClientAttackMotion: 480
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Elder_Pixie's_Beard
+        Rate: 4000
+      - Item: Coal
+        Rate: 150
+      - Item: Sparkling_Dust
+        Rate: 100
+      - Item: Cap_
+        Rate: 5
+      - Item: Root_Gnome_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31268
+    AegisName: A3_BLOODROOT
+    Name: Bloodroot
+    Level: 63
+    Hp: 12500
+    BaseExp: 5625
+    JobExp: 3000
+    Attack: 580
+    Attack2: 740
+    Defense: 10
+    MagicDefense: 20
+    Str: 18
+    Agi: 58
+    Vit: 49
+    Int: 75
+    Dex: 90
+    Luk: 41
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1200
+    AttackMotion: 756
+    ClientAttackMotion: 540
+    DamageMotion: 360
+    Ai: 10
+    Drops:
+      - Item: Root_Of_Maneater
+        Rate: 3800
+      - Item: Leaflet_Of_Hinal
+        Rate: 3000
+      - Item: Sweet_Potato
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 10
+      - Item: Bloodroot_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31269
+    AegisName: A3_ROT_MIASMA
+    Name: Rot Miasma
+    Level: 64
+    Hp: 13000
+    BaseExp: 5850
+    JobExp: 3120
+    Attack: 600
+    Attack2: 760
+    Defense: 10
+    MagicDefense: 40
+    Str: 50
+    Agi: 75
+    Vit: 18
+    Int: 55
+    Dex: 80
+    Luk: 4
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 350
+    AttackDelay: 768
+    AttackMotion: 1440
+    ClientAttackMotion: 528
+    DamageMotion: 672
+    Ai: 04
+    Drops:
+      - Item: Mould_Powder
+        Rate: 3000
+      - Item: Poisonous_Gas
+        Rate: 1500
+      - Item: Air_Pollutant
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 10
+      - Item: Rot_Miasma_Card
+        Rate: 1
+        StealProtected: true

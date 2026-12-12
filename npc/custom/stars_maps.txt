@@ -146,13 +146,13 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[168], 297, 247, 54, 131; setarray $@StarSpotY[168], 88, 337, 175, 15; $@StarSpots[42] = 4;
 	$@StarMaps$[22] = "a3_root01"; $@StarNames$[22] = "The Rootdeep F1";
 	$@StarRegion[22] = 3; $@StarHunt[22] = 500; $@StarTier[22] = 2;
-	$@StarMobs$[22] = " 1368 1780 1416 ";
+	$@StarMobs$[22] = " 31262 31263 31264 31265 ";
 	$@StarChests[22] = 2;
 	setarray $@StarSpotX[176], 223, 29, 278, 177; setarray $@StarSpotY[176], 288, 156, 109, 35; $@StarSpots[44] = 4;
 	setarray $@StarSpotX[180], 176, 101, 275; setarray $@StarSpotY[180], 182, 94, 232; $@StarSpots[45] = 3;
 	$@StarMaps$[23] = "a3_root02"; $@StarNames$[23] = "The Rootdeep F2";
 	$@StarRegion[23] = 3; $@StarHunt[23] = 500; $@StarTier[23] = 2;
-	$@StarMobs$[23] = " 1884 1416 1368 ";
+	$@StarMobs$[23] = " 31265 31266 31267 31268 31269 ";
 	$@StarBosses$[23] = " 31018 ";
 	$@StarChests[23] = 2;
 	setarray $@StarSpotX[184], 47, 179, 252, 125; setarray $@StarSpotY[184], 252, 27, 205, 152; $@StarSpots[46] = 4;
