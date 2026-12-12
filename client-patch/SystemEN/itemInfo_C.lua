@@ -16758,4 +16758,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4912] = {
+		unidentifiedDisplayName = "Burrow Roller Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "VIT +2", "Damage taken from Insect monsters -10%", "^2E8B57Hive Guard set, with the Hive Drone and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Burrow Roller Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "VIT +2", "Damage taken from Insect monsters -10%", "^2E8B57Hive Guard set, with the Hive Drone and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4913] = {
+		unidentifiedDisplayName = "Hive Drone Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +2", "HIT +8", "ASPD +2%", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hive Drone Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +2", "HIT +8", "ASPD +2%", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Soldier Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4914] = {
+		unidentifiedDisplayName = "Brood Pupa Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +2", "Max HP +5%", "HP recovery +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brood Pupa Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +2", "Max HP +5%", "HP recovery +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4915] = {
+		unidentifiedDisplayName = "Glowback Beetle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Blind", "INT +3", "Damage taken from Fire attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Glowback Beetle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Blind", "INT +3", "Damage taken from Fire attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4916] = {
+		unidentifiedDisplayName = "Chitin Thief Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +2", "LUK +3", "FLEE +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Chitin Thief Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +2", "LUK +3", "FLEE +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4917] = {
+		unidentifiedDisplayName = "Hive Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Earth monsters +15%", "ATK +10", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Drone Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hive Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Earth monsters +15%", "ATK +10", "^2E8B57Hive Guard set, with the Burrow Roller and Hive Drone Cards: DEF +5, ATK +5%, damage taken from Insect monsters -10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4918] = {
+		unidentifiedDisplayName = "Ironclaw Scorpion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "VIT +3", "DEF +5", "Damage taken from Insect monsters -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ironclaw Scorpion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "VIT +3", "DEF +5", "Damage taken from Insect monsters -10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

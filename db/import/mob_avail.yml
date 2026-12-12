@@ -567,3 +567,18 @@ Body:
     Sprite: VOCAL
   - Mob: A2_CANYON_CHIMERA
     Sprite: CHIMERA
+  # The Burrow's monsters (mob_db.yml).
+  - Mob: A2_BURROW_ROLLER
+    Sprite: PORCELLIO
+  - Mob: A2_HIVE_DRONE
+    Sprite: HORNET
+  - Mob: A2_BROOD_PUPA
+    Sprite: PUPA
+  - Mob: A2_GLOWBACK_BEETLE
+    Sprite: BRILIGHT
+  - Mob: A2_CHITIN_THIEF
+    Sprite: THIEF_BUG__
+  - Mob: A2_HIVE_SOLDIER
+    Sprite: METALLER
+  - Mob: A2_IRONCLAW_SCORPION
+    Sprite: IRON_FIST

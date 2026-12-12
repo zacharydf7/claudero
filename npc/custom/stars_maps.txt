@@ -85,13 +85,13 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[88], 273, 149, 87, 279; setarray $@StarSpotY[88], 103, 325, 154, 274; $@StarSpots[22] = 4;
 	$@StarMaps$[12] = "a2_hive01"; $@StarNames$[12] = "The Burrow F1";
 	$@StarRegion[12] = 2; $@StarHunt[12] = 500; $@StarTier[12] = 2;
-	$@StarMobs$[12] = " 1625 1211 1099 1035 ";
+	$@StarMobs$[12] = " 31201 31202 31203 31204 ";
 	$@StarChests[12] = 2;
 	setarray $@StarSpotX[96], 32, 255, 157, 196; setarray $@StarSpotY[96], 50, 34, 55, 14; $@StarSpots[24] = 4;
 	setarray $@StarSpotX[100], 90, 62, 45; setarray $@StarSpotY[100], 38, 45, 37; $@StarSpots[25] = 3;
 	$@StarMaps$[13] = "a2_hive02"; $@StarNames$[13] = "The Burrow F2";
 	$@StarRegion[13] = 2; $@StarHunt[13] = 500; $@StarTier[13] = 2;
-	$@StarMobs$[13] = " 1625 1212 1211 ";
+	$@StarMobs$[13] = " 31201 31204 31205 31206 31207 ";
 	$@StarBosses$[13] = " 31004 ";
 	$@StarChests[13] = 2;
 	setarray $@StarSpotX[104], 212, 36, 168, 56; setarray $@StarSpotY[104], 40, 164, 203, 39; $@StarSpots[26] = 4;

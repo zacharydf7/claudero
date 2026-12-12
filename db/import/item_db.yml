@@ -3407,6 +3407,106 @@ Body:
       bonus bBaseAtk,20;
       bonus2 bAddRace,RC_Insect,20;
       bonus3 bAutoSpell,"MG_FIREBALL",5,100;
+  - Id: 4912
+    AegisName: Burrow_Roller_Card
+    Name: Burrow Roller Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,4;
+      bonus bVit,2;
+      bonus2 bSubRace,RC_Insect,10;
+  - Id: 4913
+    AegisName: Hive_Drone_Card
+    Name: Hive Drone Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bHit,8;
+      bonus bAspdRate,2;
+  - Id: 4914
+    AegisName: Brood_Pupa_Card
+    Name: Brood Pupa Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,5;
+      bonus bHPrecovRate,10;
+  - Id: 4915
+    AegisName: Glowback_Beetle_Card
+    Name: Glowback Beetle Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Blind,10000;
+      bonus bInt,3;
+      bonus2 bSubEle,Ele_Fire,15;
+  - Id: 4916
+    AegisName: Chitin_Thief_Card
+    Name: Chitin Thief Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bLuk,3;
+      bonus bFlee,8;
+  - Id: 4917
+    AegisName: Hive_Soldier_Card
+    Name: Hive Soldier Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Earth,15;
+      bonus bBaseAtk,10;
+  - Id: 4918
+    AegisName: Ironclaw_Scorpion_Card
+    Name: Ironclaw Scorpion Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bVit,3;
+      bonus bDef,5;
+      bonus2 bSubRace,RC_Insect,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

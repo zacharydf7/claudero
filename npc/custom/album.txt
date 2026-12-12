@@ -186,7 +186,7 @@ OnInit:
 	callsub S_Set, "Sunken Ship", "Seafarer", 7, 0, 0, 4035, 4095, 4027, 4024, 4055, 4093, 4314, 4137;
 	callsub S_Set, "Glast Heim", "Knight of the Abyss", 6, 0, 0, 4133, 4136, 4140, 4190, 4141, 4110, 4168;
 	callsub S_Set, "Greenwood", "Warden of the Wilds", 8, 0, 0, 4022, 4029, 4030, 4052, 4074, 4080, 4079, 4044, 4183;
-	callsub S_Set, "Dunes", "Dune Strider", 9, 0, 0, 4101, 4088, 4091, 4292, 4104, 4115, 4239, 4126, 4065;
+	callsub S_Set, "Dunes", "Dune Strider", 9, 0, 0, 4101, 4088, 4091, 4292, 4104, 4115, 4918, 4126, 4065;
 	callsub S_Set, "Jungle Coast", "Jungle Stalker", 10, 0, 0, 4377, 4301, 4420, 4280, 4261, 4260, 4270, 4282, 4073,
 		4220, 4336;
 	callsub S_Set, "Underworld", "Lightbringer", 12, 0, 0, 4278, 4176, 4181, 4191, 4214, 4436, 4435, 4438,

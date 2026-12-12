@@ -425,6 +425,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Buckler from the Shellback Beetles, the Hornet-Wing Muffler from the Cliff Hornets, Strider's Shoes from the Canyon
   Striders, the Mantis Claw from the Ridge Mantises, the Matriarch's Carapace Ring from the Scythe Matriarch, the
   Cricket-Song Circlet from the Chirring Elder and the Chimera-Mane Manteau from the Canyon Chimera.
+- The Burrow (levels 43 to 48) has seven monsters of its own, each with a card: Burrow Rollers that strike the ground,
+  Hive Drones that come to each other's aid and poison, Brood Pupae that never move but hatch Hive Drones once hurt,
+  Glowback Beetles that blind, Chitin Thieves that strike with darkness, Hive Soldiers that strike with fire and
+  Ironclaw Scorpions that stun. The first floor has the Rollers, Drones, Pupae and Glowbacks, and the second the
+  Rollers, Glowbacks, Thieves, Soldiers and Ironclaws. The Glowback Beetle and Ironclaw Scorpion cards are the
+  Burrow's chase cards, and the Burrow Roller, Hive Drone and Hive Soldier cards make the Hive Guard set. The Hive
+  Mother now hatches Burrow Rollers.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

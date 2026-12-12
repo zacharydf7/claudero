@@ -350,3 +350,12 @@ Body:
       bonus bHit,10;
       bonus bFlee,10;
       bonus2 bAddRace,RC_Insect,10;
+  - Combos:
+      - Combo:
+          - Burrow_Roller_Card
+          - Hive_Drone_Card
+          - Hive_Soldier_Card
+    Script: |
+      bonus bDef,5;
+      bonus bAtkRate,5;
+      bonus2 bSubRace,RC_Insect,10;

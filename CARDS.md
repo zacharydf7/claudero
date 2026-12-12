@@ -612,6 +612,13 @@ Sunscorch Flats, and the other acts follow.
 | Scythe Matriarch | Chittering Canyon | Headgear | DEX +3; Critical damage +15% |
 | Chirring Elder | Chittering Canyon | Footgear | AGI +4; FLEE +8; Max HP +5% |
 | Canyon Chimera | Chittering Canyon | Weapon | ATK +20; Damage against Insect monsters +20%; 10% chance to cast Fire Ball level 5 on attack |
+| Burrow Roller | The Burrow | Armor | DEF +4; VIT +2; Damage taken from Insect monsters -10% |
+| Hive Drone | The Burrow | Accessory | AGI +2; HIT +8; ASPD +2% |
+| Brood Pupa | The Burrow | Headgear | VIT +2; Max HP +5%; HP recovery +10% |
+| Glowback Beetle (chase) | The Burrow | Garment | Immune to Blind; INT +3; Damage taken from Fire attacks -15% |
+| Chitin Thief | The Burrow | Footgear | AGI +2; LUK +3; FLEE +8 |
+| Hive Soldier | The Burrow | Weapon | Damage against Earth monsters +15%; ATK +10 |
+| Ironclaw Scorpion (chase) | The Burrow | Armor | STR +3; VIT +3; DEF +5; Damage taken from Insect monsters -10% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -630,6 +637,7 @@ cards and the bonus.
 | Desert Walker | Sunscorch Flats | Dune Crawler, Sunscale Lizard, Dust Devil | Movement speed +10%, damage taken from Fire and Earth attacks -10% |
 | Rites of the Embalmer | Embalmer's Crypt | Embalmer's Acolyte, Sun Priest, Bound Servant | Cast time -10%, SP cost -10%, INT +2 |
 | Canyon Hunter | Chittering Canyon | Canyon Chitterer, Cliff Hornet, Shellback Beetle | HIT +10, FLEE +10, damage against Insect monsters +10% |
+| Hive Guard | The Burrow | Burrow Roller, Hive Drone, Hive Soldier | DEF +5, ATK +5%, damage taken from Insect monsters -10% |
 
 ## Next
 

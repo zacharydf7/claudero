@@ -1743,3 +1743,10 @@
 4909#Matriarch's#
 4910#Elder's#
 4911#Chimeric#
+4912#Rolling#
+4913#Droning#
+4914#Cocooned#
+4915#Glowing#
+4916#Thieving#
+4917#Soldierly#
+4918#Ironclad#
