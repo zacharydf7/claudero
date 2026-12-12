@@ -981,3 +981,10 @@ Body:
     Sprite: ACIDUS
   - Mob: A5_ROOST_TYRANT
     Sprite: MUTANT_DRAGON
+  # The monsters of the Allfather's Temple (mob_db.yml).
+  - Mob: A5_RUNEBLADE
+    Sprite: EXECUTIONER
+  - Mob: A5_TEMPLE_HERALD
+    Sprite: ARCHANGELING
+  - Mob: A5_GREEDWOLF
+    Sprite: ATROCE

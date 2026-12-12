@@ -21806,4 +21806,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32132] = {
+		unidentifiedDisplayName = "Einherjar Thrall Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "VIT +3", "DEF +2", "^2E8B57Templeguard set, with the Shieldmaiden and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Einherjar Thrall Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "VIT +3", "DEF +2", "^2E8B57Templeguard set, with the Shieldmaiden and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32133] = {
+		unidentifiedDisplayName = "Shieldmaiden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Demon monsters -15%", "DEF +2", "Max HP +5%", "^2E8B57Templeguard set, with the Einherjar Thrall and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shieldmaiden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Demon monsters -15%", "DEF +2", "Max HP +5%", "^2E8B57Templeguard set, with the Einherjar Thrall and Storm Spirit Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32134] = {
+		unidentifiedDisplayName = "Storm Spirit Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Wind attacks -15%", "Flee +6", "AGI +2", "ASPD +3%", "^2E8B57Templeguard set, with the Einherjar Thrall and Shieldmaiden Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Storm Spirit Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Wind attacks -15%", "Flee +6", "AGI +2", "ASPD +3%", "^2E8B57Templeguard set, with the Einherjar Thrall and Shieldmaiden Cards: Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32135] = {
+		unidentifiedDisplayName = "Valkyrie Sentinel Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Angel monsters -10%", "MDEF +5", "INT +2", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Valkyrie Sentinel Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Angel monsters -10%", "MDEF +5", "INT +2", "Max SP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32136] = {
+		unidentifiedDisplayName = "Runeblade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Critical +5", "ATK +10", "ASPD +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Runeblade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Critical +5", "ATK +10", "ASPD +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32137] = {
+		unidentifiedDisplayName = "Temple Herald Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max SP +8%", "INT +2", "DEX +2", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Temple Herald Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max SP +8%", "INT +2", "DEX +2", "Max HP +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32138] = {
+		unidentifiedDisplayName = "Greedwolf Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Angel monsters +15%", "Damage against medium monsters +10%", "STR +2", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Greedwolf Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Angel monsters +15%", "Damage against medium monsters +10%", "STR +2", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

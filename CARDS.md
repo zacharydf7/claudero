@@ -831,6 +831,13 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Roost Wyrmling | Wyrm's Roost | Footgear | Max HP +6%; AGI +2; VIT +2; Flee +6 |
 | Goldscale Drake | Wyrm's Roost | Shield | Damage taken from Dragon monsters -15%; DEF +2; Max HP +5% |
 | Roost Tyrant (chase) | Wyrm's Roost | Weapon | Damage against Dragon monsters +15%; Damage against large monsters +10%; STR +2; ATK +15 |
+| Einherjar Thrall | Allfather's Temple | Armor | Max HP +6%; VIT +3; DEF +2 |
+| Shieldmaiden | Allfather's Temple | Shield | Damage taken from Demon monsters -15%; DEF +2; Max HP +5% |
+| Storm Spirit | Allfather's Temple | Garment | Damage taken from Wind attacks -15%; Flee +6; AGI +2; ASPD +3% |
+| Valkyrie Sentinel | Allfather's Temple | Headgear | Damage taken from Angel monsters -10%; MDEF +5; INT +2; Max SP +6% |
+| Runeblade | Allfather's Temple | Accessory | STR +3; Critical +5; ATK +10; ASPD +3% |
+| Temple Herald | Allfather's Temple | Footgear | Max SP +8%; INT +2; DEX +2; Max HP +4% |
+| Greedwolf (chase) | Allfather's Temple | Weapon | Damage against Angel monsters +15%; Damage against medium monsters +10%; STR +2; ATK +15 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -876,6 +883,7 @@ cards and the bonus.
 | Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
 | Rimebound | Rimeholt | Frost Troll, Hoarfrost Wraith, Rime Giant | Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Roostbound | Wyrm's Roost | Roost Drake, Venom Wyrm, Roost Wyrmling | Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10% |
+| Templeguard | Allfather's Temple | Einherjar Thrall, Shieldmaiden, Storm Spirit | Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10% |
 
 ## Next
 

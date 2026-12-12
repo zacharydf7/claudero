@@ -593,3 +593,12 @@ Body:
       bonus2 bSubRace,RC_Dragon,10;
       bonus bMaxHPrate,5;
       bonus2 bAddRace,RC_Dragon,10;
+  - Combos:
+      - Combo:
+          - Einherjar_Thrall_Card
+          - Shieldmaiden_Card
+          - Storm_Spirit_Card
+    Script: |
+      bonus2 bSubRace,RC_Demon,10;
+      bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Angel,10;

@@ -4414,7 +4414,7 @@ Body:
     Element: Dark
     ElementLevel: 3
     WalkSpeed: 150
-    AttackDelay: 480
+    AttackDelay: 1000
     AttackMotion: 576
     ClientAttackMotion: 192
     DamageMotion: 432
@@ -4432,7 +4432,7 @@ Body:
         Rate: 10
       - Item: Elunium_Stone
         Rate: 500
-      - Item: Frus_Card
+      - Item: Einherjar_Thrall_Card
         Rate: 1
         StealProtected: true
   - Id: 31043
@@ -4480,7 +4480,7 @@ Body:
         Rate: 500
       - Item: Blood_Tears
         Rate: 5
-      - Item: Skogul_Card
+      - Item: Shieldmaiden_Card
         Rate: 1
         StealProtected: true
   - Id: 31044
@@ -4508,7 +4508,7 @@ Body:
     Element: Wind
     ElementLevel: 3
     WalkSpeed: 250
-    AttackDelay: 672
+    AttackDelay: 1000
     AttackMotion: 780
     ClientAttackMotion: 360
     DamageMotion: 480
@@ -4528,7 +4528,7 @@ Body:
         Rate: 100
       - Item: Odin's_Blessing
         Rate: 100
-      - Item: Skeggiold_Card
+      - Item: Storm_Spirit_Card
         Rate: 1
         StealProtected: true
   - Id: 31045
@@ -4556,7 +4556,7 @@ Body:
     Element: Holy
     ElementLevel: 3
     WalkSpeed: 150
-    AttackDelay: 576
+    AttackDelay: 1000
     AttackMotion: 576
     ClientAttackMotion: 504
     DamageMotion: 480
@@ -4568,6 +4568,9 @@ Body:
         Rate: 50
       - Item: Valkyrja's_Shield
         Rate: 100
+      - Item: Valkyrie_Sentinel_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31046
     AegisName: A5_EINHERJAR_KNIGHT
     Name: Einherjar Knight
@@ -19434,5 +19437,141 @@ Body:
       - Item: Tyrant_Scale
         Rate: 3000
       - Item: Roost_Tyrant_Card
+        Rate: 1
+        StealProtected: true
+  # The Allfather's Temple (npc/custom/act5.txt): its own monsters for levels 92 to 96, runeblades on the
+  # first and second floors and temple heralds on the second and third, with a rarer greedwolf on the third
+  # (mob_avail.yml, mob_skill_db.txt), each with its own card. Einherjar Thralls, Shieldmaidens, Storm
+  # Spirits and Valkyrie Sentinels stay.
+  - Id: 31392
+    AegisName: A5_RUNEBLADE
+    Name: Runeblade
+    Level: 92
+    Hp: 64000
+    BaseExp: 35200
+    JobExp: 23040
+    Attack: 2100
+    Attack2: 2800
+    Defense: 40
+    MagicDefense: 35
+    Str: 95
+    Agi: 85
+    Vit: 70
+    Int: 40
+    Dex: 95
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Phlogopite
+        Rate: 3000
+      - Item: Steel
+        Rate: 1200
+      - Item: Oridecon
+        Rate: 300
+      - Item: Ring_Pommel_Saber_
+        Rate: 40
+      - Item: Bloody_Edge
+        Rate: 3
+      - Item: Runeblade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31393
+    AegisName: A5_TEMPLE_HERALD
+    Name: Temple Herald
+    Level: 94
+    Hp: 72000
+    BaseExp: 39600
+    JobExp: 25920
+    Attack: 2150
+    Attack2: 2950
+    Defense: 45
+    MagicDefense: 40
+    Str: 85
+    Agi: 75
+    Vit: 80
+    Int: 80
+    Dex: 95
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 312
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Leaf_Of_Yggdrasil
+        Rate: 1800
+      - Item: Agate
+        Rate: 1500
+      - Item: Turquoise
+        Rate: 1500
+      - Item: Seed_Of_Yggdrasil
+        Rate: 150
+      - Item: Angelic_Chain
+        Rate: 5
+      - Item: Temple_Herald_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31394
+    AegisName: A5_GREEDWOLF
+    Name: Greedwolf
+    Level: 96
+    Hp: 88000
+    BaseExp: 48400
+    JobExp: 31680
+    Attack: 2400
+    Attack2: 3200
+    Defense: 40
+    MagicDefense: 35
+    Str: 100
+    Agi: 90
+    Vit: 80
+    Int: 50
+    Dex: 100
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 240
+    Ai: 04
+    Drops:
+      - Item: Bloody_Rune
+        Rate: 3000
+      - Item: Yggdrasilberry
+        Rate: 500
+      - Item: Old_Violet_Box
+        Rate: 200
+      - Item: Seed_Of_Yggdrasil
+        Rate: 300
+      - Item: Ulle_Cap
+        Rate: 10
+      - Item: Greedwolf_Card
         Rate: 1
         StealProtected: true

@@ -831,6 +831,16 @@ to the next, so a new player always knows where to go and never has to look up a
   Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these monsters dropped before still drop in
   the rifts. The Roost's own monsters also drop Hatchling Teeth, Goldscale Pearls and Tyrant Scales, which Arrow
   Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows.
+- The Allfather's Temple (levels 92 to 96) keeps its Einherjar Thralls, Shieldmaidens, Storm Spirits and Valkyrie
+  Sentinels, and has monsters of its own besides. The Thrall, Shieldmaiden and Storm Spirit cards are now their own, and
+  the Sentinels, which dropped no card before, now drop one. Thralls strike with shadow and cast Bowling Bash,
+  Shieldmaidens strike with shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion,
+  and Sentinels strike with holy power and cast Holy Cross; Thralls, Storm Spirits and Sentinels now attack about once a
+  second, less often than before. Runeblades strike with shadow and slash hard on the first and second floors, and
+  Temple Heralds cast Holy Light and heal themselves on the second and third. Greedwolves spawn in smaller numbers on
+  the third floor and drop the Temple's chase card; they drain blood and stun. The Thrall, Shieldmaiden and Storm Spirit
+  cards make the Templeguard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in the
+  rifts.
 
 ## Events
 

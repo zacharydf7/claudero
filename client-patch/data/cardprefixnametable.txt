@@ -1962,3 +1962,10 @@
 32129#Hatchling#
 32130#Goldhide#
 32131#Tyrannical#
+32132#Oathsworn#
+32133#Shieldwall#
+32134#Tempestuous#
+32135#Watchful#
+32136#Runed#
+32137#Heralding#
+32138#Ravenous#
