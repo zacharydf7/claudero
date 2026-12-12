@@ -33,15 +33,22 @@ xm_fild01	mapflag	loadevent
 xm_toy01	mapflag	loadevent
 xm_toy02	mapflag	loadevent
 
-// Shows each event area's name and levels on entry, as Acts does for the act maps (acts.txt).
+// Shows each event area's name and levels on entry, as Acts does for the act maps (acts.txt). The event uses act
+// slot 6 so the waypoint stones in acts.txt work here too. $@Acts stays 5, so Acts skips these maps: it doesn't show
+// a second banner or set a save point, and Lutie isn't offered as a camp ride.
 -	script	Christmas	-1,{
 	end;
 
 OnInit:
-	setarray .Maps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
-	setarray .Names$, "Lutie", "Lutie Snowfield", "Toy Factory F1", "Toy Factory F2";
-	setarray .MinLevel, 0, 40, 43, 46;
-	setarray .MaxLevel, 0, 44, 46, 50;
+	setarray $@A6Maps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
+	setarray $@A6Names$, "Lutie", "Lutie Snowfield", "Toy Factory F1", "Toy Factory F2";
+	setarray $@A6MinLevel, 0, 40, 43, 46;
+	setarray $@A6MaxLevel, 0, 44, 46, 50;
+	// Waypoints, in the order of their bits in #A6Waypoints (new ones go at the end): the map and where travel
+	// lands, next to its stone.
+	setarray $@A6WaypointMaps$, "xm_town", "xm_fild01", "xm_toy01", "xm_toy02";
+	setarray $@A6WaypointX, 146, 82, 207, 133;
+	setarray $@A6WaypointY, 125, 243, 21, 125;
 	end;
 
 OnPCLoadMapEvent:
@@ -49,14 +56,19 @@ OnPCLoadMapEvent:
 	if (.@map$ == @xmas_area$)
 		end;
 	@xmas_area$ = .@map$;
-	.@i = inarray(.Maps$, .@map$);
+	.@i = inarray($@A6Maps$, .@map$);
 	if (.@i < 0)
 		end;
-	.@levels$ = .MinLevel[.@i] ? "  (Level " + .MinLevel[.@i] + "-" + .MaxLevel[.@i] + ")" : "";
-	announce .Names$[.@i] + .@levels$, bc_self, 0xFFE070;
-	callfunc "F_AreaPower", .MinLevel[.@i], .MaxLevel[.@i];
+	announce $@A6Names$[.@i] + callfunc("F_ActLevels", 6, .@i), bc_self, 0xFFE070;
+	callfunc "F_AreaPower", $@A6MinLevel[.@i], $@A6MaxLevel[.@i];
 	end;
 }
+
+// Waypoint stones (acts.txt): Waypoint#500 is the event's bit 0, Lutie.
+xm_town,146,128,4	duplicate(Waypoint)	Waypoint#500	1_JOURNEY_STONE_F,3,3
+xm_fild01,82,246,4	duplicate(Waypoint)	Waypoint#501	1_JOURNEY_STONE_F,3,3
+xm_toy01,207,18,4	duplicate(Waypoint)	Waypoint#502	1_JOURNEY_STONE_D,3,3
+xm_toy02,133,128,4	duplicate(Waypoint)	Waypoint#503	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // Each warp sits where the original map's own warp was. The Snowfield's south road to Aldebaran gets none.

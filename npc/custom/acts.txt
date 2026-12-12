@@ -134,7 +134,7 @@ function	script	F_ActLevels	{
 	.@act = .@id / 100 + 1;
 	.@n = callfunc("F_Waypoints", .@act, .@id, .@to, .@menu$);
 	if (!.@n) {
-		mes "You haven't found any other waypoints in this act yet.";
+		mes "You haven't found any other waypoints in this region yet.";
 		close;
 	}
 	mes "Where to?";
@@ -154,7 +154,7 @@ OnTouch:
 	if (getd("#A" + (.@id / 100 + 1) + "Waypoints") & 1 << .@id % 100)
 		end;
 	callsub S_Discover, .@id;
-	dispbottom "Waypoint discovered: you can now travel here from any waypoint in this act.";
+	dispbottom "Waypoint discovered: you can now travel here from any waypoint in this region.";
 	specialeffect2 EF_ANGEL2;
 	end;
 

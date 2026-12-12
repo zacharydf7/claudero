@@ -30,7 +30,7 @@ _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/stars_maps.txt'
 PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|duplicate\([^)]*\)|shop|cashshop)\t')
-# Lutie's maps (npc/custom/christmas.txt), with where its warps from town land, in place of a waypoint.
+# Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
 FIELDS = ('fild', 'shore', 'isle')                    # every other area is a dungeon floor, with two chests

@@ -645,8 +645,10 @@ to the next, so a new player always knows where to go and never has to look up a
 
 - Christmas runs through December for levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie,
   where Santa Claus gives four quests: the Present Thieves in the snowfield, the Jacks-in-the-Box of the Toy Factory,
-  the Blizzard Knight and Krampus. Every event monster drops candy canes, which Santa trades for costume hats, Christmas
-  Presents and the event's uniques, and he hands out a daily present. Krampus drops his Bell, a unique, and always two
+  the Blizzard Knight and Krampus. Lutie, the snowfield and both Toy Factory floors have waypoint stones like the acts':
+  once found, each one can be reached from the others. Every event monster drops candy canes, which Santa trades for
+  costume hats, Christmas Presents and the event's uniques, and he hands out a daily present. Krampus drops his Bell,
+  a unique, and always two
   of his Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
   beating Krampus. Two rare monsters, tougher than the regulars but not bosses, come back every 30 minutes: the Wicked
   Snowman on the snowfield, which freezes its prey and calls Snowdrop Jellies at half HP, and the Patchwork Bear on the
