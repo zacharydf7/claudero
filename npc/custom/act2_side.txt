@@ -40,6 +40,8 @@ a2_fild01,46,242,1	script	Well Digger	4_M_DSTMAN,{
 		delitem 1034, 15;	// Blue Hair
 		completequest 92001;
 		mes "That'll keep the water clear for a season. Take these. Out here, a full flask is worth more than gold.";
+		mes "^0000FF(The well's water stays with you: Max HP +3% for good.)^000000";
+		recalculatestat;
 		getexp 10000, 7000;
 		Zeny += 5000;
 		getitem 60011, 10;	// Medium Health Potion

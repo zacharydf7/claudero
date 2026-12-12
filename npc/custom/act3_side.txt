@@ -479,6 +479,8 @@ a3_dun03,170,30,4	script	Reliquary	4_TREASURE_BOX,{
 	}
 	completequest 93008;
 	mes "The seal gives with a sound like a breaking wave. Inside lies the order's last treasure.";
+	mes "^0000FF(The hymns stay with you: you gain 5 stat points.)^000000";
+	callfunc "F_QuestPoints";
 	callfunc "F_QuestReward", 93008, 64, 72;
 	getexp 450000, 300000;
 	Zeny += 40000;

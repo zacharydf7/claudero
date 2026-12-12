@@ -299,6 +299,8 @@ a4_camp,182,177,4	script	Lamplighter	4_M_03,{
 		completequest 94007;
 		mes "I can see the road from here, lit end to end! The caravans will pay for that. Here's your share, and " +
 			"two Socket Shards from the lantern fund.";
+		mes "^0000FF(The lanterns' light stays with you: Max SP +3% for good.)^000000";
+		recalculatestat;
 		getexp 1100000, 770000;
 		Zeny += 100000;
 		getitem 60008, 2;	// Socket Shard

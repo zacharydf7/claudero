@@ -233,6 +233,11 @@ to the next, so a new player always knows where to go and never has to look up a
 - @act shows how far a player has come in the act they're in, or in the act they name: its waypoints, its map stars,
   the monsters of its areas that live in no other act's areas (discovered and mastered), its act quests and its side
   quests, with an overall percentage complete.
+- One side quest in each act gives a permanent reward on top of its own, like Diablo 2's Lam Esen's Tome and Golden
+  Bird: The Herbalist's Satchel (Act 1) 2 stat points, The Silted Well (Act 2) Max HP +3%, The Drowned Hymns (Act 3)
+  5 stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all stats +1. They last
+  through job changes and rebirth. A character who finished one of these quests before it had a permanent reward
+  gets the reward at its next login (npc/custom/boons.txt).
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

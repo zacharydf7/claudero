@@ -113,6 +113,8 @@ a1_fild02,368,206,6	script	Herbalist	2_M_ALCHE,{
 		delitem 7033, 10;	// Poison Spore
 		completequest 91002;
 		mes "Perfect specimens! Take these, brewed this morning, and a couple of shards I've no use for.";
+		mes "^0000FF(You gain 2 stat points.)^000000";
+		callfunc "F_QuestPoints";
 		getexp 1200, 800;
 		Zeny += 1000;
 		getitem 60013, 10;	// Mana Potion

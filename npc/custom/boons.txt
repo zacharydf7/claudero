@@ -1,0 +1,53 @@
+//===== Quest boons ==========================================
+//= Permanent rewards from one side quest in each act, like Diablo 2's Lam Esen's Tome and Golden Bird: The
+//= Herbalist's Satchel (Act 1) gives 2 stat points, The Silted Well (Act 2) Max HP +3%, The Drowned Hymns (Act 3) 5
+//= stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all stats +1.
+//= OnPCStatCalcEvent applies the Max HP, Max SP and all-stats bonuses of the finished quests, so they last through job
+//= changes and rebirth.
+//= QuestStatPoints holds the stat points already given: F_QuestPoints adds whatever the finished quests owe beyond
+//= that, just after login (so characters who finished a quest before it gave points get them) and when a quest is
+//= handed in.
+//= Rebirth and the Baby change reset stat points (jobmaster.txt), so they call F_QuestRebirth, which gives back the
+//= quests' stat points.
+//============================================================
+
+// callfunc "F_QuestPoints": gives the stat points the attached character's finished quests owe it.
+function	script	F_QuestPoints	{
+	.@due = 2 * (checkquest(91002) == 2) + 5 * (checkquest(93008) == 2);
+	if (.@due > QuestStatPoints) {
+		StatusPoint += .@due - QuestStatPoints;
+		QuestStatPoints = .@due;
+	}
+	return;
+}
+
+// callfunc "F_QuestRebirth": after rebirth or the Baby change resets stat points, gives back the ones the
+// finished quests gave.
+function	script	F_QuestRebirth	{
+	QuestStatPoints = 0;
+	callfunc "F_QuestPoints";
+	return;
+}
+
+-	script	QuestBoons	-1,{
+// The quest log can arrive after the login event and after the first stat calculation, so this waits a second for
+// it, then gives any stat points owed and recalculates.
+OnPCLoginEvent:
+	addtimer 1000, strnpcinfo(3) + "::OnQuestCheck";
+	end;
+
+OnQuestCheck:
+	callfunc "F_QuestPoints";
+	if (checkquest(92001) == 2 || checkquest(94007) == 2 || checkquest(95008) == 2)
+		recalculatestat;
+	end;
+
+OnPCStatCalcEvent:
+	if (checkquest(92001) == 2)
+		bonus bMaxHPrate, 3;
+	if (checkquest(94007) == 2)
+		bonus bMaxSPrate, 3;
+	if (checkquest(95008) == 2)
+		bonus bAllStats, 1;
+	end;
+}

@@ -353,12 +353,15 @@ function	Job_Change	{
 	if (.@to_cls == Job_Novice_High && .LastJob)
 		lastJob = Class; // Saves the lastJob for rebirth
 	jobchange .@to_cls;
-	if (.@to_cls == Job_Novice_High)
+	// Rebirth and the Baby change reset stat points, so F_QuestRebirth (boons.txt) gives back the ones quests gave.
+	if (.@to_cls == Job_Novice_High) {
 		resetlvl(1);
-	else if (.@to_cls == Job_Baby) {
+		callfunc "F_QuestRebirth";
+	} else if (.@to_cls == Job_Baby) {
 		resetstatus;
 		resetskill;
 		set SkillPoint,0;
+		callfunc "F_QuestRebirth";
 	}
 	specialeffect2 EF_ANGEL2;
 	specialeffect2 EF_ELECTRIC;

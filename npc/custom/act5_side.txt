@@ -507,6 +507,8 @@ a5_dun04,44,32,4	script	Allfather's Hoard	4_TREASURE_BOX,{
 	}
 	completequest 95008;
 	mes "\"You know my story.\" The lid lifts, and inside lies a piece of the Allfather's own hoard.";
+	mes "^0000FF(The Allfather's wisdom stays with you: all stats +1 for good.)^000000";
+	recalculatestat;
 	callfunc "F_QuestReward", 95008, 90, 99;
 	getexp 10000000, 7000000;
 	Zeny += 200000;
