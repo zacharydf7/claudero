@@ -158,7 +158,8 @@ random, so gear keeps improving between drops and there's a reason to keep every
   range (20%), every bonus rerolled (10%) or a curse (10%). Its line takes the item's fifth bonus slot, shows in the
   item's bonuses as "Corrupted", and no shard changes a corrupted item again.
 - Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
-  gear with 1 bonus), green for rarer ones and red for the rarest.
+  gear with 1 bonus), green for rarer ones and red for the rarest. Tempering Stones show the same colors by rarity:
+  blue for Rough and plain, green for Fine and Flawless, and red for Divine.
 - One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, card fusion
   and trading shards for Marks. Shard crafting works on equipped items for now; a proper item window can come
   later.

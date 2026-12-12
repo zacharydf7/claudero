@@ -2401,6 +2401,7 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+      DropEffect: BLUE_PILLAR
     Trade:
       NoSell: true
   - Id: 60052
@@ -2411,6 +2412,7 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+      DropEffect: BLUE_PILLAR
     Trade:
       NoSell: true
   - Id: 60053
@@ -2421,6 +2423,7 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60054
@@ -2431,6 +2434,7 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60055
@@ -2441,6 +2445,7 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60056
