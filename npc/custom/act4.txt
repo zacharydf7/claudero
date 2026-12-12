@@ -90,6 +90,15 @@ OnTouch:
 	callfunc "F_ActGate", 4, "a4_dun04", 284, 95;
 	end;
 }
+// Signs at both ends, so the gate's portals read as the way to and from camp.
+a4_dun04,283,93,4	script	To Lanternhold#a4	2_BOARD1,{
+	mes "^777777Through the back door: Lanternhold, the camp.^000000";
+	close;
+}
+a4_camp,300,85,4	script	To the Pale Throne#a4	2_BOARD1,{
+	mes "^777777East: the Pale Throne, by its back door.^000000";
+	close;
+}
 
 // The ferry between the Weeping Fields and the Nameless Shore, over a river no one else can see.
 -	script	Ferryman of the Dead	-1,{

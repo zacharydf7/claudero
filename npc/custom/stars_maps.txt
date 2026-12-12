@@ -183,7 +183,7 @@ function	script	F_StarData	{
 	$@StarRegion[28] = 3; $@StarHunt[28] = 500; $@StarTier[28] = 2;
 	$@StarMobs$[28] = " 31302 31303 31304 31305 31306 31307 31308 31309 ";
 	$@StarChests[28] = 1;
-	setarray $@StarSpotX[224], 338, 40, 82, 274; setarray $@StarSpotY[224], 259, 69, 287, 41; $@StarSpots[56] = 4;
+	setarray $@StarSpotX[224], 334, 40, 172, 292; setarray $@StarSpotY[224], 240, 69, 350, 37; $@StarSpots[56] = 4;
 	$@StarMaps$[29] = "a3_cove"; $@StarNames$[29] = "Smugglers' Cove";
 	$@StarRegion[29] = 3; $@StarHunt[29] = 500; $@StarTier[29] = 2;
 	$@StarMobs$[29] = " 31016 31017 31310 31311 31312 31313 31314 31315 31316 31317 ";
@@ -280,7 +280,7 @@ function	script	F_StarData	{
 	$@StarMobs$[44] = " 1370 1268 1219 ";
 	$@StarBosses$[44] = " 31033 ";
 	$@StarChests[44] = 2;
-	setarray $@StarSpotX[352], 279, 132, 104, 169; setarray $@StarSpotY[352], 88, 268, 46, 141; $@StarSpots[88] = 4;
+	setarray $@StarSpotX[352], 280, 132, 104, 169; setarray $@StarSpotY[352], 86, 268, 46, 141; $@StarSpots[88] = 4;
 	setarray $@StarSpotX[356], 197, 217, 154; setarray $@StarSpotY[356], 40, 97, 18; $@StarSpots[89] = 3;
 	$@StarMaps$[45] = "a5_fild01"; $@StarNames$[45] = "Windscar Heights";
 	$@StarRegion[45] = 5; $@StarHunt[45] = 500; $@StarTier[45] = 3;
@@ -421,7 +421,7 @@ a3_fild03,113,358,0	duplicate(StarChest)	Treasure Chest#a3_fild03_0	1324,8,8
 a3_nest,143,41,0	duplicate(StarChest)	Treasure Chest#a3_nest_0	1324,8,8
 a3_nest,64,38,0	duplicate(StarChest)	Treasure Chest#a3_nest_1	1324,8,8
 a3_fild04,237,42,0	duplicate(StarChest)	Treasure Chest#a3_fild04_0	1324,8,8
-a3_fild05,338,259,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
+a3_fild05,334,240,0	duplicate(StarChest)	Treasure Chest#a3_fild05_0	1324,8,8
 a3_cove,53,263,0	duplicate(StarChest)	Treasure Chest#a3_cove_0	1324,8,8
 a3_cove,154,204,0	duplicate(StarChest)	Treasure Chest#a3_cove_1	1324,8,8
 a3_isle,145,241,0	duplicate(StarChest)	Treasure Chest#a3_isle_0	1324,8,8
@@ -448,7 +448,7 @@ a4_dun02,121,118,0	duplicate(StarChest)	Treasure Chest#a4_dun02_0	1324,8,8
 a4_dun02,47,160,0	duplicate(StarChest)	Treasure Chest#a4_dun02_1	1324,8,8
 a4_dun03,80,264,0	duplicate(StarChest)	Treasure Chest#a4_dun03_0	1324,8,8
 a4_dun03,25,229,0	duplicate(StarChest)	Treasure Chest#a4_dun03_1	1324,8,8
-a4_dun04,279,88,0	duplicate(StarChest)	Treasure Chest#a4_dun04_0	1324,8,8
+a4_dun04,280,86,0	duplicate(StarChest)	Treasure Chest#a4_dun04_0	1324,8,8
 a4_dun04,197,40,0	duplicate(StarChest)	Treasure Chest#a4_dun04_1	1324,8,8
 a5_fild01,144,53,0	duplicate(StarChest)	Treasure Chest#a5_fild01_0	1324,8,8
 a5_fild02,73,271,0	duplicate(StarChest)	Treasure Chest#a5_fild02_0	1324,8,8

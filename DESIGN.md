@@ -240,8 +240,9 @@ to the next, so a new player always knows where to go and never has to look up a
   gets the reward at its next login (npc/custom/boons.txt).
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage too, so players don't have to carry
   materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits and Santa's
-  Workshop Elf, and the trades of the Woods Hermit, Santa and the Star Atlas. They take from the inventory first, then
-  from storage. Every new hand-in works the same way (npc/custom/fetch.txt).
+  Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the Artisan and the
+  Refiners, and the Artisan's trade of shards for Marks. They take from the inventory first, then from storage. Every
+  new hand-in works the same way (npc/custom/fetch.txt).
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

@@ -29,7 +29,7 @@ BONUS = {
 }
 # bonus2 <type>,<target>,<value>: power per point, by target where it matters.
 BONUS2 = {
-    # RC_Player_Human repeats RC_DemiHuman for renewal's player race, so it counts nothing here.
+    # RC_Player_Human repeats RC_DemiHuman for players, whose race it is, so it counts nothing here.
     'bAddRace': {'RC_All': 5, 'RC_Player_Human': 0, '*': 1.5},
     'bSubRace': {'RC_All': 4, 'RC_Player_Human': 0, '*': 1.2},
     'bAddEle': {'Ele_All': 5, '*': 1.5}, 'bSubEle': {'Ele_All': 4, 'Ele_Neutral': 3, '*': 1.2},

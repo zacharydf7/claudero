@@ -79,6 +79,15 @@ OnTouch:
 	callfunc "F_ActGate", 5, "a5_dun04", 48, 83;
 	end;
 }
+// Signs at both ends, so the gate's portals read as the way to and from camp.
+a5_dun04,44,87,4	script	To Skyreach#a5	2_BOARD1,{
+	mes "^777777Through the back door: Skyreach, the camp.^000000";
+	close;
+}
+a5_camp,88,237,4	script	To the Hall of the Slain#a5	2_BOARD1,{
+	mes "^777777North: the Hall of the Slain, by its back door.^000000";
+	close;
+}
 
 //===== Spawns ===============================================
 // The act's own monsters and bosses are in db/import/mob_db.yml. Stormwing also comes down for a player on her quest

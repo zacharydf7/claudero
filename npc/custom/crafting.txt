@@ -396,7 +396,7 @@ function	script	F_DustTrade	{
 	.@dust = 60006;	// Shard Dust
 	.@count = getarraysize(getarg(1));
 	mes .@npc$;
-	mes "You have " + countitem(.@dust) + " Shard Dust. Which " + getarg(3) + " do you want?";
+	mes "You have " + F_Have(.@dust) + " Shard Dust. Which " + getarg(3) + " do you want?";
 	next;
 	for (.@i = 0; .@i < .@count; .@i++)
 		.@menu$ += getitemname(getelementofarray(getarg(1), .@i)) + " - " + getelementofarray(getarg(2), .@i) + " dust:";
@@ -405,10 +405,10 @@ function	script	F_DustTrade	{
 		close;
 	.@item = getelementofarray(getarg(1), .@choice);
 	.@price = getelementofarray(getarg(2), .@choice);
-	.@most = countitem(.@dust) / .@price;
+	.@most = F_Have(.@dust) / .@price;
 	if (.@most == 0) {
 		mes .@npc$;
-		mes "One " + getitemname(.@item) + " costs " + .@price + " Shard Dust, and you have " + countitem(.@dust) + ".";
+		mes "One " + getitemname(.@item) + " costs " + .@price + " Shard Dust, and you have " + F_Have(.@dust) + ".";
 		close;
 	}
 	mes .@npc$;
@@ -421,7 +421,7 @@ function	script	F_DustTrade	{
 		mes "You can't carry that many.";
 		close;
 	}
-	delitem .@dust, .@amount * .@price;
+	F_Take(.@dust, .@amount * .@price);
 	getitem .@item, .@amount;
 	mes .@npc$;
 	mes "Here you go.";

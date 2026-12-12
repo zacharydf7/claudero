@@ -12,12 +12,12 @@ OnTalk:
 	mes "You have ^0000FF" + #CASHPOINTS + "^000000 Marks.";
 	next;
 	for (.@i = 0; .@i < getarraysize(.Shards); .@i++)
-		.@menu$ += getitemname(.Shards[.@i]) + " - " + .Marks[.@i] + " Marks each (you have " + countitem(.Shards[.@i]) + "):";
+		.@menu$ += getitemname(.Shards[.@i]) + " - " + .Marks[.@i] + " Marks each (you have " + F_Have(.Shards[.@i]) + "):";
 	.@choice = select(.@menu$ + "Never mind") - 1;
 	if (.@choice == getarraysize(.Shards))
 		close;
 	.@shard = .Shards[.@choice];
-	.@have = countitem(.@shard);
+	.@have = F_Have(.@shard);
 	mes "[Artisan]";
 	if (.@have == 0) {
 		mes "You don't have any " + getitemname(.@shard) + "s.";
@@ -30,7 +30,7 @@ OnTalk:
 		mes "Come back when you've made up your mind.";
 		close;
 	}
-	delitem .@shard, .@amount;
+	F_Take(.@shard, .@amount);
 	#CASHPOINTS += .@amount * .Marks[.@choice];
 	mes "[Artisan]";
 	mes "A pleasure. Here are " + (.@amount * .Marks[.@choice]) + " Marks.";

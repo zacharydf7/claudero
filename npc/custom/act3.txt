@@ -86,6 +86,15 @@ OnTouch:
 	callfunc "F_ActGate", 3, "a3_fild05", 359, 76;
 	end;
 }
+// Signs at both ends, so the gate's portals read as the way to and from camp.
+a3_fild05,358,71,4	script	To Vinehaven#a3	2_BOARD1,{
+	mes "^777777East: Vinehaven, the camp.^000000";
+	close;
+}
+a3_camp,65,103,4	script	To Wreckers' Coast#a3	2_BOARD1,{
+	mes "^777777Southwest: Wreckers' Coast, and the ferry to the Drowned Isle.^000000";
+	close;
+}
 
 // The Drowned Temple, down from the isle to the Tyrant's throne.
 a3_isle,154,241,0	warp	a3_isle_dun01	1,1,a3_dun01,148,264

@@ -4557,6 +4557,7 @@ Body:
       bonus bBaseAtk,15;
       bonus2 bAddEff,Eff_Stone,1000;
       bonus2 bAddRace,RC_DemiHuman,15;
+      bonus2 bAddRace,RC_Player_Human,15;
   - Id: 4951
     AegisName: Royal_Guard_Card
     Name: Royal Guard Card
@@ -4571,6 +4572,7 @@ Body:
       bonus bVit,3;
       bonus bShortWeaponDamageReturn,15;
       bonus2 bSubRace,RC_DemiHuman,15;
+      bonus2 bSubRace,RC_Player_Human,15;
   - Id: 4952
     AegisName: Tomb_Champion_Card
     Name: Tomb Champion Card
@@ -5111,6 +5113,8 @@ Body:
       bonus2 bAddRace,RC_Undead,20;
       bonus2 bAddEff,Eff_Curse,1000;
       bonus bHPGainValue,30;
+      bonus bLongHPGainValue,30;
+      bonus bMagicHPGainValue,30;
   - Id: 4989
     AegisName: Wootan_Warrior_Card
     Name: Wootan Warrior Card

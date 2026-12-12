@@ -860,7 +860,7 @@ OnLastBreath:
         look=2328),
     Unique(61180, "Ironhide's War Mask", 5098, 61, [], 'Painted fresh before every raid, in colors that never fade.', [
         ('ATK +5%', 'bonus bAtkRate,5;'),
-        ('Damage against Demihuman monsters +10%',
+        ('Damage against Demi-Human monsters +10%',
          'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_DemiHuman,10;'),
         ('Attacks have a 3% chance to bring on a War Cry for 8 seconds: ATK +10% and ASPD +10%',
          'autobonus "{ bonus bAtkRate,10; bonus bAspdRate,10; }",30,8000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
@@ -964,7 +964,7 @@ OnLastBreath:
     # bosses more often, and Santa Claus gives them for his second and third quests and trades them for candy canes. The
     # Christmas album set's full and complete tiers give the cap and the ring.
     Unique(61242, 'Icicle Shiv', 1219, 44, [], 'It never melts, not even in a warm hand.', [
-        ('AGI +2, CRIT +3', 'bonus bAgi,2; bonus bCritical,3;'),
+        ('AGI +2, Critical +3', 'bonus bAgi,2; bonus bCritical,3;'),
         ('Attacks have a 5% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,500;'),
         ('Resistance to Freeze +50%', 'bonus2 bResEff,Eff_Freeze,5000;'),
     ], [(4, 1, 3), (24, 2, 4), (17, 5, 10)], exclusive=True, look=1230),
@@ -1053,7 +1053,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",3,30;'),
     ], [(6, 1, 2), (10, 2, 5), (21, 2, 4)], exclusive=True),
     Unique(61213, "Jack's Grin", 5113, 23, [], 'It grins wider when no one is looking.', [
-        ('LUK +2, CRIT +3', 'bonus bLuk,2; bonus bCritical,3;'),
+        ('LUK +2, Critical +3', 'bonus bLuk,2; bonus bCritical,3;'),
         ('Attacks have a 3% chance to cast Fire Bolt Lv 2 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",2,30;'),
     ], [(8, 1, 2), (24, 2, 4), (1, 50, 150)], exclusive=True),
     Unique(61214, 'Ghost Wolf Treads', 2404, 22, [], 'They leave no tracks, not even in the snow.', [
@@ -1102,7 +1102,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 1, 2), (1, 30, 60), (20, 1, 2)], exclusive=True),
     Unique(61221, "Cutpurse's Knife", 1201, 8, [], 'Its last owner never paid for it either.', [
         ('DEX +1, AGI +1', 'bonus bDex,1; bonus bAgi,1;'),
-        ('CRIT +3', 'bonus bCritical,3;'),
+        ('Critical +3', 'bonus bCritical,3;'),
         ('Kills have a 10% chance to pocket 10 to 30 zeny', None),
     ], [(7, 1, 2), (24, 1, 3), (17, 3, 6)], kill='if (rand(100) < 10)\n\tZeny += rand(10, 30);', exclusive=True),
     Unique(61222, 'Greenwood Bow', 1701, 10, [], 'Strung with Briar Silk, it hums when drawn.', [
@@ -1388,12 +1388,12 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
     ], [(4, 1, 2), (1, 30, 60), (22, 2, 4)], exclusive=True),
     Unique(61270, 'Mantis Claw', 1250, 41, [], 'It was still twitching when they took it.', [
-        ('AGI +2, CRIT +3', 'bonus bAgi,2; bonus bCritical,3;'),
+        ('AGI +2, Critical +3', 'bonus bAgi,2; bonus bCritical,3;'),
         ('Damage against Insect monsters +10%', 'bonus2 bAddRace,RC_Insect,10;'),
         ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
     ], [(4, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
     Unique(61271, "Matriarch's Carapace Ring", 2601, 42, [], 'Cut from the plate over her heart.', [
-        ('STR +1, DEX +1, CRIT +5', 'bonus bStr,1; bonus bDex,1; bonus bCritical,5;'),
+        ('STR +1, DEX +1, Critical +5', 'bonus bStr,1; bonus bDex,1; bonus bCritical,5;'),
         ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
         ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
     ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
@@ -1505,7 +1505,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(6, 1, 2), (2, 30, 60), (170, 2, 4)], exclusive=True),
     Unique(61291, "Date Thief's Hood", 2501, 47, [], 'It smells of dates, and none of them were paid for.', [
         ('LUK +2, Perfect Dodge +2', 'bonus bLuk,2; bonus bFlee2,2;'),
-        ('AGI +2, CRIT +3', 'bonus bAgi,2; bonus bCritical,3;'),
+        ('AGI +2, Critical +3', 'bonus bAgi,2; bonus bCritical,3;'),
         ('Attacks have a 3% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,300;'),
     ], [(8, 1, 2), (22, 3, 6), (24, 2, 4)], exclusive=True),
     Unique(61292, 'Miasma Mask', 2203, 48, [], 'Breathe through it and the swamp smells sweet.', [

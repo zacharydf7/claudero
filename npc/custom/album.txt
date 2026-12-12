@@ -215,7 +215,7 @@ OnInit:
 	callsub S_Text, "+25% resistance to Curse and Stun.", "+25% more against both, and SP recovery +30%.", "MATK +5%.";
 	callsub S_Text, "-15% damage from the Water element.",
 		"+15% Water magic and +10% damage against the Fire element.", "ATK +5%.";
-	callsub S_Text, "CRIT +5.", "+10% damage against bosses.", "CRIT +5 more and +5% more damage against bosses.";
+	callsub S_Text, "Critical +5.", "+10% damage against bosses.", "Critical +5 more and +5% more damage against bosses.";
 	callsub S_Text, "Max HP +5%.", "EXP +5% and +10% damage against Brutes and Plants.", "movement speed +5%.";
 	callsub S_Text, "Max SP +5%.", "EXP +5% and +10% damage against the Undead and Insects.", "";
 	callsub S_Text, "FLEE +10.", "EXP +5% and +10% damage against Insects and Brutes.", "immunity to Poison.";
