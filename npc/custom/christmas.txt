@@ -5,7 +5,8 @@
 //= drops for costume hats and gifts. Krampus, at the bottom of the Toy Factory, drops his Bell, a unique, and always
 //= two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a few kills. The event's quest
 //= kills count for the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts
-//= double in December.
+//= double in December. The event monsters drop materials of the event's own, which the Workshop Elf by Santa makes
+//= into treats and gear, also in December only.
 //=
 //= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
 //= the monsters are clones in db/import/mob_db.yml, each with a card of its own (db/import/item_db.yml), and the
@@ -326,5 +327,92 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		"checkquest(90501) == -1 || (checkquest(90501) == 2 && checkquest(90502) == -1) || " +
 		"(checkquest(90502) == 2 && checkquest(90503) == -1) || (checkquest(90503) == 2 && checkquest(90504) == -1)";
+	end;
+}
+
+// The Workshop Elf makes treats and gear from what the event monsters drop, in December only. Each recipe is one entry
+// in OnInit. Gear is made one piece at a time and comes identified with random bonuses (F_AddBonuses in bonuses.txt).
+xm_town,154,136,3	script	Workshop Elf#xm	4_F_KID3,{
+	mes "[Workshop Elf]";
+	if (gettime(DT_MONTH) != DECEMBER) {
+		mes "The workshop's closed, and I'm resting until next Christmas. Come back in December!";
+		close;
+	}
+	mes "Santa's busy, so the workshop's mine! Bring me what those monsters drop and I'll make you something nice.";
+	next;
+	.@count = getarraysize(.Items);
+	for (.@i = 0; .@i < .@count; .@i++)
+		.@menu$ += (.Amount[.@i] > 1 ? .Amount[.@i] + " " : "") + getitemname(.Items[.@i]) + ":";
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == .@count)
+		close;
+	explode(.@mats$, .Mats$[.@i], ",");
+	mes "[Workshop Elf]";
+	mes "That takes:";
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
+		mes "- " + .@mats$[.@m + 1] + " " + getitemname(atoi(.@mats$[.@m])) + " (you have "
+			+ countitem(atoi(.@mats$[.@m])) + ")";
+	mes "- " + callfunc("F_InsertComma", .Zeny[.@i]) + " zeny (you have " + callfunc("F_InsertComma", Zeny) + ")";
+	.@max = callsub(S_Max, .@i);
+	if (.@max == 0) {
+		mes "Come back when you have it all!";
+		close;
+	}
+	next;
+	switch (select("Make it:" + (.@max > 1 ? "Make it " + .@max + " times" : "") + ":Not now")) {
+	case 1:
+		.@times = 1;
+		break;
+	case 2:
+		.@times = .@max;
+		break;
+	default:
+		close;
+	}
+	mes "[Workshop Elf]";
+	// Checked again after the menu, since the player's items or zeny may have changed while it was open.
+	if (callsub(S_Max, .@i) < .@times) {
+		mes "You're a little short. Come back when you have it all!";
+		close;
+	}
+	if (!checkweight(.Items[.@i], .Amount[.@i] * .@times)) {
+		mes "You couldn't carry it. Lighten your pack first.";
+		close;
+	}
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
+		delitem atoi(.@mats$[.@m]), atoi(.@mats$[.@m + 1]) * .@times;
+	Zeny -= .Zeny[.@i] * .@times;
+	if (.Bonuses[.@i]) {
+		callfunc "F_AddBonuses", .Items[.@i], .@id, .@value, .Bonuses[.@i];
+		getitem3 .Items[.@i], 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+		mes "All done! Take a look at what it came out with.";
+	} else {
+		getitem .Items[.@i], .Amount[.@i] * .@times;
+		mes "All done! Merry Christmas!";
+	}
+	close;
+
+// S_Max <recipe>: how many times the attached player can pay for recipe <recipe> (at most once for gear).
+S_Max:
+	explode(.@mats$, .Mats$[getarg(0)], ",");
+	.@max = Zeny / .Zeny[getarg(0)];
+	for (.@m = 0; .@m < getarraysize(.@mats$); .@m += 2)
+		.@max = min(.@max, countitem(atoi(.@mats$[.@m])) / atoi(.@mats$[.@m + 1]));
+	return .Bonuses[getarg(0)] ? min(.@max, 1) : .@max;
+
+OnInit:
+	// Each recipe: what it makes and how many, its materials as "item,amount,item,amount,...", its zeny, and the
+	// number of random bonuses for gear (0 for treats).
+	setarray .Items, 60063, 60064, 60065, 60066, 60067, 60068;
+	setarray .Amount, 5, 5, 3, 1, 1, 1;
+	setarray .Mats$,
+		"60057,5,60062,3",	// Hot Cocoa: Frost Gel, Sugar Frosting
+		"60059,5,60062,2",	// Gingerbread Cookie: Gingerbread Crumb, Sugar Frosting
+		"60057,6,60060,2",	// Frost Tonic: Frost Gel, Yeti Fur
+		"60060,50,60058,30,60016,20",	// Elfspun Scarf: Yeti Fur, Stolen Ribbon, Candy Cane
+		"60061,50,60060,30,60016,20",	// Nutcracker Boots: Clockwork Cog, Yeti Fur, Candy Cane
+		"60062,50,60059,30,60016,20";	// Candied Holly Ring: Sugar Frosting, Gingerbread Crumb, Candy Cane
+	setarray .Zeny, 300, 300, 500, 5000, 5000, 5000;
+	setarray .Bonuses, 0, 0, 0, 2, 2, 2;
 	end;
 }

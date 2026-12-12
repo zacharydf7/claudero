@@ -411,7 +411,13 @@ to the next, so a new player always knows where to go and never has to look up a
   Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
   beating Krampus. Each event monster also drops a card of its own instead of an official one, 0.2% of the time from
   the regular monsters and 10% from the Blizzard Knight and Krampus, so all ten can be collected within the month.
-  The Blizzard Knight comes back every 10 to 15 minutes and Krampus every 15 to 20.
+  The Blizzard Knight comes back every 10 to 15 minutes and Krampus every 15 to 20. For now, the gift boxes are the only
+  official drops left on the event monsters. Besides candy canes and their cards, each drops one or two of six materials
+  of the event's own (Frost Gel, Stolen Ribbons, Gingerbread Crumbs, Yeti Fur, Clockwork Cogs and Sugar Frosting), 30%
+  to 75% of the time for each player, and now and then a treat; the two bosses drop several materials. For a little
+  zeny, the Workshop Elf by Santa makes the materials into Hot Cocoa, Gingerbread Cookies and Frost Tonics, and for 20
+  candy canes and 5,000 zeny more, into an Elfspun Scarf, Nutcracker Boots or a Candied Holly Ring, each with two random
+  bonuses. A piece of gear takes about an evening's drops.
 
 ## Direction
 

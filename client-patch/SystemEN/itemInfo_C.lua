@@ -6185,6 +6185,138 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60057] = {
+		unidentifiedDisplayName = "Frost Gel",
+		unidentifiedResourceName = "Çü±¤¾×Ã¼",
+		unidentifiedDescriptionName = { "A cold, wobbly lump of gel from a Snowdrop Jelly. It never quite melts.", "The Workshop Elf in Lutie makes Hot Cocoa and Frost Tonics with it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Frost Gel",
+		identifiedResourceName = "Çü±¤¾×Ã¼",
+		identifiedDescriptionName = { "A cold, wobbly lump of gel from a Snowdrop Jelly. It never quite melts.", "The Workshop Elf in Lutie makes Hot Cocoa and Frost Tonics with it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60058] = {
+		unidentifiedDisplayName = "Stolen Ribbon",
+		unidentifiedResourceName = "²ö",
+		unidentifiedDescriptionName = { "Red ribbon the Present Thieves tore off the presents of Lutie.", "The Workshop Elf in Lutie trims the Elfspun Scarf with it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Stolen Ribbon",
+		identifiedResourceName = "²ö",
+		identifiedDescriptionName = { "Red ribbon the Present Thieves tore off the presents of Lutie.", "The Workshop Elf in Lutie trims the Elfspun Scarf with it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60059] = {
+		unidentifiedDisplayName = "Gingerbread Crumb",
+		unidentifiedResourceName = "»ý°­»§",
+		unidentifiedDescriptionName = { "A chunk broken off a Gingerbread Man, still warm and spicy.", "The Workshop Elf in Lutie makes Gingerbread Cookies and the Candied Holly Ring with it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gingerbread Crumb",
+		identifiedResourceName = "»ý°­»§",
+		identifiedDescriptionName = { "A chunk broken off a Gingerbread Man, still warm and spicy.", "The Workshop Elf in Lutie makes Gingerbread Cookies and the Candied Holly Ring with it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60060] = {
+		unidentifiedDisplayName = "Yeti Fur",
+		unidentifiedResourceName = "¸ðÇÇ",
+		unidentifiedDescriptionName = { "A thick tuft of white fur from a Frostback Yeti.", "The Workshop Elf in Lutie makes Frost Tonics, the Elfspun Scarf and Nutcracker Boots with it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Yeti Fur",
+		identifiedResourceName = "¸ðÇÇ",
+		identifiedDescriptionName = { "A thick tuft of white fur from a Frostback Yeti.", "The Workshop Elf in Lutie makes Frost Tonics, the Elfspun Scarf and Nutcracker Boots with it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60061] = {
+		unidentifiedDisplayName = "Clockwork Cog",
+		unidentifiedResourceName = "¹ÌÁöÀÇÅé´Ï¹ÙÄû",
+		unidentifiedDescriptionName = { "A brass cog from one of the Toy Factory's wind-up toys.", "The Workshop Elf in Lutie makes Nutcracker Boots with it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Clockwork Cog",
+		identifiedResourceName = "¹ÌÁöÀÇÅé´Ï¹ÙÄû",
+		identifiedDescriptionName = { "A brass cog from one of the Toy Factory's wind-up toys.", "The Workshop Elf in Lutie makes Nutcracker Boots with it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60062] = {
+		unidentifiedDisplayName = "Sugar Frosting",
+		unidentifiedResourceName = "ÇÏ¾á»ö°¡·ç",
+		unidentifiedDescriptionName = { "Sweet white icing scraped off a Frosted Cookie.", "The Workshop Elf in Lutie makes Hot Cocoa, Gingerbread Cookies and the Candied Holly Ring with it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sugar Frosting",
+		identifiedResourceName = "ÇÏ¾á»ö°¡·ç",
+		identifiedDescriptionName = { "Sweet white icing scraped off a Frosted Cookie.", "The Workshop Elf in Lutie makes Hot Cocoa, Gingerbread Cookies and the Candied Holly Ring with it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60063] = {
+		unidentifiedDisplayName = "Hot Cocoa",
+		unidentifiedResourceName = "ÃÊÄÝ·¿µå¸µÅ©",
+		unidentifiedDescriptionName = { "A mug of hot cocoa, just the thing on a snowy day.", "Recovers ^000088300 - 400^000000 HP and ^00008840 - 60^000000 SP.", "Weight:^009900 5^000000" },
+		identifiedDisplayName = "Hot Cocoa",
+		identifiedResourceName = "ÃÊÄÝ·¿µå¸µÅ©",
+		identifiedDescriptionName = { "A mug of hot cocoa, just the thing on a snowy day.", "Recovers ^000088300 - 400^000000 HP and ^00008840 - 60^000000 SP.", "Weight:^009900 5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60064] = {
+		unidentifiedDisplayName = "Gingerbread Cookie",
+		unidentifiedResourceName = "Àß±¸¿îÄíÅ°",
+		unidentifiedDescriptionName = { "A gingerbread man with a sugar-icing smile.", "AGI and DEX +5 for 5 minutes.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gingerbread Cookie",
+		identifiedResourceName = "Àß±¸¿îÄíÅ°",
+		identifiedDescriptionName = { "A gingerbread man with a sugar-icing smile.", "AGI and DEX +5 for 5 minutes.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60065] = {
+		unidentifiedDisplayName = "Frost Tonic",
+		unidentifiedResourceName = "·¹Áö½ºÆ®_¼ö",
+		unidentifiedDescriptionName = { "A bitter blue tonic that keeps the cold out of your bones.", "For 2 minutes, prevents ^000088Freeze^000000 and reduces damage taken from the ^000088Water^000000 element by 15%.", "Weight:^009900 5^000000" },
+		identifiedDisplayName = "Frost Tonic",
+		identifiedResourceName = "·¹Áö½ºÆ®_¼ö",
+		identifiedDescriptionName = { "A bitter blue tonic that keeps the cold out of your bones.", "For 2 minutes, prevents ^000088Freeze^000000 and reduces damage taken from the ^000088Water^000000 element by 15%.", "Weight:^009900 5^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60066] = {
+		unidentifiedDisplayName = "Elfspun Scarf",
+		unidentifiedResourceName = "¸ÓÇÃ·¯",
+		unidentifiedDescriptionName = { "A soft scarf of yeti fur trimmed with ribbon, spun by the Workshop Elf in Lutie.", "Class:^6666CC Garment^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		identifiedDisplayName = "Elfspun Scarf",
+		identifiedResourceName = "¸ÓÇÃ·¯",
+		identifiedDescriptionName = { "A soft scarf of yeti fur trimmed with ribbon, spun by the Workshop Elf in Lutie.", "Class:^6666CC Garment^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[60067] = {
+		unidentifiedDisplayName = "Nutcracker Boots",
+		unidentifiedResourceName = "ºÎÃ÷",
+		unidentifiedDescriptionName = { "Shiny boots made like a toy soldier's, with fur inside and cogs in the heels.", "Class:^6666CC Footgear^000000", "Defense:^0000FF 3^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		identifiedDisplayName = "Nutcracker Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "Shiny boots made like a toy soldier's, with fur inside and cogs in the heels.", "Class:^6666CC Footgear^000000", "Defense:^0000FF 3^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[60068] = {
+		unidentifiedDisplayName = "Candied Holly Ring",
+		unidentifiedResourceName = "²É¹ÝÁö",
+		unidentifiedDescriptionName = { "A ring of candied holly leaves and gingerbread berries, iced so hard it will never go stale.", "MDEF +3", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		identifiedDisplayName = "Candied Holly Ring",
+		identifiedResourceName = "²É¹ÝÁö",
+		identifiedDescriptionName = { "A ring of candied holly leaves and gingerbread berries, iced so hard it will never go stale.", "MDEF +3", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

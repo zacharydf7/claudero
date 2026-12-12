@@ -5042,8 +5042,9 @@ Body:
       - Item: Old_Card_Album
         Rate: 100
   # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
-  # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml) and drops, plus Candy Canes, but
-  # with a card of its own (item_db.yml) in place of the original's.
+  # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml). They drop the event's own things
+  # (item_db.yml): Candy Canes, a card of their own, materials for the Workshop Elf and a few of her treats. Of the
+  # originals' drops only the gift boxes are left.
   - Id: 31056
     AegisName: XM_SNOWDROP_JELLY
     Name: Snowdrop Jelly
@@ -5077,20 +5078,10 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Garlet
-        Rate: 3200
-      - Item: Sticky_Mucus
-        Rate: 1500
-      - Item: Cold_Scroll_2_1
+      - Item: Frost_Gel
+        Rate: 2000
+      - Item: Frost_Tonic
         Rate: 100
-      - Item: Skyblue_Jewel
-        Rate: 40
-      - Item: Blue_Herb
-        Rate: 75
-      - Item: Candy
-        Rate: 350
-      - Item: Poring_Hat
-        Rate: 1
       - Item: Snowdrop_Jelly_Card
         Rate: 2
         StealProtected: true
@@ -5127,19 +5118,11 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Packing_Ribbon
-        Rate: 550
-      - Item: Packing_Paper
-        Rate: 550
-      - Item: Oridecon_Stone
-        Rate: 43
+      - Item: Stolen_Ribbon
+        Rate: 2000
+      - Item: Hot_Cocoa
+        Rate: 100
       - Item: Gift_Box
-        Rate: 10
-      - Item: Dirk_
-        Rate: 10
-      - Item: Buckler_
-        Rate: 5
-      - Item: Santa's_Hat
         Rate: 10
       - Item: Present_Thief_Card
         Rate: 2
@@ -5177,20 +5160,10 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Well_Baked_Cookie
-        Rate: 1000
-      - Item: Candy_Striper
+      - Item: Gingerbread_Crumb
+        Rate: 2000
+      - Item: Gingerbread_Cookie
         Rate: 150
-      - Item: Darkgreen_Dyestuffs
-        Rate: 1
-      - Item: Great_Chef_Orleans01
-        Rate: 50
-      - Item: Sandals_
-        Rate: 30
-      - Item: Holy_Scroll_1_3
-        Rate: 100
-      - Item: Candy
-        Rate: 320
       - Item: Gingerbread_Man_Card
         Rate: 2
         StealProtected: true
@@ -5227,20 +5200,10 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Zargon
-        Rate: 750
-      - Item: White_Herb
-        Rate: 800
-      - Item: Feather
-        Rate: 1000
-      - Item: Panda_Cap
-        Rate: 1
-      - Item: Bear's_Foot
-        Rate: 5000
-      - Item: White_Jewel
-        Rate: 30
-      - Item: Elunium_Stone
-        Rate: 90
+      - Item: Yeti_Fur
+        Rate: 2500
+      - Item: Frost_Tonic
+        Rate: 100
       - Item: Frostback_Yeti_Card
         Rate: 2
         StealProtected: true
@@ -5277,20 +5240,14 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Well_Baked_Cookie
-        Rate: 1500
-      - Item: Scarlet_Jewel
-        Rate: 45
-      - Item: Zargon
-        Rate: 200
-      - Item: Hood_
-        Rate: 25
+      - Item: Sugar_Frosting
+        Rate: 2000
+      - Item: Gingerbread_Crumb
+        Rate: 1000
+      - Item: Gingerbread_Cookie
+        Rate: 100
       - Item: Gift_Box
         Rate: 5
-      - Item: Cold_Scroll_1_3
-        Rate: 100
-      - Item: Red_Herb
-        Rate: 1700
       - Item: Frosted_Cookie_Card
         Rate: 2
         StealProtected: true
@@ -5327,20 +5284,12 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Candy_Striper
-        Rate: 90
-      - Item: Zargon
+      - Item: Clockwork_Cog
         Rate: 1500
+      - Item: Stolen_Ribbon
+        Rate: 1000
       - Item: Old_Blue_Box
         Rate: 20
-      - Item: Piece_Of_Cake
-        Rate: 800
-      - Item: Scarlet_Jewel
-        Rate: 150
-      - Item: Crystal_Jewel_
-        Rate: 5
-      - Item: Candy
-        Rate: 340
       - Item: Jack_In_The_Box_Card
         Rate: 2
         StealProtected: true
@@ -5377,20 +5326,10 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Manacles
-        Rate: 900
-      - Item: Holy_Bonnet
-        Rate: 2
-      - Item: Iron
-        Rate: 320
-      - Item: Rough_Wind
-        Rate: 5
-      - Item: Scell
-        Rate: 3500
-      - Item: Branch
-        Rate: 5
-      - Item: Oridecon_Stone
-        Rate: 87
+      - Item: Clockwork_Cog
+        Rate: 2000
+      - Item: Hot_Cocoa
+        Rate: 100
       - Item: Toy_Soldier_Card
         Rate: 2
         StealProtected: true
@@ -5427,20 +5366,10 @@ Body:
     Drops:
       - Item: Festive_Candy_Cane
         Rate: 600
-      - Item: Matchstick
-        Rate: 2500
-      - Item: Zargon
-        Rate: 750
-      - Item: Apple
-        Rate: 5500
-      - Item: Unripe_Apple
-        Rate: 40
-      - Item: Red_Muffler
-        Rate: 5
-      - Item: Yellow_Herb
-        Rate: 1300
-      - Item: Ragamuffin_Cape
-        Rate: 5
+      - Item: Clockwork_Cog
+        Rate: 2000
+      - Item: Hot_Cocoa
+        Rate: 150
       - Item: Clockwork_Doll_Card
         Rate: 2
         StealProtected: true
@@ -5483,10 +5412,16 @@ Body:
         Rate: 10000
       - Item: Festive_Candy_Cane
         Rate: 5000
-      - Item: Elunium
-        Rate: 1500
-      - Item: Oridecon
-        Rate: 1500
+      - Item: Frost_Gel
+        Rate: 10000
+      - Item: Frost_Gel
+        Rate: 10000
+      - Item: Yeti_Fur
+        Rate: 10000
+      - Item: Yeti_Fur
+        Rate: 10000
+      - Item: Stolen_Ribbon
+        Rate: 10000
       - Item: Old_Blue_Box
         Rate: 500
       - Item: Blizzard_Knight_Card
@@ -5544,10 +5479,12 @@ Body:
         Rate: 10000
       - Item: Festive_Candy_Cane
         Rate: 10000
-      - Item: Elunium
-        Rate: 2000
-      - Item: Oridecon
-        Rate: 2000
+      - Item: Clockwork_Cog
+        Rate: 10000
+      - Item: Sugar_Frosting
+        Rate: 10000
+      - Item: Gingerbread_Crumb
+        Rate: 10000
       - Item: Old_Blue_Box
         Rate: 1500
       - Item: Krampus_Card

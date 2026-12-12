@@ -1064,6 +1064,122 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 619
+  # The Christmas event's materials, which its monsters drop (db/import/mob_db.yml), and the treats and gear the
+  # Workshop Elf in Lutie (npc/custom/christmas.txt) makes from them. The gear's Buy price sets its tier
+  # (F_ItemTier), and the elf adds two random bonuses (bonuses.txt).
+  - Id: 60057
+    AegisName: Frost_Gel
+    Name: Frost Gel
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60058
+    AegisName: Stolen_Ribbon
+    Name: Stolen Ribbon
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60059
+    AegisName: Gingerbread_Crumb
+    Name: Gingerbread Crumb
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60060
+    AegisName: Yeti_Fur
+    Name: Yeti Fur
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60061
+    AegisName: Clockwork_Cog
+    Name: Clockwork Cog
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60062
+    AegisName: Sugar_Frosting
+    Name: Sugar Frosting
+    Type: Etc
+    Buy: 40
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60063
+    AegisName: Hot_Cocoa
+    Name: Hot Cocoa
+    Type: Healing
+    Buy: 200
+    Weight: 50
+    Script: |
+      itemheal rand(300,400),rand(40,60);
+      specialeffect2 EF_POTION2;
+  - Id: 60064
+    AegisName: Gingerbread_Cookie
+    Name: Gingerbread Cookie
+    Type: Usable
+    Buy: 300
+    Weight: 10
+    Script: |
+      bonus_script "{ bonus bAgi,5; bonus bDex,5; }", 300, 1|8|1024, 1;
+      specialeffect2 EF_INCAGILITY;
+  - Id: 60065
+    AegisName: Frost_Tonic
+    Name: Frost Tonic
+    Type: Usable
+    Buy: 400
+    Weight: 50
+    Script: |
+      bonus_script "{ bonus2 bResEff,Eff_Freeze,10000; bonus2 bSubEle,Ele_Water,15; }", 120, 1|8|1024, 1;
+      specialeffect2 EF_POTION5;
+  - Id: 60066
+    AegisName: Elfspun_Scarf
+    Name: Elfspun Scarf
+    Type: Armor
+    Buy: 20000
+    Weight: 300
+    Defense: 3
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+  - Id: 60067
+    AegisName: Nutcracker_Boots
+    Name: Nutcracker Boots
+    Type: Armor
+    Buy: 20000
+    Weight: 500
+    Defense: 3
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Refineable: true
+  - Id: 60068
+    AegisName: Candied_Holly_Ring
+    Name: Candied Holly Ring
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 40
+    Script: |
+      bonus bMdef,3;
 
   # Map Stars' chest keys (npc/custom/stars.txt): any monster can drop them, and each opens chests of its tier.
   - Id: 60022
