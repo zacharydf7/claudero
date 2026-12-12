@@ -1153,7 +1153,8 @@ OnLastBreath:
     ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)],
         event='callfunc "F_UniqueSummon", "@queenbrood", 2, 31143, 15000;', exclusive=True),
 
-    # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, and the hills' wolves now and then the bow.
+    # Wolfrun Hills (npc/custom/act1.txt): the Pack Leader drops the cap, the hills' wolves now and then the bow, the
+    # Cairn Golems the buckler, the Crag Condors the mantle, the Poacher Chief the skinner and Old Greyback the hide.
     Unique(61176, "Ulle's Cap", 5123, 25, ['AC_CONCENTRATION'], 'It still smells of pine and wet fur.', [
         ('AGI +1', 'bonus bAgi,1;'),
         ('Damage against Brute and Plant monsters +7%', 'bonus2 bAddRace,RC_Brute,7; bonus2 bAddRace,RC_Plant,7; '
@@ -1179,6 +1180,32 @@ OnLastBreath:
         ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
          'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
     ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)], exclusive=True, look=1718, stats={'Attack': 55}),
+    Unique(61238, 'Waymarker Buckler', 2103, 24, [], 'A cairn stone that remembers the way, and the weight.', [
+        ('VIT +1, DEF +2', 'bonus bVit,1; bonus bDef,2;'),
+        ('Damage taken from ranged attacks -10%', 'bonus bLongAtkDef,10;'),
+        ('When hit, 3% chance to harden like stone for 5 seconds: DEF +10',
+         'autobonus2 "{ bonus bDef,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
+    ], [(5, 1, 2), (20, 1, 3), (1, 30, 60)], exclusive=True),
+    Unique(61239, 'Updraft Mantle', 2503, 21, [], 'Stitched from condor plumes, it pulls toward the sky.', [
+        ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
+        ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
+        ('Attacks have a 3% chance to catch an updraft for 5 seconds: AGI +5 and movement speed +15%',
+         'autobonus "{ bonus bAgi,5; bonus bSpeedRate,15; }",30,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";'),
+    ], [(4, 1, 2), (22, 2, 4), (166, 2, 4)], exclusive=True),
+    Unique(61240, "Poacher's Skinner", 1216, 23, [], 'Its edge is smeared with something that makes you drowsy.', [
+        ('DEX +2, ATK +5', 'bonus bDex,2; bonus bBaseAtk,5;'),
+        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
+        ('Attacks have a 5% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,500;'),
+        ("Killing a Brute monster has a 10% chance to skin it for an Animal's Skin", None),
+    ], [(7, 1, 2), (18, 3, 6), (17, 3, 6)],
+        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {\n\tif (rand(100) < 10)\n'
+             '\t\tmakeitem 919, 1, .@map$, .@x, .@y;\n}', exclusive=True),
+    Unique(61241, 'Greyback Hide', 2309, 24, [], 'Scarred by every poacher who came for it.', [
+        ('VIT +2, Max HP +200', 'bonus bVit,2; bonus bMaxHP,200;'),
+        ('Damage taken from Demi-Human monsters -10%', 'bonus2 bSubRace,RC_DemiHuman,10;'),
+        ('When hit, 3% chance to fly into a fury for 5 seconds: ATK +15%',
+         'autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
+    ], [(3, 1, 2), (1, 50, 100), (220, 2, 4)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

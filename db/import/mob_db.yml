@@ -8363,6 +8363,8 @@ Body:
       - Item: Crag_Condor_Card
         Rate: 1
         StealProtected: true
+      - Item: Updraft_Mantle
+        Rate: 25
       - Item: Condor_Plume
         Rate: 1500
   - Id: 31158
@@ -8459,6 +8461,8 @@ Body:
       - Item: Cairn_Golem_Card
         Rate: 1
         StealProtected: true
+      - Item: Waymarker_Buckler
+        Rate: 25
       - Item: Cairn_Shard
         Rate: 1500
   # Wolfrun Hills' rare monsters (npc/custom/act1.txt); the Pack Leader is the hills' boss. The Poacher Chief drugs
@@ -8512,6 +8516,8 @@ Body:
       - Item: Poacher_Chief_Card
         Rate: 1
         StealProtected: true
+      - Item: Poachers_Skinner
+        Rate: 300
   - Id: 31161
     AegisName: A1_OLD_GREYBACK
     Name: Old Greyback
@@ -8562,3 +8568,5 @@ Body:
       - Item: Old_Greyback_Card
         Rate: 1
         StealProtected: true
+      - Item: Greyback_Hide
+        Rate: 300

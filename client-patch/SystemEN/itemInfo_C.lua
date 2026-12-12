@@ -2493,6 +2493,50 @@ tbl_custom = {
 		ClassNum = 76,
 		costume = false
 	},
+	[61238] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Waymarker Buckler",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "A cairn stone that remembers the way, and the weight.", "^C47A00VIT +1, DEF +2^000000", "^C47A00Damage taken from ranged attacks -10%^000000", "^C47A00When hit, 3% chance to harden like stone for 5 seconds: DEF +10^000000", "^C47A00VIT +1~2^000000", "^C47A00DEF +1~3^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61239] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Updraft Mantle",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Stitched from condor plumes, it pulls toward the sky.", "^C47A00AGI +1, FLEE +3^000000", "^C47A00Ranged physical damage +5%^000000", "^C47A00Attacks have a 3% chance to catch an updraft for 5 seconds: AGI +5 and movement speed +15%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +2~4^000000", "^C47A00Ranged physical damage +2~4%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 21^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61240] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poacher's Skinner",
+		identifiedResourceName = "스틸레토",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Its edge is smeared with something that makes you drowsy.", "^C47A00DEX +2, ATK +5^000000", "^C47A00Damage against Brute monsters +10%^000000", "^C47A00Attacks have a 5% chance to put the target to sleep^000000", "^C47A00Killing a Brute monster has a 10% chance to skin it for an Animal's Skin^000000", "^C47A00DEX +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00ATK +3~6^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 87^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 23^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 32,
+		costume = false
+	},
+	[61241] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Greyback Hide",
+		identifiedResourceName = "롱코트",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Scarred by every poacher who came for it.", "^C47A00VIT +2, Max HP +200^000000", "^C47A00Damage taken from Demi-Human monsters -10%^000000", "^C47A00When hit, 3% chance to fly into a fury for 5 seconds: ATK +15%^000000", "^C47A00STR +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00Melee physical damage taken -2~4%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 5^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 24^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

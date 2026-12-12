@@ -229,7 +229,9 @@ to the next, so a new player always knows where to go and never has to look up a
   fury once badly hurt. The hills' boss, the Pack Leader, a great wolf, comes every 30 to 40 minutes and brings a pack
   of Hill Wolves with it. The regular and rare monsters each have a card of their own, and the Pack Leader drops the
   Vagabond Wolf Card. The hills' monsters also drop Cairn Shards, Bear Sinew and Condor Plumes, which Arrow Crafting
-  turns into Steel, Stun and Sharp Arrows.
+  turns into Steel, Stun and Sharp Arrows. Six uniques drop only there: the Forest Hunter's Recurve from the Hill
+  Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
+  Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, by the Card Fuser, that opens onto copies of the official maps whose levels fit the act, kept
   apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act 5. Each copy has
