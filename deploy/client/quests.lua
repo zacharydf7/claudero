@@ -129,6 +129,20 @@ QuestInfoList[91014] = {
 	},
 	Summary = "Rotwood Den"
 }
+QuestInfoList[91015] = {
+	Title = "Poachers in the Hills",
+	Description = {
+		"Poachers have moved into Wolfrun Hills. Defeat 20 Poachers and the Poacher Chief, then return to the Game Warden by the hills' waypoint."
+	},
+	Summary = "Wolfrun Hills"
+}
+QuestInfoList[91016] = {
+	Title = "Mending the Cairns",
+	Description = {
+		"The cairns that marked the safe ways through Wolfrun Hills have woken and wandered off. Bring 15 Cairn Shards from the Cairn Golems to the Stonecutter by the hills' waypoint."
+	},
+	Summary = "Wolfrun Hills"
+}
 
 -- Act 2's side quests (npc/custom/act2_side.txt)
 QuestInfoList[92001] = {

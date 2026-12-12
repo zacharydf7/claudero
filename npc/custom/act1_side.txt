@@ -1,18 +1,21 @@
 //===== Act 1 side quests ====================================
 //= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a different
 //= mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest drops and the
-//= kill counts for Thief in the Den, Lights Out, Cutpurses on the Road and Laid to Rest are in db/import/quest_db.yml.
+//= kill counts for Thief in the Den, Lights Out, Cutpurses on the Road, Laid to Rest and Poachers in the Hills are in
+//= db/import/quest_db.yml.
 //= The expedition's set item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the
 //= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Forager and the Woodcutter
-//= stand by the Herbalist, the Peddler and the Weaver by the Caravan Hand, and the Old Prospector and the Shieldwright
-//= by the Salvager's Apprentice; the others are in Hunter's Rest or where their quest happens.
+//= stand by the Herbalist, the Peddler and the Weaver by the Caravan Hand, the Old Prospector and the Shieldwright by
+//= the Salvager's Apprentice, and the Game Warden and the Stonecutter by the Fletcher; the others are in Hunter's Rest
+//= or where their quest happens.
 //=
 //= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
 //= (Forager, Spore Hollow), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
 //= Cutpurses on the Road (Peddler, Greenwood Road), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
 //= (Salvager's Apprentice, Rotwood Den), Laid to Rest (Old Prospector, Rotwood Den), Chitin for the Shieldwright
 //= (Shieldwright, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
-//= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods) and The Lost Expedition (Scholar, Moonlit Hollows)
+//= Fletcher's Order (Fletcher, Wolfrun Hills and the Haunted Woods), Poachers in the Hills (Game Warden, Wolfrun
+//= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills) and The Lost Expedition (Scholar, Moonlit Hollows)
 //============================================================
 
 // F_SideGear <bonuses>: gives the attached player a random piece of gear of its level's tier (the loot table's, in
@@ -922,6 +925,92 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && BaseLevel >= 18";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"checkquest(91007) == 1 && countitem(920) >= 20 && countitem(948) >= 10 && countitem(907) >= 15";
+	end;
+}
+
+//===== Poachers in the Hills ================================
+
+a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
+	mes "[Game Warden]";
+	switch (checkquest(91015)) {
+	case -1:
+		mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the " +
+			"wolves finish off.";
+		mes "Run off 20 of them, and their chief too. He drugs his blade, and he's the one who keeps them here.";
+		mes "^777777(Suits about level 20 to 24.)^000000";
+		next;
+		if (select("I'll run them off:Not now") == 2)
+			close;
+		setquest 91015;
+		mes "[Game Warden]";
+		mes "If the chief nicks you, keep moving. Sleep out there and you won't wake up.";
+		close;
+	case 1:
+		if (checkquest(91015, HUNTING) != 2) {
+			mes "I can still hear their snares snapping. 20 of them, and the chief.";
+			close;
+		}
+		completequest 91015;
+		mes "The hills are quiet again, or as quiet as they get. Take this. The poachers won't be needing it.";
+		getexp 3200, 2200;
+		Zeny += 6000;
+		getitem 60002, 2;	// Growth Shard
+		getitem 60011, 5;	// Medium Health Potion
+		close;
+	default:
+		mes "The deer are coming back. Mind the wolves, though. They're coming back too.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91015) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91015) == 1 && checkquest(91015, HUNTING) == 2";
+	end;
+}
+
+//===== Mending the Cairns ===================================
+
+a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
+	mes "[Stonecutter]";
+	switch (checkquest(91016)) {
+	case -1:
+		mes "These cairns marked the safe ways through the hills. Now they've woken up and wander off on their own, " +
+			"and travelers walk straight into the wolves.";
+		mes "Bring me 15 " + getitemname(60048) + "s from the Cairn Golems, and I'll raise new markers that stay put.";
+		mes "^777777(Suits about level 20 to 24.)^000000";
+		next;
+		if (select("I'll bring the stone:Not now") == 2)
+			close;
+		setquest 91016;
+		mes "[Stonecutter]";
+		mes "They're slow, but they hit like a rockslide. Don't stand still in front of one.";
+		close;
+	case 1:
+		if (countitem(60048) < 15) {
+			mes "15 " + getitemname(60048) + "s. You have " + countitem(60048) + ".";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		delitem 60048, 15;	// Cairn Shard
+		completequest 91016;
+		mes "Good stone, and it knows the way. Here, something a traveler left with me, and a Magnifier to go with it.";
+		callfunc "F_SideGear", 2;
+		getexp 2400, 1600;
+		Zeny += 3000;
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		mes "Follow the new cairns and you'll never get lost in these hills.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && BaseLevel >= 18";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && countitem(60048) >= 15";
 	end;
 }
 

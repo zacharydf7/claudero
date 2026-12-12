@@ -136,6 +136,15 @@ Body:
         Count: 1
   - Id: 91014
     Title: Chitin for the Shieldwright
+  - Id: 91015
+    Title: Poachers in the Hills
+    Targets:
+      - Mob: A1_POACHER
+        Count: 20
+      - Mob: A1_POACHER_CHIEF
+        Count: 1
+  - Id: 91016
+    Title: Mending the Cairns
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well
