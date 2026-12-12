@@ -1719,3 +1719,6 @@
 4885#Shimmering#
 4886#Whirling#
 4887#Carrion#
+4888#Sunbacked#
+4889#Gilded#
+4890#Wyrm's#

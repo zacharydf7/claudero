@@ -549,3 +549,11 @@
 31179,Dust Devil@NPC_WINDATTACK,attack,187,1,1000,0,5000,yes,target,always,0,,,,,,,
 31180,Carrion Bat@NPC_BLOODDRAIN,attack,199,1,500,0,5000,yes,target,always,0,,,,,,,
 31180,Carrion Bat@NPC_DARKNESSATTACK,attack,190,1,1000,0,5000,yes,target,always,0,,,,,,,
+// Sunscorch Flats' rare monsters and boss (npc/custom/act2.txt).
+31181,Old Sunback@NPC_FIREATTACK,attack,186,2,1000,0,5000,yes,target,always,0,,,,,,,
+31181,Old Sunback@TF_SPRINKLESAND,attack,149,1,500,0,5000,yes,target,always,0,,,,,,,
+31181,Old Sunback@NPC_COMBOATTACK,angry,171,2,500,0,5000,yes,target,always,0,,,,,,,
+31182,Gilded Scarab@TF_BACKSLIDING,attack,150,1,2000,0,5000,yes,self,always,0,,,,,,,
+31183,Dune Wyrm@NPC_GROUNDATTACK,attack,185,3,1000,0,5000,yes,target,always,0,,,,,,,
+31183,Dune Wyrm@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
+31183,Dune Wyrm@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31173,,,,,,

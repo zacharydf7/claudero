@@ -9429,3 +9429,131 @@ Body:
       - Item: Carrion_Bat_Card
         Rate: 1
         StealProtected: true
+  # Sunscorch Flats' rare monsters and boss (npc/custom/act2.txt). The Old Sunback, a scarred old desert
+  # wolf, bites twice and breathes fire; the Gilded Scarab skitters away when hit; and the Dune Wyrm, the
+  # flats' boss, strikes the ground, stuns and calls Dune Crawlers at half HP (mob_skill_db.txt).
+  - Id: 31181
+    AegisName: A2_OLD_SUNBACK
+    Name: Old Sunback
+    Level: 39
+    Hp: 9000
+    BaseExp: 2000
+    JobExp: 2160
+    Attack: 260
+    Attack2: 320
+    Defense: 20
+    MagicDefense: 10
+    Str: 81
+    Agi: 39
+    Vit: 65
+    Int: 22
+    Dex: 81
+    Luk: 14
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1120
+    AttackMotion: 420
+    ClientAttackMotion: 180
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Claw_Of_Desert_Wolf
+        Rate: 9000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Meat
+        Rate: 3000
+      - Item: Old_Sunback_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31182
+    AegisName: A2_GILDED_SCARAB
+    Name: Gilded Scarab
+    Level: 38
+    Hp: 5000
+    BaseExp: 1800
+    JobExp: 1200
+    Attack: 120
+    Attack2: 160
+    Defense: 40
+    MagicDefense: 20
+    Str: 39
+    Agi: 45
+    Vit: 21
+    Int: 27
+    Dex: 50
+    Luk: 89
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 100
+    AttackDelay: 768
+    AttackMotion: 768
+    ClientAttackMotion: 720
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Elunium_Stone
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 300
+      - Item: Solid_Shell
+        Rate: 5000
+      - Item: Gilded_Scarab_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31183
+    AegisName: A2_DUNE_WYRM
+    Name: Dune Wyrm
+    Level: 40
+    Hp: 30000
+    BaseExp: 4500
+    JobExp: 7200
+    Attack: 330
+    Attack2: 420
+    Defense: 30
+    MagicDefense: 25
+    Str: 3
+    Agi: 21
+    Vit: 33
+    Int: 33
+    Dex: 48
+    Luk: 43
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Insect
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1792
+    AttackMotion: 792
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elunium
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Great_Nature
+        Rate: 2000
+      - Item: Dune_Wyrm_Card
+        Rate: 1
+        StealProtected: true

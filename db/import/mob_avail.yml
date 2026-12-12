@@ -522,3 +522,10 @@ Body:
     Sprite: DUSTINESS
   - Mob: A2_CARRION_BAT
     Sprite: DRAINLIAR
+  # Sunscorch Flats' rare monsters and boss (mob_db.yml).
+  - Mob: A2_OLD_SUNBACK
+    Sprite: DESERT_WOLF
+  - Mob: A2_GILDED_SCARAB
+    Sprite: GOLDEN_BUG
+  - Mob: A2_DUNE_WYRM
+    Sprite: ANCIENT_WORM

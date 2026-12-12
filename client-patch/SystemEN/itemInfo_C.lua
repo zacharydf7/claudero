@@ -16184,4 +16184,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4888] = {
+		unidentifiedDisplayName = "Old Sunback Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +15%", "Damage taken from Fire attacks -30%", "When hit, 5% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Old Sunback Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +15%", "Damage taken from Fire attacks -30%", "When hit, 5% chance to cast Fire Bolt level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4889] = {
+		unidentifiedDisplayName = "Gilded Scarab Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "LUK +5", "Critical +5", "10% chance to gain up to 500 zeny for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gilded Scarab Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "LUK +5", "Critical +5", "10% chance to gain up to 500 zeny for each monster you kill", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4890] = {
+		unidentifiedDisplayName = "Dune Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +25", "Damage against Earth monsters +25%", "10% chance to cast Heaven's Drive level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dune Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +25", "Damage against Earth monsters +25%", "10% chance to cast Heaven's Drive level 3 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

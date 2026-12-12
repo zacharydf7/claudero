@@ -101,6 +101,11 @@ a2_fild01,0,0	monster	Glass Scorpion	31177,12
 a2_fild01,0,0	monster	Heat Shimmer	31178,12
 a2_fild01,0,0	monster	Dust Devil	31179,12
 a2_fild01,0,0	monster	Carrion Bat	31180,10
+// Two rare ones respawn slowly: the Old Sunback every 20 to 30 minutes and the Gilded Scarab every 30 to 50.
+// The flats' boss, the Dune Wyrm, comes every 45 to 60 minutes.
+a2_fild01,0,0	monster	Old Sunback	31181,1,1200000,600000
+a2_fild01,0,0	monster	Gilded Scarab	31182,1,1800000,1200000
+a2_fild01,0,0	boss_monster	Dune Wyrm	31183,1,2700000,900000
 
 // Embalmer's Crypt (35-40), its undead retuned for these levels (db/import/mob_db.yml), with the Embalmer every 5
 // to 8 minutes at the far end.

@@ -3023,6 +3023,48 @@ Body:
     Script: |
       bonus bAgi,4;
       bonus2 bHPDrainRate,150,6;
+  - Id: 4888
+    AegisName: Old_Sunback_Card
+    Name: Old Sunback Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus2 bSubEle,Ele_Fire,30;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,50;
+  - Id: 4889
+    AegisName: Gilded_Scarab_Card
+    Name: Gilded Scarab Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,5;
+      bonus bCritical,5;
+      bonus2 bGetZenyNum,500,10;
+  - Id: 4890
+    AegisName: Dune_Wyrm_Card
+    Name: Dune Wyrm Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddEle,Ele_Earth,25;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",3,100;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
