@@ -16403,4 +16403,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4898] = {
+		unidentifiedDisplayName = "Jackal Lord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +2", "AGI +2", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Jackal Lord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +2", "AGI +2", "ASPD +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4899] = {
+		unidentifiedDisplayName = "Tomb Guardian Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "5% chance to cast Magnum Break level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tomb Guardian Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "5% chance to cast Magnum Break level 5 on attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4900] = {
+		unidentifiedDisplayName = "Embalmer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +10%", "Restores 1% of Max HP every 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Embalmer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +10%", "Restores 1% of Max HP every 5 seconds", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

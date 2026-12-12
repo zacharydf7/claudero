@@ -538,3 +538,8 @@ Body:
     Sprite: ISIS
   - Mob: A2_SUN_PRIEST
     Sprite: MARDUK
+  # The Embalmer's Crypt's rare monsters (mob_db.yml).
+  - Mob: A2_JACKAL_LORD
+    Sprite: ANUBIS
+  - Mob: A2_TOMB_GUARDIAN
+    Sprite: PASANA

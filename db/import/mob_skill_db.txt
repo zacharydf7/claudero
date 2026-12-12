@@ -568,3 +568,10 @@
 31187,Sun Priest@MG_FIREBOLT,attack,19,4,1000,0,5000,yes,target,always,0,,,,,,,
 31187,Sun Priest@MG_FIREBOLT,chase,19,4,500,0,5000,yes,target,always,0,,,,,,,
 31187,Sun Priest@NPC_FIREATTACK,attack,186,1,1000,0,5000,yes,target,always,0,,,,,,,
+// The Embalmer's Crypt's rare monsters (npc/custom/act2.txt).
+31188,Jackal Lord@NPC_DARKNESSATTACK,attack,190,2,1000,0,5000,yes,target,always,0,,,,,,,
+31188,Jackal Lord@NPC_DARKNESSATTACK,angry,190,2,1000,0,5000,yes,target,always,0,,,,,,,
+31188,Jackal Lord@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31185,,,,,,
+31189,Tomb Guardian@SM_BASH,attack,5,5,1000,0,5000,yes,target,always,0,,,,,,,
+31189,Tomb Guardian@SM_BASH,angry,5,5,1000,0,5000,yes,target,always,0,,,,,,,
+31189,Tomb Guardian@SM_MAGNUM,attack,7,5,1000,0,5000,yes,self,always,0,,,,,,,

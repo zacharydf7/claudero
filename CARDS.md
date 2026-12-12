@@ -598,6 +598,9 @@ Sunscorch Flats, and the other acts follow.
 | Crypt Mummy | Embalmer's Crypt | Armor | Max HP +10%; Damage taken from Dark attacks -15% |
 | Bound Servant | Embalmer's Crypt | Footgear | VIT +3; Max HP +400; 5% chance to Curse the attacker when hit by a physical attack |
 | Crypt Ghoul | Embalmer's Crypt | Shield | Max HP +8%; Damage taken from Undead monsters -15%; 5% chance to Poison the attacker when hit by a physical attack |
+| Jackal Lord | Embalmer's Crypt | Accessory | STR +2; AGI +2; ASPD +5% |
+| Tomb Guardian | Embalmer's Crypt | Weapon | ATK +20; 5% chance to cast Magnum Break level 5 on attack |
+| Embalmer | Embalmer's Crypt | Armor | VIT +3; Max HP +10%; Restores 1% of Max HP every 5 seconds |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

@@ -3188,6 +3188,47 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bSubRace,RC_Undead,15;
       bonus2 bAddEffWhenHit,Eff_Poison,500;
+  - Id: 4898
+    AegisName: Jackal_Lord_Card
+    Name: Jackal Lord Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bAgi,2;
+      bonus bAspdRate,5;
+  - Id: 4899
+    AegisName: Tomb_Guardian_Card
+    Name: Tomb Guardian Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus3 bAutoSpell,"SM_MAGNUM",5,50;
+  - Id: 4900
+    AegisName: Embalmer_Card
+    Name: Embalmer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,10;
+      bonus2 bRegenPercentHP,1,5000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

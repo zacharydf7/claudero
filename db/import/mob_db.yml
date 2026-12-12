@@ -2044,6 +2044,9 @@ Body:
         Rate: 500
       - Item: Old_Blue_Box
         Rate: 300
+      - Item: Embalmer_Card
+        Rate: 1
+        StealProtected: true
   # The Hive Mother, a Maya at the bottom of the Burrow: hatches Porcellios and drops Heaven's Drive on those who keep
   # their distance.
   - Id: 31004
@@ -9765,5 +9768,91 @@ Body:
       - Item: Sunstone_Chip
         Rate: 3000
       - Item: Sun_Priest_Card
+        Rate: 1
+        StealProtected: true
+  # The Embalmer's Crypt's rare monsters (npc/custom/act2.txt). The Jackal Lord strikes with darkness and
+  # calls Jackal Wardens at half HP; the Tomb Guardian bashes and swings Magnum Break (mob_skill_db.txt).
+  - Id: 31188
+    AegisName: A2_JACKAL_LORD
+    Name: Jackal Lord
+    Level: 40
+    Hp: 9500
+    BaseExp: 2100
+    JobExp: 2280
+    Attack: 280
+    Attack2: 340
+    Defense: 20
+    MagicDefense: 15
+    Str: 3
+    Agi: 35
+    Vit: 5
+    Int: 44
+    Dex: 41
+    Luk: 18
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1250
+    AttackMotion: 768
+    ClientAttackMotion: 480
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Matyr's_Flea_Guard
+        Rate: 50
+      - Item: Jackal_Lord_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31189
+    AegisName: A2_TOMB_GUARDIAN
+    Name: Tomb Guardian
+    Level: 39
+    Hp: 8500
+    BaseExp: 1900
+    JobExp: 2040
+    Attack: 290
+    Attack2: 350
+    Defense: 25
+    MagicDefense: 10
+    Str: 1
+    Agi: 47
+    Vit: 32
+    Int: 39
+    Dex: 38
+    Luk: 27
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 976
+    AttackMotion: 576
+    ClientAttackMotion: 288
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 3000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Falchion_
+        Rate: 50
+      - Item: Tomb_Guardian_Card
         Rate: 1
         StealProtected: true

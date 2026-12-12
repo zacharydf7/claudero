@@ -402,7 +402,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Matrons and Crypt Ghouls that poison, and Sun Priests that cast Fire Bolt. The Jackal Warden and Asp Matron cards
   are the crypt's chase cards, and the Embalmer's Acolyte, Sun Priest and Bound Servant cards make the Rites of the
   Embalmer set, for casters. The crypt's monsters also drop Sunstone Chips, Embalming Resin and Binding Cords, which
-  Arrow Crafting turns into Silver Arrows, Arrows of Shadow and Cursed Arrows.
+  Arrow Crafting turns into Silver Arrows, Arrows of Shadow and Cursed Arrows. Two rare monsters respawn slowly: the
+  Jackal Lord every 20 to 30 minutes and the Tomb Guardian every 30 to 50. The Jackal Lord calls Jackal Wardens at
+  half HP, and the Tomb Guardian bashes and swings Magnum Break. Each has a card of its own, and so does the Embalmer,
+  the crypt's boss.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

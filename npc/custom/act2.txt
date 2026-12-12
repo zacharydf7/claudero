@@ -118,6 +118,9 @@ a2_crypt,0,0	monster	Bound Servant	31075,12
 a2_crypt,0,0	monster	Asp Matron	31186,10
 a2_crypt,0,0	monster	Sun Priest	31187,10
 a2_crypt,0,0	monster	Crypt Ghoul	31076,10
+// Two rare ones respawn slowly: the Jackal Lord every 20 to 30 minutes and the Tomb Guardian every 30 to 50.
+a2_crypt,0,0	monster	Jackal Lord	31188,1,1200000,600000
+a2_crypt,0,0	monster	Tomb Guardian	31189,1,1800000,1200000
 a2_crypt,119,213,40,3	monster	Embalmer	31003,1,300000,180000
 
 // Chittering Canyon (38-43)
