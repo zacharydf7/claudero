@@ -551,7 +551,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Bolt but never move, and War Totems that stun and break armor. The Wootans now drop cards of their own instead of
   the official Wootan cards. The Bog Hydra and War Totem cards are the jungle's chase cards, and the Wootan Warrior,
   Wootan Hunter and Vine Orc cards make the Wootan Raider set. Chief Ironhide, the boss who comes every 30 to 40
-  minutes, has a card of his own too.
+  minutes, has a card of his own too. The jungle's monsters also drop Jungle Venom, Smoldering Fur and Ironwood
+  Splinters, which Arrow Crafting turns into Poison Arrows, Fire Arrows and Oridecon Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

@@ -1751,6 +1751,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Deep Jungle's materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60108
+    AegisName: Jungle_Venom
+    Name: Jungle Venom
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60109
+    AegisName: Smoldering_Fur
+    Name: Smoldering Fur
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60110
+    AegisName: Ironwood_Splinter
+    Name: Ironwood Splinter
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051

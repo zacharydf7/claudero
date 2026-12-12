@@ -260,3 +260,15 @@ Body:
     Make:
       - Item: Steel_Arrow
         Amount: 20
+  - Source: Jungle_Venom
+    Make:
+      - Item: Poison_Arrow
+        Amount: 12
+  - Source: Smoldering_Fur
+    Make:
+      - Item: Fire_Arrow
+        Amount: 25
+  - Source: Ironwood_Splinter
+    Make:
+      - Item: Oridecon_Arrow
+        Amount: 8

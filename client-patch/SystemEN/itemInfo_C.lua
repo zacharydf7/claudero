@@ -7670,6 +7670,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60108] = {
+		unidentifiedDisplayName = "Jungle Venom",
+		unidentifiedResourceName = "²öÀû²öÀûÇÑµ¶",
+		unidentifiedDescriptionName = { "Venom milked from a Jungle Viper's fangs. Bog Hydras weep a thinner kind from their tentacles.", "Arrow Crafting: 12 Poison Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Jungle Venom",
+		identifiedResourceName = "²öÀû²öÀûÇÑµ¶",
+		identifiedDescriptionName = { "Venom milked from a Jungle Viper's fangs. Bog Hydras weep a thinner kind from their tentacles.", "Arrow Crafting: 12 Poison Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60109] = {
+		unidentifiedDisplayName = "Smoldering Fur",
+		unidentifiedResourceName = "¸ËµÅÁöÀÇ°¥±âÅÐ",
+		unidentifiedDescriptionName = { "Fur that stays warm long after it is shed. Canopy Apes leave tufts of it on every branch, and Mudback Bears come away with it caught in their coats.", "Arrow Crafting: 25 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Smoldering Fur",
+		identifiedResourceName = "¸ËµÅÁöÀÇ°¥±âÅÐ",
+		identifiedDescriptionName = { "Fur that stays warm long after it is shed. Canopy Apes leave tufts of it on every branch, and Mudback Bears come away with it caught in their coats.", "Arrow Crafting: 25 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60110] = {
+		unidentifiedDisplayName = "Ironwood Splinter",
+		unidentifiedResourceName = "³ª¹«Á¶°¢",
+		unidentifiedDescriptionName = { "A splinter of the ironwood the Vine Orcs carve their clubs from. War Totems are cut from the same wood.", "Arrow Crafting: 8 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ironwood Splinter",
+		identifiedResourceName = "³ª¹«Á¶°¢",
+		identifiedDescriptionName = { "A splinter of the ironwood the Vine Orcs carve their clubs from. War Totems are cut from the same wood.", "Arrow Crafting: 8 Oridecon Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

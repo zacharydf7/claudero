@@ -13840,6 +13840,8 @@ Body:
         Rate: 50
       - Item: Yggdrasilberry
         Rate: 25
+      - Item: Smoldering_Fur
+        Rate: 3000
       - Item: Canopy_Ape_Card
         Rate: 1
         StealProtected: true
@@ -13882,6 +13884,8 @@ Body:
         Rate: 900
       - Item: Katana_
         Rate: 15
+      - Item: Jungle_Venom
+        Rate: 3000
       - Item: Jungle_Viper_Card
         Rate: 1
         StealProtected: true
@@ -13926,6 +13930,8 @@ Body:
         Rate: 150
       - Item: Orcish_Axe
         Rate: 10
+      - Item: Ironwood_Splinter
+        Rate: 3000
       - Item: Vine_Orc_Card
         Rate: 1
         StealProtected: true
@@ -13968,6 +13974,8 @@ Body:
         Rate: 900
       - Item: Royal_Jelly
         Rate: 300
+      - Item: Smoldering_Fur
+        Rate: 1500
       - Item: Mudback_Bear_Card
         Rate: 1
         StealProtected: true
@@ -14010,6 +14018,8 @@ Body:
         Rate: 700
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Jungle_Venom
+        Rate: 1500
       - Item: Bog_Hydra_Card
         Rate: 1
         StealProtected: true
@@ -14054,6 +14064,8 @@ Body:
         Rate: 50
       - Item: Old_Blue_Box
         Rate: 10
+      - Item: Ironwood_Splinter
+        Rate: 1500
       - Item: War_Totem_Card
         Rate: 1
         StealProtected: true
