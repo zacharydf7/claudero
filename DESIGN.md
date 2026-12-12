@@ -603,7 +603,8 @@ to the next, so a new player always knows where to go and never has to look up a
   that strike twice with wind, Beacon Keepers that cast fire from range, and Drift Krakens that curse and drain
   blood. The Beacon Keeper and Drift Kraken cards are the coast's chase cards, and the Wrecker Cutthroat, Bull Seal
   and Barnacle Crawler cards make the Wreckers set. Bull Seals, Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
-  Tidewrack Lurkers make up the three waves at the wreckers' beacon.
+  Tidewrack Lurkers make up the three waves at the wreckers' beacon. The coast's monsters also drop Brine Crystals,
+  Seal Blubber and Kraken Ink, which Arrow Crafting turns into Crystal Arrows, Fire Arrows and Immaterial Arrows.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

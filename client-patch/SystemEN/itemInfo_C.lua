@@ -8121,6 +8121,39 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60120] = {
+		unidentifiedDisplayName = "Brine Crystal",
+		unidentifiedResourceName = "얼음결정",
+		unidentifiedDescriptionName = { "A crust of sea salt grown hard as glass. Rockpool Stars are covered in it, and it builds up on the Barnacle Crawlers' shells.", "Arrow Crafting: 20 Crystal Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Brine Crystal",
+		identifiedResourceName = "얼음결정",
+		identifiedDescriptionName = { "A crust of sea salt grown hard as glass. Rockpool Stars are covered in it, and it builds up on the Barnacle Crawlers' shells.", "Arrow Crafting: 20 Crystal Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60121] = {
+		unidentifiedDisplayName = "Seal Blubber",
+		unidentifiedResourceName = "식용유",
+		unidentifiedDescriptionName = { "A slab of fat that burns long and bright. Bull Seals carry plenty of it, and Beacon Keepers render it down for their false lights.", "Arrow Crafting: 30 Fire Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Seal Blubber",
+		identifiedResourceName = "식용유",
+		identifiedDescriptionName = { "A slab of fat that burns long and bright. Bull Seals carry plenty of it, and Beacon Keepers render it down for their false lights.", "Arrow Crafting: 30 Fire Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60122] = {
+		unidentifiedDisplayName = "Kraken Ink",
+		unidentifiedResourceName = "먹물",
+		unidentifiedDescriptionName = { "Ink so dark it seems to soak up the light around it. Tidewrack Lurkers squirt it when they're hurt, and Drift Krakens leave it behind when they fade.", "Arrow Crafting: 20 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Kraken Ink",
+		identifiedResourceName = "먹물",
+		identifiedDescriptionName = { "Ink so dark it seems to soak up the light around it. Tidewrack Lurkers squirt it when they're hurt, and Drift Krakens leave it behind when they fade.", "Arrow Crafting: 20 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

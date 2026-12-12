@@ -15290,6 +15290,8 @@ Body:
         Rate: 200
       - Item: Coat_
         Rate: 5
+      - Item: Seal_Blubber
+        Rate: 3000
       - Item: Bull_Seal_Card
         Rate: 1
         StealProtected: true
@@ -15334,6 +15336,8 @@ Body:
         Rate: 40
       - Item: Zargon
         Rate: 60
+      - Item: Brine_Crystal
+        Rate: 3000
       - Item: Rockpool_Star_Card
         Rate: 1
         StealProtected: true
@@ -15378,6 +15382,8 @@ Body:
         Rate: 100
       - Item: Shield_
         Rate: 5
+      - Item: Brine_Crystal
+        Rate: 1500
       - Item: Barnacle_Crawler_Card
         Rate: 1
         StealProtected: true
@@ -15422,6 +15428,8 @@ Body:
         Rate: 550
       - Item: Violet_Jewel
         Rate: 15
+      - Item: Kraken_Ink
+        Rate: 3000
       - Item: Tidewrack_Lurker_Card
         Rate: 1
         StealProtected: true
@@ -15510,6 +15518,8 @@ Body:
         Rate: 10
       - Item: Wizardy_Staff
         Rate: 1
+      - Item: Seal_Blubber
+        Rate: 1500
       - Item: Beacon_Keeper_Card
         Rate: 1
         StealProtected: true
@@ -15554,6 +15564,8 @@ Body:
         Rate: 10
       - Item: Guard_
         Rate: 1
+      - Item: Kraken_Ink
+        Rate: 1500
       - Item: Drift_Kraken_Card
         Rate: 1
         StealProtected: true

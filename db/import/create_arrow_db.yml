@@ -308,3 +308,15 @@ Body:
     Make:
       - Item: Flash_Arrow
         Amount: 20
+  - Source: Brine_Crystal
+    Make:
+      - Item: Crystal_Arrow
+        Amount: 20
+  - Source: Seal_Blubber
+    Make:
+      - Item: Fire_Arrow
+        Amount: 30
+  - Source: Kraken_Ink
+    Make:
+      - Item: Immatrial_Arrow
+        Amount: 20

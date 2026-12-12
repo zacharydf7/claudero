@@ -1851,6 +1851,31 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Wreckers' Coast materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60120
+    AegisName: Brine_Crystal
+    Name: Brine Crystal
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60121
+    AegisName: Seal_Blubber
+    Name: Seal Blubber
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60122
+    AegisName: Kraken_Ink
+    Name: Kraken Ink
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051
