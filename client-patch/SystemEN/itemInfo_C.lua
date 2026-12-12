@@ -3780,6 +3780,83 @@ tbl_custom = {
 		ClassNum = 48,
 		costume = false
 	},
+	[61355] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "³ªÀÌÇÁ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cutthroat's Knife",
+		identifiedResourceName = "³ªÀÌÇÁ",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Notched once for every ship it helped to sink.", "^C47A00DEX +3, ATK +10^000000", "^C47A00Critical +5^000000", "^C47A00Attacks have a 5% chance to make the target bleed^000000", "^C47A00Damage against Demi-Human monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 110^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 65^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 3,
+		ClassNum = 1,
+		costume = false
+	},
+	[61356] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Seal Hide Coat",
+		identifiedResourceName = "°¡Á×ÀçÅ¶",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Thick, oily and warm, and the rain runs right off it.", "^C47A00VIT +3, Max HP +6%^000000", "^C47A00Damage taken from Water attacks -15%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 2^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61357] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rockpool Sandals",
+		identifiedResourceName = "»÷µé",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Soled with starfish skin. They grip wet rock like they grew there.", "^C47A00AGI +3, FLEE +10^000000", "^C47A00Resistance to Freeze +50%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +100~200^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61358] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Barnacle Buckler",
+		identifiedResourceName = "¹öÅ¬·¯",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Crusted so thick that blades skid off it.", "^C47A00VIT +3, DEF +3^000000", "^C47A00Damage taken from Fish monsters -15%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61359] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tidewrack Hood",
+		identifiedResourceName = "ÈÄµå",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven from kelp. It smells of low tide and keeps out the worst of the sting.", "^C47A00Max HP +5%^000000", "^C47A00Resistance to Poison +50%^000000", "^C47A00Resistance to Stun +30%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00FLEE +3~6^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 1^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61360] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "Ä¸",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gull-Feather Cap",
+		identifiedResourceName = "ÇÐ»ý¸ð",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Gulls see everything on the beach. So does whoever wears this.", "^C47A00DEX +4, HIT +15^000000", "^C47A00AGI +2, Critical +3^000000", "^C47A00DEX +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 102,
+		costume = false
+	},
+	[61361] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "·Ôµå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Beacon-Keeper's Rod",
+		identifiedResourceName = "·Ôµå",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Its tip still glows the color of a light that promises safe harbor and lies.", "^C47A00INT +4, MATK +6%^000000", "^C47A00Fire Bolt damage +20%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MDEF +1~3^000000", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 15^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Novice, Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 3,
+		ClassNum = 10,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "ÈÄµå",

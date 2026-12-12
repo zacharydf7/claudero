@@ -14264,6 +14264,206 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61355
+    AegisName: Cutthroats_Knife
+    Name: Cutthroat's Knife
+    Type: Weapon
+    SubType: Dagger
+    Buy: 50
+    Weight: 400
+    Attack: 110
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 65
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,10;
+      bonus bCritical,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus2 bAddRace,RC_DemiHuman,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61356
+    AegisName: Seal_Hide_Coat
+    Name: Seal Hide Coat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 64
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61357
+    AegisName: Rockpool_Sandals
+    Name: Rockpool Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bFlee,10;
+      bonus2 bResEff,Eff_Freeze,5000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61358
+    AegisName: Barnacle_Buckler
+    Name: Barnacle Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 64
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDef,3;
+      bonus2 bSubRace,RC_Fish,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61359
+    AegisName: Tidewrack_Hood
+    Name: Tidewrack Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bResEff,Eff_Stun,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61360
+    AegisName: Gull_Feather_Cap
+    Name: Gull-Feather Cap
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 102
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bHit,15;
+      bonus bAgi,2; bonus bCritical,3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61361
+    AegisName: Beacon_Keepers_Rod
+    Name: Beacon-Keeper's Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 50
+    Weight: 400
+    Attack: 15
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,15;
+      bonus bInt,4; bonus bMatkRate,6;
+      bonus2 bSkillAtk,"MG_FIREBOLT",20;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

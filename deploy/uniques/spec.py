@@ -1851,6 +1851,43 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Demon monsters +15%', 'bonus2 bAddRace,RC_Demon,15;'),
         ('ASPD +3%', 'bonus bAspdRate,3;'),
     ], [(4, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 175}),
+    # The Wreckers' Coast (npc/custom/act3.txt): the Wrecker Cutthroats drop the knife, the Bull Seals the coat, the
+    # Rockpool Stars the sandals, the Barnacle Crawlers the buckler, the Tidewrack Lurkers the hood, the Wreck Gulls
+    # the cap, and the Beacon Keepers drop the rod.
+    Unique(61355, "Cutthroat's Knife", 1201, 65, [], 'Notched once for every ship it helped to sink.', [
+        ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+        ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
+    ], [(7, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 110}),
+    Unique(61356, 'Seal Hide Coat', 2303, 64, [], 'Thick, oily and warm, and the rain runs right off it.', [
+        ('VIT +3, Max HP +6%', 'bonus bVit,3; bonus bMaxHPrate,6;'),
+        ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61357, 'Rockpool Sandals', 2401, 63, [],
+           'Soled with starfish skin. They grip wet rock like they grew there.', [
+        ('AGI +3, FLEE +10', 'bonus bAgi,3; bonus bFlee,10;'),
+        ('Resistance to Freeze +50%', 'bonus2 bResEff,Eff_Freeze,5000;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 100, 200)], exclusive=True),
+    Unique(61358, 'Barnacle Buckler', 2103, 64, [], 'Crusted so thick that blades skid off it.', [
+        ('VIT +3, DEF +3', 'bonus bVit,3; bonus bDef,3;'),
+        ('Damage taken from Fish monsters -15%', 'bonus2 bSubRace,RC_Fish,15;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61359, 'Tidewrack Hood', 2501, 66, [],
+           'Woven from kelp. It smells of low tide and keeps out the worst of the sting.', [
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61360, 'Gull-Feather Cap', 5016, 63, [], 'Gulls see everything on the beach. So does whoever wears this.', [
+        ('DEX +4, HIT +15', 'bonus bDex,4; bonus bHit,15;'),
+        ('AGI +2, Critical +3', 'bonus bAgi,2; bonus bCritical,3;'),
+    ], [(7, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
+    Unique(61361, "Beacon-Keeper's Rod", 1601, 67, [],
+           'Its tip still glows the color of a light that promises safe harbor and lies.', [
+        ('INT +4, MATK +6%', 'bonus bInt,4; bonus bMatkRate,6;'),
+        ('Fire Bolt damage +20%', 'bonus2 bSkillAtk,"MG_FIREBOLT",20;'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

@@ -15249,6 +15249,8 @@ Body:
       - Item: Wrecker_Cutthroat_Card
         Rate: 1
         StealProtected: true
+      - Item: Cutthroats_Knife
+        Rate: 25
   - Id: 31303
     AegisName: A3_BULL_SEAL
     Name: Bull Seal
@@ -15295,6 +15297,8 @@ Body:
       - Item: Bull_Seal_Card
         Rate: 1
         StealProtected: true
+      - Item: Seal_Hide_Coat
+        Rate: 25
   - Id: 31304
     AegisName: A3_ROCKPOOL_STAR
     Name: Rockpool Star
@@ -15341,6 +15345,8 @@ Body:
       - Item: Rockpool_Star_Card
         Rate: 1
         StealProtected: true
+      - Item: Rockpool_Sandals
+        Rate: 25
   - Id: 31305
     AegisName: A3_BARNACLE_CRAWLER
     Name: Barnacle Crawler
@@ -15387,6 +15393,8 @@ Body:
       - Item: Barnacle_Crawler_Card
         Rate: 1
         StealProtected: true
+      - Item: Barnacle_Buckler
+        Rate: 25
   - Id: 31306
     AegisName: A3_TIDEWRACK_LURKER
     Name: Tidewrack Lurker
@@ -15433,6 +15441,8 @@ Body:
       - Item: Tidewrack_Lurker_Card
         Rate: 1
         StealProtected: true
+      - Item: Tidewrack_Hood
+        Rate: 25
   - Id: 31307
     AegisName: A3_WRECK_GULL
     Name: Wreck Gull
@@ -15477,6 +15487,8 @@ Body:
       - Item: Wreck_Gull_Card
         Rate: 1
         StealProtected: true
+      - Item: Gull_Feather_Cap
+        Rate: 25
   - Id: 31308
     AegisName: A3_BEACON_KEEPER
     Name: Beacon Keeper
@@ -15523,6 +15535,8 @@ Body:
       - Item: Beacon_Keeper_Card
         Rate: 1
         StealProtected: true
+      - Item: Beacon_Keepers_Rod
+        Rate: 25
   - Id: 31309
     AegisName: A3_DRIFT_KRAKEN
     Name: Drift Kraken

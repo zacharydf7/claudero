@@ -605,6 +605,10 @@ to the next, so a new player always knows where to go and never has to look up a
   and Barnacle Crawler cards make the Wreckers set. Bull Seals, Wreck Gulls, Rockpool Stars, Barnacle Crawlers and
   Tidewrack Lurkers make up the three waves at the wreckers' beacon. The coast's monsters also drop Brine Crystals,
   Seal Blubber and Kraken Ink, which Arrow Crafting turns into Crystal Arrows, Fire Arrows and Immaterial Arrows.
+  Seven uniques drop only there: Cutthroat's Knife from the Wrecker Cutthroats, the Seal Hide Coat from the Bull
+  Seals, Rockpool Sandals from the Rockpool Stars, the Barnacle Buckler from the Barnacle Crawlers, the Tidewrack
+  Hood from the Tidewrack Lurkers, the Gull-Feather Cap from the Wreck Gulls and Beacon-Keeper's Rod from the
+  Beacon Keepers.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
