@@ -75,3 +75,7 @@ cashshop_show_points: yes
 // --- Skills ---
 // Teleport Lv 1 teleports at once, like a Fly Wing, instead of asking "Random Area" or "Cancel".
 skip_teleport_lv1_menu: yes
+
+// --- Attack speed ---
+// Fastest attack speed: 195 is 10 attacks a second, twice as fast as the official 190 (#51). Highest allowed 199.
+max_aspd: 195
