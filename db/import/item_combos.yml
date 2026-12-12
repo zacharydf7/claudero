@@ -245,3 +245,63 @@ Body:
           - Zombie_Slaughter_Card
           - Ragged_Zombie_Card
     Clear: true
+
+  # Act card sets: three cards from one map that give a bonus when worn together (CARDS.md).
+  # deploy/cards/build.py keeps everything from the line above down, so keep the sets last and that line as is.
+  - Combos:
+      - Combo:
+          - Thornback_Beetle_Card
+          - Hedge_Piglet_Card
+          - Brook_Toad_Card
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,10;
+      bonus bHPrecovRate,30;
+      bonus bSPrecovRate,30;
+  - Combos:
+      - Combo:
+          - Glowfly_Card
+          - Capspore_Card
+          - Rot_Roach_Card
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+  - Combos:
+      - Combo:
+          - Dead_Delver_Card
+          - Brood_Soldier_Card
+          - Carrion_Fly_Card
+    Script: |
+      bonus bStr,3;
+      bonus bCritical,5;
+      bonus bCritAtkRate,10;
+  - Combos:
+      - Combo:
+          - Hill_Wolf_Card
+          - Poacher_Card
+          - Crag_Condor_Card
+    Script: |
+      bonus bDex,3;
+      bonus bLongAtkRate,8;
+      bonus bHit,10;
+  - Combos:
+      - Combo:
+          - Withered_Willow_Card
+          - Wisp_Card
+          - Pumpkin_Wraith_Card
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,10;
+      bonus2 bSubEle,Ele_Ghost,15;
+      bonus2 bSubEle,Ele_Dark,15;
+  - Combos:
+      - Combo:
+          - Mossback_Turtle_Card
+          - Silt_Crab_Card
+          - Bog_Rat_Card
+    Script: |
+      bonus bDef,3;
+      bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,8;

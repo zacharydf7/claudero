@@ -567,6 +567,19 @@ Act 1 is done; the Haunted Woods' cards were already at this level and didn't ch
 | Mossback Turtle | Moonlit Hollows | Armor | DEF +6; Damage taken from Water attacks -20%; Max HP +5% |
 | Fen Drake (chase) | Moonlit Hollows | Accessory | INT +3; Cold Bolt and Frost Diver damage +25% |
 
+Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
+three different slots, that give a bonus when worn together. Each card's description names the set, the other two
+cards and the bonus.
+
+| Set | Map | Cards | Bonus |
+|---|---|---|---|
+| Road Warden | Greenwood Road | Thornback Beetle, Hedge Piglet, Brook Toad | VIT +3, Max HP +10%, natural HP and SP recovery +30% |
+| Sporecaller | Spore Hollow | Glowfly, Capspore, Rot Roach | INT +3, MATK +5%, cast time -5% |
+| Deep Delver | Rotwood Den | Dead Delver, Brood Soldier, Carrion Fly | STR +3, Critical +5, critical damage +10% |
+| Hillstalker | Wolfrun Hills | Hill Wolf, Poacher, Crag Condor | DEX +3, ranged physical damage +8%, HIT +10 |
+| Witchwalker | Haunted Woods | Withered Willow, Wisp, Pumpkin Wraith | AGI +3, FLEE +10, damage taken from Ghost and Shadow attacks -15% |
+| Tidewalker | Moonlit Hollows | Mossback Turtle, Silt Crab, Bog Rat | DEF +3, MDEF +3, damage taken from Water attacks -15%, Max HP +8% |
+
 ## Next
 
 - Playtesting, then tuning. Cards with no monster to drop them (89) are left as they are.

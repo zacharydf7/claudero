@@ -3,7 +3,8 @@ their descriptions in tbl_override in client-patch/SystemEN/itemInfo_C.lua, and 
 what its description says, so the build also empties the official unequip penalties (such as losing SP when the card
 comes off), except those that end a status the card's skill started. It also clears, in db/import/item_combos.yml,
 every official cards-only set that has a reworked or fusion card in it. A set that includes other gear stays, since
-that gear's description covers it.
+that gear's description covers it. It keeps the hand-written act card sets at the end of that file, everything from
+their '# Act card sets' comment down.
 
 Run it from anywhere after changing spec.py: python deploy/cards/build.py
 """
@@ -23,6 +24,7 @@ OFFICIAL_CARDS = ROOT / 'db/pre-re/item_db_etc.yml'
 OFFICIAL_COMBOS = ROOT / 'db/pre-re/item_combos.yml'
 COMBOS = ROOT / 'db/import/item_combos.yml'
 COMBOS_START = '\n\n# Official card sets'
+ACT_SETS = '\n\n  # Act card sets'
 CARDS_MD = ROOT / 'CARDS.md'
 SLOTS = {'w': 'Weapon', 's': 'Shield', 'a': 'Armor', 'g': 'Garment', 'f': 'Footgear', 'c': 'Accessory', 'h': 'Headgear'}
 DB_START = '\n  # Cards reworked in the card pass'
@@ -91,9 +93,10 @@ def write_combos(official):
             out += ['  - Combos:', '      - Combo:'] + ['          - %s' % name for name in combo] + ['    Clear: true']
     text = COMBOS.read_text(encoding='utf-8')
     head = text[:text.index(COMBOS_START)] if COMBOS_START in text else text.rstrip('\n')
+    tail = text[text.index(ACT_SETS):]
     body = ['', '', '# Official card sets with a reworked or fusion card in them, cleared by deploy/cards/build.py so',
             '# each card does only what its description says.', 'Body:'] + out
-    COMBOS.write_text(head + '\n'.join(body) + '\n', encoding='utf-8', newline='')
+    COMBOS.write_text(head + '\n'.join(body) + tail, encoding='utf-8', newline='')
     return out.count('    Clear: true')
 
 
