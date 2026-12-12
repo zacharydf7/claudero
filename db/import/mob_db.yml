@@ -12429,6 +12429,8 @@ Body:
       - Item: Cinder_Scorpion_Card
         Rate: 1
         StealProtected: true
+      - Item: Cinder_Stinger
+        Rate: 25
   - Id: 31244
     AegisName: A2_FURNACE_HOUND
     Name: Furnace Hound
@@ -12477,6 +12479,8 @@ Body:
       - Item: Furnace_Hound_Card
         Rate: 1
         StealProtected: true
+      - Item: Hound_Hide_Boots
+        Rate: 25
   - Id: 31245
     AegisName: A2_SUN_DJINN
     Name: Sun Djinn
@@ -12525,6 +12529,8 @@ Body:
       - Item: Sun_Djinn_Card
         Rate: 1
         StealProtected: true
+      - Item: Djinns_Earring
+        Rate: 25
   - Id: 31246
     AegisName: A2_ASH_DRAKE
     Name: Ash Drake
@@ -12573,6 +12579,8 @@ Body:
       - Item: Ash_Drake_Card
         Rate: 1
         StealProtected: true
+      - Item: Ashscale_Guard
+        Rate: 25
   - Id: 31247
     AegisName: A2_PYRE_SPIRIT
     Name: Pyre Spirit
@@ -12760,6 +12768,8 @@ Body:
       - Item: Molten_Salamander_Card
         Rate: 1
         StealProtected: true
+      - Item: Salamander_Muffler
+        Rate: 300
   - Id: 31251
     AegisName: A2_EMBER_WYRM
     Name: Ember Wyrm
@@ -12804,3 +12814,5 @@ Body:
       - Item: Ember_Wyrm_Card
         Rate: 1
         StealProtected: true
+      - Item: Wyrmfang_Lance
+        Rate: 300

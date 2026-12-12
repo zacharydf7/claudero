@@ -11607,6 +11607,166 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61302
+    AegisName: Cinder_Stinger
+    Name: Cinder Stinger
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 165
+    Range: 1
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 49
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bAddEle,Ele_Fire,10;
+      bonus2 bAddEff,Eff_Poison,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61303
+    AegisName: Hound_Hide_Boots
+    Name: Hound-Hide Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 50
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bMaxHP,200;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bFlee,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61304
+    AegisName: Djinns_Earring
+    Name: Djinn's Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 51
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,1; bonus bMaxSP,80;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61305
+    AegisName: Ashscale_Guard
+    Name: Ashscale Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_Dragon,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61306
+    AegisName: Salamander_Muffler
+    Name: Salamander Muffler
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 53
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61307
+    AegisName: Wyrmfang_Lance
+    Name: Wyrmfang Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 185
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 54
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Dragon,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

@@ -1561,6 +1561,40 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
         ('Damage taken from Demi-Human monsters -10%', 'bonus2 bSubRace,RC_DemiHuman,10;'),
     ], [(6, 1, 2), (1, 50, 100), (21, 1, 3)], exclusive=True),
+    # The Sun King's Descent (npc/custom/act2.txt): the Cinder Scorpions drop the katar, the Furnace Hounds the boots,
+    # the Sun Djinns the earring, the Ash Drakes the guard, the Molten Salamander the muffler, and the Ember Wyrm drops
+    # the lance.
+    Unique(61302, 'Cinder Stinger', 1254, 49, [], 'The tip still glows when it tastes blood.', [
+        ('AGI +2, ATK +10', 'bonus bAgi,2; bonus bBaseAtk,10;'),
+        ('Damage against Fire monsters +10%', 'bonus2 bAddEle,Ele_Fire,10;'),
+        ('Attacks have a 3% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,300;'),
+    ], [(4, 1, 2), (24, 2, 4), (18, 3, 6)], exclusive=True),
+    Unique(61303, 'Hound-Hide Boots', 2405, 50, [], 'Warm on the inside, always, whatever the weather.', [
+        ('AGI +2, Max HP +200', 'bonus bAgi,2; bonus bMaxHP,200;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('FLEE +5', 'bonus bFlee,5;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 30, 60)], exclusive=True),
+    Unique(61304, "Djinn's Earring", 2602, 51, [], 'A small voice in it offers three wishes, then laughs.', [
+        ('INT +1, Max SP +80', 'bonus bInt,1; bonus bMaxSP,80;'),
+        ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
+        ('Magic attacks have a 5% chance to Blind the target', 'bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;'),
+    ], [(6, 1, 2), (2, 50, 100), (170, 2, 4)], exclusive=True),
+    Unique(61305, 'Ashscale Guard', 2101, 52, [], 'Soot never washes off it, and fire never catches.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
+        ('Damage taken from Dragon monsters -10%', 'bonus2 bSubRace,RC_Dragon,10;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 2)], exclusive=True),
+    Unique(61306, 'Salamander Muffler', 2503, 53, [], 'It curls around your neck like something alive and pleased.', [
+        ('Max HP +5%, MDEF +3', 'bonus bMaxHPrate,5; bonus bMdef,3;'),
+        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
+        ('When hit, 5% chance to cast Fire Bolt Lv 3 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;'),
+    ], [(1, 50, 100), (21, 1, 3), (22, 3, 6)], exclusive=True),
+    Unique(61307, 'Wyrmfang Lance', 1410, 54, [], 'Hammered from a fang that was still hot.', [
+        ('STR +3, ATK +20', 'bonus bStr,3; bonus bBaseAtk,20;'),
+        ('Damage against Dragon monsters +15%', 'bonus2 bAddRace,RC_Dragon,15;'),
+        ('Attacks have a 5% chance to cast Fire Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,50;'),
+    ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

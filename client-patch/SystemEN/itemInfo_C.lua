@@ -3197,6 +3197,72 @@ tbl_custom = {
 		ClassNum = 19,
 		costume = false
 	},
+	[61302] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cinder Stinger",
+		identifiedResourceName = "자마다르",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "The tip still glows when it tastes blood.", "^C47A00AGI +2, ATK +10^000000", "^C47A00Damage against Fire monsters +10%^000000", "^C47A00Attacks have a 3% chance to Poison the target^000000", "^C47A00AGI +1~2^000000", "^C47A00Critical +2~4^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 165^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 49^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 0,
+		ClassNum = 16,
+		costume = false
+	},
+	[61303] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hound-Hide Boots",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Warm on the inside, always, whatever the weather.", "^C47A00AGI +2, Max HP +200^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00FLEE +5^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +30~60^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 50^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61304] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Djinn's Earring",
+		identifiedResourceName = "이어링",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "A small voice in it offers three wishes, then laughs.", "^C47A00INT +1, Max SP +80^000000", "^C47A00Fire magic damage +10%^000000", "^C47A00Magic attacks have a 5% chance to Blind the target^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +50~100^000000", "^C47A00Cast time -2~4%^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 51^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61305] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashscale Guard",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Soot never washes off it, and fire never catches.", "^C47A00VIT +2, DEF +2^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Damage taken from Dragon monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +50~100^000000", "^C47A00DEF +1~2^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61306] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Salamander Muffler",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It curls around your neck like something alive and pleased.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Fire attacks -20%^000000", "^C47A00When hit, 5% chance to cast Fire Bolt Lv 3 on the attacker^000000", "^C47A00Max HP +50~100^000000", "^C47A00MDEF +1~3^000000", "^C47A00FLEE +3~6^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 53^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61307] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wyrmfang Lance",
+		identifiedResourceName = "랜스",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Hammered from a fang that was still hot.", "^C47A00STR +3, ATK +20^000000", "^C47A00Damage against Dragon monsters +15%^000000", "^C47A00Attacks have a 5% chance to cast Fire Bolt Lv 3 on the target^000000", "^C47A00STR +1~2^000000", "^C47A00HIT +3~6^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 185^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 54^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 52,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
