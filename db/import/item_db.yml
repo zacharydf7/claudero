@@ -1071,7 +1071,7 @@ Body:
     AegisName: Frost_Gel
     Name: Frost Gel
     Type: Etc
-    Buy: 40
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1079,7 +1079,7 @@ Body:
     AegisName: Stolen_Ribbon
     Name: Stolen Ribbon
     Type: Etc
-    Buy: 40
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1087,7 +1087,7 @@ Body:
     AegisName: Gingerbread_Crumb
     Name: Gingerbread Crumb
     Type: Etc
-    Buy: 40
+    Buy: 880
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1095,7 +1095,7 @@ Body:
     AegisName: Yeti_Fur
     Name: Yeti Fur
     Type: Etc
-    Buy: 40
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1103,7 +1103,7 @@ Body:
     AegisName: Clockwork_Cog
     Name: Clockwork Cog
     Type: Etc
-    Buy: 40
+    Buy: 960
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1111,7 +1111,7 @@ Body:
     AegisName: Sugar_Frosting
     Name: Sugar Frosting
     Type: Etc
-    Buy: 40
+    Buy: 960
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1231,7 +1231,7 @@ Body:
     AegisName: Cursed_Bark
     Name: Cursed Bark
     Type: Etc
-    Buy: 100
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1239,7 +1239,7 @@ Body:
     AegisName: Hollow_Crown_Shard
     Name: Hollow Crown Shard
     Type: Etc
-    Buy: 1000
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1247,7 +1247,7 @@ Body:
     AegisName: Wisp_Essence
     Name: Wisp Essence
     Type: Etc
-    Buy: 100
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1255,7 +1255,7 @@ Body:
     AegisName: Grave_Moss
     Name: Grave Moss
     Type: Etc
-    Buy: 60
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1263,7 +1263,7 @@ Body:
     AegisName: Cracked_Lantern_Glass
     Name: Cracked Lantern Glass
     Type: Etc
-    Buy: 120
+    Buy: 1040
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1271,7 +1271,7 @@ Body:
     AegisName: Wraith_Thread
     Name: Wraith Thread
     Type: Etc
-    Buy: 120
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1279,7 +1279,7 @@ Body:
     AegisName: Night_Mares_Mane
     Name: Night Mare's Mane
     Type: Etc
-    Buy: 300
+    Buy: 580
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1340,7 +1340,7 @@ Body:
     AegisName: Greenwood_Twig
     Name: Greenwood Twig
     Type: Etc
-    Buy: 20
+    Buy: 340
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1348,7 +1348,7 @@ Body:
     AegisName: Nettle_Stinger
     Name: Nettle Stinger
     Type: Etc
-    Buy: 40
+    Buy: 70
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1356,7 +1356,7 @@ Body:
     AegisName: Briar_Silk
     Name: Briar Silk
     Type: Etc
-    Buy: 60
+    Buy: 560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1365,7 +1365,7 @@ Body:
     AegisName: Puffcap_Dust
     Name: Puffcap Dust
     Type: Etc
-    Buy: 20
+    Buy: 560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1373,7 +1373,7 @@ Body:
     AegisName: Shriekroot_Fiber
     Name: Shriekroot Fiber
     Type: Etc
-    Buy: 40
+    Buy: 196
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1381,7 +1381,7 @@ Body:
     AegisName: Mossy_Pebble
     Name: Mossy Pebble
     Type: Etc
-    Buy: 30
+    Buy: 130
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1390,7 +1390,7 @@ Body:
     AegisName: Brood_Chitin
     Name: Brood Chitin
     Type: Etc
-    Buy: 30
+    Buy: 240
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1398,7 +1398,7 @@ Body:
     AegisName: Lamp_Oil
     Name: Lamp Oil
     Type: Etc
-    Buy: 40
+    Buy: 500
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1406,7 +1406,7 @@ Body:
     AegisName: Carrion_Wing
     Name: Carrion Wing
     Type: Etc
-    Buy: 40
+    Buy: 480
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1415,7 +1415,7 @@ Body:
     AegisName: Cairn_Shard
     Name: Cairn Shard
     Type: Etc
-    Buy: 30
+    Buy: 500
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1423,7 +1423,7 @@ Body:
     AegisName: Bear_Sinew
     Name: Bear Sinew
     Type: Etc
-    Buy: 40
+    Buy: 560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1431,7 +1431,7 @@ Body:
     AegisName: Condor_Plume
     Name: Condor Plume
     Type: Etc
-    Buy: 40
+    Buy: 220
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1440,7 +1440,7 @@ Body:
     AegisName: Tarnished_Silver
     Name: Tarnished Silver
     Type: Etc
-    Buy: 40
+    Buy: 660
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1448,7 +1448,7 @@ Body:
     AegisName: Mourning_Veil
     Name: Mourning Veil
     Type: Etc
-    Buy: 40
+    Buy: 660
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1456,7 +1456,7 @@ Body:
     AegisName: Moonstone_Chip
     Name: Moonstone Chip
     Type: Etc
-    Buy: 50
+    Buy: 880
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1464,7 +1464,7 @@ Body:
     AegisName: Foxfire_Ember
     Name: Foxfire Ember
     Type: Etc
-    Buy: 40
+    Buy: 640
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1472,7 +1472,7 @@ Body:
     AegisName: Lacquer_Shard
     Name: Lacquer Shard
     Type: Etc
-    Buy: 50
+    Buy: 1360
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1481,7 +1481,7 @@ Body:
     AegisName: Sunscale_Plate
     Name: Sunscale Plate
     Type: Etc
-    Buy: 40
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1489,7 +1489,7 @@ Body:
     AegisName: Glass_Barb
     Name: Glass Barb
     Type: Etc
-    Buy: 40
+    Buy: 440
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1497,7 +1497,7 @@ Body:
     AegisName: Whirlwind_Grit
     Name: Whirlwind Grit
     Type: Etc
-    Buy: 30
+    Buy: 640
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1506,7 +1506,7 @@ Body:
     AegisName: Sunstone_Chip
     Name: Sunstone Chip
     Type: Etc
-    Buy: 40
+    Buy: 420
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1514,7 +1514,7 @@ Body:
     AegisName: Embalming_Resin
     Name: Embalming Resin
     Type: Etc
-    Buy: 40
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1522,7 +1522,7 @@ Body:
     AegisName: Binding_Cord
     Name: Binding Cord
     Type: Etc
-    Buy: 30
+    Buy: 480
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1531,7 +1531,7 @@ Body:
     AegisName: Canyon_Spine
     Name: Canyon Spine
     Type: Etc
-    Buy: 30
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1539,7 +1539,7 @@ Body:
     AegisName: Chitin_Edge
     Name: Chitin Edge
     Type: Etc
-    Buy: 40
+    Buy: 560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1547,7 +1547,7 @@ Body:
     AegisName: Brute_Horn
     Name: Brute Horn
     Type: Etc
-    Buy: 40
+    Buy: 1740
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1556,7 +1556,7 @@ Body:
     AegisName: Glow_Ichor
     Name: Glow Ichor
     Type: Etc
-    Buy: 40
+    Buy: 520
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1564,7 +1564,7 @@ Body:
     AegisName: Hive_Wax
     Name: Hive Wax
     Type: Etc
-    Buy: 30
+    Buy: 440
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1572,7 +1572,7 @@ Body:
     AegisName: Iron_Stinger
     Name: Iron Stinger
     Type: Etc
-    Buy: 50
+    Buy: 560
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1581,7 +1581,7 @@ Body:
     AegisName: Viper_Fang
     Name: Viper Fang
     Type: Etc
-    Buy: 40
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1589,7 +1589,7 @@ Body:
     AegisName: Drakescale_Flake
     Name: Drakescale Flake
     Type: Etc
-    Buy: 40
+    Buy: 1200
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1597,7 +1597,7 @@ Body:
     AegisName: Gale_Wisp
     Name: Gale Wisp
     Type: Etc
-    Buy: 50
+    Buy: 1040
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1606,7 +1606,7 @@ Body:
     AegisName: Mire_Venom
     Name: Mire Venom
     Type: Etc
-    Buy: 40
+    Buy: 660
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1614,7 +1614,7 @@ Body:
     AegisName: Brine_Pearl
     Name: Brine Pearl
     Type: Etc
-    Buy: 50
+    Buy: 960
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1622,7 +1622,7 @@ Body:
     AegisName: Mirage_Frost
     Name: Mirage Frost
     Type: Etc
-    Buy: 50
+    Buy: 480
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1631,7 +1631,7 @@ Body:
     AegisName: Grave_Linen
     Name: Grave Linen
     Type: Etc
-    Buy: 40
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1639,7 +1639,7 @@ Body:
     AegisName: Puppet_String
     Name: Puppet String
     Type: Etc
-    Buy: 40
+    Buy: 820
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1647,7 +1647,7 @@ Body:
     AegisName: Obelisk_Shard
     Name: Obelisk Shard
     Type: Etc
-    Buy: 50
+    Buy: 740
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1656,7 +1656,7 @@ Body:
     AegisName: Ember_Mote
     Name: Ember Mote
     Type: Etc
-    Buy: 40
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1664,7 +1664,7 @@ Body:
     AegisName: Ashen_Scale
     Name: Ashen Scale
     Type: Etc
-    Buy: 40
+    Buy: 700
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1672,7 +1672,7 @@ Body:
     AegisName: Brimstone_Lump
     Name: Brimstone Lump
     Type: Etc
-    Buy: 50
+    Buy: 740
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1681,7 +1681,7 @@ Body:
     AegisName: Courtly_Silk
     Name: Courtly Silk
     Type: Etc
-    Buy: 50
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1689,7 +1689,7 @@ Body:
     AegisName: Gilt_Rivet
     Name: Gilt Rivet
     Type: Etc
-    Buy: 50
+    Buy: 1340
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1697,7 +1697,7 @@ Body:
     AegisName: Royal_Resin
     Name: Royal Resin
     Type: Etc
-    Buy: 60
+    Buy: 640
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1706,7 +1706,7 @@ Body:
     AegisName: Quill_Barb
     Name: Quill Barb
     Type: Etc
-    Buy: 60
+    Buy: 780
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1714,7 +1714,7 @@ Body:
     AegisName: Mandrake_Sap
     Name: Mandrake Sap
     Type: Etc
-    Buy: 60
+    Buy: 600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1722,7 +1722,7 @@ Body:
     AegisName: Canopy_Carapace
     Name: Canopy Carapace
     Type: Etc
-    Buy: 60
+    Buy: 580
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1731,7 +1731,7 @@ Body:
     AegisName: Borer_Grit
     Name: Borer Grit
     Type: Etc
-    Buy: 60
+    Buy: 640
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1739,7 +1739,7 @@ Body:
     AegisName: Rotsilk
     Name: Rotsilk
     Type: Etc
-    Buy: 60
+    Buy: 1200
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1747,7 +1747,7 @@ Body:
     AegisName: Deep_Ore
     Name: Deep Ore
     Type: Etc
-    Buy: 60
+    Buy: 620
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1756,7 +1756,7 @@ Body:
     AegisName: Jungle_Venom
     Name: Jungle Venom
     Type: Etc
-    Buy: 60
+    Buy: 620
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1764,7 +1764,7 @@ Body:
     AegisName: Smoldering_Fur
     Name: Smoldering Fur
     Type: Etc
-    Buy: 60
+    Buy: 620
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1772,7 +1772,7 @@ Body:
     AegisName: Ironwood_Splinter
     Name: Ironwood Splinter
     Type: Etc
-    Buy: 60
+    Buy: 660
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1781,7 +1781,7 @@ Body:
     AegisName: Sleepmoth_Powder
     Name: Sleepmoth Powder
     Type: Etc
-    Buy: 60
+    Buy: 1020
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1789,7 +1789,7 @@ Body:
     AegisName: Venom_Silk
     Name: Venom Silk
     Type: Etc
-    Buy: 60
+    Buy: 620
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1797,7 +1797,7 @@ Body:
     AegisName: Lichenback_Scute
     Name: Lichenback Scute
     Type: Etc
-    Buy: 60
+    Buy: 780
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1806,7 +1806,7 @@ Body:
     AegisName: Black_Eggshell
     Name: Black Eggshell
     Type: Etc
-    Buy: 60
+    Buy: 640
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1814,7 +1814,7 @@ Body:
     AegisName: Silkfly_Wing
     Name: Silkfly Wing
     Type: Etc
-    Buy: 60
+    Buy: 1000
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1822,7 +1822,7 @@ Body:
     AegisName: Grotto_Mandible
     Name: Grotto Mandible
     Type: Etc
-    Buy: 60
+    Buy: 660
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1831,7 +1831,7 @@ Body:
     AegisName: Crumbled_Masonry
     Name: Crumbled Masonry
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1839,7 +1839,7 @@ Body:
     AegisName: Tarnished_Sigil
     Name: Tarnished Sigil
     Type: Etc
-    Buy: 60
+    Buy: 1040
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1847,7 +1847,7 @@ Body:
     AegisName: Glowmoss
     Name: Glowmoss
     Type: Etc
-    Buy: 60
+    Buy: 2600
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1856,7 +1856,7 @@ Body:
     AegisName: Brine_Crystal
     Name: Brine Crystal
     Type: Etc
-    Buy: 60
+    Buy: 640
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1864,7 +1864,7 @@ Body:
     AegisName: Seal_Blubber
     Name: Seal Blubber
     Type: Etc
-    Buy: 60
+    Buy: 1140
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1872,7 +1872,7 @@ Body:
     AegisName: Kraken_Ink
     Name: Kraken Ink
     Type: Etc
-    Buy: 60
+    Buy: 660
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1881,7 +1881,7 @@ Body:
     AegisName: Blasting_Powder
     Name: Blasting Powder
     Type: Etc
-    Buy: 60
+    Buy: 680
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1889,7 +1889,7 @@ Body:
     AegisName: Pike_Fang
     Name: Pike Fang
     Type: Etc
-    Buy: 60
+    Buy: 1400
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1897,7 +1897,7 @@ Body:
     AegisName: Lantern_Soot
     Name: Lantern Soot
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1906,7 +1906,7 @@ Body:
     AegisName: Blessed_Salt
     Name: Blessed Salt
     Type: Etc
-    Buy: 60
+    Buy: 740
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1914,7 +1914,7 @@ Body:
     AegisName: Rime_Fur
     Name: Rime Fur
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1922,7 +1922,7 @@ Body:
     AegisName: Blotted_Hymnal
     Name: Blotted Hymnal
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1931,7 +1931,7 @@ Body:
     AegisName: Reliquary_Silver
     Name: Reliquary Silver
     Type: Etc
-    Buy: 60
+    Buy: 1000
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1939,7 +1939,7 @@ Body:
     AegisName: Font_Bile
     Name: Font Bile
     Type: Etc
-    Buy: 60
+    Buy: 920
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1947,7 +1947,7 @@ Body:
     AegisName: Dirge_Candle
     Name: Dirge Candle
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1956,7 +1956,7 @@ Body:
     AegisName: Tortoise_Scute
     Name: Tortoise Scute
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1964,7 +1964,7 @@ Body:
     AegisName: Abyssal_Brine
     Name: Abyssal Brine
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1973,7 +1973,7 @@ Body:
     AegisName: Hallowed_Earth
     Name: Hallowed Earth
     Type: Etc
-    Buy: 60
+    Buy: 1100
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1981,7 +1981,7 @@ Body:
     AegisName: Lantern_Wick
     Name: Lantern Wick
     Type: Etc
-    Buy: 60
+    Buy: 760
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1989,7 +1989,7 @@ Body:
     AegisName: Cleaver_Shard
     Name: Cleaver Shard
     Type: Etc
-    Buy: 60
+    Buy: 1780
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1998,7 +1998,7 @@ Body:
     AegisName: Black_Crepe
     Name: Black Crepe
     Type: Etc
-    Buy: 60
+    Buy: 780
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2006,7 +2006,7 @@ Body:
     AegisName: River_Mist
     Name: River Mist
     Type: Etc
-    Buy: 60
+    Buy: 780
     Weight: 10
     Flags:
       BuyingStore: true

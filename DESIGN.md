@@ -93,6 +93,11 @@ and exciting to see.
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.
   Magnifiers drop more often than gear, so finds can be identified in the field.
+- The server's own materials sell for about as much as the better official materials of the monsters that drop
+  them: the 75th percentile of the prices of those monsters' official materials with a listed drop rate of 1% or
+  more, kept between 5 and 20 zeny per monster level, so hunting them pays like any other map. The Christmas event's
+  monsters drop nothing official to price against, so its materials sell for a flat 10 zeny per monster level, and its
+  currency (Candy Canes and Krampus's Horns) doesn't sell.
 
 ## Elites
 
