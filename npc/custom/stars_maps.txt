@@ -113,7 +113,7 @@ function	script	F_StarData	{
 	$@StarMobs$[16] = " 31231 31232 31233 31234 31235 31236 31237 31238 ";
 	$@StarBosses$[16] = " 31241 ";
 	$@StarChests[16] = 1;
-	setarray $@StarSpotX[128], 72, 336, 28, 242; setarray $@StarSpotY[128], 31, 391, 387, 172; $@StarSpots[32] = 4;
+	setarray $@StarSpotX[128], 71, 340, 28, 242; setarray $@StarSpotY[128], 31, 366, 387, 172; $@StarSpots[32] = 4;
 	$@StarMaps$[17] = "a2_dun01"; $@StarNames$[17] = "Sun King's Descent F1";
 	$@StarRegion[17] = 2; $@StarHunt[17] = 500; $@StarTier[17] = 2;
 	$@StarMobs$[17] = " 31242 31243 31244 ";
@@ -228,7 +228,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[280], 312, 134, 112, 212; setarray $@StarSpotY[280], 75, 354, 131, 240; $@StarSpots[70] = 4;
 	$@StarMaps$[36] = "a4_shore"; $@StarNames$[36] = "Nameless Shore";
 	$@StarRegion[36] = 4; $@StarHunt[36] = 500; $@StarTier[36] = 3;
-	$@StarMobs$[36] = " 1864 1865 31024 1867 ";
+	$@StarMobs$[36] = " 31024 31352 31353 31354 31355 31356 31357 31358 ";
 	$@StarChests[36] = 1;
 	setarray $@StarSpotX[288], 73, 245, 125, 209; setarray $@StarSpotY[288], 109, 156, 253, 72; $@StarSpots[72] = 4;
 	$@StarMaps$[37] = "a4_abbey01"; $@StarNames$[37] = "Ashen Cathedral F1";
@@ -402,7 +402,7 @@ a2_hive02,212,40,0	duplicate(StarChest)	Treasure Chest#a2_hive02_0	1324,8,8
 a2_hive02,200,159,0	duplicate(StarChest)	Treasure Chest#a2_hive02_1	1324,8,8
 a2_fild03,55,322,0	duplicate(StarChest)	Treasure Chest#a2_fild03_0	1324,8,8
 a2_fild04,307,40,0	duplicate(StarChest)	Treasure Chest#a2_fild04_0	1324,8,8
-a2_fild05,72,31,0	duplicate(StarChest)	Treasure Chest#a2_fild05_0	1324,8,8
+a2_fild05,71,31,0	duplicate(StarChest)	Treasure Chest#a2_fild05_0	1324,8,8
 a2_dun01,158,51,0	duplicate(StarChest)	Treasure Chest#a2_dun01_0	1324,8,8
 a2_dun01,249,99,0	duplicate(StarChest)	Treasure Chest#a2_dun01_1	1324,8,8
 a2_dun02,99,143,0	duplicate(StarChest)	Treasure Chest#a2_dun02_0	1324,8,8

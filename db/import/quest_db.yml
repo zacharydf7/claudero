@@ -206,10 +206,10 @@ Body:
   - Id: 94003
     Title: Still the Dead
     Targets:
-      - Mob: ZOMBIE_SLAUGHTER
-        Count: 30
-      - Mob: RAGGED_ZOMBIE
-        Count: 20
+      - Mob: A4_DROWNED_DEAD
+        Count: 18
+      - Mob: A4_SHORE_GHOUL
+        Count: 16
   - Id: 94004
     Title: The Lost Soul
     Targets:

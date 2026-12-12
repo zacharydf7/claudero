@@ -285,7 +285,7 @@ QuestInfoList[94002] = {
 QuestInfoList[94003] = {
 	Title = "Still the Dead",
 	Description = {
-		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 30 Zombie Slaughters and 20 Ragged Zombies, then return to the Shore Warden."
+		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 18 Drowned Dead and 16 Shore Ghouls, then return to the Shore Warden."
 	},
 	Summary = "Nameless Shore"
 }

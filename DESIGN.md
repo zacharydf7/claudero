@@ -704,8 +704,8 @@ to the next, so a new player always knows where to go and never has to look up a
   four bosses, each dropping a unique of its own: the Headless Rider for a unique, the Ash Bishop for a skill point, the
   Emberlord for a set item, and the Pale King.
 - Act 4's side quests (npc/custom/act4_side.txt) follow Act 3's: rope, cloaks and dolls for the Gravedigger on
-  Gallows Heath (potions and Yggdrasil Berries), Dullahan plate for the Bonesmith (gear with bonuses), a hunt of 30
-  Zombie Slaughters and 30 Ragged Zombies for the Shore Warden (Shard Dust and shards), a lost boy's soul, found by
+  Gallows Heath (potions and Yggdrasil Berries), Dullahan plate for the Bonesmith (gear with bonuses), a hunt of 18
+  Drowned Dead and 16 Shore Ghouls for the Shore Warden (Shard Dust and shards), a lost boy's soul, found by
   following his crying to one of four faint lights in the Damned City and freed from his Soul Jailer (better gear), a
   daily bounty on five Act 4 elites from Lanternhold's Bounty Board, three waves and the Bellringer at a drowned bell
   on the Nameless Shore (Turmoil and Radiant Shards), four road lanterns relit with Burning Hearts (zeny and two
@@ -728,6 +728,13 @@ to the next, so a new player always knows where to go and never has to look up a
   and Grief Willow cards make the Mourning set. The Gallows Trees and Ragged Zombies have left the fields, and fewer
   Headless Knights walk them. The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into
   30 Arrows of Shadow and 25 Immaterial Arrows.
+- The Nameless Shore (levels 77 to 80) has monsters of its own beside the Veiled Mourners, each with a card: Drowned
+  Dead that strike with water and stun, Shore Ghouls that poison and drain blood, Wailing Wives that silence and curse,
+  Shellback Crawlers that strike twice and harden their shells when hurt, and Salt Wights that strike with water and
+  blind. Tide Revenants, which strike with shadow, drain blood and swing Brandish Spear, and Bell Sirens, which sing
+  their targets to sleep and cast Water Ball and Frost Diver, spawn in smaller numbers and drop the shore's chase
+  cards. The Drowned Dead, Shore Ghoul and Wailing Wife cards make the Shore set. The Zombie Slaughters, Ragged Zombies
+  and Banshees have left the shore; they still walk the Ashen Cathedral and the rifts, so their cards keep a source.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

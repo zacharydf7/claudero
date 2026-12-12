@@ -20785,4 +20785,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32079] = {
+		unidentifiedDisplayName = "Drowned Dead Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +6%", "Damage taken from Water attacks -15%", "VIT +2", "^2E8B57Shore set, with the Shore Ghoul and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Drowned Dead Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +6%", "Damage taken from Water attacks -15%", "VIT +2", "^2E8B57Shore set, with the Shore Ghoul and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32080] = {
+		unidentifiedDisplayName = "Shore Ghoul Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +5%", "HP recovery +40%", "Resistance to Stun +30%", "^2E8B57Shore set, with the Drowned Dead and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shore Ghoul Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +5%", "HP recovery +40%", "Resistance to Stun +30%", "^2E8B57Shore set, with the Drowned Dead and Wailing Wife Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32081] = {
+		unidentifiedDisplayName = "Wailing Wife Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Resistance to Silence and Sleep +30%", "Max SP +5%", "DEX +2", "^2E8B57Shore set, with the Drowned Dead and Shore Ghoul Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wailing Wife Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Resistance to Silence and Sleep +30%", "Max SP +5%", "DEX +2", "^2E8B57Shore set, with the Drowned Dead and Shore Ghoul Cards: Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32082] = {
+		unidentifiedDisplayName = "Shellback Crawler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +3", "Damage taken from Water attacks -10%", "Damage taken from Fish monsters -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Shellback Crawler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +3", "Damage taken from Water attacks -10%", "Damage taken from Fish monsters -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32083] = {
+		unidentifiedDisplayName = "Salt Wight Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -10%", "Resistance to Blind +50%", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Salt Wight Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -10%", "Resistance to Blind +50%", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32084] = {
+		unidentifiedDisplayName = "Tide Revenant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +20", "Damage against Undead monsters +20%", "Attacks have a 3% chance to cast Fire Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tide Revenant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +20", "Damage against Undead monsters +20%", "Attacks have a 3% chance to cast Fire Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32085] = {
+		unidentifiedDisplayName = "Bell Siren Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Cast time -5%", "Max SP +5%", "Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bell Siren Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Cast time -5%", "Max SP +5%", "Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

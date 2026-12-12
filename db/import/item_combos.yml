@@ -521,3 +521,12 @@ Body:
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Dark,10;
       bonus2 bAddRace,RC_Undead,10;
+  - Combos:
+      - Combo:
+          - Drowned_Dead_Card
+          - Shore_Ghoul_Card
+          - Wailing_Wife_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bAddRace,RC_Undead,10;

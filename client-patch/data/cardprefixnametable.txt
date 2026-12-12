@@ -1909,3 +1909,10 @@
 32076#Wayworn#
 32077#Sorrowing#
 32078#Ferried#
+32079#Sunken#
+32080#Gnawing#
+32081#Keening#
+32082#Crabshell#
+32083#Saltworn#
+32084#Riptide#
+32085#Siren's#

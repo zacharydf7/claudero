@@ -508,8 +508,8 @@ measured against the reworked cards of monsters at the same levels, plus two mor
   stronger skill or damage against a whole race. They're marked below.
 - A rare monster's or boss's card is a step above the map's regular cards.
 
-Acts 1, 2 and 3 are done, and Act 4 has begun with Gallows Heath and the Weeping Fields; the Haunted Woods' cards
-were already at this level and didn't change. The other acts follow.
+Acts 1, 2 and 3 are done, and Act 4 has begun with Gallows Heath, the Weeping Fields and the Nameless Shore; the
+Haunted Woods' cards were already at this level and didn't change. The other acts follow.
 
 | Card | Map | Slot | Bonuses |
 |---|---|---|---|
@@ -778,6 +778,13 @@ were already at this level and didn't change. The other acts follow.
 | Mire Pilgrim | Weeping Fields | Footgear | VIT +3; Max HP +5%; Resistance to Poison +30% |
 | Lady of Sorrows (chase) | Weeping Fields | Weapon | ATK +20; Damage against Undead monsters +25%; Attacks have a 5% chance to turn 5% of the damage dealt into HP; Attacks have a 10% chance to Silence the target |
 | Ferryman's Shade (chase) | Weeping Fields | Accessory | AGI +3; ASPD +5%; Attacks have a 3% chance to cast Soul Strike level 3 on the target |
+| Drowned Dead | Nameless Shore | Armor | Max HP +6%; Damage taken from Water attacks -15%; VIT +2 |
+| Shore Ghoul | Nameless Shore | Footgear | Max HP +5%; HP recovery +40%; Resistance to Stun +30% |
+| Wailing Wife | Nameless Shore | Headgear | Resistance to Silence and Sleep +30%; Max SP +5%; DEX +2 |
+| Shellback Crawler | Nameless Shore | Shield | DEF +3; Damage taken from Water attacks -10%; Damage taken from Fish monsters -15% |
+| Salt Wight | Nameless Shore | Garment | Damage taken from Water attacks -10%; Resistance to Blind +50%; FLEE +10 |
+| Tide Revenant (chase) | Nameless Shore | Weapon | ATK +20; Damage against Undead monsters +20%; Attacks have a 3% chance to cast Fire Bolt level 3 on the target |
+| Bell Siren (chase) | Nameless Shore | Accessory | INT +3; Cast time -5%; Max SP +5%; Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -815,6 +822,7 @@ cards and the bonus.
 | Tyrant's Court | Tyrant's Throne | Shell Vanguard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |
 | Gallows | Gallows Heath | Gallows Tree, Headless Knight, Heath Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Mourning | Weeping Fields | Veiled Mourner, Weeping Widow, Grief Willow | Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10% |
+| Shore | Nameless Shore | Drowned Dead, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
 
 ## Next
 

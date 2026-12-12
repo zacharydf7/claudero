@@ -143,11 +143,18 @@ a4_fild02,0,0	monster	Headless Knight	31023,12
 a4_fild02,0,0	monster	Lady of Sorrows	31350,3
 a4_fild02,0,0	monster	Ferryman's Shade	31351,3
 
-// Nameless Shore (77-80)
-a4_shore,0,0	monster	Zombie Slaughter	1864,30
-a4_shore,0,0	monster	Ragged Zombie	1865,20
-a4_shore,0,0	monster	Veiled Mourner	31024,15
-a4_shore,0,0	monster	Banshee	1867,15
+// Nameless Shore (77-80). Drowned Dead strike with water and stun, Shore Ghouls poison and drain blood,
+// Wailing Wives silence and curse, Shellback Crawlers strike twice and harden when hurt, and Salt Wights
+// strike with water and blind. Tide Revenants strike with shadow, drain blood and sweep with a spear, and Bell Sirens
+// sing their prey to sleep and cast Water Ball and Frost Diver.
+a4_shore,0,0	monster	Veiled Mourner	31024,10
+a4_shore,0,0	monster	Drowned Dead	31352,18
+a4_shore,0,0	monster	Shore Ghoul	31353,16
+a4_shore,0,0	monster	Wailing Wife	31354,14
+a4_shore,0,0	monster	Shellback Crawler	31355,14
+a4_shore,0,0	monster	Salt Wight	31356,14
+a4_shore,0,0	monster	Tide Revenant	31357,3
+a4_shore,0,0	monster	Bell Siren	31358,3
 
 // Ashen Cathedral (78-82), with a few Ash Necromancers on the second floor and the Ash Bishop every 5 to 8 minutes in
 // its southeast hall.

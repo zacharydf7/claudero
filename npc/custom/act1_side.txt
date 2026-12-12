@@ -836,15 +836,15 @@ OnInit:
 	// counts, and the boss.
 	setarray .MarkPower[1], 360, 900, 1260, 1540, 1760;
 	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon", "A4Bell", "A5Signal";
-	// Lost Woodsman and Grave Spores; Mire Toads; Bull Seals; Ragged Zombies; Storm Harpies
-	setarray .Wave1$[1], "31100,1,31101,2", "31221,5", "31303,5", "1865,6", "31034,5";
-	// Withered Willows and Wisps; Shore Crabs and Date Thieves; Wreck Gulls and Rockpool Stars; Zombie Slaughters and
+	// Lost Woodsman and Grave Spores; Mire Toads; Bull Seals; Shore Ghouls; Storm Harpies
+	setarray .Wave1$[1], "31100,1,31101,2", "31221,5", "31303,5", "31353,6", "31034,5";
+	// Withered Willows and Wisps; Shore Crabs and Date Thieves; Wreck Gulls and Rockpool Stars; Drowned Dead and
 	// Veiled Mourners; Thundergoats and Gale Spirits
-	setarray .Wave2$[1], "31099,3,31102,2", "31223,4,31225,2", "31307,5,31304,2", "1864,4,31024,2",
+	setarray .Wave2$[1], "31099,3,31102,2", "31223,4,31225,2", "31307,5,31304,2", "31352,4,31024,2",
 		"31035,4,31036,2";
 	// Pumpkin Wraiths and Hollow Elders; Miasma Clouds and Mirage Motes; Barnacle Crawlers and Tidewrack Lurkers;
-	// Banshees and Zombie Slaughters; Gale Spirits and Storm Harpies
-	setarray .Wave3$[1], "31104,3,31105,2", "31226,4,31224,3", "31305,3,31306,3", "1867,4,1864,3",
+	// Wailing Wives and Drowned Dead; Gale Spirits and Storm Harpies
+	setarray .Wave3$[1], "31104,3,31105,2", "31226,4,31224,3", "31305,3,31306,3", "31354,4,31352,3",
 		"31036,4,31034,3";
 	// Grave Warden; Oasis Lurker; Tide Caller; Bellringer; Sky Wolf
 	setarray .Boss[1], 31082, 31085, 31087, 31089, 31091;

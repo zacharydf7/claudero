@@ -6400,6 +6400,107 @@ Body:
       bonus bAgi,3;
       bonus bAspdRate,5;
       bonus3 bAutoSpell,"MG_SOULSTRIKE",3,30;
+  - Id: 32079
+    AegisName: Drowned_Dead_Card
+    Name: Drowned Dead Card
+    Type: Card
+    Buy: 15600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bVit,2;
+  - Id: 32080
+    AegisName: Shore_Ghoul_Card
+    Name: Shore Ghoul Card
+    Type: Card
+    Buy: 15400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bHPrecovRate,40;
+      bonus2 bResEff,Eff_Stun,3000;
+  - Id: 32081
+    AegisName: Wailing_Wife_Card
+    Name: Wailing Wife Card
+    Type: Card
+    Buy: 15600
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+      bonus bMaxSPrate,5;
+      bonus bDex,2;
+  - Id: 32082
+    AegisName: Shellback_Crawler_Card
+    Name: Shellback Crawler Card
+    Type: Card
+    Buy: 15400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,15;
+  - Id: 32083
+    AegisName: Salt_Wight_Card
+    Name: Salt Wight Card
+    Type: Card
+    Buy: 15800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bFlee,10;
+  - Id: 32084
+    AegisName: Tide_Revenant_Card
+    Name: Tide Revenant Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+  - Id: 32085
+    AegisName: Bell_Siren_Card
+    Name: Bell Siren Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bCastrate,-5;
+      bonus bMaxSPrate,5;
+      bonus5 bAutoSpell,"MG_COLDBOLT",3,50,BF_MAGIC,1;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

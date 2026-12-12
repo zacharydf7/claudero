@@ -893,3 +893,18 @@ Body:
     Sprite: BANSHEE
   - Mob: A4_FERRYMANS_SHADE
     Sprite: DARK_ILLUSION
+  # The monsters of the Nameless Shore (mob_db.yml).
+  - Mob: A4_DROWNED_DEAD
+    Sprite: ZOMBIE_SLAUGHTER
+  - Mob: A4_SHORE_GHOUL
+    Sprite: GHOUL
+  - Mob: A4_WAILING_WIFE
+    Sprite: BANSHEE
+  - Mob: A4_SHELLBACK_CRAWLER
+    Sprite: CRAB
+  - Mob: A4_SALT_WIGHT
+    Sprite: ZOMBIE_PRISONER
+  - Mob: A4_TIDE_REVENANT
+    Sprite: KHALITZBURG
+  - Mob: A4_BELL_SIREN
+    Sprite: MARINA
