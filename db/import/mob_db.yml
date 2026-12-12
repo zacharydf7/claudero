@@ -5500,8 +5500,8 @@ Body:
       - Item: Krampus_Card
         Rate: 10
         StealProtected: true
-  # The event's rare monsters, one on Lutie's snowfield and one in the Toy Factory: tougher than the regulars but not
-  # bosses, on a long respawn (npc/custom/christmas.txt). Each always drops two Candy Canes and a few materials, two of
+  # The event's rare monsters, on Lutie's snowfield and the Toy Factory's first floor: tougher than the regulars but not
+  # bosses (spawns in npc/custom/christmas.txt). Each always drops two Candy Canes and a few materials, two of
   # the event's uniques 5% of the time each, and its card 10% of the time.
   - Id: 31166
     AegisName: XM_WICKED_SNOWMAN

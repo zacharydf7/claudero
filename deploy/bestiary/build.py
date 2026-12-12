@@ -1,8 +1,8 @@
 """Writes npc/custom/bestiary_spawns.txt, the bestiary's list of monsters (npc/custom/bestiary.txt): every monster that
 spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml), that gives experience, ordered by
 level, with the maps each spawns on and whether it's a boss or a rare spawn (one that only spawns on a respawn
-delay of RARE_DELAY or more). A script can't list spawns itself, since monsters on maps nobody is on aren't spawned
-(dynamic_mobs).
+delay of RARE_DELAY or more, or is listed in RARE_ANYWAY). A script can't list spawns itself, since monsters on maps
+nobody is on aren't spawned (dynamic_mobs).
 
 Rerun it after adding spawns or monsters, from anywhere:
 python deploy/bestiary/build.py
@@ -18,6 +18,8 @@ OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),(\d+)(?:,(\d+))?')
 # A monster whose every spawn waits at least this long (in milliseconds) to respawn is a rare spawn.
 RARE_DELAY = 600000
+# Rare spawns that come back sooner: the Christmas event's Wicked Snowman and Patchwork Bear (christmas.txt).
+RARE_ANYWAY = {31166, 31167}
 
 
 def loaded_files(conf, seen):
@@ -42,8 +44,8 @@ def monsters():
 
 
 def is_rare(spawn):
-    """Whether a SPAWN match waits RARE_DELAY or more to respawn."""
-    return int(spawn[4] or 0) >= RARE_DELAY
+    """Whether a SPAWN match waits RARE_DELAY or more to respawn, or is one of RARE_ANYWAY."""
+    return int(spawn[4] or 0) >= RARE_DELAY or int(spawn[2]) in RARE_ANYWAY
 
 
 def is_boss(mob):
