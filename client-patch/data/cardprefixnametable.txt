@@ -1783,3 +1783,6 @@
 4949#Galloping#
 4950#Petrifying#
 4951#Royal#
+4952#Championed#
+4953#Hierophantic#
+4954#Pharaonic#

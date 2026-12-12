@@ -648,3 +648,10 @@ Body:
     Sprite: MEDUSA
   - Mob: A2_ROYAL_GUARD
     Sprite: RAYDRIC
+  # The Valley of Kings' rare monsters and boss (mob_db.yml).
+  - Mob: A2_TOMB_CHAMPION
+    Sprite: KHALITZBURG
+  - Mob: A2_TOMB_HIEROPHANT
+    Sprite: DARK_PRIEST
+  - Mob: A2_PHARAOHS_SHADE
+    Sprite: PHARAOH

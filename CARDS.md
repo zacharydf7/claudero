@@ -652,6 +652,9 @@ Sunscorch Flats, and the other acts follow.
 | Tomb Charger | Valley of Kings | Footgear | AGI +2; FLEE +5; Damage taken from Dark attacks -15% |
 | Gorgon (chase) | Valley of Kings | Weapon | ATK +15; Attacks have a 10% chance to Stone Curse the target; Damage against Demi-Human monsters and players +15% |
 | Royal Guard (chase) | Valley of Kings | Armor | VIT +3; Reflects 15% of melee physical damage taken; Damage taken from Demi-Human monsters and players -15% |
+| Tomb Champion | Valley of Kings | Shield | DEF +4; MDEF +3; Damage taken from Undead monsters -20%; When hit, 10% chance to Stun the attacker |
+| Tomb Hierophant | Valley of Kings | Headgear | INT +4; MATK +6%; Max SP +8%; Magic attacks have a 10% chance to Curse the target |
+| Pharaoh's Shade | Valley of Kings | Armor | VIT +3; MDEF +5; Max HP +8%; When hit, 10% chance to cast Soul Strike level 5 on the attacker |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

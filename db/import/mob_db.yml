@@ -12184,3 +12184,136 @@ Body:
       - Item: Royal_Guard_Card
         Rate: 1
         StealProtected: true
+  # The Valley of Kings' rare monsters and boss (npc/custom/act2.txt). The Tomb Champion stuns, strikes
+  # hard and calls Tomb Legionnaires at half HP; the Tomb Hierophant casts Soul Strike, curses and calls Tomb
+  # Wraiths at half HP; Pharaoh's Shade strikes with darkness, casts Soul Strike, curses, turns its foes to
+  # stone and calls Royal Guards at half HP (mob_skill_db.txt).
+  - Id: 31239
+    AegisName: A2_TOMB_CHAMPION
+    Name: Tomb Champion
+    Level: 50
+    Hp: 11500
+    BaseExp: 2530
+    JobExp: 2760
+    Attack: 380
+    Attack2: 470
+    Defense: 30
+    MagicDefense: 15
+    Str: 46
+    Agi: 52
+    Vit: 38
+    Int: 4
+    Dex: 70
+    Luk: 32
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 1000
+    ClientAttackMotion: 240
+    DamageMotion: 396
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Saber_
+        Rate: 50
+      - Item: Tomb_Champion_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31240
+    AegisName: A2_TOMB_HIEROPHANT
+    Name: Tomb Hierophant
+    Level: 51
+    Hp: 12000
+    BaseExp: 2640
+    JobExp: 2880
+    Attack: 360
+    Attack2: 460
+    Defense: 20
+    MagicDefense: 40
+    Str: 3
+    Agi: 59
+    Vit: 26
+    Int: 65
+    Dex: 80
+    Luk: 27
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Undead
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 1252
+    ClientAttackMotion: 288
+    DamageMotion: 476
+    Ai: 04
+    Drops:
+      - Item: Old_Magic_Book
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Bible
+        Rate: 50
+      - Item: Tomb_Hierophant_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31241
+    AegisName: A2_PHARAOHS_SHADE
+    Name: Pharaoh's Shade
+    Level: 52
+    Hp: 36000
+    BaseExp: 5400
+    JobExp: 8640
+    Attack: 400
+    Attack2: 500
+    Defense: 35
+    MagicDefense: 35
+    Str: 1
+    Agi: 52
+    Vit: 56
+    Int: 58
+    Dex: 80
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1500
+    AttackMotion: 768
+    ClientAttackMotion: 576
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elunium
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 500
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Broken_Pharaoh_Symbol
+        Rate: 3000
+      - Item: Grave_Linen
+        Rate: 5000
+      - Item: Pharaohs_Shade_Card
+        Rate: 1
+        StealProtected: true

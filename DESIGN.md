@@ -476,7 +476,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Tomb Chargers drop the Hatter's Horseshoes. The Gorgon and Royal Guard cards are the Valley's chase cards, and the
   Tomb Legionnaire, Bone Archer and Tomb Wraith cards make the Valley Delver set. The Valley's monsters also drop Grave
   Linen, Puppet Strings and Obelisk Shards, which Arrow Crafting turns into Holy Arrows, Immaterial Arrows and Oridecon
-  Arrows.
+  Arrows. Two rare monsters respawn slowly: the Tomb Champion every 20 to 30 minutes and the Tomb Hierophant every 30 to
+  50. The Tomb Champion stuns, strikes hard and calls Tomb Legionnaires at half HP, and the Tomb Hierophant casts Soul
+  Strike, curses and calls Tomb Wraiths at half HP. The Valley's boss, Pharaoh's Shade, comes every 45 to 60 minutes,
+  strikes with darkness, casts Soul Strike, curses, turns its foes to stone and calls Royal Guards at half HP. Each of
+  the three has a card of its own, and Pharaoh's Shade has a trophy in the Guild Hall.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

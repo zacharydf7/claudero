@@ -111,6 +111,7 @@ function	script	F_StarData	{
 	$@StarMaps$[16] = "a2_fild05"; $@StarNames$[16] = "Valley of Kings";
 	$@StarRegion[16] = 2; $@StarHunt[16] = 500; $@StarTier[16] = 2;
 	$@StarMobs$[16] = " 31231 31232 31233 31234 31235 31236 31237 31238 ";
+	$@StarBosses$[16] = " 31241 ";
 	$@StarChests[16] = 1;
 	setarray $@StarSpotX[128], 72, 336, 28, 242; setarray $@StarSpotY[128], 31, 391, 387, 172; $@StarSpots[32] = 4;
 	$@StarMaps$[17] = "a2_dun01"; $@StarNames$[17] = "Sun King's Descent F1";

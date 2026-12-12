@@ -17601,4 +17601,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4952] = {
+		unidentifiedDisplayName = "Tomb Champion Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +4", "MDEF +3", "Damage taken from Undead monsters -20%", "When hit, 10% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tomb Champion Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +4", "MDEF +3", "Damage taken from Undead monsters -20%", "When hit, 10% chance to Stun the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4953] = {
+		unidentifiedDisplayName = "Tomb Hierophant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "MATK +6%", "Max SP +8%", "Magic attacks have a 10% chance to Curse the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tomb Hierophant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "MATK +6%", "Max SP +8%", "Magic attacks have a 10% chance to Curse the target", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4954] = {
+		unidentifiedDisplayName = "Pharaoh's Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "MDEF +5", "Max HP +8%", "When hit, 10% chance to cast Soul Strike level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pharaoh's Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "MDEF +5", "Max HP +8%", "When hit, 10% chance to cast Soul Strike level 5 on the attacker", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

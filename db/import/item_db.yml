@@ -4073,6 +4073,51 @@ Body:
       bonus bVit,3;
       bonus bShortWeaponDamageReturn,15;
       bonus2 bSubRace,RC_DemiHuman,15;
+  - Id: 4952
+    AegisName: Tomb_Champion_Card
+    Name: Tomb Champion Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,4;
+      bonus bMdef,3;
+      bonus2 bSubRace,RC_Undead,20;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
+  - Id: 4953
+    AegisName: Tomb_Hierophant_Card
+    Name: Tomb Hierophant Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,4;
+      bonus bMatkRate,6;
+      bonus bMaxSPrate,8;
+      bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
+  - Id: 4954
+    AegisName: Pharaohs_Shade_Card
+    Name: Pharaoh's Shade Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMdef,5;
+      bonus bMaxHPrate,8;
+      bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,100;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
