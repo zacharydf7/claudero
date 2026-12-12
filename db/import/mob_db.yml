@@ -14131,6 +14131,8 @@ Body:
       - Item: Silk_Moth_Card
         Rate: 1
         StealProtected: true
+      - Item: Silkmoth_Cap
+        Rate: 25
   - Id: 31279
     AegisName: A3_BLOOD_GNAT
     Name: Blood Gnat
@@ -14175,6 +14177,8 @@ Body:
       - Item: Blood_Gnat_Card
         Rate: 1
         StealProtected: true
+      - Item: Gnats_Proboscis
+        Rate: 25
   - Id: 31280
     AegisName: A3_WEBWOOD_WEAVER
     Name: Webwood Weaver
@@ -14221,6 +14225,8 @@ Body:
       - Item: Webwood_Weaver_Card
         Rate: 1
         StealProtected: true
+      - Item: Weavers_Silk_Muffler
+        Rate: 25
   - Id: 31281
     AegisName: A3_WEBWOOD_CENTIPEDE
     Name: Webwood Centipede
@@ -14267,6 +14273,8 @@ Body:
       - Item: Webwood_Centipede_Card
         Rate: 1
         StealProtected: true
+      - Item: Hundred_Leg_Jur
+        Rate: 25
   - Id: 31282
     AegisName: A3_WEBBED_TREANT
     Name: Webbed Treant
@@ -14311,6 +14319,8 @@ Body:
       - Item: Webbed_Treant_Card
         Rate: 1
         StealProtected: true
+      - Item: Webbed_Bark_Guard
+        Rate: 25
   - Id: 31283
     AegisName: A3_LICHENBACK_TORTOISE
     Name: Lichenback Tortoise
@@ -14357,6 +14367,8 @@ Body:
       - Item: Lichenback_Tortoise_Card
         Rate: 1
         StealProtected: true
+      - Item: Lichenback_Shell_Mail
+        Rate: 25
   - Id: 31284
     AegisName: A3_SILK_MATRIARCH
     Name: Silk Matriarch
@@ -14401,6 +14413,8 @@ Body:
       - Item: Silk_Matriarch_Card
         Rate: 1
         StealProtected: true
+      - Item: Silkstring_Bow
+        Rate: 25
   - Id: 31285
     AegisName: A3_COCOON_IMP
     Name: Cocoon Imp

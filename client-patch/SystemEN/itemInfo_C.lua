@@ -3538,6 +3538,83 @@ tbl_custom = {
 		ClassNum = 125,
 		costume = false
 	},
+	[61333] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silkmoth Cap",
+		identifiedResourceName = "햇",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It sheds a little dust every time you nod off.", "^C47A00INT +3, MDEF +3^000000", "^C47A00Resistance to Sleep +50%^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 61^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 16,
+		costume = false
+	},
+	[61334] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gnat's Proboscis",
+		identifiedResourceName = "대거",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Thin as a needle, and it is always thirsty.", "^C47A00AGI +3, Critical +5^000000", "^C47A00Attacks have a 5% chance to drain 5% of their damage as HP^000000", "^C47A00Damage against Demi-Human monsters and players +15%^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 110^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 61^000000", "Jobs:^6666CC Novice, Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 1,
+		costume = false
+	},
+	[61335] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Weaver's Silk Muffler",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Light as air, and nothing gets through it.", "^C47A00AGI +2, FLEE +10^000000", "^C47A00Damage taken from Poison attacks -15%^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61336] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hundred-Leg Jur",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every blade is a leg, and every leg still twitches.", "^C47A00AGI +2, STR +2, ATK +10^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00Damage against Insect monsters +15%^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 125^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 62^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 3,
+		ClassNum = 16,
+		costume = false
+	},
+	[61337] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Webbed Bark Guard",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The web holds it together better than the nails did.", "^C47A00VIT +2, DEF +3^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00Damage taken from ranged physical attacks -5%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61338] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "아머",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Lichenback Shell Mail",
+		identifiedResourceName = "메일",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Moss grows on it. Give it a year and so will you.", "^C47A00VIT +3, Max HP +5%^000000", "^C47A00Damage taken from Brute monsters -10%^000000", "^C47A00Natural HP recovery +20%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 8^000000", "Weight:^009900 330^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61339] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silkstring Bow",
+		identifiedResourceName = "컴포지트보우",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Strung with a single thread of a Matriarch's silk. It has never frayed.", "^C47A00DEX +3, AGI +2^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Damage against Insect monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00Ranged physical damage +2~4%^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 120^000000", "Weight:^009900 60^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC Archer Class, Thief and Rogue Jobs^000000" },
+		slotCount = 4,
+		ClassNum = 11,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

@@ -1735,6 +1735,46 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Demi-Human monsters and players +15%',
          'bonus2 bAddRace,RC_DemiHuman,15; bonus2 bAddRace,RC_Player_Human,15;'),
     ], [(3, 1, 2), (17, 5, 10), (18, 3, 6)], exclusive=True),
+    # The Webwood (npc/custom/act3.txt): the Silk Moths drop the cap, the Blood Gnats the dagger, the Webwood
+    # Weavers the muffler, the Webwood Centipedes the katar, the Webbed Treants the guard, the Lichenback Tortoises
+    # the mail, and the Silk Matriarchs drop the bow.
+    Unique(61333, 'Silkmoth Cap', 2220, 61, [], 'It sheds a little dust every time you nod off.', [
+        ('INT +3, MDEF +3', 'bonus bInt,3; bonus bMdef,3;'),
+        ('Resistance to Sleep +50%', 'bonus2 bResEff,Eff_Sleep,5000;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 3)], exclusive=True),
+    Unique(61334, "Gnat's Proboscis", 1213, 61, [], 'Thin as a needle, and it is always thirsty.', [
+        ('AGI +3, Critical +5', 'bonus bAgi,3; bonus bCritical,5;'),
+        ('Attacks have a 5% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,50,5;'),
+        ('Damage against Demi-Human monsters and players +15%',
+         'bonus2 bAddRace,RC_DemiHuman,15; bonus2 bAddRace,RC_Player_Human,15;'),
+    ], [(4, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 110}),
+    Unique(61335, "Weaver's Silk Muffler", 2504, 62, [], 'Light as air, and nothing gets through it.', [
+        ('AGI +2, FLEE +10', 'bonus bAgi,2; bonus bFlee,10;'),
+        ('Damage taken from Poison attacks -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61336, 'Hundred-Leg Jur', 1251, 62, [], 'Every blade is a leg, and every leg still twitches.', [
+        ('AGI +2, STR +2, ATK +10', 'bonus bAgi,2; bonus bStr,2; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+        ('Damage against Insect monsters +15%', 'bonus2 bAddRace,RC_Insect,15;'),
+    ], [(4, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True),
+    Unique(61337, 'Webbed Bark Guard', 2101, 63, [], 'The web holds it together better than the nails did.', [
+        ('VIT +2, DEF +3', 'bonus bVit,2; bonus bDef,3;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Damage taken from ranged physical attacks -5%', 'bonus bLongAtkDef,5;'),
+    ], [(5, 1, 2), (1, 100, 200), (20, 1, 3)], exclusive=True),
+    Unique(61338, 'Lichenback Shell Mail', 2314, 63, [], 'Moss grows on it. Give it a year and so will you.', [
+        ('VIT +3, Max HP +5%', 'bonus bVit,3; bonus bMaxHPrate,5;'),
+        ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
+        ('Natural HP recovery +20%', 'bonus bHPrecovRate,20;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61339, 'Silkstring Bow', 1705, 64, [],
+           "Strung with a single thread of a Matriarch's silk. It has never frayed.", [
+        ('DEX +3, AGI +2', 'bonus bDex,3; bonus bAgi,2;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Damage against Insect monsters +10%', 'bonus2 bAddRace,RC_Insect,10;'),
+    ], [(7, 1, 2), (166, 2, 4), (24, 2, 4)], exclusive=True, stats={'Attack': 120}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

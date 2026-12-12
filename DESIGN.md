@@ -563,7 +563,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Tortoises that strike with earth, Silk Matriarchs that poison, web their prey and call Weavers, and Cocoon Imps that
   curse and blind. The Silk Matriarch and Cocoon Imp cards are the Webwood's chase cards, and the Silk Moth, Webwood
   Weaver and Webwood Centipede cards make the Silkbinder set. The Webwood's monsters also drop Sleepmoth Powder, Venom
-  Silk and Lichenback Scutes, which Arrow Crafting turns into Sleep Arrows, Rusty Arrows and Iron Arrows.
+  Silk and Lichenback Scutes, which Arrow Crafting turns into Sleep Arrows, Rusty Arrows and Iron Arrows. Seven
+  uniques drop only in the Webwood: the Silkmoth Cap from the Silk Moths, Gnat's Proboscis from the Blood Gnats, the
+  Weaver's Silk Muffler from the Webwood Weavers, the Hundred-Leg Jur from the Webwood Centipedes, the Webbed Bark
+  Guard from the Webbed Treants, the Lichenback Shell Mail from the Lichenback Tortoises and the Silkstring Bow from
+  the Silk Matriarchs.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
