@@ -93,6 +93,9 @@ and exciting to see.
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.
   Magnifiers drop more often than gear, so finds can be identified in the field.
+- Every HP potion heals half again as much as the official one, the Slim, Light and Novice Potions and the server's
+  own Health Potions included: a Red Potion heals 68 to 98 HP, Orange 158 to 218, Yellow 263 to 353 and White 488
+  to 608. Herbs, food and Mana Potions are unchanged.
 - The server's own materials sell for about as much as the better official materials of the monsters that drop
   them: the 75th percentile of the prices of those monsters' official materials with a listed drop rate of 1% or
   more, kept between 5 and 20 zeny per monster level, so hunting them pays like any other map. The Christmas event's

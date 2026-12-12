@@ -988,7 +988,7 @@ Body:
     Buy: 20
     Weight: 20
     Script: |
-      itemheal rand(45,65),0;
+      itemheal rand(68,98),0;
       specialeffect2 EF_POTION1;
   - Id: 60011
     AegisName: Medium_Health_Potion
@@ -997,7 +997,7 @@ Body:
     Buy: 60
     Weight: 30
     Script: |
-      itemheal rand(175,235),0;
+      itemheal rand(263,353),0;
       specialeffect2 EF_POTION1;
   - Id: 60012
     AegisName: Large_Health_Potion
@@ -1006,7 +1006,7 @@ Body:
     Buy: 120
     Weight: 40
     Script: |
-      itemheal rand(325,405),0;
+      itemheal rand(488,608),0;
       specialeffect2 EF_POTION1;
   - Id: 60013
     AegisName: Mana_Potion
@@ -2242,6 +2242,44 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Every HP potion heals half again as much as the official one (DESIGN.md). Their client descriptions are in
+  # tbl_override in client-patch/SystemEN/itemInfo_C.lua.
+  - Id: 501
+    Script: |
+      itemheal rand(68,98),0;
+  - Id: 502
+    Script: |
+      itemheal rand(158,218),0;
+  - Id: 503
+    Script: |
+      itemheal rand(263,353),0;
+  - Id: 504
+    Script: |
+      itemheal rand(488,608),0;
+  - Id: 545
+    Script: |
+      itemheal rand(68,98),0;
+  - Id: 546
+    Script: |
+      itemheal rand(263,353),0;
+  - Id: 547
+    Script: |
+      itemheal rand(488,608),0;
+  - Id: 569
+    Script: |
+      itemheal rand(33,50),0;
+  - Id: 598
+    Script: |
+      itemheal rand(68,98),0;
+  - Id: 599
+    Script: |
+      itemheal rand(158,218),0;
+  - Id: 11500
+    Script: |
+      itemheal rand(263,353),0;
+  - Id: 11501
+    Script: |
+      itemheal rand(488,608),0;
   # The official Pumpkin Pie, dropped in the Haunted Woods: a small heal and a short burst of speed.
   - Id: 12192
     AegisName: Pumpkin_Pie
