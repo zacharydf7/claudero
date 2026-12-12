@@ -1888,6 +1888,48 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('INT +4, MATK +6%', 'bonus bInt,4; bonus bMatkRate,6;'),
         ('Fire Bolt damage +20%', 'bonus2 bSkillAtk,"MG_FIREBOLT",20;'),
     ], [(6, 1, 2), (2, 30, 60), (21, 1, 3)], exclusive=True),
+    # Smugglers' Cove (npc/custom/act3.txt): the Smuggler Lookouts drop the bow, the Powder Imps the clip, the Cove
+    # Otters the muffler, the Bilge Clams the guard, the Smugglers' Mines the boots, the Grotto Pikes the pike, and the
+    # Drowned Smugglers drop the saber.
+    Unique(61362, "Lookout's Longbow", 1701, 67, [],
+           'It has sighted a hundred revenue cutters, and warned off every one.', [
+        ('DEX +3, HIT +10', 'bonus bDex,3; bonus bHit,10;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Attacks have a 3% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,300;'),
+    ], [(7, 1, 2), (17, 5, 10), (18, 3, 6)], exclusive=True, stats={'Attack': 120}),
+    Unique(61363, 'Powder-Burnt Clip', 2607, 66, [], "Singed black. Whatever the imp was doing, it kept doing it.", [
+        ('STR +3, ATK +15, Critical +3', 'bonus bStr,3; bonus bBaseAtk,15; bonus bCritical,3;'),
+        ('Attacks have a 3% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,300;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True),
+    Unique(61364, 'Otterskin Muffler', 2503, 66, [], 'Sleek, warm, and somehow always dry.', [
+        ('AGI +3, FLEE +8', 'bonus bAgi,3; bonus bFlee,8;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('ASPD +4%', 'bonus bAspdRate,4;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 100, 200)], exclusive=True),
+    Unique(61365, 'Clamshell Guard', 2101, 66, [], 'Shuts tight on anything that tries to pry it open.', [
+        ('VIT +3, DEF +3', 'bonus bVit,3; bonus bDef,3;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61366, 'Mine-Plate Boots', 2405, 67, [],
+           "Cast from a dud's casing. Stand firm and let the blast go around you.", [
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
+        ('Damage taken from Formless monsters -10%', 'bonus2 bSubRace,RC_Formless,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61367, 'Pike-Tooth Pike', 1407, 66, [], 'Set with a row of teeth that never stopped wanting to bite.', [
+        ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+        ("Ignores 10% of Demi-Human monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_DemiHuman,10;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 125}),
+    Unique(61368, "Drowned Smuggler's Saber", 1127, 69, [],
+           'It went down with its owner. Neither of them stayed down.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Attacks have a 4% chance to Curse the target', 'bonus2 bAddEff,Eff_Curse,400;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('Attacks have a 5% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,50,5;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

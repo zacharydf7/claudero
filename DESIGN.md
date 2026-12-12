@@ -616,7 +616,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Drowned Smuggler and Cargo Brute cards are the cove's chase cards. The Drowned Pirates and Reef Mermen drop cards of
   their own too, and the Drowned Pirate, Reef Merman and Smuggler Lookout cards make the Smugglers' Run set. The
   cove's monsters also drop Blasting Powder, Pike Fangs and Lantern Soot, which Arrow Crafting turns into Stun Arrows,
-  Sharp Arrows and Arrows of Shadow.
+  Sharp Arrows and Arrows of Shadow. Seven uniques drop only there: Lookout's Longbow from the Smuggler Lookouts, the
+  Powder-Burnt Clip from the Powder Imps, the Otterskin Muffler from the Cove Otters, the Clamshell Guard from the
+  Bilge Clams, Mine-Plate Boots from the Smugglers' Mines, the Pike-Tooth Pike from the Grotto Pikes and the Drowned
+  Smuggler's Saber from the Drowned Smugglers.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of

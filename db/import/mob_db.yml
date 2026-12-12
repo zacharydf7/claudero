@@ -15631,6 +15631,8 @@ Body:
       - Item: Smuggler_Lookout_Card
         Rate: 1
         StealProtected: true
+      - Item: Lookouts_Longbow
+        Rate: 25
   - Id: 31311
     AegisName: A3_POWDER_IMP
     Name: Powder Imp
@@ -15677,6 +15679,8 @@ Body:
       - Item: Powder_Imp_Card
         Rate: 1
         StealProtected: true
+      - Item: Powder_Burnt_Clip
+        Rate: 25
   - Id: 31312
     AegisName: A3_COVE_OTTER
     Name: Cove Otter
@@ -15723,6 +15727,8 @@ Body:
       - Item: Cove_Otter_Card
         Rate: 1
         StealProtected: true
+      - Item: Otterskin_Muffler
+        Rate: 25
   - Id: 31313
     AegisName: A3_BILGE_CLAM
     Name: Bilge Clam
@@ -15767,6 +15773,8 @@ Body:
       - Item: Bilge_Clam_Card
         Rate: 1
         StealProtected: true
+      - Item: Clamshell_Guard
+        Rate: 25
   - Id: 31314
     AegisName: A3_SMUGGLERS_MINE
     Name: Smugglers' Mine
@@ -15811,6 +15819,8 @@ Body:
       - Item: Smugglers_Mine_Card
         Rate: 1
         StealProtected: true
+      - Item: Mine_Plate_Boots
+        Rate: 25
   - Id: 31315
     AegisName: A3_GROTTO_PIKE
     Name: Grotto Pike
@@ -15857,6 +15867,8 @@ Body:
       - Item: Grotto_Pike_Card
         Rate: 1
         StealProtected: true
+      - Item: Pike_Tooth_Pike
+        Rate: 25
   - Id: 31316
     AegisName: A3_DROWNED_SMUGGLER
     Name: Drowned Smuggler
@@ -15903,6 +15915,8 @@ Body:
       - Item: Drowned_Smuggler_Card
         Rate: 1
         StealProtected: true
+      - Item: Drowned_Smugglers_Saber
+        Rate: 25
   - Id: 31317
     AegisName: A3_CARGO_BRUTE
     Name: Cargo Brute

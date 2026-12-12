@@ -3857,6 +3857,83 @@ tbl_custom = {
 		ClassNum = 10,
 		costume = false
 	},
+	[61362] = {
+		unidentifiedDisplayName = "Unique Bow",
+		unidentifiedResourceName = "보우",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Lookout's Longbow",
+		identifiedResourceName = "보우",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It has sighted a hundred revenue cutters, and warned off every one.", "^C47A00DEX +3, HIT +10^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Attacks have a 3% chance to Blind the target^000000", "^C47A00DEX +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Bow^000000", "Attack:^CC0000 120^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Archer Class, Thief and Rogue jobs^000000" },
+		slotCount = 3,
+		ClassNum = 11,
+		costume = false
+	},
+	[61363] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Powder-Burnt Clip",
+		identifiedResourceName = "클립",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Singed black. Whatever the imp was doing, it kept doing it.", "^C47A00STR +3, ATK +15, Critical +3^000000", "^C47A00Attacks have a 3% chance to Stun the target^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Max SP +10", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61364] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Otterskin Muffler",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Sleek, warm, and somehow always dry.", "^C47A00AGI +3, FLEE +8^000000", "^C47A00Damage taken from Water attacks -10%^000000", "^C47A00ASPD +4%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +100~200^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61365] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Clamshell Guard",
+		identifiedResourceName = "가드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Shuts tight on anything that tries to pry it open.", "^C47A00VIT +3, DEF +3^000000", "^C47A00Resistance to Stun +30%^000000", "^C47A00Damage taken from Water attacks -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
+		costume = false
+	},
+	[61366] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mine-Plate Boots",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Cast from a dud's casing. Stand firm and let the blast go around you.", "^C47A00Max HP +6%^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Damage taken from Formless monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00FLEE +3~6^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61367] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pike-Tooth Pike",
+		identifiedResourceName = "파이크",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Set with a row of teeth that never stopped wanting to bite.", "^C47A00STR +3, ATK +10^000000", "^C47A00Attacks have a 5% chance to make the target bleed^000000", "^C47A00Ignores 10% of Demi-Human monsters' DEF^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Spear^000000", "Attack:^CC0000 125^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 4,
+		costume = false
+	},
+	[61368] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Drowned Smuggler's Saber",
+		identifiedResourceName = "세이버",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It went down with its owner. Neither of them stayed down.", "^C47A00STR +3, ATK +15^000000", "^C47A00Attacks have a 4% chance to Curse the target^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00Attacks have a 5% chance to drain 5% of their damage as HP^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 115^000000", "Weight:^009900 100^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 69^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 42,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
