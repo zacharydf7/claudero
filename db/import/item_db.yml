@@ -5433,7 +5433,7 @@ Body:
     Script: |
       bonus bInt,4;
       bonus bMatkRate,7;
-      bonus2 bSkillAtk,MG_FIREBOLT,10;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10;
   - Id: 32031
     AegisName: Drift_Kraken_Card
     Name: Drift Kraken Card
