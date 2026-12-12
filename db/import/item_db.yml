@@ -13557,6 +13557,227 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61340
+    AegisName: Grottoweave_Boots
+    Name: Grottoweave Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 64
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus2 bSubRace,RC_Insect,10;
+      bonus2 bResEff,Eff_Poison,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61341
+    AegisName: Broodcrawler_Pike
+    Name: Broodcrawler Pike
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 1700
+    Weight: 850
+    Attack: 120
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddEle,Ele_Dark,15;
+      bonus2 bAddEff,Eff_Blind,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61342
+    AegisName: Silkfly_Wingclip
+    Name: Silkfly Wingclip
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 63
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxSP,10;
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Silence,5000;
+      bonus2 bSubEle,Ele_Wind,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61343
+    AegisName: Centipede_Knuckles
+    Name: Centipede Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 25000
+    Weight: 450
+    Attack: 110
+    Range: 1
+    Slots: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 64
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEle,Ele_Poison,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61344
+    AegisName: Hornet_Sting_Sword
+    Name: Hornet-Sting Sword
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 100
+    Weight: 500
+    Attack: 120
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 65
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bAgi,2;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Poison,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61345
+    AegisName: Sporecloud_Wand
+    Name: Sporecloud Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 64
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bDex,2;
+      bonus2 bResEff,Eff_Confusion,5000;
+      bonus2 bSubEle,Ele_Poison,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61346
+    AegisName: Pitcher_Vine_Robe
+    Name: Pitcher-Vine Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 3
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 66
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bMaxHPrate,7; bonus bVit,2;
+      bonus2 bSubRace,RC_Insect,15;
+      bonus2 bSubRace,RC_Plant,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

@@ -3615,6 +3615,83 @@ tbl_custom = {
 		ClassNum = 11,
 		costume = false
 	},
+	[61340] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Grottoweave Boots",
+		identifiedResourceName = "부츠",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Soled with spider silk. You never slip, and you never squeak.", "^C47A00AGI +2, FLEE +10^000000", "^C47A00Damage taken from Insect monsters -10%^000000", "^C47A00Resistance to Poison +30%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +100~200^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61341] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "쟈벨린",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Broodcrawler Pike",
+		identifiedResourceName = "스피어",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was a leg once. It still twitches toward the dark.", "^C47A00STR +3, ATK +10^000000", "^C47A00Damage against Shadow monsters +15%^000000", "^C47A00Attacks have a 5% chance to Blind the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC One-Handed Spear^000000", "Attack:^CC0000 120^000000", "Weight:^009900 85^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 4,
+		costume = false
+	},
+	[61342] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Silkfly Wingclip",
+		identifiedResourceName = "클립",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Pin it on and the air seems to make way for you.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Resistance to Silence +50%^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max SP +30~60^000000", "Max SP +10", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 63^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61343] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Centipede Knuckles",
+		identifiedResourceName = "너클더스터",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "A hundred little legs curl over your fingers.", "^C47A00STR +2, AGI +2, ATK +10^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00Damage against Poison monsters +15%^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 110^000000", "Weight:^009900 45^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 2,
+		ClassNum = 79,
+		costume = false
+	},
+	[61344] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hornet-Sting Sword",
+		identifiedResourceName = "소드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Thin, quick, and it hurts for days afterward.", "^C47A00DEX +2, AGI +2^000000", "^C47A00ASPD +5%^000000", "^C47A00Attacks have a 5% chance to Poison the target^000000", "^C47A00DEX +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 120^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 65^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 2,
+		costume = false
+	},
+	[61345] = {
+		unidentifiedDisplayName = "Unique Staff",
+		unidentifiedResourceName = "롯드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sporecloud Wand",
+		identifiedResourceName = "아크완드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every wave of it leaves a faint, sweet haze.", "^C47A00INT +3, DEX +2^000000", "^C47A00Resistance to Confusion +50%^000000", "^C47A00Damage taken from Poison attacks -10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MDEF +1~3^000000", "INT +3", "MATK +15%", "Class:^6666CC One-Handed Staff^000000", "Attack:^CC0000 60^000000", "Weight:^009900 40^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 64^000000", "Jobs:^6666CC Mage, Acolyte Classes, and Soul Linker^000000" },
+		slotCount = 2,
+		ClassNum = 69,
+		costume = false
+	},
+	[61346] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pitcher-Vine Robe",
+		identifiedResourceName = "실크로브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven from the vines of a Pitcher Trap. Insects keep their distance.", "^C47A00Max HP +7%, VIT +2^000000", "^C47A00Damage taken from Insect monsters -15%^000000", "^C47A00Damage taken from Plant monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "MDEF +10", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 66^000000", "Jobs:^6666CC Swordman, Mage, Acolyte, Merchant and Soul Linker^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

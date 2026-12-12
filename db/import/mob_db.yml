@@ -3143,6 +3143,8 @@ Body:
       - Item: Grotto_Spider_Card
         Rate: 1
         StealProtected: true
+      - Item: Grottoweave_Boots
+        Rate: 25
   - Id: 31016
     AegisName: A3_DROWNED_PIRATE
     Name: Drowned Pirate
@@ -14507,6 +14509,8 @@ Body:
       - Item: Brood_Crawler_Card
         Rate: 1
         StealProtected: true
+      - Item: Broodcrawler_Pike
+        Rate: 25
   - Id: 31287
     AegisName: A3_SILKFLY
     Name: Silkfly
@@ -14553,6 +14557,8 @@ Body:
       - Item: Silkfly_Card
         Rate: 1
         StealProtected: true
+      - Item: Silkfly_Wingclip
+        Rate: 25
   - Id: 31288
     AegisName: A3_GROTTO_CENTIPEDE
     Name: Grotto Centipede
@@ -14599,6 +14605,8 @@ Body:
       - Item: Grotto_Centipede_Card
         Rate: 1
         StealProtected: true
+      - Item: Centipede_Knuckles
+        Rate: 25
   - Id: 31289
     AegisName: A3_GROTTO_HORNET
     Name: Grotto Hornet
@@ -14645,6 +14653,8 @@ Body:
       - Item: Grotto_Hornet_Card
         Rate: 1
         StealProtected: true
+      - Item: Hornet_Sting_Sword
+        Rate: 25
   - Id: 31290
     AegisName: A3_VENOM_SPORE
     Name: Venom Spore
@@ -14687,6 +14697,8 @@ Body:
       - Item: Venom_Spore_Card
         Rate: 1
         StealProtected: true
+      - Item: Sporecloud_Wand
+        Rate: 25
   - Id: 31291
     AegisName: A3_SPIDER_EGG_SAC
     Name: Spider Egg Sac
@@ -14774,6 +14786,8 @@ Body:
       - Item: Pitcher_Trap_Card
         Rate: 1
         StealProtected: true
+      - Item: Pitcher_Vine_Robe
+        Rate: 25
   - Id: 31293
     AegisName: A3_GROTTO_MIASMA
     Name: Grotto Miasma

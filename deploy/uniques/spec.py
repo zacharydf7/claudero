@@ -1775,6 +1775,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
         ('Damage against Insect monsters +10%', 'bonus2 bAddRace,RC_Insect,10;'),
     ], [(7, 1, 2), (166, 2, 4), (24, 2, 4)], exclusive=True, stats={'Attack': 120}),
+    # The Spider Grotto (npc/custom/act3.txt): the Grotto Spiders drop the boots, the Brood Crawlers the pike, the
+    # Silkflies the clip, the Grotto Centipedes the knuckles, the Grotto Hornets the sword, the Venom Spores the wand,
+    # and the Pitcher Traps drop the robe.
+    Unique(61340, 'Grottoweave Boots', 2406, 64, [], 'Soled with spider silk. You never slip, and you never squeak.', [
+        ('AGI +2, FLEE +10', 'bonus bAgi,2; bonus bFlee,10;'),
+        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Resistance to Poison +30%', 'bonus2 bResEff,Eff_Poison,3000;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 100, 200)], exclusive=True),
+    Unique(61341, 'Broodcrawler Pike', 1404, 63, [], 'It was a leg once. It still twitches toward the dark.', [
+        ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
+        ('Damage against Shadow monsters +15%', 'bonus2 bAddEle,Ele_Dark,15;'),
+        ('Attacks have a 5% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,500;'),
+    ], [(3, 1, 2), (17, 5, 10), (18, 3, 6)], exclusive=True, stats={'Attack': 120}),
+    Unique(61342, 'Silkfly Wingclip', 2607, 63, [], 'Pin it on and the air seems to make way for you.', [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Resistance to Silence +50%', 'bonus2 bResEff,Eff_Silence,5000;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (2, 30, 60)], exclusive=True),
+    Unique(61343, 'Centipede Knuckles', 1803, 64, [], 'A hundred little legs curl over your fingers.', [
+        ('STR +2, AGI +2, ATK +10', 'bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+        ('Damage against Poison monsters +15%', 'bonus2 bAddEle,Ele_Poison,15;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 110}),
+    Unique(61344, 'Hornet-Sting Sword', 1101, 65, [], 'Thin, quick, and it hurts for days afterward.', [
+        ('DEX +2, AGI +2', 'bonus bDex,2; bonus bAgi,2;'),
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(7, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 120}),
+    Unique(61345, 'Sporecloud Wand', 1611, 64, [], 'Every wave of it leaves a faint, sweet haze.', [
+        ('INT +3, DEX +2', 'bonus bInt,3; bonus bDex,2;'),
+        ('Resistance to Confusion +50%', 'bonus2 bResEff,Eff_Confusion,5000;'),
+        ('Damage taken from Poison attacks -10%', 'bonus2 bSubEle,Ele_Poison,10;'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 3)], exclusive=True),
+    Unique(61346, 'Pitcher-Vine Robe', 2322, 66, [],
+           'Woven from the vines of a Pitcher Trap. Insects keep their distance.', [
+        ('Max HP +7%, VIT +2', 'bonus bMaxHPrate,7; bonus bVit,2;'),
+        ('Damage taken from Insect monsters -15%', 'bonus2 bSubRace,RC_Insect,15;'),
+        ('Damage taken from Plant monsters -10%', 'bonus2 bSubRace,RC_Plant,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

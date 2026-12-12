@@ -576,7 +576,10 @@ to the next, so a new player always knows where to go and never has to look up a
   official Giant Spider Card. The Pitcher Trap and Grotto Miasma cards are the grotto's chase cards, and the Grotto
   Spider, Brood Crawler and Spider Egg Sac cards make the Broodkeeper set. The grotto's monsters also drop Black
   Eggshells, Silkfly Wings and Grotto Mandibles, which Arrow Crafting turns into Arrows of Shadow, Arrows of Wind and
-  Sharp Arrows.
+  Sharp Arrows. Seven uniques drop only there: Grottoweave Boots from the Grotto Spiders, the Broodcrawler Pike from
+  the Brood Crawlers, the Silkfly Wingclip from the Silkflies, Centipede Knuckles from the Grotto Centipedes, the
+  Hornet-Sting Sword from the Grotto Hornets, the Sporecloud Wand from the Venom Spores and the Pitcher-Vine Robe from
+  the Pitcher Traps.
 - Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
