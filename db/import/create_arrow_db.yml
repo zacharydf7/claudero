@@ -376,3 +376,11 @@ Body:
     Make:
       - Item: Steel_Arrow
         Amount: 25
+  - Source: Black_Crepe
+    Make:
+      - Item: Arrow_Of_Shadow
+        Amount: 30
+  - Source: River_Mist
+    Make:
+      - Item: Immatrial_Arrow
+        Amount: 25

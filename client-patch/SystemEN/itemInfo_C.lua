@@ -8759,6 +8759,28 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 74,
 		costume = true
+	},
+	[60146] = {
+		unidentifiedDisplayName = "Black Crepe",
+		unidentifiedResourceName = "검은천조각",
+		unidentifiedDescriptionName = { "A strip of black mourning cloth, damp with tears that never dry. Veiled Mourners wear them, and the Ladies of Sorrows trail them behind.", "Arrow Crafting: 30 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Black Crepe",
+		identifiedResourceName = "검은천조각",
+		identifiedDescriptionName = { "A strip of black mourning cloth, damp with tears that never dry. Veiled Mourners wear them, and the Ladies of Sorrows trail them behind.", "Arrow Crafting: 30 Arrows of Shadow.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60147] = {
+		unidentifiedDisplayName = "River Mist",
+		unidentifiedResourceName = "알코올",
+		unidentifiedDescriptionName = { "A stoppered vial of mist off a river no one else can see. River Wraiths are wrapped in it, and Ferryman's Shades carry it from the crossing.", "Arrow Crafting: 25 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "River Mist",
+		identifiedResourceName = "알코올",
+		identifiedDescriptionName = { "A stoppered vial of mist off a river no one else can see. River Wraiths are wrapped in it, and Ferryman's Shades carry it from the crossing.", "Arrow Crafting: 25 Immaterial Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

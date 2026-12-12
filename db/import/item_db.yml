@@ -1993,6 +1993,23 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Weeping Fields materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60146
+    AegisName: Black_Crepe
+    Name: Black Crepe
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60147
+    AegisName: River_Mist
+    Name: River Mist
+    Type: Etc
+    Buy: 60
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

@@ -706,7 +706,8 @@ to the next, so a new player always knows where to go and never has to look up a
   drain blood, and Ferryman's Shades, which strike twice and vanish when badly hurt, spawn in smaller numbers and drop
   the fields' chase cards. The Veiled Mourners now silence and strike with shadow, and the Veiled Mourner, Weeping Widow
   and Grief Willow cards make the Mourning set. The Gallows Trees and Ragged Zombies have left the fields, and fewer
-  Headless Knights walk them.
+  Headless Knights walk them. The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into
+  30 Arrows of Shadow and 25 Immaterial Arrows.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

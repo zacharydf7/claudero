@@ -3561,6 +3561,8 @@ Body:
         Rate: 2
       - Item: Rider_Insignia
         Rate: 5
+      - Item: Black_Crepe
+        Rate: 3000
       - Item: Veiled_Mourner_Card
         Rate: 1
         StealProtected: true
@@ -17377,6 +17379,8 @@ Body:
         Rate: 100
       - Item: Wedding_Veil
         Rate: 10
+      - Item: River_Mist
+        Rate: 3000
       - Item: River_Wraith_Card
         Rate: 1
         StealProtected: true
@@ -17509,6 +17513,8 @@ Body:
         Rate: 10
       - Item: Wool_Scarf
         Rate: 10
+      - Item: Black_Crepe
+        Rate: 1500
       - Item: Lady_Of_Sorrows_Card
         Rate: 1
         StealProtected: true
@@ -17553,6 +17559,8 @@ Body:
         Rate: 3
       - Item: Bone_Wand
         Rate: 3
+      - Item: River_Mist
+        Rate: 1500
       - Item: Ferrymans_Shade_Card
         Rate: 1
         StealProtected: true
