@@ -1709,8 +1709,9 @@ Body:
         Rate: 300
   # Act 2's retuned monsters (npc/custom/act2.txt): official monsters too strong or too poorly paid for the areas they
   # spawn in, each borrowing the official sprite (mob_avail.yml), skills (mob_skill_db.txt) and drops. The undead in
-  # the Embalmer's Crypt come down to its levels, the Dusk Nightmare is Shadow rather than Ghost so any weapon hurts
-  # it, and the Royal Mummy and Gilded Mimic in the Sun King's Sanctum pay the act's best experience.
+  # the Embalmer's Crypt come down to its levels and drop cards of their own, and the Bound Servant curses rather
+  # than poisons. The Dusk Nightmare is Shadow rather than Ghost so any weapon hurts it, and the Royal Mummy and
+  # Gilded Mimic in the Sun King's Sanctum pay the act's best experience.
   - Id: 31074
     AegisName: A2_CRYPT_MUMMY
     Name: Crypt Mummy
@@ -1755,12 +1756,12 @@ Body:
         Rate: 250
       - Item: Yellow_Herb
         Rate: 850
-      - Item: Mummy_Card
+      - Item: Crypt_Mummy_Card
         Rate: 1
         StealProtected: true
   - Id: 31075
-    AegisName: A2_CRYPT_VERIT
-    Name: Crypt Verit
+    AegisName: A2_BOUND_SERVANT
+    Name: Bound Servant
     Level: 38
     Hp: 3900
     BaseExp: 1170
@@ -1801,7 +1802,7 @@ Body:
         Rate: 200
       - Item: Armlet_Of_Obedience
         Rate: 20
-      - Item: Verit_Card
+      - Item: Bound_Servant_Card
         Rate: 1
         StealProtected: true
   - Id: 31076
@@ -1848,7 +1849,7 @@ Body:
         Rate: 150
       - Item: Ghoul_Leg
         Rate: 1
-      - Item: Ghoul_Card
+      - Item: Crypt_Ghoul_Card
         Rate: 1
         StealProtected: true
   - Id: 31077
@@ -9569,3 +9570,190 @@ Body:
         StealProtected: true
       - Item: Wyrmscale_Mail
         Rate: 1000
+  # The Embalmer's Crypt (npc/custom/act2.txt): its own monsters for levels 35 to 39, the Embalmer's acolytes
+  # and priests and the beasts that guard the tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  # They spawn beside the retuned Crypt Mummy, Bound Servant and Crypt Ghoul.
+  - Id: 31184
+    AegisName: A2_EMBALMERS_ACOLYTE
+    Name: Embalmer's Acolyte
+    Level: 35
+    Hp: 3300
+    BaseExp: 990
+    JobExp: 860
+    Attack: 220
+    Attack2: 272
+    Defense: 0
+    MagicDefense: 15
+    Str: 1
+    Agi: 53
+    Vit: 35
+    Int: 5
+    Dex: 57
+    Luk: 2
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1516
+    AttackMotion: 816
+    ClientAttackMotion: 432
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 4000
+      - Item: Zargon
+        Rate: 2500
+      - Item: Mementos
+        Rate: 1500
+      - Item: Horrendous_Mouth
+        Rate: 1500
+      - Item: Yellow_Herb
+        Rate: 800
+      - Item: Old_Blue_Box
+        Rate: 20
+      - Item: Embalmers_Acolyte_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31185
+    AegisName: A2_JACKAL_WARDEN
+    Name: Jackal Warden
+    Level: 36
+    Hp: 3200
+    BaseExp: 960
+    JobExp: 830
+    Attack: 190
+    Attack2: 230
+    Defense: 0
+    MagicDefense: 0
+    Str: 1
+    Agi: 55
+    Vit: 44
+    Int: 6
+    Dex: 74
+    Luk: 6
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 432
+    AttackMotion: 432
+    ClientAttackMotion: 144
+    DamageMotion: 360
+    Ai: 13
+    Drops:
+      - Item: Animal's_Skin
+        Rate: 5500
+      - Item: Monster's_Feed
+        Rate: 3000
+      - Item: Red_Herb
+        Rate: 700
+      - Item: Meat
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 80
+      - Item: Matyr's_Flea_Guard
+        Rate: 10
+      - Item: Jackal_Warden_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31186
+    AegisName: A2_ASP_MATRON
+    Name: Asp Matron
+    Level: 38
+    Hp: 4000
+    BaseExp: 1200
+    JobExp: 1040
+    Attack: 290
+    Attack2: 350
+    Defense: 10
+    MagicDefense: 35
+    Str: 31
+    Agi: 53
+    Vit: 35
+    Int: 40
+    Dex: 53
+    Luk: 12
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1384
+    AttackMotion: 768
+    ClientAttackMotion: 480
+    DamageMotion: 336
+    Ai: 09
+    Drops:
+      - Item: Scales_Shell
+        Rate: 5000
+      - Item: Shining_Scales
+        Rate: 1000
+      - Item: Green_Herb
+        Rate: 800
+      - Item: Crystal_Jewel___
+        Rate: 120
+      - Item: Circlet_
+        Rate: 5
+      - Item: Necklace
+        Rate: 1
+      - Item: Asp_Matron_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31187
+    AegisName: A2_SUN_PRIEST
+    Name: Sun Priest
+    Level: 39
+    Hp: 4050
+    BaseExp: 1215
+    JobExp: 1050
+    Attack: 300
+    Attack2: 365
+    Defense: 0
+    MagicDefense: 60
+    Str: 1
+    Agi: 39
+    Vit: 20
+    Int: 77
+    Dex: 76
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1540
+    AttackMotion: 840
+    ClientAttackMotion: 432
+    DamageMotion: 504
+    Ai: 09
+    Drops:
+      - Item: Sacred_Masque
+        Rate: 4000
+      - Item: Blue_Herb
+        Rate: 300
+      - Item: Fire_Scroll_1_5
+        Rate: 100
+      - Item: Flame_Heart
+        Rate: 30
+      - Item: Book_Of_Devil
+        Rate: 15
+      - Item: Staff_
+        Rate: 8
+      - Item: Sun_Priest_Card
+        Rate: 1
+        StealProtected: true

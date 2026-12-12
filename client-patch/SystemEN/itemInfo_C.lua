@@ -16286,4 +16286,88 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[4891] = {
+		unidentifiedDisplayName = "Embalmer's Acolyte Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Max SP +10%", "Cast time -5%", "^2E8B57Rites of the Embalmer set, with the Sun Priest and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Embalmer's Acolyte Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Max SP +10%", "Cast time -5%", "^2E8B57Rites of the Embalmer set, with the Sun Priest and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4892] = {
+		unidentifiedDisplayName = "Jackal Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Undead monsters +30%", "HIT +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Jackal Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Undead monsters +30%", "HIT +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4893] = {
+		unidentifiedDisplayName = "Asp Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Poison and Curse", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Asp Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Poison and Curse", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4894] = {
+		unidentifiedDisplayName = "Sun Priest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +2", "MATK +3%", "Fire magic damage +10%", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sun Priest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +2", "MATK +3%", "Fire magic damage +10%", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Bound Servant Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4895] = {
+		unidentifiedDisplayName = "Crypt Mummy Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +10%", "Damage taken from Dark attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Crypt Mummy Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +10%", "Damage taken from Dark attacks -15%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4896] = {
+		unidentifiedDisplayName = "Bound Servant Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +400", "5% chance to Curse the attacker when hit by a physical attack", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Sun Priest Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bound Servant Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +400", "5% chance to Curse the attacker when hit by a physical attack", "^2E8B57Rites of the Embalmer set, with the Embalmer's Acolyte and Sun Priest Cards: cast time -10%, SP cost -10%, INT +2^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[4897] = {
+		unidentifiedDisplayName = "Crypt Ghoul Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Undead monsters -15%", "5% chance to Poison the attacker when hit by a physical attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Crypt Ghoul Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Undead monsters -15%", "5% chance to Poison the attacker when hit by a physical attack", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

@@ -1722,3 +1722,10 @@
 4888#Sunbacked#
 4889#Gilded#
 4890#Wyrm's#
+4891#Anointed#
+4892#Warden's#
+4893#Matron's#
+4894#Sunlit#
+4895#Embalmed#
+4896#Bound#
+4897#Ghoulish#

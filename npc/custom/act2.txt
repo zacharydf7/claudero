@@ -107,12 +107,17 @@ a2_fild01,0,0	monster	Old Sunback	31181,1,1200000,600000
 a2_fild01,0,0	monster	Gilded Scarab	31182,1,1800000,1200000
 a2_fild01,0,0	boss_monster	Dune Wyrm	31183,1,2700000,900000
 
-// Embalmer's Crypt (35-40), its undead retuned for these levels (db/import/mob_db.yml), with the Embalmer every 5
-// to 8 minutes at the far end.
-a2_crypt,0,0	monster	Requiem	1164,25
-a2_crypt,0,0	monster	Crypt Mummy	31074,25
-a2_crypt,0,0	monster	Crypt Verit	31075,20
-a2_crypt,0,0	monster	Crypt Ghoul	31076,15
+// The Embalmer's Crypt (35-40): its own monsters (db/import/mob_db.yml), the Embalmer's servants and the beasts that
+// guard the tombs, with the Embalmer every 5 to 8 minutes at the far end. Acolytes and Bound Servants curse, Jackal
+// Wardens come to each other's aid, Crypt Mummies strike twice, Asp Matrons and Crypt Ghouls poison, and Sun Priests
+// cast Fire Bolt.
+a2_crypt,0,0	monster	Embalmer's Acolyte	31184,15
+a2_crypt,0,0	monster	Jackal Warden	31185,12
+a2_crypt,0,0	monster	Crypt Mummy	31074,15
+a2_crypt,0,0	monster	Bound Servant	31075,12
+a2_crypt,0,0	monster	Asp Matron	31186,10
+a2_crypt,0,0	monster	Sun Priest	31187,10
+a2_crypt,0,0	monster	Crypt Ghoul	31076,10
 a2_crypt,119,213,40,3	monster	Embalmer	31003,1,300000,180000
 
 // Chittering Canyon (38-43)

@@ -591,6 +591,13 @@ Sunscorch Flats, and the other acts follow.
 | Old Sunback | Sunscorch Flats | Armor | Max HP +15%; Damage taken from Fire attacks -30%; When hit, 5% chance to cast Fire Bolt level 5 on the attacker |
 | Gilded Scarab | Sunscorch Flats | Accessory | LUK +5; Critical +5; 10% chance to gain up to 500 zeny for each monster you kill |
 | Dune Wyrm | Sunscorch Flats | Weapon | ATK +25; Damage against Earth monsters +25%; 10% chance to cast Heaven's Drive level 3 on attack |
+| Embalmer's Acolyte | Embalmer's Crypt | Headgear | INT +3; Max SP +10%; Cast time -5% |
+| Jackal Warden (chase) | Embalmer's Crypt | Weapon | Damage against Undead monsters +30%; HIT +10 |
+| Asp Matron (chase) | Embalmer's Crypt | Garment | Immune to Poison and Curse; FLEE +10 |
+| Sun Priest | Embalmer's Crypt | Accessory | INT +2; MATK +3%; Fire magic damage +10% |
+| Crypt Mummy | Embalmer's Crypt | Armor | Max HP +10%; Damage taken from Dark attacks -15% |
+| Bound Servant | Embalmer's Crypt | Footgear | VIT +3; Max HP +400; 5% chance to Curse the attacker when hit by a physical attack |
+| Crypt Ghoul | Embalmer's Crypt | Shield | Max HP +8%; Damage taken from Undead monsters -15%; 5% chance to Poison the attacker when hit by a physical attack |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -607,6 +614,7 @@ cards and the bonus.
 | Gravebound | Moonlit Hollows F2 and F3 | Tomb Hopper, Chained Mourner, Drowned Prisoner | STR +3, Max HP +8%, damage taken from Undead monsters -15% |
 | Moonsworn | Moonlit Hollows F4 | Moon Fox, Foxfire, Lady's Sworn | Damage against Demon monsters +15%, FLEE +10, Max HP +5% |
 | Desert Walker | Sunscorch Flats | Dune Crawler, Sunscale Lizard, Dust Devil | Movement speed +10%, damage taken from Fire and Earth attacks -10% |
+| Rites of the Embalmer | Embalmer's Crypt | Embalmer's Acolyte, Sun Priest, Bound Servant | Cast time -10%, SP cost -10%, INT +2 |
 
 ## Next
 

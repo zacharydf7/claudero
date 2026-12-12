@@ -332,3 +332,12 @@ Body:
       bonus bSpeedRate,10;
       bonus2 bSubEle,Ele_Fire,10;
       bonus2 bSubEle,Ele_Earth,10;
+  - Combos:
+      - Combo:
+          - Embalmers_Acolyte_Card
+          - Sun_Priest_Card
+          - Bound_Servant_Card
+    Script: |
+      bonus bCastrate,-10;
+      bonus bUseSPrate,-10;
+      bonus bInt,2;

@@ -72,7 +72,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[72], 357, 70, 270, 173; setarray $@StarSpotY[72], 269, 56, 115, 291; $@StarSpots[18] = 4;
 	$@StarMaps$[10] = "a2_crypt"; $@StarNames$[10] = "Embalmer's Crypt";
 	$@StarRegion[10] = 2; $@StarHunt[10] = 500; $@StarTier[10] = 1;
-	$@StarMobs$[10] = " 1164 31074 31075 31076 ";
+	$@StarMobs$[10] = " 31184 31185 31074 31075 31186 31187 31076 ";
 	$@StarBosses$[10] = " 31003 ";
 	$@StarChests[10] = 2;
 	setarray $@StarSpotX[80], 151, 5, 222, 123; setarray $@StarSpotY[80], 217, 65, 27, 96; $@StarSpots[20] = 4;

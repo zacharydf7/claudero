@@ -397,6 +397,11 @@ to the next, so a new player always knows where to go and never has to look up a
   and the Dune Wyrm has a trophy in the Guild Hall. Six uniques drop only on the flats: the Dunewalker Wraps from the
   Dune Crawlers, the Sunscale Guard from the Sunscale Lizards, the Glass Stinger from the Glass Scorpions, Sunback's
   Mane from the Old Sunback, the Gilded Carapace from the Gilded Scarab and the Wyrmscale Mail from the Dune Wyrm.
+- The Embalmer's Crypt (levels 35 to 40) has seven monsters of its own, each with a card: Embalmer's Acolytes and
+  Bound Servants that curse, Jackal Wardens that come to each other's aid, Crypt Mummies that strike twice, Asp
+  Matrons and Crypt Ghouls that poison, and Sun Priests that cast Fire Bolt. The Jackal Warden and Asp Matron cards
+  are the crypt's chase cards, and the Embalmer's Acolyte, Sun Priest and Bound Servant cards make the Rites of the
+  Embalmer set, for casters.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

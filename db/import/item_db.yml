@@ -3065,6 +3065,104 @@ Body:
       bonus bBaseAtk,25;
       bonus2 bAddEle,Ele_Earth,25;
       bonus3 bAutoSpell,"WZ_HEAVENDRIVE",3,100;
+  - Id: 4891
+    AegisName: Embalmers_Acolyte_Card
+    Name: Embalmer's Acolyte Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMaxSPrate,10;
+      bonus bCastrate,-5;
+  - Id: 4892
+    AegisName: Jackal_Warden_Card
+    Name: Jackal Warden Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Undead,30;
+      bonus bHit,10;
+  - Id: 4893
+    AegisName: Asp_Matron_Card
+    Name: Asp Matron Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus2 bResEff,Eff_Curse,10000;
+      bonus bFlee,10;
+  - Id: 4894
+    AegisName: Sun_Priest_Card
+    Name: Sun Priest Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,3;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+  - Id: 4895
+    AegisName: Crypt_Mummy_Card
+    Name: Crypt Mummy Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Dark,15;
+  - Id: 4896
+    AegisName: Bound_Servant_Card
+    Name: Bound Servant Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHP,400;
+      bonus2 bAddEffWhenHit,Eff_Curse,500;
+  - Id: 4897
+    AegisName: Crypt_Ghoul_Card
+    Name: Crypt Ghoul Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bAddEffWhenHit,Eff_Poison,500;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

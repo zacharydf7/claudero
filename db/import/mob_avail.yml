@@ -162,7 +162,7 @@ Body:
   # Act 2's retuned monsters (mob_db.yml).
   - Mob: A2_CRYPT_MUMMY
     Sprite: MUMMY
-  - Mob: A2_CRYPT_VERIT
+  - Mob: A2_BOUND_SERVANT
     Sprite: VERIT
   - Mob: A2_CRYPT_GHOUL
     Sprite: GHOUL
@@ -529,3 +529,12 @@ Body:
     Sprite: GOLDEN_BUG
   - Mob: A2_DUNE_WYRM
     Sprite: ANCIENT_WORM
+  # The Embalmer's Crypt's monsters (mob_db.yml).
+  - Mob: A2_EMBALMERS_ACOLYTE
+    Sprite: REQUIEM
+  - Mob: A2_JACKAL_WARDEN
+    Sprite: MATYR
+  - Mob: A2_ASP_MATRON
+    Sprite: ISIS
+  - Mob: A2_SUN_PRIEST
+    Sprite: MARDUK
