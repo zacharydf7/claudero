@@ -1930,6 +1930,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
         ('Attacks have a 5% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,50,5;'),
     ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True),
+    # The Drowned Isle (npc/custom/act3.txt): the Drowned Pilgrims drop the robe, the Hymnless Acolytes the censer, the
+    # Bonefins the katar, the Saltmarsh Toads the ring, the Brine Whelps the manteau, the Drowned Gunners the firelock,
+    # and the Faithless Templars drop the claymore.
+    Unique(61369, "Pilgrim's Sodden Robe", 2305, 67, [], 'It has walked the whole sea floor, and it never dried.', [
+        ('VIT +3, MDEF +3', 'bonus bVit,3; bonus bMdef,3;'),
+        ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61370, 'Hymnless Censer', 1519, 68, [], 'It still swings in time to a hymn nobody sings.', [
+        ('INT +3, MATK +5%', 'bonus bInt,3; bonus bMatkRate,5;'),
+        ('Attacks have a 3% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,300;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+    ], [(6, 1, 2), (2, 30, 60), (19, 5, 10)], exclusive=True, stats={'Attack': 120}),
+    Unique(61371, 'Bonefin Katar', 1250, 68, [], 'Two fins of bone, and both of them still hungry.', [
+        ('AGI +3, ATK +10', 'bonus bAgi,3; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+        ('Damage against Fish monsters +10%', 'bonus2 bAddRace,RC_Fish,10;'),
+    ], [(4, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 135}),
+    Unique(61372, 'Toadstone Ring', 2621, 68, [],
+           'Cut from the head of an old toad. It sours any poison that comes near.', [
+        ('LUK +3, Max HP +4%', 'bonus bLuk,3; bonus bMaxHPrate,4;'),
+        ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+    ], [(8, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61373, 'Whelp-Pelt Manteau', 2505, 68, [], 'Rimed white along every seam, however warm the day.', [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Resistance to Freeze +30%', 'bonus2 bResEff,Eff_Freeze,3000;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 100, 200)], exclusive=True),
+    Unique(61374, "Drowned Gunner's Firelock", 13150, 69, [], 'Full of seawater, and it fires anyway.', [
+        ('DEX +3, HIT +10', 'bonus bDex,3; bonus bHit,10;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+    ], [(7, 1, 2), (17, 5, 10), (18, 3, 6)], exclusive=True, stats={'Attack': 110}),
+    Unique(61375, "Oathbreaker's Claymore", 1163, 70, [], 'Its vows rusted away long before its edge did.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+        ("Ignores 15% of Undead monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_Undead,15;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 190}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

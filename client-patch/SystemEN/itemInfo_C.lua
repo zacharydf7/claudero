@@ -3934,6 +3934,83 @@ tbl_custom = {
 		ClassNum = 42,
 		costume = false
 	},
+	[61369] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pilgrim's Sodden Robe",
+		identifiedResourceName = "어드밴쳐슈츠",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It has walked the whole sea floor, and it never dried.", "^C47A00VIT +3, MDEF +3^000000", "^C47A00Resistance to Curse +30%^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 67^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61370] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hymnless Censer",
+		identifiedResourceName = "체인",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It still swings in time to a hymn nobody sings.", "^C47A00INT +3, MATK +5%^000000", "^C47A00Attacks have a 3% chance to Silence the target^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +30~60^000000", "^C47A00MATK +5~10^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 120^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 2,
+		ClassNum = 64,
+		costume = false
+	},
+	[61371] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bonefin Katar",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Two fins of bone, and both of them still hungry.", "^C47A00AGI +3, ATK +10^000000", "^C47A00Attacks have a 5% chance to make the target bleed^000000", "^C47A00Damage against Fish monsters +10%^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 135^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 2^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
+	[61372] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Toadstone Ring",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Cut from the head of an old toad. It sours any poison that comes near.", "^C47A00LUK +3, Max HP +4%^000000", "^C47A00Resistance to Poison +50%^000000", "^C47A00Damage taken from Water attacks -10%^000000", "^C47A00LUK +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00FLEE +3~6^000000", "STR +1", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61373] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Whelp-Pelt Manteau",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Rimed white along every seam, however warm the day.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Resistance to Freeze +30%^000000", "^C47A00Damage taken from Water attacks -10%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00Max HP +100~200^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 68^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61374] = {
+		unidentifiedDisplayName = "Unique Rifle",
+		unidentifiedResourceName = "라이플",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Drowned Gunner's Firelock",
+		identifiedResourceName = "라이플",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Full of seawater, and it fires anyway.", "^C47A00DEX +3, HIT +10^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Damage against Undead monsters +10%^000000", "^C47A00DEX +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Rifle^000000", "Attack:^CC0000 110^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 1^000000", "Level Requirement:^009900 69^000000", "Jobs:^6666CC Gunslinger^000000" },
+		slotCount = 3,
+		ClassNum = 18,
+		costume = false
+	},
+	[61375] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "바스타드소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Oathbreaker's Claymore",
+		identifiedResourceName = "크레이모어",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Its vows rusted away long before its edge did.", "^C47A00STR +3, ATK +15^000000", "^C47A00Attacks have a 4% chance to Stun the target^000000", "^C47A00Ignores 15% of Undead monsters' DEF^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00Critical +2~4^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 190^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC Knight, Crusader^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",

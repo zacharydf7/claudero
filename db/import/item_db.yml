@@ -14970,6 +14970,197 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61369
+    AegisName: Pilgrims_Sodden_Robe
+    Name: Pilgrim's Sodden Robe
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 67
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMdef,3;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61370
+    AegisName: Hymnless_Censer
+    Name: Hymnless Censer
+    Type: Weapon
+    SubType: Mace
+    Buy: 23000
+    Weight: 800
+    Attack: 120
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bMatkRate,5;
+      bonus2 bAddEff,Eff_Silence,300;
+      bonus2 bAddRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61371
+    AegisName: Bonefin_Katar
+    Name: Bonefin Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 135
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 2
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus2 bAddRace,RC_Fish,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61372
+    AegisName: Toadstone_Ring
+    Name: Toadstone Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1;
+      bonus bLuk,3; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus2 bSubEle,Ele_Water,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61373
+    AegisName: Whelp_Pelt_Manteau
+    Name: Whelp-Pelt Manteau
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 68
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Freeze,3000;
+      bonus2 bSubEle,Ele_Water,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61374
+    AegisName: Drowned_Gunners_Firelock
+    Name: Drowned Gunner's Firelock
+    Type: Weapon
+    SubType: Rifle
+    Buy: 3000
+    Weight: 500
+    Attack: 110
+    Range: 9
+    Slots: 3
+    Jobs:
+      Gunslinger: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 69
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bHit,10;
+      bonus bLongAtkRate,8;
+      bonus2 bAddRace,RC_Undead,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61375
+    AegisName: Oathbreakers_Claymore
+    Name: Oathbreaker's Claymore
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus2 bIgnoreDefRaceRate,RC_Undead,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash

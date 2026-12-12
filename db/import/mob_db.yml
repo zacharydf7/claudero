@@ -16011,6 +16011,8 @@ Body:
       - Item: Drowned_Pilgrim_Card
         Rate: 1
         StealProtected: true
+      - Item: Pilgrims_Sodden_Robe
+        Rate: 25
   - Id: 31319
     AegisName: A3_HYMNLESS_ACOLYTE
     Name: Hymnless Acolyte
@@ -16057,6 +16059,8 @@ Body:
       - Item: Hymnless_Acolyte_Card
         Rate: 1
         StealProtected: true
+      - Item: Hymnless_Censer
+        Rate: 25
   - Id: 31320
     AegisName: A3_BONEFIN
     Name: Bonefin
@@ -16101,6 +16105,8 @@ Body:
       - Item: Bonefin_Card
         Rate: 1
         StealProtected: true
+      - Item: Bonefin_Katar
+        Rate: 25
   - Id: 31321
     AegisName: A3_SALTMARSH_TOAD
     Name: Saltmarsh Toad
@@ -16145,6 +16151,8 @@ Body:
       - Item: Saltmarsh_Toad_Card
         Rate: 1
         StealProtected: true
+      - Item: Toadstone_Ring
+        Rate: 25
   - Id: 31322
     AegisName: A3_BRINE_WHELP
     Name: Brine Whelp
@@ -16191,6 +16199,8 @@ Body:
       - Item: Brine_Whelp_Card
         Rate: 1
         StealProtected: true
+      - Item: Whelp_Pelt_Manteau
+        Rate: 25
   - Id: 31323
     AegisName: A3_DROWNED_GUNNER
     Name: Drowned Gunner
@@ -16237,6 +16247,8 @@ Body:
       - Item: Drowned_Gunner_Card
         Rate: 1
         StealProtected: true
+      - Item: Drowned_Gunners_Firelock
+        Rate: 25
   - Id: 31324
     AegisName: A3_FAITHLESS_TEMPLAR
     Name: Faithless Templar
@@ -16283,6 +16295,8 @@ Body:
       - Item: Faithless_Templar_Card
         Rate: 1
         StealProtected: true
+      - Item: Oathbreakers_Claymore
+        Rate: 25
   - Id: 31325
     AegisName: A3_TYRANTS_HOUND
     Name: Tyrant's Hound
