@@ -174,8 +174,8 @@ Refining is a second way to improve gear, and a sink for zeny and materials late
   level aimed at: Rough to +4, then plain, Fine, Flawless and Divine, so the last levels wait for the late acts.
 - Up to +4 it can't fail, so the Artisan and the Refiners offer to take an item two or more levels short of +4
   straight there for all the stones and zeny at once. Past +4 the chance falls from 75% to 25%, and a failure breaks
-  the item, so spare copies are worth keeping. A Warding Seal, mostly from elites and bosses, saves it: the item drops
-  one level instead.
+  the item, so spare copies are worth keeping. A Warding Seal, mostly from elites and bosses, saves it: the item keeps
+  its level.
 - The Guild Hall's refine bonus adds to the chance. Stones drop from monsters, and the Artisan and the Refiners trade
   Shard Dust for them.
 - The item tooltip always shows base values, so the Artisan, the Refiners and @refined list the gear's refined bonuses.

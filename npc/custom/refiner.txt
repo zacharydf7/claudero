@@ -5,7 +5,7 @@
 //= Each try costs one Tempering Stone of the tier for the level it aims at, plus zeny that grows with that level. Up
 //= to +4 it can't fail, so the Refiner offers to take an item there in one go, with the player paying for every level
 //= at once. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it: then the seal
-//= is used up and the item drops one level instead. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the
+//= is used up and the item keeps its level. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the
 //= chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for stones.
 //= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
 //= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
@@ -208,8 +208,8 @@ L_One:
 		+ (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny" : "") + ", and works " + .@chance
 		+ "% of the time.";
 	if (.@chance < 100) {
-		mes "If it fails, it breaks. A Warding Seal saves it: the seal is used up and the item drops to +" + (.@lv - 1)
-			+ " instead. You have " + countitem(.Seal) + " seal" + (countitem(.Seal) == 1 ? "" : "s") + ".";
+		mes "If it fails, it breaks. A Warding Seal saves it: the seal is used up and the item stays +" + .@lv
+			+ ". You have " + countitem(.Seal) + " seal" + (countitem(.Seal) == 1 ? "" : "s") + ".";
 	}
 	next;
 	.@seal = 0;
@@ -249,9 +249,8 @@ L_One:
 	}
 	if (.@seal) {
 		delitem .Seal, 1;
-		downrefitem .@part, 1;
 		mes .@npc$;
-		mes "It failed, but the seal held. The " + .@name$ + " is +" + (.@lv - 1) + " now.";
+		mes "It failed, but the seal held. The " + .@name$ + " is still +" + .@lv + ".";
 		close;
 	}
 	failedrefitem .@part;
@@ -294,7 +293,7 @@ L_Help:
 	next;
 	mes .@npc$;
 	mes "A failure breaks the item, unless you choose to risk a Warding Seal: then the seal is used up and the item";
-	mes "drops one level instead. Elites and bosses drop seals far more often than other monsters.";
+	mes "keeps its level. Elites and bosses drop seals far more often than other monsters.";
 	next;
 	mes .@npc$;
 	mes "A Whitesmith's Weapon Refine does the same to the weapon they hold, anywhere and without the zeny, with a";
