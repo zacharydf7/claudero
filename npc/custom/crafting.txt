@@ -241,13 +241,14 @@ L_Socket:
 	close;
 
 // A unique's, set item's or fused item's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
-// their ranges (uniques.txt), and a Corruption Shard takes to anything.
+// their ranges (uniques.txt), each keeping the higher of its old and new value. A Corruption Shard takes to anything.
 L_Special:
 	.@kind$ = .@item < 62000 ? "unique" : (.@item < 63000 ? "set item" : "fused item");
 	.@rolled = .@item < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item) != "";
 	mes "[Artisan]";
 	mes "That's a " + .@kind$ + ". Its power is set, and most of my shards won't take to it"
-		+ (.@rolled ? ", but a " + getitemname(60005) + " can reroll its bonuses within their ranges." : ".")
+		+ (.@rolled ? ", but a " + getitemname(60005) + " can reroll its bonuses within their ranges, and none will"
+			+ " come out lower." : ".")
 		+ " A " + getitemname(60007) + " takes to anything, though.";
 	next;
 	.@shard = select((.@rolled ? "Use a " + getitemname(60005) + " (you have " + countitem(60005) + ")" : "")
@@ -267,10 +268,26 @@ L_Special:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
+	// A reroll can't raise a bonus already at the top of its range, so the shard isn't spent when all of them are.
+	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@item), " ");
+	.@count = getarraysize(.@range$) / 3;
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == atoi(.@range$[.@i * 3])
+			&& getequiprandomoption(.@slot, .@i, ROA_VALUE) >= atoi(.@range$[.@i * 3 + 2]))
+			.@maxed++;
+	}
+	if (.@maxed == .@count) {
+		mes "[Artisan]";
+		mes "Its bonuses are as high as they go. A " + getitemname(60005) + " can't do any more for it.";
+		close;
+	}
 	delitem 60005, 1;
 	.@count = callfunc("F_RollUnique", .@item, .@id, .@value);
-	for (.@i = 0; .@i < .@count; .@i++)
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i])
+			.@value[.@i] = max(.@value[.@i], getequiprandomoption(.@slot, .@i, ROA_VALUE));
 		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
+	}
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
 	mes "Done. Take a look.";

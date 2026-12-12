@@ -52,7 +52,7 @@ and exciting to see.
   that explode or raise skeletons, charges that build up as you kill, another class's skill, an aura for the party, a
   trade-off like an element change or a drawback. A plain stat bonus isn't a unique; stats come on top, big enough to
   matter, since a stat point or two does little in RO. They roll within ranges, like Diablo 2's, so a second copy can
-  still be an upgrade, and a Radiant Shard rerolls them.
+  still be an upgrade, and a Radiant Shard rerolls them, each keeping the higher of its old and new value.
 - The level 1 uniques are for leveling, when a new character or an alt has no gear yet: each should make early
   progress faster or more fun (a key skill at max level, AoE, sustain without sitting, speed, experience), or make you
   want to try a build ("a Novice with Bash 10", "any job with a cart"). Every first job has a few.
