@@ -7242,6 +7242,162 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61242
+    AegisName: Icicle_Shiv
+    Name: Icicle Shiv
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 105
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 44
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bCritical,3;
+      bonus2 bAddEff,Eff_Freeze,500;
+      bonus2 bResEff,Eff_Freeze,5000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61243
+    AegisName: Yetiwool_Coat
+    Name: Yetiwool Coat
+    Type: Armor
+    Buy: 20
+    Weight: 2300
+    Defense: 6
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 44
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bResEff,Eff_Freeze,10000;
+      autobonus2 "{ bonus bDef,10; bonus bShortWeaponDamageReturn,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61244
+    AegisName: Fireside_Shawl
+    Name: Fireside Shawl
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Freeze,3000;
+      autobonus2 "{}",50,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61244; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61245
+    AegisName: Sleighrunner_Boots
+    Name: Sleighrunner Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 42
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bSpeedAddRate,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61246
+    AegisName: Mistletoe_Ring
+    Name: Mistletoe Ring
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 46
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,1;
+      if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61247
+    AegisName: Gingersnap_Cap
+    Name: Gingersnap Cap
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 217
+    EquipLevelMin: 43
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bMdef,3;
+      bonus2 bSubRace,RC_Formless,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61178
     AegisName: Moonlit_Ladys_Veil
     Name: Moonlit Lady's Veil

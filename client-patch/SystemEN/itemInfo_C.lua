@@ -2141,6 +2141,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61242] = {
+		unidentifiedDisplayName = "Unique Dagger",
+		unidentifiedResourceName = "나이프",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Icicle Shiv",
+		identifiedResourceName = "송곳",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It never melts, not even in a warm hand.", "^C47A00AGI +2, CRIT +3^000000", "^C47A00Attacks have a 5% chance to freeze the target^000000", "^C47A00Resistance to Freeze +50%^000000", "^C47A00AGI +1~3^000000", "^C47A00Critical +2~4^000000", "^C47A00ATK +5~10^000000", "Class:^6666CC Dagger^000000", "Attack:^CC0000 105^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 3^000000", "Level Requirement:^009900 44^000000", "Jobs:^6666CC Swordman, Mage, Archer, Merchant, Thief Classes, Soul Linker and Ninja^000000" },
+		slotCount = 2,
+		ClassNum = 1,
+		costume = false
+	},
+	[61243] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Yetiwool Coat",
+		identifiedResourceName = "밍크코트",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Warm enough to sleep in a snowdrift, and the yeti did.", "^C47A00VIT +2, Max HP +5%^000000", "^C47A00Immune to Freeze^000000", "^C47A00When hit, 3% chance to bristle for 5 seconds: DEF +10, and 10% of melee damage taken is reflected^000000", "^C47A00VIT +1~3^000000", "^C47A00Max HP +100~200^000000", "^C47A00DEF +1~3^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 6^000000", "Weight:^009900 230^000000", "Level Requirement:^009900 44^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61244] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Fireside Shawl",
+		identifiedResourceName = "머플러",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "It smells of woodsmoke and somebody else's cocoa.", "^C47A00Damage taken from the Water element -10%^000000", "^C47A00Resistance to Freeze +30%^000000", "^C47A00When hit, 5% chance to share its warmth: you and your party nearby recover 3% of Max HP^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +2~4%^000000", "^C47A00MDEF +2~4^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 40^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61245] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sleighrunner Boots",
+		identifiedResourceName = "슈즈",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Bells on the laces, and they never stop jingling.", "^C47A00AGI +2, movement speed +5%^000000", "^C47A00Kills have a 10% chance to ring the sleigh bells, casting Increase AGI Lv 5 on you and your party nearby^000000", "^C47A00AGI +1~3^000000", "^C47A00FLEE +3~6^000000", "^C47A00Perfect Dodge +1~2^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 2^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 42^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61246] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mistletoe Ring",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Hold it over two friends and see what happens.", "^C47A00While in a party: ATK +5% and MATK +5%^000000", "^C47A00Kills have a 10% chance to restore 2% of HP and SP to you and your party nearby^000000", "^C47A00LUK +1~3^000000", "^C47A00Max SP +30~60^000000", "^C47A00FLEE +3~6^000000", "LUK +1", "Class:^6666CC Accessory^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 46^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61247] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^1E64D2Tier 2 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Gingersnap Cap",
+		identifiedResourceName = "국경일모자",
+		identifiedDescriptionName = { "^1E64D2Tier 2 Veteran Unique^000000", "Baked hard enough to stop a sword, and it still smells sweet.", "^C47A00DEX +2, MDEF +3^000000", "^C47A00Damage taken from Formless monsters -10%^000000", "^C47A00Kills have a 3% chance to bake a Gingerbread Cookie^000000", "^C47A00DEX +1~3^000000", "^C47A00Max HP +100~200^000000", "^C47A00HIT +3~6^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 2^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 43^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 217,
+		costume = false
+	},
 	[61178] = {
 		unidentifiedDisplayName = "Unique Hat",
 		unidentifiedResourceName = "캡",

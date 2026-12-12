@@ -104,7 +104,9 @@ S_Register:
 				callfunc "F_LegacyAddXP", $@LegacyAlbum[.@t], "the " + $@AlbName$[.@s] + " album set";
 			}
 			.@item = .@t == 2 ? $@AlbFullItem[.@s] : .@t == 3 ? $@AlbCompleteItem[.@s] : 0;
-			if (.@item)
+			if (.@item >= 61000 && .@item < 62000)
+				callfunc "F_GetUnique", .@item;
+			else if (.@item)
 				getitem .@item, 1;
 			if (.@t == 1)
 				mes $@AlbName$[.@s] + " set is half full: " + $@AlbHalf$[.@s] + " +" + $@AlbMarks[0] + " Marks.";
@@ -173,8 +175,8 @@ OnInit:
 	// Each set: its name, title, regular card count, the items its full and complete tiers give (0 for none), then its
 	// regular cards and its boss cards. Its bonuses are in OnPCStatCalcEvent below, in the same order, and described
 	// in the S_Text calls after these.
-	callsub S_Set, "Christmas", "Santa's Helper", 10, 2236, 2257, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862, 4865,
-		4866, 4863, 4864;
+	callsub S_Set, "Christmas", "Santa's Helper", 10, 61247, 61246, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862,
+		4865, 4866, 4863, 4864;
 	callsub S_Set, "Poring Family", "Poring Whisperer", 8, 5035, 0, 4001, 4004, 4033, 4196, 4341, 4054, 4174, 4047;
 	callsub S_Set, "Orc Legion", "Orc Slayer", 7, 0, 0, 4066, 4255, 4256, 4071, 4085, 4322, 4375, 4143, 4135;
 	callsub S_Set, "Payon Cave", "Exorcist", 8, 0, 0, 4025, 4038, 4094, 4086, 4090, 4212, 4100, 4103, 4131;

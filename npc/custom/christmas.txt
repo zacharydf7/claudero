@@ -2,13 +2,15 @@
 //= A December event for about levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie in
 //= December, and the one in Lutie rides back, all year round, to any camp the account has opened, so nobody gets stuck.
 //= In December, Santa Claus gives four quests, hands out a daily present and trades the candy canes every event monster
-//= drops for costume hats and gifts. Krampus, at the bottom of the Toy Factory, drops his Bell, a unique, and always
-//= two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a few kills. The event's quest
-//= kills count for the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts
-//= double in December. The event monsters drop materials of the event's own, which the Workshop Elf by Santa makes
-//= into treats and gear, also in December only. Two rare monsters respawn slowly: the Wicked Snowman on the snowfield
-//= and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight or Krampus earns a trophy in
-//= the Guild Hall (hall.txt).
+//= drops for costume hats, gift boxes and the event's uniques. Krampus, at the bottom of the Toy Factory, drops his
+//= Bell, a unique, and always two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a few
+//= kills. The event has six more uniques of its own (deploy/uniques/spec.py), which its monsters drop, the rare ones
+//= and the bosses more often, and which Santa gives for his second and third quests. The event's quest kills count for
+//= the whole party, and the Christmas album set (album.txt), made of the event's own cards, counts double in December
+//= and gives two of the event's uniques. The event monsters drop materials of the event's own, which the Workshop Elf
+//= by Santa makes into treats and gear, also in December only. Two rare monsters respawn slowly: the Wicked Snowman on
+//= the snowfield and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight or Krampus earns
+//= a trophy in the Guild Hall (hall.txt).
 //=
 //= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
 //= the monsters are clones in db/import/mob_db.yml, each with a card of its own (db/import/item_db.yml), and the
@@ -253,13 +255,13 @@ S_Reward:
 	case 1:
 		mes "The elves can go back to work. Here, one of the special presents.";
 		getexp 40000, 27000;
-		callfunc "F_QuestReward", 90502, 35, 50;
+		callsub S_Unique, 90502;
 		getitem 60016, 20;	// Candy Cane
 		break;
 	case 2:
 		mes "The storm's blown out. Take this; it was meant for a very good child, and you've been very good.";
 		getexp 50000, 35000;
-		callfunc "F_QuestReward", 90503, 40, 55, true;
+		callsub S_Unique, 90503;
 		getitem 60016, 30;	// Candy Cane
 		break;
 	case 3:
@@ -272,7 +274,7 @@ S_Reward:
 	}
 	return;
 
-// S_Shop: trades candy canes for costume hats and gifts.
+// S_Shop: trades candy canes for costume hats, the event's uniques and gift boxes.
 S_Shop:
 	setarray .@items, 60018, 60019, 60020, 0, 644;
 	setarray .@costs, 60, 100, 100, 40, 5;
@@ -297,9 +299,30 @@ S_Shop:
 	if (.@items[.@pick])
 		getitem .@items[.@pick], 1;
 	else
-		callfunc "F_QuestReward", 0, 35, 55;
+		callsub S_Unique, 0;
 	mes "There you are. Merry Christmas!";
 	next;
+	return;
+
+// S_Unique <quest>: gives the attached player one of the event's uniques (.Uniques), identified and rolled, and one
+// their job can wear when there is one. As with F_QuestReward (acts.txt), each quest gives it once per account, and 0
+// (for a purchase) has no limit. F_QuestReward can't give these, since they're exclusive (loot.txt).
+S_Unique:
+	if (getarg(0) && #QuestReward[getarg(0)]) {
+		mes "^777777(Another of your characters has already been given this quest's unique.)^000000";
+		return;
+	}
+	for (.@i = 0; .@i < getarraysize(.Uniques); .@i++)
+		if (canwear(.Uniques[.@i]))
+			.@pick[getarraysize(.@pick)] = .Uniques[.@i];
+	if (!getarraysize(.@pick))
+		copyarray .@pick, .Uniques, getarraysize(.Uniques);
+	.@reward = .@pick[callfunc("F_RandIndex", getarraysize(.@pick))];
+	callfunc "F_RollUnique", .@reward, .@id, .@value;
+	getitem3 .@reward, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+	if (getarg(0))
+		#QuestReward[getarg(0)] = 1;
+	announce strcharinfo(0) + " was given a unique item: " + getitemname(.@reward) + "!", bc_all, 0xFFAA00;
 	return;
 
 // S_Horns: trades five of Krampus's Horns for his Bell.
@@ -321,9 +344,10 @@ S_Horns:
 	next;
 	return;
 
-// A "?" over Santa when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
-// up, as over the Camp Elder.
+// The event's uniques (deploy/uniques/spec.py), which S_Unique gives. A "?" over Santa when a finished quest waits to
+// be handed in, else a "!" when the next quest waits to be picked up, as over the Camp Elder.
 OnInit:
+	setarray .Uniques, 61242, 61243, 61244, 61245, 61246, 61247;
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"(checkquest(90501) == 1 && checkquest(90501, HUNTING) == 2) || " +
 		"(checkquest(90502) == 1 && checkquest(90502, HUNTING) == 2) || " +
