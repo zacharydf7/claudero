@@ -327,12 +327,12 @@ Body:
   - Id: 90502
     Title: The Toy Factory
     Targets:
-      - Mob: XM_MYST_CASE
+      - Mob: XM_JACK_IN_THE_BOX
         Count: 20
   - Id: 90503
-    Title: The Stormy Knight
+    Title: The Blizzard Knight
     Targets:
-      - Mob: XM_STORMY_KNIGHT
+      - Mob: XM_BLIZZARD_KNIGHT
         Count: 1
   - Id: 90504
     Title: Krampus

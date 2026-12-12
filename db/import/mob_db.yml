@@ -5042,10 +5042,11 @@ Body:
       - Item: Old_Card_Album
         Rate: 100
   # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
-  # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml) and drops, plus Candy Canes.
+  # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml) and drops, plus Candy Canes, but
+  # with a card of its own (item_db.yml) in place of the original's.
   - Id: 31056
-    AegisName: XM_SNOW_MARIN
-    Name: Snow Marin
+    AegisName: XM_SNOWDROP_JELLY
+    Name: Snowdrop Jelly
     Level: 40
     Hp: 5200
     BaseExp: 1500
@@ -5090,8 +5091,8 @@ Body:
         Rate: 350
       - Item: Poring_Hat
         Rate: 1
-      - Item: Marin_Card
-        Rate: 1
+      - Item: Snowdrop_Jelly_Card
+        Rate: 2
         StealProtected: true
   - Id: 31057
     AegisName: XM_PRESENT_THIEF
@@ -5140,8 +5141,8 @@ Body:
         Rate: 5
       - Item: Santa's_Hat
         Rate: 10
-      - Item: Goblin_Card
-        Rate: 1
+      - Item: Present_Thief_Card
+        Rate: 2
         StealProtected: true
   - Id: 31058
     AegisName: XM_GINGERBREAD_MAN
@@ -5190,12 +5191,12 @@ Body:
         Rate: 100
       - Item: Candy
         Rate: 320
-      - Item: Cookie_Card
-        Rate: 1
+      - Item: Gingerbread_Man_Card
+        Rate: 2
         StealProtected: true
   - Id: 31059
-    AegisName: XM_YETI
-    Name: Yeti
+    AegisName: XM_FROSTBACK_YETI
+    Name: Frostback Yeti
     Level: 44
     Hp: 8200
     BaseExp: 2100
@@ -5240,8 +5241,8 @@ Body:
         Rate: 30
       - Item: Elunium_Stone
         Rate: 90
-      - Item: Sasquatch_Card
-        Rate: 1
+      - Item: Frostback_Yeti_Card
+        Rate: 2
         StealProtected: true
   - Id: 31060
     AegisName: XM_FROSTED_COOKIE
@@ -5290,12 +5291,12 @@ Body:
         Rate: 100
       - Item: Red_Herb
         Rate: 1700
-      - Item: Cookie_XMAS_Card
-        Rate: 1
+      - Item: Frosted_Cookie_Card
+        Rate: 2
         StealProtected: true
   - Id: 31061
-    AegisName: XM_MYST_CASE
-    Name: Myst Case
+    AegisName: XM_JACK_IN_THE_BOX
+    Name: Jack-in-the-Box
     Level: 46
     Hp: 7400
     BaseExp: 2400
@@ -5340,8 +5341,8 @@ Body:
         Rate: 5
       - Item: Candy
         Rate: 340
-      - Item: Mystcase_Card
-        Rate: 1
+      - Item: Jack_In_The_Box_Card
+        Rate: 2
         StealProtected: true
   - Id: 31062
     AegisName: XM_TOY_SOLDIER
@@ -5390,8 +5391,8 @@ Body:
         Rate: 5
       - Item: Oridecon_Stone
         Rate: 87
-      - Item: Cruiser_Card
-        Rate: 1
+      - Item: Toy_Soldier_Card
+        Rate: 2
         StealProtected: true
   - Id: 31063
     AegisName: XM_CLOCKWORK_DOLL
@@ -5440,13 +5441,13 @@ Body:
         Rate: 1300
       - Item: Ragamuffin_Cape
         Rate: 5
-      - Item: Chepet_Card
-        Rate: 1
+      - Item: Clockwork_Doll_Card
+        Rate: 2
         StealProtected: true
-  # The Stormy Knight, the Toy Factory's own boss scaled down to ride Lutie's snowfield.
+  # The Blizzard Knight, the Toy Factory's Stormy Knight scaled down to ride Lutie's snowfield.
   - Id: 31064
-    AegisName: XM_STORMY_KNIGHT
-    Name: Stormy Knight
+    AegisName: XM_BLIZZARD_KNIGHT
+    Name: Blizzard Knight
     Level: 48
     Hp: 40000
     BaseExp: 9000
@@ -5482,14 +5483,15 @@ Body:
         Rate: 10000
       - Item: Festive_Candy_Cane
         Rate: 5000
-      - Item: Knight_Windstorm_Card
-        Rate: 100
       - Item: Elunium
         Rate: 1500
       - Item: Oridecon
         Rate: 1500
       - Item: Old_Blue_Box
         Rate: 500
+      - Item: Blizzard_Knight_Card
+        Rate: 20
+        StealProtected: true
   # Krampus, the event boss: a scaled-down Baphomet waiting at the bottom of the Toy Factory with his Present
   # Thieves. He always drops two horns, so both players of a pair get closer to his Bell (npc/custom/christmas.txt).
   - Id: 31065
@@ -5548,6 +5550,9 @@ Body:
         Rate: 2000
       - Item: Old_Blue_Box
         Rate: 1500
+      - Item: Krampus_Card
+        Rate: 10
+        StealProtected: true
   # Expedition recruits who want a duel first (npc/custom/expedition_recruits.txt), one for each class, looking like a
   # player of it (mob_avail.yml). The script sets the level, HP, attack, defense and stats from the map's strongest
   # monster when it spawns one, so they're left out here. They give no experience and drop nothing.

@@ -2314,6 +2314,152 @@ Body:
       bonus bInt,1;
       bonus bMatkRate,3;
 
+  # The Christmas event's cards (npc/custom/christmas.txt), on free official card IDs like the act cards above.
+  - Id: 4855
+    AegisName: Snowdrop_Jelly_Card
+    Name: Snowdrop Jelly Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Freeze,10000;
+      bonus bInt,3;
+      bonus bMaxSPrate,10;
+  - Id: 4856
+    AegisName: Present_Thief_Card
+    Name: Present Thief Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
+      // Candy Canes can only be spent in December (christmas.txt), so the card only adds them to drops then.
+      if (gettime(DT_MONTH) == DECEMBER)
+        bonus2 bAddMonsterDropItem,60016,300;
+  - Id: 4857
+    AegisName: Gingerbread_Man_Card
+    Name: Gingerbread Man Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,10;
+      bonus bSpeedRate,10;
+  - Id: 4858
+    AegisName: Frostback_Yeti_Card
+    Name: Frostback Yeti Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,12;
+      bonus2 bSubEle,Ele_Water,15;
+  - Id: 4859
+    AegisName: Frosted_Cookie_Card
+    Name: Frosted Cookie Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bHealPower,25;
+  - Id: 4860
+    AegisName: Jack_In_The_Box_Card
+    Name: Jack-in-the-Box Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,25;
+      bonus2 bAddEff,Eff_Stun,1500;
+      bonus bCritAtkRate,15;
+  - Id: 4861
+    AegisName: Toy_Soldier_Card
+    Name: Toy Soldier Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,5;
+      bonus bLongAtkDef,25;
+      bonus bMaxHPrate,5;
+  - Id: 4862
+    AegisName: Clockwork_Doll_Card
+    Name: Clockwork Doll Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bAspdRate,8;
+      bonus bFlee,10;
+  - Id: 4863
+    AegisName: Blizzard_Knight_Card
+    Name: Blizzard Knight Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Wind,25;
+      bonus bMaxHPrate,10;
+      bonus3 bAutoSpellWhenHit,"WZ_STORMGUST",5,100;
+  - Id: 4864
+    AegisName: Krampus_Card
+    Name: Krampus Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,30;
+      bonus2 bAddRace,RC_Player_Human,30;
+      bonus bAtkRate,5;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",10,100;
+
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
   # Client names, sprites and descriptions are in client-patch/SystemEN/itemInfo_C.lua.

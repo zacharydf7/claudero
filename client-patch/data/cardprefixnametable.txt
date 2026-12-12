@@ -1686,3 +1686,13 @@
 4852#Wrestling#
 4853#Sheltered#
 4854#Misty#
+4855#Frostproof#
+4856#Pilfering#
+4857#Runaway#
+4858#Shaggy#
+4859#Sugared#
+4860#Startling#
+4861#Marching#
+4862#Kindled#
+4863#Tempest#
+4864#Punishing#

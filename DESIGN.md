@@ -405,10 +405,13 @@ to the next, so a new player always knows where to go and never has to look up a
 ## Events
 
 - Christmas runs through December for levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to
-  Lutie, where Santa Claus gives four quests: the Present Thieves in the snowfield, the Myst Cases of the Toy Factory,
-  the Stormy Knight and Krampus. Every event monster drops candy canes, which Santa trades for costume hats and random
-  uniques, and he hands out a daily present. Krampus drops his Bell, a unique, and always two of his Horns; five
-  Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for beating Krampus.
+  Lutie, where Santa Claus gives four quests: the Present Thieves in the snowfield, the Jacks-in-the-Box of the Toy
+  Factory, the Blizzard Knight and Krampus. Every event monster drops candy canes, which Santa trades for costume
+  hats and random uniques, and he hands out a daily present. Krampus drops his Bell, a unique, and always two of his
+  Horns; five Horns buy the Bell, so bad luck never costs more than a few kills. Santa's hat is the reward for
+  beating Krampus. Each event monster also drops a card of its own instead of an official one, 0.2% of the time from
+  the regular monsters and 10% from the Blizzard Knight and Krampus, so all ten can be collected within the month.
+  The Blizzard Knight comes back every 10 to 15 minutes and Krampus every 15 to 20.
 
 ## Direction
 
@@ -497,15 +500,15 @@ in depth; a few starting points:
   Kills count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50,
   100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
   monsters.
-- Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The
-  Album Keeper in each camp registers each card once per account and keeps it. Fifteen themed sets (Toy Factory,
-  Poring Family, Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim, one for each act and
-  the Haunted Woods) give a bonus at half their regular cards, a bigger one and a title at all of them, and a third
-  once the set's boss cards are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Toy
-  Factory's bonuses double in December. Every card also counts toward +3% damage against each element the album has a
-  card of, +5% against a size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item Find +1% for
-  every 100 cards. The titles show only in the album and its announcements for now: showing them over characters needs
-  a client patch.
+- Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
+  Keeper in each camp registers each card once per account and keeps it. Fifteen themed sets (Christmas, Poring Family,
+  Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim, one for each act and the Haunted
+  Woods) give a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's
+  boss cards are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Christmas set, made of
+  the event's own cards, doubles its bonuses in December. Every card also counts toward +3% damage against each element
+  the album has a card of, +5% against a size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item
+  Find +1% for every 100 cards. The titles show only in the album and its announcements for now: showing them over
+  characters needs a client patch.
 - Guild Hall (npc/custom/hall.txt): an account's hall of five buildings that turns spare monster materials into
   bonuses for every character on the account. Legacy rewards playing anything, and the hall rewards farming particular
   materials. The Quartermaster takes etc drops as Supplies for one building: metal and stone feed the Forge (STR, DEX,

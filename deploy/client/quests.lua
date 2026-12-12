@@ -501,14 +501,14 @@ QuestInfoList[90501] = {
 QuestInfoList[90502] = {
 	Title = "The Toy Factory",
 	Description = {
-		"Something has gone wrong in the Toy Factory, north of Lutie, and its Myst Cases have come alive. Smash 20 of them, then return to Santa Claus in Lutie."
+		"Something has gone wrong in the Toy Factory, north of Lutie, and its Jacks-in-the-Box have come alive. Smash 20 of them, then return to Santa Claus in Lutie."
 	},
 	Summary = "Toy Factory"
 }
 QuestInfoList[90503] = {
-	Title = "The Stormy Knight",
+	Title = "The Blizzard Knight",
 	Description = {
-		"The Stormy Knight has ridden out of the Toy Factory and roams Lutie Snowfield. Defeat him, then return to Santa Claus in Lutie."
+		"The Blizzard Knight has ridden out of the Toy Factory and roams Lutie Snowfield. Defeat him, then return to Santa Claus in Lutie."
 	},
 	Summary = "Lutie Snowfield"
 }
