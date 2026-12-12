@@ -125,7 +125,11 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 
 - Marks are the Cash Shop's currency, shared by an account's characters. The Artisan in each camp pays them for crafting
   shards, one way, by rarity.
-- The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items.
+- The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items. It also
+  sells 30-minute boosts: Battle Manuals (+50% experience), Job Battle Manuals (+50% job experience), Bubble Gum
+  (+100% item drops) and Life Insurance (no experience lost on death). A Battle Manual or Bubble Gum replaces the
+  matching bonus from a Camp Cook meal or feast, along with the time it had left, and the Cook won't serve anything
+  with that bonus while the boost runs.
 - The Gambler, like Diablo 2's gambling, sells a random unidentified item of a type the player picks. For Marks it's
   always a unique or set item. For zeny, a steep price that grows with level, it's usually plain gear, sometimes with
   bonuses and rarely a unique or set item. The zeny gamble only offers gear whose shop price is at most its cost, so

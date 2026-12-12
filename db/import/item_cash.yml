@@ -34,7 +34,8 @@ Header:
 
 # The Cash Shop's stock, priced in Marks (#CASHPOINTS, see npc/custom/marks.txt). The client shows the tabs under
 # the names in client-patch/data/msgstringtable.csv. Uniques and set items cost more the higher their minimum
-# monster level in npc/custom/loot.txt; shards cost more than the Shard Broker pays for them.
+# monster level in npc/custom/loot.txt; shards cost more than the Shard Broker pays for them. The 30-minute boosts
+# cost well under the cheapest unique.
 Body:
   # Weapons (uniques)
   - Tab: New
@@ -537,3 +538,14 @@ Body:
         Price: 75
       - Item: Socket_Shard
         Price: 15
+  # Boosts, 30 minutes each
+  - Tab: Consumables
+    Items:
+      - Item: Battle_Manual
+        Price: 20
+      - Item: Job_Manual50
+        Price: 15
+      - Item: Bubble_Gum
+        Price: 25
+      - Item: Insurance
+        Price: 10
