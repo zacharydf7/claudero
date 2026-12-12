@@ -736,6 +736,8 @@ to the next, so a new player always knows where to go and never has to look up a
   their targets to sleep and cast Water Ball and Frost Diver, spawn in smaller numbers and drop the shore's chase
   cards. The Drowned Dead, Shore Ghoul and Wailing Wife cards make the Shore set. The Zombie Slaughters, Ragged Zombies
   and Banshees have left the shore; they still walk the Ashen Cathedral and the rifts, so their cards keep a source.
+  The shore's monsters also drop Sea Glass and Grave Rime, which Arrow Crafting turns into 30 Crystal Arrows and 25
+  Frozen Arrows.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

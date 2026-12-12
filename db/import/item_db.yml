@@ -2030,6 +2030,23 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Nameless Shore materials, for Arrow Crafting (db/import/create_arrow_db.yml).
+  - Id: 60152
+    AegisName: Sea_Glass
+    Name: Sea Glass
+    Type: Etc
+    Buy: 800
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60153
+    AegisName: Grave_Rime
+    Name: Grave Rime
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
   # The Hatter's costumes (npc/custom/hatter.txt): each shows one hat's look over the wearer's real headgear,
   # and the Hatter makes it from a plain copy of that hat.
   - Id: 60137

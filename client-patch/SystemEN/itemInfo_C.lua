@@ -8825,6 +8825,28 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
+	},
+	[60152] = {
+		unidentifiedDisplayName = "Sea Glass",
+		unidentifiedResourceName = "유리구슬",
+		unidentifiedDescriptionName = { "A shard of green bottle glass, worn smooth by the tide. Shellback Crawlers carry it in their shells, and Bell Sirens string it in their hair.", "Arrow Crafting: 30 Crystal Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sea Glass",
+		identifiedResourceName = "유리구슬",
+		identifiedDescriptionName = { "A shard of green bottle glass, worn smooth by the tide. Shellback Crawlers carry it in their shells, and Bell Sirens string it in their hair.", "Arrow Crafting: 30 Crystal Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60153] = {
+		unidentifiedDisplayName = "Grave Rime",
+		unidentifiedResourceName = "얼음비늘",
+		unidentifiedDescriptionName = { "Frost that forms on the shore's restless dead, even under a summer sun. Salt Wights are rimed in it, and Tide Revenants leave it on the stones they walk.", "Arrow Crafting: 25 Frozen Arrows.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grave Rime",
+		identifiedResourceName = "얼음비늘",
+		identifiedDescriptionName = { "Frost that forms on the shore's restless dead, even under a summer sun. Salt Wights are rimed in it, and Tide Revenants leave it on the stones they walk.", "Arrow Crafting: 25 Frozen Arrows.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
 	}
 }
 

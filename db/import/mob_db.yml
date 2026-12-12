@@ -17740,6 +17740,8 @@ Body:
         Rate: 37
       - Item: Sparkling_Dust
         Rate: 13
+      - Item: Sea_Glass
+        Rate: 3000
       - Item: Shellback_Crawler_Card
         Rate: 1
         StealProtected: true
@@ -17784,6 +17786,8 @@ Body:
         Rate: 112
       - Item: Cuffs
         Rate: 39
+      - Item: Grave_Rime
+        Rate: 3000
       - Item: Salt_Wight_Card
         Rate: 1
         StealProtected: true
@@ -17828,6 +17832,8 @@ Body:
         Rate: 10
       - Item: Saber_
         Rate: 2
+      - Item: Grave_Rime
+        Rate: 1500
       - Item: Tide_Revenant_Card
         Rate: 1
         StealProtected: true
@@ -17872,6 +17878,8 @@ Body:
         Rate: 45
       - Item: Mistic_Frozen
         Rate: 2
+      - Item: Sea_Glass
+        Rate: 1500
       - Item: Bell_Siren_Card
         Rate: 1
         StealProtected: true

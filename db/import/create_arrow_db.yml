@@ -384,3 +384,11 @@ Body:
     Make:
       - Item: Immatrial_Arrow
         Amount: 25
+  - Source: Sea_Glass
+    Make:
+      - Item: Crystal_Arrow
+        Amount: 30
+  - Source: Grave_Rime
+    Make:
+      - Item: Freezing_Arrow
+        Amount: 25
