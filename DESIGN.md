@@ -780,6 +780,12 @@ to the next, so a new player always knows where to go and never has to look up a
   their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
   rifts, so their cards keep a source. The Deep's monsters also drop Molten Nails, Slag Ingots and Magma Sparks,
   which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows.
+- The Pale Throne (levels 84 to 86) has monsters of its own, each with a card. Wailing Matrons strike with shadow and
+  silence, Throne Guards strike with undeath and stun, and Grief Shades strike as ghosts and curse. Despairs spawn in
+  smaller numbers and drop the Throne's chase card; they strike as ghosts, cast Soul Strike and make their targets see
+  things. The Wailing Matron, Throne Guard and Grief Shade cards make the Pale Court set. The Succubi and Abysmal
+  Knights have left the Throne; they still walk the rifts, so their cards keep a source. A few Bloody Knights stay,
+  since elsewhere they spawn only rarely.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

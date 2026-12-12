@@ -949,3 +949,12 @@ Body:
     Sprite: YGNIZEM
   - Mob: A4_ASHBOUND_RONIN
     Sprite: INCANTATION_SAMURAI
+  # The monsters of the Pale Throne (mob_db.yml).
+  - Mob: A4_WAILING_MATRON
+    Sprite: BANSHEE_MASTER
+  - Mob: A4_THRONE_GUARD
+    Sprite: TRISTAN_3RD
+  - Mob: A4_GRIEF_SHADE
+    Sprite: THA_MAERO
+  - Mob: A4_DESPAIR
+    Sprite: THA_DESPERO

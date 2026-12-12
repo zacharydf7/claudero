@@ -21410,4 +21410,52 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32110] = {
+		unidentifiedDisplayName = "Wailing Matron Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +2", "Damage taken from Shadow attacks -15%", "Resistance to Silence +30%", "MDEF +2", "^2E8B57Pale Court set, with the Throne Guard and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wailing Matron Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +2", "Damage taken from Shadow attacks -15%", "Resistance to Silence +30%", "MDEF +2", "^2E8B57Pale Court set, with the Throne Guard and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32111] = {
+		unidentifiedDisplayName = "Throne Guard Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Undead monsters -15%", "Max HP +5%", "^2E8B57Pale Court set, with the Wailing Matron and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Throne Guard Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Undead monsters -15%", "Max HP +5%", "^2E8B57Pale Court set, with the Wailing Matron and Grief Shade Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32112] = {
+		unidentifiedDisplayName = "Grief Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Ghost attacks -15%", "Flee +10", "AGI +3", "^2E8B57Pale Court set, with the Wailing Matron and Throne Guard Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grief Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Ghost attacks -15%", "Flee +10", "AGI +3", "^2E8B57Pale Court set, with the Wailing Matron and Throne Guard Cards: Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32113] = {
+		unidentifiedDisplayName = "Despair Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Undead monsters +15%", "Damage against Ghost monsters +15%", "STR +2", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Despair Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Undead monsters +15%", "Damage against Ghost monsters +15%", "STR +2", "ATK +15", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

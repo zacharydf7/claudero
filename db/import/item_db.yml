@@ -6984,6 +6984,66 @@ Body:
       bonus bCritical,10;
       bonus bCritAtkRate,15;
       bonus2 bAddRace,RC_DemiHuman,10;
+  - Id: 32110
+    AegisName: Wailing_Matron_Card
+    Name: Wailing Matron Card
+    Type: Card
+    Buy: 17000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus bMdef,2;
+  - Id: 32111
+    AegisName: Throne_Guard_Card
+    Name: Throne Guard Card
+    Type: Card
+    Buy: 17000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubRace,RC_Undead,15;
+      bonus bMaxHPrate,5;
+  - Id: 32112
+    AegisName: Grief_Shade_Card
+    Name: Grief Shade Card
+    Type: Card
+    Buy: 16800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,15;
+      bonus bFlee,10;
+      bonus bAgi,3;
+  - Id: 32113
+    AegisName: Despair_Card
+    Name: Despair Card
+    Type: Card
+    Buy: 17200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Undead,15;
+      bonus2 bAddEle,Ele_Ghost,15;
+      bonus bStr,2;
+      bonus bBaseAtk,15;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -277,7 +277,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[348], 25, 25, 132; setarray $@StarSpotY[348], 229, 125, 274; $@StarSpots[87] = 3;
 	$@StarMaps$[44] = "a4_dun04"; $@StarNames$[44] = "Pale Throne";
 	$@StarRegion[44] = 4; $@StarHunt[44] = 500; $@StarTier[44] = 3;
-	$@StarMobs$[44] = " 1370 1268 1219 ";
+	$@StarMobs$[44] = " 31378 31379 31380 1268 31381 ";
 	$@StarBosses$[44] = " 31033 ";
 	$@StarChests[44] = 2;
 	setarray $@StarSpotX[352], 280, 132, 104, 169; setarray $@StarSpotY[352], 86, 268, 46, 141; $@StarSpots[88] = 4;

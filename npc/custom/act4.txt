@@ -220,9 +220,14 @@ a4_fire02,0,0	monster	Ashbound Ronin	31377,3
 a4_fire02,70,80,15,15	monster	Emberlord	31032,1,600000,300000
 
 // The Pale Throne (84-86): the act's boss every 10 to 15 minutes, in the hall past the throne room's north stair.
-a4_dun04,0,0	monster	Succubus	1370,20
-a4_dun04,0,0	monster	Bloody Knight	1268,15
-a4_dun04,0,0	monster	Abysmal Knight	1219,15
+// Wailing Matrons strike with shadow and silence, Throne Guards strike with undeath and stun, and Grief
+// Shades strike as ghosts and curse. The rarer Despairs strike as ghosts, cast Soul Strike and make their
+// targets see things. A few Bloody Knights stay: elsewhere they spawn only rarely.
+a4_dun04,0,0	monster	Wailing Matron	31378,15
+a4_dun04,0,0	monster	Throne Guard	31379,15
+a4_dun04,0,0	monster	Grief Shade	31380,15
+a4_dun04,0,0	monster	Bloody Knight	1268,5
+a4_dun04,0,0	monster	Despair	31381,3
 a4_dun04,110,165,10,5	boss_monster	Pale King	31033,1,600000,300000
 
 //===== Areas ================================================

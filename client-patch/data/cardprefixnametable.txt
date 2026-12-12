@@ -1940,3 +1940,7 @@
 32107#Flickering#
 32108#Pyre#
 32109#Ashbound#
+32110#Lamenting#
+32111#Warded#
+32112#Grieving#
+32113#Despairing#

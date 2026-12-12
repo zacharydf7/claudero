@@ -809,6 +809,10 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Magma Sprite | Burning Deep | Headgear | INT +2; MATK +5%; Max SP +5% |
 | Pyre Knight (chase) | Burning Deep | Armor | Max HP +5%; Damage taken from Fire attacks -20%; STR +3; DEF +1 |
 | Ashbound Ronin (chase) | Burning Deep | Weapon | Critical +10; Critical damage +15%; Damage against Demi-Human monsters +10% |
+| Wailing Matron | Pale Throne | Headgear | INT +2; Damage taken from Shadow attacks -15%; Resistance to Silence +30%; MDEF +2 |
+| Throne Guard | Pale Throne | Shield | DEF +2; Damage taken from Undead monsters -15%; Max HP +5% |
+| Grief Shade | Pale Throne | Garment | Damage taken from Ghost attacks -15%; Flee +10; AGI +3 |
+| Despair (chase) | Pale Throne | Weapon | Damage against Undead monsters +15%; Damage against Ghost monsters +15%; STR +2; ATK +15 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -850,6 +854,7 @@ cards and the bonus.
 | Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |
 | Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
 | Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |
+| Pale Court | Pale Throne | Wailing Matron, Throne Guard, Grief Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
 
 ## Next
 
