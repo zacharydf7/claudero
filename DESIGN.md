@@ -282,8 +282,8 @@ to the next, so a new player always knows where to go and never has to look up a
   fit the act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act
   5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay
   collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5
-  has only seven, so its rift opens onto every one); its menu gives each map's average monster level and whether an MVP
-  lives there.
+  has only seven, so its rift opens onto every one); its menu gives each map's recommended power (20 times its
+  monsters' average level) and whether an MVP lives there.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
   someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging

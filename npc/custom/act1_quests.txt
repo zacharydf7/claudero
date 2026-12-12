@@ -58,8 +58,8 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			break;
 		case 3:
 			mes "[Camp Elder]";
-			mes "The road south of camp leads on through every area around us, and each one tells you its level " +
-				"range as you walk in. Wherever the paths lead off a map, they go somewhere.";
+			mes "The road south of camp leads on through every area around us, and each one tells you the power " +
+				"it calls for as you walk in. Wherever the paths lead off a map, they go somewhere.";
 			next;
 			mes "[Camp Elder]";
 			mes "Stones like the one by the fire are waypoints. Walk up to one and you'll remember it, on every " +

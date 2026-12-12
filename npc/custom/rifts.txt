@@ -28,7 +28,8 @@ OnTalk:
 	}
 	for (.@k = 0; .@k < .@shown; .@k++) {
 		.@r = .@open[.@k];
-		.@menu$ += $@RiftNames$[.@r] + ", level " + $@RiftLevel[.@r] + ($@RiftBoss[.@r] ? ", MVP" : "") + ":";
+		.@menu$ += $@RiftNames$[.@r] + ", power " + callfunc("F_RecPower", $@RiftLevel[.@r], $@RiftLevel[.@r]) +
+			($@RiftBoss[.@r] ? ", MVP" : "") + ":";
 	}
 	mes "[Memory Rift]";
 	mes "A tear in the air shows old hunting grounds.";
