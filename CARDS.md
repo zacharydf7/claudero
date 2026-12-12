@@ -633,6 +633,14 @@ Sunscorch Flats, and the other acts follow.
 | Old Galefang | Windswept Wastes | Footgear | AGI +3; Max HP +5%; When hit, 5% chance to gain ASPD +10% for 5 seconds |
 | Tempest Drake | Windswept Wastes | Shield | Damage taken from Wind attacks -25%; Damage taken from Dragon monsters -10%; MDEF +3 |
 | Gale Serpent | Windswept Wastes | Garment | AGI +3; Damage taken from Wind attacks -15%; 10% chance to cast Lightning Bolt level 5 on attack |
+| Mire Toad | Mirage Oasis | Footgear | AGI +2; Max HP +300; Damage taken from Water attacks -10% |
+| Oasis Sundew | Mirage Oasis | Headgear | Immune to Poison; VIT +2; Max HP +3% |
+| Shore Crab | Mirage Oasis | Shield | DEF +3; Damage taken from Fish monsters -15%; VIT +2 |
+| Mirage Mote | Mirage Oasis | Accessory | INT +3; MATK +3%; Max SP +5% |
+| Date Thief | Mirage Oasis | Garment | LUK +3; Perfect Dodge +3; AGI +2 |
+| Miasma Cloud | Mirage Oasis | Armor | INT +2; MDEF +5; Damage taken from Poison attacks -15% |
+| Reed Siren (chase) | Mirage Oasis | Accessory | INT +3; Cast time -5%; Magic attacks have a 10% chance to put the target to Sleep |
+| Bladefin (chase) | Mirage Oasis | Weapon | Damage against Fire monsters +25%; ATK +10 |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -653,6 +661,7 @@ cards and the bonus.
 | Canyon Hunter | Chittering Canyon | Canyon Chitterer, Cliff Hornet, Shellback Beetle | HIT +10, FLEE +10, damage against Insect monsters +10% |
 | Hive Guard | The Burrow | Burrow Roller, Hive Drone, Hive Soldier | DEF +5, ATK +5%, damage taken from Insect monsters -10% |
 | Wastes Wanderer | Windswept Wastes | Gravel Viper, Scrub Drake, Sky Drake | AGI +3, Max HP +8%, damage taken from Wind attacks -10% |
+| Oasis Dweller | Mirage Oasis | Mire Toad, Shore Crab, Date Thief | Max HP +8%, DEF +3, damage taken from Water attacks -10% |
 
 ## Next
 

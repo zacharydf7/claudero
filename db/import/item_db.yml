@@ -3753,6 +3753,119 @@ Body:
       bonus bAgi,3;
       bonus2 bSubEle,Ele_Wind,15;
       bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",5,100;
+  - Id: 4933
+    AegisName: Mire_Toad_Card
+    Name: Mire Toad Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bMaxHP,300;
+      bonus2 bSubEle,Ele_Water,10;
+  - Id: 4934
+    AegisName: Oasis_Sundew_Card
+    Name: Oasis Sundew Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Poison,10000;
+      bonus bVit,2;
+      bonus bMaxHPrate,3;
+  - Id: 4935
+    AegisName: Shore_Crab_Card
+    Name: Shore Crab Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,3;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus bVit,2;
+  - Id: 4936
+    AegisName: Mirage_Mote_Card
+    Name: Mirage Mote Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,3;
+      bonus bMaxSPrate,5;
+  - Id: 4937
+    AegisName: Date_Thief_Card
+    Name: Date Thief Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bFlee2,3;
+      bonus bAgi,2;
+  - Id: 4938
+    AegisName: Miasma_Cloud_Card
+    Name: Miasma Cloud Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,2;
+      bonus bMdef,5;
+      bonus2 bSubEle,Ele_Poison,15;
+  - Id: 4939
+    AegisName: Reed_Siren_Card
+    Name: Reed Siren Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bCastrate,-5;
+      bonus3 bAddEff,Eff_Sleep,1000,ATF_MAGIC;
+  - Id: 4940
+    AegisName: Bladefin_Card
+    Name: Bladefin Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddEle,Ele_Fire,25;
+      bonus bBaseAtk,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

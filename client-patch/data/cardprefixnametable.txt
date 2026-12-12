@@ -1764,3 +1764,11 @@
 4930#Galefanged#
 4931#Tempest#
 4932#Serpentine#
+4933#Croaking#
+4934#Sticky#
+4935#Pincered#
+4936#Shimmering#
+4937#Pilfering#
+4938#Miasmic#
+4939#Siren#
+4940#Bladed#

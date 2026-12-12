@@ -455,6 +455,12 @@ to the next, so a new player always knows where to go and never has to look up a
   only in the Wastes: Viperskin Boots from the Gravel Vipers, the Gale Hound Collar from the Gale Hounds, the
   Thornwood Bow from the Thornwhip Vines, the Skyscale Muffler from the Sky Drakes, the Galefang Ring from the Old
   Galefang, the Tempest Scale Coat from the Tempest Drake and the Gale Serpent's Crown from the Gale Serpent.
+- The Mirage Oasis (levels 45 to 50) has eight monsters of its own, each with a card: Mire Toads that poison, Oasis
+  Sundews that never move but poison whoever comes near, Shore Crabs that strike with water, Mirage Motes that strike
+  with water and cast Cold Bolt, Date Thieves that stun, Miasma Clouds that poison and blind, Reed Sirens that put their
+  foes to sleep and cast Cold Bolt, and Bladefins that strike with water and pierce armor. Oasis Sundews drop the
+  Hatter's Maneater Roots. The Reed Siren and Bladefin cards are the Oasis's chase cards, and the Mire Toad, Shore Crab
+  and Date Thief cards make the Oasis Dweller set.
 - Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the

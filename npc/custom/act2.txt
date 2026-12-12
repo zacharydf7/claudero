@@ -178,11 +178,18 @@ a2_fild03,0,0	monster	Old Galefang	31218,1,1200000,600000
 a2_fild03,0,0	monster	Tempest Drake	31219,1,1800000,1200000
 a2_fild03,0,0	boss_monster	Gale Serpent	31220,1,2700000,900000
 
-// Mirage Oasis (45-50)
-a2_fild04,0,0	monster	Alligator	1271,30
-a2_fild04,0,0	monster	Poison Toad	1402,25
-a2_fild04,0,0	monster	Drosera	1781,25
-a2_fild04,0,0	monster	Parasite	1500,20
+// Mirage Oasis (45-50): its own monsters (db/import/mob_db.yml), the creatures of its pools and reeds.
+// Mire Toads poison, Oasis Sundews never move but poison whoever comes near, Shore Crabs strike with water,
+// Mirage Motes strike with water and cast Cold Bolt, Date Thieves stun, Miasma Clouds poison and blind, Reed
+// Sirens put their prey to sleep and cast Cold Bolt, and Bladefins strike with water and pierce armor.
+a2_fild04,0,0	monster	Mire Toad	31221,15
+a2_fild04,0,0	monster	Oasis Sundew	31222,12
+a2_fild04,0,0	monster	Shore Crab	31223,15
+a2_fild04,0,0	monster	Mirage Mote	31224,10
+a2_fild04,0,0	monster	Date Thief	31225,15
+a2_fild04,0,0	monster	Miasma Cloud	31226,10
+a2_fild04,0,0	monster	Reed Siren	31227,8
+a2_fild04,0,0	monster	Bladefin	31228,8
 
 // Valley of Kings (47-52)
 a2_fild05,0,0	monster	Isis	1029,30

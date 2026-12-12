@@ -611,3 +611,20 @@ Body:
     Sprite: DANCING_DRAGON
   - Mob: A2_GALE_SERPENT
     Sprite: DARK_SNAKE_LORD
+  # The Mirage Oasis's monsters (mob_db.yml).
+  - Mob: A2_MIRE_TOAD
+    Sprite: POISON_TOAD
+  - Mob: A2_OASIS_SUNDEW
+    Sprite: DROSERA
+  - Mob: A2_SHORE_CRAB
+    Sprite: CRAB
+  - Mob: A2_MIRAGE_MOTE
+    Sprite: PLASMA_B
+  - Mob: A2_DATE_THIEF
+    Sprite: MIME_MONKEY
+  - Mob: A2_MIASMA_CLOUD
+    Sprite: VENOMOUS
+  - Mob: A2_REED_SIREN
+    Sprite: OBEAUNE
+  - Mob: A2_BLADEFIN
+    Sprite: SWORD_FISH

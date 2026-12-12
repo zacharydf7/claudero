@@ -104,7 +104,7 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[112], 55, 337, 146, 252; setarray $@StarSpotY[112], 322, 87, 159, 301; $@StarSpots[28] = 4;
 	$@StarMaps$[15] = "a2_fild04"; $@StarNames$[15] = "Mirage Oasis";
 	$@StarRegion[15] = 2; $@StarHunt[15] = 500; $@StarTier[15] = 2;
-	$@StarMobs$[15] = " 1271 1402 1781 1500 ";
+	$@StarMobs$[15] = " 31221 31222 31223 31224 31225 31226 31227 31228 ";
 	$@StarBosses$[15] = " 31005 ";
 	$@StarChests[15] = 1;
 	setarray $@StarSpotX[120], 307, 39, 254, 186; setarray $@StarSpotY[120], 40, 231, 213, 82; $@StarSpots[30] = 4;

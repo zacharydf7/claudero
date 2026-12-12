@@ -368,3 +368,12 @@ Body:
       bonus bAgi,3;
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Wind,10;
+  - Combos:
+      - Combo:
+          - Mire_Toad_Card
+          - Shore_Crab_Card
+          - Date_Thief_Card
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;

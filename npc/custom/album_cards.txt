@@ -588,5 +588,13 @@ OnInit:
 	$@AlbCard[4930] = 15;
 	$@AlbCard[4931] = 15;
 	$@AlbCard[4932] = 25;
+	$@AlbCard[4933] = 16;
+	$@AlbCard[4934] = 13;
+	$@AlbCard[4935] = 2;
+	$@AlbCard[4936] = 2;
+	$@AlbCard[4937] = 12;
+	$@AlbCard[4938] = 16;
+	$@AlbCard[4939] = 12;
+	$@AlbCard[4940] = 22;
 	end;
 }
