@@ -2844,6 +2844,49 @@ Body:
       bonus bDef,5;
       bonus bMaxHPrate,12;
       bonus2 bSubRace,RC_Demon,15;
+  - Id: 4877
+    AegisName: Deadeye_Warden_Card
+    Name: Deadeye Warden Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,3;
+      bonus bLongAtkRate,12;
+      bonus bFlee,10;
+  - Id: 4878
+    AegisName: Moon_Hermit_Card
+    Name: Moon Hermit Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bDex,3;
+      bonus bCastrate,-10;
+  - Id: 4879
+    AegisName: Crypt_Warden_Card
+    Name: Crypt Warden Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bDef,5;
+      bonus2 bSubEle,Ele_Dark,25;
+      bonus2 bSubEle,Ele_Undead,25;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
@@ -8694,6 +8737,174 @@ Body:
       bonus bVit,2; bonus bMaxHP,200;
       bonus2 bSubRace,RC_DemiHuman,10;
       autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61248
+    AegisName: Tomb_Seal
+    Name: Tomb Seal
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 68
+    EquipLevelMin: 29
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,1; bonus bVit,1;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddEffWhenHit,Eff_Stun,300;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61249
+    AegisName: Puppeteers_Strings
+    Name: Puppeteer's Strings
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bInt,1; bonus bDex,1;
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",15;
+      autobonus "{ bonus bCastrate,-30; }",30,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61250
+    AegisName: Foxfur_Wrap
+    Name: Foxfur Wrap
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 2
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 33
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1; bonus bFlee,3;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bCritical,5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61251
+    AegisName: Deadeyes_Longbow
+    Name: Deadeye's Longbow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 80
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 1
+    Refineable: true
+    EquipLevelMin: 31
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bHit,10;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Blind,500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61252
+    AegisName: Moon_Hermits_Staff
+    Name: Moon Hermit's Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 32
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bDex,1;
+      bonus bCastrate,-5;
+      autobonus "{ bonus bMatkRate,10; }",50,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61253
+    AegisName: Wardens_Shroud
+    Name: Warden's Shroud
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Merchant: true
+      Monk: true
+      Priest: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 34
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bVit,2; bonus bMdef,3;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61253; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

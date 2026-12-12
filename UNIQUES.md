@@ -18,7 +18,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Skill | Uniques |
 | --- | --- |
 | Napalm Beat | Whispering Grimoire |
-| Soul Strike | Whispering Grimoire |
+| Soul Strike | Puppeteer's Strings, Whispering Grimoire |
 | Cold Bolt | Prismatic Codex, Smoldering Pipe, Stormcaller, Stormwhisper Charm |
 | Fire Bolt | Emberfang, Prismatic Codex, Smoldering Pipe, Stormwhisper Charm, Twinspark Rod |
 | Lightning Bolt | Prismatic Codex, Smoldering Pipe, Sparkfang Charm, Stormwhisper Charm |

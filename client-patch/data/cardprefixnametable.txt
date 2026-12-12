@@ -1708,3 +1708,6 @@
 4874#Foxfire#
 4875#Masked#
 4876#Sworn#
+4877#Deadeye#
+4878#Hermit's#
+4879#Warden#

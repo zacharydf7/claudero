@@ -2687,6 +2687,8 @@ Body:
       - Item: Tomb_Hopper_Card
         Rate: 1
         StealProtected: true
+      - Item: Tomb_Seal
+        Rate: 25
   - Id: 31067
     AegisName: A1_DROWNED_PRISONER
     Name: Drowned Prisoner
@@ -2778,6 +2780,8 @@ Body:
       - Item: Funeral_Puppet_Card
         Rate: 1
         StealProtected: true
+      - Item: Puppeteers_Strings
+        Rate: 25
   - Id: 31069
     AegisName: A1_MOONSTONE_SENTINEL
     Name: Moonstone Sentinel
@@ -2962,6 +2966,8 @@ Body:
       - Item: Moon_Fox_Card
         Rate: 1
         StealProtected: true
+      - Item: Foxfur_Wrap
+        Rate: 25
   - Id: 31073
     AegisName: A1_FOXFIRE
     Name: Foxfire
@@ -5694,6 +5700,159 @@ Body:
       - Item: Ladys_Sworn_Card
         Rate: 1
         StealProtected: true
+  # Moonlit Hollows F2 and F3's rare monsters and boss (npc/custom/act1.txt). The Deadeye Warden, a dead archer
+  # of the court, shoots twice at a time and blinds; the Moon Hermit freezes and silences from range; and the
+  # Crypt Warden, the crypt's boss, curses, strikes with darkness and raises Chained Mourners at half HP
+  # (mob_skill_db.txt).
+  - Id: 31170
+    AegisName: A1_DEADEYE_WARDEN
+    Name: Deadeye Warden
+    Level: 31
+    Hp: 8000
+    BaseExp: 1500
+    JobExp: 1800
+    Attack: 190
+    Attack2: 250
+    Defense: 15
+    MagicDefense: 10
+    Str: 30
+    Agi: 40
+    Vit: 25
+    Int: 10
+    Dex: 80
+    Luk: 20
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 2864
+    AttackMotion: 864
+    ClientAttackMotion: 672
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 5000
+      - Item: Tarnished_Silver
+        Rate: 4000
+      - Item: Silver_Arrow
+        Rate: 5000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Deadeye_Warden_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Deadeyes_Longbow
+        Rate: 200
+  - Id: 31171
+    AegisName: A1_MOON_HERMIT
+    Name: Moon Hermit
+    Level: 32
+    Hp: 7500
+    BaseExp: 1500
+    JobExp: 1800
+    Attack: 160
+    Attack2: 220
+    Defense: 10
+    MagicDefense: 40
+    Str: 20
+    Agi: 30
+    Vit: 25
+    Int: 60
+    Dex: 60
+    Luk: 25
+    AttackRange: 10
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1480
+    AttackMotion: 840
+    ClientAttackMotion: 624
+    DamageMotion: 432
+    Ai: 21
+    Drops:
+      - Item: Moon_Cake
+        Rate: 4000
+      - Item: Mourning_Veil
+        Rate: 4000
+      - Item: Blue_Gemstone
+        Rate: 2000
+      - Item: Bronze_Chest_Key
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 200
+      - Item: Worn_Out_Scroll
+        Rate: 1000
+      - Item: Moon_Hermit_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Moon_Hermits_Staff
+        Rate: 200
+  - Id: 31172
+    AegisName: A1_CRYPT_WARDEN
+    Name: Crypt Warden
+    Level: 34
+    Hp: 20000
+    BaseExp: 3000
+    JobExp: 3600
+    Attack: 220
+    Attack2: 300
+    Defense: 25
+    MagicDefense: 30
+    Str: 45
+    Agi: 30
+    Vit: 40
+    Int: 40
+    Dex: 55
+    Luk: 25
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1024
+    AttackMotion: 768
+    ClientAttackMotion: 5280
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Mementos
+        Rate: 5000
+      - Item: Tarnished_Silver
+        Rate: 5000
+      - Item: Silver_Chest_Key
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 300
+      - Item: Crypt_Warden_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Wardens_Shroud
+        Rate: 1000
   # Expedition recruits who want a duel first (npc/custom/expedition_recruits.txt), one for each class, looking like a
   # player of it (mob_avail.yml). The script sets the level, HP, attack, defense and stats from the map's strongest
   # monster when it spawns one, so they're left out here. They give no experience and drop nothing.

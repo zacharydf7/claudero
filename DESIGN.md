@@ -285,15 +285,20 @@ to the next, so a new player always knows where to go and never has to look up a
   curse; Ink Squids squirt blinding ink from range, and Gloom Eels close in unseen to strike with a shock; the slow
   Mossback Turtles are hard as rock and stun, and Fen Drakes strike with water and spit frost. The Giant Dragonfly
   still comes every 10 to 15 minutes. Each of the nine has a card of its own.
-- Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old
-  moon-worshipping court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners
-  that pick up loot, help their own kind and slow their prey; Funeral Puppets that cast Soul Strike; Moon Acolytes
-  that silence casters; and Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4
-  (levels 32 to 36) has her Moon Foxes, which come to each other's aid; Foxfires that cast Fire Bolt; Masked Dancers
-  that put their prey to sleep; and her dead knights, the Lady's Sworn, who stun. Each of the ten has a card of its
-  own, and all ten pay the act's best Job experience. They also drop Tarnished Silver, Mourning Veils, Moonstone
-  Chips, Foxfire Embers and Lacquer Shards, which Arrow Crafting turns into Silver, Cursed, Crystal, Fire and Sleep
-  Arrows.
+- Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
+  court and their keepers: Tomb Hoppers that stun; Chained Mourners that curse; Drowned Prisoners that pick up loot,
+  help their own kind and slow their prey; Funeral Puppets that cast Soul Strike; Moon Acolytes that silence casters;
+  and Moonstone Sentinels that never move but shoot from range. The Moonlit Lady's court on F4 (levels 32 to 36) has her
+  Moon Foxes, which come to each other's aid; Foxfires that cast Fire Bolt; Masked Dancers that put their prey to sleep;
+  and her dead knights, the Lady's Sworn, who stun. Each of the ten has a card of its own, and all ten pay the act's
+  best Job experience. They also drop Tarnished Silver, Mourning Veils, Moonstone Chips, Foxfire Embers and Lacquer
+  Shards, which Arrow Crafting turns into Silver, Cursed, Crystal, Fire and Sleep Arrows. Two rare monsters respawn
+  slowly: the Deadeye Warden on F2, a dead archer of the court who shoots twice at a time and blinds, and the Moon
+  Hermit on F3, who freezes and silences from range. The crypt's boss, the Crypt Warden, comes to F3 every 40 to 60
+  minutes; it curses and raises Chained Mourners at half HP. All three have a card of their own. Six uniques drop only
+  in the crypt and the court: the Tomb Seal from the Tomb Hoppers, the Puppeteer's Strings from the Funeral Puppets, the
+  Foxfur Wrap from the Moon Foxes, the Deadeye's Longbow from the Deadeye Warden, the Moon Hermit's Staff from the Moon
+  Hermit and the Warden's Shroud from the Crypt Warden.
 - Every act map is a clone of an official map with its own name, monsters and NPCs, so official content stays where
   it was and can be replaced piece by piece. deploy/maps.py builds the clones on the server and in the client.
 - Each area shows its name and level range when a player walks in.
@@ -561,10 +566,10 @@ in depth; a few starting points:
   is a copy of a War of Emperium castle, reached through the Hall Porter in each camp or with @hall, and left by its
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
-  every act boss, side-quest boss, field boss (the Haunted Woods', Greenwood Road's, Spore Hollow's and the Rotwood
-  Den's) and Christmas boss (the Blizzard Knight and Krampus) the account has killed, each adding +1% damage against its
-  race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and Prepare Potion bonuses come
-  from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
+  every act boss, side-quest boss, field boss (those of the Haunted Woods, Greenwood Road, Spore Hollow, the Rotwood Den
+  and the Moonlit Hollows' crypt) and Christmas boss (the Blizzard Knight and Krampus) the account has killed, each
+  adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
+  Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10
   elites), Explorer (open each of its chests once), Bestiary (50 bestiary kills of each of its monsters) and Conqueror

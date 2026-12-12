@@ -214,6 +214,12 @@ Body:
     Sprite: MIYABI_NINGYO
   - Mob: A1_LADYS_SWORN
     Sprite: RAYDRIC
+  - Mob: A1_DEADEYE_WARDEN
+    Sprite: ARCHER_SKELETON
+  - Mob: A1_MOON_HERMIT
+    Sprite: EVIL_CLOUD_HERMIT
+  - Mob: A1_CRYPT_WARDEN
+    Sprite: DARK_ILLUSION
   # Act 3's own monsters and bosses (mob_db.yml).
   - Mob: A3_WOOTAN_WARRIOR
     Sprite: WOOTAN_FIGHTER

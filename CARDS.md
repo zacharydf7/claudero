@@ -576,6 +576,9 @@ Act 1 is done; the Haunted Woods' cards were already at this level and didn't ch
 | Foxfire | Moonlit Hollows F4 | Garment | Damage taken from Fire attacks -40%; FLEE +15; When hit, 10% chance to cast Fire Bolt level 3 on the attacker |
 | Masked Dancer (chase) | Moonlit Hollows F4 | Accessory | AGI +4; Perfect Dodge +6; When hit, 5% chance to gain Perfect Dodge +30 for 5 seconds |
 | Lady's Sworn | Moonlit Hollows F4 | Armor | DEF +5; Max HP +12%; Damage taken from Demon monsters -15% |
+| Deadeye Warden | Moonlit Hollows F2 | Garment | DEX +3; Ranged physical damage +12%; FLEE +10 |
+| Moon Hermit | Moonlit Hollows F3 | Footgear | INT +3; DEX +3; Cast time -10% |
+| Crypt Warden | Moonlit Hollows F3 | Armor | Max HP +15%; DEF +5; Damage taken from Shadow and Undead attacks -25% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

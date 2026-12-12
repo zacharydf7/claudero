@@ -208,6 +208,11 @@ a1_dun03,0,0	monster	Funeral Puppet	31068,12
 a1_dun03,0,0	monster	Moonstone Sentinel	31069,10
 a1_dun03,0,0	monster	Moon Acolyte	31070,12
 a1_dun03,0,0	monster	Drowned Prisoner	31067,10
+// Two rare monsters, the Deadeye Warden on F2 and the Moon Hermit on F3, respawn every 20 to 30 minutes;
+// the crypt's boss, the Crypt Warden, comes to F3 every 40 to 60 minutes.
+a1_dun02,0,0	monster	Deadeye Warden	31170,1,1200000,600000
+a1_dun03,0,0	monster	Moon Hermit	31171,1,1200000,600000
+a1_dun03,0,0	boss_monster	Crypt Warden	31172,1,2400000,1200000
 
 // The Moonlit Lady's court (F4, 32-36): her Moon Foxes come to each other's aid, Foxfires cast Fire Bolt, Masked
 // Dancers put their prey to sleep, and Lady's Sworn, her dead knights, stun. The act's boss (db/import/mob_db.yml)

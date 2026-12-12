@@ -1256,6 +1256,43 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('When hit, 3% chance to fly into a fury for 5 seconds: ATK +15%',
          'autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
     ], [(3, 1, 2), (1, 50, 100), (220, 2, 4)], exclusive=True),
+    # Moonlit Hollows F2 to F4 (npc/custom/act1.txt): the Tomb Hoppers, Funeral Puppets and Moon Foxes drop the first
+    # three, the Deadeye Warden and the Moon Hermit one each, and the crypt's boss, the Crypt Warden, drops the shroud.
+    Unique(61248, 'Tomb Seal', 2281, 29, [], 'A paper seal that kept something in its grave. It no longer does.', [
+        ('STR +1, VIT +1', 'bonus bStr,1; bonus bVit,1;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('When hit, 3% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,300;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)], exclusive=True),
+    Unique(61249, "Puppeteer's Strings", 2604, 30, ['MG_SOULSTRIKE'], 'Cut from a funeral puppet. They still twitch.', [
+        ('INT +1, DEX +1', 'bonus bInt,1; bonus bDex,1;'),
+        ('Soul Strike damage +15%', 'bonus2 bSkillAtk,"MG_SOULSTRIKE",15;'),
+        ('Magic attacks have a 3% chance to cut cast time by 30% for 5 seconds',
+         'autobonus "{ bonus bCastrate,-30; }",30,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";'),
+    ], [(6, 1, 2), (2, 30, 60), (21, 1, 3)], exclusive=True),
+    Unique(61250, 'Foxfur Wrap', 2503, 33, [], 'Warm as a fire that never needs feeding.', [
+        ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+    ], [(4, 1, 2), (22, 2, 4), (11, 5, 10)], exclusive=True),
+    Unique(61251, "Deadeye's Longbow", 1704, 31, [], 'It has not missed in three hundred years.', [
+        ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
+        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('Attacks have a 5% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,500;'),
+    ], [(7, 1, 3), (18, 5, 10), (166, 3, 6)], exclusive=True, stats={'Attack': 80}),
+    Unique(61252, "Moon Hermit's Staff", 1610, 32, [], 'It is heavier at the full moon.', [
+        ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Magic attacks have a 5% chance to raise MATK by 10% for 5 seconds',
+         'autobonus "{ bonus bMatkRate,10; }",50,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";'),
+    ], [(6, 1, 3), (2, 30, 60), (21, 1, 3)], exclusive=True),
+    Unique(61253, "Warden's Shroud", 2325, 34, [], 'The crypt still answers to whoever wears it.', [
+        ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
+        ('When hit, 3% chance to raise a Chained Mourner that guards you for 20 seconds (one at a time)',
+         'autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 1, 2), (1, 50, 100), (20, 1, 3)],
+        event='callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

@@ -168,6 +168,15 @@
 31168,Masked Dancer@NPC_DARKNESSATTACK,attack,190,1,1000,0,5000,yes,target,always,0,,,,,,,
 31169,Lady's Sworn@NPC_STUNATTACK,attack,179,1,500,0,5000,yes,target,always,0,,,,,,,
 31169,Lady's Sworn@NPC_DARKNESSATTACK,attack,190,1,1000,0,5000,yes,target,always,0,,,,,,,
+31170,Deadeye Warden@AC_DOUBLE,attack,46,5,1000,0,5000,yes,target,always,0,,,,,,,
+31170,Deadeye Warden@AC_SHOWER,attack,47,5,500,0,10000,yes,target,always,0,,,,,,,
+31170,Deadeye Warden@NPC_BLINDATTACK,attack,177,2,500,0,5000,yes,target,always,0,,,,,,,
+31171,Moon Hermit@MG_FROSTDIVER,attack,15,5,1000,800,5000,yes,target,always,0,,,,,,,
+31171,Moon Hermit@MG_SOULSTRIKE,attack,13,5,1000,800,5000,yes,target,always,0,,,,,,,
+31171,Moon Hermit@NPC_SILENCEATTACK,attack,178,2,500,0,5000,yes,target,always,0,,,,,,,
+31172,Crypt Warden@NPC_CURSEATTACK,attack,181,3,1000,0,5000,yes,target,always,0,,,,,,,
+31172,Crypt Warden@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31172,Crypt Warden@NPC_SUMMONSLAVE,attack,196,3,10000,0,600000,no,self,myhpltmaxrate,50,31071,,,,,,
 
 // Act 1's Pack Leader (db/import/mob_db.yml): the Vagabond Wolf's attacks, four Hill Wolves on spawn and one howl for
 // two more at half HP. No teleport when it can't reach its attacker, and no refills.
