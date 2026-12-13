@@ -2147,6 +2147,46 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;'),
         ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
     ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 190}),
+    # The Ashen Cathedral (npc/custom/act4.txt): the Charred Monks drop the wraps, the Cinder Nuns the psalter, the
+    # Flagellants the hair shirt, the Soot Gargoyles the cloak and the Relic Keepers the shield. The Pyre Abbot drops
+    # the vestment and the Bellwarden the maul.
+    Unique(61408, 'Cinderfist Wraps', 1807, 79, [], 'The bandages smolder but never burn through.', [
+        ('STR +2, AGI +2, ATK +10', 'bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;'),
+        ('Triple Attack damage +15%', 'bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;'),
+        ('Attacks have a 3% chance to cast Fire Bolt level 3 on the target',
+         'bonus3 bAutoSpell,"MG_FIREBOLT",3,30;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 145}),
+    Unique(61409, 'Ashen Psalter', 1551, 78, [], 'Its pages are ash, and the hymns are still legible.', [
+        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
+        ('Healing skills +10%', 'bonus bHealPower,10;'),
+        ('Resistance to Blind and Curse +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;'),
+    ], [(6, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61410, "Penitent's Hair Shirt", 2323, 80, [], 'It itches, and its wearer is glad of it.', [
+        ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Natural HP recovery +20%', 'bonus bHPrecovRate,20;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61411, 'Sootwing Cloak', 2503, 80, [], 'Shake it and a little smoke comes out.', [
+        ('DEX +2, FLEE +6', 'bonus bDex,2; bonus bFlee,6;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
+    ], [(7, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61412, 'Reliquary Shield', 2105, 81, [], 'Something holy rattles inside it.', [
+        ('DEF +2, Max HP +4%', 'bonus bDef,2; bonus bMaxHPrate,4;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Resistance to Curse and Stone Curse +30%', 'bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61413, "Pyre Abbot's Vestment", 2321, 82, [], 'Warm to the touch, always.', [
+        ('INT +2, Max SP +8%', 'bonus bInt,2; bonus bMaxSPrate,8;'),
+        ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+    ], [(6, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61414, "Bellwarden's Maul", 1529, 82, [], 'Every blow rings, and the dead come to hear it.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Undead and Demon monsters +12%',
+         'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;'),
+        ('Attacks have a 4% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,400;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 185}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

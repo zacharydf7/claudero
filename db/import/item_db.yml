@@ -18366,6 +18366,206 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61408
+    AegisName: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61409
+    AegisName: Ashen_Psalter
+    Name: Ashen Psalter
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 125
+    Range: 1
+    Slots: 2
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus bMatkRate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61410
+    AegisName: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61411
+    AegisName: Sootwing_Cloak
+    Name: Sootwing Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61412
+    AegisName: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61413
+    AegisName: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61414
+    AegisName: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -48572,6 +48772,644 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684081
+    AegisName: Cinderfist_Wraps_S1
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684082
+    AegisName: Cinderfist_Wraps_S2
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684083
+    AegisName: Cinderfist_Wraps_S3
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684084
+    AegisName: Cinderfist_Wraps_S4
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684093
+    AegisName: Ashen_Psalter_S3
+    Original: Ashen_Psalter
+    Name: Ashen Psalter
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus bMatkRate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684094
+    AegisName: Ashen_Psalter_S4
+    Original: Ashen_Psalter
+    Name: Ashen Psalter
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus bMatkRate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684101
+    AegisName: Penitents_Hair_Shirt_S1
+    Original: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684102
+    AegisName: Penitents_Hair_Shirt_S2
+    Original: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684103
+    AegisName: Penitents_Hair_Shirt_S3
+    Original: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684111
+    AegisName: Sootwing_Cloak_S1
+    Original: Sootwing_Cloak
+    Name: Sootwing Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684112
+    AegisName: Sootwing_Cloak_S2
+    Original: Sootwing_Cloak
+    Name: Sootwing Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684121
+    AegisName: Reliquary_Shield_S1
+    Original: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684122
+    AegisName: Reliquary_Shield_S2
+    Original: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684123
+    AegisName: Reliquary_Shield_S3
+    Original: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684131
+    AegisName: Pyre_Abbots_Vestment_S1
+    Original: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684132
+    AegisName: Pyre_Abbots_Vestment_S2
+    Original: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684133
+    AegisName: Pyre_Abbots_Vestment_S3
+    Original: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684141
+    AegisName: Bellwardens_Maul_S1
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684142
+    AegisName: Bellwardens_Maul_S2
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684143
+    AegisName: Bellwardens_Maul_S3
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684144
+    AegisName: Bellwardens_Maul_S4
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -78007,6 +78845,665 @@ Body:
       bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
       bonus2 bAddEff,Eff_Stun,500;
       bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614081
+    AegisName: Cinderfist_Wraps_S1_Old
+    AliasName: Cinderfist_Wraps_S1
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614082
+    AegisName: Cinderfist_Wraps_S2_Old
+    AliasName: Cinderfist_Wraps_S2
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614083
+    AegisName: Cinderfist_Wraps_S3_Old
+    AliasName: Cinderfist_Wraps_S3
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614084
+    AegisName: Cinderfist_Wraps_S4_Old
+    AliasName: Cinderfist_Wraps_S4
+    Original: Cinderfist_Wraps
+    Name: Cinderfist Wraps
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 53000
+    Weight: 650
+    Attack: 145
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,30;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614093
+    AegisName: Ashen_Psalter_S3_Old
+    AliasName: Ashen_Psalter_S3
+    Original: Ashen_Psalter
+    Name: Ashen Psalter
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus bMatkRate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614094
+    AegisName: Ashen_Psalter_S4_Old
+    AliasName: Ashen_Psalter_S4
+    Original: Ashen_Psalter
+    Name: Ashen Psalter
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus bMatkRate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614101
+    AegisName: Penitents_Hair_Shirt_S1_Old
+    AliasName: Penitents_Hair_Shirt_S1
+    Original: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614102
+    AegisName: Penitents_Hair_Shirt_S2_Old
+    AliasName: Penitents_Hair_Shirt_S2
+    Original: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614103
+    AegisName: Penitents_Hair_Shirt_S3_Old
+    AliasName: Penitents_Hair_Shirt_S3
+    Original: Penitents_Hair_Shirt
+    Name: Penitent's Hair Shirt
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bHPrecovRate,20;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614111
+    AegisName: Sootwing_Cloak_S1_Old
+    AliasName: Sootwing_Cloak_S1
+    Original: Sootwing_Cloak
+    Name: Sootwing Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614112
+    AegisName: Sootwing_Cloak_S2_Old
+    AliasName: Sootwing_Cloak_S2
+    Original: Sootwing_Cloak
+    Name: Sootwing Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614121
+    AegisName: Reliquary_Shield_S1_Old
+    AliasName: Reliquary_Shield_S1
+    Original: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614122
+    AegisName: Reliquary_Shield_S2_Old
+    AliasName: Reliquary_Shield_S2
+    Original: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614123
+    AegisName: Reliquary_Shield_S3_Old
+    AliasName: Reliquary_Shield_S3
+    Original: Reliquary_Shield
+    Name: Reliquary Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;
+      bonus bMaxHPrate,5; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614131
+    AegisName: Pyre_Abbots_Vestment_S1_Old
+    AliasName: Pyre_Abbots_Vestment_S1
+    Original: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614132
+    AegisName: Pyre_Abbots_Vestment_S2_Old
+    AliasName: Pyre_Abbots_Vestment_S2
+    Original: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614133
+    AegisName: Pyre_Abbots_Vestment_S3_Old
+    AliasName: Pyre_Abbots_Vestment_S3
+    Original: Pyre_Abbots_Vestment
+    Name: Pyre Abbot's Vestment
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,2; bonus bMaxSPrate,8;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614141
+    AegisName: Bellwardens_Maul_S1_Old
+    AliasName: Bellwardens_Maul_S1
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614142
+    AegisName: Bellwardens_Maul_S2_Old
+    AliasName: Bellwardens_Maul_S2
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614143
+    AegisName: Bellwardens_Maul_S3_Old
+    AliasName: Bellwardens_Maul_S3
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614144
+    AegisName: Bellwardens_Maul_S4_Old
+    AliasName: Bellwardens_Maul_S4
+    Original: Bellwardens_Maul
+    Name: Bellwarden's Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 3000
+    Attack: 185
+    Range: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Blind,400;
+      bonus bAtkRate,15; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -18151,6 +18151,8 @@ Body:
       - Item: Charred_Monk_Card
         Rate: 1
         StealProtected: true
+      - Item: Cinderfist_Wraps
+        Rate: 25
   - Id: 31360
     AegisName: A4_CINDER_NUN
     Name: Cinder Nun
@@ -18195,6 +18197,8 @@ Body:
       - Item: Cinder_Nun_Card
         Rate: 1
         StealProtected: true
+      - Item: Ashen_Psalter
+        Rate: 25
   - Id: 31361
     AegisName: A4_FLAGELLANT
     Name: Flagellant
@@ -18241,6 +18245,8 @@ Body:
       - Item: Flagellant_Card
         Rate: 1
         StealProtected: true
+      - Item: Penitents_Hair_Shirt
+        Rate: 25
   - Id: 31362
     AegisName: A4_SOOT_GARGOYLE
     Name: Soot Gargoyle
@@ -18287,6 +18293,8 @@ Body:
       - Item: Soot_Gargoyle_Card
         Rate: 1
         StealProtected: true
+      - Item: Sootwing_Cloak
+        Rate: 25
   - Id: 31363
     AegisName: A4_RELIC_KEEPER
     Name: Relic Keeper
@@ -18333,6 +18341,8 @@ Body:
       - Item: Relic_Keeper_Card
         Rate: 1
         StealProtected: true
+      - Item: Reliquary_Shield
+        Rate: 25
   - Id: 31364
     AegisName: A4_CENSER_BEARER
     Name: Censer Bearer
@@ -20132,6 +20142,8 @@ Body:
       - Item: Pyre_Abbot_Card
         Rate: 1
         StealProtected: true
+      - Item: Pyre_Abbots_Vestment
+        Rate: 300
   - Id: 31406
     AegisName: A4_BELLWARDEN
     Name: Bellwarden
@@ -20175,3 +20187,5 @@ Body:
       - Item: Bellwarden_Card
         Rate: 1
         StealProtected: true
+      - Item: Bellwardens_Maul
+        Rate: 300
