@@ -27,7 +27,7 @@
 //= bonus roll on each character's first three clears a day in each act (A<act>DeepDay, A<act>DeepClears): gear with
 //= more bonuses and a chance at a Turmoil or Socket Shard. Opening it sends the player back to camp.
 //= When a run starts, the mini-map of everyone inside marks its objective: the ward, the relics still to dig, the
-//= braziers still to light or the boss's lair. Talking to the guide during the run sends the marks again, for anyone
+//= next brazier to light or the boss's lair. Talking to the guide during the run sends the marks again, for anyone
 //= who came in later or relogged.
 //============================================================
 
@@ -455,8 +455,9 @@ S_Start:
 	initnpctimer;
 	return;
 
-// S_Mark: marks the run's objective on the mini-map of everyone inside. The relics and braziers mark themselves, so
-// that each can take its own mark away (a mark belongs to the NPC that made it).
+// S_Mark: marks the run's objective on the mini-map of everyone inside. The relics and braziers mark themselves,
+// each under a number of its own (relics 10 to 19, braziers 20 to 23; the client keeps one mark per number), so that
+// each can take its own mark away. Only the next brazier in the order is marked.
 S_Mark:
 	.@map$ = instance_mapname('Map$);
 	switch ('Obj) {
@@ -470,9 +471,8 @@ S_Mark:
 				donpcevent instance_npcname('Relic$ + .@i) + "::OnMark";
 		break;
 	case 2:
-		for (.@i = 0; .@i < 4; .@i++)
-			if (!'Lit[.@i])
-				donpcevent instance_npcname('Brazier$ + .@i) + "::OnMark";
+		if ('Step < 4)
+			donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
 		break;
 	default:
 		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
@@ -686,11 +686,11 @@ OnInstanceInit:
 
 OnMark:
 	getmapxy(.@m$, .@x, .@y, BL_NPC);
-	viewpointmap .@m$, 1, .@x, .@y, 1, 0xFFFF00;
+	viewpointmap .@m$, 1, .@x, .@y, 10 + atoi(strnpcinfo(2)) % 10, 0xFFFF00;
 	end;
 
 OnUnmark:
-	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
+	viewpointmap instance_mapname('Map$), 2, 0, 0, 10 + atoi(strnpcinfo(2)) % 10, 0;
 	end;
 
 OnInstanceInit:
@@ -728,6 +728,7 @@ OnInstanceInit:
 	if ('Step < 4) {
 		instance_announce 0, "The " + .@name$ + " " + 'BrazierNoun$ + " blazes. " + (4 - 'Step) + " to go.", bc_map,
 			"0xFFFF00";
+		donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
 		end;
 	}
 	donpcevent 'Guide$ + "::OnRitualDone";
@@ -735,11 +736,11 @@ OnInstanceInit:
 
 OnMark:
 	getmapxy(.@m$, .@x, .@y, BL_NPC);
-	viewpointmap .@m$, 1, .@x, .@y, 1, 0xFF8800;
+	viewpointmap .@m$, 1, .@x, .@y, 20 + atoi(strnpcinfo(2)) % 10, 0xFF8800;
 	end;
 
 OnUnmark:
-	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
+	viewpointmap instance_mapname('Map$), 2, 0, 0, 20 + atoi(strnpcinfo(2)) % 10, 0;
 	end;
 
 OnInstanceInit:
