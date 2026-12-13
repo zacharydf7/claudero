@@ -30,7 +30,8 @@
 //= it sends the player back to camp.
 //= When a run starts, the mini-map of everyone inside marks its objective: the ward, the relics still to dig, the
 //= next brazier to light or the boss's lair. Talking to the guide during the run sends the marks again, for anyone
-//= who came in later or relogged.
+//= who came in later or relogged. There's no exit portal, so nobody walks out by accident: the guide sends anyone
+//= who asks back to camp, before, during or after the run.
 //============================================================
 
 // F_DeepBonusLeft <act>: how many of today's bonus rolls the character has left in the act's instance.
@@ -114,8 +115,8 @@ function	script	F_DeepSetup	{
 	'WaveTime = 100;
 	'RelicTime = 480;
 	'RitualTime = 600;
-	// Each act's 'ExitX and 'ExitY are where the chest sends a player after their share: the camp cell that the act's
-	// exit warp (end of file) leads to. Keep the two the same.
+	// Each act's 'ExitX and 'ExitY are the camp cell, beside the act's entrance NPC, where the chest sends a player
+	// after their share and the guide sends anyone who asks to leave.
 	switch ('Act) {
 	case 1:
 		'GuideShort$ = "Rook";
@@ -144,9 +145,8 @@ function	script	F_DeepSetup	{
 			"The Rootmother has grown fat on the den's rot. She waits in the far southwest cavern. Cut her down.";
 		'Wrong$ = "wakes the swamp";
 		'WardLost$ = "The wave broke through the ward.";
-		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
-			"The rope behind me goes back up too.";
-		'Retry$ = "Take the rope back up, and the Old Delver will send you down again.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
+		'Retry$ = "Head back to camp, and the Old Delver will send you down again.";
 		'WardText$ = "Old runes flicker on the stone. Keep the waves off it.";
 		'RelicNoun$ = "relic";
 		'RelicText$ = "A relic from before the flood, half buried in silt.";
@@ -188,9 +188,8 @@ function	script	F_DeepSetup	{
 			"The Tomb Lord has woken in the far north hall. Send him back to his rest.";
 		'Wrong$ = "wakes the dead";
 		'WardLost$ = "The wave broke the sun seal.";
-		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
-			"The stair behind me goes back up too.";
-		'Retry$ = "Climb the stair back up, and the Tomb Digger will let you down again.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
+		'Retry$ = "Head back to camp, and the Tomb Digger will let you down again.";
 		'WardText$ = "Sunlight still glows in the old seal. Keep the dead off it.";
 		'RelicNoun$ = "canopic jar";
 		'RelicText$ = "A canopic jar, half buried in the sand.";
@@ -234,9 +233,8 @@ function	script	F_DeepSetup	{
 			"The Reef Horror nests in the far southeast cave. Kill it before it grows.";
 		'Wrong$ = "stirs the deep";
 		'WardLost$ = "The wave swamped the tide shrine.";
-		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
-			"The way behind me goes back up too.";
-		'Retry$ = "Swim back up, and the Pearl Diver will take you down again.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
+		'Retry$ = "Head back to camp, and the Pearl Diver will take you down again.";
 		'WardText$ = "Seawater hums around the shrine. Keep the drowned off it.";
 		'RelicNoun$ = "black pearl";
 		'RelicText$ = "A black pearl, half buried in the coral sand.";
@@ -280,9 +278,8 @@ function	script	F_DeepSetup	{
 			"The Head Jailer still walks his rounds in the far southeast cells. Put him down for good.";
 		'Wrong$ = "wakes the condemned";
 		'WardLost$ = "The wave put out the lantern.";
-		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
-			"The stair behind me goes back up too.";
-		'Retry$ = "Climb the stair back up, and the Turnkey will let you down again.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
+		'Retry$ = "Head back to camp, and the Turnkey will let you down again.";
 		'WardText$ = "The lantern gutters in the cold. Keep the dead off it.";
 		'RelicNoun$ = "key ring";
 		'RelicText$ = "A ring of rusted keys, half buried in the dust where its jailer fell.";
@@ -324,9 +321,8 @@ function	script	F_DeepSetup	{
 			"The Hoardmother sleeps on her gold in the far northwest cavern. Kill her.";
 		'Wrong$ = "wakes the wyrms";
 		'WardLost$ = "The wave broke the rune ward.";
-		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
-			"The climb behind me goes back up too.";
-		'Retry$ = "Climb back up, and the Wyrm Hunter will lead you in again.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
+		'Retry$ = "Head back to camp, and the Wyrm Hunter will lead you in again.";
 		'WardText$ = "Runes glow on the ward stone. Keep the wyrms off it.";
 		'RelicNoun$ = "dragon egg";
 		'RelicText$ = "A dragon egg, half buried in warm ash.";
@@ -353,8 +349,12 @@ function	script	F_DeepSetup	{
 	case 0:
 		callsub S_Brief;
 		next;
-		if (select("Begin:Wait for the others") == 2)
+		switch (select("Begin:Wait for the others:Go back to camp")) {
+		case 2:
 			close;
+		case 3:
+			callsub S_Leave;
+		}
 		if ('State) {
 			mes "[" + strnpcinfo(1) + "]";
 			mes "Someone already started. Go!";
@@ -380,14 +380,23 @@ function	script	F_DeepSetup	{
 		}
 		callsub S_Brief;
 		callsub S_Mark;
-		close;
+		break;
 	case 2:
 		mes 'Done$;
-		close;
+		break;
 	default:
 		mes "It didn't go our way this time. " + 'Retry$;
-		close;
 	}
+	if (select("Stay:Go back to camp") == 2)
+		callsub S_Leave;
+	close;
+
+// S_Leave: sends the player back to camp. A run still going carries on, and the act's entrance NPC lets them back
+// in while it lasts.
+S_Leave:
+	close2;
+	warp "a" + 'Act + "_camp", 'ExitX, 'ExitY;
+	end;
 
 // S_Brief: explains this run's objective.
 S_Brief:
@@ -864,7 +873,6 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 	end;
 }
 
-a1_deep,129,134,0	warp	a1_deep_camp	1,1,a1_camp,48,126
 a1_deep,118,131,2	duplicate(DeepGuide)	Delver Rook#1	4_M_EINMINER
 a1_deep,87,162,4	duplicate(DeepWard)	Ward Stone#1	4_ENERGY_BLUE
 a1_deep,177,122,4	duplicate(DeepRelic)	Sunken Relic#10	4_ENERGY_YELLOW
@@ -903,7 +911,6 @@ a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
 	end;
 }
 
-a2_deep,114,89,0	warp	a2_deep_camp	1,1,a2_camp,346,206
 a2_deep,114,78,4	duplicate(DeepGuide)	Excavator Hadi#2	4_F_DESERT
 a2_deep,84,48,4	duplicate(DeepWard)	Sun Seal#2	4_ENERGY_RED
 a2_deep,64,63,4	duplicate(DeepRelic)	Canopic Jar#20	4_ENERGY_YELLOW
@@ -942,7 +949,6 @@ a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
 	end;
 }
 
-a3_deep,142,149,0	warp	a3_deep_camp	1,1,a3_camp,170,95
 a3_deep,131,160,4	duplicate(DeepGuide)	Diver Maren#3	4_M_SEAMAN
 a3_deep,100,191,4	duplicate(DeepWard)	Tide Shrine#3	4_ENERGY_BLUE
 a3_deep,140,195,4	duplicate(DeepRelic)	Black Pearl#30	4_ENERGY_YELLOW
@@ -981,7 +987,6 @@ a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
 	end;
 }
 
-a4_deep,132,143,0	warp	a4_deep_camp	1,1,a4_camp,214,188
 a4_deep,135,132,4	duplicate(DeepGuide)	Warden Vess#4	4_F_NFDEADMGCIAN
 a4_deep,174,156,4	duplicate(DeepWard)	Last Lantern#4	4_NFWISP
 a4_deep,185,185,4	duplicate(DeepRelic)	Key Ring#40	4_ENERGY_YELLOW
@@ -1020,7 +1025,6 @@ a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
 	end;
 }
 
-a5_deep,126,118,0	warp	a5_deep_camp	1,1,a5_camp,115,154
 a5_deep,115,117,4	duplicate(DeepGuide)	Huntress Sigrun#5	4_F_JOB_HUNTER
 a5_deep,141,78,4	duplicate(DeepWard)	Rune Ward#5	4_RUNESTONE
 a5_deep,127,168,4	duplicate(DeepRelic)	Dragon Egg#50	4_ENERGY_YELLOW

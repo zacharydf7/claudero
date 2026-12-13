@@ -468,7 +468,8 @@ to the next, so a new player always knows where to go and never has to look up a
   after a relog). Monster counts and the boss's HP grow with the party, and a wave comes at the ward a pack at a time
   (three monsters for one player), so a player alone isn't swarmed. A clear brings out a chest where the run was won,
   and each player's share grows with the act (#79): Shard Dust (3-6 per act number) and Awakening Shards (one per
-  act number), the act's Tempering Stone and a 50% chance at gear. Taking it sends the player back to camp. Each
+  act number), the act's Tempering Stone and a 50% chance at gear. Taking it sends the player back to camp. There's
+  no exit portal to walk into by accident (#80): the guide sends anyone back to camp who asks. Each
   character's first three clears a day in each act add a bonus roll: gear with 2 to 4 bonuses, Growth Shards,
   chances at Ascension, Turmoil, Socket and Radiant Shards that rise with the act, and a 1-5% chance at a unique
   of the character's tier. There's no lockout.
