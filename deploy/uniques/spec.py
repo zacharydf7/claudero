@@ -2089,11 +2089,11 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61200, "Apothecary's Bandolier", 2613, 60, [],
            'Every loop holds a bottle, and every bottle a second chance.', [
         ('HP recovered from potions and other healing items +50%', 'bonus bAddItemHealRate,50;'),
-        ('When hit below 35% HP, you drink the biggest healing potion in your bag, at most once every 3 seconds',
+        ('When hit below 75% HP, you drink the biggest healing potion in your bag, at most once a second',
          'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
     ], [(1, 300, 600), (11, 15, 25), (12, 15, 25)],
-        event='''if (Hp * 100 < MaxHp * 35 && gettimetick(2) >= @quaff) {
-	@quaff = gettimetick(2) + 3;
+        event='''if (Hp * 100 < MaxHp * 75 && gettimetick(0) >= @quaff) {
+	@quaff = gettimetick(0) + 1000;
 	deltimer "Uniques::OnQuaff";
 	addtimer 1, "Uniques::OnQuaff";
 }''', labels='''// Apothecary's Bandolier: drinks the biggest healing potion in the bag.

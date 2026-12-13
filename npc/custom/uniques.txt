@@ -1731,8 +1731,8 @@ function	script	F_UniqueEvent	{
 	case 61200:	// Apothecary's Bandolier
 		if (@uniquecast)
 			break;
-		if (Hp * 100 < MaxHp * 35 && gettimetick(2) >= @quaff) {
-			@quaff = gettimetick(2) + 3;
+		if (Hp * 100 < MaxHp * 75 && gettimetick(0) >= @quaff) {
+			@quaff = gettimetick(0) + 1000;
 			deltimer "Uniques::OnQuaff";
 			addtimer 1, "Uniques::OnQuaff";
 		}
