@@ -60,6 +60,35 @@ class ScriptPowerTests(unittest.TestCase):
     def test_script_power_should_report_bonus_when_given_type_with_no_weight(self):
         self.assertEqual(self.score('bonus bNoSuchBonus,3;'), (0, {'bNoSuchBonus': 1}))
 
+    def test_script_power_should_weigh_each_point_when_given_skill_bonus(self):
+        score = self.score('bonus2 bSkillAtk,"MG_FIREBOLT",50;')
+
+        self.assertEqual(score, (50 * power.WEIGHT2['bskillatk']['*'], {}))
+
+    def test_script_power_should_count_mechanic_when_given_skill_bonus_with_no_weight(self):
+        self.assertEqual(self.score('bonus2 bSkillUseSPrate,"MG_FIREBOLT",30;'), (MECHANIC, {}))
+
+    def test_script_power_should_count_one_mechanic_when_given_effect_set_off_by_several_skills(self):
+        script = ('autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \\"F_UniqueEvent\\",61139,1; }"; // Effect 2\n'
+                  'autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \\"F_UniqueEvent\\",61139,2; }"; // Effect 2')
+
+        self.assertEqual(self.score(script), (MECHANIC, {}))
+
+    def test_script_power_should_count_each_mechanic_when_given_separate_effects_sharing_event(self):
+        script = ('autobonus3 "{}",1000,1,"AL_BLESSING","{ callfunc \\"F_UniqueEvent\\",61110,1; }";\n'
+                  'autobonus3 "{}",1000,1,"AL_INCAGI","{ callfunc \\"F_UniqueEvent\\",61110,2; }";')
+
+        self.assertEqual(self.score(script), (2 * MECHANIC, {}))
+
+    def test_script_power_should_count_each_mechanic_when_given_autobonuses_with_different_rates(self):
+        script = ('autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \\"F_UniqueEvent\\",61139; }";\n'
+                  'autobonus3 "{}",500,1,"SA_DELUGE","{ callfunc \\"F_UniqueEvent\\",61139; }";')
+
+        self.assertEqual(self.score(script), (2 * MECHANIC, {}))
+
+    def test_aura_power_should_count_mechanic_only_when_given_unique_with_aura(self):
+        self.assertEqual((power.aura_power(61069), power.aura_power(61001)), (MECHANIC, 0))
+
 
 class OptionsTests(unittest.TestCase):
     def test_options_should_score_negated_option_as_gain_when_given_cast_time_reduction(self):

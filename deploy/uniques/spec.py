@@ -106,7 +106,7 @@ OnStormFollow:
         ('Stone Curse spreads to every monster within 2 cells of its target',
          'autobonus3 "{}",1000,1,"MG_STONECURSE",EVENT;'),
         ('Magic damage against Earth monsters +15%', 'bonus2 bMagicAddEle,Ele_Earth,15;'),
-    ], [(6, 4, 9), (7, 4, 9), (19, 14, 27)],
+    ], [(6, 5, 10), (7, 5, 10), (19, 15, 30)],
         event=area('MG_STONECURSE', lv('MG_STONECURSE'), 2, 8)),
     Unique(61107, 'Capacitor Robe', 2332, 20, ['MG_ENERGYCOAT'], "It hums when you're angry.", [
         ('Max SP +10%', 'bonus bMaxSPrate,10;'),
@@ -757,7 +757,7 @@ if (getstatus(SC_WARM))
         ('Casting Kaite, Kaupe or Kaahi also casts the other two at your level on the same target',
          'autobonus3 "{}",1000,1,"SL_KAITE",EVENT:4;\nautobonus3 "{}",1000,1,"SL_KAUPE",EVENT:5;\n'
          'autobonus3 "{}",1000,1,"SL_KAAHI",EVENT:6;'),
-    ], [(6, 8, 15), (14, 7, 14), (10, 8, 17)],
+    ], [(6, 9, 18), (14, 8, 16), (10, 10, 20)],
         event='''setarray .@spell$, "", "SL_STIN", "SL_STUN", "SL_SMA", "SL_KAITE", "SL_KAUPE", "SL_KAAHI";
 .@first = getarg(1) <= 3 ? 1 : 4;
 for (.@k = .@first; .@k < .@first + 3; .@k++)
@@ -1268,7 +1268,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
         ('When hit, 8% chance to hatch a Brood Soldier that guards you for 20 seconds (one at a time)',
          'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
-    ], [(5, 4, 9), (9, 4, 9), (21, 4, 6)],
+    ], [(5, 5, 10), (9, 5, 10), (21, 4, 7)],
         event='callfunc "F_UniqueSummon", "@amberbrood", 1, 31145, 20000;', exclusive=True),
     Unique(61236, "Foreman's Axe", 1301, 20, [], 'Notched from rock, not from fighting.', [
         ('STR +4, ATK +15', 'bonus bStr,4; bonus bBaseAtk,15;'),
@@ -1781,7 +1781,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('All stats +3', 'bonus bAllStats,3;'),
         ('Kills have a 10% chance to cast Stone Curse Lv 5 on up to 3 monsters nearby',
          None),
-    ], [(5, 9, 17), (1, 522, 1045), (20, 8, 11)],
+    ], [(5, 9, 18), (1, 550, 1100), (20, 8, 12)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_STONECURSE", 5, .@x, .@y, 5, 3, killedgid;',
         exclusive=True),
     Unique(61298, "Charger's Horseshoes", 2403, 50, [], 'They leave scorch marks on cold stone.', [

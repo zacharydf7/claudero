@@ -9483,7 +9483,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -11364,9 +11364,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }";
-      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }";
-      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }";
+      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }"; // Effect 1
       bonus bHealPower,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -11449,9 +11449,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }";
-      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }";
-      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }";
+      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }"; // Effect 1
       bonus bUnbreakableWeapon;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -11721,10 +11721,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -11752,9 +11752,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -11806,10 +11806,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }";
-      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }";
-      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }";
-      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }";
+      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }"; // Effect 1
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -11975,8 +11975,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -12263,9 +12263,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }";
-      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }";
-      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }";
+      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }"; // Effect 1
       bonus2 bSkillUseSPrate,"PF_DOUBLECASTING",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -12496,12 +12496,12 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMatkRate,15;
-      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }";
-      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }";
-      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }";
-      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }";
-      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }";
-      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }";
+      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12688,9 +12688,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bVit,2;
-      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }";
-      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }";
-      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }";
+      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }"; // Effect 1
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -29830,7 +29830,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -29858,7 +29858,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -29886,7 +29886,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -33746,9 +33746,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }";
-      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }";
-      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }";
+      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }"; // Effect 1
       bonus bHealPower,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -33777,9 +33777,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }";
-      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }";
-      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }";
+      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }"; // Effect 1
       bonus bHealPower,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -33935,9 +33935,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }";
-      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }";
-      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }";
+      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }"; // Effect 1
       bonus bUnbreakableWeapon;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -33966,9 +33966,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }";
-      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }";
-      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }";
+      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }"; // Effect 1
       bonus bUnbreakableWeapon;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -34460,10 +34460,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -34491,10 +34491,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -34522,10 +34522,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -34555,9 +34555,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -34586,9 +34586,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -34617,9 +34617,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -34648,9 +34648,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -34705,10 +34705,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }";
-      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }";
-      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }";
-      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }";
+      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }"; // Effect 1
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -34728,10 +34728,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }";
-      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }";
-      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }";
-      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }";
+      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }"; // Effect 1
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -35150,8 +35150,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -35180,8 +35180,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -35210,8 +35210,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -35993,9 +35993,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }";
-      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }";
-      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }";
+      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }"; // Effect 1
       bonus2 bSkillUseSPrate,"PF_DOUBLECASTING",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36024,9 +36024,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }";
-      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }";
-      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }";
+      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }"; // Effect 1
       bonus2 bSkillUseSPrate,"PF_DOUBLECASTING",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36504,12 +36504,12 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMatkRate,15;
-      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }";
-      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }";
-      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }";
-      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }";
-      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }";
-      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }";
+      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36932,9 +36932,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bVit,2;
-      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }";
-      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }";
-      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }";
+      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }"; // Effect 1
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36958,9 +36958,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bVit,2;
-      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }";
-      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }";
-      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }";
+      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }"; // Effect 1
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -62392,7 +62392,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -62421,7 +62421,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -62450,7 +62450,7 @@ Body:
     ArmorLevel: 1
     Refineable: true
     View: 3
-    EquipLevelMin: 30
+    EquipLevelMin: 45
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -66439,9 +66439,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }";
-      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }";
-      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }";
+      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }"; // Effect 1
       bonus bHealPower,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -66471,9 +66471,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }";
-      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }";
-      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }";
+      autobonus3 "{}",1000,1,"PR_MAGNIFICAT","{ callfunc \"F_UniqueEvent\",61126,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_GLORIA","{ callfunc \"F_UniqueEvent\",61126,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"PR_IMPOSITIO","{ callfunc \"F_UniqueEvent\",61126,3; }"; // Effect 1
       bonus bHealPower,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -66634,9 +66634,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }";
-      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }";
-      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }";
+      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }"; // Effect 1
       bonus bUnbreakableWeapon;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -66666,9 +66666,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }";
-      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }";
-      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }";
+      autobonus3 "{}",1000,1,"BS_ADRENALINE","{ callfunc \"F_UniqueEvent\",61129,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_WEAPONPERFECT","{ callfunc \"F_UniqueEvent\",61129,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"BS_OVERTHRUST","{ callfunc \"F_UniqueEvent\",61129,3; }"; // Effect 1
       bonus bUnbreakableWeapon;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -67176,10 +67176,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -67208,10 +67208,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -67240,10 +67240,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }";
-      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }";
-      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }";
-      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }";
+      autobonus3 "{}",1000,1,"SA_FLAMELAUNCHER","{ callfunc \"F_UniqueEvent\",61138,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_FROSTWEAPON","{ callfunc \"F_UniqueEvent\",61138,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_LIGHTNINGLOADER","{ callfunc \"F_UniqueEvent\",61138,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SA_SEISMICWEAPON","{ callfunc \"F_UniqueEvent\",61138,4; }"; // Effect 1
       bonus2 bAddEle,Ele_All,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -67274,9 +67274,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -67306,9 +67306,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -67338,9 +67338,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -67370,9 +67370,9 @@ Body:
     Script: |
       bonus bAtkEle,Ele_Earth;
       bonus bNoGemStone;
-      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }";
-      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }";
-      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }";
+      autobonus3 "{}",1000,1,"SA_VOLCANO","{ callfunc \"F_UniqueEvent\",61139,1; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_DELUGE","{ callfunc \"F_UniqueEvent\",61139,2; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SA_VIOLENTGALE","{ callfunc \"F_UniqueEvent\",61139,3; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -67429,10 +67429,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }";
-      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }";
-      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }";
-      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }";
+      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }"; // Effect 1
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -67453,10 +67453,10 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }";
-      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }";
-      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }";
-      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }";
+      autobonus3 "{}",1000,1,"RG_STRIPWEAPON","{ callfunc \"F_UniqueEvent\",61141,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPSHIELD","{ callfunc \"F_UniqueEvent\",61141,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPARMOR","{ callfunc \"F_UniqueEvent\",61141,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"RG_STRIPHELM","{ callfunc \"F_UniqueEvent\",61141,4; }"; // Effect 1
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -67887,8 +67887,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -67918,8 +67918,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -67949,8 +67949,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }";
-      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }";
+      autobonus3 "{}",1000,1,"LK_HEADCRUSH","{ callfunc \"F_UniqueEvent\",61146,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"LK_JOINTBEAT","{ callfunc \"F_UniqueEvent\",61146,2; }"; // Effect 1
       bonus2 bSkillUseSPrate,"LK_HEADCRUSH",30;
       bonus2 bSkillUseSPrate,"LK_JOINTBEAT",30;
     OnEquipScript: |
@@ -68758,9 +68758,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }";
-      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }";
-      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }";
+      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }"; // Effect 1
       bonus2 bSkillUseSPrate,"PF_DOUBLECASTING",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68790,9 +68790,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bInt,2;
-      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }";
-      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }";
-      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }";
+      autobonus3 "{}",1000,1,"MG_FIREBOLT","{ callfunc \"F_UniqueEvent\",61156,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_COLDBOLT","{ callfunc \"F_UniqueEvent\",61156,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"MG_LIGHTNINGBOLT","{ callfunc \"F_UniqueEvent\",61156,3; }"; // Effect 1
       bonus2 bSkillUseSPrate,"PF_DOUBLECASTING",100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -69286,12 +69286,12 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMatkRate,15;
-      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }";
-      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }";
-      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }";
-      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }";
-      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }";
-      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }";
+      autobonus3 "{}",1000,1,"SL_STIN","{ callfunc \"F_UniqueEvent\",61164,1; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_STUN","{ callfunc \"F_UniqueEvent\",61164,2; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_SMA","{ callfunc \"F_UniqueEvent\",61164,3; }"; // Effect 1
+      autobonus3 "{}",1000,1,"SL_KAITE","{ callfunc \"F_UniqueEvent\",61164,4; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SL_KAUPE","{ callfunc \"F_UniqueEvent\",61164,5; }"; // Effect 2
+      autobonus3 "{}",1000,1,"SL_KAAHI","{ callfunc \"F_UniqueEvent\",61164,6; }"; // Effect 2
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69729,9 +69729,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bVit,2;
-      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }";
-      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }";
-      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }";
+      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }"; // Effect 1
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69756,9 +69756,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bVit,2;
-      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }";
-      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }";
-      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }";
+      autobonus3 "{}",300,1,"NJ_BAKUENRYU","{ callfunc \"F_UniqueEvent\",61171,1; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_HYOUSYOURAKU","{ callfunc \"F_UniqueEvent\",61171,2; }"; // Effect 1
+      autobonus3 "{}",300,1,"NJ_RAIGEKISAI","{ callfunc \"F_UniqueEvent\",61171,3; }"; // Effect 1
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

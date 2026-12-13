@@ -18,15 +18,24 @@ from weights import BONUS, BONUS2, DEFAULT_MECHANIC, OPTION_PER_POINT  # noqa: E
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 NPC = ROOT / 'npc/custom/power.txt'
+UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 POWER_START = '\t// Power values, written by deploy/power/build.py.\n'
 POWER_END = '\t// End of power values.\n'
 # Refining scales the script bonuses of items from this ID up (REFINE_SCALE_FIRST_ID in src/map/pc.hpp).
 REFINE_SCALE_FIRST_ID = 60000
 
 PLAIN = re.compile(r'^bonus\s+(\w+)\s*(?:,\s*(-?\d+))?$')
-PLAIN2 = re.compile(r'^bonus2\s+(\w+)\s*,\s*(\w+)\s*,\s*(-?\d+)$')
+# A quoted target (a skill name) reaches here as "", since script_power blanks quoted text.
+PLAIN2 = re.compile(r'^bonus2\s+(\w+)\s*,\s*(\w+|"")\s*,\s*(-?\d+)$')
 STATEMENT = re.compile(r'\b(?:bonus[2-5]?|autobonus[23]?)\s')
 CONDITION = re.compile(r'^(?:else\b\s*)?(?:if\s*\((.*)|else\b)(.*)$', re.S)
+# An autobonus3 line up to its trigger skill, which is the fourth argument.
+TRIGGER = re.compile(r'^(\s*autobonus3\s+"(?:[^"\\]|\\.)*"\s*,[^,]+,[^,]+,)\s*"\w+"')
+# A unique event's argument after its item ID (EVENT:n in deploy/uniques/spec.py), which says which skill set it off.
+EVENT_ARG = re.compile(r'(F_UniqueEvent\\",\d+),\d+')
+# The comment deploy/uniques/build.py (EFFECT_MARK) puts on each line of one effect that several skills set off with
+# their own event arguments. Lines of different effects can differ only in their event argument too.
+EFFECT = re.compile(r'// Effect \d+$')
 # Bonus names are case-insensitive in item scripts (bMaxHPrate and bMaxHPRate are the same bonus).
 WEIGHT = {k.lower(): v for k, v in BONUS.items()}
 WEIGHT2 = {k.lower(): v for k, v in BONUS2.items()}
@@ -72,6 +81,8 @@ def statement_power(statement, unknown):
     m = PLAIN2.match(statement)
     if m:
         table = WEIGHT2.get(m.group(1).lower())
+        if table is None and m.group(2) == '""':
+            return DEFAULT_MECHANIC  # a skill bonus with no weight (SP cost, knockback) is a mechanic
         if table is None:
             unknown[m.group(1)] = unknown.get(m.group(1), 0) + 1
             return 0
@@ -79,11 +90,42 @@ def statement_power(statement, unknown):
     return DEFAULT_MECHANIC * len(STATEMENT.findall(statement))
 
 
+_auras = None
+
+
+def aura_power(item_id):
+    """DEFAULT_MECHANIC for a unique whose effect npc/custom/uniques.txt runs on a timer (OnAura), outside its item
+    script, else 0."""
+    global _auras
+    if _auras is None:
+        start = re.search(r'if \(!@uniqueaura && \((.*)\)\) \{', UNIQUES_NPC.read_text(encoding='utf-8'))
+        _auras = {int(i) for i in re.findall(r'isequipped\((\d+)\)', start[1])}
+    return DEFAULT_MECHANIC if item_id in _auras else 0
+
+
+def one_trigger_each(script):
+    """script without the repeats of an autobonus3 that only differ in their trigger skill (and, on lines of one marked
+    EFFECT, the event argument that names it): one effect that several skills set off (every song, say) is one
+    mechanic, not one for each skill."""
+    seen, lines = set(), []
+    for line in script.splitlines():
+        if TRIGGER.match(line):
+            key = TRIGGER.sub(r'\1""', line)
+            if EFFECT.search(line):
+                key = EVENT_ARG.sub(r'\1', key)
+            if key in seen:
+                continue
+            seen.add(key)
+        lines.append(line)
+    return '\n'.join(lines)
+
+
 def script_power(script, unknown):
     """Power of an item script. A bonus under an if or else counts DEFAULT_MECHANIC, since it doesn't always apply."""
     total = 0.0
+    script = one_trigger_each(script or '')
     # Quoted scripts (autobonus bodies, autospell skill names) are part of their statement, not statements of their own.
-    script = re.sub(r'//[^\n]*', '', re.sub(r'"[^"]*"', '""', script or ''))
+    script = re.sub(r'//[^\n]*', '', re.sub(r'"[^"]*"', '""', script))
     blocks = []  # for each open brace, whether everything in it is under an if or else
     pending = False  # an if or else whose statement or block comes next
     for piece in re.split(r'([{};])', script):
@@ -151,6 +193,7 @@ def main():
             continue
         if i >= REFINE_SCALE_FIRST_ID:
             out['Scale'][i] = round(p)
+        p += aura_power(i)
         if kind == 'Weapon':
             p += item.get('Attack', 0) + item.get('MagicAttack', 0)
         else:

@@ -102,6 +102,33 @@ class TierBonusTests(unittest.TestCase):
         self.assertEqual(uniques.tier_bonus(self.BOW, TIER4, 'bonus bCastrate,-5;', [])[0], 'bMatkRate')
 
 
+class OwnPowerTests(unittest.TestCase):
+    def test_own_lines_should_leave_out_base_script_when_given_spec_unique(self):
+        unique = next(u for u in uniques.UNIQUES if u.id == 61164)  # Spiritbinder's Rod, on a Rod (MATK +15%)
+        base = uniques.equip_db()[unique.base]
+
+        self.assertEqual(uniques.script_lines(unique, base),
+                         [line for line in base['Script'].splitlines() if line.strip()] + uniques.own_lines(unique))
+        self.assertNotIn(uniques.STAFF_MATK, uniques.own_lines(unique))
+
+    def test_own_lines_should_score_each_effect_once_when_given_effects_set_off_by_several_skills(self):
+        unique = next(u for u in uniques.UNIQUES if u.id == 61164)  # Spiritbinder's Rod: two effects of three skills
+
+        power = uniques.bonus_power('\n'.join(uniques.own_lines(unique)), [])
+
+        self.assertEqual(power, 2 * uniques._power['DEFAULT_MECHANIC'])
+
+    def test_hand_written_own_should_drop_staff_matk_when_given_staff(self):
+        script = 'bonus bInt,3;\n%s\nbonus bDex,1;' % uniques.STAFF_MATK
+
+        self.assertEqual(uniques.hand_written_own({'SubType': 'Staff'}, script), 'bonus bInt,3;\nbonus bDex,1;')
+
+    def test_hand_written_own_should_keep_matk_when_given_other_weapon(self):
+        script = 'bonus bInt,3;\n%s' % uniques.STAFF_MATK
+
+        self.assertEqual(uniques.hand_written_own({'SubType': 'Dagger'}, script), script)
+
+
 class WithTierBonusTests(unittest.TestCase):
     BOW = {'Id': 61999, 'Type': 'Weapon', 'SubType': 'Bow'}
     ENTRY = '  - Id: 61999\n    Name: Test Bow\n    Script: |\n      bonus bDex,1;\n'
@@ -136,14 +163,15 @@ def built_uniques():
     equip, rolls = uniques.equip_db(), uniques.hand_written_rolls()
     checks = []
     for u in uniques.UNIQUES:
-        script = '\n'.join(uniques.script_lines(u, equip[u.base]))
-        checks.append((u.name, {**equip[u.base], **u.stats}, u.level, script, u.rolls))
+        script = '\n'.join(uniques.own_lines(u))
+        checks.append((u.name, {**equip[u.base], **u.stats, 'Id': u.id}, u.level, script, u.rolls))
     levels = uniques.hand_written_levels()
     db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
     for item in db:
         if item['Id'] in levels and item['Id'] < 62000 and item['Type'] in ('Weapon', 'Armor'):
             script = '\n'.join(line for line in (item.get('Script') or '').splitlines()
                                if not line.endswith(uniques.TIER_BONUS_MARK))
+            script = uniques.hand_written_own(item, script)
             checks.append((item['Name'], item, levels[item['Id']], script, rolls.get(item['Id'], [])))
     return checks
 
@@ -163,7 +191,7 @@ class TierCeilingTests(unittest.TestCase):
         too_strong = []
         for name, item, level, script, item_rolls in built_uniques():
             ceiling = uniques.bonus_ceiling(item, level)
-            power = uniques.bonus_power(script, item_rolls)
+            power = uniques.bonus_power(script, item_rolls, item['Id'])
             if ceiling is not None and power > ceiling:
                 too_strong.append('%s: %d over %d' % (name, power, ceiling))
 
@@ -177,7 +205,8 @@ class TierCeilingTests(unittest.TestCase):
             full = [(o, max(lo, ranges[o][2 * t - 2]), max(hi, ranges[o][2 * t - 1])) if o in ranges else (o, lo, hi)
                     for o, lo, hi in item_rolls]
             ceiling = uniques.bonus_ceiling(item, level)
-            if full != list(item_rolls) and (ceiling is None or uniques.bonus_power(script, full) <= ceiling):
+            power = uniques.bonus_power(script, full, item['Id'])
+            if full != list(item_rolls) and (ceiling is None or power <= ceiling):
                 short.append('%s: %s, could be %s' % (name, item_rolls, full))
 
         self.assertEqual(short, [], 'raise these rolls to their tier\'s drop range')

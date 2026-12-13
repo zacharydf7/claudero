@@ -40,7 +40,8 @@ BONUS2 = {
     'bMagicAddRace': {'RC_All': 5, '*': 1.5}, 'bMagicAddEle': {'*': 1.5},
     'bIgnoreDefRaceRate': {'RC_All': 3, 'RC_Player_Human': 0, '*': 1}, 'bIgnoreMdefRaceRate': {'RC_All': 3, '*': 1},
     'bIgnoreMdefClassRate': {'*': 1.5}, 'bCriticalAddRace': {'*': 1},
-    'bSkillAtk': {'*': 1}, 'bSkillHeal': {'*': 1}, 'bCastrate': {'*': -1},
+    # One skill's damage, healing or cast time: a bonus of the median size (50%) counts as much as one mechanic.
+    'bSkillAtk': {'*': 0.4}, 'bSkillHeal': {'*': 0.4}, 'bCastrate': {'*': -0.4},
     # bonus2 bHPDrainRate,<chance>,<percent>: the chance reads as the target, so only the percent is scored.
     'bHPDrainRate': {'*': 0.3},
     'bSPDrainRate': {'*': 0.3},
