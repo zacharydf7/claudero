@@ -42,11 +42,11 @@ Header:
   Version: 2
 
 Body:
-  # The acts' repeatable instances (npc/custom/instances.txt): half an hour each, emptied after five minutes with
+  # The acts' repeatable instances (npc/custom/instances.txt): no time limit (#82), emptied after five minutes with
   # nobody inside.
   - Id: 100
     Name: Rotwood Depths
-    TimeLimit: 1800
+    TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a1_deep
@@ -54,7 +54,7 @@ Body:
       Y: 127
   - Id: 101
     Name: Gallows Jail
-    TimeLimit: 1800
+    TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a4_deep
@@ -62,7 +62,7 @@ Body:
       Y: 136
   - Id: 102
     Name: Sphinx Vaults
-    TimeLimit: 1800
+    TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a2_deep
@@ -70,7 +70,7 @@ Body:
       Y: 82
   - Id: 103
     Name: Coral Depths
-    TimeLimit: 1800
+    TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a3_deep
@@ -78,7 +78,7 @@ Body:
       Y: 156
   - Id: 104
     Name: Hoard Hollow
-    TimeLimit: 1800
+    TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a5_deep

@@ -14,12 +14,13 @@
 //= The acts share this file's code. F_DeepSetup sets each act's names, places, monsters, dialog and rewards, and each
 //= act places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest on its map. Each run
 //= draws one objective, which the act's guide explains at the entrance:
-//= - Hold the Line: clear four waves around the act's ward, each within 'WaveTime seconds. A wave comes a few
-//=   monsters at a time, each pack from a random side of the ward.
-//= - Relic Hunt: carry five of ten guarded relics back to the guide within 'RelicTime seconds.
-//= - The Braziers: light four braziers in the order the guide gives within 'RitualTime seconds. A wrong one calls
-//=   monsters.
+//= - Hold the Line: clear four waves around the act's ward. A wave comes a few monsters at a time, each pack from a
+//=   random side of the ward.
+//= - Relic Hunt: carry five of ten guarded relics back to the guide.
+//= - The Braziers: light four braziers in the order the guide gives. A wrong one calls monsters.
 //= - The boss (db/import/mob_db.yml): kill it. It calls monsters at 70% and 40% and speeds up below 25%.
+//= No objective has a time limit, and a run lasts until it's won (#82). If it can't be won anymore, say because a
+//= relic carrier left, anyone inside can give it up at the guide.
 //= The run starts when a player tells the guide to begin. Monster counts, and the boss's HP, grow by half for each
 //= player beyond the first who is inside when the run starts, up to six players. A clear brings out a chest where the
 //= run was won: beside the ward, the last brazier lit, or the player who handed in the last relic or killed the boss.
@@ -112,9 +113,6 @@ function	script	F_DeepSetup	{
 	'Act = getarg(0);
 	'Map$ = "a" + 'Act + "_deep";
 	'RelicCount = 5;
-	'WaveTime = 100;
-	'RelicTime = 480;
-	'RitualTime = 600;
 	// Each act's 'ExitX and 'ExitY are the camp cell, beside the act's entrance NPC, where the chest sends a player
 	// after their share and the guide sends anyone who asks to leave.
 	switch ('Act) {
@@ -144,9 +142,7 @@ function	script	F_DeepSetup	{
 			"Four braziers hold the water back.",
 			"The Rootmother has grown fat on the den's rot. She waits in the far southwest cavern. Cut her down.";
 		'Wrong$ = "wakes the swamp";
-		'WardLost$ = "The wave broke through the ward.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
-		'Retry$ = "Head back to camp, and the Old Delver will send you down again.";
 		'WardText$ = "Old runes flicker on the stone. Keep the waves off it.";
 		'RelicNoun$ = "relic";
 		'RelicText$ = "A relic from before the flood, half buried in silt.";
@@ -187,9 +183,7 @@ function	script	F_DeepSetup	{
 			"Four braziers keep the vaults' curse in check.",
 			"The Tomb Lord has woken in the far north hall. Send him back to his rest.";
 		'Wrong$ = "wakes the dead";
-		'WardLost$ = "The wave broke the sun seal.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
-		'Retry$ = "Head back to camp, and the Tomb Digger will let you down again.";
 		'WardText$ = "Sunlight still glows in the old seal. Keep the dead off it.";
 		'RelicNoun$ = "canopic jar";
 		'RelicText$ = "A canopic jar, half buried in the sand.";
@@ -232,9 +226,7 @@ function	script	F_DeepSetup	{
 			"Four coral lamps keep the deep asleep.",
 			"The Reef Horror nests in the far southeast cave. Kill it before it grows.";
 		'Wrong$ = "stirs the deep";
-		'WardLost$ = "The wave swamped the tide shrine.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
-		'Retry$ = "Head back to camp, and the Pearl Diver will take you down again.";
 		'WardText$ = "Seawater hums around the shrine. Keep the drowned off it.";
 		'RelicNoun$ = "black pearl";
 		'RelicText$ = "A black pearl, half buried in the coral sand.";
@@ -277,9 +269,7 @@ function	script	F_DeepSetup	{
 			"Four vigil candles keep the condemned asleep.",
 			"The Head Jailer still walks his rounds in the far southeast cells. Put him down for good.";
 		'Wrong$ = "wakes the condemned";
-		'WardLost$ = "The wave put out the lantern.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
-		'Retry$ = "Head back to camp, and the Turnkey will let you down again.";
 		'WardText$ = "The lantern gutters in the cold. Keep the dead off it.";
 		'RelicNoun$ = "key ring";
 		'RelicText$ = "A ring of rusted keys, half buried in the dust where its jailer fell.";
@@ -320,9 +310,7 @@ function	script	F_DeepSetup	{
 			"Four beacons keep the wyrms from waking the whole hollow.",
 			"The Hoardmother sleeps on her gold in the far northwest cavern. Kill her.";
 		'Wrong$ = "wakes the wyrms";
-		'WardLost$ = "The wave broke the rune ward.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp.";
-		'Retry$ = "Head back to camp, and the Wyrm Hunter will lead you in again.";
 		'WardText$ = "Runes glow on the ward stone. Keep the wyrms off it.";
 		'RelicNoun$ = "dragon egg";
 		'RelicText$ = "A dragon egg, half buried in warm ash.";
@@ -341,7 +329,7 @@ function	script	F_DeepSetup	{
 	return;
 }
 
-// The act's guide runs its instance: the objective, its timer and the monsters' events. Each act's is a duplicate
+// The act's guide runs its instance: the objective and the monsters' events. Each act's is a duplicate
 // named <name>#<act> on its map.
 -	script	DeepGuide	-1,{
 	mes "[" + strnpcinfo(1) + "]";
@@ -380,12 +368,18 @@ function	script	F_DeepSetup	{
 		}
 		callsub S_Brief;
 		callsub S_Mark;
-		break;
+		switch (select("Stay:Go back to camp:Give up this run")) {
+		case 2:
+			callsub S_Leave;
+		case 3:
+			callsub S_GiveUp;
+		}
+		close;
 	case 2:
 		mes 'Done$;
 		break;
 	default:
-		mes "It didn't go our way this time. " + 'Retry$;
+		mes "We gave this one up. Head back to camp, and the next run starts fresh.";
 	}
 	if (select("Stay:Go back to camp") == 2)
 		callsub S_Leave;
@@ -398,20 +392,35 @@ S_Leave:
 	warp "a" + 'Act + "_camp", 'ExitX, 'ExitY;
 	end;
 
+// S_GiveUp: ends a run that nobody can win anymore (say a relic carrier left) once the player confirms. The entrance
+// NPC starts a new run when everyone is out.
+S_GiveUp:
+	clear;
+	mes "[" + strnpcinfo(1) + "]";
+	mes "Give up this run for everyone inside? Nobody gets a chest.";
+	if (select("Keep going:Give it up") == 1 || 'State != 1)
+		close;
+	stopnpctimer;
+	'State = 3;
+	callsub S_Unmark;
+	killmonster instance_mapname('Map$), "All";
+	instance_announce 0, strnpcinfo(1) + ": " + strcharinfo(0) + " gave up the run. Talk to me to go back to camp.",
+		bc_map, "0xFF6666";
+	close;
+
 // S_Brief: explains this run's objective.
 S_Brief:
 	switch ('Obj) {
 	case 0:
-		mes 'Brief$[0] + " Hold it: four waves will come at it in small packs, and each must fall within " + 'WaveTime
-			+ " seconds.";
+		mes 'Brief$[0] + " Hold it: four waves will come at it in small packs.";
 		break;
 	case 1:
-		mes 'Brief$[1] + " Bring me " + 'RelicCount + " within " + ('RelicTime / 60) + " minutes.";
+		mes 'Brief$[1] + " Bring me " + 'RelicCount + " of them.";
 		break;
 	case 2:
 		mes 'Brief$[2] + " Light them in this order: ^0000FF" + 'Rune$['Order[0]] + "^000000, ^0000FF" +
 			'Rune$['Order[1]] + "^000000, ^0000FF" + 'Rune$['Order[2]] + "^000000, then ^0000FF" + 'Rune$['Order[3]] +
-			"^000000. A wrong one " + 'Wrong$ + ". You have " + ('RitualTime / 60) + " minutes.";
+			"^000000. A wrong one " + 'Wrong$ + ".";
 		break;
 	default:
 		mes 'Brief$[3];
@@ -444,7 +453,6 @@ S_Start:
 			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
 			callfunc "F_DeepSpawn", .@x, .@y, 3;
 		}
-		'EndTime = gettimetick(2) + 'RelicTime;
 		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
 			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
 		break;
@@ -456,7 +464,6 @@ S_Start:
 			callfunc "F_DeepSpawn", .@x, .@y, 3;
 		}
 		'Step = 0;
-		'EndTime = gettimetick(2) + 'RitualTime;
 		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
 			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
 		break;
@@ -468,7 +475,6 @@ S_Start:
 		setunitdata 'Boss, UMOB_MAXHP, .@hp;
 		setunitdata 'Boss, UMOB_HP, .@hp;
 		'Calls = 0;
-		'EndTime = 0;
 	}
 	instance_announce 0, strnpcinfo(1) + ": Go! " + 'Goal$['Obj], bc_map, "0xFFFF00";
 	callsub S_Mark;
@@ -512,7 +518,6 @@ S_Unmark:
 // player alone never faces the whole wave at once.
 S_Wave:
 	'Wave++;
-	'EndTime = gettimetick(2) + 'WaveTime;
 	.@first = ('Wave - 1) * 2;
 	'QueueLen = 0;
 	for (.@i = .@first; .@i < .@first + 2; .@i++) {
@@ -529,8 +534,7 @@ S_Wave:
 		'Queue[.@j] = .@k;
 	}
 	'QueueAt = 0;
-	instance_announce 0, "Wave " + 'Wave + " of 4 is coming! " + 'WaveTime + " seconds to clear it.", bc_map,
-		"0xFFFF00";
+	instance_announce 0, "Wave " + 'Wave + " of 4 is coming!", bc_map, "0xFFFF00";
 	callsub S_Pack;
 	return;
 
@@ -576,15 +580,6 @@ S_Clear:
 		bc_map, "0x00FF00";
 	return;
 
-// S_Fail "<why>": the run is lost.
-S_Fail:
-	stopnpctimer;
-	'State = 3;
-	callsub S_Unmark;
-	killmonster instance_mapname('Map$), "All";
-	instance_announce 0, strnpcinfo(1) + ": " + getarg(0) + " " + 'Retry$, bc_map, "0xFF6666";
-	return;
-
 OnRunMobDead:
 	if ('State != 1)
 		end;
@@ -622,14 +617,10 @@ OnRitualDone:
 	}
 	end;
 
-// Every 2 seconds while a run is on: its time limit, and the boss's calls and rage.
+// Every 2 seconds while a run is on: the boss's calls and rage.
 OnTimer2000:
 	if ('State != 1)
 		end;
-	if ('EndTime && gettimetick(2) > 'EndTime) {
-		callsub S_Fail, ('Obj == 0 ? 'WardLost$ : "We ran out of time.");
-		end;
-	}
 	if ('Obj == 3 && unitexists('Boss)) {
 		getunitdata 'Boss, .@b;
 		.@pct = .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP];

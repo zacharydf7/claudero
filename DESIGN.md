@@ -461,7 +461,7 @@ to the next, so a new player always knows where to go and never has to look up a
   under the reefs (Act 3), the Gallows Jail under Lanternhold's gallows (Act 4) and the Hoard Hollow, a dragon's cave
   (Act 5). On every map the ward, relics, braziers and boss are all a short walk from the entrance.
   Each one's entrance NPC stands beside the camp's Memory Rift; in Act 1 that's the Old Delver, who also
-  opens the rift. Each run draws one of four objectives: hold the act's ward against four timed waves, carry five
+  opens the rift. Each run draws one of four objectives: hold the act's ward against four waves, carry five
   guarded relics back to the entrance, light four braziers in a given order, or kill the act's boss (the Rootmother,
   Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one per act). While a run is on, the mini-map marks the ward,
   the relics still to dig, the next brazier to light or the boss's lair (talking to the guide sends the marks again
@@ -472,7 +472,9 @@ to the next, so a new player always knows where to go and never has to look up a
   no exit portal to walk into by accident (#80): the guide sends anyone back to camp who asks. Each
   character's first three clears a day in each act add a bonus roll: gear with 2 to 4 bonuses, Growth Shards,
   chances at Ascension, Turmoil, Socket and Radiant Shards that rise with the act, and a 1-5% chance at a unique
-  of the character's tier. There's no lockout.
+  of the character's tier. There's no lockout, and no time limit (#82): a run lasts until it's won, and an instance
+  closes five minutes after its last player leaves. A run that can't be won anymore (say a relic carrier left) can be
+  given up at the guide, and the next visit starts a fresh one.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes an Elunium or Oridecon. Later cooks add one dish each (#64): HIT, FLEE and
