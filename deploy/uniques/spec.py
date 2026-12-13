@@ -929,7 +929,7 @@ OnLastBreath:
     Unique(61185, "Emberlord's Heart", 2601, 84, [], 'It beats, slowly, against your finger.', [
         ('ATK +5% and MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
         ('Damage taken from the Fire element -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
-        ('Attacks have a 3% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,30;'),
+        ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,100;'),
         ('Kills have a 15% chance to call a Hellhound that fights for you for 30 seconds (up to 2)', None),
         ('All stats +1', 'bonus bAllStats,1;'),
     ], [(13, 11, 22), (14, 11, 22), (164, 35, 70)],
@@ -2606,45 +2606,69 @@ for (.@i = 0; .@i < .@n; .@i++)
     # and the Barrow King the greatsword.
     Unique(61387, "Heath Butcher's Cleaver", 1301, 75, [], 'Notched once for every customer.', [
         ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
-        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
-        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+        ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
+        ('Damage against Undead and Demon monsters +15%',
+         'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;'),
         ('ATK +19%', 'bonus bAtkRate,19;'),
+        ('Attacks have an 8% chance to hack and hew for 5 seconds: STR +10 and critical damage +15%',
+         'autobonus "{ bonus bStr,10; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)], exclusive=True, stats={'Attack': 150}),
     Unique(61388, "Grave Robber's Gloves", 2604, 73, [], 'The fingertips are worn through from digging.', [
         ('DEX +2, LUK +2', 'bonus bDex,2; bonus bLuk,2;'),
         ('Resistance to Poison and Stun +30%', 'bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;'),
         ('Critical +4', 'bonus bCritical,4;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('Attacks have an 8% chance to rifle the pockets for 5 seconds: LUK +15 and Critical +5',
+         'autobonus "{ bonus bLuk,15; bonus bCritical,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(7, 12, 24), (8, 12, 24), (24, 11, 22)], exclusive=True),
     Unique(61389, "Hanged Man's Shoes", 2403, 74, [], 'They never quite touch the ground.', [
         ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
         ('Resistance to Curse +50%', 'bonus2 bResEff,Eff_Curse,5000;'),
         ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
         ('Max HP +11%', 'bonus bMaxHPrate,11;'),
+        ('When hit, 8% chance to swing free for 5 seconds: AGI +10 and Perfect Dodge +5',
+         'autobonus2 "{ bonus bAgi,10; bonus bFlee2,5; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; '
+         '}";'),
     ], [(4, 12, 24), (22, 30, 60), (1, 900, 1800)], exclusive=True),
     Unique(61390, 'Wickstaff', 1610, 73, [], 'The flame at its tip burns black at the heart.', [
         ('INT +2, MATK +5%', 'bonus bInt,2; bonus bMatkRate,5;'),
         ('Fire Bolt and Soul Strike damage +10%',
          'bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;'),
         ('Cast time -3%', 'bonus bCastrate,-3;'),
+        ('Spells have an 8% chance to burn black for 5 seconds: Fire and Shadow magic damage +15%',
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,15; bonus2 bMagicAtkEle,Ele_Dark,15; }",80,5000,BF_MAGIC,"{ '
+         'specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (19, 60, 120), (2, 160, 320)], exclusive=True),
     Unique(61391, 'Gibbet-Wood Guard', 2101, 74, [], 'Hewn from a gallows tree. It still creaks in the wind.', [
         ('VIT +2, Max HP +4%', 'bonus bVit,2; bonus bMaxHPrate,4;'),
         ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
-        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
         ('Max HP +11%', 'bonus bMaxHPrate,11;'),
+        ('When hit, 8% chance to creak and hold for 5 seconds: DEF +15 and immune to Curse',
+         'autobonus2 "{ bonus bDef,15; bonus2 bResEff,Eff_Curse,10000; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61392, 'Shroud of the Hanged', 2505, 75, [], 'Cut from the cloth they buried the hanged in.', [
         ('Max HP +7%, FLEE +8', 'bonus bMaxHPrate,7; bonus bFlee,8;'),
         ('Resistance to Curse and Blind +30%', 'bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;'),
-        ('Damage taken from Undead monsters -12%', 'bonus2 bSubRace,RC_Undead,12;'),
+        ('Damage taken from Undead and Demon monsters -12%',
+         'bonus2 bSubRace,RC_Undead,12; bonus2 bSubRace,RC_Demon,12;'),
         ('Max HP +1%', 'bonus bMaxHPrate,1;'),
+        ('When hit, 8% chance to fade for 5 seconds: FLEE +15 and damage taken from Shadow attacks -15%',
+         'autobonus2 "{ bonus bFlee,15; bonus2 bSubEle,Ele_Dark,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_INCAGILITY; }";'),
     ], [(1, 900, 1800), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61393, "Barrow King's Greatsword", 1163, 76, [], 'It was buried with a king, and it did not stay buried.', [
         ('STR +3, VIT +2, ATK +15', 'bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;'),
-        ('Damage against Undead monsters +20%', 'bonus2 bAddRace,RC_Undead,20;'),
-        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+        ('Damage against Undead and Demon monsters +20%',
+         'bonus2 bAddRace,RC_Undead,20; bonus2 bAddRace,RC_Demon,20;'),
+        ('Attacks have a 10% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,1000;'),
         ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Attacks have an 8% chance for the king to rise for 5 seconds: STR +10 and ATK +10%',
+         'autobonus "{ bonus bStr,10; bonus bAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; '
+         '}";'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 195}),
     # The Weeping Fields (npc/custom/act4.txt): the Weeping Widows drop the veil, the River Wraiths the pendant, the
     # Grief Willows the mail, the Mire Pilgrims the morning star and the Ladies of Sorrows the stiletto. The
@@ -2654,42 +2678,63 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Resistance to Silence and Curse +30%', 'bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;'),
         ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
         ('Max HP +17%', 'bonus bMaxHPrate,17;'),
+        ('When hit by magic, 8% chance to mourn for 5 seconds: MDEF +20 and Max SP +10%',
+         'autobonus2 "{ bonus bMdef,20; bonus bMaxSPrate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (10, 13, 26), (2, 160, 320)], exclusive=True),
     Unique(61395, 'Riverbed Pendant', 2603, 77, [], 'Fished from the river with the hand still holding it.', [
         ('VIT +2, Max HP +4%', 'bonus bVit,2; bonus bMaxHPrate,4;'),
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
-        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+        ('Attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
         ('All stats +4', 'bonus bAllStats,4;'),
+        ('When hit, 8% chance to hold your breath for 5 seconds: Max HP +8% and VIT +8',
+         'autobonus2 "{ bonus bMaxHPrate,8; bonus bVit,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_STEELBODY; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (24, 11, 22)], exclusive=True),
     Unique(61396, 'Willow-Bark Mail', 2314, 75, [], 'The bark weeps sap whenever its wearer is hurt.', [
         ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
         ('Resistance to Blind +30%', 'bonus2 bResEff,Eff_Blind,3000;'),
         ('Max HP +18%', 'bonus bMaxHPrate,18;'),
+        ('When hit, 8% chance to weep sap for 5 seconds: Max HP +10% and regenerate 100 HP a second',
+         'autobonus2 "{ bonus bMaxHPrate,10; bonus2 bHPRegenRate,100,1000; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 '
+         'EF_HEAL2; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61397, "Pilgrim's Morning Star", 1513, 76, [], 'Its spikes were blessed at every shrine on the road.', [
         ('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;'),
         ('Healing skills +10%', 'bonus bHealPower,10;'),
         ('ATK +8% and MATK +8%', 'bonus bAtkRate,8; bonus bMatkRate,8;'),
         ('Resistance to Poison and Stun +30%', 'bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;'),
+        ('Attacks have a 10% chance to cast Turn Undead Lv 5 on the target',
+         'bonus3 bAutoSpell,"PR_TURNUNDEAD",5,100;'),
     ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)], exclusive=True, stats={'Attack': 150}),
     Unique(61398, 'Sorrowing Stiletto', 1216, 78, [], 'Thin as a whisper, and as quiet going in.', [
         ('AGI +2, DEX +2', 'bonus bAgi,2; bonus bDex,2;'),
-        ('Attacks have a 5% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,500;'),
-        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+        ('Attacks have a 10% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,1000;'),
+        ('Attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
         ('ATK +24%', 'bonus bAtkRate,24;'),
+        ('Attacks have an 8% chance to whisper for 5 seconds: DEX +10 and critical damage +10%',
+         'autobonus "{ bonus bDex,10; bonus bCritAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(4, 12, 24), (7, 12, 24), (17, 60, 120)], exclusive=True, stats={'Attack': 120}),
     Unique(61399, 'Barghest Fang', 1250, 77, [], 'Whoever hears the hound howl takes the fang to the grave.', [
         ('AGI +3, Critical +5', 'bonus bAgi,3; bonus bCritical,5;'),
         ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
-        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+        ('Damage against Undead and Demon monsters +15%',
+         'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;'),
         ('ATK +16%', 'bonus bAtkRate,16;'),
+        ('Attacks have an 8% chance to howl for 5 seconds: ASPD +10% and critical damage +15%',
+         'autobonus "{ bonus bAspdRate,10; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
     ], [(4, 12, 24), (17, 60, 120), (8, 12, 24)], exclusive=True, stats={'Attack': 170}),
     Unique(61400, 'Mirelight Bow', 1704, 78, [], 'Its arrows trail a pale light that leads them home.', [
         ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+        ('Damage against Undead and Demon monsters +15%',
+         'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Attacks have an 8% chance to light the way for 5 seconds: ranged physical damage +10% and damage against '
+         'Shadow monsters +20%',
+         'autobonus "{ bonus bLongAtkRate,10; bonus2 bAddEle,Ele_Dark,20; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_MAGNIFICAT; }";'),
     ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 150}),
     # The Nameless Shore (npc/custom/act4.txt): the Drowned Dead drop the boots, the Shore Ghouls the talons, the
     # Wailing Wives the rod, the Shellback Crawlers the carapace and the Salt Wights the cloak. The Inkmaw drops the
@@ -2699,42 +2744,64 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
         ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
         ('Max HP +12%', 'bonus bMaxHPrate,12;'),
+        ('When hit, 8% chance to go still as the drowned for 5 seconds: Max HP +10% and damage taken from Water '
+         'attacks -20%',
+         'autobonus2 "{ bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True),
     Unique(61402, "Ghoul's Talons", 1801, 77, [], 'Long, yellow and never clean.', [
         ('STR +2, AGI +2, ATK +10', 'bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;'),
-        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
-        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+        ('Attacks have a 10% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,1000;'),
+        ('Attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
         ('ATK +22%', 'bonus bAtkRate,22;'),
+        ('Attacks have an 8% chance to feed for 5 seconds: AGI +8 and ATK +8%',
+         'autobonus "{ bonus bAgi,8; bonus bAtkRate,8; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 140}),
     Unique(61403, 'Keening Rod', 1617, 78, [], 'It hums a dirge for every hurt its bearer takes.', [
         ('INT +2, Max HP +8%', 'bonus bInt,2; bonus bMaxHPrate,8;'),
         ('Damage taken from melee attacks -8%', 'bonus bNearAtkDef,8;'),
         ('Resistance to Silence and Sleep +30%', 'bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;'),
+        ('When hit, 8% chance to keen for 5 seconds: damage taken from melee attacks -15% and MDEF +10',
+         'autobonus2 "{ bonus bNearAtkDef,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
     ], [(6, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61404, "Crawler's Carapace", 2103, 77, [], 'The crawler that wore it first still wants it back.', [
         ('DEF +2, Max HP +4%', 'bonus bDef,2; bonus bMaxHPrate,4;'),
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
-        ('Damage taken from Fish monsters -10%', 'bonus2 bSubRace,RC_Fish,10;'),
+        ('Damage taken from Fish and Undead monsters -10%',
+         'bonus2 bSubRace,RC_Fish,10; bonus2 bSubRace,RC_Undead,10;'),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('When hit, 8% chance to hunker down for 5 seconds: DEF +15 and damage taken from Water attacks -10%',
+         'autobonus2 "{ bonus bDef,15; bonus2 bSubEle,Ele_Water,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61405, 'Salt-Crusted Cloak', 2503, 79, [], 'It crackles like frost when its wearer moves.', [
         ('Max HP +5%, FLEE +8', 'bonus bMaxHPrate,5; bonus bFlee,8;'),
         ('Resistance to Blind +30%', 'bonus2 bResEff,Eff_Blind,3000;'),
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
         ('Max HP +7%', 'bonus bMaxHPrate,7;'),
+        ('When hit, 8% chance to crackle like frost for 5 seconds: FLEE +15 and damage taken from Water attacks -15%',
+         'autobonus2 "{ bonus bFlee,15; bonus2 bSubEle,Ele_Water,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_INCAGILITY; }";'),
     ], [(1, 900, 1800), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61406, 'Inkwake Bow', 1715, 79, [], 'Its shots leave a cloud of ink for its archer to hide behind.', [
         ('DEX +2, Max HP +8%', 'bonus bDex,2; bonus bMaxHPrate,8;'),
         ('Damage taken from ranged physical attacks -10%', 'bonus bLongAtkDef,10;'),
-        ('Attacks have a 5% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,500;'),
+        ('Attacks have a 10% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,1000;'),
         ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Attacks have an 8% chance to leave an ink cloud for 5 seconds: FLEE +20 and damage taken from ranged '
+         'physical attacks -15%',
+         'autobonus "{ bonus bFlee,20; bonus bLongAtkDef,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; '
+         '}";'),
     ], [(4, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True),
     Unique(61407, "Bosun's Cutlass", 1135, 80, [], 'He kept the crew in line with it, and he still does.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Undead and Fish monsters +15%',
          'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;'),
-        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+        ('Attacks have a 10% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,1000;'),
         ('ATK +10%, Bash damage +20%', 'bonus bAtkRate,10; bonus2 bSkillAtk,"SM_BASH",20;'),
+        ('Attacks have an 8% chance to call all hands for 5 seconds: STR +10 and HIT +15',
+         'autobonus "{ bonus bStr,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 190}),
     # The Ashen Cathedral (npc/custom/act4.txt): the Charred Monks drop the wraps, the Cinder Nuns the psalter, the
     # Flagellants the hair shirt, the Soot Gargoyles the cloak and the Relic Keepers the shield. The Pyre Abbot drops
@@ -2742,8 +2809,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61408, 'Cinderfist Wraps', 1807, 79, [], 'The bandages smolder but never burn through.', [
         ('STR +2, AGI +2, ATK +10', 'bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;'),
         ('Triple Attack damage +15%', 'bonus2 bSkillAtk,"MO_TRIPLEATTACK",15;'),
-        ('Attacks have a 3% chance to cast Fire Bolt level 3 on the target',
-         'bonus3 bAutoSpell,"MG_FIREBOLT",3,30;'),
+        ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target',
+         'bonus3 bAutoSpell,"MG_FIREBOLT",5,100;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 145}),
     Unique(61409, 'Ashen Psalter', 1551, 78, [], 'Its pages are ash, and the hymns are still legible.', [
@@ -2751,52 +2818,78 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Healing skills +10%', 'bonus bHealPower,10;'),
         ('Resistance to Blind and Curse +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;'),
         ('MATK +12%', 'bonus bMatkRate,12;'),
+        ('Spells have an 8% chance to chant for 5 seconds: healing skills +15% and cast time -10%',
+         'autobonus "{ bonus bHealPower,15; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; '
+         '}";'),
     ], [(6, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61410, "Penitent's Hair Shirt", 2323, 80, [], 'It itches, and its wearer is glad of it.', [
         ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
-        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
         ('Natural HP recovery +20%', 'bonus bHPrecovRate,20;'),
         ('Max HP +19%', 'bonus bMaxHPrate,19;'),
+        ('When hit, 8% chance to mortify the flesh for 5 seconds: ATK +10% and VIT +10',
+         'autobonus2 "{ bonus bAtkRate,10; bonus bVit,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61411, 'Sootwing Cloak', 2503, 80, [], 'Shake it and a little smoke comes out.', [
         ('DEX +2, FLEE +6', 'bonus bDex,2; bonus bFlee,6;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
         ('Max HP +9%', 'bonus bMaxHPrate,9;'),
+        ('When hit, 8% chance to billow smoke for 3 seconds: FLEE +25 and ranged physical damage +10%',
+         'autobonus2 "{ bonus bFlee,25; bonus bLongAtkRate,10; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_INCAGILITY; }";'),
     ], [(7, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61412, 'Reliquary Shield', 2105, 81, [], 'Something holy rattles inside it.', [
         ('DEF +2, Max HP +4%', 'bonus bDef,2; bonus bMaxHPrate,4;'),
-        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
         ('Resistance to Curse and Stone Curse +30%', 'bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Stone,3000;'),
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('When hit, 8% chance for the relic to stir for 5 seconds: damage taken from Shadow and Undead attacks -20%',
+         'autobonus2 "{ bonus2 bSubEle,Ele_Dark,20; bonus2 bSubEle,Ele_Undead,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_MAGNIFICAT; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61413, "Pyre Abbot's Vestment", 2321, 82, [], 'Warm to the touch, always.', [
         ('INT +2, Max SP +8%', 'bonus bInt,2; bonus bMaxSPrate,8;'),
         ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
         ('Max HP +9%', 'bonus bMaxHPrate,9;'),
+        ('When hit, 8% chance to stoke the pyre for 5 seconds: MDEF +15 and damage taken from Fire attacks -20%',
+         'autobonus2 "{ bonus bMdef,15; bonus2 bSubEle,Ele_Fire,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
     ], [(6, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61414, "Bellwarden's Maul", 1529, 82, [], 'Every blow rings, and the dead come to hear it.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Undead and Demon monsters +12%',
          'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;'),
-        ('Attacks have a 4% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,400;'),
+        ('Attacks have a 10% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,1000;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Attacks have a 10% chance to cast Holy Light on the target',
+         'bonus3 bAutoSpell,"AL_HOLYLIGHT",1,100;'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 185}),
     # The Damned City (npc/custom/act4.txt): the Damned Sellswords drop the greatblade, the Gate Hounds the collar, the
     # Hell's Jesters the cap and the Ash Duelists the dirk. The Iron Turnkey drops the gauntlets, the Painted
     # Duchess the wand and the Pyre Executioner the axe.
     Unique(61415, "Sellsword's Greatblade", 1116, 81, [], 'Paid for twice, and it remembers both buyers.', [
         ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
-        ('Damage against Demon monsters +12%', 'bonus2 bAddRace,RC_Demon,12;'),
-        ('Attacks have a 3% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,300;'),
+        ('Damage against Demon and Undead monsters +12%',
+         'bonus2 bAddRace,RC_Demon,12; bonus2 bAddRace,RC_Undead,12;'),
+        ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
         ('ATK +21%', 'bonus bAtkRate,21;'),
+        ('Attacks have an 8% chance to earn the fee for 5 seconds: critical damage +20% and ATK +5%',
+         'autobonus "{ bonus bCritAtkRate,20; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 200}),
     Unique(61416, "Gatechain Collar", 2601, 80, [], 'The tag reads a name no one should say aloud.', [
         ('AGI +2, Max HP +4%', 'bonus bAgi,2; bonus bMaxHPrate,4;'),
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
         ('ASPD +3%', 'bonus bAspdRate,3;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('When hit, 8% chance to bare its teeth for 5 seconds: ASPD +10% and damage taken from Fire attacks -15%',
+         'autobonus2 "{ bonus bAspdRate,10; bonus2 bSubEle,Ele_Fire,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_TWOHANDQUICKEN; }";'),
     ], [(4, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True),
     Unique(61417, "Jester's Cap", 5003, 82, [], 'Its bells jingle a beat after its wearer moves.', [
         ('LUK +3, Perfect Dodge +3', 'bonus bLuk,3; bonus bFlee2,3;'),
@@ -2804,24 +2897,35 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;'),
         ('Critical +5', 'bonus bCritical,5;'),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Attacks have an 8% chance to pull a prank for 5 seconds: LUK +15 and Perfect Dodge +10',
+         'autobonus "{ bonus bLuk,15; bonus bFlee2,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(8, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61418, "Ash Duelist's Dirk", 1208, 84, [], 'It has never once been the second to strike.', [
         ('DEX +2, AGI +2, HIT +10', 'bonus bDex,2; bonus bAgi,2; bonus bHit,10;'),
         ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
         ('Damage taken from ranged physical attacks -8%', 'bonus bLongAtkDef,8;'),
         ('ATK +16%', 'bonus bAtkRate,16;'),
+        ('Attacks have an 8% chance to riposte for 5 seconds: ASPD +15% and FLEE +15',
+         'autobonus "{ bonus bAspdRate,15; bonus bFlee,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; '
+         '}";'),
     ], [(4, 12, 24), (17, 60, 120), (7, 12, 24)], exclusive=True, stats={'Attack': 140}),
     Unique(61419, "Turnkey's Gauntlets", 2604, 83, [], 'The keys on them open nothing anyone wants opened.', [
         ('VIT +2, DEF +1', 'bonus bVit,2; bonus bDef,1;'),
-        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+        ('Damage taken from Demon and Undead monsters -10%',
+         'bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;'),
         ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('When hit, 8% chance to bar the door for 5 seconds: DEF +15 and VIT +10',
+         'autobonus2 "{ bonus bDef,15; bonus bVit,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61420, "Duchess's Painted Wand", 1604, 84, [], 'Behind it, her smile is always the same.', [
         ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
         ('Cast time -6%', 'bonus bCastrate,-6;'),
         ('Damage taken from Ghost attacks -10%', 'bonus2 bSubEle,Ele_Ghost,10;'),
         ('MATK +1%', 'bonus bMatkRate,1;'),
+        ('Spells have an 8% chance to smile sweetly for 5 seconds: Ghost magic damage +20% and INT +5',
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Ghost,20; bonus bInt,5; }",80,5000,BF_MAGIC,"{ specialeffect2 '
+         'EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61421, "Executioner's Axe", 1360, 85, [], 'Heavy enough that it rarely needs a second swing.', [
         ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
@@ -2829,6 +2933,10 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Demon and Undead monsters +10%',
          'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;'),
         ('ATK +10%', 'bonus bAtkRate,10;'),
+        ('Attacks have an 8% chance to take the head for 5 seconds: critical damage +25% and damage against Large '
+         'monsters +10%',
+         'autobonus "{ bonus bCritAtkRate,25; bonus2 bAddSize,Size_Large,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 215}),
     # The Burning Deep (npc/custom/act4.txt): the Hellfire Mules drop the horseshoes, the Forge Bulls the lance, the
     # Slag Constructs the hauberk and the Magma Sprites the wand. The Slagforged Colossus drops the bulwark and the
@@ -2838,34 +2946,47 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
         ('Max HP +13%', 'bonus bMaxHPrate,13;'),
+        ('When hit, 10% chance to cast Fire Ball Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,100;'),
     ], [(4, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61423, 'Bullhorn Lance', 1460, 81, [], 'Ground from a horn that was still attached at the time.', [
         ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
         ('Damage against Fire monsters +12%', 'bonus2 bAddEle,Ele_Fire,12;'),
-        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+        ('Attacks have a 10% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,1000;'),
         ('ATK +20%', 'bonus bAtkRate,20;'),
+        ('Attacks have a 10% chance to cast Spear Boomerang Lv 5 on the target',
+         'bonus3 bAutoSpell,"KN_SPEARBOOMERANG",5,100;'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 200}),
     Unique(61424, 'Slagplate Hauberk', 2314, 82, [], 'Still warm from the furnace, and it never quite cools.', [
         ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
         ('Damage taken from ranged physical attacks -8%', 'bonus bLongAtkDef,8;'),
         ('Max HP +19%', 'bonus bMaxHPrate,19;'),
+        ('When hit, 8% chance to harden for 5 seconds: DEF +15 and damage taken from Fire attacks -15%',
+         'autobonus2 "{ bonus bDef,15; bonus2 bSubEle,Ele_Fire,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_STEELBODY; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61425, 'Magmaheart Wand', 1610, 81, [], 'Its core glows brighter the angrier its holder gets.', [
         ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
         ('Fire magic damage +12%', 'bonus2 bMagicAtkEle,Ele_Fire,12;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Spells have an 8% chance to erupt for 5 seconds: Fire magic damage +20% and MATK +5%',
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; bonus bMatkRate,5; }",80,5000,BF_MAGIC,"{ specialeffect2 '
+         'EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61426, 'Slagforged Bulwark', 2103, 83, [], 'Hammered out of whatever the Colossus shed.', [
         ('DEF +3, Max HP +6%', 'bonus bDef,3; bonus bMaxHPrate,6;'),
         ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
         ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
         ('Max HP +4%', 'bonus bMaxHPrate,4;'),
+        ('When hit, 8% chance to glow red for 5 seconds: Max HP +10% and damage taken from Fire attacks -15%',
+         'autobonus2 "{ bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Fire,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61427, 'Serpentfire Bow', 1705, 84, [], 'The string hisses when it is drawn.', [
         ('DEX +3, ATK +12', 'bonus bDex,3; bonus bBaseAtk,12;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Attacks have a 4% chance to cast Fire Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,40;'),
+        ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,200;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
     ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 160}),
     # The Pale Throne (npc/custom/act4.txt): the Wailing Matrons drop the brooch, the Throne Guards the saber and the
@@ -2875,24 +2996,35 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
         ('Resistance to Silence +30%', 'bonus2 bResEff,Eff_Silence,3000;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('When hit by magic, 8% chance to keep vigil for 5 seconds: MDEF +15 and INT +10',
+         'autobonus2 "{ bonus bMdef,15; bonus bInt,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_GUARD; '
+         '}";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     Unique(61429, "Throne Guard's Saber", 1125, 85, [], 'It still salutes when a king walks by.', [
         ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
-        ('Damage against Undead monsters +12%', 'bonus2 bAddRace,RC_Undead,12;'),
-        ('Attacks have a 3% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,300;'),
+        ('Damage against Undead and Demon monsters +12%',
+         'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;'),
+        ('Attacks have a 10% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,1000;'),
         ('ATK +21%', 'bonus bAtkRate,21;'),
+        ('Attacks have an 8% chance to stand guard for 5 seconds: ATK +10% and DEF +10',
+         'autobonus "{ bonus bAtkRate,10; bonus bDef,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_GUARD; }";'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 175}),
     Unique(61430, 'Griefwoven Mantle', 2307, 84, [], 'Woven from sorrow, and heavier on bad days.', [
         ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
         ('Damage taken from Ghost attacks -10%', 'bonus2 bSubEle,Ele_Ghost,10;'),
         ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
         ('Max HP +17%', 'bonus bMaxHPrate,17;'),
+        ('When hit, 8% chance to grieve for 5 seconds: damage taken from Undead and Demon monsters -15%',
+         'autobonus2 "{ bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61431, "Chamberlain's Katar", 1250, 86, [], 'It opens letters, and throats, with the same care.', [
         ('AGI +2, ATK +15', 'bonus bAgi,2; bonus bBaseAtk,15;'),
         ('Critical +6, Critical damage +10%', 'bonus bCritical,6; bonus bCritAtkRate,10;'),
-        ('Attacks have a 5% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,50,5;'),
+        ('Attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
         ('ATK +18%', 'bonus bAtkRate,18;'),
+        ('Attacks have an 8% chance to open the letter for 5 seconds: Critical +10 and AGI +10',
+         'autobonus "{ bonus bCritical,10; bonus bAgi,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(4, 12, 24), (17, 60, 120), (8, 12, 24)], exclusive=True, stats={'Attack': 175}),
     # Windscar Heights and Cloudbreak Ridge (npc/custom/act5.txt): the Storm Harpies drop the hood, the Thundergoats the
     # knuckles, the Cliffhoofs the sandals and the Thunderbeaks the fiddle. The Thunderhead Owl drops the monocle and the
