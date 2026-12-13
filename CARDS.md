@@ -837,6 +837,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Cliffhoof | Cloudbreak Ridge | Footgear | Max HP +7%; AGI +3; Flee +8 |
 | Thunderbeak | Cloudbreak Ridge | Weapon | Damage against Water monsters +15%; Damage against Brute monsters +10%; ATK +15 |
 | Storm Eye (chase) | Cloudbreak Ridge | Headgear | DEX +3; INT +3; Ranged physical damage +10% |
+| Thunderhead Owl | Windscar Heights | Headgear | DEX +4; INT +3; Damage taken from Wind attacks -20%; Max SP +8%; Cast time -5% |
+| Squall Strider | Cloudbreak Ridge | Shield | DEF +2; Damage taken from Wind attacks -20%; Max HP +8%; Resistance to Stun +50% |
 | Frost Troll | Rimeholt | Shield | DEF +2; Damage taken from Water attacks -15%; Max HP +5% |
 | Hoarfrost Wraith | Rimeholt | Garment | Damage taken from Water attacks -15%; Damage taken from Demon monsters -10%; Flee +8; AGI +2 |
 | Rime Giant | Rimeholt | Armor | Max HP +8%; VIT +2; Damage taken from Water attacks -10% |

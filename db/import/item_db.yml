@@ -7886,6 +7886,39 @@ Body:
       bonus2 bSubEle,Ele_Dark,10;
       bonus bVit,3;
       bonus bMdef,5;
+  - Id: 32159
+    AegisName: Thunderhead_Owl_Card
+    Name: Thunderhead Owl Card
+    Type: Card
+    Buy: 17600
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bInt,3;
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bMaxSPrate,8;
+      bonus bCastrate,-5;
+  - Id: 32160
+    AegisName: Squall_Strider_Card
+    Name: Squall Strider Card
+    Type: Card
+    Buy: 17800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Wind,20;
+      bonus bMaxHPrate,8;
+      bonus2 bResEff,Eff_Stun,5000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

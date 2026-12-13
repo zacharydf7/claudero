@@ -908,7 +908,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Ridge's chase card; they cast Jupitel Thunder and can turn their targets to stone. The Storm Harpy, Thundergoat and
   Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
   in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and Stormglass Lenses, which Arrow
-  Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows.
+  Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows. A rare monster on each map respawns
+  slowly: the Thunderhead Owl on the Heights every 20 to 30 minutes and the Squall Strider on the Ridge every 30 to 50.
+  The Thunderhead Owl strikes with wind, casts Thunderstorm and calls Storm Harpies at half HP; the Squall Strider
+  strikes with wind, stuns and calls Cliffhoofs at half HP. Each has a card of its own.
 - Rimeholt (levels 89 to 93) keeps its Frost Trolls, Hoarfrost Wraiths and Rime Giants, whose cards are now their own,
   and has monsters of its own besides. Every monster in Rimeholt strikes with water. Frost Trolls cast Hammer Fall,
   Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast Frost Diver; the Wraiths also attack about half as often as

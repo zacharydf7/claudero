@@ -1989,3 +1989,5 @@
 32156#Slagforged#
 32157#Molten#
 32158#Courtly#
+32159#Thunderhead#
+32160#Squallborn#

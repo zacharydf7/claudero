@@ -1031,3 +1031,8 @@ Body:
   # The Pale Throne's rare monster (mob_db.yml).
   - Mob: A4_PALE_CHAMBERLAIN
     Sprite: DRACULA
+  # The rare monsters of Windscar Heights and Cloudbreak Ridge (mob_db.yml).
+  - Mob: A5_THUNDERHEAD_OWL
+    Sprite: OWL_DUKE
+  - Mob: A5_SQUALL_STRIDER
+    Sprite: HILL_WIND_1

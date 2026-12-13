@@ -33935,4 +33935,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32159] = {
+		unidentifiedDisplayName = "Thunderhead Owl Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "INT +3", "Damage taken from Wind attacks -20%", "Max SP +8%", "Cast time -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Thunderhead Owl Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "INT +3", "Damage taken from Wind attacks -20%", "Max SP +8%", "Cast time -5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32160] = {
+		unidentifiedDisplayName = "Squall Strider Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Wind attacks -20%", "Max HP +8%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Squall Strider Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Wind attacks -20%", "Max HP +8%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

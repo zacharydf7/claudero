@@ -98,6 +98,8 @@ a5_camp,88,237,4	script	To the Hall of the Slain#a5	2_BOARD1,{
 a5_fild01,0,0	monster	Storm Harpy	31034,35
 a5_fild01,0,0	monster	Thundergoat	31035,30
 a5_fild01,0,0	monster	Gale Spirit	31036,20
+// A rare one respawns slowly, every 20 to 30 minutes.
+a5_fild01,0,0	monster	Thunderhead Owl	31413,1,1200000,600000
 
 // Cloudbreak Ridge (88-90), with Stormwing every 30 to 40 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
 // cast Thunderstorm. The rarer Storm Eyes cast Jupitel Thunder and can turn their targets to stone.
@@ -106,6 +108,8 @@ a5_fild02,0,0	monster	Thunderbeak	31383,25
 a5_fild02,0,0	monster	Thundergoat	31035,12
 a5_fild02,0,0	monster	Gale Spirit	31036,10
 a5_fild02,0,0	monster	Storm Eye	31384,3
+// A rare one respawns slowly, every 30 to 50 minutes.
+a5_fild02,0,0	monster	Squall Strider	31414,1,1800000,1200000
 a5_fild02,0,0	monster	Stormwing	31052,1,1800000,600000
 
 // Wyrm's Roost (91-95), with the Elder Wyrm every 10 to 15 minutes in the second floor's great cave at its
