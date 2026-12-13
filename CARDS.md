@@ -775,6 +775,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Lantern Lad | Gallows Heath | Shield | Damage taken from Undead monsters -15%; DEF +3; VIT +2 |
 | Gallows Witch (chase) | Gallows Heath | Accessory | INT +4; MATK +5%; Shadow magic damage +15% |
 | Heath Nightmare (chase) | Gallows Heath | Footgear | AGI +4; FLEE +12; Max HP +5%; Attacks have a 10% chance to put the target to Sleep |
+| Gallows Shroud | Gallows Heath | Garment | Damage taken from Undead monsters -20%; Max HP +6%; Resistance to Curse and Blind +50% |
+| Barrow King | Gallows Heath | Weapon | STR +3; Damage against Undead monsters +25%; Damage against Shadow monsters +15%; Attacks have a 3% chance to Stun the target; Max HP +5% |
 | Veiled Mourner | Weeping Fields | Garment | Damage taken from Earth attacks -15%; Max HP +4%; FLEE +12 |
 | Weeping Widow | Weeping Fields | Headgear | Resistance to Curse and Blind +30%; Max SP +5%; INT +2 |
 | River Wraith | Weeping Fields | Armor | Max HP +6%; Damage taken from Undead monsters -10%; VIT +2 |

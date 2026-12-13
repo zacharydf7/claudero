@@ -19770,3 +19770,94 @@ Body:
       - Item: Greedwolf_Card
         Rate: 1
         StealProtected: true
+  # Gallows Heath's rare monsters (npc/custom/act4.txt). The Gallows Shroud curses, blinds and calls Hanged
+  # Men at half HP; the Barrow King stuns, strikes with shadow and calls Headless Knights at half HP
+  # (mob_skill_db.txt).
+  - Id: 31399
+    AegisName: A4_GALLOWS_SHROUD
+    Name: Gallows Shroud
+    Level: 75
+    Hp: 28500
+    BaseExp: 6270
+    JobExp: 6840
+    Attack: 840
+    Attack2: 1040
+    Defense: 40
+    MagicDefense: 50
+    Str: 60
+    Agi: 80
+    Vit: 50
+    Int: 90
+    Dex: 100
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 1000
+    DamageMotion: 672
+    Ai: 04
+    Drops:
+      - Item: Transparent_Cloth
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Silver_Robe_
+        Rate: 50
+      - Item: Lantern_Wick
+        Rate: 3000
+      - Item: Gallows_Shroud_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31400
+    AegisName: A4_BARROW_KING
+    Name: Barrow King
+    Level: 76
+    Hp: 30000
+    BaseExp: 6600
+    JobExp: 7200
+    Attack: 880
+    Attack2: 1080
+    Defense: 55
+    MagicDefense: 30
+    Str: 110
+    Agi: 40
+    Vit: 70
+    Int: 30
+    Dex: 90
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1500
+    AttackMotion: 576
+    ClientAttackMotion: 216
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Skel_Bone
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Cutlas_
+        Rate: 50
+      - Item: Hallowed_Earth
+        Rate: 3000
+      - Item: Barrow_King_Card
+        Rate: 1
+        StealProtected: true

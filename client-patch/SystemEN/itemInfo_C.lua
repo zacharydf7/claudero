@@ -32128,4 +32128,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32145] = {
+		unidentifiedDisplayName = "Gallows Shroud Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Undead monsters -20%", "Max HP +6%", "Resistance to Curse and Blind +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gallows Shroud Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Undead monsters -20%", "Max HP +6%", "Resistance to Curse and Blind +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32146] = {
+		unidentifiedDisplayName = "Barrow King Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Damage against Undead monsters +25%", "Damage against Shadow monsters +15%", "Attacks have a 3% chance to Stun the target", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Barrow King Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Damage against Undead monsters +25%", "Damage against Shadow monsters +15%", "Attacks have a 3% chance to Stun the target", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

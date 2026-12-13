@@ -996,3 +996,8 @@ Body:
     Sprite: ARCHANGELING
   - Mob: A5_GREEDWOLF
     Sprite: ATROCE
+  # Gallows Heath's rare monsters (mob_db.yml).
+  - Mob: A4_GALLOWS_SHROUD
+    Sprite: WHISPER_BOSS
+  - Mob: A4_BARROW_KING
+    Sprite: SKELETON_GENERAL

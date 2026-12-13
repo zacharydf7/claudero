@@ -758,7 +758,9 @@ to the next, so a new player always knows where to go and never has to look up a
   cards. The Gallows Trees now hold their prey in place and curse, and the Headless Knights stun and strike with
   shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set. The heath's monsters also
   drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
-  Arrows and 25 Steel Arrows.
+  Arrows and 25 Steel Arrows. Two rare monsters respawn slowly: the Gallows Shroud every 20 to 30 minutes and the
+  Barrow King every 30 to 50. The Gallows Shroud curses, blinds and calls Hanged Men at half HP, and the Barrow King
+  stuns, strikes with shadow and calls Headless Knights at half HP. Each has a card of its own.
 - The Weeping Fields (levels 75 to 78) have monsters of their own beside the Veiled Mourners and Headless Knights, each
   with a card: Weeping Widows that curse and slow, River Wraiths that strike with water and drain blood, Grief Willows
   that hold their prey in place and blind, and Mire Pilgrims that poison and stun. Ladies of Sorrows, which silence and

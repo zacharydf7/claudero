@@ -138,6 +138,9 @@ a4_fild01,0,0	monster	Headless Knight	31023,12
 a4_fild01,0,0	monster	Gallows Witch	31344,3
 a4_fild01,0,0	monster	Heath Nightmare	31345,3
 a4_fild01,0,0	monster	Headless Rider	31030,1,1800000,600000
+// Two rare ones respawn slowly: the Gallows Shroud every 20 to 30 minutes and the Barrow King every 30 to 50.
+a4_fild01,0,0	monster	Gallows Shroud	31399,1,1200000,600000
+a4_fild01,0,0	monster	Barrow King	31400,1,1800000,1200000
 
 // Weeping Fields (75-78). Veiled Mourners silence and strike with shadow, Weeping Widows curse and slow,
 // River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and
