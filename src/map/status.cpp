@@ -10525,54 +10525,6 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 			if( bl->type != BL_MER )
 				return false; // Stats only for Mercenaries
 			break;
-		case SC_STRFOOD:
-			if (sc->getSCE(SC_FOOD_STR_CASH) && sc->getSCE(SC_FOOD_STR_CASH)->val1 > val1)
-				return false;
-			break;
-		case SC_AGIFOOD:
-			if (sc->getSCE(SC_FOOD_AGI_CASH) && sc->getSCE(SC_FOOD_AGI_CASH)->val1 > val1)
-				return false;
-			break;
-		case SC_VITFOOD:
-			if (sc->getSCE(SC_FOOD_VIT_CASH) && sc->getSCE(SC_FOOD_VIT_CASH)->val1 > val1)
-				return false;
-			break;
-		case SC_INTFOOD:
-			if (sc->getSCE(SC_FOOD_INT_CASH) && sc->getSCE(SC_FOOD_INT_CASH)->val1 > val1)
-				return false;
-			break;
-		case SC_DEXFOOD:
-			if (sc->getSCE(SC_FOOD_DEX_CASH) && sc->getSCE(SC_FOOD_DEX_CASH)->val1 > val1)
-				return false;
-			break;
-		case SC_LUKFOOD:
-			if (sc->getSCE(SC_FOOD_LUK_CASH) && sc->getSCE(SC_FOOD_LUK_CASH)->val1 > val1)
-				return false;
-			break;
-		case SC_FOOD_STR_CASH:
-			if (sc->getSCE(SC_STRFOOD) && sc->getSCE(SC_STRFOOD)->val1 > val1)
-				return false;
-			break;
-		case SC_FOOD_AGI_CASH:
-			if (sc->getSCE(SC_AGIFOOD) && sc->getSCE(SC_AGIFOOD)->val1 > val1)
-				return false;
-			break;
-		case SC_FOOD_VIT_CASH:
-			if (sc->getSCE(SC_VITFOOD) && sc->getSCE(SC_VITFOOD)->val1 > val1)
-				return false;
-			break;
-		case SC_FOOD_INT_CASH:
-			if (sc->getSCE(SC_INTFOOD) && sc->getSCE(SC_INTFOOD)->val1 > val1)
-				return false;
-			break;
-		case SC_FOOD_DEX_CASH:
-			if (sc->getSCE(SC_DEXFOOD) && sc->getSCE(SC_DEXFOOD)->val1 > val1)
-				return false;
-			break;
-		case SC_FOOD_LUK_CASH:
-			if (sc->getSCE(SC_LUKFOOD) && sc->getSCE(SC_LUKFOOD)->val1 > val1)
-				return false;
-			break;
 		case SC_CAMOUFLAGE:
 			if( sd && pc_checkskill(sd, RA_CAMOUFLAGE) < 3 && !skill_check_camouflage(bl,nullptr) )
 				return false;

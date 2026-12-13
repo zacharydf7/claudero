@@ -538,7 +538,7 @@ Body:
         Price: 75
       - Item: Socket_Shard
         Price: 15
-  # Boosts, 30 minutes each
+  # Boosts (30 minutes each) and other consumables
   - Tab: Consumables
     Items:
       - Item: Battle_Manual
@@ -549,3 +549,39 @@ Body:
         Price: 25
       - Item: Insurance
         Price: 10
+      - Item: Max_Weight_Up_Scroll
+        Price: 30
+      - Item: Str_Dish10_
+        Price: 8
+      - Item: Agi_Dish10_
+        Price: 8
+      - Item: Vit_Dish10_
+        Price: 8
+      - Item: Int_Dish10_
+        Price: 8
+      - Item: Dex_Dish10_
+        Price: 8
+      - Item: Luk_Dish10_
+        Price: 8
+      - Item: Token_Of_Siegfried
+        Price: 10
+      - Item: Giant_Fly_Wing
+        Price: 2
+      - Item: Kafra_Card
+        Price: 2
+      - Item: Neuralizer
+        Price: 30
+      - Item: Speed_Up_Potion
+        Price: 3
+      - Item: Resist_Fire
+        Price: 2
+      - Item: Resist_Water
+        Price: 2
+      - Item: Resist_Earth
+        Price: 2
+      - Item: Resist_Wind
+        Price: 2
+      - Item: Inc_Agi_10_Scroll
+        Price: 2
+      - Item: Blessing_10_Scroll
+        Price: 2

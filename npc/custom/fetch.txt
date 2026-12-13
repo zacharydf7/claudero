@@ -1,7 +1,8 @@
 //===== Fetch helpers ========================================
 //= Fetch quests, recipe NPCs and a few trades (DESIGN.md lists them) count the player's Kafra storage as well as the
 //= inventory, so players don't have to carry materials around. Every new hand-in should use these. They load before
-//= the scripts that call them, so they can be called by name. Closing storage refreshes quest marks
+//= the other scripts in npc/custom, so those can call them by name; npc/other/gympass.txt loads earlier and uses
+//= callfunc. Closing storage refreshes quest marks
 //= (clif_parse_CloseKafra in src/map/clif.cpp).
 //============================================================
 

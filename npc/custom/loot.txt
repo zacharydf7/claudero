@@ -163,14 +163,14 @@ S_Roll:
 	// The map server leaves exclusive uniques on the monster's own drop list (db/import/mob_db.yml) to this script
 	// ($@ScriptDrop in mob.cpp), so they drop with their bonuses rolled and are announced like the tier rolls. Their
 	// chance is the list's, raised by Item Find, the bestiary's drop bonus for the monster and the other drop bonuses
-	// mob_getdroprate adds: a Camp Cook meal or Bubble Gum (SC_ITEMBOOST), the Shrine of Plenty's blessing
+	// mob_getdroprate adds: Bubble Gum (SC_ITEMBOOST), a Camp Cook meal (SC_CAMP_DROP), the Shrine of Plenty's blessing
 	// (SC_PERIOD_RECEIVEITEM_2ND) and the Witching Hour (MF_DROPBONUS). @setdroprate uses SC_ITEMBOOST too, and .@boost
 	// already counts its rate, so the status is ignored while @setdroprate is on. Monsters spawned with a kill event of
 	// their own, such as quest waves, still drop them unrolled through the map server.
 	getmobdrops(.@mob);
 	.@bestdrop = $@BestDrop[callfunc("F_BestTier", .@mob, #BestKill[.@mob])];
-	.@dropbonus = (QADropRate > 1 ? 0 : getstatus(SC_ITEMBOOST, 1)) + getstatus(SC_PERIOD_RECEIVEITEM_2ND, 1)
-		+ getmapflag(strcharinfo(3), MF_DROPBONUS);
+	.@dropbonus = (QADropRate > 1 ? 0 : getstatus(SC_ITEMBOOST, 1)) + getstatus(SC_CAMP_DROP, 1)
+		+ getstatus(SC_PERIOD_RECEIVEITEM_2ND, 1) + getmapflag(strcharinfo(3), MF_DROPBONUS);
 	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
 		.@unique = $@MobDrop_item[.@d];
 		.@chance = $@MobDrop_rate[.@d] * .@boost / 100 * (100 + .@itemfind + .@bestdrop + .@dropbonus) / 100;

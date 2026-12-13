@@ -67,7 +67,9 @@ function	script	F_CashReset	{
 		resetskill;
 		sc_end SC_ALL;
 		if (countitem(12213)) delitem 12213,1;
-	}
+	} else
+		dispbottom "A Neuralizer works only on a character past Novice carrying and wearing nothing (0 weight), with"
+			+ " no cart, falcon or mount.";
 	return;
 }
 

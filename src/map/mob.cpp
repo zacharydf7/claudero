@@ -3101,6 +3101,8 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 				drop_rate_bonus += sd->sc.getSCE(SC_ITEMBOOST)->val1;
 			if (sd->sc.getSCE(SC_PERIOD_RECEIVEITEM_2ND))
 				drop_rate_bonus += sd->sc.getSCE(SC_PERIOD_RECEIVEITEM_2ND)->val1;
+			if (sd->sc.getSCE(SC_CAMP_DROP))
+				drop_rate_bonus += sd->sc.getSCE(SC_CAMP_DROP)->val1;
 
 			int32 cap;
 
