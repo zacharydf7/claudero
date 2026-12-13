@@ -20,10 +20,14 @@
 //=   monsters.
 //= - The boss (db/import/mob_db.yml): kill it. It calls monsters at 70% and 40% and speeds up below 25%.
 //= The run starts when a player tells the guide to begin. Monster counts, and the boss's HP, grow by half for each
-//= player beyond the first who is inside when the run starts, up to six players. A clear opens a chest at the entrance
-//= that each player inside can open once: modest EXP, zeny, potions and Shard Dust with a chance at gear, plus a bonus
-//= roll on each character's first three clears a day in each act (A<act>DeepDay, A<act>DeepClears): gear with more
-//= bonuses and a chance at a Turmoil or Socket Shard.
+//= player beyond the first who is inside when the run starts, up to six players. A clear brings out a chest where the
+//= run was won: beside the ward, the last brazier lit, or the player who handed in the last relic or killed the boss.
+//= Each player inside can open it once for modest EXP, zeny, potions and Shard Dust with a chance at gear, plus a
+//= bonus roll on each character's first three clears a day in each act (A<act>DeepDay, A<act>DeepClears): gear with
+//= more bonuses and a chance at a Turmoil or Socket Shard. Opening it sends the player back to camp.
+//= When a run starts, the mini-map of everyone inside marks its objective: the ward, the relics still to dig, the
+//= braziers still to light or the boss's lair. Talking to the guide during the run sends the marks again, for anyone
+//= who came in later or relogged.
 //============================================================
 
 // F_DeepBonusLeft <act>: how many of today's bonus rolls the character has left in the act's instance.
@@ -105,6 +109,8 @@ function	script	F_DeepSetup	{
 	'WaveTime = 100;
 	'RelicTime = 600;
 	'RitualTime = 720;
+	// Each act's 'ExitX and 'ExitY are where the chest sends a player after their share: the camp cell that the act's
+	// exit warp (end of file) leads to. Keep the two the same.
 	switch ('Act) {
 	case 1:
 		'GuideShort$ = "Rook";
@@ -115,6 +121,8 @@ function	script	F_DeepSetup	{
 		'BossId = 31083;	// Rootmother
 		'BossX = 177;
 		'BossY = 24;
+		'ExitX = 48;
+		'ExitY = 126;
 		// The Moonlit Hollows' aggressive monsters (Fen Drake, Ink Squid, Mire Kappa and Gloom Eel), and a Mantis
 		setarray 'Mobs, 31007, 31009, 31010, 31164, 1139;
 		// Two kinds per wave: Gloom Eels and Mire Kappas, Ink Squids and Smokies, Fen Drakes and Mantises, Mire Kappas
@@ -130,7 +138,8 @@ function	script	F_DeepSetup	{
 			"The Rootmother has grown fat on the den's rot. She waits in the far southeast cavern. Cut her down.";
 		'Wrong$ = "wakes the swamp";
 		'WardLost$ = "The wave broke through the ward.";
-		'Done$ = "Well done. The chest by the entrance is yours, and the rope behind me goes back up.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
+			"The rope behind me goes back up too.";
 		'Retry$ = "Take the rope back up, and the Old Delver will send you down again.";
 		'WardText$ = "Old runes flicker on the stone. Keep the waves off it.";
 		'RelicNoun$ = "relic";
@@ -155,6 +164,8 @@ function	script	F_DeepSetup	{
 		'BossId = 31396;	// Tomb Lord
 		'BossX = 210;
 		'BossY = 200;
+		'ExitX = 346;
+		'ExitY = 206;
 		// The Valley of Kings' tomb monsters: Tomb Legionnaire, Bone Archer, Burial Doll, Tomb Wraith and Tomb Charger
 		setarray 'Mobs, 31231, 31232, 31233, 31235, 31236;
 		// Two kinds per wave: Legionnaires and Bone Archers, Burial Dolls and Tomb Wraiths, Tomb Chargers and Bone
@@ -170,7 +181,8 @@ function	script	F_DeepSetup	{
 			"The Tomb Lord has woken in the far northeast hall. Send him back to his rest.";
 		'Wrong$ = "wakes the dead";
 		'WardLost$ = "The wave broke the sun seal.";
-		'Done$ = "Well done. The chest by the entrance is yours, and the stair behind me goes back up.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
+			"The stair behind me goes back up too.";
 		'Retry$ = "Climb the stair back up, and the Tomb Digger will let you down again.";
 		'WardText$ = "Sunlight still glows in the old seal. Keep the dead off it.";
 		'RelicNoun$ = "canopic jar";
@@ -195,6 +207,8 @@ function	script	F_DeepSetup	{
 		'BossId = 31397;	// Reef Horror
 		'BossX = 230;
 		'BossY = 200;
+		'ExitX = 170;
+		'ExitY = 95;
 		// Smugglers' Cove's and the Drowned Isle's sea monsters: Drowned Pirate, Grotto Pike, Bonefin, Brine Whelp and
 		// Drowned Gunner
 		setarray 'Mobs, 31016, 31315, 31320, 31322, 31323;
@@ -212,7 +226,8 @@ function	script	F_DeepSetup	{
 			"The Reef Horror nests in the far northeast cave. Kill it before it grows.";
 		'Wrong$ = "stirs the deep";
 		'WardLost$ = "The wave swamped the tide shrine.";
-		'Done$ = "Well done. The chest by the entrance is yours, and the way behind me goes back up.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
+			"The way behind me goes back up too.";
 		'Retry$ = "Swim back up, and the Pearl Diver will take you down again.";
 		'WardText$ = "Seawater hums around the shrine. Keep the drowned off it.";
 		'RelicNoun$ = "black pearl";
@@ -237,6 +252,8 @@ function	script	F_DeepSetup	{
 		'BossId = 31395;	// Head Jailer
 		'BossX = 175;
 		'BossY = 155;
+		'ExitX = 214;
+		'ExitY = 188;
 		// The Ashen Cathedral's and the Damned City's undead and hounds: Damned Sellsword, Flagellant, Relic Keeper,
 		// Charred Monk and Gate Hound
 		setarray 'Mobs, 31366, 31361, 31363, 31359, 31367;
@@ -254,7 +271,8 @@ function	script	F_DeepSetup	{
 			"The Head Jailer still walks his rounds in the far northeast cells. Put him down for good.";
 		'Wrong$ = "wakes the condemned";
 		'WardLost$ = "The wave put out the lantern.";
-		'Done$ = "Well done. The chest by the entrance is yours, and the stair behind me goes back up.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
+			"The stair behind me goes back up too.";
 		'Retry$ = "Climb the stair back up, and the Turnkey will let you down again.";
 		'WardText$ = "The lantern gutters in the cold. Keep the dead off it.";
 		'RelicNoun$ = "key ring";
@@ -279,6 +297,8 @@ function	script	F_DeepSetup	{
 		'BossId = 31398;	// Hoardmother
 		'BossX = 45;
 		'BossY = 100;
+		'ExitX = 115;
+		'ExitY = 154;
 		// The Wyrm's Roost's monsters: Roost Drake, Venom Wyrm, Roost Wyrmling and Goldscale Drake
 		setarray 'Mobs, 31040, 31041, 31389, 31390;
 		// Two kinds per wave: Wyrmlings and Roost Drakes, Venom Wyrms and Wyrmlings, Goldscale Drakes and Roost
@@ -294,7 +314,8 @@ function	script	F_DeepSetup	{
 			"The Hoardmother sleeps on her gold in the far west cavern. Kill her.";
 		'Wrong$ = "wakes the wyrms";
 		'WardLost$ = "The wave broke the rune ward.";
-		'Done$ = "Well done. The chest by the entrance is yours, and the climb behind me goes back up.";
+		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
+			"The climb behind me goes back up too.";
 		'Retry$ = "Climb back up, and the Wyrm Hunter will lead you in again.";
 		'WardText$ = "Runes glow on the ward stone. Keep the wyrms off it.";
 		'RelicNoun$ = "dragon egg";
@@ -341,12 +362,14 @@ function	script	F_DeepSetup	{
 			'Carry[.@cid] = 0;
 			if ('RelicsBack >= 'RelicCount) {
 				close2;
-				callsub S_Clear;
+				getmapxy(.@m$, .@x, .@y, BL_PC);
+				callsub S_Clear, .@x, .@y;
 				end;
 			}
 			close;
 		}
 		callsub S_Brief;
+		callsub S_Mark;
 		close;
 	case 2:
 		mes 'Done$;
@@ -396,6 +419,7 @@ S_Start:
 			.@pick[.@i] = .@pick[.@j];
 			.@pick[.@j] = .@k;
 			.@n$ = instance_npcname('Relic$ + .@pick[.@i]);
+			'Picked['Act * 10 + .@pick[.@i]] = 1;
 			enablenpc .@n$;
 			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
 			callfunc "F_DeepSpawn", .@x, .@y, 3;
@@ -425,7 +449,41 @@ S_Start:
 		'EndTime = 0;
 	}
 	instance_announce 0, strnpcinfo(1) + ": Go! " + 'Goal$['Obj], bc_map, "0xFFFF00";
+	callsub S_Mark;
 	initnpctimer;
+	return;
+
+// S_Mark: marks the run's objective on the mini-map of everyone inside. The relics and braziers mark themselves, so
+// that each can take its own mark away (a mark belongs to the NPC that made it).
+S_Mark:
+	.@map$ = instance_mapname('Map$);
+	switch ('Obj) {
+	case 0:
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+		viewpointmap .@map$, 1, .@x, .@y, 1, 0x00FF00;
+		break;
+	case 1:
+		for (.@i = 0; .@i < 10; .@i++)
+			if ('Picked['Act * 10 + .@i] && !'Dug['Act * 10 + .@i])
+				donpcevent instance_npcname('Relic$ + .@i) + "::OnMark";
+		break;
+	case 2:
+		for (.@i = 0; .@i < 4; .@i++)
+			if (!'Lit[.@i])
+				donpcevent instance_npcname('Brazier$ + .@i) + "::OnMark";
+		break;
+	default:
+		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
+	}
+	return;
+
+// S_Unmark: takes the run's marks off the mini-map.
+S_Unmark:
+	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
+	for (.@i = 0; .@i < 10; .@i++)
+		donpcevent instance_npcname('Relic$ + .@i) + "::OnUnmark";
+	for (.@i = 0; .@i < 4; .@i++)
+		donpcevent instance_npcname('Brazier$ + .@i) + "::OnUnmark";
 	return;
 
 // S_Wave: sends the next wave at the ward.
@@ -442,12 +500,27 @@ S_Wave:
 		"0xFFFF00";
 	return;
 
-// S_Clear: the run is won.
+// S_Clear <x>, <y>: the run is won, and the chest moves to the first open cell beside that spot (it stays by the
+// entrance if none is open).
 S_Clear:
 	stopnpctimer;
 	'State = 2;
-	enablenpc instance_npcname('Chest$);
-	instance_announce 0, strnpcinfo(1) + ": Done! Each of you can take a share from the chest by the entrance.",
+	callsub S_Unmark;
+	.@map$ = instance_mapname('Map$);
+	killmonster .@map$, "All";
+	.@chest$ = instance_npcname('Chest$);
+	setarray .@dx, 2, -2, 0, 0, 2, -2, 2, -2, 0;
+	setarray .@dy, 0, 0, 2, -2, 2, 2, -2, -2, 0;
+	for (.@i = 0; .@i < getarraysize(.@dx); .@i++) {
+		.@x = getarg(0) + .@dx[.@i];
+		.@y = getarg(1) + .@dy[.@i];
+		if (checkcell(.@map$, .@x, .@y, cell_chkpass)) {
+			movenpc .@chest$, .@x, .@y;
+			break;
+		}
+	}
+	enablenpc .@chest$;
+	instance_announce 0, strnpcinfo(1) + ": Done! Each of you can take a share from the chest that just appeared.",
 		bc_map, "0x00FF00";
 	return;
 
@@ -455,6 +528,7 @@ S_Clear:
 S_Fail:
 	stopnpctimer;
 	'State = 3;
+	callsub S_Unmark;
 	killmonster instance_mapname('Map$), "All";
 	instance_announce 0, strnpcinfo(1) + ": " + getarg(0) + " " + 'Retry$, bc_map, "0xFF6666";
 	return;
@@ -465,23 +539,31 @@ OnRunMobDead:
 	if ('Obj == 0) {
 		if (mobcount(instance_mapname('Map$), strnpcinfo(3) + "::OnRunMobDead"))
 			end;
-		if ('Wave < 4)
+		if ('Wave < 4) {
 			callsub S_Wave;
-		else
-			callsub S_Clear;
+			end;
+		}
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+		callsub S_Clear, .@x, .@y;
 		end;
 	}
 	// Only the boss carries this event in its run. Its kill counts for the bestiary and the Guild Hall's trophy room.
 	if ('Obj == 3) {
-		if (playerattached())
+		.@x = 'BossX;
+		.@y = 'BossY;
+		if (playerattached()) {
 			callfunc "F_BestKill", killedrid;
-		callsub S_Clear;
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+		}
+		callsub S_Clear, .@x, .@y;
 	}
 	end;
 
 OnRitualDone:
-	if ('State == 1)
-		callsub S_Clear;
+	if ('State == 1) {
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Brazier$ + 'Order[3]));
+		callsub S_Clear, .@x, .@y;
+	}
 	end;
 
 // Every 2 seconds while a run is on: its time limit, and the boss's calls and rage.
@@ -561,8 +643,18 @@ OnInstanceInit:
 	'Carry[.@cid]++;
 	.@n = 'Carry[.@cid];
 	disablenpc instance_npcname(strnpcinfo(0));
+	donpcevent strnpcinfo(3) + "::OnUnmark";
 	dispbottom "You're carrying " + .@n + " " + 'RelicNoun$ + (.@n > 1 ? "s" : "") + ". Bring " +
 		(.@n > 1 ? "them" : "it") + " to " + 'GuideShort$ + ".";
+	end;
+
+OnMark:
+	getmapxy(.@m$, .@x, .@y, BL_NPC);
+	viewpointmap .@m$, 1, .@x, .@y, 1, 0xFFFF00;
+	end;
+
+OnUnmark:
+	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
 	end;
 
 OnInstanceInit:
@@ -595,6 +687,7 @@ OnInstanceInit:
 	}
 	'Lit[.@rune] = 1;
 	'Step++;
+	donpcevent strnpcinfo(3) + "::OnUnmark";
 	setnpcdisplay instance_npcname(strnpcinfo(0)), 4_BONFIRE;
 	if ('Step < 4) {
 		instance_announce 0, "The " + .@name$ + " " + 'BrazierNoun$ + " blazes. " + (4 - 'Step) + " to go.", bc_map,
@@ -604,12 +697,22 @@ OnInstanceInit:
 	donpcevent 'Guide$ + "::OnRitualDone";
 	end;
 
+OnMark:
+	getmapxy(.@m$, .@x, .@y, BL_NPC);
+	viewpointmap .@m$, 1, .@x, .@y, 1, 0xFF8800;
+	end;
+
+OnUnmark:
+	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
+	end;
+
 OnInstanceInit:
 	disablenpc instance_npcname(strnpcinfo(0));
 	end;
 }
 
-// The chest, opened by a clear. Each player inside takes one share ('Got, by character ID).
+// The chest, opened by a clear. Each player inside takes one share ('Got, by character ID), and is then sent back to
+// camp.
 -	script	DeepChest	-1,{
 	if ('State != 2)
 		end;
@@ -646,7 +749,12 @@ OnInstanceInit:
 		if (rand(100) < 5)
 			getitem 60008, 1;	// Socket Shard
 	}
-	close;
+	mes "^0000FFYou'll be back in camp in a moment.^000000";
+	close2;
+	sleep2 3000;
+	if (strcharinfo(3) == instance_mapname('Map$))
+		warp "a" + 'Act + "_camp", 'ExitX, 'ExitY;
+	end;
 
 OnInstanceInit:
 	disablenpc instance_npcname(strnpcinfo(0));
