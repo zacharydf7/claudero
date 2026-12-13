@@ -353,9 +353,10 @@ function	script	F_QuestReward	{
 	return;
 }
 
-// F_QuestRoom: whether the attached player has a free slot and room for the weight of the heaviest unique or set item.
-// An item that doesn't fit is lost, and with it the account's one F_QuestReward for that quest, so the quest givers
-// won't take a finished quest until there's room.
+// F_QuestRoom {<heaviest>}: whether the attached player has a free slot and room for the weight of the heaviest unique
+// or set item, or with <heaviest> true, that item's ID, for a check of several items at once. An item that doesn't
+// fit is lost, and with it the account's one F_QuestReward for that quest, so the quest givers won't take a finished
+// quest until there's room.
 function	script	F_QuestRoom	{
 	// Looping over every unique and set item takes more jumps than one script run allows.
 	freeloop(1);
@@ -375,6 +376,8 @@ function	script	F_QuestRoom	{
 			}
 		}
 	}
+	if (getarg(0, 0))
+		return .@heaviest;
 	return checkweight(.@heaviest, 1);
 }
 

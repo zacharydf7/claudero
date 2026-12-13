@@ -19,8 +19,9 @@
 //= Crypt Warden (Scholar, Moonlit Hollows F3)
 //============================================================
 
-// F_SideGear <bonuses>: gives the attached player a random piece of gear of its level's tier (the loot table's, in
-// loot.txt) that its job can wear, unidentified, with <bonuses> random bonuses.
+// F_SideGear <bonuses>{, <heaviest>}: gives the attached player a random piece of gear of its level's tier (the loot
+// table's, in loot.txt) that its job can wear, unidentified, with <bonuses> random bonuses. With <heaviest> true, it
+// gives nothing and returns the heaviest piece it could give, for a room check.
 function	script	F_SideGear	{
 	// Checking every base item of a tier can take more jumps than one script run allows.
 	freeloop(1);
@@ -31,9 +32,16 @@ function	script	F_SideGear	{
 	.@count = getelementofarray(getvariableofnpc(.TierCount, "Loot"), .@tier);
 	for (.@i = .@first; .@i < .@first + .@count; .@i++) {
 		.@base = getelementofarray(getvariableofnpc(.TierBases, "Loot"), .@i);
-		if (canwear(.@base))
-			.@pool[getarraysize(.@pool)] = .@base;
+		if (!canwear(.@base))
+			continue;
+		.@pool[getarraysize(.@pool)] = .@base;
+		if (getiteminfo(.@base, ITEMINFO_WEIGHT) > .@weight) {
+			.@weight = getiteminfo(.@base, ITEMINFO_WEIGHT);
+			.@heaviest = .@base;
+		}
 	}
+	if (getarg(1, 0))
+		return .@heaviest;
 	.@item = .@pool[rand(getarraysize(.@pool))];
 	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0);
 	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;

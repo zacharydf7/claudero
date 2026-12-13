@@ -467,9 +467,11 @@ to the next, so a new player always knows where to go and never has to look up a
   the relics still to dig, the next brazier to light or the boss's lair (talking to the guide sends the marks again
   after a relog). Monster counts and the boss's HP grow with the party, and a wave comes at the ward a pack at a time
   (three monsters for one player), so a player alone isn't swarmed. A clear brings out a chest where the run was won,
-  and each player's share is modest, about what the same time in the fields would pay. Taking it sends the player
-  back to camp. Each character's first three clears a day in each act add a bonus roll with better gear and a
-  chance at a Turmoil or Socket Shard. There's no lockout.
+  and each player's share grows with the act (#79): Shard Dust (3-6 per act number) and Awakening Shards (one per
+  act number), the act's Tempering Stone and a 50% chance at gear. Taking it sends the player back to camp. Each
+  character's first three clears a day in each act add a bonus roll: gear with 2 to 4 bonuses, Growth Shards,
+  chances at Ascension, Turmoil, Socket and Radiant Shards that rise with the act, and a 1-5% chance at a unique
+  of the character's tier. There's no lockout.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes an Elunium or Oridecon. Later cooks add one dish each (#64): HIT, FLEE and

@@ -23,9 +23,11 @@
 //= The run starts when a player tells the guide to begin. Monster counts, and the boss's HP, grow by half for each
 //= player beyond the first who is inside when the run starts, up to six players. A clear brings out a chest where the
 //= run was won: beside the ward, the last brazier lit, or the player who handed in the last relic or killed the boss.
-//= Each player inside can open it once for modest EXP, zeny, potions and Shard Dust with a chance at gear, plus a
-//= bonus roll on each character's first three clears a day in each act (A<act>DeepDay, A<act>DeepClears): gear with
-//= more bonuses and a chance at a Turmoil or Socket Shard. Opening it sends the player back to camp.
+//= Each player inside can open it once for EXP, zeny and potions, Shard Dust and Awakening Shards that grow with the
+//= act, the act's Tempering Stone and a 50% chance at gear. Each character's first three clears a day in each
+//= act (A<act>DeepDay, A<act>DeepClears) add a bonus roll: gear with more bonuses, Growth Shards, chances at
+//= Ascension, Turmoil, Socket and Radiant Shards, and a small chance at a unique of the character's tier. Opening
+//= it sends the player back to camp.
 //= When a run starts, the mini-map of everyone inside marks its objective: the ward, the relics still to dig, the
 //= next brazier to light or the boss's lair. Talking to the guide during the run sends the marks again, for anyone
 //= who came in later or relogged.
@@ -767,7 +769,11 @@ OnInstanceInit:
 		mes "You've taken your share.";
 		close;
 	}
-	if (!callfunc("F_QuestRoom")) {
+	.@stone = getelementofarray(getvariableofnpc(.RefineStones, "Loot"), 'Act - 1);	// the act's Tempering Stone
+	// Room for the most the chest can give at once: the heaviest unique, two of the heaviest gear it could roll, the
+	// potions and the largest stacks
+	if (!checkweight(callfunc("F_QuestRoom", true), 1, callfunc("F_SideGear", 0, true), 2, 'RewardPotion, 3, 60006, 30,
+		60001, 5, 60002, 5, 60003, 1, 60004, 1, 60005, 1, 60008, 1, .@stone, 1)) {
 		mes "You're carrying too much to take your share. Make some room and come back.";
 		close;
 	}
@@ -783,17 +789,35 @@ OnInstanceInit:
 	getexp 'RewardExp, 'RewardJobExp;
 	Zeny += 'RewardZeny;
 	getitem 'RewardPotion, 3;
-	getitem 60006, 1;	// Shard Dust
-	if (rand(100) < 25)
+	// Shard Dust and Awakening Shards grow with the act, and the stone is the act's own (#79).
+	getitem 60006, rand(3, 6) * 'Act;	// Shard Dust
+	getitem 60001, 'Act;	// Awakening Shard
+	getitem .@stone, 1;
+	if (rand(100) < 50)
 		callfunc "F_SideGear", 1;
 	if (.@bonus) {
 		mes "^0000FFToday's bonus:^000000 a better find at the bottom of the chest.";
-		callfunc "F_SideGear", 2;
-		getitem 60001, 1;	// Awakening Shard
-		if (rand(100) < 10)
+		callfunc "F_SideGear", 2 + ('Act >= 3) + ('Act >= 5);
+		getitem 60002, 'Act;	// Growth Shard
+		if (rand(100) < 10 * 'Act)
+			getitem 60003, 1;	// Ascension Shard
+		if (rand(100) < 10 + 5 * 'Act)
 			getitem 60004, 1;	// Turmoil Shard
-		if (rand(100) < 5)
+		if (rand(100) < 5 + 2 * 'Act)
 			getitem 60008, 1;	// Socket Shard
+		if (rand(100) < 2 * 'Act)
+			getitem 60005, 1;	// Radiant Shard
+		// A unique of the character's own tier, as Map Star chests give (stars.txt)
+		if (rand(100) < 'Act) {
+			.@tier = 1;
+			while (.@tier < 4 && BaseLevel >= getelementofarray(getvariableofnpc(.ChaseTierLevel, "Loot"), .@tier + 1))
+				.@tier++;
+			.@item = callfunc("F_ChaseItem", .@tier, BaseLevel, false);
+			if (.@item) {
+				callfunc "F_GetUnique", .@item;
+				callfunc "F_ChaseFound", .@item, .@tier, false;
+			}
+		}
 	}
 	mes "^0000FFYou'll be back in camp in a moment.^000000";
 	close2;
