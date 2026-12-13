@@ -40,22 +40,25 @@ OnTalk:
 		close;
 	}
 
+	// .@listed counts the entries: appending at getarraysize(.@pick) would lose the first item in the inventory list,
+	// since an element set to 0 isn't stored and the next entry would take its place.
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@w = callsub(S_Match, .@i);
 		if (.@w < 0)
 			continue;
-		.@pick[getarraysize(.@pick)] = .@i;
+		.@pick[.@listed] = .@i;
+		.@listed++;
 		.@menu$ += getitemname(.Words[.@w]) + " from your " + getitemname(@inventorylist_id[.@i]) + ":";
 	}
-	if (getarraysize(.@pick) == 0) {
+	if (.@listed == 0) {
 		mes "[Artisan]";
 		mes "Nothing you're carrying matches a recipe.";
 		mes "The item has to be plain, of the right kind, with the cards in order from its first slot.";
 		close;
 	}
 	.@choice = select(.@menu$ + "Never mind") - 1;
-	if (.@choice == getarraysize(.@pick))
+	if (.@choice == .@listed)
 		close;
 	.@id = @inventorylist_id[.@pick[.@choice]];
 	.@idx = @inventorylist_idx[.@pick[.@choice]];

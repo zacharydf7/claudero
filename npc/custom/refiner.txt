@@ -107,6 +107,8 @@ L_Pick:
 	.@max = .Max;
 	if (.@ws)
 		.@max = min(.Max, getskilllv("WS_WEAPONREFINE"));
+	// .@listed counts the entries: appending at getarraysize(.@parts) would lose EQI_ACC_L, which is 0, since an
+	// element set to 0 isn't stored and the next entry would take its place.
 	.@worn = callfunc("F_WornParts", .@slots);
 	for (.@i = 0; .@i < .@worn; .@i++) {
 		.@s = .@slots[.@i];
@@ -114,10 +116,11 @@ L_Pick:
 			if (getiteminfo(getequipid(.@s), ITEMINFO_TYPE) != IT_WEAPON)
 				continue;
 		}
-		.@parts[getarraysize(.@parts)] = .@s;
+		.@parts[.@listed] = .@s;
+		.@listed++;
 		.@menu$ += "+" + getequiprefinerycnt(.@s) + " " + getitemname(getequipid(.@s)) + ":";
 	}
-	if (!getarraysize(.@parts)) {
+	if (.@listed == 0) {
 		mes .@npc$;
 		mes "Put on what you want refined" + (.@ws ? ": Weapon Refine only works on a weapon you're holding." : ".");
 		close;
@@ -126,7 +129,7 @@ L_Pick:
 	mes "Which one?";
 	next;
 	.@pick = select(.@menu$ + "Never mind") - 1;
-	if (.@pick == getarraysize(.@parts))
+	if (.@pick == .@listed)
 		close;
 	.@part = .@parts[.@pick];
 	.@id = getequipid(.@part);
