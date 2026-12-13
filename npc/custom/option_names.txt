@@ -139,6 +139,13 @@ OnInit:
 	.Text$[228] = "Shadow magic damage +%d%%";
 	.Text$[229] = "Ghost magic damage +%d%%";
 	.Text$[230] = "Undead magic damage +%d%%";
+	.Text$[232] = "Movement speed +%d%%";
+	.Text$[233] = "Attacks have a %d%% chance to cast Fire Bolt Lv 5";
+	.Text$[234] = "Attacks have a %d%% chance to cast Cold Bolt Lv 5";
+	.Text$[235] = "Attacks have a %d%% chance to cast Lightning Bolt Lv 5";
+	.Text$[236] = "When hit, %d%% chance to cast Kyrie Eleison Lv 5 on yourself";
+	.Text$[237] = "All Stats +%d";
+	.Text$[238] = "Shard Find +%d%%";
 	.Text$[242] = "Experience +%d%%";
 	.Text$[243] = "Zeny Find +%d%%";
 	.Text$[244] = "Item Find +%d%%";

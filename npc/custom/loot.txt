@@ -155,12 +155,13 @@ S_Roll:
 	// ranks, the collection (collections.txt) 3% for each full set, and the card album (album.txt) up to 8% from the
 	// Poring Family set, 1% for every 100 cards and up to 25% from its cards' own bonuses. Legacy (legacy.txt) adds up
 	// to 20%, the Guild Hall's Storehouse (hall.txt) up to 7%, and the map's stars and the hunting streak there
-	// (@DropBonus, from stars.txt) up to 51%.
+	// (@DropBonus, from stars.txt) up to 51%. Shard Find (238) raises the chance of shards and catalysts on top.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
 	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2) + 3 * #CollSets + callfunc("F_AlbumFind")
 		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
 	@LastKill = .@mob;	// for @drops (stars.txt)
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
+	.@shardboost = .@findboost * (100 + callfunc("F_EquippedBonus", 238)) / 100;
 
 	// The map server leaves exclusive uniques on the monster's own drop list (db/import/mob_db.yml) to this script
 	// ($@ScriptDrop in mob.cpp), so they drop with their bonuses rolled and are announced like the tier rolls. Their
@@ -202,7 +203,7 @@ S_Roll:
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
 		.@chance = .SupplyChance[.@i] * .@boost / 100;
 		if (.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60008)
-			.@chance = .SupplyChance[.@i] * .@findboost / 100;
+			.@chance = .SupplyChance[.@i] * .@shardboost / 100;
 		if (.@level >= .SupplyMinLevel[.@i] && .@level <= .SupplyMaxLevel[.@i] && rand(10000) < .@chance)
 			makeitem .Supplies[.@i], 1, "this", .@x, .@y, true, .@owner, .SupplyChance[.@i];
 	}
@@ -289,7 +290,7 @@ S_Roll:
 		makeitem .SealItem, 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Catalysts (crafting.txt): one for the monster's race and one for its element, each far more often from elites,
-	// mini-bosses and MVPs. Item Find and elites' drop rates raise both.
+	// mini-bosses and MVPs. Item Find, Shard Find and elites' drop rates raise both.
 	.@chance = .CatalystChance;
 	if (.@elite == 1)
 		.@chance = .CatalystEliteChance;
@@ -297,9 +298,9 @@ S_Roll:
 		.@chance = .CatalystBossChance;
 	if (.@mvp)
 		.@chance = .CatalystMvpChance;
-	if (rand(10000) < .@chance * .@findboost / 100)
+	if (rand(10000) < .@chance * .@shardboost / 100)
 		makeitem 60186 + getmonsterinfo(.@mob, MOB_RACE), 1, "this", .@x, .@y, true, .@owner, .@chance;
-	if (rand(10000) < .@chance * .@findboost / 100)
+	if (rand(10000) < .@chance * .@shardboost / 100)
 		makeitem 60196 + getmonsterinfo(.@mob, MOB_ELEMENT), 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose

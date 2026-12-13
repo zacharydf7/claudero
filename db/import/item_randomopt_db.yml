@@ -595,6 +595,15 @@ Body:
     Option: VAR_ITEMFIND
     Script: |
       bonus2 bDropAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  # All Stats and Shard Find (#83) take renewal-only IDs the client already knows. Shard Find is read by loot.txt.
+  - Id: 237
+    Option: VAR_ALLSTATS
+    Script: |
+      bonus bAllStats,getrandomoptinfo(ROA_VALUE);
+  - Id: 238
+    Option: VAR_SHARDFIND
+    Script: |
+      end;
   # Essences (#73, npc/custom/crafting.txt) add these, and nothing else rolls them. They take renewal-only IDs the
   # client already knows. Item movement speed doesn't stack with Increase AGI: the engine takes the higher of the two.
   - Id: 232

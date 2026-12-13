@@ -11,9 +11,9 @@ accessories, each item's chance and amount would add into one drain, so two item
 often. A roll picks a family by weight, then one of its options the item doesn't have yet. An item's tier, 1 to 4, comes
 from its base item's shop price (under 5,000, under 20,000, under 45,000, and above). A Rare item (3 or 4 bonuses) rolls
 each value twice and keeps the better, so its bonuses lean toward the top of the ranges. Even the lowest roll should be
-worth having: no tier rolls a stat below +5. The ranges below are for drops. A bonus added or rerolled by a crafting
-shard rolls from the middle of its range to a quarter past its top (at least 1 past), so a tier 4 STR bonus that drops
-at +12 to +24 comes out of crafting at +18 to +30.
+worth having: no tier rolls a single stat below +5. The ranges below are for drops. A bonus added or rerolled by a
+crafting shard rolls from the middle of its range to a quarter past its top (at least 1 past), so a tier 4 STR bonus
+that drops at +12 to +24 comes out of crafting at +18 to +30.
 
 ## In the game
 
@@ -22,6 +22,7 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 | Bonus | IDs | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Melee weapons | Ranged weapons | Magic weapons | Armor | Accessories |
 |---|---|---|---|---|---|---|---|---|---|---|
 | STR, AGI, VIT, INT, DEX, LUK | 3-8 | +5 to +10 | +7 to +14 | +9 to +18 | +12 to +24 | 30 | 30 | 30 | 30 | 30 |
+| All Stats | 237 | +2 to +4 | +3 to +6 | +4 to +8 | +5 to +10 | 2 | 2 | 2 | 2 | 2 |
 | Max HP | 1 | +150 to +300 | +300 to +600 | +550 to +1,100 | +900 to +1,800 | 2 | 2 | 2 | 12 | 3 |
 | Max SP | 2 | +35 to +70 | +60 to +120 | +100 to +200 | +160 to +320 | 1 | 1 | 3 | 6 | 3 |
 | Max HP | 9 | +5% to +10% | +7% to +14% | +9% to +18% | +12% to +24% | 2 | 2 | 2 | 6 | 3 |
@@ -71,6 +72,7 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 | Resistance to a status (stun, freeze, stone curse, sleep, silence, blind, curse, poison) | 117-124 | +10% to +20% | +15% to +30% | +20% to +40% | +30% to +60% | 1 | 1 | 1 | 6 | 2 |
 | Zeny Find (coins are worth more) | 243 | +50% to +100% | +65% to +130% | +80% to +160% | +100% to +200% | 3 | 3 | 3 | 3 | 3 |
 | Item Find (better drop chances) | 244 | +20% to +30% | +26% to +39% | +32% to +48% | +40% to +60% | 3 | 3 | 3 | 3 | 3 |
+| Shard Find (shards and catalysts drop more often, on top of Item Find) | 238 | +20% to +30% | +26% to +39% | +32% to +48% | +40% to +60% | 3 | 3 | 3 | 3 | 3 |
 | Experience | 242 | +10% to +15% | +12% to +18% | +14% to +21% | +16% to +24% | 3 | 3 | 3 | 3 | 3 |
 
 ## Charms
@@ -82,10 +84,10 @@ pool has the same weight, and values use the table's ranges for the charm's tier
 |---|---|---|
 | Fang | Shadow weapon | ATK, ATK %, MATK, MATK %, HIT, CRIT, critical damage, damage against a race, size or bosses, magic damage against a race |
 | Ward | Shadow shield | DEF, MDEF, Max HP, resistance to an element, race or bosses, resistance to ranged and melee physical damage |
-| Heart | Shadow armor | Max HP, Max HP %, Max SP, Max SP %, HP recovery, SP recovery, stats |
+| Heart | Shadow armor | Max HP, Max HP %, Max SP, Max SP %, HP recovery, SP recovery, stats, All Stats |
 | Stride | Shadow shoes | FLEE, Perfect Dodge, attack speed, HIT, stats |
 | Whisper | Shadow earring | MATK, MATK %, cast time, after-cast delay, SP consumption, healing skills, magic skill damage of an element, Max SP %, SP recovery |
-| Star | Shadow pendant | Zeny Find, Item Find, Experience, CRIT, Perfect Dodge, stats |
+| Star | Shadow pendant | Zeny Find, Item Find, Shard Find, Experience, CRIT, Perfect Dodge, stats |
 
 ## Essences
 
@@ -113,10 +115,11 @@ as usual. A Radiant Shard only rerolls values, so it takes no catalyst. The cata
 |---|---|---|---|
 | Race (Formless to Dragon) | 60186-60195 | Monsters of that race | Damage and magic damage against the race, resistance to it (97-116, 87-96) |
 | Element (Neutral to Undead) | 60196-60205 | Monsters of that element | Damage and magic damage against the element, resistance to it, magic damage of the element and the weapon element (37-75, 25-34, 222-230, 176-184; Neutral has neither of the last two) |
-| Offering | 10,000 to 300,000 zeny by item tier | | Experience, Zeny Find, Item Find (242-244) |
+| Offering | 10,000 to 300,000 zeny by item tier | | Experience, Zeny Find, Item Find, Shard Find (242-244, 238) |
 
 Each kill has a 0.3% chance at the monster's race catalyst and the same at its element catalyst, 4% from elites, 15%
-from mini-bosses and one of each from MVPs, raised by Item Find. Sizes, bosses and other groups can get catalysts later.
+from mini-bosses and one of each from MVPs, raised by Item Find and Shard Find. Sizes, bosses and other groups can get
+catalysts later.
 
 ## Ideas
 

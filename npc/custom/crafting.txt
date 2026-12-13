@@ -167,9 +167,9 @@ OnTalk:
 		}
 	}
 	// A catalyst (#73) gives the new bonus a one in three chance of coming from its group (F_AddBonuses): a race's
-	// or an element's catalyst, or an offering of zeny for Experience, Zeny Find and Item Find. A Radiant Shard only
-	// rerolls values, so it takes none. Only groups the item can still roll are offered (F_GroupPick): charms' pools
-	// leave out most of them.
+	// or an element's catalyst, or an offering of zeny for Experience, Zeny Find, Item Find and Shard Find. A Radiant
+	// Shard only rerolls values, so it takes none. Only groups the item can still roll are offered (F_GroupPick):
+	// charms' pools leave out most of them.
 	.@catalyst = -1;
 	.@offering = getarraysize(.CatalystItem);
 	if (.@shard != 60005) {
@@ -195,8 +195,8 @@ OnTalk:
 		mes "A catalyst tips the odds: the new bonus gets a one in three chance of being damage or magic damage "
 			+ "against the catalyst's race or element, or resistance to it. Every element's catalyst but Neutral's can "
 			+ "also give magic damage of that element or that weapon element."
-			+ (.@offeropen ? " An offering of " + .@offer$ + " zeny does the same for Experience, Zeny Find and Item "
-			+ "Find." : "") + " What you add is used up, whatever the bonus turns out to be.";
+			+ (.@offeropen ? " An offering of " + .@offer$ + " zeny does the same for Experience, Zeny Find, Item "
+			+ "Find and Shard Find." : "") + " What you add is used up, whatever the bonus turns out to be.";
 		next;
 		.@pick = select(.@catmenu$ + .@offermenu$ + ":No catalyst:Never mind") - 1;
 		if (.@pick == .@offering + 2)
@@ -401,8 +401,8 @@ OnInit:
 		.Group$[10 + .@i] = (37 + 2 * .@i) + " " + (57 + 2 * .@i) + " " + (25 + .@i)
 			+ (.@i ? " " + (221 + .@i) + " " + (175 + .@i) : "");
 	}
-	// The offering, priced by item tier: Experience, Zeny Find and Item Find.
-	.Group$[20] = "242 243 244";
+	// The offering, priced by item tier: Experience, Zeny Find, Item Find and Shard Find.
+	.Group$[20] = "242 243 244 238";
 	setarray .OfferPrice, 0, 10000, 40000, 120000, 300000;
 	end;
 }
