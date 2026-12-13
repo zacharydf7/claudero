@@ -4864,6 +4864,8 @@ Body:
       - Item: Einherjar_Assassin_Card
         Rate: 1
         StealProtected: true
+      - Item: Einherjar_Shadowfang
+        Rate: 25
   - Id: 31048
     AegisName: A5_EINHERJAR_SMITH
     Name: Einherjar Smith
@@ -4914,6 +4916,8 @@ Body:
       - Item: Einherjar_Smith_Card
         Rate: 1
         StealProtected: true
+      - Item: Heartcoal_Maul
+        Rate: 25
   - Id: 31049
     AegisName: A5_EINHERJAR_PRIESTESS
     Name: Einherjar Priestess
@@ -4964,6 +4968,8 @@ Body:
       - Item: Einherjar_Priestess_Card
         Rate: 1
         StealProtected: true
+      - Item: Priestesss_Vigil_Robe
+        Rate: 25
   - Id: 31050
     AegisName: A5_EINHERJAR_ARCHER
     Name: Einherjar Archer
@@ -5014,6 +5020,8 @@ Body:
       - Item: Einherjar_Archer_Card
         Rate: 1
         StealProtected: true
+      - Item: Einherjar_Arbalest
+        Rate: 25
   - Id: 31051
     AegisName: A5_EINHERJAR_SORCERESS
     Name: Einherjar Sorceress
@@ -21051,3 +21059,5 @@ Body:
       - Item: Einherjar_Warlord_Card
         Rate: 1
         StealProtected: true
+      - Item: Warlords_Claymore
+        Rate: 300

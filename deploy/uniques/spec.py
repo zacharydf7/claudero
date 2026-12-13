@@ -2439,6 +2439,34 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Ranged physical damage +6%', 'bonus bLongAtkRate,6;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
     ], [(7, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    # The Einherjar Forge (npc/custom/act5.txt): the Einherjar Assassins drop the katar, the Smiths the mace, the
+    # Archers the bow and the Priestesses the robe, and the Einherjar Warlord drops the claymore. The Knights drop none,
+    # since they also guard the Hall of the Slain, and neither do the Sorceresses, which drop the Forge's chase card.
+    Unique(61460, 'Einherjar Shadowfang', 1253, 96, [], 'Forged for a hand that was already dead.', [
+        ('AGI +2, Critical +6', 'bonus bAgi,2; bonus bCritical,6;'),
+        ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
+        ('Attacks have a 5% chance to poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(4, 1, 2), (17, 5, 10), (7, 1, 2)], exclusive=True, stats={'Attack': 160}),
+    Unique(61461, 'Heartcoal Maul', 1520, 96, [], 'The coal in its head has burned since the first war.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
+        ('Attacks are Fire element', 'bonus bAtkEle,Ele_Fire;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 165}),
+    Unique(61462, 'Einherjar Arbalest', 1715, 96, [], 'Its string was wound from a Valkyrie\'s hair, or so they say.', [
+        ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10;'),
+    ], [(7, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 170}),
+    Unique(61463, "Priestess's Vigil Robe", 2326, 97, [], 'Woven for those who pray over the fallen all night.', [
+        ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
+        ('Heal effectiveness +10%', 'bonus bHealPower,10;'),
+        ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    Unique(61464, "Warlord's Claymore", 1163, 98, [], 'It has led more charges than its owner has.', [
+        ('STR +3, ATK +20', 'bonus bStr,3; bonus bBaseAtk,20;'),
+        ('Damage against Demi-Human monsters +12%', 'bonus2 bAddRace,RC_DemiHuman,12;'),
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 225}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

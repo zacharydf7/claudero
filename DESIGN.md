@@ -977,7 +977,9 @@ to the next, so a new player always knows where to go and never has to look up a
   into 45 Fire Arrows, 20 Poison Arrows and 35 Immaterial Arrows. Einherjar Knights guard the Hall of the Slain too, and
   Valkyrie Queen's Brand, a unique, now raises up to three of them, since they attack less often. A rare monster, the
   Einherjar Warlord, respawns slowly, every 20 to 30 minutes. It strikes with fire, stuns and calls Einherjar Knights at
-  half HP, and has a card of its own.
+  half HP, and has a card of its own. Five uniques drop only there: the Einherjar Shadowfang from the Assassins, the
+  Heartcoal Maul from the Smiths, the Einherjar Arbalest from the Archers, the Priestess's Vigil Robe from the
+  Priestesses and the Warlord's Claymore from the Einherjar Warlord.
 
 ## Events
 
