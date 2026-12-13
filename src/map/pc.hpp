@@ -69,6 +69,8 @@ class MapGuild;
 #define HALL_REFINE_VAR "@HallRefine"
 #define HALL_FORGE_VAR "@HallForge"
 #define HALL_BREW_VAR "@HallBrew"
+// The base EXP a character has earned at Paragon, banked for the endgame's Paragon levels (ENDGAME.md, section 4)
+#define PARAGON_XP_VAR "ParagonXP"
 
 //Total number of classes (for data storage)
 #define CLASS_COUNT (JOB_MAX - JOB_NOVICE_HIGH + JOB_MAX_BASIC)

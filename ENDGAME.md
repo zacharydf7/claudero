@@ -102,15 +102,16 @@ Paragon keeps 99 as the end of the familiar game and starts a separate track on 
 
 ### Who it's for
 
-A character gets Paragon at base level 99 on a transcendent class. Gunslinger, Ninja, Super Novice, Taekwon, Star
-Gladiator and Soul Linker can't be reborn, so for them base 99 at the highest job level counts, as it already does
-for class mastery's rank 3. Without that, six classes would have no endgame.
+A character gets Paragon at base level 99 on a transcendent second class. Gunslinger, Ninja, Super Novice (Super
+Babies included), Star Gladiator and Soul Linker can't be reborn, so for them base 99 at the highest job level
+counts, as it already does for class mastery's rank 3. Without that, five classes would have no endgame.
 
 ### Paragon XP
 
 - **From EXP.** At base 99 the engine discards base EXP. A small change in pc_gainexp sends it to a character
   variable instead, so every kill keeps paying. The map's EXP rates, the Legacy party bonus and EXP bonuses all apply
-  to it.
+  to it. This part is built (phase 0): at Paragon, pc_gainexp banks all base EXP in ParagonXP (src/map/pc.cpp,
+  pc_is_paragon), so characters that reach Paragon before the board exists keep what they earn.
 - **From completions.** Waystone, Sanctum, World Root and Proving Hall completions add flat Paragon XP scaled by
   tier, so running content beats just standing on a field.
 - **Rested Paragon XP.** Time offline banks one Paragon level's worth for each 8 hours, up to three levels. Banked XP
@@ -914,7 +915,7 @@ Each has a recommendation; silence means going with it.
 
 1. **When does the endgame start relative to the Acts 2 to 5 pass?** Recommended: phase 0 alongside the act work
    now, and phase 1 after Act 2's pass finishes. Any 99 meanwhile banks Paragon XP from phase 0's hook.
-2. **Paragon for classes that can't be reborn** (Gunslinger, Ninja, Super Novice, Taekwon, Star Gladiator, Soul
+2. **Paragon for classes that can't be reborn** (Gunslinger, Ninja, Super Novice, Star Gladiator, Soul
    Linker)? Recommended: yes, at 99 with the highest job level, as class mastery's rank 3 does.
 3. **Honors chosen or all active?** Decided: the hybrid. Combat Honors are slotted (three to five), Renown adds a
    small capped bonus for the number earned, conveniences are always on, and the whole system is data built to be

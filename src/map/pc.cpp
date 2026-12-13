@@ -8617,6 +8617,28 @@ void pc_gainexp_disp(map_session_data *sd, t_exp base_exp, t_exp next_base_exp, 
 }
 
 /**
+ * Whether a character has reached Paragon (ENDGAME.md, section 4), by class mastery's rank 3 rule (mastery.txt):
+ * base level 99 as a transcendent second class, or, for a job line that can't be reborn, base level 99 at its highest
+ * job level. Super Babies count as Super Novices, as they do in mastery.
+ * @param sd: Player
+ * @return True at Paragon
+ */
+static bool pc_is_paragon(const map_session_data* sd) {
+	if (!pc_is_maxbaselv(sd))
+		return false;
+	switch (sd->class_ & MAPID_SECONDMASK) {
+		case MAPID_GUNSLINGER:
+		case MAPID_NINJA:
+		case MAPID_SUPER_NOVICE:
+		case MAPID_STAR_GLADIATOR:
+		case MAPID_SOUL_LINKER:
+			return pc_is_maxjoblv(sd);
+		default:
+			return (sd->class_ & JOBL_UPPER) && (sd->class_ & JOBL_2);
+	}
+}
+
+/**
  * Give Base or Job EXP to player, then calculate remaining exp for next lvl
  * @param sd Player
  * @param src EXP source
@@ -8654,6 +8676,14 @@ void pc_gainexp(map_session_data *sd, block_list *src, t_exp base_exp, t_exp job
 
 	nextb = pc_nextbaseexp(sd);
 	nextj = pc_nextjobexp(sd);
+
+	// At Paragon, base EXP is also banked in ParagonXP for Paragon levels; the bar behaves as before.
+	if ((flag&4) && base_exp > 0 && pc_is_paragon(sd)) {
+		static const int64 paragon_xp = add_str(PARAGON_XP_VAR);
+		int64 gained = static_cast<int64>(u64min(base_exp, static_cast<t_exp>(INT64_MAX)));
+
+		pc_setglobalreg(sd, paragon_xp, util::safe_addition_cap(pc_readglobalreg(sd, paragon_xp), gained, INT64_MAX));
+	}
 
 	if (flag&4){
 		if( sd->status.base_exp >= MAX_LEVEL_BASE_EXP )
