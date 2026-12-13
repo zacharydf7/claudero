@@ -162,6 +162,9 @@ random, so gear keeps improving between drops and there's a reason to keep every
   keeps the better.
 - Crafting has to beat what drops (#73): a bonus added or rerolled by a shard rolls from the middle of the drop range
   to a quarter past its top, so crafting is the only way past the top of the drop range.
+- Essences add bonuses no drop has: movement speed on shoes, a bolt cast on attack on weapons, and Kyrie Eleison cast
+  when hit on body armor and shields (AFFIXES.md). The Artisan makes them from shards and Shard Dust and sets one into
+  an item's free bonus slot. More can follow, such as +1 to a skill's level or armor element.
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
   Results are random, but for zeny the Artisan can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,

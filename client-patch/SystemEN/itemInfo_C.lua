@@ -105,6 +105,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60181] = {
+		unidentifiedDisplayName = "Essence of Haste",
+		unidentifiedResourceName = "날카로운잎사귀",
+		unidentifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into worn shoes, adding movement speed: a bonus no drop has." },
+		identifiedDisplayName = "Essence of Haste",
+		identifiedResourceName = "날카로운잎사귀",
+		identifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into worn shoes, adding movement speed: a bonus no drop has." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60182] = {
+		unidentifiedDisplayName = "Essence of Embers",
+		unidentifiedResourceName = "프레임하트",
+		unidentifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into a worn weapon, adding a chance to cast Fire Bolt on attack: a bonus no drop has." },
+		identifiedDisplayName = "Essence of Embers",
+		identifiedResourceName = "프레임하트",
+		identifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into a worn weapon, adding a chance to cast Fire Bolt on attack: a bonus no drop has." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60183] = {
+		unidentifiedDisplayName = "Essence of Frost",
+		unidentifiedResourceName = "미스틱프로즌",
+		unidentifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into a worn weapon, adding a chance to cast Cold Bolt on attack: a bonus no drop has." },
+		identifiedDisplayName = "Essence of Frost",
+		identifiedResourceName = "미스틱프로즌",
+		identifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into a worn weapon, adding a chance to cast Cold Bolt on attack: a bonus no drop has." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60184] = {
+		unidentifiedDisplayName = "Essence of Storms",
+		unidentifiedResourceName = "러프윈드",
+		unidentifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into a worn weapon, adding a chance to cast Lightning Bolt on attack: a bonus no drop has." },
+		identifiedDisplayName = "Essence of Storms",
+		identifiedResourceName = "러프윈드",
+		identifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into a worn weapon, adding a chance to cast Lightning Bolt on attack: a bonus no drop has." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60185] = {
+		unidentifiedDisplayName = "Essence of Warding",
+		unidentifiedResourceName = "빛의알갱이",
+		unidentifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into worn body armor or a shield, adding a chance to cast Kyrie Eleison on you when you're hit: a bonus no drop has." },
+		identifiedDisplayName = "Essence of Warding",
+		identifiedResourceName = "빛의알갱이",
+		identifiedDescriptionName = { "An Essence.", "The Artisan in any camp sets it into worn body armor or a shield, adding a chance to cast Kyrie Eleison on you when you're hit: a bonus no drop has." },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60006] = {
 		unidentifiedDisplayName = "Shard Dust",
 		unidentifiedResourceName = "빛나는수정",

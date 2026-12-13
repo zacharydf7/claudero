@@ -87,13 +87,26 @@ pool has the same weight, and values use the table's ranges for the charm's tier
 | Whisper | Shadow earring | MATK, MATK %, cast time, after-cast delay, SP consumption, healing skills, magic skill damage of an element, Max SP %, SP recovery |
 | Star | Shadow pendant | Zeny Find, Item Find, Experience, CRIT, Perfect Dodge, stats |
 
+## Essences
+
+Bonuses only crafting gives (#73). The Artisan makes an Essence from 2 Growth Shards, 1 Ascension Shard and 50 Shard
+Dust, and sets it into worn gear that has room for another bonus. It uses one of the item's 4 bonus slots, an item holds
+one Essence at most, and uniques, set items and fused items don't take them. Values roll in the crafted range for the
+item's tier, from the ranges below; no pool rolls these families, so drops never have them.
+
+| Essence | IDs | Goes into | Bonus | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
+|---|---|---|---|---|---|---|---|
+| Haste | 232 | Shoes | Movement speed (doesn't stack with Increase AGI: the higher counts) | +4% to +6% | +5% to +7% | +6% to +10% | +8% to +12% |
+| Embers | 233 | Weapons | Chance on attack to cast Fire Bolt Lv 5 | 2% to 4% | 3% to 5% | 4% to 6% | 5% to 8% |
+| Frost | 234 | Weapons | Chance on attack to cast Cold Bolt Lv 5 | 2% to 4% | 3% to 5% | 4% to 6% | 5% to 8% |
+| Storms | 235 | Weapons | Chance on attack to cast Lightning Bolt Lv 5 | 2% to 4% | 3% to 5% | 4% to 6% | 5% to 8% |
+| Warding | 236 | Body armor and shields | Chance when hit to cast Kyrie Eleison Lv 5 on the wearer | 2% to 4% | 3% to 5% | 4% to 6% | 5% to 8% |
+
 ## Ideas
 
 Not built yet.
 
 - Armor element (official 76-85, named): makes the wearer that element, which can be very strong
-- Movement speed
-- Autocast a skill on attack or when hit (as some uniques do)
 - Plus levels to one skill, or plus damage to one skill (as some uniques do)
 
 ## Elite modifiers

@@ -595,6 +595,28 @@ Body:
     Option: VAR_ITEMFIND
     Script: |
       bonus2 bDropAddRace,RC_All,getrandomoptinfo(ROA_VALUE);
+  # Essences (#73, npc/custom/crafting.txt) add these, and nothing else rolls them. They take renewal-only IDs the
+  # client already knows. Item movement speed doesn't stack with Increase AGI: the engine takes the higher of the two.
+  - Id: 232
+    Option: VAR_ESSENCE_HASTE
+    Script: |
+      bonus bSpeedAddRate,getrandomoptinfo(ROA_VALUE);
+  - Id: 233
+    Option: VAR_ESSENCE_EMBERS
+    Script: |
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,getrandomoptinfo(ROA_VALUE) * 10;
+  - Id: 234
+    Option: VAR_ESSENCE_FROST
+    Script: |
+      bonus3 bAutoSpell,"MG_COLDBOLT",5,getrandomoptinfo(ROA_VALUE) * 10;
+  - Id: 235
+    Option: VAR_ESSENCE_STORMS
+    Script: |
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",5,getrandomoptinfo(ROA_VALUE) * 10;
+  - Id: 236
+    Option: VAR_ESSENCE_WARDING
+    Script: |
+      bonus3 bAutoSpellWhenHit,"PR_KYRIE",5,getrandomoptinfo(ROA_VALUE) * 10;
   # Corruption (the Corruption Shard, npc/custom/crafting.txt) writes one of these in an item's fifth option slot, which
   # nothing else uses, and they mark the item as corrupted. They take renewal-only IDs the client already knows.
   - Id: 245

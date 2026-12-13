@@ -1005,6 +1005,47 @@ Body:
       DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
+  # Essences (#73): the Artisan makes them from shards and Shard Dust and sets each into worn gear (crafting.txt).
+  - Id: 60181
+    AegisName: Essence_Of_Haste
+    Name: Essence of Haste
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60182
+    AegisName: Essence_Of_Embers
+    Name: Essence of Embers
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60183
+    AegisName: Essence_Of_Frost
+    Name: Essence of Frost
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60184
+    AegisName: Essence_Of_Storms
+    Name: Essence of Storms
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60185
+    AegisName: Essence_Of_Warding
+    Name: Essence of Warding
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
   # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards. NPC shops don't
   # buy it.
   - Id: 60006

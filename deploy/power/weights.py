@@ -60,7 +60,8 @@ BONUS2 = {
 # Each statement the weights can't score (autospells, autobonuses, conditional bonuses) counts this much.
 DEFAULT_MECHANIC = 20
 # Random options whose value isn't a bonus's points, per point: HP and SP drain (chance x 10 at a fixed amount), the
-# status resistances (a percent, which the script multiplies by 100 for bResEff's out-of-10000 scale) and HP on each
-# kill (three bonuses, one for each kind of attack, of which a kill uses one).
+# autospells (chance x 10 at a fixed skill level), the status resistances (a percent, which the script multiplies by
+# 100 for bResEff's out-of-10000 scale) and HP on each kill (three bonuses, one for each kind of attack, of which a
+# kill uses one).
 OPTION_PER_POINT = {173: 1, 174: 1, 117: 0.5, 118: 0.5, 119: 0.5, 120: 0.5, 121: 0.5, 122: 0.5, 123: 0.5, 124: 0.5,
-                    213: 0.5}
+                    213: 0.5, 233: 3, 234: 3, 235: 3, 236: 3}

@@ -10,9 +10,9 @@
 //= buys shards, and the Shard Exchange trades four of a shard for one of the next kind up.
 //============================================================
 
-// The Artisan in each camp does every gear job from one menu: shard crafting, salvaging and the shard exchange (below),
-// refining (refiner.txt), card fusion (fusion.txt) and selling shards for Marks (marks.txt). The Hatter
-// beside it (hatter.txt) handles hats and costumes.
+// The Artisan in each camp does every gear job from one menu: shard crafting, Essences, salvaging and the shard
+// exchange (below), refining (refiner.txt), card fusion (fusion.txt) and selling shards for Marks (marks.txt). The
+// Hatter beside it (hatter.txt) handles hats and costumes.
 // Each job is a floating NPC that the Artisan hands the player to at its OnTalk label.
 -	script	Artisan	-1,{
 	mes "[Artisan]";
@@ -30,10 +30,10 @@
 	end;
 
 OnInit:
-	setarray .Npc$, "Artificer#camp", "Refiner#camp", "Salvager#camp", "Shard Exchange#camp", "Card Fuser#camp",
-		"Shard Broker#camp";
-	setarray .Job$, "Craft with shards", "Refine gear", "Salvage gear for Shard Dust", "Trade shards up",
-		"Fuse or pull cards", "Sell shards for Marks";
+	setarray .Npc$, "Artificer#camp", "Essences#camp", "Refiner#camp", "Salvager#camp", "Shard Exchange#camp",
+		"Card Fuser#camp", "Shard Broker#camp";
+	setarray .Job$, "Craft with shards", "Make or set Essences", "Refine gear", "Salvage gear for Shard Dust",
+		"Trade shards up", "Fuse or pull cards", "Sell shards for Marks";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
@@ -657,5 +657,165 @@ OnTalk:
 OnInit:
 	setarray .Line, 60001, 60002, 60003, 60005;	// Awakening, Growth, Ascension and Radiant Shards
 	.Cost = 4;
+	end;
+}
+
+// Essences (#73) add a bonus that no drop or shard rolls (bonuses.txt): movement speed on shoes, a bolt cast on
+// attack on a weapon, or Kyrie Eleison cast when hit on body armor or a shield. The Artisan makes them from shards and
+// Shard Dust, taking those from Kafra storage too (F_Have, F_Take), and sets one into worn gear that has room for
+// another bonus and no Essence yet. Its value rolls in the crafted range for the item's tier, like a shard's bonus.
+// Uniques, set items and fused items keep their fixed power, and corrupted items can't change.
+-	script	Essences#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
+	mes "An Essence gives gear a power no drop has. I make them from shards and Shard Dust, and set them into what "
+		+ "you're wearing.";
+	next;
+	if (select("Make an Essence:Set an Essence into worn gear:Never mind") == 3)
+		close;
+	if (@menu == 2)
+		goto L_Set;
+
+	.@n = getarraysize(.Essence);
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@menu$ += getitemname(.Essence[.@i]) + ":";
+	.@e = select(.@menu$ + "Never mind") - 1;
+	if (.@e == .@n)
+		close;
+	.@most = F_Have(.Cost[2]) / .CostAmount[2];
+	for (.@i = 0; .@i < 2; .@i++)
+		.@most = min(.@most, F_Have(.Cost[.@i]) / .CostAmount[.@i]);
+	mes "[Artisan]";
+	mes "An " + getitemname(.Essence[.@e]) + " gives " + .Gives$[.@e] + ". Each takes " + .CostAmount[0] + " "
+		+ getitemname(.Cost[0]) + "s, " + .CostAmount[1] + " " + getitemname(.Cost[1]) + " and " + .CostAmount[2]
+		+ " " + getitemname(.Cost[2]) + ".";
+	if (.@most == 0) {
+		mes "You have " + F_Have(.Cost[0]) + ", " + F_Have(.Cost[1]) + " and " + F_Have(.Cost[2]) + ".";
+		close;
+	}
+	mes "How many? You have enough for up to " + .@most + ".";
+	next;
+	if (input(.@amount, 1, .@most) != 0)
+		close;
+	if (!checkweight(.Essence[.@e], .@amount)) {
+		mes "[Artisan]";
+		mes "You can't carry that many.";
+		close;
+	}
+	for (.@i = 0; .@i < 3; .@i++)
+		F_Take(.Cost[.@i], .@amount * .CostAmount[.@i]);
+	getitem .Essence[.@e], .@amount;
+	specialeffect2 EF_REFINEOK;
+	mes "[Artisan]";
+	mes "Done. Here you go.";
+	close;
+
+L_Set:
+	.@n = getarraysize(.Essence);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (countitem(.Essence[.@i])) {
+			.@menu$ += getitemname(.Essence[.@i]) + " (you have " + countitem(.Essence[.@i]) + ")";
+			.@held++;
+		}
+		.@menu$ += ":";
+	}
+	if (!.@held) {
+		mes "[Artisan]";
+		mes "You don't have an Essence with you.";
+		close;
+	}
+	.@e = select(.@menu$ + "Never mind") - 1;
+	if (.@e == .@n)
+		close;
+	// The worn piece the Essence goes into: shoes, the weapon, or body armor or a shield.
+	switch (.Kind[.@e]) {
+	case 0: setarray .@slots, EQI_SHOES; break;
+	case 1: setarray .@slots, EQI_HAND_R; break;
+	default: setarray .@slots, EQI_ARMOR, EQI_HAND_L;
+	}
+	.@nslots = getarraysize(.@slots);
+	for (.@i = 0; .@i < .@nslots; .@i++) {
+		.@item = getequipid(.@slots[.@i]);
+		.@fits = .@item > 0;
+		// A left-hand weapon (dual wielding) isn't a shield. Scripts evaluate both sides of &&, so this checks
+		// separately that something is worn.
+		if (.@fits && .@slots[.@i] == EQI_HAND_L)
+			.@fits = getiteminfo(.@item, ITEMINFO_TYPE) == IT_ARMOR;
+		if (.@fits) {
+			.@menu2$ += F_getpositionname(.@slots[.@i]) + " - " + getequipname(.@slots[.@i]);
+			.@fitting++;
+		}
+		.@menu2$ += ":";
+	}
+	if (!.@fitting) {
+		mes "[Artisan]";
+		mes "An " + getitemname(.Essence[.@e]) + " goes into " + .Into$[.@e] + ", and you aren't wearing one.";
+		close;
+	}
+	.@pick = select(.@menu2$ + "Never mind") - 1;
+	if (.@pick == .@nslots)
+		close;
+	.@slot = .@slots[.@pick];
+	.@item = getequipid(.@slot);
+	.@base = originalitem(.@item);
+	if (.@base >= 61000 && .@base < 64000) {
+		mes "[Artisan]";
+		mes "Uniques, set items and fused items have fixed power. An Essence won't take to them.";
+		close;
+	}
+	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {
+		mes "[Artisan]";
+		mes "That " + getequipname(.@slot) + " is corrupted. Nothing I do will change it now.";
+		close;
+	}
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@id = getequiprandomoption(.@slot, .@i, ROA_ID);
+		if (.@id == 0)
+			break;
+		if (inarray(.Option, .@id) >= 0) {
+			mes "[Artisan]";
+			mes "That " + getequipname(.@slot) + " already has an Essence. It holds one at most.";
+			close;
+		}
+	}
+	.@count = .@i;
+	if (.@count >= 4) {
+		mes "[Artisan]";
+		mes "That " + getequipname(.@slot) + " has no room for another bonus. An Essence takes one of its 4.";
+		close;
+	}
+	mes "[Artisan]";
+	mes "I'll set the " + getitemname(.Essence[.@e]) + " into your " + getequipname(.@slot) + ". It takes one of the "
+		+ "item's bonus slots, and a Turmoil Shard can still reroll it away unless you lock it.";
+	next;
+	if (select("Set it:Never mind") == 2)
+		close;
+	if (getequipid(.@slot) != .@item || countitem(.Essence[.@e]) < 1) {
+		mes "[Artisan]";
+		mes "Keep the item on, and the Essence with you, while I work.";
+		close;
+	}
+	.@value = callfunc("F_BonusValue", .Option[.@e], callfunc("F_ItemTier", .@item), .@count + 1 >= 3, 1);
+	delitem .Essence[.@e], 1;
+	setrandomoption(.@slot, .@count, .Option[.@e], .@value, 0);
+	specialeffect2 EF_REFINEOK;
+	mes "[Artisan]";
+	mes "Done. Take a look.";
+	close;
+
+OnInit:
+	// Haste, Embers, Frost, Storms and Warding: the item, its bonus (item_randomopt_db.yml) and where it goes
+	// (0 shoes, 1 a weapon, 2 body armor or a shield).
+	setarray .Essence, 60181, 60182, 60183, 60184, 60185;
+	setarray .Option, 232, 233, 234, 235, 236;
+	setarray .Kind, 0, 1, 1, 1, 2;
+	setarray .Into$, "shoes", "a weapon", "a weapon", "a weapon", "body armor or a shield";
+	setarray .Gives$, "shoes movement speed", "a weapon a chance to cast Fire Bolt when you attack",
+		"a weapon a chance to cast Cold Bolt when you attack",
+		"a weapon a chance to cast Lightning Bolt when you attack",
+		"body armor or a shield a chance to cast Kyrie Eleison on you when you're hit";
+	// Each Essence takes 2 Growth Shards, 1 Ascension Shard and 50 Shard Dust.
+	setarray .Cost, 60002, 60003, 60006;
+	setarray .CostAmount, 2, 1, 50;
 	end;
 }

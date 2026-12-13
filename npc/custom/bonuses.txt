@@ -81,6 +81,13 @@ OnInit:
 	callsub S_Family, "243", "3 3 3 3 3", "50 100 65 130 80 160 100 200";	// Zeny Find (+n%)
 	callsub S_Family, "244", "3 3 3 3 3", "20 30 26 39 32 48 40 60";	// Item Find (+n%)
 	callsub S_Family, "242", "3 3 3 3 3", "10 15 12 18 14 21 16 24";	// Experience (+n%)
+	// The Essences' bonuses (crafting.txt, #73): no pool rolls them, so only an Essence adds them. Like every family's,
+	// their ranges are the drop ranges that an Essence's crafted roll is worked out from (F_BonusValue).
+	callsub S_Family, "232", "0 0 0 0 0", "4 6 5 7 6 10 8 12";	// Movement speed (+n%)
+	callsub S_Family, "233", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Fire Bolt Lv 5 on attack (n% chance)
+	callsub S_Family, "234", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Cold Bolt Lv 5 on attack (n% chance)
+	callsub S_Family, "235", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Lightning Bolt Lv 5 on attack (n% chance)
+	callsub S_Family, "236", "0 0 0 0 0", "2 4 3 5 4 6 5 8";	// Kyrie Eleison Lv 5 when hit (n% chance)
 
 	// callsub S_Charm, <pool>, <options>: puts the families of the option IDs <options> in charm pool <pool>, all
 	// with the same weight.
