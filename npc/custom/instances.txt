@@ -11,9 +11,14 @@
 //=   beside Lanternhold's Memory Rift and run by Warden Vess.
 //= - Act 5, the Hoard Hollow: a dragon's cave under the heights (a copy of lasa_dun01), entered from the Wyrm Hunter
 //=   beside Skyreach's Memory Rift and run by Huntress Sigrun.
-//= The acts share this file's code. F_DeepSetup sets each act's names, places, monsters, dialog and rewards, and each
-//= act places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest on its map. Each run
-//= draws one objective, which the act's guide explains at the entrance:
+//= The acts share this file's code, the run framework that the endgame's modes are to use too (ENDGAME.md, section 7):
+//= - A run is defined by instance variables set when its instance starts: its map, monsters, boss, places, dialog,
+//=   reward tier ('Tier), daily bonus key ('Daily$) and the cell it sends players back to. F_DeepSetup sets each act's.
+//= - Each objective is a function the guide calls with an action (F_DeepHold, F_DeepRelics, F_DeepBraziers and
+//=   F_DeepBoss; the comment above F_DeepHold lists the actions and what a new objective needs). A run draws one
+//=   from its pool ('ObjPool$).
+//= - Each instance map places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest.
+//= Each run draws one objective, which the act's guide explains at the entrance:
 //= - Hold the Line: clear four waves around the act's ward. A wave comes a few monsters at a time, each pack from a
 //=   random side of the ward.
 //= - Relic Hunt: carry five of ten guarded relics back to the guide.
@@ -35,12 +40,13 @@
 //= who asks back to camp, before, during or after the run.
 //============================================================
 
-// F_DeepBonusLeft <act>: how many of today's bonus rolls the character has left in the act's instance.
+// F_DeepBonusLeft "<daily key>": how many of today's bonus rolls the character has left in a kind of run, whose
+// character variables are <key>Day and <key>Clears. The acts' keys are A<act>Deep.
 function	script	F_DeepBonusLeft	{
 	.@daily = 3;
-	if (getd("A" + getarg(0) + "DeepDay") != gettime(DT_YYYYMMDD))
+	if (getd(getarg(0) + "Day") != gettime(DT_YYYYMMDD))
 		return .@daily;
-	return max(.@daily - getd("A" + getarg(0) + "DeepClears"), 0);
+	return max(.@daily - getd(getarg(0) + "Clears"), 0);
 }
 
 // F_DeepEnter <act>, "<instance>", "<speaker>": sends the player into the act's instance, with their party if they're
@@ -104,17 +110,23 @@ function	script	F_DeepSpawn	{
 	return;
 }
 
-// F_DeepSetup <act>: sets the act's instance up in its instance variables. The guide calls it when the instance
-// starts. 'Ward$ and 'Chest$ name the act's ward and chest NPCs, and 'Relic$ and 'Brazier$ begin the names of its
-// relics and braziers, which add a digit: 0 to 9 for the relics and the rune's number, 0 to 3, for the braziers.
+// F_DeepSetup <act>: defines the act's run in its instance variables. The guide calls it when the instance starts.
+// 'Tier is the chest's reward level, 'Daily$ the key of the daily bonus (F_DeepBonusLeft) and 'ExitMap$, 'ExitX and
+// 'ExitY the camp cell, beside the act's entrance NPC, where the chest sends a player after their share and the guide
+// sends anyone who asks to leave. 'Ward$ and 'Chest$ name the act's ward and chest NPCs, and 'Relic$ and 'Brazier$
+// begin the names of its relics and braziers, which add a digit: 0 to 9 for the relics and the rune's number, 0 to
+// 3, for the braziers.
 // 'Roam is the box (x1, y1, x2, y2) that the Relic Hunt's and The Braziers' roaming monsters spawn in. It's set
-// around the objectives, since much of a map can be out of reach or far from them.
+// around the objectives, since much of a map can be out of reach or far from them. 'Goal$ and 'Brief$ hold each
+// objective's text in its own slot: 0 Hold the Line, 1 Relic Hunt, 2 The Braziers, 3 the boss.
 function	script	F_DeepSetup	{
 	'Act = getarg(0);
 	'Map$ = "a" + 'Act + "_deep";
+	'Tier = 'Act;
+	'Daily$ = "A" + 'Act + "Deep";
+	'ExitMap$ = "a" + 'Act + "_camp";
+	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss";
 	'RelicCount = 5;
-	// Each act's 'ExitX and 'ExitY are the camp cell, beside the act's entrance NPC, where the chest sends a player
-	// after their share and the guide sends anyone who asks to leave.
 	switch ('Act) {
 	case 1:
 		'GuideShort$ = "Rook";
@@ -329,193 +341,81 @@ function	script	F_DeepSetup	{
 	return;
 }
 
-// The act's guide runs its instance: the objective and the monsters' events. Each act's is a duplicate
-// named <name>#<act> on its map.
--	script	DeepGuide	-1,{
-	mes "[" + strnpcinfo(1) + "]";
-	switch ('State) {
-	case 0:
-		callsub S_Brief;
-		next;
-		switch (select("Begin:Wait for the others:Go back to camp")) {
-		case 2:
-			close;
-		case 3:
-			callsub S_Leave;
-		}
-		if ('State) {
-			mes "[" + strnpcinfo(1) + "]";
-			mes "Someone already started. Go!";
-			close;
-		}
-		close2;
-		callsub S_Start;
-		end;
-	case 1:
-		.@cid = getcharid(0);
-		if ('Obj == 1 && 'Carry[.@cid]) {
-			'RelicsBack += 'Carry[.@cid];
-			mes "You hand over " + 'Carry[.@cid] + " " + 'RelicNoun$ + ('Carry[.@cid] > 1 ? "s" : "") +
-				". That makes " + 'RelicsBack + " of " + 'RelicCount + ".";
-			'Carry[.@cid] = 0;
-			if ('RelicsBack >= 'RelicCount) {
-				close2;
-				getmapxy(.@m$, .@x, .@y, BL_PC);
-				callsub S_Clear, .@x, .@y;
-				end;
-			}
-			close;
-		}
-		callsub S_Brief;
-		callsub S_Mark;
-		switch (select("Stay:Go back to camp:Give up this run")) {
-		case 2:
-			callsub S_Leave;
-		case 3:
-			callsub S_GiveUp;
-		}
-		close;
-	case 2:
-		mes 'Done$;
-		break;
-	default:
-		mes "We gave this one up. Head back to camp, and the next run starts fresh.";
-	}
-	if (select("Stay:Go back to camp") == 2)
-		callsub S_Leave;
-	close;
-
-// S_Leave: sends the player back to camp. A run still going carries on, and the act's entrance NPC lets them back
-// in while it lasts.
-S_Leave:
-	close2;
-	warp "a" + 'Act + "_camp", 'ExitX, 'ExitY;
-	end;
-
-// S_GiveUp: ends a run that nobody can win anymore (say a relic carrier left) once the player confirms. The entrance
-// NPC starts a new run when everyone is out.
-S_GiveUp:
-	clear;
-	mes "[" + strnpcinfo(1) + "]";
-	mes "Give up this run for everyone inside? Nobody gets a chest.";
-	if (select("Keep going:Give it up") == 1 || 'State != 1)
-		close;
-	stopnpctimer;
-	'State = 3;
-	callsub S_Unmark;
-	killmonster instance_mapname('Map$), "All";
-	instance_announce 0, strnpcinfo(1) + ": " + strcharinfo(0) + " gave up the run. Talk to me to go back to camp.",
-		bc_map, "0xFF6666";
-	close;
-
-// S_Brief: explains this run's objective.
-S_Brief:
-	switch ('Obj) {
-	case 0:
-		mes 'Brief$[0] + " Hold it: four waves will come at it in small packs.";
-		break;
-	case 1:
-		mes 'Brief$[1] + " Bring me " + 'RelicCount + " of them.";
-		break;
-	case 2:
-		mes 'Brief$[2] + " Light them in this order: ^0000FF" + 'Rune$['Order[0]] + "^000000, ^0000FF" +
-			'Rune$['Order[1]] + "^000000, ^0000FF" + 'Rune$['Order[2]] + "^000000, then ^0000FF" + 'Rune$['Order[3]] +
-			"^000000. A wrong one " + 'Wrong$ + ".";
-		break;
-	default:
-		mes 'Brief$[3];
-	}
-	return;
-
-// S_Start: starts the run for everyone inside.
-S_Start:
-	'State = 1;
-	.@map$ = instance_mapname('Map$);
-	'Mult = 10 + 5 * (min(getmapusers(.@map$), 6) - 1);	// tenths
-	switch ('Obj) {
-	case 0:
-		enablenpc instance_npcname('Ward$);
-		'Wave = 0;
-		callsub S_Wave;
-		break;
-	case 1:
-		// Five of the ten relics, each with a few guards
-		for (.@i = 0; .@i < 10; .@i++)
-			.@pick[.@i] = .@i;
-		for (.@i = 0; .@i < 'RelicCount; .@i++) {
-			.@j = .@i + rand(10 - .@i);
-			.@k = .@pick[.@i];
-			.@pick[.@i] = .@pick[.@j];
-			.@pick[.@j] = .@k;
-			.@n$ = instance_npcname('Relic$ + .@pick[.@i]);
-			'Picked['Act * 10 + .@pick[.@i]] = 1;
-			enablenpc .@n$;
-			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
-			callfunc "F_DeepSpawn", .@x, .@y, 3;
-		}
-		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
-			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
-		break;
-	case 2:
-		for (.@i = 0; .@i < 4; .@i++) {
-			.@n$ = instance_npcname('Brazier$ + .@i);
-			enablenpc .@n$;
-			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
-			callfunc "F_DeepSpawn", .@x, .@y, 3;
-		}
-		'Step = 0;
-		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
-			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
-		break;
-	default:
-		monster .@map$, 'BossX, 'BossY, "--ja--", 'BossId, 1, strnpcinfo(3) + "::OnRunMobDead", Size_Large;
-		'Boss = $@mobid[0];
-		getunitdata 'Boss, .@b;
-		.@hp = .@b[UMOB_MAXHP] * 'Mult / 10;
-		setunitdata 'Boss, UMOB_MAXHP, .@hp;
-		setunitdata 'Boss, UMOB_HP, .@hp;
-		'Calls = 0;
-	}
-	instance_announce 0, strnpcinfo(1) + ": Go! " + 'Goal$['Obj], bc_map, "0xFFFF00";
-	callsub S_Mark;
-	initnpctimer;
-	return;
-
-// S_Mark: marks the run's objective on the mini-map of everyone inside. The relics and braziers mark themselves,
-// each with its own mark ID (relics 10 to 19, braziers 20 to 23; the client keeps one mark per ID), so each can take
-// its own mark away. Only the next brazier in the order is marked.
-S_Mark:
-	.@map$ = instance_mapname('Map$);
-	switch ('Obj) {
-	case 0:
-		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
-		viewpointmap .@map$, 1, .@x, .@y, 1, 0x00FF00;
-		break;
-	case 1:
-		for (.@i = 0; .@i < 10; .@i++)
-			if ('Picked['Act * 10 + .@i] && !'Dug['Act * 10 + .@i])
-				donpcevent instance_npcname('Relic$ + .@i) + "::OnMark";
-		break;
-	case 2:
-		if ('Step < 4)
-			donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
-		break;
-	default:
-		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
-	}
-	return;
-
-// S_Unmark: takes the run's marks off the mini-map.
-S_Unmark:
+// F_DeepUnmark: takes the run's marks off the mini-map of everyone inside.
+function	script	F_DeepUnmark	{
 	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
 	for (.@i = 0; .@i < 10; .@i++)
 		donpcevent instance_npcname('Relic$ + .@i) + "::OnUnmark";
 	for (.@i = 0; .@i < 4; .@i++)
 		donpcevent instance_npcname('Brazier$ + .@i) + "::OnUnmark";
 	return;
+}
 
-// S_Wave: sends the next wave at the ward. Its monsters ('Queue, shuffled) come a pack at a time (S_Pack), so a
-// player alone never faces the whole wave at once.
+// F_DeepClear <x>, <y>: the run is won, and the chest moves to the first open cell beside that spot (it stays by the
+// entrance if none is open). Call it only from the guide, whose timer it stops and whose name it announces with.
+function	script	F_DeepClear	{
+	stopnpctimer;
+	'State = 2;
+	callfunc "F_DeepUnmark";
+	.@map$ = instance_mapname('Map$);
+	killmonster .@map$, "All";
+	.@chest$ = instance_npcname('Chest$);
+	setarray .@dx, 2, -2, 0, 0, 2, -2, 2, -2, 0;
+	setarray .@dy, 0, 0, 2, -2, 2, 2, -2, -2, 0;
+	for (.@i = 0; .@i < getarraysize(.@dx); .@i++) {
+		.@x = getarg(0) + .@dx[.@i];
+		.@y = getarg(1) + .@dy[.@i];
+		if (checkcell(.@map$, .@x, .@y, cell_chkpass)) {
+			movenpc .@chest$, .@x, .@y;
+			break;
+		}
+	}
+	enablenpc .@chest$;
+	instance_announce 0, strnpcinfo(1) + ": Done! Each of you can take a share from the chest that just appeared.",
+		bc_map, "0x00FF00";
+	return;
+}
+
+// The objectives. The guide calls the run's ('ObjFunc$) with an action, and each objective handles the ones it needs:
+// "init" when the instance starts, "brief" to explain it, "goal" to return its one-line goal for the start
+// announcement, "start" when the run begins, "mark" to mark it on the mini-map, "talk" when a player talks to the
+// guide during the run (returning 1 if it took the talk), "dead" when one of the run's monsters dies, "event" when one
+// of its NPCs sends the guide OnObjective, and "tick" every 2 seconds. A new objective is one more such function, with
+// its own slot in each run's 'Goal$ and 'Brief$, added to the pools ('ObjPool$) of the runs that use it.
+// Mini-map marks need their own IDs, since the client keeps one mark per ID: the ward and the boss use 1, the relics
+// 10 to 19 and the braziers 20 to 23, so each relic and brazier can take its own mark away. Only the next brazier in
+// the order is marked.
+
+// Hold the Line: four waves at the ward ('Ward$). Each wave's monsters, two kinds ('WaveMob, 'WaveCount), are
+// shuffled into a queue ('Queue) that comes a pack at a time, so a player alone never faces the whole wave at once.
+function	script	F_DeepHold	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$[0] + " Hold it: four waves will come at it in small packs.";
+	else if (.@do$ == "goal")
+		return 'Goal$[0];
+	else if (.@do$ == "start") {
+		enablenpc instance_npcname('Ward$);
+		'Wave = 0;
+		callsub S_Wave;
+	} else if (.@do$ == "mark") {
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+		viewpointmap instance_mapname('Map$), 1, .@x, .@y, 1, 0x00FF00;
+	} else if (.@do$ == "dead") {
+		if (mobcount(instance_mapname('Map$), 'Guide$ + "::OnRunMobDead"))
+			return 0;
+		if ('QueueAt < 'QueueLen)
+			callsub S_Pack;
+		else if ('Wave < 4)
+			callsub S_Wave;
+		else {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+			callfunc "F_DeepClear", .@x, .@y;
+		}
+	}
+	return 0;
+
+// S_Wave: sends the next wave, its first pack at once.
 S_Wave:
 	'Wave++;
 	.@first = ('Wave - 1) * 2;
@@ -541,7 +441,6 @@ S_Wave:
 // S_Pack: sends the wave's next pack at the ward from one of its four sides: three monsters for one player, more for a
 // party ('Mult). The next pack comes when this one falls.
 S_Pack:
-	.@map$ = instance_mapname('Map$);
 	getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
 	setarray .@dx, 0, 4, 0, -4;
 	setarray .@dy, 4, 0, -4, 0;
@@ -550,78 +449,129 @@ S_Pack:
 	.@y += .@dy[.@s];
 	.@size = 3 * 'Mult / 10;
 	for (.@i = 0; .@i < .@size && 'QueueAt < 'QueueLen; .@i++) {
-		areamonster .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'Queue['QueueAt], 1,
-			strnpcinfo(3) + "::OnRunMobDead";
+		areamonster instance_mapname('Map$), .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'Queue['QueueAt], 1,
+			'Guide$ + "::OnRunMobDead";
 		'QueueAt++;
 	}
 	return;
+}
 
-// S_Clear <x>, <y>: the run is won, and the chest moves to the first open cell beside that spot (it stays by the
-// entrance if none is open).
-S_Clear:
-	stopnpctimer;
-	'State = 2;
-	callsub S_Unmark;
-	.@map$ = instance_mapname('Map$);
-	killmonster .@map$, "All";
-	.@chest$ = instance_npcname('Chest$);
-	setarray .@dx, 2, -2, 0, 0, 2, -2, 2, -2, 0;
-	setarray .@dy, 0, 0, 2, -2, 2, 2, -2, -2, 0;
-	for (.@i = 0; .@i < getarraysize(.@dx); .@i++) {
-		.@x = getarg(0) + .@dx[.@i];
-		.@y = getarg(1) + .@dy[.@i];
-		if (checkcell(.@map$, .@x, .@y, cell_chkpass)) {
-			movenpc .@chest$, .@x, .@y;
-			break;
+// Relic Hunt: five of the ten relics ('Relic$ + 0 to 9), each with a few guards, are to be dug out (DeepRelic) and
+// carried back to the guide. 'Picked marks the five, 'Dug those dug out, 'Carry what each character carries and
+// 'RelicsBack how many were handed in.
+function	script	F_DeepRelics	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$[1] + " Bring me " + 'RelicCount + " of them.";
+	else if (.@do$ == "goal")
+		return 'Goal$[1];
+	else if (.@do$ == "start") {
+		for (.@i = 0; .@i < 10; .@i++)
+			.@pick[.@i] = .@i;
+		for (.@i = 0; .@i < 'RelicCount; .@i++) {
+			.@j = .@i + rand(10 - .@i);
+			.@k = .@pick[.@i];
+			.@pick[.@i] = .@pick[.@j];
+			.@pick[.@j] = .@k;
+			.@n$ = instance_npcname('Relic$ + .@pick[.@i]);
+			'Picked[.@pick[.@i]] = 1;
+			enablenpc .@n$;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
+			callfunc "F_DeepSpawn", .@x, .@y, 3;
 		}
+		areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
+			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+	} else if (.@do$ == "mark") {
+		for (.@i = 0; .@i < 10; .@i++)
+			if ('Picked[.@i] && !'Dug[.@i])
+				donpcevent instance_npcname('Relic$ + .@i) + "::OnMark";
+	} else if (.@do$ == "talk") {
+		.@cid = getcharid(0);
+		if (!'Carry[.@cid])
+			return 0;
+		'RelicsBack += 'Carry[.@cid];
+		mes "You hand over " + 'Carry[.@cid] + " " + 'RelicNoun$ + ('Carry[.@cid] > 1 ? "s" : "") +
+			". That makes " + 'RelicsBack + " of " + 'RelicCount + ".";
+		'Carry[.@cid] = 0;
+		if ('RelicsBack < 'RelicCount)
+			close;
+		close2;
+		getmapxy(.@m$, .@x, .@y, BL_PC);
+		callfunc "F_DeepClear", .@x, .@y;
+		return 1;
 	}
-	enablenpc .@chest$;
-	instance_announce 0, strnpcinfo(1) + ": Done! Each of you can take a share from the chest that just appeared.",
-		bc_map, "0x00FF00";
-	return;
+	return 0;
+}
 
-OnRunMobDead:
-	if ('State != 1)
-		end;
-	if ('Obj == 0) {
-		if (mobcount(instance_mapname('Map$), strnpcinfo(3) + "::OnRunMobDead"))
-			end;
-		if ('QueueAt < 'QueueLen) {
-			callsub S_Pack;
-			end;
+// The Braziers: the four braziers ('Brazier$ + 0 to 3, by rune) are to be lit in a shuffled order ('Order), which
+// DeepBrazier checks; 'Step counts those lit. The last one lit sends the guide OnObjective.
+function	script	F_DeepBraziers	{
+	.@do$ = getarg(0);
+	if (.@do$ == "init") {
+		for (.@i = 0; .@i < 4; .@i++)
+			'Order[.@i] = .@i;
+		for (.@i = 3; .@i > 0; .@i--) {
+			.@j = rand(.@i + 1);
+			.@k = 'Order[.@i];
+			'Order[.@i] = 'Order[.@j];
+			'Order[.@j] = .@k;
 		}
-		if ('Wave < 4) {
-			callsub S_Wave;
-			end;
+	} else if (.@do$ == "brief")
+		mes 'Brief$[2] + " Light them in this order: ^0000FF" + 'Rune$['Order[0]] + "^000000, ^0000FF" +
+			'Rune$['Order[1]] + "^000000, ^0000FF" + 'Rune$['Order[2]] + "^000000, then ^0000FF" + 'Rune$['Order[3]] +
+			"^000000. A wrong one " + 'Wrong$ + ".";
+	else if (.@do$ == "goal")
+		return 'Goal$[2];
+	else if (.@do$ == "start") {
+		for (.@i = 0; .@i < 4; .@i++) {
+			.@n$ = instance_npcname('Brazier$ + .@i);
+			enablenpc .@n$;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
+			callfunc "F_DeepSpawn", .@x, .@y, 3;
 		}
-		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
-		callsub S_Clear, .@x, .@y;
-		end;
+		'Step = 0;
+		areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
+			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+	} else if (.@do$ == "mark") {
+		if ('Step < 4)
+			donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
+	} else if (.@do$ == "event") {
+		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Brazier$ + 'Order[3]));
+		callfunc "F_DeepClear", .@x, .@y;
 	}
-	// Only the boss carries this event in its run. Its kill counts for the bestiary and the Guild Hall's trophy room.
-	if ('Obj == 3) {
+	return 0;
+}
+
+// The boss ('BossId at 'BossX, 'BossY): its HP grows with the party ('Mult), it calls monsters at 70% and 40% of its
+// HP and speeds up below 25%. Only the boss carries OnRunMobDead in its run, and its kill counts for the bestiary
+// and the Guild Hall's trophy room.
+function	script	F_DeepBoss	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$[3];
+	else if (.@do$ == "goal")
+		return 'Goal$[3];
+	else if (.@do$ == "start") {
+		monster instance_mapname('Map$), 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
+		'Boss = $@mobid[0];
+		getunitdata 'Boss, .@b;
+		.@hp = .@b[UMOB_MAXHP] * 'Mult / 10;
+		setunitdata 'Boss, UMOB_MAXHP, .@hp;
+		setunitdata 'Boss, UMOB_HP, .@hp;
+		'Calls = 0;
+	} else if (.@do$ == "mark")
+		viewpointmap instance_mapname('Map$), 1, 'BossX, 'BossY, 1, 0xFF0000;
+	else if (.@do$ == "dead") {
 		.@x = 'BossX;
 		.@y = 'BossY;
 		if (playerattached()) {
 			callfunc "F_BestKill", killedrid;
 			getmapxy(.@m$, .@x, .@y, BL_PC);
 		}
-		callsub S_Clear, .@x, .@y;
-	}
-	end;
-
-OnRitualDone:
-	if ('State == 1) {
-		getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Brazier$ + 'Order[3]));
-		callsub S_Clear, .@x, .@y;
-	}
-	end;
-
-// Every 2 seconds while a run is on: the boss's calls and rage.
-OnTimer2000:
-	if ('State != 1)
-		end;
-	if ('Obj == 3 && unitexists('Boss)) {
+		callfunc "F_DeepClear", .@x, .@y;
+	} else if (.@do$ == "tick") {
+		if (!unitexists('Boss))
+			return 0;
 		getunitdata 'Boss, .@b;
 		.@pct = .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP];
 		.@name$ = getmonsterinfo('BossId, MOB_NAME);
@@ -637,23 +587,109 @@ OnTimer2000:
 			setunitdata 'Boss, UMOB_SPEED, .@b[UMOB_SPEED] * 2 / 3;
 		}
 	}
+	return 0;
+}
+
+// The guide runs its instance: the run's objective ('ObjFunc$) and the monsters' events. Each instance map places
+// its own duplicate, named <name>#<act> for the acts.
+-	script	DeepGuide	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	switch ('State) {
+	case 0:
+		callfunc 'ObjFunc$, "brief";
+		next;
+		switch (select("Begin:Wait for the others:Go back to camp")) {
+		case 2:
+			close;
+		case 3:
+			callsub S_Leave;
+		}
+		if ('State) {
+			mes "[" + strnpcinfo(1) + "]";
+			mes "Someone already started. Go!";
+			close;
+		}
+		close2;
+		callsub S_Start;
+		end;
+	case 1:
+		if (callfunc('ObjFunc$, "talk"))
+			end;
+		callfunc 'ObjFunc$, "brief";
+		callfunc 'ObjFunc$, "mark";
+		switch (select("Stay:Go back to camp:Give up this run")) {
+		case 2:
+			callsub S_Leave;
+		case 3:
+			callsub S_GiveUp;
+		}
+		close;
+	case 2:
+		mes 'Done$;
+		break;
+	default:
+		mes "We gave this one up. Head back to camp, and the next run starts fresh.";
+	}
+	if (select("Stay:Go back to camp") == 2)
+		callsub S_Leave;
+	close;
+
+// S_Leave: sends the player back to camp. A run still going carries on, and its entrance lets them back in while it
+// lasts.
+S_Leave:
+	close2;
+	warp 'ExitMap$, 'ExitX, 'ExitY;
+	end;
+
+// S_GiveUp: ends a run that nobody can win anymore (say a relic carrier left) once the player confirms. The entrance
+// NPC starts a new run when everyone is out.
+S_GiveUp:
+	clear;
+	mes "[" + strnpcinfo(1) + "]";
+	mes "Give up this run for everyone inside? Nobody gets a chest.";
+	if (select("Keep going:Give it up") == 1 || 'State != 1)
+		close;
+	stopnpctimer;
+	'State = 3;
+	callfunc "F_DeepUnmark";
+	killmonster instance_mapname('Map$), "All";
+	instance_announce 0, strnpcinfo(1) + ": " + strcharinfo(0) + " gave up the run. Talk to me to go back to camp.",
+		bc_map, "0xFF6666";
+	close;
+
+// S_Start: starts the run for everyone inside, and marks its objective on their mini-maps.
+S_Start:
+	'State = 1;
+	'Mult = 10 + 5 * (min(getmapusers(instance_mapname('Map$)), 6) - 1);	// tenths
+	callfunc 'ObjFunc$, "start";
+	instance_announce 0, strnpcinfo(1) + ": Go! " + callfunc('ObjFunc$, "goal"), bc_map, "0xFFFF00";
+	callfunc 'ObjFunc$, "mark";
+	initnpctimer;
+	return;
+
+OnRunMobDead:
+	if ('State == 1)
+		callfunc 'ObjFunc$, "dead";
+	end;
+
+OnObjective:
+	if ('State == 1)
+		callfunc 'ObjFunc$, "event";
+	end;
+
+OnTimer2000:
+	if ('State != 1)
+		end;
+	callfunc 'ObjFunc$, "tick";
 	initnpctimer;
 	end;
 
 OnInstanceInit:
 	callfunc "F_DeepSetup", atoi(strnpcinfo(2));
 	'Guide$ = strnpcinfo(3);
-	'Obj = rand(4);
+	'ObjFunc$ = 'ObjPool$[rand(getarraysize('ObjPool$))];
 	'State = 0;
-	// The braziers' order, shuffled
-	for (.@i = 0; .@i < 4; .@i++)
-		'Order[.@i] = .@i;
-	for (.@i = 3; .@i > 0; .@i--) {
-		.@j = rand(.@i + 1);
-		.@k = 'Order[.@i];
-		'Order[.@i] = 'Order[.@j];
-		'Order[.@j] = .@k;
-	}
+	callfunc 'ObjFunc$, "init";
 	end;
 }
 
@@ -670,9 +706,9 @@ OnInstanceInit:
 
 // The relics, five of which are shown for the Relic Hunt. A player carries the ones they dig out ('Carry, by character,
 // so they're kept through a death, leaving or a relog) until they hand them to the guide; 'Dug marks the ones taken,
-// by the number after the relic's #.
+// by the last digit of the number after the relic's #.
 -	script	DeepRelic	-1,{
-	.@i = atoi(strnpcinfo(2));
+	.@i = atoi(strnpcinfo(2)) % 10;
 	if ('State != 1 || 'Dug[.@i]) {
 		mes 'RelicGone$;
 		close;
@@ -742,7 +778,7 @@ OnInstanceInit:
 		donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
 		end;
 	}
-	donpcevent 'Guide$ + "::OnRitualDone";
+	donpcevent 'Guide$ + "::OnObjective";
 	end;
 
 OnMark:
@@ -769,53 +805,53 @@ OnInstanceInit:
 		mes "You've taken your share.";
 		close;
 	}
-	.@stone = getelementofarray(getvariableofnpc(.RefineStones, "Loot"), 'Act - 1);	// the act's Tempering Stone
-	.@lower = getelementofarray(getvariableofnpc(.RefineStones, "Loot"), max(0, 'Act - 2));	// the tier below it
+	.@stone = getelementofarray(getvariableofnpc(.RefineStones, "Loot"), 'Tier - 1);	// the tier's Tempering Stone
+	.@lower = getelementofarray(getvariableofnpc(.RefineStones, "Loot"), max(0, 'Tier - 2));	// the one below it
 	// The draw pool (#85): item, amount and weight for each entry. Item 0 is a random catalyst and -1 a piece of gear,
 	// at most one per chest. The rarest pieces are the lightest draws; the act's own stone, Warding Seals, Gold Keys
 	// and Socket and Radiant Shards grow likelier in later acts. Only the first two acts give potions, and Act 1 has no
 	// tier below its stone.
 	setarray .@pool,
-		60001, 'Act, 30,	// Awakening Shards
-		60002, ('Act + 1) / 2, 20,	// Growth Shards
+		60001, 'Tier, 30,	// Awakening Shards
+		60002, ('Tier + 1) / 2, 20,	// Growth Shards
 		60004, 1, 10,	// Turmoil Shard
-		60003, 1, 6 + 'Act,	// Ascension Shard
+		60003, 1, 6 + 'Tier,	// Ascension Shard
 		60007, 1, 4,	// Corruption Shard
-		60008, 1, 2 + 'Act,	// Socket Shard
-		60005, 1, 1 + 'Act,	// Radiant Shard
+		60008, 1, 2 + 'Tier,	// Socket Shard
+		60005, 1, 1 + 'Tier,	// Radiant Shard
 		0, 1, 15,	// a catalyst
-		.@lower, 1, ('Act > 1) * 20,
-		.@stone, 1, 5 + 2 * 'Act,
-		60056, 1, 1 + 'Act / 2,	// Warding Seal
+		.@lower, 1, ('Tier > 1) * 20,
+		.@stone, 1, 5 + 2 * 'Tier,
+		60056, 1, 1 + 'Tier / 2,	// Warding Seal
 		60022, 1, 6,	// Bronze Key
 		60023, 1, 3,	// Silver Key
-		60024, 1, 1 + 'Act / 3,	// Gold Key
+		60024, 1, 1 + 'Tier / 3,	// Gold Key
 		-1, 1, 35,
-		'RewardPotion, 3, ('Act <= 2) * 25;
+		'RewardPotion, 3, ('Tier <= 2) * 25;
 	.@total = 0;
 	for (.@i = 2; .@i < getarraysize(.@pool); .@i += 3)
 		.@total += .@pool[.@i];
 	// Room for the most the chest can give at once: the heaviest unique, two of the heaviest gear it could roll (a draw
 	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2)
 	if (!checkweight(callfunc("F_QuestRoom", true), 1, callfunc("F_SideGear", 0, true), 2,
-		'RewardPotion, ('Act <= 2) ? 12 : 1, 60006, 40,
-		60001, 20, 60002, 4 * 'Act + 4, 60003, 5, 60004, 5, 60005, 5, 60007, 4, 60008, 5, 60186, 4, .@lower, 4,
+		'RewardPotion, ('Tier <= 2) ? 12 : 1, 60006, 40,
+		60001, 20, 60002, 4 * 'Tier + 4, 60003, 5, 60004, 5, 60005, 5, 60007, 4, 60008, 5, 60186, 4, .@lower, 4,
 		.@stone, 4, 60056, 4, 60022, 4, 60023, 4, 60024, 4)) {
 		mes "You're carrying too much to take your share. Make some room and come back.";
 		close;
 	}
 	'Got[getcharid(0)] = 1;
-	.@bonus = callfunc("F_DeepBonusLeft", 'Act);
+	.@bonus = callfunc("F_DeepBonusLeft", 'Daily$);
 	.@today = gettime(DT_YYYYMMDD);
-	if (getd("A" + 'Act + "DeepDay") != .@today) {
-		setd "A" + 'Act + "DeepDay", .@today;
-		setd "A" + 'Act + "DeepClears", 0;
+	if (getd('Daily$ + "Day") != .@today) {
+		setd 'Daily$ + "Day", .@today;
+		setd 'Daily$ + "Clears", 0;
 	}
-	setd "A" + 'Act + "DeepClears", getd("A" + 'Act + "DeepClears") + 1;
+	setd 'Daily$ + "Clears", getd('Daily$ + "Clears") + 1;
 	mes 'ChestText$;
 	getexp 'RewardExp, 'RewardJobExp;
 	Zeny += 'RewardZeny;
-	getitem 60006, rand(2, 8) * 'Act;	// Shard Dust, which grows with the act (#79)
+	getitem 60006, rand(2, 8) * 'Tier;	// Shard Dust, which grows with the act (#79)
 	for (.@d = 0; .@d < 3 + (.@bonus > 0); .@d++) {
 		.@roll = rand(.@total);
 		.@i = 0;
@@ -837,18 +873,18 @@ OnInstanceInit:
 	}
 	if (.@bonus) {
 		mes "^0000FFToday's bonus:^000000 a better find at the bottom of the chest.";
-		callfunc "F_SideGear", 2 + ('Act >= 3) + ('Act >= 5);
-		getitem 60002, 'Act;	// Growth Shard
-		if (rand(100) < 10 * 'Act)
+		callfunc "F_SideGear", 2 + ('Tier >= 3) + ('Tier >= 5);
+		getitem 60002, 'Tier;	// Growth Shard
+		if (rand(100) < 10 * 'Tier)
 			getitem 60003, 1;	// Ascension Shard
-		if (rand(100) < 10 + 5 * 'Act)
+		if (rand(100) < 10 + 5 * 'Tier)
 			getitem 60004, 1;	// Turmoil Shard
-		if (rand(100) < 5 + 2 * 'Act)
+		if (rand(100) < 5 + 2 * 'Tier)
 			getitem 60008, 1;	// Socket Shard
-		if (rand(100) < 2 * 'Act)
+		if (rand(100) < 2 * 'Tier)
 			getitem 60005, 1;	// Radiant Shard
 		// A unique of the character's own tier, as Map Star chests give (stars.txt)
-		if (rand(100) < 'Act) {
+		if (rand(100) < 'Tier) {
 			.@tier = 1;
 			while (.@tier < 4 && BaseLevel >= getelementofarray(getvariableofnpc(.ChaseTierLevel, "Loot"), .@tier + 1))
 				.@tier++;
@@ -863,7 +899,7 @@ OnInstanceInit:
 	close2;
 	sleep2 3000;
 	if (strcharinfo(3) == instance_mapname('Map$))
-		warp "a" + 'Act + "_camp", 'ExitX, 'ExitY;
+		warp 'ExitMap$, 'ExitX, 'ExitY;
 	end;
 
 OnInstanceInit:
@@ -896,7 +932,7 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 		"look.";
 	mes "Go down alone or with your party, and do what Rook asks at the bottom. There's a chest in it for you.";
 	mes "^777777(" + callfunc("F_PowerLine", 18, 30) + " Your bonus rewards left today: " +
-		callfunc("F_DeepBonusLeft", 1) + ".)^000000";
+		callfunc("F_DeepBonusLeft", "A1Deep") + ".)^000000";
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
@@ -934,7 +970,7 @@ a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
 	mes "We dug down to the vaults under the old sphinx. Something new stirs there every time I look.";
 	mes "Go down alone or with your party, and do what Hadi asks at the bottom. There's a chest in it for you.";
 	mes "^777777(" + callfunc("F_PowerLine", 42, 52) + " Your bonus rewards left today: " +
-		callfunc("F_DeepBonusLeft", 2) + ".)^000000";
+		callfunc("F_DeepBonusLeft", "A2Deep") + ".)^000000";
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
@@ -972,7 +1008,7 @@ a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
 	mes "The reef caves go deep, and something new stirs there every time I dive.";
 	mes "Go down alone or with your party, and do what Maren asks at the bottom. There's a chest in it for you.";
 	mes "^777777(" + callfunc("F_PowerLine", 62, 70) + " Your bonus rewards left today: " +
-		callfunc("F_DeepBonusLeft", 3) + ".)^000000";
+		callfunc("F_DeepBonusLeft", "A3Deep") + ".)^000000";
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
@@ -1010,7 +1046,7 @@ a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
 		"stirs there every time I turn the key.";
 	mes "Go down alone or with your party, and do what Warden Vess asks at the bottom. There's a chest in it for you.";
 	mes "^777777(" + callfunc("F_PowerLine", 78, 86) + " Your bonus rewards left today: " +
-		callfunc("F_DeepBonusLeft", 4) + ".)^000000";
+		callfunc("F_DeepBonusLeft", "A4Deep") + ".)^000000";
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
@@ -1048,7 +1084,7 @@ a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
 	mes "The wyrms have filled the hoard cave, and something new stirs there every time I look.";
 	mes "Go in alone or with your party, and do what Sigrun asks at the entrance. There's a chest in it for you.";
 	mes "^777777(" + callfunc("F_PowerLine", 90, 98) + " Your bonus rewards left today: " +
-		callfunc("F_DeepBonusLeft", 5) + ".)^000000";
+		callfunc("F_DeepBonusLeft", "A5Deep") + ".)^000000";
 	next;
 	if (select("Go in:Not now") == 2)
 		close;

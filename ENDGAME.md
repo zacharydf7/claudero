@@ -312,7 +312,14 @@ place to meet without anyone having to schedule it.
 
 The act instances already have most of what's needed: a guide, objectives, mini-map marks, party scaling, a chest
 for each player, a daily bonus and a safe way out. Phase 0 turns instances.txt's F_DeepSetup into a general
-framework that any mode can use:
+framework that any mode can use. This part is built (phase 0): in instances.txt a run is defined by instance
+variables, its objective pool among them, each objective is a function the guide calls with an action, and the chest
+reads the run's tier and daily bonus key. The five act instances run on it unchanged. What's left for phase 1 is
+placing objectives on any map: an NPC that a script duplicates at runtime doesn't belong to the instance, so each
+Waystone map gets its own instance copy (as a1_deep copies bra_dun01) with the objective NPCs on it, moved to random
+cells with movenpc when a run starts.
+
+The framework:
 
 - **A run** is a map (any act map or rift map), a monster pool, a tier, an objective, up to six modifiers, an
   optional boss and a reward profile.
@@ -584,7 +591,8 @@ them as Ancient rather than as errors.
 The album keeps one copy of each card. Duplicates can then rank that entry: ranks 2 and 3 raise the card's album
 bonus from a tenth of its socket effect to two- and three-tenths, with the album's existing caps still applying.
 This gives every duplicate card a lasting use and costs only data. A second tier of card fusion (stronger fusions
-from three inputs) can follow later, once there's demand.
+from three inputs) can follow later, once there's demand. This part is built, ahead of phase 3 (#60): the Album
+Keeper ranks cards up with spares, trades three spares for a missing card and salvages spares into Shard Dust.
 
 ### Mythics
 
@@ -814,7 +822,7 @@ Every run should pay Paragon XP, materials and Waystones, and nothing should nee
 
 - The World Root with checkpoints, lanterns and Pomanders.
 - The Codex and Reliquary.
-- Album duplicate ranks.
+- Album duplicate ranks (built early, #60).
 - Ancient uniques.
 - The Atlas tree (farming specialization; see below).
 - The Inferno band.
