@@ -170,6 +170,9 @@ a4_shore,0,0	monster	Shellback Crawler	31355,14
 a4_shore,0,0	monster	Salt Wight	31356,14
 a4_shore,0,0	monster	Tide Revenant	31357,3
 a4_shore,0,0	monster	Bell Siren	31358,3
+// Two rare ones respawn slowly: the Inkmaw every 20 to 30 minutes and the Drowned Bosun every 30 to 50.
+a4_shore,0,0	monster	Inkmaw	31403,1,1200000,600000
+a4_shore,0,0	monster	Drowned Bosun	31404,1,1800000,1200000
 
 // Ashen Cathedral (78-82). Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt,
 // Flagellants strike with undeath and grow stronger when badly hurt, Soot Gargoyles strike with wind and

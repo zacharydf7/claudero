@@ -19980,3 +19980,94 @@ Body:
         StealProtected: true
       - Item: Mirelight_Bow
         Rate: 300
+  # The Nameless Shore's rare monsters (npc/custom/act4.txt). The Inkmaw blinds, poisons and calls Shellback
+  # Crawlers at half HP; the Drowned Bosun strikes with water, stuns and calls Drowned Dead at half HP
+  # (mob_skill_db.txt).
+  - Id: 31403
+    AegisName: A4_INKMAW
+    Name: Inkmaw
+    Level: 79
+    Hp: 34000
+    BaseExp: 7480
+    JobExp: 8160
+    Attack: 1000
+    Attack2: 1200
+    Defense: 40
+    MagicDefense: 40
+    Str: 60
+    Agi: 60
+    Vit: 50
+    Int: 60
+    Dex: 110
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1956
+    AttackMotion: 756
+    ClientAttackMotion: 468
+    DamageMotion: 528
+    Ai: 04
+    Drops:
+      - Item: Tentacle
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Sunglasses_
+        Rate: 50
+      - Item: Sea_Glass
+        Rate: 3000
+      - Item: Inkmaw_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31404
+    AegisName: A4_DROWNED_BOSUN
+    Name: Drowned Bosun
+    Level: 80
+    Hp: 35500
+    BaseExp: 7810
+    JobExp: 8520
+    Attack: 1040
+    Attack2: 1240
+    Defense: 55
+    MagicDefense: 30
+    Str: 100
+    Agi: 60
+    Vit: 80
+    Int: 20
+    Dex: 80
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 916
+    AttackMotion: 816
+    ClientAttackMotion: 384
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Brigan
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Cutlas_
+        Rate: 50
+      - Item: Grave_Rime
+        Rate: 3000
+      - Item: Drowned_Bosun_Card
+        Rate: 1
+        StealProtected: true

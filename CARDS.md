@@ -793,6 +793,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Salt Wight | Nameless Shore | Garment | Damage taken from Water attacks -10%; Resistance to Blind +50%; FLEE +10 |
 | Tide Revenant (chase) | Nameless Shore | Weapon | ATK +20; Damage against Undead monsters +20%; Attacks have a 3% chance to cast Fire Bolt level 3 on the target |
 | Bell Siren (chase) | Nameless Shore | Accessory | INT +3; Cast time -5%; Max SP +5%; Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target |
+| Inkmaw | Nameless Shore | Headgear | DEX +4; HIT +18; Resistance to Blind and Poison +50%; Max SP +5% |
+| Drowned Bosun | Nameless Shore | Armor | Max HP +8%; Damage taken from Undead monsters -15%; Damage taken from melee attacks -6%; Resistance to Stun +50%; VIT +2 |
 | Charred Monk | Ashen Cathedral | Armor | Max HP +5%; Damage taken from Fire attacks -15%; STR +2 |
 | Cinder Nun | Ashen Cathedral | Headgear | Resistance to Blind and Curse +30%; INT +2; Max SP +5% |
 | Flagellant | Ashen Cathedral | Footgear | Max HP +6%; AGI +2; FLEE +10 |

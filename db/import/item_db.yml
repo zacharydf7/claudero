@@ -7722,6 +7722,40 @@ Body:
       bonus bMatkRate,6;
       bonus2 bResEff,Eff_Blind,5000;
       bonus bMaxSPrate,5;
+  - Id: 32149
+    AegisName: Inkmaw_Card
+    Name: Inkmaw Card
+    Type: Card
+    Buy: 15800
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bHit,18;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus2 bResEff,Eff_Poison,5000;
+      bonus bMaxSPrate,5;
+  - Id: 32150
+    AegisName: Drowned_Bosun_Card
+    Name: Drowned Bosun Card
+    Type: Card
+    Buy: 16000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus2 bSubRace,RC_Undead,15;
+      bonus bNearAtkDef,6;
+      bonus2 bResEff,Eff_Stun,5000;
+      bonus bVit,2;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

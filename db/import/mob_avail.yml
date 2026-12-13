@@ -1006,3 +1006,8 @@ Body:
     Sprite: DESERT_WOLF
   - Mob: A4_MIRE_LANTERN
     Sprite: WIND_GHOST
+  # The Nameless Shore's rare monsters (mob_db.yml).
+  - Mob: A4_INKMAW
+    Sprite: MARSE
+  - Mob: A4_DROWNED_BOSUN
+    Sprite: MERMAN

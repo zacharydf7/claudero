@@ -32682,4 +32682,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32149] = {
+		unidentifiedDisplayName = "Inkmaw Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "HIT +18", "Resistance to Blind and Poison +50%", "Max SP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Inkmaw Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "HIT +18", "Resistance to Blind and Poison +50%", "Max SP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32150] = {
+		unidentifiedDisplayName = "Drowned Bosun Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Undead monsters -15%", "Damage taken from melee attacks -6%", "Resistance to Stun +50%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Drowned Bosun Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Undead monsters -15%", "Damage taken from melee attacks -6%", "Resistance to Stun +50%", "VIT +2", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

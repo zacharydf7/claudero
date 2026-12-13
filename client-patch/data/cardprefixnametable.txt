@@ -1979,3 +1979,5 @@
 32146#Barrow#
 32147#Omen#
 32148#Marshlit#
+32149#Inkveiled#
+32150#Keelhauled#
