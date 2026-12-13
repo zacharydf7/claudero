@@ -10,10 +10,10 @@
 //= December and gives two of the event's uniques. The event monsters drop materials of the event's own, which the
 //= Workshop Elf by Santa makes into treats and gear, also in December only. There are three of each rare monster: the
 //= Wicked Snowman on the snowfield and the Patchwork Bear on the Toy Factory's first floor. Killing the Blizzard Knight
-//= or Krampus earns a trophy in the Guild Hall (hall.txt). Besides the Map Stars keys every map drops, everything the
-//= event's monsters, quests and chests give is its own: the Christmas Present (F_XmasPresent) holds only the event's
-//= things, and on its hunting maps the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt) come from
-//= F_XmasLoot and F_XmasChest below.
+//= or Krampus earns a trophy in the Guild Hall (hall.txt). Besides the zeny coins and Map Stars keys every map drops,
+//= everything the event's monsters, quests and chests give is its own: the Christmas Present (F_XmasPresent) holds only
+//= the event's things, and on its hunting maps the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt)
+//= come from F_XmasLoot and F_XmasChest below.
 //=
 //= Lutie > Lutie Snowfield, and Lutie > Toy Factory F1 > F2. Every map is a clone of an official one (deploy/maps.py),
 //= the monsters are clones in db/import/mob_db.yml, each with a card of its own (db/import/item_db.yml), and the
@@ -464,8 +464,8 @@ OnInit:
 
 //===== Event loot ===========================================
 // On the event's hunting maps, the extra loot on kills (loot.txt) and the Map Stars chests (stars.txt) come from here,
-// so that, chest keys aside, they give only the event's own things. The Christmas Present (db/import/item_db.yml) opens
-// here too.
+// so that, coins and chest keys aside, they give only the event's own things. The Christmas Present
+// (db/import/item_db.yml) opens here too.
 
 // F_XmasMap "<map>": whether the map is one of the event's hunting maps.
 function	script	F_XmasMap	{
@@ -507,8 +507,8 @@ function	script	F_XmasPresent	{
 }
 
 // F_XmasLoot <monster>, <elite>, <boost>, <unique boost>, <x>, <y>: drops a kill's extra loot (S_Roll in loot.txt) on
-// the event's hunting maps for the attached player, as their personal loot, in place of the usual coins, potions,
-// shards, gear and act uniques. <boost> is the kill's drop boost with Item Find (S_Roll's .@findboost) and
+// the event's hunting maps for the attached player, as their personal loot, in place of the usual potions, shards,
+// gear and act uniques. <boost> is the kill's drop boost with Item Find (S_Roll's .@findboost) and
 // <unique boost> the same without an elite's own drop rate, both in percent. A treat drops 10% of the time (in place
 // of potions, which Lutie's Tool Dealer sells), 1 to 3 of a material 4% (the usual gear chance) and one of the event's
 // uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP, close to the tier rolls it replaces.

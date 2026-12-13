@@ -7,6 +7,8 @@ base_exp_rate: 1000
 job_exp_rate: 1000
 mvp_exp_rate: 1000
 quest_exp_rate: 100
+// Dying costs no experience (board #54), so the Cash Shop sells no Life Insurance.
+death_penalty_type: 0
 
 // --- Drop rates ---
 // Common/usable/equip items

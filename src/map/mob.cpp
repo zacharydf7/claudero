@@ -7066,6 +7066,25 @@ uint64 MobItemRatioDatabase::parseBodyNode(const ryml::NodeRef& node) {
 }
 
 /**
+ * Card drop pillars (#56), colored by the strongest monster that drops the card: yellow for a normal monster, purple
+ * for a miniboss and red for an MVP. The enum runs yellow < purple < red, the same rarity order gear and uniques use,
+ * so only raising the color keeps the strongest monster's.
+ */
+static void mob_set_card_drop_effect(const s_mob_db &mob, item_data *id) {
+	if (id->type != IT_CARD)
+		return;
+
+	e_item_drop_effect effect = DROPEFFECT_YELLOW_PILLAR;
+
+	if (mob.get_bosstype() == BOSSTYPE_MVP)
+		effect = DROPEFFECT_RED_PILLAR;
+	else if (mob.get_bosstype() == BOSSTYPE_MINIBOSS)
+		effect = DROPEFFECT_PURPLE_PILLAR;
+	if (id->flag.dropEffect < effect)
+		id->flag.dropEffect = effect;
+}
+
+/**
  * Adjust drop ratio for each monster
  **/
 static void mob_drop_ratio_adjust(void){
@@ -7201,6 +7220,7 @@ static void mob_drop_ratio_adjust(void){
 			}
 
 			rate = mob_drop_adjust( rate, rate_adjust, ratemin, ratemax );
+			mob_set_card_drop_effect( *mob, id );
 
 			// calculate and store Max available drop chance of the item
 			// but skip treasure chests.
@@ -7541,6 +7561,9 @@ void mob_reload_itemmob_data(void) {
 
 			item_data* id = itemdb_search(entry->nameid);
 			int32 k;
+
+			// The reload rebuilt the item data, which dropped its card pillar.
+			mob_set_card_drop_effect(*pair.second, id);
 
 			for (k = 0; k < MAX_SEARCH; k++) {
 				if (id->mob[k].chance <= entry->rate)

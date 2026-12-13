@@ -32,6 +32,10 @@ in [npc/custom/loot.txt](npc/custom/loot.txt) comes on top. The Christmas event'
 often, so they can be collected within the month: 0.2% from its regular monsters and 10% from its two rare monsters and
 its two bosses, the Blizzard Knight and Krampus.
 
+A card on the ground shows a pillar of light colored by the strongest monster that drops it (#56,
+`mob_set_card_drop_effect` in [src/map/mob.cpp](src/map/mob.cpp)): yellow if that's a normal monster, purple if it's a
+miniboss and red if it's an MVP. The client has only five pillar colors, so cards share them with gear and uniques.
+
 ## Reworked cards
 
 Every card that drops, 437 besides the fusion cards. Level is the lowest level of a monster that drops it; the Moonlight

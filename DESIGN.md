@@ -140,12 +140,12 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 - Marks are the Cash Shop's currency, shared by an account's characters. The Artisan in each camp pays them for crafting
   shards, one way, by rarity.
 - The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items. It also
-  sells 30-minute boosts: Battle Manuals (+50% experience), Job Battle Manuals (+50% job experience), Bubble Gum
-  (+100% item drops) and Life Insurance (no experience lost on death). Gym Passes are there too: Ripped Cabus in
-  Payon trades each, from the inventory or Kafra storage, for a level of Enlarge Weight Limit (+200 weight, up to 10).
-  The shop also sells the +10 stat foods (30 minutes), Tokens of Siegfried, Giant Fly Wings, Kafra Cards, Neuralizers,
-  Speed Potions, the elemental resist potions and level 10 Increase Agility and Blessing scrolls (#54). All of them
-  stack with the Camp Cook's meals, which use statuses the Cash Shop's items don't (npc/custom/meals.txt).
+  sells 30-minute boosts: Battle Manuals (+50% experience), Job Battle Manuals (+50% job experience) and Bubble Gum
+  (+100% item drops). Dying costs no experience, so it sells no Life Insurance. Gym Passes are there too: Ripped Cabus
+  in Payon trades each, from the inventory or Kafra storage, for a level of Enlarge Weight Limit (+200 weight, up to
+  10). The shop also sells the +10 stat foods (30 minutes), Tokens of Siegfried, Giant Fly Wings, Kafra Cards,
+  Neuralizers, Speed Potions, the elemental resist potions and level 10 Increase Agility and Blessing scrolls (#54). All
+  of them stack with the Camp Cook's meals, which use statuses the Cash Shop's items don't (npc/custom/meals.txt).
 - The Gambler, like Diablo 2's gambling, sells a random unidentified item of a type the player picks. For Marks it's
   always a unique or set item. For zeny, a steep price that grows with level, it's usually plain gear, sometimes with
   bonuses and rarely a unique or set item. The zeny gamble only offers gear whose shop price is at most its cost, so
@@ -908,10 +908,11 @@ to the next, so a new player always knows where to go and never has to look up a
   treats or candy canes, 3% of the time one of its uniques and 1% a card. Some event monsters drop it now and then,
   elites on the event's maps always do, Santa sells it for 5 candy canes and puts one in each daily present, and the
   Christmas album set's full tier adds it to every monster's drops. On the event's maps, the extra loot every kill rolls
-  is the event's own too: treats and materials in place of coins, potions, shards and gear, and one of its uniques in
+  is the event's own too: treats and materials in place of potions, shards and gear, and one of its uniques in
   place of the act uniques, 0.1% of the time (5% from elites, 15% from the Blizzard Knight and 30% from Krampus). The
   Map Stars chests there hold materials, treats, candy canes and a Christmas Present, and sometimes a unique (5%) or a
-  card (1%); only the keys that open them are the server's usual ones.
+  card (1%); only the keys that open them are the server's usual ones. Zeny coins drop there as on every other map,
+  and every future event's monsters will drop them too (#55).
 
 ## Direction
 

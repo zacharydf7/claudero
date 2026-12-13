@@ -547,8 +547,6 @@ Body:
         Price: 15
       - Item: Bubble_Gum
         Price: 25
-      - Item: Insurance
-        Price: 10
       - Item: Max_Weight_Up_Scroll
         Price: 30
       - Item: Str_Dish10_

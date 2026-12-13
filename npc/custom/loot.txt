@@ -184,17 +184,18 @@ S_Roll:
 		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
 	}
 
-	// The Christmas event's hunting maps (christmas.txt) give only the event's own loot (F_XmasLoot) and chest keys.
+	// Coinsplitter doubles the chance of coins.
+	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
+		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,
+			.@owner;
+
+	// Besides the coins, which every event's monsters drop too (#55), the Christmas event's hunting maps (christmas.txt)
+	// give only the event's own loot (F_XmasLoot) and chest keys.
 	if (callfunc("F_XmasMap", strcharinfo(3))) {
 		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
 		callfunc "F_XmasLoot", .@mob, .@elite, .@findboost, .@chaseboost * (100 + .@itemfind) / 100, .@x, .@y;
 		return;
 	}
-
-	// Coinsplitter doubles the chance of coins.
-	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
-		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,
-			.@owner;
 
 	for (.@i = 0; .@i < getarraysize(.Supplies); .@i++) {
 		.@chance = .SupplyChance[.@i] * .@boost / 100;
@@ -217,7 +218,7 @@ S_Roll:
 				.@own = 1;
 		}
 		if (.@own && rand(10000) < .FusionCardChance[.@i] * .@findboost / 100) {
-			makeitem .FusionCards[.@i], 1, "this", .@x, .@y, false, .@owner, .FusionCardChance[.@i];
+			makeitem .FusionCards[.@i], 1, "this", .@x, .@y, true, .@owner, .FusionCardChance[.@i];
 			if (.@i >= 8)
 				announce strcharinfo(0) + " found a fusion card: " + getitemname(.FusionCards[.@i]) + " (" + (.@i + 1)
 					+ " of 12)!",
