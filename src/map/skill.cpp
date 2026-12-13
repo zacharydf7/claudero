@@ -1837,6 +1837,9 @@ int32 skill_counter_additional_effect (block_list* src, block_list *bl, uint16 s
 			if (!battle_check_range(bl, tbl, skill_get_range2(src, autospl_skill_id, autospl_skill_lv, true)) && battle_config.autospell_check_range)
 				continue;
 
+			if (autospl_skill_id == PF_SPIDERWEB) // Placed on the ground, as in skill_additional_effect.
+				type = CAST_GROUND;
+
 			dstsd->state.autocast = 1;
 			skill_consume_requirement(dstsd,autospl_skill_id,autospl_skill_lv,1);
 			switch (type) {

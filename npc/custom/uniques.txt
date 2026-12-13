@@ -352,13 +352,26 @@ OnNPCKillEvent:
 	}
 	// Horseman's Lantern
 	if (isequipped(61209)) {
-		if (rand(100) < 10)
-			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;
+		if (rand(100) < 15)
+			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 5, .@x, .@y, 5, 3, killedgid;
 	}
 	// Gravedigger's Spade
 	if (isequipped(61211)) {
-		if (rand(100) < 5)
+		if (rand(100) < 10)
 			makeitem 60028, 1, .@map$, .@x, .@y;
+	}
+	// Jack's Grin
+	if (isequipped(61213)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;
+	}
+	// Ghost Wolf Treads
+	if (isequipped(61214)) {
+		if (rand(100) < 15) {
+			.@n = callfunc("F_UniqueAllies", 9, .@ally);
+			for (.@i = 0; .@i < .@n; .@i++)
+				bonus_script "{ bonus bAtkRate,8; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+		}
 	}
 	// Night Mare's Horseshoe
 	if (isequipped(61215)) {
@@ -367,17 +380,39 @@ OnNPCKillEvent:
 	}
 	// Cutpurse's Knife
 	if (isequipped(61221)) {
+		if (rand(100) < 25)
+			Zeny += rand(1, 2) * getmonsterinfo(killedrid, MOB_LV);
+	}
+	// Greenwood Bow
+	if (isequipped(61222)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bLongAtkRate,15; }", 6, 1|8|1024, 1;
+	}
+	// Sporecap Hat
+	if (isequipped(61226)) {
+		if (rand(100) < 15)
+			percentheal 0, 5;
+	}
+	// Nutcracker
+	if (isequipped(61227)) {
+		if (rand(100) < 20)
+			percentheal 5, 0;
+	}
+	// Bloodwing Cloak
+	if (isequipped(61230)) {
 		if (rand(100) < 10)
-			Zeny += rand(10, 30);
+			bonus_script "{ bonus bAspdRate,10; }", 5, 1|8|1024, 1;
 	}
 	// Carrion Treads
 	if (isequipped(61234)) {
 		if (rand(100) < 20)
 			percentheal 3, 0;
+		if (rand(100) < 10)
+			bonus_script "{ bonus bFlee,20; }", 5, 1|8|1024, 1;
 	}
 	// Foreman's Axe
 	if (isequipped(61236)) {
-		if (rand(100) < 5) {
+		if (rand(100) < 10) {
 			setarray .@ore, 1002, 1002, 1003, 1003, 757;
 			makeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;
 		}
@@ -389,7 +424,7 @@ OnNPCKillEvent:
 	// Poacher's Skinner
 	if (isequipped(61240)) {
 		if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {
-			if (rand(100) < 10)
+			if (rand(100) < 20)
 				makeitem 919, 1, .@map$, .@x, .@y;
 		}
 	}

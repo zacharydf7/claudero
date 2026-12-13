@@ -1051,7 +1051,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
         ('Max SP +10%', 'bonus bMaxSPrate,10;'),
-        ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;'),
+        ('Damage against Demon and Undead monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10; '
+         'bonus2 bMagicAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Undead,10;'),
         ('Movement speed +10%', 'bonus bSpeedRate,10;'),
         ('Kills have a 15% chance to call a Dokebi that fights for you for 20 seconds (up to 2)', None),
     ], [(4, 7, 14), (10, 7, 14), (22, 15, 30)],
@@ -1060,48 +1061,56 @@ for (.@i = 0; .@i < .@n; .@i++)
     # crown, and nothing else drops either.
     Unique(61209, "Horseman's Lantern", 2271, 30, [], 'The flame inside burns cold, and never goes out.', [
         ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
-        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10;'),
+        ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10; '
+         'bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;'),
         ('Damage taken from the Shadow element -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
-        ('Kills have a 10% chance to cast Fire Bolt Lv 3 on up to 3 monsters nearby', None),
+        ('Kills have a 15% chance to cast Fire Bolt Lv 5 on up to 3 monsters nearby', None),
         ('Max HP +6%', 'bonus bMaxHPrate,6;'),
     ], [(4, 7, 14), (22, 15, 30), (17, 25, 50)],
-        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;',
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 5, .@x, .@y, 5, 3, killedgid;',
         exclusive=True),
     Unique(61210, "Hollow King's Crown", 2235, 38, [], 'It sits heavy, and the woods go quiet around you.', [
         ('All stats +1', 'bonus bAllStats,1;'),
         ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10; '
          'bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;'),
         ('Resistance to Curse and Blind +50%', 'bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Blind,5000;'),
-        ('When hit, 3% chance to cast Soul Strike Lv 5 on the attacker',
-         'bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,30;'),
+        ('When hit, 10% chance to cast Soul Strike Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_SOULSTRIKE",5,100;'),
     ], [(6, 5, 10), (21, 4, 7), (9, 5, 10)], exclusive=True),
     # The Haunted Woods' monsters drop the next five, and the Woods Hermit (npc/custom/haunted_woods.txt) makes the
     # four after them from the woods' materials and the Hollow King's shards.
     Unique(61211, "Gravedigger's Spade", 1513, 19, [], 'There is always fresh dirt on the blade.', [
         ('STR +2', 'bonus bStr,2;'),
-        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
-        ('Attacks have a 3% chance to cast Quagmire Lv 1 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",1,30;'),
-        ('Kills have a 5% chance to dig up Grave Moss', None),
+        ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;'),
+        ('Attacks have a 10% chance to cast Quagmire Lv 3 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",3,100;'),
+        ('Kills have a 10% chance to dig up Grave Moss', None),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
-        kill='if (rand(100) < 5)\n\tmakeitem 60028, 1, .@map$, .@x, .@y;', exclusive=True),
+        kill='if (rand(100) < 10)\n\tmakeitem 60028, 1, .@map$, .@x, .@y;', exclusive=True),
     Unique(61212, 'Weeping Veil', 5043, 25, [], 'Damp, always, though no one has seen it rain.', [
         ('INT +2, MDEF +3', 'bonus bInt,2; bonus bMdef,3;'),
         ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
-        ('When hit, 3% chance to cast Frost Diver Lv 3 on the attacker',
-         'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",3,30;'),
+        ('When hit, 10% chance to cast Frost Diver Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",5,100;'),
     ], [(6, 5, 10), (10, 5, 10), (21, 4, 7)], exclusive=True),
     Unique(61213, "Jack's Grin", 5113, 23, [], 'It grins wider when no one is looking.', [
         ('LUK +2, Critical +3', 'bonus bLuk,2; bonus bCritical,3;'),
-        ('Attacks have a 3% chance to cast Fire Bolt Lv 2 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",2,30;'),
-    ], [(8, 5, 10), (24, 4, 8), (1, 150, 300)], exclusive=True),
+        ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,100;'),
+        ('Kills have a 10% chance to burst like a lantern, casting Fire Bolt Lv 3 on up to 3 monsters nearby', None),
+    ], [(8, 5, 10), (24, 4, 8), (1, 150, 300)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;',
+        exclusive=True),
     Unique(61214, 'Ghost Wolf Treads', 2404, 22, [], 'They leave no tracks, not even in the snow.', [
         ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
         ('Movement speed +5%', 'bonus bSpeedAddRate,5;'),
         ('Damage taken from the Ghost element -10%', 'bonus2 bSubEle,Ele_Ghost,10;'),
-    ], [(4, 5, 10), (22, 10, 20), (23, 3, 5)], exclusive=True),
+        ('Kills have a 15% chance to howl for the pack: you and your party nearby get ATK +8% for 6 seconds', None),
+    ], [(4, 5, 10), (22, 10, 20), (23, 3, 5)],
+        kill='if (rand(100) < 15) {\n\t.@n = callfunc("F_UniqueAllies", 9, .@ally);\n\tfor (.@i = 0; .@i < .@n; '
+             '.@i++)\n\t\tbonus_script "{ bonus bAtkRate,8; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];\n}',
+        exclusive=True),
     Unique(61215, "Night Mare's Horseshoe", 2607, 27, [], 'Still warm, though the mare that threw it was not.', [
         ('AGI +1, DEX +1, ASPD +3%', 'bonus bAgi,1; bonus bDex,1; bonus bAspdRate,3;'),
-        ('Attacks have a 3% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,300;'),
+        ('Attacks have a 10% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,1000;'),
         ('Kills have a 10% chance to give movement speed +25% for 3 seconds', None),
     ], [(16, 4, 6), (7, 5, 10), (24, 4, 8)],
         kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bSpeedAddRate,25; }", 3, 1|8|1024, 1;', exclusive=True),
@@ -1135,32 +1144,47 @@ for (.@i = 0; .@i < .@n; .@i++)
     # the Old Tusker one each, and the road's boss, the Briar Matron, drops the shawl.
     Unique(61220, 'Thornback Shell', 2305, 6, [], 'Still prickly on the inside.', [
         ('DEF +2, VIT +1', 'bonus bDef,2; bonus bVit,1;'),
-        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
+        ('Damage taken from Insect and Brute monsters -10%',
+         'bonus2 bSubRace,RC_Insect,10; bonus2 bSubRace,RC_Brute,10;'),
         ('Reflects 5% of melee damage taken', 'bonus bShortWeaponDamageReturn,5;'),
+        ('When hit, 10% chance to bristle for 5 seconds: reflect another 15% of melee damage taken',
+         'autobonus2 "{ bonus bShortWeaponDamageReturn,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_REFLECTSHIELD; }";'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
     Unique(61221, "Cutpurse's Knife", 1201, 8, [], 'Its last owner never paid for it either.', [
         ('DEX +1, AGI +1', 'bonus bDex,1; bonus bAgi,1;'),
         ('Critical +3', 'bonus bCritical,3;'),
-        ('Kills have a 10% chance to pocket 10 to 30 zeny', None),
-    ], [(7, 5, 10), (24, 4, 8), (17, 15, 30)], kill='if (rand(100) < 10)\n\tZeny += rand(10, 30);', exclusive=True),
+        ('Kills have a 25% chance to pocket 1 to 2 zeny per level of the monster', None),
+        ('Attacks have an 8% chance to cast Steal Lv 10 on the target', 'bonus3 bAutoSpell,"TF_STEAL",10,80;'),
+    ], [(7, 5, 10), (24, 4, 8), (17, 15, 30)],
+        kill='if (rand(100) < 25)\n\tZeny += rand(1, 2) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
     Unique(61222, 'Greenwood Bow', 1701, 10, [], 'Strung with Briar Silk, it hums when drawn.', [
         ('DEX +2', 'bonus bDex,2;'),
         ('Damage against Brute and Insect monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;'),
-        ('Attacks have a 3% chance to cast Double Strafe Lv 3 on the target', 'bonus3 bAutoSpell,"AC_DOUBLE",3,30;'),
-    ], [(7, 5, 10), (18, 10, 20), (17, 15, 30)], exclusive=True),
+        ('Attacks have a 10% chance to cast Double Strafe Lv 5 on the target', 'bonus3 bAutoSpell,"AC_DOUBLE",5,200;'),
+        ('Kills have a 15% chance to grant Canopy Sight for 6 seconds: ranged physical damage +15%', None),
+    ], [(7, 5, 10), (18, 10, 20), (17, 15, 30)],
+        kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bLongAtkRate,15; }", 6, 1|8|1024, 1;', exclusive=True),
     Unique(61223, "Lucky Hare's Foot", 2608, 10, [], 'The hare had three more, and is doing fine.', [
         ('LUK +2, Perfect Dodge +2', 'bonus bLuk,2; bonus bFlee2,2;'),
         ('Movement speed +5%', 'bonus bSpeedAddRate,5;'),
+        ('When hit, 10% chance to bolt for 3 seconds: movement speed +25% and Perfect Dodge +10',
+         'autobonus2 "{ bonus bSpeedRate,25; bonus bFlee2,10; }",100,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_INCAGILITY; }";'),
     ], [(8, 5, 10), (23, 3, 5), (24, 4, 8)], exclusive=True),
     Unique(61224, 'Tuskhide Guard', 2101, 14, [], 'The old boar wore it for twenty winters first.', [
         ('VIT +2', 'bonus bVit,2;'),
-        ('Damage taken from Brute monsters -10%', 'bonus2 bSubRace,RC_Brute,10;'),
-        ('When hit, 3% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,300;'),
+        ('Damage taken from Brute and Demi-Human monsters -10%',
+         'bonus2 bSubRace,RC_Brute,10; bonus2 bSubRace,RC_DemiHuman,10;'),
+        ('When hit, 10% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,1000;'),
+        ('When hit, 8% chance to raise a Tusk Wall for 5 seconds: DEF +15',
+         'autobonus2 "{ bonus bDef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
     Unique(61225, "Matron's Silk Shawl", 2503, 16, [], 'Spun from the Briar Matron\'s own silk, it still clings.', [
         ('AGI +1, FLEE +5', 'bonus bAgi,1; bonus bFlee,5;'),
         ('Damage taken from the Poison element -15%', 'bonus2 bSubEle,Ele_Poison,15;'),
         ('Resistance to Poison +50%', 'bonus2 bResEff,Eff_Poison,5000;'),
+        ('When hit, 10% chance to cast Spider Web on the attacker', 'bonus3 bAutoSpellWhenHit,"PF_SPIDERWEB",1,100;'),
     ], [(22, 10, 20), (21, 4, 7), (9, 5, 10)], exclusive=True),
 
     # Spore Hollow (npc/custom/act1.txt): its Capspores, Nutthieves and Shriekroots drop the first three, the Pearl
@@ -1168,76 +1192,91 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61226, 'Sporecap Hat', 2220, 12, [], 'It puffs a little whenever you nod.', [
         ('INT +1, Max SP +30', 'bonus bInt,1; bonus bMaxSP,30;'),
         ('Resistance to Sleep and Silence +20%', 'bonus2 bResEff,Eff_Sleep,2000; bonus2 bResEff,Eff_Silence,2000;'),
-        ('When hit, 3% chance to put the attacker to sleep', 'bonus2 bAddEffWhenHit,Eff_Sleep,300;'),
-    ], [(2, 35, 70), (6, 5, 10), (21, 4, 7)], exclusive=True),
+        ('When hit, 10% chance to put the attacker to sleep', 'bonus2 bAddEffWhenHit,Eff_Sleep,1000;'),
+        ('Kills have a 15% chance to release a spore cloud that restores 5% of Max SP', None),
+    ], [(2, 35, 70), (6, 5, 10), (21, 4, 7)], kill='if (rand(100) < 15)\n\tpercentheal 0, 5;', exclusive=True),
     Unique(61227, 'Nutcracker', 1501, 13, [], 'Nothing in the hollow has a shell thick enough.', [
         ('STR +1, ATK +5', 'bonus bStr,1; bonus bBaseAtk,5;'),
         ('Damage against Brute and Plant monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10;'),
-        ('Attacks have a 3% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,300;'),
-    ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)], exclusive=True),
+        ('Attacks have an 8% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,800;'),
+        ('Kills have a 20% chance to crack open a nut that restores 5% of Max HP', None),
+    ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)], kill='if (rand(100) < 20)\n\tpercentheal 5, 0;', exclusive=True),
     Unique(61228, 'Shriekroot Staff', 1601, 15, [], 'Pulled up by the root, and it still has not stopped screaming.', [
         ('INT +2', 'bonus bInt,2;'),
         ('Cast time -3%', 'bonus bCastrate,-3;'),
-        ('Attacks have a 5% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,500;'),
+        ('Attacks have a 10% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,1000;'),
+        ('Spells have an 8% chance to bring on a Shriek for 5 seconds: cast time -20%',
+         'autobonus "{ bonus bCastrate,-20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";'),
     ], [(6, 5, 10), (19, 15, 30), (2, 35, 70)], exclusive=True),
     Unique(61229, 'Hollow Pearl', 2603, 16, [], 'Grown slowly in the dark, inside a shell no blade could open.', [
         ('DEF +1, MDEF +3', 'bonus bDef,1; bonus bMdef,3;'),
         ('Damage taken from ranged physical attacks -5%', 'bonus bLongAtkDef,5;'),
-        ('When hit, 3% chance to withdraw into your shell for 3 seconds: damage taken -30%, but you cannot move',
-         'autobonus2 "{ bonus2 bSubRace,RC_All,30; }",30,3000,BF_WEAPON|BF_MAGIC,'
+        ('When hit, 10% chance to withdraw into your shell for 3 seconds: damage taken -30%, but you cannot move',
+         'autobonus2 "{ bonus2 bSubRace,RC_All,30; }",100,3000,BF_WEAPON|BF_MAGIC,'
          '"{ sc_start SC_STOP,3000,0; specialeffect2 EF_GUARD; }";'),
     ], [(5, 5, 10), (8, 5, 10), (244, 20, 30)], exclusive=True),
     Unique(61230, 'Bloodwing Cloak', 2505, 18, [], 'Stitched from a great bat\'s wing, it is never quite dry.', [
         ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
-        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
-        ('Damage taken from Brute monsters -5%', 'bonus2 bSubRace,RC_Brute,5;'),
-    ], [(4, 5, 10), (22, 10, 20), (1, 150, 300)], exclusive=True),
+        ('Attacks have a 10% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,100,5;'),
+        ('Damage taken from Brute and Insect monsters -5%', 'bonus2 bSubRace,RC_Brute,5; bonus2 bSubRace,RC_Insect,5;'),
+        ('Kills have a 10% chance to bring on a Feeding Frenzy for 5 seconds: ASPD +10%', None),
+    ], [(4, 5, 10), (22, 10, 20), (1, 150, 300)],
+        kill='if (rand(100) < 10)\n\tbonus_script "{ bonus bAspdRate,10; }", 5, 1|8|1024, 1;', exclusive=True),
     Unique(61231, 'Glowsilk Robe', 2321, 20, [], "Woven from the Glowfly Queen's own threads, it glows at night.", [
         ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
         ('Max SP +10%', 'bonus bMaxSPrate,10;'),
         ('Resistance to Sleep +50%', 'bonus2 bResEff,Eff_Sleep,5000;'),
-        ('Spells have a 5% chance to make you glow for 6 seconds: MATK +10%',
-         'autobonus "{ bonus bMatkRate,10; }",50,6000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";'),
+        ('Spells have a 10% chance to make you glow for 6 seconds: MATK +10%',
+         'autobonus "{ bonus bMatkRate,10; }",100,6000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";'),
     ], [(6, 5, 10), (12, 20, 40), (21, 4, 7)], exclusive=True),
 
     # Rotwood Den (npc/custom/act1.txt): its Brood Soldiers, Dead Delvers and Carrion Flies drop the first three, the
     # Amber Egg Sac and the Delver Foreman one each, and the den's boss, the Brood Queen, drops the carapace.
     Unique(61232, "Soldier's Mandible", 1207, 17, [], 'Snapped from a Brood Soldier, and still sharp enough to bite.', [
         ('STR +1, ATK +5', 'bonus bStr,1; bonus bBaseAtk,5;'),
-        ('Damage against Small monsters +10%', 'bonus2 bAddSize,Size_Small,10;'),
-        ('Attacks have a 3% chance to bite through armor for 5 seconds: ignore the DEF of non-boss monsters',
-         'autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",30,5000,BF_WEAPON,'
+        ('Damage against Small and Medium monsters +10%',
+         'bonus2 bAddSize,Size_Small,10; bonus2 bAddSize,Size_Medium,10;'),
+        ('Attacks have a 10% chance to bite through armor for 5 seconds: ignore the DEF of non-boss monsters',
+         'autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",100,5000,BF_WEAPON,'
          '"{ specialeffect2 EF_POTION_BERSERK; }";'),
     ], [(3, 5, 10), (17, 15, 30), (24, 4, 8)], exclusive=True),
     Unique(61233, "Delver's Helm", 2226, 18, [], 'Its lamp still lights, though its owner never came out.', [
         ('VIT +1, DEF +1', 'bonus bVit,1; bonus bDef,1;'),
         ('Immune to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
-        ('When hit, 3% chance to flash the lamp and blind the attacker', 'bonus2 bAddEffWhenHit,Eff_Blind,300;'),
+        ('When hit, 10% chance to flash the lamp and blind the attacker', 'bonus2 bAddEffWhenHit,Eff_Blind,1000;'),
+        ('Attacks have an 8% chance to turn up the lamp for 5 seconds: HIT +20 and Critical +5',
+         'autobonus "{ bonus bHit,20; bonus bCritical,5; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
     Unique(61234, 'Carrion Treads', 2405, 20, [], 'They never walk past a meal.', [
         ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
         ('Damage taken from the Wind element -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Kills have a 20% chance to feed: restore 3% of Max HP', None),
-    ], [(4, 5, 10), (22, 10, 20), (11, 20, 40)], kill='if (rand(100) < 20)\n\tpercentheal 3, 0;', exclusive=True),
+        ('Kills have a 10% chance to hide in the swarm for 5 seconds: FLEE +20', None),
+    ], [(4, 5, 10), (22, 10, 20), (11, 20, 40)],
+        kill='if (rand(100) < 20)\n\tpercentheal 3, 0;\nif (rand(100) < 10)\n\tbonus_script "{ bonus bFlee,20; }", '
+             '5, 1|8|1024, 1;', exclusive=True),
     Unique(61235, 'Amber Charm', 2605, 18, [], 'Something inside it is still waiting to hatch.', [
         ('VIT +1, MDEF +2', 'bonus bVit,1; bonus bMdef,2;'),
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
-        ('When hit, 3% chance to hatch a Brood Soldier that guards you for 20 seconds (one at a time)',
-         'autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+        ('When hit, 8% chance to hatch a Brood Soldier that guards you for 20 seconds (one at a time)',
+         'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
     ], [(5, 4, 9), (9, 4, 9), (21, 4, 6)],
         event='callfunc "F_UniqueSummon", "@amberbrood", 1, 31145, 20000;', exclusive=True),
     Unique(61236, "Foreman's Axe", 1301, 20, [], 'Notched from rock, not from fighting.', [
         ('STR +2, ATK +5', 'bonus bStr,2; bonus bBaseAtk,5;'),
-        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
-        ('Kills have a 5% chance to unearth Iron Ore, Coal or Rough Elunium', None),
+        ('Damage against Undead and Insect monsters +10%',
+         'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Insect,10;'),
+        ('Kills have a 10% chance to unearth Iron Ore, Coal or Rough Elunium', None),
+        ('Attacks have an 8% chance to cast Hammer Fall Lv 3 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",3,80;'),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
-        kill='if (rand(100) < 5) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
+        kill='if (rand(100) < 10) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
              '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;\n}', exclusive=True),
     Unique(61237, "Brood Queen's Carapace", 2314, 22, [], 'The brood still answers to whoever wears it.', [
         ('DEF +2, VIT +2', 'bonus bDef,2; bonus bVit,2;'),
-        ('Damage taken from Insect monsters -10%', 'bonus2 bSubRace,RC_Insect,10;'),
-        ('Attacks have a 5% chance to call a Brood Worker that fights for you for 15 seconds (up to 2)',
-         'autobonus "{}",50,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+        ('Damage taken from Insect and Brute monsters -10%',
+         'bonus2 bSubRace,RC_Insect,10; bonus2 bSubRace,RC_Brute,10;'),
+        ('Attacks have an 8% chance to call a Brood Worker that fights for you for 15 seconds (up to 2)',
+         'autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)],
         event='callfunc "F_UniqueSummon", "@queenbrood", 2, 31143, 15000;', exclusive=True),
 
@@ -1251,9 +1290,9 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Enables Improve Concentration Lv 1', 'skill "AC_CONCENTRATION",1;'),
         ('While in a party: ATK +6, MATK +6, FLEE +6',
          'if (getcharid(1)) { bonus bBaseAtk,6; bonus bMatk,6; bonus bFlee,6; }'),
-        ('Attacks and spells have a 3% chance to bring on a Feral Rush for 6 seconds: ASPD +10%, cast time -10% and '
+        ('Attacks and spells have an 8% chance to bring on a Feral Rush for 6 seconds: ASPD +10%, cast time -10% and '
          'movement speed +15%',
-         'autobonus "{ bonus bAspdRate,10; bonus bCastrate,-10; bonus bSpeedRate,15; }",30,6000,BF_WEAPON|BF_MAGIC,'
+         'autobonus "{ bonus bAspdRate,10; bonus bCastrate,-10; bonus bSpeedRate,15; }",80,6000,BF_WEAPON|BF_MAGIC,'
          '"{ specialeffect2 EF_INCAGILITY; }";'),
         ('Kills restore 20 HP and 3 SP', None),
     ], [(4, 2, 5), (7, 2, 5), (22, 5, 10)],
@@ -1263,74 +1302,83 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
         ('Damage against Brute, Plant and Insect monsters +10%',
          'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;'),
-        ('Attacks have a 5% chance to make the target bleed, and a 5% chance to cast Decrease AGI Lv 3 on it',
-         'bonus2 bAddEff,Eff_Bleeding,500; bonus3 bAutoSpell,"AL_DECAGI",3,100;'),
+        ('Attacks have a 10% chance to make the target bleed, and a 10% chance to cast Decrease AGI Lv 3 on it',
+         'bonus2 bAddEff,Eff_Bleeding,1000; bonus3 bAutoSpell,"AL_DECAGI",3,200;'),
         ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
          'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
     ], [(7, 5, 10), (18, 10, 20), (166, 5, 10)], exclusive=True, look=1718, stats={'Attack': 55}),
     Unique(61238, 'Waymarker Buckler', 2103, 24, [], 'A cairn stone that remembers the way, and the weight.', [
         ('VIT +1, DEF +2', 'bonus bVit,1; bonus bDef,2;'),
         ('Damage taken from ranged attacks -10%', 'bonus bLongAtkDef,10;'),
-        ('When hit, 3% chance to harden like stone for 5 seconds: DEF +10',
-         'autobonus2 "{ bonus bDef,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
+        ('When hit, 10% chance to harden like stone for 5 seconds: DEF +10',
+         'autobonus2 "{ bonus bDef,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 5, 10), (20, 4, 7), (1, 150, 300)], exclusive=True),
     Unique(61239, 'Updraft Mantle', 2503, 21, [], 'Stitched from condor plumes, it pulls toward the sky.', [
         ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
         ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
-        ('Attacks have a 3% chance to catch an updraft for 5 seconds: AGI +5 and movement speed +15%',
-         'autobonus "{ bonus bAgi,5; bonus bSpeedRate,15; }",30,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";'),
+        ('Attacks have a 10% chance to catch an updraft for 5 seconds: AGI +5 and movement speed +15%',
+         'autobonus "{ bonus bAgi,5; bonus bSpeedRate,15; }",100,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";'),
     ], [(4, 5, 10), (22, 10, 20), (166, 5, 10)], exclusive=True),
     Unique(61240, "Poacher's Skinner", 1216, 23, [], 'Its edge is smeared with something that makes you drowsy.', [
         ('DEX +2, ATK +5', 'bonus bDex,2; bonus bBaseAtk,5;'),
-        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10;'),
-        ('Attacks have a 5% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,500;'),
-        ("Killing a Brute monster has a 10% chance to skin it for an Animal's Skin", None),
+        ('Damage against Brute and Insect monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;'),
+        ('Attacks have a 10% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,1000;'),
+        ("Killing a Brute monster has a 20% chance to skin it for an Animal's Skin", None),
     ], [(7, 5, 10), (18, 10, 20), (17, 15, 30)],
-        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {\n\tif (rand(100) < 10)\n'
+        kill='if (getmonsterinfo(killedrid, MOB_RACE) == RC_Brute) {\n\tif (rand(100) < 20)\n'
              '\t\tmakeitem 919, 1, .@map$, .@x, .@y;\n}', exclusive=True),
     Unique(61241, 'Greyback Hide', 2309, 24, [], 'Scarred by every poacher who came for it.', [
         ('VIT +2, Max HP +200', 'bonus bVit,2; bonus bMaxHP,200;'),
-        ('Damage taken from Demi-Human monsters -10%', 'bonus2 bSubRace,RC_DemiHuman,10;'),
-        ('When hit, 3% chance to fly into a fury for 5 seconds: ATK +15%',
-         'autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
+        ('Damage taken from Demi-Human and Brute monsters -10%',
+         'bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Brute,10;'),
+        ('When hit, 10% chance to fly into a fury for 5 seconds: ATK +15%',
+         'autobonus2 "{ bonus bAtkRate,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
     ], [(3, 5, 10), (1, 150, 300), (220, 6, 9)], exclusive=True),
     # Moonlit Hollows F2 to F4 (npc/custom/act1.txt): the Tomb Hoppers, Funeral Puppets and Moon Foxes drop the first
     # three, the Deadeye Warden and the Moon Hermit one each, and the crypt's boss, the Crypt Warden, drops the shroud.
     Unique(61248, 'Tomb Seal', 2281, 29, [], 'A paper seal that kept something in its grave. It no longer does.', [
         ('STR +1, VIT +1', 'bonus bStr,1; bonus bVit,1;'),
-        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
-        ('When hit, 3% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,300;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
+        ('When hit, 10% chance to Stun the attacker', 'bonus2 bAddEffWhenHit,Eff_Stun,1000;'),
+        ('When hit, 8% chance to raise the seal for 5 seconds: DEF +10 and MDEF +10',
+         'autobonus2 "{ bonus bDef,10; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_KYRIE; }";'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
     Unique(61249, "Puppeteer's Strings", 2604, 30, ['MG_SOULSTRIKE'], 'Cut from a funeral puppet. They still twitch.', [
         ('INT +1, DEX +1', 'bonus bInt,1; bonus bDex,1;'),
         ('Soul Strike damage +15%', 'bonus2 bSkillAtk,"MG_SOULSTRIKE",15;'),
-        ('Magic attacks have a 3% chance to cut cast time by 30% for 5 seconds',
-         'autobonus "{ bonus bCastrate,-30; }",30,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";'),
+        ('Magic attacks have a 10% chance to cut cast time by 30% for 5 seconds',
+         'autobonus "{ bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";'),
     ], [(6, 7, 14), (2, 60, 120), (21, 6, 9)], exclusive=True),
     Unique(61250, 'Foxfur Wrap', 2503, 33, [], 'Warm as a fire that never needs feeding.', [
         ('AGI +1, FLEE +3', 'bonus bAgi,1; bonus bFlee,3;'),
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
         ('Critical +5', 'bonus bCritical,5;'),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('When hit, 10% chance to cast Fire Bolt Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;'),
     ], [(4, 7, 14), (22, 15, 30), (11, 30, 60)], exclusive=True),
     Unique(61251, "Deadeye's Longbow", 1704, 31, [], 'It has not missed in three hundred years.', [
         ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
-        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
-        ('Attacks have a 5% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,500;'),
+        ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;'),
+        ('Attacks have a 10% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,1000;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Attacks have an 8% chance to take dead aim for 5 seconds: Critical +15 and ranged physical damage +10%',
+         'autobonus "{ bonus bCritical,15; bonus bLongAtkRate,10; }",80,5000,BF_WEAPON,'
+         '"{ specialeffect2 EF_SIGHT; }";'),
     ], [(7, 7, 14), (18, 15, 30), (166, 7, 14)], exclusive=True, stats={'Attack': 80}),
     Unique(61252, "Moon Hermit's Staff", 1610, 32, [], 'It is heavier at the full moon.', [
         ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
-        ('Magic attacks have a 5% chance to raise MATK by 10% for 5 seconds',
-         'autobonus "{ bonus bMatkRate,10; }",50,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";'),
+        ('Magic attacks have a 10% chance to raise MATK by 10% for 5 seconds',
+         'autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";'),
     ], [(6, 7, 14), (2, 60, 120), (21, 6, 9)], exclusive=True),
     Unique(61253, "Warden's Shroud", 2325, 34, [], 'The crypt still answers to whoever wears it.', [
         ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
         ('Damage taken from Undead and Demon monsters -10%',
          'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
-        ('When hit, 3% chance to raise a Chained Mourner that guards you for 20 seconds (one at a time)',
-         'autobonus2 "{}",30,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+        ('When hit, 8% chance to raise a Chained Mourner that guards you for 20 seconds (one at a time)',
+         'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
     ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)],
         event='callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;', exclusive=True),
     # Sunscorch Flats (npc/custom/act2.txt): the Dune Crawlers drop the wraps, the Sunscale Lizards the guard, the
