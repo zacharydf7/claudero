@@ -4097,7 +4097,7 @@ OnInit:
 OnPower:
 	.@total = callfunc("F_Power", 1);
 	.@lv = min(BaseLevel, 150);
-	dispbottom "Power: " + .@total + ", a match for areas of about that power. It's the lower of your attack ("
+	dispbottom "Power: " + .@total + ", a match for areas of about that power. It's the average of your attack ("
 		+ @power_attack + ") and defense (" + @power_defense + ").";
 	dispbottom "Against a typical level " + .@lv + " monster you deal about " + @power_dps + " damage a second and can "
 		+ "take about " + @power_takes + " of its damage. A single hit of " + @power_hit + " or more kills you.";
@@ -4120,9 +4120,9 @@ OnPCJobChangeEvent:
 // F_Power <breakdown>: the attached character's power, also saved in Power, from their permanent stats
 // (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. The damage a second they deal to a
 // typical monster of their level and the damage they can take from it each go on the curve (F_PowerOnCurve) as if
-// the other matched it, and power is the lower of the two: their attack or their defense. @power_hit gets the
-// smallest single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps, @power_takes, @power_attack and
-// @power_defense get those numbers and @power_slot$ a line for each worn slot with its gear score.
+// the other matched it, as @power_attack and @power_defense, and power is their average. @power_hit gets the smallest
+// single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps and @power_takes get the two numbers
+// attack and defense come from and @power_slot$ a line for each worn slot with its gear score.
 function	script	F_Power	{
 	getpermanentstats;
 	.@lv = min(BaseLevel, 150);
@@ -4142,15 +4142,13 @@ function	script	F_Power	{
 	.@takes = @perm_maxhp * .@mobatk / .@taken * 100000 / .@landed * getvariableofnpc(.SustainBoost, "Power") / 10;
 	// RefSplit / 100 is the square root of how many times more a typical monster of this level takes to outlast
 	// than to kill, so each side's raw strength is what it would be with the other side matching it.
-	.@attack = callfunc("F_PowerOnCurve", .@dps * $@RefSplit[.@lv] / 100);
-	.@defense = callfunc("F_PowerOnCurve", .@takes * 100 / $@RefSplit[.@lv]);
-	.@total = min(.@attack, .@defense);
+	@power_attack = callfunc("F_PowerOnCurve", .@dps * $@RefSplit[.@lv] / 100);
+	@power_defense = callfunc("F_PowerOnCurve", .@takes * 100 / $@RefSplit[.@lv]);
+	.@total = (@power_attack + @power_defense) / 2;
 	@power_hit = ((@perm_maxhp + @perm_vitdef) * 100 + 99 - min(@perm_def, 99)) / (100 - min(@perm_def, 99));
 	if (getarg(0)) {
 		@power_dps = .@dps;
 		@power_takes = .@takes;
-		@power_attack = .@attack;
-		@power_defense = .@defense;
 		callfunc "F_GearScores";
 	}
 	if (Power != .@total) {

@@ -1,21 +1,22 @@
 """Writes npc/custom/area_power.txt (#69 on the request board): each hunting map's recommended power, worked out
 from its monsters' real stats, and what npc/custom/power.txt needs to put a character on the same scale.
 
-A monster's raw strength is the square root of what it takes to beat it: the damage per second that kills it in
-KILL_SECONDS, times the damage a character must be able to take to last SURVIVE_SECONDS against its attacks (its
-middle ATK at its attack speed, raised for damaging skills). A map's is that of its strongest regular monsters, MVPs
-left out: the lowest strength among the strongest TOP_SHARE of its spawns, since a player meets those too, however
-many weak ones share the map. Its biggest hit, the highest ATK among its regular monsters however few, is used to
-warn players who'd die to one swing. Raw strength grows much faster than level, so power shows it as 20 times the level
-of a typical area that strong: the act maps' strengths, fitted against their monsters' average level, give the
-curve. So an act map still shows about 20 power per level, and a map with monsters strong for their level (most
-rifts in the later acts) shows more.
+Beating a monster takes two things: the damage a second that kills it in KILL_SECONDS (attack) and the damage a
+character must be able to take to last SURVIVE_SECONDS against its attacks (defense: its middle ATK at its attack
+speed, raised for damaging skills, and none for a monster that never attacks). A typical monster of each level splits
+the two in a set way (RefSplit, fitted over the act maps' monsters), so each side becomes a raw strength as if the
+other matched that split. A map needs, on each side, the lowest within the strongest TOP_SHARE of its regular spawns,
+MVPs left out, since a player meets those however many weak ones share the map. Its recommended power is the higher
+side, so a character whose attack and defense both reach it can handle the map.
 
-A character's power is worked out in power.txt from their permanent stats against a typical monster of their level
-(REF_LEVELS), whose HIT, FLEE, DEF, MDEF and ATK come from fits over the act maps' monsters. Their damage a second
-and the damage they can take each go on the curve as if the other matched it, using how a typical monster of their
-level splits what it takes to beat it between the two (RefSplit), and power is the lower: a character is only as
-ready as their weaker side.
+Raw strength grows much faster than level, so power shows it as 20 times the level of a typical area that strong:
+the act maps' needs, fitted against their monsters' average level, give the curve. So an act map shows about 20
+power per level, and a map with monsters strong for their level (most rifts in the later acts) shows more. Each map's
+biggest hit, the highest ATK among its regular monsters however few, is used to warn players who'd die to one swing.
+
+A character's attack and defense are worked out in power.txt the same way, from their permanent stats against a
+typical monster of their level (REF_LEVELS), whose HIT, FLEE, DEF, MDEF and ATK come from fits over the act maps'
+monsters, and their power is the average of the two.
 
 Rerun it after changing monsters or spawns, from anywhere:
 python deploy/power/areas.py
@@ -66,15 +67,23 @@ def skill_uses(skills, paths=('db/pre-re/mob_skill_db.txt', 'db/import/mob_skill
 
 
 def needs(mob, skill_use):
-    """The damage a second that kills the monster in KILL_SECONDS and the damage to take to last SURVIVE_SECONDS."""
+    """The damage a second that kills the monster in KILL_SECONDS and the damage to take to last SURVIVE_SECONDS. A
+    monster of AI type 06, the default (plants, mushrooms, Pupa), never attacks, so it needs no damage taken."""
+    kill = mob.get('Hp', 1) / KILL_SECONDS
+    if int(mob.get('Ai', 6)) == 6:
+        return kill, 0
     atk = (mob.get('Attack', 0) + mob.get('Attack2', mob.get('Attack', 0))) / 2
     per_second = atk * 1000 / (mob.get('AttackDelay') or 1500) * (1 + min(SKILL_MOST, skill_use * SKILL_BOOST))
-    return mob.get('Hp', 1) / KILL_SECONDS, per_second * SURVIVE_SECONDS
+    return kill, per_second * SURVIVE_SECONDS
 
 
-def raw_strength(mob, skill_use):
-    kill, take = needs(mob, skill_use)
-    return math.sqrt(kill * take)
+def map_sides(sides, split):
+    """A map's attack and defense needs in raw strength, from its regular monsters' (kill, take, level, count):
+    the lowest within the top TOP_SHARE of each, each counted as if the other side matched that of a typical monster
+    of its level (split(level) is the square root of take over kill for such a monster)."""
+    attack = top_share([(kill * split(level), n) for kill, _, level, n in sides])
+    defense = top_share([(take / split(level), n) for _, take, level, n in sides])
+    return attack, defense
 
 
 def top_share(values):
@@ -123,19 +132,19 @@ def main():
     maps = {}
     ref = defaultdict(list)
     for name, lines in spawns.items():
-        strengths = []
+        sides = []
         count = levels = hit = 0
         for mob_id, n in lines:
             mob = mobs.get(mob_id)
             if not mob or mob.get('MvpExp') or n <= 0:
                 continue
             level = mob.get('Level', 1)
-            strengths.append((raw_strength(mob, uses[mob_id]), n))
+            sides.append(needs(mob, uses[mob_id]) + (level, n))
             hit = max(hit, mob.get('Attack2', mob.get('Attack', 0)))
             count += n
             levels += level * n
             if ACT_MAP.match(name):
-                kill, take = needs(mob, uses[mob_id])
+                kill, take = sides[-1][:2]
                 if take > 0:
                     ref['split'].append((math.log(level), math.log(take / kill) / 2, n))
                 ref['hit'].append((level, level + mob.get('Dex', 0), n))
@@ -145,22 +154,28 @@ def main():
                 atk = (mob.get('Attack', 0) + mob.get('Attack2', mob.get('Attack', 0))) / 2
                 ref['atk'].append((math.log(level), math.log(max(atk, 1)), n))
         if count:
-            maps[name] = (top_share(strengths), levels / count, hit)
-    acts = [(math.log(level), math.log(raw), 1) for name, (raw, level, _) in maps.items() if ACT_MAP.match(name)]
+            maps[name] = (levels / count, hit, sides)
+    fits = {key: fit_line(points) for key, points in ref.items()}
+
+    def split(level):
+        a, b = fits['split']
+        return math.exp(a) * level ** b
+
+    needed = {name: map_sides(sides, split) for name, (_, _, sides) in maps.items()}
+    acts = [(math.log(level), math.log(max(needed[name])), 1) for name, (level, _, _) in maps.items()
+            if ACT_MAP.match(name)]
     log_c, p = fit_line(acts)
     curve = [0] + [round(math.exp(log_c) * level ** p) for level in range(1, CURVE_LEVELS + 1)]
 
     def shown(raw):
         return round(20 * (raw / math.exp(log_c)) ** (1 / p))
 
-    fits = {key: fit_line(points) for key, points in ref.items()}
-
     def at(key, level):
         a, b = fits[key]
         if key == 'atk':
             return round(math.exp(a) * level ** b)
         if key == 'split':
-            return round(100 * math.exp(a) * level ** b)
+            return round(100 * split(level))
         return max(0, min(99 if key in ('def', 'mdef') else 9999, round(a + b * level)))
 
     lines = ['//===== Area power =========================================',
@@ -180,10 +195,14 @@ def main():
     for key, var in (('hit', 'RefHit'), ('flee', 'RefFlee'), ('def', 'RefDef'), ('mdef', 'RefMdef'),
                      ('atk', 'RefAtk'), ('split', 'RefSplit')):
         lines += wrapped('setarray $@%s[1], ' % var, [at(key, level) for level in range(1, REF_LEVELS + 1)])
-    lines.append('\t// Each hunting map\'s recommended power (F_MapPower in acts.txt) and biggest hit (F_HitWarning).')
+    lines.append('\t// Each hunting map\'s recommended power (F_MapPower in acts.txt), the higher of the attack and')
+    lines.append('\t// defense it takes; those two, for F_AreaPower\'s hint; and its biggest hit (F_HitWarning).')
     for name in sorted(maps):
-        lines.append('\t$@MapPower_%s = %d;' % (name, shown(maps[name][0])))
-        lines.append('\t$@MapHit_%s = %d;' % (name, maps[name][2]))
+        attack, defense = (shown(raw) for raw in needed[name])
+        lines.append('\t$@MapPower_%s = %d;' % (name, max(attack, defense)))
+        lines.append('\t$@MapAttack_%s = %d;' % (name, attack))
+        lines.append('\t$@MapDefense_%s = %d;' % (name, defense))
+        lines.append('\t$@MapHit_%s = %d;' % (name, maps[name][1]))
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     print('%d maps; curve %.4f * level ^ %.3f' % (len(maps), math.exp(log_c), p))

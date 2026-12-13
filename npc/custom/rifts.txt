@@ -26,13 +26,13 @@ OnTalk:
 		}
 		.@open[.@j] = .@r;
 	}
-	callfunc "F_Power", 0;	// for @power_hit
+	.@power = callfunc("F_Power", 0);	// also sets @power_hit for F_HitWarning
+	// Menu options don't wrap, so each stays short: the map's power, and "!" for a one-hit kill.
 	for (.@k = 0; .@k < .@shown; .@k++) {
 		.@r = .@open[.@k];
-		.@menu$ += $@RiftNames$[.@r] + ", power "
+		.@menu$ += $@RiftNames$[.@r] + ", "
 			+ callfunc("F_MapPower", $@RiftMaps$[.@r], $@RiftLevel[.@r], $@RiftLevel[.@r])
-			+ ($@RiftBoss[.@r] ? ", MVP" : "")
-			+ (callfunc("F_HitWarning", $@RiftMaps$[.@r]) != "" ? ", can kill you in one hit" : "") + ":";
+			+ ($@RiftBoss[.@r] ? ", MVP" : "") + (callfunc("F_HitWarning", $@RiftMaps$[.@r]) != "" ? " !" : "") + ":";
 	}
 	mes "[Memory Rift]";
 	mes "A tear in the air shows old hunting grounds.";
@@ -40,6 +40,8 @@ OnTalk:
 		mes "^777777(" + .@shown + " of " + .@count + " open this week. They change every Monday.)^000000";
 	else
 		mes "^777777(All " + .@count + " are open.)^000000";
+	mes "^777777(Each map shows the power it takes; yours is " + .@power + ". A ! marks a map where a monster can "
+		+ "kill you with one normal attack.)^000000";
 	next;
 	.@k = select(.@menu$ + "Leave it") - 1;
 	if (.@k == .@shown)

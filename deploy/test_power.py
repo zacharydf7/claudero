@@ -75,18 +75,30 @@ class OptionsTests(unittest.TestCase):
 
 
 class AreaPowerTests(unittest.TestCase):
-    MOB = {'Hp': 1000, 'Attack': 80, 'Attack2': 120, 'AttackDelay': 1000}
+    MOB = {'Hp': 1000, 'Attack': 80, 'Attack2': 120, 'AttackDelay': 1000, 'Ai': 2}
 
-    def test_raw_strength_should_match_kill_and_survive_times_when_given_plain_monster(self):
-        # 100 damage a second to kill in 10 s, 100 * 20 to take for 20 s.
-        self.assertAlmostEqual(areas.raw_strength(self.MOB, 0), (100 * 2000) ** 0.5)
+    def test_needs_should_cap_skill_boost_when_given_skill_heavy_monster(self):
+        capped = areas.needs(self.MOB, 5)
+        most = areas.needs(self.MOB, areas.SKILL_MOST / areas.SKILL_BOOST)
 
-    def test_raw_strength_should_cap_skill_boost_when_given_skill_heavy_monster(self):
-        capped = areas.raw_strength(self.MOB, 5)
-        most = areas.raw_strength(self.MOB, areas.SKILL_MOST / areas.SKILL_BOOST)
+        self.assertEqual(capped, most)
+        self.assertAlmostEqual(capped[1], 2000 * (1 + areas.SKILL_MOST))
 
-        self.assertAlmostEqual(capped, most)
-        self.assertAlmostEqual(capped, (100 * 2000 * (1 + areas.SKILL_MOST)) ** 0.5)
+    def test_needs_should_take_no_damage_when_given_plant(self):
+        plant = {'Hp': 10, 'Attack': 1, 'AttackDelay': 1}
+
+        self.assertEqual(areas.needs(plant, 0), (1, 0))
+
+    def test_map_sides_should_match_attack_and_defense_when_given_typical_monster(self):
+        # take / kill = 4, so split = 2: both sides come out at sqrt(kill * take).
+        attack, defense = areas.map_sides([(100, 400, 50, 10)], lambda level: 2)
+
+        self.assertEqual((attack, defense), (200, 200))
+
+    def test_map_sides_should_raise_defense_over_attack_when_given_hard_hitter_for_its_hp(self):
+        attack, defense = areas.map_sides([(100, 400, 50, 9), (50, 3200, 60, 1)], lambda level: 2)
+
+        self.assertEqual((attack, defense), (200, 1600))
 
     def test_top_share_should_pick_strongest_tenth_when_given_many_weak_monsters(self):
         self.assertEqual(areas.top_share([(10, 50), (90, 35), (60, 25)]), 90)
@@ -94,10 +106,9 @@ class AreaPowerTests(unittest.TestCase):
     def test_top_share_should_reach_past_rare_monster_when_given_one_strong_straggler(self):
         self.assertEqual(areas.top_share([(500, 1), (40, 60), (20, 39)]), 40)
 
-    def test_needs_should_split_raw_strength_when_given_plain_monster(self):
-        kill, take = areas.needs(self.MOB, 0)
-
-        self.assertEqual((kill, take), (100, 2000))
+    def test_needs_should_give_kill_and_survive_damage_when_given_plain_monster(self):
+        # 100 damage a second to kill in 10 s, 100 * 20 to take for 20 s.
+        self.assertEqual(areas.needs(self.MOB, 0), (100, 2000))
 
     def test_skill_uses_should_drop_official_skills_when_given_clear_line(self):
         skills = {'NPC_FIREATTACK': {'Id': 186, 'TargetType': 'Attack', 'Type': 'Weapon'}}

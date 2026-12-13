@@ -242,32 +242,35 @@ damage goes through the monster's MDEF. However high FLEE is, at least 30% of mo
 they crowd in. Three rough factors, to be tuned against players' reports, stand in for what stats can't show: how much
 skills raise damage, a caster's damage per MATK, and how far potions and healing stretch a character's HP. Attack and
 defense each get a power of their own: 20 times the level of the typical act area the character could match if their
-other side were just as strong. Power is the lower of the two, since a character is only as ready as their weaker
-side, so a hard hitter who can't take a hit shows low power.
+other side were just as strong. Power is the average of the two.
 
-- An area's recommended power (deploy/power/areas.py writes npc/custom/area_power.txt) comes from its monsters: the
-  damage a second needed to kill one in 10 seconds, times the damage a character must be able to take to last 20 seconds
-  against it (from its ATK, attack speed and damaging skills). A map is rated by its strongest regular monsters (the
-  strongest tenth of its spawns, MVPs left out), so weak monsters sharing the map don't hide deadly ones.
-  The act maps' strengths, fitted against their monsters' levels, set the curve, so an act map shows about 20 power per
-  level, and a map whose monsters are strong for their level shows more. The later acts' rifts show the power they
-  really take, which can be far more than 20 per level. Rifts aren't made easier to match; closing that gap is for
-  future progression.
+- An area's recommended power (deploy/power/areas.py writes npc/custom/area_power.txt) comes from its monsters. It
+  takes an attack, the damage a second needed to kill one in 10 seconds, and a defense, the damage a character must be
+  able to take to last 20 seconds against it (from its ATK, attack speed and damaging skills; none for monsters that
+  never attack, like plants). Each is put on the same scale as a character's, as if the other side matched a typical
+  monster's. A map is rated by its strongest regular monsters (the strongest tenth of its spawns, MVPs left out), so
+  weak monsters sharing the map don't hide deadly ones, and its power is the higher of the two sides: a character
+  whose attack and defense both reach it can handle the map. The act maps' powers, fitted against their monsters'
+  levels, set the curve, so an act map shows about 20 power per level, and a map whose monsters are strong for their
+  level shows more. On the act maps the two sides are about even; the later acts' rifts take far more defense than
+  attack (Splendide Field 1 takes about 1800 attack but 6200 defense), since their monsters hit very hard for their
+  HP. Rifts aren't made easier to match; closing that gap is for future progression.
 - Each act area and event hunting map shows its power under its name on entry with the character's own power and a
-  word for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable or Trivial. The waypoint
-  menu and the rift menus show the same number beside each map. Where a map's hardest-hitting regular monster (its
-  highest ATK, however few of that monster there are) could kill the character with one normal attack, given their
-  Max HP, DEF and VIT DEF, the area banner warns of it and the rift menu marks the map "can kill you in one hit".
-  Skills can hit harder than the warning allows for. Quests, the instance and the event stones, which have no map of
+  word for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable or Trivial. When it takes
+  half again as much of one side as the other, a second line says whether attack or defense matters most there. The
+  waypoint menu and the rift menus show the same number beside each map. Where a map's hardest-hitting regular
+  monster (its highest ATK, however few of that monster there are) could kill the character with one normal attack,
+  given their Max HP, DEF and VIT DEF, the area banner warns of it and the rift menu marks the map with "!". Skills
+  can hit harder than the warning allows for. Quests, the instance and the event stones, which have no map of
   their own, still recommend 20 power per level at the midpoint of the levels they suit.
 - Side quests show their "!" by power instead of level, 20 power for each level they used to need, and the Old
   Delver lowers players into his caverns from power 300. Power is recalculated at login and on each level-up, so the
   quest markers keep up; a gear change shows at the next area entry or @power. Equipment, job changes and mastery ranks
   still go by base level.
-- @power shows the attack and defense powers, the two numbers they come from (damage dealt a second and the damage
-  the character can take), the smallest single hit that kills the character, and each worn piece's gear score (its
-  ATK or DEF and bonuses, refine, cards and rolled bonuses, weighted by deploy/power/weights.py) to compare pieces.
-  Gear scores aren't part of power.
+- @power shows power with the attack and defense it averages, the two numbers they come from (damage dealt a second
+  and the damage the character can take), the smallest single hit that kills the character, and each worn piece's
+  gear score (its ATK or DEF and bonuses, refine, cards and rolled bonuses, weighted by deploy/power/weights.py) to
+  compare pieces. Gear scores aren't part of power.
 - The portal's online list shows each character's power as of their last login, level-up, act area or event map
   entry, quest, instance or event offer, or @power, once the server has saved the character (every few minutes).
 
