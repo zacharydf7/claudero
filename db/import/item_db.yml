@@ -17622,6 +17622,212 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61387
+    AegisName: Heath_Butchers_Cleaver
+    Name: Heath Butcher's Cleaver
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 150
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61388
+    AegisName: Grave_Robbers_Gloves
+    Name: Grave Robber's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bCritical,4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61389
+    AegisName: Hanged_Mans_Shoes
+    Name: Hanged Man's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61390
+    AegisName: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61391
+    AegisName: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61392
+    AegisName: Shroud_of_the_Hanged
+    Name: Shroud of the Hanged
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubRace,RC_Undead,12;
+      bonus bMaxHPrate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61393
+    AegisName: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -46194,6 +46400,522 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683874
+    AegisName: Heath_Butchers_Cleaver_S4
+    Original: Heath_Butchers_Cleaver
+    Name: Heath Butcher's Cleaver
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683881
+    AegisName: Grave_Robbers_Gloves_S1
+    Original: Grave_Robbers_Gloves
+    Name: Grave Robber's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bCritical,4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683882
+    AegisName: Grave_Robbers_Gloves_S2
+    Original: Grave_Robbers_Gloves
+    Name: Grave Robber's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bCritical,4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683891
+    AegisName: Hanged_Mans_Shoes_S1
+    Original: Hanged_Mans_Shoes
+    Name: Hanged Man's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683892
+    AegisName: Hanged_Mans_Shoes_S2
+    Original: Hanged_Mans_Shoes
+    Name: Hanged Man's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683902
+    AegisName: Wickstaff_S2
+    Original: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683903
+    AegisName: Wickstaff_S3
+    Original: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683904
+    AegisName: Wickstaff_S4
+    Original: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683911
+    AegisName: Gibbet_Wood_Guard_S1
+    Original: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683912
+    AegisName: Gibbet_Wood_Guard_S2
+    Original: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683913
+    AegisName: Gibbet_Wood_Guard_S3
+    Original: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683921
+    AegisName: Shroud_of_the_Hanged_S1
+    Original: Shroud_of_the_Hanged
+    Name: Shroud of the Hanged
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubRace,RC_Undead,12;
+      bonus bMaxHPrate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683922
+    AegisName: Shroud_of_the_Hanged_S2
+    Original: Shroud_of_the_Hanged
+    Name: Shroud of the Hanged
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubRace,RC_Undead,12;
+      bonus bMaxHPrate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683931
+    AegisName: Barrow_Kings_Greatsword_S1
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683932
+    AegisName: Barrow_Kings_Greatsword_S2
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683933
+    AegisName: Barrow_Kings_Greatsword_S3
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683934
+    AegisName: Barrow_Kings_Greatsword_S4
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -73945,6 +74667,539 @@ Body:
       bonus bInt,3; bonus bMatkRate,5;
       bonus2 bSkillAtk,"MG_COLDBOLT",15; bonus2 bSkillAtk,"MG_FROSTDIVER",15;
       bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613874
+    AegisName: Heath_Butchers_Cleaver_S4_Old
+    AliasName: Heath_Butchers_Cleaver_S4
+    Original: Heath_Butchers_Cleaver
+    Name: Heath Butcher's Cleaver
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 150
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613881
+    AegisName: Grave_Robbers_Gloves_S1_Old
+    AliasName: Grave_Robbers_Gloves_S1
+    Original: Grave_Robbers_Gloves
+    Name: Grave Robber's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bCritical,4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613882
+    AegisName: Grave_Robbers_Gloves_S2_Old
+    AliasName: Grave_Robbers_Gloves_S2
+    Original: Grave_Robbers_Gloves
+    Name: Grave Robber's Gloves
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bCritical,4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613891
+    AegisName: Hanged_Mans_Shoes_S1_Old
+    AliasName: Hanged_Mans_Shoes_S1
+    Original: Hanged_Mans_Shoes
+    Name: Hanged Man's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613892
+    AegisName: Hanged_Mans_Shoes_S2_Old
+    AliasName: Hanged_Mans_Shoes_S2
+    Original: Hanged_Mans_Shoes
+    Name: Hanged Man's Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613902
+    AegisName: Wickstaff_S2_Old
+    AliasName: Wickstaff_S2
+    Original: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613903
+    AegisName: Wickstaff_S3_Old
+    AliasName: Wickstaff_S3
+    Original: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613904
+    AegisName: Wickstaff_S4_Old
+    AliasName: Wickstaff_S4
+    Original: Wickstaff
+    Name: Wickstaff
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 73
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,2; bonus bMatkRate,5;
+      bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;
+      bonus bCastrate,-3;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613911
+    AegisName: Gibbet_Wood_Guard_S1_Old
+    AliasName: Gibbet_Wood_Guard_S1
+    Original: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613912
+    AegisName: Gibbet_Wood_Guard_S2_Old
+    AliasName: Gibbet_Wood_Guard_S2
+    Original: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613913
+    AegisName: Gibbet_Wood_Guard_S3_Old
+    AliasName: Gibbet_Wood_Guard_S3
+    Original: Gibbet_Wood_Guard
+    Name: Gibbet-Wood Guard
+    Type: Armor
+    Buy: 500
+    Weight: 300
+    Defense: 6
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613921
+    AegisName: Shroud_of_the_Hanged_S1_Old
+    AliasName: Shroud_of_the_Hanged_S1
+    Original: Shroud_of_the_Hanged
+    Name: Shroud of the Hanged
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubRace,RC_Undead,12;
+      bonus bMaxHPrate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613922
+    AegisName: Shroud_of_the_Hanged_S2_Old
+    AliasName: Shroud_of_the_Hanged_S2
+    Original: Shroud_of_the_Hanged
+    Name: Shroud of the Hanged
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7; bonus bFlee,8;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubRace,RC_Undead,12;
+      bonus bMaxHPrate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613931
+    AegisName: Barrow_Kings_Greatsword_S1_Old
+    AliasName: Barrow_Kings_Greatsword_S1
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613932
+    AegisName: Barrow_Kings_Greatsword_S2_Old
+    AliasName: Barrow_Kings_Greatsword_S2
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613933
+    AegisName: Barrow_Kings_Greatsword_S3_Old
+    AliasName: Barrow_Kings_Greatsword_S3
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613934
+    AegisName: Barrow_Kings_Greatsword_S4_Old
+    AliasName: Barrow_Kings_Greatsword_S4
+    Original: Barrow_Kings_Greatsword
+    Name: Barrow King's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,20;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,14; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

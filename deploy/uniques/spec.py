@@ -2031,6 +2031,45 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSkillAtk,"MG_COLDBOLT",15; bonus2 bSkillAtk,"MG_FROSTDIVER",15;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
     ], [(6, 1, 2), (14, 2, 4), (2, 30, 60)], exclusive=True),
+    # Gallows Heath (npc/custom/act4.txt): the Heath Butchers drop the cleaver, the Grave Robbers the gloves, the Hanged
+    # Men the shoes, the Lantern Lads the wand and the Gallows Trees the guard. The Gallows Shroud drops the shroud
+    # and the Barrow King the greatsword.
+    Unique(61387, "Heath Butcher's Cleaver", 1301, 75, [], 'Notched once for every customer.', [
+        ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+    ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 150}),
+    Unique(61388, "Grave Robber's Gloves", 2604, 73, [], 'The fingertips are worn through from digging.', [
+        ('DEX +2, LUK +2', 'bonus bDex,2; bonus bLuk,2;'),
+        ('Resistance to Poison and Stun +30%', 'bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;'),
+        ('Critical +4', 'bonus bCritical,4;'),
+    ], [(7, 1, 2), (8, 1, 2), (24, 2, 4)], exclusive=True),
+    Unique(61389, "Hanged Man's Shoes", 2403, 74, [], 'They never quite touch the ground.', [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Resistance to Curse +50%', 'bonus2 bResEff,Eff_Curse,5000;'),
+        ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+    ], [(4, 1, 2), (22, 3, 6), (1, 100, 200)], exclusive=True),
+    Unique(61390, 'Wickstaff', 1610, 73, [], 'The flame at its tip burns black at the heart.', [
+        ('INT +2, MATK +5%', 'bonus bInt,2; bonus bMatkRate,5;'),
+        ('Fire Bolt and Soul Strike damage +10%',
+         'bonus2 bSkillAtk,"MG_FIREBOLT",10; bonus2 bSkillAtk,"MG_SOULSTRIKE",10;'),
+        ('Cast time -3%', 'bonus bCastrate,-3;'),
+    ], [(6, 1, 2), (19, 5, 10), (2, 30, 60)], exclusive=True),
+    Unique(61391, 'Gibbet-Wood Guard', 2101, 74, [], 'Hewn from a gallows tree. It still creaks in the wind.', [
+        ('VIT +2, Max HP +4%', 'bonus bVit,2; bonus bMaxHPrate,4;'),
+        ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61392, 'Shroud of the Hanged', 2505, 75, [], 'Cut from the cloth they buried the hanged in.', [
+        ('Max HP +7%, FLEE +8', 'bonus bMaxHPrate,7; bonus bFlee,8;'),
+        ('Resistance to Curse and Blind +30%', 'bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Blind,3000;'),
+        ('Damage taken from Undead monsters -12%', 'bonus2 bSubRace,RC_Undead,12;'),
+    ], [(1, 100, 200), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61393, "Barrow King's Greatsword", 1163, 76, [], 'It was buried with a king, and it did not stay buried.', [
+        ('STR +3, VIT +2, ATK +15', 'bonus bStr,3; bonus bVit,2; bonus bBaseAtk,15;'),
+        ('Damage against Undead monsters +20%', 'bonus2 bAddRace,RC_Undead,20;'),
+        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 195}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

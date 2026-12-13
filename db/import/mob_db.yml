@@ -3641,6 +3641,8 @@ Body:
       - Item: Gallows_Tree_Card
         Rate: 1
         StealProtected: true
+      - Item: Gibbet_Wood_Guard
+        Rate: 25
   - Id: 31023
     AegisName: A4_HEADLESS_KNIGHT
     Name: Headless Knight
@@ -17250,6 +17252,8 @@ Body:
       - Item: Heath_Butcher_Card
         Rate: 1
         StealProtected: true
+      - Item: Heath_Butchers_Cleaver
+        Rate: 25
   - Id: 31341
     AegisName: A4_GRAVE_ROBBER
     Name: Grave Robber
@@ -17296,6 +17300,8 @@ Body:
       - Item: Grave_Robber_Card
         Rate: 1
         StealProtected: true
+      - Item: Grave_Robbers_Gloves
+        Rate: 25
   - Id: 31342
     AegisName: A4_HANGED_MAN
     Name: Hanged Man
@@ -17340,6 +17346,8 @@ Body:
       - Item: Hanged_Man_Card
         Rate: 1
         StealProtected: true
+      - Item: Hanged_Mans_Shoes
+        Rate: 25
   - Id: 31343
     AegisName: A4_LANTERN_LAD
     Name: Lantern Lad
@@ -17386,6 +17394,8 @@ Body:
       - Item: Lantern_Lad_Card
         Rate: 1
         StealProtected: true
+      - Item: Wickstaff
+        Rate: 25
   - Id: 31344
     AegisName: A4_GALLOWS_WITCH
     Name: Gallows Witch
@@ -19817,6 +19827,8 @@ Body:
       - Item: Gallows_Shroud_Card
         Rate: 1
         StealProtected: true
+      - Item: Shroud_of_the_Hanged
+        Rate: 300
   - Id: 31400
     AegisName: A4_BARROW_KING
     Name: Barrow King
@@ -19861,3 +19873,5 @@ Body:
       - Item: Barrow_King_Card
         Rate: 1
         StealProtected: true
+      - Item: Barrow_Kings_Greatsword
+        Rate: 300

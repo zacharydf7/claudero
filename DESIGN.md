@@ -762,7 +762,10 @@ to the next, so a new player always knows where to go and never has to look up a
   drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
   Arrows and 25 Steel Arrows. Two rare monsters respawn slowly: the Gallows Shroud every 20 to 30 minutes and the
   Barrow King every 30 to 50. The Gallows Shroud curses, blinds and calls Hanged Men at half HP, and the Barrow King
-  stuns, strikes with shadow and calls Headless Knights at half HP. Each has a card of its own.
+  stuns, strikes with shadow and calls Headless Knights at half HP. Each has a card of its own. Seven uniques drop
+  only there: the Heath Butcher's Cleaver from the Heath Butchers, Grave Robber's Gloves from the Grave Robbers, the
+  Hanged Man's Shoes from the Hanged Men, the Wickstaff from the Lantern Lads, the Gibbet-Wood Guard from the Gallows
+  Trees, the Shroud of the Hanged from the Gallows Shroud and the Barrow King's Greatsword from the Barrow King.
 - The Weeping Fields (levels 75 to 78) have monsters of their own beside the Veiled Mourners and Headless Knights, each
   with a card: Weeping Widows that curse and slow, River Wraiths that strike with water and drain blood, Grief Willows
   that hold their prey in place and blind, and Mire Pilgrims that poison and stun. Ladies of Sorrows, which silence and
