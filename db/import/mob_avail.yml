@@ -1011,3 +1011,8 @@ Body:
     Sprite: MARSE
   - Mob: A4_DROWNED_BOSUN
     Sprite: MERMAN
+  # The Ashen Cathedral's rare monsters (mob_db.yml).
+  - Mob: A4_PYRE_ABBOT
+    Sprite: ELDER
+  - Mob: A4_BELLWARDEN
+    Sprite: SWORD_GUARDIAN

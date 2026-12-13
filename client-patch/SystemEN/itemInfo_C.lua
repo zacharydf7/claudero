@@ -32981,4 +32981,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32151] = {
+		unidentifiedDisplayName = "Pyre Abbot Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "Damage taken from Fire attacks -10%", "INT +2", "Resistance to Silence +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pyre Abbot Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "Damage taken from Fire attacks -10%", "INT +2", "Resistance to Silence +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32152] = {
+		unidentifiedDisplayName = "Bellwarden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Shadow attacks -15%", "Damage taken from Undead monsters -10%", "Resistance to Stun and Blind +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bellwarden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Shadow attacks -15%", "Damage taken from Undead monsters -10%", "Resistance to Stun and Blind +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

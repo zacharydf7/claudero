@@ -20085,3 +20085,94 @@ Body:
         StealProtected: true
       - Item: Bosuns_Cutlass
         Rate: 300
+  # The Ashen Cathedral's rare monsters (npc/custom/act4.txt). The Pyre Abbot strikes with fire, casts Fire Ball and
+  # calls Charred Monks at half HP; the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP
+  # (mob_skill_db.txt).
+  - Id: 31405
+    AegisName: A4_PYRE_ABBOT
+    Name: Pyre Abbot
+    Level: 82
+    Hp: 38000
+    BaseExp: 8360
+    JobExp: 9120
+    Attack: 1150
+    Attack2: 1400
+    Defense: 45
+    MagicDefense: 50
+    Str: 40
+    Agi: 50
+    Vit: 50
+    Int: 140
+    Dex: 90
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1552
+    AttackMotion: 1152
+    ClientAttackMotion: 576
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Rosary_
+        Rate: 50
+      - Item: Votive_Ash
+        Rate: 3000
+      - Item: Pyre_Abbot_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31406
+    AegisName: A4_BELLWARDEN
+    Name: Bellwarden
+    Level: 82
+    Hp: 40000
+    BaseExp: 8800
+    JobExp: 9600
+    Attack: 1200
+    Attack2: 1450
+    Defense: 55
+    MagicDefense: 40
+    Str: 100
+    Agi: 50
+    Vit: 90
+    Int: 30
+    Dex: 80
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 384
+    DamageMotion: 384
+    Ai: 04
+    Drops:
+      - Item: Steel
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Shield_
+        Rate: 50
+      - Item: Bell_Bronze
+        Rate: 3000
+      - Item: Bellwarden_Card
+        Rate: 1
+        StealProtected: true

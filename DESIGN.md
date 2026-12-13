@@ -830,8 +830,11 @@ to the next, so a new player always knows where to go and never has to look up a
   and cast Fire Ball; Censer Bearers strike with shadow, put their targets to sleep and silence them. The Charred
   Monk, Cinder Nun and Flagellant cards make the Cathedral set. The Zombie Slaughters, Banshees and Ragged Zombies have
   left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
-  The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15
-  Holy Arrows, 30 Sharp Arrows and 25 Stun Arrows.
+  The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15 Holy
+  Arrows, 30 Sharp Arrows and 25 Stun Arrows. Two rare monsters respawn slowly: the Pyre Abbot on the first floor every
+  20 to 30 minutes and the Bellwarden on the second every 30 to 50. The Pyre Abbot strikes with fire, casts Fire Ball
+  and calls Charred Monks at half HP, and the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP.
+  Each has a card of its own.
 - The Damned City (levels 80 to 85) has monsters of its own beside the Fallen Seraphs and Pit Imps, and all of them have
   cards. Fallen Seraphs strike with holy light and silence, and Pit Imps strike with fire and make their targets see
   things. On every floor, Damned Sellswords strike twice and make wounds bleed. Gate Hounds (first and third floors)

@@ -802,6 +802,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Relic Keeper | Ashen Cathedral | Shield | DEF +2; Damage taken from Undead monsters -15%; Resistance to Stone +30% |
 | Censer Bearer (chase) | Ashen Cathedral | Weapon | ATK +20; Damage against Demon monsters +20%; Damage against Shadow monsters +10% |
 | Ashen Saint (chase) | Ashen Cathedral | Accessory | INT +3; Fire magic damage +15%; Max SP +5%; Magic attacks have a 5% chance to cast Fire Ball level 3 on the target |
+| Pyre Abbot | Ashen Cathedral | Footgear | Max HP +8%; Max SP +8%; Damage taken from Fire attacks -10%; INT +2; Resistance to Silence +50% |
+| Bellwarden | Ashen Cathedral | Shield | DEF +2; Damage taken from Shadow attacks -15%; Damage taken from Undead monsters -10%; Resistance to Stun and Blind +50% |
 | Fallen Seraph | Damned City | Shield | DEF +2; Damage taken from Demon monsters -15%; Resistance to Silence +30% |
 | Pit Imp | Damned City | Headgear | Resistance to Confusion and Sleep +30%; DEX +2; Max SP +5% |
 | Damned Sellsword | Damned City | Armor | Max HP +5%; Resistance to Bleeding +30%; STR +2; VIT +1 |

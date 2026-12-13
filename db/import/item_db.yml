@@ -7758,6 +7758,38 @@ Body:
       bonus bNearAtkDef,6;
       bonus2 bResEff,Eff_Stun,5000;
       bonus bVit,2;
+  - Id: 32151
+    AegisName: Pyre_Abbot_Card
+    Name: Pyre Abbot Card
+    Type: Card
+    Buy: 16200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bInt,2;
+      bonus2 bResEff,Eff_Silence,5000;
+  - Id: 32152
+    AegisName: Bellwarden_Card
+    Name: Bellwarden Card
+    Type: Card
+    Buy: 16400
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Stun,5000;
+      bonus2 bResEff,Eff_Blind,5000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

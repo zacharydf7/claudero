@@ -1439,6 +1439,13 @@
 31404,Drowned Bosun@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
 31404,Drowned Bosun@NPC_STUNATTACK,attack,179,3,1000,0,5000,yes,target,always,0,,,,,,,
 31404,Drowned Bosun@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31352,,,,,,
+// The Ashen Cathedral's rare monsters (npc/custom/act4.txt).
+31405,Pyre Abbot@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31405,Pyre Abbot@MG_FIREBALL,attack,17,5,300,1000,8000,yes,target,always,0,,,,,,,
+31405,Pyre Abbot@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31359,,,,,,
+31406,Bellwarden@NPC_STUNATTACK,attack,179,3,1000,0,5000,yes,target,always,0,,,,,,,
+31406,Bellwarden@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31406,Bellwarden@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31362,,,,,,
 
 // Official monsters on the rift maps that cast Power Up (+200% ATK). They keep their official skills, except that
 // Power Up becomes Spear Concentration at the same level, as for the act monsters above, so an ordinary monster

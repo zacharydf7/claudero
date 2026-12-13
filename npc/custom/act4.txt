@@ -191,6 +191,10 @@ a4_abbey02,0,0	monster	Flagellant	31361,15
 a4_abbey02,0,0	monster	Censer Bearer	31364,3
 a4_abbey02,0,0	monster	Ash Necromancer	31080,3
 a4_abbey02,236,78,15,12	monster	Ash Bishop	31031,1,300000,180000
+// Two rare ones respawn slowly: the Pyre Abbot on the first floor every 20 to 30 minutes and the Bellwarden on the
+// second every 30 to 50.
+a4_abbey01,0,0	monster	Pyre Abbot	31405,1,1200000,600000
+a4_abbey02,0,0	monster	Bellwarden	31406,1,1800000,1200000
 
 // Damned City (80-85). Fallen Seraphs strike with holy light and silence, Pit Imps strike with fire and make
 // their targets see things, Damned Sellswords strike twice and make wounds bleed, Gate Hounds bite with fire
