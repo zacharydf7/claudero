@@ -26,11 +26,13 @@ OnTalk:
 		}
 		.@open[.@j] = .@r;
 	}
+	callfunc "F_Power", 0;	// for @power_hit
 	for (.@k = 0; .@k < .@shown; .@k++) {
 		.@r = .@open[.@k];
 		.@menu$ += $@RiftNames$[.@r] + ", power "
 			+ callfunc("F_MapPower", $@RiftMaps$[.@r], $@RiftLevel[.@r], $@RiftLevel[.@r])
-			+ ($@RiftBoss[.@r] ? ", MVP" : "") + ":";
+			+ ($@RiftBoss[.@r] ? ", MVP" : "")
+			+ (callfunc("F_HitWarning", $@RiftMaps$[.@r]) != "" ? ", can kill you in one hit" : "") + ":";
 	}
 	mes "[Memory Rift]";
 	mes "A tear in the air shows old hunting grounds.";

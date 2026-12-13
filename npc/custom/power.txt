@@ -19,6 +19,7 @@ OnInit:
 	.SkillBoost = 50;
 	.SpellBoost = 100;
 	.SustainBoost = 30;
+	.FleeFloor = 30;	// the % of monsters' swings that land however high FLEE is, as they crowd in
 	setarray .RefineAtk[1], 2, 3, 5, 7;	// ATK per refine level by weapon level
 	// Each slot's name in @power, by its EQI_ number.
 	.SlotName$[EQI_HEAD_TOP] = "Upper headgear";
@@ -4096,9 +4097,10 @@ OnInit:
 OnPower:
 	.@total = callfunc("F_Power", 1);
 	.@lv = min(BaseLevel, 150);
-	dispbottom "Power: " + .@total + ", a match for areas of about that power.";
+	dispbottom "Power: " + .@total + ", a match for areas of about that power. It's the lower of your attack ("
+		+ @power_attack + ") and defense (" + @power_defense + ").";
 	dispbottom "Against a typical level " + .@lv + " monster you deal about " + @power_dps + " damage a second and can "
-		+ "take about " + @power_takes + " of its damage.";
+		+ "take about " + @power_takes + " of its damage. A single hit of " + @power_hit + " or more kills you.";
 	dispbottom "It counts your stats, gear, cards, skills and lasting bonuses; buffs and meals are left out. Skill "
 		+ "damage, potions and healing are estimated from rough averages.";
 	dispbottom "Gear scores, for comparing pieces:";
@@ -4115,11 +4117,12 @@ OnPCJobChangeEvent:
 
 }
 
-// F_Power <breakdown>: the attached character's power, also saved in Power: 20 times the level of a typical area
-// (the $@PowerCurve in area_power.txt) whose raw strength matches theirs. Raw strength is the square root of the
-// damage a second they deal to a typical monster of their level times the damage they can take from it, from their
-// permanent stats (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. With <breakdown> 1,
-// @power_dps and @power_takes get those two and @power_slot$ a line for each worn slot with its gear score.
+// F_Power <breakdown>: the attached character's power, also saved in Power, from their permanent stats
+// (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. The damage a second they deal to a
+// typical monster of their level and the damage they can take from it each go on the curve (F_PowerOnCurve) as if
+// the other matched it, and power is the lower of the two: their attack or their defense. @power_hit gets the
+// smallest single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps, @power_takes, @power_attack and
+// @power_defense get those numbers and @power_slot$ a line for each worn slot with its gear score.
 function	script	F_Power	{
 	getpermanentstats;
 	.@lv = min(BaseLevel, 150);
@@ -4134,12 +4137,35 @@ function	script	F_Power	{
 	// Taken: the monster's hit after DEF and VIT DEF (at least a twentieth of it), as often as it lands.
 	.@mobatk = $@RefAtk[.@lv];
 	.@taken = max(.@mobatk / 20, .@mobatk * (100 - min(@perm_def, 99)) / 100 - @perm_vitdef, 1);
-	.@landed = cap_value(80 + $@RefHit[.@lv] - @perm_flee, 5, 95) * (1000 - min(@perm_flee2, 990));
+	.@landed = max(cap_value(80 + $@RefHit[.@lv] - @perm_flee, 5, 95) * (1000 - min(@perm_flee2, 990)),
+		getvariableofnpc(.FleeFloor, "Power") * 1000);
 	.@takes = @perm_maxhp * .@mobatk / .@taken * 100000 / .@landed * getvariableofnpc(.SustainBoost, "Power") / 10;
-	// Split so no value given to sqrt exceeds 2^31.
-	.@raw = sqrt(.@dps * 100) * sqrt(.@takes) / 10;
-	// The highest curve level whose strength is at or below raw, then the share of the way to the next; past the
-	// curve's end, the last step carries on.
+	// RefSplit / 100 is the square root of how many times more a typical monster of this level takes to outlast
+	// than to kill, so each side's raw strength is what it would be with the other side matching it.
+	.@attack = callfunc("F_PowerOnCurve", .@dps * $@RefSplit[.@lv] / 100);
+	.@defense = callfunc("F_PowerOnCurve", .@takes * 100 / $@RefSplit[.@lv]);
+	.@total = min(.@attack, .@defense);
+	@power_hit = ((@perm_maxhp + @perm_vitdef) * 100 + 99 - min(@perm_def, 99)) / (100 - min(@perm_def, 99));
+	if (getarg(0)) {
+		@power_dps = .@dps;
+		@power_takes = .@takes;
+		@power_attack = .@attack;
+		@power_defense = .@defense;
+		callfunc "F_GearScores";
+	}
+	if (Power != .@total) {
+		Power = .@total;
+		// Quest marks check Power, so they're redrawn when it changes.
+		questinfo_refresh;
+	}
+	return .@total;
+}
+
+// F_PowerOnCurve <raw>: power for a raw strength: 20 times the level of a typical area that strong (the $@PowerCurve in
+// area_power.txt). It finds the highest curve level whose strength is at or below raw, then the share of the way to
+// the next; past the curve's end, the last step carries on.
+function	script	F_PowerOnCurve	{
+	.@raw = getarg(0);
 	.@lo = 1;
 	.@hi = 250;
 	if ($@PowerCurve[250] <= .@raw)
@@ -4151,18 +4177,17 @@ function	script	F_Power	{
 		else
 			.@hi = .@mid;
 	}
-	.@total = 20 * .@lo + 20 * (.@raw - $@PowerCurve[.@lo]) / ($@PowerCurve[.@hi] - $@PowerCurve[.@lo]);
-	if (getarg(0)) {
-		@power_dps = .@dps;
-		@power_takes = .@takes;
-		callfunc "F_GearScores";
-	}
-	if (Power != .@total) {
-		Power = .@total;
-		// Quest marks check Power, so they're redrawn when it changes.
-		questinfo_refresh;
-	}
-	return .@total;
+	return 20 * .@lo + 20 * (.@raw - $@PowerCurve[.@lo]) / ($@PowerCurve[.@hi] - $@PowerCurve[.@lo]);
+}
+
+// F_HitWarning <map>: a warning when the biggest hit among the map's monsters (area_power.txt) would kill the attached
+// character in one blow, after F_Power has set @power_hit; "" otherwise.
+function	script	F_HitWarning	{
+	.@hit = getd("$@MapHit_" + getarg(0));
+	if (.@hit < @power_hit)
+		return "";
+	return "Monsters here hit for up to " + .@hit + " with normal attacks, and one hit of " + @power_hit
+		+ " or more kills you.";
 }
 
 // F_GearScores: @power_slot$ gets a line for each slot the attached character wears, with its gear score: the piece's

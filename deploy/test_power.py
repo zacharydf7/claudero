@@ -88,6 +88,17 @@ class AreaPowerTests(unittest.TestCase):
         self.assertAlmostEqual(capped, most)
         self.assertAlmostEqual(capped, (100 * 2000 * (1 + areas.SKILL_MOST)) ** 0.5)
 
+    def test_top_share_should_pick_strongest_tenth_when_given_many_weak_monsters(self):
+        self.assertEqual(areas.top_share([(10, 50), (90, 35), (60, 25)]), 90)
+
+    def test_top_share_should_reach_past_rare_monster_when_given_one_strong_straggler(self):
+        self.assertEqual(areas.top_share([(500, 1), (40, 60), (20, 39)]), 40)
+
+    def test_needs_should_split_raw_strength_when_given_plain_monster(self):
+        kill, take = areas.needs(self.MOB, 0)
+
+        self.assertEqual((kill, take), (100, 2000))
+
     def test_skill_uses_should_drop_official_skills_when_given_clear_line(self):
         skills = {'NPC_FIREATTACK': {'Id': 186, 'TargetType': 'Attack', 'Type': 'Weapon'}}
         line = '{},@,attack,NPC_FIREATTACK,1,{},0,5000,yes,target,always,0,,,,,,'

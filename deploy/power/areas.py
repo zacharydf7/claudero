@@ -3,14 +3,19 @@ from its monsters' real stats, and what npc/custom/power.txt needs to put a char
 
 A monster's raw strength is the square root of what it takes to beat it: the damage per second that kills it in
 KILL_SECONDS, times the damage a character must be able to take to last SURVIVE_SECONDS against its attacks (its
-middle ATK at its attack speed, raised for damaging skills). A map's is the average over its regular spawns, MVPs
-left out. Raw strength grows much faster than level, so power shows it as 20 times the level of a typical area that
-strong: the act maps' strengths, fitted against their monsters' average level, give the curve. So an act map still
-shows about 20 power per level, and a map with monsters strong for their level (most rifts in the later acts)
-shows more.
+middle ATK at its attack speed, raised for damaging skills). A map's is that of its strongest regular monsters, MVPs
+left out: the lowest strength among the strongest TOP_SHARE of its spawns, since a player meets those too, however
+many weak ones share the map. Its biggest hit, the highest ATK among its regular monsters however few, is used to
+warn players who'd die to one swing. Raw strength grows much faster than level, so power shows it as 20 times the level
+of a typical area that strong: the act maps' strengths, fitted against their monsters' average level, give the
+curve. So an act map still shows about 20 power per level, and a map with monsters strong for their level (most
+rifts in the later acts) shows more.
 
-A character's raw strength is worked out the same way in power.txt, from their permanent stats against a typical
-monster of their level (REF_LEVELS), whose HIT, FLEE, DEF, MDEF and ATK come from fits over the act maps' monsters.
+A character's power is worked out in power.txt from their permanent stats against a typical monster of their level
+(REF_LEVELS), whose HIT, FLEE, DEF, MDEF and ATK come from fits over the act maps' monsters. Their damage a second
+and the damage they can take each go on the curve as if the other matched it, using how a typical monster of their
+level splits what it takes to beat it between the two (RefSplit), and power is the lower: a character is only as
+ready as their weaker side.
 
 Rerun it after changing monsters or spawns, from anywhere:
 python deploy/power/areas.py
@@ -30,6 +35,7 @@ SURVIVE_SECONDS = 20
 # SKILL_MOST more.
 SKILL_BOOST = 4
 SKILL_MOST = 2
+TOP_SHARE = 0.1
 CURVE_LEVELS = 250
 REF_LEVELS = 150
 ACT_MAP = re.compile(r'^a\d_(?!rift)')
@@ -59,10 +65,26 @@ def skill_uses(skills, paths=('db/pre-re/mob_skill_db.txt', 'db/import/mob_skill
     return uses
 
 
-def raw_strength(mob, skill_use):
+def needs(mob, skill_use):
+    """The damage a second that kills the monster in KILL_SECONDS and the damage to take to last SURVIVE_SECONDS."""
     atk = (mob.get('Attack', 0) + mob.get('Attack2', mob.get('Attack', 0))) / 2
     per_second = atk * 1000 / (mob.get('AttackDelay') or 1500) * (1 + min(SKILL_MOST, skill_use * SKILL_BOOST))
-    return math.sqrt(mob.get('Hp', 1) / KILL_SECONDS * per_second * SURVIVE_SECONDS)
+    return mob.get('Hp', 1) / KILL_SECONDS, per_second * SURVIVE_SECONDS
+
+
+def raw_strength(mob, skill_use):
+    kill, take = needs(mob, skill_use)
+    return math.sqrt(kill * take)
+
+
+def top_share(values):
+    """The lowest value within the top TOP_SHARE of (value, count) pairs, weighted by count."""
+    total = sum(n for _, n in values)
+    seen = 0
+    for value, n in sorted(values, key=lambda v: -v[0]):
+        seen += n
+        if seen >= TOP_SHARE * total:
+            return value
 
 
 def fit_line(points):
@@ -101,16 +123,21 @@ def main():
     maps = {}
     ref = defaultdict(list)
     for name, lines in spawns.items():
-        total = count = levels = 0
+        strengths = []
+        count = levels = hit = 0
         for mob_id, n in lines:
             mob = mobs.get(mob_id)
             if not mob or mob.get('MvpExp') or n <= 0:
                 continue
             level = mob.get('Level', 1)
-            total += raw_strength(mob, uses[mob_id]) * n
+            strengths.append((raw_strength(mob, uses[mob_id]), n))
+            hit = max(hit, mob.get('Attack2', mob.get('Attack', 0)))
             count += n
             levels += level * n
             if ACT_MAP.match(name):
+                kill, take = needs(mob, uses[mob_id])
+                if take > 0:
+                    ref['split'].append((math.log(level), math.log(take / kill) / 2, n))
                 ref['hit'].append((level, level + mob.get('Dex', 0), n))
                 ref['flee'].append((level, level + mob.get('Agi', 0), n))
                 ref['def'].append((level, mob.get('Defense', 0), n))
@@ -118,8 +145,8 @@ def main():
                 atk = (mob.get('Attack', 0) + mob.get('Attack2', mob.get('Attack', 0))) / 2
                 ref['atk'].append((math.log(level), math.log(max(atk, 1)), n))
         if count:
-            maps[name] = (total / count, levels / count)
-    acts = [(math.log(level), math.log(raw), 1) for name, (raw, level) in maps.items() if ACT_MAP.match(name)]
+            maps[name] = (top_share(strengths), levels / count, hit)
+    acts = [(math.log(level), math.log(raw), 1) for name, (raw, level, _) in maps.items() if ACT_MAP.match(name)]
     log_c, p = fit_line(acts)
     curve = [0] + [round(math.exp(log_c) * level ** p) for level in range(1, CURVE_LEVELS + 1)]
 
@@ -132,6 +159,8 @@ def main():
         a, b = fits[key]
         if key == 'atk':
             return round(math.exp(a) * level ** b)
+        if key == 'split':
+            return round(100 * math.exp(a) * level ** b)
         return max(0, min(99 if key in ('def', 'mdef') else 9999, round(a + b * level)))
 
     lines = ['//===== Area power =========================================',
@@ -144,14 +173,17 @@ def main():
              % (CURVE_LEVELS, math.exp(log_c), p),
              '\t// shows 20 times the level whose strength a character or map matches.']
     lines += wrapped('setarray $@PowerCurve[1], ', curve[1:])
-    lines += ['\t// A typical act-map monster of each level from 1 to %d: its HIT, FLEE, DEF, MDEF and middle ATK.'
-              % REF_LEVELS]
+    lines += ['\t// A typical act-map monster of each level from 1 to %d: its HIT, FLEE, DEF, MDEF and middle ATK, and'
+              % REF_LEVELS,
+              '\t// the square root of the damage to take to outlast it over the damage a second to kill it, in',
+              '\t// hundredths.']
     for key, var in (('hit', 'RefHit'), ('flee', 'RefFlee'), ('def', 'RefDef'), ('mdef', 'RefMdef'),
-                     ('atk', 'RefAtk')):
+                     ('atk', 'RefAtk'), ('split', 'RefSplit')):
         lines += wrapped('setarray $@%s[1], ' % var, [at(key, level) for level in range(1, REF_LEVELS + 1)])
-    lines.append('\t// Each hunting map\'s recommended power (F_MapPower in acts.txt).')
+    lines.append('\t// Each hunting map\'s recommended power (F_MapPower in acts.txt) and biggest hit (F_HitWarning).')
     for name in sorted(maps):
         lines.append('\t$@MapPower_%s = %d;' % (name, shown(maps[name][0])))
+        lines.append('\t$@MapHit_%s = %d;' % (name, maps[name][2]))
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     print('%d maps; curve %.4f * level ^ %.3f' % (len(maps), math.exp(log_c), p))

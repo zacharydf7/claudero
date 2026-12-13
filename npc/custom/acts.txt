@@ -38,13 +38,16 @@ OnPCLoadMapEvent:
 	end;
 }
 
-// F_AreaPower <min level>, <max level>: the area banner's power line for the current map; the level range is the
-// fallback when area_power.txt has no power for it.
+// F_AreaPower <min level>, <max level>: the area banner's power line for the current map, and a warning if its
+// monsters can kill the character in one hit; the level range is the fallback when area_power.txt has no power for it.
 function	script	F_AreaPower	{
 	if (!getarg(0))
 		return;
 	.@rec = callfunc("F_MapPower", strcharinfo(3), getarg(0), getarg(1));
 	announce callfunc("F_PowerLine", getarg(0), getarg(1), .@rec), bc_self, 0xFFE070;
+	.@warning$ = callfunc("F_HitWarning", strcharinfo(3));
+	if (.@warning$ != "")
+		announce .@warning$, bc_self, 0xFF6060;
 	return;
 }
 
