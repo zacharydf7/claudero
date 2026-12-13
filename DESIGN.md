@@ -431,9 +431,10 @@ to the next, so a new player always knows where to go and never has to look up a
   guarded relics back to the entrance, light four braziers in a given order, or kill the act's boss (the Rootmother,
   Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one per act). While a run is on, the mini-map marks the ward,
   the relics still to dig, the braziers still to light or the boss's lair (talking to the guide sends the marks again
-  after a relog). Monster counts and the boss's HP grow with the party. A clear brings out a chest where the run was
-  won, and each player's share is modest, about what the same time in the fields would pay. Taking it sends the
-  player back to camp. Each character's first three clears a day in each act add a bonus roll with better gear and a
+  after a relog). Monster counts and the boss's HP grow with the party, and a wave comes at the ward a pack at a time
+  (three monsters for one player), so a player alone isn't swarmed. A clear brings out a chest where the run was won,
+  and each player's share is modest, about what the same time in the fields would pay. Taking it sends the player
+  back to camp. Each character's first three clears a day in each act add a bonus roll with better gear and a
   chance at a Turmoil or Socket Shard. There's no lockout.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a

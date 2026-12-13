@@ -14,7 +14,8 @@
 //= The acts share this file's code. F_DeepSetup sets each act's names, places, monsters, dialog and rewards, and each
 //= act places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest on its map. Each run
 //= draws one objective, which the act's guide explains at the entrance:
-//= - Hold the Line: clear four waves around the act's ward, each within 'WaveTime seconds.
+//= - Hold the Line: clear four waves around the act's ward, each within 'WaveTime seconds. A wave comes a few
+//=   monsters at a time, each pack from a random side of the ward.
 //= - Relic Hunt: carry five of ten guarded relics back to the guide within 'RelicTime seconds.
 //= - The Braziers: light four braziers in the order the guide gives within 'RitualTime seconds. A wrong one calls
 //=   monsters.
@@ -383,7 +384,8 @@ function	script	F_DeepSetup	{
 S_Brief:
 	switch ('Obj) {
 	case 0:
-		mes 'Brief$[0] + " Hold it: four waves will come at it, and each must fall within " + 'WaveTime + " seconds.";
+		mes 'Brief$[0] + " Hold it: four waves will come at it in small packs, and each must fall within " + 'WaveTime
+			+ " seconds.";
 		break;
 	case 1:
 		mes 'Brief$[1] + " Bring me " + 'RelicCount + " within " + ('RelicTime / 60) + " minutes.";
@@ -486,18 +488,48 @@ S_Unmark:
 		donpcevent instance_npcname('Brazier$ + .@i) + "::OnUnmark";
 	return;
 
-// S_Wave: sends the next wave at the ward.
+// S_Wave: sends the next wave at the ward. Its monsters ('Queue, shuffled) come a pack at a time (S_Pack), so a
+// player alone never faces the whole wave at once.
 S_Wave:
 	'Wave++;
 	'EndTime = gettimetick(2) + 'WaveTime;
-	.@map$ = instance_mapname('Map$);
-	getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
 	.@first = ('Wave - 1) * 2;
-	for (.@i = .@first; .@i < .@first + 2; .@i++)
-		areamonster .@map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", 'WaveMob[.@i],
-			'WaveCount[.@i] * 'Mult / 10, strnpcinfo(3) + "::OnRunMobDead";
+	'QueueLen = 0;
+	for (.@i = .@first; .@i < .@first + 2; .@i++) {
+		.@n = 'WaveCount[.@i] * 'Mult / 10;
+		for (.@j = 0; .@j < .@n; .@j++) {
+			'Queue['QueueLen] = 'WaveMob[.@i];
+			'QueueLen++;
+		}
+	}
+	for (.@i = 0; .@i < 'QueueLen - 1; .@i++) {
+		.@j = .@i + rand('QueueLen - .@i);
+		.@k = 'Queue[.@i];
+		'Queue[.@i] = 'Queue[.@j];
+		'Queue[.@j] = .@k;
+	}
+	'QueueAt = 0;
 	instance_announce 0, "Wave " + 'Wave + " of 4 is coming! " + 'WaveTime + " seconds to clear it.", bc_map,
 		"0xFFFF00";
+	callsub S_Pack;
+	return;
+
+// S_Pack: sends the wave's next pack at the ward from one of its four sides: three monsters for one player, more for a
+// party ('Mult). The next pack comes when this one falls.
+S_Pack:
+	.@map$ = instance_mapname('Map$);
+	getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+	setarray .@dx, 0, 4, 0, -4;
+	setarray .@dy, 4, 0, -4, 0;
+	.@s = rand(4);
+	.@x += .@dx[.@s];
+	.@y += .@dy[.@s];
+	.@size = 3 * 'Mult / 10;
+	for (.@i = 0; .@i < .@size && 'QueueAt < 'QueueLen; .@i++) {
+		areamonster .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'Queue['QueueAt], 1,
+			strnpcinfo(3) + "::OnRunMobDead";
+		'QueueAt++;
+	}
 	return;
 
 // S_Clear <x>, <y>: the run is won, and the chest moves to the first open cell beside that spot (it stays by the
@@ -539,6 +571,10 @@ OnRunMobDead:
 	if ('Obj == 0) {
 		if (mobcount(instance_mapname('Map$), strnpcinfo(3) + "::OnRunMobDead"))
 			end;
+		if ('QueueAt < 'QueueLen) {
+			callsub S_Pack;
+			end;
+		}
 		if ('Wave < 4) {
 			callsub S_Wave;
 			end;
@@ -682,7 +718,7 @@ OnInstanceInit:
 		getmapxy(.@m$, .@x, .@y, BL_NPC);
 		instance_announce 0, "The " + .@name$ + " " + 'BrazierNoun$ + " " + 'BrazierWrong$ + " That's the wrong one.",
 			bc_map, "0xFF6666";
-		callfunc "F_DeepSpawn", .@x, .@y, 4;
+		callfunc "F_DeepSpawn", .@x, .@y, 3;
 		end;
 	}
 	'Lit[.@rune] = 1;
