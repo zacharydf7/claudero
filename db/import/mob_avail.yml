@@ -1048,3 +1048,10 @@ Body:
     Sprite: FERUS_
   - Mob: A5_THRICE_CROWNED_WYRM
     Sprite: GOPINICH
+  # The rare monsters of the Allfather's Temple (mob_db.yml).
+  - Mob: A5_VALHALL_WARDEN
+    Sprite: SHELTER
+  - Mob: A5_FALLEN_VALKYRIE
+    Sprite: RETRIBUTION
+  - Mob: A5_HLIDSKJALF_WATCHER
+    Sprite: OBSERVATION

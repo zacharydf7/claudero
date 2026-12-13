@@ -34558,4 +34558,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32166] = {
+		unidentifiedDisplayName = "Valhall Warden Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "VIT +3", "Max HP +7%", "Damage taken from Dark attacks -15%", "Natural HP recovery +40%", "MDEF +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Valhall Warden Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "VIT +3", "Max HP +7%", "Damage taken from Dark attacks -15%", "Natural HP recovery +40%", "MDEF +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32167] = {
+		unidentifiedDisplayName = "Fallen Valkyrie Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "Max HP +10%", "Damage taken from Angel monsters -20%", "Critical +5", "DEF +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Fallen Valkyrie Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "Max HP +10%", "Damage taken from Angel monsters -20%", "Critical +5", "DEF +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32168] = {
+		unidentifiedDisplayName = "Hlidskjalf Watcher Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "INT +3", "Damage taken from Wind attacks -15%", "Ranged physical damage +8%", "HIT +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hlidskjalf Watcher Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "INT +3", "Damage taken from Wind attacks -15%", "Ranged physical damage +8%", "HIT +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

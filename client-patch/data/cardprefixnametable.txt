@@ -1996,3 +1996,6 @@
 32163#Fimbulwinter#
 32164#Greenscale#
 32165#Thrice-Crowned#
+32166#Valhall#
+32167#Fallen#
+32168#Watchful#

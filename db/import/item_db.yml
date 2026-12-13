@@ -8002,6 +8002,56 @@ Body:
       bonus bMaxHPrate,8;
       bonus bDef,1;
       bonus bMdef,1;
+  - Id: 32166
+    AegisName: Valhall_Warden_Card
+    Name: Valhall Warden Card
+    Type: Card
+    Buy: 18800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus bHPrecovRate,40;
+      bonus bMdef,6;
+  - Id: 32167
+    AegisName: Fallen_Valkyrie_Card
+    Name: Fallen Valkyrie Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bMaxHPrate,10;
+      bonus2 bSubRace,RC_Angel,20;
+      bonus bCritical,5;
+      bonus bDef,1;
+  - Id: 32168
+    AegisName: Hlidskjalf_Watcher_Card
+    Name: Hlidskjalf Watcher Card
+    Type: Card
+    Buy: 19200
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bInt,3;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bLongAtkRate,8;
+      bonus bHit,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

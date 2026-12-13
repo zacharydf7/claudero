@@ -1492,6 +1492,16 @@
 31419,Thrice-Crowned Wyrm@NPC_ICEBREATH,attack,655,3,500,1000,10000,yes,target,always,0,,,,,,,
 31419,Thrice-Crowned Wyrm@NPC_THUNDERBREATH,attack,656,3,500,1000,10000,yes,target,always,0,,,,,,,
 31419,Thrice-Crowned Wyrm@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31390,,,,,,
+// The rare monsters of the Allfather's Temple (npc/custom/act5.txt).
+31420,Valhall Warden@NPC_HOLYATTACK,attack,189,3,1000,0,5000,yes,target,always,0,,,,,,,
+31420,Valhall Warden@AL_HEAL,attack,28,10,10000,500,15000,yes,self,myhpltmaxrate,70,,,,,,,
+31420,Valhall Warden@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31043,,,,,,
+31421,Fallen Valkyrie@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31421,Fallen Valkyrie@NPC_CRITICALSLASH,attack,170,1,500,0,5000,yes,target,always,0,,,,,,,
+31421,Fallen Valkyrie@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31392,,,,,,
+31422,Hlidskjalf Watcher@NPC_WINDATTACK,attack,187,3,1000,0,5000,yes,target,always,0,,,,,,,
+31422,Hlidskjalf Watcher@WZ_JUPITEL,attack,84,10,500,1500,10000,yes,target,always,0,,,,,,,
+31422,Hlidskjalf Watcher@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31393,,,,,,
 
 // Official monsters on the rift maps that cast Power Up (+200% ATK). They keep their official skills, except that
 // Power Up becomes Spear Concentration at the same level, as for the act monsters above, so an ordinary monster

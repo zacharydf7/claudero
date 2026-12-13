@@ -163,16 +163,22 @@ a5_tem01,0,0	monster	Einherjar Thrall	31042,25
 a5_tem01,0,0	monster	Shieldmaiden	31043,20
 a5_tem01,0,0	monster	Gale Spirit	31036,10
 a5_tem01,0,0	monster	Runeblade	31392,20
+// A rare one respawns slowly, every 20 to 30 minutes.
+a5_tem01,0,0	monster	Valhall Warden	31420,1,1200000,600000
 a5_tem02,0,0	monster	Einherjar Thrall	31042,20
 a5_tem02,0,0	monster	Shieldmaiden	31043,20
 a5_tem02,0,0	monster	Storm Spirit	31044,15
 a5_tem02,0,0	monster	Runeblade	31392,12
 a5_tem02,0,0	monster	Temple Herald	31393,15
+// A rare one respawns slowly, every 30 to 50 minutes.
+a5_tem02,0,0	monster	Fallen Valkyrie	31421,1,1800000,1200000
 a5_tem03,0,0	monster	Shieldmaiden	31043,22
 a5_tem03,0,0	monster	Storm Spirit	31044,20
 a5_tem03,0,0	monster	Valkyrie Sentinel	31045,12
 a5_tem03,0,0	monster	Temple Herald	31393,18
 a5_tem03,0,0	monster	Greedwolf	31394,3
+// A rare one respawns slowly, every 30 to 50 minutes.
+a5_tem03,0,0	monster	Hlidskjalf Watcher	31422,1,1800000,1200000
 
 // The Einherjar Forge (96-98). Einherjar Knights strike with fire and cast Bowling Bash and Spear Boomerang;
 // Assassins strike with poison and cast Sonic Blow and Grimtooth; Smiths strike with water, cast Mammonite and use
