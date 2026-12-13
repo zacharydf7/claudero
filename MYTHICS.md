@@ -20,8 +20,10 @@ here first when a mythic shows they're wrong.
   - the skill's limit cut by about three-quarters: after-cast delay, cast time, cooldown or SP, whichever holds the
     build back;
   - +20 to each of the two stats the skill grows from;
-  - up to three signatures that change how the skill plays: one that keeps a chain going (on kills), one that repeats
-    or spreads it, and one that changes its formula. Signatures can need engine changes.
+  - up to three signatures that change how the skill plays, crafted for that class and skill rather than filled in
+    from a template: start from what really holds the skill back and from what the class already does (its
+    resource, its buffs, its combos). Reusing another mythic's bonus is fine when it truly fits, but no two mythics
+    should play alike. Signatures can need engine changes.
 - **Outside the caps.** Unique tiers and power-score caps don't apply. Content past Act 4 may assume a player with a
   mythic, and the hardest custom content can be built around them.
 - **Rarity.** Mythics drop only from the hardest content and are far rarer than a Tier 4 unique (which drops about
