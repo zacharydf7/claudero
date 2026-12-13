@@ -1,0 +1,61 @@
+//===== Playtime =============================================
+//= @playtime (#89): the active time played on each character of the account and on the account as a whole.
+//= Once a minute, each online character's minute counts if it has acted within .IdleLimit seconds (checkidle;
+//= idletime_option in conf/battle/player.conf says what counts as acting). It goes into PlayMinutes on the character
+//= and #PlayMinutes on the account, so the account's total keeps a character's time after it's deleted.
+//= $PlayTrackedSince$ is the day counting began.
+//============================================================
+
+-	script	Playtime	-1,{
+	end;
+
+OnInit:
+	.IdleLimit = 300;
+	bindatcmd "playtime", strnpcinfo(3) + "::OnPlaytime";
+	if ($PlayTrackedSince$ == "")
+		$PlayTrackedSince$ = gettimestr("%Y-%m-%d", 11);
+	initnpctimer;
+	end;
+
+// One timer for everyone, rather than one for each player: a player's own timer events wait in a queue of two while
+// they're in a dialog, and are dropped when it's full. It sets the variables by character ID rather than attaching to
+// each player, since attaching would reset the timeout of a dialog the player has open.
+OnTimer60000:
+	initnpctimer;
+	.@n = getunits(BL_PC, .@aid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@name$ = convertpcinfo(.@aid[.@i], CPC_NAME);
+		// Autotraders don't count, even in the minutes after a restart brings them back as though they had just acted.
+		if (checkidle(.@name$) >= .IdleLimit || checkvending(.@name$) & 2)
+			continue;
+		.@cid = convertpcinfo(.@aid[.@i], CPC_CHAR);
+		set PlayMinutes, getvar(PlayMinutes, .@cid) + 1, .@cid;
+		set #PlayMinutes, getvar(#PlayMinutes, .@cid) + 1, .@cid;
+	}
+	end;
+
+// The other characters' counts come from the database, which is current for them since only one character of an
+// account can be online. The character playing reads its own live count.
+OnPlaytime:
+	dispbottom "Active time played since " + $PlayTrackedSince$ + ":";
+	.@n = query_sql("SELECT c.`char_id`, c.`name`, COALESCE(r.`value`, 0) FROM `char` c LEFT JOIN `char_reg_num` r"
+		+ " ON r.`char_id` = c.`char_id` AND r.`key` = 'PlayMinutes' AND r.`index` = 0 WHERE c.`account_id` = "
+		+ getcharid(3) + " ORDER BY c.`char_num`", .@cid, .@name$, .@minutes);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@cid[.@i] == getcharid(0))
+			.@minutes[.@i] = PlayMinutes;
+		.@listed += .@minutes[.@i];
+		dispbottom "- " + .@name$[.@i] + ": " + callfunc("F_PlayLength", .@minutes[.@i]);
+	}
+	if (#PlayMinutes > .@listed)
+		dispbottom "- Deleted characters: " + callfunc("F_PlayLength", #PlayMinutes - .@listed);
+	dispbottom "Account total: " + callfunc("F_PlayLength", #PlayMinutes);
+	dispbottom "Once you've been idle for " + (.IdleLimit / 60) + " minutes, time stops counting until you act again.";
+	end;
+}
+
+// F_PlayLength <minutes>: a length of time as days, hours and minutes, such as "2d 5h 12m".
+function	script	F_PlayLength	{
+	.@m = getarg(0);
+	return (.@m >= 1440 ? (.@m / 1440) + "d " : "") + (.@m >= 60 ? (.@m / 60 % 24) + "h " : "") + (.@m % 60) + "m";
+}
