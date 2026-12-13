@@ -102,6 +102,22 @@ item's tier, from the ranges below; no pool rolls these families, so drops never
 | Storms | 235 | Weapons | Chance on attack to cast Lightning Bolt Lv 5 | 2% to 4% | 3% to 5% | 4% to 6% | 5% to 8% |
 | Warding | 236 | Body armor and shields | Chance when hit to cast Kyrie Eleison Lv 5 on the wearer | 2% to 4% | 3% to 5% | 4% to 6% | 5% to 8% |
 
+## Catalysts
+
+A catalyst steers a shard toward a group of bonuses (#73). At the Artisan, after choosing an Awakening, Growth,
+Ascension or Turmoil Shard, the player can add one: the bonus the shard adds then has a one in three chance of coming
+from the catalyst's group (any of its options the item's pool can roll and doesn't already have), and otherwise rolls
+as usual. A Radiant Shard only rerolls values, so it takes no catalyst. The catalyst is used up either way.
+
+| Catalyst | Items | Dropped by | Group |
+|---|---|---|---|
+| Race (Formless to Dragon) | 60186-60195 | Monsters of that race | Damage and magic damage against the race, resistance to it (97-116, 87-96) |
+| Element (Neutral to Undead) | 60196-60205 | Monsters of that element | Damage and magic damage against the element, resistance to it, magic damage of the element and the weapon element (37-75, 25-34, 222-230, 176-184; Neutral has neither of the last two) |
+| Offering | 10,000 to 300,000 zeny by item tier | | Experience, Zeny Find, Item Find (242-244) |
+
+Each kill has a 0.3% chance at the monster's race catalyst and the same at its element catalyst, 4% from elites, 15%
+from mini-bosses and one of each from MVPs, raised by Item Find. Sizes, bosses and other groups can get catalysts later.
+
 ## Ideas
 
 Not built yet.

@@ -166,6 +166,51 @@ OnTalk:
 			.@lock = .@pick;
 		}
 	}
+	// A catalyst (#73) gives the new bonus a one in three chance of coming from its group (F_AddBonuses): a race's
+	// or an element's catalyst, or an offering of zeny for Experience, Zeny Find and Item Find. A Radiant Shard only
+	// rerolls values, so it takes none. Only groups the item can still roll are offered (F_GroupPick): charms' pools
+	// leave out most of them.
+	.@catalyst = -1;
+	.@offering = getarraysize(.CatalystItem);
+	if (.@shard != 60005) {
+		for (.@i = 0; .@i < .@offering; .@i++) {
+			.@held = F_Have(.CatalystItem[.@i]);
+			// Nested, since && doesn't short-circuit: only held catalysts' groups are checked.
+			if (.@held) {
+				if (callfunc("F_GroupPick", .@item, .@id, .Group$[.@i])) {
+					.@catmenu$ += getitemname(.CatalystItem[.@i]) + " (you have " + .@held + ")";
+					.@open = 1;
+				}
+			}
+			.@catmenu$ += ":";
+		}
+		.@offeropen = callfunc("F_GroupPick", .@item, .@id, .Group$[.@offering]) != 0;
+	}
+	if (.@open || .@offeropen) {
+		.@offer = .OfferPrice[callfunc("F_ItemTier", .@item)];
+		.@offer$ = callfunc("F_InsertComma", .@offer);
+		if (.@offeropen)
+			.@offermenu$ = "An offering of " + .@offer$ + " zeny";
+		mes "[Artisan]";
+		mes "A catalyst tips the odds: the new bonus gets a one in three chance of being damage or magic damage "
+			+ "against the catalyst's race or element, or resistance to it. Every element's catalyst but Neutral's can "
+			+ "also give magic damage of that element or that weapon element."
+			+ (.@offeropen ? " An offering of " + .@offer$ + " zeny does the same for Experience, Zeny Find and Item "
+			+ "Find." : "") + " What you add is used up, whatever the bonus turns out to be.";
+		next;
+		.@pick = select(.@catmenu$ + .@offermenu$ + ":No catalyst:Never mind") - 1;
+		if (.@pick == .@offering + 2)
+			close;
+		if (.@pick <= .@offering) {
+			.@catalyst = .@pick;
+			.@group$ = .Group$[.@pick];
+		}
+		if (.@catalyst == .@offering && Zeny < .@offer + (.@lock >= 0 ? .@price : 0)) {
+			mes "[Artisan]";
+			mes "You don't have " + callfunc("F_InsertComma", .@offer + (.@lock >= 0 ? .@price : 0)) + " zeny.";
+			close;
+		}
+	}
 	if (getequipid(.@slot) != .@item) {
 		mes "[Artisan]";
 		mes "Keep the item on while I work on it.";
@@ -179,15 +224,19 @@ OnTalk:
 			.@removed++;
 		deletearray .@id[.@removed], 1;
 		deletearray .@value[.@removed], 1;
-		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1, .@group$;
 	} else if (.@shard == 60005) {
 		.@tier = callfunc("F_ItemTier", .@item);
 		for (.@i = 0; .@i < .@count; .@i++)
 			if (.@i != .@lock)
 				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3, 1);
 	} else
-		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1, .@group$;
 	delitem .@shard, 1;
+	if (.@catalyst == .@offering)
+		Zeny -= .@offer;
+	else if (.@catalyst >= 0)
+		F_Take(.CatalystItem[.@catalyst], 1);
 	if (.@lock >= 0) {
 		Zeny -= .@price;
 		.@locks = min(.@locks + 1, 100);	// the param is a signed char
@@ -338,6 +387,24 @@ L_Corrupt:
 	case 4: mes "It's corrupted... and cursed. I did warn you."; break;
 	}
 	close;
+
+OnInit:
+	// Catalysts (#73, dropped by loot.txt): 60186 to 60195 by race (Formless, Undead, Brute, Plant, Insect, Fish,
+	// Demon, Demi-Human, Angel, Dragon) and 60196 to 60205 by element (Neutral, Water, Earth, Fire, Wind, Poison, Holy,
+	// Shadow, Ghost, Undead), in the order of the RC_ and Ele_ constants. A race's group is damage and magic damage
+	// against it and resistance to it; an element's adds magic damage of the element and the weapon element, which
+	// Neutral lacks.
+	for (.@i = 0; .@i < 10; .@i++) {
+		.CatalystItem[.@i] = 60186 + .@i;
+		.Group$[.@i] = (97 + .@i) + " " + (107 + .@i) + " " + (87 + .@i);
+		.CatalystItem[10 + .@i] = 60196 + .@i;
+		.Group$[10 + .@i] = (37 + 2 * .@i) + " " + (57 + 2 * .@i) + " " + (25 + .@i)
+			+ (.@i ? " " + (221 + .@i) + " " + (175 + .@i) : "");
+	}
+	// The offering, priced by item tier: Experience, Zeny Find and Item Find.
+	.Group$[20] = "242 243 244";
+	setarray .OfferPrice, 0, 10000, 40000, 120000, 300000;
+	end;
 }
 
 // callfunc("F_IsCorrupted", <option ID in an item's fifth slot>): whether the item is corrupted (F_Corrupt).

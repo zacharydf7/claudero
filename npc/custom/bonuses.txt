@@ -154,11 +154,13 @@ function	script	F_AffixPool	{
 	return 0;
 }
 
-// callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>{, <crafted>}: adds <count> random bonuses for the base
-// item <item> to the <ids> and <values> arrays (its current bonuses, which may be empty), skipping options already in
-// them. Each picks a family by its weight in the item's pool, then one of the family's options, with a value for the
-// item's tier (rolled like a Rare's when the item ends up with 3 or more, and in the crafted range when <crafted> is
-// true; see F_BonusValue). Adds fewer when the pool runs out.
+// callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>{, <crafted>{, <group>}}: adds <count> random bonuses for
+// the base item <item> to the <ids> and <values> arrays (its current bonuses, which may be empty), skipping options
+// already in them. Each picks a family by its weight in the item's pool, then one of the family's options, with a
+// value for the item's tier (rolled like a Rare's when the item ends up with 3 or more, and in the crafted range when
+// <crafted> is true; see F_BonusValue). Adds fewer when the pool runs out. <group>, a catalyst's option IDs separated
+// by spaces (crafting.txt), makes one bonus in three come from the group's options the item can still roll
+// (F_GroupPick).
 function	script	F_AddBonuses	{
 	// Weighing every family takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
@@ -192,23 +194,28 @@ function	script	F_AddBonuses	{
 		if (.@total == 0)
 			break;
 
-		.@roll = rand(.@total);
-		.@f = 0;
-		while (.@roll >= .@weight[.@f]) {
-			.@roll -= .@weight[.@f];
-			.@f++;
-		}
-		// One of the family's options the item doesn't have yet.
-		.@pick = rand(.@free[.@f]);
-		.@m = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
-		while (true) {
-			.@id = getelementofarray(getvariableofnpc(.Members, "Affixes"), .@m);
-			if (inarray(.@have, .@id) < 0) {
-				if (.@pick == 0)
-					break;
-				.@pick--;
+		.@id = 0;
+		if (getarg(5, "") != "" && rand(3) == 0)
+			.@id = callfunc("F_GroupPick", getarg(0), .@have, getarg(5));
+		if (!.@id) {
+			.@roll = rand(.@total);
+			.@f = 0;
+			while (.@roll >= .@weight[.@f]) {
+				.@roll -= .@weight[.@f];
+				.@f++;
 			}
-			.@m++;
+			// One of the family's options the item doesn't have yet.
+			.@pick = rand(.@free[.@f]);
+			.@m = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
+			while (true) {
+				.@id = getelementofarray(getvariableofnpc(.Members, "Affixes"), .@m);
+				if (inarray(.@have, .@id) < 0) {
+					if (.@pick == 0)
+						break;
+					.@pick--;
+				}
+				.@m++;
+			}
 		}
 		.@have[.@count + .@n] = .@id;
 		set getelementofarray(getarg(1), .@count + .@n), .@id;
@@ -216,6 +223,38 @@ function	script	F_AddBonuses	{
 			.@count + getarg(3) >= 3, getarg(4, 0));
 	}
 	return;
+}
+
+// callfunc("F_GroupPick", <item>, <ids>, <group>): a random option of the catalyst group <group> (option IDs separated
+// by spaces) that the base item <item> with the bonuses <ids> can still roll, or 0 when there's none: one the item
+// doesn't have, in a family its pool rolls and, for an exclusive family, not one the item already has another option
+// of. F_AddBonuses rolls a catalyst's bonus with it, and the Artisan offers only catalysts with an option open.
+function	script	F_GroupPick	{
+	.@pool = callfunc("F_AffixPool", getarg(0));
+	.@pools = getvariableofnpc(.Pools, "Affixes");
+	for (.@i = 0; .@i < getarraysize(getarg(1)); .@i++)
+		.@have[.@i] = getelementofarray(getarg(1), .@i);
+	explode .@option$, getarg(2), " ";
+	for (.@g = 0; .@g < getarraysize(.@option$); .@g++) {
+		.@id = atoi(.@option$[.@g]);
+		.@f = getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), .@id) - 1;
+		if (!getelementofarray(getvariableofnpc(.Weight, "Affixes"), .@f * .@pools + .@pool)
+			|| inarray(.@have, .@id) >= 0)
+			continue;
+		.@taken = 0;
+		if (getelementofarray(getvariableofnpc(.Exclusive, "Affixes"), .@f)) {
+			.@first = getelementofarray(getvariableofnpc(.FamilyFirst, "Affixes"), .@f);
+			.@size = getelementofarray(getvariableofnpc(.FamilySize, "Affixes"), .@f);
+			for (.@m = .@first; .@m < .@first + .@size; .@m++)
+				if (inarray(.@have, getelementofarray(getvariableofnpc(.Members, "Affixes"), .@m)) >= 0)
+					.@taken = 1;
+		}
+		if (!.@taken)
+			.@open[getarraysize(.@open)] = .@id;
+	}
+	if (!getarraysize(.@open))
+		return 0;
+	return .@open[rand(getarraysize(.@open))];
 }
 
 // callfunc("F_ItemTier", <item>): the base item's tier, 1 to 4, from its shop price. Better bases roll bigger bonuses,

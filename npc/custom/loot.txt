@@ -288,6 +288,20 @@ S_Roll:
 	if (rand(10000) < .@chance * .@findboost / 100)
 		makeitem .SealItem, 1, "this", .@x, .@y, true, .@owner, .@chance;
 
+	// Catalysts (crafting.txt): one for the monster's race and one for its element, each far more often from elites,
+	// mini-bosses and MVPs. Item Find and elites' drop rates raise both.
+	.@chance = .CatalystChance;
+	if (.@elite == 1)
+		.@chance = .CatalystEliteChance;
+	if (.@boss)
+		.@chance = .CatalystBossChance;
+	if (.@mvp)
+		.@chance = .CatalystMvpChance;
+	if (rand(10000) < .@chance * .@findboost / 100)
+		makeitem 60186 + getmonsterinfo(.@mob, MOB_RACE), 1, "this", .@x, .@y, true, .@owner, .@chance;
+	if (rand(10000) < .@chance * .@findboost / 100)
+		makeitem 60196 + getmonsterinfo(.@mob, MOB_ELEMENT), 1, "this", .@x, .@y, true, .@owner, .@chance;
+
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
 	// spirits all died first (mob.cpp), and 2% of the time one with at least one bonus for the Appraiser's Monocle.
 	.@pieces = (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100);
@@ -357,6 +371,11 @@ OnInit:
 	.SealEliteChance = 50;	// before the elite's drop rate (elite_drop_rate), which makes it 2%
 	.SealBossChance = 1000;
 	.SealMvpChance = 4000;
+	// Catalysts (crafting.txt), out of 10000 each for the race's and the element's
+	.CatalystChance = 30;
+	.CatalystEliteChance = 100;	// before the elite's drop rate (elite_drop_rate), which makes it 4%
+	.CatalystBossChance = 1500;
+	.CatalystMvpChance = 10000;
 
 	// Fusion cards 1 to 12 (fusion.txt), each with a chance out of 10000 on top of its own monsters' usual card drop.
 	setarray .FusionCards,      4001, 4002, 4004, 4006, 4009, 4008, 4010, 4016, 4021, 4019, 4023, 4014;

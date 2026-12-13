@@ -1046,6 +1046,167 @@ Body:
     Weight: 1
     Trade:
       NoSell: true
+  # Catalysts (#73): dropped by monsters of their race or element; the Artisan adds one to a shard (crafting.txt).
+  - Id: 60186
+    AegisName: Catalyst_Formless
+    Name: Formless Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60187
+    AegisName: Catalyst_Undead
+    Name: Undead Race Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60188
+    AegisName: Catalyst_Brute
+    Name: Brute Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60189
+    AegisName: Catalyst_Plant
+    Name: Plant Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60190
+    AegisName: Catalyst_Insect
+    Name: Insect Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60191
+    AegisName: Catalyst_Fish
+    Name: Fish Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60192
+    AegisName: Catalyst_Demon
+    Name: Demon Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60193
+    AegisName: Catalyst_DemiHuman
+    Name: Demi-Human Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60194
+    AegisName: Catalyst_Angel
+    Name: Angel Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60195
+    AegisName: Catalyst_Dragon
+    Name: Dragon Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60196
+    AegisName: Catalyst_Neutral
+    Name: Neutral Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60197
+    AegisName: Catalyst_Water
+    Name: Water Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60198
+    AegisName: Catalyst_Earth
+    Name: Earth Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60199
+    AegisName: Catalyst_Fire
+    Name: Fire Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60200
+    AegisName: Catalyst_Wind
+    Name: Wind Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60201
+    AegisName: Catalyst_Poison
+    Name: Poison Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60202
+    AegisName: Catalyst_Holy
+    Name: Holy Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60203
+    AegisName: Catalyst_Shadow
+    Name: Shadow Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60204
+    AegisName: Catalyst_Ghost
+    Name: Ghost Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
+  - Id: 60205
+    AegisName: Catalyst_UndeadEle
+    Name: Undead Element Catalyst
+    Type: Etc
+    Buy: 100
+    Weight: 1
+    Trade:
+      NoSell: true
   # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards. NPC shops don't
   # buy it.
   - Id: 60006
