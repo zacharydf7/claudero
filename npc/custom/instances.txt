@@ -456,8 +456,8 @@ S_Start:
 	return;
 
 // S_Mark: marks the run's objective on the mini-map of everyone inside. The relics and braziers mark themselves,
-// each under a number of its own (relics 10 to 19, braziers 20 to 23; the client keeps one mark per number), so that
-// each can take its own mark away. Only the next brazier in the order is marked.
+// each with its own mark ID (relics 10 to 19, braziers 20 to 23; the client keeps one mark per ID), so each can take
+// its own mark away. Only the next brazier in the order is marked.
 S_Mark:
 	.@map$ = instance_mapname('Map$);
 	switch ('Obj) {
