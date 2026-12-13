@@ -1,11 +1,13 @@
 //===== Camp Meals ===========================================
 //= Each act's Camp Cook sells hour-long meals made from the act's monster drops plus zeny, as a zeny sink (#17 on the
 //= request board). A meal gives a stat, an element resist, experience or drops; a pricey feast gives experience and
-//= drops together. Prices and the stat and resist boosts grow with the act. Act 1's cook is the one with the Spoiled
-//= Rations quest (act1_side.txt); the others are below.
-//= Meals use the cash-shop food, resist potion, Battle Manual and Bubble Gum statuses, so they show those icons. All
-//= but the resist survive death, and a meal can't be eaten while its status is already active, whether from a meal or
-//= anything else.
+//= drops together. Each later act's cook adds dishes to the menu (#52): HIT and FLEE from Act 2, ATK and MATK from
+//= Act 3, Max HP and Max SP from Act 4, and in Act 5 more healing received and a banquet giving a stat, ATK and
+//= MATK. Prices and every boost but experience, drops and healing grow with the act. Act 1's cook is the one with
+//= the Spoiled Rations quest (act1_side.txt); the others are below.
+//= Meals use existing statuses (the cash-shop food, resist potions, Battle Manual, Bubble Gum and others), so they
+//= show those icons. All but the resist survive death (some through db/import/status.yml), and a meal can't be eaten
+//= while its status is already active, whether from a meal or anything else.
 //============================================================
 
 // callfunc "F_CampMeal", <act>: the Camp Cook's menu for that act.
@@ -31,26 +33,51 @@ function	script	F_CampMeal	{
 	.@plateexp = 10;
 	.@platedrop = 15;
 	.@feast = 25;
+	.@hit = 5 + 5 * .@act;
+	.@flee = 5 * .@act;
+	// The ATK boost is also the MATK one, and the Max HP one (with its recovery) also the Max SP one.
+	.@atk = 10 * (.@act - 1);
+	.@maxhp = 2 * .@act - 3;
+	.@regen = 5 * .@act - 10;
+	.@heal = 20;
 
 	mes "[Camp Cook]";
 	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
 	next;
+	// select hides an empty option but still counts it, so an earlier cook leaves out a later act's dishes without
+	// renumbering the rest. .@from is the act each dish first appears in.
+	setarray .@from, 1, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1;
 	.@meal = select("Hearty stew (+" + .@stat + " to a stat):Warding broth (" + .@res + "% less " + .@resname$
 		+ " damage):Hunter's plate (+" + .@plateexp + "% experience):Forager's plate (+" + .@platedrop + "% drops)"
-		+ ":Camp feast (+" + .@feast + "% experience and drops):Never mind");
-	switch (.@meal) {
-	case 1:
-		.@na = 5;
-		.@zeny = .@p;
+		+ ":Camp feast (+" + .@feast + "% experience and drops)"
+		+ ":" + (.@act >= .@from[5] ? "Marksman's skewer (+" + .@hit + " HIT)" : "")
+		+ ":" + (.@act >= .@from[6] ? "Dancer's salad (+" + .@flee + " FLEE)" : "")
+		+ ":" + (.@act >= .@from[7] ? "Butcher's roast (+" + .@atk + " ATK)" : "")
+		+ ":" + (.@act >= .@from[8] ? "Sage's tea (+" + .@atk + " MATK)" : "")
+		+ ":" + (.@act >= .@from[9] ? "Iron porridge (+" + .@maxhp + "% Max HP, +" + .@regen + "% HP recovery)" : "")
+		+ ":" + (.@act >= .@from[10] ? "Mystic infusion (+" + .@maxhp + "% Max SP, +" + .@regen + "% SP recovery)" : "")
+		+ ":" + (.@act >= .@from[11] ? "Healer's broth (+" + .@heal + "% healing from potions and skills)" : "")
+		+ ":" + (.@act >= .@from[12] ? "Warlord's banquet (+" + .@stat + " to a stat, +" + .@atk + " ATK and MATK)"
+			: "")
+		+ ":Never mind");
+	// A hidden dish can still be picked by a tampered client, so check its act here too.
+	if (.@act < .@from[.@meal - 1])
+		close;
+	if (.@meal == 1 || .@meal == 13) {
 		setarray .@statname$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
 		setarray .@statsc, SC_FOOD_STR_CASH, SC_FOOD_AGI_CASH, SC_FOOD_VIT_CASH, SC_FOOD_INT_CASH, SC_FOOD_DEX_CASH,
 			SC_FOOD_LUK_CASH;
 		// The engine won't start a stew over the same stat's ordinary food if that's stronger.
 		setarray .@foodsc, SC_STRFOOD, SC_AGIFOOD, SC_VITFOOD, SC_INTFOOD, SC_DEXFOOD, SC_LUKFOOD;
 		.@s = select(implode(.@statname$, ":")) - 1;
+		.@busy = getstatus(.@foodsc[.@s]);
+	}
+	switch (.@meal) {
+	case 1:
+		.@na = 5;
+		.@zeny = .@p;
 		setarray .@sc, .@statsc[.@s];
 		setarray .@val, .@stat;
-		.@busy = getstatus(.@foodsc[.@s]);
 		break;
 	case 2:
 		.@nb = 5;
@@ -78,6 +105,41 @@ function	script	F_CampMeal	{
 		.@zeny = 10 * .@p;
 		setarray .@sc, SC_EXPBOOST, SC_ITEMBOOST;
 		setarray .@val, .@feast, .@feast;
+		break;
+	case 6:
+	case 7:
+	case 8:
+	case 9:
+		.@na = 5;
+		.@nb = 5;
+		.@zeny = .@p;
+		setarray .@sc, (.@meal == 6 ? SC_HITFOOD : (.@meal == 7 ? SC_FLEEFOOD : (.@meal == 8 ? SC_ATKPOTION
+			: SC_MATKPOTION)));
+		setarray .@val, (.@meal == 6 ? .@hit : (.@meal == 7 ? .@flee : .@atk));
+		break;
+	case 10:
+	case 11:
+		.@na = 5;
+		.@nb = 5;
+		.@zeny = .@p;
+		setarray .@sc, .@meal == 10 ? SC_INCREASE_MAXHP : SC_INCREASE_MAXSP;
+		setarray .@val, .@maxhp;
+		setarray .@val2, .@regen;
+		break;
+	case 12:
+		.@na = 5;
+		.@nb = 5;
+		.@zeny = 2 * .@p;
+		setarray .@sc, SC_INCHEALRATE;
+		setarray .@val, .@heal;
+		break;
+	case 13:
+		.@na = 10;
+		.@nb = 10;
+		.@nr = 1;
+		.@zeny = 10 * .@p;
+		setarray .@sc, .@statsc[.@s], SC_ATKPOTION, SC_MATKPOTION;
+		setarray .@val, .@stat, .@atk, .@atk;
 		break;
 	default:
 		close;
@@ -122,7 +184,7 @@ function	script	F_CampMeal	{
 		sc_start4 .@sc[0], .@time, .@v[1], .@v[2], .@v[3], .@v[4];
 	} else {
 		for (.@i = 0; .@i < getarraysize(.@sc); .@i++)
-			sc_start .@sc[.@i], .@time, .@val[.@i];
+			sc_start2 .@sc[.@i], .@time, .@val[.@i], .@val2[.@i];
 	}
 	specialeffect2 EF_HEAL;
 	mes "[Camp Cook]";

@@ -70,3 +70,35 @@ Body:
       NoBanishingBuster: true
       NoClearance: true
       SendVal1: true
+  # The camp meals' statuses (npc/custom/meals.txt) last through death and can't be stripped, like the cash-shop food
+  # the older meals use. These flags apply to the statuses from any other source too.
+  - Status: Hitfood
+    Flags:
+      NoRemoveOnDead: true
+  - Status: Fleefood
+    Flags:
+      NoRemoveOnDead: true
+  - Status: Atkpotion
+    Flags:
+      NoClearbuff: true
+      NoDispell: true
+      NoBanishingBuster: true
+  - Status: Matkpotion
+    Flags:
+      NoClearbuff: true
+      NoDispell: true
+      NoBanishingBuster: true
+  - Status: Increase_Maxhp
+    Flags:
+      NoRemoveOnDead: true
+      NoClearbuff: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
+  - Status: Increase_Maxsp
+    Flags:
+      NoRemoveOnDead: true
+      NoClearbuff: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
