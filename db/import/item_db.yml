@@ -7663,7 +7663,7 @@ Body:
     AegisName: Gallows_Shroud_Card
     Name: Gallows Shroud Card
     Type: Card
-    Buy: 20
+    Buy: 32000
     Weight: 10
     Locations:
       Garment: true
@@ -7678,7 +7678,7 @@ Body:
     AegisName: Barrow_King_Card
     Name: Barrow King Card
     Type: Card
-    Buy: 20
+    Buy: 45000
     Weight: 10
     Locations:
       Right_Hand: true
