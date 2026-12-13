@@ -32,6 +32,8 @@ item_rate_card_boss: 5000
 item_rate_card_mvp: 10000
 
 // --- Quality of life ---
+// Drops stay on the ground for 5 minutes instead of 1, long enough to walk back after dying (board #58).
+flooritem_lifetime: 300000
 // Max characters that drop is calculated against; leave defaults otherwise.
 // Tweak any of the above and restart the map-server to apply.
 // Kafra, guild and premium storage open sorted, in the order each account picks with @storagesort or at a camp
