@@ -846,6 +846,9 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Rime Shard | Rimeholt | Accessory | INT +2; DEX +3; Cast time -5%; Max SP +3% |
 | Rime Mammoth | Rimeholt | Weapon | Damage against Fire monsters +15%; Damage against large monsters +10%; ATK +10 |
 | Snow Maiden (chase) | Rimeholt | Footgear | Max HP +7%; Max SP +7%; AGI +3; Damage taken from Water attacks -10% |
+| Frostvein Mineral | Rimeholt | Accessory | DEX +4; INT +4; Damage taken from Water attacks -15%; Max SP +7%; Cast time -6% |
+| Rimemane Prowler | Rimeholt | Footgear | AGI +4; Max HP +8%; Damage taken from Water attacks -15%; Flee +8; Resistance to Bleeding +30% |
+| Fimbul Shade | Rimeholt | Garment | Damage taken from Water attacks -20%; Damage taken from Demon monsters -15%; Max HP +7%; Resistance to Freeze +50% |
 | Roost Drake | Wyrm's Roost | Armor | Max HP +5%; Damage taken from Fire attacks -15%; DEF +2 |
 | Venom Wyrm | Wyrm's Roost | Garment | Damage taken from Poison attacks -15%; Resistance to Poison +30%; Flee +5; AGI +2 |
 | Roost Wyrmling | Wyrm's Roost | Footgear | Max HP +6%; AGI +2; VIT +2; Flee +6 |

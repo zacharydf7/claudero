@@ -1036,3 +1036,10 @@ Body:
     Sprite: OWL_DUKE
   - Mob: A5_SQUALL_STRIDER
     Sprite: HILL_WIND_1
+  # The rare monsters of Rimeholt (mob_db.yml).
+  - Mob: A5_FROSTVEIN_MINERAL
+    Sprite: COBALT_MINERAL
+  - Mob: A5_RIMEMANE_PROWLER
+    Sprite: TENDRILRION
+  - Mob: A5_FIMBUL_SHADE
+    Sprite: GLOOMUNDERNIGHT

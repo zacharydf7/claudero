@@ -133,15 +133,21 @@ a5_ice01,0,0	monster	Frost Troll	31037,25
 a5_ice01,0,0	monster	Hoarfrost Wraith	31038,15
 a5_ice01,0,0	monster	Frost Hag	31385,20
 a5_ice01,0,0	monster	Rime Shard	31386,12
+// A rare one respawns slowly, every 20 to 30 minutes.
+a5_ice01,0,0	monster	Frostvein Mineral	31415,1,1200000,600000
 a5_ice02,0,0	monster	Frost Troll	31037,25
 a5_ice02,0,0	monster	Hoarfrost Wraith	31038,20
 a5_ice02,0,0	monster	Rime Giant	31039,15
 a5_ice02,0,0	monster	Rime Mammoth	31387,20
+// A rare one respawns slowly, every 30 to 50 minutes.
+a5_ice02,0,0	monster	Rimemane Prowler	31416,1,1800000,1200000
 a5_ice03,0,0	monster	Rime Giant	31039,35
 a5_ice03,0,0	monster	Hoarfrost Wraith	31038,20
 a5_ice03,0,0	monster	Rime Mammoth	31387,15
 a5_ice03,0,0	monster	Frost Troll	31037,7
 a5_ice03,0,0	monster	Snow Maiden	31388,3
+// A rare one respawns slowly, every 30 to 50 minutes.
+a5_ice03,0,0	monster	Fimbul Shade	31417,1,1800000,1200000
 a5_ice03,145,181,15,4	monster	Rimefang	31053,1,300000,180000
 
 // The Allfather's Temple (92-96). Einherjar Thralls strike with shadow and cast Bowling Bash, Shieldmaidens strike with

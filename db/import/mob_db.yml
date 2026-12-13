@@ -20598,3 +20598,139 @@ Body:
         StealProtected: true
       - Item: Squallcleaver
         Rate: 300
+  # The rare monsters of Rimeholt (npc/custom/act5.txt). The Frostvein Mineral strikes with water, casts Frost Diver
+  # and calls Rime Shards at half HP; the Rimemane Prowler strikes with water, makes its target bleed and calls Rime
+  # Mammoths at half HP; the Fimbul Shade strikes with water, casts Storm Gust and calls Rime Giants at half HP
+  # (mob_skill_db.txt).
+  - Id: 31415
+    AegisName: A5_FROSTVEIN_MINERAL
+    Name: Frostvein Mineral
+    Level: 90
+    Hp: 56000
+    BaseExp: 21280
+    JobExp: 24080
+    Attack: 1700
+    Attack2: 2300
+    Defense: 80
+    MagicDefense: 50
+    Str: 100
+    Agi: 50
+    Vit: 110
+    Int: 60
+    Dex: 90
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 648
+    AttackMotion: 480
+    ClientAttackMotion: 360
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Crystal_Blue
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Earring_
+        Rate: 50
+      - Item: Winter_Tear
+        Rate: 3000
+      - Item: Frostvein_Mineral_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31416
+    AegisName: A5_RIMEMANE_PROWLER
+    Name: Rimemane Prowler
+    Level: 91
+    Hp: 60000
+    BaseExp: 22800
+    JobExp: 25800
+    Attack: 1850
+    Attack2: 2450
+    Defense: 60
+    MagicDefense: 40
+    Str: 110
+    Agi: 100
+    Vit: 80
+    Int: 40
+    Dex: 100
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 165
+    AttackDelay: 500
+    AttackMotion: 960
+    ClientAttackMotion: 780
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Ice_Heart
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Boots_
+        Rate: 50
+      - Item: Tusk_Sliver
+        Rate: 3000
+      - Item: Rimemane_Prowler_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31417
+    AegisName: A5_FIMBUL_SHADE
+    Name: Fimbul Shade
+    Level: 93
+    Hp: 66000
+    BaseExp: 25080
+    JobExp: 28380
+    Attack: 1900
+    Attack2: 2600
+    Defense: 60
+    MagicDefense: 80
+    Str: 90
+    Agi: 70
+    Vit: 90
+    Int: 120
+    Dex: 110
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1344
+    AttackMotion: 2880
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Mistic_Frozen
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Muffler_
+        Rate: 50
+      - Item: Rime_Splinter
+        Rate: 3000
+      - Item: Fimbul_Shade_Card
+        Rate: 1
+        StealProtected: true

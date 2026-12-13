@@ -7919,6 +7919,54 @@ Body:
       bonus2 bSubEle,Ele_Wind,20;
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Stun,5000;
+  - Id: 32161
+    AegisName: Frostvein_Mineral_Card
+    Name: Frostvein Mineral Card
+    Type: Card
+    Buy: 18000
+    Weight: 10
+    Locations:
+      Right_Accessory: true
+      Left_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDex,4;
+      bonus bInt,4;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxSPrate,7;
+      bonus bCastrate,-6;
+  - Id: 32162
+    AegisName: Rimemane_Prowler_Card
+    Name: Rimemane Prowler Card
+    Type: Card
+    Buy: 18200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,4;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bFlee,8;
+      bonus2 bResEff,Eff_Bleeding,3000;
+  - Id: 32163
+    AegisName: Fimbul_Shade_Card
+    Name: Fimbul Shade Card
+    Type: Card
+    Buy: 18600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Demon,15;
+      bonus bMaxHPrate,7;
+      bonus2 bResEff,Eff_Freeze,5000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -34113,4 +34113,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32161] = {
+		unidentifiedDisplayName = "Frostvein Mineral Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEX +4", "INT +4", "Damage taken from Water attacks -15%", "Max SP +7%", "Cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Frostvein Mineral Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEX +4", "INT +4", "Damage taken from Water attacks -15%", "Max SP +7%", "Cast time -6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32162] = {
+		unidentifiedDisplayName = "Rimemane Prowler Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +4", "Max HP +8%", "Damage taken from Water attacks -15%", "Flee +8", "Resistance to Bleeding +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rimemane Prowler Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +4", "Max HP +8%", "Damage taken from Water attacks -15%", "Flee +8", "Resistance to Bleeding +30%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32163] = {
+		unidentifiedDisplayName = "Fimbul Shade Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Water attacks -20%", "Damage taken from Demon monsters -15%", "Max HP +7%", "Resistance to Freeze +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Fimbul Shade Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Water attacks -20%", "Damage taken from Demon monsters -15%", "Max HP +7%", "Resistance to Freeze +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

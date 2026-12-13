@@ -923,7 +923,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Frost Diver and Storm Gust. The Frost Troll, Hoarfrost Wraith and Rime Giant cards make the Rimebound set. The
   Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts. Rimeholt's own monsters
   also drop Rime Splinters, Winter Tears and Tusk Slivers, which Arrow Crafting turns into 35 Crystal Arrows, 30
-  Frozen Arrows and 35 Sharp Arrows.
+  Frozen Arrows and 35 Sharp Arrows. A rare monster on each floor respawns slowly: the Frostvein Mineral on the first
+  every 20 to 30 minutes, and the Rimemane Prowler on the second and the Fimbul Shade on the third every 30 to 50. All
+  three strike with water. The Frostvein Mineral casts Frost Diver and calls Rime Shards at half HP; the Rimemane
+  Prowler makes its target bleed and calls Rime Mammoths at half HP; and the Fimbul Shade casts Storm Gust and calls
+  Rime Giants at half HP. Each has a card of its own.
 - Wyrm's Roost (levels 91 to 95) keeps its Roost Drakes and Venom Wyrms, whose cards are now their own, and has monsters
   of its own besides. Roost Drakes strike with fire and breathe it, and Venom Wyrms strike with poison and breathe acid;
   both now attack about once a second, a little less often than before. Roost Wyrmlings on the first floor pierce armor,

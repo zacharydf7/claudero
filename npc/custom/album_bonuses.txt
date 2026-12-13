@@ -1005,6 +1005,9 @@ OnInit:
 	callsub S_Card, 32158, 8, 1, 66, 2, 91, 1, 2, 1, 28, 1;	// Pale Chamberlain Card
 	callsub S_Card, 32159, 4, 1, 3, 1, 100, 2, 10, 1, 24, -1;	// Thunderhead Owl Card
 	callsub S_Card, 32160, 27, 1, 100, 2, 8, 1, 125, 500;	// Squall Strider Card
+	callsub S_Card, 32161, 4, 1, 3, 1, 99, 2, 10, 1, 24, -1;	// Frostvein Mineral Card
+	callsub S_Card, 32162, 1, 1, 8, 1, 99, 2, 29, 1, 116, 300;	// Rimemane Prowler Card
+	callsub S_Card, 32163, 99, 2, 66, 2, 8, 1, 120, 500;	// Fimbul Shade Card
 	end;
 
 // getarg: how it applies, its type, its argument, its display divisor, whether it shows as a

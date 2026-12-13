@@ -1991,3 +1991,6 @@
 32158#Courtly#
 32159#Thunderhead#
 32160#Squallborn#
+32161#Frostvein#
+32162#Rimemane#
+32163#Fimbulwinter#

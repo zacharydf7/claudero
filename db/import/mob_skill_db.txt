@@ -1474,6 +1474,16 @@
 31414,Squall Strider@NPC_WINDATTACK,attack,187,3,1000,0,5000,yes,target,always,0,,,,,,,
 31414,Squall Strider@NPC_STUNATTACK,attack,179,3,1000,0,5000,yes,target,always,0,,,,,,,
 31414,Squall Strider@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31382,,,,,,
+// The rare monsters of Rimeholt (npc/custom/act5.txt).
+31415,Frostvein Mineral@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31415,Frostvein Mineral@MG_FROSTDIVER,attack,15,10,1000,500,5000,yes,target,always,0,,,,,,,
+31415,Frostvein Mineral@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31386,,,,,,
+31416,Rimemane Prowler@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31416,Rimemane Prowler@NPC_BLEEDING,attack,660,2,1000,0,5000,yes,target,always,0,,,,,,,
+31416,Rimemane Prowler@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31387,,,,,,
+31417,Fimbul Shade@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31417,Fimbul Shade@WZ_STORMGUST,attack,89,5,300,2000,20000,yes,target,always,0,,,,,,,
+31417,Fimbul Shade@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31039,,,,,,
 
 // Official monsters on the rift maps that cast Power Up (+200% ATK). They keep their official skills, except that
 // Power Up becomes Spear Concentration at the same level, as for the act monsters above, so an ordinary monster
