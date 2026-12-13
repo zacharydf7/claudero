@@ -2070,6 +2070,44 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Undead monsters +20%', 'bonus2 bAddRace,RC_Undead,20;'),
         ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
     ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 195}),
+    # The Weeping Fields (npc/custom/act4.txt): the Weeping Widows drop the veil, the River Wraiths the pendant, the
+    # Grief Willows the mail, the Mire Pilgrims the morning star and the Ladies of Sorrows the stiletto. The
+    # Barghest drops the fang and the Will-o'-the-Mire the bow.
+    Unique(61394, "Widow's Mourning Veil", 2220, 76, [], 'She wore it for a year and a day, and then forever.', [
+        ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
+        ('Resistance to Silence and Curse +30%', 'bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;'),
+        ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+    ], [(6, 1, 2), (10, 2, 4), (2, 30, 60)], exclusive=True),
+    Unique(61395, 'Riverbed Pendant', 2603, 77, [], 'Fished from the river with the hand still holding it.', [
+        ('VIT +2, Max HP +4%', 'bonus bVit,2; bonus bMaxHPrate,4;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+    ], [(5, 1, 2), (1, 100, 200), (24, 2, 4)], exclusive=True),
+    Unique(61396, 'Willow-Bark Mail', 2314, 75, [], 'The bark weeps sap whenever its wearer is hurt.', [
+        ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('Resistance to Blind +30%', 'bonus2 bResEff,Eff_Blind,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61397, "Pilgrim's Morning Star", 1513, 76, [], 'Its spikes were blessed at every shrine on the road.', [
+        ('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;'),
+        ('Healing skills +10%', 'bonus bHealPower,10;'),
+        ('Resistance to Poison and Stun +30%', 'bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;'),
+    ], [(3, 1, 2), (6, 1, 2), (17, 5, 10)], exclusive=True, stats={'Attack': 150}),
+    Unique(61398, 'Sorrowing Stiletto', 1216, 78, [], 'Thin as a whisper, and as quiet going in.', [
+        ('AGI +2, DEX +2', 'bonus bAgi,2; bonus bDex,2;'),
+        ('Attacks have a 5% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,500;'),
+        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+    ], [(4, 1, 2), (7, 1, 2), (17, 5, 10)], exclusive=True, stats={'Attack': 120}),
+    Unique(61399, 'Barghest Fang', 1250, 77, [], 'Whoever hears the hound howl takes the fang to the grave.', [
+        ('AGI +3, Critical +5', 'bonus bAgi,3; bonus bCritical,5;'),
+        ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
+        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+    ], [(4, 1, 2), (17, 5, 10), (8, 1, 2)], exclusive=True, stats={'Attack': 170}),
+    Unique(61400, 'Mirelight Bow', 1704, 78, [], 'Its arrows trail a pale light that leads them home.', [
+        ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
+    ], [(7, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 150}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

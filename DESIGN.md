@@ -776,7 +776,10 @@ to the next, so a new player always knows where to go and never has to look up a
   30 Arrows of Shadow and 25 Immaterial Arrows. Two rare monsters respawn slowly: the Barghest every 20 to 30 minutes
   and the Will-o'-the-Mire every 30 to 50. The Barghest strikes with shadow, curses and calls River Wraiths at half
   HP, and the Will-o'-the-Mire blinds, strikes with water and calls Mire Pilgrims at half HP. Each has a card of its
-  own.
+  own. Seven uniques drop only there: the Widow's Mourning Veil from the Weeping Widows, the Riverbed Pendant from the
+  River Wraiths, the Willow-Bark Mail from the Grief Willows, the Pilgrim's Morning Star from the Mire Pilgrims, the
+  Sorrowing Stiletto from the Ladies of Sorrows, the Barghest Fang from the Barghest and the Mirelight Bow from the
+  Will-o'-the-Mire.
 - The Nameless Shore (levels 77 to 80) has monsters of its own beside the Veiled Mourners, each with a card: Drowned
   Dead that strike with water and stun, Shore Ghouls that poison and drain blood, Wailing Wives that silence and curse,
   Shellback Crawlers that strike twice and harden their shells when hurt, and Salt Wights that strike with water and

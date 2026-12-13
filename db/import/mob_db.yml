@@ -17536,6 +17536,8 @@ Body:
       - Item: Weeping_Widow_Card
         Rate: 1
         StealProtected: true
+      - Item: Widows_Mourning_Veil
+        Rate: 25
   - Id: 31347
     AegisName: A4_RIVER_WRAITH
     Name: River Wraith
@@ -17582,6 +17584,8 @@ Body:
       - Item: River_Wraith_Card
         Rate: 1
         StealProtected: true
+      - Item: Riverbed_Pendant
+        Rate: 25
   - Id: 31348
     AegisName: A4_GRIEF_WILLOW
     Name: Grief Willow
@@ -17626,6 +17630,8 @@ Body:
       - Item: Grief_Willow_Card
         Rate: 1
         StealProtected: true
+      - Item: Willow_Bark_Mail
+        Rate: 25
   - Id: 31349
     AegisName: A4_MIRE_PILGRIM
     Name: Mire Pilgrim
@@ -17670,6 +17676,8 @@ Body:
       - Item: Mire_Pilgrim_Card
         Rate: 1
         StealProtected: true
+      - Item: Pilgrims_Morning_Star
+        Rate: 25
   - Id: 31350
     AegisName: A4_LADY_OF_SORROWS
     Name: Lady of Sorrows
@@ -17716,6 +17724,8 @@ Body:
       - Item: Lady_Of_Sorrows_Card
         Rate: 1
         StealProtected: true
+      - Item: Sorrowing_Stiletto
+        Rate: 25
   - Id: 31351
     AegisName: A4_FERRYMANS_SHADE
     Name: Ferryman's Shade
@@ -19922,6 +19932,8 @@ Body:
       - Item: Barghest_Card
         Rate: 1
         StealProtected: true
+      - Item: Barghest_Fang
+        Rate: 300
   - Id: 31402
     AegisName: A4_MIRE_LANTERN
     Name: Will-o'-the-Mire
@@ -19966,3 +19978,5 @@ Body:
       - Item: Mire_Lantern_Card
         Rate: 1
         StealProtected: true
+      - Item: Mirelight_Bow
+        Rate: 300

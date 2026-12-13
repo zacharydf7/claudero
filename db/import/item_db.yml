@@ -7694,7 +7694,7 @@ Body:
     AegisName: Barghest_Card
     Name: Barghest Card
     Type: Card
-    Buy: 15400
+    Buy: 19500
     Weight: 10
     Locations:
       Shoes: true
@@ -17857,6 +17857,224 @@ Body:
       bonus2 bAddRace,RC_Undead,20;
       bonus2 bAddEff,Eff_Stun,500;
       bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61394
+    AegisName: Widows_Mourning_Veil
+    Name: Widow's Mourning Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61395
+    AegisName: Riverbed_Pendant
+    Name: Riverbed Pendant
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAllStats,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61396
+    AegisName: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61397
+    AegisName: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61398
+    AegisName: Sorrowing_Stiletto
+    Name: Sorrowing Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 120
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus2 bAddEff,Eff_Silence,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,24; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61399
+    AegisName: Barghest_Fang
+    Name: Barghest Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,5;
+      bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,16; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61400
+    AegisName: Mirelight_Bow
+    Name: Mirelight Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 150
+    Range: 5
+    Slots: 3
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,10;
+      bonus bLongAtkRate,8;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,13; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -46948,6 +47166,500 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683941
+    AegisName: Widows_Mourning_Veil_S1
+    Original: Widows_Mourning_Veil
+    Name: Widow's Mourning Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683942
+    AegisName: Widows_Mourning_Veil_S2
+    Original: Widows_Mourning_Veil
+    Name: Widow's Mourning Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683951
+    AegisName: Riverbed_Pendant_S1
+    Original: Riverbed_Pendant
+    Name: Riverbed Pendant
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAllStats,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683952
+    AegisName: Riverbed_Pendant_S2
+    Original: Riverbed_Pendant
+    Name: Riverbed Pendant
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAllStats,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683961
+    AegisName: Willow_Bark_Mail_S1
+    Original: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683962
+    AegisName: Willow_Bark_Mail_S2
+    Original: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683963
+    AegisName: Willow_Bark_Mail_S3
+    Original: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683972
+    AegisName: Pilgrims_Morning_Star_S2
+    Original: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683973
+    AegisName: Pilgrims_Morning_Star_S3
+    Original: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683974
+    AegisName: Pilgrims_Morning_Star_S4
+    Original: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683983
+    AegisName: Sorrowing_Stiletto_S3
+    Original: Sorrowing_Stiletto
+    Name: Sorrowing Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus2 bAddEff,Eff_Silence,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,24; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683984
+    AegisName: Sorrowing_Stiletto_S4
+    Original: Sorrowing_Stiletto
+    Name: Sorrowing Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus2 bAddEff,Eff_Silence,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,24; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683993
+    AegisName: Barghest_Fang_S3
+    Original: Barghest_Fang
+    Name: Barghest Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,5;
+      bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,16; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 683994
+    AegisName: Barghest_Fang_S4
+    Original: Barghest_Fang
+    Name: Barghest Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,5;
+      bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,16; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684004
+    AegisName: Mirelight_Bow_S4
+    Original: Mirelight_Bow
+    Name: Mirelight Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 150
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,10;
+      bonus bLongAtkRate,8;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -75232,6 +75944,515 @@ Body:
       bonus2 bAddRace,RC_Undead,20;
       bonus2 bAddEff,Eff_Stun,500;
       bonus bAtkRate,14; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613941
+    AegisName: Widows_Mourning_Veil_S1_Old
+    AliasName: Widows_Mourning_Veil_S1
+    Original: Widows_Mourning_Veil
+    Name: Widow's Mourning Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613942
+    AegisName: Widows_Mourning_Veil_S2_Old
+    AliasName: Widows_Mourning_Veil_S2
+    Original: Widows_Mourning_Veil
+    Name: Widow's Mourning Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613951
+    AegisName: Riverbed_Pendant_S1_Old
+    AliasName: Riverbed_Pendant_S1
+    Original: Riverbed_Pendant
+    Name: Riverbed Pendant
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAllStats,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613952
+    AegisName: Riverbed_Pendant_S2_Old
+    AliasName: Riverbed_Pendant_S2
+    Original: Riverbed_Pendant
+    Name: Riverbed Pendant
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bVit,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAllStats,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613961
+    AegisName: Willow_Bark_Mail_S1_Old
+    AliasName: Willow_Bark_Mail_S1
+    Original: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613962
+    AegisName: Willow_Bark_Mail_S2_Old
+    AliasName: Willow_Bark_Mail_S2
+    Original: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613963
+    AegisName: Willow_Bark_Mail_S3_Old
+    AliasName: Willow_Bark_Mail_S3
+    Original: Willow_Bark_Mail
+    Name: Willow-Bark Mail
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 75
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus bMaxHPrate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613972
+    AegisName: Pilgrims_Morning_Star_S2_Old
+    AliasName: Pilgrims_Morning_Star_S2
+    Original: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613973
+    AegisName: Pilgrims_Morning_Star_S3_Old
+    AliasName: Pilgrims_Morning_Star_S3
+    Original: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613974
+    AegisName: Pilgrims_Morning_Star_S4_Old
+    AliasName: Pilgrims_Morning_Star_S4
+    Original: Pilgrims_Morning_Star
+    Name: Pilgrim's Morning Star
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 150
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bInt,2;
+      bonus bHealPower,10;
+      bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;
+      bonus bMatkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613983
+    AegisName: Sorrowing_Stiletto_S3_Old
+    AliasName: Sorrowing_Stiletto_S3
+    Original: Sorrowing_Stiletto
+    Name: Sorrowing Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus2 bAddEff,Eff_Silence,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,24; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613984
+    AegisName: Sorrowing_Stiletto_S4_Old
+    AliasName: Sorrowing_Stiletto_S4
+    Original: Sorrowing_Stiletto
+    Name: Sorrowing Stiletto
+    Type: Weapon
+    SubType: Dagger
+    Buy: 19500
+    Weight: 700
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bDex,2;
+      bonus2 bAddEff,Eff_Silence,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,24; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613993
+    AegisName: Barghest_Fang_S3_Old
+    AliasName: Barghest_Fang_S3
+    Original: Barghest_Fang
+    Name: Barghest Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,5;
+      bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,16; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 613994
+    AegisName: Barghest_Fang_S4_Old
+    AliasName: Barghest_Fang_S4
+    Original: Barghest_Fang
+    Name: Barghest Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,5;
+      bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,16; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614004
+    AegisName: Mirelight_Bow_S4_Old
+    AliasName: Mirelight_Bow_S4
+    Original: Mirelight_Bow
+    Name: Mirelight Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 150
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,10;
+      bonus bLongAtkRate,8;
+      bonus2 bAddRace,RC_Undead,15;
+      bonus bAtkRate,13; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
