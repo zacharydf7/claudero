@@ -1,10 +1,11 @@
 //===== Hatter ===============================================
 //= The Hatter, who stands beside the Artisan in every camp (below), sews favorite headgear from monster drops plus
 //= zeny, the way the classic headgear quests work (#29 on the request board), and turns a plain hat into its costume
-//= (L_Costume), which shows over the wearer's real headgear. Each hat is one entry in OnInit, so adding a hat means
-//= adding an entry and its .Costume, a quest in db/import/quest_db.yml and its text in deploy/client/quests.lua, and
-//= the costume item in db/import/item_db.yml with its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat
-//= puts it in the quest log, and @hats lists the tracked hats' materials against what the player has.
+//= (L_Costume), which shows over the wearer's real headgear. Each act's Hatter sews only that act's hats (#66). Each
+//= hat is one entry in OnInit, so adding a hat means adding an entry and its .Costume, a quest in
+//= db/import/quest_db.yml and its text in deploy/client/quests.lua, and the costume item in db/import/item_db.yml with
+//= its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat puts it in the quest log, and @hats lists the
+//= tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //= The Hatter also changes a character's hairstyle, hair color and outfit color for free (L_Look, #62), showing each
 //= choice on the player before they keep it.
@@ -16,16 +17,31 @@ OnTalk:
 	mes "A good hat tells folk who you are before you say a word. Bring me the makings and I'll sew you one.";
 	next;
 	.@count = getarraysize(.Hats);
-	for (.@i = 0; .@i < .@count; .@i++)
-		.@menu$ += getitemname(.Hats[.@i]) + " (" + .Where$[.@i] + ")"
-			+ (checkquest(.Quest + .@i) >= 0 ? ", tracked" : "") + ":";
-	.@i = select(.@menu$ + "Make a costume of a hat:Change my hairstyle or colors:Never mind") - 1;
-	if (.@i == .@count + 2)
-		close;
-	if (.@i == .@count + 1)
-		goto L_Look;
-	if (.@i == .@count)
+	switch (select("Make a hat:Make a costume of a hat:Change my hairstyle or colors:Never mind")) {
+	case 1:
+		break;
+	case 2:
 		goto L_Costume;
+	case 3:
+		goto L_Look;
+	default:
+		close;
+	}
+	// Camp maps are named a<act>_camp. .@hats holds the indexes of this act's hats, in menu order, and .@n how many
+	// there are: appending at getarraysize(.@hats) would drop hat 0, since an element set to 0 isn't stored and the
+	// next hat would take its place.
+	.@act$ = "Act " + charat(strcharinfo(3), 1);
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (.Where$[.@i] != .@act$)
+			continue;
+		.@hats[.@n] = .@i;
+		.@n++;
+		.@menu$ += getitemname(.Hats[.@i]) + (checkquest(.Quest + .@i) >= 0 ? ", tracked" : "") + ":";
+	}
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == .@n)
+		close;
+	.@i = .@hats[.@i];
 	.@tracked = checkquest(.Quest + .@i) >= 0;
 	mes "[Hatter]";
 	mes "For the " + getitemname(.Hats[.@i]) + " I need:";
@@ -161,12 +177,13 @@ OnHats:
 		.@any = 1;
 	}
 	if (!.@any)
-		dispbottom "You aren't tracking any hats. The Hatter in any camp can track one for you.";
+		dispbottom "You aren't tracking any hats. The Hatter in each camp can track its act's hats for you.";
 	end;
 
 OnInit:
 	bindatcmd "hats", strnpcinfo(3) + "::OnHats";
-	// Each hat, where its materials come from, the materials as "item,amount,item,amount,...", and its zeny.
+	// Each hat, the act its materials come from (only that act's Hatter sews it), the materials as
+	// "item,amount,item,amount,...", and its zeny.
 	// Tracking hat i uses quest .Quest + i. New hats go at the end: quest IDs are saved on characters.
 	.Quest = 96001;
 	setarray .Hats, 5147, 2214, 2213, 5108, 5075, 5030, 5188, 2280, 2287, 2270, 2269, 5068, 5074;
