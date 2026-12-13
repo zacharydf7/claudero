@@ -2095,6 +2095,8 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	pc_group_pc_load(sd);
 
 	memcpy(&sd->status, st, sizeof(*st));
+	// Every character has the full inventory the client supports, without expansion items.
+	sd->status.inventory_slots = MAX_INVENTORY;
 
 	if (st->sex != sd->status.sex) {
 		clif_authfail_fd(sd->fd, 0);
