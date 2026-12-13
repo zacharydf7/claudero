@@ -938,7 +938,11 @@ to the next, so a new player always knows where to go and never has to look up a
   second floor and drop the Roost's chase card; they cast Magnum Break and Fire Ball. The Roost Drake, Venom Wyrm and
   Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these monsters dropped before still drop in
   the rifts. The Roost's own monsters also drop Hatchling Teeth, Goldscale Pearls and Tyrant Scales, which Arrow
-  Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows.
+  Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows. A rare monster on each floor respawns
+  slowly: the Greenscale Broodmother on the first every 20 to 30 minutes and the Thrice-Crowned Wyrm on the second every
+  30 to 50. The Greenscale Broodmother strikes with earth, breathes acid and calls Roost Wyrmlings at half HP; the
+  Thrice-Crowned Wyrm breathes fire, ice and lightning, one from each head, and calls Goldscale Drakes at half HP. Each
+  has a card of its own.
 - The Allfather's Temple (levels 92 to 96) keeps its Einherjar Thralls, Shieldmaidens, Storm Spirits and Valkyrie
   Sentinels, and has monsters of its own besides. The Thrall, Shieldmaiden and Storm Spirit cards are now their own, and
   the Sentinels, which dropped no card before, now drop one. Thralls strike with shadow and cast Bowling Bash,

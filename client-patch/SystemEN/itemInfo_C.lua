@@ -34369,4 +34369,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32164] = {
+		unidentifiedDisplayName = "Greenscale Broodmother Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +3", "VIT +3", "Damage taken from Earth attacks -15%", "Damage taken from Dragon monsters -10%", "Max HP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Greenscale Broodmother Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +3", "VIT +3", "Damage taken from Earth attacks -15%", "Damage taken from Dragon monsters -10%", "Max HP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32165] = {
+		unidentifiedDisplayName = "Thrice-Crowned Wyrm Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Fire attacks -15%", "Damage taken from Water attacks -15%", "Damage taken from Wind attacks -15%", "Max HP +8%", "DEF +1", "MDEF +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Thrice-Crowned Wyrm Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Fire attacks -15%", "Damage taken from Water attacks -15%", "Damage taken from Wind attacks -15%", "Max HP +8%", "DEF +1", "MDEF +1", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

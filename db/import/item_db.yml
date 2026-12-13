@@ -7967,6 +7967,41 @@ Body:
       bonus2 bSubRace,RC_Demon,15;
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Freeze,5000;
+  - Id: 32164
+    AegisName: Greenscale_Broodmother_Card
+    Name: Greenscale Broodmother Card
+    Type: Card
+    Buy: 18600
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bVit,3;
+      bonus2 bSubEle,Ele_Earth,15;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus bMaxHPrate,9;
+  - Id: 32165
+    AegisName: Thrice_Crowned_Wyrm_Card
+    Name: Thrice-Crowned Wyrm Card
+    Type: Card
+    Buy: 19000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus2 bSubEle,Ele_Wind,15;
+      bonus bMaxHPrate,8;
+      bonus bDef,1;
+      bonus bMdef,1;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

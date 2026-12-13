@@ -1994,3 +1994,5 @@
 32161#Frostvein#
 32162#Rimemane#
 32163#Fimbulwinter#
+32164#Greenscale#
+32165#Thrice-Crowned#

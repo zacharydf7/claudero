@@ -1043,3 +1043,8 @@ Body:
     Sprite: TENDRILRION
   - Mob: A5_FIMBUL_SHADE
     Sprite: GLOOMUNDERNIGHT
+  # The rare monsters of the Wyrm's Roost (mob_db.yml).
+  - Mob: A5_GREENSCALE_BROOD
+    Sprite: FERUS_
+  - Mob: A5_THRICE_CROWNED_WYRM
+    Sprite: GOPINICH

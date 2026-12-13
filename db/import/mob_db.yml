@@ -20750,3 +20750,94 @@ Body:
         StealProtected: true
       - Item: Fimbulwinter_Circlet
         Rate: 300
+  # The rare monsters of the Wyrm's Roost (npc/custom/act5.txt). The Greenscale Broodmother strikes with earth,
+  # breathes acid and calls Roost Wyrmlings at half HP; the Thrice-Crowned Wyrm breathes fire, ice and lightning and
+  # calls Goldscale Drakes at half HP (mob_skill_db.txt).
+  - Id: 31418
+    AegisName: A5_GREENSCALE_BROOD
+    Name: Greenscale Broodmother
+    Level: 93
+    Hp: 68000
+    BaseExp: 25840
+    JobExp: 29240
+    Attack: 1900
+    Attack2: 2550
+    Defense: 70
+    MagicDefense: 50
+    Str: 110
+    Agi: 80
+    Vit: 90
+    Int: 60
+    Dex: 100
+    Luk: 45
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Dragon's_Mane
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Helm_
+        Rate: 50
+      - Item: Hatchling_Tooth
+        Rate: 3000
+      - Item: Greenscale_Broodmother_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31419
+    AegisName: A5_THRICE_CROWNED_WYRM
+    Name: Thrice-Crowned Wyrm
+    Level: 95
+    Hp: 76000
+    BaseExp: 28880
+    JobExp: 32680
+    Attack: 2050
+    Attack2: 2750
+    Defense: 75
+    MagicDefense: 60
+    Str: 120
+    Agi: 60
+    Vit: 110
+    Int: 80
+    Dex: 100
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1536
+    AttackMotion: 864
+    ClientAttackMotion: 648
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Shield_
+        Rate: 50
+      - Item: Goldscale_Pearl
+        Rate: 3000
+      - Item: Thrice_Crowned_Wyrm_Card
+        Rate: 1
+        StealProtected: true
