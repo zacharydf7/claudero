@@ -164,26 +164,26 @@ function	script	F_ActArea	{
 	return -1;
 }
 
-// F_CampsOpen: opens each camp for the account once this character has finished the previous act's last quest. It
+// F_CampsOpen: opens each camp for this character once it has finished the previous act's last quest. It
 // catches players who finished it before the boss kill that opens the camp was counted (see the Caravan Master in
 // act2.txt).
 function	script	F_CampsOpen	{
 	if (checkquest(90004) == 2)
-		#A2Open = 1;
+		A2Open = 1;
 	if (checkquest(90104) == 2)
-		#A3Open = 1;
+		A3Open = 1;
 	if (checkquest(90204) == 2)
-		#A4Open = 1;
+		A4Open = 1;
 	if (checkquest(90304) == 2)
-		#A5Open = 1;
+		A5Open = 1;
 	return;
 }
 
 // F_CampRide: offers a ride to every camp except the one the player is in (Hunter's Rest always, each other camp once
-// its act is open, #A<act>Open) and warps to the one picked. Each act's camp is its waypoint 0.
+// its act is open for the character, A<act>Open) and warps to the one picked. Each act's camp is its waypoint 0.
 function	script	F_CampRide	{
 	for (.@act = 1; .@act <= $@Acts; .@act++) {
-		if (getd("$@A" + .@act + "WaypointMaps$[0]") == strcharinfo(3) || (.@act > 1 && !getd("#A" + .@act + "Open")))
+		if (getd("$@A" + .@act + "WaypointMaps$[0]") == strcharinfo(3) || (.@act > 1 && !getd("A" + .@act + "Open")))
 			continue;
 		.@to[.@n] = .@act;
 		.@menu$[.@n] = "Ride to " + getd("$@A" + .@act + "Names$[0]");

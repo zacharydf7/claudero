@@ -1,6 +1,6 @@
 //===== Christmas ============================================
 //= A December event for about levels 40 to 50, made for a pair. A Sleigh Driver in every camp rides to Lutie in
-//= December, and the one in Lutie rides back, all year round, to any camp the account has opened, so nobody gets stuck.
+//= December, and the one in Lutie rides back year-round to any camp the character has opened, so nobody gets stuck.
 //= In December, Santa Claus gives four quests, hands out a daily present and trades the candy canes every event monster
 //= drops for costume hats, Christmas Presents and the event's uniques. Krampus, at the bottom of the Toy Factory, drops
 //= his Bell, a unique, and always two of his Horns: five Horns buy the Bell from Santa, so it never takes more than a
@@ -99,7 +99,7 @@ xm_toy02,0,0	monster	Jack-in-the-Box	31061,25
 xm_toy02,225,215,10,10	boss_monster	Krampus	31065,1,900000,300000
 
 //===== Sleigh Drivers =======================================
-// The camps' drivers ride to Lutie in December only. Lutie's driver rides to any camp the account has opened
+// The camps' drivers ride to Lutie in December only. Lutie's driver rides to any camp the character has opened
 // (F_CampRide in acts.txt), in any month.
 
 -	script	Sleigh Driver	-1,{

@@ -1,6 +1,6 @@
 //===== Act 4 ================================================
 //= The fourth act, the underworld, for about levels 73 to 86. The Caravan Masters travel to Lanternhold, the Act 4
-//= camp, once the account has beaten the Drowned Tyrant, and the far end of Act 3's Rootdeep opens onto the Weeping
+//= camp, once the character has beaten the Drowned Tyrant, and the far end of Act 3's Rootdeep opens onto the Weeping
 //= Fields. As in the other acts, every map is a clone of an official one (deploy/maps.py), and the camp has every
 //= service Hunter's Rest has.
 //=
@@ -36,13 +36,13 @@ a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
 a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
 
 // The roots at the Weeping Fields' south end climb to the far end of Act 3's Rootdeep, where the original's roots led
-// on to Yggdrasil. From the Rootdeep, the way down opens once the account has beaten the Drowned Tyrant.
+// on to Yggdrasil. From the Rootdeep, the way down opens once the character has beaten the Drowned Tyrant.
 a4_fild02,312,56,0	warp	a4_fild02_root	1,1,a3_root02,125,159
 a3_root02,125,163,0	script	a3_root02_a4	HIDDEN_WARP_NPC,1,1,{
 OnTouch:
 	if (checkquest(90204) == 2)
-		#A4Open = 1;
-	if (!#A4Open) {
+		A4Open = 1;
+	if (!A4Open) {
 		dispbottom "The roots go on down into the dark, but something cold pushes you back. Not yet.";
 		end;
 	}
@@ -274,16 +274,16 @@ OnInit:
 	setarray $@A4WaypointY, 183, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270;
 	end;
 
-// Beating the Drowned Tyrant opens the caravan to Lanternhold, and the Rootdeep's roots, for the whole account, and
-// for the account of each party member on the map (F_PartyHere in loot.txt).
+// Beating the Drowned Tyrant opens the caravan to Lanternhold, and the Rootdeep's roots, for the character, and for
+// each party member on the map (F_PartyHere in loot.txt).
 OnNPCKillEvent:
 	if (killedrid != 31021)
 		end;
 	.@n = callfunc("F_PartyHere", .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
-		if (!#A4Open) {
-			#A4Open = 1;
+		if (!A4Open) {
+			A4Open = 1;
 			dispbottom "The way to Lanternhold is open: the Caravan Master in Vinehaven can take you there.";
 		}
 	}

@@ -1,6 +1,6 @@
 //===== Act 2 ================================================
 //= The second act, a desert, for about levels 33 to 56. The Caravan Masters in both camps travel between Hunter's Rest
-//= and Dunewatch, the Act 2 camp, once the account has beaten the Moonlit Lady. Like Act 1's, every map is a clone of
+//= and Dunewatch, the Act 2 camp, once the character has beaten the Moonlit Lady. Like Act 1's, every map is a clone of
 //= an official one (deploy/maps.py), and the camp has every service Hunter's Rest has.
 //=
 //= Dunewatch > Sunscorch Flats > Chittering Canyon > Windswept Wastes > Valley of Kings > Sun King's Descent F1 to F3 >
@@ -274,16 +274,16 @@ OnInit:
 	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27;
 	end;
 
-// Beating the Moonlit Lady opens the caravan to Dunewatch for the whole account, and for the account of each party
-// member on the map (F_PartyHere in loot.txt).
+// Beating the Moonlit Lady opens the caravan to Dunewatch for the character, and for each party member on the map
+// (F_PartyHere in loot.txt).
 OnNPCKillEvent:
 	if (killedrid != 31001)
 		end;
 	.@n = callfunc("F_PartyHere", .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@aids[.@i];
-		if (!#A2Open) {
-			#A2Open = 1;
+		if (!A2Open) {
+			A2Open = 1;
 			dispbottom "The way to Dunewatch is open: the Caravan Master in Hunter's Rest can take you there.";
 		}
 	}
@@ -308,16 +308,16 @@ a2_dun03,40,258,4	duplicate(Waypoint)	Waypoint#111	1_JOURNEY_STONE_D,3,3
 a2_dun04,30,30,4	duplicate(Waypoint)	Waypoint#112	1_JOURNEY_STONE_D,3,3
 
 //===== Caravan ==============================================
-// The Caravan Masters travel between the camps the account has opened: Dunewatch once it has beaten the Moonlit Lady
-// (#A2Open, set by Act 2 above), Vinehaven once it has beaten the Sun King (#A3Open, set by Act 3 in act3.txt),
-// Lanternhold once it has beaten the Drowned Tyrant (#A4Open, set by Act 4 in act4.txt), and Skyreach once it has
-// beaten the Pale King (#A5Open, set by Act 5 in act5.txt). Each camp also opens once a character has finished the
+// The Caravan Masters travel between the camps the character has opened: Dunewatch once it has beaten the Moonlit Lady
+// (A2Open, set by Act 2 above), Vinehaven once it has beaten the Sun King (A3Open, set by Act 3 in act3.txt),
+// Lanternhold once it has beaten the Drowned Tyrant (A4Open, set by Act 4 in act4.txt), and Skyreach once it has
+// beaten the Pale King (A5Open, set by Act 5 in act5.txt). Each camp also opens once a character has finished the
 // previous act's last quest, for those who did so before the kill was counted.
 
 -	script	Caravan Master	-1,{
 	callfunc "F_CampsOpen";
 	mes "[Caravan Master]";
-	if (!#A2Open) {
+	if (!A2Open && strcharinfo(3) == $@A1WaypointMaps$[0]) {
 		mes "The caravan runs east across the desert to Dunewatch, but not while the Moonlit Lady's dead walk the " +
 			"roads. Put her down, and I'll take you.";
 		close;

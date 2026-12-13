@@ -513,7 +513,7 @@ to the next, so a new player always knows where to go and never has to look up a
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to
   it.
-- Act 2 is a desert for levels 33 to 56. Once an account has beaten the Moonlit Lady, the Caravan Masters travel
+- Act 2 is a desert for levels 33 to 56. Once a character has beaten the Moonlit Lady, the Caravan Masters travel
   between Hunter's Rest and Dunewatch, a camp with every service Hunter's Rest has. The road leads from Sunscorch
   Flats through Chittering Canyon and the Windswept Wastes to the Valley of Kings and down the Sun King's Descent, with
   the Embalmer's Crypt, the Burrow and the Mirage Oasis to the sides. Its maps are clones of less familiar ones, so the
@@ -648,7 +648,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Crafting turns into Sleep Arrows, Silver Arrows and Arrows of Shadow. Besides the Sun King's Crown, four uniques
   drop only in the Sanctum: the Courtier's Ribbon from the Sun Courtiers, Sentinel's Gilded Mail from the Gilded
   Sentinels, Royal Funeral Beads from the Royal Mummies and Snapjaw Knuckles from the Gilded Mimics.
-- Act 3 is a jungle coast for levels 57 to 72. Once an account has beaten the Sun King, the Caravan Masters also
+- Act 3 is a jungle coast for levels 57 to 72. Once a character has beaten the Sun King, the Caravan Masters also
   travel to Vinehaven, a treehouse village with every service the other camps have. The trail leads from Strangler's
   Path through the Deep Jungle and the Overgrown Ruins to the Wreckers' Coast, where a ferryman rows out to the
   Drowned Isle and its temple. To the sides are the Rootdeep under the village, the Webwood and the Spider Grotto
@@ -792,7 +792,7 @@ to the next, so a new player always knows where to go and never has to look up a
   the Deep and the Undertow Rod from the Tide Elementals. The katar is built for attack speed, HIT and Perfect Dodge
   rather than critical hits. The throne's monsters also drop Tortoise Scutes and Abyssal Brine, which Arrow Crafting
   turns into 10 Oridecon Arrows and 25 Crystal Arrows. The Drowned Tyrant, the act's boss, comes every 10 to 15 minutes.
-- Act 4 is the underworld, for levels 73 to 86. Once an account has beaten the Drowned Tyrant, the Caravan Masters also
+- Act 4 is the underworld, for levels 73 to 86. Once a character has beaten the Drowned Tyrant, the Caravan Masters also
   travel to Lanternhold, a town of the dead kept in their right minds by its lanterns, and the far end of the Rootdeep
   comes down into the Weeping Fields. The road runs from Gallows Heath through the Weeping Fields, where a ferryman of
   the dead crosses to the Nameless Shore, then up through the Ashen Cathedral into the Damned City and down to the Pale
@@ -912,7 +912,7 @@ to the next, so a new player always knows where to go and never has to look up a
   half HP and has a card of its own. Four uniques drop only there: the Matron's Jet Brooch from the Wailing Matrons, the
   Throne Guard's Saber from the Throne Guards, the Griefwoven Mantle from the Grief Shades and the Chamberlain's Katar
   from the Pale Chamberlain.
-- Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
+- Act 5 is the climb to the gods, for levels 87 to 99. Once a character has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,
   where the Valkyrie Queen remakes the living into her warriors, to the Hall of the Slain, whose back door leads out
