@@ -6445,7 +6445,10 @@ struct Damage battle_calc_misc_attack(block_list *src,block_list *target,uint16 
 			break;
 #ifndef RENEWAL
 		case ASC_BREAKER:
-			md.damage = 500 + rnd()%500 + 5 * skill_lv * sstatus->int_;
+			if (sd != nullptr && sd->bonus.breaker_will > 0) // bBreakerWill: the highest roll, with STR added to INT
+				md.damage = 999 + 5 * skill_lv * (sstatus->int_ + sstatus->str);
+			else
+				md.damage = 500 + rnd()%500 + 5 * skill_lv * sstatus->int_;
 			nk.set(NK_IGNOREFLEE);
 			nk.set(NK_IGNOREELEMENT); //These two are not properties of the weapon based part.
 			break;

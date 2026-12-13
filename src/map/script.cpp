@@ -10148,6 +10148,8 @@ BUILDIN_FUNC(bonus)
 		case SP_VARCASTRATE:
 		case SP_FIXCASTRATE:
 		case SP_SKILL_DELAY:
+		case SP_SKILL_ECHO:
+		case SP_SKILL_REAP:
 		case SP_SKILL_USE_SP:
 		case SP_SUB_SKILL:
 			// these bonuses support skill names

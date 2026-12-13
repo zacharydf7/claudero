@@ -22237,6 +22237,36 @@ Body:
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
       if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
 
+  # Mythics (MYTHICS.md): each class's chase weapon, built around one of its iconic skills, with fixed lines and no
+  # random rolls. They use IDs 66000-66999, and crafting treats them like uniques (F_FixedPower in
+  # npc/custom/crafting.txt). None drops yet: they get drop sources together once several are ready.
+  - Id: 66001
+    AegisName: Last_Rite
+    Name: Last Rite
+    Type: Weapon
+    SubType: Katar
+    Weight: 1500
+    Attack: 200
+    Range: 1
+    Jobs:
+      Assassin: true
+    Classes:
+      Upper: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 90
+    Trade:
+      NoSell: true
+    Script: |
+      bonus2 bSkillAtk,"ASC_BREAKER",100;
+      bonus2 bSkillDelay,"ASC_BREAKER",-2100;
+      bonus bStr,20;
+      bonus bInt,20;
+      bonus2 bSkillReap,"ASC_BREAKER",5000;
+      bonus2 bSkillEcho,"ASC_BREAKER",50;
+      bonus bBreakerWill,1;
   # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.
   - Id: 62022
     AegisName: Brawlers_Bandana

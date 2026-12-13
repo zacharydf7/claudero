@@ -3294,6 +3294,9 @@ int64 skill_attack (int32 attack_type, block_list* src, block_list *dsrc, block_
 					skill_addtimerskill(src, tick + dmg.amotion + skill_get_delay(skill_id, skill_lv), bl->id, 0, 0, skill_id, skill_lv, attack_type, flag|2);
 				break;
 		}
+		// A skill that echoes (bSkillEcho) can strike the target again at once. The echo can't echo.
+		if (sd != nullptr && rnd() % 100 < pc_skill_bonus(sd->skillecho, skill_id))
+			skill_addtimerskill(src, tick + dmg.amotion, bl->id, 0, 0, skill_id, skill_lv, attack_type, flag|2);
 	}
 
 	if ((flag&0x1000000) && rmdamage)
@@ -5098,6 +5101,8 @@ TIMER_FUNC(skill_castend_id){
 
 		if( battle_config.display_status_timers && sd )
 			clif_status_change(src, EFST_POSTDELAY, 1, skill_delayfix(src, ud->skill_id, ud->skill_lv), 0, 0, 0);
+		if (sd != nullptr)
+			pc_spend_reaping(*sd, ud->skill_id);
 		if( sd )
 		{
 			switch( ud->skill_id )
@@ -5334,6 +5339,8 @@ TIMER_FUNC(skill_castend_pos){
 		}
 		if( battle_config.display_status_timers && sd )
 			clif_status_change(src, EFST_POSTDELAY, 1, skill_delayfix(src, ud->skill_id, ud->skill_lv), 0, 0, 0);
+		if (sd != nullptr)
+			pc_spend_reaping(*sd, ud->skill_id);
 //		if( sd )
 //		{
 //			switch( ud->skill_id )
@@ -9815,6 +9822,9 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 			req.sp += req.sp * (20 * sc->getSCE(SC_CRESCIVEBOLT)->val1) / 100;
 	}
 
+	if (pc_reaping(*sd, skill_id))
+		req.sp = 0; // A reaping charge (bSkillReap) makes the cast free.
+
 	req.ap = skill->require.ap[skill_lv - 1];
 	ap_rate = skill->require.ap_rate[skill_lv - 1];
 	if (ap_rate > 0)
@@ -10113,6 +10123,9 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 int32 skill_castfix(block_list *bl, uint16 skill_id, uint16 skill_lv) {
 	nullpo_ret(bl);
 
+	if (map_session_data *rsd = BL_CAST(BL_PC, bl); rsd != nullptr && pc_reaping(*rsd, skill_id))
+		return 0; // A reaping charge (bSkillReap) casts it at once.
+
 	double time = skill_get_cast(skill_id, skill_lv);
 
 #ifndef RENEWAL_CAST
@@ -10379,6 +10392,9 @@ int32 skill_delayfix(block_list *bl, uint16 skill_id, uint16 skill_lv)
 
 	if (skill_id == SA_ABRACADABRA)
 		return 0; //Will use picked skill's delay.
+
+	if (map_session_data *rsd = BL_CAST(BL_PC, bl); rsd != nullptr && pc_reaping(*rsd, skill_id))
+		return 0; // A reaping charge (bSkillReap) leaves no delay.
 
 	if (bl->type&battle_config.no_skill_delay)
 		return battle_config.min_skill_delay_limit;

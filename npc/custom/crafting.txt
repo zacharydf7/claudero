@@ -75,7 +75,7 @@ OnTalk:
 		mes "That " + getequipname(.@slot) + " is corrupted. Nothing I do will change it now.";
 		close;
 	}
-	if (.@base >= 61000 && .@base < 64000)
+	if (callfunc("F_FixedPower", .@base))
 		goto L_Special;
 
 	// Bonuses fill the item's random option slots from the first.
@@ -297,11 +297,11 @@ L_Socket:
 		+ (.@alone ? "." : ". Put it back on when you're ready.");
 	close;
 
-// A unique's, set item's or fused item's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
+// A unique's, set item's, fused item's or mythic's power is set, but a Radiant Shard rerolls a unique's rolled bonuses within
 // their ranges (uniques.txt), each keeping the higher of its old and new value, and a Socket Shard opens another card
 // slot in a unique or set item. A Corruption Shard takes to anything.
 L_Special:
-	.@kind$ = .@base < 62000 ? "unique" : (.@base < 63000 ? "set item" : "fused item");
+	.@kind$ = .@base < 62000 ? "unique" : (.@base < 63000 ? "set item" : (.@base < 64000 ? "fused item" : "mythic"));
 	.@rolled = .@base < 62000 && getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base) != "";
 	.@socket = callfunc("F_NextSocket", .@item) != 0;
 	mes "[Artisan]";
@@ -407,6 +407,13 @@ OnInit:
 	end;
 }
 
+// callfunc("F_FixedPower", <item ID>): whether the item's power is set, so shards and Essences don't add bonuses to
+// it and fusion won't take it: uniques (61000-61999), set items (62000-62999), fused items (63000-63999) and mythics
+// (66000-66999).
+function	script	F_FixedPower	{
+	return (getarg(0) >= 61000 && getarg(0) < 64000) || (getarg(0) >= 66000 && getarg(0) < 67000);
+}
+
 // callfunc("F_IsCorrupted", <option ID in an item's fifth slot>): whether the item is corrupted (F_Corrupt).
 function	script	F_IsCorrupted	{
 	return getarg(0) >= 245 && getarg(0) <= 256;
@@ -428,8 +435,8 @@ function	script	F_Corrupt	{
 		.@value[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
 	}
 	.@count = getarraysize(.@id);
-	if (.@item >= 61000 && .@item < 64000) {
-		// Uniques, set items and fused items by the level they drop from; fused items never drop, so tier 4.
+	if (callfunc("F_FixedPower", .@item)) {
+		// Uniques and set items by the level they drop from; fused items and mythics are tier 4.
 		.@tier = 4;
 		.@level = 999;
 		.@uniques = getarraysize(getvariableofnpc(.Uniques, "Loot"));
@@ -825,9 +832,9 @@ L_Set:
 	.@slot = .@slots[.@pick];
 	.@item = getequipid(.@slot);
 	.@base = originalitem(.@item);
-	if (.@base >= 61000 && .@base < 64000) {
+	if (callfunc("F_FixedPower", .@base)) {
 		mes "[Artisan]";
-		mes "Uniques, set items and fused items have fixed power. An Essence won't take to them.";
+		mes "Uniques, set items, fused items and mythics have fixed power. An Essence won't take to them.";
 		close;
 	}
 	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {

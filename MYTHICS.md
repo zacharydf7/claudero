@@ -1,0 +1,51 @@
+# Mythics
+
+A mythic is a class's chase item: one weapon built around one iconic skill, strong enough to change how that build
+plays and to carry it into content made to be hard. Mythics are rarer and stronger than any unique, and each new one
+is measured against the ones before it, starting with Last Rite. The standards below keep them comparable; change them
+here first when a mythic shows they're wrong.
+
+## Standards
+
+- **One skill, one class.** Each mythic is built around one iconic skill of a transcendent class and goes on that
+  class's own weapon (a katar for Soul Destroyer). Only that class can use it, but it can be traded, so a drop is
+  never wasted on the wrong character.
+- **Fixed lines.** A mythic has no random rolls: every copy is the same, so players know what they're chasing. Like a
+  unique, it takes more card slots from the Socket Shard; its socketed copies come with its drop sources.
+- **Power.** It raises the build's sustained output with the skill by about 10 to 20 times over the same character
+  without it: damage a second for an attack skill, healing or protection a second for a support skill. Measure it on a
+  level 99 transcendent character with ordinary stats for the build, the skill at its highest level, no buffs.
+- **What it's made of:**
+  - the skill's own effect at least doubled (damage +100%, or healing +100%);
+  - the skill's limit cut by about three-quarters: after-cast delay, cast time, cooldown or SP, whichever holds the
+    build back;
+  - +20 to each of the two stats the skill grows from;
+  - up to three signatures that change how the skill plays: one that keeps a chain going (on kills), one that repeats
+    or spreads it, and one that changes its formula. Signatures can need engine changes.
+- **Outside the caps.** Unique tiers and power-score caps don't apply. Content past Act 4 may assume a player with a
+  mythic, and the hardest custom content can be built around them.
+- **Rarity.** Mythics drop only from the hardest content and are far rarer than a Tier 4 unique (which drops about
+  once in 100,000 kills). Every mythic drop comes from one shared roll per kill, so adding mythics doesn't make each
+  kill more likely to drop one. They aren't sold anywhere. Mythics launch in groups: until several are ready, they
+  have no drop source.
+- **Refining** grows a mythic's damage bonus and stats by 10% a level, like other custom gear, but never its
+  signatures (src/map/script.cpp, script_refine_scaled).
+- **Look.** A mythic's description starts with "Mythic" in its own color (crimson, ^C0143C). Once mythics drop,
+  finding one is announced to the whole server in that color.
+- **Where they live.** IDs 66000-66999 in db/import/item_db.yml and client-patch/SystemEN/itemInfo_C.lua, written by
+  hand. Crafting treats them like uniques (F_FixedPower in npc/custom/crafting.txt): shards and Essences add no
+  bonuses, and fusion won't take them. The signatures are item bonuses any mythic can reuse: bSkillReap, bSkillEcho
+  (for single-target skills: it repeats each hit) and a formula change of its own, such as bBreakerWill.
+
+## Last Rite (Assassin Cross, Soul Destroyer)
+
+A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross only. No drop source yet.
+
+- Soul Destroyer damage +100% (both its weapon part and its INT part).
+- Soul Destroyer after-cast delay -2.1 seconds, -75% at Lv 10 (bSkillDelay).
+- STR +20, INT +20.
+- **Reaping** (bSkillReap): a Soul Destroyer kill makes the next Soul Destroyer within 5 seconds cast instantly, with no
+  SP cost and no after-cast delay. One charge at a time.
+- **Soul Echo** (bSkillEcho): each Soul Destroyer has a 50% chance to strike its target again at once. An echo can't
+  echo, but its kills count for Reaping.
+- **Unbroken Will** (bBreakerWill): Soul Destroyer's INT part always rolls its highest base (999) and adds STR to INT.

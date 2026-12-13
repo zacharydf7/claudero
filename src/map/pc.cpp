@@ -4319,6 +4319,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.hp_leech += val;
 			break;
+		case SP_BREAKER_WILL: // bonus bBreakerWill,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.breaker_will += val;
+			break;
 		case SP_BREAK_WEAPON_RATE:
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.break_weapon_rate+=val;
@@ -4997,6 +5001,26 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		}
 
 		pc_bonus_itembonus(sd->skilldelay, type2, val, false);
+		break;
+	case SP_SKILL_ECHO: // bonus2 bSkillEcho,sk,n;
+		if (sd->state.lr_flag == LR_FLAG_ARROW)
+			break;
+		if (sd->skillecho.size() == MAX_PC_BONUS) {
+			ShowWarning("pc_bonus2: SP_SKILL_ECHO: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			break;
+		}
+
+		pc_bonus_itembonus(sd->skillecho, type2, val, false);
+		break;
+	case SP_SKILL_REAP: // bonus2 bSkillReap,sk,t;
+		if (sd->state.lr_flag == LR_FLAG_ARROW)
+			break;
+		if (sd->skillreap.size() == MAX_PC_BONUS) {
+			ShowWarning("pc_bonus2: SP_SKILL_REAP: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			break;
+		}
+
+		pc_bonus_itembonus(sd->skillreap, type2, val, false);
 		break;
 	case SP_SKILL_COOLDOWN: // bonus2 bSkillCooldown,sk,t;
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
@@ -9724,6 +9748,33 @@ int32 pc_skillatk_bonus(map_session_data *sd, uint16 skill_id)
 	}
 
 	return bonus;
+}
+
+/// The value a list such as bSkillEcho's or bSkillReap's gives the skill, or 0 when it doesn't name the skill.
+int32 pc_skill_bonus(const std::vector<s_item_bonus> &bonuses, uint16 skill_id)
+{
+	for (const auto &it : bonuses) {
+		if (it.id == skill_id)
+			return it.val;
+	}
+
+	return 0;
+}
+
+/// Whether a reaping charge (bSkillReap) makes this cast of the skill instant, free and without delay. The charge
+/// only works while the gear that gave it is still worn.
+bool pc_reaping(const map_session_data &sd, uint16 skill_id)
+{
+	return sd.reap.skill_id == skill_id && DIFF_TICK(sd.reap.until, gettick()) > 0
+		&& pc_skill_bonus(sd.skillreap, skill_id) > 0;
+}
+
+/// Ends the reaping charge when this cast of the skill used it. Called once the cast's SP and delay are settled and
+/// before it hits, so a kill with it readies the next.
+void pc_spend_reaping(map_session_data &sd, uint16 skill_id)
+{
+	if (pc_reaping(sd, skill_id))
+		sd.reap.until = 0;
 }
 
 int32 pc_sub_skillatk_bonus(map_session_data *sd, uint16 skill_id)

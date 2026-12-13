@@ -861,6 +861,9 @@
 	export_constant2("bWeaponSubSize", SP_WEAPON_SUBSIZE);
 	export_constant2("bNonCritAtkRate", SP_NON_CRIT_ATK_RATE);
 	export_constant2("bHPLeech", SP_HP_LEECH);
+	export_constant2("bSkillEcho", SP_SKILL_ECHO);
+	export_constant2("bSkillReap", SP_SKILL_REAP);
+	export_constant2("bBreakerWill", SP_BREAKER_WILL);
 
 	/* equip indices */
 	export_constant(EQI_COMPOUND_ON);

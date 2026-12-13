@@ -617,7 +617,13 @@ public:
 	std::vector<s_addeffect> addeff, addeff_atked;
 	std::vector<s_addeffectonskill> addeff_onskill;
 	std::vector<s_item_bonus> skillatk, skillusesprate, skillusesp, skillheal, skillheal2, skillblown, skillcastrate, skillfixcastrate, subskill, skillcooldown, skillfixcast,
-		skillvarcast, skilldelay, itemhealrate, add_def, add_mdef, add_mdmg, reseff, itemgrouphealrate, itemsphealrate, itemgroupsphealrate;
+		skillvarcast, skilldelay, itemhealrate, add_def, add_mdef, add_mdmg, reseff, itemgrouphealrate, itemsphealrate, itemgroupsphealrate,
+		skillecho, skillreap;
+	// A reaping charge (bSkillReap): until when the next cast of the skill is instant, free and without delay.
+	struct s_reap {
+		uint16 skill_id = 0;
+		t_tick until = 0;
+	} reap;
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
 	std::vector<s_vanish_bonus> sp_vanish, hp_vanish;
@@ -685,6 +691,7 @@ public:
 		int16 weapon_atk_rate, weapon_matk_rate;
 		int32 skill_ratio;
 		int32 hp_leech; // bHPLeech: percent of the damage dealt by weapon attacks and spells healed as HP
+		int32 breaker_will; // bBreakerWill: Soul Destroyer's INT part always rolls its highest and adds STR to INT
 	} bonus;
 	// zeroed vars end here.
 
@@ -1562,6 +1569,9 @@ void pc_check_available_item(map_session_data *sd, uint8 type);
 int32 pc_useitem(map_session_data*,int32);
 
 int32 pc_skillatk_bonus(map_session_data *sd, uint16 skill_id);
+int32 pc_skill_bonus(const std::vector<s_item_bonus> &bonuses, uint16 skill_id);
+bool pc_reaping(const map_session_data &sd, uint16 skill_id);
+void pc_spend_reaping(map_session_data &sd, uint16 skill_id);
 int32 pc_sub_skillatk_bonus(map_session_data *sd, uint16 skill_id);
 int32 pc_skillheal_bonus(map_session_data *sd, uint16 skill_id);
 int32 pc_skillheal2_bonus(map_session_data *sd, uint16 skill_id);

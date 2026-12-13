@@ -1682,6 +1682,16 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	}
 
 	status->hp = 0;
+	// A kill with a skill that reaps (bSkillReap) readies an instant, free cast of it.
+	if (src != nullptr && src->type == BL_PC && skill_id != 0) {
+		map_session_data *ssd = reinterpret_cast<map_session_data *>(src);
+
+		if (int32 duration = pc_skill_bonus(ssd->skillreap, skill_id); duration > 0) {
+			ssd->reap.skill_id = skill_id;
+			ssd->reap.until = gettick() + duration;
+			clif_specialeffect(src, EF_BLOODDRAIN, AREA);
+		}
+	}
 	/** [Skotlex]
 	* NOTE: These dead functions should return:
 	* 0: Death cancelled, auto-revived.
@@ -3922,6 +3932,8 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 	sd->subele2.clear();
 	sd->subrace3.clear();
 	sd->skilldelay.clear();
+	sd->skillecho.clear();
+	sd->skillreap.clear();
 	sd->sp_vanish.clear();
 	sd->hp_vanish.clear();
 	sd->itemsphealrate.clear();

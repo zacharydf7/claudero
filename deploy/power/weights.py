@@ -21,6 +21,8 @@ BONUS = {
     'bLongHPGainValue': 0.5, 'bLongSPGainValue': 1, 'bHPDrainValue': 1, 'bSPDrainValue': 2,
     'bHPLeech': 10, 'bAtkRange': 10, 'bIntravision': 5, 'bDoubleRate': 2, 'bPerfectHitRate': 1, 'bNoRegen': -20,
     'bBreakArmorRate': 0.01, 'bBreakWeaponRate': 0.01, 'bNoSizeFix': 40, 'bNoWalkDelay': 10,
+    # A mythic's formula change (MYTHICS.md) counts as much as one mechanic (DEFAULT_MECHANIC).
+    'bBreakerWill': 20,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

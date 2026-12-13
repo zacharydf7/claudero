@@ -10278,6 +10278,18 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	-- Mythics (MYTHICS.md).
+	[66001] = {
+		unidentifiedDisplayName = "Mythic Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^C0143Cmythic^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Last Rite",
+		identifiedResourceName = "자마다르",
+		identifiedDescriptionName = { "^C0143CMythic^000000", "Every soul it takes makes room for the next.", "^C47A00Soul Destroyer damage +100%^000000", "^C47A00Soul Destroyer after-cast delay -2.1 seconds (-75% at Lv 10)^000000", "^C47A00STR +20, INT +20^000000", "^C47A00Reaping: a Soul Destroyer kill makes your next Soul Destroyer within 5 seconds cast instantly, with no SP cost and no after-cast delay^000000", "^C47A00Soul Echo: each Soul Destroyer has a 50% chance to strike its target again at once^000000", "^C47A00Unbroken Will: Soul Destroyer's INT-based damage always rolls its highest and counts your STR on top of your INT^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 200^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 90^000000", "Jobs:^6666CC Assassin Cross^000000" },
+		slotCount = 0,
+		ClassNum = 16,
+		costume = false
+	},
 	-- Socketed uniques and set items, written by deploy/sockets/build.py.
 	[680011] = {
 		unidentifiedDisplayName = "Unique Shoes",
