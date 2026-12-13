@@ -430,8 +430,119 @@ OnNPCKillEvent:
 	}
 	// Gilded Carapace
 	if (isequipped(61258)) {
+		if (rand(100) < 20)
+			Zeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);
+	}
+	// Myrrh-Soaked Biretta
+	if (isequipped(61260)) {
+		if (rand(100) < 15) {
+			.@n = callfunc("F_UniqueAllies", 7, .@ally);
+			for (.@i = 0; .@i < .@n; .@i++)
+				percentheal 3, 0, .@ally[.@i];
+		}
+	}
+	// Gravecloth Coat
+	if (isequipped(61266)) {
+		if (rand(100) < 15)
+			percentheal 5, 0;
+	}
+	// Shellback Buckler
+	if (isequipped(61267)) {
 		if (rand(100) < 10)
-			Zeny += rand(100, 300);
+			bonus_script "{ bonus bDef,15; }", 5, 1|8|1024, 1;
+	}
+	// Hornet-Wing Muffler
+	if (isequipped(61268)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus bAspdRate,10; bonus bFlee,10; }", 5, 1|8|1024, 1;
+	}
+	// Strider's Shoes
+	if (isequipped(61269)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;
+	}
+	// Cricket-Song Circlet
+	if (isequipped(61272)) {
+		if (rand(100) < 15) {
+			.@n = callfunc("F_UniqueAllies", 7, .@ally);
+			for (.@i = 0; .@i < .@n; .@i++)
+				percentheal 0, 3, .@ally[.@i];
+		}
+	}
+	// Rolled-Shell Guard
+	if (isequipped(61274)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus bLongAtkDef,20; }", 5, 1|8|1024, 1;
+	}
+	// Skyscale Muffler
+	if (isequipped(61284)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus bFlee,20; bonus bSpeedAddRate,15; }", 5, 1|8|1024, 1;
+	}
+	// Toadskin Sandals
+	if (isequipped(61288)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueAreaCast", "AL_DECAGI", 5, .@x, .@y, 5, 3, killedgid;
+	}
+	// Crabshell Buckler
+	if (isequipped(61289)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus bShortWeaponDamageReturn,10; }", 5, 1|8|1024, 1;
+	}
+	// Date Thief's Hood
+	if (isequipped(61291)) {
+		if (rand(100) < 20)
+			Zeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);
+	}
+	// Miasma Mask
+	if (isequipped(61292)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueAreaCast", "TF_POISON", 5, .@x, .@y, 5, 3, killedgid;
+	}
+	// Bullfrog Hide
+	if (isequipped(61293)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 5, .@x, .@y, 5, 3, killedgid;
+	}
+	// Obelisk Brooch
+	if (isequipped(61297)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueAreaCast", "MG_STONECURSE", 5, .@x, .@y, 5, 3, killedgid;
+	}
+	// Charger's Horseshoes
+	if (isequipped(61298)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bSpeedAddRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;
+	}
+	// Pharaoh's Diadem
+	if (isequipped(61301)) {
+		if (rand(100) < 10)
+			callfunc "F_UniqueAreaCast", "MG_NAPALMBEAT", 5, .@x, .@y, 5, 3, killedgid;
+	}
+	// Hound-Hide Boots
+	if (isequipped(61303)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bAtkRate,10; }", 6, 1|8|1024, 1;
+	}
+	// Ashscale Guard
+	if (isequipped(61305)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus2 bSubRace,RC_All,15; }", 5, 1|8|1024, 1;
+	}
+	// Sentinel's Gilded Mail
+	if (isequipped(61309)) {
+		if (rand(100) < 10)
+			bonus_script "{ bonus bDef,15; bonus bMdef,10; }", 5, 1|8|1024, 1;
+	}
+	// Royal Funeral Beads
+	if (isequipped(61310)) {
+		if (rand(100) < 10)
+			percentheal 5, 5;
+	}
+	// Snapjaw Knuckles
+	if (isequipped(61311)) {
+		if (rand(100) < 1)
+			makeitem 603, 1, .@map$, .@x, .@y;
 	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {

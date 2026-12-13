@@ -12587,7 +12587,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12649,7 +12649,7 @@ Body:
     Script: |
       bonus bInt,2;
       bonus bAllStats,3;
-      bonus3 bAutoSpell,"WZ_METEOR",3,30;
+      bonus3 bAutoSpell,"WZ_METEOR",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14439,7 +14439,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bMaxHP,200;
       bonus2 bSubEle,Ele_Earth,10;
-      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14462,7 +14462,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14489,10 +14489,11 @@ Body:
     Script: |
       bonus bDex,1;
       bonus bStr,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
       bonus bCritAtkRate,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,12;
+      autobonus "{ bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14517,7 +14518,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bFlee,3;
       bonus2 bSubEle,Ele_Fire,10;
-      autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+      autobonus2 "{ bonus bAtkRate,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14569,7 +14570,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14596,7 +14597,7 @@ Body:
     Script: |
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus bHealPower,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14634,7 +14635,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Dark,10;
-      autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14658,9 +14659,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bVit,1; bonus bInt,1;
-      bonus2 bSubRace,RC_Demon,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,1;
+      autobonus2 "{ bonus bFlee,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14694,7 +14696,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bMatkRate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14727,9 +14730,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14765,7 +14769,7 @@ Body:
     Script: |
       bonus bStr,1; bonus bDex,1; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus3 bAutoSpell,"SM_MAGNUM",3,50;
+      bonus3 bAutoSpell,"SM_MAGNUM",5,100;
       bonus bAtkRate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14855,7 +14859,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Wind,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14881,7 +14885,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bSubRace,RC_Brute,10; bonus2 bSubRace,RC_Insect,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14907,9 +14911,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Plant,10;
       bonus bCritAtkRate,10;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAspdRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14932,8 +14937,9 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,1; bonus bDex,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus bCritAtkRate,10;
+      autobonus "{ bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -14997,7 +15003,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
-      autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+      autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15043,6 +15049,7 @@ Body:
       bonus2 bSubEle,Ele_Wind,10;
       bonus bHit,10;
       bonus bMaxHPrate,5;
+      autobonus "{ bonus bAspdRate,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15065,6 +15072,8 @@ Body:
       bonus2 bResEff,Eff_Blind,10000;
       bonus2 bMagicAtkEle,Ele_Fire,10;
       bonus bMaxHPrate,9;
+      bonus2 bAddEffWhenHit,Eff_Blind,1000;
+      autobonus "{ bonus bUseSPrate,-25; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15106,9 +15115,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15136,7 +15146,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
       bonus2 bAddEle,Ele_Earth,10;
-      bonus3 bAutoSpell,"KN_PIERCE",5,50;
+      bonus3 bAutoSpell,"KN_PIERCE",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15174,6 +15184,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15194,8 +15206,9 @@ Body:
       bonus bMaxSP,10;
       bonus bVit,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Poison,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,3;
+      bonus2 bHPDrainRate,80,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15220,8 +15233,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,14;
+      autobonus2 "{ bonus bFlee,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15244,9 +15258,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bAgi,1; bonus bDex,2;
-      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Brute,5; bonus2 bAddRace,RC_Insect,5;
       bonus bAspdRate,3;
       bonus bAllStats,1;
+      autobonus "{ bonus bAspdRate,10; bonus bSpeedRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15278,6 +15293,8 @@ Body:
       bonus bLongAtkRate,5;
       bonus2 bAddEle,Ele_Wind,10;
       bonus bAtkRate,12;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      bonus3 bAutoSpell,"AC_SHOWER",5,200;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15326,9 +15343,10 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,2; bonus bAgi,2;
-      bonus2 bAddRace,RC_Brute,10;
-      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,1;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15353,7 +15371,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15383,6 +15401,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15467,6 +15486,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus bMaxSPrate,5;
       bonus bAllStats,3;
+      autobonus2 "{ bonus bFlee2,20; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15487,7 +15507,7 @@ Body:
     Script: |
       bonus bLuk,2; bonus bFlee2,2;
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bMaxHPrate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15509,8 +15529,9 @@ Body:
     Script: |
       bonus bInt,1; bonus bVit,1;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bMaxHPrate,23;
+      bonus2 bAddEffWhenHit,Eff_Poison,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15531,7 +15552,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15559,8 +15580,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Fish,10;
-      bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;
+      bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15584,9 +15605,10 @@ Body:
     Script: |
       bonus bDex,2;
       bonus bStr,2; bonus bMaxHP,150;
-      bonus2 bAddRace,RC_Undead,10;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,3;
+      autobonus "{ bonus bAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15616,8 +15638,10 @@ Body:
     Script: |
       bonus bDex,2; bonus bBaseAtk,10;
       bonus bLongAtkRate,5;
-      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Curse,1000;
+      autobonus "{ bonus bLongAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15693,9 +15717,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15730,7 +15755,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,3; bonus bMaxSP,100;
       bonus2 bMagicAtkEle,Ele_Ghost,10;
-      bonus3 bAddEff,Eff_Curse,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
+      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15757,8 +15783,9 @@ Body:
       bonus bInt,2;
       bonus bInt,2; bonus bVit,2;
       bonus2 bSubEle,Ele_Dark,10;
-      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
+      bonus2 bAddEffWhenHit,Eff_Curse,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15783,8 +15810,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15846,8 +15874,9 @@ Body:
       bonus bInt,2;
       bonus bInt,1; bonus bMaxSP,80;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Blind,1000,ATF_MAGIC;
       bonus bAllStats,3;
+      autobonus "{ bonus bCastrate,-20; bonus2 bMagicAtkEle,Ele_Fire,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15895,7 +15924,7 @@ Body:
     Script: |
       bonus bMaxHPrate,5; bonus bMdef,3;
       bonus2 bSubEle,Ele_Fire,20;
-      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15922,8 +15951,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -15947,8 +15976,9 @@ Body:
       bonus bMdef,3;
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Sleep,1000,ATF_MAGIC;
       bonus bMaxHPrate,10;
+      autobonus "{ bonus bCastrate,-20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15979,7 +16009,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -16004,7 +16034,7 @@ Body:
       bonus bMdef,5;
       bonus bLuk,2;
       bonus bMaxHPrate,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus2 bResEff,Eff_Curse,10000;
       bonus bAllStats,1;
     OnEquipScript: |
@@ -16032,7 +16062,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36646,7 +36676,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36672,7 +36702,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36814,7 +36844,7 @@ Body:
     Script: |
       bonus bInt,2;
       bonus bAllStats,3;
-      bonus3 bAutoSpell,"WZ_METEOR",3,30;
+      bonus3 bAutoSpell,"WZ_METEOR",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36842,7 +36872,7 @@ Body:
     Script: |
       bonus bInt,2;
       bonus bAllStats,3;
-      bonus3 bAutoSpell,"WZ_METEOR",3,30;
+      bonus3 bAutoSpell,"WZ_METEOR",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -40799,7 +40829,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bMaxHP,200;
       bonus2 bSubEle,Ele_Earth,10;
-      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -40827,7 +40857,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bMaxHP,200;
       bonus2 bSubEle,Ele_Earth,10;
-      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -40852,7 +40882,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -40877,7 +40907,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -40902,7 +40932,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -40930,10 +40960,11 @@ Body:
     Script: |
       bonus bDex,1;
       bonus bStr,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
       bonus bCritAtkRate,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,12;
+      autobonus "{ bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -40960,10 +40991,11 @@ Body:
     Script: |
       bonus bDex,1;
       bonus bStr,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
       bonus bCritAtkRate,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,12;
+      autobonus "{ bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -40990,7 +41022,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bFlee,3;
       bonus2 bSubEle,Ele_Fire,10;
-      autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+      autobonus2 "{ bonus bAtkRate,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41018,7 +41050,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bFlee,3;
       bonus2 bSubEle,Ele_Fire,10;
-      autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+      autobonus2 "{ bonus bAtkRate,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41073,7 +41105,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41107,7 +41139,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41141,7 +41173,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41170,7 +41202,7 @@ Body:
     Script: |
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus bHealPower,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41199,7 +41231,7 @@ Body:
     Script: |
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus bHealPower,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41239,7 +41271,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Dark,10;
-      autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41279,7 +41311,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Dark,10;
-      autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41305,9 +41337,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bVit,1; bonus bInt,1;
-      bonus2 bSubRace,RC_Demon,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,1;
+      autobonus2 "{ bonus bFlee,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41332,9 +41365,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bVit,1; bonus bInt,1;
-      bonus2 bSubRace,RC_Demon,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,1;
+      autobonus2 "{ bonus bFlee,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41369,7 +41403,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bMatkRate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41404,7 +41439,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bMatkRate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41438,9 +41474,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41474,9 +41511,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41510,9 +41548,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41712,7 +41751,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Wind,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41740,7 +41779,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Wind,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41768,7 +41807,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bSubRace,RC_Brute,10; bonus2 bSubRace,RC_Insect,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41796,7 +41835,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bSubRace,RC_Brute,10; bonus2 bSubRace,RC_Insect,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -41823,9 +41862,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Plant,10;
       bonus bCritAtkRate,10;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAspdRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41851,9 +41891,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Plant,10;
       bonus bCritAtkRate,10;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAspdRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41878,8 +41919,9 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,1; bonus bDex,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus bCritAtkRate,10;
+      autobonus "{ bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -41904,8 +41946,9 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,1; bonus bDex,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus bCritAtkRate,10;
+      autobonus "{ bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42006,7 +42049,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
-      autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+      autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42041,7 +42084,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
-      autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+      autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42141,6 +42184,7 @@ Body:
       bonus2 bSubEle,Ele_Wind,10;
       bonus bHit,10;
       bonus bMaxHPrate,5;
+      autobonus "{ bonus bAspdRate,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42165,6 +42209,7 @@ Body:
       bonus2 bSubEle,Ele_Wind,10;
       bonus bHit,10;
       bonus bMaxHPrate,5;
+      autobonus "{ bonus bAspdRate,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42189,6 +42234,8 @@ Body:
       bonus2 bResEff,Eff_Blind,10000;
       bonus2 bMagicAtkEle,Ele_Fire,10;
       bonus bMaxHPrate,9;
+      bonus2 bAddEffWhenHit,Eff_Blind,1000;
+      autobonus "{ bonus bUseSPrate,-25; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42213,6 +42260,8 @@ Body:
       bonus2 bResEff,Eff_Blind,10000;
       bonus2 bMagicAtkEle,Ele_Fire,10;
       bonus bMaxHPrate,9;
+      bonus2 bAddEffWhenHit,Eff_Blind,1000;
+      autobonus "{ bonus bUseSPrate,-25; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42255,9 +42304,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42300,9 +42350,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42345,9 +42396,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42376,7 +42428,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
       bonus2 bAddEle,Ele_Earth,10;
-      bonus3 bAutoSpell,"KN_PIERCE",5,50;
+      bonus3 bAutoSpell,"KN_PIERCE",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -42416,6 +42468,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42454,6 +42508,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42492,6 +42548,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42513,8 +42571,9 @@ Body:
       bonus bMaxSP,10;
       bonus bVit,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Poison,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,3;
+      bonus2 bHPDrainRate,80,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42541,8 +42600,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,14;
+      autobonus2 "{ bonus bFlee,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42569,8 +42629,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,14;
+      autobonus2 "{ bonus bFlee,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42595,9 +42656,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bAgi,1; bonus bDex,2;
-      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Brute,5; bonus2 bAddRace,RC_Insect,5;
       bonus bAspdRate,3;
       bonus bAllStats,1;
+      autobonus "{ bonus bAspdRate,10; bonus bSpeedRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42622,9 +42684,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bAgi,1; bonus bDex,2;
-      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Brute,5; bonus2 bAddRace,RC_Insect,5;
       bonus bAspdRate,3;
       bonus bAllStats,1;
+      autobonus "{ bonus bAspdRate,10; bonus bSpeedRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42657,6 +42720,8 @@ Body:
       bonus bLongAtkRate,5;
       bonus2 bAddEle,Ele_Wind,10;
       bonus bAtkRate,12;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      bonus3 bAutoSpell,"AC_SHOWER",5,200;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42737,9 +42802,10 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,2; bonus bAgi,2;
-      bonus2 bAddRace,RC_Brute,10;
-      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,1;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42764,9 +42830,10 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,2; bonus bAgi,2;
-      bonus2 bAddRace,RC_Brute,10;
-      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,1;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42793,7 +42860,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -42821,7 +42888,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -42849,7 +42916,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -42881,6 +42948,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -42911,6 +42979,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43103,6 +43172,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus bMaxSPrate,5;
       bonus bAllStats,3;
+      autobonus2 "{ bonus bFlee2,20; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43130,6 +43200,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus bMaxSPrate,5;
       bonus bAllStats,3;
+      autobonus2 "{ bonus bFlee2,20; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43152,7 +43223,7 @@ Body:
     Script: |
       bonus bLuk,2; bonus bFlee2,2;
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bMaxHPrate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43176,7 +43247,7 @@ Body:
     Script: |
       bonus bLuk,2; bonus bFlee2,2;
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bMaxHPrate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43200,8 +43271,9 @@ Body:
     Script: |
       bonus bInt,1; bonus bVit,1;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bMaxHPrate,23;
+      bonus2 bAddEffWhenHit,Eff_Poison,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43224,8 +43296,9 @@ Body:
     Script: |
       bonus bInt,1; bonus bVit,1;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bMaxHPrate,23;
+      bonus2 bAddEffWhenHit,Eff_Poison,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43248,7 +43321,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43272,7 +43345,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43296,7 +43369,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43325,8 +43398,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Fish,10;
-      bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;
+      bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43355,8 +43428,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Fish,10;
-      bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;
+      bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -43382,9 +43455,10 @@ Body:
     Script: |
       bonus bDex,2;
       bonus bStr,2; bonus bMaxHP,150;
-      bonus2 bAddRace,RC_Undead,10;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,3;
+      autobonus "{ bonus bAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43409,9 +43483,10 @@ Body:
     Script: |
       bonus bDex,2;
       bonus bStr,2; bonus bMaxHP,150;
-      bonus2 bAddRace,RC_Undead,10;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,3;
+      autobonus "{ bonus bAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43442,8 +43517,10 @@ Body:
     Script: |
       bonus bDex,2; bonus bBaseAtk,10;
       bonus bLongAtkRate,5;
-      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Curse,1000;
+      autobonus "{ bonus bLongAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43580,9 +43657,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43609,9 +43687,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43638,9 +43717,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43667,9 +43747,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43705,7 +43786,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,3; bonus bMaxSP,100;
       bonus2 bMagicAtkEle,Ele_Ghost,10;
-      bonus3 bAddEff,Eff_Curse,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
+      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43734,8 +43816,9 @@ Body:
       bonus bInt,2;
       bonus bInt,2; bonus bVit,2;
       bonus2 bSubEle,Ele_Dark,10;
-      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
+      bonus2 bAddEffWhenHit,Eff_Curse,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43764,8 +43847,9 @@ Body:
       bonus bInt,2;
       bonus bInt,2; bonus bVit,2;
       bonus2 bSubEle,Ele_Dark,10;
-      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
+      bonus2 bAddEffWhenHit,Eff_Curse,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43792,8 +43876,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43820,8 +43905,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43848,8 +43934,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43876,8 +43963,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43983,8 +44071,9 @@ Body:
       bonus bInt,2;
       bonus bInt,1; bonus bMaxSP,80;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Blind,1000,ATF_MAGIC;
       bonus bAllStats,3;
+      autobonus "{ bonus bCastrate,-20; bonus2 bMagicAtkEle,Ele_Fire,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -44010,8 +44099,9 @@ Body:
       bonus bInt,2;
       bonus bInt,1; bonus bMaxSP,80;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Blind,1000,ATF_MAGIC;
       bonus bAllStats,3;
+      autobonus "{ bonus bCastrate,-20; bonus2 bMagicAtkEle,Ele_Fire,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -44113,7 +44203,7 @@ Body:
     Script: |
       bonus bMaxHPrate,5; bonus bMdef,3;
       bonus2 bSubEle,Ele_Fire,20;
-      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44141,7 +44231,7 @@ Body:
     Script: |
       bonus bMaxHPrate,5; bonus bMdef,3;
       bonus2 bSubEle,Ele_Fire,20;
-      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44170,8 +44260,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44200,8 +44290,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44230,8 +44320,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44260,8 +44350,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44287,8 +44377,9 @@ Body:
       bonus bMdef,3;
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Sleep,1000,ATF_MAGIC;
       bonus bMaxHPrate,10;
+      autobonus "{ bonus bCastrate,-20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -44313,8 +44404,9 @@ Body:
       bonus bMdef,3;
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Sleep,1000,ATF_MAGIC;
       bonus bMaxHPrate,10;
+      autobonus "{ bonus bCastrate,-20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -44347,7 +44439,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44381,7 +44473,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44415,7 +44507,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44442,7 +44534,7 @@ Body:
       bonus bMdef,5;
       bonus bLuk,2;
       bonus bMaxHPrate,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus2 bResEff,Eff_Curse,10000;
       bonus bAllStats,1;
     OnEquipScript: |
@@ -44470,7 +44562,7 @@ Body:
       bonus bMdef,5;
       bonus bLuk,2;
       bonus bMaxHPrate,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus2 bResEff,Eff_Curse,10000;
       bonus bAllStats,1;
     OnEquipScript: |
@@ -44500,7 +44592,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44529,7 +44621,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44558,7 +44650,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -44587,7 +44679,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -69080,7 +69172,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69107,7 +69199,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bMaxHPrate,8;
-      bonus2 bSubRace,RC_Undead,15;
+      bonus2 bSubRace,RC_Undead,15; bonus2 bSubRace,RC_Demon,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69253,7 +69345,7 @@ Body:
     Script: |
       bonus bInt,2;
       bonus bAllStats,3;
-      bonus3 bAutoSpell,"WZ_METEOR",3,30;
+      bonus3 bAutoSpell,"WZ_METEOR",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69282,7 +69374,7 @@ Body:
     Script: |
       bonus bInt,2;
       bonus bAllStats,3;
-      bonus3 bAutoSpell,"WZ_METEOR",3,30;
+      bonus3 bAutoSpell,"WZ_METEOR",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73369,7 +73461,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bMaxHP,200;
       bonus2 bSubEle,Ele_Earth,10;
-      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73398,7 +73490,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bMaxHP,200;
       bonus2 bSubEle,Ele_Earth,10;
-      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; bonus bFlee,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73424,7 +73516,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73450,7 +73542,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73476,7 +73568,7 @@ Body:
     Script: |
       bonus bVit,1; bonus bDef,2;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus3 bAutoSpellWhenHit,"AL_HEAL",3,30;
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",5,100;
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73505,10 +73597,11 @@ Body:
     Script: |
       bonus bDex,1;
       bonus bStr,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
       bonus bCritAtkRate,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,12;
+      autobonus "{ bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73536,10 +73629,11 @@ Body:
     Script: |
       bonus bDex,1;
       bonus bStr,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
       bonus bCritAtkRate,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,12;
+      autobonus "{ bonus bCritAtkRate,20; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73567,7 +73661,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bFlee,3;
       bonus2 bSubEle,Ele_Fire,10;
-      autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+      autobonus2 "{ bonus bAtkRate,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73596,7 +73690,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bFlee,3;
       bonus2 bSubEle,Ele_Fire,10;
-      autobonus2 "{ bonus bAtkRate,15; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+      autobonus2 "{ bonus bAtkRate,15; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
       bonus bMaxHPrate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73653,7 +73747,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73688,7 +73782,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73723,7 +73817,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Wind,10;
-      autobonus2 "{ bonus bDef,20; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+      autobonus2 "{ bonus bDef,20; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73753,7 +73847,7 @@ Body:
     Script: |
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus bHealPower,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73783,7 +73877,7 @@ Body:
     Script: |
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus bHealPower,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73824,7 +73918,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Dark,10;
-      autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73865,7 +73959,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Dark,10;
-      autobonus2 "{ bonus bSpeedRate,25; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
+      autobonus2 "{ bonus bSpeedRate,25; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73892,9 +73986,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bVit,1; bonus bInt,1;
-      bonus2 bSubRace,RC_Demon,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,1;
+      autobonus2 "{ bonus bFlee,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73920,9 +74015,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bVit,1; bonus bInt,1;
-      bonus2 bSubRace,RC_Demon,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,1;
+      autobonus2 "{ bonus bFlee,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73958,7 +74054,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bMatkRate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73994,7 +74091,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bMatkRate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Demon,10;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Fire,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74029,9 +74127,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74066,9 +74165,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74103,9 +74203,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAtkRate,15; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74311,7 +74412,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Wind,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -74340,7 +74441,7 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Wind,10;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -74369,7 +74470,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bSubRace,RC_Brute,10; bonus2 bSubRace,RC_Insect,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -74398,7 +74499,7 @@ Body:
     Script: |
       bonus bAgi,1; bonus bVit,1; bonus bMaxHP,300;
       bonus2 bSubEle,Ele_Fire,10;
-      bonus2 bSubRace,RC_Brute,10;
+      bonus2 bSubRace,RC_Brute,10; bonus2 bSubRace,RC_Insect,10;
       bonus bMaxHPrate,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -74426,9 +74527,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Plant,10;
       bonus bCritAtkRate,10;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAspdRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74455,9 +74557,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Plant,10;
       bonus bCritAtkRate,10;
       bonus bAtkRate,14;
+      autobonus "{ bonus bAspdRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74483,8 +74586,9 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,1; bonus bDex,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus bCritAtkRate,10;
+      autobonus "{ bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74510,8 +74614,9 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,1; bonus bDex,1; bonus bCritical,5;
-      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;
       bonus bCritAtkRate,10;
+      autobonus "{ bonus bCritical,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74615,7 +74720,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
-      autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+      autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74651,7 +74756,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,15;
-      autobonus2 "{ bonus bAtkRate,10; }",30,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
+      autobonus2 "{ bonus bAtkRate,10; }",100,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74755,6 +74860,7 @@ Body:
       bonus2 bSubEle,Ele_Wind,10;
       bonus bHit,10;
       bonus bMaxHPrate,5;
+      autobonus "{ bonus bAspdRate,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74780,6 +74886,7 @@ Body:
       bonus2 bSubEle,Ele_Wind,10;
       bonus bHit,10;
       bonus bMaxHPrate,5;
+      autobonus "{ bonus bAspdRate,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74805,6 +74912,8 @@ Body:
       bonus2 bResEff,Eff_Blind,10000;
       bonus2 bMagicAtkEle,Ele_Fire,10;
       bonus bMaxHPrate,9;
+      bonus2 bAddEffWhenHit,Eff_Blind,1000;
+      autobonus "{ bonus bUseSPrate,-25; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74830,6 +74939,8 @@ Body:
       bonus2 bResEff,Eff_Blind,10000;
       bonus2 bMagicAtkEle,Ele_Fire,10;
       bonus bMaxHPrate,9;
+      bonus2 bAddEffWhenHit,Eff_Blind,1000;
+      autobonus "{ bonus bUseSPrate,-25; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74873,9 +74984,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74919,9 +75031,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74965,9 +75078,10 @@ Body:
     Script: |
       bonus bUnbreakableWeapon;
       bonus bAgi,2; bonus bLuk,2;
-      bonus2 bAddRace,RC_Insect,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddRace,RC_Insect,10; bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bAtkRate,20;
+      bonus3 bAutoSpell,"TF_POISON",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -74997,7 +75111,7 @@ Body:
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
       bonus2 bAddEle,Ele_Earth,10;
-      bonus3 bAutoSpell,"KN_PIERCE",5,50;
+      bonus3 bAutoSpell,"KN_PIERCE",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75038,6 +75152,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75077,6 +75193,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75116,6 +75234,8 @@ Body:
       bonus bInt,2; bonus bMdef,5;
       bonus2 bSubEle,Ele_Wind,15;
       bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
+      autobonus "{ bonus bFlee,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75138,8 +75258,9 @@ Body:
       bonus bMaxSP,10;
       bonus bVit,2; bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Poison,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAllStats,3;
+      bonus2 bHPDrainRate,80,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75167,8 +75288,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,14;
+      autobonus2 "{ bonus bFlee,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75196,8 +75318,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bFlee,5;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,14;
+      autobonus2 "{ bonus bFlee,20; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75223,9 +75346,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bAgi,1; bonus bDex,2;
-      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Brute,5; bonus2 bAddRace,RC_Insect,5;
       bonus bAspdRate,3;
       bonus bAllStats,1;
+      autobonus "{ bonus bAspdRate,10; bonus bSpeedRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75251,9 +75375,10 @@ Body:
     Script: |
       bonus bVit,2;
       bonus bAgi,1; bonus bDex,2;
-      bonus2 bAddRace,RC_Brute,5;
+      bonus2 bAddRace,RC_Brute,5; bonus2 bAddRace,RC_Insect,5;
       bonus bAspdRate,3;
       bonus bAllStats,1;
+      autobonus "{ bonus bAspdRate,10; bonus bSpeedRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75287,6 +75412,8 @@ Body:
       bonus bLongAtkRate,5;
       bonus2 bAddEle,Ele_Wind,10;
       bonus bAtkRate,12;
+      bonus2 bAddEff,Eff_Bleeding,1000;
+      bonus3 bAutoSpell,"AC_SHOWER",5,200;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75370,9 +75497,10 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,2; bonus bAgi,2;
-      bonus2 bAddRace,RC_Brute,10;
-      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,1;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75398,9 +75526,10 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bStr,2; bonus bAgi,2;
-      bonus2 bAddRace,RC_Brute,10;
-      bonus2 bAddEff,Eff_Stun,500;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,1;
+      autobonus "{ bonus bAtkRate,10; bonus bCritical,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75428,7 +75557,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75457,7 +75586,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75486,7 +75615,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Wind,15;
-      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_LIGHTNINGBOLT",5,100;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75519,6 +75648,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75550,6 +75680,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75748,6 +75879,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus bMaxSPrate,5;
       bonus bAllStats,3;
+      autobonus2 "{ bonus bFlee2,20; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75776,6 +75908,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus bMaxSPrate,5;
       bonus bAllStats,3;
+      autobonus2 "{ bonus bFlee2,20; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75799,7 +75932,7 @@ Body:
     Script: |
       bonus bLuk,2; bonus bFlee2,2;
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bMaxHPrate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75824,7 +75957,7 @@ Body:
     Script: |
       bonus bLuk,2; bonus bFlee2,2;
       bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bMaxHPrate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75849,8 +75982,9 @@ Body:
     Script: |
       bonus bInt,1; bonus bVit,1;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bMaxHPrate,23;
+      bonus2 bAddEffWhenHit,Eff_Poison,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75874,8 +76008,9 @@ Body:
     Script: |
       bonus bInt,1; bonus bVit,1;
       bonus2 bSubEle,Ele_Poison,10;
-      bonus2 bAddEff,Eff_Blind,300;
+      bonus2 bAddEff,Eff_Blind,1000;
       bonus bMaxHPrate,23;
+      bonus2 bAddEffWhenHit,Eff_Poison,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75899,7 +76034,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75924,7 +76059,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75949,7 +76084,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bMdef,3;
       bonus2 bSubEle,Ele_Water,15;
-      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -75979,8 +76114,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Fish,10;
-      bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;
+      bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76010,8 +76145,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,2; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Fish,10;
-      bonus3 bAutoSpell,"MG_FROSTDIVER",3,50;
+      bonus2 bAddRace,RC_Fish,10; bonus2 bAddRace,RC_Insect,10;
+      bonus3 bAutoSpell,"MG_FROSTDIVER",5,100;
       bonus bAtkRate,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76038,9 +76173,10 @@ Body:
     Script: |
       bonus bDex,2;
       bonus bStr,2; bonus bMaxHP,150;
-      bonus2 bAddRace,RC_Undead,10;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,3;
+      autobonus "{ bonus bAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76066,9 +76202,10 @@ Body:
     Script: |
       bonus bDex,2;
       bonus bStr,2; bonus bMaxHP,150;
-      bonus2 bAddRace,RC_Undead,10;
-      bonus2 bAddEff,Eff_Stun,300;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddEff,Eff_Stun,1000;
       bonus bAllStats,3;
+      autobonus "{ bonus bAtkRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76100,8 +76237,10 @@ Body:
     Script: |
       bonus bDex,2; bonus bBaseAtk,10;
       bonus bLongAtkRate,5;
-      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,15;
+      bonus2 bAddEff,Eff_Curse,1000;
+      autobonus "{ bonus bLongAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76243,9 +76382,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76273,9 +76413,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76303,9 +76444,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76333,9 +76475,10 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,15;
-      bonus2 bAddRace,RC_Undead,15;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bAtkRate,16;
+      bonus3 bAutoSpell,"SM_BASH",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76372,7 +76515,8 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,3; bonus bMaxSP,100;
       bonus2 bMagicAtkEle,Ele_Ghost,10;
-      bonus3 bAddEff,Eff_Curse,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
+      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76402,8 +76546,9 @@ Body:
       bonus bInt,2;
       bonus bInt,2; bonus bVit,2;
       bonus2 bSubEle,Ele_Dark,10;
-      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
+      bonus2 bAddEffWhenHit,Eff_Curse,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76433,8 +76578,9 @@ Body:
       bonus bInt,2;
       bonus bInt,2; bonus bVit,2;
       bonus2 bSubEle,Ele_Dark,10;
-      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,15;
+      bonus2 bAddEffWhenHit,Eff_Curse,1000;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76462,8 +76608,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76491,8 +76638,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76520,8 +76668,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76549,8 +76698,9 @@ Body:
     Script: |
       bonus bAgi,2; bonus bBaseAtk,10;
       bonus2 bAddEle,Ele_Fire,10;
-      bonus2 bAddEff,Eff_Poison,300;
+      bonus2 bAddEff,Eff_Poison,1000;
       bonus bAtkRate,19;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76659,8 +76809,9 @@ Body:
       bonus bInt,2;
       bonus bInt,1; bonus bMaxSP,80;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Blind,1000,ATF_MAGIC;
       bonus bAllStats,3;
+      autobonus "{ bonus bCastrate,-20; bonus2 bMagicAtkEle,Ele_Fire,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76687,8 +76838,9 @@ Body:
       bonus bInt,2;
       bonus bInt,1; bonus bMaxSP,80;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Blind,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Blind,1000,ATF_MAGIC;
       bonus bAllStats,3;
+      autobonus "{ bonus bCastrate,-20; bonus2 bMagicAtkEle,Ele_Fire,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76794,7 +76946,7 @@ Body:
     Script: |
       bonus bMaxHPrate,5; bonus bMdef,3;
       bonus2 bSubEle,Ele_Fire,20;
-      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76823,7 +76975,7 @@ Body:
     Script: |
       bonus bMaxHPrate,5; bonus bMdef,3;
       bonus2 bSubEle,Ele_Fire,20;
-      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",3,50;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBOLT",5,100;
       bonus bMaxHPrate,1;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76853,8 +77005,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76884,8 +77036,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76915,8 +77067,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76946,8 +77098,8 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bStr,3; bonus bBaseAtk,20;
-      bonus2 bAddRace,RC_Dragon,15;
-      bonus3 bAutoSpell,"MG_FIREBOLT",3,50;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Brute,15;
+      bonus3 bAutoSpell,"MG_FIREBOLT",5,100;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -76974,8 +77126,9 @@ Body:
       bonus bMdef,3;
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Sleep,1000,ATF_MAGIC;
       bonus bMaxHPrate,10;
+      autobonus "{ bonus bCastrate,-20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -77001,8 +77154,9 @@ Body:
       bonus bMdef,3;
       bonus bInt,2; bonus bMaxSPrate,5;
       bonus2 bMagicAtkEle,Ele_Fire,10;
-      bonus3 bAddEff,Eff_Sleep,500,ATF_MAGIC;
+      bonus3 bAddEff,Eff_Sleep,1000,ATF_MAGIC;
       bonus bMaxHPrate,10;
+      autobonus "{ bonus bCastrate,-20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -77036,7 +77190,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -77071,7 +77225,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -77106,7 +77260,7 @@ Body:
     Script: |
       bonus bVit,2; bonus bDef,2;
       bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;
-      bonus2 bAddEffWhenHit,Eff_Stun,500;
+      bonus2 bAddEffWhenHit,Eff_Stun,1000;
       bonus bMaxHPrate,18;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -77134,7 +77288,7 @@ Body:
       bonus bMdef,5;
       bonus bLuk,2;
       bonus bMaxHPrate,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus2 bResEff,Eff_Curse,10000;
       bonus bAllStats,1;
     OnEquipScript: |
@@ -77163,7 +77317,7 @@ Body:
       bonus bMdef,5;
       bonus bLuk,2;
       bonus bMaxHPrate,5;
-      bonus2 bSubRace,RC_Undead,10;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
       bonus2 bResEff,Eff_Curse,10000;
       bonus bAllStats,1;
     OnEquipScript: |
@@ -77194,7 +77348,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -77224,7 +77378,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -77254,7 +77408,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -77284,7 +77438,7 @@ Body:
     Script: |
       bonus bLuk,3; bonus bBaseAtk,15;
       bonus bCritical,8;
-      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Demon,10;
       bonus bAtkRate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
