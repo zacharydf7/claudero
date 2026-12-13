@@ -1001,3 +1001,8 @@ Body:
     Sprite: WHISPER_BOSS
   - Mob: A4_BARROW_KING
     Sprite: SKELETON_GENERAL
+  # The Weeping Fields' rare monsters (mob_db.yml).
+  - Mob: A4_BARGHEST
+    Sprite: DESERT_WOLF
+  - Mob: A4_MIRE_LANTERN
+    Sprite: WIND_GHOST

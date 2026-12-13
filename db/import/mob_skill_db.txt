@@ -1425,3 +1425,10 @@
 31400,Barrow King@NPC_STUNATTACK,attack,179,3,500,0,5000,yes,target,always,0,,,,,,,
 31400,Barrow King@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
 31400,Barrow King@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31023,,,,,,
+// The Weeping Fields' rare monsters (npc/custom/act4.txt).
+31401,Barghest@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31401,Barghest@NPC_CURSEATTACK,attack,181,3,1000,0,5000,yes,target,always,0,,,,,,,
+31401,Barghest@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31347,,,,,,
+31402,Will-o'-the-Mire@NPC_BLINDATTACK,attack,177,3,1000,0,5000,yes,target,always,0,,,,,,,
+31402,Will-o'-the-Mire@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31402,Will-o'-the-Mire@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31349,,,,,,

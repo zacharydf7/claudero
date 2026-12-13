@@ -1977,3 +1977,5 @@
 32144#Arcane#
 32145#Shrouded#
 32146#Barrow#
+32147#Omen#
+32148#Marshlit#

@@ -32416,4 +32416,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32147] = {
+		unidentifiedDisplayName = "Barghest Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +3", "FLEE +12", "Damage taken from Shadow attacks -15%", "Max HP +6%", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Barghest Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +3", "FLEE +12", "Damage taken from Shadow attacks -15%", "Max HP +6%", "ASPD +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32148] = {
+		unidentifiedDisplayName = "Will-o'-the-Mire Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Damage taken from Water attacks -15%", "MATK +6%", "Resistance to Blind +50%", "Max SP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Will-o'-the-Mire Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Damage taken from Water attacks -15%", "MATK +6%", "Resistance to Blind +50%", "Max SP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

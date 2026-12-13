@@ -784,6 +784,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Mire Pilgrim | Weeping Fields | Footgear | VIT +3; Max HP +5%; Resistance to Poison +30% |
 | Lady of Sorrows (chase) | Weeping Fields | Weapon | ATK +20; Damage against Undead monsters +25%; Attacks have a 5% chance to turn 5% of the damage dealt into HP; Attacks have a 10% chance to Silence the target |
 | Ferryman's Shade (chase) | Weeping Fields | Accessory | AGI +3; ASPD +5%; Attacks have a 3% chance to cast Soul Strike level 3 on the target |
+| Barghest | Weeping Fields | Footgear | AGI +3; FLEE +12; Damage taken from Shadow attacks -15%; Max HP +6%; ASPD +4% |
+| Will-o'-the-Mire | Weeping Fields | Accessory | INT +3; Damage taken from Water attacks -15%; MATK +6%; Resistance to Blind +50%; Max SP +5% |
 | Drowned Dead | Nameless Shore | Armor | Max HP +6%; Damage taken from Water attacks -15%; VIT +2 |
 | Shore Ghoul | Nameless Shore | Footgear | Max HP +5%; HP recovery +40%; Resistance to Stun +30% |
 | Wailing Wife | Nameless Shore | Headgear | Resistance to Silence and Sleep +30%; Max SP +5%; DEX +2 |

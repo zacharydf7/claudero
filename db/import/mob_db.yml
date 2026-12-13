@@ -19875,3 +19875,94 @@ Body:
         StealProtected: true
       - Item: Barrow_Kings_Greatsword
         Rate: 300
+  # The Weeping Fields' rare monsters (npc/custom/act4.txt). The Barghest strikes with shadow, curses and
+  # calls River Wraiths at half HP; the Will-o'-the-Mire blinds, strikes with water and calls Mire
+  # Pilgrims at half HP (mob_skill_db.txt).
+  - Id: 31401
+    AegisName: A4_BARGHEST
+    Name: Barghest
+    Level: 77
+    Hp: 31000
+    BaseExp: 6820
+    JobExp: 7440
+    Attack: 920
+    Attack2: 1120
+    Defense: 45
+    MagicDefense: 25
+    Str: 100
+    Agi: 90
+    Vit: 60
+    Int: 20
+    Dex: 90
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1120
+    AttackMotion: 420
+    ClientAttackMotion: 180
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Claw_Of_Wolves
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Boots_
+        Rate: 50
+      - Item: Black_Crepe
+        Rate: 3000
+      - Item: Barghest_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31402
+    AegisName: A4_MIRE_LANTERN
+    Name: Will-o'-the-Mire
+    Level: 78
+    Hp: 32500
+    BaseExp: 7150
+    JobExp: 7800
+    Attack: 960
+    Attack2: 1160
+    Defense: 20
+    MagicDefense: 60
+    Str: 40
+    Agi: 70
+    Vit: 40
+    Int: 110
+    Dex: 100
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1056
+    ClientAttackMotion: 720
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Ectoplasm
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Rosary_
+        Rate: 50
+      - Item: River_Mist
+        Rate: 3000
+      - Item: Mire_Lantern_Card
+        Rate: 1
+        StealProtected: true

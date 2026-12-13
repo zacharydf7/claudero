@@ -773,7 +773,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the fields' chase cards. The Veiled Mourners now silence and strike with shadow, and the Veiled Mourner, Weeping Widow
   and Grief Willow cards make the Mourning set. The Gallows Trees and Ragged Zombies have left the fields, and fewer
   Headless Knights walk them. The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into
-  30 Arrows of Shadow and 25 Immaterial Arrows.
+  30 Arrows of Shadow and 25 Immaterial Arrows. Two rare monsters respawn slowly: the Barghest every 20 to 30 minutes
+  and the Will-o'-the-Mire every 30 to 50. The Barghest strikes with shadow, curses and calls River Wraiths at half
+  HP, and the Will-o'-the-Mire blinds, strikes with water and calls Mire Pilgrims at half HP. Each has a card of its
+  own.
 - The Nameless Shore (levels 77 to 80) has monsters of its own beside the Veiled Mourners, each with a card: Drowned
   Dead that strike with water and stun, Shore Ghouls that poison and drain blood, Wailing Wives that silence and curse,
   Shellback Crawlers that strike twice and harden their shells when hurt, and Salt Wights that strike with water and

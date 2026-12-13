@@ -7690,6 +7690,38 @@ Body:
       bonus2 bAddEle,Ele_Dark,15;
       bonus2 bAddEff,Eff_Stun,300;
       bonus bMaxHPrate,5;
+  - Id: 32147
+    AegisName: Barghest_Card
+    Name: Barghest Card
+    Type: Card
+    Buy: 15400
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,12;
+      bonus2 bSubEle,Ele_Dark,15;
+      bonus bMaxHPrate,6;
+      bonus bAspdRate,4;
+  - Id: 32148
+    AegisName: Mire_Lantern_Card
+    Name: Will-o'-the-Mire Card
+    Type: Card
+    Buy: 15600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMatkRate,6;
+      bonus2 bResEff,Eff_Blind,5000;
+      bonus bMaxSPrate,5;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.
