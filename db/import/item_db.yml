@@ -556,6 +556,43 @@ Body:
 #    Gender: Female
 #  - Id: 5735
 #    Gender: Female
+  # Official quest items that monsters on the custom maps drop (#72): Dragon's Mane (Roost Wyrmlings, Greenscale
+  # Broodmothers and Dracos), Crystalized Teardrop (Aqua and Tide Elementals) and Unripe Acorn (Ratas). Official
+  # data keeps them out of storage, carts, trades, mail and auctions. Here they're ordinary loot (the Guild Hall
+  # takes the first two as Supplies), so they can be stored and traded like any other drop.
+  - Id: 6073
+    Name: Dragon's Mane
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+  - Id: 6075
+    Name: Crystalized Teardrop
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+  - Id: 12346
+    Name: Unripe Acorn
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoStorage: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
   # Starter kit: official novice gear, reworked for new characters (start_items_pre in deploy/render-config.sh) and
   # the first-job weapons the Job Master (npc/custom/jobmaster.txt) gives. None of it is limited to Novices, so its
   # names say Adventurer's rather than Novice. Low prices keep it tier 1 for the Artificer, and it can be stored and
