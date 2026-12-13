@@ -146,12 +146,13 @@ CLONES = [
     # The Guild Hall (npc/custom/hall.txt): a War of Emperium castle, never used for sieges under this name.
     ("guild_hall", "prtg_cas05", "Guild Hall", None),
     # The acts' repeatable instances (npc/custom/instances.txt): flooded caverns under the Rotwood Den, vaults under a
-    # sphinx, a coral sea cave, the prison under Lanternhold's gallows, and a dragon's hoard cave.
-    ("a1_deep", "orcsdun02", "Rotwood Depths", 127),  # Mystic Haze, like the Rotwood Den
-    ("a2_deep", "in_sphinx4", "Sphinx Vaults", None),
-    ("a3_deep", "iz_dun04", "Coral Depths", None),
-    ("a4_deep", "gl_prison", "Gallows Jail", None),
-    ("a5_deep", "abyss_01", "Hoard Hollow", None),
+    # sphinx, a coral sea cave, the prison under Lanternhold's gallows, and a dragon's hoard cave. In all five, the
+    # objectives are a short walk from the entrance.
+    ("a1_deep", "bra_dun01", "Rotwood Depths", 127),  # Mystic Haze, like the Rotwood Den
+    ("a2_deep", "2@cata", "Sphinx Vaults", None),
+    ("a3_deep", "mal_dun01", "Coral Depths", None),
+    ("a4_deep", "gl_in01", "Gallows Jail", None),
+    ("a5_deep", "lasa_dun01", "Hoard Hollow", None),
 ] + [(rift_name(act, i), source, None, None) for act, sources in RIFTS.items() for i, source in enumerate(sources)]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"

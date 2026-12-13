@@ -426,7 +426,8 @@ to the next, so a new player always knows where to go and never has to look up a
   They share one script (npc/custom/instances.txt), and each act brings its own map, monsters, boss and dialog: the
   Rotwood Depths under the Rotwood Den (Act 1), the Sphinx Vaults under a buried sphinx (Act 2), the Coral Depths
   under the reefs (Act 3), the Gallows Jail under Lanternhold's gallows (Act 4) and the Hoard Hollow, a dragon's cave
-  (Act 5). Each one's entrance NPC stands beside the camp's Memory Rift; in Act 1 that's the Old Delver, who also
+  (Act 5). On every map the ward, relics, braziers and boss are all a short walk from the entrance.
+  Each one's entrance NPC stands beside the camp's Memory Rift; in Act 1 that's the Old Delver, who also
   opens the rift. Each run draws one of four objectives: hold the act's ward against four timed waves, carry five
   guarded relics back to the entrance, light four braziers in a given order, or kill the act's boss (the Rootmother,
   Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one per act). While a run is on, the mini-map marks the ward,

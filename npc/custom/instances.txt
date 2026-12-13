@@ -1,15 +1,15 @@
 //===== Act instances ========================================
 //= Each act's repeatable instance: a private copy of one of the act's places (a<act>_deep in deploy/maps.py; the
 //= instances are in db/import/instance_db.yml) for one player or a party, entered from an NPC in the act's camp:
-//= - Act 1, the Rotwood Depths: flooded caverns under the Rotwood Den (a copy of orcsdun02), entered from the Old
+//= - Act 1, the Rotwood Depths: flooded caverns under the Rotwood Den (a copy of bra_dun01), entered from the Old
 //=   Delver in Hunter's Rest and run by Delver Rook.
-//= - Act 2, the Sphinx Vaults: grave vaults under a buried sphinx (a copy of in_sphinx4), entered from the Tomb Digger
+//= - Act 2, the Sphinx Vaults: grave vaults under a buried sphinx (a copy of 2@cata), entered from the Tomb Digger
 //=   beside Dunewatch's Memory Rift and run by Excavator Hadi.
-//= - Act 3, the Coral Depths: a sea cave under the reefs (a copy of iz_dun04), entered from the Pearl Diver beside
+//= - Act 3, the Coral Depths: a sea cave under the reefs (a copy of mal_dun01), entered from the Pearl Diver beside
 //=   Vinehaven's Memory Rift and run by Diver Maren.
-//= - Act 4, the Gallows Jail: the prison under Lanternhold's gallows (a copy of gl_prison), entered from the Turnkey
+//= - Act 4, the Gallows Jail: the prison under Lanternhold's gallows (a copy of gl_in01), entered from the Turnkey
 //=   beside Lanternhold's Memory Rift and run by Warden Vess.
-//= - Act 5, the Hoard Hollow: a dragon's cave under the heights (a copy of abyss_01), entered from the Wyrm Hunter
+//= - Act 5, the Hoard Hollow: a dragon's cave under the heights (a copy of lasa_dun01), entered from the Wyrm Hunter
 //=   beside Skyreach's Memory Rift and run by Huntress Sigrun.
 //= The acts share this file's code. F_DeepSetup sets each act's names, places, monsters, dialog and rewards, and each
 //= act places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest on its map. Each run
@@ -103,13 +103,15 @@ function	script	F_DeepSpawn	{
 // F_DeepSetup <act>: sets the act's instance up in its instance variables. The guide calls it when the instance
 // starts. 'Ward$ and 'Chest$ name the act's ward and chest NPCs, and 'Relic$ and 'Brazier$ begin the names of its
 // relics and braziers, which add a digit: 0 to 9 for the relics and the rune's number, 0 to 3, for the braziers.
+// 'Roam is the box (x1, y1, x2, y2) that the Relic Hunt's and The Braziers' roaming monsters spawn in. It's set
+// around the objectives, since much of a map can be out of reach or far from them.
 function	script	F_DeepSetup	{
 	'Act = getarg(0);
 	'Map$ = "a" + 'Act + "_deep";
 	'RelicCount = 5;
 	'WaveTime = 100;
-	'RelicTime = 600;
-	'RitualTime = 720;
+	'RelicTime = 480;
+	'RitualTime = 600;
 	// Each act's 'ExitX and 'ExitY are where the chest sends a player after their share: the camp cell that the act's
 	// exit warp (end of file) leads to. Keep the two the same.
 	switch ('Act) {
@@ -120,8 +122,9 @@ function	script	F_DeepSetup	{
 		'Brazier$ = "Brazier#1";
 		'Chest$ = "Depths Chest#1";
 		'BossId = 31083;	// Rootmother
-		'BossX = 177;
-		'BossY = 24;
+		'BossX = 59;
+		'BossY = 64;
+		setarray 'Roam, 53, 58, 183, 188;
 		'ExitX = 48;
 		'ExitY = 126;
 		// The Moonlit Hollows' aggressive monsters (Fen Drake, Ink Squid, Mire Kappa and Gloom Eel), and a Mantis
@@ -133,10 +136,10 @@ function	script	F_DeepSetup	{
 		setarray 'Rune$, "Moon", "Root", "Fang", "Ash";
 		setarray 'Goal$, "Hold the ward stone!", "Bring back " + 'RelicCount + " relics!",
 			"Light the braziers in order!", "Kill the Rootmother!";
-		setarray 'Brief$, "The ward stone to the southeast keeps the deep things down, and it's failing.",
+		setarray 'Brief$, "The ward stone to the northwest keeps the deep things down, and it's failing.",
 			"The flood washed old relics all over the caverns, and the swamp things guard them now.",
 			"Four braziers hold the water back.",
-			"The Rootmother has grown fat on the den's rot. She waits in the far southeast cavern. Cut her down.";
+			"The Rootmother has grown fat on the den's rot. She waits in the far southwest cavern. Cut her down.";
 		'Wrong$ = "wakes the swamp";
 		'WardLost$ = "The wave broke through the ward.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
@@ -163,8 +166,9 @@ function	script	F_DeepSetup	{
 		'Brazier$ = "Sun Brazier#2";
 		'Chest$ = "Vault Chest#2";
 		'BossId = 31396;	// Tomb Lord
-		'BossX = 210;
-		'BossY = 200;
+		'BossX = 78;
+		'BossY = 132;
+		setarray 'Roam, 58, 26, 139, 138;
 		'ExitX = 346;
 		'ExitY = 206;
 		// The Valley of Kings' tomb monsters: Tomb Legionnaire, Bone Archer, Burial Doll, Tomb Wraith and Tomb Charger
@@ -176,10 +180,10 @@ function	script	F_DeepSetup	{
 		setarray 'Rune$, "Sun", "Jackal", "Asp", "Ibis";
 		setarray 'Goal$, "Hold the sun seal!", "Bring back " + 'RelicCount + " canopic jars!",
 			"Light the braziers in order!", "Kill the Tomb Lord!";
-		setarray 'Brief$, "The sun seal in the south hall keeps the vaults' dead asleep, and its light is fading.",
+		setarray 'Brief$, "The sun seal in the southwest hall keeps the vaults' dead asleep, and its light is fading.",
 			"Robbers scattered the vaults' canopic jars, and the dead guard them now.",
 			"Four braziers keep the vaults' curse in check.",
-			"The Tomb Lord has woken in the far northeast hall. Send him back to his rest.";
+			"The Tomb Lord has woken in the far north hall. Send him back to his rest.";
 		'Wrong$ = "wakes the dead";
 		'WardLost$ = "The wave broke the sun seal.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
@@ -206,8 +210,9 @@ function	script	F_DeepSetup	{
 		'Brazier$ = "Coral Lamp#3";
 		'Chest$ = "Coral Chest#3";
 		'BossId = 31397;	// Reef Horror
-		'BossX = 230;
-		'BossY = 200;
+		'BossX = 197;
+		'BossY = 93;
+		setarray 'Roam, 74, 87, 203, 217;
 		'ExitX = 170;
 		'ExitY = 95;
 		// Smugglers' Cove's and the Drowned Isle's sea monsters: Drowned Pirate, Grotto Pike, Bonefin, Brine Whelp and
@@ -221,10 +226,10 @@ function	script	F_DeepSetup	{
 		setarray 'Goal$, "Hold the tide shrine!", "Bring back " + 'RelicCount + " black pearls!",
 			"Light the coral lamps in order!", "Kill the Reef Horror!";
 		setarray 'Brief$,
-			"The tide shrine in the south cave keeps the deep things back, and the sea is wearing it down.",
+			"The tide shrine in the northwest cave keeps the deep things back, and the sea is wearing it down.",
 			"Black pearls lie all through these caves, and the drowned guard them now.",
 			"Four coral lamps keep the deep asleep.",
-			"The Reef Horror nests in the far northeast cave. Kill it before it grows.";
+			"The Reef Horror nests in the far southeast cave. Kill it before it grows.";
 		'Wrong$ = "stirs the deep";
 		'WardLost$ = "The wave swamped the tide shrine.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
@@ -251,8 +256,9 @@ function	script	F_DeepSetup	{
 		'Brazier$ = "Vigil Candle#4";
 		'Chest$ = "Jail Chest#4";
 		'BossId = 31395;	// Head Jailer
-		'BossX = 175;
-		'BossY = 155;
+		'BossX = 183;
+		'BossY = 108;
+		setarray 'Roam, 103, 101, 191, 191;
 		'ExitX = 214;
 		'ExitY = 188;
 		// The Ashen Cathedral's and the Damned City's undead and hounds: Damned Sellsword, Flagellant, Relic Keeper,
@@ -266,10 +272,10 @@ function	script	F_DeepSetup	{
 		setarray 'Goal$, "Keep the lantern lit!", "Bring back " + 'RelicCount + " key rings!",
 			"Light the vigil candles in order!", "Kill the Head Jailer!";
 		setarray 'Brief$,
-			"The last lantern down here, to the south, keeps the dead from walking, and its oil is low.",
+			"The last lantern down here, to the northeast, keeps the dead from walking, and its oil is low.",
 			"The jailers' key rings were lost when the cells broke open, and the dead guard them now.",
 			"Four vigil candles keep the condemned asleep.",
-			"The Head Jailer still walks his rounds in the far northeast cells. Put him down for good.";
+			"The Head Jailer still walks his rounds in the far southeast cells. Put him down for good.";
 		'Wrong$ = "wakes the condemned";
 		'WardLost$ = "The wave put out the lantern.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
@@ -296,8 +302,9 @@ function	script	F_DeepSetup	{
 		'Brazier$ = "Beacon#5";
 		'Chest$ = "Hoard Chest#5";
 		'BossId = 31398;	// Hoardmother
-		'BossX = 45;
-		'BossY = 100;
+		'BossX = 86;
+		'BossY = 173;
+		setarray 'Roam, 80, 52, 175, 179;
 		'ExitX = 115;
 		'ExitY = 154;
 		// The Wyrm's Roost's monsters: Roost Drake, Venom Wyrm, Roost Wyrmling and Goldscale Drake
@@ -309,10 +316,10 @@ function	script	F_DeepSetup	{
 		setarray 'Rune$, "Wolf", "Raven", "Ash", "Frost";
 		setarray 'Goal$, "Hold the rune ward!", "Bring back " + 'RelicCount + " dragon eggs!",
 			"Light the beacons in order!", "Kill the Hoardmother!";
-		setarray 'Brief$, "The rune ward in the middle cavern keeps the wyrms penned in, and it's cracking.",
+		setarray 'Brief$, "The rune ward in the southeast cavern keeps the wyrms penned in, and it's cracking.",
 			"The wyrms laid their eggs all through the hollow, and they guard them fiercely.",
 			"Four beacons keep the wyrms from waking the whole hollow.",
-			"The Hoardmother sleeps on her gold in the far west cavern. Kill her.";
+			"The Hoardmother sleeps on her gold in the far northwest cavern. Kill her.";
 		'Wrong$ = "wakes the wyrms";
 		'WardLost$ = "The wave broke the rune ward.";
 		'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to camp. " +
@@ -427,7 +434,8 @@ S_Start:
 			callfunc "F_DeepSpawn", .@x, .@y, 3;
 		}
 		'EndTime = gettimetick(2) + 'RelicTime;
-		areamonster .@map$, 0, 0, 0, 0, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
+			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
 		break;
 	case 2:
 		for (.@i = 0; .@i < 4; .@i++) {
@@ -438,7 +446,8 @@ S_Start:
 		}
 		'Step = 0;
 		'EndTime = gettimetick(2) + 'RitualTime;
-		areamonster .@map$, 0, 0, 0, 0, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+		areamonster .@map$, 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
+			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
 		break;
 	default:
 		monster .@map$, 'BossX, 'BossY, "--ja--", 'BossId, 1, strnpcinfo(3) + "::OnRunMobDead", Size_Large;
@@ -831,24 +840,24 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 	end;
 }
 
-a1_deep,21,188,0	warp	a1_deep_camp	1,1,a1_camp,48,126
-a1_deep,25,180,2	duplicate(DeepGuide)	Delver Rook#1	4_M_EINMINER
-a1_deep,60,141,4	duplicate(DeepWard)	Ward Stone#1	4_ENERGY_BLUE
-a1_deep,177,18,4	duplicate(DeepRelic)	Sunken Relic#10	4_ENERGY_YELLOW
-a1_deep,33,42,4	duplicate(DeepRelic)	Sunken Relic#11	4_ENERGY_YELLOW
-a1_deep,162,147,4	duplicate(DeepRelic)	Sunken Relic#12	4_ENERGY_YELLOW
-a1_deep,105,36,4	duplicate(DeepRelic)	Sunken Relic#13	4_ENERGY_YELLOW
-a1_deep,36,111,4	duplicate(DeepRelic)	Sunken Relic#14	4_ENERGY_YELLOW
-a1_deep,99,99,4	duplicate(DeepRelic)	Sunken Relic#15	4_ENERGY_YELLOW
-a1_deep,96,165,4	duplicate(DeepRelic)	Sunken Relic#16	4_ENERGY_YELLOW
-a1_deep,69,45,4	duplicate(DeepRelic)	Sunken Relic#17	4_ENERGY_YELLOW
-a1_deep,42,78,4	duplicate(DeepRelic)	Sunken Relic#18	4_ENERGY_YELLOW
-a1_deep,63,144,4	duplicate(DeepRelic)	Sunken Relic#19	4_ENERGY_YELLOW
-a1_deep,60,33,4	duplicate(DeepBrazier)	Brazier#10	4_ENERGY_WHITE
-a1_deep,138,153,4	duplicate(DeepBrazier)	Brazier#11	4_ENERGY_WHITE
-a1_deep,30,108,4	duplicate(DeepBrazier)	Brazier#12	4_ENERGY_WHITE
-a1_deep,90,93,4	duplicate(DeepBrazier)	Brazier#13	4_ENERGY_WHITE
-a1_deep,27,176,4	duplicate(DeepChest)	Depths Chest#1	4_TREASURE_BOX
+a1_deep,129,134,0	warp	a1_deep_camp	1,1,a1_camp,48,126
+a1_deep,118,131,2	duplicate(DeepGuide)	Delver Rook#1	4_M_EINMINER
+a1_deep,87,162,4	duplicate(DeepWard)	Ward Stone#1	4_ENERGY_BLUE
+a1_deep,177,122,4	duplicate(DeepRelic)	Sunken Relic#10	4_ENERGY_YELLOW
+a1_deep,121,182,4	duplicate(DeepRelic)	Sunken Relic#11	4_ENERGY_YELLOW
+a1_deep,151,141,4	duplicate(DeepRelic)	Sunken Relic#12	4_ENERGY_YELLOW
+a1_deep,83,80,4	duplicate(DeepRelic)	Sunken Relic#13	4_ENERGY_YELLOW
+a1_deep,147,113,4	duplicate(DeepRelic)	Sunken Relic#14	4_ENERGY_YELLOW
+a1_deep,114,154,4	duplicate(DeepRelic)	Sunken Relic#15	4_ENERGY_YELLOW
+a1_deep,177,151,4	duplicate(DeepRelic)	Sunken Relic#16	4_ENERGY_YELLOW
+a1_deep,103,109,4	duplicate(DeepRelic)	Sunken Relic#17	4_ENERGY_YELLOW
+a1_deep,67,176,4	duplicate(DeepRelic)	Sunken Relic#18	4_ENERGY_YELLOW
+a1_deep,134,75,4	duplicate(DeepRelic)	Sunken Relic#19	4_ENERGY_YELLOW
+a1_deep,159,172,4	duplicate(DeepBrazier)	Brazier#10	4_ENERGY_WHITE
+a1_deep,155,86,4	duplicate(DeepBrazier)	Brazier#11	4_ENERGY_WHITE
+a1_deep,77,109,4	duplicate(DeepBrazier)	Brazier#12	4_ENERGY_WHITE
+a1_deep,112,84,4	duplicate(DeepBrazier)	Brazier#13	4_ENERGY_WHITE
+a1_deep,117,125,4	duplicate(DeepChest)	Depths Chest#1	4_TREASURE_BOX
 
 //===== Act 2: the Sphinx Vaults =============================
 a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
@@ -870,24 +879,24 @@ a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
 	end;
 }
 
-a2_deep,10,224,0	warp	a2_deep_camp	1,1,a2_camp,346,206
-a2_deep,16,214,4	duplicate(DeepGuide)	Excavator Hadi#2	4_F_DESERT
-a2_deep,120,30,4	duplicate(DeepWard)	Sun Seal#2	4_ENERGY_RED
-a2_deep,30,30,4	duplicate(DeepRelic)	Canopic Jar#20	4_ENERGY_YELLOW
-a2_deep,210,30,4	duplicate(DeepRelic)	Canopic Jar#21	4_ENERGY_YELLOW
-a2_deep,15,120,4	duplicate(DeepRelic)	Canopic Jar#22	4_ENERGY_YELLOW
-a2_deep,100,180,4	duplicate(DeepRelic)	Canopic Jar#23	4_ENERGY_YELLOW
-a2_deep,160,180,4	duplicate(DeepRelic)	Canopic Jar#24	4_ENERGY_YELLOW
-a2_deep,60,60,4	duplicate(DeepRelic)	Canopic Jar#25	4_ENERGY_YELLOW
-a2_deep,140,70,4	duplicate(DeepRelic)	Canopic Jar#26	4_ENERGY_YELLOW
-a2_deep,130,140,4	duplicate(DeepRelic)	Canopic Jar#27	4_ENERGY_YELLOW
-a2_deep,180,100,4	duplicate(DeepRelic)	Canopic Jar#28	4_ENERGY_YELLOW
-a2_deep,60,200,4	duplicate(DeepRelic)	Canopic Jar#29	4_ENERGY_YELLOW
-a2_deep,160,40,4	duplicate(DeepBrazier)	Sun Brazier#20	4_ENERGY_WHITE
-a2_deep,120,200,4	duplicate(DeepBrazier)	Sun Brazier#21	4_ENERGY_WHITE
-a2_deep,45,160,4	duplicate(DeepBrazier)	Sun Brazier#22	4_ENERGY_WHITE
-a2_deep,215,150,4	duplicate(DeepBrazier)	Sun Brazier#23	4_ENERGY_WHITE
-a2_deep,8,210,4	duplicate(DeepChest)	Vault Chest#2	4_TREASURE_BOX
+a2_deep,114,89,0	warp	a2_deep_camp	1,1,a2_camp,346,206
+a2_deep,114,78,4	duplicate(DeepGuide)	Excavator Hadi#2	4_F_DESERT
+a2_deep,84,48,4	duplicate(DeepWard)	Sun Seal#2	4_ENERGY_RED
+a2_deep,64,63,4	duplicate(DeepRelic)	Canopic Jar#20	4_ENERGY_YELLOW
+a2_deep,64,34,4	duplicate(DeepRelic)	Canopic Jar#21	4_ENERGY_YELLOW
+a2_deep,114,104,4	duplicate(DeepRelic)	Canopic Jar#22	4_ENERGY_YELLOW
+a2_deep,109,59,4	duplicate(DeepRelic)	Canopic Jar#23	4_ENERGY_YELLOW
+a2_deep,94,97,4	duplicate(DeepRelic)	Canopic Jar#24	4_ENERGY_YELLOW
+a2_deep,81,113,4	duplicate(DeepRelic)	Canopic Jar#25	4_ENERGY_YELLOW
+a2_deep,133,100,4	duplicate(DeepRelic)	Canopic Jar#26	4_ENERGY_YELLOW
+a2_deep,92,32,4	duplicate(DeepRelic)	Canopic Jar#27	4_ENERGY_YELLOW
+a2_deep,66,80,4	duplicate(DeepRelic)	Canopic Jar#28	4_ENERGY_YELLOW
+a2_deep,94,61,4	duplicate(DeepRelic)	Canopic Jar#29	4_ENERGY_YELLOW
+a2_deep,132,118,4	duplicate(DeepBrazier)	Sun Brazier#20	4_ENERGY_WHITE
+a2_deep,73,95,4	duplicate(DeepBrazier)	Sun Brazier#21	4_ENERGY_WHITE
+a2_deep,112,37,4	duplicate(DeepBrazier)	Sun Brazier#22	4_ENERGY_WHITE
+a2_deep,86,74,4	duplicate(DeepBrazier)	Sun Brazier#23	4_ENERGY_WHITE
+a2_deep,107,77,4	duplicate(DeepChest)	Vault Chest#2	4_TREASURE_BOX
 
 //===== Act 3: the Coral Depths ==============================
 a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
@@ -909,24 +918,24 @@ a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
 	end;
 }
 
-a3_deep,26,24,0	warp	a3_deep_camp	1,1,a3_camp,170,95
-a3_deep,34,40,4	duplicate(DeepGuide)	Diver Maren#3	4_M_SEAMAN
-a3_deep,140,40,4	duplicate(DeepWard)	Tide Shrine#3	4_ENERGY_BLUE
-a3_deep,40,230,4	duplicate(DeepRelic)	Black Pearl#30	4_ENERGY_YELLOW
-a3_deep,120,230,4	duplicate(DeepRelic)	Black Pearl#31	4_ENERGY_YELLOW
-a3_deep,175,240,4	duplicate(DeepRelic)	Black Pearl#32	4_ENERGY_YELLOW
-a3_deep,160,180,4	duplicate(DeepRelic)	Black Pearl#33	4_ENERGY_YELLOW
-a3_deep,60,150,4	duplicate(DeepRelic)	Black Pearl#34	4_ENERGY_YELLOW
-a3_deep,120,130,4	duplicate(DeepRelic)	Black Pearl#35	4_ENERGY_YELLOW
-a3_deep,200,150,4	duplicate(DeepRelic)	Black Pearl#36	4_ENERGY_YELLOW
-a3_deep,230,110,4	duplicate(DeepRelic)	Black Pearl#37	4_ENERGY_YELLOW
-a3_deep,150,90,4	duplicate(DeepRelic)	Black Pearl#38	4_ENERGY_YELLOW
-a3_deep,40,180,4	duplicate(DeepRelic)	Black Pearl#39	4_ENERGY_YELLOW
-a3_deep,90,60,4	duplicate(DeepBrazier)	Coral Lamp#30	4_ENERGY_WHITE
-a3_deep,210,60,4	duplicate(DeepBrazier)	Coral Lamp#31	4_ENERGY_WHITE
-a3_deep,25,120,4	duplicate(DeepBrazier)	Coral Lamp#32	4_ENERGY_WHITE
-a3_deep,100,200,4	duplicate(DeepBrazier)	Coral Lamp#33	4_ENERGY_WHITE
-a3_deep,30,40,4	duplicate(DeepChest)	Coral Chest#3	4_TREASURE_BOX
+a3_deep,142,149,0	warp	a3_deep_camp	1,1,a3_camp,170,95
+a3_deep,131,160,4	duplicate(DeepGuide)	Diver Maren#3	4_M_SEAMAN
+a3_deep,100,191,4	duplicate(DeepWard)	Tide Shrine#3	4_ENERGY_BLUE
+a3_deep,140,195,4	duplicate(DeepRelic)	Black Pearl#30	4_ENERGY_YELLOW
+a3_deep,80,159,4	duplicate(DeepRelic)	Black Pearl#31	4_ENERGY_YELLOW
+a3_deep,118,101,4	duplicate(DeepRelic)	Black Pearl#32	4_ENERGY_YELLOW
+a3_deep,181,118,4	duplicate(DeepRelic)	Black Pearl#33	4_ENERGY_YELLOW
+a3_deep,107,147,4	duplicate(DeepRelic)	Black Pearl#34	4_ENERGY_YELLOW
+a3_deep,161,177,4	duplicate(DeepRelic)	Black Pearl#35	4_ENERGY_YELLOW
+a3_deep,190,173,4	duplicate(DeepRelic)	Black Pearl#36	4_ENERGY_YELLOW
+a3_deep,155,138,4	duplicate(DeepRelic)	Black Pearl#37	4_ENERGY_YELLOW
+a3_deep,118,211,4	duplicate(DeepRelic)	Black Pearl#38	4_ENERGY_YELLOW
+a3_deep,80,208,4	duplicate(DeepRelic)	Black Pearl#39	4_ENERGY_YELLOW
+a3_deep,180,198,4	duplicate(DeepBrazier)	Coral Lamp#30	4_ENERGY_WHITE
+a3_deep,90,123,4	duplicate(DeepBrazier)	Coral Lamp#31	4_ENERGY_WHITE
+a3_deep,152,111,4	duplicate(DeepBrazier)	Coral Lamp#32	4_ENERGY_WHITE
+a3_deep,180,148,4	duplicate(DeepBrazier)	Coral Lamp#33	4_ENERGY_WHITE
+a3_deep,140,161,4	duplicate(DeepChest)	Coral Chest#3	4_TREASURE_BOX
 
 //===== Act 4: the Gallows Jail ==============================
 a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
@@ -948,24 +957,24 @@ a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
 	end;
 }
 
-a4_deep,11,70,0	warp	a4_deep_camp	1,1,a4_camp,214,188
-a4_deep,20,73,4	duplicate(DeepGuide)	Warden Vess#4	4_F_NFDEADMGCIAN
-a4_deep,100,28,4	duplicate(DeepWard)	Last Lantern#4	4_NFWISP
-a4_deep,30,180,4	duplicate(DeepRelic)	Key Ring#40	4_ENERGY_YELLOW
-a4_deep,120,180,4	duplicate(DeepRelic)	Key Ring#41	4_ENERGY_YELLOW
-a4_deep,170,175,4	duplicate(DeepRelic)	Key Ring#42	4_ENERGY_YELLOW
-a4_deep,20,140,4	duplicate(DeepRelic)	Key Ring#43	4_ENERGY_YELLOW
-a4_deep,140,140,4	duplicate(DeepRelic)	Key Ring#44	4_ENERGY_YELLOW
-a4_deep,30,100,4	duplicate(DeepRelic)	Key Ring#45	4_ENERGY_YELLOW
-a4_deep,110,100,4	duplicate(DeepRelic)	Key Ring#46	4_ENERGY_YELLOW
-a4_deep,170,90,4	duplicate(DeepRelic)	Key Ring#47	4_ENERGY_YELLOW
-a4_deep,150,30,4	duplicate(DeepRelic)	Key Ring#48	4_ENERGY_YELLOW
-a4_deep,30,30,4	duplicate(DeepRelic)	Key Ring#49	4_ENERGY_YELLOW
-a4_deep,60,160,4	duplicate(DeepBrazier)	Vigil Candle#40	4_ENERGY_WHITE
-a4_deep,75,120,4	duplicate(DeepBrazier)	Vigil Candle#41	4_ENERGY_WHITE
-a4_deep,130,75,4	duplicate(DeepBrazier)	Vigil Candle#42	4_ENERGY_WHITE
-a4_deep,160,120,4	duplicate(DeepBrazier)	Vigil Candle#43	4_ENERGY_WHITE
-a4_deep,22,67,4	duplicate(DeepChest)	Jail Chest#4	4_TREASURE_BOX
+a4_deep,132,143,0	warp	a4_deep_camp	1,1,a4_camp,214,188
+a4_deep,135,132,4	duplicate(DeepGuide)	Warden Vess#4	4_F_NFDEADMGCIAN
+a4_deep,174,156,4	duplicate(DeepWard)	Last Lantern#4	4_NFWISP
+a4_deep,185,185,4	duplicate(DeepRelic)	Key Ring#40	4_ENERGY_YELLOW
+a4_deep,163,134,4	duplicate(DeepRelic)	Key Ring#41	4_ENERGY_YELLOW
+a4_deep,128,111,4	duplicate(DeepRelic)	Key Ring#42	4_ENERGY_YELLOW
+a4_deep,161,179,4	duplicate(DeepRelic)	Key Ring#43	4_ENERGY_YELLOW
+a4_deep,128,155,4	duplicate(DeepRelic)	Key Ring#44	4_ENERGY_YELLOW
+a4_deep,183,137,4	duplicate(DeepRelic)	Key Ring#45	4_ENERGY_YELLOW
+a4_deep,168,117,4	duplicate(DeepRelic)	Key Ring#46	4_ENERGY_YELLOW
+a4_deep,154,148,4	duplicate(DeepRelic)	Key Ring#47	4_ENERGY_YELLOW
+a4_deep,144,179,4	duplicate(DeepRelic)	Key Ring#48	4_ENERGY_YELLOW
+a4_deep,124,129,4	duplicate(DeepRelic)	Key Ring#49	4_ENERGY_YELLOW
+a4_deep,125,181,4	duplicate(DeepBrazier)	Vigil Candle#40	4_ENERGY_WHITE
+a4_deep,109,123,4	duplicate(DeepBrazier)	Vigil Candle#41	4_ENERGY_WHITE
+a4_deep,150,107,4	duplicate(DeepBrazier)	Vigil Candle#42	4_ENERGY_WHITE
+a4_deep,147,163,4	duplicate(DeepBrazier)	Vigil Candle#43	4_ENERGY_WHITE
+a4_deep,144,141,4	duplicate(DeepChest)	Jail Chest#4	4_TREASURE_BOX
 
 //===== Act 5: the Hoard Hollow ==============================
 a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
@@ -987,21 +996,21 @@ a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
 	end;
 }
 
-a5_deep,265,274,0	warp	a5_deep_camp	1,1,a5_camp,115,154
-a5_deep,258,262,4	duplicate(DeepGuide)	Huntress Sigrun#5	4_F_JOB_HUNTER
-a5_deep,120,150,4	duplicate(DeepWard)	Rune Ward#5	4_RUNESTONE
-a5_deep,120,240,4	duplicate(DeepRelic)	Dragon Egg#50	4_ENERGY_YELLOW
-a5_deep,40,230,4	duplicate(DeepRelic)	Dragon Egg#51	4_ENERGY_YELLOW
-a5_deep,50,190,4	duplicate(DeepRelic)	Dragon Egg#52	4_ENERGY_YELLOW
-a5_deep,100,180,4	duplicate(DeepRelic)	Dragon Egg#53	4_ENERGY_YELLOW
-a5_deep,60,110,4	duplicate(DeepRelic)	Dragon Egg#54	4_ENERGY_YELLOW
-a5_deep,120,60,4	duplicate(DeepRelic)	Dragon Egg#55	4_ENERGY_YELLOW
-a5_deep,250,60,4	duplicate(DeepRelic)	Dragon Egg#56	4_ENERGY_YELLOW
-a5_deep,180,190,4	duplicate(DeepRelic)	Dragon Egg#57	4_ENERGY_YELLOW
-a5_deep,130,110,4	duplicate(DeepRelic)	Dragon Egg#58	4_ENERGY_YELLOW
-a5_deep,80,240,4	duplicate(DeepRelic)	Dragon Egg#59	4_ENERGY_YELLOW
-a5_deep,250,165,4	duplicate(DeepBrazier)	Beacon#50	4_ENERGY_WHITE
-a5_deep,25,30,4	duplicate(DeepBrazier)	Beacon#51	4_ENERGY_WHITE
-a5_deep,185,255,4	duplicate(DeepBrazier)	Beacon#52	4_ENERGY_WHITE
-a5_deep,190,125,4	duplicate(DeepBrazier)	Beacon#53	4_ENERGY_WHITE
-a5_deep,255,257,4	duplicate(DeepChest)	Hoard Chest#5	4_TREASURE_BOX
+a5_deep,126,118,0	warp	a5_deep_camp	1,1,a5_camp,115,154
+a5_deep,115,117,4	duplicate(DeepGuide)	Huntress Sigrun#5	4_F_JOB_HUNTER
+a5_deep,141,78,4	duplicate(DeepWard)	Rune Ward#5	4_RUNESTONE
+a5_deep,127,168,4	duplicate(DeepRelic)	Dragon Egg#50	4_ENERGY_YELLOW
+a5_deep,163,71,4	duplicate(DeepRelic)	Dragon Egg#51	4_ENERGY_YELLOW
+a5_deep,138,101,4	duplicate(DeepRelic)	Dragon Egg#52	4_ENERGY_YELLOW
+a5_deep,147,58,4	duplicate(DeepRelic)	Dragon Egg#53	4_ENERGY_YELLOW
+a5_deep,113,130,4	duplicate(DeepRelic)	Dragon Egg#54	4_ENERGY_YELLOW
+a5_deep,101,163,4	duplicate(DeepRelic)	Dragon Egg#55	4_ENERGY_YELLOW
+a5_deep,155,97,4	duplicate(DeepRelic)	Dragon Egg#56	4_ENERGY_YELLOW
+a5_deep,169,128,4	duplicate(DeepRelic)	Dragon Egg#57	4_ENERGY_YELLOW
+a5_deep,145,114,4	duplicate(DeepRelic)	Dragon Egg#58	4_ENERGY_YELLOW
+a5_deep,131,88,4	duplicate(DeepRelic)	Dragon Egg#59	4_ENERGY_YELLOW
+a5_deep,101,68,4	duplicate(DeepBrazier)	Beacon#50	4_ENERGY_WHITE
+a5_deep,160,116,4	duplicate(DeepBrazier)	Beacon#51	4_ENERGY_WHITE
+a5_deep,113,149,4	duplicate(DeepBrazier)	Beacon#52	4_ENERGY_WHITE
+a5_deep,117,88,4	duplicate(DeepBrazier)	Beacon#53	4_ENERGY_WHITE
+a5_deep,122,108,4	duplicate(DeepChest)	Hoard Chest#5	4_TREASURE_BOX
