@@ -234,20 +234,33 @@ uses its own names, since not every player knows Diablo 2, and calls cards cards
 
 ## Power
 
-Power (npc/custom/power.txt, #45) is one number for how ready a character is: a level part (base level x 10, the job
-level, 50 for a second job and 100 for a rebirth) plus a gear part (each worn piece's ATK or DEF and bonuses, its
-refine, its cards and its rolled bonuses, weighted by deploy/power/weights.py).
+Power (npc/custom/power.txt, #45, reworked for #69) is one number for how ready a character is, on the same scale as the
+areas. A character's raw strength is the square root of the damage a second they deal to a typical monster of their
+level times the damage they can take from it, from their permanent stats: gear, cards, passive skills and lasting
+bonuses (the album, legacy, the Guild Hall), but no buffs or meals. Hit and dodge chances, DEF, VIT DEF, crits and
+perfect dodge all count, and a caster's damage goes through the monster's MDEF. Three rough factors, to be tuned against
+players' reports, stand in for what stats can't show: how much skills raise damage, a caster's damage per MATK, and how
+far potions and healing stretch a character's HP. Power is 20 times the level of a typical act area of that raw
+strength.
 
-- Each act area and event hunting map recommends 20 power per level at the midpoint of its level range, shown under
-  its name on entry with the character's own power and a word for the match: Extremely Dangerous, Dangerous,
-  Challenging, Recommended, Comfortable or Trivial. The waypoint menu shows the same number beside each area. Quests,
-  the instance and the event stones offer the same line for the levels they suit, in place of a level range.
+- An area's recommended power (deploy/power/areas.py writes npc/custom/area_power.txt) comes from its monsters: the
+  damage a second needed to kill one in 10 seconds, times the damage a character must be able to take to last 20 seconds
+  against it (from its ATK, attack speed and damaging skills), averaged over the map's regular spawns, MVPs left out.
+  The act maps' strengths, fitted against their monsters' levels, set the curve, so an act map shows about 20 power per
+  level, and a map whose monsters are strong for their level shows more. The later acts' rifts show the power they
+  really take, which can be far more than 20 per level. Rifts aren't made easier to match; closing that gap is for
+  future progression.
+- Each act area and event hunting map shows its power under its name on entry with the character's own power and a
+  word for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable or Trivial. The waypoint
+  menu and the rift menus show the same number beside each map. Quests, the instance and the event stones, which have
+  no map of their own, still recommend 20 power per level at the midpoint of the levels they suit.
 - Side quests show their "!" by power instead of level, 20 power for each level they used to need, and the Old
   Delver lowers players into his caverns from power 300. Power is recalculated at login and on each level-up, so the
   quest markers keep up; a gear change shows at the next area entry or @power. Equipment, job changes and mastery ranks
   still go by base level.
-- @power lists the parts slot by slot. Builds and skills still matter, so power is only a rough guide to how hard
-  an area is.
+- @power shows the two numbers power comes from (damage dealt a second and the damage the character can take), and
+  each worn piece's gear score (its ATK or DEF and bonuses, refine, cards and rolled bonuses, weighted by
+  deploy/power/weights.py) to compare pieces. Gear scores aren't part of power.
 - The portal's online list shows each character's power as of their last login, level-up, act area or event map
   entry, quest, instance or event offer, or @power, once the server has saved the character (every few minutes).
 
@@ -335,8 +348,8 @@ to the next, so a new player always knows where to go and never has to look up a
   fit the act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act
   5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay
   collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5
-  has only seven, so its rift opens onto every one); its menu gives each map's recommended power (20 times its
-  monsters' average level) and whether an MVP lives there.
+  has only seven, so its rift opens onto every one); its menu gives each map's recommended power (from its
+  monsters' stats, see Power) and whether an MVP lives there.
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and Niflheim's music, with ten regular
   monsters cloned from official ones and given new names, elements and behaviors. Withered Willows stand still until
   someone comes close, Lost Woodsmen beg for help, Ghost Wolves hunt in packs of three, Wisps slip away and Hanging

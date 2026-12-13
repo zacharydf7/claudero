@@ -1,18 +1,24 @@
 //===== Power ================================================
-//= A character's power (#45 on the request board): an estimate of combat strength from level and worn gear, so areas
-//= can recommend a power and players can see how ready they are. Level part: base level x 10, job level, and a step
-//= for each job tier. Gear part: each worn piece's value (OnInit, written by deploy/power/build.py), its
-//= refine, its cards and its rolled bonuses. It's computed on request, when entering an act area or an event hunting
-//= map, and when a quest, instance or event offer opens (F_PowerLine in acts.txt shows it), never in combat.
-//= It's also computed at login and on every level-up or job change, so side quests' markers, which check the Power
-//= character variable, stay current; a gear change reaches them the next time power is computed. @power prints it
-//= with a breakdown by slot, and the portal shows the last value.
+//= A character's power (#45 on the request board, reworked for #69): an estimate of combat strength on the same
+//= scale as the areas' recommended power (area_power.txt), so players can see how ready they are. F_Power works it
+//= out from the character's permanent stats against a typical monster of their level. It's computed on request,
+//= when entering an act area or an event hunting map, and when a quest, instance or event offer opens (F_PowerLine
+//= in acts.txt shows it), never in combat. It's also computed at login and on every level-up or job change, so side
+//= quests' markers, which check the Power character variable, stay current; a gear change reaches them the next time
+//= power is computed. @power prints it with what it's made of and each worn piece's gear score, and the portal shows
+//= the last value.
 //============================================================
 
 -	script	Power	-1,{
 	end;
 
 OnInit:
+	// Rough averages F_Power can't read from stats, in tenths, to tune against players' @power reports: how much
+	// skills raise physical damage over plain swings, a caster's damage a second per MATK, and how much potions,
+	// healing and monsters' pauses stretch what a character can take.
+	.SkillBoost = 50;
+	.SpellBoost = 100;
+	.SustainBoost = 30;
 	setarray .RefineAtk[1], 2, 3, 5, 7;	// ATK per refine level by weapon level
 	// Each slot's name in @power, by its EQI_ number.
 	.SlotName$[EQI_HEAD_TOP] = "Upper headgear";
@@ -3956,10 +3962,15 @@ OnInit:
 
 OnPower:
 	.@total = callfunc("F_Power", 1);
-	dispbottom "Power: " + .@total + " (level " + @power_level + ", gear " + (.@total - @power_level) + ").";
+	.@lv = min(BaseLevel, 150);
+	dispbottom "Power: " + .@total + ", a match for areas of about that power.";
+	dispbottom "Against a typical level " + .@lv + " monster you deal about " + @power_dps + " damage a second and can "
+		+ "take about " + @power_takes + " of its damage.";
+	dispbottom "It counts your stats, gear, cards, skills and lasting bonuses; buffs and meals are left out. Skill "
+		+ "damage, potions and healing are estimated from rough averages.";
+	dispbottom "Gear scores, for comparing pieces:";
 	for (.@i = 0; .@i < getarraysize(@power_slot$); .@i++)
 		dispbottom "  " + @power_slot$[.@i];
-	dispbottom "Power is an estimate of combat strength from level and gear. Builds and skills still matter.";
 	end;
 
 OnPCLoginEvent:
@@ -3971,17 +3982,60 @@ OnPCJobChangeEvent:
 
 }
 
-// F_Power <breakdown>: the attached character's power, also saved in Power. With <breakdown> 1, @power_slot$ gets a
-// line for each worn slot and @power_level the level part.
+// F_Power <breakdown>: the attached character's power, also saved in Power: 20 times the level of a typical area
+// (the $@PowerCurve in area_power.txt) whose raw strength matches theirs. Raw strength is the square root of the
+// damage a second they deal to a typical monster of their level times the damage they can take from it, from their
+// permanent stats (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. With <breakdown> 1,
+// @power_dps and @power_takes get those two and @power_slot$ a line for each worn slot with its gear score.
 function	script	F_Power	{
+	getpermanentstats;
+	.@lv = min(BaseLevel, 150);
+	// Physical: a swing's ATK, cut by the monster's DEF, when it lands, or 1.4 times ATK ignoring DEF on a
+	// critical, times attacks a second. Crit and perfect dodge are in tenths.
+	.@crit = min(@perm_cri / 10, 100);
+	.@hit = cap_value(80 + @perm_hit - $@RefFlee[.@lv], 5, 95);
+	.@phys = @perm_atk * (100 + @perm_atkrate) * ((100 - .@crit) * .@hit * (100 - $@RefDef[.@lv]) + .@crit * 14000)
+		/ max(@perm_adelay, 1) / 100000 * getvariableofnpc(.SkillBoost, "Power") / 10;
+	.@magic = @perm_matk * (100 - $@RefMdef[.@lv]) / 100 * getvariableofnpc(.SpellBoost, "Power") / 10;
+	.@dps = max(.@phys, .@magic);
+	// Taken: the monster's hit after DEF and VIT DEF (at least a twentieth of it), as often as it lands.
+	.@mobatk = $@RefAtk[.@lv];
+	.@taken = max(.@mobatk / 20, .@mobatk * (100 - min(@perm_def, 99)) / 100 - @perm_vitdef, 1);
+	.@landed = cap_value(80 + $@RefHit[.@lv] - @perm_flee, 5, 95) * (1000 - min(@perm_flee2, 990));
+	.@takes = @perm_maxhp * .@mobatk / .@taken * 100000 / .@landed * getvariableofnpc(.SustainBoost, "Power") / 10;
+	// Split so no value given to sqrt exceeds 2^31.
+	.@raw = sqrt(.@dps * 100) * sqrt(.@takes) / 10;
+	// The highest curve level whose strength is at or below raw, then the share of the way to the next; past the
+	// curve's end, the last step carries on.
+	.@lo = 1;
+	.@hi = 250;
+	if ($@PowerCurve[250] <= .@raw)
+		.@lo = 249;
+	while (.@hi - .@lo > 1) {
+		.@mid = (.@lo + .@hi) / 2;
+		if ($@PowerCurve[.@mid] <= .@raw)
+			.@lo = .@mid;
+		else
+			.@hi = .@mid;
+	}
+	.@total = 20 * .@lo + 20 * (.@raw - $@PowerCurve[.@lo]) / ($@PowerCurve[.@hi] - $@PowerCurve[.@lo]);
+	if (getarg(0)) {
+		@power_dps = .@dps;
+		@power_takes = .@takes;
+		callfunc "F_GearScores";
+	}
+	if (Power != .@total) {
+		Power = .@total;
+		// Quest marks check Power, so they're redrawn when it changes.
+		questinfo_refresh;
+	}
+	return .@total;
+}
+
+// F_GearScores: @power_slot$ gets a line for each slot the attached character wears, with its gear score: the piece's
+// value (OnInit, written by deploy/power/build.py), its refine, its cards and its rolled bonuses.
+function	script	F_GearScores	{
 	deletearray @power_slot$;
-	.@level = BaseLevel * 10 + JobLevel;
-	if (Upper == 1)
-		.@level += 100;
-	if (eaclass() & EAJL_2)
-		.@level += 50;
-	@power_level = .@level;
-	.@total = .@level;
 	// F_WornParts (refiner.txt) lists an item worn in several slots once; charms take one slot each.
 	.@n = callfunc("F_WornParts", .@slots);
 	for (.@i = 0; .@i < getarraysize(getvariableofnpc(.Charms, "Power")); .@i++) {
@@ -4014,17 +4068,10 @@ function	script	F_Power	{
 					* getelementofarray(getvariableofnpc(.Opt, "Power"), .@opt) / 100
 					+ getelementofarray(getvariableofnpc(.OptFlat, "Power"), .@opt);
 		}
-		.@total += .@p;
-		if (getarg(0))
-			@power_slot$[getarraysize(@power_slot$)] = getelementofarray(getvariableofnpc(.SlotName$, "Power"), .@slot)
-				+ ": " + getitemname(.@id) + (.@refine ? " +" + .@refine : "") + ", " + .@p;
+		@power_slot$[getarraysize(@power_slot$)] = getelementofarray(getvariableofnpc(.SlotName$, "Power"), .@slot)
+			+ ": " + getitemname(.@id) + (.@refine ? " +" + .@refine : "") + ", " + .@p;
 	}
-	if (Power != .@total) {
-		Power = .@total;
-		// Quest marks check Power, so they're redrawn when it changes.
-		questinfo_refresh;
-	}
-	return .@total;
+	return;
 }
 
 // F_PowerWord <power>, <recommended>: how an area of <recommended> power suits a character of <power>.

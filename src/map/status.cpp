@@ -3178,6 +3178,10 @@ void status_calc_pet_(pet_data *pd, uint8 opt)
 	pd->rate_fix = min(apply_rate(pd->rate_fix, battle_config.pet_support_rate), USHRT_MAX);
 }
 
+/// Whether status_calc_pc_sub and status_get_hpbonus leave out temporary bonuses, for status_calc_pc_permanent
+/// (custom).
+static bool calc_permanent = false;
+
 /**
  * Get HP bonus modifiers
  * @param bl: block_list that will be checked
@@ -3189,7 +3193,7 @@ static int32 status_get_hpbonus(block_list *bl, enum e_status_bonus type) {
 	int32 bonus = 0;
 
 	if (type == STATUS_BONUS_FIX) {
-		status_change *sc = status_get_sc(bl);
+		status_change *sc = calc_permanent ? nullptr : status_get_sc(bl);
 
 		//Only for BL_PC
 		if (bl->type == BL_PC) {
@@ -3241,7 +3245,7 @@ static int32 status_get_hpbonus(block_list *bl, enum e_status_bonus type) {
 				bonus += sc->getSCE(SC_OVERCOMING_CRISIS)->val3;
 		}
 	} else if (type == STATUS_BONUS_RATE) {
-		status_change *sc = status_get_sc(bl);
+		status_change *sc = calc_permanent ? nullptr : status_get_sc(bl);
 
 		//Bonus by SC
 		// !CHECKME: status_get_hpbonus shouldn't be used for SC from usable items
@@ -3940,15 +3944,18 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 
 	memset(&sd->bonus, 0, sizeof(sd->bonus));
 
-	// Autobonus
-	pc_delautobonus(*sd, sd->autobonus, true);
-	pc_delautobonus(*sd, sd->autobonus2, true);
-	pc_delautobonus(*sd, sd->autobonus3, true);
+	// Autobonus: skipped in a permanent pass, so active gear procs' bonuses, which are temporary, aren't reapplied
+	// (custom).
+	if (!calc_permanent) {
+		pc_delautobonus(*sd, sd->autobonus, true);
+		pc_delautobonus(*sd, sd->autobonus2, true);
+		pc_delautobonus(*sd, sd->autobonus3, true);
 
-	if (sd->pd != nullptr) {
-		pet_delautobonus(*sd, sd->pd->autobonus, true);
-		pet_delautobonus(*sd, sd->pd->autobonus2, true);
-		pet_delautobonus(*sd, sd->pd->autobonus3, true);
+		if (sd->pd != nullptr) {
+			pet_delautobonus(*sd, sd->pd->autobonus, true);
+			pet_delautobonus(*sd, sd->pd->autobonus2, true);
+			pet_delautobonus(*sd, sd->pd->autobonus3, true);
+		}
 	}
 
 	// Parse equipment
@@ -4250,7 +4257,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		current_equip_opt_index = -1;
 	}
 
-	if (!sc->empty()){
+	if (!sc->empty() && !calc_permanent){
 		if( status_change_entry* sce = sc->getSCE(SC_ITEMSCRIPT); sce != nullptr ){
 			std::shared_ptr<item_data> data = item_db.find(sc->getSCE(SC_ITEMSCRIPT)->val1);
 
@@ -4265,7 +4272,8 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		}
 	}
 
-	pc_bonus_script(sd);
+	if (!calc_permanent)
+		pc_bonus_script(sd);
 	npc_script_statcalc(*sd); // Custom: account and character progression bonuses
 
 	if( sd->pd ) { // Pet Bonus
@@ -5075,6 +5083,28 @@ int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
 
 	// Return the original return value
 	return ret;
+}
+
+/**
+ * Works out a player's stats from what lasts: base stats, gear, cards, passive skills and the bonuses of
+ * OnPCStatCalcEvent. It leaves out status changes' scripts (buffs and foods) and Max HP bonuses, used items' scripts,
+ * bonus_script and active gear procs (autobonus).
+ * The player's stats are then worked out again in full, status changes included, which puts battle_status back and
+ * refreshes the client's stats. Custom, for Power (board #69).
+ * @param sd: Player
+ * @param permanent: Set to the base status without the temporary bonuses
+ * @param atk_rate: Set to the melee or ranged damage % bonus without them, whichever is higher
+ */
+void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, int32& atk_rate)
+{
+	calc_permanent = true;
+	status_calc_pc_(&sd, SCO_NONE);
+	calc_permanent = false;
+	permanent = sd.base_status;
+	atk_rate = std::max(sd.bonus.short_attack_atk_rate, sd.bonus.long_attack_atk_rate);
+	// Forced: status_calc_bl_ holds a recalculation back while damage is still to land, which would leave the player on
+	// the first pass's stats, without buffs, until it lands.
+	status_calc_pc(&sd, SCO_FORCE);
 }
 
 /**

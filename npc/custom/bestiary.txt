@@ -290,7 +290,8 @@ function	script	F_Bestiary	{
 				.@last = min(.@first + 15, .@nr);
 				for (.@k = .@first; .@k < .@last; .@k++)
 					.@menu$[.@k - .@first] = $@RiftNames$[.@rifts[.@k]] + ", power " +
-						callfunc("F_RecPower", $@RiftLevel[.@rifts[.@k]], $@RiftLevel[.@rifts[.@k]]);
+						callfunc("F_MapPower", $@RiftMaps$[.@rifts[.@k]], $@RiftLevel[.@rifts[.@k]],
+							$@RiftLevel[.@rifts[.@k]]);
 				.@menu$[.@last - .@first] = .@last < .@nr ? "Next page" : "";
 				.@pick = select(implode(.@menu$, ":")) - 1;
 				if (.@pick < .@last - .@first)

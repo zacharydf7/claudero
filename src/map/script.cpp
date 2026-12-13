@@ -8899,6 +8899,38 @@ BUILDIN_FUNC(readparam)
 }
 
 /*==========================================
+ * getpermanentstats: sets the attached character's stats without temporary bonuses (buffs, foods, used items'
+ * effects and bonus_script; see status_calc_pc_permanent) in @perm_maxhp, @perm_atk (base ATK plus both hands'
+ * weapon ATK, refine included), @perm_atkrate (the melee or ranged damage % bonus), @perm_matk (the middle of the
+ * MATK range), @perm_def, @perm_vitdef, @perm_hit, @perm_flee, @perm_flee2 and @perm_cri (both in tenths) and
+ * @perm_adelay (milliseconds between attacks). Custom, for Power (board #69).
+ *------------------------------------------*/
+BUILDIN_FUNC(getpermanentstats)
+{
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	status_data stats;
+	int32 atk_rate;
+
+	status_calc_pc_permanent(*sd, stats, atk_rate);
+	pc_setreg(sd, add_str("@perm_maxhp"), stats.max_hp);
+	pc_setreg(sd, add_str("@perm_atk"), stats.batk + stats.rhw.atk + stats.rhw.atk2 + stats.lhw.atk + stats.lhw.atk2);
+	pc_setreg(sd, add_str("@perm_atkrate"), atk_rate);
+	pc_setreg(sd, add_str("@perm_matk"), (stats.matk_min + stats.matk_max) / 2);
+	pc_setreg(sd, add_str("@perm_def"), stats.def);
+	pc_setreg(sd, add_str("@perm_vitdef"), stats.def2);
+	pc_setreg(sd, add_str("@perm_hit"), stats.hit);
+	pc_setreg(sd, add_str("@perm_flee"), stats.flee);
+	pc_setreg(sd, add_str("@perm_flee2"), stats.flee2);
+	pc_setreg(sd, add_str("@perm_cri"), stats.cri);
+	pc_setreg(sd, add_str("@perm_adelay"), stats.adelay);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/*==========================================
  * Return charid identification
  * return by @num :
  *	0 : char_id
@@ -28186,6 +28218,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(checkweight,"vi*"),
 	BUILDIN_DEF(checkweight2,"rr"),
 	BUILDIN_DEF(readparam,"i?"),
+	BUILDIN_DEF(getpermanentstats,""),
 	BUILDIN_DEF(getcharid,"i?"),
 	BUILDIN_DEF(getnpcid,"i?"),
 	BUILDIN_DEF(getpartyname,"i"),

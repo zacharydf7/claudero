@@ -3132,6 +3132,25 @@ Example:
 
 ---------------------------------------
 
+*getpermanentstats;
+
+Stores the attached character's stats, without temporary bonuses (buffs, foods, the effects of used items and
+bonus_script), in these character variables. Custom, for Power.
+
+	@perm_maxhp   - Max HP
+	@perm_atk     - base ATK plus both hands' weapon ATK, refine included
+	@perm_atkrate - the melee or ranged damage % bonus, whichever is higher
+	@perm_matk    - the middle of the MATK range
+	@perm_def     - DEF (a percent off physical damage)
+	@perm_vitdef  - VIT DEF (taken off each physical hit)
+	@perm_hit     - HIT
+	@perm_flee    - FLEE
+	@perm_flee2   - Perfect Dodge, in tenths
+	@perm_cri     - Critical, in tenths
+	@perm_adelay  - milliseconds between attacks
+
+---------------------------------------
+
 *originalitem(<item ID>)
 
 Returns the ID of the item that the given item is a copy of, with more card slots (Original in the

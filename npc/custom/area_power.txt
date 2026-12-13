@@ -1,0 +1,418 @@
+//===== Area power =========================================
+//= Written by deploy/power/areas.py (#69): each hunting map's recommended power from its monsters'
+//= real stats, the curve that turns raw strength into power, and a typical monster of each level for
+//= power.txt. Don't edit it; rerun the script after changing monsters or spawns.
+//============================================================
+
+-	script	Area Power	-1,{
+	end;
+
+OnInit:
+	// The raw strength of a typical area of each level from 1 to 250 (curve: 0.3301 * level ^ 2.361). Power
+	// shows 20 times the level whose strength a character or map matches.
+	setarray $@PowerCurve[1], 0, 2, 4, 9, 15, 23, 33, 45, 59, 76, 95, 117, 141, 168, 197, 230, 265, 303, 345, 389, 437,
+		487, 541, 598, 659, 723, 790, 861, 935, 1013, 1095, 1180, 1269, 1362, 1458, 1559, 1663, 1771, 1883, 1999, 2119,
+		2243, 2371, 2503, 2639, 2780, 2925, 3074, 3227, 3385, 3547, 3713, 3884, 4059, 4239, 4423, 4612, 4805, 5003,
+		5206, 5413, 5625, 5841, 6062, 6288, 6519, 6755, 6995, 7240, 7491, 7746, 8006, 8271, 8541, 8816, 9096, 9381,
+		9671, 9966, 10267, 10572, 10883, 11199, 11520, 11846, 12178, 12515, 12857, 13205, 13558, 13916, 14280, 14649,
+		15023, 15403, 15789, 16180, 16577, 16979, 17386, 17800, 18218, 18643, 19073, 19509, 19950, 20398, 20850, 21309,
+		21773, 22244, 22720, 23201, 23689, 24183, 24682, 25187, 25698, 26216, 26739, 27268, 27803, 28344, 28891, 29444,
+		30003, 30568, 31139, 31717, 32300, 32890, 33486, 34088, 34696, 35310, 35931, 36558, 37191, 37830, 38476, 39128,
+		39786, 40451, 41122, 41799, 42483, 43173, 43869, 44572, 45282, 45998, 46720, 47449, 48184, 48926, 49675, 50430,
+		51191, 51959, 52734, 53516, 54304, 55098, 55900, 56708, 57522, 58344, 59172, 60007, 60848, 61697, 62552, 63414,
+		64283, 65158, 66041, 66930, 67826, 68729, 69639, 70556, 71480, 72410, 73348, 74292, 75244, 76203, 77168, 78141,
+		79120, 80107, 81100, 82101, 83109, 84124, 85146, 86175, 87211, 88255, 89305, 90363, 91428, 92500, 93579, 94666,
+		95760, 96861, 97969, 99085, 100208, 101338, 102475, 103620, 104772, 105932, 107098, 108273, 109454, 110643,
+		111840, 113044, 114255, 115474, 116700, 117934, 119175, 120423, 121679, 122943, 124214, 125493, 126779, 128073,
+		129375, 130684, 132000, 133325, 134657, 135996, 137343, 138698, 140061, 141431, 142809, 144194, 145587, 146988,
+		148397, 149814, 151238;
+	// A typical act-map monster of each level from 1 to 150: its HIT, FLEE, DEF, MDEF and middle ATK.
+	setarray $@RefHit[1], 12, 14, 16, 18, 21, 23, 25, 27, 29, 31, 33, 35, 38, 40, 42, 44, 46, 48, 50, 52, 55, 57, 59,
+		61, 63, 65, 67, 70, 72, 74, 76, 78, 80, 82, 84, 87, 89, 91, 93, 95, 97, 99, 101, 104, 106, 108, 110, 112, 114,
+		116, 118, 121, 123, 125, 127, 129, 131, 133, 136, 138, 140, 142, 144, 146, 148, 150, 153, 155, 157, 159, 161,
+		163, 165, 167, 170, 172, 174, 176, 178, 180, 182, 185, 187, 189, 191, 193, 195, 197, 199, 202, 204, 206, 208,
+		210, 212, 214, 216, 219, 221, 223, 225, 227, 229, 231, 233, 236, 238, 240, 242, 244, 246, 248, 251, 253, 255,
+		257, 259, 261, 263, 265, 268, 270, 272, 274, 276, 278, 280, 282, 285, 287, 289, 291, 293, 295, 297, 300, 302,
+		304, 306, 308, 310, 312, 314, 317, 319, 321, 323, 325, 327, 329;
+	setarray $@RefFlee[1], 8, 10, 12, 14, 16, 18, 19, 21, 23, 25, 27, 28, 30, 32, 34, 36, 37, 39, 41, 43, 45, 46, 48,
+		50, 52, 54, 55, 57, 59, 61, 63, 65, 66, 68, 70, 72, 74, 75, 77, 79, 81, 83, 84, 86, 88, 90, 92, 93, 95, 97, 99,
+		101, 102, 104, 106, 108, 110, 112, 113, 115, 117, 119, 121, 122, 124, 126, 128, 130, 131, 133, 135, 137, 139,
+		140, 142, 144, 146, 148, 149, 151, 153, 155, 157, 159, 160, 162, 164, 166, 168, 169, 171, 173, 175, 177, 178,
+		180, 182, 184, 186, 187, 189, 191, 193, 195, 196, 198, 200, 202, 204, 206, 207, 209, 211, 213, 215, 216, 218,
+		220, 222, 224, 225, 227, 229, 231, 233, 234, 236, 238, 240, 242, 243, 245, 247, 249, 251, 252, 254, 256, 258,
+		260, 262, 263, 265, 267, 269, 271, 272, 274, 276, 278;
+	setarray $@RefDef[1], 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11,
+		12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25,
+		25, 26, 26, 27, 27, 28, 28, 29, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 35, 35, 36, 36, 37, 37, 38, 38,
+		39, 39, 40, 40, 40, 41, 41, 42, 42, 43, 43, 44, 44, 45, 45, 46, 46, 47, 47, 48, 48, 49, 49, 50, 50, 50, 51, 51,
+		52, 52, 53, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59, 59, 60, 60, 61, 61, 61, 62, 62, 63, 63, 64, 64, 65,
+		65, 66, 66, 67, 67, 68, 68, 69;
+	setarray $@RefMdef[1], 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 9, 10, 10, 11, 11, 12, 12, 12,
+		13, 13, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18, 19, 19, 20, 20, 20, 21, 21, 22, 22, 23, 23, 23, 24, 24,
+		25, 25, 26, 26, 26, 27, 27, 28, 28, 28, 29, 29, 30, 30, 31, 31, 31, 32, 32, 33, 33, 34, 34, 34, 35, 35, 36, 36,
+		37, 37, 37, 38, 38, 39, 39, 39, 40, 40, 41, 41, 42, 42, 42, 43, 43, 44, 44, 45, 45, 45, 46, 46, 47, 47, 48, 48,
+		48, 49, 49, 50, 50, 50, 51, 51, 52, 52, 53, 53, 53, 54, 54, 55, 55, 56, 56, 56, 57, 57, 58, 58, 59, 59, 59, 60,
+		60, 61, 61, 61, 62, 62, 63, 63, 64, 64;
+	setarray $@RefAtk[1], 1, 2, 4, 6, 9, 13, 17, 21, 26, 31, 37, 43, 50, 56, 64, 71, 79, 88, 96, 106, 115, 125, 135,
+		145, 156, 167, 179, 191, 203, 215, 228, 241, 255, 268, 282, 297, 311, 326, 342, 357, 373, 389, 406, 422, 439,
+		457, 474, 492, 510, 529, 548, 567, 586, 605, 625, 645, 666, 687, 707, 729, 750, 772, 794, 816, 839, 862, 885,
+		908, 932, 956, 980, 1004, 1029, 1054, 1079, 1104, 1130, 1156, 1182, 1208, 1235, 1262, 1289, 1317, 1344, 1372,
+		1401, 1429, 1458, 1487, 1516, 1545, 1575, 1605, 1635, 1665, 1696, 1727, 1758, 1789, 1821, 1853, 1885, 1917,
+		1949, 1982, 2015, 2048, 2082, 2116, 2150, 2184, 2218, 2253, 2288, 2323, 2358, 2394, 2429, 2465, 2502, 2538,
+		2575, 2612, 2649, 2686, 2724, 2762, 2800, 2838, 2876, 2915, 2954, 2993, 3033, 3072, 3112, 3152, 3192, 3233,
+		3274, 3315, 3356, 3397, 3439, 3481, 3523, 3565, 3607, 3650;
+	// Each hunting map's recommended power (F_MapPower in acts.txt).
+	$@MapPower_a1_den = 329;
+	$@MapPower_a1_dun01 = 357;
+	$@MapPower_a1_dun02 = 573;
+	$@MapPower_a1_dun03 = 590;
+	$@MapPower_a1_dun04 = 663;
+	$@MapPower_a1_fild01 = 183;
+	$@MapPower_a1_fild02 = 279;
+	$@MapPower_a1_fild03 = 386;
+	$@MapPower_a1_fild04 = 470;
+	$@MapPower_a1_rift = 136;
+	$@MapPower_a1_rift001 = 175;
+	$@MapPower_a1_rift002 = 164;
+	$@MapPower_a1_rift003 = 160;
+	$@MapPower_a1_rift004 = 153;
+	$@MapPower_a1_rift005 = 161;
+	$@MapPower_a1_rift006 = 186;
+	$@MapPower_a1_rift007 = 160;
+	$@MapPower_a1_rift008 = 164;
+	$@MapPower_a1_rift009 = 174;
+	$@MapPower_a1_rift010 = 152;
+	$@MapPower_a1_rift011 = 200;
+	$@MapPower_a1_rift012 = 204;
+	$@MapPower_a1_rift013 = 185;
+	$@MapPower_a1_rift014 = 211;
+	$@MapPower_a1_rift015 = 207;
+	$@MapPower_a1_rift016 = 239;
+	$@MapPower_a1_rift017 = 332;
+	$@MapPower_a1_rift018 = 235;
+	$@MapPower_a1_rift019 = 334;
+	$@MapPower_a1_rift020 = 309;
+	$@MapPower_a1_rift021 = 375;
+	$@MapPower_a1_rift022 = 264;
+	$@MapPower_a1_rift023 = 271;
+	$@MapPower_a1_rift024 = 238;
+	$@MapPower_a1_rift025 = 353;
+	$@MapPower_a1_rift026 = 262;
+	$@MapPower_a1_rift027 = 283;
+	$@MapPower_a1_rift028 = 264;
+	$@MapPower_a1_rift029 = 405;
+	$@MapPower_a1_rift030 = 411;
+	$@MapPower_a1_rift031 = 297;
+	$@MapPower_a1_rift032 = 341;
+	$@MapPower_a1_rift033 = 314;
+	$@MapPower_a1_rift034 = 288;
+	$@MapPower_a1_rift035 = 295;
+	$@MapPower_a1_rift036 = 294;
+	$@MapPower_a1_rift037 = 346;
+	$@MapPower_a1_rift038 = 339;
+	$@MapPower_a1_rift039 = 670;
+	$@MapPower_a1_rift040 = 514;
+	$@MapPower_a1_rift041 = 343;
+	$@MapPower_a1_rift042 = 373;
+	$@MapPower_a1_rift043 = 352;
+	$@MapPower_a1_rift044 = 447;
+	$@MapPower_a1_rift045 = 344;
+	$@MapPower_a1_rift046 = 416;
+	$@MapPower_a1_rift047 = 378;
+	$@MapPower_a1_rift048 = 380;
+	$@MapPower_a1_rift049 = 468;
+	$@MapPower_a1_rift050 = 398;
+	$@MapPower_a1_rift051 = 510;
+	$@MapPower_a1_rift052 = 399;
+	$@MapPower_a1_rift053 = 483;
+	$@MapPower_a1_rift054 = 358;
+	$@MapPower_a1_rift055 = 414;
+	$@MapPower_a1_rift056 = 384;
+	$@MapPower_a1_rift057 = 406;
+	$@MapPower_a1_rift058 = 526;
+	$@MapPower_a1_rift059 = 457;
+	$@MapPower_a1_rift060 = 405;
+	$@MapPower_a1_rift061 = 502;
+	$@MapPower_a1_rift062 = 595;
+	$@MapPower_a1_rift063 = 410;
+	$@MapPower_a1_rift064 = 500;
+	$@MapPower_a1_rift065 = 447;
+	$@MapPower_a1_rift066 = 338;
+	$@MapPower_a1_rift067 = 461;
+	$@MapPower_a1_rift068 = 463;
+	$@MapPower_a1_rift069 = 412;
+	$@MapPower_a1_rift070 = 419;
+	$@MapPower_a1_rift071 = 541;
+	$@MapPower_a1_rift072 = 455;
+	$@MapPower_a1_rift073 = 500;
+	$@MapPower_a1_rift074 = 453;
+	$@MapPower_a1_rift075 = 434;
+	$@MapPower_a1_rift076 = 580;
+	$@MapPower_a1_rift077 = 518;
+	$@MapPower_a1_rift078 = 518;
+	$@MapPower_a1_rift079 = 601;
+	$@MapPower_a1_rift080 = 519;
+	$@MapPower_a1_rift081 = 650;
+	$@MapPower_a1_rift082 = 604;
+	$@MapPower_a1_rift083 = 608;
+	$@MapPower_a1_rift084 = 542;
+	$@MapPower_a1_rift085 = 576;
+	$@MapPower_a1_rift086 = 514;
+	$@MapPower_a1_rift087 = 544;
+	$@MapPower_a1_rift088 = 613;
+	$@MapPower_a1_rift089 = 564;
+	$@MapPower_a1_rift090 = 564;
+	$@MapPower_a1_rift091 = 513;
+	$@MapPower_a1_rift092 = 492;
+	$@MapPower_a1_rift093 = 612;
+	$@MapPower_a1_rift094 = 491;
+	$@MapPower_a1_rift095 = 557;
+	$@MapPower_a1_rift096 = 557;
+	$@MapPower_a1_rift097 = 495;
+	$@MapPower_a1_rift098 = 507;
+	$@MapPower_a1_rift099 = 509;
+	$@MapPower_a1_rift100 = 566;
+	$@MapPower_a1_rift101 = 558;
+	$@MapPower_a1_rift102 = 626;
+	$@MapPower_a1_rift103 = 678;
+	$@MapPower_a1_rift104 = 672;
+	$@MapPower_a1_rift105 = 564;
+	$@MapPower_a1_rift106 = 627;
+	$@MapPower_a1_rift107 = 658;
+	$@MapPower_a1_rift108 = 568;
+	$@MapPower_a1_rift109 = 724;
+	$@MapPower_a1_rift110 = 658;
+	$@MapPower_a1_rift111 = 836;
+	$@MapPower_a1_rift112 = 957;
+	$@MapPower_a1_rift113 = 635;
+	$@MapPower_a1_rift114 = 536;
+	$@MapPower_a1_rift115 = 655;
+	$@MapPower_a1_rift116 = 712;
+	$@MapPower_a1_rift117 = 605;
+	$@MapPower_a1_rift118 = 604;
+	$@MapPower_a1_rift119 = 733;
+	$@MapPower_a1_rift120 = 603;
+	$@MapPower_a1_rift121 = 695;
+	$@MapPower_a1_rift122 = 603;
+	$@MapPower_a1_rift123 = 642;
+	$@MapPower_a1_rift124 = 695;
+	$@MapPower_a1_rift125 = 1239;
+	$@MapPower_a1_rift126 = 675;
+	$@MapPower_a1_rift127 = 946;
+	$@MapPower_a1_rift128 = 1040;
+	$@MapPower_a1_rift129 = 643;
+	$@MapPower_a1_rift130 = 681;
+	$@MapPower_a1_rift131 = 636;
+	$@MapPower_a1_rift132 = 692;
+	$@MapPower_a1_rift133 = 1121;
+	$@MapPower_a1_rift134 = 667;
+	$@MapPower_a1_rift135 = 674;
+	$@MapPower_a1_rift136 = 644;
+	$@MapPower_a1_rift137 = 677;
+	$@MapPower_a1_rift138 = 765;
+	$@MapPower_a1_rift139 = 663;
+	$@MapPower_a2_crypt = 720;
+	$@MapPower_a2_dun01 = 858;
+	$@MapPower_a2_dun02 = 895;
+	$@MapPower_a2_dun03 = 941;
+	$@MapPower_a2_dun04 = 1031;
+	$@MapPower_a2_fild01 = 631;
+	$@MapPower_a2_fild02 = 746;
+	$@MapPower_a2_fild03 = 777;
+	$@MapPower_a2_fild04 = 840;
+	$@MapPower_a2_fild05 = 863;
+	$@MapPower_a2_hive01 = 794;
+	$@MapPower_a2_hive02 = 855;
+	$@MapPower_a2_rift000 = 787;
+	$@MapPower_a2_rift001 = 779;
+	$@MapPower_a2_rift002 = 938;
+	$@MapPower_a2_rift003 = 813;
+	$@MapPower_a2_rift004 = 903;
+	$@MapPower_a2_rift005 = 774;
+	$@MapPower_a2_rift006 = 857;
+	$@MapPower_a2_rift007 = 647;
+	$@MapPower_a2_rift008 = 784;
+	$@MapPower_a2_rift009 = 669;
+	$@MapPower_a2_rift010 = 836;
+	$@MapPower_a2_rift011 = 868;
+	$@MapPower_a2_rift012 = 1264;
+	$@MapPower_a2_rift013 = 997;
+	$@MapPower_a2_rift014 = 966;
+	$@MapPower_a2_rift015 = 924;
+	$@MapPower_a2_rift016 = 933;
+	$@MapPower_a2_rift017 = 738;
+	$@MapPower_a2_rift018 = 1049;
+	$@MapPower_a2_rift019 = 896;
+	$@MapPower_a2_rift020 = 1546;
+	$@MapPower_a2_rift021 = 1072;
+	$@MapPower_a2_rift022 = 809;
+	$@MapPower_a2_rift023 = 851;
+	$@MapPower_a2_rift024 = 890;
+	$@MapPower_a2_rift025 = 1175;
+	$@MapPower_a2_rift026 = 1115;
+	$@MapPower_a2_rift027 = 1004;
+	$@MapPower_a2_rift028 = 910;
+	$@MapPower_a2_rift029 = 901;
+	$@MapPower_a2_rift030 = 931;
+	$@MapPower_a2_rift031 = 965;
+	$@MapPower_a2_rift032 = 854;
+	$@MapPower_a2_rift033 = 1008;
+	$@MapPower_a2_rift034 = 1041;
+	$@MapPower_a2_rift035 = 880;
+	$@MapPower_a2_rift036 = 1138;
+	$@MapPower_a2_rift037 = 963;
+	$@MapPower_a2_rift038 = 927;
+	$@MapPower_a2_rift039 = 904;
+	$@MapPower_a2_rift040 = 806;
+	$@MapPower_a2_rift041 = 1097;
+	$@MapPower_a2_rift042 = 1098;
+	$@MapPower_a2_rift043 = 861;
+	$@MapPower_a2_rift044 = 930;
+	$@MapPower_a2_rift045 = 1026;
+	$@MapPower_a2_rift046 = 1122;
+	$@MapPower_a2_rift047 = 1069;
+	$@MapPower_a2_rift048 = 960;
+	$@MapPower_a2_rift049 = 1160;
+	$@MapPower_a2_rift050 = 997;
+	$@MapPower_a2_rift051 = 863;
+	$@MapPower_a2_rift052 = 1014;
+	$@MapPower_a2_rift053 = 873;
+	$@MapPower_a2_rift054 = 1007;
+	$@MapPower_a2_rift055 = 1032;
+	$@MapPower_a2_rift056 = 1303;
+	$@MapPower_a2_rift057 = 1214;
+	$@MapPower_a2_rift058 = 1031;
+	$@MapPower_a2_rift059 = 893;
+	$@MapPower_a2_rift060 = 1088;
+	$@MapPower_a2_rift061 = 2689;
+	$@MapPower_a2_rift062 = 1092;
+	$@MapPower_a2_rift063 = 1050;
+	$@MapPower_a2_rift064 = 1188;
+	$@MapPower_a2_rift065 = 1469;
+	$@MapPower_a2_rift066 = 1178;
+	$@MapPower_a2_rift067 = 1070;
+	$@MapPower_a2_rift068 = 1059;
+	$@MapPower_a2_rift069 = 1684;
+	$@MapPower_a2_rift070 = 1260;
+	$@MapPower_a2_rift071 = 1742;
+	$@MapPower_a2_rift072 = 942;
+	$@MapPower_a2_rift073 = 1062;
+	$@MapPower_a2_rift074 = 1100;
+	$@MapPower_a2_rift075 = 1114;
+	$@MapPower_a2_rift076 = 1194;
+	$@MapPower_a2_rift077 = 1258;
+	$@MapPower_a2_rift078 = 1340;
+	$@MapPower_a2_rift079 = 1101;
+	$@MapPower_a2_rift080 = 1112;
+	$@MapPower_a3_cove = 1126;
+	$@MapPower_a3_dun01 = 1183;
+	$@MapPower_a3_dun02 = 1253;
+	$@MapPower_a3_dun03 = 1280;
+	$@MapPower_a3_fild01 = 969;
+	$@MapPower_a3_fild02 = 998;
+	$@MapPower_a3_fild03 = 1067;
+	$@MapPower_a3_fild04 = 1210;
+	$@MapPower_a3_fild05 = 1101;
+	$@MapPower_a3_isle = 1160;
+	$@MapPower_a3_nest = 1093;
+	$@MapPower_a3_rift000 = 1200;
+	$@MapPower_a3_rift001 = 1050;
+	$@MapPower_a3_rift002 = 1176;
+	$@MapPower_a3_rift003 = 1450;
+	$@MapPower_a3_rift004 = 1216;
+	$@MapPower_a3_rift005 = 1540;
+	$@MapPower_a3_rift006 = 1306;
+	$@MapPower_a3_rift007 = 1214;
+	$@MapPower_a3_rift008 = 1300;
+	$@MapPower_a3_rift009 = 1231;
+	$@MapPower_a3_rift010 = 1401;
+	$@MapPower_a3_rift011 = 1236;
+	$@MapPower_a3_rift012 = 1590;
+	$@MapPower_a3_rift013 = 2083;
+	$@MapPower_a3_rift014 = 1256;
+	$@MapPower_a3_rift015 = 1275;
+	$@MapPower_a3_rift016 = 1474;
+	$@MapPower_a3_rift017 = 1516;
+	$@MapPower_a3_rift018 = 2539;
+	$@MapPower_a3_rift019 = 1771;
+	$@MapPower_a3_rift020 = 1186;
+	$@MapPower_a3_rift021 = 1655;
+	$@MapPower_a3_rift022 = 1363;
+	$@MapPower_a3_rift023 = 1449;
+	$@MapPower_a3_rift024 = 1107;
+	$@MapPower_a3_rift025 = 1347;
+	$@MapPower_a3_rift026 = 1749;
+	$@MapPower_a3_rift027 = 1176;
+	$@MapPower_a3_rift028 = 1360;
+	$@MapPower_a3_rift029 = 1685;
+	$@MapPower_a3_rift030 = 1241;
+	$@MapPower_a3_rift031 = 1532;
+	$@MapPower_a3_rift032 = 1843;
+	$@MapPower_a3_rift033 = 2657;
+	$@MapPower_a3_rift034 = 1619;
+	$@MapPower_a3_rift035 = 1888;
+	$@MapPower_a3_rift036 = 1695;
+	$@MapPower_a3_rift037 = 1739;
+	$@MapPower_a3_rift038 = 1179;
+	$@MapPower_a3_rift039 = 1194;
+	$@MapPower_a3_rift040 = 2898;
+	$@MapPower_a3_rift041 = 1531;
+	$@MapPower_a3_rift042 = 1567;
+	$@MapPower_a3_rift043 = 1562;
+	$@MapPower_a3_root01 = 1004;
+	$@MapPower_a3_root02 = 1082;
+	$@MapPower_a4_abbey01 = 1566;
+	$@MapPower_a4_abbey02 = 1608;
+	$@MapPower_a4_dun01 = 1763;
+	$@MapPower_a4_dun02 = 1739;
+	$@MapPower_a4_dun03 = 1759;
+	$@MapPower_a4_dun04 = 1912;
+	$@MapPower_a4_fild01 = 1463;
+	$@MapPower_a4_fild02 = 1522;
+	$@MapPower_a4_fire01 = 1644;
+	$@MapPower_a4_fire02 = 1764;
+	$@MapPower_a4_rift000 = 1564;
+	$@MapPower_a4_rift001 = 2257;
+	$@MapPower_a4_rift002 = 1464;
+	$@MapPower_a4_rift003 = 2424;
+	$@MapPower_a4_rift004 = 2367;
+	$@MapPower_a4_rift005 = 2992;
+	$@MapPower_a4_rift006 = 2406;
+	$@MapPower_a4_rift007 = 1909;
+	$@MapPower_a4_rift008 = 2565;
+	$@MapPower_a4_rift009 = 1520;
+	$@MapPower_a4_rift010 = 2601;
+	$@MapPower_a4_rift011 = 2686;
+	$@MapPower_a4_rift012 = 3266;
+	$@MapPower_a4_rift013 = 1655;
+	$@MapPower_a4_rift014 = 2333;
+	$@MapPower_a4_rift015 = 2783;
+	$@MapPower_a4_rift016 = 1791;
+	$@MapPower_a4_rift017 = 2044;
+	$@MapPower_a4_rift018 = 1795;
+	$@MapPower_a4_shore = 1600;
+	$@MapPower_a5_dun04 = 2502;
+	$@MapPower_a5_fild01 = 1906;
+	$@MapPower_a5_fild02 = 1971;
+	$@MapPower_a5_forge = 2427;
+	$@MapPower_a5_ice01 = 1936;
+	$@MapPower_a5_ice02 = 2132;
+	$@MapPower_a5_ice03 = 2201;
+	$@MapPower_a5_rift000 = 3788;
+	$@MapPower_a5_rift001 = 4805;
+	$@MapPower_a5_rift002 = 2771;
+	$@MapPower_a5_rift003 = 3942;
+	$@MapPower_a5_rift004 = 2996;
+	$@MapPower_a5_rift005 = 3421;
+	$@MapPower_a5_rift006 = 3476;
+	$@MapPower_a5_tem01 = 2269;
+	$@MapPower_a5_tem02 = 2312;
+	$@MapPower_a5_tem03 = 2366;
+	$@MapPower_a5_wyrm01 = 2207;
+	$@MapPower_a5_wyrm02 = 2264;
+	$@MapPower_prt_fild08 = 137;
+	$@MapPower_xm_fild01 = 818;
+	$@MapPower_xm_toy01 = 843;
+	$@MapPower_xm_toy02 = 917;
+	end;
+}

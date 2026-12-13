@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +11,9 @@ _spec = importlib.util.spec_from_file_location('power_build', POWER / 'build.py'
 power = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(power)
 MECHANIC = power.DEFAULT_MECHANIC
+_spec = importlib.util.spec_from_file_location('power_areas', POWER / 'areas.py')
+areas = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(areas)
 
 
 class ScriptPowerTests(unittest.TestCase):
@@ -68,6 +72,46 @@ class OptionsTests(unittest.TestCase):
 
         self.assertNotIn(176, per100)
         self.assertEqual(flat[176], MECHANIC)
+
+
+class AreaPowerTests(unittest.TestCase):
+    MOB = {'Hp': 1000, 'Attack': 80, 'Attack2': 120, 'AttackDelay': 1000}
+
+    def test_raw_strength_should_match_kill_and_survive_times_when_given_plain_monster(self):
+        # 100 damage a second to kill in 10 s, 100 * 20 to take for 20 s.
+        self.assertAlmostEqual(areas.raw_strength(self.MOB, 0), (100 * 2000) ** 0.5)
+
+    def test_raw_strength_should_cap_skill_boost_when_given_skill_heavy_monster(self):
+        capped = areas.raw_strength(self.MOB, 5)
+        most = areas.raw_strength(self.MOB, areas.SKILL_MOST / areas.SKILL_BOOST)
+
+        self.assertAlmostEqual(capped, most)
+        self.assertAlmostEqual(capped, (100 * 2000 * (1 + areas.SKILL_MOST)) ** 0.5)
+
+    def test_skill_uses_should_drop_official_skills_when_given_clear_line(self):
+        skills = {'NPC_FIREATTACK': {'Id': 186, 'TargetType': 'Attack', 'Type': 'Weapon'}}
+        line = '{},@,attack,NPC_FIREATTACK,1,{},0,5000,yes,target,always,0,,,,,,'
+        with tempfile.TemporaryDirectory() as folder:
+            official, custom = Path(folder, 'official.txt'), Path(folder, 'custom.txt')
+            official.write_text(line.format(1001, 2000) + '\n' + line.format(1002, 1000) + '\n', encoding='utf-8')
+            custom.write_text('1001,clear,,,,,,,,,,,,,,,,,\n' + line.format(1001, 500) + '\n', encoding='utf-8')
+
+            uses = areas.skill_uses(skills, (official, custom))
+
+        self.assertAlmostEqual(uses[1001], 0.05)
+        self.assertAlmostEqual(uses[1002], 0.1)
+
+    def test_fit_line_should_find_weighted_line_when_given_points_on_it(self):
+        a, b = areas.fit_line([(1, 5, 1), (2, 7, 3), (4, 11, 2)])
+
+        self.assertAlmostEqual(a, 3)
+        self.assertAlmostEqual(b, 2)
+
+    def test_wrapped_should_keep_lines_within_120_columns_when_given_long_array(self):
+        lines = areas.wrapped('setarray $@X[1], ', list(range(1000, 1200)))
+
+        self.assertTrue(all(len(line.expandtabs(4)) <= 120 for line in lines))
+        self.assertTrue(lines[-1].endswith('1199;'))
 
 
 if __name__ == '__main__':
