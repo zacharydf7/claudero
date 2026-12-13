@@ -439,10 +439,10 @@ to the next, so a new player always knows where to go and never has to look up a
   back to camp. Each character's first three clears a day in each act add a bonus roll with better gear and a
   chance at a Turmoil or Socket Shard. There's no lockout.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
-  zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a
-  feast gives +25% of both and also takes an Elunium or Oridecon. Later cooks add dishes: HIT and FLEE from Act 2,
-  ATK and MATK from Act 3, Max HP and Max SP (with recovery) from Act 4, and in Act 5 +20% healing received and a
-  banquet giving a stat, ATK and MATK. Prices and every boost but experience, drops and healing grow with the act.
+  zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
+  +40% experience and drops and also takes an Elunium or Oridecon. Later cooks add one dish each (#64): HIT, FLEE and
+  CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP (with recovery) from Act 4, and +40% healing received in Act
+  5. Prices and every boost but experience, drops and healing grow with the act.
 - The Hatter, beside the Artisan in every camp (npc/custom/hatter.txt), keeps hats and costumes apart from the Artisan's
   gear work. It sews favorite official headgear from monster drops plus zeny, each hat with a small bonus of its own and
   materials from one act: the Baseball Cap, Bunny Band, Kitty Band and Renown Detective's Cap from Act 1, the Cowboy

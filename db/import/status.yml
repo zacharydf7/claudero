@@ -78,6 +78,17 @@ Body:
   - Status: Fleefood
     Flags:
       NoRemoveOnDead: true
+  # Pre-renewal's database has no CRIT food status, so this is renewal's entry, lasting through death like the others.
+  - Status: Crifood
+    Icon: EFST_FOOD_CRITICALSUCCESSVALUE
+    Flags:
+      NoRemoveOnDead: true
+      NoClearbuff: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
+    Script: |
+      bonus bCritical, getstatus(SC_CRIFOOD, 1);
   - Status: Atkpotion
     Flags:
       NoClearbuff: true
@@ -181,7 +192,4 @@ Body:
     Flags:
       NoDispell: true
     Script: |
-      bonus2 bSubEle,Ele_Water, getstatus(SC_CAMP_WARD, 1);
-      bonus2 bSubEle,Ele_Earth, getstatus(SC_CAMP_WARD, 2);
-      bonus2 bSubEle,Ele_Fire, getstatus(SC_CAMP_WARD, 3);
-      bonus2 bSubEle,Ele_Wind, getstatus(SC_CAMP_WARD, 4);
+      bonus2 bSubEle,Ele_All, getstatus(SC_CAMP_WARD, 1);
