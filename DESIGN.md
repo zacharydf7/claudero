@@ -1172,8 +1172,9 @@ in depth; a few starting points:
   15%; a kill on another star map starts a new one, and 10 minutes online without a kill on its map ends it. Each field
   hides one treasure chest and each dungeon floor two, each at one of three or four spots (picked by
   deploy/stars/build.py) chosen again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its
-  monsters' levels, and gives potions, the map's materials and sometimes gear, boxes or a card, and refills once a day
-  per account. Keys drop from any monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the
+  monsters' levels, and gives potions, the map's materials (but not the official refine ores), its act's Tempering
+  Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills once a day per account. Keys drop from any
+  monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the
   Guild Hall shows every map's stars and trades three keys for one of the next tier; @stars shows the map you're on, and
   @drops everything that raises your drops there. Card luck: each kill that misses a card raises its chance for the
   account, doubling it after as many misses as the card takes on average and tripling it, the most it goes, after twice

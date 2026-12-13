@@ -404,7 +404,9 @@ function	script	F_StarKeys	{
 
 // S_Loot <map index>, <tier>: gives the attached player a chest's loot, from the map's own monsters. Bronze: potions,
 // common materials, and a 10% chance of gear. Silver: rare materials, 25% gear and 5% an Old Blue Box. Gold: rare
-// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Each can also hold
+// materials, gear one tier higher with at least one bonus, 10% an Old Purple Box and 1% a card. Every chest also gives
+// crafting materials (#73): the act's Tempering Stone (Bronze half the time, Silver one, Gold two) and Shard Dust
+// (Bronze 5-10, Silver 10-20, Gold 20-40). Each can also hold
 // uniques and set pieces whose minimum monster level the map's strongest monster meets (F_ChaseItem in loot.txt):
 // Bronze a 3% chance of Tier 1, Silver 5% of Tier 1 and 3% of Tier 2, and Gold 5% of Tier 2, 2% of Tier 3 and 0.2% of
 // Tier 4. Set pieces get a separate roll at the Loot NPC's .SetRate percent of the chance. The Christmas event's
@@ -423,14 +425,17 @@ S_Loot:
 			.@mobs[getarraysize(.@mobs)] = atoi(.@ids$[.@m]);
 	}
 	// Materials: the etc items the map's monsters drop, common ones (1% or more) from a Bronze chest, rarer ones from
-	// the others; and the cards they drop.
+	// the others; and the cards they drop. The official refine ores (Phracon, Emveretarcon, Elunium, Oridecon and their
+	// rough forms) are left out, since refining takes Tempering Stones (refiner.txt).
+	setarray .@ores, 1010, 1011, 756, 757, 984, 985;
 	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++) {
 		getmobdrops(.@mobs[.@m]);
 		for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
 			.@item = $@MobDrop_item[.@d];
 			if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_CARD)
 				.@cards[getarraysize(.@cards)] = .@item;
-			else if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_ETC && ($@MobDrop_rate[.@d] >= 100) == (.@tier == 1))
+			else if (getiteminfo(.@item, ITEMINFO_TYPE) == IT_ETC && ($@MobDrop_rate[.@d] >= 100) == (.@tier == 1)
+				&& inarray(.@ores, .@item) < 0)
 				.@items[getarraysize(.@items)] = .@item;
 		}
 	}
@@ -439,6 +444,13 @@ S_Loot:
 	.@level = getmonsterinfo(.@mobs[rand(getarraysize(.@mobs))], MOB_LV);
 	if (.@tier == 1)
 		getitem (.@level < 30 ? 60010 : 60011), 3;	// Health Potions
+	// The act's Tempering Stone (refiner.txt's .Stones; none for Lutie's maps, past Act 5) and Shard Dust.
+	.@stone = getelementofarray(getvariableofnpc(.Stones, "Refiner#camp"), $@StarRegion[.@i] - 1);
+	setarray .@stones, 0, rand(2), 1, 2;
+	setarray .@dust, 0, rand(5, 10), rand(10, 20), rand(20, 40);
+	if (.@stone && .@stones[.@tier])
+		getitem .@stone, .@stones[.@tier];
+	getitem 60006, .@dust[.@tier];	// Shard Dust
 	setarray .@gear, 10, 25, 100;
 	if (rand(100) < .@gear[.@tier - 1]) {
 		.@item = callfunc("F_LootGear", .@level, .@tier == 3, .@tier == 3, .@id, .@value);
