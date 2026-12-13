@@ -12801,10 +12801,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
-      bonus bLuk,3;
-      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
-      bonus2 bSubEle,Ele_Water,10;
-      bonus bAllStats,3; // Tier bonus
+      bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Demon,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bSubEle,Ele_Water,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12844,10 +12843,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Freeze,500;
+      bonus bAtkRate,15;
+      bonus bAgi,3; bonus bCritical,5; bonus bCritAtkRate,15;
+      bonus2 bAddEff,Eff_Freeze,1000;
+      bonus2 bAddEle,Ele_Water,20;
       bonus2 bResEff,Eff_Freeze,5000;
-      bonus bAtkRate,14; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12923,8 +12923,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bSpeedAddRate,5;
-      bonus bMaxHPrate,16; // Tier bonus
+      bonus bAgi,3; bonus bSpeedAddRate,10; bonus bAspdRate,3;
+      bonus bFlee,10; bonus bFlee2,3; bonus bMaxHPrate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12942,8 +12942,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
+      bonus bAtkRate,5; bonus bMatkRate,5;
       if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,3; bonus bMaxHPrate,8;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12963,9 +12964,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,2; bonus bMdef,3;
-      bonus2 bSubRace,RC_Formless,10;
-      bonus bMaxHPrate,13; // Tier bonus
+      bonus bDex,3; bonus bDef,3; bonus bMdef,5;
+      bonus bMaxHPrate,13;
+      bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37676,10 +37677,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
-      bonus bLuk,3;
-      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
-      bonus2 bSubEle,Ele_Water,10;
-      bonus bAllStats,3; // Tier bonus
+      bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Demon,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bSubEle,Ele_Water,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37699,10 +37699,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
-      bonus bLuk,3;
-      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
-      bonus2 bSubEle,Ele_Water,10;
-      bonus bAllStats,3; // Tier bonus
+      bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Demon,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bSubEle,Ele_Water,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37743,10 +37742,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Freeze,500;
+      bonus bAtkRate,15;
+      bonus bAgi,3; bonus bCritical,5; bonus bCritAtkRate,15;
+      bonus2 bAddEff,Eff_Freeze,1000;
+      bonus2 bAddEle,Ele_Water,20;
       bonus2 bResEff,Eff_Freeze,5000;
-      bonus bAtkRate,14; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37787,10 +37787,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Freeze,500;
+      bonus bAtkRate,15;
+      bonus bAgi,3; bonus bCritical,5; bonus bCritAtkRate,15;
+      bonus2 bAddEff,Eff_Freeze,1000;
+      bonus2 bAddEle,Ele_Water,20;
       bonus2 bResEff,Eff_Freeze,5000;
-      bonus bAtkRate,14; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37897,8 +37898,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bSpeedAddRate,5;
-      bonus bMaxHPrate,16; // Tier bonus
+      bonus bAgi,3; bonus bSpeedAddRate,10; bonus bAspdRate,3;
+      bonus bFlee,10; bonus bFlee2,3; bonus bMaxHPrate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37923,8 +37924,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bSpeedAddRate,5;
-      bonus bMaxHPrate,16; // Tier bonus
+      bonus bAgi,3; bonus bSpeedAddRate,10; bonus bAspdRate,3;
+      bonus bFlee,10; bonus bFlee2,3; bonus bMaxHPrate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37944,8 +37945,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
+      bonus bAtkRate,5; bonus bMatkRate,5;
       if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,3; bonus bMaxHPrate,8;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37965,8 +37967,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
+      bonus bAtkRate,5; bonus bMatkRate,5;
       if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,3; bonus bMaxHPrate,8;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -37988,9 +37991,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,2; bonus bMdef,3;
-      bonus2 bSubRace,RC_Formless,10;
-      bonus bMaxHPrate,13; // Tier bonus
+      bonus bDex,3; bonus bDef,3; bonus bMdef,5;
+      bonus bMaxHPrate,13;
+      bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -38012,9 +38015,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,2; bonus bMdef,3;
-      bonus2 bSubRace,RC_Formless,10;
-      bonus bMaxHPrate,13; // Tier bonus
+      bonus bDex,3; bonus bDef,3; bonus bMdef,5;
+      bonus bMaxHPrate,13;
+      bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70127,10 +70130,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
-      bonus bLuk,3;
-      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
-      bonus2 bSubEle,Ele_Water,10;
-      bonus bAllStats,3; // Tier bonus
+      bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Demon,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bSubEle,Ele_Water,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70151,10 +70153,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
-      bonus bLuk,3;
-      bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;
-      bonus2 bSubEle,Ele_Water,10;
-      bonus bAllStats,3; // Tier bonus
+      bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;
+      bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Demon,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bSubEle,Ele_Water,15;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70196,10 +70197,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Freeze,500;
+      bonus bAtkRate,15;
+      bonus bAgi,3; bonus bCritical,5; bonus bCritAtkRate,15;
+      bonus2 bAddEff,Eff_Freeze,1000;
+      bonus2 bAddEle,Ele_Water,20;
       bonus2 bResEff,Eff_Freeze,5000;
-      bonus bAtkRate,14; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70241,10 +70243,11 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bCritical,3;
-      bonus2 bAddEff,Eff_Freeze,500;
+      bonus bAtkRate,15;
+      bonus bAgi,3; bonus bCritical,5; bonus bCritAtkRate,15;
+      bonus2 bAddEff,Eff_Freeze,1000;
+      bonus2 bAddEle,Ele_Water,20;
       bonus2 bResEff,Eff_Freeze,5000;
-      bonus bAtkRate,14; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70355,8 +70358,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bSpeedAddRate,5;
-      bonus bMaxHPrate,16; // Tier bonus
+      bonus bAgi,3; bonus bSpeedAddRate,10; bonus bAspdRate,3;
+      bonus bFlee,10; bonus bFlee2,3; bonus bMaxHPrate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70382,8 +70385,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAgi,2; bonus bSpeedAddRate,5;
-      bonus bMaxHPrate,16; // Tier bonus
+      bonus bAgi,3; bonus bSpeedAddRate,10; bonus bAspdRate,3;
+      bonus bFlee,10; bonus bFlee2,3; bonus bMaxHPrate,16;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70404,8 +70407,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
+      bonus bAtkRate,5; bonus bMatkRate,5;
       if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,3; bonus bMaxHPrate,8;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70426,8 +70430,9 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus bLuk,1;
+      bonus bAtkRate,5; bonus bMatkRate,5;
       if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }
-      bonus bAllStats,3; // Tier bonus
+      bonus bAllStats,3; bonus bMaxHPrate,8;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70450,9 +70455,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,2; bonus bMdef,3;
-      bonus2 bSubRace,RC_Formless,10;
-      bonus bMaxHPrate,13; // Tier bonus
+      bonus bDex,3; bonus bDef,3; bonus bMdef,5;
+      bonus bMaxHPrate,13;
+      bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70475,9 +70480,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,2; bonus bMdef,3;
-      bonus2 bSubRace,RC_Formless,10;
-      bonus bMaxHPrate,13; // Tier bonus
+      bonus bDex,3; bonus bDef,3; bonus bMdef,5;
+      bonus bMaxHPrate,13;
+      bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

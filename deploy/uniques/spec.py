@@ -953,21 +953,24 @@ OnLastBreath:
     # The Christmas event's boss, Krampus (npc/custom/christmas.txt), the only monster that drops it. Santa Claus also
     # trades it for five of Krampus's Horns.
     Unique(61191, "Krampus's Bell", 2636, 45, [], 'Naughty children hear it a moment too late.', [
-        ('LUK +3', 'bonus bLuk,3;'),
-        ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;'),
-        ('Damage taken from the Water element -10%', 'bonus2 bSubEle,Ele_Water,10;'),
-        ('Kills have a 15% chance to ring the bell, casting Frost Diver Lv 5 on up to 4 monsters nearby', None),
-    ], [(7, 1, 3), (10, 3, 6), (22, 3, 6)],
-        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 5, .@x, .@y, 5, 4, killedgid;',
+        ('LUK +3, All stats +3, Max HP +5%', 'bonus bLuk,3; bonus bAllStats,3; bonus bMaxHPrate,5;'),
+        ('Damage against Demon and Demi-Human monsters +12%', 'bonus2 bAddRace,RC_Demon,12; '
+         'bonus2 bMagicAddRace,RC_Demon,12; bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;'),
+        ('Damage taken from the Water element -15%', 'bonus2 bSubEle,Ele_Water,15;'),
+        ('Kills have a 20% chance to ring the bell, casting Frost Diver Lv 10 on up to 5 monsters nearby', None),
+    ], [(7, 2, 4), (10, 4, 8), (22, 5, 10)],
+        kill='if (rand(100) < 20)\n\tcallfunc "F_UniqueAreaCast", "MG_FROSTDIVER", 10, .@x, .@y, 5, 5, killedgid;',
         exclusive=True, look=10016),
     # The Christmas event's own uniques (npc/custom/christmas.txt): its monsters drop them, the rare monsters and the
     # bosses more often, and Santa Claus gives them for his second and third quests and trades them for candy canes. The
     # Christmas album set's full and complete tiers give the cap and the ring.
     Unique(61242, 'Icicle Shiv', 1219, 44, [], 'It never melts, not even in a warm hand.', [
-        ('AGI +2, Critical +3', 'bonus bAgi,2; bonus bCritical,3;'),
-        ('Attacks have a 5% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,500;'),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('AGI +3, Critical +5, Critical damage +15%', 'bonus bAgi,3; bonus bCritical,5; bonus bCritAtkRate,15;'),
+        ('Attacks have a 10% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,1000;'),
+        ('Damage against Water monsters (and frozen ones) +20%', 'bonus2 bAddEle,Ele_Water,20;'),
         ('Resistance to Freeze +50%', 'bonus2 bResEff,Eff_Freeze,5000;'),
-    ], [(4, 1, 3), (24, 2, 4), (17, 5, 10)], exclusive=True, look=1230),
+    ], [(4, 2, 4), (24, 3, 6), (17, 10, 20)], exclusive=True, look=1230),
     Unique(61243, 'Yetiwool Coat', 2311, 44, [], 'Warm enough to sleep in a snowdrift, and the yeti did.', [
         ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
         ('Immune to Freeze', 'bonus2 bResEff,Eff_Freeze,10000;'),
@@ -985,31 +988,37 @@ OnLastBreath:
 for (.@i = 0; .@i < .@n; .@i++)
 	percentheal 3, 0, .@ally[.@i];''', exclusive=True),
     Unique(61245, 'Sleighrunner Boots', 2403, 42, [], 'Bells on the laces, and they never stop jingling.', [
-        ('AGI +2, movement speed +5%', 'bonus bAgi,2; bonus bSpeedAddRate,5;'),
-        ('Kills have a 10% chance to ring the sleigh bells, casting Increase AGI Lv 5 on you and your party nearby',
+        ('AGI +3, movement speed +10%, ASPD +3%', 'bonus bAgi,3; bonus bSpeedAddRate,10; bonus bAspdRate,3;'),
+        ('FLEE +10, Perfect Dodge +3, Max HP +16%', 'bonus bFlee,10; bonus bFlee2,3; bonus bMaxHPrate,16;'),
+        ('Kills have a 15% chance to ring the sleigh bells, casting Increase AGI Lv 10 on you and your party nearby',
          None),
-    ], [(4, 1, 3), (22, 3, 6), (23, 1, 2)],
-        kill='''if (rand(100) < 10) {
+    ], [(4, 2, 4), (22, 5, 10), (23, 1, 3)],
+        kill='''if (rand(100) < 15) {
 	.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
 	for (.@i = 0; .@i < .@n; .@i++)
-		uniquecast "AL_INCAGI", 5, .@gid[.@i];
+		uniquecast "AL_INCAGI", 10, .@gid[.@i];
 }''', exclusive=True),
     Unique(61246, 'Mistletoe Ring', 2637, 46, [], 'Hold it over two friends and see what happens.', [
-        ('While in a party: ATK +5% and MATK +5%', 'if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }'),
-        ('Kills have a 10% chance to restore 2% of HP and SP to you and your party nearby', None),
-    ], [(8, 1, 3), (2, 30, 60), (22, 3, 6)],
-        kill='''if (rand(100) < 10) {
+        ('ATK +5% and MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('While in a party: ATK +10% and MATK +10% instead',
+         'if (getcharid(1)) { bonus bAtkRate,5; bonus bMatkRate,5; }'),
+        ('All stats +3, Max HP +8%', 'bonus bAllStats,3; bonus bMaxHPrate,8;'),
+        ('Kills have a 15% chance to restore 3% of HP and SP to you and your party nearby', None),
+    ], [(8, 2, 4), (2, 50, 100), (22, 5, 10)],
+        kill='''if (rand(100) < 15) {
 	.@n = callfunc("F_UniqueAllies", 7, .@ally);
 	for (.@i = 0; .@i < .@n; .@i++)
-		percentheal 2, 2, .@ally[.@i];
+		percentheal 3, 3, .@ally[.@i];
 }''', exclusive=True),
     # The Hat's stats in the Cookie Hat's look.
     Unique(61247, 'Gingersnap Cap', 2220, 43, [], 'Baked hard enough to stop a sword, and it still smells sweet.', [
-        ('DEX +2, MDEF +3', 'bonus bDex,2; bonus bMdef,3;'),
-        ('Damage taken from Formless monsters -10%', 'bonus2 bSubRace,RC_Formless,10;'),
-        ('Kills have a 3% chance to bake a Gingerbread Cookie', None),
-    ], [(7, 1, 3), (1, 100, 200), (18, 3, 6)],
-        kill='if (rand(100) < 3)\n\tmakeitem 60064, 1, .@map$, .@x, .@y;', exclusive=True, look=5260),
+        ('DEX +3, DEF +3, MDEF +5', 'bonus bDex,3; bonus bDef,3; bonus bMdef,5;'),
+        ('Max HP +13%', 'bonus bMaxHPrate,13;'),
+        ('Damage taken from Formless and Demi-Human monsters -10%',
+         'bonus2 bSubRace,RC_Formless,10; bonus2 bSubRace,RC_DemiHuman,10;'),
+        ('Kills have a 5% chance to bake a Gingerbread Cookie', None),
+    ], [(7, 2, 4), (1, 150, 300), (18, 5, 10)],
+        kill='if (rand(100) < 5)\n\tmakeitem 60064, 1, .@map$, .@x, .@y;', exclusive=True, look=5260),
 
     # Act 1's boss, the Moonlit Lady (npc/custom/act1.txt), the only monster that drops it.
     Unique(61178, "Moonlit Lady's Veil", 5214, 32, [], 'Moonlight pools in its folds, even at noon.', [
