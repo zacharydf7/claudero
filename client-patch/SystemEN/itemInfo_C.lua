@@ -33313,4 +33313,40 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32153] = {
+		unidentifiedDisplayName = "Iron Turnkey Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "DEF +3", "Damage taken from Demon monsters -15%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Iron Turnkey Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "DEF +3", "Damage taken from Demon monsters -15%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32154] = {
+		unidentifiedDisplayName = "Painted Duchess Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Ghost attacks -20%", "Resistance to Curse +50%", "INT +3", "Max SP +8%", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Painted Duchess Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Ghost attacks -20%", "Resistance to Curse +50%", "INT +3", "Max SP +8%", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32155] = {
+		unidentifiedDisplayName = "Pyre Executioner Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "STR +4", "HIT +6", "Critical +8", "Critical damage +15%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pyre Executioner Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "STR +4", "HIT +6", "Critical +8", "Critical damage +15%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

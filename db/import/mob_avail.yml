@@ -1016,3 +1016,10 @@ Body:
     Sprite: ELDER
   - Mob: A4_BELLWARDEN
     Sprite: SWORD_GUARDIAN
+  # The Damned City's rare monsters (mob_db.yml).
+  - Mob: A4_IRON_TURNKEY
+    Sprite: INJUSTICE
+  - Mob: A4_PAINTED_DUCHESS
+    Sprite: DARK_FRAME
+  - Mob: A4_PYRE_EXECUTIONER
+    Sprite: RAYDRIC

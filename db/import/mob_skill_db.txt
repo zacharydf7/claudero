@@ -1446,6 +1446,16 @@
 31406,Bellwarden@NPC_STUNATTACK,attack,179,3,1000,0,5000,yes,target,always,0,,,,,,,
 31406,Bellwarden@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
 31406,Bellwarden@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31362,,,,,,
+// The Damned City's rare monsters (npc/custom/act4.txt).
+31407,Iron Turnkey@NPC_STUNATTACK,attack,179,3,1000,0,5000,yes,target,always,0,,,,,,,
+31407,Iron Turnkey@SM_PROVOKE,attack,6,10,500,0,10000,yes,target,always,0,,,,,,,
+31407,Iron Turnkey@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31367,,,,,,
+31408,Painted Duchess@NPC_CURSEATTACK,attack,181,3,1000,0,5000,yes,target,always,0,,,,,,,
+31408,Painted Duchess@NPC_HALLUCINATION,attack,207,3,500,0,10000,yes,target,always,0,,,,,,,
+31408,Painted Duchess@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31368,,,,,,
+31409,Pyre Executioner@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31409,Pyre Executioner@NPC_CRITICALSLASH,attack,170,3,1000,0,5000,yes,target,always,0,,,,,,,
+31409,Pyre Executioner@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31369,,,,,,
 
 // Official monsters on the rift maps that cast Power Up (+200% ATK). They keep their official skills, except that
 // Power Up becomes Spear Concentration at the same level, as for the act monsters above, so an ordinary monster

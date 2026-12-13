@@ -20189,3 +20189,138 @@ Body:
         StealProtected: true
       - Item: Bellwardens_Maul
         Rate: 300
+  # The Damned City's rare monsters (npc/custom/act4.txt). The Iron Turnkey stuns, provokes and calls Gate Hounds
+  # at half HP; the Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; the
+  # Pyre Executioner strikes with fire, lands critical slashes and calls Ash Duelists at half HP (mob_skill_db.txt).
+  - Id: 31407
+    AegisName: A4_IRON_TURNKEY
+    Name: Iron Turnkey
+    Level: 83
+    Hp: 40000
+    BaseExp: 8800
+    JobExp: 9600
+    Attack: 1200
+    Attack2: 1450
+    Defense: 60
+    MagicDefense: 35
+    Str: 110
+    Agi: 40
+    Vit: 90
+    Int: 20
+    Dex: 80
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 770
+    AttackMotion: 720
+    ClientAttackMotion: 540
+    DamageMotion: 336
+    Ai: 04
+    Drops:
+      - Item: Steel
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Chain_Mail_
+        Rate: 50
+      - Item: Sellsword_Rivet
+        Rate: 3000
+      - Item: Iron_Turnkey_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31408
+    AegisName: A4_PAINTED_DUCHESS
+    Name: Painted Duchess
+    Level: 84
+    Hp: 42000
+    BaseExp: 9240
+    JobExp: 10080
+    Attack: 1150
+    Attack2: 1400
+    Defense: 40
+    MagicDefense: 60
+    Str: 40
+    Agi: 70
+    Vit: 50
+    Int: 120
+    Dex: 90
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 920
+    AttackMotion: 720
+    ClientAttackMotion: 360
+    DamageMotion: 200
+    Ai: 04
+    Drops:
+      - Item: Ectoplasm
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Muffler_
+        Rate: 50
+      - Item: Hexed_Soulstone
+        Rate: 3000
+      - Item: Painted_Duchess_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31409
+    AegisName: A4_PYRE_EXECUTIONER
+    Name: Pyre Executioner
+    Level: 85
+    Hp: 44000
+    BaseExp: 9680
+    JobExp: 10560
+    Attack: 1300
+    Attack2: 1550
+    Defense: 55
+    MagicDefense: 40
+    Str: 120
+    Agi: 60
+    Vit: 80
+    Int: 20
+    Dex: 90
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 824
+    AttackMotion: 780
+    ClientAttackMotion: 384
+    DamageMotion: 420
+    Ai: 04
+    Drops:
+      - Item: Flame_Heart
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Two_Handed_Axe_
+        Rate: 50
+      - Item: Hellfire_Fang
+        Rate: 3000
+      - Item: Pyre_Executioner_Card
+        Rate: 1
+        StealProtected: true

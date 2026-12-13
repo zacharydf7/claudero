@@ -847,7 +847,11 @@ to the next, so a new player always knows where to go and never has to look up a
   Wardens strike with fire, stun and swing Brandish Spear. The Fallen Seraph, Pit Imp and Damned Sellsword cards make
   the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
   so their cards keep a source. The city's monsters also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs,
-  which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows.
+  which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows. A rare monster on each floor
+  respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every 20 to 30 minutes, and the
+  Pyre Executioner on the third every 30 to 50. The Iron Turnkey stuns, provokes and calls Gate Hounds at half HP; the
+  Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; and the Pyre Executioner
+  strikes with fire, lands critical slashes and calls Ash Duelists at half HP. Each has a card of its own.
 - The Burning Deep (levels 79 to 84) has monsters of its own beside the Hellhounds, Cinder Fiends and Ember Skulls, and
   all of them have cards. Every monster in the Deep strikes with fire. On the first floor, Hellfire Mules breathe fire
   and Forge Bulls stun and cast Magnum Break. On the second, Slag Constructs guard against arrows and Magma Sprites cast

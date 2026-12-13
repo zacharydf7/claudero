@@ -7790,6 +7790,55 @@ Body:
       bonus2 bSubRace,RC_Undead,10;
       bonus2 bResEff,Eff_Stun,5000;
       bonus2 bResEff,Eff_Blind,5000;
+  - Id: 32153
+    AegisName: Iron_Turnkey_Card
+    Name: Iron Turnkey Card
+    Type: Card
+    Buy: 16600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubRace,RC_Demon,15;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 32154
+    AegisName: Painted_Duchess_Card
+    Name: Painted Duchess Card
+    Type: Card
+    Buy: 16800
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,20;
+      bonus2 bResEff,Eff_Curse,5000;
+      bonus bInt,3;
+      bonus bMaxSPrate,8;
+      bonus bFlee,10;
+  - Id: 32155
+    AegisName: Pyre_Executioner_Card
+    Name: Pyre Executioner Card
+    Type: Card
+    Buy: 17000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,4;
+      bonus bHit,6;
+      bonus bCritical,8;
+      bonus bCritAtkRate,15;
+      bonus2 bResEff,Eff_Stun,5000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

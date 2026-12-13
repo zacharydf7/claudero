@@ -807,5 +807,8 @@ OnInit:
 	$@AlbCard[32150] = 12;
 	$@AlbCard[32151] = 14;
 	$@AlbCard[32152] = 28;
+	$@AlbCard[32153] = 28;
+	$@AlbCard[32154] = 19;
+	$@AlbCard[32155] = 24;
 	end;
 }

@@ -812,6 +812,9 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Ash Duelist | Damned City | Garment | Perfect Dodge +4; DEX +3; Damage taken from melee attacks -10% |
 | Blood Countess (chase) | Damned City | Accessory | Physical attacks have a 10% chance to restore 5% of the damage dealt as HP; Attack speed +5%; STR +3; Damage against Demi-Human monsters +15% |
 | Hell Warden (chase) | Damned City | Weapon | ATK +20; Damage against large monsters +20%; Physical attacks have a 5% chance to Stun the target |
+| Iron Turnkey | Damned City | Armor | Max HP +8%; DEF +3; Damage taken from Demon monsters -15%; Resistance to Stun +50% |
+| Painted Duchess | Damned City | Garment | Damage taken from Ghost attacks -20%; Resistance to Curse +50%; INT +3; Max SP +8%; FLEE +10 |
+| Pyre Executioner | Damned City | Headgear | STR +4; HIT +6; Critical +8; Critical damage +15%; Resistance to Stun +50% |
 | Hellhound | Burning Deep | Footgear | Max HP +5%; Damage taken from Fire attacks -15%; VIT +2 |
 | Cinder Fiend | Burning Deep | Weapon | Damage against Water monsters +10%; Damage against Demon monsters +10%; ATK +20 |
 | Ember Skull | Burning Deep | Shield | Damage taken from Fire attacks -15%; Damage taken from Demon monsters -15%; MDEF +3 |
