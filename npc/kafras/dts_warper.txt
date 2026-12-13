@@ -1111,67 +1111,15 @@ alberta,114,70,6	duplicate(VotingStaffCCE)	Cool Event Staff#alb	874
 aldebaran,138,102,6	duplicate(VotingStaffCCE)	Cool Event Staff#alde	874
 lighthalzen,154,60,6	duplicate(VotingStaffCCE)	Cool Event Staff#lhz	874
 
-yuno,103,225,0	script	Scrutiny Association#5	-1,{
-OnInit:
-	initnpctimer;
-	end;
-
-OnEnable:
-	initnpctimer;
-	end;
-
-OnTimer7200000:
-	stopnpctimer;
-	if (($DTS_Result == 0) || ($DTS_Result == 3)) {
-		announce "Currently, the Dungeon Teleport Service Provider Election is being held in all major cities. Your participation is appreciated.",bc_all,"0x70dbdb";
-	}
-	donpcevent "Scrutiny Association#5::OnEnable";
-	end;
-}
-
+// ClaudeRO (#88): the election's server-wide announcements are removed. The vote still runs and switches the
+// provider; these two stay so the vote's donpcevent calls still find them.
 einbroch,248,71,0	script	Scrutiny Association#6	-1,{
 OnEnable:
-	initnpctimer;
-	end;
-
-OnTimer1000:
-	announce "All the votes for the Dungeon Teleport Service Provider Election have been received and counted.",bc_all,"0x70dbdb";
-	end;
-
-OnTimer5000:
-	announce "The results are now in...",bc_all,"0x70dbdb";
-	end;
-
-OnTimer10000:
-	announce "This time, Cool Event Corp. will be the Dungeon Teleport Service Provider.",bc_all,"0x70dbdb";
-	end;
-
-OnTimer15000:
-	announce "Many thanks to all of you who have voted and shown your support.",bc_all,"0x70dbdb";
-	stopnpctimer;
 	end;
 }
 
 einbroch,249,71,0	script	Scrutiny Association#7	-1,{
 OnEnable:
-	initnpctimer;
-	end;
-
-OnTimer1000:
-	announce "All the votes for the Dungeon Teleport Service Provider Election have been received and counted.",bc_all,"0x70dbdb";
-	end;
-
-OnTimer5000:
-	announce "The results are now in...",bc_all,"0x70dbdb";
-	end;
-
-OnTimer10000:
-	announce "This time, Kafra Corporation will be the Dungeon Teleport Service Provider.",bc_all,"0x70dbdb";
-	end;
-
-OnTimer15000:
-	announce "Many thanks to all of you who have voted and shown your support.",bc_all,"0x70dbdb";
-	stopnpctimer;
 	end;
 }
 
