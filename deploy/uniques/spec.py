@@ -2360,6 +2360,40 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Water magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Water,10;'),
         ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
     ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    # The Wyrm's Roost (npc/custom/act5.txt): the Roost Drakes drop the greatsword, the Venom Wyrms the bow, the Roost
+    # Wyrmlings the dirk and the Goldscale Drakes the buckler. The Greenscale Broodmother drops the mantle and the
+    # Thrice-Crowned Wyrm the sallet. The Roost Tyrants drop none, since they drop the Roost's chase card.
+    Unique(61446, 'Drakeflame Greatsword', 1158, 92, [], 'Still warm from the last breath it caught.', [
+        ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
+        ('Damage against Earth monsters +12%', 'bonus2 bAddEle,Ele_Earth,12;'),
+        ('Attacks are Fire element', 'bonus bAtkEle,Ele_Fire;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 215}),
+    Unique(61447, 'Venomscale Bow', 1705, 93, [], 'Strung with sinew that never quite stops dripping.', [
+        ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Attacks have a 5% chance to poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+    ], [(7, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 165}),
+    Unique(61448, 'Hatchling-Tooth Dirk', 1211, 91, [], 'A milk tooth, by a dragon\'s measure.', [
+        ('AGI +2, Critical +6', 'bonus bAgi,2; bonus bCritical,6;'),
+        ('Damage against Dragon monsters +10%', 'bonus2 bAddRace,RC_Dragon,10;'),
+        ('ASPD +4%', 'bonus bAspdRate,4;'),
+    ], [(4, 1, 2), (17, 5, 10), (7, 1, 2)], exclusive=True, stats={'Attack': 125}),
+    Unique(61449, 'Goldscale Buckler', 2104, 93, [], 'Each scale was polished by a drake with nothing else to do.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Dragon monsters -10%', 'bonus2 bSubRace,RC_Dragon,10;'),
+        ('Damage taken from Holy attacks -10%', 'bonus2 bSubEle,Ele_Holy,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61450, "Broodmother's Mantle", 2505, 93, [], 'It still tries to tuck you in at night.', [
+        ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
+        ('Damage taken from Earth attacks -12%', 'bonus2 bSubEle,Ele_Earth,12;'),
+        ('Damage taken from Dragon monsters -8%', 'bonus2 bSubRace,RC_Dragon,8;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61451, 'Thrice-Crowned Sallet', 2230, 95, [], 'Three heads, and the wyrm still lost to one.', [
+        ('STR +2, VIT +2', 'bonus bStr,2; bonus bVit,2;'),
+        ('Damage taken from Fire, Water and Wind attacks -6%',
+         'bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+    ], [(3, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True, look=2228),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

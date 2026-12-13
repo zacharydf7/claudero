@@ -942,7 +942,10 @@ to the next, so a new player always knows where to go and never has to look up a
   slowly: the Greenscale Broodmother on the first every 20 to 30 minutes and the Thrice-Crowned Wyrm on the second every
   30 to 50. The Greenscale Broodmother strikes with earth, breathes acid and calls Roost Wyrmlings at half HP; the
   Thrice-Crowned Wyrm breathes fire, ice and lightning, one from each head, and calls Goldscale Drakes at half HP. Each
-  has a card of its own.
+  has a card of its own. Six uniques drop only there: the Drakeflame Greatsword from the Roost Drakes, the Venomscale
+  Bow from the Venom Wyrms, the Hatchling-Tooth Dirk from the Roost Wyrmlings, the Goldscale Buckler from the Goldscale
+  Drakes, the Broodmother's Mantle from the Greenscale Broodmother and the Thrice-Crowned Sallet from the Thrice-Crowned
+  Wyrm.
 - The Allfather's Temple (levels 92 to 96) keeps its Einherjar Thralls, Shieldmaidens, Storm Spirits and Valkyrie
   Sentinels, and has monsters of its own besides. The Thrall, Shieldmaiden and Storm Spirit cards are now their own, and
   the Sentinels, which dropped no card before, now drop one. Thralls strike with shadow and cast Bowling Bash,

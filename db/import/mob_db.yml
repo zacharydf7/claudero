@@ -4524,6 +4524,8 @@ Body:
       - Item: Roost_Drake_Card
         Rate: 1
         StealProtected: true
+      - Item: Drakeflame_Greatsword
+        Rate: 25
   - Id: 31041
     AegisName: A5_VENOM_WYRM
     Name: Venom Wyrm
@@ -4572,6 +4574,8 @@ Body:
       - Item: Venom_Wyrm_Card
         Rate: 1
         StealProtected: true
+      - Item: Venomscale_Bow
+        Rate: 25
   - Id: 31042
     AegisName: A5_EINHERJAR_THRALL
     Name: Einherjar Thrall
@@ -19606,6 +19610,8 @@ Body:
       - Item: Roost_Wyrmling_Card
         Rate: 1
         StealProtected: true
+      - Item: Hatchling_Tooth_Dirk
+        Rate: 25
   - Id: 31390
     AegisName: A5_GOLDSCALE_DRAKE
     Name: Goldscale Drake
@@ -19654,6 +19660,8 @@ Body:
       - Item: Goldscale_Drake_Card
         Rate: 1
         StealProtected: true
+      - Item: Goldscale_Buckler
+        Rate: 25
   - Id: 31391
     AegisName: A5_ROOST_TYRANT
     Name: Roost Tyrant
@@ -20797,6 +20805,8 @@ Body:
       - Item: Greenscale_Broodmother_Card
         Rate: 1
         StealProtected: true
+      - Item: Broodmothers_Mantle
+        Rate: 300
   - Id: 31419
     AegisName: A5_THRICE_CROWNED_WYRM
     Name: Thrice-Crowned Wyrm
@@ -20841,3 +20851,5 @@ Body:
       - Item: Thrice_Crowned_Wyrm_Card
         Rate: 1
         StealProtected: true
+      - Item: Thrice_Crowned_Sallet
+        Rate: 300

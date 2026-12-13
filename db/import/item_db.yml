@@ -19716,6 +19716,217 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61446
+    AegisName: Drakeflame_Greatsword
+    Name: Drakeflame Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 215
+    Range: 1
+    Slots: 2
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddEle,Ele_Earth,12;
+      bonus bAtkEle,Ele_Fire;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61447
+    AegisName: Venomscale_Bow
+    Name: Venomscale Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 165
+    Range: 5
+    Slots: 4
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,10;
+      bonus bLongAtkRate,8;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61448
+    AegisName: Hatchling_Tooth_Dirk
+    Name: Hatchling-Tooth Dirk
+    Type: Weapon
+    SubType: Dagger
+    Buy: 8500
+    Weight: 500
+    Attack: 125
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bCritical,6;
+      bonus2 bAddRace,RC_Dragon,10;
+      bonus bAspdRate,4;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61449
+    AegisName: Goldscale_Buckler
+    Name: Goldscale Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61450
+    AegisName: Broodmothers_Mantle
+    Name: Broodmother's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubRace,RC_Dragon,8;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61451
+    AegisName: Thrice_Crowned_Sallet
+    Name: Thrice-Crowned Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    View: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -52214,6 +52425,334 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684463
+    AegisName: Drakeflame_Greatsword_S3
+    Original: Drakeflame_Greatsword
+    Name: Drakeflame Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 215
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddEle,Ele_Earth,12;
+      bonus bAtkEle,Ele_Fire;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684464
+    AegisName: Drakeflame_Greatsword_S4
+    Original: Drakeflame_Greatsword
+    Name: Drakeflame Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 215
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddEle,Ele_Earth,12;
+      bonus bAtkEle,Ele_Fire;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684484
+    AegisName: Hatchling_Tooth_Dirk_S4
+    Original: Hatchling_Tooth_Dirk
+    Name: Hatchling-Tooth Dirk
+    Type: Weapon
+    SubType: Dagger
+    Buy: 8500
+    Weight: 500
+    Attack: 125
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bCritical,6;
+      bonus2 bAddRace,RC_Dragon,10;
+      bonus bAspdRate,4;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684492
+    AegisName: Goldscale_Buckler_S2
+    Original: Goldscale_Buckler
+    Name: Goldscale Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684493
+    AegisName: Goldscale_Buckler_S3
+    Original: Goldscale_Buckler
+    Name: Goldscale Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684501
+    AegisName: Broodmothers_Mantle_S1
+    Original: Broodmothers_Mantle
+    Name: Broodmother's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubRace,RC_Dragon,8;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684502
+    AegisName: Broodmothers_Mantle_S2
+    Original: Broodmothers_Mantle
+    Name: Broodmother's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubRace,RC_Dragon,8;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684511
+    AegisName: Thrice_Crowned_Sallet_S1
+    Original: Thrice_Crowned_Sallet
+    Name: Thrice-Crowned Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    View: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684512
+    AegisName: Thrice_Crowned_Sallet_S2
+    Original: Thrice_Crowned_Sallet
+    Name: Thrice-Crowned Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    View: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -84015,6 +84554,343 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,10;
       bonus2 bSubEle,Ele_Water,15;
       bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614463
+    AegisName: Drakeflame_Greatsword_S3_Old
+    AliasName: Drakeflame_Greatsword_S3
+    Original: Drakeflame_Greatsword
+    Name: Drakeflame Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 215
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddEle,Ele_Earth,12;
+      bonus bAtkEle,Ele_Fire;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614464
+    AegisName: Drakeflame_Greatsword_S4_Old
+    AliasName: Drakeflame_Greatsword_S4
+    Original: Drakeflame_Greatsword
+    Name: Drakeflame Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 60000
+    Weight: 2200
+    Attack: 215
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddEle,Ele_Earth,12;
+      bonus bAtkEle,Ele_Fire;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614484
+    AegisName: Hatchling_Tooth_Dirk_S4_Old
+    AliasName: Hatchling_Tooth_Dirk_S4
+    Original: Hatchling_Tooth_Dirk
+    Name: Hatchling-Tooth Dirk
+    Type: Weapon
+    SubType: Dagger
+    Buy: 8500
+    Weight: 500
+    Attack: 125
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bCritical,6;
+      bonus2 bAddRace,RC_Dragon,10;
+      bonus bAspdRate,4;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614492
+    AegisName: Goldscale_Buckler_S2_Old
+    AliasName: Goldscale_Buckler_S2
+    Original: Goldscale_Buckler
+    Name: Goldscale Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614493
+    AegisName: Goldscale_Buckler_S3_Old
+    AliasName: Goldscale_Buckler_S3
+    Original: Goldscale_Buckler
+    Name: Goldscale Buckler
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614501
+    AegisName: Broodmothers_Mantle_S1_Old
+    AliasName: Broodmothers_Mantle_S1
+    Original: Broodmothers_Mantle
+    Name: Broodmother's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubRace,RC_Dragon,8;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614502
+    AegisName: Broodmothers_Mantle_S2_Old
+    AliasName: Broodmothers_Mantle_S2
+    Original: Broodmothers_Mantle
+    Name: Broodmother's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubRace,RC_Dragon,8;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614511
+    AegisName: Thrice_Crowned_Sallet_S1_Old
+    AliasName: Thrice_Crowned_Sallet_S1
+    Original: Thrice_Crowned_Sallet
+    Name: Thrice-Crowned Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    View: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614512
+    AegisName: Thrice_Crowned_Sallet_S2_Old
+    AliasName: Thrice_Crowned_Sallet_S2
+    Original: Thrice_Crowned_Sallet
+    Name: Thrice-Crowned Sallet
+    Type: Armor
+    Buy: 50000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    View: 40
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bStr,2; bonus bVit,2;
+      bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
