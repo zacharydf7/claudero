@@ -7,6 +7,11 @@
 //= completion bonuses, and every character on the account gets all of them. Each card also gives a small bonus of its
 //= own, about a tenth of what it does in a socket (album_bonuses.txt, #53).
 //=
+//= Spare copies of a card the album holds keep their worth (#60): one ranks the card up to rank 2 and two more to rank
+//= 3, raising its own bonus (album_bonuses.txt has each rank's values) and paying its Marks again; three spares trade
+//= for a random card the album is missing from a set it hasn't finished (no boss, MVP or event cards); and any spare
+//= breaks down into Shard Dust ($@AlbCardDust). #AlbSpare[<bit>] counts the spares each card has taken.
+//=
 //= The album is the account bit field #AlbC (31 cards a word, numbered by F_CardBit). F_AlbRecount works out the rest
 //= from it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each
 //= set's regular and boss cards #AlbSet[<set>] and #AlbBoss[<set>], the elements #AlbEle (a bit each), #AlbSize[<size>]
@@ -28,20 +33,30 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 	while (true) {
 		mes "[Album Keeper]";
 		mes "Cards in your album: ^0000FF" + #AlbN + "^000000.";
-		switch (select("Register my cards:The sets:Card bonuses:Other bonuses:How it works:Leave")) {
+		switch (select("Register my cards:Rank up with spares:Trade spares for a new card:Salvage spare cards:The sets"
+			+ ":Card bonuses:Other bonuses:How it works:Leave")) {
 		case 1:
 			callsub S_Register;
 			break;
 		case 2:
-			callsub S_Sets;
+			callsub S_Rank;
 			break;
 		case 3:
-			callsub S_Bonuses;
+			callsub S_Exchange;
 			break;
 		case 4:
-			callsub S_Other;
+			callsub S_Salvage;
 			break;
 		case 5:
+			callsub S_Sets;
+			break;
+		case 6:
+			callsub S_Bonuses;
+			break;
+		case 7:
+			callsub S_Other;
+			break;
+		case 8:
 			mes "[Album Keeper]";
 			mes "Each card can go into your album once, and I keep it: a duplicate stays with you.";
 			mes "Each card pays " + $@AlbCardMarks[0] + " Marks, or " + $@AlbCardMarks[1] + " for a boss or MVP card.";
@@ -54,6 +69,16 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			mes "Every card also counts toward the other bonuses, whatever its set.";
 			mes "And every card gives a small bonus of its own, about a tenth of what it does in a socket.";
 			mes "Bonuses of the same kind add up, and the Card bonuses page lists them.";
+			next;
+			mes "[Album Keeper]";
+			mes "Spare copies of a card your album holds aren't wasted.";
+			mes "A card takes " + $@AlbRankSpares[1] + ($@AlbRankSpares[1] == 1 ? " spare" : " spares")
+				+ " to reach rank 2 and " + ($@AlbRankSpares[2] - $@AlbRankSpares[1]) + " more to reach rank 3.";
+			mes "Each rank raises its bonus, and each spare pays the card's Marks again.";
+			mes $@AlbTrade + " spares trade for a random card your album is missing from a set you"
+				+ " haven't finished, though never a boss, MVP or event card.";
+			mes "And any spare breaks down into Shard Dust, more for a boss or MVP card.";
+			mes "Cards you've marked as favorites stay out of all of it.";
 			next;
 			break;
 		default:
@@ -153,6 +178,222 @@ S_Register:
 	}
 	next;
 	return;
+
+// Ranks up the album's cards with the spare copies the player carries (#60): each card takes as many as it still
+// needs, and each spare pays the card's Marks again.
+S_Rank:
+	callsub S_Spares;
+	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
+		.@id = @AlbSpare[.@i];
+		.@use = min(@AlbSpareN[.@i], $@AlbRankSpares[2] - #AlbSpare[callfunc("F_CardBit", .@id)]);
+		if (.@use <= 0)
+			continue;
+		.@ids[.@n] = .@id;
+		.@uses[.@n] = .@use;
+		.@n++;
+	}
+	mes "[Album Keeper]";
+	if (!.@n) {
+		mes "You aren't carrying a spare of any card your album holds below rank 3.";
+		next;
+		return;
+	}
+	mes "These spares can rank up cards in your album:";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@rank = callfunc("F_AlbRank", .@ids[.@i]);
+		.@to = callfunc("F_AlbRankAfter", .@ids[.@i], .@uses[.@i]);
+		mes "- " + getitemname(.@ids[.@i]) + " x" + .@uses[.@i] + ": rank " + .@rank
+			+ (.@to > .@rank ? " to " + .@to : ", partway to " + (.@rank + 1));
+	}
+	mes "Use them? I keep the spares.";
+	next;
+	if (select("Use them:Not now") == 2)
+		return;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@id = .@ids[.@i];
+		.@use = min(.@uses[.@i], countitem(.@id));
+		if (.@use <= 0)
+			continue;
+		delitem .@id, .@use;
+		#AlbSpare[callfunc("F_CardBit", .@id)] += .@use;
+		.@marks += .@use * $@AlbCardMarks[$@AlbCard[.@id] > 30 || $@AlbBossCard[.@id]];
+		.@got[.@done] = .@id;
+		.@done++;
+	}
+	callfunc "F_AlbRecount";
+	recalculatestat;
+	#CASHPOINTS += .@marks;
+	mes "[Album Keeper]";
+	mes "Spares added to " + .@done + (.@done == 1 ? " card" : " cards") + ": +" + .@marks + " Marks.";
+	if (.@done > 10)
+		mes "The Card bonuses page lists what they give now.";
+	for (.@i = 0; .@i < .@done && .@done <= 10; .@i++) {
+		deletearray .@text$;
+		.@rank = callfunc("F_AlbRank", .@got[.@i]);
+		.@f = $@AlbBonFirst[.@got[.@i]];
+		for (.@j = 0; .@j < $@AlbBonCount[.@got[.@i]]; .@j++)
+			.@text$[.@j] = callfunc("F_AlbBonusText", $@AlbBonK[.@f + .@j], callfunc("F_AlbValue", .@f + .@j, .@rank));
+		mes getitemname(.@got[.@i]) + ", rank " + .@rank + ": " + implode(.@text$, ", ") + ".";
+	}
+	next;
+	return;
+
+// Trades three spare cards the album already holds for a random card it doesn't, from a set it hasn't finished (#60).
+// Boss and MVP cards stay out of the pool, so they still have to be hunted, and so do event sets' cards. So do cards
+// the player carries, so the trade always brings a new one.
+S_Exchange:
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		if ($@AlbNoTrade[.@s])
+			continue;
+		for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
+			.@card = $@AlbCards[.@i];
+			if ($@AlbCard[.@card] <= 30 && !callfunc("F_AlbHas", .@card) && !countitem(.@card))
+				.@pool[getarraysize(.@pool)] = .@card;
+		}
+	}
+	mes "[Album Keeper]";
+	if (!getarraysize(.@pool)) {
+		mes "There's no card left I can trade you: every regular card I could offer is already in your album or your"
+			+ " bag.";
+		next;
+		return;
+	}
+	.@total = callsub(S_Spares);
+	copyarray .@left[0], @AlbSpareN[0], getarraysize(@AlbSpareN);
+	if (.@total < $@AlbTrade) {
+		mes "Bring me " + $@AlbTrade + " spare cards your album already holds, and I'll trade them for one it's missing.";
+		next;
+		return;
+	}
+	mes "Pick " + $@AlbTrade + " spares, and I'll trade them for one of the " + getarraysize(.@pool)
+		+ " regular cards your unfinished sets are missing.";
+	next;
+	for (.@k = 0; .@k < $@AlbTrade; .@k++) {
+		clear;
+		mes "[Album Keeper]";
+		mes "Pick spare " + (.@k + 1) + " of " + $@AlbTrade + ".";
+		deletearray .@menu$;
+		for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
+			.@menu$[.@i] = getitemname(@AlbSpare[.@i]) + " x" + .@left[.@i] + " (rank "
+				+ callfunc("F_AlbRank", @AlbSpare[.@i]) + ")";
+		.@menu$[.@i] = "Never mind";
+		.@c = select(implode(.@menu$, ":")) - 1;
+		if (.@c == getarraysize(@AlbSpare))
+			return;
+		if (!.@left[.@c]) {
+			.@k--;
+			continue;
+		}
+		.@left[.@c]--;
+		.@pick[.@k] = @AlbSpare[.@c];
+	}
+	for (.@k = 0; .@k < $@AlbTrade; .@k++)
+		.@names$[.@k] = getitemname(.@pick[.@k]);
+	mes "[Album Keeper]";
+	mes "Trade " + implode(.@names$, ", ") + " for a random card your album is missing?";
+	next;
+	if (select("Trade them:Not now") == 2)
+		return;
+	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
+		if (countitem(@AlbSpare[.@i]) < @AlbSpareN[.@i] - .@left[.@i]) {
+			mes "[Album Keeper]";
+			mes "You're no longer carrying the cards you picked.";
+			next;
+			return;
+		}
+	}
+	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
+		if (@AlbSpareN[.@i] > .@left[.@i])
+			delitem @AlbSpare[.@i], @AlbSpareN[.@i] - .@left[.@i];
+	.@card = .@pool[rand(getarraysize(.@pool))];
+	getitem .@card, 1;
+	mes "[Album Keeper]";
+	mes "Here's your new card: " + getitemname(.@card) + callfunc("F_AlbSetOf", .@card)
+		+ ". Register it whenever you like.";
+	next;
+	return;
+
+// Breaks spare cards the album already holds down into Shard Dust (#60): some copies of one card, or every spare of
+// the cards already at rank 3. A boss or MVP card pays more, as with Marks.
+S_Salvage:
+	callsub S_Spares;
+	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
+		.@each[.@i] = $@AlbCardDust[$@AlbCard[@AlbSpare[.@i]] > 30 || $@AlbBossCard[@AlbSpare[.@i]]];
+	mes "[Album Keeper]";
+	if (!getarraysize(@AlbSpare)) {
+		mes "You aren't carrying a spare of any card your album holds.";
+		mes "I only break down cards your album already has, so a first copy is never lost.";
+		next;
+		return;
+	}
+	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
+		.@menu$[.@i] = getitemname(@AlbSpare[.@i]) + " x" + @AlbSpareN[.@i] + " (" + .@each[.@i] + " dust each)";
+		if (callfunc("F_AlbRank", @AlbSpare[.@i]) == 3)
+			.@full += @AlbSpareN[.@i] * .@each[.@i];
+	}
+	.@menu$[.@i] = "All spares of rank 3 cards" + (.@full ? " (" + .@full + " dust)" : "");
+	.@menu$[.@i + 1] = "Never mind";
+	mes "Which spares should I break down into Shard Dust?";
+	.@c = select(implode(.@menu$, ":")) - 1;
+	if (.@c > getarraysize(@AlbSpare))
+		return;
+	if (.@c == getarraysize(@AlbSpare)) {
+		if (!.@full) {
+			mes "None of the cards you carry is at rank 3 yet.";
+			next;
+			return;
+		}
+		mes "Break down all your spares of rank 3 cards for " + .@full + " Shard Dust? There's no getting them back.";
+		next;
+		if (select("Break them down:Not now") == 2)
+			return;
+		.@dust = 0;
+		for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
+			.@count = min(@AlbSpareN[.@i], countitem(@AlbSpare[.@i]));
+			if (callfunc("F_AlbRank", @AlbSpare[.@i]) < 3 || .@count <= 0)
+				continue;
+			delitem @AlbSpare[.@i], .@count;
+			.@dust += .@count * .@each[.@i];
+		}
+	} else {
+		.@id = @AlbSpare[.@c];
+		clear;
+		mes "[Album Keeper]";
+		mes "How many copies of " + getitemname(.@id) + " should I break down? You have " + @AlbSpareN[.@c]
+			+ ", and each gives " + .@each[.@c] + " Shard Dust.";
+		if (input(.@count, 1, @AlbSpareN[.@c]))
+			return;
+		.@count = min(.@count, countitem(.@id));
+		if (.@count <= 0)
+			return;
+		delitem .@id, .@count;
+		.@dust = .@count * .@each[.@c];
+	}
+	if (.@dust)
+		getitem 60006, .@dust;	// Shard Dust
+	mes "[Album Keeper]";
+	mes "Here's " + .@dust + " Shard Dust.";
+	next;
+	return;
+
+// The spare cards the player carries: each card the album holds, unfavorited, in @AlbSpare and its count in
+// @AlbSpareN (a subroutine's .@ variables end with it). Returns how many there are in all.
+S_Spares:
+	deletearray @AlbSpare;
+	deletearray @AlbSpareN;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = @inventorylist_id[.@i];
+		if (!$@AlbCard[.@id] || @inventorylist_favorite[.@i] || inarray(@AlbSpare[0], .@id) >= 0)
+			continue;
+		if (!callfunc("F_AlbHas", .@id))
+			continue;
+		.@n = getarraysize(@AlbSpare);
+		@AlbSpare[.@n] = .@id;
+		@AlbSpareN[.@n] = countitem(.@id);
+		.@total += @AlbSpareN[.@n];
+	}
+	return .@total;
 
 // #53 added Marks for each card and for the quarter and three-quarter stages. An album started before then is paid
 // them once, the first time its account talks to an Album Keeper.
@@ -257,6 +498,7 @@ OnInit:
 	// in the S_Text calls after these.
 	callsub S_Set, "Christmas", "Santa's Helper", 10, 61247, 61246, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862,
 		4865, 4866, 4863, 4864;
+	$@AlbNoTrade[$@AlbSets - 1] = 1;	// an event set: its cards come only from the event, never from a trade
 	callsub S_Set, "Poring Family", "Poring Whisperer", 8, 5035, 0, 4001, 4004, 4033, 4196, 4341, 4054, 4174, 4047;
 	callsub S_Set, "Orc Legion", "Orc Slayer", 7, 0, 0, 4066, 4255, 4256, 4071, 4085, 4322, 4375, 4143, 4135;
 	callsub S_Set, "Payon Cave", "Exorcist", 8, 0, 0, 4025, 4038, 4094, 4086, 4090, 4212, 4100, 4103, 4131;
@@ -310,6 +552,10 @@ OnInit:
 	$@AlbStep = 100;
 	// The most EXP, and the most Item Find, the cards' own bonuses give together (#53).
 	$@AlbBonCap = 25;
+	// The spares a card has taken by the time it reaches ranks 1, 2 and 3, and the spares a trade takes (#60).
+	setarray $@AlbRankSpares, 0, 1, 3;
+	setarray $@AlbCardDust, 15, 40;	// the Shard Dust a spare salvages for, and for a boss or MVP card
+	$@AlbTrade = 3;
 	end;
 
 OnPCLoginEvent:
@@ -577,6 +823,31 @@ function	script	F_AlbHas	{
 	return (#AlbC[.@i / 31] & (1 << (.@i % 31))) != 0;
 }
 
+// A card's album rank, 1 to 3, from the spares it has taken (#60). getarg(0): its ID.
+function	script	F_AlbRank	{
+	return callfunc("F_AlbRankAfter", getarg(0), 0);
+}
+
+// The rank a card would reach with more spares. getarg(0): its ID, getarg(1): the spares to add.
+function	script	F_AlbRankAfter	{
+	.@spares = #AlbSpare[callfunc("F_CardBit", getarg(0))] + getarg(1);
+	return 1 + (.@spares >= $@AlbRankSpares[1]) + (.@spares >= $@AlbRankSpares[2]);
+}
+
+// A card bonus's value at an album rank (album_bonuses.txt, #60). getarg(0): its index in $@AlbBonK, getarg(1): the
+// rank.
+function	script	F_AlbValue	{
+	.@i = getarg(0);
+	switch (getarg(1)) {
+	case 3:
+		return $@AlbBonV3[.@i];
+	case 2:
+		return $@AlbBonV2[.@i];
+	default:
+		return $@AlbBonV[.@i];
+	}
+}
+
 // A set's tier: 0, 1 at half its regular cards, 2 at all of them, 3 with its boss cards too. getarg(0): the set.
 function	script	F_AlbTier	{
 	.@stage = callfunc("F_AlbStage", getarg(0));
@@ -647,9 +918,10 @@ function	script	F_AlbRecount	{
 				#AlbBoss[.@s]++;
 			else if (.@s >= 0)
 				#AlbSet[.@s]++;
+			.@rank = callfunc("F_AlbRank", .@card);
 			.@f = $@AlbBonFirst[.@card];
 			for (.@j = 0; .@j < $@AlbBonCount[.@card]; .@j++)
-				.@total[$@AlbBonK[.@f + .@j]] += $@AlbBonV[.@f + .@j];
+				.@total[$@AlbBonK[.@f + .@j]] += callfunc("F_AlbValue", .@f + .@j, .@rank);
 		}
 	}
 	// The kinds with a total, in order, with EXP and Item Find (the groups) capped at $@AlbBonCap each.

@@ -1,6 +1,8 @@
 """Writes npc/custom/album_bonuses.txt, each album card's own small bonus (board #53): a tenth of what the card does
 when socketed, rounded up to the smallest step so no card gives nothing. Every character on the account gets the
-bonuses of every card in the album, added up by kind (album.txt, F_AlbRecount).
+bonuses of every card in the album, added up by kind (album.txt, F_AlbRecount). Spare copies rank a card up (#60):
+rank 2 gives two tenths and rank 3 three, each at least a step more than the rank before but never more than the card
+does in a socket, and a close match (below) grows by its own size with each rank.
 
 What can't shrink gets a close match instead: an auto-cast gives a little magic damage of its skill's element (or a
 little damage with a weapon skill, or a bonus that fits a buff), an armor element change a little resistance to that
@@ -150,17 +152,19 @@ def number(text):
     return int(eval(expr.replace('/', '//')))   # integer arithmetic, as in a script
 
 
-def tenth(value):
-    """A tenth of a value, rounded away from 0 to the smallest step."""
-    return int(math.copysign(math.ceil(abs(value) / 10), value))
+def tenth(value, rank=1):
+    """<rank> tenths of a value, rounded away from 0 to the smallest step: at least <rank> steps, but never more than
+    the value itself."""
+    return int(math.copysign(min(abs(value), max(math.ceil(rank * abs(value) / 10), rank)), value))
 
 
 class Card:
     """One card's album bonuses, by (type, argument). Within a card a kind keeps its best value, so the branches of an
     if and its else don't add up."""
 
-    def __init__(self, skills):
+    def __init__(self, skills, rank):
         self.skills = skills
+        self.rank = rank
         self.bonuses = {}
 
     def add(self, type_, arg, value):
@@ -171,29 +175,33 @@ class Card:
         old = self.bonuses.get(key)
         self.bonuses[key] = value if old is None else (min(old, value) if better_low else max(old, value))
 
+    def fixed(self, type_, arg, value):
+        """Adds a close match, which grows by its own size with each rank."""
+        self.add(type_, arg, value * self.rank)
+
     def autospell(self, skill, rate):
         step = max(1, math.ceil(rate / 100))   # a 5% cast chance (50) gives 1
         info = self.skills.get(skill)
         if skill in AUTOSPELL:
             type_, arg = AUTOSPELL[skill]
-            self.add(type_, arg, rate if type_ == 'bAddEff' else step)
+            self.fixed(type_, arg, rate if type_ == 'bAddEff' else step)
         elif info and info.get('Type') == 'Magic' and info.get('Element') not in (None, 'Weapon', 'Endowed'):
-            self.add('bMagicAtkEle', 'Ele_' + info['Element'], step)
+            self.fixed('bMagicAtkEle', 'Ele_' + info['Element'], step)
         elif info and info.get('Type') == 'Weapon':
-            self.add('bSkillAtk', skill, step)
+            self.fixed('bSkillAtk', skill, step)
         else:
             raise SystemExit('No close match for the auto-cast skill %s' % skill)
 
 
-def parse(script, skills):
-    """A card's album bonuses from its item script."""
-    card = Card(skills)
+def parse(script, skills, rank=1):
+    """A card's album bonuses at an album rank (1 to 3) from its item script."""
+    card = Card(skills, rank)
     script = re.sub(r'//[^\n]*|/\*.*?\*/', '', script, flags=re.S)
     for inner in re.findall(r'autobonus\d?\s+"\{(.*?)\}"', script, flags=re.S):
         for type_, args in re.findall(r'\bbonus\s+(\w+)\s*,\s*([^;]*);', inner):
             type_ = STACKING.get(type_, type_)
             if (type_, False) in KIND:
-                card.add(type_, None, int(math.copysign(1, number(args))))
+                card.fixed(type_, None, int(math.copysign(1, number(args))))
     script = re.sub(r'autobonus\d?\s+"\{.*?\}"[^;]*;', '', script, flags=re.S)
     granted = re.findall(r'\bskill\s+"(\w+)"', script)
     for form, type_, rest in re.findall(r'\b(bonus\d?)\s+(\w+)\s*(?:,\s*([^;]*))?;', script):
@@ -202,25 +210,25 @@ def parse(script, skills):
         if type_ in NOTHING:
             continue
         if type_ in FLAGS:
-            card.add(*FLAGS[type_])
+            card.fixed(*FLAGS[type_])
         elif type_ in REGEN:
-            card.add(REGEN[type_], None, 2)
+            card.fixed(REGEN[type_], None, 2)
         elif form == 'bonus' and type_ == 'bIgnoreDefClass':
-            card.add('bAddClass', args[0], 3)
+            card.fixed('bAddClass', args[0], 3)
         elif form == 'bonus' and (type_, False) in KIND:
-            card.add(type_, None, tenth(number(args[0])))
+            card.add(type_, None, tenth(number(args[0]), rank))
         elif form == 'bonus2' and type_ in ('bAddMonsterDropItem', 'bAddMonsterDropItemGroup', 'bGetZenyNum'):
-            card.add('ItemFind', None, 1)
+            card.fixed('ItemFind', None, 1)
         elif form == 'bonus2' and type_ in ('bHPDrainRate', 'bSPDrainRate'):
-            card.add('bHPGainValue' if type_ == 'bHPDrainRate' else 'bSPGainValue', None,
-                     10 if type_ == 'bHPDrainRate' else 1)
+            card.fixed('bHPGainValue' if type_ == 'bHPDrainRate' else 'bSPGainValue', None,
+                       10 if type_ == 'bHPDrainRate' else 1)
         elif form == 'bonus2' and (type_, True) in KIND:
-            card.add(type_, args[0], tenth(number(args[1])))
+            card.add(type_, args[0], tenth(number(args[1]), rank))
         elif form == 'bonus' and type_ == 'bDefEle':
-            card.add('bSubEle', args[0], 5)
+            card.fixed('bSubEle', args[0], 5)
         elif form == 'bonus3' and type_ == 'bAddEff':
             if 'ATF_SELF' not in args[2]:
-                card.add('bAddEff', args[0], tenth(number(args[1])))
+                card.add('bAddEff', args[0], tenth(number(args[1]), rank))
         elif form in ('bonus3', 'bonus4', 'bonus5') and type_.startswith('bAutoSpell'):
             card.autospell(args[0], number(args[2]))
         else:
@@ -228,7 +236,7 @@ def parse(script, skills):
     if not card.bonuses:
         for skill in granted:
             if skill in GRANTED:
-                card.add(*GRANTED[skill])
+                card.fixed(*GRANTED[skill])
     return card.bonuses
 
 
@@ -240,17 +248,19 @@ def write(card_ids):
     skills = {s['Name']: s for s in load('db/pre-re/skill_db.yml')}
     cards = {}
     for card in sorted(card_ids):
-        bonuses = parse(items[card].get('Script') or '', skills)
+        script = items[card].get('Script') or ''
+        bonuses = parse(script, skills)
         if not bonuses:
             raise SystemExit('%d %s gives no album bonus' % (card, items[card]['Name']))
-        cards[card] = bonuses
+        ranked = [parse(script, skills, rank) for rank in (2, 3)]
+        cards[card] = {key: (value, ranked[0][key], ranked[1][key]) for key, value in bonuses.items()}
     used = sorted({key for bonuses in cards.values() for key in bonuses},
                   key=lambda k: (ORDER[(k[0], k[1] is not None)], k[1] or ''))
     index = {key: i for i, key in enumerate(used)}
     lines = ['//===== Album card bonuses ==================================',
              '//= Written by deploy/album/build.py (bonuses.py): what each album card gives everyone on its',
-             "//= account, a tenth of the card's own effect or a close match (#53). Don't edit it; rerun the script",
-             '//= after the item database changes.',
+             "//= account at album ranks 1, 2 and 3: a tenth of the card's own effect or a close match (#53), and more",
+             "//= at the higher ranks (#60). Don't edit it; rerun the script after the item database changes.",
              '//============================================================', '',
              '-\tscript\tAlbum Bonuses\t-1,{', '\tend;', '', 'OnInit:',
              "\t// A thousand calls take more loop jumps than one script run allows.", '\tfreeloop(1);',
@@ -268,10 +278,10 @@ def write(card_ids):
         lines.append('\tcallsub S_Kind, %d, %s, %s, %d, %d, %d, "%s", "%s";'
                      % (form, '0' if form == 0 else type_, arg_text, kind[3], kind[5], GROUPS.get(kind[7], 0), text,
                         kind[4]))
-    lines.append('\t// Each card: its kinds and values.')
+    lines.append('\t// Each card: its kinds and their values at ranks 1, 2 and 3.')
     for card, bonuses in cards.items():
-        pairs = ', '.join('%d, %d' % (index[key], value) for key, value in bonuses.items())
-        lines.append('\tcallsub S_Card, %d, %s;\t// %s' % (card, pairs, items[card]['Name']))
+        values = ', '.join('%d, %d, %d, %d' % ((index[key],) + ranks) for key, ranks in bonuses.items())
+        lines.append('\tcallsub S_Card, %d, %s;\t// %s' % (card, values, items[card]['Name']))
     lines += ['\tend;', '',
               '// getarg: how it applies, its type, its argument, its display divisor, whether it shows as a',
               '// reduction, its group, its text and its unit.',
@@ -287,16 +297,18 @@ def write(card_ids):
               '\t$@AlbBonUnit$[.@k] = getarg(7);',
               '\t$@AlbBonKinds = .@k + 1;',
               '\treturn;', '',
-              '// getarg: the card, then each kind and its value.',
+              '// getarg: the card, then each kind and its values at ranks 1, 2 and 3.',
               'S_Card:',
               '\t.@c = getarg(0);',
               '\t$@AlbBonFirst[.@c] = $@AlbBonN;',
-              '\tfor (.@i = 1; .@i < getargcount(); .@i += 2) {',
+              '\tfor (.@i = 1; .@i < getargcount(); .@i += 4) {',
               '\t\t$@AlbBonK[$@AlbBonN] = getarg(.@i);',
               '\t\t$@AlbBonV[$@AlbBonN] = getarg(.@i + 1);',
+              '\t\t$@AlbBonV2[$@AlbBonN] = getarg(.@i + 2);',
+              '\t\t$@AlbBonV3[$@AlbBonN] = getarg(.@i + 3);',
               '\t\t$@AlbBonN++;',
               '\t}',
-              '\t$@AlbBonCount[.@c] = (getargcount() - 1) / 2;',
+              '\t$@AlbBonCount[.@c] = (getargcount() - 1) / 4;',
               '\treturn;',
               '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')

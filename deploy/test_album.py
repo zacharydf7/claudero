@@ -9,8 +9,8 @@ import bonuses  # noqa: E402
 SKILLS = {s['Name']: s for s in bonuses.load('db/pre-re/skill_db.yml')}
 
 
-def parse(script):
-    return bonuses.parse(script, SKILLS)
+def parse(script, rank=1):
+    return bonuses.parse(script, SKILLS, rank)
 
 
 class ParseTests(unittest.TestCase):
@@ -52,6 +52,17 @@ class ParseTests(unittest.TestCase):
 
     def test_parse_should_give_item_find_when_given_drop_bonus(self):
         self.assertEqual(parse('bonus2 bAddMonsterDropItem,60016,300;'), {('ItemFind', None): 1})
+
+    def test_parse_should_give_two_and_three_tenths_when_given_ranks_two_and_three(self):
+        self.assertEqual([parse('bonus bMaxHP,300;', rank) for rank in (2, 3)],
+                         [{('bMaxHP', None): 60}, {('bMaxHP', None): 90}])
+
+    def test_parse_should_add_a_step_but_stop_at_socket_value_when_given_small_bonus_at_higher_ranks(self):
+        self.assertEqual([parse('bonus bStr,2;', rank) for rank in (1, 2, 3)],
+                         [{('bStr', None): 1}, {('bStr', None): 2}, {('bStr', None): 2}])
+
+    def test_parse_should_multiply_close_match_by_rank_when_given_flag_at_rank_three(self):
+        self.assertEqual(parse('bonus bNoKnockback;', 3), {('bDef', None): 3})
 
 
 if __name__ == '__main__':
