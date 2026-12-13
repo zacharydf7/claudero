@@ -972,8 +972,8 @@ OnLastBreath:
     Unique(61190, "Valkyrie Queen's Brand", 1163, 98, [], 'It chose who fell, and it never chose wrong.', [
         ('ATK +10%', 'bonus bAtkRate,10;'),
         ('Damage against Boss monsters +10%', 'bonus2 bAddClass,Class_Boss,10;'),
-        ('Attacks have a 5% chance to cast Bowling Bash Lv 5 on the target',
-         'bonus3 bAutoSpell,"KN_BOWLINGBASH",5,50;'),
+        ('Attacks have a 10% chance to cast Bowling Bash Lv 5 on the target',
+         'bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;'),
         ('Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 3)', None),
         ('ATK +3%', 'bonus bAtkRate,3;'),
     ], [(3, 12, 24), (13, 11, 22), (164, 35, 70)],
@@ -3034,24 +3034,33 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
         ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('When hit, 8% chance to take wing for 5 seconds: FLEE +20 and AGI +10',
+         'autobonus2 "{ bonus bFlee,20; bonus bAgi,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_INCAGILITY; '
+         '}";'),
     ], [(4, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61433, 'Ramhorn Knuckles', 1805, 88, [], 'Headbutting was never an option, so these will have to do.', [
         ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
         ('Damage against Water monsters +12%', 'bonus2 bAddEle,Ele_Water,12;'),
-        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+        ('Attacks have a 10% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,1000;'),
         ('ATK +20%', 'bonus bAtkRate,20;'),
+        ('Attacks have an 8% chance to lower the horns for 5 seconds: ATK +10% and damage against Brute monsters +15%',
+         'autobonus "{ bonus bAtkRate,10; bonus2 bAddRace,RC_Brute,15; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 165}),
     Unique(61434, 'Cliffhoof Sandals', 2401, 89, [], 'Surefooted on any ledge, and smug about it.', [
         ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
         ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
         ('FLEE +6', 'bonus bFlee,6;'),
         ('Max HP +12%', 'bonus bMaxHPrate,12;'),
+        ("When hit, 8% chance to find your footing for 5 seconds: FLEE +15, and you can't be knocked back",
+         'autobonus2 "{ bonus bNoKnockback; bonus bFlee,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; '
+         '}";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61435, 'Thunderbeak Fiddle', 1901, 88, [], 'Every note ends in a crack of thunder.', [
         ('DEX +2, INT +2', 'bonus bDex,2; bonus bInt,2;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Attacks have a 4% chance to cast Lightning Bolt Lv 3 on the target',
-         'bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,40;'),
+        ('Attacks have a 10% chance to cast Lightning Bolt Lv 5 on the target',
+         'bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",5,200;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
     ], [(7, 12, 24), (17, 60, 120), (6, 12, 24)], exclusive=True, stats={'Attack': 150}),
     Unique(61436, 'Thunderhead Monocle', 2204, 88, [], 'The owl saw everything through it, and so will you.', [
@@ -3059,12 +3068,16 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Critical +5', 'bonus bCritical,5;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Max HP +19%', 'bonus bMaxHPrate,19;'),
+        ("Attacks have an 8% chance to see with the owl's eye for 5 seconds: DEX +10 and HIT +15",
+         'autobonus "{ bonus bDex,10; bonus bHit,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(7, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61437, 'Squallcleaver', 1301, 89, [], 'It howls on the downswing.', [
         ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
         ('ASPD +5%', 'bonus bAspdRate,5;'),
         ('Attacks are Wind element', 'bonus bAtkEle,Ele_Wind;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Attacks have a 10% chance to cast Jupitel Thunder Lv 5 on the target',
+         'bonus3 bAutoSpell,"WZ_JUPITEL",5,100;'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 200}),
     # Rimeholt (npc/custom/act5.txt): the Frost Trolls drop the chain, the Hoarfrost Wraiths the shroud, the Rime Giants
     # the coat, the Frost Hags the staff and the Rime Mammoths the trident. The Frostvein Mineral drops the earring, the
@@ -3073,49 +3086,75 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61438, 'Troll-Knuckle Chain', 1520, 89, [], 'The troll used it to knock on doors, once.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Water monsters (and frozen ones) +12%', 'bonus2 bAddEle,Ele_Water,12;'),
-        ('Attacks have a 4% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,400;'),
+        ('Attacks have a 10% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,1000;'),
         ('ATK +19%', 'bonus bAtkRate,19;'),
+        ('Attacks have an 8% chance to come knocking for 5 seconds: ATK +10% and damage against Formless and Brute '
+         'monsters '
+         '+10%',
+         'autobonus "{ bonus bAtkRate,10; bonus2 bAddRace,RC_Formless,10; bonus2 bAddRace,RC_Brute,10; '
+         '}",80,5000,BF_WEAPON,"{ specialeffect2 EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 170}),
     Unique(61439, 'Hoarfrost Shroud', 2506, 90, [], 'It frosts over whenever someone talks about you.', [
         ('AGI +2, FLEE +10', 'bonus bAgi,2; bonus bFlee,10;'),
         ('Damage taken from Water attacks -12%', 'bonus2 bSubEle,Ele_Water,12;'),
-        ('Damage taken from Demon monsters -8%', 'bonus2 bSubRace,RC_Demon,8;'),
+        ('Damage taken from Demon and Formless monsters -8%',
+         'bonus2 bSubRace,RC_Demon,8; bonus2 bSubRace,RC_Formless,8;'),
         ('Max HP +9%', 'bonus bMaxHPrate,9;'),
+        ('When hit, 8% chance to frost over for 5 seconds: MDEF +15 and damage taken from Water attacks -15%',
+         'autobonus2 "{ bonus bMdef,15; bonus2 bSubEle,Ele_Water,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
     ], [(4, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
     Unique(61440, 'Rimehide Coat', 2304, 91, [], 'Cut from a giant who never noticed.', [
         ('VIT +3, Max HP +8%', 'bonus bVit,3; bonus bMaxHPrate,8;'),
         ('DEF +3', 'bonus bDef,3;'),
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
         ('Max HP +11%', 'bonus bMaxHPrate,11;'),
+        ('When hit, 8% chance to ice over for 5 seconds: DEF +15 and immune to Freeze',
+         'autobonus2 "{ bonus bDef,15; bonus2 bResEff,Eff_Freeze,10000; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61441, 'Hagthorn Staff', 1608, 90, [], 'Stir with it and the pot freezes solid.', [
         ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
         ('Water magic damage +12%', 'bonus2 bMagicAtkEle,Ele_Water,12;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Spells have an 8% chance to stir the pot for 5 seconds: Water magic damage +20% and cast time -10%',
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,20; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 '
+         'EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     Unique(61442, 'Tuskbreaker Trident', 1461, 91, [], 'Three points, for the mammoth that has everything.', [
         ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
         ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
-        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+        ('Attacks have a 10% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,1000;'),
         ('ATK +19%', 'bonus bAtkRate,19;'),
+        ('Attacks have an 8% chance to break a tusk for 5 seconds: damage against Large monsters +15% and ATK +5%',
+         'autobonus "{ bonus2 bAddSize,Size_Large,15; bonus bAtkRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 175}),
     Unique(61443, 'Frostvein Earring', 2622, 90, [], 'A chip of the living vein, still humming.', [
         ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
         ('Max SP +6%', 'bonus bMaxSPrate,6;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('Spells have an 8% chance to hum for 5 seconds: INT +10 and Max SP +10%',
+         'autobonus "{ bonus bInt,10; bonus bMaxSPrate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     Unique(61444, 'Rimemane Jamadhar', 1255, 91, [], 'Its edges come back from every cut a little colder.', [
         ('AGI +3, Critical +6', 'bonus bAgi,3; bonus bCritical,6;'),
         ('ASPD +5%', 'bonus bAspdRate,5;'),
-        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+        ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
         ('ATK +17%', 'bonus bAtkRate,17;'),
+        ('Attacks have an 8% chance to pounce for 5 seconds: AGI +10 and critical damage +15%',
+         'autobonus "{ bonus bAgi,10; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_TWOHANDQUICKEN; }";'),
     ], [(4, 12, 24), (17, 60, 120), (7, 12, 24)], exclusive=True, stats={'Attack': 175}),
     Unique(61445, 'Fimbulwinter Circlet', 2232, 93, [], 'Whoever wears it brings the long night with them.', [
         ('INT +3, MDEF +5', 'bonus bInt,3; bonus bMdef,5;'),
         ('Water magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Water,10;'),
         ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
         ('Max HP +12%', 'bonus bMaxHPrate,12;'),
+        ('Spells have an 8% chance to bring the long night for 5 seconds: Water magic damage +15% and MATK +5%',
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,15; bonus bMatkRate,5; }",80,5000,BF_MAGIC,"{ specialeffect2 '
+         'EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     # The Wyrm's Roost (npc/custom/act5.txt): the Roost Drakes drop the greatsword, the Venom Wyrms the bow, the Roost
     # Wyrmlings the dirk and the Goldscale Drakes the buckler. The Greenscale Broodmother drops the mantle and the
@@ -3125,30 +3164,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Earth monsters +12%', 'bonus2 bAddEle,Ele_Earth,12;'),
         ('Attacks are Fire element', 'bonus bAtkEle,Ele_Fire;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
+        ("Attacks have an 8% chance to catch a dragon's breath for 5 seconds: STR +8 and damage against Earth monsters "
+         '+15%',
+         'autobonus "{ bonus bStr,8; bonus2 bAddEle,Ele_Earth,15; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 215}),
     Unique(61447, 'Venomscale Bow', 1705, 93, [], 'Strung with sinew that never quite stops dripping.', [
         ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Attacks have a 5% chance to poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+        ('Attacks have a 10% chance to poison the target', 'bonus2 bAddEff,Eff_Poison,1000;'),
         ('ATK +17%', 'bonus bAtkRate,17;'),
+        ('Attacks have an 8% chance to drip venom for 5 seconds: ranged physical damage +10% and DEX +10',
+         'autobonus "{ bonus bLongAtkRate,10; bonus bDex,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 165}),
     Unique(61448, 'Hatchling-Tooth Dirk', 1211, 91, [], 'A milk tooth, by a dragon\'s measure.', [
         ('AGI +2, Critical +6', 'bonus bAgi,2; bonus bCritical,6;'),
         ('Damage against Dragon monsters +10%', 'bonus2 bAddRace,RC_Dragon,10;'),
         ('ASPD +4%', 'bonus bAspdRate,4;'),
         ('ATK +17%', 'bonus bAtkRate,17;'),
+        ('Attacks have an 8% chance to teethe for 5 seconds: damage against Dragon monsters +20% and ASPD +5%',
+         'autobonus "{ bonus2 bAddRace,RC_Dragon,20; bonus bAspdRate,5; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_TWOHANDQUICKEN; }";'),
     ], [(4, 12, 24), (17, 60, 120), (7, 12, 24)], exclusive=True, stats={'Attack': 125}),
     Unique(61449, 'Goldscale Buckler', 2104, 93, [], 'Each scale was polished by a drake with nothing else to do.', [
         ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
         ('Damage taken from Dragon monsters -10%', 'bonus2 bSubRace,RC_Dragon,10;'),
         ('Damage taken from Holy attacks -10%', 'bonus2 bSubEle,Ele_Holy,10;'),
         ('Max HP +11%', 'bonus bMaxHPrate,11;'),
+        ('When hit, 8% chance to gleam for 5 seconds: DEF +15 and damage taken from Dragon monsters -15%',
+         'autobonus2 "{ bonus bDef,15; bonus2 bSubRace,RC_Dragon,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61450, "Broodmother's Mantle", 2505, 93, [], 'It still tries to tuck you in at night.', [
         ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
         ('Damage taken from Earth attacks -12%', 'bonus2 bSubEle,Ele_Earth,12;'),
         ('Damage taken from Dragon monsters -8%', 'bonus2 bSubRace,RC_Dragon,8;'),
         ('Max HP +7%', 'bonus bMaxHPrate,7;'),
+        ('When hit, 8% chance to be tucked in for 5 seconds: Max HP +8% and damage taken from Earth attacks -15%',
+         'autobonus2 "{ bonus bMaxHPrate,8; bonus2 bSubEle,Ele_Earth,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ '
+         'specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61451, 'Thrice-Crowned Sallet', 2230, 95, [], 'Three heads, and the wyrm still lost to one.', [
         ('STR +2, VIT +2', 'bonus bStr,2; bonus bVit,2;'),
@@ -3156,6 +3210,9 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;'),
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
         ('Max HP +13%', 'bonus bMaxHPrate,13;'),
+        ('When hit, 8% chance to raise three heads for 5 seconds: STR +5, VIT +5 and DEF +5',
+         'autobonus2 "{ bonus bStr,5; bonus bVit,5; bonus bDef,5; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_LOUD; }";'),
     ], [(3, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True, look=2228),
     # The Allfather's Temple (npc/custom/act5.txt): the Einherjar Thralls drop the collar, the Shieldmaidens the shield,
     # the Storm Spirits the robe, the Runeblades the sword and the Temple Heralds the helm. The Valhall Warden drops the
@@ -3167,83 +3224,130 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
         ('MDEF +3', 'bonus bMdef,3;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('When hit, 8% chance to strain at the chain for 5 seconds: VIT +10 and damage taken from Dark attacks -15%',
+         'autobonus2 "{ bonus bVit,10; bonus2 bSubEle,Ele_Dark,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_STEELBODY; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61453, "Shieldmaiden's Rim", 2106, 94, [], 'Dented in every place a blow was meant to land.', [
         ('VIT +2, DEF +3', 'bonus bVit,2; bonus bDef,3;'),
-        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+        ('Damage taken from Demon and Angel monsters -10%',
+         'bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Angel,10;'),
         ('Damage taken from Demi-Human monsters and players -8%', 'bonus2 bSubRace,RC_DemiHuman,8;'),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('When hit, 8% chance to raise the rim for 5 seconds: DEF +20 and damage taken from melee attacks -10%',
+         'autobonus2 "{ bonus bDef,20; bonus bNearAtkDef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_GUARD; }";'),
     ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61454, 'Stormwoven Robe', 2322, 95, [], 'The hem crackles when you walk on carpet.', [
         ('INT +3, Max SP +6%', 'bonus bInt,3; bonus bMaxSPrate,6;'),
         ('Wind magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Wind,10;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Spells have an 8% chance to crackle for 5 seconds: Wind magic damage +15% and cast time -10%',
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,15; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 '
+         'EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     # The Saber's stats in the Haedonggum's look: the Haedonggum's own INT +3 doesn't fit a STR sword.
     Unique(61455, 'Runeblade Edge', 1126, 92, [], 'The runes along the fuller spell a word no one will say.', [
         ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
-        ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12;'),
-        ('Attacks have a 4% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,400;'),
+        ('Damage against Angel and Demon monsters +12%',
+         'bonus2 bAddRace,RC_Angel,12; bonus2 bAddRace,RC_Demon,12;'),
+        ('Attacks have a 10% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,1000;'),
         ('ATK +20%', 'bonus bAtkRate,20;'),
+        ('Attacks have an 8% chance for the runes to flare for 5 seconds: ATK +10% and damage against Angel and Demon '
+         'monsters +10%',
+         'autobonus "{ bonus bAtkRate,10; bonus2 bAddRace,RC_Angel,10; bonus2 bAddRace,RC_Demon,10; '
+         '}",80,5000,BF_WEAPON,"{ specialeffect2 EF_MAGNIFICAT; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, look=1128,
         stats={'Attack': 170}),
     Unique(61456, "Herald's Plumed Helm", 2229, 94, [], 'Its plume announces you before you arrive.', [
         ('STR +2, DEF +2', 'bonus bStr,2; bonus bDef,2;'),
-        ('Damage taken from Angel monsters -10%', 'bonus2 bSubRace,RC_Angel,10;'),
+        ('Damage taken from Angel and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Angel,10; bonus2 bSubRace,RC_Demon,10;'),
         ('Max HP +4%', 'bonus bMaxHPrate,4;'),
         ('Max HP +17%', 'bonus bMaxHPrate,17;'),
+        ('When hit, 8% chance to announce your arrival for 5 seconds: STR +10 and DEF +10',
+         'autobonus2 "{ bonus bStr,10; bonus bDef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61457, 'Valhall Gauntlets', 2624, 94, [], 'Worn by the hands that close the doors of the hall.', [
         ('DEX +2, INT +2', 'bonus bDex,2; bonus bInt,2;'),
         ('Heal effectiveness +8%', 'bonus bHealPower,8;'),
         ('Cast time -4%', 'bonus bCastrate,-4;'),
         ('All stats +3', 'bonus bAllStats,3;'),
+        ('Heal has an 8% chance to open the hall for 5 seconds: heal effectiveness +15% and SP cost -15%',
+         'autobonus3 "{ bonus bHealPower,15; bonus bUseSPrate,-15; }",80,5000,"AL_HEAL","{ specialeffect2 '
+         'EF_MAGNIFICAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     Unique(61458, "Fallen Valkyrie's Lance", 1411, 95, [], 'It still chooses who falls, just not for the Allfather.', [
         ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
-        ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12;'),
+        ('Damage against Angel and Demon monsters +12%',
+         'bonus2 bAddRace,RC_Angel,12; bonus2 bAddRace,RC_Demon,12;'),
         ('Attacks are Dark element', 'bonus bAtkEle,Ele_Dark;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Attacks have an 8% chance to choose who falls for 5 seconds: ATK +10% and damage against Boss monsters +15%',
+         'autobonus "{ bonus bAtkRate,10; bonus2 bAddClass,Class_Boss,15; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 220}),
     Unique(61459, 'Hlidskjalf Raven Cape', 2507, 96, [], 'Two feathers on it always point at what you missed.', [
         ('AGI +2, DEX +2', 'bonus bAgi,2; bonus bDex,2;'),
         ('Ranged physical damage +6%', 'bonus bLongAtkRate,6;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('When hit, 8% chance for the ravens to warn you for 5 seconds: Perfect Dodge +10 and FLEE +10',
+         'autobonus2 "{ bonus bFlee2,10; bonus bFlee,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_INCAGILITY; }";'),
     ], [(7, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
     # The Einherjar Forge (npc/custom/act5.txt): the Einherjar Assassins drop the katar, the Smiths the mace, the
     # Archers the bow and the Priestesses the robe, and the Einherjar Warlord drops the claymore. The Knights drop none,
     # since they also guard the Hall of the Slain, and neither do the Sorceresses, which drop the Forge's chase card.
     Unique(61460, 'Einherjar Shadowfang', 1253, 96, [], 'Forged for a hand that was already dead.', [
         ('AGI +2, Critical +6', 'bonus bAgi,2; bonus bCritical,6;'),
-        ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
-        ('Attacks have a 5% chance to poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+        ('Damage against Demi-Human and Demon monsters +10%',
+         'bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Demon,10;'),
+        ('Attacks have a 10% chance to poison the target', 'bonus2 bAddEff,Eff_Poison,1000;'),
         ('ATK +20%', 'bonus bAtkRate,20;'),
+        ('Attacks have an 8% chance to strike from the shadows for 5 seconds: Critical +15 and damage against '
+         'Demi-Human and Demon monsters +10%',
+         'autobonus "{ bonus bCritical,15; bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Demon,10; '
+         '}",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(4, 12, 24), (17, 60, 120), (7, 12, 24)], exclusive=True, stats={'Attack': 160}),
     Unique(61461, 'Heartcoal Maul', 1520, 96, [], 'The coal in its head has burned since the first war.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
         ('Attacks are Fire element', 'bonus bAtkEle,Ele_Fire;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Attacks have an 8% chance to stoke the coal for 5 seconds: STR +10 and damage against Large monsters +10%',
+         'autobonus "{ bonus bStr,10; bonus2 bAddSize,Size_Large,10; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_POTION_BERSERK; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 165}),
     Unique(61462, 'Einherjar Arbalest', 1715, 96, [], 'Its string was wound from a Valkyrie\'s hair, or so they say.', [
         ('DEX +3, ATK +10', 'bonus bDex,3; bonus bBaseAtk,10;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10;'),
+        ('Damage against Demon and Demi-Human monsters +10%',
+         'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Attacks have an 8% chance to loose a volley for 5 seconds: ranged physical damage +10% and damage against '
+         'Demon and Demi-Human monsters +10%',
+         'autobonus "{ bonus bLongAtkRate,10; bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10; '
+         '}",80,5000,BF_WEAPON,"{ specialeffect2 EF_SIGHT; }";'),
     ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 170}),
     Unique(61463, "Priestess's Vigil Robe", 2326, 97, [], 'Woven for those who pray over the fallen all night.', [
         ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
         ('Heal effectiveness +10%', 'bonus bHealPower,10;'),
         ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
         ('Max HP +15%', 'bonus bMaxHPrate,15;'),
+        ('When hit, 8% chance to pray for 5 seconds: heal effectiveness +15% and MDEF +10',
+         'autobonus2 "{ bonus bHealPower,15; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_MAGNIFICAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     Unique(61464, "Warlord's Claymore", 1163, 98, [], 'It has led more charges than its owner has.', [
         ('STR +3, ATK +20', 'bonus bStr,3; bonus bBaseAtk,20;'),
-        ('Damage against Demi-Human monsters +12%', 'bonus2 bAddRace,RC_DemiHuman,12;'),
+        ('Damage against Demi-Human and Demon monsters +12%',
+         'bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddRace,RC_Demon,12;'),
         ('ASPD +5%', 'bonus bAspdRate,5;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Attacks have an 8% chance to lead the charge for 5 seconds: STR +10 and ASPD +10%',
+         'autobonus "{ bonus bStr,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 225}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
