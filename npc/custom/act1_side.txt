@@ -638,27 +638,6 @@ OnInit:
 	mes "You tear off a notice. Elites you defeat in Act " + .@act + " now count toward it.";
 	close;
 
-// The kill counts for the killer and each party member on the map (F_PartyHere in loot.txt) who has the bounty.
-OnNPCKillEvent:
-	.@act = atoi(charat(strnpcinfo(2), 1));
-	getunitdata killedgid, .@unit;
-	// The template itself has no act, and F_ActArea finds no map for act 0.
-	if (.@unit[UMOB_ELITE] != 1 || callfunc("F_ActArea", .@act, strcharinfo(3)) < 0)
-		end;
-	.@quest = 90005 + .@act * 1000;
-	.@elites$ = "A" + .@act + "Elites";
-	.@n = callfunc("F_PartyHere", .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@aids[.@i];
-		if (checkquest(.@quest) != 1 || getd(.@elites$) >= 5)
-			continue;
-		setd .@elites$, getd(.@elites$) + 1;
-		dispbottom "Bounty: " + getd(.@elites$) + " of 5 elites."
-			+ (getd(.@elites$) == 5 ? " Return to the Bounty Board." : "");
-	}
-	attachrid .@aids[0];
-	end;
-
 OnInit:
 	// Rewards by act: EXP for the first bounty, zeny for every bounty, and Awakening Shards and Shard Dust for each one
 	// after the first.
@@ -675,6 +654,29 @@ OnInit:
 		.@quest$ + " == -1 || " + .@quest$ + " == 2 && A" + .@act + "BountyDay != gettime(DT_YYYYMMDD)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, .@quest$ + " == 1 && A" + .@act + "Elites >= 5";
 	end;
+}
+
+// F_BountyKill (a kill hook, killhook.txt): an elite counts toward the bounty of the act it falls in, for the killer
+// and each party member on the map who has the bounty.
+function	script	F_BountyKill	{
+	if (getarg(3) != 1)
+		return;
+	for (.@act = 1; .@act <= $@Acts; .@act++)
+		if (callfunc("F_ActArea", .@act, strcharinfo(3)) >= 0)
+			break;
+	if (.@act > $@Acts)
+		return;
+	.@quest = 90005 + .@act * 1000;
+	.@elites$ = "A" + .@act + "Elites";
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(.@quest) != 1 || getd(.@elites$) >= 5)
+			continue;
+		setd .@elites$, getd(.@elites$) + 1;
+		dispbottom "Bounty: " + getd(.@elites$) + " of 5 elites."
+			+ (getd(.@elites$) == 5 ? " Return to the Bounty Board." : "");
+	}
+	return;
 }
 
 a1_camp,72,128,1	duplicate(BountyBoard)	Bounty Board#a1	2_BULLETIN_BOARD

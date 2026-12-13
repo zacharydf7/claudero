@@ -212,23 +212,6 @@ OnPCStatCalcEvent:
 		bonus bUseSPrate, -3 * min(#Mastery[17], 2);
 	end;
 
-OnNPCKillEvent:
-	if (#Mastery[5] >= 3 && rand(100) < 10) {	// Bard
-		bonus_script "{ bonus bCastrate,-20; bonus bDelayrate,-20; }", 10, 1|8|1024, 1;
-		specialeffect2 EF_BOTTOM_POEMBRAGI;
-	}
-	if (#Mastery[17] >= 3 && rand(100) < 10) {	// Dancer
-		bonus_script "{ bonus bFlee,20; bonus bAspdRate,10; }", 10, 1|8|1024, 1;
-		specialeffect2 EF_BOTTOM_HUMMING;
-	}
-	if (#Mastery[7] >= 3 && countspiritball() < 5 && rand(100) < 20)	// Monk
-		addspiritball 1, 600000;
-	if (#Mastery[14] >= 3 && rand(100) < 10) {	// Gunslinger
-		bonus_script "{ bonus bCritical,20; bonus bCritAtkRate,20; }", 8, 1|8|1024, 1;
-		specialeffect2 EF_COIN;
-	}
-	end;
-
 // Soul Linker: Kaizel, once every 10 minutes.
 OnPCDieEvent:
 	if (#Mastery[13] < 3 || MasteryKaizelReady > gettimetick(2))
@@ -244,4 +227,23 @@ OnKaizel:
 	percentheal -50, -50;
 	specialeffect2 EF_RESURRECTION;
 	end;
+}
+
+// F_MasteryKill (a kill hook, killhook.txt): the kill perks of the killer's masteries.
+function	script	F_MasteryKill	{
+	if (#Mastery[5] >= 3 && rand(100) < 10) {	// Bard
+		bonus_script "{ bonus bCastrate,-20; bonus bDelayrate,-20; }", 10, 1|8|1024, 1;
+		specialeffect2 EF_BOTTOM_POEMBRAGI;
+	}
+	if (#Mastery[17] >= 3 && rand(100) < 10) {	// Dancer
+		bonus_script "{ bonus bFlee,20; bonus bAspdRate,10; }", 10, 1|8|1024, 1;
+		specialeffect2 EF_BOTTOM_HUMMING;
+	}
+	if (#Mastery[7] >= 3 && countspiritball() < 5 && rand(100) < 20)	// Monk
+		addspiritball 1, 600000;
+	if (#Mastery[14] >= 3 && rand(100) < 10) {	// Gunslinger
+		bonus_script "{ bonus bCritical,20; bonus bCritAtkRate,20; }", 8, 1|8|1024, 1;
+		specialeffect2 EF_COIN;
+	}
+	return;
 }

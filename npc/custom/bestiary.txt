@@ -45,11 +45,6 @@ OnCommand:
 	callfunc "F_Bestiary";
 	end;
 
-OnNPCKillEvent:
-	if (getmonsterinfo(killedrid, MOB_BASEEXP) > 0)
-		callfunc "F_BestKill", killedrid;
-	end;
-
 // Like an item script: +1% damage against all monsters for every 50 mastered.
 OnPCStatCalcEvent:
 	.@n = getarraysize(#BestMastered);
@@ -60,12 +55,24 @@ OnPCStatCalcEvent:
 	end;
 }
 
-// F_BestKill <monster>: counts a kill of it for the attached player and every party member on the same map and alive
-// (F_PartyHere in loot.txt), and gives each their Legacy XP for it (legacy.txt). A monster spawned with a death event
-// doesn't run OnNPCKillEvent, so the scripts that spawn such bosses call this from their event.
+// F_BestHook (a kill hook, killhook.txt): counts the kill of a monster that gives experience, as F_BestKill does.
+function	script	F_BestHook	{
+	if (getmonsterinfo(getarg(0), MOB_BASEEXP) > 0)
+		callfunc "F_BestKill", getarg(0), getarg(4), getarg(5);
+	return;
+}
+
+// F_BestKill <monster>{, <account ids>, <count>}: counts a kill of it for the attached player and every party member
+// on the same map and alive (F_PartyHere in loot.txt, unless the kill hook already found them), and gives each their
+// Legacy XP for it (legacy.txt). A monster spawned with a death event doesn't run OnNPCKillEvent, so the scripts that
+// spawn such bosses call this from their event.
 function	script	F_BestKill	{
 	.@mob = getarg(0);
-	.@n = callfunc("F_PartyHere", .@here);
+	if (getargcount() > 1) {
+		.@n = getarg(2);
+		copyarray .@here[0], getelementofarray(getarg(1), 0), .@n;
+	} else
+		.@n = callfunc("F_PartyHere", .@here);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@here[.@i];
 		callfunc "F_BestCount", .@mob;

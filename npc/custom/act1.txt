@@ -243,7 +243,6 @@ OnInit:
 		"a1_dun01", "a1_dun03", "a1_dun04";
 	setarray $@A1WaypointX, 66, 375, 90, 22, 214, 28, 36, 44, 281, 160;
 	setarray $@A1WaypointY, 129, 201, 371, 202, 195, 70, 162, 19, 19, 38;
-	.BowChance = 30;	// out of 10000
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -251,28 +250,27 @@ OnPCLoadMapEvent:
 	if (strcharinfo(3) == "a1_dun01")
 		#A1Hollows = 1;
 	end;
+}
 
-// The Hill Wolves of Wolfrun Hills now and then drop the Forest Hunter's Recurve, the bow that goes with the Pack
-// Leader's Ulle's Cap (deploy/uniques/spec.py).
-OnNPCKillEvent:
-	if (killedrid != 31153 || strcharinfo(3) != "a1_fild03")
-		end;
-	getunitdata killedgid, .@unit;
-	// The killer and each party member on the map roll for their own bow (F_PartyHere in loot.txt).
-	.@n = callfunc("F_PartyHere", .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		if (rand(10000) >= .BowChance)
+// F_A1BowKill (a kill hook, killhook.txt): the Hill Wolves of Wolfrun Hills now and then drop the Forest Hunter's
+// Recurve, the bow that goes with the Pack Leader's Ulle's Cap (deploy/uniques/spec.py). The killer and each party
+// member on the map roll for their own bow.
+function	script	F_A1BowKill	{
+	if (getarg(0) != 31153 || strcharinfo(3) != "a1_fild03")
+		return;
+	.@chance = 30;	// out of 10000
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (rand(10000) >= .@chance)
 			continue;
-		attachrid .@aids[.@i];
+		attachrid getelementofarray(getarg(4), .@i);
 		deletearray .@id;
 		deletearray .@value;
 		callfunc "F_RollUnique", 61177, .@id, .@value;
-		makeitem3 callfunc("F_RandomSlots", 61177), 1, "this", .@unit[UMOB_X], .@unit[UMOB_Y], 0, 0, 0, 0, 0, 0, 0,
-			.@id, .@value, .@param, true, getcharid(0), .BowChance;
+		makeitem3 callfunc("F_RandomSlots", 61177), 1, "this", getarg(1), getarg(2), 0, 0, 0, 0, 0, 0, 0, .@id,
+			.@value, .@param, true, getcharid(0), .@chance;
 		announce strcharinfo(0) + " found a unique item: " + getitemname(61177) + "!", bc_self, 0xFFAA00;
 	}
-	attachrid .@aids[0];
-	end;
+	return;
 }
 
 //===== Waypoints ============================================

@@ -718,7 +718,11 @@ depth, records, more classes and rare drops.
 - **Client files.** A permanent new map needs files in the client patch, while an instance of an existing map
   doesn't. That's why difficulty lives in instances and the Hot Zone rather than in new permanent copies.
 - **Kill hooks.** Legacy, the Bestiary, Map Stars, the Armory and loot already run on every kill. Paragon, the
-  Ledger and Lures shouldn't each add another script hook. They should share one, or run in the engine.
+  Ledger and Lures shouldn't each add another script hook. They should share one, or run in the engine. The shared
+  hook is built (phase 0, npc/custom/killhook.txt): it reads the kill and the party on the map once and calls each
+  system's function. Map Stars, the Bestiary (and Legacy with it), the Guild Hall's cards, bounties, the act bosses,
+  Act 1's bow and mastery perks run through it. Loot, the uniques, the Armory and the Haunted Woods keep their own
+  OnNPCKillEvent, since their kill code reads tables and state kept in their own NPCs.
 - **Stat recalculation.** OnPCStatCalcEvent runs on every recalculation. Paragon, Honors, the Reliquary and runes
   should keep their data compact (a few variables, not loops over arrays) or move into the engine when they grow.
 - **Monster scaling.** setunitdata already sets a spawned monster's HP, attack, defense, speed and element, so

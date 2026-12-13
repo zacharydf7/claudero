@@ -73,40 +73,6 @@ S_Hide:
 	}
 	return;
 
-// Each kill counts for the killer and each party member on the map (F_PartyHere in loot.txt).
-OnNPCKillEvent:
-	.@i = callfunc("F_StarAt", strcharinfo(3));
-	if (.@i < 0 || getmonsterinfo(killedrid, MOB_BASEEXP) <= 0)
-		end;
-	getunitdata killedgid, .@unit;
-	.@elite = .@unit[UMOB_ELITE] == 1;	// not its minions
-	.@map$ = $@StarMaps$[.@i];
-	.@n = callfunc("F_PartyHere", .@aids);
-	for (.@m = 0; .@m < .@n; .@m++) {
-		attachrid .@aids[.@m];
-		if (getd("#StarKill_" + .@map$) < $@StarHunt[.@i])
-			setd "#StarKill_" + .@map$, getd("#StarKill_" + .@map$) + 1;
-		.@kills = getd("#StarElite_" + .@map$);
-		if (.@elite && .@kills < $@StarElites) {
-			setd "#StarElite_" + .@map$, .@kills + 1;
-			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
-		}
-		callfunc "F_StarCheck", .@i;
-		if (StreakMap$ != .@map$) {
-			StreakMap$ = .@map$;
-			StreakKills = 0;
-		}
-		if (StreakKills < $@StreakMax * $@StreakStep) {
-			StreakKills++;
-			if (StreakKills % $@StreakStep == 0)
-				dispbottom "Hunting streak: " + StreakKills + " kills, +" + (StreakKills / $@StreakStep)
-					+ "% drops in " + $@StarNames$[.@i] + ".";
-		}
-		callfunc "F_DropBonus";
-	}
-	attachrid .@aids[0];
-	end;
-
 // Entering a map shows its stars. The check also catches bestiary kills, which another script counts.
 OnPCLoadMapEvent:
 	callfunc "F_DropBonus", 1;
@@ -247,6 +213,39 @@ function	script	F_StarFind	{
 	return $@StarDrop * callfunc("F_BitCount", .@got) + $@StarConquerorDrop * (.@got >> 4 & 1)
 		+ $@StarMasteredDrop * (.@got == callfunc("F_StarAll", .@i))
 		+ $@StarRegionDrop * (#StarRegions >> $@StarRegion[.@i] & 1);
+}
+
+// F_StarKill (a kill hook, killhook.txt): a kill on a star map counts toward its stars and the hunting streak, for
+// the killer and each party member on the map.
+function	script	F_StarKill	{
+	.@i = callfunc("F_StarAt", strcharinfo(3));
+	if (.@i < 0 || getmonsterinfo(getarg(0), MOB_BASEEXP) <= 0)
+		return;
+	.@elite = getarg(3) == 1;	// not its minions
+	.@map$ = $@StarMaps$[.@i];
+	for (.@m = 0; .@m < getarg(5); .@m++) {
+		attachrid getelementofarray(getarg(4), .@m);
+		if (getd("#StarKill_" + .@map$) < $@StarHunt[.@i])
+			setd "#StarKill_" + .@map$, getd("#StarKill_" + .@map$) + 1;
+		.@kills = getd("#StarElite_" + .@map$);
+		if (.@elite && .@kills < $@StarElites) {
+			setd "#StarElite_" + .@map$, .@kills + 1;
+			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
+		}
+		callfunc "F_StarCheck", .@i;
+		if (StreakMap$ != .@map$) {
+			StreakMap$ = .@map$;
+			StreakKills = 0;
+		}
+		if (StreakKills < $@StreakMax * $@StreakStep) {
+			StreakKills++;
+			if (StreakKills % $@StreakStep == 0)
+				dispbottom "Hunting streak: " + StreakKills + " kills, +" + (StreakKills / $@StreakStep)
+					+ "% drops in " + $@StarNames$[.@i] + ".";
+		}
+		callfunc "F_DropBonus";
+	}
+	return;
 }
 
 // F_Streak: the attached player's hunting-streak bonus on the map they're on, in percent.

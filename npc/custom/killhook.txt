@@ -1,0 +1,34 @@
+//===== Kill hook ============================================
+//= One OnNPCKillEvent for the systems that act on a kill. It reads the kill once (the monster, where it fell and
+//= whether it's an elite) and finds the killer's party members on the map once (F_PartyHere in loot.txt), then calls
+//= each function in .Hooks$, attached to the killer:
+//=   callfunc <hook>, <monster>, <x>, <y>, <elite>, <account ids>, <count>
+//= <x> and <y> are 0 when the monster can't be found any more, and <elite> is UMOB_ELITE (1 for an elite, 2 for its
+//= minions). <account ids> holds the killer and each party member on the map and alive, and <count> says how many. A
+//= hook may attach any of them, and the killer is attached again before the next hook runs. A hook ends with return:
+//= end would skip the hooks after it. The hooks run in .Hooks$'s order: the Bestiary's comes before Map Stars', since a
+//= map's stars count the Bestiary's kills.
+//= New systems that act on a kill add a hook here rather than an OnNPCKillEvent of their own. Loot, the uniques, the
+//= Armory and the Haunted Woods keep theirs, since their kill code reads tables and state kept in their own NPCs.
+//============================================================
+
+-	script	KillHook	-1,{
+	end;
+
+OnInit:
+	setarray .Hooks$, "F_BestHook", "F_StarKill", "F_HallKill", "F_BountyKill", "F_ActBossKill", "F_A1BowKill",
+		"F_MasteryKill";
+	end;
+
+OnNPCKillEvent:
+	.@mob = killedrid;
+	getunitdata killedgid, .@unit;
+	.@n = callfunc("F_PartyHere", .@aids);
+	// Every hook's work for a whole party can take more jumps than one script run allows.
+	freeloop(1);
+	for (.@h = 0; .@h < getarraysize(.Hooks$); .@h++) {
+		callfunc .Hooks$[.@h], .@mob, .@unit[UMOB_X], .@unit[UMOB_Y], .@unit[UMOB_ELITE], .@aids, .@n;
+		attachrid .@aids[0];
+	}
+	end;
+}

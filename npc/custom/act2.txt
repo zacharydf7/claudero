@@ -273,22 +273,6 @@ OnInit:
 	setarray $@A2WaypointX, 334, 37, 119, 49, 367, 102, 183, 147, 36, 21, 78, 35, 24;
 	setarray $@A2WaypointY, 204, 246, 8, 249, 44, 144, 24, 366, 263, 229, 203, 262, 27;
 	end;
-
-// Beating the Moonlit Lady opens the caravan to Dunewatch for the character, and for each party member on the map
-// (F_PartyHere in loot.txt).
-OnNPCKillEvent:
-	if (killedrid != 31001)
-		end;
-	.@n = callfunc("F_PartyHere", .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@aids[.@i];
-		if (!A2Open) {
-			A2Open = 1;
-			dispbottom "The way to Dunewatch is open: the Caravan Master in Hunter's Rest can take you there.";
-		}
-	}
-	attachrid .@aids[0];
-	end;
 }
 
 //===== Waypoints ============================================

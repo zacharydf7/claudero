@@ -179,6 +179,25 @@ function	script	F_CampsOpen	{
 	return;
 }
 
+// F_ActBossKill (a kill hook, killhook.txt): beating an act's boss opens the next act's camp (A<act>Open) for the
+// killer and each party member on the map.
+function	script	F_ActBossKill	{
+	setarray .@boss, 31001, 31006, 31021, 31033;	// the Moonlit Lady, the Sun King, the Drowned Tyrant, the Pale King
+	.@act = inarray(.@boss, getarg(0)) + 2;
+	if (.@act < 2)
+		return;
+	.@open$ = "A" + .@act + "Open";
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (!getd(.@open$)) {
+			setd .@open$, 1;
+			dispbottom "The way to " + getd("$@A" + .@act + "Names$[0]") + " is open: the Caravan Master in "
+				+ getd("$@A" + (.@act - 1) + "Names$[0]") + " can take you there.";
+		}
+	}
+	return;
+}
+
 // F_CampRide: offers a ride to every camp except the one the player is in (Hunter's Rest always, each other camp once
 // its act is open for the character, A<act>Open) and warps to the one picked. Each act's camp is its waypoint 0.
 function	script	F_CampRide	{
