@@ -478,7 +478,10 @@ to the next, so a new player always knows where to go and never has to look up a
   of these hats into its costume, which shows over the wearer's real headgear but has none of the hat's bonuses; it
   takes only a plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. It also changes a
   character's hairstyle, hair color and outfit color for free, showing each choice on the player before they keep it
-  (#62).
+  (#62). Every job has twelve outfit colors (0 to 11): the client's own, two to nine depending on the job, and then
+  generated ones that recolor the same parts of the outfit the client's colors change. Generated colors match across
+  jobs: wherever the client has no color of its own, 2 is rust, 3 slate, 4 crimson, 5 navy, 6 forest, 7 violet, 8
+  charcoal, 9 ivory, 10 gold and 11 teal (deploy/palettes/build.py, #67).
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to

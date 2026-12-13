@@ -131,11 +131,10 @@ L_Look:
 		close;
 	setarray .@look, LOOK_HAIR, LOOK_HAIR_COLOR, LOOK_CLOTHES_COLOR;
 	setarray .@name$, "Hairstyle", "Hair color", "Outfit color";
-	// The client's hairstyles start at 1, and it has outfit colors 0 to 3 for every job but the Star Gladiator, which
-	// has only 0 and 1.
+	// The client's hairstyles start at 1, and the client patch gives every job outfit colors 0 to 11
+	// (deploy/palettes/build.py).
 	setarray .@min, max(getbattleflag("min_hair_style"), 1), getbattleflag("min_hair_color"), 0;
-	setarray .@max, getbattleflag("max_hair_style"), getbattleflag("max_hair_color"),
-		Class == Job_Star_Gladiator ? 1 : 3;
+	setarray .@max, getbattleflag("max_hair_style"), getbattleflag("max_hair_color"), getbattleflag("max_cloth_color");
 	.@type = .@look[.@part];
 	.@lo = .@min[.@part];
 	.@hi = .@max[.@part];
