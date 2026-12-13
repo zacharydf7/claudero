@@ -306,7 +306,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and the Tempering Stones and Warding Seals that
   refining uses. They take from the inventory first, then from storage. Every new hand-in works the same way
   (npc/custom/fetch.txt).
-- Each account has a Gear Locker beside its Kafra storage: 100 more slots shared by its characters. It's meant for
+- Each account has a Gear Locker beside its Kafra storage: 600 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with

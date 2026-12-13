@@ -46,3 +46,5 @@ Body:
     Commands:
       # lists the commands the player can use, including script ones like @arealoot
       commands: true
+      # a chat line after each kill with the base and job experience gained
+      showexp: true

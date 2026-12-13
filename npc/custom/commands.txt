@@ -182,7 +182,7 @@ function	script	F_Magnify	{
 		(.@magnifiers && .@cost ? " and " : "") + (.@cost ? .@cost + " zeny" : "") + ".";
 }
 
-// F_GearLocker: opens the attached player's Gear Locker, storage 4 in conf/import/inter_server.yml: 100 slots shared
+// F_GearLocker: opens the attached player's Gear Locker, storage 4 in conf/import/inter_server.yml: 600 slots shared
 // by the account's characters, sorted like Kafra storage. During the War of Emperium, on a PvP or GvG map, or while
 // another storage or a shop is open, it tells the player why it won't open instead. @locker and the camp Kafras use it.
 function	script	F_GearLocker	{
