@@ -98,12 +98,12 @@ OnAura:
 	if (.@lute) {
 		.@n = callfunc("F_UniqueAllies", 7, .@ally);
 		for (.@i = 0; .@i < .@n; .@i++)
-			percentheal 3, 2, .@ally[.@i];
+			percentheal 6, 4, .@ally[.@i];
 	}
 	if (.@banner) {
 		.@n = callfunc("F_UniqueAllies", 9, .@ally);
 		for (.@i = 0; .@i < .@n; .@i++)
-			bonus_script "{ bonus2 bAddRace,RC_All,8; bonus bHit,10; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+			bonus_script "{ bonus2 bAddRace,RC_All,12; bonus bHit,20; }", 6, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
 	}
 	@uniqueaura = 1;
 	addtimer 5000, "Uniques::OnAura";
@@ -174,10 +174,10 @@ OnNPCKillEvent:
 	if (isequipped(61052)) {
 		if (countspiritball() < 5)
 			addspiritball 1, 600000;
-		percentheal 0, 5;
+		percentheal 0, 10;
 	}
 	// Gravedigger's Chain: up to three skeletons, stronger as the wearer levels
-	if (isequipped(61063) && rand(100) < 15)
+	if (isequipped(61063) && rand(100) < 25)
 		callfunc "F_UniqueSummon", "@raised", 3,
 			BaseLevel < 30 ? 1076 : (BaseLevel < 50 ? 1028 : (BaseLevel < 70 ? 1196 : 1132)), 30000;
 	// Beekeeper's Veil: up to four insects (Hornet, Mantis, Argiope, Giant Hornet)
@@ -237,7 +237,7 @@ OnNPCKillEvent:
 	// Hailstorm Gatling
 	if (isequipped(61165)) {
 		if (getstatus(SC_GATLINGFEVER))
-			sc_start SC_GATLINGFEVER, getstatus(SC_GATLINGFEVER, 5) + 10000, getstatus(SC_GATLINGFEVER, 1);
+			sc_start SC_GATLINGFEVER, getstatus(SC_GATLINGFEVER, 5) + 15000, getstatus(SC_GATLINGFEVER, 1);
 	}
 	// Scattergun
 	if (isequipped(61166)) {
@@ -316,7 +316,7 @@ OnNPCKillEvent:
 	}
 	// Valkyrie Queen's Brand
 	if (isequipped(61190)) {
-		if (rand(100) < 15)
+		if (rand(100) < 25)
 			callfunc "F_UniqueSummon", "@einherjar", 3, 31046, 30000;
 	}
 	// Krampus's Bell
@@ -380,8 +380,8 @@ OnNPCKillEvent:
 	}
 	// Cutpurse's Knife
 	if (isequipped(61221)) {
-		if (rand(100) < 25)
-			Zeny += rand(1, 2) * getmonsterinfo(killedrid, MOB_LV);
+		if (rand(100) < 40)
+			Zeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);
 	}
 	// Greenwood Bow
 	if (isequipped(61222)) {
@@ -412,7 +412,7 @@ OnNPCKillEvent:
 	}
 	// Foreman's Axe
 	if (isequipped(61236)) {
-		if (rand(100) < 10) {
+		if (rand(100) < 20) {
 			setarray .@ore, 1002, 1002, 1003, 1003, 757;
 			makeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;
 		}
@@ -579,25 +579,25 @@ OnNPCKillEvent:
 	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
-		if (rand(100) < 15)
+		if (rand(100) < 25)
 			callfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 3, 3, killedgid;
 	}
 	// Soulbinder's Shroud
 	if (isequipped(61197)) {
-		if (rand(100) < 15 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
-			callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 20000;
+		if (rand(100) < 25 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
+			callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 30000;
 	}
 	// Bounty Hunter's Hat
 	if (isequipped(61198)) {
-		if (.@unit[UMOB_ELITE] == 1) {
+		if (.@unit[UMOB_ELITE] == 1 || (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE)) {
 			percentheal 20, 10;
-			bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 15, 1|8|1024, 1;
+			bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 			showscript "Bounty!", getcharid(3);
 		}
 	}
 	// Flowstep Treads
 	if (isequipped(61201)) {
-		bonus_script "{ bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 4, 1|8|1024, 1;
+		bonus_script "{ bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 8, 1|8|1024, 1;
 	}
 	// Trophy Hunter's Crest
 	if (isequipped(61203)) {
@@ -1458,7 +1458,7 @@ function	script	F_UniqueEvent	{
 		showscript .@roll$[getarg(1)], getcharid(3);
 		break;
 	case 61022:	// Homeward Band: below 25% HP, teleport once the attack is over
-		if (Hp * 4 < MaxHp && rand(100) < 20) {
+		if (Hp * 4 < MaxHp && rand(100) < 50) {
 			deltimer "Uniques::OnEscape";
 			addtimer 1, "Uniques::OnEscape";
 		}
@@ -1888,7 +1888,7 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		callfunc "F_UniqueAreaCast", "CR_ACIDDEMONSTRATION", max(1, getskilllv("CR_ACIDDEMONSTRATION")),
-			@skillx, @skilly, 2, 3, @skilltarget;
+			@skillx, @skilly, 3, 5, @skilltarget;
 		break;
 	case 61160:	// Garb of Stolen Things
 		if (@uniquecast)
@@ -2004,7 +2004,7 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		if (Hp * 100 < MaxHp * 75 && gettimetick(0) >= @quaff) {
-			@quaff = gettimetick(0) + 1000;
+			@quaff = gettimetick(0) + 500;
 			deltimer "Uniques::OnQuaff";
 			addtimer 1, "Uniques::OnQuaff";
 		}

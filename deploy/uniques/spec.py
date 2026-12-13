@@ -567,6 +567,7 @@ else
         ('Napalm Vulcan echoes, also striking up to 3 more monsters within 3 cells of its target',
          'autobonus3 "{}",1000,1,"HW_NAPALMVULCAN",EVENT;'),
         ('Napalm Vulcan cast time -30%', 'bonus2 bCastrate,"HW_NAPALMVULCAN",-30;'),
+        ('Ghost magic damage +15%', 'bonus2 bMagicAtkEle,Ele_Ghost,15;'),
         ('All stats +2', 'bonus bAllStats,2;'),
     ], [(6, 12, 24), (19, 60, 120), (10, 13, 26)],
         event=area('HW_NAPALMVULCAN', lv('HW_NAPALMVULCAN'), 3, 3)),
@@ -609,6 +610,7 @@ uniquecastpos "AC_SHOWER", 10, @skillx, @skilly;'''),
          'autobonus3 "{}",1000,1,"WS_CARTTERMINATION",EVENT;'),
         ('Kills while Cart Boost is on make it last 10 seconds longer', None),
         ('Your weapon never breaks', 'bonus bUnbreakableWeapon;'),
+        ('Cart Revolution damage +50%', 'bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;'),
         ('ATK +9%', 'bonus bAtkRate,9;'),
     ], [(3, 12, 24), (5, 12, 24), (17, 60, 120)],
         event='uniquecastpos "BS_HAMMERFALL", 5, @skillx, @skilly;',
@@ -698,12 +700,13 @@ else if (countspiritball() < 5)
 
     # Creator
     Unique(61159, 'Alembic Axe', 1351, 75, ['CR_ACIDDEMONSTRATION'], 'It hisses where the blade has been.', [
-        ('Acid Demonstration splashes, also striking up to 3 more monsters within 2 cells of its target',
+        ('Acid Demonstration splashes, also striking up to 5 more monsters within 3 cells of its target',
          'autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION",EVENT;'),
+        ('Acid Demonstration damage +30%', 'bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",30;'),
         ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
         ('ATK +10%', 'bonus bAtkRate,10;'),
     ], [(6, 12, 24), (5, 12, 24), (2, 160, 320)],
-        event=area('CR_ACIDDEMONSTRATION', lv('CR_ACIDDEMONSTRATION'), 2, 3)),
+        event=area('CR_ACIDDEMONSTRATION', lv('CR_ACIDDEMONSTRATION'), 3, 5)),
 
     # Stalker
     Unique(61160, 'Garb of Stolen Things', 2335, 75, ['ST_FULLSTRIP'], 'None of the pockets match.', [
@@ -711,6 +714,7 @@ else if (countspiritball() < 5)
          'autobonus3 "{}",1000,1,"ST_FULLSTRIP",EVENT;'),
         ('Your own gear can\'t be divested',
          'bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;'),
+        ('Back Stab and Sightless Mind damage +30%', 'bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;'),
         ('Max HP +9%', 'bonus bMaxHPrate,9;'),
     ], [(4, 12, 24), (22, 30, 60), (23, 8, 12)],
         event=area('ST_FULLSTRIP', lv('ST_FULLSTRIP'), 2, 8)),
@@ -762,13 +766,13 @@ for (.@k = .@first; .@k < .@first + 3; .@k++)
 
     # Gunslinger
     Unique(61165, 'Hailstorm Gatling', 13157, 45, ['GS_GATLINGFEVER', 'GS_RAPIDSHOWER'], 'It only knows one word.', [
-        ('Kills while Gatling Fever is on make it last 10 seconds longer', None),
-        ('While Gatling Fever is on, attacks have a 10% chance to cast Rapid Shower at your level (at least Lv 5)',
-         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
-        ('ATK +8%', 'bonus bAtkRate,8;'),
+        ('Kills while Gatling Fever is on make it last 15 seconds longer', None),
+        ('While Gatling Fever is on, attacks have a 15% chance to cast Rapid Shower at your level (at least Lv 5)',
+         'autobonus "{}",150,1,BF_WEAPON,EVENT;'),
+        ('ATK +12%', 'bonus bAtkRate,12;'),
     ], [(7, 9, 18), (4, 9, 18), (16, 8, 12)],
         event='if (getstatus(SC_GATLINGFEVER))\n\tuniquecast "GS_RAPIDSHOWER", %s;' % lv('GS_RAPIDSHOWER', 5),
-        kill='if (getstatus(SC_GATLINGFEVER))\n\tsc_start SC_GATLINGFEVER, getstatus(SC_GATLINGFEVER, 5) + 10000, '
+        kill='if (getstatus(SC_GATLINGFEVER))\n\tsc_start SC_GATLINGFEVER, getstatus(SC_GATLINGFEVER, 5) + 15000, '
              'getstatus(SC_GATLINGFEVER, 1);'),
     Unique(61166, 'Scattergun', 13154, 30, ['GS_SPREADATTACK', 'GS_GLITTERING'], 'It pays for its own shells.', [
         ('Kills flip a coin for you (up to 10)', None),
@@ -798,6 +802,7 @@ percentheal 1, 0;'''),
         ('Throw Huuma Shuriken comes back half a second later, striking its target again',
          'autobonus3 "{}",1000,1,"NJ_HUUMA",EVENT;'),
         ('ATK +8%', 'bonus bAtkRate,8;'),
+        ("Bleeding chance on attack +9% (10% with the weapon's own 1%)", 'bonus2 bAddEff,Eff_Bleeding,900;'),
     ], [(4, 7, 14), (3, 7, 14), (17, 25, 50)],
         event='@huumatarget = @skilltarget;\ndeltimer "Uniques::OnHuumaReturn";\n'
               'addtimer 500, "Uniques::OnHuumaReturn";',
@@ -970,14 +975,14 @@ OnLastBreath:
     ], [(20, 10, 16), (21, 10, 16), (159, 25, 50)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@drakes", 2, 31040, 30000;', exclusive=True),
     Unique(61190, "Valkyrie Queen's Brand", 1163, 98, [], 'It chose who fell, and it never chose wrong.', [
-        ('ATK +10%', 'bonus bAtkRate,10;'),
-        ('Damage against Boss monsters +10%', 'bonus2 bAddClass,Class_Boss,10;'),
-        ('Attacks have a 10% chance to cast Bowling Bash Lv 5 on the target',
-         'bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;'),
-        ('Kills have a 15% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 3)', None),
+        ('ATK +15%', 'bonus bAtkRate,15;'),
+        ('Damage against Boss monsters +20%', 'bonus2 bAddClass,Class_Boss,20;'),
+        ('Attacks have a 10% chance to cast Bowling Bash Lv 10 on the target',
+         'bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;'),
+        ('Kills have a 25% chance to raise an Einherjar Knight that fights for you for 30 seconds (up to 3)', None),
         ('ATK +3%', 'bonus bAtkRate,3;'),
     ], [(3, 12, 24), (13, 11, 22), (164, 35, 70)],
-        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@einherjar", 3, 31046, 30000;', exclusive=True),
+        kill='if (rand(100) < 25)\n\tcallfunc "F_UniqueSummon", "@einherjar", 3, 31046, 30000;', exclusive=True),
 
     # The Christmas event's boss, Krampus (npc/custom/christmas.txt), the only monster that drops it. Santa Claus also
     # trades it for five of Krampus's Horns.
@@ -1155,12 +1160,12 @@ for (.@i = 0; .@i < .@n; .@i++)
          'EF_REFLECTSHIELD; }";'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
     Unique(61221, "Cutpurse's Knife", 1201, 8, [], 'Its last owner never paid for it either.', [
-        ('DEX +1, AGI +1', 'bonus bDex,1; bonus bAgi,1;'),
-        ('Critical +3', 'bonus bCritical,3;'),
-        ('Kills have a 25% chance to pocket 1 to 2 zeny per level of the monster', None),
+        ('DEX +3, AGI +3', 'bonus bDex,3; bonus bAgi,3;'),
+        ('Critical +6', 'bonus bCritical,6;'),
+        ('Kills have a 40% chance to pocket 2 to 4 zeny per level of the monster', None),
         ('Attacks have an 8% chance to cast Steal Lv 10 on the target', 'bonus3 bAutoSpell,"TF_STEAL",10,80;'),
     ], [(7, 5, 10), (24, 4, 8), (17, 15, 30)],
-        kill='if (rand(100) < 25)\n\tZeny += rand(1, 2) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
+        kill='if (rand(100) < 40)\n\tZeny += rand(2, 4) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True),
     Unique(61222, 'Greenwood Bow', 1701, 10, [], 'Strung with Briar Silk, it hums when drawn.', [
         ('DEX +2', 'bonus bDex,2;'),
         ('Damage against Brute and Insect monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Insect,10;'),
@@ -1266,13 +1271,13 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 4, 9), (9, 4, 9), (21, 4, 6)],
         event='callfunc "F_UniqueSummon", "@amberbrood", 1, 31145, 20000;', exclusive=True),
     Unique(61236, "Foreman's Axe", 1301, 20, [], 'Notched from rock, not from fighting.', [
-        ('STR +2, ATK +5', 'bonus bStr,2; bonus bBaseAtk,5;'),
-        ('Damage against Undead and Insect monsters +10%',
-         'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Insect,10;'),
-        ('Kills have a 10% chance to unearth Iron Ore, Coal or Rough Elunium', None),
+        ('STR +4, ATK +15', 'bonus bStr,4; bonus bBaseAtk,15;'),
+        ('Damage against Undead and Insect monsters +15%',
+         'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Insect,15;'),
+        ('Kills have a 20% chance to unearth Iron Ore, Coal or Rough Elunium', None),
         ('Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;'),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
-        kill='if (rand(100) < 10) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
+        kill='if (rand(100) < 20) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
              '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;\n}', exclusive=True),
     Unique(61237, "Brood Queen's Carapace", 2314, 22, [], 'The brood still answers to whoever wears it.', [
         ('DEF +2, VIT +2', 'bonus bDef,2; bonus bVit,2;'),
@@ -3363,10 +3368,10 @@ for (.@i = 0; .@i < .@n; .@i++)
 	showscript "Second wind!", getcharid(3);
 }'''),
     Unique(61193, 'Tinderbox Pouch', 2611, 12, [], 'Whatever falls near it tends to catch.', [
-        ('ATK +2% and MATK +2%', 'bonus bAtkRate,2; bonus bMatkRate,2;'),
-        ('Kills have a 15% chance to set the corpse alight, casting Fire Ball Lv 5 on up to 3 monsters nearby', None),
+        ('ATK +5% and MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Kills have a 25% chance to set the corpse alight, casting Fire Ball Lv 5 on up to 3 monsters nearby', None),
     ], [(8, 5, 10), (24, 4, 8), (244, 20, 30)],
-        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 3, 3, killedgid;',
+        kill='if (rand(100) < 25)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 3, 3, killedgid;',
         look=2627),
     Unique(61194, 'Heirloom Signet', 2611, 22, [], 'Every hand that wore it left it a little heavier.', [
         ('All stats +1 for every 20 Legacy levels (up to +5)', 'bonus bAllStats,min(5, #LegacyLv / 20);'),
@@ -3385,38 +3390,40 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 7, 14), (9, 7, 14), (21, 6, 9)]),
     Unique(61197, "Soulbinder's Shroud", 2501, 42, [], 'What dies near it does not get to leave.', [
         ('MDEF +3', 'bonus bMdef,3;'),
-        ('Kills have a 15% chance to raise the slain monster to fight for you for 20 seconds (up to 3, not bosses)',
+        ('Kills have a 25% chance to raise the slain monster to fight for you for 30 seconds (up to 3, not bosses)',
          None),
         ('Max HP +10%', 'bonus bMaxHPrate,10;'),
     ], [(6, 7, 14), (2, 60, 120), (22, 15, 30)],
-        kill='''if (rand(100) < 15 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
-	callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 20000;''', stats={'Defense': 2}),
+        kill='''if (rand(100) < 25 && !(getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE))
+	callfunc "F_UniqueSummon", "@soulbound", 3, killedrid, 30000;''', stats={'Defense': 2}),
     Unique(61198, "Bounty Hunter's Hat", 2220, 48, [], 'The brim has a notch for every one that ran.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
-        ('Killing an elite monster restores 20% HP and 10% SP and gives a Bounty for 15 seconds: ATK +15%, '
+        ('Killing an elite monster or a boss restores 20% HP and 10% SP and gives a Bounty for 30 seconds: '
+         'ATK +15%, '
          'MATK +15% and movement speed +10%', None),
         ('Max HP +21%', 'bonus bMaxHPrate,21;'),
     ], [(13, 8, 16), (14, 8, 16), (243, 80, 160)],
-        kill='''if (.@unit[UMOB_ELITE] == 1) {
+        kill='''if (.@unit[UMOB_ELITE] == 1 || (getmonsterinfo(killedrid, MOB_MODE) & MD_STATUSIMMUNE)) {
 	percentheal 20, 10;
-	bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 15, 1|8|1024, 1;
+	bonus_script "{ bonus bAtkRate,15; bonus bMatkRate,15; bonus bSpeedRate,10; }", 30, 1|8|1024, 1;
 	showscript "Bounty!", getcharid(3);
 }''', look=5075, stats={'Defense': 3}),
     Unique(61199, 'Mirrorhide Vest', 2305, 55, [], 'Whatever looks at it too long sees itself.', [
-        ('Reflects 10% of melee damage taken', 'bonus bShortWeaponDamageReturn,10;'),
-        ('10% chance to reflect targeted spells', 'bonus bMagicDamageReturn,10;'),
-        ('Damage taken from Boss monsters -10%', 'bonus2 bSubClass,Class_Boss,10;'),
+        ('Reflects 15% of melee damage taken', 'bonus bShortWeaponDamageReturn,15;'),
+        ('20% chance to reflect targeted spells', 'bonus bMagicDamageReturn,20;'),
+        ('Damage taken from Boss monsters -15%', 'bonus2 bSubClass,Class_Boss,15;'),
         ('Max HP +11%', 'bonus bMaxHPrate,11;'),
     ], [(5, 9, 18), (9, 9, 18), (220, 10, 15)], stats={'Defense': 5}),
     Unique(61200, "Apothecary's Bandolier", 2613, 60, [],
            'Every loop holds a bottle, and every bottle a second chance.', [
-        ('HP recovered from potions and other healing items +50%', 'bonus bAddItemHealRate,50;'),
-        ('When hit below 75% HP, you drink the biggest healing potion in your bag, at most once a second',
+        ('HP recovered from potions and other healing items +100%', 'bonus bAddItemHealRate,100;'),
+        ('SP recovered from potions and other healing items +100%', 'bonus bAddItemSPHealRate,100;'),
+        ('When hit below 75% HP, you drink the biggest healing potion in your bag, at most twice a second',
          'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
         ('All stats +4', 'bonus bAllStats,4;'),
     ], [(1, 900, 1800), (11, 55, 110), (12, 55, 110)],
         event='''if (Hp * 100 < MaxHp * 75 && gettimetick(0) >= @quaff) {
-	@quaff = gettimetick(0) + 1000;
+	@quaff = gettimetick(0) + 500;
 	deltimer "Uniques::OnQuaff";
 	addtimer 1, "Uniques::OnQuaff";
 }''', labels='''// Apothecary's Bandolier: drinks the biggest healing potion in the bag.
@@ -3435,10 +3442,10 @@ OnQuaff:
 	end;''', look=2627),
     Unique(61201, 'Flowstep Treads', 2401, 65, [], 'Once they start moving, they hate to stop.', [
         ('FLEE +10', 'bonus bFlee,10;'),
-        ('Kills give Flow for 4 seconds: ASPD +10%, cast time -15% and FLEE +30', None),
+        ('Kills give Flow for 8 seconds: ASPD +10%, cast time -15% and FLEE +30', None),
         ('Max HP +17%', 'bonus bMaxHPrate,17;'),
     ], [(4, 12, 24), (22, 30, 60), (23, 8, 12)],
-        kill='bonus_script "{ bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 4, 1|8|1024, 1;',
+        kill='bonus_script "{ bonus bAspdRate,10; bonus bCastrate,-15; bonus bFlee,30; }", 8, 1|8|1024, 1;',
         stats={'Defense': 3}),
     Unique(61202, "Chainbreaker's Mask", 2237, 68, [], 'Nothing has held its wearer for long.', [
         ('Immunity to Silence, Blind and Curse',

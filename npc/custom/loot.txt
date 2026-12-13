@@ -304,13 +304,13 @@ S_Roll:
 		makeitem 60196 + getmonsterinfo(.@mob, MOB_ELEMENT), 1, "this", .@x, .@y, true, .@owner, .@chance;
 
 	// Gear: one piece at most, plus one from an elite for the Prospector's Hood, one from a Possessed elite whose
-	// spirits all died first (mob.cpp), and 2% of the time one with at least one bonus for the Appraiser's Monocle.
+	// spirits all died first (mob.cpp), and 5% of the time one with at least one bonus for the Appraiser's Monocle.
 	.@pieces = (.@elite == 1 || rand(10000) < .GearChance * .@findboost / 100);
 	if (.@elite == 1 && isequipped(61002))
 		.@pieces++;
 	if (.@exorcised)
 		.@pieces++;
-	if (isequipped(61030) && rand(100) < 2) {
+	if (isequipped(61030) && rand(100) < 5) {
 		.@pieces++;
 		.@minbonus = 1;
 	}

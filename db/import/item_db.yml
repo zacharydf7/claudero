@@ -9092,7 +9092,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      skill "AL_WARP",1;
+      skill "AL_WARP",4;
       autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61022; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -9671,6 +9671,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,40;
+      bonus2 bAddRace,RC_Demon,15;
       bonus bAtkRate,4;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -12034,6 +12035,7 @@ Body:
       bonus bVit,2;
       autobonus3 "{}",1000,1,"HW_NAPALMVULCAN","{ callfunc \"F_UniqueEvent\",61148; }";
       bonus2 bCastrate,"HW_NAPALMVULCAN",-30;
+      bonus2 bMagicAtkEle,Ele_Ghost,15;
       bonus bAllStats,2;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -12156,6 +12158,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -12343,6 +12346,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61159; }";
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",30;
       bonus2 bAddRace,RC_DemiHuman,10;
       bonus bAtkRate,10;
     OnEquipScript: |
@@ -12371,6 +12375,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -12520,8 +12525,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -12639,6 +12644,7 @@ Body:
       bonus2 bAddEff,Eff_Bleeding,100;
       autobonus3 "{}",1000,1,"NJ_HUUMA","{ callfunc \"F_UniqueEvent\",61169; }";
       bonus bAtkRate,8;
+      bonus2 bAddEff,Eff_Bleeding,900;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -13131,9 +13137,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -13695,8 +13701,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,1; bonus bAgi,1;
-      bonus bCritical,3;
+      bonus bDex,3; bonus bAgi,3;
+      bonus bCritical,6;
       bonus3 bAutoSpell,"TF_STEAL",10,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -14163,8 +14169,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,2; bonus bBaseAtk,5;
-      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Insect,10;
+      bonus bStr,4; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Insect,15;
       bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -20988,7 +20994,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,2; bonus bMatkRate,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -21103,9 +21109,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -21123,7 +21129,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAddItemHealRate,50;
+      bonus bAddItemHealRate,100;
+      bonus bAddItemSPHealRate,100;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61200; }";
       bonus bAllStats,4;
     OnEquipScript: |
@@ -21459,7 +21466,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -21715,7 +21722,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -21836,6 +21843,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -28803,7 +28811,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      skill "AL_WARP",1;
+      skill "AL_WARP",4;
       autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61022; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -28822,7 +28830,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      skill "AL_WARP",1;
+      skill "AL_WARP",4;
       autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61022; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -30307,6 +30315,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,40;
+      bonus2 bAddRace,RC_Demon,15;
       bonus bAtkRate,4;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -30341,6 +30350,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,40;
+      bonus2 bAddRace,RC_Demon,15;
       bonus bAtkRate,4;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -35305,6 +35315,7 @@ Body:
       bonus bVit,2;
       autobonus3 "{}",1000,1,"HW_NAPALMVULCAN","{ callfunc \"F_UniqueEvent\",61148; }";
       bonus2 bCastrate,"HW_NAPALMVULCAN",-30;
+      bonus2 bMagicAtkEle,Ele_Ghost,15;
       bonus bAllStats,2;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -35331,6 +35342,7 @@ Body:
       bonus bVit,2;
       autobonus3 "{}",1000,1,"HW_NAPALMVULCAN","{ callfunc \"F_UniqueEvent\",61148; }";
       bonus2 bCastrate,"HW_NAPALMVULCAN",-30;
+      bonus2 bMagicAtkEle,Ele_Ghost,15;
       bonus bAllStats,2;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -35584,6 +35596,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -35616,6 +35629,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -35648,6 +35662,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36151,6 +36166,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61159; }";
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",30;
       bonus2 bAddRace,RC_DemiHuman,10;
       bonus bAtkRate,10;
     OnEquipScript: |
@@ -36181,6 +36197,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36210,6 +36227,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36239,6 +36257,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -36489,8 +36508,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36515,8 +36534,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36541,8 +36560,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -36815,6 +36834,7 @@ Body:
       bonus2 bAddEff,Eff_Bleeding,100;
       autobonus3 "{}",1000,1,"NJ_HUUMA","{ callfunc \"F_UniqueEvent\",61169; }";
       bonus bAtkRate,8;
+      bonus2 bAddEff,Eff_Bleeding,900;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -38133,9 +38153,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -38162,9 +38182,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -38191,9 +38211,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -38220,9 +38240,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -39323,8 +39343,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,1; bonus bAgi,1;
-      bonus bCritical,3;
+      bonus bDex,3; bonus bAgi,3;
+      bonus bCritical,6;
       bonus3 bAutoSpell,"TF_STEAL",10,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -40186,8 +40206,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,2; bonus bBaseAtk,5;
-      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Insect,10;
+      bonus bStr,4; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Insect,15;
       bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -55057,7 +55077,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,2; bonus bMatkRate,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -55076,7 +55096,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,2; bonus bMatkRate,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -55309,9 +55329,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -55333,9 +55353,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -55357,9 +55377,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -55379,7 +55399,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAddItemHealRate,50;
+      bonus bAddItemHealRate,100;
+      bonus bAddItemSPHealRate,100;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61200; }";
       bonus bAllStats,4;
     OnEquipScript: |
@@ -55400,7 +55421,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAddItemHealRate,50;
+      bonus bAddItemHealRate,100;
+      bonus bAddItemSPHealRate,100;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61200; }";
       bonus bAllStats,4;
     OnEquipScript: |
@@ -56267,7 +56289,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -56300,7 +56322,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -56333,7 +56355,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -57072,7 +57094,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -57101,7 +57123,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -57130,7 +57152,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -57454,6 +57476,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -57483,6 +57506,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -57512,6 +57536,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -61311,7 +61336,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      skill "AL_WARP",1;
+      skill "AL_WARP",4;
       autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61022; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -61331,7 +61356,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      skill "AL_WARP",1;
+      skill "AL_WARP",4;
       autobonus2 "{}",1000,100,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61022; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -62868,6 +62893,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,40;
+      bonus2 bAddRace,RC_Demon,15;
       bonus bAtkRate,4;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -62903,6 +62929,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       bonus2 bAddRace,RC_Undead,40;
+      bonus2 bAddRace,RC_Demon,15;
       bonus bAtkRate,4;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68031,6 +68058,7 @@ Body:
       bonus bVit,2;
       autobonus3 "{}",1000,1,"HW_NAPALMVULCAN","{ callfunc \"F_UniqueEvent\",61148; }";
       bonus2 bCastrate,"HW_NAPALMVULCAN",-30;
+      bonus2 bMagicAtkEle,Ele_Ghost,15;
       bonus bAllStats,2;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68058,6 +68086,7 @@ Body:
       bonus bVit,2;
       autobonus3 "{}",1000,1,"HW_NAPALMVULCAN","{ callfunc \"F_UniqueEvent\",61148; }";
       bonus2 bCastrate,"HW_NAPALMVULCAN",-30;
+      bonus2 bMagicAtkEle,Ele_Ghost,15;
       bonus bAllStats,2;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68319,6 +68348,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68352,6 +68382,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68385,6 +68416,7 @@ Body:
     Script: |
       autobonus3 "{}",1000,1,"WS_CARTTERMINATION","{ callfunc \"F_UniqueEvent\",61152; }";
       bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",50;
       bonus bAtkRate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68906,6 +68938,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: |
       autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61159; }";
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",30;
       bonus2 bAddRace,RC_DemiHuman,10;
       bonus bAtkRate,10;
     OnEquipScript: |
@@ -68937,6 +68970,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68967,6 +69001,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -68997,6 +69032,7 @@ Body:
       bonus bAgi,1;
       autobonus3 "{}",1000,1,"ST_FULLSTRIP","{ callfunc \"F_UniqueEvent\",61160; }";
       bonus bUnstripable; bonus bUnstripableWeapon; bonus bUnstripableShield; bonus bUnstripableHelm;
+      bonus2 bSkillAtk,"RG_BACKSTAP",30; bonus2 bSkillAtk,"RG_RAID",30;
       bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -69255,8 +69291,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69282,8 +69318,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69309,8 +69345,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
-      bonus bAtkRate,8;
+      autobonus "{}",150,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61165; }";
+      bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -69592,6 +69628,7 @@ Body:
       bonus2 bAddEff,Eff_Bleeding,100;
       autobonus3 "{}",1000,1,"NJ_HUUMA","{ callfunc \"F_UniqueEvent\",61169; }";
       bonus bAtkRate,8;
+      bonus2 bAddEff,Eff_Bleeding,900;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -70954,9 +70991,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -70984,9 +71021,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -71014,9 +71051,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -71044,9 +71081,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,10;
-      bonus2 bAddClass,Class_Boss,10;
-      bonus3 bAutoSpell,"KN_BOWLINGBASH",5,100;
+      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_Boss,20;
+      bonus3 bAutoSpell,"KN_BOWLINGBASH",10,100;
       bonus bAtkRate,3;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -72186,8 +72223,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bDex,1; bonus bAgi,1;
-      bonus bCritical,3;
+      bonus bDex,3; bonus bAgi,3;
+      bonus bCritical,6;
       bonus3 bAutoSpell,"TF_STEAL",10,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -73076,8 +73113,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bStr,2; bonus bBaseAtk,5;
-      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Insect,10;
+      bonus bStr,4; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Insect,15;
       bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -88413,7 +88450,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,2; bonus bMatkRate,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -88433,7 +88470,7 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAtkRate,2; bonus bMatkRate,2;
+      bonus bAtkRate,5; bonus bMatkRate,5;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -88677,9 +88714,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -88702,9 +88739,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -88727,9 +88764,9 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bShortWeaponDamageReturn,10;
-      bonus bMagicDamageReturn,10;
-      bonus2 bSubClass,Class_Boss,10;
+      bonus bShortWeaponDamageReturn,15;
+      bonus bMagicDamageReturn,20;
+      bonus2 bSubClass,Class_Boss,15;
       bonus bMaxHPrate,11;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -88750,7 +88787,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAddItemHealRate,50;
+      bonus bAddItemHealRate,100;
+      bonus bAddItemSPHealRate,100;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61200; }";
       bonus bAllStats,4;
     OnEquipScript: |
@@ -88772,7 +88810,8 @@ Body:
     Flags:
       DropEffect: RED_PILLAR
     Script: |
-      bonus bAddItemHealRate,50;
+      bonus bAddItemHealRate,100;
+      bonus bAddItemSPHealRate,100;
       autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61200; }";
       bonus bAllStats,4;
     OnEquipScript: |
@@ -89671,7 +89710,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -89705,7 +89744,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -89739,7 +89778,7 @@ Body:
       bonus bDef,5;
       bonus bUnbreakableWeapon;
       bonus2 bAddSize,Size_All,15;
-      bonus2 bHPDrainRate,1000,4;
+      bonus2 bHPDrainRate,1000,10;
       bonus bHealPower2,-50;
       bonus2 bSubRace,RC_All,-10;
       bonus bAtkRate,12;
@@ -90500,7 +90539,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -90530,7 +90569,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -90560,7 +90599,7 @@ Body:
     Script: |
       bonus bStr,2;
       bonus bMaxSP,200;
-      bonus2 bSkillAtk,"MO_EXTREMITYFIST",40;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",80;
       bonus bAtkRate,12;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -90894,6 +90933,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -90924,6 +90964,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
@@ -90954,6 +90995,7 @@ Body:
       bonus bAgi,1;
       bonus bDefEle,Ele_Dark;
       skill "TF_HIDING",10;
+      bonus bCritical,10; bonus bFlee2,5;
       bonus bMaxHPrate,13;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
