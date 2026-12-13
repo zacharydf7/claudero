@@ -1502,6 +1502,10 @@
 31422,Hlidskjalf Watcher@NPC_WINDATTACK,attack,187,3,1000,0,5000,yes,target,always,0,,,,,,,
 31422,Hlidskjalf Watcher@WZ_JUPITEL,attack,84,10,500,1500,10000,yes,target,always,0,,,,,,,
 31422,Hlidskjalf Watcher@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31393,,,,,,
+// The rare monster of the Einherjar Forge (npc/custom/act5.txt).
+31423,Einherjar Warlord@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31423,Einherjar Warlord@NPC_STUNATTACK,attack,179,2,500,0,5000,yes,target,always,0,,,,,,,
+31423,Einherjar Warlord@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31046,,,,,,
 
 // Official monsters on the rift maps that cast Power Up (+200% ATK). They keep their official skills, except that
 // Power Up becomes Spear Concentration at the same level, as for the act monsters above, so an ordinary monster

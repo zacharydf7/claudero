@@ -21005,3 +21005,49 @@ Body:
         StealProtected: true
       - Item: Hlidskjalf_Raven_Cape
         Rate: 300
+  # The rare monster of the Einherjar Forge (npc/custom/act5.txt). The Einherjar Warlord strikes with fire, stuns and
+  # calls Einherjar Knights at half HP (mob_skill_db.txt).
+  - Id: 31423
+    AegisName: A5_EINHERJAR_WARLORD
+    Name: Einherjar Warlord
+    Level: 98
+    Hp: 100000
+    BaseExp: 38000
+    JobExp: 43000
+    Attack: 2600
+    Attack2: 3300
+    Defense: 85
+    MagicDefense: 50
+    Str: 140
+    Agi: 100
+    Vit: 120
+    Int: 60
+    Dex: 140
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 432
+    ClientAttackMotion: 336
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Plate_Armor_
+        Rate: 50
+      - Item: Forge_Heartcoal
+        Rate: 3000
+      - Item: Einherjar_Warlord_Card
+        Rate: 1
+        StealProtected: true

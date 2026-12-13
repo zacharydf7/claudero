@@ -975,7 +975,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Sorceresses spawn in smaller numbers and drop the Forge's chase card. The Knight, Assassin and Smith cards make the
   Forgeborn set. The Einherjar also drop Forge Heartcoals, Venom Pouches and Fallen Memories, which Arrow Crafting turns
   into 45 Fire Arrows, 20 Poison Arrows and 35 Immaterial Arrows. Einherjar Knights guard the Hall of the Slain too, and
-  Valkyrie Queen's Brand, a unique, now raises up to three of them, since they attack less often.
+  Valkyrie Queen's Brand, a unique, now raises up to three of them, since they attack less often. A rare monster, the
+  Einherjar Warlord, respawns slowly, every 20 to 30 minutes. It strikes with fire, stuns and calls Einherjar Knights at
+  half HP, and has a card of its own.
 
 ## Events
 

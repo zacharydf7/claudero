@@ -34847,4 +34847,16 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32169] = {
+		unidentifiedDisplayName = "Einherjar Warlord Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage against Demi-Human monsters +15%", "Damage against large monsters +10%", "STR +3", "ATK +20", "ASPD +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Einherjar Warlord Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage against Demi-Human monsters +15%", "Damage against large monsters +10%", "STR +3", "ATK +20", "ASPD +3%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

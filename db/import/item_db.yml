@@ -8052,6 +8052,22 @@ Body:
       bonus2 bSubEle,Ele_Wind,15;
       bonus bLongAtkRate,8;
       bonus bHit,10;
+  - Id: 32169
+    AegisName: Einherjar_Warlord_Card
+    Name: Einherjar Warlord Card
+    Type: Card
+    Buy: 19600
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus bStr,3;
+      bonus bBaseAtk,20;
+      bonus bAspdRate,3;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

@@ -872,6 +872,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Einherjar Priestess | Einherjar Forge | Headgear | Heal power +8%; INT +2; Max SP +6%; MDEF +4 |
 | Einherjar Archer | Einherjar Forge | Accessory | Ranged damage +8%; DEX +3; HIT +6 |
 | Einherjar Sorceress (chase) | Einherjar Forge | Footgear | MATK +7%; Jupitel Thunder damage +25%; INT +3 |
+| Einherjar Warlord | Einherjar Forge | Weapon | Damage against Demi-Human monsters +15%; Damage against large monsters +10%; STR +3; ATK +20; ASPD +3% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two

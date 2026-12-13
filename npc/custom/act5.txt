@@ -191,6 +191,8 @@ a5_forge,0,0	monster	Einherjar Smith	31048,20
 a5_forge,0,0	monster	Einherjar Archer	31050,25
 a5_forge,0,0	monster	Einherjar Priestess	31049,20
 a5_forge,0,0	monster	Einherjar Sorceress	31051,5
+// A rare one respawns slowly, every 20 to 30 minutes.
+a5_forge,0,0	monster	Einherjar Warlord	31423,1,1200000,600000
 
 // The Hall of the Slain (98-99): the act's boss every 10 to 15 minutes, in the long hall below the upper room.
 a5_dun04,0,0	monster	Valkyrie Sentinel	31045,8

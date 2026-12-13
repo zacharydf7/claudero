@@ -1055,3 +1055,6 @@ Body:
     Sprite: RETRIBUTION
   - Mob: A5_HLIDSKJALF_WATCHER
     Sprite: OBSERVATION
+  # The rare monster of the Einherjar Forge (mob_db.yml).
+  - Mob: A5_EINHERJAR_WARLORD
+    Sprite: NAGHT_SIEGER
