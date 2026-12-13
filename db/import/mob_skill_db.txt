@@ -1456,6 +1456,13 @@
 31409,Pyre Executioner@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
 31409,Pyre Executioner@NPC_CRITICALSLASH,attack,170,3,1000,0,5000,yes,target,always,0,,,,,,,
 31409,Pyre Executioner@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31369,,,,,,
+// The Burning Deep's rare monsters (npc/custom/act4.txt).
+31410,Slagforged Colossus@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31410,Slagforged Colossus@NPC_STUNATTACK,attack,179,3,1000,0,5000,yes,target,always,0,,,,,,,
+31410,Slagforged Colossus@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31373,,,,,,
+31411,Magma Matriarch@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31411,Magma Matriarch@MG_FIREBALL,attack,17,5,1000,500,5000,yes,target,always,0,,,,,,,
+31411,Magma Matriarch@NPC_SUMMONSLAVE,anytarget,196,3,10000,1000,600000,no,self,myhpltmaxrate,50,31375,,,,,,
 
 // Official monsters on the rift maps that cast Power Up (+200% ATK). They keep their official skills, except that
 // Power Up becomes Spear Concentration at the same level, as for the act monsters above, so an ordinary monster

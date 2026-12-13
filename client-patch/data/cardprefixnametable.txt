@@ -1986,3 +1986,5 @@
 32153#Shackled#
 32154#Gilded#
 32155#Headsman's#
+32156#Slagforged#
+32157#Molten#

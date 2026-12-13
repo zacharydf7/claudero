@@ -1023,3 +1023,8 @@ Body:
     Sprite: DARK_FRAME
   - Mob: A4_PYRE_EXECUTIONER
     Sprite: RAYDRIC
+  # The Burning Deep's rare monsters (mob_db.yml).
+  - Mob: A4_SLAGFORGED_COLOSSUS
+    Sprite: ARCHDAM
+  - Mob: A4_MAGMA_MATRIARCH
+    Sprite: BOITATA

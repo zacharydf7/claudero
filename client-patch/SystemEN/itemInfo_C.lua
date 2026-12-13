@@ -33558,4 +33558,28 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32156] = {
+		unidentifiedDisplayName = "Slagforged Colossus Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "DEF +2", "Damage taken from Fire attacks -20%", "Max HP +8%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Slagforged Colossus Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "DEF +2", "Damage taken from Fire attacks -20%", "Max HP +8%", "Resistance to Stun +50%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[32157] = {
+		unidentifiedDisplayName = "Magma Matriarch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "Damage taken from Fire attacks -15%", "AGI +3", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Magma Matriarch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Max SP +8%", "Damage taken from Fire attacks -15%", "AGI +3", "FLEE +10", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

@@ -20338,3 +20338,94 @@ Body:
         StealProtected: true
       - Item: Executioners_Axe
         Rate: 300
+  # The Burning Deep's rare monsters (npc/custom/act4.txt). The Slagforged Colossus strikes with fire, stuns and calls
+  # Forge Bulls at half HP; the Magma Matriarch strikes with fire, casts Fire Ball and calls Magma Sprites at half HP
+  # (mob_skill_db.txt).
+  - Id: 31410
+    AegisName: A4_SLAGFORGED_COLOSSUS
+    Name: Slagforged Colossus
+    Level: 83
+    Hp: 42000
+    BaseExp: 9240
+    JobExp: 10080
+    Attack: 1100
+    Attack2: 1350
+    Defense: 60
+    MagicDefense: 30
+    Str: 110
+    Agi: 40
+    Vit: 100
+    Int: 20
+    Dex: 85
+    Luk: 30
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 580
+    AttackMotion: 288
+    ClientAttackMotion: 192
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Iron
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Buckler_
+        Rate: 50
+      - Item: Slag_Ingot
+        Rate: 3000
+      - Item: Slagforged_Colossus_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31411
+    AegisName: A4_MAGMA_MATRIARCH
+    Name: Magma Matriarch
+    Level: 84
+    Hp: 44000
+    BaseExp: 9680
+    JobExp: 10560
+    Attack: 1250
+    Attack2: 1500
+    Defense: 40
+    MagicDefense: 55
+    Str: 90
+    Agi: 70
+    Vit: 60
+    Int: 90
+    Dex: 90
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1152
+    AttackMotion: 1152
+    ClientAttackMotion: 240
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Boody_Red
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Boots_
+        Rate: 50
+      - Item: Magma_Spark
+        Rate: 3000
+      - Item: Magma_Matriarch_Card
+        Rate: 1
+        StealProtected: true

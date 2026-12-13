@@ -824,6 +824,8 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Magma Sprite | Burning Deep | Headgear | INT +2; MATK +5%; Max SP +5% |
 | Pyre Knight (chase) | Burning Deep | Armor | Max HP +5%; Damage taken from Fire attacks -20%; STR +3; DEF +1 |
 | Ashbound Ronin (chase) | Burning Deep | Weapon | Critical +10; Critical damage +15%; Damage against Demi-Human monsters +10% |
+| Slagforged Colossus | Burning Deep | Shield | DEF +2; Damage taken from Fire attacks -20%; Max HP +8%; Resistance to Stun +50% |
+| Magma Matriarch | Burning Deep | Footgear | Max HP +8%; Max SP +8%; Damage taken from Fire attacks -15%; AGI +3; FLEE +10 |
 | Wailing Matron | Pale Throne | Headgear | INT +2; Damage taken from Shadow attacks -15%; Resistance to Silence +30%; MDEF +2 |
 | Throne Guard | Pale Throne | Shield | DEF +2; Damage taken from Undead monsters -15%; Max HP +5% |
 | Grief Shade | Pale Throne | Garment | Damage taken from Ghost attacks -15%; Flee +10; AGI +3 |

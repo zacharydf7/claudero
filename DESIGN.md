@@ -864,7 +864,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Hellhound, Cinder Fiend and Ember Skull cards make the Brimstone set, and the Ember Skulls in the Ashen Cathedral drop
   their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
   rifts, so their cards keep a source. The Deep's monsters also drop Molten Nails, Slag Ingots and Magma Sparks,
-  which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows.
+  which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows. A rare monster on each floor
+  respawns slowly: the Slagforged Colossus on the first every 20 to 30 minutes and the Magma Matriarch on the second
+  every 30 to 50. The Slagforged Colossus strikes with fire, stuns and calls Forge Bulls at half HP; the Magma Matriarch
+  strikes with fire, casts Fire Ball and calls Magma Sprites at half HP. Each has a card of its own.
 - The Pale Throne (levels 84 to 86) has monsters of its own, each with a card. Wailing Matrons strike with shadow and
   silence, Throne Guards strike with undeath and stun, and Grief Shades strike as ghosts and curse. Despairs spawn in
   smaller numbers and drop the Throne's chase card; they strike as ghosts, cast Soul Strike and make their targets see

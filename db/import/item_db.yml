@@ -7839,6 +7839,37 @@ Body:
       bonus bCritical,8;
       bonus bCritAtkRate,15;
       bonus2 bResEff,Eff_Stun,5000;
+  - Id: 32156
+    AegisName: Slagforged_Colossus_Card
+    Name: Slagforged Colossus Card
+    Type: Card
+    Buy: 16600
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bMaxHPrate,8;
+      bonus2 bResEff,Eff_Stun,5000;
+  - Id: 32157
+    AegisName: Magma_Matriarch_Card
+    Name: Magma Matriarch Card
+    Type: Card
+    Buy: 16800
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bMaxSPrate,8;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus bAgi,3;
+      bonus bFlee,10;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

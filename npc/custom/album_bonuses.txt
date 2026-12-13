@@ -1000,6 +1000,8 @@ OnInit:
 	callsub S_Card, 32153, 8, 1, 27, 1, 66, 2, 125, 500;	// Iron Turnkey Card
 	callsub S_Card, 32154, 94, 2, 119, 500, 3, 1, 10, 1, 29, 1;	// Painted Duchess Card
 	callsub S_Card, 32155, 0, 1, 16, 1, 17, 1, 19, 2, 125, 500;	// Pyre Executioner Card
+	callsub S_Card, 32156, 27, 1, 93, 2, 8, 1, 125, 500;	// Slagforged Colossus Card
+	callsub S_Card, 32157, 8, 1, 10, 1, 93, 2, 1, 1, 29, 1;	// Magma Matriarch Card
 	end;
 
 // getarg: how it applies, its type, its argument, its display divisor, whether it shows as a
