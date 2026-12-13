@@ -2260,6 +2260,28 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
         ('Attacks have a 4% chance to cast Fire Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,40;'),
     ], [(7, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 160}),
+    # The Pale Throne (npc/custom/act4.txt): the Wailing Matrons drop the brooch, the Throne Guards the saber and the
+    # Grief Shades the mantle. The Pale Chamberlain drops the katar.
+    Unique(61428, "Matron's Jet Brooch", 2605, 85, [], 'Pinned over a heart that stopped long ago.', [
+        ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
+        ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('Resistance to Silence +30%', 'bonus2 bResEff,Eff_Silence,3000;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    Unique(61429, "Throne Guard's Saber", 1125, 85, [], 'It still salutes when a king walks by.', [
+        ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
+        ('Damage against Undead monsters +12%', 'bonus2 bAddRace,RC_Undead,12;'),
+        ('Attacks have a 3% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,300;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 175}),
+    Unique(61430, 'Griefwoven Mantle', 2307, 84, [], 'Woven from sorrow, and heavier on bad days.', [
+        ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
+        ('Damage taken from Ghost attacks -10%', 'bonus2 bSubEle,Ele_Ghost,10;'),
+        ('Resistance to Curse +30%', 'bonus2 bResEff,Eff_Curse,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61431, "Chamberlain's Katar", 1250, 86, [], 'It opens letters, and throats, with the same care.', [
+        ('AGI +2, ATK +15', 'bonus bAgi,2; bonus bBaseAtk,15;'),
+        ('Critical +6, Critical damage +10%', 'bonus bCritical,6; bonus bCritAtkRate,10;'),
+        ('Attacks have a 5% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,50,5;'),
+    ], [(4, 1, 2), (17, 5, 10), (8, 1, 2)], exclusive=True, stats={'Attack': 175}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

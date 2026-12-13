@@ -879,7 +879,9 @@ to the next, so a new player always knows where to go and never has to look up a
   since elsewhere they spawn only rarely. The Throne's monsters also drop Widow's Lace, Pale Crests and Grief Motes,
   which Arrow Crafting turns into 35 Arrows of Shadow, 30 Silver Arrows and 30 Immaterial Arrows. A rare monster, the
   Pale Chamberlain, respawns slowly, every 30 to 50 minutes. It strikes with shadow, drains blood, calls Grief Shades at
-  half HP and has a card of its own.
+  half HP and has a card of its own. Four uniques drop only there: the Matron's Jet Brooch from the Wailing Matrons, the
+  Throne Guard's Saber from the Throne Guards, the Griefwoven Mantle from the Grief Shades and the Chamberlain's Katar
+  from the Pale Chamberlain.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

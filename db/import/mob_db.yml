@@ -19058,6 +19058,8 @@ Body:
       - Item: Wailing_Matron_Card
         Rate: 1
         StealProtected: true
+      - Item: Matrons_Jet_Brooch
+        Rate: 25
   - Id: 31379
     AegisName: A4_THRONE_GUARD
     Name: Throne Guard
@@ -19106,6 +19108,8 @@ Body:
       - Item: Throne_Guard_Card
         Rate: 1
         StealProtected: true
+      - Item: Throne_Guards_Saber
+        Rate: 25
   - Id: 31380
     AegisName: A4_GRIEF_SHADE
     Name: Grief Shade
@@ -19152,6 +19156,8 @@ Body:
       - Item: Grief_Shade_Card
         Rate: 1
         StealProtected: true
+      - Item: Griefwoven_Mantle
+        Rate: 25
   - Id: 31381
     AegisName: A4_DESPAIR
     Name: Despair
@@ -20487,3 +20493,5 @@ Body:
       - Item: Pale_Chamberlain_Card
         Rate: 1
         StealProtected: true
+      - Item: Chamberlains_Katar
+        Rate: 300

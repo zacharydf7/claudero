@@ -4583,6 +4583,50 @@ tbl_custom = {
 		ClassNum = 11,
 		costume = false
 	},
+	[61428] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Matron's Jet Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Pinned over a heart that stopped long ago.", "^C47A00INT +2, Max SP +5%^000000", "^C47A00Damage taken from Shadow attacks -10%^000000", "^C47A00Resistance to Silence +30%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +20~40^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: All stats +3^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 85^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61429] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Throne Guard's Saber",
+		identifiedResourceName = "환두태도",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It still salutes when a king walks by.", "^C47A00STR +2, ATK +12^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have a 3% chance to Silence the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00VIT +1~2^000000", "^C47A00Tier bonus: ATK +21%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 175^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 85^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 40,
+		costume = false
+	},
+	[61430] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Griefwoven Mantle",
+		identifiedResourceName = "맨틀",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven from sorrow, and heavier on bad days.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Ghost attacks -10%^000000", "^C47A00Resistance to Curse +30%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +17%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 84^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61431] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chamberlain's Katar",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It opens letters, and throats, with the same care.", "^C47A00AGI +2, ATK +15^000000", "^C47A00Critical +6, Critical damage +10%^000000", "^C47A00Attacks have a 5% chance to drain 5% of their damage as HP^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00LUK +1~2^000000", "^C47A00Tier bonus: ATK +18%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 175^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 86^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -18626,6 +18670,94 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Hammered out of whatever the Colossus shed.", "^C47A00DEF +3, Max HP +6%^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Resistance to Stun +30%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +4%^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 83^000000", "Jobs:^6666CC Swordman, Acolyte, Merchant, and Thief classes; Bard and Dancer Jobs^000000" },
 		slotCount = 3,
 		ClassNum = 2,
+		costume = false
+	},
+	[684281] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Matron's Jet Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Pinned over a heart that stopped long ago.", "^C47A00INT +2, Max SP +5%^000000", "^C47A00Damage taken from Shadow attacks -10%^000000", "^C47A00Resistance to Silence +30%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +20~40^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: All stats +3^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 85^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684282] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Matron's Jet Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Pinned over a heart that stopped long ago.", "^C47A00INT +2, Max SP +5%^000000", "^C47A00Damage taken from Shadow attacks -10%^000000", "^C47A00Resistance to Silence +30%^000000", "^C47A00INT +1~2^000000", "^C47A00Max SP +20~40^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: All stats +3^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 85^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684294] = {
+		unidentifiedDisplayName = "Unique Sword",
+		unidentifiedResourceName = "소드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Throne Guard's Saber",
+		identifiedResourceName = "환두태도",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It still salutes when a king walks by.", "^C47A00STR +2, ATK +12^000000", "^C47A00Damage against Undead monsters +12%^000000", "^C47A00Attacks have a 3% chance to Silence the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00VIT +1~2^000000", "^C47A00Tier bonus: ATK +21%^000000", "Class:^6666CC One-Handed Sword^000000", "Attack:^CC0000 175^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 85^000000", "Jobs:^6666CC Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 4,
+		ClassNum = 40,
+		costume = false
+	},
+	[684301] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Griefwoven Mantle",
+		identifiedResourceName = "맨틀",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven from sorrow, and heavier on bad days.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Ghost attacks -10%^000000", "^C47A00Resistance to Curse +30%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +17%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 84^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684302] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Griefwoven Mantle",
+		identifiedResourceName = "맨틀",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven from sorrow, and heavier on bad days.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Ghost attacks -10%^000000", "^C47A00Resistance to Curse +30%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +17%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 84^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684303] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Griefwoven Mantle",
+		identifiedResourceName = "맨틀",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven from sorrow, and heavier on bad days.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Ghost attacks -10%^000000", "^C47A00Resistance to Curse +30%^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +17%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 84^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[684313] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chamberlain's Katar",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It opens letters, and throats, with the same care.", "^C47A00AGI +2, ATK +15^000000", "^C47A00Critical +6, Critical damage +10%^000000", "^C47A00Attacks have a 5% chance to drain 5% of their damage as HP^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00LUK +1~2^000000", "^C47A00Tier bonus: ATK +18%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 175^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 86^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 3,
+		ClassNum = 16,
+		costume = false
+	},
+	[684314] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "카타르",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Chamberlain's Katar",
+		identifiedResourceName = "쥬르",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It opens letters, and throats, with the same care.", "^C47A00AGI +2, ATK +15^000000", "^C47A00Critical +6, Critical damage +10%^000000", "^C47A00Attacks have a 5% chance to drain 5% of their damage as HP^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00LUK +1~2^000000", "^C47A00Tier bonus: ATK +18%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 175^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 86^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 4,
+		ClassNum = 16,
 		costume = false
 	},
 	[681921] = {

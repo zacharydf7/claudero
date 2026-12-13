@@ -19085,6 +19085,119 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61428
+    AegisName: Matrons_Jet_Brooch
+    Name: Matron's Jet Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61429
+    AegisName: Throne_Guards_Saber
+    Name: Throne Guard's Saber
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 24000
+    Weight: 900
+    Attack: 175
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Undead,12;
+      bonus2 bAddEff,Eff_Silence,300;
+      bonus bAtkRate,21; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61430
+    AegisName: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61431
+    AegisName: Chamberlains_Katar
+    Name: Chamberlain's Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 175
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,15;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bHPDrainRate,50,5;
+      bonus bAtkRate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -50768,6 +50881,236 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684281
+    AegisName: Matrons_Jet_Brooch_S1
+    Original: Matrons_Jet_Brooch
+    Name: Matron's Jet Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684282
+    AegisName: Matrons_Jet_Brooch_S2
+    Original: Matrons_Jet_Brooch
+    Name: Matron's Jet Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684294
+    AegisName: Throne_Guards_Saber_S4
+    Original: Throne_Guards_Saber
+    Name: Throne Guard's Saber
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 24000
+    Weight: 900
+    Attack: 175
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Undead,12;
+      bonus2 bAddEff,Eff_Silence,300;
+      bonus bAtkRate,21; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684301
+    AegisName: Griefwoven_Mantle_S1
+    Original: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684302
+    AegisName: Griefwoven_Mantle_S2
+    Original: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684303
+    AegisName: Griefwoven_Mantle_S3
+    Original: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684313
+    AegisName: Chamberlains_Katar_S3
+    Original: Chamberlains_Katar
+    Name: Chamberlain's Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,15;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bHPDrainRate,50,5;
+      bonus bAtkRate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684314
+    AegisName: Chamberlains_Katar_S4
+    Original: Chamberlains_Katar
+    Name: Chamberlain's Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,15;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bHPDrainRate,50,5;
+      bonus bAtkRate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -81726,6 +82069,244 @@ Body:
       bonus2 bSubEle,Ele_Fire,15;
       bonus2 bResEff,Eff_Stun,3000;
       bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614281
+    AegisName: Matrons_Jet_Brooch_S1_Old
+    AliasName: Matrons_Jet_Brooch_S1
+    Original: Matrons_Jet_Brooch
+    Name: Matron's Jet Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614282
+    AegisName: Matrons_Jet_Brooch_S2_Old
+    AliasName: Matrons_Jet_Brooch_S2
+    Original: Matrons_Jet_Brooch
+    Name: Matron's Jet Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bInt,2; bonus bMaxSPrate,5;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus2 bResEff,Eff_Silence,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614294
+    AegisName: Throne_Guards_Saber_S4_Old
+    AliasName: Throne_Guards_Saber_S4
+    Original: Throne_Guards_Saber
+    Name: Throne Guard's Saber
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 24000
+    Weight: 900
+    Attack: 175
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Undead,12;
+      bonus2 bAddEff,Eff_Silence,300;
+      bonus bAtkRate,21; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614301
+    AegisName: Griefwoven_Mantle_S1_Old
+    AliasName: Griefwoven_Mantle_S1
+    Original: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614302
+    AegisName: Griefwoven_Mantle_S2_Old
+    AliasName: Griefwoven_Mantle_S2
+    Original: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614303
+    AegisName: Griefwoven_Mantle_S3_Old
+    AliasName: Griefwoven_Mantle_S3
+    Original: Griefwoven_Mantle
+    Name: Griefwoven Mantle
+    Type: Armor
+    Buy: 10000
+    Weight: 600
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bResEff,Eff_Curse,3000;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614313
+    AegisName: Chamberlains_Katar_S3_Old
+    AliasName: Chamberlains_Katar_S3
+    Original: Chamberlains_Katar
+    Name: Chamberlain's Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,15;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bHPDrainRate,50,5;
+      bonus bAtkRate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614314
+    AegisName: Chamberlains_Katar_S4_Old
+    AliasName: Chamberlains_Katar_S4
+    Original: Chamberlains_Katar
+    Name: Chamberlain's Katar
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bBaseAtk,15;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bHPDrainRate,50,5;
+      bonus bAtkRate,18; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
