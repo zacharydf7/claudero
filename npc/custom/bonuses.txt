@@ -147,10 +147,11 @@ function	script	F_AffixPool	{
 	return 0;
 }
 
-// callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>: adds <count> random bonuses for the base item <item> to
-// the <ids> and <values> arrays (its current bonuses, which may be empty), skipping options already in them. Each
-// picks a family by its weight in the item's pool, then one of the family's options, with a value for the item's tier
-// (rolled like a Rare's when the item ends up with 3 or more). Adds fewer when the pool runs out.
+// callfunc "F_AddBonuses", <item>, <ids>, <values>, <count>{, <crafted>}: adds <count> random bonuses for the base
+// item <item> to the <ids> and <values> arrays (its current bonuses, which may be empty), skipping options already in
+// them. Each picks a family by its weight in the item's pool, then one of the family's options, with a value for the
+// item's tier (rolled like a Rare's when the item ends up with 3 or more, and in the crafted range when <crafted> is
+// true; see F_BonusValue). Adds fewer when the pool runs out.
 function	script	F_AddBonuses	{
 	// Weighing every family takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
@@ -204,7 +205,8 @@ function	script	F_AddBonuses	{
 		}
 		.@have[.@count + .@n] = .@id;
 		set getelementofarray(getarg(1), .@count + .@n), .@id;
-		set getelementofarray(getarg(2), .@count + .@n), callfunc("F_BonusValue", .@id, .@tier, .@count + getarg(3) >= 3);
+		set getelementofarray(getarg(2), .@count + .@n), callfunc("F_BonusValue", .@id, .@tier,
+			.@count + getarg(3) >= 3, getarg(4, 0));
 	}
 	return;
 }
@@ -222,9 +224,10 @@ function	script	F_ItemTier	{
 	return 1;
 }
 
-// callfunc("F_BonusValue", <id>, <tier>{, <rare>}): a random value for the option <id> on an item of tier <tier>, in
-// its family's range, or 0 for an option in no family. A Rare item (3 or more bonuses) rolls twice and keeps the
-// better.
+// callfunc("F_BonusValue", <id>, <tier>{, <rare>{, <crafted>}}): a random value for the option <id> on an item of
+// tier <tier>, in its family's range, or 0 for an option in no family. A Rare item (3 or more bonuses) rolls twice and
+// keeps the better. A crafted bonus (one a shard adds or rerolls, crafting.txt) rolls from the middle of the range to a
+// quarter past its top (#73), so crafting is the only way past the top of the drop range.
 function	script	F_BonusValue	{
 	.@family = getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), getarg(0)) - 1;
 	if (.@family < 0)
@@ -232,6 +235,10 @@ function	script	F_BonusValue	{
 	.@i = .@family * 8 + getarg(1) * 2 - 2;
 	.@low = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i);
 	.@high = getelementofarray(getvariableofnpc(.Range, "Affixes"), .@i + 1);
+	if (getarg(3, 0)) {
+		.@low = (.@low + .@high + 1) / 2;
+		.@high += max(1, .@high / 4);
+	}
 	.@value = rand(.@low, .@high);
 	if (getarg(2, 0))
 		.@value = max(.@value, rand(.@low, .@high));

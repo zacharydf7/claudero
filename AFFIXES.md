@@ -11,7 +11,9 @@ accessories, each item's chance and amount would add into one drain, so two item
 often. A roll picks a family by weight, then one of its options the item doesn't have yet. An item's tier, 1 to 4, comes
 from its base item's shop price (under 5,000, under 20,000, under 45,000, and above). A Rare item (3 or 4 bonuses) rolls
 each value twice and keeps the better, so its bonuses lean toward the top of the ranges. Even the lowest roll should be
-worth having: no tier rolls a stat below +5.
+worth having: no tier rolls a stat below +5. The ranges below are for drops. A bonus added or rerolled by a crafting
+shard rolls from the middle of its range to a quarter past its top (at least 1 past), so a tier 4 STR bonus that drops
+at +12 to +24 comes out of crafting at +18 to +30.
 
 ## In the game
 

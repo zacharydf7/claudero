@@ -160,6 +160,8 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or 4, matching its drop pillar. Every bonus
   should be worth having, even at the bottom of its range (no stat below +5), and a Rare rolls each value twice and
   keeps the better.
+- Crafting has to beat what drops (#73): a bonus added or rerolled by a shard rolls from the middle of the drop range
+  to a quarter past its top, so crafting is the only way past the top of the drop range.
 - Each shard does one thing: give a Normal item a bonus, add a bonus, reroll one, reroll the values, and so on.
   Results are random, but for zeny the Artisan can lock one bonus so a Turmoil or Radiant Shard leaves it alone (not
   on uniques). A lock costs 5,000 to 150,000 zeny by the item's tier, doubling with each earlier lock on the same item,
@@ -172,9 +174,9 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
   gear with 1 bonus), green for rarer ones and red for the rarest. Tempering Stones show the same colors by rarity:
   blue for Rough and plain, green for Fine and Flawless, and red for Divine.
-- One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, card fusion
-  and trading shards for Marks. Shard crafting works on equipped items for now; a proper item window can come
-  later.
+- One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, trading four
+  of a shard for one of the next kind up, card fusion and trading shards for Marks. Shard crafting works on equipped
+  items for now; a proper item window can come later.
 - The Artisan also breaks unwanted loot gear into Shard Dust, more for higher tiers and more bonuses, and trades the
   dust for shards. It gives every drop some worth, and it never takes anything worn, favorited, refined or carded.
 
@@ -295,8 +297,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage too, so players don't have to carry
   materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit, the expedition recruits and Santa's
   Workshop Elf, the trades of the Woods Hermit, Santa and the Star Atlas, the Shard Dust trades at the Artisan and the
-  Refiners, the Artisan's trade of shards for Marks, and the Tempering Stones and Warding Seals that refining uses.
-  They take from the inventory first, then from storage. Every new hand-in works the same way (npc/custom/fetch.txt).
+  Refiners, the Artisan's Shard Exchange and trade of shards for Marks, and the Tempering Stones and Warding Seals that
+  refining uses. They take from the inventory first, then from storage. Every new hand-in works the same way
+  (npc/custom/fetch.txt).
 - Each account has a Gear Locker beside its Kafra storage: 100 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.

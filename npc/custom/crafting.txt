@@ -5,12 +5,13 @@
 //= Corruption Shard, like Path of Exile's Vaal Orb, is a last gamble that also works on uniques, set items and fused
 //= items: it writes a corruption (db/import/item_randomopt_db.yml, IDs 245 to 256) in the fifth option slot, which
 //= nothing else uses, and no shard changes a corrupted item again (F_Corrupt). The Socket Shard opens another card slot
-//= in the loot's armor and in uniques and set items (sockets.txt). The Salvager, below, breaks gear into Shard Dust
-//= that buys shards.
+//= in the loot's armor and in uniques and set items (sockets.txt). Bonuses a shard adds or rerolls use the crafted
+//= range (F_BonusValue), which runs higher than the drop range. The Salvager, below, breaks gear into Shard Dust that
+//= buys shards, and the Shard Exchange trades four of a shard for one of the next kind up.
 //============================================================
 
-// The Artisan in each camp does every gear job from one menu: shard crafting and salvaging (below), refining
-// (refiner.txt), card fusion (fusion.txt) and selling shards for Marks (marks.txt). The Hatter
+// The Artisan in each camp does every gear job from one menu: shard crafting, salvaging and the shard exchange (below),
+// refining (refiner.txt), card fusion (fusion.txt) and selling shards for Marks (marks.txt). The Hatter
 // beside it (hatter.txt) handles hats and costumes.
 // Each job is a floating NPC that the Artisan hands the player to at its OnTalk label.
 -	script	Artisan	-1,{
@@ -29,9 +30,10 @@
 	end;
 
 OnInit:
-	setarray .Npc$, "Artificer#camp", "Refiner#camp", "Salvager#camp", "Card Fuser#camp", "Shard Broker#camp";
-	setarray .Job$, "Craft with shards", "Refine gear", "Salvage gear for Shard Dust", "Fuse or pull cards",
-		"Sell shards for Marks";
+	setarray .Npc$, "Artificer#camp", "Refiner#camp", "Salvager#camp", "Shard Exchange#camp", "Card Fuser#camp",
+		"Shard Broker#camp";
+	setarray .Job$, "Craft with shards", "Refine gear", "Salvage gear for Shard Dust", "Trade shards up",
+		"Fuse or pull cards", "Sell shards for Marks";
 	end;
 }
 a1_camp,80,136,2	duplicate(Artisan)	Artisan#a1	4_M_JOB_BLACKSMITH
@@ -43,7 +45,8 @@ a5_camp,105,133,2	duplicate(Artisan)	Artisan#a5	4_M_JOB_BLACKSMITH
 -	script	Artificer#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
-	mes "Shards wake the power sleeping in gear. Wear the piece you want me to work on, and bring the shards to spend.";
+	mes "Shards wake the power sleeping in gear, and what I add can outdo anything that drops. Wear the "
+		+ "piece you want me to work on, and bring the shards to spend.";
 	next;
 	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
 		EQI_HEAD_MID, EQI_HEAD_LOW, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES,
@@ -176,14 +179,14 @@ OnTalk:
 			.@removed++;
 		deletearray .@id[.@removed], 1;
 		deletearray .@value[.@removed], 1;
-		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1;
 	} else if (.@shard == 60005) {
 		.@tier = callfunc("F_ItemTier", .@item);
 		for (.@i = 0; .@i < .@count; .@i++)
 			if (.@i != .@lock)
-				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3);
+				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3, 1);
 	} else
-		callfunc "F_AddBonuses", .@item, .@id, .@value, 1;
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1;
 	delitem .@shard, 1;
 	if (.@lock >= 0) {
 		Zeny -= .@price;
@@ -402,7 +405,7 @@ function	script	F_Corrupt	{
 		if (.@item >= 61000 && .@item < 62000)
 			callfunc "F_RollUnique", .@item, .@id, .@value;
 		else
-			callfunc "F_AddBonuses", .@item, .@id, .@value, .@count;
+			callfunc "F_AddBonuses", .@item, .@id, .@value, .@count, 1;
 		break;
 	case 4:
 		// MaxHP -% or damage taken +%, by tier.
@@ -608,5 +611,51 @@ OnInit:
 	// Broker pays for them.
 	setarray .Shards,     60001, 60002, 60003, 60004, 60005, 60007, 60008;
 	setarray .ShardPrice,    10,    30,    80,    40,   250,   300,    60;
+	end;
+}
+
+// The Shard Exchange trades four of a shard for one of the next in its line, Awakening to Growth to Ascension to
+// Radiant (#73), taking them from Kafra storage too (F_Have, F_Take), so a pile of common shards becomes rarer ones.
+// At the Shard Broker's prices (marks.txt), each step is worth less than the shards it takes.
+-	script	Shard Exchange#camp	-1,{
+OnTalk:
+	mes "[Artisan]";
+	mes "Bring me " + .Cost + " of one kind of shard and I'll fuse them into one of the next kind up.";
+	next;
+	.@steps = getarraysize(.Line) - 1;
+	for (.@i = 0; .@i < .@steps; .@i++)
+		.@menu$ += .Cost + " " + getitemname(.Line[.@i]) + "s for 1 " + getitemname(.Line[.@i + 1]) + ":";
+	.@i = select(.@menu$ + "Never mind") - 1;
+	if (.@i == .@steps)
+		close;
+	.@from = .Line[.@i];
+	.@to = .Line[.@i + 1];
+	.@most = F_Have(.@from) / .Cost;
+	if (.@most == 0) {
+		mes "[Artisan]";
+		mes "That takes " + .Cost + " " + getitemname(.@from) + "s, and you have " + F_Have(.@from) + ".";
+		close;
+	}
+	mes "[Artisan]";
+	mes "You have " + F_Have(.@from) + " " + getitemname(.@from) + "s. How many " + getitemname(.@to)
+		+ "s do you want? You have enough for up to " + .@most + ".";
+	next;
+	if (input(.@amount, 1, .@most) != 0)
+		close;
+	if (!checkweight(.@to, .@amount)) {
+		mes "[Artisan]";
+		mes "You can't carry that many.";
+		close;
+	}
+	F_Take(.@from, .@amount * .Cost);
+	getitem .@to, .@amount;
+	specialeffect2 EF_REFINEOK;
+	mes "[Artisan]";
+	mes "Done. Here you go.";
+	close;
+
+OnInit:
+	setarray .Line, 60001, 60002, 60003, 60005;	// Awakening, Growth, Ascension and Radiant Shards
+	.Cost = 4;
 	end;
 }
