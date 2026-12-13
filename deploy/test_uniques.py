@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -68,6 +69,89 @@ class StatLinesTests(unittest.TestCase):
     def test_stat_lines_should_append_stat_when_given_lines_without_weight(self):
         self.assertEqual(uniques.stat_lines(['Class:^777777 Bow^000000'], {'WeaponLevel': 4}),
                          ['Class:^777777 Bow^000000', 'Weapon Level:^009900 4^000000'])
+
+
+class TierBonusTests(unittest.TestCase):
+    BOW = {'Type': 'Weapon', 'SubType': 'Bow'}
+
+    def test_tier_bonus_should_make_up_shortfall_in_atk_when_given_weapon_under_floor(self):
+        floor = uniques.BONUS_FLOOR['weapon'][3]
+
+        self.assertEqual(uniques.tier_bonus(self.BOW, TIER4, 'bonus bAtkRate,2;', []),
+                         ('bAtkRate', math.ceil((floor - 10) / 5)))
+
+    def test_tier_bonus_should_use_matk_when_given_staff(self):
+        staff = {'Type': 'Weapon', 'SubType': 'Staff'}
+
+        self.assertEqual(uniques.tier_bonus(staff, TIER4, '', [])[0], 'bMatkRate')
+
+    def test_tier_bonus_should_use_all_stats_when_given_accessory(self):
+        ring = {'Type': 'Armor', 'Locations': {'Both_Accessory': True}}
+
+        self.assertEqual(uniques.tier_bonus(ring, TIER4, '', [])[0], 'bAllStats')
+
+    def test_tier_bonus_should_count_roll_midpoints_when_given_rolls(self):
+        # Option 17 is ATK +value: a 200~300 roll scores its midpoint, 250, which clears every floor.
+        self.assertIsNone(uniques.tier_bonus(self.BOW, TIER4, '', [(17, 200, 300)]))
+
+    def test_tier_bonus_should_return_none_when_given_tier_1_unique(self):
+        self.assertIsNone(uniques.tier_bonus(self.BOW, 1, '', []))
+
+    def test_tier_bonus_should_use_matk_when_given_weapon_with_magic_bonuses(self):
+        self.assertEqual(uniques.tier_bonus(self.BOW, TIER4, 'bonus bCastrate,-5;', [])[0], 'bMatkRate')
+
+
+class WithTierBonusTests(unittest.TestCase):
+    BOW = {'Id': 61999, 'Type': 'Weapon', 'SubType': 'Bow'}
+    ENTRY = '  - Id: 61999\n    Name: Test Bow\n    Script: |\n      bonus bDex,1;\n'
+
+    def test_with_tier_bonus_should_append_line_to_script_when_given_unique_under_floor(self):
+        entry, bonus = uniques.with_tier_bonus(self.ENTRY, self.BOW, TIER4, [])
+
+        self.assertEqual(entry, self.ENTRY + '      %s\n' % uniques.tier_bonus_script(bonus))
+
+    def test_with_tier_bonus_should_replace_old_line_when_given_entry_built_before(self):
+        once, _ = uniques.with_tier_bonus(self.ENTRY, self.BOW, TIER4, [])
+
+        self.assertEqual(uniques.with_tier_bonus(once, self.BOW, TIER4, [])[0], once)
+
+    def test_with_tier_bonus_should_add_script_before_on_equip_when_given_entry_without_script(self):
+        entry = '  - Id: 61999\n    Name: Test Bow\n    OnEquipScript: |\n      end;\n'
+
+        built, bonus = uniques.with_tier_bonus(entry, self.BOW, TIER4, [])
+
+        self.assertEqual(built, '  - Id: 61999\n    Name: Test Bow\n    Script: |\n      %s\n    OnEquipScript: |\n'
+                         '      end;\n' % uniques.tier_bonus_script(bonus))
+
+    def test_with_tier_bonus_should_drop_old_line_when_given_set_piece(self):
+        piece = {**self.BOW, 'Id': 62999}
+        entry = self.ENTRY + '      bonus bAtkRate,5;%s\n' % uniques.TIER_BONUS_MARK
+
+        self.assertEqual(uniques.with_tier_bonus(entry, piece, TIER4, []), (self.ENTRY, None))
+
+
+class TierCeilingTests(unittest.TestCase):
+    def test_uniques_should_stay_under_tier_ceiling_when_built(self):
+        equip, rolls = uniques.equip_db(), uniques.hand_written_rolls()
+        checks = []
+        for u in uniques.UNIQUES:
+            script = '\n'.join(uniques.script_lines(u, equip[u.base]))
+            checks.append((u.name, {**equip[u.base], **u.stats}, u.level, script, u.rolls))
+        levels = uniques.hand_written_levels()
+        db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
+        for item in db:
+            if item['Id'] in levels and item['Id'] < 62000 and item['Type'] in ('Weapon', 'Armor'):
+                script = '\n'.join(line for line in (item.get('Script') or '').splitlines()
+                                   if not line.endswith(uniques.TIER_BONUS_MARK))
+                checks.append((item['Name'], item, levels[item['Id']], script, rolls.get(item['Id'], [])))
+        too_strong = []
+        for name, item, level, script, item_rolls in checks:
+            ceiling = uniques.bonus_ceiling(item, level)
+            power = uniques.bonus_power(script, item_rolls)
+            if ceiling is not None and power > ceiling:
+                too_strong.append('%s: %d over %d' % (name, power, ceiling))
+
+        self.assertEqual(too_strong, [], 'move these up a tier')
 
 
 if __name__ == '__main__':

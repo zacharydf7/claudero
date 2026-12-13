@@ -169,7 +169,7 @@ for (.@i = 0; .@i < .@n; .@i++) {
          'autobonus3 "{}",1000,1,"AL_DECAGI",EVENT;'),
     ], [(6, 2, 4), (7, 2, 4), (12, 10, 20)],
         event=area('AL_DECAGI', lv('AL_DECAGI'), 3, 8)),
-    Unique(61113, 'Crucible Rosary', 2608, 15, ['AL_CRUCIS'], 'Hold it up and the dead remember they are dead.', [
+    Unique(61113, 'Crucible Rosary', 2608, 30, ['AL_CRUCIS'], 'Hold it up and the dead remember they are dead.', [
         ('Signum Crucis sears: every Undead or Demon monster within 7 cells is struck by Holy Light',
          'autobonus3 "{}",1000,1,"AL_CRUCIS",EVENT;'),
         ('Holy Light damage +50%', 'bonus2 bSkillAtk,"AL_HOLYLIGHT",50;'),
@@ -371,7 +371,7 @@ if (.@target)
         kill='if (getstatus(SC_SPEARQUICKEN))\n\tsc_start SC_SPEARQUICKEN, getstatus(SC_SPEARQUICKEN, 5) + 5000, '
              'getstatus(SC_SPEARQUICKEN, 1);'),
     # Bard
-    Unique(61133, 'Hearthsong Violin', 1901, 40, BARD_SONGS, 'Everyone sits a little closer when it plays.', [
+    Unique(61133, 'Hearthsong Violin', 1901, 60, BARD_SONGS, 'Everyone sits a little closer when it plays.', [
         ('While you perform, you and your party nearby recover 3% of HP and 2% of SP every 2 seconds',
          on_skills(BARD_SONGS + ENSEMBLES)),
         ('Unchained Serenade SP cost -30%', 'bonus2 bSkillUseSPrate,"BA_DISSONANCE",30;'),
@@ -383,7 +383,7 @@ for (.@i = 0; .@i < .@n; .@i++)
 	percentheal 3, 2, .@ally[.@i];""")),
 
     # Dancer
-    Unique(61134, 'Whirling Ribbon', 1950, 40, DANCER_DANCES, 'It never quite stops moving, even in the bag.', [
+    Unique(61134, 'Whirling Ribbon', 1950, 60, DANCER_DANCES, 'It never quite stops moving, even in the bag.', [
         ('While you perform, a monster within 9 cells is struck by Slinging Arrow at your level (at least Lv 3) '
          'every 2 seconds', on_skills(DANCER_DANCES + ENSEMBLES)),
         ('Slinging Arrow damage +30%', 'bonus2 bSkillAtk,"DC_THROWARROW",30;'),

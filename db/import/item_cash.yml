@@ -134,10 +134,6 @@ Body:
         Price: 250
       - Item: Zealots_Partizan
         Price: 250
-      - Item: Hearthsong_Violin
-        Price: 250
-      - Item: Whirling_Ribbon
-        Price: 250
       - Item: Thousandfist_Wraps
         Price: 250
       - Item: Tome_of_Hindsight
@@ -181,6 +177,10 @@ Body:
       - Item: Skypiercer
         Price: 350
       - Item: Veilpiercer
+        Price: 350
+      - Item: Hearthsong_Violin
+        Price: 350
+      - Item: Whirling_Ribbon
         Price: 350
       - Item: Tempest_Halberd
         Price: 375
@@ -394,12 +394,12 @@ Body:
         Price: 110
       - Item: Falconers_Focus
         Price: 125
-      - Item: Crucible_Rosary
-        Price: 125
       - Item: Gorgons_Earring
         Price: 150
       - Item: Heirloom_Signet
         Price: 160
+      - Item: Crucible_Rosary
+        Price: 200
       - Item: Sappers_Belt
         Price: 225
       - Item: Phantom_Quiver

@@ -11,7 +11,7 @@
 - UNIQUES.md: the skills each class can build around and the uniques that support them.
 Every unique and set piece, hand-written ones too, gets a tier from its minimum monster level in loot.txt, by the
 thresholds in .ChaseTierLevel: its description starts with the tier, and its level requirement is at least the tier's
-lowest level.
+lowest level. A unique whose own bonuses fall under its tier's BONUS_FLOOR gets a tier bonus that makes up the rest.
 Its sets go to the same files: after the hand-written sets in item_db.yml and itemInfo_C.lua, their full-set kills
 and timer labels in uniques.txt, their IDs in loot.txt's .SetItems and their entries in the Cash Shop's set tab.
 
@@ -21,6 +21,7 @@ more card slots (#50); run deploy/power/build.py after it.
 Rerunning it replaces what it wrote before. Run it from anywhere after changing the spec:
 python deploy/uniques/build.py
 """
+import math
 import re
 import runpy
 import sys
@@ -110,6 +111,23 @@ ATTACK_FLOOR = {'Dagger': (39, 73, 114, 114), '1hSword': (39, 85, 120, 140), '2h
 # make the step between tiers. Accessories have none.
 DEFENSE_FLOOR = {'Armor': (3, 5, 7, 9), 'Left_Hand': (2, 3, 5, 6), 'Garment': (1, 2, 3, 4), 'Shoes': (1, 2, 3, 4),
                  'Head': (1, 2, 3, 4)}
+# The least power a unique's own bonuses add, by slot kind and tier (1 to 4), scored as npc/custom/power.txt scores them
+# (deploy/power): its script plus its rolls at their midpoints, leaving out the base Attack or Defense set above. Each
+# was set in #48 at 10% over the median of the tier below, once that tier's weak uniques were raised, and they stay
+# put so a new unique doesn't shift the others. Set pieces have none: their strength is in the set's bonuses.
+BONUS_FLOOR = {'weapon': (0, 136, 151, 166), 'body': (0, 97, 136, 150), 'shield': (0, 96, 106, 117),
+               'head': (0, 106, 132, 145), 'garment': (0, 82, 97, 107), 'shoes': (0, 103, 113, 124),
+               'accessory': (0, 75, 143, 157)}
+# A unique whose own bonuses add more than twice the next tier's floor belongs in a higher tier: deploy/test_uniques.py
+# flags it, to be moved up by raising its level (generated uniques) or minimum monster level (hand-written ones).
+CEILING_FACTOR = 2
+# The bonus that raises a unique to its floor, and its description: ATK for weapons (MATK for staves and weapons whose
+# own bonuses are magical, MAGIC below), Max HP for armor and all stats for accessories.
+TIER_BONUS = {'weapon': ('bAtkRate', 'ATK +%d%%'), 'staff': ('bMatkRate', 'MATK +%d%%'),
+              'armor': ('bMaxHPrate', 'Max HP +%d%%'), 'accessory': ('bAllStats', 'All stats +%d')}
+TIER_BONUS_MARK = ' // Tier bonus'
+MAGIC = re.compile(r'\bbonus\s+b(?:MatkRate|Matk|Castrate|VariableCastrate|HealPower)\b', re.I)
+TIER_BONUS_TEXT = 'Tier bonus: '
 
 
 _skills = None
@@ -224,6 +242,63 @@ def floors(item, level):
     return out
 
 
+def slot_kind(item):
+    """The BONUS_FLOOR kind of a weapon or armor item_db entry."""
+    if item['Type'] == 'Weapon':
+        return 'weapon'
+    slots = set(item.get('Locations', {}))
+    for kind, names in (('body', {'Armor'}), ('shield', {'Left_Hand'}), ('garment', {'Garment'}), ('shoes', {'Shoes'}),
+                        ('head', {'Head_Top', 'Head_Mid', 'Head_Low'})):
+        if slots & names:
+            return kind
+    return 'accessory'
+
+
+_power = None
+
+
+def bonus_power(script, rolls):
+    """The power of script plus rolls ((option, low, high) triples) at their midpoints, as deploy/power scores them."""
+    global _power
+    if _power is None:
+        _power = runpy.run_path(str(ROOT / 'deploy/power/build.py'))
+        _power['per100'], _power['flat'] = _power['options']()
+    total = _power['script_power'](script, {})
+    for option, low, high in rolls:
+        total += (low + high) / 2 * _power['per100'].get(option, 0) / 100 + _power['flat'].get(option, 0)
+    return total
+
+
+def tier_bonus(item, level, script, rolls):
+    """The (bonus, value) that raises a unique of tier(level) to its BONUS_FLOOR, or None when it's at or above the
+    floor. item is its item_db entry (or its base with replacements) and script is its script without a tier bonus."""
+    kind = slot_kind(item)
+    short = BONUS_FLOOR[kind][tier(level) - 1] - bonus_power(script, rolls)
+    if short <= 0:
+        return None
+    if kind == 'weapon':
+        kind = 'staff' if item['SubType'] in ('Staff', '2hStaff') or MAGIC.search(script) else 'weapon'
+    elif kind != 'accessory':
+        kind = 'armor'
+    bonus = TIER_BONUS[kind][0]
+    return bonus, math.ceil(short / _power['WEIGHT'][bonus.lower()])
+
+
+def bonus_ceiling(item, level):
+    """The most power a unique's own bonuses may add in tier(level), or None in the top tier."""
+    t = tier(level)
+    return CEILING_FACTOR * BONUS_FLOOR[slot_kind(item)][t] if t < len(BONUS_FLOOR['weapon']) else None
+
+
+def tier_bonus_script(bonus):
+    return 'bonus %s,%d;%s' % (bonus[0], bonus[1], TIER_BONUS_MARK)
+
+
+def tier_bonus_text(bonus):
+    text = next(text for name, text in TIER_BONUS.values() if name == bonus[0])
+    return U + TIER_BONUS_TEXT + text % bonus[1] + E
+
+
 def unique_stats(u):
     """A unique's replacements for its base's fields: its own stats, raised to its tier's floors."""
     base = equip_db()[u.base]
@@ -262,6 +337,11 @@ def script_lines(u, base):
             lines += with_events(script, u.id).split('\n')
     assert ('F_UniqueEvent' in '\n'.join(lines)) == bool(u.event), '%s: EVENT and event go together' % u.name
     return lines
+
+
+def unique_tier_bonus(u, base, lines):
+    """The tier bonus of spec unique u, whose script_lines are lines."""
+    return tier_bonus({**base, **u.stats}, u.level, '\n'.join(lines), u.rolls)
 
 
 def set_script_lines(s, i):
@@ -306,7 +386,9 @@ def item_db_block(equip):
         if u.look and 'View' in equip[u.look]:
             item['View'] = equip[u.look]['View']
         item['Flags'] = {'DropEffect': 'RED_PILLAR'}
-        item['Script'] = Literal('\n'.join(script_lines(u, base)) + '\n')
+        lines = script_lines(u, base)
+        bonus = unique_tier_bonus(u, base, lines)
+        item['Script'] = Literal('\n'.join(lines + ([tier_bonus_script(bonus)] if bonus else [])) + '\n')
         item['OnEquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
         dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
         out += ['  ' + line for line in dumped.rstrip('\n').split('\n')]
@@ -427,6 +509,8 @@ def item_info_block(official):
         # Bonuses for wearing another item (isequipped) get the sets' green to stand out from the unique's effects.
         lines += [(G if script and 'isequipped(' in script else U) + text + E for text, script in u.effects if text]
         lines += [U + OPTIONS[option] % ('%d~%d' % (low, high)) + E for option, low, high in u.rolls]
+        bonus = unique_tier_bonus(u, equip_db()[u.base], script_lines(u, equip_db()[u.base]))
+        lines += [tier_bonus_text(bonus)] if bonus else []
         lines += base_text(u, equip_db()[u.base]) + stat_lines(base.stats, unique_stats(u))
         lines += [] if base.stats else accessory_stats(equip_db()[u.base])
         lines += ['Level Requirement:^009900 %d^000000' % u.level]
@@ -539,18 +623,48 @@ def write_loot():
     LOOT.write_text(text, encoding='utf-8', newline='\n')
 
 
+def hand_written_rolls():
+    """The rolls ((option, low, high) triples) of each hand-written unique in uniques.txt's .Rolls$, by item ID."""
+    text = UNIQUES_NPC.read_text(encoding='utf-8')
+    out = {}
+    for item_id, rolls in re.findall(r'^\t\.Rolls\$\[(\d+)\] = "([^"]*)";', text, re.M):
+        values = [int(n) for n in rolls.split()]
+        out[int(item_id)] = [tuple(values[i:i + 3]) for i in range(0, len(values), 3)]
+    return out
+
+
+def with_tier_bonus(entry, item, level, rolls):
+    """A hand-written unique's item_db entry with any old tier bonus line replaced by the one it needs now, if any,
+    and that bonus (or None)."""
+    entry = re.sub(r'^      .*%s\n' % re.escape(TIER_BONUS_MARK), '', entry, flags=re.M)
+    if item['Type'] not in ('Weapon', 'Armor') or item['Id'] >= 62000:
+        return entry, None
+    script = re.search(r'^    Script: \|\n((?:      .*\n)*)', entry, re.M)
+    bonus = tier_bonus(item, level, script[1] if script else '', rolls)
+    if not bonus:
+        return entry, None
+    line = '      %s\n' % tier_bonus_script(bonus)
+    if script:
+        return entry.replace(script[0], script[0] + line, 1), bonus
+    at = entry.index('    OnEquipScript:') if '    OnEquipScript:' in entry else len(entry)
+    return entry[:at] + '    Script: |\n' + line + entry[at:], bonus
+
+
 def write_tiers():
     """Gives the hand-written uniques and set pieces their tier, as the generated ones have theirs: a level requirement
-    of at least the tier's lowest level, base stats of at least the tier's floors, and the tier in their descriptions."""
+    of at least the tier's lowest level, base stats of at least the tier's floors, a tier bonus up to the tier's
+    BONUS_FLOOR, and the tier in their descriptions."""
     levels = hand_written_levels()
-    required, raised = {}, {}
+    rolls = hand_written_rolls()
+    required, raised, bonuses = {}, {}, {}
 
     def db_entry(m):
         item_id = int(m[1])
         if item_id not in levels:
             return m[0]
-        entry = m[0]
-        raised[item_id] = floors(yaml.safe_load(entry)[0], levels[item_id])
+        item = yaml.safe_load(m[0])[0]
+        entry, bonuses[item_id] = with_tier_bonus(m[0], item, levels[item_id], rolls.get(item_id, []))
+        raised[item_id] = floors(item, levels[item_id])
         for key, value in raised[item_id].items():
             line = '    %s: %d\n' % (key, value)
             own = re.search(r'^    %s: \d+\n' % key, entry, re.M)
@@ -586,6 +700,11 @@ def write_tiers():
         title = tier_title(level, 'Set: ' + re.search(r'Set(?: item)?: (.*?)\^000000', first)[1] if is_set
                            else 'Unique')
         entry = entry.replace('{ "%s"' % first, '{ "%s"' % title, 1)
+        entry = re.sub(r', "[^"]*%s[^"]*"' % re.escape(TIER_BONUS_TEXT), '', entry)
+        if bonuses[item_id]:
+            at = re.search(r', "(%s)' % '|'.join(STAT_LINES), entry)
+            assert at, item_id
+            entry = entry[:at.start()] + ', ' + lua_string(tier_bonus_text(bonuses[item_id])) + entry[at.start():]
         for key, value in raised[item_id].items():
             label = STAT_TEXT[key](value).split(':')[0]
             new = lua_string(STAT_TEXT[key](value))
