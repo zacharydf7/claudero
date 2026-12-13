@@ -408,8 +408,8 @@ OnInit:
 		61406, 61407, 61408, 61409, 61410, 61411, 61412, 61413, 61414, 61415, 61416, 61417, 61418, 61419, 61420,
 		61421, 61422, 61423, 61424, 61425, 61426, 61427, 61428, 61429, 61430, 61431, 61432, 61433, 61434, 61435,
 		61436, 61437, 61438, 61439, 61440, 61441, 61442, 61443, 61444, 61445, 61446, 61447, 61448, 61449, 61450,
-		61451, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205,
-		61206, 61207, 61208;
+		61451, 61452, 61453, 61454, 61455, 61456, 61457, 61458, 61459, 61192, 61193, 61194, 61195, 61196, 61197,
+		61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    40,    30,    20,    40,    20,     1,
@@ -439,8 +439,8 @@ OnInit:
 		   79,    80,    79,    78,    80,    80,    81,    82,    82,    81,    80,    82,    84,    83,    84,
 		   85,    80,    81,    82,    81,    83,    84,    85,    85,    84,    86,    87,    88,    89,    88,
 		   88,    89,    89,    90,    91,    90,    91,    90,    91,    93,    92,    93,    91,    93,    93,
-		   95,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,
-		   85,    90,    95;
+		   95,    93,    94,    95,    92,    94,    94,    95,    96,     8,    12,    22,    28,    35,    42,
+		   48,    55,    60,    65,    68,    72,    76,    80,    85,    90,    95;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -705,6 +705,14 @@ OnInit:
 	.Exclusive[61449] = 1;	// Goldscale Buckler
 	.Exclusive[61450] = 1;	// Broodmother's Mantle
 	.Exclusive[61451] = 1;	// Thrice-Crowned Sallet
+	.Exclusive[61452] = 1;	// Thrall's Iron Collar
+	.Exclusive[61453] = 1;	// Shieldmaiden's Rim
+	.Exclusive[61454] = 1;	// Stormwoven Robe
+	.Exclusive[61455] = 1;	// Runeblade Edge
+	.Exclusive[61456] = 1;	// Herald's Plumed Helm
+	.Exclusive[61457] = 1;	// Valhall Gauntlets
+	.Exclusive[61458] = 1;	// Fallen Valkyrie's Lance
+	.Exclusive[61459] = 1;	// Hlidskjalf Raven Cape
 	// End of exclusive uniques.
 
 	// Set pieces, each with its minimum monster level.

@@ -961,7 +961,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Hlidskjalf Watcher on the third every 30 to 50. The Valhall Warden strikes with holy power, heals itself and calls
   Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and calls Runeblades at
   half HP; and the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple Heralds at half HP. Each
-  has a card of its own.
+  has a card of its own. Eight uniques drop only there: the Thrall's Iron Collar from the Einherjar Thralls, the
+  Shieldmaiden's Rim from the Shieldmaidens, the Stormwoven Robe from the Storm Spirits, the Runeblade Edge from the
+  Runeblades, the Herald's Plumed Helm from the Temple Heralds, the Valhall Gauntlets from the Valhall Warden, the
+  Fallen Valkyrie's Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
 - The Einherjar Forge (levels 96 to 98) keeps its six Einherjar, and each now drops a card of its own in place of the
   official one (Seyren, Eremes, Howard, Margaretha, Cecil and Kathryne still drop theirs in the Biolab rift). Knights
   strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Sonic Blow and

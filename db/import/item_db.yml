@@ -19977,6 +19977,244 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61452
+    AegisName: Thralls_Iron_Collar
+    Name: Thrall's Iron Collar
+    Type: Armor
+    Buy: 15000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bLuk,1;
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMdef,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61453
+    AegisName: Shieldmaidens_Rim
+    Name: Shieldmaiden's Rim
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Slots: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,3;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61454
+    AegisName: Stormwoven_Robe
+    Name: Stormwoven Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,3; bonus bMaxSPrate,6;
+      bonus2 bMagicAtkEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61455
+    AegisName: Runeblade_Edge
+    Name: Runeblade Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 50000
+    Weight: 900
+    Attack: 170
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus2 bAddEff,Eff_Silence,400;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61456
+    AegisName: Heralds_Plumed_Helm
+    Name: Herald's Plumed Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Slots: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Angel,10;
+      bonus bMaxHPrate,4;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61457
+    AegisName: Valhall_Gauntlets
+    Name: Valhall Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bDex,2; bonus bInt,2;
+      bonus bHealPower,8;
+      bonus bCastrate,-4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61458
+    AegisName: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61459
+    AegisName: Hlidskjalf_Raven_Cape
+    Name: Hlidskjalf Raven Cape
+    Type: Armor
+    Buy: 82000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAgi,2; bonus bDex,2;
+      bonus bLongAtkRate,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,6; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -52803,6 +53041,478 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684522
+    AegisName: Thralls_Iron_Collar_S2
+    Original: Thralls_Iron_Collar
+    Name: Thrall's Iron Collar
+    Type: Armor
+    Buy: 15000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bLuk,1;
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMdef,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684532
+    AegisName: Shieldmaidens_Rim_S2
+    Original: Shieldmaidens_Rim
+    Name: Shieldmaiden's Rim
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,3;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684533
+    AegisName: Shieldmaidens_Rim_S3
+    Original: Shieldmaidens_Rim
+    Name: Shieldmaiden's Rim
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,3;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684542
+    AegisName: Stormwoven_Robe_S2
+    Original: Stormwoven_Robe
+    Name: Stormwoven Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,3; bonus bMaxSPrate,6;
+      bonus2 bMagicAtkEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684543
+    AegisName: Stormwoven_Robe_S3
+    Original: Stormwoven_Robe
+    Name: Stormwoven Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,3; bonus bMaxSPrate,6;
+      bonus2 bMagicAtkEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684553
+    AegisName: Runeblade_Edge_S3
+    Original: Runeblade_Edge
+    Name: Runeblade Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 50000
+    Weight: 900
+    Attack: 170
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus2 bAddEff,Eff_Silence,400;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684554
+    AegisName: Runeblade_Edge_S4
+    Original: Runeblade_Edge
+    Name: Runeblade Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 50000
+    Weight: 900
+    Attack: 170
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus2 bAddEff,Eff_Silence,400;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684562
+    AegisName: Heralds_Plumed_Helm_S2
+    Original: Heralds_Plumed_Helm
+    Name: Herald's Plumed Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Angel,10;
+      bonus bMaxHPrate,4;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684572
+    AegisName: Valhall_Gauntlets_S2
+    Original: Valhall_Gauntlets
+    Name: Valhall Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bDex,2; bonus bInt,2;
+      bonus bHealPower,8;
+      bonus bCastrate,-4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684581
+    AegisName: Fallen_Valkyries_Lance_S1
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684582
+    AegisName: Fallen_Valkyries_Lance_S2
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684583
+    AegisName: Fallen_Valkyries_Lance_S3
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684584
+    AegisName: Fallen_Valkyries_Lance_S4
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684591
+    AegisName: Hlidskjalf_Raven_Cape_S1
+    Original: Hlidskjalf_Raven_Cape
+    Name: Hlidskjalf Raven Cape
+    Type: Armor
+    Buy: 82000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAgi,2; bonus bDex,2;
+      bonus bLongAtkRate,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,6; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684592
+    AegisName: Hlidskjalf_Raven_Cape_S2
+    Original: Hlidskjalf_Raven_Cape
+    Name: Hlidskjalf Raven Cape
+    Type: Armor
+    Buy: 82000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAgi,2; bonus bDex,2;
+      bonus bLongAtkRate,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,6; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -84941,6 +85651,493 @@ Body:
       bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;
       bonus bMaxHPrate,5;
       bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614522
+    AegisName: Thralls_Iron_Collar_S2_Old
+    AliasName: Thralls_Iron_Collar_S2
+    Original: Thralls_Iron_Collar
+    Name: Thrall's Iron Collar
+    Type: Armor
+    Buy: 15000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bLuk,1;
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,10;
+      bonus bMdef,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614532
+    AegisName: Shieldmaidens_Rim_S2_Old
+    AliasName: Shieldmaidens_Rim_S2
+    Original: Shieldmaidens_Rim
+    Name: Shieldmaiden's Rim
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,3;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614533
+    AegisName: Shieldmaidens_Rim_S3_Old
+    AliasName: Shieldmaidens_Rim_S3
+    Original: Shieldmaidens_Rim
+    Name: Shieldmaiden's Rim
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,3;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bSubRace,RC_DemiHuman,8;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614542
+    AegisName: Stormwoven_Robe_S2_Old
+    AliasName: Stormwoven_Robe_S2
+    Original: Stormwoven_Robe
+    Name: Stormwoven Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,3; bonus bMaxSPrate,6;
+      bonus2 bMagicAtkEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614543
+    AegisName: Stormwoven_Robe_S3_Old
+    AliasName: Stormwoven_Robe_S3
+    Original: Stormwoven_Robe
+    Name: Stormwoven Robe
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bInt,3; bonus bMaxSPrate,6;
+      bonus2 bMagicAtkEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614553
+    AegisName: Runeblade_Edge_S3_Old
+    AliasName: Runeblade_Edge_S3
+    Original: Runeblade_Edge
+    Name: Runeblade Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 50000
+    Weight: 900
+    Attack: 170
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus2 bAddEff,Eff_Silence,400;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614554
+    AegisName: Runeblade_Edge_S4_Old
+    AliasName: Runeblade_Edge_S4
+    Original: Runeblade_Edge
+    Name: Runeblade Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 50000
+    Weight: 900
+    Attack: 170
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 92
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus2 bAddEff,Eff_Silence,400;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614562
+    AegisName: Heralds_Plumed_Helm_S2_Old
+    AliasName: Heralds_Plumed_Helm_S2
+    Original: Heralds_Plumed_Helm
+    Name: Herald's Plumed Helm
+    Type: Armor
+    Buy: 44000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 40
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bDef,2;
+      bonus2 bSubRace,RC_Angel,10;
+      bonus bMaxHPrate,4;
+      bonus bMaxHPrate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614572
+    AegisName: Valhall_Gauntlets_S2_Old
+    AliasName: Valhall_Gauntlets_S2
+    Original: Valhall_Gauntlets
+    Name: Valhall Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,1;
+      bonus bDex,2; bonus bInt,2;
+      bonus bHealPower,8;
+      bonus bCastrate,-4;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614581
+    AegisName: Fallen_Valkyries_Lance_S1_Old
+    AliasName: Fallen_Valkyries_Lance_S1
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614582
+    AegisName: Fallen_Valkyries_Lance_S2_Old
+    AliasName: Fallen_Valkyries_Lance_S2
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614583
+    AegisName: Fallen_Valkyries_Lance_S3_Old
+    AliasName: Fallen_Valkyries_Lance_S3
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614584
+    AegisName: Fallen_Valkyries_Lance_S4_Old
+    AliasName: Fallen_Valkyries_Lance_S4
+    Original: Fallen_Valkyries_Lance
+    Name: Fallen Valkyrie's Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Angel,12;
+      bonus bAtkEle,Ele_Dark;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614591
+    AegisName: Hlidskjalf_Raven_Cape_S1_Old
+    AliasName: Hlidskjalf_Raven_Cape_S1
+    Original: Hlidskjalf_Raven_Cape
+    Name: Hlidskjalf Raven Cape
+    Type: Armor
+    Buy: 82000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAgi,2; bonus bDex,2;
+      bonus bLongAtkRate,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,6; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614592
+    AegisName: Hlidskjalf_Raven_Cape_S2_Old
+    AliasName: Hlidskjalf_Raven_Cape_S2
+    Original: Hlidskjalf_Raven_Cape
+    Name: Hlidskjalf Raven Cape
+    Type: Armor
+    Buy: 82000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bAgi,2; bonus bDex,2;
+      bonus bLongAtkRate,6;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,6; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

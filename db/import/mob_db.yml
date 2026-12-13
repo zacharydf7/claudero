@@ -4622,6 +4622,8 @@ Body:
       - Item: Einherjar_Thrall_Card
         Rate: 1
         StealProtected: true
+      - Item: Thralls_Iron_Collar
+        Rate: 25
   - Id: 31043
     AegisName: A5_SHIELDMAIDEN
     Name: Shieldmaiden
@@ -4670,6 +4672,8 @@ Body:
       - Item: Shieldmaiden_Card
         Rate: 1
         StealProtected: true
+      - Item: Shieldmaidens_Rim
+        Rate: 25
   - Id: 31044
     AegisName: A5_STORM_SPIRIT
     Name: Storm Spirit
@@ -4718,6 +4722,8 @@ Body:
       - Item: Storm_Spirit_Card
         Rate: 1
         StealProtected: true
+      - Item: Stormwoven_Robe
+        Rate: 25
   - Id: 31045
     AegisName: A5_VALKYRIE_SENTINEL
     Name: Valkyrie Sentinel
@@ -19762,6 +19768,8 @@ Body:
       - Item: Runeblade_Card
         Rate: 1
         StealProtected: true
+      - Item: Runeblade_Edge
+        Rate: 25
   - Id: 31393
     AegisName: A5_TEMPLE_HERALD
     Name: Temple Herald
@@ -19810,6 +19818,8 @@ Body:
       - Item: Temple_Herald_Card
         Rate: 1
         StealProtected: true
+      - Item: Heralds_Plumed_Helm
+        Rate: 25
   - Id: 31394
     AegisName: A5_GREEDWOLF
     Name: Greedwolf
@@ -20901,6 +20911,8 @@ Body:
       - Item: Valhall_Warden_Card
         Rate: 1
         StealProtected: true
+      - Item: Valhall_Gauntlets
+        Rate: 300
   - Id: 31421
     AegisName: A5_FALLEN_VALKYRIE
     Name: Fallen Valkyrie
@@ -20945,6 +20957,8 @@ Body:
       - Item: Fallen_Valkyrie_Card
         Rate: 1
         StealProtected: true
+      - Item: Fallen_Valkyries_Lance
+        Rate: 300
   - Id: 31422
     AegisName: A5_HLIDSKJALF_WATCHER
     Name: Hlidskjalf Watcher
@@ -20989,3 +21003,5 @@ Body:
       - Item: Hlidskjalf_Watcher_Card
         Rate: 1
         StealProtected: true
+      - Item: Hlidskjalf_Raven_Cape
+        Rate: 300

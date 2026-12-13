@@ -2394,6 +2394,51 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bSubEle,Ele_Fire,6; bonus2 bSubEle,Ele_Water,6; bonus2 bSubEle,Ele_Wind,6;'),
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
     ], [(3, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True, look=2228),
+    # The Allfather's Temple (npc/custom/act5.txt): the Einherjar Thralls drop the collar, the Shieldmaidens the shield,
+    # the Storm Spirits the robe, the Runeblades the sword and the Temple Heralds the helm. The Valhall Warden drops the
+    # gauntlets, the Fallen Valkyrie the lance and the Hlidskjalf Watcher the cape. The Valkyrie Sentinels drop none,
+    # since they also guard the Hall of the Slain, and neither do the Gale Spirits, which also roam Windscar Heights. The
+    # Greedwolves drop none, since they drop the Temple's chase card.
+    Unique(61452, "Thrall's Iron Collar", 2626, 93, [], 'The chain was cut long ago, but the collar stayed.', [
+        ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
+        ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('MDEF +3', 'bonus bMdef,3;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61453, "Shieldmaiden's Rim", 2106, 94, [], 'Dented in every place a blow was meant to land.', [
+        ('VIT +2, DEF +3', 'bonus bVit,2; bonus bDef,3;'),
+        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+        ('Damage taken from Demi-Human monsters and players -8%', 'bonus2 bSubRace,RC_DemiHuman,8;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61454, 'Stormwoven Robe', 2322, 95, [], 'The hem crackles when you walk on carpet.', [
+        ('INT +3, Max SP +6%', 'bonus bInt,3; bonus bMaxSPrate,6;'),
+        ('Wind magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Wind,10;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    Unique(61455, 'Runeblade Edge', 1128, 92, [], 'The runes along the fuller spell a word no one will say.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12;'),
+        ('Attacks have a 4% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,400;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 170}),
+    Unique(61456, "Herald's Plumed Helm", 2229, 94, [], 'Its plume announces you before you arrive.', [
+        ('STR +2, DEF +2', 'bonus bStr,2; bonus bDef,2;'),
+        ('Damage taken from Angel monsters -10%', 'bonus2 bSubRace,RC_Angel,10;'),
+        ('Max HP +4%', 'bonus bMaxHPrate,4;'),
+    ], [(3, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61457, 'Valhall Gauntlets', 2624, 94, [], 'Worn by the hands that close the doors of the hall.', [
+        ('DEX +2, INT +2', 'bonus bDex,2; bonus bInt,2;'),
+        ('Heal effectiveness +8%', 'bonus bHealPower,8;'),
+        ('Cast time -4%', 'bonus bCastrate,-4;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    Unique(61458, "Fallen Valkyrie's Lance", 1411, 95, [], 'It still chooses who falls, just not for the Allfather.', [
+        ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
+        ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12;'),
+        ('Attacks are Dark element', 'bonus bAtkEle,Ele_Dark;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 220}),
+    Unique(61459, 'Hlidskjalf Raven Cape', 2507, 96, [], 'Two feathers on it always point at what you missed.', [
+        ('AGI +2, DEX +2', 'bonus bAgi,2; bonus bDex,2;'),
+        ('Ranged physical damage +6%', 'bonus bLongAtkRate,6;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+    ], [(7, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
