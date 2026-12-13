@@ -250,12 +250,12 @@ for (.@i = 0; .@i < .@n; .@i++) {
     ], [(6, 7, 14), (7, 7, 14), (19, 25, 50)],
         event='uniquecast "MG_SIGHT", 1, getcharid(3);'),
     Unique(61121, "Tidecaller's Staff", 1607, 40, ['WZ_WATERBALL'], "Wherever it's carried, the ground gets damp.", [
-        ('Cold Bolt and Frost Diver flood the ground under you (Deluge Lv 3), so Water Ball always has water',
+        ('Cold Bolt and Frost Diver flood the ground under you (Deluge Lv 5), so Water Ball always has water',
          'autobonus3 "{}",1000,1,"MG_COLDBOLT",EVENT;\nautobonus3 "{}",1000,1,"MG_FROSTDIVER",EVENT;'),
         ('Water Ball has no cast time', 'bonus2 bCastrate,"WZ_WATERBALL",-100;'),
         ('Water magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Water,10;'),
     ], [(6, 7, 14), (14, 6, 12), (222, 14, 28)],
-        event='getmapxy(.@map$, .@x, .@y);\nuniquecastpos "SA_DELUGE", 3, .@x, .@y;'),
+        event='getmapxy(.@map$, .@x, .@y);\nuniquecastpos "SA_DELUGE", 5, .@x, .@y;'),
     Unique(61122, 'Rimeward Hood', 2503, 35, ['WZ_ICEWALL'], 'The cold comes off it in sheets.', [
         ('When a monster hits you in melee, 10% chance to entomb it in an Ice Wall Lv 5',
          'bonus5 bAutoSpellWhenHit,"WZ_ICEWALL",5,100,BF_WEAPON|BF_SHORT,1;'),
@@ -283,7 +283,7 @@ for (.@k = 0; .@k < 2; .@k++) {
 	.@my = @skilly + rand(-2, 2);
 	if (checkcell(.@map$, .@mx, .@my, cell_chkpass))
 		uniquecastpos "HT_LANDMINE", %s, .@mx, .@my;
-}''' % lv('HT_LANDMINE', 3)),
+}''' % lv('HT_LANDMINE', 5)),
     Unique(61125, 'Phantom Quiver', 2605, 35, ['HT_PHANTASMIC'],
            'It is always full, and nobody has ever filled it.', [
         ('Enables Phantasmic Arrow Lv 1', 'skill "HT_PHANTASMIC",1;'),
@@ -365,7 +365,7 @@ if (getarg(1) != 3)
 getmapxy(.@map$, .@x, .@y);
 .@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 3);
 if (.@target)
-	uniquecast "CR_SHIELDBOOMERANG", %s, .@target;''' % lv('CR_SHIELDBOOMERANG', 3)),
+	uniquecast "CR_SHIELDBOOMERANG", %s, .@target;''' % lv('CR_SHIELDBOOMERANG', 5)),
     Unique(61132, "Zealot's Partizan", 1457, 40, ['CR_SPEARQUICKEN'], 'It moves faster when it believes.', [
         ('While Spear Quicken is on, attacks have a 10% chance to cast Holy Cross at your level',
          'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
@@ -389,7 +389,7 @@ for (.@i = 0; .@i < .@n; .@i++)
 
     # Dancer
     Unique(61134, 'Whirling Ribbon', 1950, 60, DANCER_DANCES, 'It never quite stops moving, even in the bag.', [
-        ('While you perform, a monster within 9 cells is struck by Slinging Arrow at your level (at least Lv 3) '
+        ('While you perform, a monster within 9 cells is struck by Slinging Arrow at your level (at least Lv 5) '
          'every 2 seconds', on_skills(DANCER_DANCES + ENSEMBLES)),
         ('Slinging Arrow damage +30%', 'bonus2 bSkillAtk,"DC_THROWARROW",30;'),
     ], [(4, 12, 24), (7, 12, 24), (166, 13, 26)],
@@ -398,7 +398,7 @@ for (.@i = 0; .@i < .@n; .@i++)
                            'Slinging Arrow strikes a monster nearby.', """getmapxy(.@map$, .@x, .@y);
 .@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 9);
 if (.@target)
-	uniquecast "DC_THROWARROW", %s, .@target;""" % lv('DC_THROWARROW', 3))),
+	uniquecast "DC_THROWARROW", %s, .@target;""" % lv('DC_THROWARROW', 5))),
 
     # Monk
     Unique(61135, 'Thousandfist Wraps', 1805, 40, ['MO_CHAINCOMBO', 'MO_COMBOFINISH'],
@@ -429,15 +429,15 @@ else if (countspiritball() < 5)
     # Sage
     Unique(61137, 'Tome of Hindsight', 1550, 40, ['SA_AUTOSPELL'], 'It reads ahead and casts what it finds.', [
         ('Hindsight costs no SP', 'bonus2 bSkillUseSPrate,"SA_AUTOSPELL",100;'),
-        ('While Hindsight is on, attacks have a 10% chance to cast Fire Bolt, Cold Bolt and Lightning Bolt Lv 3 on '
+        ('While Hindsight is on, attacks have a 10% chance to cast Fire Bolt, Cold Bolt and Lightning Bolt Lv 5 on '
          'the target at once', 'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
         ('ATK +1%', 'bonus bAtkRate,1;'),
     ], [(6, 7, 14), (4, 7, 14), (14, 6, 12)],
         event='''if (!getstatus(SC_AUTOSPELL))
 	break;
-uniquecast "MG_FIREBOLT", 3;
-uniquecast "MG_COLDBOLT", 3;
-uniquecast "MG_LIGHTNINGBOLT", 3;'''),
+uniquecast "MG_FIREBOLT", 5;
+uniquecast "MG_COLDBOLT", 5;
+uniquecast "MG_LIGHTNINGBOLT", 5;'''),
     Unique(61138, 'Elemental Crucible', 1552, 40, ['SA_FLAMELAUNCHER', 'SA_FROSTWEAPON', 'SA_LIGHTNINGLOADER',
                                                   'SA_SEISMICWEAPON'],
            'Pour anything into it and it comes out angrier.', [
@@ -595,12 +595,12 @@ if (@arcanist >= 5 && !getstatus(SC_MAGICPOWER)) {
 uniquecastpos "AC_SHOWER", 10, @skillx, @skilly;'''),
     Unique(61151, "Talonmaster's Glove", 2604, 75, ['SN_FALCONASSAULT', 'HT_BLITZBEAT'],
            'The falcon lands on it before you call.', [
-        ('Blitz Beat has a 25% chance to also cast Falcon Assault at your level (at least Lv 3) on its target',
+        ('Blitz Beat has a 25% chance to also cast Falcon Assault at your level (at least Lv 5) on its target',
          'autobonus3 "{}",250,1,"HT_BLITZBEAT",EVENT;'),
         ('Falcon Assault cast time -50%', 'bonus2 bCastrate,"SN_FALCONASSAULT",-50;'),
         ('All stats +1', 'bonus bAllStats,1;'),
     ], [(7, 12, 24), (6, 12, 24), (8, 12, 24)],
-        event='uniquecast "SN_FALCONASSAULT", %s, @skilltarget;' % lv('SN_FALCONASSAULT', 3)),
+        event='uniquecast "SN_FALCONASSAULT", %s, @skilltarget;' % lv('SN_FALCONASSAULT', 5)),
 
     # Whitesmith
     Unique(61152, "Juggernaut's Axe", 1360, 75, ['WS_CARTTERMINATION', 'WS_CARTBOOST'],
@@ -717,20 +717,20 @@ else if (countspiritball() < 5)
     # Taekwon
     Unique(61161, 'Stormstep Boots', 2405, 15, ['TK_JUMPKICK', 'TK_TURNKICK'],
            'Nobody has ever seen them touch the ground.', [
-        ('Flying Kick lands with a Roundhouse Kick at your level (at least Lv 3), knocking back everything around the '
+        ('Flying Kick lands with a Roundhouse Kick at your level (at least Lv 5), knocking back everything around the '
          'target', 'autobonus3 "{}",1000,1,"TK_JUMPKICK",EVENT;'),
         ('Flying Kick SP cost -50%', 'bonus2 bSkillUseSPrate,"TK_JUMPKICK",50;'),
     ], [(4, 5, 10), (3, 5, 10), (22, 10, 20)],
-        event='uniquecast "TK_TURNKICK", %s, @skilltarget;' % lv('TK_TURNKICK', 3)),
+        event='uniquecast "TK_TURNKICK", %s, @skilltarget;' % lv('TK_TURNKICK', 5)),
     Unique(61162, 'Riposte Sash', 2501, 15, ['TK_COUNTER'], 'Tied in a knot that undoes itself when struck.', [
-        ('When a monster hits you in melee, 15% chance to answer with Counter Kick at your level (at least Lv 3)',
+        ('When a monster hits you in melee, 15% chance to answer with Counter Kick at your level (at least Lv 5)',
          'autobonus2 "{}",150,1,BF_WEAPON|BF_SHORT,EVENT;'),
         ('Perfect Dodge +3', 'bonus bFlee2,3;'),
     ], [(4, 5, 10), (5, 5, 10), (1, 150, 300)],
         event='''getmapxy(.@map$, .@x, .@y);
 .@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 2);
 if (.@target)
-	uniquecast "TK_COUNTER", %s, .@target;''' % lv('TK_COUNTER', 3)),
+	uniquecast "TK_COUNTER", %s, .@target;''' % lv('TK_COUNTER', 5)),
 
     # Star Gladiator
     Unique(61163, 'Starforged Mantle', 2505, 45, ['SG_FUSION', 'SG_SUN_WARM', 'SG_MOON_WARM', 'SG_STAR_WARM'],
@@ -807,10 +807,10 @@ OnHuumaReturn:
 		uniquecast "NJ_HUUMA", %s, @huumatarget;
 	end;''' % lv('NJ_HUUMA')),
     Unique(61170, 'Shadowveil Mask', 2211, 30, ['NJ_UTSUSEMI', 'NJ_BUNSINJYUTSU'], 'Which face is under it changes.', [
-        ('When hit, 5% chance to cast Cicada Skin Shedding Lv 5 on yourself',
-         'bonus5 bAutoSpellWhenHit,"NJ_UTSUSEMI",5,50,BF_WEAPON|BF_MAGIC,0;'),
-        ('When hit, 5% chance to cast Mirror Image Lv 5 on yourself',
-         'bonus5 bAutoSpellWhenHit,"NJ_BUNSINJYUTSU",5,50,BF_WEAPON|BF_MAGIC,0;'),
+        ('When hit, 8% chance to cast Cicada Skin Shedding Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"NJ_UTSUSEMI",5,80,BF_WEAPON|BF_MAGIC,0;'),
+        ('When hit, 8% chance to cast Mirror Image Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"NJ_BUNSINJYUTSU",5,80,BF_WEAPON|BF_MAGIC,0;'),
         ('Cicada Skin Shedding costs no SP', 'bonus2 bSkillUseSPrate,"NJ_UTSUSEMI",100;'),
     ], [(4, 7, 14), (22, 15, 30), (23, 4, 6)]),
     Unique(61171, 'Scroll of Three Storms', 2603, 45, ['NJ_BAKUENRYU', 'NJ_HYOUSYOURAKU', 'NJ_RAIGEKISAI'],
@@ -856,8 +856,8 @@ OnLastBreath:
     Unique(61174, "Hive Mother's Carapace", 2103, 48, [], 'Something still scratches at it from the inside.', [
         ('DEF +3', 'bonus bDef,3;'),
         ('Damage taken from Insect monsters -20%', 'bonus2 bSubRace,RC_Insect,20;'),
-        ("When hit, 10% chance to cast Heaven's Drive Lv 3 at the attacker",
-         'bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",3,100;'),
+        ("When hit, 10% chance to cast Heaven's Drive Lv 5 at the attacker",
+         'bonus3 bAutoSpellWhenHit,"WZ_HEAVENDRIVE",5,100;'),
         ('Kills have a 10% chance to hatch a Giant Hornet that fights for you for 20 seconds (up to 2)', None),
     ], [(5, 9, 17), (20, 8, 11), (220, 10, 14)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueSummon", "@hornets", 2, 1303, 20000;', exclusive=True),
@@ -1003,15 +1003,15 @@ OnLastBreath:
     Unique(61243, 'Yetiwool Coat', 2311, 44, [], 'Warm enough to sleep in a snowdrift, and the yeti did.', [
         ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
         ('Immune to Freeze', 'bonus2 bResEff,Eff_Freeze,10000;'),
-        ('When hit, 3% chance to bristle for 5 seconds: DEF +10, and 10% of melee damage taken is reflected',
-         'autobonus2 "{ bonus bDef,10; bonus bShortWeaponDamageReturn,10; }",30,5000,BF_WEAPON|BF_MAGIC,'
+        ('When hit, 8% chance to bristle for 5 seconds: DEF +10, and 10% of melee damage taken is reflected',
+         'autobonus2 "{ bonus bDef,10; bonus bShortWeaponDamageReturn,10; }",80,5000,BF_WEAPON|BF_MAGIC,'
          '"{ specialeffect2 EF_STEELBODY; }";'),
     ], [(5, 7, 14), (1, 300, 600), (20, 6, 9)], exclusive=True),
     Unique(61244, 'Fireside Shawl', 2504, 40, [], "It smells of woodsmoke and somebody else's cocoa.", [
         ('Damage taken from the Water element -10%', 'bonus2 bSubEle,Ele_Water,10;'),
         ('Resistance to Freeze +30%', 'bonus2 bResEff,Eff_Freeze,3000;'),
-        ('When hit, 5% chance to share its warmth: you and your party nearby recover 3% of Max HP',
-         'autobonus2 "{}",50,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+        ('When hit, 8% chance to share its warmth: you and your party nearby recover 3% of Max HP',
+         'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
         ('Max HP +1%', 'bonus bMaxHPrate,1;'),
     ], [(5, 7, 14), (9, 7, 14), (21, 6, 9)],
         event='''.@n = callfunc("F_UniqueAllies", 7, .@ally);
@@ -1056,6 +1056,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Demon and Undead monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10; '
          'bonus2 bMagicAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Undead,10;'),
         ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Attacks have an 8% chance to cast Increase AGI Lv 5 on you', 'bonus3 bAutoSpell,"AL_INCAGI",5,80;'),
         ('Kills have a 15% chance to call a Dokebi that fights for you for 20 seconds (up to 2)', None),
     ], [(4, 7, 14), (10, 7, 14), (22, 15, 30)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@dokebis", 2, 1110, 20000;', exclusive=True),
@@ -1084,7 +1085,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61211, "Gravedigger's Spade", 1513, 19, [], 'There is always fresh dirt on the blade.', [
         ('STR +2', 'bonus bStr,2;'),
         ('Damage against Undead and Demon monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;'),
-        ('Attacks have a 10% chance to cast Quagmire Lv 3 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",3,100;'),
+        ('Attacks have a 10% chance to cast Quagmire Lv 5 on the target', 'bonus3 bAutoSpell,"WZ_QUAGMIRE",5,100;'),
         ('Kills have a 10% chance to dig up Grave Moss', None),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
         kill='if (rand(100) < 10)\n\tmakeitem 60028, 1, .@map$, .@x, .@y;', exclusive=True),
@@ -1097,9 +1098,9 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61213, "Jack's Grin", 5113, 23, [], 'It grins wider when no one is looking.', [
         ('LUK +2, Critical +3', 'bonus bLuk,2; bonus bCritical,3;'),
         ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,100;'),
-        ('Kills have a 10% chance to burst like a lantern, casting Fire Bolt Lv 3 on up to 3 monsters nearby', None),
+        ('Kills have a 10% chance to burst like a lantern, casting Fire Bolt Lv 5 on up to 3 monsters nearby', None),
     ], [(8, 5, 10), (24, 4, 8), (1, 150, 300)],
-        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;',
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 5, .@x, .@y, 5, 3, killedgid;',
         exclusive=True),
     Unique(61214, 'Ghost Wolf Treads', 2404, 22, [], 'They leave no tracks, not even in the snow.', [
         ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
@@ -1124,8 +1125,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('VIT +2', 'bonus bVit,2;'),
         ('Damage taken from Undead and Demon monsters -10%', 'bonus2 bSubRace,RC_Undead,10; '
          'bonus2 bSubRace,RC_Demon,10;'),
-        ('When hit, 3% chance of Barkskin for 6 seconds: DEF +10',
-         'autobonus2 "{ bonus bDef,10; }",30,6000,BF_WEAPON|BF_MAGIC;'),
+        ('When hit, 8% chance of Barkskin for 6 seconds: DEF +10',
+         'autobonus2 "{ bonus bDef,10; }",80,6000,BF_WEAPON|BF_MAGIC;'),
     ], [(5, 5, 10), (1, 150, 300), (20, 4, 7)], exclusive=True),
     Unique(61218, 'Lantern of the Lost', 2609, 26, [], 'Its light shows the way out, never the way in.', [
         ('INT +2', 'bonus bInt,2;'),
@@ -1269,7 +1270,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Undead and Insect monsters +10%',
          'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Insect,10;'),
         ('Kills have a 10% chance to unearth Iron Ore, Coal or Rough Elunium', None),
-        ('Attacks have an 8% chance to cast Hammer Fall Lv 3 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",3,80;'),
+        ('Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;'),
     ], [(3, 5, 10), (17, 15, 30), (18, 10, 20)],
         kill='if (rand(100) < 10) {\n\tsetarray .@ore, 1002, 1002, 1003, 1003, 757;\n'
              '\tmakeitem .@ore[rand(5)], 1, .@map$, .@x, .@y;\n}', exclusive=True),
@@ -1304,8 +1305,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('DEX +2, HIT +10', 'bonus bDex,2; bonus bHit,10;'),
         ('Damage against Brute, Plant and Insect monsters +10%',
          'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10; bonus2 bAddRace,RC_Insect,10;'),
-        ('Attacks have a 10% chance to make the target bleed, and a 10% chance to cast Decrease AGI Lv 3 on it',
-         'bonus2 bAddEff,Eff_Bleeding,1000; bonus3 bAutoSpell,"AL_DECAGI",3,200;'),
+        ('Attacks have a 10% chance to make the target bleed, and a 10% chance to cast Decrease AGI Lv 5 on it',
+         'bonus2 bAddEff,Eff_Bleeding,1000; bonus3 bAutoSpell,"AL_DECAGI",5,200;'),
         ("With Ulle's Cap: Double Strafe damage +15% and SP cost -2",
          'if (isequipped(61176)) { bonus2 bSkillAtk,"AC_DOUBLE",15; bonus2 bSkillUseSP,"AC_DOUBLE",2; }'),
     ], [(7, 5, 10), (18, 10, 20), (166, 5, 10)], exclusive=True, look=1718, stats={'Attack': 55}),
@@ -1577,7 +1578,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
         ('Immune to Blind', 'bonus2 bResEff,Eff_Blind,10000;'),
         ('Fire magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Fire,10;'),
-        ('Max HP +9%', 'bonus bMaxHPrate,9;'),
+        ('MATK +8%', 'bonus bMatkRate,8;'),
         ('When hit, 10% chance to flash and blind the attacker',
          'bonus2 bAddEffWhenHit,Eff_Blind,1000;'),
         ('Magic attacks have an 8% chance to glow for 5 seconds: SP cost -25%',
@@ -2818,9 +2819,9 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Healing skills +10%', 'bonus bHealPower,10;'),
         ('Resistance to Blind and Curse +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Curse,3000;'),
         ('MATK +12%', 'bonus bMatkRate,12;'),
-        ('Spells have an 8% chance to chant for 5 seconds: healing skills +15% and cast time -10%',
-         'autobonus "{ bonus bHealPower,15; bonus bCastrate,-10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGNIFICAT; '
-         '}";'),
+        ('Heal has an 8% chance to chant for 5 seconds: healing skills +15% and cast time -10%',
+         'autobonus3 "{ bonus bHealPower,15; bonus bCastrate,-10; }",80,5000,"AL_HEAL","{ specialeffect2 '
+         'EF_MAGNIFICAT; }";'),
     ], [(6, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
     Unique(61410, "Penitent's Hair Shirt", 2323, 80, [], 'It itches, and its wearer is glad of it.', [
         ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
@@ -3059,7 +3060,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61435, 'Thunderbeak Fiddle', 1901, 88, [], 'Every note ends in a crack of thunder.', [
         ('DEX +2, INT +2', 'bonus bDex,2; bonus bInt,2;'),
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
-        ('Attacks have a 10% chance to cast Lightning Bolt Lv 5 on the target',
+        ('Attacks have a 20% chance to cast Lightning Bolt Lv 5 on the target',
          'bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",5,200;'),
         ('ATK +15%', 'bonus bAtkRate,15;'),
     ], [(7, 12, 24), (17, 60, 120), (6, 12, 24)], exclusive=True, stats={'Attack': 150}),
@@ -3363,9 +3364,9 @@ for (.@i = 0; .@i < .@n; .@i++)
 }'''),
     Unique(61193, 'Tinderbox Pouch', 2611, 12, [], 'Whatever falls near it tends to catch.', [
         ('ATK +2% and MATK +2%', 'bonus bAtkRate,2; bonus bMatkRate,2;'),
-        ('Kills have a 15% chance to set the corpse alight, casting Fire Ball Lv 3 on up to 3 monsters nearby', None),
+        ('Kills have a 15% chance to set the corpse alight, casting Fire Ball Lv 5 on up to 3 monsters nearby', None),
     ], [(8, 5, 10), (24, 4, 8), (244, 20, 30)],
-        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 3, .@x, .@y, 3, 3, killedgid;',
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 3, 3, killedgid;',
         look=2627),
     Unique(61194, 'Heirloom Signet', 2611, 22, [], 'Every hand that wore it left it a little heavier.', [
         ('All stats +1 for every 20 Legacy levels (up to +5)', 'bonus bAllStats,min(5, #LegacyLv / 20);'),
@@ -3379,8 +3380,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(7, 5, 10), (18, 10, 20), (244, 20, 30)]),
     Unique(61196, 'Wardstone Ring', 2613, 35, [], 'The stone is cold, and the cold keeps things out.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
-        ('When hit, 5% chance to cast Kyrie Eleison Lv 5 on yourself',
-         'bonus5 bAutoSpellWhenHit,"PR_KYRIE",5,50,BF_WEAPON|BF_MAGIC,0;'),
+        ('When hit, 8% chance to cast Kyrie Eleison Lv 5 on yourself',
+         'bonus5 bAutoSpellWhenHit,"PR_KYRIE",5,80,BF_WEAPON|BF_MAGIC,0;'),
     ], [(5, 7, 14), (9, 7, 14), (21, 6, 9)]),
     Unique(61197, "Soulbinder's Shroud", 2501, 42, [], 'What dies near it does not get to leave.', [
         ('MDEF +3', 'bonus bMdef,3;'),
@@ -3461,11 +3462,10 @@ OnBreakFree:
 	showscript "Break free!", getcharid(3);
 	end;''', look=2218),
     Unique(61203, "Trophy Hunter's Crest", 2220, 72, [], 'It hungers for one kind of head at a time.', [
-        ('ATK +3% and MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+        ('ATK +7% and MATK +7%', 'bonus bAtkRate,7; bonus bMatkRate,7;'),
         ('Each kill of the same race in a row gives +2% damage against that race (up to +20%); killing another race '
          'starts over',
          'bonus2 bAddRace,@trophyrace,2*@trophy; bonus2 bMagicAddRace,@trophyrace,2*@trophy;'),
-        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
     ], [(3, 12, 24), (6, 12, 24), (244, 40, 60)],
         kill='''.@race = getmonsterinfo(killedrid, MOB_RACE);
 .@n = .@race == @trophyrace ? min(10, @trophy + 1) : 1;
@@ -3513,8 +3513,8 @@ if (.@race != @trophyrace || .@n != @trophy) {
         ('ATK +5% and MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
         ("Ignores 15% of monsters' DEF and MDEF",
          'bonus2 bIgnoreDefRaceRate,RC_All,15; bonus2 bIgnoreMdefRaceRate,RC_All,15;'),
-        ("Attacks and spells have a 3% chance to give Rend for 5 seconds: ignore all of monsters' DEF and MDEF",
-         'autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,100; bonus2 bIgnoreMdefRaceRate,RC_All,100; }",30,5000,'
+        ("Attacks and spells have an 8% chance to give Rend for 5 seconds: ignore all of monsters' DEF and MDEF",
+         'autobonus "{ bonus2 bIgnoreDefRaceRate,RC_All,100; bonus2 bIgnoreMdefRaceRate,RC_All,100; }",80,5000,'
          'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";'),
     ], [(13, 11, 22), (14, 11, 22), (7, 12, 24)]),
     Unique(61208, "Ascendant's Laurel", 2220, 95, [], 'Worn by those who have nothing left to prove, and prove it.', [
@@ -3709,8 +3709,8 @@ SETS = [
              'bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20;')],
         3: [('Max HP +15%, ATK +10%', 'bonus bMaxHPrate,15; bonus bAtkRate,10;')],
         4: [("Can't be knocked back", 'bonus bNoKnockback;'),
-            ('When hit, 5% chance to cast Bowling Bash Lv 10 at the attacker',
-             'bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,50,BF_WEAPON|BF_MAGIC,1;'),
+            ('When hit, 8% chance to cast Bowling Bash Lv 10 at the attacker',
+             'bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1;'),
             ('Kills have a 25% chance to cast Magnum Break Lv 10', None)],
     }, kill='''if (rand(100) < 25)
 	uniquecast "SM_MAGNUM", 10, getcharid(3);'''),

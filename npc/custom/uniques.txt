@@ -154,7 +154,7 @@ OnNPCKillEvent:
 	if (isequipped(61078) && rand(100) < 15) {
 		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 5);
 		if (.@target)
-			uniquecast "WZ_METEOR", 3, .@target;
+			uniquecast "WZ_METEOR", 5, .@target;
 	}
 	// Ruinous Claymore
 	if (isequipped(61036))
@@ -363,7 +363,7 @@ OnNPCKillEvent:
 	// Jack's Grin
 	if (isequipped(61213)) {
 		if (rand(100) < 10)
-			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 3, .@x, .@y, 5, 3, killedgid;
+			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 5, .@x, .@y, 5, 3, killedgid;
 	}
 	// Ghost Wolf Treads
 	if (isequipped(61214)) {
@@ -580,7 +580,7 @@ OnNPCKillEvent:
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 15)
-			callfunc "F_UniqueAreaCast", "MG_FIREBALL", 3, .@x, .@y, 3, 3, killedgid;
+			callfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 3, 3, killedgid;
 	}
 	// Soulbinder's Shroud
 	if (isequipped(61197)) {
@@ -758,7 +758,7 @@ OnRibbonDance:
 	getmapxy(.@map$, .@x, .@y);
 	.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 9);
 	if (.@target)
-		uniquecast "DC_THROWARROW", max(3, getskilllv("DC_THROWARROW")), .@target;
+		uniquecast "DC_THROWARROW", max(5, getskilllv("DC_THROWARROW")), .@target;
 	addtimer 2000, "Uniques::OnRibbonDance";
 	end;
 
@@ -1606,7 +1606,7 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		getmapxy(.@map$, .@x, .@y);
-		uniquecastpos "SA_DELUGE", 3, .@x, .@y;
+		uniquecastpos "SA_DELUGE", 5, .@x, .@y;
 		break;
 	case 61124:	// Sapper's Belt
 		if (@uniquecast)
@@ -1616,7 +1616,7 @@ function	script	F_UniqueEvent	{
 			.@mx = @skillx + rand(-2, 2);
 			.@my = @skilly + rand(-2, 2);
 			if (checkcell(.@map$, .@mx, .@my, cell_chkpass))
-				uniquecastpos "HT_LANDMINE", max(3, getskilllv("HT_LANDMINE")), .@mx, .@my;
+				uniquecastpos "HT_LANDMINE", max(5, getskilllv("HT_LANDMINE")), .@mx, .@my;
 		}
 		break;
 	case 61125:	// Phantom Quiver
@@ -1672,7 +1672,7 @@ function	script	F_UniqueEvent	{
 		getmapxy(.@map$, .@x, .@y);
 		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 3);
 		if (.@target)
-			uniquecast "CR_SHIELDBOOMERANG", max(3, getskilllv("CR_SHIELDBOOMERANG")), .@target;
+			uniquecast "CR_SHIELDBOOMERANG", max(5, getskilllv("CR_SHIELDBOOMERANG")), .@target;
 		break;
 	case 61132:	// Zealot's Partizan
 		if (@uniquecast)
@@ -1719,9 +1719,9 @@ function	script	F_UniqueEvent	{
 			break;
 		if (!getstatus(SC_AUTOSPELL))
 			break;
-		uniquecast "MG_FIREBOLT", 3;
-		uniquecast "MG_COLDBOLT", 3;
-		uniquecast "MG_LIGHTNINGBOLT", 3;
+		uniquecast "MG_FIREBOLT", 5;
+		uniquecast "MG_COLDBOLT", 5;
+		uniquecast "MG_LIGHTNINGBOLT", 5;
 		break;
 	case 61138:	// Elemental Crucible
 		if (@uniquecast)
@@ -1827,7 +1827,7 @@ function	script	F_UniqueEvent	{
 	case 61151:	// Talonmaster's Glove
 		if (@uniquecast)
 			break;
-		uniquecast "SN_FALCONASSAULT", max(3, getskilllv("SN_FALCONASSAULT")), @skilltarget;
+		uniquecast "SN_FALCONASSAULT", max(5, getskilllv("SN_FALCONASSAULT")), @skilltarget;
 		break;
 	case 61152:	// Juggernaut's Axe
 		if (@uniquecast)
@@ -1899,7 +1899,7 @@ function	script	F_UniqueEvent	{
 	case 61161:	// Stormstep Boots
 		if (@uniquecast)
 			break;
-		uniquecast "TK_TURNKICK", max(3, getskilllv("TK_TURNKICK")), @skilltarget;
+		uniquecast "TK_TURNKICK", max(5, getskilllv("TK_TURNKICK")), @skilltarget;
 		break;
 	case 61162:	// Riposte Sash
 		if (@uniquecast)
@@ -1907,7 +1907,7 @@ function	script	F_UniqueEvent	{
 		getmapxy(.@map$, .@x, .@y);
 		.@target = callfunc("F_UniqueNearbyEnemy", .@map$, .@x, .@y, 2);
 		if (.@target)
-			uniquecast "TK_COUNTER", max(3, getskilllv("TK_COUNTER")), .@target;
+			uniquecast "TK_COUNTER", max(5, getskilllv("TK_COUNTER")), .@target;
 		break;
 	case 61164:	// Spiritbinder's Rod
 		if (@uniquecast)

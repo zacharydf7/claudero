@@ -183,6 +183,49 @@ class TierCeilingTests(unittest.TestCase):
         self.assertEqual(short, [], 'raise these rolls to their tier\'s drop range')
 
 
+class ProcFloorTests(unittest.TestCase):
+    # Gambler's Brim's four 3% rolls are one 12% gamble with a penalty among them; the Apprentice's Regalia is a level-1
+    # set, so its Soul Strike stays low.
+    EXCEPTIONS = {61011, 62025, 62026, 62027}
+    # Procs that come from base items' scripts, which every unique keeps as they are.
+    BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50'}
+    # Autospells on arrow attacks fire at half their rate (src/map/skill.cpp), so these weapons need twice the floor.
+    ARROW_WEAPONS = {'Bow', 'Revolver', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
+
+    def test_uniques_should_meet_proc_floor_when_built(self):
+        root = Path(__file__).resolve().parent.parent
+        skill_db = (root / 'db' / 'pre-re' / 'skill_db.yml').read_text(encoding='utf-8')
+        max_level = {name: int(level) for name, level in
+                     re.findall(r'\n    Name: (\w+)\n(?:    .*\n)*?    MaxLevel: (\d+)', skill_db)}
+        item_db = (root / 'db' / 'import' / 'item_db.yml').read_text(encoding='utf-8')
+        low = []
+        for entry in item_db.split('\n  - Id: ')[1:]:
+            item_id = int(re.match(r'\d+', entry).group())
+            if not 61000 <= item_id <= 62999 or item_id in self.EXCEPTIONS:
+                continue
+            sub_type = re.search(r'\n    SubType: (\w+)', entry)
+            arrows = sub_type is not None and sub_type.group(1) in self.ARROW_WEAPONS
+            # Only plain on-attack autospells are halved on arrow attacks; when-hit and on-skill ones aren't.
+            autospells = re.findall(r'bAutoSpell(WhenHit|OnSkill,"\w+")?,"(\w+)",(\d+),(\d+)', entry)
+            for kind, skill, level, rate in autospells:
+                floor = 160 if arrows and not kind else 80
+                if int(rate) < floor or int(level) < min(5, max_level[skill]):
+                    low.append('%d: %s Lv %s at %s' % (item_id, skill, level, rate))
+            low += ['%d: %s at %s' % (item_id, effect, rate)
+                    for effect, rate in re.findall(r'bAddEff(?:WhenHit)?,(Eff_\w+),(\d+)', entry) if int(rate) < 800]
+            low += ['%d: autobonus at %s' % (item_id, rate)
+                    for rate in re.findall(r'autobonus[23]? "\{.*?\}",(\d+),', entry) if int(rate) < 80]
+            low += ['%d: HP vanish at %s' % (item_id, rate)
+                    for rate in re.findall(r'bHPVanishRate,(\d+),', entry) if int(rate) < 80]
+        # Kill and skill effects cast through script commands with the level written out.
+        events = (root / 'npc' / 'custom' / 'uniques.txt').read_text(encoding='utf-8')
+        low += ['uniques.txt: %s Lv %s' % (skill, level) for skill, level in
+                re.findall(r'(?:uniquecast(?:pos)? |"F_UniqueAreaCast", )"(\w+)", (\d+)\b', events)
+                if int(level) < min(5, max_level[skill])]
+
+        self.assertEqual([proc for proc in low if proc not in self.BASE_PROCS], [], 'raise these procs to 8% and Lv 5')
+
+
 class ConstantsTests(unittest.TestCase):
     def test_spec_should_use_only_exported_constants_when_built(self):
         # The script engine reads an unknown word as a variable worth 0, so a misspelled constant loads without an
