@@ -20549,6 +20549,12 @@ BUILDIN_FUNC(uniquecast)
 	t_tick tick = gettick();
 	casting = true;
 	sd->state.autocast = 1;
+	// Cast as an item skill is, so it costs nothing: no Red Gemstone for Stone Curse, no bottles for Acid Demonstration.
+	int16 skillitem = sd->skillitem, skillitemlv = sd->skillitemlv;
+	bool keep_requirement = sd->skillitem_keep_requirement;
+	sd->skillitem = skill_id;
+	sd->skillitemlv = skill_lv;
+	sd->skillitem_keep_requirement = false;
 	// The uniques' on-skill effects (npc/custom/uniques.txt) read this to leave their own casts alone.
 	pc_setreg(sd, add_str("@uniquecast"), 1);
 #ifndef RENEWAL
@@ -20566,6 +20572,9 @@ BUILDIN_FUNC(uniquecast)
 			break;
 	}
 	sd->state.autocast = 0;
+	sd->skillitem = skillitem;
+	sd->skillitemlv = skillitemlv;
+	sd->skillitem_keep_requirement = keep_requirement;
 	pc_setreg(sd, add_str("@uniquecast"), 0);
 	casting = false;
 	return SCRIPT_CMD_SUCCESS;

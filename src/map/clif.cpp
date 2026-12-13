@@ -6007,6 +6007,10 @@ void clif_skill_fail( const map_session_data& sd, uint16 skill_id, enum useskill
 	if(cause==USESKILL_FAIL_SKILLINTERVAL && !sd.state.showdelay)
 		return; //Disable delay failed messages
 
+	// The player didn't cast an item's or a unique's proc, so it failing to stun, freeze or poison isn't news to them.
+	if(sd.state.autocast)
+		return;
+
 	if(skill_id == RG_SNATCHER && battle_config.display_skill_fail&4)
 		return;
 

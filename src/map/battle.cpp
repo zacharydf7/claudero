@@ -384,6 +384,7 @@ struct delay_damage {
 	enum bl_type src_type;
 	bool isspdamage;
 	bool is_norm_attacked;
+	bool autocast; // dealt by an item's or a unique's proc (state.autocast)
 };
 
 TIMER_FUNC(battle_delay_damage_sub){
@@ -398,8 +399,16 @@ TIMER_FUNC(battle_delay_damage_sub){
 				(target->type != BL_PC || ((TBL_PC*)target)->invincible_timer == INVALID_TIMER) &&
 				check_distance_bl(src, target, dat->distance) ) //Check to see if you haven't teleported. [Skotlex]
 			{
+				// The proc's autocast state is back for the hit, as it is when damage isn't delayed, so its failed
+				// status effects stay quiet (clif_skill_fail).
+				map_session_data* ssd = BL_CAST(BL_PC, src);
+				uint32 autocast = ssd != nullptr ? ssd->state.autocast : 0;
+				if (ssd != nullptr && dat->autocast)
+					ssd->state.autocast = 1;
 				//Deal damage
 				battle_damage(src, target, dat->damage, dat->div_, dat->skill_lv, dat->skill_id, dat->dmg_lv, dat->attack_type, dat->additional_effects, tick, dat->isspdamage, dat->is_norm_attacked);
+				if (ssd != nullptr)
+					ssd->state.autocast = autocast;
 			} else if( !src && dat->skill_id == CR_REFLECTSHIELD ) { // it was monster reflected damage, and the monster died, we pass the damage to the character as expected
 				battle_fix_damage(target, target, dat->damage, dat->div_, dat->skill_id);
 			}
@@ -487,6 +496,7 @@ int32 battle_delay_damage(t_tick tick, int32 amotion, block_list *src, block_lis
 	dat->src_type = src->type;
 	dat->isspdamage = isspdamage;
 	dat->is_norm_attacked = is_norm_attacked;
+	dat->autocast = src->type == BL_PC && ((TBL_PC*)src)->state.autocast;
 
 	if( src->type == BL_PC )
 		((TBL_PC*)src)->delayed_damage++;
