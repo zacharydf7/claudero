@@ -43,14 +43,14 @@ function	script	F_CampMeal	{
 	// select hides an empty option but still counts it, so an earlier cook leaves out a later act's dishes without
 	// renumbering the rest. .@from is the act each dish first appears in.
 	setarray .@from, 1, 1, 1, 2, 3, 4, 5, 1;
+	// Menu options don't wrap, so each stays short; the cook gives the full effect once a dish is picked.
 	.@meal = select("Hearty stew (+" + .@stat + " to every stat):Warding broth (" + .@res
-		+ "% less damage from every element):Camp feast (+" + .@feast + "% experience and drops)"
-		+ ":" + (.@act >= .@from[3] ? "Scout's platter (+" + .@hit + " HIT, +" + .@flee + " FLEE, +" + .@crit
+		+ "% less elemental damage):Camp feast (+" + .@feast + "% experience and drops)"
+		+ ":" + (.@act >= .@from[3] ? "Scout's platter (+" + .@hit + " HIT/+" + .@flee + " FLEE/+" + .@crit
 			+ " CRIT)" : "")
 		+ ":" + (.@act >= .@from[4] ? "Warlord's roast (+" + .@atk + " ATK and MATK)" : "")
-		+ ":" + (.@act >= .@from[5] ? "Iron porridge (+" + .@maxhp + "% Max HP and SP, +" + .@regen
-			+ "% HP and SP recovery)" : "")
-		+ ":" + (.@act >= .@from[6] ? "Healer's broth (+" + .@heal + "% healing from potions and skills)" : "")
+		+ ":" + (.@act >= .@from[5] ? "Iron porridge (+" + .@maxhp + "% Max HP and SP)" : "")
+		+ ":" + (.@act >= .@from[6] ? "Healer's broth (+" + .@heal + "% healing received)" : "")
 		+ ":Never mind");
 	// A hidden dish can still be picked by a tampered client, so check its act here too.
 	if (.@act < .@from[.@meal - 1])
@@ -63,11 +63,13 @@ function	script	F_CampMeal	{
 		.@nb = 0;
 		setarray .@sc, SC_STRFOOD, SC_AGIFOOD, SC_VITFOOD, SC_INTFOOD, SC_DEXFOOD, SC_LUKFOOD;
 		setarray .@val, .@stat, .@stat, .@stat, .@stat, .@stat, .@stat;
+		.@effect$ = "+" + .@stat + " to every stat";
 		break;
 	case 2:
 		.@na = 0;
 		setarray .@sc, SC_CAMP_WARD;
 		setarray .@val, .@res;
+		.@effect$ = .@res + "% less damage from every element";
 		break;
 	case 3:
 		.@na = 10;
@@ -76,24 +78,29 @@ function	script	F_CampMeal	{
 		.@zeny = 10 * .@p;
 		setarray .@sc, SC_CAMP_EXP, SC_CAMP_DROP;
 		setarray .@val, .@feast, .@feast;
+		.@effect$ = "+" + .@feast + "% experience and drops";
 		break;
 	case 4:
 		setarray .@sc, SC_HITFOOD, SC_FLEEFOOD, SC_CRIFOOD;
 		setarray .@val, .@hit, .@flee, .@crit;
+		.@effect$ = "+" + .@hit + " HIT, +" + .@flee + " FLEE and +" + .@crit + " CRIT";
 		break;
 	case 5:
 		setarray .@sc, SC_ATKPOTION, SC_MATKPOTION;
 		setarray .@val, .@atk, .@atk;
+		.@effect$ = "+" + .@atk + " ATK and MATK";
 		break;
 	case 6:
 		setarray .@sc, SC_INCREASE_MAXHP, SC_INCREASE_MAXSP;
 		setarray .@val, .@maxhp, .@maxhp;
 		setarray .@val2, .@regen, .@regen;
+		.@effect$ = "+" + .@maxhp + "% Max HP and SP, and +" + .@regen + "% HP and SP recovery";
 		break;
 	case 7:
 		.@zeny = 2 * .@p;
 		setarray .@sc, SC_INCHEALRATE;
 		setarray .@val, .@heal;
+		.@effect$ = "+" + .@heal + "% healing from potions and skills";
 		break;
 	default:
 		close;
@@ -108,7 +115,7 @@ function	script	F_CampMeal	{
 	}
 
 	mes "[Camp Cook]";
-	mes "That takes:";
+	mes "That gives " + .@effect$ + " for an hour. It takes:";
 	if (.@na)
 		mes "- " + .@na + " " + getitemname(.@a) + " (you have " + F_Have(.@a) + ")";
 	if (.@nb)
