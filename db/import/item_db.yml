@@ -2393,7 +2393,8 @@ Body:
     ArmorLevel: 1
     View: 158
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
-  # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them.
+  # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
+  # pillar of light, a color no other crafting or refining item uses (#68).
   - Id: 60051
     AegisName: Rough_Tempering_Stone
     Name: Rough Tempering Stone
@@ -2457,6 +2458,7 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+      DropEffect: PURPLE_PILLAR
     Trade:
       NoSell: true
   # The Stolen Stash's quest item (npc/custom/act1_side.txt), dropped by Nutthieves only for players on the quest.
