@@ -50,13 +50,13 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFHealer^000000, by the fire: free healing.";
 			mes "^0000FFJob Master^000000, just north of the fire: changes your job when you're ready.";
 			mes "^0000FFKafra^000000, west of the fire: storage.";
+			mes "^0000FFHire Master^000000, west of the fire: rents Peco Pecos, falcons and pushcarts, and hires " +
+				"out a Guardian, Hunter or Cleric for 30 minutes.";
 			mes "^0000FFTool Dealer^000000, west of the fire: potions, wings and Magnifiers.";
 			mes "^0000FFGambler^000000, southwest: a gamble on rare gear for Marks or zeny.";
 			mes "^0000FFArtisan^000000, east of the fire: every gear job, from crafting with shards to refining, " +
 				"salvaging, card fusion and trading shards for Marks.";
 			mes "^0000FFHatter^000000, beside the Artisan: sews hats from monster drops and makes costumes of them.";
-			mes "^0000FFMercenary Captain^000000, west of the fire by the Rental Master: hires out a Guardian, " +
-				"Hunter or Cleric for 30 minutes.";
 			next;
 			break;
 		case 3:

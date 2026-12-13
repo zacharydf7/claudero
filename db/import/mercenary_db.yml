@@ -58,8 +58,9 @@ Header:
   Type: MERCENARY_DB
   Version: 1
 
-# Custom (#61 on the request board): the Mercenary Captains (npc/custom/mercenaries.txt) hire these 30 out as three
-# roles of 10 tiers at their official levels. Each is strong for its level, on the power scale of npc/custom/power.txt:
+# Custom (#61 on the request board): the camp Hire Masters (F_Mercenary in npc/custom/mercenaries.txt) hire these 30 out
+# as three roles of 10 tiers at their official levels. Each is strong for its level, on the power scale of
+# npc/custom/power.txt:
 # - Hunters (archers) deal about 1.2 times the damage a second of a geared player their level, against the DEF
 #   typical of act-map monsters at that level, and have 1.5 times that player's HP.
 # - Guardians (lancers) have four times that player's HP, VIT equal to their level and DEF 30 + level / 2 (at most 80),

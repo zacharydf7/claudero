@@ -49,8 +49,8 @@ a3_camp,148,91,3	script	Shaman#a3	4_M_UMOLDMAN,{
 				"Master are up the east lane, and the Tool Dealer, Gambler and Camp Cook up the west lane. Both " +
 				"lanes lead to the square. The Artisan and Hatter are at its east end, and the Caravan Master, " +
 				"who can take you to the other camps, at its west end. The Mastery Keeper, Collector and the " +
-				"other keepers are up the lane north of the square, and the Mercenary Captain, near the Caravan " +
-				"Master, by the Rental Master, hires out mercenaries.";
+				"other keepers are up the lane north of the square, and the Hire Master, near the Caravan " +
+				"Master, rents mounts, falcons and carts, and hires out mercenaries.";
 			next;
 			break;
 		case 3:

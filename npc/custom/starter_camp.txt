@@ -1,9 +1,8 @@
 //===== Starter camp =========================================
 //= New characters start in Hunter's Rest (a1_camp, start_point_pre in char_conf.txt), the Act 1 camp (act1.txt),
-//= with everything they need in small groups around its fire, like a Diablo 2 town: this Kafra, Rental Master and
+//= with everything they need in small groups around its fire, like a Diablo 2 town: this Kafra, Hire Master and
 //= Tool Dealer to the west, the Healer (healer.txt) and Job Master (jobmaster.txt) by the fire, the Artisan
-//= (crafting.txt), who does every gear job, to the east, the Gambler (marks.txt) to the southwest, and the Mercenary
-//= Captain (mercenaries.txt) beside the Rental Master.
+//= (crafting.txt), who does every gear job, to the east, and the Gambler (marks.txt) to the southwest.
 //============================================================
 
 // F_AdventurerKit <item>: the starter kit's set bonus (db/import/item_db.yml), which only the first equipped piece in
@@ -51,10 +50,11 @@ a1_camp,54,136,6	script	Kafra Employee::kaf_a1_camp	112,{
 	callfunc "F_KafEnd",0,1,"at Hunter's Rest";
 }
 
-// Rents what each job can use: Peco Pecos for Knights and Crusaders at the prices of Prontera's two breeders, falcons
-// for Hunters at the Hunter Guild's price (npc/merchants/renters.txt), and pushcarts at the camp Kafra's price.
-a1_camp,48,140,5	script	Rental Master#camp	105,{
-	mes "[Rental Master]";
+// F_Rental: the Hire Master's rentals. It rents what each job can use: Peco Pecos for Knights and Crusaders at the
+// prices of Prontera's two breeders, falcons for Hunters at the Hunter Guild's price (npc/merchants/renters.txt), and
+// pushcarts at the camp Kafra's price.
+function	script	F_Rental	{
+	mes "[Hire Master]";
 	.@peco = Class < Job_Rune_Knight && (BaseJob == Job_Knight || BaseJob == Job_Crusader);
 	.@falcon = Class < Job_Rune_Knight && BaseJob == Job_Hunter;
 	.@cart = getskilllv("MC_PUSHCART") > 0;
@@ -71,7 +71,7 @@ a1_camp,48,140,5	script	Rental Master#camp	105,{
 	.@choice = select((.@peco ? "Peco Peco (" + .@peco_price + " zeny)" : "") + ":"
 		+ (.@falcon ? "Falcon (" + .@falcon_price + " zeny)" : "") + ":"
 		+ (.@cart ? "Pushcart (" + .@cart_price + " zeny)" : "") + ":Cancel");
-	mes "[Rental Master]";
+	mes "[Hire Master]";
 	switch (.@choice) {
 	case 1:
 		if (!getskilllv("KN_RIDING"))
@@ -113,6 +113,20 @@ a1_camp,48,140,5	script	Rental Master#camp	105,{
 		}
 		break;
 	}
+	close;
+}
+
+// Every camp's Hire Master rents mounts, falcons and pushcarts (F_Rental) and hires out mercenaries (F_Mercenary in
+// mercenaries.txt).
+a1_camp,48,140,5	script	Hire Master#camp	105,{
+	mes "[Hire Master]";
+	mes "Mounts, falcons, carts or a hired blade: I can find you any of them.";
+	next;
+	.@c = select("Rent a Peco Peco, falcon or pushcart:Hire a mercenary:Never mind");
+	if (.@c == 1)
+		callfunc "F_Rental";
+	if (.@c == 2)
+		callfunc "F_Mercenary";
 	close;
 }
 

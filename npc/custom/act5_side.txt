@@ -330,7 +330,7 @@ a5_fild02,330,220,4	duplicate(WaveEvent)	Signal Fire#a5	4_BONFIRE
 // Four golden feathers a valkyrie shed in her fall, in the Wyrm's Roost, Rimeholt and the Allfather's Temple, each
 // picked up once per character by walking over it (bits 0 to 3 of A5Feathers, the number after each feather's #).
 
-a5_camp,102,179,4	script	Featherwright	4_F_DESERT,{
+a5_camp,105,125,2	script	Featherwright	4_F_DESERT,{
 	mes "[Featherwright]";
 	switch (checkquest(95007)) {
 	case -1:

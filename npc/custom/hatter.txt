@@ -252,4 +252,4 @@ a1_camp,83,141,4	duplicate(Hatter)	Hatter#a1	2_M_DYEINGER
 a2_camp,346,204,4	duplicate(Hatter)	Hatter#a2	2_M_DYEINGER
 a3_camp,158,92,4	duplicate(Hatter)	Hatter#a3	2_M_DYEINGER
 a4_camp,204,201,4	duplicate(Hatter)	Hatter#a4	2_M_DYEINGER
-a5_camp,113,172,4	duplicate(Hatter)	Hatter#a5	2_M_DYEINGER
+a5_camp,105,129,2	duplicate(Hatter)	Hatter#a5	2_M_DYEINGER

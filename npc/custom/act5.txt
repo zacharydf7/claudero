@@ -253,9 +253,10 @@ a5_forge,141,129,4	duplicate(Waypoint)	Waypoint#411	1_JOURNEY_STONE_D,3,3
 a5_dun04,50,13,4	duplicate(Waypoint)	Waypoint#412	1_JOURNEY_STONE_D,3,3
 
 //===== Skyreach =============================================
-// Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups around the waypoint: the
-// Kafra, Healer and Job Master by it, the traders to the west, the crafters to the east, the keepers to the south and
-// the Caravan Master (act2.txt) to the northwest.
+// Every service Hunter's Rest has (starter_camp.txt and the files it names), in small groups: the Kafra, Healer and
+// Job Master by the waypoint; the keepers, then the traders across from the crafters, down both sides of the road south
+// through the square; and the Hire Master and the Caravan Master (act2.txt) at the square's south end, on the way out
+// to the field.
 
 a5_camp,92,166,5	script	Kafra Employee::kaf_a5_camp	112,{
 	cutin "kafra_06",2;
@@ -270,11 +271,11 @@ a5_camp,92,166,5	script	Kafra Employee::kaf_a5_camp	112,{
 	savepoint "a5_camp",100,157,1,1;
 	callfunc "F_KafEnd",0,1,"at Skyreach";
 }
-a5_camp,76,174,5	duplicate(Rental Master#camp)	Rental Master#a5	105
+a5_camp,88,118,6	duplicate(Hire Master#camp)	Hire Master#a5	105
 a5_camp,104,167,3	duplicate(Healer)	Healer#a5	909
 a5_camp,92,159,7	duplicate(Job Master)	Job Master#a5	123
-a5_camp,96,151,0	duplicate(Mastery Keeper)	Mastery Keeper#a5	4_M_SAGE_A
-a5_camp,100,151,0	duplicate(Collector)	Collector#a5	4_M_EINOLD
-a5_camp,86,160,6	duplicate(Gambler#camp)	Gambler#a5	4_M_ROGUE
-a5_camp,86,164,6	duplicate(Tool Dealer#camp)	Tool Dealer#a5	53
-a5_camp,81,171,5	duplicate(Caravan Master)	Caravan Master#a5	4_M_DESERT
+a5_camp,84,139,6	duplicate(Mastery Keeper)	Mastery Keeper#a5	4_M_SAGE_A
+a5_camp,105,143,2	duplicate(Collector)	Collector#a5	4_M_EINOLD
+a5_camp,84,125,6	duplicate(Gambler#camp)	Gambler#a5	4_M_ROGUE
+a5_camp,84,129,6	duplicate(Tool Dealer#camp)	Tool Dealer#a5	53
+a5_camp,104,118,2	duplicate(Caravan Master)	Caravan Master#a5	4_M_DESERT

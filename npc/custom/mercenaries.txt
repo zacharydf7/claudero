@@ -1,17 +1,18 @@
 //===== Mercenaries ==========================================
-//= Mercenaries (#61 on the request board). Each act's camp has a Mercenary Captain, beside the Rental Master, who hires
-//= out a Guardian, a Hunter or a Cleric for 30 minutes of play, for zeny priced by the act the hirer's level belongs
-//= to, the same at every camp. The 30 official mercenaries are the three roles' 10 tiers (db/import/mercenary_db.yml
-//= makes them strong for their level), and a hire gets the tier nearest the hirer's base level. Devotion can't reach a
-//= Crusader or anyone more than 10 levels from the Guardian, so the Captain turns those away from a Guardian before
-//= taking any zeny (the first Guardian tier is level 22, so this includes everyone under 12). The client's own
-//= mercenary AI follows its owner and fights. The Mercenary Support timer adds what the roles do for their owner: the
-//= Guardian keeps Devotion on them, taking their hits; the Cleric heals them under 70% HP, cures poison, blindness,
-//= silence and confusion, and keeps Blessing and Increase AGI up. One mercenary at a time; hiring again sends the last
-//= one home. Mercenaries aren't players, so instances (instances.txt counts players on the map) don't grow for them.
+//= Mercenaries (#61 on the request board). Each act's camp has a Hire Master (starter_camp.txt) who also hires out a
+//= Guardian, a Hunter or a Cleric for 30 minutes of play, for zeny priced by the act the hirer's level belongs to, the
+//= same at every camp. The 30 official mercenaries are the three roles' 10 tiers (db/import/mercenary_db.yml makes them
+//= strong for their level), and a hire gets the tier nearest the hirer's base level. Devotion can't reach a Crusader or
+//= anyone more than 10 levels from the Guardian, so the Hire Master turns those away from a Guardian before taking
+//= any zeny (the first Guardian tier is level 22, so this includes everyone under 12). The client's own mercenary AI
+//= follows its owner and fights. The Mercenary Support timer adds what the roles do for their owner: the Guardian keeps
+//= Devotion on them, taking their hits; the Cleric heals them under 70% HP, cures poison, blindness, silence and
+//= confusion, and keeps Blessing and Increase AGI up. One mercenary at a time; hiring again sends the last one home.
+//= Mercenaries aren't players, so instances (instances.txt counts players on the map) don't grow for them.
 //============================================================
 
--	script	Mercenary Captain	-1,{
+// F_Mercenary: the Hire Master's mercenary hire.
+function	script	F_Mercenary	{
 	// Priced by the act the hirer's level belongs to, so every camp charges the same.
 	setarray .@tops, 36, 56, 72, 86;	// each act's highest level
 	setarray .@prices, 2000, 8000, 20000, 40000, 70000;
@@ -25,7 +26,7 @@
 	setarray .@level0, 22, 34, 41, 55, 60, 72, 81, 90, 95, 99;
 	setarray .@level1, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99;
 	copyarray .@level2, .@level1, 10;
-	mes "[Mercenary Captain]";
+	mes "[Hire Master]";
 	mes "Need a blade at your side? Thirty minutes of work for " + callfunc("F_InsertComma", .@price) + " zeny.";
 	if (getmercinfo(0))
 		mes "^777777(Hiring again sends your current mercenary home.)^000000";
@@ -33,7 +34,7 @@
 	.@r = select("Guardian (takes the hits meant for you):Hunter (shoots what you fight):"
 		+ "Cleric (heals, cures and blesses you):How it works:"
 		+ (getmercinfo(0) ? "Dismiss my mercenary" : "") + ":Never mind") - 1;
-	mes "[Mercenary Captain]";
+	mes "[Hire Master]";
 	if (.@r == 3) {
 		mes "One at a time, matched to your level. The Guardian shields you with Devotion, taking your hits; the "
 			+ "Hunter fights at range; the Cleric heals you, cures poison, blindness, silence and confusion, and "
@@ -131,8 +132,3 @@ OnTick:
 	end;
 }
 
-a1_camp,45,137,5	duplicate(Mercenary Captain)	Mercenary Captain#a1	8W_SOLDIER
-a2_camp,349,203,5	duplicate(Mercenary Captain)	Mercenary Captain#a2	8W_SOLDIER
-a3_camp,109,96,5	duplicate(Mercenary Captain)	Mercenary Captain#a3	8W_SOLDIER
-a4_camp,193,174,5	duplicate(Mercenary Captain)	Mercenary Captain#a4	8W_SOLDIER
-a5_camp,73,171,5	duplicate(Mercenary Captain)	Mercenary Captain#a5	8W_SOLDIER
