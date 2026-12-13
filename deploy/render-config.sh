@@ -40,5 +40,7 @@ CONF
         echo "${prefix}_ip: db"
         echo "${prefix}_pw: $DB_PASSWORD"
     done
+    # Party members of any levels can share experience evenly (the default allows a gap of 15).
+    echo "party_share_level: 255"
 } > "$out/inter_conf.txt"
 chmod 600 "$out"/*.txt
