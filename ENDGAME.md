@@ -1,0 +1,927 @@
+# Endgame
+
+A design proposal for what comes after level 99, written from the endgame brainstorming brief (December 2026).
+Nothing here is built yet. It reviews what the server already has, takes a position on each idea in the brief
+(keep, change, merge, defer or drop), and ends with a phased roadmap and a first milestone. Names are placeholders
+unless they already exist in the game. Section 21 maps each of the brief's 24 questions to the section that answers
+it, and section 22 lists the decisions the owners still need to make.
+
+## 1. The short version
+
+- **Identity.** The endgame is a hunt the player chooses. A level 99 transcendent character picks a goal (an item, a
+  card, a boss, a depth, a record), the game says where to find it, and every run toward it also adds to progress
+  that never resets. It's built for one to three players: no raids, ladders, seasons, lockouts or chores.
+- **One engine, many modes.** Most of the brief's instance ideas are objectives and modifiers on one instance
+  framework, grown out of the act instances (instances.txt). Building a separate system for each mode would cost
+  more than two owners can keep up, and the modes would compete with each other.
+- **One device.** The Star Atlas in the Guild Hall already shows every map's stars. It becomes the map device that
+  opens Waystone runs on copies of the act maps and the Memory Rift maps.
+- **Paragon** gives each character its own levels past 99 (points on a five-path board), with a finite track of
+  points and endless milestone rewards after it. It's capped so gear stays the largest source of power.
+- **Honors** are new account-wide combat bonuses that work only on a level 99 transcendent character. The account
+  earns them through endgame feats, each character slots a few, and a small capped Renown bonus grows with the
+  number earned. They're data, built to be retuned often. The account bonuses we already have stay as they are.
+- **The Codex** gives each unique account-wide ranks fed by duplicate copies. It folds item awakening, superior
+  versions and the reliquary into one system, so a duplicate drop is never wasted.
+- **Fortune and the Ledger** replace dailies and weeklies: banked first-clear charges and one weekly track that any
+  endgame activity fills. Nothing expires in a single day.
+- **First milestone:** Paragon levels 1 to 50, the Star Atlas opening Waystone tiers 1 to 5 on about a dozen maps,
+  Fortune charges, power recommendations for each tier, and one guardian boss at tier 5.
+
+## 2. What we already have
+
+The server already has most of an endgame's parts. They just aren't yet tied to anything a level 99 character does.
+
+| Existing system | What it already does | Endgame role |
+|---|---|---|
+| Act instances (instances.txt) | Five private instances, four objectives, party scaling, a chest, daily bonus rolls, mini-map marks | The base of the instance framework: its objectives, chest and party scaling are reused, made general |
+| Memory Rifts (rifts.txt) | Copies of 291 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
+| Act maps | About 60 custom maps already in the client patch, each with its own uniques, cards and rare monster | Waystone maps whose own uniques come with them, which gives target farming from the start |
+| Map Stars (stars.txt) and the Star Atlas | Account stars per map, drop bonuses, chests and keys, hunting streaks | The map device, and the start of the farming specialization tree (the Atlas tree) |
+| Power (#45, #69), area_power.txt, @power | Attack and defense power for each character, a recommended power for each area | Recommendations for Waystone tiers, bosses and depths, used for advice and never as gates |
+| Elites and their modifiers (AFFIXES.md) | One to three modifiers with minions; Possessed elites in the Haunted Woods | Waystone and difficulty modifiers, and empowered MVPs |
+| Uniques, tiers, bad-luck protection | Four tiers of uniques, hand-written sources, own-power scoring | The main chase; the Codex builds on them |
+| Mythics (MYTHICS.md) | Two built, no drop source yet | The rarest drop, with pinnacle bosses as their source |
+| Crafting: shards, Essences, Catalysts | Add, reroll, corrupt and steer bonuses | Also craft Waystones; catalysts steer which monsters fill a run |
+| Legacy (legacy.txt) | Account level fed by every character, small bonuses past 100 | Takes Paragon levels as Legacy XP, so it stays the one account level |
+| Class mastery, Collections, Bestiary, Album, Guild Hall, Armory | Account bonuses at every level | Stay as they are; endgame feeds them new trophies, entries and records |
+| Card luck (mob.cpp) | Each missed card raises its chance up to three times | Already the safeguard against bad luck on cards, so card fragments aren't needed |
+| Expeditions and mercenaries (#61) | NPC crew on timed missions; three hireable mercenaries | Combat companions later, built from the crew |
+| Marks, Shard Dust, keys | Existing currencies | The endgame's currencies; no new currency is needed |
+| Portal | Board, updates, accounts | The interface the game client can't give us: item sources, records, history |
+
+The main gap is that a level 99 character has nothing left to grow: its EXP is thrown away, the act instances top
+out at Act 5's level, and nothing asks for a mythic's power. That gap is the starting point.
+
+## 3. Identity and the core loop
+
+### Identity
+
+ClaudeRO's endgame should feel like Diablo 2's endless hunt, with modern target farming and none of the MMO
+obligations. Three tests decide whether a feature fits:
+
+1. **Does it give a solo player a reason to log in today?** A feature that needs other players online, a market or
+   a schedule fails this test.
+2. **Does it point at a goal the player chose?** Random rewards are good, but the player should choose where to look
+   for them.
+3. **Does it reuse what's built?** RO's own maps, monsters, MVPs and cards, and the systems in section 2. New maps
+   and art are the most expensive thing we can make, and the client limits what new interface we can add.
+
+### The loop
+
+A session at 99 looks like this:
+
+1. **Pick a goal.** The player opens the portal's hunt planner or @endgame and picks a target. A unique, a card, a
+   boss, the next Waystone tier, the next guardian or a World Root depth.
+2. **Pick the activity that serves it.** Every target names one or two places where it's most likely, such as a
+   map's Waystone, a Sanctum sigil, a monster family steered with a catalyst, or a depth milestone.
+3. **Run it.** Every run pays four things at once: Paragon XP, Ledger points, materials and drops (gear, cards,
+   Waystones and sigil fragments). A run that misses the target has still moved the player forward.
+4. **Spend.** At the Artisan, the Codex, the Paragon board and the Atlas tree, the run's materials and points turn
+   into lasting progress.
+5. **Notice something new.** A rare encounter, an Omen this week, an Ancient unique, a Gilded Poring with a vault, a
+   new honor within reach. These give tomorrow's goal.
+
+Every reward feeds at least two loops: a Waystone run gives Paragon XP (character), Ledger points (week), Map Star
+progress (account), materials (Artisan) and more Waystones (the device itself).
+
+## 4. Character power after 99
+
+### Paragon rather than a higher level cap
+
+The engine allows a level cap up to 275 for each job (MAX_LEVEL is 275 in src/map/map.hpp), so a raised cap for
+transcendent jobs is possible. It's the wrong choice:
+
+- Stats stop at 99 (max_trans_parameter), so levels past 99 would hand out stat points that can't be spent unless
+  that cap goes up too, which breaks every pre-renewal formula balanced around 99.
+- Every monster tops out at level 99 (db/import/mob_db.yml), and the area powers, gear tiers and unique tiers are
+  set by level. A higher cap would mean a new band of monster levels and a rework of the level penalty.
+- It splits the game into "99" and "true max", and the act content stops being the place a player finishes.
+
+Paragon keeps 99 as the end of the familiar game and starts a separate track on top of it.
+
+### Who it's for
+
+A character gets Paragon at base level 99 on a transcendent class. Gunslinger, Ninja, Super Novice, Taekwon, Star
+Gladiator and Soul Linker can't be reborn, so for them base 99 at the highest job level counts, as it already does
+for class mastery's rank 3. Without that, six classes would have no endgame.
+
+### Paragon XP
+
+- **From EXP.** At base 99 the engine discards base EXP. A small change in pc_gainexp sends it to a character
+  variable instead, so every kill keeps paying. The map's EXP rates, the Legacy party bonus and EXP bonuses all apply
+  to it.
+- **From completions.** Waystone, Sanctum, World Root and Proving Hall completions add flat Paragon XP scaled by
+  tier, so running content beats just standing on a field.
+- **Rested Paragon XP.** Time offline banks one Paragon level's worth for each 8 hours, up to three levels. Banked XP
+  doubles kill Paragon XP until it's used up. This is the brief's catch-up for weekend players, and it costs nothing
+  to anyone who plays daily.
+- **Alt catch-up (Paragon wake).** A character below half the account's highest Paragon level earns 50% more. Alts
+  reach the middle of the board quickly, but no character gets points it didn't earn.
+- **Pace.** Measured in hours of normal endgame play rather than raw EXP: about 30 hours to level 50, about 180 to
+  150 and about 380 to 200. Each level costs a fixed fraction of the transcendent 98-to-99 requirement, rising with
+  the level. The exact curve is tuned against real clear times.
+
+### The board
+
+An RO client can't draw a talent tree, so the board has to work in NPC menus and on the portal. Five paths, each 50
+points deep:
+
+- **Might:** physical attack, STR, size damage, critical damage.
+- **Sorcery:** magic attack, INT, cast time, elemental magic damage.
+- **Precision:** HIT, critical chance, ranged damage, DEX, ASPD.
+- **Bulwark:** Max HP, DEF and MDEF, damage taken from races and elements, status resistance.
+- **Flow:** SP, SP cost, after-cast delay, regen, movement speed, potion healing.
+
+Each point is a small fixed step (+1 to a stat, +1% to a damage type, and so on), applied in OnPCStatCalcEvent the
+way class mastery applies its bonuses. There are 250 points of nodes and at most 200 points to spend, so no
+character takes everything.
+
+**Keystones.** Spending 10, 25 and 50 points in a path offers a keystone choice in that path, such as "critical hits
+restore 1% SP" or "your Kyrie Eleison also blocks magic". A character can hold three keystones in all, from any
+path, which keeps them a decision.
+
+**Class keystones.** At Paragon 100 and 150 the character chooses one class keystone from two or three made for its
+class. This is where the brief's ascendancies go (section 12). A Champion picks Spirit Sage, Godhand or War Monk as
+a single defining passive, not as a second tree.
+
+**Respec** is free for the first five times on a character, then costs Marks that grow a little each time, with the
+count reset weekly. Changing strategy should always be cheap.
+
+### After 200
+
+Past 200, levels keep coming, but they give no more points. Each one pays a Paragon cache (materials, Shard Dust and
+a chance at a sigil fragment), Legacy XP, and every 25 levels a title tier shown in @paragon and on the portal. That's
+the brief's "finite track followed by smaller repeatable bonuses", with the repeating part kept to materials and
+recognition rather than power. Infinite power with diminishing returns still adds up, and it rewards hours played
+over good play. A finite track doesn't.
+
+### Account link
+
+Paragon stays per character, so each new character has its own climb. It connects to the account in three ways:
+each Paragon level pays Legacy XP, Paragon wake speeds up alts, and some Honors (section 5) need several characters
+at a Paragon level.
+
+### Power budget
+
+- **All 200 points** should add about as much attack and defense power as one Tier 4 unique, and never more than a
+  quarter of a pinnacle-ready character's power. The power pipeline (deploy/power) can check that.
+- **Bonuses that add.** Paragon bonuses use bonus types that add within their category (bAtkRate, bMatkRate,
+  bMaxHPrate) rather than new multiplying layers. Each multiplying layer pushes damage toward the limits in section
+  20.
+
+### Character power level
+
+The brief's Character Power Level mostly exists already: attack and defense power (#45, #69), the recommended power
+for each area and @power. The plan is to extend it rather than replace it:
+
+- **Keep two numbers.** The later acts' rifts already need far more defense than attack. A single number would hide
+  why a character dies, while two numbers tell the player what to fix.
+- **Count everything.** Paragon, Honors, the Codex and the account bonuses (mastery, album, hall) count in the power
+  score, so the recommendations stay right as those grow.
+- **Recommend; never gate.** Every Waystone tier, Sanctum boss, guardian and World Root depth shows a recommended
+  attack and defense power, and the entrance NPC says plainly if the character is far below it ("Your defense is
+  well below what tier 4 expects"). Nothing is locked by power.
+- **No scaling to power.** Monster strength doesn't follow the character's power (section 6). The one exception is
+  the Proving Hall's ease setting.
+- **Record it.** Each character's power is saved once a day, and the portal draws its history. It's cheap to build,
+  and it shows the progress the endgame is about.
+
+## 5. Account-wide power
+
+### What stays as it is
+
+Legacy, class mastery, Collections, the Bestiary, the album, the Guild Hall, Map Stars and the Armory already give
+every character on the account bonuses at every level, as DESIGN.md intends ("the rewards add to play rather than
+gate it"). Moving those behind level 99 now would take power away from characters players already have, so they
+stay as they are. New account combat power, though, should all go to the gated layer below.
+
+### Honors
+
+An Honor is a named account-wide bonus earned by an endgame feat. It works only on a character that has Paragon
+(base 99 on a transcendent class, or the equivalent above).
+
+- **Sources.** Each guardian killed; each pinnacle boss; Waystone tier 5, 10 and 15 cleared; World Root depths 25,
+  50, 100 and 150; the Proving Hall's 20th and 40th waves; every MVP slain in the Sanctum; 50 and 100 Codex entries
+  at rank 5; three and six characters at Paragon 100; and class Honors for the first guardian killed with each
+  transcendent class. The class Honors are the brief's "endgame content on different classes", and they make a new
+  99 exciting in a concrete way.
+- **Slots.** A character slots three Honors, four at 15 earned and five at 30. It swaps them for free at the Honor
+  Keeper (or a portal page that sets a variable the game reads). Choosing bounds the stacking. That's the brief's
+  "selectable system", and it turns account progress into build choices ("my Champion slots the Demon-slayer Honor
+  for the Baphomet pair").
+- **Values.** Each Honor is a small, specific bonus of about 3 to 5% on one thing, often aimed at something (damage
+  to Demons, resistance to Water, Max HP, cast time, Item Find in Waystones). Five slotted Honors should add up to
+  about half of full Paragon.
+- **Renown.** Every Honor earned also counts toward Renown, a small bonus that's always on for characters with
+  Paragon: +1% damage and Max HP for every 10 Honors, up to +5%. An Honor the character hasn't slotted still adds
+  a little, so every feat pays something.
+- **Conveniences** apply to every character at any level, because they don't make leveling trivial: storage tabs, a
+  cheaper Kafra teleport, a bigger Fortune bank, faster Expedition missions, a free daily Waystone of the highest
+  tier cleared. Each pinnacle boss gives a convenience Honor alongside its combat Honor.
+
+### Built to be retuned
+
+Honors will need tuning for as long as the endgame grows, so changing one should be a data edit, not a code change:
+
+- **One table.** Every Honor is one entry in a single data file, in the style of deploy/uniques/spec.py: its ID,
+  name, description, the feat that earns it, its kind (combat or convenience) and its bonus script. A build step
+  writes the game script and the portal's list from it, so the NPC, @honors and the portal never disagree.
+- **Settings in one place.** Slot counts and the Honors needed for each extra slot, Renown's step and cap, and the
+  combat budget are named settings at the top of that file.
+- **Earned by ID.** An account stores which Honors it has earned by ID, never their bonuses. Changing an Honor's
+  value, name or text changes it for everyone at the next restart, and nobody loses one they've earned.
+- **Feats as hooks.** A feat is a named event the content raises ("guardian killed", "depth reached"). Adding an
+  Honor is one table entry naming an event that already exists, and moving one to another feat is a one-word change.
+- **Paid backward.** When a new Honor is added for a feat an account has already done (the framework records feats
+  and best results), the account gets it at its next login, as Legacy's backfill pays progress made before it
+  existed.
+- **Retiring safely.** Removing an Honor takes it out of every slot and refunds the slot. Its earned record stays, so
+  restoring it later brings it back.
+- **Checked by tests.** A test sums the strongest Honors that fit the slots, plus Renown's cap, and fails when the
+  total passes the combat budget, as test_uniques.py does for unique tiers.
+
+### Why this doesn't let a new 99 skip the endgame
+
+A new 99 on a seasoned account gets its five best Honors at once, plus Paragon wake, but no Paragon points and none
+of its own gear. By the budgets above, that's about a third of a veteran's power from outside gear. It's enough to
+start at a higher Waystone tier than the account's first 99 did, and nowhere near enough to skip gear.
+
+## 6. Difficulty
+
+### The normal world never scales
+
+The act maps, rifts and fields stay at their own levels forever. Coming back to the Rotwood Den at 99 and clearing
+it at a run is a reward in itself, and the brief asks to keep it. Difficulty is something a player chooses to enter.
+It's never a setting that follows them around.
+
+### Three bands, numbered tiers
+
+Five named difficulties (Normal, Nightmare, Hell, Inferno, Ascendant) would mean five versions of everything to
+balance. Instead, difficulty is a Waystone tier from 1 to 15, grouped in three named bands, with the World Root's
+depths and the pinnacle bosses' Torment levels as open-ended difficulty above them:
+
+| Band | Tiers | Unlocked by | What changes beyond bigger numbers |
+|---|---|---|---|
+| Nightmare | 1-5 | Beating Act 5 with a character that has Paragon | More elites; monsters from several families mixed; corrupted monster variants (a Nightmare Poring) that reuse existing sprites |
+| Hell | 6-10 | Killing the Nightmare guardian | Elites with three or more modifiers; packs whose element resists one damage type (never fully immune; see below); MVPs as map bosses; monsters that cast |
+| Inferno | 11-15 | Killing the Hell guardian | Afflictions on the whole map (no natural regen, cursed ground, darkness that cuts sight); champion packs with an MVP's skills; Ancient uniques drop more |
+
+The unlocks are account-wide, so an alt with Paragon can start at the account's highest band. Each band raises
+monster level, HP, attack and defense by fixed steps per tier (written to each spawned monster with setunitdata, as
+the act instances' bosses already are), and the bands change how fights play, not only their numbers.
+
+### Immunity rule
+
+RO's elements make immunity a build-killer: a Fire 4 pack shrugs off a Fire-only wizard entirely. So:
+
+- **No total immunities.** No objective a player must complete needs killing something immune to one element or
+  damage type. Element resistance on packs stops at 50%.
+- **Full immunity is optional.** It may appear only on packs a player can skip, and Hell's Waystone modifiers say
+  when a run has them.
+- **It pays.** Modifiers that resist an element add to the run's reward, so a build that can handle them is paid for
+  it.
+
+### The Hot Zone: shared open-world endgame
+
+Permanent Nightmare and Hell copies of open maps would need client files for every copy, and they'd split a small
+population across many maps. The Memory Rift maps already exist as copies. Each day one rift map becomes the **Hot
+Zone**: its monsters are lifted to endgame strength, with more EXP and drops and a chest that its own kills fill.
+It's announced at midnight and shown in @endgame. This needs a server change, a multiplier for monster strength on
+the map, which is the "custom map setting" already in DESIGN.md's Nightmare and Hell idea. It gives friends a shared
+place to meet without anyone having to schedule it.
+
+### Scaling rules
+
+- **Fixed for progress.** Waystone tiers, World Root depths, guardians and pinnacles use fixed difficulty, so they
+  stay a fair test.
+- **Players choose the difficulty.** Picking a tier, adding modifiers with shards, corrupting a sigil, or picking a
+  pinnacle's Torment level.
+- **Adapts only in the Proving Hall,** which offers Relaxed, Standard, Hard and Extreme relative to the character's
+  power. It's the one place meant for testing builds rather than proving progress.
+- **Parties scale health, not damage.** As the act instances already do, each player beyond the first adds 50% to
+  monster counts and boss HP, up to six players. Monster damage doesn't change with party size, so a weaker friend
+  isn't killed faster because a stronger one joined.
+- **Set at the start.** A run keeps its difficulty from the moment it begins (the act instances already set party
+  scaling when a run starts).
+
+## 7. Instances
+
+### One framework
+
+The act instances already have most of what's needed: a guide, objectives, mini-map marks, party scaling, a chest
+for each player, a daily bonus and a safe way out. Phase 0 turns instances.txt's F_DeepSetup into a general
+framework that any mode can use:
+
+- **A run** is a map (any act map or rift map), a monster pool, a tier, an objective, up to six modifiers, an
+  optional boss and a reward profile.
+- **Objectives are plug-ins.** The existing four (Hold the Line, Relic Hunt, the Braziers, the Boss) plus new ones:
+  - **Rift:** a kill bar fills and calls a guardian.
+  - **Nests:** destroy spawners before they flood the map.
+  - **Commanders:** hunt three roaming elites.
+  - **Rescue:** free captives who then fight beside you briefly.
+  - **Ritual:** guard a circle while it charges.
+  - **Purge:** destroy corruption sources while monsters keep coming.
+- **Modifiers** are data. Each one is a spawn change, a monster buff, a map flag or an afflicting status, plus the
+  reward it adds.
+- **Records** for each mode go to a table the portal reads: best tier, fastest clear, deepest depth, by class and
+  party size.
+
+Every mode below is mostly a set of choices for this framework, which is the only way the catalog can be large
+without being expensive.
+
+### Waystones and the Star Atlas (the spine)
+
+- **What they are.** A Waystone is an item for one tier, with its map and modifiers stored in its random options:
+  the slots gear affixes already use. The client shows the modifiers from the option names table, which already
+  has custom names. So 15 item IDs cover every map, tier and modifier.
+- **Consumable.** The Atlas uses up a Waystone for each run.
+- **Where they come from,** each source with its own role:
+  - **The world is the entry source.** Elites and MVPs on Act 5 maps and in the rifts sometimes drop tiers 1 to 3,
+    about one per 30 to 50 elites. Vault Waystones are a rare world drop.
+  - **Runs are the main source.** A run pays back about one Waystone on average, and its boss drops one a tier
+    higher about one time in three. The Ledger and Fortune caches add more.
+  - **The shop is a safety net** (next item), priced so buying is a fallback after a bad streak, not the usual way.
+- **The device.** The Star Atlas in the Guild Hall takes a Waystone and opens the run for the player or their party.
+- **Never locked out.** The Atlas always opens a plain tier 1 for free. It sells a plain Waystone of any unlocked
+  tier for Marks. With no trading, a player who runs out of Waystones must still be able to play.
+- **Maps.** At first, the Act 4 and Act 5 maps plus six iconic rift maps (Glast Heim, Payon Dungeon, the Clock
+  Tower, the Pyramids, Sunken Ship and Geffen Dungeon). Every act map and the rest of the rift maps can follow over
+  time. A map's Waystone keeps that map's own uniques and drops them three times as often, and the account's Map
+  Star drop bonus for the map applies there too.
+- **Crafting with existing shards.** As on gear: an Awakening or Growth Shard adds a modifier, Turmoil rerolls
+  them, Radiant rerolls their values, and Corruption corrupts the Waystone (two strong modifiers, one helpful and one
+  harmful, or a tier up or down). A catalyst steers the run's monsters to its race or element. That one rule turns
+  the catalysts into card target farming with no new item.
+- **Lures.** Elites sometimes drop a Lure that names their monster. A Lure added to a Waystone puts that monster in
+  the run in numbers, which helps hunt a particular card.
+- **Vault Waystones.** Rare Waystones whose run is a treasure room with a theme (gear, cards, materials, zeny,
+  charms, uniques, sigils). These are the brief's Treasure Vaults, at almost no extra cost.
+- **Timed runs.** A Rift-objective Waystone with the Timed modifier pays more the faster it's cleared and keeps a
+  record. These are the brief's Timed Rifts, as one choice among others rather than a mode that pushes everyone to
+  build for speed.
+
+### The Sanctum (bosses on demand)
+
+A boss arena instance (a few arena maps from the rifts or WoE castles), opened with a **Sigil**.
+
+- **Sigils.** A Sigil of a given MVP is crafted from five Sigil Fragments plus one official item that monsters on
+  that MVP's map drop. Fragments drop from Waystone bosses, elites at Hell and above, the Ledger and Paragon caches.
+  The official item, and so the hunting on that map, keeps the classic maps and their monsters worth visiting.
+- **Repeatable.** No lockout: five Sigils mean five fights.
+- **Empowered.** A Corruption Shard on a Sigil makes it Empowered: the MVP gets elite modifiers and phases (section
+  8) and better drops, including the MVP's card at a better rate, with card luck still counting.
+- **Gauntlets.** A gauntlet Sigil chains three MVPs of one region with limited recovery between them. These are the
+  brief's Boss Gauntlets.
+- **Natural spawns still pay.** The first natural kill of each MVP each day gives a Fortune-style bonus roll and a
+  fragment.
+
+### The World Root (the endless descent)
+
+The roots of the world tree under the Hall of the Slain, fitting Act 5's Norse climb: a dive downward that never
+ends.
+
+- **Floors.** Each floor is a small map drawn from a pool (official instance maps such as the Endless Tower's and
+  Thanatos Tower's floors are in the client already), with an objective and a monster family. Every fifth floor is a
+  boss, and every 25th a guardian.
+- **It tests strength, not speed.** No timer. A party shares three lanterns, and each death puts one out. When they're
+  all out, the run ends, and the descent keeps the deepest checkpoint reached. That ends tanking forever without
+  turning the mode into a race.
+- **Checkpoints.** Every 10 floors is a checkpoint, and a run can start from any checkpoint reached. The brief's
+  "resume without completing every previous floor".
+- **Pomanders.** In-run items that drop only inside, such as reveal the floor, a shield for one floor or double drops
+  for one floor. They're borrowed from Final Fantasy XIV's deep dungeons and make runs feel different.
+- **Rewards.** First-time depth milestones give Codex awakening materials, Honors and titles. Repeat floors drop
+  loot that grows with depth.
+- **Records.** Depth by class and party size, on the portal.
+
+### The Proving Hall (the crucible)
+
+Valhalla's training hall, where the Einherjar fight forever. It's a wave arena on one map.
+
+- **Waves.** Twenty waves to a cycle. After every fifth wave the player picks one of three **Favors** from the gods
+  (Odin, Thor, Freyja, Tyr, and Loki's cursed bargains) and decides whether to cash out or keep going. Rewards grow
+  each cycle and are lost on death, apart from what was cashed out.
+- **Favors stack** for the run only, so they can be far stronger than permanent bonuses: kills explode, skills
+  repeat, crits grant ASPD, summons grow, a class skill gains a new effect. rAthena's bonus_script gives temporary
+  item bonuses with no engine change, and the mythic signature bonuses (bSkillEcho, bSkillReap) can appear here at
+  full strength.
+- **Rulesets.** Each week brings a ruleset, and some are made for a class, such as spheres only.
+- **A test bed.** Favors that play well become candidates for runes, keystones and unique mechanics. Favors that
+  break something cost nothing to remove.
+- **Rewards.** The Proving Hall's reward identity is build customization: runes and class keystone respecs, plus the
+  usual drops.
+
+### Later modes
+
+- **The Labyrinth (roguelite).** A run of about ten rooms. At each door the player picks one of two or three rooms
+  whose reward type is shown, such as combat, elite, treasure, shrine, merchant, rest or a cursed bargain. It reuses
+  the Proving Hall's Favors and the framework's objectives, and adds "Resolve", a meter that drains when the player
+  is hit (borrowed from Path of Exile's Sanctum) instead of lives. It's worth building only once the Favors have
+  proved fun.
+- **Sieges.** Copies of War of Emperium castles, which the Guild Hall already uses. Attack a castle held by a monster
+  army, breaking barricades and guardian stones (WoE objects the engine already has) to reach its lord, or hold the
+  Emperium against waves. This is very RO and almost free in maps.
+- **The Mirror.** rAthena's clone command copies a character into a monster with its skills. A Sanctum special where
+  the player fights their own echo would scale to their gear with no tuning. It needs testing, since clones can be
+  odd.
+- **Class trials.** As separate instances, these are too costly for 18 classes and their builds. Instead, they become
+  Proving Hall rulesets made for a class, and the trials' rewards (titles, cosmetics, a class keystone respec) go
+  there.
+
+### How much variety this gives
+
+There are about 60 act maps and 291 rift maps, ten objectives, a dozen modifier families, catalyst and Lure
+steering, three bands and fifteen tiers. That's thousands of different runs from one framework, and no new map file
+or sprite. Variety comes from mixing parts, not from building each mode by hand.
+
+## 8. Bosses: the pinnacle ladder
+
+| Rung | What it is | Where | Reward identity |
+|---|---|---|---|
+| MVP | Official MVPs at their spawns and in the rifts | Rifts, the Hot Zone | Their cards and drops, fragments, a daily bonus roll |
+| Empowered MVP | An MVP with elite modifiers and two phases | Sanctum (corrupted Sigil), Hell Waystones | Better card odds, Sigil Fragments, Ancient uniques |
+| Uber pair | Two linked MVPs at once, such as Baphomet with Dark Lord, Osiris with Pharaoh, or Randgris with a Valkyrie Queen echo | Sanctum, with an Uber Sigil made from empowered kills' trophies | Chase uniques found only there, Honors |
+| Guardian | A custom boss at the end of each band | Waystone tier 5, 10 and 15 | Unlocks the next band; an Honor; mythic chances |
+| Pinnacle | Four or five custom bosses built on the act villains' return through the rifts | A key assembled from several Uber trophies (Diablo 2's keys) | Mythics with an affinity for each boss, legendary charms, convenience Honors |
+| Torment | Each pinnacle again at Torment 1 to 10 | Chosen when the key is used | More of everything, records, titles; the aspirational goal |
+
+The Torment levels are the aspirational top rung. A difficulty dial on bosses that already exist costs far less
+than inventing an "ultimate" boss, and it never runs out.
+
+**Mechanics that work in RO**, all with existing tools:
+
+- Summoned guardians at health thresholds (the instance bosses already call monsters at 70% and 40%).
+- Destructible totems that shield the boss while they stand.
+- Phases that change element, written with setunitdata at thresholds.
+- Ground telegraphs: an effect on cells, then damage there after a delay.
+- Healing crystals.
+- Safe zones that the script checks by position.
+- Enrage: faster attacks, as the instance bosses already speed up below 25%.
+- Clones.
+- SP-draining auras.
+- Optional side objectives that weaken the boss.
+
+**What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
+and anything only a party can do. A fight should be doable solo with the right build and the recommended power.
+
+**Mythic sources.** MYTHICS.md asks for one shared mythic roll per kill and launches in groups. Under that rule, the
+guardians and pinnacles carry the roll, and each pinnacle has an affinity: when the roll hits, half the time it
+gives that boss's affinity mythics. A Champion can then aim for Tenfold Fury by choosing which pinnacle to farm,
+with no guarantee.
+
+## 9. Daily and weekly bonuses
+
+The rule: bonuses add to play, never demand it, and are never lost to one missed day.
+
+- **Fortune.** The account gains four Fortune charges a day and banks up to 28, a week's worth. The first chest of a
+  Waystone, Sanctum boss, depth checkpoint or Proving Hall cash-out uses a charge when one is left. A charged chest
+  doubles its draws, doubles its Ledger points and offers a targeted cache (section 10). The Atlas has a toggle to save
+  charges for harder runs. This covers daily first-clear bonuses, letting players choose which activities get them,
+  and banking them, in one system, without a checklist. The act instances keep their own three daily bonus rolls as
+  they are: they serve leveling characters.
+- **Rested Paragon XP,** as in section 4.
+- **The Ledger.** One weekly track of 1,000 points with five milestones (150, 300, 500, 750 and 1,000).
+  - **Points** come from any endgame activity: Waystones by tier, Sanctum kills, depth floors, Proving Hall cycles,
+    natural MVPs, elites, the Hot Zone. A player fills it by doing what they like.
+  - **Rewards:** targeted caches, Sigil Fragments, Waystones, Vault Waystones at the top, a Paragon XP tome, and a
+    cosmetic every fourth full week.
+  - **Size:** about four hours of play fills it.
+  - **Catch-up:** half of a week's unfilled points carry into the next week, for one week only.
+  - **Display:** the client's own quest window can show the track's progress, since rAthena quests can count
+    objectives.
+- **Omens.** Each Monday (the rifts already turn over then), the week gets three Omens: a featured Waystone modifier
+  that adds 50% to rewards when a run has it, a featured MVP whose fragments drop twice as often, and a featured
+  monster race that gives 25% more Paragon XP. An Omen is a reason to try something different, not a requirement.
+- **The Hot Zone,** daily, as in section 6.
+
+After the bonuses are spent, everything stays fully farmable at the normal rate. Bonuses never decide whether a
+player can play, only how much extra they get today.
+
+## 10. Target farming
+
+Ordered from the most certain to the most random. Each step narrows the search without guaranteeing the drop:
+
+1. **Know where to look.** Hand-written uniques already have fixed sources (Rimeholt's eight, the Forge's five, and
+   so on). The portal gets a hunt planner: pick any unique, card or set item to see where it drops, its tier, the
+   recommended power there, and which Waystone, catalyst or Sigil helps. An in-game command shows the same thing in
+   short. This helps today's players even before the endgame exists.
+2. **Go there harder.** A map's Waystone triples that map's own uniques, and the account's Map Stars bonus for the
+   map applies inside it.
+3. **Steer the monsters.** A catalyst on a Waystone sets its race or element. A Lure adds one monster in numbers.
+   Card luck and Bestiary mastery already add to card chances, so card hunting needs no fragments.
+4. **Steer the category.** Targeted caches (from Fortune and the Ledger) let the player choose a category: weapon,
+   armor, accessory, charm, card, materials, or gear for one class. What's inside is still random. Waystone modifiers
+   such as Armory (more weapons) do the same within a run.
+5. **Track one unique.** The Codex lets the account track one unique at a time. When a unique of that item's tier
+   and slot drops, the tracked one is three times as likely to be the pick. That works on top of the existing
+   bad-luck protection for tiers.
+6. **Summon the boss.** Sigils turn MVP hunting into a choice instead of a wait for a respawn timer.
+7. **Aim for a mythic.** Pinnacle affinity makes one mythic the likely one, never a certain one.
+
+What stays random: the rolls, which unique within the steered pool, cards (luck only adds to their chance), and
+Ancient uniques and mythics. A tracked target should take dozens of hours, not hundreds, and still feel like a find
+when it drops.
+
+## 11. Rewards and currencies
+
+Every activity has a reward identity. No important reward comes only from one place:
+
+| Activity | Known for | Also gives |
+|---|---|---|
+| World and rift farming, the Hot Zone | General gear, cards, act materials, EXP | Waystones from elites and MVPs |
+| Waystones | High-tier random gear, a map's own uniques, steered cards | Fragments, Paragon XP, more Waystones |
+| Sanctum | A chosen MVP's card and uniques | Ancient uniques, Uber trophies |
+| Uber pairs and pinnacles | Chase uniques, mythics, legendary charms | Honors, cosmetics |
+| World Root | Codex awakening materials, Radiant Shards, depth Honors | Gear that grows with depth |
+| Proving Hall | Runes, class keystone respecs, weekly-ruleset cosmetics | Paragon XP, caches |
+| Fortune and the Ledger | Targeted caches, fragments, Vault Waystones | Paragon XP |
+| Paragon | Character power, then caches and titles | Legacy XP |
+
+**No new currency.** The endgame runs on Marks, Shard Dust, the shards, catalysts and keys. Its new items are
+Waystones (15 IDs), Sigil Fragments and Sigils, Lures and Pomanders, and Fortune, the Ledger and Paragon are
+counters, not money. Marks get the sinks they'll need: Waystone purchases, respecs and Codex ranks.
+
+**Four kinds of reward, all kept:**
+
+- **Predictable:** Paragon, Ledger milestones, depth milestones, Honors.
+- **Semi-predictable:** materials, fragments, caches.
+- **Random:** uniques, rolls, cards.
+- **Exceptionally rare:** mythics, Ancient uniques, legendary charms, Vault Waystones, pinnacle keys.
+
+## 12. Gear and build progression
+
+### The Codex (awakening, superior copies and the reliquary in one)
+
+The brief proposes item awakening, superior and ancient variants, and a reliquary as separate systems. All three
+want the same thing: duplicates of a unique should keep their value, and progress should belong to the item's
+identity rather than one copy. One system does that:
+
+- **What it is.** Every unique has an account-wide Codex entry with ranks 0 to 5. The Collections log already
+  records the first copy found, and the Codex goes further.
+- **Ranking up.** Sacrificing a copy (any rolls) plus Shard Dust raises the entry one rank.
+- **Rank 1, Learned:** the unique's mechanic can go in the **Reliquary**, which has three slots on each character:
+  one mechanic from a weapon, one from an armor piece and one from an accessory. That's DESIGN.md's Kanai's Cube
+  idea. A slotted mechanic is the unique's own effect without its stats or rolls. Mythics never go in, and neither
+  do the uniques whose effect transforms a skill (flagged in spec.py), which keeps their identity.
+- **Ranks 2 to 4, Superior:** new drops of the item roll in the top two-thirds, half and third of their ranges, and
+  from rank 3 a Radiant Shard can reroll its values at the Artisan (uniques refuse shards today).
+- **Rank 5, Awakened:** the item gains an awakened line. For build-defining uniques, it's an alternate or added
+  signature designed by hand. For the rest, it raises the top of every range by 10%. The awakened line is added to
+  every copy the account owns, so swapping to a better-rolled copy loses nothing.
+- **Paid by the World Root.** Rank 5 needs World Root milestone materials, which gives the descent a lasting purpose.
+
+### Ancient uniques
+
+One in about twenty uniques that drop in Hell or Inferno rolls Ancient: its rolls go up to 20% above the normal
+maximum, and it has a free bonus slot that takes an Essence. An ordinary copy still makes the build work, while an
+Ancient copy is the long-term upgrade. Ancients sit outside the tier power caps by design, so the power tests flag
+them as Ancient rather than as errors.
+
+### Cards
+
+The album keeps one copy of each card. Duplicates can then rank that entry: ranks 2 and 3 raise the card's album
+bonus from a tenth of its socket effect to two- and three-tenths, with the album's existing caps still applying.
+This gives every duplicate card a lasting use and costs only data. A second tier of card fusion (stronger fusions
+from three inputs) can follow later, once there's demand.
+
+### Mythics
+
+They stay as MYTHICS.md defines them: rare, build-changing, outside the caps, with pinnacle sources and affinities.
+The brief's "mythic versions of uniques" would blur that line and are dropped.
+
+### Runes (later)
+
+Skill runes are the strongest tool for build variety and also the most expensive, since each rune that changes how
+a skill behaves needs engine code, as the mythic signatures do. The plan:
+
+- **No slot.** Runes are engraved on the character at a Runesmith and applied in OnPCStatCalcEvent, so they need no
+  equipment slot. Two can be active.
+- **Made from the signature library.** The first runes are the mythic signatures (bSkillEcho, bSkillReap,
+  bUnboundSpirit and the rest) at reduced strength. Each new mythic signature then adds a rune.
+- **Earned in the Proving Hall,** where the Favors test them first.
+- **Start small.** The first runes go to the skills that have mythics or build-defining uniques. Covering every skill
+  is a goal, not a requirement.
+
+### Ascendancies become class keystones
+
+A separate specialization system would overlap class mastery's perks, full training, the uniques that transform
+skills, the mythics and the runes. The fantasy fits in one choice: Paragon's class keystones at 100 and 150
+(section 4). That's 36 keystones for two choices per class in the first pass, each a single bonus script, rather
+than 18 small trees.
+
+### Skill mastery: dropped as a power system
+
+Mastery for each skill would overlap the Armory, the Bestiary and Paragon, and it invites exactly the "grind every
+skill" problem the brief warns about. If anything is kept, it's cosmetic titles for skill feats, recorded by the
+framework at no cost.
+
+### Every build gets a home
+
+Each kind of build has content it does best, and the Ledger takes points from all of it:
+
+- **Single-target builds** (Asura Strike, Soul Destroyer, Finger Offensive) do best in the Sanctum and against
+  pinnacles.
+- **Area and clear builds** (Storm Gust, Meteor Storm, Magnus Exorcismus, Arrow Vulcan) do best in Timed Waystones
+  and the Hot Zone.
+- **Sturdy and sustain builds** (Paladin, Battle Priest, Berserk) do best in the World Root and Sieges.
+- **Burst and combo builds** (Champion combos, Sonic Blow) do best in the Proving Hall's waves.
+- **Support builds** do best in parties and with companions (section 13). Their Honors and keystones make support a
+  solo option too.
+
+Hell's immunity rule and the optional immune packs mean no element build is locked out of anything required.
+
+## 13. Solo and small groups
+
+- **Everything essential works solo.** Solo players get the same rewards, and parties scale only health and counts.
+  A party member gets their own chest and the existing 105% Legacy-style bonus, so playing together is a small plus,
+  not a requirement.
+- **No trading needed.** Target farming (section 10), shared storage, the Codex's account-wide ranks, and items that
+  stay tradeable between the account's own characters (mythics are tradeable already).
+- **Companions (later).** An Expedition crew member at level 50 can be called into combat as a mercenary of its
+  class family (the Hire Master's Guardian, Hunter and Cleric types, #61), with stats from its crew level and a perk
+  from its traits. One at a time. It doesn't count toward party scaling. It gives weaker solo classes (support
+  Priests, Bards and Dancers) a partner without anyone having to log in.
+- **Small-group touches.** Records split by party size. Shared Sigils (one player's Sigil opens the fight for the
+  party, with a chest for each). Mentor protection (a character far below the run's recommended defense takes less
+  damage there). Fortune is per account, so friends don't use up each other's.
+
+## 14. Events, collections and challenge characters
+
+- **Encounters.** The #44 encounter system already planned (shrines, cursed chests, mimics, kill streaks, session
+  summaries, hunt chains) is the endgame's source of surprises. Its endgame additions:
+  - **Gilded Poring:** a fleeing treasure monster that drops a Vault Waystone if caught before it escapes.
+  - **Nemesis:** the monster that last killed a character in Nightmare or harder returns, named, in its later
+    Waystones, gaining a modifier for each further kill and paying more when finally beaten.
+  - **Rare boss clues** that lead to a Sigil.
+- **Breaches, the events.** Elites at Hell and above sometimes drop a Breach Stone. Using one on any field opens a
+  themed breach (Blood Moon, Elemental Convergence, Wild Hunt, Abyssal Breach, Fallen Crusade): waves, commanders,
+  corruption sources, then the event's boss. Progress on each event's front is kept for the account, so five closed
+  Blood Moon breaches unlock its boss Sigil. Breaches are announced so friends can join, but they never need anyone
+  else or a schedule.
+- **Collections and records.** The Guild Hall's trophy room grows: pinnacle statues, a World Root depth plaque, the
+  Codex gallery and Honor banners. The portal keeps records and power history. Collections stay noncombat apart
+  from what they already give.
+- **Challenge characters (later).** Oaths taken at creation: Hardcore (death ends the oath, but not the character),
+  Self-found (no storage or trading) and Traditional (official gear only). Rewards are cosmetic: titles, statues,
+  hats from the Hatter. Self-found needs engine blocks on storage and trading. These come after everything else.
+
+## 15. Progression stages and pace
+
+These targets assume about ten hours a week:
+
+| Stage | Marks of the stage | Roughly |
+|---|---|---|
+| Entry | First Paragon level, Nightmare open, first Waystones, Honors switched on | Week 1 |
+| Established | Paragon 50, a working build, Waystone tier 5, the Nightmare guardian, first Sigils | Weeks 2 to 6 |
+| Advanced | Hell band, Empowered MVPs, Codex ranks, depth 50, Paragon 100 and a class keystone | Months 2 to 4 |
+| Pinnacle | Inferno, Uber pairs, first pinnacle kill, Ancient uniques, depth 100 | Months 4 to 8 |
+| Aspirational | Torment levels, mythics, depth records, Codex rank 5s, Paragon 200 and beyond, more classes at 99 | Open-ended |
+
+That's several hundred hours before the aspirational stage, and the aspirational stage itself never ends: Torment,
+depth, records, more classes and rare drops.
+
+## 16. Technical limits that shape the design
+
+- **Stats stop at 99** (max_trans_parameter). Bonus stats can go past it, so Paragon and Honors give bonuses, never
+  base stats.
+- **Base level and EXP.** EXP past 99 is thrown away today. Paragon needs one engine change in pc_gainexp to send it
+  to a variable instead.
+- **Number size.** The engine works out damage in 64 bits, but monster HP and many script commands use 32-bit
+  values, and getunitdata returns a signed int. Boss HP has to stay under about two billion. So the design favors
+  bonuses that add within a category over new multiplying layers, and it plans for top damage in the low millions per
+  hit, not billions. Mythics multiply on purpose, and that's why the bosses built for them get mechanics rather than
+  only HP.
+- **Hit counts and packets.** Many hits per skill (Tenfold Fury already throws 10) multiply damage packets. Runes and
+  Favors that repeat skills need a ceiling, such as an echo that can't echo.
+- **ASPD stops at 190** (max_aspd), and pre-renewal cast time reaches zero at 150 DEX. Bonuses that would push past
+  these limits are worth nothing, so Paragon nodes and Favors shouldn't stack them blindly. The power score should
+  stop counting at the same limits.
+- **Statuses.** A new status effect needs engine code, and the client shows only icons it already has. bonus_script
+  covers temporary bonuses without either, which is why Favors use it.
+- **The client's interface.** We can't add new windows. NPC menus (their options don't wrap, as rifts.txt notes),
+  @commands, item descriptions, random option names, the client's quest window, and the portal for anything rich.
+  Titles over a character's head need a client patch. The client's achievement window is worth testing for Honors,
+  since rAthena has achievements built in.
+- **Map slots.** MAX_MAP_PER_SERVER is 2,500 (raised from 1,500 for the rifts), and about 1,600 maps load today.
+  Each running instance copies its maps, so with a small population a few hundred slots are plenty. Runs should still
+  close promptly when they're finished, and modes should use one map per run.
+- **Client files.** A permanent new map needs files in the client patch, while an instance of an existing map
+  doesn't. That's why difficulty lives in instances and the Hot Zone rather than in new permanent copies.
+- **Kill hooks.** Legacy, the Bestiary, Map Stars, the Armory and loot already run on every kill. Paragon, the
+  Ledger and Lures shouldn't each add another script hook. They should share one, or run in the engine.
+- **Stat recalculation.** OnPCStatCalcEvent runs on every recalculation. Paragon, Honors, the Reliquary and runes
+  should keep their data compact (a few variables, not loops over arrays) or move into the engine when they grow.
+- **Monster scaling.** setunitdata already sets a spawned monster's HP, attack, defense, speed and element, so
+  instance scaling needs no engine change. Only the Hot Zone's multiplier on a shared map does.
+- **Drop bonuses.** The map server already reads @DropBonus for official drops (mob_getdroprate), so difficulty and
+  Omen drop bonuses can use it.
+
+## 17. What to cut, merge or defer
+
+| Idea in the brief | Verdict | Why |
+|---|---|---|
+| A raised level cap | Drop | Stats stop at 99 and monsters at level 99; Paragon does the job (section 4) |
+| Five named difficulty tiers | Merge into three bands plus tiers | Fewer versions to balance; Torment and depth cover the top end |
+| Permanent Nightmare and Hell copies of maps | Replace with instances and the Hot Zone | Client files for every copy; it splits a small population |
+| Timed Rifts as a mode | Merge into Waystones | A Timed Rift objective is enough; a separate mode would push everyone toward speed builds |
+| Treasure Vaults as a system | Merge into Waystones | Vault Waystones |
+| Boss Gauntlets as a system | Merge into the Sanctum | Gauntlet Sigils |
+| Class trials as instances | Replace with Proving Hall rulesets | 18 classes of one-use content |
+| Ascendancies | Fold into Paragon class keystones | Overlaps mastery, training, uniques and runes |
+| Skill mastery | Drop (cosmetic titles at most) | Grind for its own sake; overlaps the Armory and the Bestiary |
+| Legendary relics | Merge into the Reliquary and unique charms | Both already do it |
+| Item awakening, superior variants, the reliquary | Merge into the Codex | One system for "duplicates matter" |
+| Mythic versions of uniques | Drop | Blurs mythics |
+| Corrupted uniques | Defer | Risky with the tier caps; revisit after the Codex |
+| Card fragments | Drop | Card luck already guards against bad luck |
+| A separate item wishlist | Merge into the hunt planner and Codex tracking | The same need, two places it's already met |
+| A Character Power Level system | Extend what's built | Power already exists; it gets more inputs and uses |
+| Every account bonus gated at 99 | Gate new ones only | Taking existing bonuses away from characters breaks a promise in DESIGN.md |
+| A currency for each activity | Drop | Marks, Shard Dust, shards and keys cover it |
+| Daily quests | Replace with Fortune, the Ledger and Omens | No checklist |
+| Seasons and ladders | Drop (as DESIGN.md already says) | Two-player population |
+| Skill runes | Keep, later | High value, high engine cost |
+| The Labyrinth, Sieges, the Mirror | Keep, later | Good fits once the framework and Favors exist |
+| Challenge characters | Keep, last | Cheap rewards, but Self-found needs engine work |
+
+## 18. Ideas from other games
+
+- **Last Epoch's Monolith:** show a run's reward before it starts. The Atlas shows each Waystone's reward focus,
+  and the Labyrinth shows its rooms' rewards.
+- **Grim Dawn's devotion constellations:** the model for Paragon keystones, small trees that end in a proc.
+- **Diablo 3's legendary gems,** which level by Greater Rift depth: Codex rank 5 is paid by World Root depth.
+- **Path of Exile's Bestiary:** Lures, which bring one monster into a run.
+- **Path of Exile's Sanctum:** Resolve instead of lives, in the Labyrinth.
+- **Final Fantasy XIV's deep dungeons:** Pomanders in the World Root.
+- **Shadow of Mordor's Nemesis system:** the Nemesis encounter.
+- **Mythic+ weekly affixes** (World of Warcraft): Omens.
+- **Diablo 4's Tormented bosses:** Torment levels on pinnacles.
+- **Diablo 2's Uber keys:** pinnacle keys made from Uber trophies.
+- **RO itself:**
+  - The Endless Tower and Thanatos Tower floors for the World Root.
+  - WoE castles and their destructible objects for Sieges.
+  - The Biolab's clones, and the clone command, for the Mirror.
+  - Official instance maps for Sanctum arenas.
+  - The client's quest window for the Ledger.
+- **Expeditions into Waystones:** a crew can scout a Waystone before it's run, revealing its boss and reward focus or
+  adding a modifier. That gives the idle system a link to active play without it playing for the player.
+
+## 19. Roadmap
+
+Foundational systems come first, and each phase is playable on its own, as DESIGN.md's Direction asks. The roadmap
+sits alongside the Acts 2 to 5 pass and #44: it adds to them, and the order between them is the owners' call
+(section 22).
+
+### Phase 0: groundwork (mostly invisible)
+
+- Make the act instances' code into the framework (section 7), keeping the five act instances working.
+- Add the engine hook that turns EXP at 99 into Paragon XP (stored now, before Paragon itself exists, so early 99s
+  bank it).
+- Combine the kill hooks.
+- Let the power score count account bonuses.
+- The portal's hunt planner (useful right away, at every level).
+
+### Phase 1: the Star Atlas (the first milestone)
+
+- **Paragon levels 1 to 50.** The five paths, no keystones yet. @paragon, rested XP and Paragon wake.
+- **The Star Atlas opens Waystone tiers 1 to 5 (Nightmare)** on about a dozen maps: Act 4 and Act 5 maps plus the
+  six rift maps. It uses the existing four objectives plus Rift, eight modifiers, a map boss, and a chest built from
+  the act instances' reward pools raised to the tier. Shards and catalysts work on Waystones.
+- **Each map's Waystone carries that map's own uniques** at three times the rate. This is target farming from day
+  one.
+- **Fortune charges.**
+- **Recommended attack and defense power** for each tier, at the Atlas.
+- **The Nightmare guardian** at tier 5. Killing it is recorded and earns the first Honor, so Hell has something to
+  unlock when it arrives.
+- **Portal pages** for Paragon and best tiers.
+
+**Done when** a new 99 can go from the Atlas to tier 5 and the guardian in about two to four weeks of normal play.
+Every run should pay Paragon XP, materials and Waystones, and nothing should need a second player.
+
+### Phase 2: bosses and weeks
+
+- The Sanctum with Sigils, Empowered MVPs and gauntlets.
+- The Ledger and Omens.
+- The Hell band (tiers 6 to 10) with its guardian.
+- Paragon to 100, with path keystones.
+- Honors switched on, with slots.
+- The daily Hot Zone (the strength multiplier for a map).
+- The first mythics given sources at the guardians, once enough are made to launch as a group.
+
+### Phase 3: depth and items
+
+- The World Root with checkpoints, lanterns and Pomanders.
+- The Codex and Reliquary.
+- Album duplicate ranks.
+- Ancient uniques.
+- The Atlas tree (farming specialization; see below).
+- The Inferno band.
+- Uber pairs.
+
+### Phase 4: builds
+
+- The Proving Hall with Favors and weekly rulesets.
+- Class keystones at Paragon 100 and 150.
+- Paragon to 200 and the caches after it.
+- The first runes.
+- Companions from the Expedition crew.
+
+### Phase 5: the aspirational top
+
+- Pinnacle bosses, keys and Torment.
+- Mythic affinities.
+- The Labyrinth, Sieges and the Mirror.
+- Breaches.
+- Challenge characters.
+
+### The Atlas tree (phase 3)
+
+The brief's farming specialization, built on Map Stars:
+
+- **Points** come from mastering maps' stars, Waystone tier clears, guardians and depth milestones.
+- **Six branches:** Monster Hunting, Card Hunting, Boss Hunting, Treasure, Crafting and Instances.
+- **Nodes change what runs contain, not just percentages.** For example:
+  - Waystone elites can be Possessed.
+  - Waystones accept a second Lure.
+  - Waystone bosses can be an Empowered MVP that drops fragments.
+  - Waystones hide a Map Star chest.
+  - Elites drop Essences.
+  - Waystones roll a second objective for a second chest.
+- **Points stop well short of the whole tree,** so a player chooses a farming style, and respecs cost Marks.
+
+It comes in phase 3 because it changes Waystones, so Waystones must be settled first.
+
+## 20. The first milestone in more detail
+
+Phase 1 is sized so it can ship and be tuned before anything else depends on it:
+
+- **Engine:** the Paragon EXP hook (from phase 0), and nothing else. Monster scaling uses setunitdata; modifiers use
+  existing elite modifiers and statuses; drop bonuses use @DropBonus.
+- **Items:** five Waystone IDs (tiers 1 to 5), their option names in the client patch, and the guardian's drop. The
+  client needs a launcher restart for the new items.
+- **Scripts:**
+  - the framework's first users: the Atlas, Waystone runs and the guardian
+  - Paragon (the board in NPC menus, OnPCStatCalcEvent bonuses, rested XP, wake)
+  - Fortune
+  - the power recommendations
+- **Monsters:** one custom guardian (a clone of an existing sprite with its own skills and phases), and corrupted
+  variants of a few families for Nightmare.
+- **Portal:** a Paragon and records page.
+- **Tests:** Paragon's power at 50 checked against the budget through deploy/power; a dry load; a test that a
+  Waystone's options give the run its tier and modifiers.
+
+What it leaves out on purpose: Honors beyond the first, the Ledger, the Sanctum, Hell, the Codex and runes. Each of
+these needs Waystones and Paragon to be settled first.
+
+## 21. Where each question is answered
+
+1. Endgame identity: sections 1 and 3.
+2. The loop after 99: section 3.
+3. Existing foundations: section 2.
+4. Paragon: section 4.
+5. Account-wide power: section 5.
+6. Practical instance variety: section 7.
+7. Instance ideas beyond the brief: section 7 (Nests, Commanders, Rescue, Ritual, Purge, Sieges, the Mirror,
+   Vault Waystones) and section 14 (Breaches).
+8. Variety from reuse: section 7, "One framework" and "How much variety this gives".
+9. Daily and weekly bonuses: section 9.
+10. Target farming: section 10.
+11. Character power: section 4, "Character power level".
+12. From a new 99 to pinnacle: section 15.
+13. Keeping RO maps, monsters, cards and MVPs relevant:
+    - Rift maps as Waystone maps and the Hot Zone.
+    - Sigils that need official items from MVPs' maps.
+    - Official MVPs as Empowered and Uber bosses.
+    - Card luck and album duplicate ranks.
+    - Corrupted variants of iconic monsters.
+14. Character and equipment progression: section 12.
+15. Builds across content: section 12, "Every build gets a home", and the immunity rule in section 6.
+16. Fixed, adaptive and chosen difficulty: section 6, "Scaling rules".
+17. Rewards that work together: sections 3 and 11.
+18. Solo and small groups: section 13.
+19. Chase items and goals: sections 8, 11 and 12 (mythics, Ancient uniques, Torment, legendary charms, Vault
+    Waystones, records).
+20. Technical limits: section 16.
+21. Redundant or low-value ideas: section 17.
+22. Ideas from other games: section 18.
+23. Foundational and later systems: section 19 (phases 0 and 1 are the foundation).
+24. A phased roadmap: section 19, with the first milestone in section 20.
+
+## 22. Decisions for the owners
+
+Each has a recommendation; silence means going with it.
+
+1. **When does the endgame start relative to the Acts 2 to 5 pass?** Recommended: phase 0 alongside the act work
+   now, and phase 1 after Act 2's pass finishes. Any 99 meanwhile banks Paragon XP from phase 0's hook.
+2. **Paragon for classes that can't be reborn** (Gunslinger, Ninja, Super Novice, Taekwon, Star Gladiator, Soul
+   Linker)? Recommended: yes, at 99 with the highest job level, as class mastery's rank 3 does.
+3. **Honors chosen or all active?** Decided: the hybrid. Combat Honors are slotted (three to five), Renown adds a
+   small capped bonus for the number earned, conveniences are always on, and the whole system is data built to be
+   retuned (section 5).
+4. **A free tier 1 Waystone forever, and Waystones sold for Marks?** Decided: yes to both, with world drops as the
+   entry source and runs as the main one (section 7). No solo player should be locked out of the device.
+5. **Names:** the Star Atlas stays. Waystones, the Sanctum, the World Root, the Proving Hall, Honors, the Codex,
+   Fortune, the Ledger, Omens and the Hot Zone are placeholders to keep or replace.
+6. **Do the act instances' daily bonus rolls stay separate from Fortune?** Recommended: yes. They serve leveling
+   characters, and folding them into four charges a day would be a cut.
