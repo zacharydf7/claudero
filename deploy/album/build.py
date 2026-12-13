@@ -1,24 +1,18 @@
 """Writes npc/custom/album_cards.txt, the cards the card album (npc/custom/album.txt) takes: every monster card that a
 monster in the bestiary (npc/custom/bestiary_spawns.txt) drops, with the element and size of the lowest-level such
 monster and whether any is an MVP, for the album's element, size and MVP bonuses. It also checks that every card in
-the album's sets is one of them.
+the album's sets is one of them, and writes each card's own bonus (bonuses.py).
 
-Rerun it after deploy/bestiary/build.py, from anywhere:
+Rerun it after deploy/bestiary/build.py or a change to a card's script, from anywhere:
 python deploy/album/build.py
 """
 import re
-from pathlib import Path
 
-import yaml
+from bonuses import ROOT, load, write as write_bonuses
 
-ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'npc/custom/album_cards.txt'
 ELEMENTS = ['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead']
 SIZES = ['Small', 'Medium', 'Large']
-
-
-def load(path):
-    return yaml.safe_load((ROOT / path).read_text(encoding='utf-8'))['Body'] or []
 
 
 def main():
@@ -56,6 +50,7 @@ def main():
         missing = [int(card) for card in re.findall(r'\d+', args)[3:] if int(card) not in found]
         if missing:
             raise SystemExit('%s has cards no monster in the bestiary drops: %s' % (name, missing))
+    write_bonuses(found)
 
 
 if __name__ == '__main__':

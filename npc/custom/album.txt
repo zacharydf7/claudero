@@ -4,12 +4,14 @@
 //= regular cards and a bigger one and a title at all of them, and a set with boss cards a third bonus once those are in
 //= too. A quarter of the regular cards gives half the first bonus early, and three quarters half the second. Each card
 //= pays Marks, and so does each new stage and tier. Every card registered also counts toward the element, size, MVP and
-//= completion bonuses, and every character on the account gets all of them.
+//= completion bonuses, and every character on the account gets all of them. Each card also gives a small bonus of its
+//= own, about a tenth of what it does in a socket (album_bonuses.txt, #53).
 //=
 //= The album is the account bit field #AlbC (31 cards a word, numbered by F_CardBit). F_AlbRecount works out the rest
 //= from it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each
 //= set's regular and boss cards #AlbSet[<set>] and #AlbBoss[<set>], the elements #AlbEle (a bit each), #AlbSize[<size>]
-//= and #AlbMvp. OnPCStatCalcEvent runs without an NPC, so it reads only these and the $@Alb arrays the Album NPC fills.
+//= and #AlbMvp, and the cards' own bonuses added up by kind for the character logged in (@AlbBonK, @AlbBonV and
+//= @AlbFind). OnPCStatCalcEvent runs without an NPC, so it reads only these and the $@Alb arrays the Album NPC fills.
 //= Item Find from the album is added in loot.txt (F_AlbumFind).
 //=
 //= Titles show in the album and in the completion announcement, not over the character: the client's title table
@@ -26,7 +28,7 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 	while (true) {
 		mes "[Album Keeper]";
 		mes "Cards in your album: ^0000FF" + #AlbN + "^000000.";
-		switch (select("Register my cards:The sets:Other bonuses:How it works:Leave")) {
+		switch (select("Register my cards:The sets:Card bonuses:Other bonuses:How it works:Leave")) {
 		case 1:
 			callsub S_Register;
 			break;
@@ -34,9 +36,12 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			callsub S_Sets;
 			break;
 		case 3:
-			callsub S_Other;
+			callsub S_Bonuses;
 			break;
 		case 4:
+			callsub S_Other;
+			break;
+		case 5:
 			mes "[Album Keeper]";
 			mes "Each card can go into your album once, and I keep it: a duplicate stays with you.";
 			mes "Each card pays " + $@AlbCardMarks[0] + " Marks, or " + $@AlbCardMarks[1] + " for a boss or MVP card.";
@@ -47,6 +52,8 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			mes "Some sets also have boss cards. With those in too, the set gives a third bonus and " + $@AlbMarks[2]
 				+ " Marks more.";
 			mes "Every card also counts toward the other bonuses, whatever its set.";
+			mes "And every card gives a small bonus of its own, about a tenth of what it does in a socket.";
+			mes "Bonuses of the same kind add up, and the Card bonuses page lists them.";
 			next;
 			break;
 		default:
@@ -84,6 +91,7 @@ S_Register:
 	for (.@i = 0; .@i < getarraysize(.@new); .@i++) {
 		if (countitem(.@new[.@i])) {
 			delitem .@new[.@i], 1;
+			.@got[.@done] = .@new[.@i];
 			.@b = callfunc("F_CardBit", .@new[.@i]);
 			#AlbC[.@b / 31] = #AlbC[.@b / 31] | (1 << (.@b % 31));
 			.@done++;
@@ -94,6 +102,15 @@ S_Register:
 	#CASHPOINTS += .@marks;
 	mes "[Album Keeper]";
 	mes .@done + (.@done == 1 ? " card" : " cards") + " bound into your album: +" + .@marks + " Marks.";
+	if (.@done > 10)
+		mes "The Card bonuses page lists what they added.";
+	for (.@i = 0; .@i < .@done && .@done <= 10; .@i++) {
+		deletearray .@text$;
+		.@f = $@AlbBonFirst[.@got[.@i]];
+		for (.@j = 0; .@j < $@AlbBonCount[.@got[.@i]]; .@j++)
+			.@text$[.@j] = callfunc("F_AlbBonusText", $@AlbBonK[.@f + .@j], $@AlbBonV[.@f + .@j]);
+		mes getitemname(.@got[.@i]) + ": " + implode(.@text$, ", ") + ".";
+	}
 	if (#AlbMvp / $@AlbMvpCards > .@mvp / $@AlbMvpCards)
 		announce strcharinfo(0) + "'s album holds " + #AlbMvp + " MVP cards: All stats +"
 			+ (#AlbMvp / $@AlbMvpCards) + "!", bc_all, 0x66CCFF;
@@ -185,6 +202,26 @@ S_Sets:
 	next;
 	return;
 
+S_Bonuses:
+	mes "[Album Keeper]";
+	if (!@AlbBonN) {
+		mes "Every card in your album gives everyone on your account a small bonus of its own.";
+		mes "Register a card to start.";
+		next;
+		return;
+	}
+	mes "What your album's cards give, added up:";
+	for (.@i = 0; .@i < @AlbBonN; .@i++) {
+		mes "- " + callfunc("F_AlbBonusText", @AlbBonK[.@i], @AlbBonV[.@i]);
+		if (.@i % 12 == 11 && .@i < @AlbBonN - 1) {
+			next;
+			mes "[Album Keeper]";
+		}
+	}
+	mes "EXP and Item Find from cards stop at +" + $@AlbBonCap + "% each.";
+	next;
+	return;
+
 S_Other:
 	mes "[Album Keeper]";
 	for (.@e = 0; .@e < 10; .@e++)
@@ -271,6 +308,8 @@ OnInit:
 	$@AlbSizeCards = 10;
 	$@AlbMvpCards = 5;
 	$@AlbStep = 100;
+	// The most EXP, and the most Item Find, the cards' own bonuses give together (#53).
+	$@AlbBonCap = 25;
 	end;
 
 OnPCLoginEvent:
@@ -495,6 +534,14 @@ OnPCStatCalcEvent:
 		bonus bAllStats, #AlbMvp / $@AlbMvpCards;
 	if (#AlbN >= $@AlbStep)
 		bonus2 bExpAddRace, RC_All, #AlbN / $@AlbStep;
+	// Each card's own bonus, added up by kind in F_AlbRecount. Item Find (form 0) is added in loot.txt.
+	for (.@i = 0; .@i < @AlbBonN; .@i++) {
+		.@k = @AlbBonK[.@i];
+		if ($@AlbBonForm[.@k] == 1)
+			bonus $@AlbBonType[.@k], @AlbBonV[.@i];
+		else if ($@AlbBonForm[.@k] == 2)
+			bonus2 $@AlbBonType[.@k], $@AlbBonArg[.@k], @AlbBonV[.@i];
+	}
 	end;
 }
 
@@ -562,11 +609,12 @@ function	script	F_AlbSetOf	{
 function	script	F_AlbumFind	{
 	.@stage = callfunc("F_AlbStage", 1);
 	return (3 * ((.@stage >= 1) + (.@stage >= 2)) + 1) / 2 + (5 * ((.@stage >= 3) + (.@stage >= 4)) + 1) / 2
-		+ #AlbN / $@AlbStep;
+		+ #AlbN / $@AlbStep + @AlbFind;
 }
 
-// Works out the album's counts (see the header) from #AlbC and the current sets and card list, and returns the Marks
-// its cards pay (S_Register and S_BackPay). A card the album no longer takes stays registered but counts for nothing.
+// Works out the album's counts and card bonuses (see the header) from #AlbC and the current sets and card list, and
+// returns the Marks its cards pay (S_Register and S_BackPay). A card the album no longer takes stays registered but
+// counts for nothing.
 function	script	F_AlbRecount	{
 	// A full album's bits take more loop jumps than one script run allows.
 	freeloop(1);
@@ -599,7 +647,46 @@ function	script	F_AlbRecount	{
 				#AlbBoss[.@s]++;
 			else if (.@s >= 0)
 				#AlbSet[.@s]++;
+			.@f = $@AlbBonFirst[.@card];
+			for (.@j = 0; .@j < $@AlbBonCount[.@card]; .@j++)
+				.@total[$@AlbBonK[.@f + .@j]] += $@AlbBonV[.@f + .@j];
 		}
 	}
+	// The kinds with a total, in order, with EXP and Item Find (the groups) capped at $@AlbBonCap each.
+	deletearray @AlbBonK;
+	deletearray @AlbBonV;
+	@AlbBonN = 0;
+	@AlbFind = 0;
+	setarray .@room, 0, $@AlbBonCap, $@AlbBonCap;
+	for (.@k = 0; .@k < $@AlbBonKinds; .@k++) {
+		.@v = .@total[.@k];
+		if ($@AlbBonGroup[.@k]) {
+			.@v = min(.@v, .@room[$@AlbBonGroup[.@k]]);
+			.@room[$@AlbBonGroup[.@k]] -= .@v;
+		}
+		if (!.@v)
+			continue;
+		if (!$@AlbBonForm[.@k])
+			@AlbFind += .@v;
+		@AlbBonK[@AlbBonN] = .@k;
+		@AlbBonV[@AlbBonN] = .@v;
+		@AlbBonN++;
+	}
 	return .@marks;
+}
+
+// A kind of card bonus (album_bonuses.txt) and a value of it as text, such as "STR +2", "Damage from the Fire element
+// -5%" or "Stun resistance +2.5%". getarg(0): the kind, getarg(1): the value.
+function	script	F_AlbBonusText	{
+	.@k = getarg(0);
+	.@v = $@AlbBonLess[.@k] ? -getarg(1) : getarg(1);
+	.@d = $@AlbBonDiv[.@k];
+	.@n$ = (.@v < 0 ? "-" : "+") + max(.@v, -.@v) / .@d;
+	.@f = max(.@v, -.@v) % .@d;
+	// The divisor is 1, 10 or 100: hundredths keep a leading zero and drop a trailing one.
+	if (.@f && .@d == 100)
+		.@n$ += "." + (.@f < 10 ? "0" + .@f : .@f % 10 ? "" + .@f : "" + .@f / 10);
+	else if (.@f)
+		.@n$ += "." + .@f;
+	return $@AlbBonText$[.@k] + " " + .@n$ + $@AlbBonUnit$[.@k];
 }

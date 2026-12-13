@@ -1039,8 +1039,11 @@ in depth; a few starting points:
   their cards' and stages' Marks once, the next time their account visits an Album Keeper. The Christmas set, made of
   the event's own cards, doubles its bonuses in December. Every card also counts toward +3% damage against each element
   the album has a card of, +5% against a size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item
-  Find +1% for every 100 cards. The titles show only in the album and its announcements for now: showing them over
-  characters needs a client patch.
+  Find +1% for every 100 cards. Each card also gives a small bonus of its own (npc/custom/album_bonuses.txt, written
+  by deploy/album/build.py): a tenth of what it does in a socket, rounded up so no card gives nothing, or a close match
+  for what can't shrink, such as an auto-cast's element as magic damage. Drawbacks don't carry over. These add up by
+  kind, and EXP and Item Find from them stop at +25% each. The Album Keeper's Card bonuses page lists them (#53).
+  The titles show only in the album and its announcements for now: showing them over characters needs a client patch.
 - Guild Hall (npc/custom/hall.txt): an account's hall of five buildings that turns spare monster materials into
   bonuses for every character on the account. Legacy rewards playing anything, and the hall rewards farming particular
   materials. The Quartermaster takes etc drops as Supplies for one building: metal and stone feed the Forge (STR, DEX,
