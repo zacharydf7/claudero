@@ -33791,4 +33791,16 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32158] = {
+		unidentifiedDisplayName = "Pale Chamberlain Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "Damage taken from Demon monsters -15%", "Damage taken from Shadow attacks -10%", "VIT +3", "MDEF +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pale Chamberlain Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "Damage taken from Demon monsters -15%", "Damage taken from Shadow attacks -10%", "VIT +3", "MDEF +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

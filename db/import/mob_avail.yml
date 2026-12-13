@@ -1028,3 +1028,6 @@ Body:
     Sprite: ARCHDAM
   - Mob: A4_MAGMA_MATRIARCH
     Sprite: BOITATA
+  # The Pale Throne's rare monster (mob_db.yml).
+  - Mob: A4_PALE_CHAMBERLAIN
+    Sprite: DRACULA

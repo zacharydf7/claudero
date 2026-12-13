@@ -830,6 +830,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Throne Guard | Pale Throne | Shield | DEF +2; Damage taken from Undead monsters -15%; Max HP +5% |
 | Grief Shade | Pale Throne | Garment | Damage taken from Ghost attacks -15%; Flee +10; AGI +3 |
 | Despair (chase) | Pale Throne | Weapon | Damage against Undead monsters +15%; Damage against Ghost monsters +15%; STR +2; ATK +15 |
+| Pale Chamberlain | Pale Throne | Armor | Max HP +8%; Damage taken from Demon monsters -15%; Damage taken from Shadow attacks -10%; VIT +3; MDEF +5 |
 | Storm Harpy | Windscar Heights | Garment | Damage taken from Wind attacks -15%; Flee +10; AGI +2; Max HP +3% |
 | Thundergoat | Windscar Heights and Cloudbreak Ridge | Armor | Max HP +6%; DEF +2; Damage taken from Wind attacks -10% |
 | Gale Spirit | Windscar Heights, Cloudbreak Ridge and the Allfather's Temple | Accessory | ASPD +5%; AGI +2; DEX +2; Flee +3 |

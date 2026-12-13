@@ -877,7 +877,9 @@ to the next, so a new player always knows where to go and never has to look up a
   things. The Wailing Matron, Throne Guard and Grief Shade cards make the Pale Court set. The Succubi and Abysmal
   Knights have left the Throne; they still walk the rifts, so their cards keep a source. A few Bloody Knights stay,
   since elsewhere they spawn only rarely. The Throne's monsters also drop Widow's Lace, Pale Crests and Grief Motes,
-  which Arrow Crafting turns into 35 Arrows of Shadow, 30 Silver Arrows and 30 Immaterial Arrows.
+  which Arrow Crafting turns into 35 Arrows of Shadow, 30 Silver Arrows and 30 Immaterial Arrows. A rare monster, the
+  Pale Chamberlain, respawns slowly, every 30 to 50 minutes. It strikes with shadow, drains blood, calls Grief Shades at
+  half HP and has a card of its own.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once an account has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

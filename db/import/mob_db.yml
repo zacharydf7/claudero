@@ -20441,3 +20441,49 @@ Body:
         StealProtected: true
       - Item: Serpentfire_Bow
         Rate: 300
+  # The Pale Throne's rare monster (npc/custom/act4.txt): the Pale Chamberlain strikes with shadow, drains blood and
+  # calls Grief Shades at half HP (mob_skill_db.txt).
+  - Id: 31412
+    AegisName: A4_PALE_CHAMBERLAIN
+    Name: Pale Chamberlain
+    Level: 86
+    Hp: 46000
+    BaseExp: 10120
+    JobExp: 11040
+    Attack: 1300
+    Attack2: 1550
+    Defense: 45
+    MagicDefense: 60
+    Str: 90
+    Agi: 80
+    Vit: 60
+    Int: 90
+    Dex: 100
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 145
+    AttackDelay: 1290
+    AttackMotion: 1140
+    ClientAttackMotion: 780
+    DamageMotion: 576
+    Ai: 04
+    Drops:
+      - Item: Cardinal_Jewel_
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Silk_Robe_
+        Rate: 50
+      - Item: Pale_Crest
+        Rate: 3000
+      - Item: Pale_Chamberlain_Card
+        Rate: 1
+        StealProtected: true
