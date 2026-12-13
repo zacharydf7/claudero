@@ -871,6 +871,7 @@ OnLastBreath:
         ('Attacks are Water element', 'bonus bAtkEle,Ele_Water;'),
         ('Damage against Brute and Fish monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Fish,10;'),
         ('Attacks have a 5% chance to cast Cold Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_COLDBOLT",3,50;'),
+        ('ATK +8%, Bash damage +20%', 'bonus bAtkRate,8; bonus2 bSkillAtk,"SM_BASH",20;'),
         ('Kills have a 15% chance to raise a Drowned Pirate that fights for you for 30 seconds (up to 2)', None),
     ], [(3, 2, 4), (17, 10, 20), (24, 3, 6)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@pirates", 2, 31016, 30000;', exclusive=True),
@@ -1026,7 +1027,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Demon monsters +10%', 'bonus2 bAddRace,RC_Demon,10; bonus2 bMagicAddRace,RC_Demon,10;'),
         ('Movement speed +10%', 'bonus bSpeedRate,10;'),
         ('Kills have a 15% chance to call a Dokebi that fights for you for 20 seconds (up to 2)', None),
-    ], [(7, 1, 3), (10, 3, 6), (22, 3, 6)],
+    ], [(4, 1, 3), (10, 3, 6), (22, 3, 6)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@dokebis", 2, 1110, 20000;', exclusive=True),
     # Haunted Woods (npc/custom/haunted_woods.txt): the Headless Horseman drops the lantern and the Hollow King the
     # crown, and nothing else drops either.
@@ -1443,7 +1444,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61278, "Hive Soldier's Pike", 1407, 46, [], 'Forged in a furnace no one has found.', [
         ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
         ('Damage against Earth monsters +10%', 'bonus2 bAddEle,Ele_Earth,10;'),
-        ('5% chance to cast Fire Bolt Lv 3 on attack', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,50;'),
+        ('Attacks have a 5% chance to cast Pierce Lv 5 on the target', 'bonus3 bAutoSpell,"KN_PIERCE",5,50;'),
     ], [(3, 1, 2), (18, 3, 6), (24, 2, 4)], exclusive=True),
     Unique(61279, "Crimson Moth's Robe", 2321, 45, [], 'Shake it out and red dust settles on everything.', [
         ('INT +2, MDEF +5', 'bonus bInt,2; bonus bMdef,5;'),
@@ -1652,7 +1653,8 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 1, 2), (1, 50, 100), (20, 1, 2)], exclusive=True),
     Unique(61316, 'Thornrose Ring', 2612, 59, [], 'It pricks whoever tries to take it off you.', [
         ('DEX +3, LUK +2', 'bonus bDex,3; bonus bLuk,2;'),
-        ('Reflects 10% of melee damage back to the attacker', 'bonus bShortWeaponDamageReturn,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
         ('Damage against Brute and Plant monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Plant,10;'),
     ], [(7, 1, 2), (8, 1, 2), (1, 50, 100)], exclusive=True),
     Unique(61317, 'Shrieking Root Necklace', 2603, 59, [], 'Wear it under your collar, or it will wake the camp.', [
@@ -1740,6 +1742,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
     Unique(61332, 'Totem War Paint', 5040, 63, [], 'Three stripes for war. Nobody remembers what the fourth was for.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
         ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
         ('Damage against Demi-Human monsters and players +15%',
          'bonus2 bAddRace,RC_DemiHuman,15; bonus2 bAddRace,RC_Player_Human,15;'),
@@ -1805,7 +1808,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61343, 'Centipede Knuckles', 1803, 64, [], 'A hundred little legs curl over your fingers.', [
         ('STR +2, AGI +2, ATK +10', 'bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;'),
         ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
-        ('Damage against Poison monsters +15%', 'bonus2 bAddEle,Ele_Poison,15;'),
+        ('Damage against Insect monsters +15%', 'bonus2 bAddRace,RC_Insect,15;'),
     ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 110}),
     Unique(61344, 'Hornet-Sting Sword', 1101, 65, [], 'Thin, quick, and it hurts for days afterward.', [
         ('DEX +2, AGI +2', 'bonus bDex,2; bonus bAgi,2;'),
@@ -1948,9 +1951,9 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
     ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
     Unique(61370, 'Hymnless Censer', 1519, 68, [], 'It still swings in time to a hymn nobody sings.', [
-        ('INT +3, MATK +5%', 'bonus bInt,3; bonus bMatkRate,5;'),
-        ('Attacks have a 3% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,300;'),
-        ('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10;'),
+        ('INT +3, MATK +23%', 'bonus bInt,3; bonus bMatkRate,23;'),
+        ('Magic attacks have a 3% chance to Silence the target', 'bonus3 bAddEff,Eff_Silence,300,ATF_MAGIC;'),
+        ('Magic damage against Undead monsters +10%', 'bonus2 bMagicAddRace,RC_Undead,10;'),
     ], [(6, 1, 2), (2, 30, 60), (19, 5, 10)], exclusive=True, stats={'Attack': 120}),
     Unique(61371, 'Bonefin Katar', 1250, 68, [], 'Two fins of bone, and both of them still hungry.', [
         ('AGI +3, ATK +10', 'bonus bAgi,3; bonus bBaseAtk,10;'),
@@ -2008,7 +2011,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(7, 1, 2), (8, 1, 2), (24, 2, 4)], exclusive=True, stats={'Attack': 130}),
     Unique(61381, 'Belfry Clapper', 1522, 72, [], 'Torn from the temple bell. The bell has been quiet since.', [
         ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
-        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+        ('Attacks have a 5% chance to Confuse the target', 'bonus2 bAddEff,Eff_Confusion,500;'),
         ('Damage against Demon monsters +15%', 'bonus2 bAddRace,RC_Demon,15;'),
     ], [(3, 1, 2), (17, 5, 10), (24, 2, 4)], exclusive=True, stats={'Attack': 145}),
     Unique(61382, 'Font-Stone Buckler', 2103, 72, [], 'Cut from the rim of the font. It is always wet.', [
@@ -2100,6 +2103,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61397, "Pilgrim's Morning Star", 1513, 76, [], 'Its spikes were blessed at every shrine on the road.', [
         ('STR +2, INT +2', 'bonus bStr,2; bonus bInt,2;'),
         ('Healing skills +10%', 'bonus bHealPower,10;'),
+        ('ATK +8% and MATK +8%', 'bonus bAtkRate,8; bonus bMatkRate,8;'),
         ('Resistance to Poison and Stun +30%', 'bonus2 bResEff,Eff_Poison,3000; bonus2 bResEff,Eff_Stun,3000;'),
     ], [(3, 1, 2), (6, 1, 2), (17, 5, 10)], exclusive=True, stats={'Attack': 150}),
     Unique(61398, 'Sorrowing Stiletto', 1216, 78, [], 'Thin as a whisper, and as quiet going in.', [
@@ -2148,13 +2152,14 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61406, 'Inkwake Bow', 1715, 79, [], 'Its shots leave a cloud of ink for its archer to hide behind.', [
         ('DEX +2, Max HP +8%', 'bonus bDex,2; bonus bMaxHPrate,8;'),
         ('Damage taken from ranged physical attacks -10%', 'bonus bLongAtkDef,10;'),
-        ('Resistance to Blind and Poison +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;'),
-    ], [(7, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+        ('Attacks have a 5% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,500;'),
+    ], [(4, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
     Unique(61407, "Bosun's Cutlass", 1135, 80, [], 'He kept the crew in line with it, and he still does.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
         ('Damage against Undead and Fish monsters +15%',
          'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;'),
         ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+        ('ATK +10%, Bash damage +20%', 'bonus bAtkRate,10; bonus2 bSkillAtk,"SM_BASH",20;'),
     ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 190}),
     # The Ashen Cathedral (npc/custom/act4.txt): the Charred Monks drop the wraps, the Cinder Nuns the psalter, the
     # Flagellants the hair shirt, the Soot Gargoyles the cloak and the Relic Keepers the shield. The Pyre Abbot drops
@@ -2331,7 +2336,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     # fewest of them among the regular monsters, and neither do the Snow Maidens, which drop Rimeholt's chase card.
     Unique(61438, 'Troll-Knuckle Chain', 1520, 89, [], 'The troll used it to knock on doors, once.', [
         ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
-        ('Damage against Fire monsters +12%', 'bonus2 bAddEle,Ele_Fire,12;'),
+        ('Damage against Water monsters (and frozen ones) +12%', 'bonus2 bAddEle,Ele_Water,12;'),
         ('Attacks have a 4% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,400;'),
     ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 170}),
     Unique(61439, 'Hoarfrost Shroud', 2506, 90, [], 'It frosts over whenever someone talks about you.', [
@@ -2423,11 +2428,13 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Wind magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Wind,10;'),
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
     ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
-    Unique(61455, 'Runeblade Edge', 1128, 92, [], 'The runes along the fuller spell a word no one will say.', [
+    # The Saber's stats in the Haedonggum's look: the Haedonggum's own INT +3 doesn't fit a STR sword.
+    Unique(61455, 'Runeblade Edge', 1126, 92, [], 'The runes along the fuller spell a word no one will say.', [
         ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
         ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12;'),
         ('Attacks have a 4% chance to Silence the target', 'bonus2 bAddEff,Eff_Silence,400;'),
-    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 170}),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, look=1128,
+        stats={'Attack': 170}),
     Unique(61456, "Herald's Plumed Helm", 2229, 94, [], 'Its plume announces you before you arrive.', [
         ('STR +2, DEF +2', 'bonus bStr,2; bonus bDef,2;'),
         ('Damage taken from Angel monsters -10%', 'bonus2 bSubRace,RC_Angel,10;'),
