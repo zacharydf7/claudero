@@ -277,7 +277,7 @@ OnNPCKillEvent:
 	// Drowned Tyrant's Shell
 	if (isequipped(61182)) {
 		if (rand(100) < 20)
-			callfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 3, .@x, .@y, 5, 5, killedgid;
+			callfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 5, .@x, .@y, 5, 5, killedgid;
 	}
 	// Headless Rider's Mantle
 	if (isequipped(61183)) {
@@ -543,6 +543,39 @@ OnNPCKillEvent:
 	if (isequipped(61311)) {
 		if (rand(100) < 1)
 			makeitem 603, 1, .@map$, .@x, .@y;
+	}
+	// Digger's Work Gloves
+	if (isequipped(61322)) {
+		if (rand(100) < 5)
+			makeitem rand(2) ? 985 : 984, 1, .@map$, .@x, .@y;
+	}
+	// Pitcher-Vine Robe
+	if (isequipped(61346)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bAddItemHealRate,30; }", 30, 1|8|1024, 1;
+	}
+	// Raider's Hatchet
+	if (isequipped(61348)) {
+		if (rand(100) < 10)
+			makeitem 715 + rand(3), 1, .@map$, .@x, .@y;
+	}
+	// Toadstone Ring
+	if (isequipped(61372)) {
+		if (rand(100) < 10)
+			percentheal 3, 3;
+	}
+	// Chorister's Hymnbook
+	if (isequipped(61376)) {
+		if (rand(100) < 15) {
+			.@n = callfunc("F_UniqueAllies", 9, .@ally);
+			for (.@i = 0; .@i < .@n; .@i++)
+				bonus_script "{ bonus bMatkRate,10; }", 10, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+		}
+	}
+	// Ossuary Sabatons
+	if (isequipped(61378)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bFlee2,10; }", 6, 1|8|1024, 1;
 	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
@@ -1110,14 +1143,14 @@ OnInit:
 	.Rolls$[61309] = "5 9 17 1 522 1045 20 8 11";
 	.Rolls$[61310] = "1 550 1100 21 8 12 5 9 18";
 	.Rolls$[61311] = "8 9 18 24 8 16 17 40 80";
-	.Rolls$[61312] = "4 8 16 22 20 40 1 495 990";
+	.Rolls$[61312] = "4 12 24 22 30 60 1 900 1800";
 	.Rolls$[61313] = "4 9 18 24 8 16 17 40 80";
 	.Rolls$[61314] = "7 9 18 166 10 20 24 8 16";
-	.Rolls$[61315] = "5 7 14 1 440 880 20 6 10";
-	.Rolls$[61316] = "7 9 18 8 9 18 1 550 1100";
+	.Rolls$[61315] = "5 12 24 1 900 1800 20 10 16";
+	.Rolls$[61316] = "7 12 24 8 12 24 1 900 1800";
 	.Rolls$[61317] = "6 9 18 2 100 200 170 11 17";
 	.Rolls$[61318] = "1 900 1800 21 10 16 5 12 24";
-	.Rolls$[61319] = "5 9 17 22 21 42 1 522 1045";
+	.Rolls$[61319] = "5 12 24 22 30 60 1 900 1800";
 	.Rolls$[61320] = "3 9 18 18 22 44 24 8 16";
 	.Rolls$[61321] = "6 12 24 2 160 320 21 10 16";
 	.Rolls$[61322] = "3 12 24 5 12 24 1 900 1800";
@@ -1126,7 +1159,7 @@ OnInit:
 	.Rolls$[61325] = "5 12 24 21 10 16 1 900 1800";
 	.Rolls$[61326] = "3 12 24 17 60 120 24 11 22";
 	.Rolls$[61327] = "7 12 24 18 30 60 24 11 22";
-	.Rolls$[61328] = "4 9 18 22 22 44 24 8 16";
+	.Rolls$[61328] = "4 12 24 22 30 60 24 11 22";
 	.Rolls$[61329] = "4 12 24 17 60 120 24 11 22";
 	.Rolls$[61330] = "3 12 24 5 12 24 17 60 120";
 	.Rolls$[61331] = "5 12 24 1 900 1800 21 10 16";
