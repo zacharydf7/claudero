@@ -26,7 +26,7 @@ OnInit:
 	setarray $@BestTierName$, "", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV";
 	// Each tier's bonuses against its monster in percent, indexed from 0 (undiscovered) and read by pc_bestiary_bonus:
 	// drop rate, damage to it, less damage from it and experience from it.
-	setarray $@BestDrop, 0, 0, 10, 15, 20, 25, 30;
+	setarray $@BestDrop, 0, 0, 10, 20, 30, 40, 50;
 	setarray $@BestDamage, 0, 0, 0, 2, 3, 4, 5;
 	setarray $@BestDefense, 0, 0, 0, 2, 3, 4, 5;
 	setarray $@BestExp, 0, 0, 0, 3, 5, 7, 10;

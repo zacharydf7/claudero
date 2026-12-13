@@ -154,10 +154,11 @@ S_Roll:
 	// their percent summed over equipped items. Rogue mastery (mastery.txt) adds 5% Item Find for each of its first two
 	// ranks, the collection (collections.txt) 3% for each full set, and the card album (album.txt) up to 8% from the
 	// Poring Family set plus 1% for every 100 cards. Legacy (legacy.txt) adds up to 20%, the Guild Hall's Storehouse
-	// (hall.txt) up to 7%, and the map's stars (stars.txt) up to 7%.
+	// (hall.txt) up to 7%, and the map's stars and the hunting streak there (@DropBonus, from stars.txt) up to 51%.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
 	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2) + 3 * #CollSets + callfunc("F_AlbumFind")
-		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + callfunc("F_StarFind");
+		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
+	@LastKill = .@mob;	// for @drops (stars.txt)
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 
 	// The map server leaves exclusive uniques on the monster's own drop list (db/import/mob_db.yml) to this script

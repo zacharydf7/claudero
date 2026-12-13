@@ -5,9 +5,14 @@
 //=   Explorer      open each of the map's treasure chests once
 //=   Bestiary      50 bestiary kills (bestiary.txt) of every normal monster that spawns on the map
 //=   Conqueror     kill each of the map's bosses once, on maps that have one
-//= Each star adds 1% Item Find on its map (Conqueror 2%). Mastering a map (every star it has) gives 1,000 Legacy XP
-//= (2,000 with a Conqueror star), and mastering every map of an act (or Lutie) gives 5,000 and 1% more on all of
-//= them.
+//= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
+//= has) adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star), and mastering every map of
+//= an act (or Lutie) gives 5,000 and 2% more on all of them.
+//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. A kill on another star map
+//= starts a new streak there, and 10 minutes without a kill on the streak's map ends it (StreakMap$, StreakKills and
+//= StreakLast, the time of its last kill). F_DropBonus keeps the stars' and the streak's bonus for the player's
+//= current map in @DropBonus, for the map server (mob_getdroprate) and loot.txt.
+//= @stars shows the map's stars, and @drops what raises the player's drops there.
 //= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
 //= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), and each refills
 //= once a day per account. Keys drop from any monster (F_StarKeys, from loot.txt), and the Star Atlas in the Guild
@@ -35,7 +40,18 @@ OnInit:
 	setarray $@StarKeyLevel[1], 1, 40, 70;				// the lowest monster level that drops each
 	setarray $@StarKeyChance[1], 300, 150, 50;			// out of 100000, before Item Find
 	$@StarEliteKey = 25;	// percent chance that an elite drops a key a tier above its map's chests
+	// How much the stars raise every drop on their map, in percent (F_StarFind): each star, Conqueror on top of that,
+	// a mastered map and a mastered region.
+	$@StarDrop = 4;
+	$@StarConquerorDrop = 4;
+	$@StarMasteredDrop = 10;
+	$@StarRegionDrop = 2;
+	$@StreakStep = 50;		// kills for each 1% of a hunting streak
+	$@StreakMax = 15;		// the most a hunting streak gives, in percent
+	$@StreakTime = 600;		// seconds without a kill on its map that end a hunting streak
+	$@CardLuckMax = 200;	// the most card luck gives, in percent, for @drops; must match card_luck_max in mob.cpp
 	bindatcmd "stars", strnpcinfo(3) + "::OnCommand";
+	bindatcmd "drops", strnpcinfo(3) + "::OnDrops";
 	callsub S_Hide, $StarSpotDay != gettime(DT_YYYYMMDD);
 	end;
 
@@ -78,12 +94,26 @@ OnNPCKillEvent:
 			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
 		}
 		callfunc "F_StarCheck", .@i;
+		.@now = gettimetick(2);
+		if (StreakMap$ != .@map$ || .@now - StreakLast > $@StreakTime) {
+			StreakMap$ = .@map$;
+			StreakKills = 0;
+		}
+		StreakLast = .@now;
+		if (StreakKills < $@StreakMax * $@StreakStep) {
+			StreakKills++;
+			if (StreakKills % $@StreakStep == 0)
+				dispbottom "Hunting streak: " + StreakKills + " kills, +" + (StreakKills / $@StreakStep)
+					+ "% drops in " + $@StarNames$[.@i] + ".";
+		}
+		callfunc "F_DropBonus";
 	}
 	attachrid .@aids[0];
 	end;
 
 // Entering a map shows its stars. The check also catches bestiary kills, which another script counts.
 OnPCLoadMapEvent:
+	callfunc "F_DropBonus", 1;
 	.@i = callfunc("F_StarAt", strcharinfo(3));
 	if (.@i < 0)
 		end;
@@ -107,6 +137,42 @@ OnCommand:
 		if (.@need[.@s])
 			dispbottom "  " + $@StarStar$[.@s] + ": " + .@done[.@s] + " / " + .@need[.@s] + " " + .@unit$[.@s]
 				+ (callfunc("F_StarGot", .@i) & 1 << .@s ? " (earned)" : "");
+	}
+	dispbottom "  Hunting streak: +" + callfunc("F_Streak") + "% drops here. @drops shows everything that raises your "
+		+ "drops.";
+	end;
+
+// @drops: what raises the player's drops on the map they're on, and the card luck for the monster they last killed.
+OnDrops:
+	.@i = callfunc("F_StarAt", strcharinfo(3));
+	dispbottom "What raises your drops here, cards included (a drop's chance stops at "
+		+ getbattleflag("drop_rate_cap") / 100 + "%):";
+	if (.@i < 0)
+		dispbottom "  Stars: none, this map has no stars.";
+	else
+		dispbottom "  Stars: " + callfunc("F_StarSummary", .@i);
+	.@streak = callfunc("F_Streak");
+	if (.@streak)
+		dispbottom "  Hunting streak: +" + .@streak + "% (" + StreakKills + " kills here"
+			+ (.@streak < $@StreakMax ? ", +1% more at " + (.@streak + 1) * $@StreakStep : ", the most") + ")";
+	else if (.@i >= 0)
+		dispbottom "  Hunting streak: +0% (+1% for every " + $@StreakStep + " kills on this map, up to " + $@StreakMax
+			+ "%)";
+	dispbottom "  Bestiary: +" + $@BestDrop[2] + "% to the drops of each monster you've studied, up to +"
+		+ $@BestDrop[getarraysize($@BestDrop) - 1] + "% at Mastery IV (@bestiary)";
+	dispbottom "  Card luck: each kill that misses a card raises its chance for your account, up to triple; "
+		+ "the card dropping resets it.";
+	.@mob = @LastKill;
+	if (!.@mob || !getmobdrops(.@mob))
+		end;
+	for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
+		.@card = $@MobDrop_item[.@d];
+		.@rate = $@MobDrop_rate[.@d];
+		if (getiteminfo(.@card, ITEMINFO_TYPE) != IT_CARD || .@rate <= 0)
+			continue;
+		.@luck = min($@CardLuckMax, #CardLuck[.@card] * .@rate / 100);
+		dispbottom "  " + getitemname(.@card) + " from " + getmonsterinfo(.@mob, MOB_NAME) + ": "
+			+ (.@luck ? "+" + .@luck + "% from card luck" : "no card luck yet");
 	}
 	end;
 }
@@ -167,22 +233,45 @@ function	script	F_StarGot	{
 	return getd("#StarGot_" + $@StarMaps$[getarg(0)]) & ~$@StarPaid;
 }
 
-// F_StarSummary <map index>: "<n> of <m> stars, +<n>% Item Find", for the attached player.
+// F_StarSummary <map index>: "<n> of <m> stars, +<n>% drops", for the attached player.
 function	script	F_StarSummary	{
 	.@all = callfunc("F_StarAll", getarg(0));
 	.@got = callfunc("F_StarGot", getarg(0));
 	return callfunc("F_BitCount", .@got) + " of " + callfunc("F_BitCount", .@all) + " stars"
-		+ (.@got == .@all ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% Item Find";
+		+ (.@got == .@all ? ", mastered" : "") + ", +" + callfunc("F_StarFind", getarg(0)) + "% drops";
 }
 
-// F_StarFind {<map index>}: the Item Find the attached player's stars give on the map (by default the one they're
-// on), for loot.txt: 1% a star, 2% for Conqueror, and 1% more once its whole region is mastered.
+// F_StarFind {<map index>}: how much the attached player's stars raise every drop on the map (by default the one
+// they're on), in percent, by the $@Star*Drop weights in OnInit.
 function	script	F_StarFind	{
 	.@i = getarg(0, callfunc("F_StarAt", strcharinfo(3)));
 	if (.@i < 0)
 		return 0;
 	.@got = callfunc("F_StarGot", .@i);
-	return callfunc("F_BitCount", .@got) + (.@got >> 4 & 1) + (#StarRegions >> $@StarRegion[.@i] & 1);
+	return $@StarDrop * callfunc("F_BitCount", .@got) + $@StarConquerorDrop * (.@got >> 4 & 1)
+		+ $@StarMasteredDrop * (.@got == callfunc("F_StarAll", .@i))
+		+ $@StarRegionDrop * (#StarRegions >> $@StarRegion[.@i] & 1);
+}
+
+// F_Streak: the attached player's hunting-streak bonus on the map they're on, in percent.
+function	script	F_Streak	{
+	if (StreakMap$ != strcharinfo(3) || gettimetick(2) - StreakLast > $@StreakTime)
+		return 0;
+	return min(StreakKills / $@StreakStep, $@StreakMax);
+}
+
+// F_DropBonus {<recount>}: sets @DropBonus to the attached player's stars' and hunting streak's bonus on the map
+// they're on, and @DropBonusMap$ to the map. The stars' part (@StarBonus) is counted again on a new map, or when
+// <recount> is set, as after a star is earned. A streak that ran out stays in @DropBonus until the next kill resets
+// it. The map server rolls that kill's drops before the kill event runs, so they still get the old bonus. Kill
+// events run in no set order, so loot.txt's rolls may get it too.
+function	script	F_DropBonus	{
+	if (getarg(0, 0) || @DropBonusMap$ != strcharinfo(3)) {
+		@DropBonusMap$ = strcharinfo(3);
+		@StarBonus = callfunc("F_StarFind");
+	}
+	@DropBonus = @StarBonus + callfunc("F_Streak");
+	return;
 }
 
 // F_StarCheck <map index>: awards the stars of the map that the attached player's account has newly earned, and then
@@ -209,9 +298,10 @@ function	script	F_StarCheck	{
 		for (.@s = 0; .@s < 5; .@s++) {
 			if (.@got & ~.@had & 1 << .@s)
 				dispbottom "Star earned: " + $@StarStar$[.@s] + " in " + $@StarNames$[.@i] + ", now +"
-					+ callfunc("F_StarFind", .@i) + "% Item Find there.";
+					+ callfunc("F_StarFind", .@i) + "% drops there.";
 		}
 		specialeffect2 EF_ANGEL2;
+		callfunc "F_DropBonus", 1;
 	}
 	if (.@got != .@all)
 		return;
@@ -234,6 +324,7 @@ function	script	F_StarCheck	{
 		}
 	}
 	#StarRegions |= 1 << .@region;
+	callfunc "F_DropBonus", 1;
 	announce strcharinfo(0) + " has mastered every map of " + $@StarRegionName$[.@region] + "!", bc_all, 0xFFD700;
 	callfunc "F_LegacyAddXP", 5000, "mastering " + $@StarRegionName$[.@region];
 	return;

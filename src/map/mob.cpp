@@ -3057,9 +3057,11 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
  * @param drop_modifier: RENEWAL_DROP level modifier
  * @param md: the actual monster killed
  * @param factor: factor which is applied to all multiplicative bonuses and upper bound caps
+ * @param luck: a player's card luck for the item, in percent, which multiplies the rate after the other bonuses
  * @return Modified drop rate
  */
-int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base_rate, int32 drop_modifier, mob_data* md, int32 factor)
+int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base_rate, int32 drop_modifier,
+	mob_data* md, int32 factor, int32 luck)
 {
 	int32 drop_rate = base_rate;
 
@@ -3097,6 +3099,14 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 			drop_rate_bonus += map_getmapflag(sd->m, MF_DROPBONUS);
 			drop_rate_bonus += pc_bestiary_bonus(*sd, mob->id, BESTIARY_DROP);
 
+			// The map's stars and the hunting streak there (npc/custom/stars.txt), which the script keeps in @DropBonus
+			// for the map in @DropBonusMap$. Rifts and instances raise no event when they're entered, so the map is
+			// checked to keep the bonus from following the player into them.
+			static const int32 drop_bonus = add_str("@DropBonus"), drop_bonus_map = add_str("@DropBonusMap$");
+			if (const char* bonus_map = pc_readregstr(sd, drop_bonus_map);
+				bonus_map != nullptr && strcmp(bonus_map, map_getmapdata(sd->m)->name) == 0)
+				drop_rate_bonus += static_cast<int32>(pc_readreg(sd, drop_bonus));
+
 			if (sd->sc.getSCE(SC_ITEMBOOST))
 				drop_rate_bonus += sd->sc.getSCE(SC_ITEMBOOST)->val1;
 			if (sd->sc.getSCE(SC_PERIOD_RECEIVEITEM_2ND))
@@ -3115,7 +3125,7 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 
 			cap *= factor;
 
-			drop_rate = (int32)( 0.5 + drop_rate * drop_rate_bonus / 100. );
+			drop_rate = (int32)( 0.5 + drop_rate * drop_rate_bonus / 100. * (100 + luck) / 100. );
 
 			// Now limit the drop rate to never be exceed the cap (default: 90%), unless it is originally above it already.
 			if( drop_rate > cap && base_rate < cap ){
@@ -3618,11 +3628,31 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					&& mapreg_readreg(reference_uid(script_drop, entry->nameid)) != 0)
 					continue;
 
-				drop_rate = mob_getdroprate(roller != nullptr ? roller : src, md->db, entry->rate, roll_modifier, md);
+				// Card luck: each roll that misses a card adds its own chance, in percent, to the card's luck for
+				// the player's account (#CardLuck, by card), which multiplies its chance after the other bonuses.
+				// So after as many kills as the card takes on average its chance is doubled, and after twice that
+				// tripled, the most it gets. Dropping the card resets it.
+				static constexpr int32 card_luck_max = 200;	// percent; @drops shows it too ($@CardLuckMax in stars.txt)
+				int64 luck_reg = 0, misses = 0;
+				int32 luck = 0;
+				if (owner_sd != nullptr && it->type == IT_CARD && entry->rate > 0) {
+					static const int32 card_luck = add_str("#CardLuck");
+					luck_reg = reference_uid(card_luck, entry->nameid);
+					misses = pc_readaccountreg(owner_sd, luck_reg);
+					luck = static_cast<int32>(std::min<int64>(card_luck_max, misses * entry->rate / 100));
+				}
+
+				drop_rate = mob_getdroprate(roller != nullptr ? roller : src, md->db, entry->rate, roll_modifier, md, 1,
+					luck);
 
 				// attempt to drop the item
-				if (rnd() % 10000 >= drop_rate)
+				if (rnd() % 10000 >= drop_rate) {
+					if (luck_reg != 0 && misses * entry->rate < card_luck_max * 100)
+						pc_setaccountreg(owner_sd, luck_reg, misses + 1);
 					continue;
+				}
+				if (luck_reg != 0 && misses != 0)
+					pc_setaccountreg(owner_sd, luck_reg, 0);
 
 				if (owner_sd != nullptr && it->type == IT_PETEGG) {
 					pet_create_egg(owner_sd, entry->nameid);
