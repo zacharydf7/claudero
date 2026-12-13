@@ -608,7 +608,7 @@ QuestInfoList[96011] = {
 QuestInfoList[96012] = {
 	Title = "Hat: Evil Wing Ears",
 	Description = {
-		"The Hatter in any camp will make you a pair of Evil Wing Ears for 30 Little Evil Wing, 30 Little Evil Horn, 30 Wing of Red Bat and 150,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in any camp will make you a pair of Evil Wing Ears for 10 Little Evil Wing, 30 Little Evil Horn, 30 Wing of Red Bat and 150,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 4"
 }

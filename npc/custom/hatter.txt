@@ -134,7 +134,7 @@ OnInit:
 		"932,30,7053,30,7158,20",	// Pirate Bandana: Skel-Bone, Cyfar, Broken Liquor Jar
 		"7198,5,7194,30,905,30",	// Romantic Leaf: Huge Leaf, Soft Blade of Grass, Stem
 		"707,5,1032,30,520,20",	// Romantic Flower: Singing Plant, Maneater Blossom, Hinalle Leaflet
-		"1039,30,1038,30,7006,30",	// Evil Wing Ears: Little Evil Wing, Little Evil Horn, Wing of Red Bat
+		"1039,10,1038,30,7006,30",	// Evil Wing Ears: Little Evil Wing, Little Evil Horn, Wing of Red Bat
 		"7115,30,7063,20,7510,3";	// Angel Wing Ears: Harpy Feather, Soft Feather, Valhalla's Flower
 	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000, 60000, 100000,
 		150000, 200000;

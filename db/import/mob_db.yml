@@ -3903,7 +3903,7 @@ Body:
       - Item: Petite_DiablOfs_Horn
         Rate: 4413
       - Item: Petite_DiablOfs_Wing
-        Rate: 450
+        Rate: 1000
       - Item: Satanic_Chain
         Rate: 3
       - Item: Elunium_Stone
