@@ -4323,9 +4323,9 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.breaker_will += val;
 			break;
-		case SP_UNBROKEN_COUNT: // bonus bUnbrokenCount,n;
+		case SP_UNBOUND_SPIRIT: // bonus bUnboundSpirit,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
-				sd->bonus.unbroken_count += val;
+				sd->bonus.unbound_spirit += val;
 			break;
 		case SP_HUNDRED_BEADS: // bonus bHundredBeads,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)

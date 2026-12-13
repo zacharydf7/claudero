@@ -22445,7 +22445,7 @@ Body:
       bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",100;
       bonus bStr,20;
       bonus bDex,20;
-      bonus bUnbrokenCount,1;
+      bonus bUnboundSpirit,1;
       bonus bHundredBeads,1;
       bonus bFistOfFury,1;
   # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.

@@ -39,7 +39,7 @@ here first when a mythic shows they're wrong.
   hand. Crafting treats them like uniques (F_FixedPower in npc/custom/crafting.txt): shards and Essences add no
   bonuses, and fusion won't take them. The signatures are item bonuses, so a later mythic can reuse one when it
   truly fits: bSkillReap, bSkillEcho (for single-target skills: it repeats each hit), and each mythic's own, such as
-  bBreakerWill or Tenfold Fury's bUnbrokenCount, bHundredBeads and bFistOfFury.
+  bBreakerWill or Tenfold Fury's bUnboundSpirit, bHundredBeads and bFistOfFury.
 
 ## Last Rite (Assassin Cross, Soul Destroyer)
 
@@ -65,14 +65,15 @@ borrowing Last Rite's kill chain and echo.
 
 - Throw Spirit Sphere damage +100%.
 - STR +20, DEX +20.
-- **Unbroken Count** (bUnbrokenCount): spirit spheres don't lengthen Throw Spirit Sphere's cast time. This is its
+- **Unbound Spirit** (bUnboundSpirit): spirit spheres don't lengthen Throw Spirit Sphere's cast time. This is its
   limiter cut: at Lv 5 the cast goes from 6 seconds to 1 before DEX.
 - **Hundred Beads** (bHundredBeads): you can hold 10 spirit spheres, Zen summons all 10, and Throw Spirit Sphere
   throws every sphere you hold, one hit each (src/map/skills/acolyte/zen.cpp and throwspiritsphere.cpp).
-- **Fist of Fury** (bFistOfFury): while Fury is active, Throw Spirit Sphere can land critical hits (at your critical
-  rate, which Fury raises), and a critical hit ignores DEF.
+- **Fist of Fury** (bFistOfFury): while Fury is active, every Throw Spirit Sphere hit is a critical hit: it never
+  misses, ignores DEF and deals its highest damage, and the target's LUK can't lower the chance.
 
 Measured like Last Rite: an ordinary Champion (DEX 60) does Zen, a 3.6-second throw and its 0.5-second delay for 5
 hits of 350%. With Tenfold Fury (DEX 80) it does Zen in 0.9 seconds, a 0.5-second throw and the delay for 10 hits of
-700%, about 13 times the damage a second, and more in Fury against monsters with high DEF. Between throws it still
+700%, about 13 times the damage a second. In Fury every hit ignores DEF, which against a well-armored monster (DEF
+40) is worth about two-thirds more again. Between throws it still
 casts Zen, so spheres and SP stay the Champion's to manage.

@@ -2380,7 +2380,7 @@ int32 unit_skilluse_id2(block_list *src, int32 target_id, uint16 skill_id, uint1
 		break;
 #ifndef RENEWAL
 		case MO_FINGEROFFENSIVE:
-			if(sd && sd->bonus.unbroken_count == 0) // bUnbrokenCount: spheres don't lengthen the cast
+			if(sd && sd->bonus.unbound_spirit == 0) // bUnboundSpirit: spheres don't lengthen the cast
 				casttime += casttime * min(skill_lv, sd->spiritball);
 		break;
 #endif

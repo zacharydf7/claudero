@@ -864,7 +864,7 @@
 	export_constant2("bSkillEcho", SP_SKILL_ECHO);
 	export_constant2("bSkillReap", SP_SKILL_REAP);
 	export_constant2("bBreakerWill", SP_BREAKER_WILL);
-	export_constant2("bUnbrokenCount", SP_UNBROKEN_COUNT);
+	export_constant2("bUnboundSpirit", SP_UNBOUND_SPIRIT);
 	export_constant2("bHundredBeads", SP_HUNDRED_BEADS);
 	export_constant2("bFistOfFury", SP_FIST_OF_FURY);
 
