@@ -8,11 +8,9 @@
 //= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
 //= has) adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star), and mastering every map of
 //= an act (or Lutie) gives 5,000 and 2% more on all of them.
-//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. A kill on another star map
-//= starts a new streak there, and 10 minutes without a kill on the streak's map ends it (StreakMap$, StreakKills and
-//= StreakLast, the time of its last kill). Only time online counts: logging in moves StreakLast later by the time
-//= since logging out (StreakOut). F_DropBonus keeps the stars' and the streak's bonus for the player's current map in
-//= @DropBonus, for the map server (mob_getdroprate) and loot.txt.
+//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Only a kill on another star
+//= map ends it, by starting a new streak there (StreakMap$ and StreakKills). F_DropBonus keeps the stars' and the
+//= streak's bonus for the player's current map in @DropBonus, for the map server (mob_getdroprate) and loot.txt.
 //= @stars shows the map's stars, and @drops what raises the player's drops there.
 //= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
 //= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), and each refills
@@ -49,7 +47,6 @@ OnInit:
 	$@StarRegionDrop = 2;
 	$@StreakStep = 50;		// kills for each 1% of a hunting streak
 	$@StreakMax = 15;		// the most a hunting streak gives, in percent
-	$@StreakTime = 600;		// seconds without a kill on its map that end a hunting streak
 	$@CardLuckMax = 200;	// the most card luck gives, in percent, for @drops; must match card_luck_max in mob.cpp
 	bindatcmd "stars", strnpcinfo(3) + "::OnCommand";
 	bindatcmd "drops", strnpcinfo(3) + "::OnDrops";
@@ -95,12 +92,10 @@ OnNPCKillEvent:
 			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
 		}
 		callfunc "F_StarCheck", .@i;
-		.@now = gettimetick(2);
-		if (StreakMap$ != .@map$ || .@now - StreakLast > $@StreakTime) {
+		if (StreakMap$ != .@map$) {
 			StreakMap$ = .@map$;
 			StreakKills = 0;
 		}
-		StreakLast = .@now;
 		if (StreakKills < $@StreakMax * $@StreakStep) {
 			StreakKills++;
 			if (StreakKills % $@StreakStep == 0)
@@ -110,19 +105,6 @@ OnNPCKillEvent:
 		callfunc "F_DropBonus";
 	}
 	attachrid .@aids[0];
-	end;
-
-// The hunting streak's clock stops while the player is offline. Login runs before the first map load, so the bonus
-// OnPCLoadMapEvent sets already uses the shifted StreakLast.
-OnPCLogoutEvent:
-	StreakOut = gettimetick(2);
-	end;
-
-OnPCLoginEvent:
-	if (StreakOut) {
-		StreakLast += gettimetick(2) - StreakOut;
-		StreakOut = 0;
-	}
 	end;
 
 // Entering a map shows its stars. The check also catches bestiary kills, which another script counts.
@@ -269,16 +251,14 @@ function	script	F_StarFind	{
 
 // F_Streak: the attached player's hunting-streak bonus on the map they're on, in percent.
 function	script	F_Streak	{
-	if (StreakMap$ != strcharinfo(3) || gettimetick(2) - StreakLast > $@StreakTime)
+	if (StreakMap$ != strcharinfo(3))
 		return 0;
 	return min(StreakKills / $@StreakStep, $@StreakMax);
 }
 
 // F_DropBonus {<recount>}: sets @DropBonus to the attached player's stars' and hunting streak's bonus on the map
 // they're on, and @DropBonusMap$ to the map. The stars' part (@StarBonus) is counted again on a new map, or when
-// <recount> is set, as after a star is earned. A streak that ran out stays in @DropBonus until the next kill resets
-// it. The map server rolls that kill's drops before the kill event runs, so they still get the old bonus. Kill
-// events run in no set order, so loot.txt's rolls may get it too.
+// <recount> is set, as after a star is earned.
 function	script	F_DropBonus	{
 	if (getarg(0, 0) || @DropBonusMap$ != strcharinfo(3)) {
 		@DropBonusMap$ = strcharinfo(3);

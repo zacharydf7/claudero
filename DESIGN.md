@@ -1180,7 +1180,7 @@ in depth; a few starting points:
   (each of its bosses once). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
   the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
   gives 5,000 and another 2% on all of them. A hunting streak adds 1% to a map's drops for every 50 kills there, up to
-  15%; a kill on another star map starts a new one, and 10 minutes online without a kill on its map ends it. Each field
+  15%, and only a kill on another star map ends it, by starting a new one there. Each field
   hides one treasure chest and each dungeon floor two, each at one of three or four spots (picked by
   deploy/stars/build.py) chosen again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its
   monsters' levels, and gives potions, the map's materials (but not the official refine ores), its act's Tempering
