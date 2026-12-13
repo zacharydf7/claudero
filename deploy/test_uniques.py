@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import math
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -130,28 +131,56 @@ class WithTierBonusTests(unittest.TestCase):
         self.assertEqual(uniques.with_tier_bonus(entry, piece, TIER4, []), (self.ENTRY, None))
 
 
+def built_uniques():
+    """(name, item, level, script, rolls) for each spec unique and each hand-written weapon or armor unique."""
+    equip, rolls = uniques.equip_db(), uniques.hand_written_rolls()
+    checks = []
+    for u in uniques.UNIQUES:
+        script = '\n'.join(uniques.script_lines(u, equip[u.base]))
+        checks.append((u.name, {**equip[u.base], **u.stats}, u.level, script, u.rolls))
+    levels = uniques.hand_written_levels()
+    db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
+    for item in db:
+        if item['Id'] in levels and item['Id'] < 62000 and item['Type'] in ('Weapon', 'Armor'):
+            script = '\n'.join(line for line in (item.get('Script') or '').splitlines()
+                               if not line.endswith(uniques.TIER_BONUS_MARK))
+            checks.append((item['Name'], item, levels[item['Id']], script, rolls.get(item['Id'], [])))
+    return checks
+
+
+def family_ranges():
+    """Each random option id's drop ranges from bonuses.txt: [T1 low, T1 high, ..., T4 low, T4 high]."""
+    text = (Path(__file__).resolve().parent.parent / 'npc' / 'custom' / 'bonuses.txt').read_text(encoding='utf-8')
+    ranges = {}
+    for m in re.finditer(r'callsub S_Family, "([\d ]+)", "[\d ]+", "([\d ]+)"', text):
+        for option in m[1].split():
+            ranges[int(option)] = list(map(int, m[2].split()))
+    return ranges
+
+
 class TierCeilingTests(unittest.TestCase):
     def test_uniques_should_stay_under_tier_ceiling_when_built(self):
-        equip, rolls = uniques.equip_db(), uniques.hand_written_rolls()
-        checks = []
-        for u in uniques.UNIQUES:
-            script = '\n'.join(uniques.script_lines(u, equip[u.base]))
-            checks.append((u.name, {**equip[u.base], **u.stats}, u.level, script, u.rolls))
-        levels = uniques.hand_written_levels()
-        db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
-        for item in db:
-            if item['Id'] in levels and item['Id'] < 62000 and item['Type'] in ('Weapon', 'Armor'):
-                script = '\n'.join(line for line in (item.get('Script') or '').splitlines()
-                                   if not line.endswith(uniques.TIER_BONUS_MARK))
-                checks.append((item['Name'], item, levels[item['Id']], script, rolls.get(item['Id'], [])))
         too_strong = []
-        for name, item, level, script, item_rolls in checks:
+        for name, item, level, script, item_rolls in built_uniques():
             ceiling = uniques.bonus_ceiling(item, level)
             power = uniques.bonus_power(script, item_rolls)
             if ceiling is not None and power > ceiling:
                 too_strong.append('%s: %d over %d' % (name, power, ceiling))
 
         self.assertEqual(too_strong, [], 'move these up a tier')
+
+    def test_uniques_should_cover_family_tier_range_when_under_ceiling(self):
+        ranges = family_ranges()
+        short = []
+        for name, item, level, script, item_rolls in built_uniques():
+            t = uniques.tier(level)
+            full = [(o, max(lo, ranges[o][2 * t - 2]), max(hi, ranges[o][2 * t - 1])) if o in ranges else (o, lo, hi)
+                    for o, lo, hi in item_rolls]
+            ceiling = uniques.bonus_ceiling(item, level)
+            if full != list(item_rolls) and (ceiling is None or uniques.bonus_power(script, full) <= ceiling):
+                short.append('%s: %s, could be %s' % (name, item_rolls, full))
+
+        self.assertEqual(short, [], 'raise these rolls to their tier\'s drop range')
 
 
 if __name__ == '__main__':
