@@ -14385,7 +14385,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15401,7 +15401,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -15756,7 +15756,7 @@ Body:
       bonus bInt,3; bonus bMaxSP,100;
       bonus2 bMagicAtkEle,Ele_Ghost,10;
       bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
-      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -40705,7 +40705,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -40740,7 +40740,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -40775,7 +40775,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43014,7 +43014,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43045,7 +43045,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -43853,7 +43853,7 @@ Body:
       bonus bInt,3; bonus bMaxSP,100;
       bonus2 bMagicAtkEle,Ele_Ghost,10;
       bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
-      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73465,7 +73465,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73501,7 +73501,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -73537,7 +73537,7 @@ Body:
       bonus bMatkRate,15;
       bonus bInt,2; bonus bDex,1;
       bonus bCastrate,-5;
-      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75848,7 +75848,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -75880,7 +75880,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Wind,10;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,13;
-      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -76716,7 +76716,7 @@ Body:
       bonus bInt,3; bonus bMaxSP,100;
       bonus2 bMagicAtkEle,Ele_Ghost,10;
       bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;
-      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";
+      autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

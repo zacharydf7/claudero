@@ -183,5 +183,18 @@ class TierCeilingTests(unittest.TestCase):
         self.assertEqual(short, [], 'raise these rolls to their tier\'s drop range')
 
 
+class ConstantsTests(unittest.TestCase):
+    def test_spec_should_use_only_exported_constants_when_built(self):
+        # The script engine reads an unknown word as a variable worth 0, so a misspelled constant loads without an
+        # error. Constants match without regard to case (Ele_Dark is ELE_DARK).
+        root = Path(__file__).resolve().parent.parent
+        header = (root / 'src' / 'map' / 'script_constants.hpp').read_text(encoding='utf-8')
+        exported = {name.lower() for name in re.findall(r'export_constant2?\("?(\w+)', header)}
+        spec = (UNIQUES / 'spec.py').read_text(encoding='utf-8')
+        used = set(re.findall(r'\b(?:EF|EFST|SC|Eff|RC|Ele|Size|BF|Class|ATF|MOB|UMOB|BL|MD|MF)_\w+', spec))
+
+        self.assertEqual(sorted(name for name in used if name.lower() not in exported), [])
+
+
 if __name__ == '__main__':
     unittest.main()

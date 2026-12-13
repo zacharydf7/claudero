@@ -1373,7 +1373,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('INT +2, DEX +1', 'bonus bInt,2; bonus bDex,1;'),
         ('Cast time -5%', 'bonus bCastrate,-5;'),
         ('Magic attacks have a 10% chance to raise MATK by 10% for 5 seconds',
-         'autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";'),
+         'autobonus "{ bonus bMatkRate,10; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 7, 14), (2, 60, 120), (21, 6, 9)], exclusive=True),
     Unique(61253, "Warden's Shroud", 2325, 34, [], 'The crypt still answers to whoever wears it.', [
         ('VIT +2, MDEF +3', 'bonus bVit,2; bonus bMdef,3;'),
@@ -1676,7 +1676,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
         ('Max HP +13%', 'bonus bMaxHPrate,13;'),
         ('Spells have an 8% chance to ride the gale for 5 seconds: Wind magic damage +20%',
-         'autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";'),
+         'autobonus "{ bonus2 bMagicAtkEle,Ele_Wind,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 9, 18), (2, 100, 200), (21, 8, 12)], exclusive=True),
     # The Mirage Oasis (npc/custom/act2.txt): the Mire Toads drop the sandals, the Shore Crabs the buckler, the Mirage
     # Motes the earring, the Date Thieves the hood, the Miasma Clouds the mask, the Grand Toad the hide, and the Oasis
@@ -1801,7 +1801,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Ghost magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Ghost,10;'),
         ('Magic attacks have a 10% chance to Curse the target', 'bonus3 bAddEff,Eff_Curse,1000,ATF_MAGIC;'),
         ('Magic attacks have an 8% chance to raise MATK by 10% for 5 seconds',
-         'autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_MAGICPOWER; }";'),
+         'autobonus "{ bonus bMatkRate,10; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 9, 18), (2, 100, 200), (170, 11, 17)], exclusive=True),
     Unique(61301, "Pharaoh's Diadem", 2234, 52, [], 'The face beneath it is calm. The eyes are not.', [
         ('INT +2, VIT +2', 'bonus bInt,2; bonus bVit,2;'),
