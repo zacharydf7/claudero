@@ -684,6 +684,7 @@ public:
 		int16 critical_rangeatk;
 		int16 weapon_atk_rate, weapon_matk_rate;
 		int32 skill_ratio;
+		int32 hp_leech; // bHPLeech: percent of the damage dealt by weapon attacks and spells healed as HP
 	} bonus;
 	// zeroed vars end here.
 

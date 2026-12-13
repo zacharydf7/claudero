@@ -4231,7 +4231,9 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 					continue;
 				if (!pc_has_permission(sd, PC_PERM_USE_ALL_EQUIPMENT) && itemdb_isNoEquip(sd->inventory_data[index], sd->m))
 					continue;
-				if (i == EQI_HAND_L && sd->inventory.u.items_inventory[index].equip == EQP_HAND_L) { // Left hand status.
+				// Left hand status, for a weapon only: a shield's options apply like any other armor's (board #63).
+				if (i == EQI_HAND_L && sd->inventory.u.items_inventory[index].equip == EQP_HAND_L
+					&& sd->inventory_data[index]->type == IT_WEAPON) {
 					sd->state.lr_flag = LR_FLAG_WEAPON;
 					run_script(data->script, 0, sd->id, 0);
 					sd->state.lr_flag = LR_FLAG_NONE;

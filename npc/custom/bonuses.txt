@@ -2,89 +2,100 @@
 //= The random bonuses that gear rolls, shared by drops (loot.txt), crafting (crafting.txt) and the Gambler (marks.txt).
 //= Each bonus is a random option from db/import/item_randomopt_db.yml. They come in families (the six stats, damage
 //= against a race, resistance to an element and so on), listed in the Affixes NPC below. A family has a weight in each
-//= pool (melee weapons, ranged weapons, magic weapons and armor) and a value range at each item tier. Rolling a family
-//= first and then one of its options keeps big families, like the ten races, from crowding out the rest. Charms (the
-//= shadow gear in loot.txt) have six pools of their own, one per slot, each a theme of families. AFFIXES.md lists them
-//= all.
+//= pool (melee weapons, ranged weapons, magic weapons, armor and accessories) and a value range at each item tier.
+//= Rolling a family first and then one of its options keeps big families, like the ten races, from crowding out the
+//= rest. Charms (the shadow gear in loot.txt) have six pools of their own, one per slot, each a theme of families.
+//= AFFIXES.md lists them all.
 //============================================================
 
 -	script	Affixes	-1,{
 OnInit:
 	// callsub S_Family, <options>, <weights>, <ranges>{, <exclusive>}: adds a family of the option IDs <options>, with
-	// its weights in the melee weapon, ranged weapon, magic weapon and armor pools (0 leaves it out of that pool) and its
-	// minimum and maximum value at tiers 1, 2, 3 and 4. An item rolls at most one option of an exclusive family.
+	// its weights in the melee weapon, ranged weapon, magic weapon, armor and accessory pools (0 leaves it out of that
+	// pool) and its minimum and maximum value at tiers 1, 2, 3 and 4. An item rolls at most one option of an exclusive
+	// family. Every family can roll on any gear (#63), armor leaning defensive and weapons and accessories offensive.
+	// HP and SP drain are the exception and stay on weapons: on armor or accessories, each item's chance and amount add
+	// into one drain, so two items would drain twice as much twice as often. Life leech adds up evenly on any gear.
 	// Setting up every family takes more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
-	.Pools = 10;	// the four gear pools and the six charm pools (F_AffixPool)
+	.Pools = 11;	// the five gear pools and the six charm pools (F_AffixPool)
 	.Families = 0;
 	deletearray .Members;
 	deletearray .FamilyOf;
-	callsub S_Family, "3 4 5 6 7 8", "30 30 30 30", "5 10 7 14 9 18 12 24";	// STR, AGI, VIT, INT, DEX, LUK
-	callsub S_Family, "1", "0 0 0 10", "90 180 180 360 350 700 600 1200";	// Max HP
-	callsub S_Family, "2", "0 0 0 6", "35 70 60 120 100 200 160 320";	// Max SP
-	callsub S_Family, "9", "0 0 0 5", "5 10 7 14 9 18 12 24";	// Max HP (+n%)
-	callsub S_Family, "10", "0 0 5 4", "5 10 7 14 10 20 13 26";	// Max SP (+n%)
-	callsub S_Family, "11", "0 0 0 3", "20 40 30 60 40 80 55 110";	// HP recovery (+n%)
-	callsub S_Family, "12", "0 0 3 3", "20 40 30 60 40 80 55 110";	// SP recovery (+n%)
-	callsub S_Family, "17", "10 10 0 0", "15 30 25 50 40 80 60 120";	// ATK
-	callsub S_Family, "13", "5 5 0 0", "4 8 6 12 8 16 11 22";	// ATK (+n%)
-	callsub S_Family, "19", "0 0 10 0", "15 30 25 50 40 80 60 120";	// MATK
-	callsub S_Family, "14", "0 0 6 0", "4 8 6 12 8 16 11 22";	// MATK (+n%)
-	callsub S_Family, "18", "6 6 0 0", "10 20 15 30 22 44 30 60";	// HIT
-	callsub S_Family, "24", "6 6 0 2", "4 8 6 12 8 16 11 22";	// CRIT
-	callsub S_Family, "164", "4 4 0 0", "15 30 20 40 28 56 35 70";	// Critical damage (+n%)
-	callsub S_Family, "16", "5 5 0 2", "4 6 6 9 8 12 10 15";	// Attack speed (+n%)
-	callsub S_Family, "219", "4 0 0 0", "5 10 7 14 10 20 13 26";	// Melee physical damage (+n%)
-	callsub S_Family, "166", "0 4 0 0", "5 10 7 14 10 20 13 26";	// Ranged physical damage (+n%)
+	callsub S_Family, "3 4 5 6 7 8", "30 30 30 30 30", "5 10 7 14 9 18 12 24";	// STR, AGI, VIT, INT, DEX, LUK
+	callsub S_Family, "1", "2 2 2 12 3", "150 300 300 600 550 1100 900 1800";	// Max HP
+	callsub S_Family, "2", "1 1 3 6 3", "35 70 60 120 100 200 160 320";	// Max SP
+	callsub S_Family, "9", "2 2 2 6 3", "5 10 7 14 9 18 12 24";	// Max HP (+n%)
+	callsub S_Family, "10", "1 1 5 4 3", "5 10 7 14 10 20 13 26";	// Max SP (+n%)
+	callsub S_Family, "11", "1 1 1 3 1", "20 40 30 60 40 80 55 110";	// HP recovery (+n%)
+	callsub S_Family, "12", "1 1 3 3 2", "20 40 30 60 40 80 55 110";	// SP recovery (+n%)
+	callsub S_Family, "17", "10 10 1 2 8", "15 30 25 50 40 80 60 120";	// ATK
+	callsub S_Family, "13", "5 5 1 1 4", "4 8 6 12 8 16 11 22";	// ATK (+n%)
+	callsub S_Family, "19", "1 1 10 2 8", "15 30 25 50 40 80 60 120";	// MATK
+	callsub S_Family, "14", "1 1 6 1 4", "4 8 6 12 8 16 11 22";	// MATK (+n%)
+	callsub S_Family, "18", "6 6 1 2 5", "10 20 15 30 22 44 30 60";	// HIT
+	callsub S_Family, "24", "6 6 1 2 5", "4 8 6 12 8 16 11 22";	// CRIT
+	callsub S_Family, "164", "4 4 1 1 3", "15 30 20 40 28 56 35 70";	// Critical damage (+n%)
+	callsub S_Family, "16", "5 5 1 2 4", "4 6 6 9 8 12 10 15";	// Attack speed (+n%)
+	callsub S_Family, "219", "4 1 1 1 3", "5 10 7 14 10 20 13 26";	// Melee physical damage (+n%)
+	callsub S_Family, "166", "1 4 1 1 3", "5 10 7 14 10 20 13 26";	// Ranged physical damage (+n%)
 	// Damage against a race (+n%)
-	callsub S_Family, "97 98 99 100 101 102 103 104 105 106", "10 10 0 0", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "157 158 159", "6 6 0 0", "10 20 14 28 18 36 25 50";	// Damage against a size (+n%)
+	callsub S_Family, "97 98 99 100 101 102 103 104 105 106", "10 10 1 2 6", "10 20 14 28 18 36 25 50";
+	callsub S_Family, "157 158 159", "6 6 1 1 4", "10 20 14 28 18 36 25 50";	// Damage against a size (+n%)
 	// Damage against an element (+n%)
-	callsub S_Family, "37 39 41 43 45 47 49 51 53 55", "6 6 0 0", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "148", "3 3 0 0", "7 14 10 20 14 28 18 36";	// Damage against bosses (+n%)
-	callsub S_Family, "176 177 178 179 180 181 182 183 184", "2 2 0 0", "0 0 0 0 0 0 0 0", 1;	// Weapon element
-	callsub S_Family, "173", "3 3 0 0", "3 5 4 6 5 8 7 11";	// HP drain (n%)
-	callsub S_Family, "174", "2 2 0 0", "3 5 4 6 5 8 7 11";	// SP drain (n%)
+	callsub S_Family, "37 39 41 43 45 47 49 51 53 55", "6 6 1 1 4", "10 20 14 28 18 36 25 50";
+	callsub S_Family, "148", "3 3 1 1 2", "7 14 10 20 14 28 18 36";	// Damage against bosses (+n%)
+	callsub S_Family, "176 177 178 179 180 181 182 183 184", "2 2 1 1 1", "0 0 0 0 0 0 0 0", 1;	// Weapon element
+	callsub S_Family, "173", "3 3 1 0 0", "3 5 4 6 5 8 7 11";	// HP drain (n%)
+	callsub S_Family, "174", "2 2 1 0 0", "3 5 4 6 5 8 7 11";	// SP drain (n%)
+	callsub S_Family, "212", "4 4 3 1 3", "1 2 2 3 2 4 3 5";	// Life leech (n% of damage dealt, spells too)
+	callsub S_Family, "213", "2 2 2 3 2", "20 40 40 80 70 140 120 240";	// HP on each kill
 	// Magic damage against a race (+n%)
-	callsub S_Family, "107 108 109 110 111 112 113 114 115 116", "0 0 8 0", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "187 188 189", "0 0 4 0", "10 20 14 28 18 36 25 50";	// Magic damage against a size (+n%)
+	callsub S_Family, "107 108 109 110 111 112 113 114 115 116", "1 1 8 1 5", "10 20 14 28 18 36 25 50";
+	callsub S_Family, "187 188 189", "1 1 4 1 2", "10 20 14 28 18 36 25 50";	// Magic damage against a size (+n%)
 	// Magic damage against an element (+n%)
-	callsub S_Family, "57 59 61 63 65 67 69 71 73 75", "0 0 5 0", "10 20 14 28 18 36 25 50";
+	callsub S_Family, "57 59 61 63 65 67 69 71 73 75", "1 1 5 1 3", "10 20 14 28 18 36 25 50";
 	// Magic skill damage of an element (+n%)
-	callsub S_Family, "222 223 224 225 226 227 228 229 230", "0 0 5 0", "10 20 14 28 18 36 25 50";
-	callsub S_Family, "152", "0 0 2 0", "7 14 10 20 14 28 18 36";	// Magic damage against bosses (+n%)
-	callsub S_Family, "170", "0 0 4 2", "6 9 8 12 11 17 14 21";	// Cast time (-n%)
-	callsub S_Family, "171", "0 0 3 2", "6 9 8 12 11 17 14 21";	// After-cast delay (-n%)
-	callsub S_Family, "172", "3 3 4 3", "7 11 9 14 11 17 14 21";	// SP consumption (-n%)
-	callsub S_Family, "168", "0 0 3 2", "8 16 12 24 16 32 22 44";	// Healing skills (+n%)
-	callsub S_Family, "20", "0 0 0 6", "3 5 4 6 6 9 8 12";	// DEF
-	callsub S_Family, "21", "0 0 0 5", "3 5 4 6 6 9 8 12";	// MDEF
-	callsub S_Family, "22", "0 0 0 6", "10 20 15 30 22 44 30 60";	// FLEE
-	callsub S_Family, "23", "0 0 0 3", "3 5 4 6 6 9 8 12";	// Perfect Dodge
+	callsub S_Family, "222 223 224 225 226 227 228 229 230", "1 1 5 1 3", "10 20 14 28 18 36 25 50";
+	callsub S_Family, "152", "1 1 2 1 2", "7 14 10 20 14 28 18 36";	// Magic damage against bosses (+n%)
+	callsub S_Family, "170", "1 1 4 2 3", "6 9 8 12 11 17 14 21";	// Cast time (-n%)
+	callsub S_Family, "171", "1 1 3 2 3", "6 9 8 12 11 17 14 21";	// After-cast delay (-n%)
+	callsub S_Family, "172", "3 3 4 3 3", "7 11 9 14 11 17 14 21";	// SP consumption (-n%)
+	callsub S_Family, "168", "1 1 3 2 2", "8 16 12 24 16 32 22 44";	// Healing skills (+n%)
+	callsub S_Family, "169", "1 1 1 5 2", "8 12 10 15 13 20 17 26";	// Healing received from skills and potions (+n%)
+	callsub S_Family, "20", "2 2 2 6 1", "4 7 6 9 8 12 10 16";	// DEF
+	callsub S_Family, "21", "2 2 2 5 1", "4 7 6 9 8 12 10 16";	// MDEF
+	callsub S_Family, "22", "1 1 1 6 2", "10 20 15 30 22 44 30 60";	// FLEE
+	callsub S_Family, "23", "1 1 1 3 2", "3 5 4 6 6 9 8 12";	// Perfect Dodge
 	// Resistance to an element (+n%)
-	callsub S_Family, "25 26 27 28 29 30 31 32 33 34", "0 0 0 8", "12 18 16 24 20 30 25 38";
-	callsub S_Family, "87 88 89 90 91 92 93 94 95 96", "0 0 0 6", "8 12 10 15 14 21 18 27";	// Resistance to a race (+n%)
-	callsub S_Family, "150", "0 0 0 2", "6 9 8 12 10 15 13 20";	// Resistance to bosses (+n%)
-	callsub S_Family, "167", "0 0 0 3", "6 9 8 12 10 15 13 20";	// Resistance to ranged physical damage (+n%)
-	callsub S_Family, "220", "0 0 0 3", "6 9 8 12 10 15 13 20";	// Resistance to melee physical damage (+n%)
-	callsub S_Family, "243", "3 3 3 3", "50 100 65 130 80 160 100 200";	// Zeny Find (+n%)
-	callsub S_Family, "244", "3 3 3 3", "20 30 26 39 32 48 40 60";	// Item Find (+n%)
-	callsub S_Family, "242", "3 3 3 3", "10 15 12 18 14 21 16 24";	// Experience (+n%)
+	callsub S_Family, "25 26 27 28 29 30 31 32 33 34", "2 2 2 8 2", "12 18 16 24 20 30 25 38";
+	callsub S_Family, "193", "1 1 1 4 1", "5 8 7 10 8 12 10 15";	// Resistance to every element (+n%)
+	// Resistance to a race (+n%)
+	callsub S_Family, "87 88 89 90 91 92 93 94 95 96", "1 1 1 6 1", "8 12 10 15 14 21 18 27";
+	callsub S_Family, "150", "1 1 1 2 1", "6 9 8 12 10 15 13 20";	// Resistance to bosses (+n%)
+	callsub S_Family, "167", "1 1 1 3 1", "6 9 8 12 10 15 13 20";	// Resistance to ranged physical damage (+n%)
+	callsub S_Family, "220", "1 1 1 3 1", "6 9 8 12 10 15 13 20";	// Resistance to melee physical damage (+n%)
+	callsub S_Family, "149", "1 1 1 3 1", "3 5 4 6 5 8 7 10";	// Damage from monsters (-n%)
+	// Resistance to a status: stun, freeze, stone curse, sleep, silence, blind, curse, poison (+n%)
+	callsub S_Family, "117 118 119 120 121 122 123 124", "1 1 1 6 2", "10 20 15 30 20 40 30 60";
+	callsub S_Family, "243", "3 3 3 3 3", "50 100 65 130 80 160 100 200";	// Zeny Find (+n%)
+	callsub S_Family, "244", "3 3 3 3 3", "20 30 26 39 32 48 40 60";	// Item Find (+n%)
+	callsub S_Family, "242", "3 3 3 3 3", "10 15 12 18 14 21 16 24";	// Experience (+n%)
 
 	// callsub S_Charm, <pool>, <options>: puts the families of the option IDs <options> in charm pool <pool>, all
 	// with the same weight.
 	// Fang Charm (shadow weapon): offense
-	callsub S_Charm, 4, "17 13 19 14 18 24 164 97 157 148 107";
+	callsub S_Charm, 5, "17 13 19 14 18 24 164 97 157 148 107";
 	// Ward Charm (shadow shield): defense
-	callsub S_Charm, 5, "20 21 25 87 150 167 220 1";
+	callsub S_Charm, 6, "20 21 25 87 150 167 220 1";
 	// Heart Charm (shadow armor): life, stats and recovery
-	callsub S_Charm, 6, "1 9 2 10 11 12 3";
+	callsub S_Charm, 7, "1 9 2 10 11 12 3";
 	// Stride Charm (shadow shoes): speed and evasion
-	callsub S_Charm, 7, "22 23 16 18 3";
+	callsub S_Charm, 8, "22 23 16 18 3";
 	// Whisper Charm (shadow earring): spellcasting
-	callsub S_Charm, 8, "19 14 170 171 172 168 222 10 12";
+	callsub S_Charm, 9, "19 14 170 171 172 168 222 10 12";
 	// Star Charm (shadow pendant): fortune
-	callsub S_Charm, 9, "243 244 242 24 23 3";
+	callsub S_Charm, 10, "243 244 242 24 23 3";
 	end;
 
 S_Charm:
@@ -103,7 +114,7 @@ S_Family:
 		.FamilyOf[atoi(.@ids$[.@i])] = .@family + 1;	// 0 means no family
 	}
 	explode .@weights$, getarg(1), " ";
-	for (.@i = 0; .@i < 4; .@i++)
+	for (.@i = 0; .@i < 5; .@i++)
 		.Weight[.@family * .Pools + .@i] = atoi(.@weights$[.@i]);
 	explode .@ranges$, getarg(2), " ";
 	for (.@i = 0; .@i < 8; .@i++)
@@ -114,19 +125,19 @@ S_Family:
 }
 
 // callfunc("F_AffixPool", <item>): the pool the item rolls from: 0 melee weapons, 1 ranged weapons (bows, instruments,
-// whips and guns), 2 magic weapons (staves and books), 3 armor (everything else), or 4 to 9 for a charm by its slot:
-// shadow weapon, shield, armor, shoes, earring and pendant.
+// whips and guns), 2 magic weapons (staves and books), 3 armor (any other gear), 4 accessories, or 5 to 10 for a charm
+// by its slot: shadow weapon, shield, armor, shoes, earring and pendant.
 function	script	F_AffixPool	{
 	if (getiteminfo(getarg(0), ITEMINFO_TYPE) == IT_SHADOWGEAR) {
 		setarray .@slots, EQP_SHADOW_WEAPON, EQP_SHADOW_SHIELD, EQP_SHADOW_ARMOR, EQP_SHADOW_SHOES, EQP_SHADOW_ACC_R,
 			EQP_SHADOW_ACC_L;
 		for (.@i = 0; .@i < getarraysize(.@slots); .@i++) {
 			if (getiteminfo(getarg(0), ITEMINFO_LOCATIONS) & .@slots[.@i])
-				return 4 + .@i;
+				return 5 + .@i;
 		}
 	}
 	if (getiteminfo(getarg(0), ITEMINFO_TYPE) != IT_WEAPON)
-		return 3;
+		return getiteminfo(getarg(0), ITEMINFO_LOCATIONS) & EQP_ACC_RL ? 4 : 3;
 	switch (getiteminfo(getarg(0), ITEMINFO_SUBTYPE)) {
 	case W_BOW: case W_MUSICAL: case W_WHIP: case W_REVOLVER: case W_RIFLE: case W_GATLING: case W_SHOTGUN: case W_GRENADE:
 		return 1;

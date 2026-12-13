@@ -19,7 +19,7 @@ BONUS = {
     'bShortWeaponDamageReturn': 1, 'bLongWeaponDamageReturn': 1, 'bMagicDamageReturn': 1, 'bAbsorbDmgMaxHP2': 10,
     'bHPGainValue': 0.5, 'bSPGainValue': 1, 'bMagicHPGainValue': 0.5, 'bMagicSPGainValue': 1,
     'bLongHPGainValue': 0.5, 'bLongSPGainValue': 1, 'bHPDrainValue': 1, 'bSPDrainValue': 2,
-    'bAtkRange': 10, 'bIntravision': 5, 'bDoubleRate': 2, 'bPerfectHitRate': 1, 'bNoRegen': -20,
+    'bHPLeech': 10, 'bAtkRange': 10, 'bIntravision': 5, 'bDoubleRate': 2, 'bPerfectHitRate': 1, 'bNoRegen': -20,
     'bBreakArmorRate': 0.01, 'bBreakWeaponRate': 0.01, 'bNoSizeFix': 40, 'bNoWalkDelay': 10,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
@@ -34,7 +34,7 @@ BONUS2 = {
     'bSubRace': {'RC_All': 4, 'RC_Player_Human': 0, '*': 1.2},
     'bAddEle': {'Ele_All': 5, '*': 1.5}, 'bSubEle': {'Ele_All': 4, 'Ele_Neutral': 3, '*': 1.2},
     'bAddSize': {'Size_All': 5, '*': 2}, 'bSubSize': {'Size_All': 4, '*': 1.5},
-    'bAddClass': {'Class_All': 5, 'Class_Boss': 2.5, 'Class_Normal': 3}, 'bSubClass': {'*': 2},
+    'bAddClass': {'Class_All': 5, 'Class_Boss': 2.5, 'Class_Normal': 3}, 'bSubClass': {'Class_All': 4, '*': 2},
     'bMagicAddRace': {'RC_All': 5, '*': 1.5}, 'bMagicAddEle': {'*': 1.5},
     'bIgnoreDefRaceRate': {'RC_All': 3, 'RC_Player_Human': 0, '*': 1}, 'bIgnoreMdefRaceRate': {'RC_All': 3, '*': 1},
     'bIgnoreMdefClassRate': {'*': 1.5}, 'bCriticalAddRace': {'*': 1},
@@ -59,5 +59,8 @@ BONUS2 = {
 }
 # Each statement the weights can't score (autospells, autobonuses, conditional bonuses) counts this much.
 DEFAULT_MECHANIC = 20
-# Random options whose value isn't a bonus's points: HP and SP drain (chance x 10 at a fixed amount), per point.
-OPTION_PER_POINT = {173: 1, 174: 1}
+# Random options whose value isn't a bonus's points, per point: HP and SP drain (chance x 10 at a fixed amount), the
+# status resistances (a percent, which the script multiplies by 100 for bResEff's out-of-10000 scale) and HP on each
+# kill (three bonuses, one for each kind of attack, of which a kill uses one).
+OPTION_PER_POINT = {173: 1, 174: 1, 117: 0.5, 118: 0.5, 119: 0.5, 120: 0.5, 121: 0.5, 122: 0.5, 123: 0.5, 124: 0.5,
+                    213: 0.5}

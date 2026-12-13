@@ -7005,9 +7005,22 @@ bool battle_vellum_damage(map_session_data *sd, block_list *target, struct Damag
 	return true;
 }
 
+/**
+ * Heals a player for bHPLeech percent of the damage they deal on each hit, from weapon attacks and spells alike
+ * (battle_drain covers weapon attacks only), rounded up so that every hit heals.
+ * @param sd: Player who dealt the damage
+ * @param damage: Damage dealt, both hands together
+ */
+void battle_hp_leech(map_session_data *sd, int64 damage)
+{
+	if (sd->bonus.hp_leech > 0)
+		status_heal(sd, (damage * sd->bonus.hp_leech + 99) / 100, 0, battle_config.show_hp_sp_drain ? 3 : 1);
+}
+
 /*===========================================
  * Perform battle drain effects (HP/SP loss)
  *-------------------------------------------*/
+
 void battle_drain(map_session_data *sd, block_list *tbl, int64 rdamage, int64 ldamage, int32 race, int32 class_)
 {
 	struct weapon_data *wd;
@@ -7787,6 +7800,7 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 				battle_drain(sd, target, wd.damage, wd.damage, tstatus->race, tstatus->class_);
 			else
 				battle_drain(sd, target, wd.damage, wd.damage2, tstatus->race, tstatus->class_);
+			battle_hp_leech(sd, damage);
 		}
 	}
 

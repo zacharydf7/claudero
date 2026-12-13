@@ -88,7 +88,16 @@ OnInit:
 	.Text$[114] = "MATK +%d%% against Demihuman monster";
 	.Text$[115] = "MATK +%d%% against Angel monster";
 	.Text$[116] = "MATK +%d%% against Dragon monster";
+	.Text$[117] = "Stun resistance +%d%%";
+	.Text$[118] = "Freeze resistance +%d%%";
+	.Text$[119] = "Stone Curse resistance +%d%%";
+	.Text$[120] = "Sleep resistance +%d%%";
+	.Text$[121] = "Silence resistance +%d%%";
+	.Text$[122] = "Blind resistance +%d%%";
+	.Text$[123] = "Curse resistance +%d%%";
+	.Text$[124] = "Poison resistance +%d%%";
 	.Text$[148] = "ATK +%d%% against Boss monster";
+	.Text$[149] = "Damage from monsters -%d%%";
 	.Text$[150] = "Boss monster resistance +%d%%";
 	.Text$[152] = "MATK +%d%% against Boss monster";
 	.Text$[157] = "ATK +%d%% against Small size monster";
@@ -98,6 +107,7 @@ OnInit:
 	.Text$[166] = "Ranged Physical Damage +%d%%";
 	.Text$[167] = "Received Ranged Physical Damage -%d%%";
 	.Text$[168] = "Healing effectiveness +%d%%";
+	.Text$[169] = "Healing received +%d%%";
 	.Text$[170] = "Cast time -%d%%";
 	.Text$[171] = "After Skill Delay -%d%%";
 	.Text$[172] = "SP Consumption -%d%%";
@@ -115,6 +125,9 @@ OnInit:
 	.Text$[187] = "MATK against Small size monster +%d%%";
 	.Text$[188] = "MATK against Medium size monster +%d%%";
 	.Text$[189] = "MATK against Large size monster +%d%%";
+	.Text$[193] = "Resistance to every element +%d%%";
+	.Text$[212] = "Life leech: %d%% of damage dealt healed as HP";
+	.Text$[213] = "HP +%d on each kill";
 	.Text$[219] = "Melee Physical Damage +%d%%";
 	.Text$[220] = "Received Melee Physical Damage -%d%%";
 	.Text$[222] = "Water magic damage +%d%%";

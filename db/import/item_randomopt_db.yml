@@ -38,7 +38,10 @@ Body:
   # Every option npc/custom/bonuses.txt can roll, on the IDs the client's enumvar.lub gives them, with the official
   # scripts from db/re/item_randomopt_db.yml except for these: 173 and 174 (HP and SP drain) have no official script;
   # 242 is Experience from every monster; 243 and 244 are renewal's POW and SPL, which this server reuses for Zeny Find
-  # (npc/custom/loot.txt adds it up at each kill) and Item Find. The client's names for them are in
+  # (npc/custom/loot.txt adds it up at each kill) and Item Find. Board #63 reuses more official IDs the server had no
+  # use for: 117-124 (critical against a race) for resistance to a status, 149 for less damage from every monster, 169
+  # for healing received from skills and potions, 193 for resistance to every element, 212 for life leech (bHPLeech,
+  # src/map/battle.cpp) and 213 for HP on each kill. The client's names for them are in
   # client-patch/data/luafiles514/lua files/datainfo/addrandomoptionnametable.lub.
   - Id: 1
     Option: VAR_MAXHPAMOUNT
@@ -373,10 +376,46 @@ Body:
     Option: RACE_MDAMAGE_DRAGON
     Script: |
       bonus2 bMagicAddRace,RC_Dragon,getrandomoptinfo(ROA_VALUE);
+  - Id: 117
+    Option: RACE_CRI_PERCENT_NOTHING
+    Script: |
+      bonus2 bResEff,Eff_Stun,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 118
+    Option: RACE_CRI_PERCENT_UNDEAD
+    Script: |
+      bonus2 bResEff,Eff_Freeze,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 119
+    Option: RACE_CRI_PERCENT_ANIMAL
+    Script: |
+      bonus2 bResEff,Eff_Stone,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 120
+    Option: RACE_CRI_PERCENT_PLANT
+    Script: |
+      bonus2 bResEff,Eff_Sleep,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 121
+    Option: RACE_CRI_PERCENT_INSECT
+    Script: |
+      bonus2 bResEff,Eff_Silence,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 122
+    Option: RACE_CRI_PERCENT_FISHS
+    Script: |
+      bonus2 bResEff,Eff_Blind,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 123
+    Option: RACE_CRI_PERCENT_DEVIL
+    Script: |
+      bonus2 bResEff,Eff_Curse,getrandomoptinfo(ROA_VALUE) * 100;
+  - Id: 124
+    Option: RACE_CRI_PERCENT_HUMAN
+    Script: |
+      bonus2 bResEff,Eff_Poison,getrandomoptinfo(ROA_VALUE) * 100;
   - Id: 148
     Option: CLASS_DAMAGE_BOSS_TARGET
     Script: |
       bonus2 bAddClass,Class_Boss,getrandomoptinfo(ROA_VALUE);
+  - Id: 149
+    Option: CLASS_DAMAGE_NORMAL_USER
+    Script: |
+      bonus2 bSubClass,Class_All,getrandomoptinfo(ROA_VALUE);
   - Id: 150
     Option: CLASS_DAMAGE_BOSS_USER
     Script: |
@@ -413,6 +452,11 @@ Body:
     Option: HEAL_VALUE
     Script: |
       bonus bHealPower,getrandomoptinfo(ROA_VALUE);
+  - Id: 169
+    Option: HEAL_MODIFY_PERCENT
+    Script: |
+      bonus bHealPower2,getrandomoptinfo(ROA_VALUE);
+      bonus bAddItemHealRate,getrandomoptinfo(ROA_VALUE);
   - Id: 170
     Option: DEC_SPELL_CAST_TIME
     Script: |
@@ -481,6 +525,20 @@ Body:
     Option: MDAMAGE_SIZE_LARGE_TARGET
     Script: |
       bonus2 bMagicAddSize,Size_Large,getrandomoptinfo(ROA_VALUE);
+  - Id: 193
+    Option: ATTR_TOLERACE_ALL
+    Script: |
+      bonus2 bSubEle,Ele_All,getrandomoptinfo(ROA_VALUE);
+  - Id: 212
+    Option: RACE_CRI_PERCENT_PLAYER_HUMAN
+    Script: |
+      bonus bHPLeech,getrandomoptinfo(ROA_VALUE);
+  - Id: 213
+    Option: RACE_CRI_PERCENT_PLAYER_DORAM
+    Script: |
+      bonus bHPGainValue,getrandomoptinfo(ROA_VALUE);
+      bonus bLongHPGainValue,getrandomoptinfo(ROA_VALUE);
+      bonus bMagicHPGainValue,getrandomoptinfo(ROA_VALUE);
   - Id: 219
     Option: MELEE_ATTACK_DAMAGE_TARGET
     Script: |
