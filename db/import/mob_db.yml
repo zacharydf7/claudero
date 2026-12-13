@@ -4234,6 +4234,8 @@ Body:
       - Item: Storm_Harpy_Card
         Rate: 1
         StealProtected: true
+      - Item: Harpy_Feather_Hood
+        Rate: 25
   - Id: 31035
     AegisName: A5_THUNDERGOAT
     Name: Thundergoat
@@ -4282,6 +4284,8 @@ Body:
       - Item: Thundergoat_Card
         Rate: 1
         StealProtected: true
+      - Item: Ramhorn_Knuckles
+        Rate: 25
   - Id: 31036
     AegisName: A5_GALE_SPIRIT
     Name: Gale Spirit
@@ -19255,6 +19259,8 @@ Body:
       - Item: Cliffhoof_Card
         Rate: 1
         StealProtected: true
+      - Item: Cliffhoof_Sandals
+        Rate: 25
   - Id: 31383
     AegisName: A5_THUNDERBEAK
     Name: Thunderbeak
@@ -19303,6 +19309,8 @@ Body:
       - Item: Thunderbeak_Card
         Rate: 1
         StealProtected: true
+      - Item: Thunderbeak_Fiddle
+        Rate: 25
   - Id: 31384
     AegisName: A5_STORM_EYE
     Name: Storm Eye
@@ -20542,6 +20550,8 @@ Body:
       - Item: Thunderhead_Owl_Card
         Rate: 1
         StealProtected: true
+      - Item: Thunderhead_Monocle
+        Rate: 300
   - Id: 31414
     AegisName: A5_SQUALL_STRIDER
     Name: Squall Strider
@@ -20586,3 +20596,5 @@ Body:
       - Item: Squall_Strider_Card
         Rate: 1
         StealProtected: true
+      - Item: Squallcleaver
+        Rate: 300

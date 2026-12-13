@@ -4627,6 +4627,72 @@ tbl_custom = {
 		ClassNum = 16,
 		costume = false
 	},
+	[61432] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Harpy-Feather Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It ruffles in a wind no one else can feel.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00Ranged physical damage +5%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +8%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 87^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61433] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ramhorn Knuckles",
+		identifiedResourceName = "호라",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Headbutting was never an option, so these will have to do.", "^C47A00STR +2, ATK +12^000000", "^C47A00Damage against Water monsters +12%^000000", "^C47A00Attacks have a 4% chance to Stun the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00AGI +1~2^000000", "^C47A00Tier bonus: ATK +20%^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 165^000000", "Weight:^009900 45^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 2,
+		ClassNum = 80,
+		costume = false
+	},
+	[61434] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cliffhoof Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Surefooted on any ledge, and smug about it.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00FLEE +6^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +12%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 89^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61435] = {
+		unidentifiedDisplayName = "Unique Musical Instrument",
+		unidentifiedResourceName = "바이올린",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thunderbeak Fiddle",
+		identifiedResourceName = "바이올린",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every note ends in a crack of thunder.", "^C47A00DEX +2, INT +2^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Attacks have a 4% chance to cast Lightning Bolt Lv 3 on the target^000000", "^C47A00DEX +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00INT +1~2^000000", "^C47A00Tier bonus: ATK +15%^000000", "Class:^6666CC Musical Instrument^000000", "Attack:^CC0000 150^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC Bard^000000" },
+		slotCount = 3,
+		ClassNum = 13,
+		costume = false
+	},
+	[61436] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thunderhead Monocle",
+		identifiedResourceName = "글래스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The owl saw everything through it, and so will you.", "^C47A00DEX +3, HIT +10^000000", "^C47A00Critical +5^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00DEX +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +19%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[61437] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Squallcleaver",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It howls on the downswing.", "^C47A00STR +3, ATK +18^000000", "^C47A00ASPD +5%^000000", "^C47A00Attacks are Wind element^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00AGI +1~2^000000", "^C47A00Tier bonus: ATK +13%^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 200^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 89^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 6,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -18758,6 +18824,94 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It opens letters, and throats, with the same care.", "^C47A00AGI +2, ATK +15^000000", "^C47A00Critical +6, Critical damage +10%^000000", "^C47A00Attacks have a 5% chance to drain 5% of their damage as HP^000000", "^C47A00AGI +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00LUK +1~2^000000", "^C47A00Tier bonus: ATK +18%^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 175^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 86^000000", "Jobs:^6666CC Assassin^000000" },
 		slotCount = 4,
 		ClassNum = 16,
+		costume = false
+	},
+	[684322] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Harpy-Feather Hood",
+		identifiedResourceName = "후드",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It ruffles in a wind no one else can feel.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00Ranged physical damage +5%^000000", "^C47A00AGI +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +8%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 87^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684333] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ramhorn Knuckles",
+		identifiedResourceName = "호라",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Headbutting was never an option, so these will have to do.", "^C47A00STR +2, ATK +12^000000", "^C47A00Damage against Water monsters +12%^000000", "^C47A00Attacks have a 4% chance to Stun the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00AGI +1~2^000000", "^C47A00Tier bonus: ATK +20%^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 165^000000", "Weight:^009900 45^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 3,
+		ClassNum = 80,
+		costume = false
+	},
+	[684334] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ramhorn Knuckles",
+		identifiedResourceName = "호라",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Headbutting was never an option, so these will have to do.", "^C47A00STR +2, ATK +12^000000", "^C47A00Damage against Water monsters +12%^000000", "^C47A00Attacks have a 4% chance to Stun the target^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00AGI +1~2^000000", "^C47A00Tier bonus: ATK +20%^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 165^000000", "Weight:^009900 45^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 4,
+		ClassNum = 80,
+		costume = false
+	},
+	[684341] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cliffhoof Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Surefooted on any ledge, and smug about it.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00FLEE +6^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +12%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 89^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684342] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "슈즈",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Cliffhoof Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Surefooted on any ledge, and smug about it.", "^C47A00VIT +2, Max HP +6%^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00FLEE +6^000000", "^C47A00VIT +1~2^000000", "^C47A00Max HP +100~200^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +12%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 89^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684354] = {
+		unidentifiedDisplayName = "Unique Musical Instrument",
+		unidentifiedResourceName = "바이올린",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thunderbeak Fiddle",
+		identifiedResourceName = "바이올린",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every note ends in a crack of thunder.", "^C47A00DEX +2, INT +2^000000", "^C47A00Ranged physical damage +8%^000000", "^C47A00Attacks have a 4% chance to cast Lightning Bolt Lv 3 on the target^000000", "^C47A00DEX +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00INT +1~2^000000", "^C47A00Tier bonus: ATK +15%^000000", "Class:^6666CC Musical Instrument^000000", "Attack:^CC0000 150^000000", "Weight:^009900 70^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC Bard^000000" },
+		slotCount = 4,
+		ClassNum = 13,
+		costume = false
+	},
+	[684362] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Thunderhead Monocle",
+		identifiedResourceName = "글래스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The owl saw everything through it, and so will you.", "^C47A00DEX +3, HIT +10^000000", "^C47A00Critical +5^000000", "^C47A00Damage taken from Wind attacks -10%^000000", "^C47A00DEX +1~2^000000", "^C47A00FLEE +3~6^000000", "^C47A00MDEF +1~3^000000", "^C47A00Tier bonus: Max HP +19%^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 88^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 3,
+		costume = false
+	},
+	[684374] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Squallcleaver",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It howls on the downswing.", "^C47A00STR +3, ATK +18^000000", "^C47A00ASPD +5%^000000", "^C47A00Attacks are Wind element^000000", "^C47A00STR +1~2^000000", "^C47A00ATK +5~10^000000", "^C47A00AGI +1~2^000000", "^C47A00Tier bonus: ATK +13%^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 200^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 89^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 4,
+		ClassNum = 6,
 		costume = false
 	},
 	[681921] = {

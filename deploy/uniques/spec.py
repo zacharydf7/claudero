@@ -2282,6 +2282,40 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Critical +6, Critical damage +10%', 'bonus bCritical,6; bonus bCritAtkRate,10;'),
         ('Attacks have a 5% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,50,5;'),
     ], [(4, 1, 2), (17, 5, 10), (8, 1, 2)], exclusive=True, stats={'Attack': 175}),
+    # Windscar Heights and Cloudbreak Ridge (npc/custom/act5.txt): the Storm Harpies drop the hood, the Thundergoats the
+    # knuckles, the Cliffhoofs the sandals and the Thunderbeaks the fiddle. The Thunderhead Owl drops the monocle and the
+    # Squall Strider the axe. The Gale Spirits drop none, since they also roam the Allfather's Temple.
+    Unique(61432, 'Harpy-Feather Hood', 2502, 87, [], 'It ruffles in a wind no one else can feel.', [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('Ranged physical damage +5%', 'bonus bLongAtkRate,5;'),
+    ], [(4, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61433, 'Ramhorn Knuckles', 1805, 88, [], 'Headbutting was never an option, so these will have to do.', [
+        ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
+        ('Damage against Water monsters +12%', 'bonus2 bAddEle,Ele_Water,12;'),
+        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 165}),
+    Unique(61434, 'Cliffhoof Sandals', 2401, 89, [], 'Surefooted on any ledge, and smug about it.', [
+        ('VIT +2, Max HP +6%', 'bonus bVit,2; bonus bMaxHPrate,6;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('FLEE +6', 'bonus bFlee,6;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61435, 'Thunderbeak Fiddle', 1901, 88, [], 'Every note ends in a crack of thunder.', [
+        ('DEX +2, INT +2', 'bonus bDex,2; bonus bInt,2;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Attacks have a 4% chance to cast Lightning Bolt Lv 3 on the target',
+         'bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,40;'),
+    ], [(7, 1, 2), (17, 5, 10), (6, 1, 2)], exclusive=True, stats={'Attack': 150}),
+    Unique(61436, 'Thunderhead Monocle', 2204, 88, [], 'The owl saw everything through it, and so will you.', [
+        ('DEX +3, HIT +10', 'bonus bDex,3; bonus bHit,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+    ], [(7, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61437, 'Squallcleaver', 1301, 89, [], 'It howls on the downswing.', [
+        ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+        ('Attacks are Wind element', 'bonus bAtkEle,Ele_Wind;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 200}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

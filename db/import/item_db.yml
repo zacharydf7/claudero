@@ -19231,6 +19231,167 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61432
+    AegisName: Harpy_Feather_Hood
+    Name: Harpy-Feather Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,8; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61433
+    AegisName: Ramhorn_Knuckles
+    Name: Ramhorn Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 32000
+    Weight: 450
+    Attack: 165
+    Range: 1
+    Slots: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Water,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61434
+    AegisName: Cliffhoof_Sandals
+    Name: Cliffhoof Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 4
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bFlee,6;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61435
+    AegisName: Thunderbeak_Fiddle
+    Name: Thunderbeak Fiddle
+    Type: Weapon
+    SubType: Musical
+    Buy: 4000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 3
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bInt,2;
+      bonus bLongAtkRate,8;
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,40;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61436
+    AegisName: Thunderhead_Monocle
+    Name: Thunderhead Monocle
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 88
+    Defense: 6
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bHit,10;
+      bonus bCritical,5;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61437
+    AegisName: Squallcleaver
+    Name: Squallcleaver
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 200
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bAspdRate,5;
+      bonus bAtkEle,Ele_Wind;
+      bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -51144,6 +51305,227 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684322
+    AegisName: Harpy_Feather_Hood_S2
+    Original: Harpy_Feather_Hood
+    Name: Harpy-Feather Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,8; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684333
+    AegisName: Ramhorn_Knuckles_S3
+    Original: Ramhorn_Knuckles
+    Name: Ramhorn Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 32000
+    Weight: 450
+    Attack: 165
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Water,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684334
+    AegisName: Ramhorn_Knuckles_S4
+    Original: Ramhorn_Knuckles
+    Name: Ramhorn Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 32000
+    Weight: 450
+    Attack: 165
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Water,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684341
+    AegisName: Cliffhoof_Sandals_S1
+    Original: Cliffhoof_Sandals
+    Name: Cliffhoof Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bFlee,6;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684342
+    AegisName: Cliffhoof_Sandals_S2
+    Original: Cliffhoof_Sandals
+    Name: Cliffhoof Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bFlee,6;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684354
+    AegisName: Thunderbeak_Fiddle_S4
+    Original: Thunderbeak_Fiddle
+    Name: Thunderbeak Fiddle
+    Type: Weapon
+    SubType: Musical
+    Buy: 4000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bInt,2;
+      bonus bLongAtkRate,8;
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,40;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684362
+    AegisName: Thunderhead_Monocle_S2
+    Original: Thunderhead_Monocle
+    Name: Thunderhead Monocle
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 88
+    Defense: 6
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bHit,10;
+      bonus bCritical,5;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684374
+    AegisName: Squallcleaver_S4
+    Original: Squallcleaver
+    Name: Squallcleaver
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 200
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bAspdRate,5;
+      bonus bAtkEle,Ele_Wind;
+      bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -82340,6 +82722,235 @@ Body:
       bonus bCritical,6; bonus bCritAtkRate,10;
       bonus2 bHPDrainRate,50,5;
       bonus bAtkRate,18; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614322
+    AegisName: Harpy_Feather_Hood_S2_Old
+    AliasName: Harpy_Feather_Hood_S2
+    Original: Harpy_Feather_Hood
+    Name: Harpy-Feather Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bLongAtkRate,5;
+      bonus bMaxHPrate,8; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614333
+    AegisName: Ramhorn_Knuckles_S3_Old
+    AliasName: Ramhorn_Knuckles_S3
+    Original: Ramhorn_Knuckles
+    Name: Ramhorn Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 32000
+    Weight: 450
+    Attack: 165
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Water,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614334
+    AegisName: Ramhorn_Knuckles_S4_Old
+    AliasName: Ramhorn_Knuckles_S4
+    Original: Ramhorn_Knuckles
+    Name: Ramhorn Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 32000
+    Weight: 450
+    Attack: 165
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Water,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614341
+    AegisName: Cliffhoof_Sandals_S1_Old
+    AliasName: Cliffhoof_Sandals_S1
+    Original: Cliffhoof_Sandals
+    Name: Cliffhoof Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bFlee,6;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614342
+    AegisName: Cliffhoof_Sandals_S2_Old
+    AliasName: Cliffhoof_Sandals_S2
+    Original: Cliffhoof_Sandals
+    Name: Cliffhoof Sandals
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus bFlee,6;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614354
+    AegisName: Thunderbeak_Fiddle_S4_Old
+    AliasName: Thunderbeak_Fiddle_S4
+    Original: Thunderbeak_Fiddle
+    Name: Thunderbeak Fiddle
+    Type: Weapon
+    SubType: Musical
+    Buy: 4000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bInt,2;
+      bonus bLongAtkRate,8;
+      bonus3 bAutoSpell,"MG_LIGHTNINGBOLT",3,40;
+      bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614362
+    AegisName: Thunderhead_Monocle_S2_Old
+    AliasName: Thunderhead_Monocle_S2
+    Original: Thunderhead_Monocle
+    Name: Thunderhead Monocle
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 88
+    Defense: 6
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bHit,10;
+      bonus bCritical,5;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614374
+    AegisName: Squallcleaver_S4_Old
+    AliasName: Squallcleaver_S4
+    Original: Squallcleaver
+    Name: Squallcleaver
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 200
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bAspdRate,5;
+      bonus bAtkEle,Ele_Wind;
+      bonus bAtkRate,13; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
