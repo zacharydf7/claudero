@@ -41,6 +41,8 @@ flooritem_lifetime: 300000
 // sending the inventory or cart list doesn't sort storage too (src/map/clif.cpp), which would move items under
 // an open storage window.
 client_sort_storage: yes
+// The client has hairstyles 1 to 45, and the Hatter offers all of them (board #62).
+max_hair_style: 45
 
 // --- Loot ---
 // Coins dropped by npc/custom/loot.txt (item 60000 in db/import/item_db.yml) go straight into zeny when picked up.

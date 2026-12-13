@@ -6,6 +6,8 @@
 //= the costume item in db/import/item_db.yml with its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat
 //= puts it in the quest log, and @hats lists the tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
+//= The Hatter also changes a character's hairstyle, hair color and outfit color for free (L_Look, #62), showing each
+//= choice on the player before they keep it.
 //============================================================
 
 -	script	Hatter#camp	-1,{
@@ -17,9 +19,11 @@ OnTalk:
 	for (.@i = 0; .@i < .@count; .@i++)
 		.@menu$ += getitemname(.Hats[.@i]) + " (" + .Where$[.@i] + ")"
 			+ (checkquest(.Quest + .@i) >= 0 ? ", tracked" : "") + ":";
-	.@i = select(.@menu$ + "Make a costume of a hat:Never mind") - 1;
-	if (.@i == .@count + 1)
+	.@i = select(.@menu$ + "Make a costume of a hat:Change my hairstyle or colors:Never mind") - 1;
+	if (.@i == .@count + 2)
 		close;
+	if (.@i == .@count + 1)
+		goto L_Look;
 	if (.@i == .@count)
 		goto L_Costume;
 	.@tracked = checkquest(.Quest + .@i) >= 0;
@@ -101,6 +105,52 @@ L_Costume:
 	getitem .Costume[.@i], 1;
 	mes "There. Wear it over anything you like.";
 	close;
+
+L_Look:
+	mes "[Hatter]";
+	mes "A new look? Try on as many as you like, and I can put yours back before you go. No charge.";
+	next;
+	.@part = select("Hairstyle:Hair color:Outfit color:Never mind") - 1;
+	if (.@part == 3)
+		close;
+	setarray .@look, LOOK_HAIR, LOOK_HAIR_COLOR, LOOK_CLOTHES_COLOR;
+	setarray .@name$, "Hairstyle", "Hair color", "Outfit color";
+	// The client's hairstyles start at 1, and it has outfit colors 0 to 3 for every job but the Star Gladiator, which
+	// has only 0 and 1.
+	setarray .@min, max(getbattleflag("min_hair_style"), 1), getbattleflag("min_hair_color"), 0;
+	setarray .@max, getbattleflag("max_hair_style"), getbattleflag("max_hair_color"),
+		Class == Job_Star_Gladiator ? 1 : 3;
+	.@type = .@look[.@part];
+	.@lo = .@min[.@part];
+	.@hi = .@max[.@part];
+	.@old = getlook(.@type);
+	.@cur = .@old;
+	// Each choice is saved as it's shown, so leaving the menu any way (even Esc or a timeout) keeps what the player
+	// sees; "Put mine back" restores the look they came in with.
+	while (1) {
+		mes "[Hatter]";
+		mes .@name$[.@part] + " " + .@cur + " (" + .@lo + " to " + .@hi + ")"
+			+ (.@cur == .@old ? ", the one you came in with." : ".");
+		switch (select("Next:Previous:Pick a number:Keep this one:Put mine back")) {
+		case 1:
+			.@cur = .@cur >= .@hi ? .@lo : .@cur + 1;
+			break;
+		case 2:
+			.@cur = .@cur <= .@lo ? .@hi : .@cur - 1;
+			break;
+		case 3:
+			input .@cur, .@lo, .@hi;
+			break;
+		case 4:
+			mes "[Hatter]";
+			mes "There. Suits you.";
+			close;
+		case 5:
+			setlook .@type, .@old;
+			close;
+		}
+		setlook .@type, .@cur;
+	}
 
 OnHats:
 	for (.@i = 0; .@i < getarraysize(.Hats); .@i++) {

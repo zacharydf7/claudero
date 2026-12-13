@@ -453,7 +453,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Tracking a hat puts its recipe in the quest log, and @hats lists the tracked hats' materials against what the player
   has, since the quest log can't count items. The Hatter also turns any of these hats into its costume, which shows over
   the wearer's real headgear but has none of the hat's bonuses; it takes only a plain hat (no refine, cards or crafted
-  bonuses), so nothing put into one is lost.
+  bonuses), so nothing put into one is lost. It also changes a character's hairstyle, hair color and outfit color
+  for free, showing each choice on the player before they keep it (#62).
 - Every camp has a Shrine of Plenty (npc/custom/shrine.txt), and they share one offering bowl, a zeny sink for the
   whole server. The player whose offering fills it (1,000,000 zeny) picks +10% experience or +10% drops for everyone
   for an hour, announced with thanks to the top three donors; picking a blessing that's still running adds an hour to
