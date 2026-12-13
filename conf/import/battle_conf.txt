@@ -10,6 +10,13 @@ quest_exp_rate: 100
 // Dying costs no experience (board #54), so the Cash Shop sells no Life Insurance.
 death_penalty_type: 0
 
+// --- Crowds ---
+// Being surrounded hurts less, so a pack of three brings no penalty: FLEE and DEF start dropping at 5 attackers instead
+// of 3, and FLEE drops 5% for each one from there instead of 10% (DEF keeps 5%).
+agi_penalty_count: 5
+agi_penalty_num: 5
+vit_penalty_count: 5
+
 // --- Drop rates ---
 // Common/usable/equip items
 item_rate_common: 300
