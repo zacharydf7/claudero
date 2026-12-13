@@ -4,7 +4,8 @@ What this server is aiming for, so changes can be checked against it. Revise it 
 
 ## Players
 
-A private server for a few friends, built for solo and small-party play rather than a populated world.
+A private server for a few friends, built for solo and small-party play rather than a populated world. The War of
+Emperium is off: its castles and schedule don't load (npc/pre-re/scripts_main.conf), though guilds themselves work.
 
 - Every class should be able to play solo from the early game through the endgame, MVPs included.
 - Parties can earn a bonus (more experience or better drops per extra member), but the solo rate is the baseline:
