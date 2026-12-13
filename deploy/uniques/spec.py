@@ -2316,6 +2316,50 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('ASPD +5%', 'bonus bAspdRate,5;'),
         ('Attacks are Wind element', 'bonus bAtkEle,Ele_Wind;'),
     ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 200}),
+    # Rimeholt (npc/custom/act5.txt): the Frost Trolls drop the chain, the Hoarfrost Wraiths the shroud, the Rime Giants
+    # the coat, the Frost Hags the staff and the Rime Mammoths the trident. The Frostvein Mineral drops the earring, the
+    # Rimemane Prowler the jamadhar and the Fimbul Shade the circlet. The Rime Shards drop none, since there are the
+    # fewest of them among the regular monsters, and neither do the Snow Maidens, which drop Rimeholt's chase card.
+    Unique(61438, 'Troll-Knuckle Chain', 1520, 89, [], 'The troll used it to knock on doors, once.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Fire monsters +12%', 'bonus2 bAddEle,Ele_Fire,12;'),
+        ('Attacks have a 4% chance to freeze the target', 'bonus2 bAddEff,Eff_Freeze,400;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 170}),
+    Unique(61439, 'Hoarfrost Shroud', 2506, 90, [], 'It frosts over whenever someone talks about you.', [
+        ('AGI +2, FLEE +10', 'bonus bAgi,2; bonus bFlee,10;'),
+        ('Damage taken from Water attacks -12%', 'bonus2 bSubEle,Ele_Water,12;'),
+        ('Damage taken from Demon monsters -8%', 'bonus2 bSubRace,RC_Demon,8;'),
+    ], [(4, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61440, 'Rimehide Coat', 2304, 91, [], 'Cut from a giant who never noticed.', [
+        ('VIT +3, Max HP +8%', 'bonus bVit,3; bonus bMaxHPrate,8;'),
+        ('DEF +3', 'bonus bDef,3;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61441, 'Hagthorn Staff', 1608, 90, [], 'Stir with it and the pot freezes solid.', [
+        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
+        ('Water magic damage +12%', 'bonus2 bMagicAtkEle,Ele_Water,12;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    Unique(61442, 'Tuskbreaker Trident', 1461, 91, [], 'Three points, for the mammoth that has everything.', [
+        ('STR +2, ATK +15', 'bonus bStr,2; bonus bBaseAtk,15;'),
+        ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
+        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 175}),
+    Unique(61443, 'Frostvein Earring', 2622, 90, [], 'A chip of the living vein, still humming.', [
+        ('INT +2, DEX +2', 'bonus bInt,2; bonus bDex,2;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Max SP +6%', 'bonus bMaxSPrate,6;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
+    Unique(61444, 'Rimemane Jamadhar', 1255, 91, [], 'Its edges come back from every cut a little colder.', [
+        ('AGI +3, Critical +6', 'bonus bAgi,3; bonus bCritical,6;'),
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+        ('Attacks have a 5% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,500;'),
+    ], [(4, 1, 2), (17, 5, 10), (7, 1, 2)], exclusive=True, stats={'Attack': 175}),
+    Unique(61445, 'Fimbulwinter Circlet', 2232, 93, [], 'Whoever wears it brings the long night with them.', [
+        ('INT +3, MDEF +5', 'bonus bInt,3; bonus bMdef,5;'),
+        ('Water magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Water,10;'),
+        ('Damage taken from Water attacks -15%', 'bonus2 bSubEle,Ele_Water,15;'),
+    ], [(6, 1, 2), (2, 20, 40), (21, 1, 3)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

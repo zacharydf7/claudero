@@ -4382,6 +4382,8 @@ Body:
       - Item: Frost_Troll_Card
         Rate: 1
         StealProtected: true
+      - Item: Troll_Knuckle_Chain
+        Rate: 25
   - Id: 31038
     AegisName: A5_HOARFROST_WRAITH
     Name: Hoarfrost Wraith
@@ -4424,6 +4426,8 @@ Body:
       - Item: Hoarfrost_Wraith_Card
         Rate: 1
         StealProtected: true
+      - Item: Hoarfrost_Shroud
+        Rate: 25
   - Id: 31039
     AegisName: A5_RIME_GIANT
     Name: Rime Giant
@@ -4470,6 +4474,8 @@ Body:
       - Item: Rime_Giant_Card
         Rate: 1
         StealProtected: true
+      - Item: Rimehide_Coat
+        Rate: 25
   - Id: 31040
     AegisName: A5_ROOST_DRAKE
     Name: Roost Drake
@@ -19407,6 +19413,8 @@ Body:
       - Item: Frost_Hag_Card
         Rate: 1
         StealProtected: true
+      - Item: Hagthorn_Staff
+        Rate: 25
   - Id: 31386
     AegisName: A5_RIME_SHARD
     Name: Rime Shard
@@ -19499,6 +19507,8 @@ Body:
       - Item: Rime_Mammoth_Card
         Rate: 1
         StealProtected: true
+      - Item: Tuskbreaker_Trident
+        Rate: 25
   - Id: 31388
     AegisName: A5_SNOW_MAIDEN
     Name: Snow Maiden
@@ -20646,6 +20656,8 @@ Body:
       - Item: Frostvein_Mineral_Card
         Rate: 1
         StealProtected: true
+      - Item: Frostvein_Earring
+        Rate: 300
   - Id: 31416
     AegisName: A5_RIMEMANE_PROWLER
     Name: Rimemane Prowler
@@ -20690,6 +20702,8 @@ Body:
       - Item: Rimemane_Prowler_Card
         Rate: 1
         StealProtected: true
+      - Item: Rimemane_Jamadhar
+        Rate: 300
   - Id: 31417
     AegisName: A5_FIMBUL_SHADE
     Name: Fimbul Shade
@@ -20734,3 +20748,5 @@ Body:
       - Item: Fimbul_Shade_Card
         Rate: 1
         StealProtected: true
+      - Item: Fimbulwinter_Circlet
+        Rate: 300

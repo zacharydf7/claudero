@@ -19440,6 +19440,247 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61438
+    AegisName: Troll_Knuckle_Chain
+    Name: Troll-Knuckle Chain
+    Type: Weapon
+    SubType: Mace
+    Buy: 23000
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Freeze,400;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61439
+    AegisName: Hoarfrost_Shroud
+    Name: Hoarfrost Shroud
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus2 bSubRace,RC_Demon,8;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61440
+    AegisName: Rimehide_Coat
+    Name: Rimehide Coat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 10
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61441
+    AegisName: Hagthorn_Staff
+    Name: Hagthorn Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 9500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 3
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Water,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61442
+    AegisName: Tuskbreaker_Trident
+    Name: Tuskbreaker Trident
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 185
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61443
+    AegisName: Frostvein_Earring
+    Name: Frostvein Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bInt,2; bonus bDex,2;
+      bonus bCastrate,-5;
+      bonus bMaxSPrate,6;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61444
+    AegisName: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Slots: 1
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61445
+    AegisName: Fimbulwinter_Circlet
+    Name: Fimbulwinter Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bInt,3; bonus bMdef,5;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -51574,6 +51815,370 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684384
+    AegisName: Troll_Knuckle_Chain_S4
+    Original: Troll_Knuckle_Chain
+    Name: Troll-Knuckle Chain
+    Type: Weapon
+    SubType: Mace
+    Buy: 23000
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Freeze,400;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684392
+    AegisName: Hoarfrost_Shroud_S2
+    Original: Hoarfrost_Shroud
+    Name: Hoarfrost Shroud
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus2 bSubRace,RC_Demon,8;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684402
+    AegisName: Rimehide_Coat_S2
+    Original: Rimehide_Coat
+    Name: Rimehide Coat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 10
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684403
+    AegisName: Rimehide_Coat_S3
+    Original: Rimehide_Coat
+    Name: Rimehide Coat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 10
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684414
+    AegisName: Hagthorn_Staff_S4
+    Original: Hagthorn_Staff
+    Name: Hagthorn Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 9500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Water,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684424
+    AegisName: Tuskbreaker_Trident_S4
+    Original: Tuskbreaker_Trident
+    Name: Tuskbreaker Trident
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 185
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684432
+    AegisName: Frostvein_Earring_S2
+    Original: Frostvein_Earring
+    Name: Frostvein Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bInt,2; bonus bDex,2;
+      bonus bCastrate,-5;
+      bonus bMaxSPrate,6;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684442
+    AegisName: Rimemane_Jamadhar_S2
+    Original: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684443
+    AegisName: Rimemane_Jamadhar_S3
+    Original: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684444
+    AegisName: Rimemane_Jamadhar_S4
+    Original: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684451
+    AegisName: Fimbulwinter_Circlet_S1
+    Original: Fimbulwinter_Circlet
+    Name: Fimbulwinter Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bInt,3; bonus bMdef,5;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684452
+    AegisName: Fimbulwinter_Circlet_S2
+    Original: Fimbulwinter_Circlet
+    Name: Fimbulwinter Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bInt,3; bonus bMdef,5;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -82999,6 +83604,382 @@ Body:
       bonus bAspdRate,5;
       bonus bAtkEle,Ele_Wind;
       bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614384
+    AegisName: Troll_Knuckle_Chain_S4_Old
+    AliasName: Troll_Knuckle_Chain_S4
+    Original: Troll_Knuckle_Chain
+    Name: Troll-Knuckle Chain
+    Type: Weapon
+    SubType: Mace
+    Buy: 23000
+    Weight: 800
+    Attack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Freeze,400;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614392
+    AegisName: Hoarfrost_Shroud_S2_Old
+    AliasName: Hoarfrost_Shroud_S2
+    Original: Hoarfrost_Shroud
+    Name: Hoarfrost Shroud
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,10;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus2 bSubRace,RC_Demon,8;
+      bonus bMaxHPrate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614402
+    AegisName: Rimehide_Coat_S2_Old
+    AliasName: Rimehide_Coat_S2
+    Original: Rimehide_Coat
+    Name: Rimehide Coat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 10
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614403
+    AegisName: Rimehide_Coat_S3_Old
+    AliasName: Rimehide_Coat_S3
+    Original: Rimehide_Coat
+    Name: Rimehide Coat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 10
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,8;
+      bonus bDef,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,11; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614414
+    AegisName: Hagthorn_Staff_S4_Old
+    AliasName: Hagthorn_Staff_S4
+    Original: Hagthorn_Staff
+    Name: Hagthorn Staff
+    Type: Weapon
+    SubType: Staff
+    Buy: 9500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Water,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614424
+    AegisName: Tuskbreaker_Trident_S4_Old
+    AliasName: Tuskbreaker_Trident_S4
+    Original: Tuskbreaker_Trident
+    Name: Tuskbreaker Trident
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 185
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,15;
+      bonus2 bAddSize,Size_Large,10;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614432
+    AegisName: Frostvein_Earring_S2_Old
+    AliasName: Frostvein_Earring_S2
+    Original: Frostvein_Earring
+    Name: Frostvein Earring
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bInt,2; bonus bDex,2;
+      bonus bCastrate,-5;
+      bonus bMaxSPrate,6;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614442
+    AegisName: Rimemane_Jamadhar_S2_Old
+    AliasName: Rimemane_Jamadhar_S2
+    Original: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614443
+    AegisName: Rimemane_Jamadhar_S3_Old
+    AliasName: Rimemane_Jamadhar_S3
+    Original: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614444
+    AegisName: Rimemane_Jamadhar_S4_Old
+    AliasName: Rimemane_Jamadhar_S4
+    Original: Rimemane_Jamadhar
+    Name: Rimemane Jamadhar
+    Type: Weapon
+    SubType: Katar
+    Buy: 37200
+    Weight: 1500
+    Attack: 175
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bCritical,6;
+      bonus bAspdRate,5;
+      bonus2 bAddEff,Eff_Bleeding,500;
+      bonus bAtkRate,17; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614451
+    AegisName: Fimbulwinter_Circlet_S1_Old
+    AliasName: Fimbulwinter_Circlet_S1
+    Original: Fimbulwinter_Circlet
+    Name: Fimbulwinter Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bInt,3; bonus bMdef,5;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614452
+    AegisName: Fimbulwinter_Circlet_S2_Old
+    AliasName: Fimbulwinter_Circlet_S2
+    Original: Fimbulwinter_Circlet
+    Name: Fimbulwinter Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bInt,3; bonus bMdef,5;
+      bonus2 bMagicAtkEle,Ele_Water,10;
+      bonus2 bSubEle,Ele_Water,15;
+      bonus bMaxHPrate,12; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

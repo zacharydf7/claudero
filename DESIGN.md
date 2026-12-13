@@ -927,7 +927,10 @@ to the next, so a new player always knows where to go and never has to look up a
   every 20 to 30 minutes, and the Rimemane Prowler on the second and the Fimbul Shade on the third every 30 to 50. All
   three strike with water. The Frostvein Mineral casts Frost Diver and calls Rime Shards at half HP; the Rimemane
   Prowler makes its target bleed and calls Rime Mammoths at half HP; and the Fimbul Shade casts Storm Gust and calls
-  Rime Giants at half HP. Each has a card of its own.
+  Rime Giants at half HP. Each has a card of its own. Eight uniques drop only there: the Troll-Knuckle Chain from the
+  Frost Trolls, the Hoarfrost Shroud from the Hoarfrost Wraiths, the Rimehide Coat from the Rime Giants, the Hagthorn
+  Staff from the Frost Hags, the Tuskbreaker Trident from the Rime Mammoths, the Frostvein Earring from the Frostvein
+  Mineral, the Rimemane Jamadhar from the Rimemane Prowler and the Fimbulwinter Circlet from the Fimbul Shade.
 - Wyrm's Roost (levels 91 to 95) keeps its Roost Drakes and Venom Wyrms, whose cards are now their own, and has monsters
   of its own besides. Roost Drakes strike with fire and breathe it, and Venom Wyrms strike with poison and breathe acid;
   both now attack about once a second, a little less often than before. Roost Wyrmlings on the first floor pierce armor,
