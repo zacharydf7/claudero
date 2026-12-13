@@ -1559,6 +1559,10 @@ xm_toy01.rsw#bgm\\58.mp3#
 xm_toy02.rsw#bgm\\58.mp3#
 guild_hall.rsw#bgm\\66.mp3#
 a1_deep.rsw#bgm\\127.mp3#
+a2_deep.rsw#bgm\\38.mp3#
+a3_deep.rsw#bgm\\49.mp3#
+a4_deep.rsw#bgm\\40.mp3#
+a5_deep.rsw#bgm\\100.mp3#
 a1_rift.rsw#bgm\\12.mp3#
 a1_rift001.rsw#bgm\\25.mp3#
 a1_rift002.rsw#bgm\\25.mp3#

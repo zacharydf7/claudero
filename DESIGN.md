@@ -423,12 +423,16 @@ to the next, so a new player always knows where to go and never has to look up a
   that sends players to several places names the ones still left, at its quest-giver and each time the player
   finds a piece.
 - Each act gets a repeatable instance at its levels, for one player or a party, as a change from walking the fields.
-  Act 1's is the Rotwood Depths (npc/custom/act1_instance.txt), a private copy of the flooded caverns under the
-  Rotwood Den, entered from the Old Delver in Hunter's Rest. Each run draws one of four objectives: hold a ward stone
-  against four timed waves, carry five guarded relics back to the entrance, light four braziers in a given order, or
-  kill the Rootmother. Monster counts and the boss's HP grow with the party. A clear pays a modest chest per player,
-  about what the same time in the fields would, and each character's first three clears a day add a bonus roll with
-  better gear and a chance at a Turmoil or Socket Shard. There's no lockout.
+  They share one script (npc/custom/instances.txt), and each act brings its own map, monsters, boss and dialog: the
+  Rotwood Depths under the Rotwood Den (Act 1), the Sphinx Vaults under a buried sphinx (Act 2), the Coral Depths
+  under the reefs (Act 3), the Gallows Jail under Lanternhold's gallows (Act 4) and the Hoard Hollow, a dragon's cave
+  (Act 5). Each one's entrance NPC stands beside the camp's Memory Rift; in Act 1 that's the Old Delver, who also
+  opens the rift. Each run draws one of four objectives: hold the act's ward against four timed waves, carry five
+  guarded relics back to the entrance, light four braziers in a given order, or kill the act's boss (the Rootmother,
+  Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one per act). Monster counts and the boss's HP grow with the
+  party. A clear pays a modest chest per player, about what the same time in the fields would, and each character's
+  first three clears a day in each act add a bonus roll with better gear and a chance at a Turmoil or Socket Shard.
+  There's no lockout.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A meal gives a stat, an element resist suited to the act, +10% experience or +15% drops; a
   feast gives +25% of both and also takes an Elunium or Oridecon. Later cooks add dishes: HIT and FLEE from Act 2,
@@ -1031,8 +1035,9 @@ in depth; a few starting points:
   waypoint stone. Each account keeps its own hall, and each building's wing fills with workers and furnishings at levels
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
   every act boss, side-quest boss, field boss (those of the Haunted Woods, Greenwood Road, Spore Hollow, the Rotwood Den
-  and the Moonlit Hollows' crypt) and Christmas boss (the Blizzard Knight and Krampus) the account has killed, each
-  adding +1% damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
+  and the Moonlit Hollows' crypt), instance boss (the Rootmother, Tomb Lord, Reef Horror, Head Jailer and Hoardmother)
+  and Christmas boss (the Blizzard Knight and Krampus) the account has killed, each adding +1% damage against its race
+  (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
   Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10

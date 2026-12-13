@@ -1338,7 +1338,7 @@ Body:
         Rate: 100
       - Item: Old_Blue_Box
         Rate: 100
-  # Act 1's instance (npc/custom/act1_instance.txt): the Rootmother, a Dryad grown huge under the Rotwood Den, is one
+  # Act 1's instance (npc/custom/instances.txt): the Rootmother, a Dryad grown huge under the Rotwood Den, is one
   # of its objectives. Her HP grows with the party (the script sets it), she calls roots at 70% and 40%, and she speeds
   # up below 25%. Heaven's Drive has a long cast, so players can step out of it.
   - Id: 31083
@@ -1381,6 +1381,177 @@ Body:
       - Item: Elunium
         Rate: 150
       - Item: Old_Blue_Box
+        Rate: 100
+  # Act 4's instance (npc/custom/instances.txt): the Head Jailer, who still walks his rounds in the prison under
+  # Lanternhold's gallows, is one of its objectives. Like the Rootmother, his HP grows with the party, he calls
+  # prisoners at 70% and 40%, and he speeds up below 25%. Grand Darkness has a long cast, so players can step out of it.
+  - Id: 31395
+    AegisName: A4_HEAD_JAILER
+    Name: Head Jailer
+    Level: 84
+    Hp: 75000
+    BaseExp: 22000
+    JobExp: 15000
+    Attack: 1700
+    Attack2: 2300
+    Defense: 40
+    MagicDefense: 40
+    Str: 95
+    Agi: 60
+    Vit: 80
+    Int: 60
+    Dex: 90
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Skel_Bone
+        Rate: 5000
+      - Item: Old_White_Cloth
+        Rate: 3000
+      - Item: Elunium
+        Rate: 300
+      - Item: Oridecon
+        Rate: 200
+      - Item: Old_Blue_Box
+        Rate: 200
+  # The other acts' instance bosses (npc/custom/instances.txt), each one of its instance's objectives and built like
+  # the Rootmother: HP that grows with the party, calls at 70% and 40%, more speed below 25%, and one slow-cast area
+  # skill to step out of. The Tomb Lord, an old king woken in the Sphinx Vaults; the Reef Horror, nesting in the Coral
+  # Depths; and the Hoardmother, a wyrm asleep on her gold in the Hoard Hollow.
+  - Id: 31396
+    AegisName: A2_TOMB_LORD
+    Name: Tomb Lord
+    Level: 52
+    Hp: 16000
+    BaseExp: 2600
+    JobExp: 1900
+    Attack: 380
+    Attack2: 480
+    Defense: 18
+    MagicDefense: 25
+    Str: 50
+    Agi: 50
+    Vit: 50
+    Int: 60
+    Dex: 75
+    Luk: 30
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 700
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Rotten_Bandage
+        Rate: 5000
+      - Item: Scarlet_Jewel
+        Rate: 300
+      - Item: Elunium
+        Rate: 150
+      - Item: Oridecon
+        Rate: 100
+      - Item: Old_Blue_Box
+        Rate: 100
+  - Id: 31397
+    AegisName: A3_REEF_HORROR
+    Name: Reef Horror
+    Level: 70
+    Hp: 34000
+    BaseExp: 10000
+    JobExp: 7000
+    Attack: 750
+    Attack2: 950
+    Defense: 25
+    MagicDefense: 40
+    Str: 75
+    Agi: 50
+    Vit: 70
+    Int: 60
+    Dex: 80
+    Luk: 30
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 500
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Tentacle
+        Rate: 5000
+      - Item: Fin_Helm
+        Rate: 10
+      - Item: Elunium
+        Rate: 200
+      - Item: Oridecon
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 150
+  - Id: 31398
+    AegisName: A5_HOARDMOTHER
+    Name: Hoardmother
+    Level: 98
+    Hp: 200000
+    BaseExp: 105000
+    JobExp: 73000
+    Attack: 2600
+    Attack2: 3500
+    Defense: 70
+    MagicDefense: 55
+    Str: 115
+    Agi: 60
+    Vit: 115
+    Int: 75
+    Dex: 120
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 5000
+      - Item: Dragon_Canine
+        Rate: 3000
+      - Item: Elunium
+        Rate: 300
+      - Item: Oridecon
+        Rate: 300
+      - Item: Old_Violet_Box
         Rate: 100
   # Act 2's side quests (npc/custom/act2_side.txt). The Tomb Robber, a Zerom who looted a pharaoh's tomb in the Valley
   # of Kings, waits at the end of his trail with three hired Minorous. The Oasis Lurker, an Anolian grown fat on the

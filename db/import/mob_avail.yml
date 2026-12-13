@@ -135,6 +135,14 @@ Body:
     Sprite: WRAITH
   - Mob: A1_ROOTMOTHER
     Sprite: DRYAD
+  - Mob: A4_HEAD_JAILER
+    Sprite: BLOODY_KNIGHT
+  - Mob: A2_TOMB_LORD
+    Sprite: AMON_RA
+  - Mob: A3_REEF_HORROR
+    Sprite: PENOMENA
+  - Mob: A5_HOARDMOTHER
+    Sprite: HYDRO
   - Mob: A2_TOMB_ROBBER
     Sprite: ZEROM
   - Mob: A2_OASIS_LURKER

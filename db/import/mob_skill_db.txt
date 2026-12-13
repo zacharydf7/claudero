@@ -196,6 +196,27 @@
 31083,Rootmother@WZ_HEAVENDRIVE,chase,91,3,1000,2000,7000,no,target,always,0,,,,,,,
 31083,Rootmother@NPC_POISONATTACK,attack,188,3,500,0,4000,yes,target,always,0,,,,,,,
 31083,Rootmother@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
+// Act 4's instance: the Head Jailer (db/import/mob_db.yml) casts Grand Darkness slowly enough to step out of, and his
+// blows stun like shackles.
+31395,Head Jailer@NPC_GRANDDARKNESS,attack,339,3,1000,2000,8000,no,self,always,0,,,,,,,
+31395,Head Jailer@NPC_STUNATTACK,attack,179,2,500,800,5000,no,target,always,0,,,,,,,
+31395,Head Jailer@NPC_DARKNESSATTACK,attack,190,3,1000,0,5000,yes,target,always,0,,,,,,,
+31395,Head Jailer@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
+// The other acts' instance bosses, each with one slow-cast area skill to step out of: the Tomb Lord's sandstorm
+// (Heaven's Drive) and curse, the Reef Horror's Storm Gust and grabbing tentacles, and the Hoardmother's Meteor Storm
+// and fire.
+31396,Tomb Lord@WZ_HEAVENDRIVE,attack,91,5,1000,2000,7000,no,target,always,0,,,,,,,
+31396,Tomb Lord@NPC_CURSEATTACK,attack,181,2,500,800,5000,no,target,always,0,,,,,,,
+31396,Tomb Lord@NPC_UNDEADATTACK,attack,347,2,1000,500,5000,no,target,always,0,,,,,,,
+31396,Tomb Lord@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
+31397,Reef Horror@WZ_STORMGUST,attack,89,5,800,2500,9000,no,target,always,0,,,,,,,
+31397,Reef Horror@NPC_STUNATTACK,attack,179,2,500,800,5000,no,target,always,0,,,,,,,
+31397,Reef Horror@NPC_WATERATTACK,attack,184,3,1000,0,5000,yes,target,always,0,,,,,,,
+31397,Reef Horror@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
+31398,Hoardmother@WZ_METEOR,attack,83,5,800,2500,9000,no,target,always,0,,,,,,,
+31398,Hoardmother@NPC_FIREATTACK,attack,186,3,1000,0,5000,yes,target,always,0,,,,,,,
+31398,Hoardmother@NPC_STUNATTACK,attack,179,2,500,800,5000,no,target,always,0,,,,,,,
+31398,Hoardmother@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
 // Act 2's side quests (db/import/mob_db.yml): the Tomb Robber brings three Minorous and strikes twice, like a thief,
 // and the Oasis Lurker hits with water and stuns, like the Anolian it grew from.
 31084,Tomb Robber@NPC_SUMMONSLAVE,idle,196,3,10000,0,0,no,self,onspawn,0,1149,,,,,,

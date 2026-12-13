@@ -67,6 +67,10 @@ xm_toy01
 xm_toy02
 guild_hall
 a1_deep
+a2_deep
+a3_deep
+a4_deep
+a5_deep
 a1_rift
 a1_rift001
 a1_rift002

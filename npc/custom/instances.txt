@@ -1,0 +1,862 @@
+//===== Act instances ========================================
+//= Each act's repeatable instance: a private copy of one of the act's places (a<act>_deep in deploy/maps.py; the
+//= instances are in db/import/instance_db.yml) for one player or a party, entered from an NPC in the act's camp:
+//= - Act 1, the Rotwood Depths: flooded caverns under the Rotwood Den (a copy of orcsdun02), entered from the Old
+//=   Delver in Hunter's Rest and run by Delver Rook.
+//= - Act 2, the Sphinx Vaults: grave vaults under a buried sphinx (a copy of in_sphinx4), entered from the Tomb Digger
+//=   beside Dunewatch's Memory Rift and run by Excavator Hadi.
+//= - Act 3, the Coral Depths: a sea cave under the reefs (a copy of iz_dun04), entered from the Pearl Diver beside
+//=   Vinehaven's Memory Rift and run by Diver Maren.
+//= - Act 4, the Gallows Jail: the prison under Lanternhold's gallows (a copy of gl_prison), entered from the Turnkey
+//=   beside Lanternhold's Memory Rift and run by Warden Vess.
+//= - Act 5, the Hoard Hollow: a dragon's cave under the heights (a copy of abyss_01), entered from the Wyrm Hunter
+//=   beside Skyreach's Memory Rift and run by Huntress Sigrun.
+//= The acts share this file's code. F_DeepSetup sets each act's names, places, monsters, dialog and rewards, and each
+//= act places its own duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest on its map. Each run
+//= draws one objective, which the act's guide explains at the entrance:
+//= - Hold the Line: clear four waves around the act's ward, each within 'WaveTime seconds.
+//= - Relic Hunt: carry five of ten guarded relics back to the guide within 'RelicTime seconds.
+//= - The Braziers: light four braziers in the order the guide gives within 'RitualTime seconds. A wrong one calls
+//=   monsters.
+//= - The boss (db/import/mob_db.yml): kill it. It calls monsters at 70% and 40% and speeds up below 25%.
+//= The run starts when a player tells the guide to begin. Monster counts, and the boss's HP, grow by half for each
+//= player beyond the first who is inside when the run starts, up to six players. A clear opens a chest at the entrance
+//= that each player inside can open once: modest EXP, zeny, potions and Shard Dust with a chance at gear, plus a bonus
+//= roll on each character's first three clears a day in each act (A<act>DeepDay, A<act>DeepClears): gear with more
+//= bonuses and a chance at a Turmoil or Socket Shard.
+//============================================================
+
+// F_DeepBonusLeft <act>: how many of today's bonus rolls the character has left in the act's instance.
+function	script	F_DeepBonusLeft	{
+	.@daily = 3;
+	if (getd("A" + getarg(0) + "DeepDay") != gettime(DT_YYYYMMDD))
+		return .@daily;
+	return max(.@daily - getd("A" + getarg(0) + "DeepClears"), 0);
+}
+
+// F_DeepEnter <act>, "<instance>", "<speaker>": sends the player into the act's instance, with their party if they're
+// in one, starting a run if there's none. <speaker> is the camp NPC, who says why if they can't go in.
+function	script	F_DeepEnter	{
+	.@act = getarg(0);
+	.@party = getcharid(1);
+	.@mode = .@party ? IM_PARTY : IM_CHAR;
+	.@id = instance_id(.@mode);
+	// A finished run, or another act's run that hasn't started, makes way for a new one once everyone is out. Another
+	// act's run in progress is kept. rAthena evaluates both sides of && and ||, so the checks are nested to read the
+	// instance only when there is one.
+	if (.@id > 0) {
+		.@other = getinstancevar('Act, .@id);
+		if (!.@other) {
+			mes "[" + getarg(2) + "]";
+			mes "There's already another instance open for you or your party. Finish it or let it close first.";
+			close;
+		}
+		.@state = getinstancevar('State, .@id);
+		if (.@other != .@act && .@state == 1) {
+			mes "[" + getarg(2) + "]";
+			mes "You or your party have a run going in another act. Finish it, or let it close once everyone has left.";
+			close;
+		}
+		if (.@other != .@act || .@state >= 2) {
+			if (getmapusers(instance_mapname("a" + .@other + "_deep", .@id))) {
+				mes "[" + getarg(2) + "]";
+				mes "Someone in your party is still inside. Wait for them to come out.";
+				close;
+			}
+			instance_destroy .@id;
+			.@id = 0;
+		}
+	}
+	if (.@id <= 0) {
+		.@id = instance_create(getarg(1), .@mode, .@party ? .@party : getcharid(0));
+		if (.@id < 0) {
+			mes "[" + getarg(2) + "]";
+			mes "Something's blocking the way down. Try again in a moment.";
+			close;
+		}
+	}
+	if (instance_enter(getarg(1), -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[" + getarg(2) + "]";
+		mes "Something's blocking the way down. Try again in a moment.";
+		close;
+	}
+	return;
+}
+
+// F_DeepSpawn <x>, <y>, <count>: spawns random monsters from the act's list ('Mobs) around a spot, <count> for one
+// player and more for a party ('Mult). Call it only from an NPC in the instance, since it reads the instance's
+// variables.
+function	script	F_DeepSpawn	{
+	.@count = getarg(2) * 'Mult / 10;
+	.@map$ = instance_mapname('Map$);
+	for (.@i = 0; .@i < .@count; .@i++)
+		areamonster .@map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, "--ja--",
+			'Mobs[rand(getarraysize('Mobs))], 1;
+	return;
+}
+
+// F_DeepSetup <act>: sets the act's instance up in its instance variables. The guide calls it when the instance
+// starts. 'Ward$ and 'Chest$ name the act's ward and chest NPCs, and 'Relic$ and 'Brazier$ begin the names of its
+// relics and braziers, which add a digit: 0 to 9 for the relics and the rune's number, 0 to 3, for the braziers.
+function	script	F_DeepSetup	{
+	'Act = getarg(0);
+	'Map$ = "a" + 'Act + "_deep";
+	'RelicCount = 5;
+	'WaveTime = 100;
+	'RelicTime = 600;
+	'RitualTime = 720;
+	switch ('Act) {
+	case 1:
+		'GuideShort$ = "Rook";
+		'Ward$ = "Ward Stone#1";
+		'Relic$ = "Sunken Relic#1";
+		'Brazier$ = "Brazier#1";
+		'Chest$ = "Depths Chest#1";
+		'BossId = 31083;	// Rootmother
+		'BossX = 177;
+		'BossY = 24;
+		// The Moonlit Hollows' aggressive monsters (Fen Drake, Ink Squid, Mire Kappa and Gloom Eel), and a Mantis
+		setarray 'Mobs, 31007, 31009, 31010, 31164, 1139;
+		// Two kinds per wave: Gloom Eels and Mire Kappas, Ink Squids and Smokies, Fen Drakes and Mantises, Mire Kappas
+		// and Elder Willows
+		setarray 'WaveMob, 31164, 31010, 31009, 1056, 31007, 1139, 31010, 1033;
+		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 4;
+		setarray 'Rune$, "Moon", "Root", "Fang", "Ash";
+		setarray 'Goal$, "Hold the ward stone!", "Bring back " + 'RelicCount + " relics!",
+			"Light the braziers in order!", "Kill the Rootmother!";
+		setarray 'Brief$, "The ward stone to the southeast keeps the deep things down, and it's failing.",
+			"The flood washed old relics all over the caverns, and the swamp things guard them now.",
+			"Four braziers hold the water back.",
+			"The Rootmother has grown fat on the den's rot. She waits in the far southeast cavern. Cut her down.";
+		'Wrong$ = "wakes the swamp";
+		'WardLost$ = "The wave broke through the ward.";
+		'Done$ = "Well done. The chest by the entrance is yours, and the rope behind me goes back up.";
+		'Retry$ = "Take the rope back up, and the Old Delver will send you down again.";
+		'WardText$ = "Old runes flicker on the stone. Keep the waves off it.";
+		'RelicNoun$ = "relic";
+		'RelicText$ = "A relic from before the flood, half buried in silt.";
+		'RelicGone$ = "A hollow in the silt where something used to lie.";
+		'BrazierNoun$ = "brazier";
+		'BrazierWrong$ = "hisses, and the swamp answers!";
+		'BossCall$ = "Roots, rise!";
+		'BossRage$ = "You will feed the deep!";
+		'ChestText$ = "Coins, potions and a glint of shard dust, gathered from the flood.";
+		'RewardExp = 2500;
+		'RewardJobExp = 1800;
+		'RewardZeny = 3000;
+		'RewardPotion = 60011;	// Medium Health Potion
+		break;
+	case 2:
+		'GuideShort$ = "Hadi";
+		'Ward$ = "Sun Seal#2";
+		'Relic$ = "Canopic Jar#2";
+		'Brazier$ = "Sun Brazier#2";
+		'Chest$ = "Vault Chest#2";
+		'BossId = 31396;	// Tomb Lord
+		'BossX = 210;
+		'BossY = 200;
+		// The Valley of Kings' tomb monsters: Tomb Legionnaire, Bone Archer, Burial Doll, Tomb Wraith and Tomb Charger
+		setarray 'Mobs, 31231, 31232, 31233, 31235, 31236;
+		// Two kinds per wave: Legionnaires and Bone Archers, Burial Dolls and Tomb Wraiths, Tomb Chargers and Bone
+		// Archers, Tomb Wraiths and Tomb Champions
+		setarray 'WaveMob, 31231, 31232, 31233, 31235, 31236, 31232, 31235, 31239;
+		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
+		setarray 'Rune$, "Sun", "Jackal", "Asp", "Ibis";
+		setarray 'Goal$, "Hold the sun seal!", "Bring back " + 'RelicCount + " canopic jars!",
+			"Light the braziers in order!", "Kill the Tomb Lord!";
+		setarray 'Brief$, "The sun seal in the south hall keeps the vaults' dead asleep, and its light is fading.",
+			"Robbers scattered the vaults' canopic jars, and the dead guard them now.",
+			"Four braziers keep the vaults' curse in check.",
+			"The Tomb Lord has woken in the far northeast hall. Send him back to his rest.";
+		'Wrong$ = "wakes the dead";
+		'WardLost$ = "The wave broke the sun seal.";
+		'Done$ = "Well done. The chest by the entrance is yours, and the stair behind me goes back up.";
+		'Retry$ = "Climb the stair back up, and the Tomb Digger will let you down again.";
+		'WardText$ = "Sunlight still glows in the old seal. Keep the dead off it.";
+		'RelicNoun$ = "canopic jar";
+		'RelicText$ = "A canopic jar, half buried in the sand.";
+		'RelicGone$ = "A hollow in the sand where a jar used to lie.";
+		'BrazierNoun$ = "brazier";
+		'BrazierWrong$ = "flares, and the dead stir!";
+		'BossCall$ = "Servants, rise!";
+		'BossRage$ = "The sand will bury you!";
+		'ChestText$ = "Coins, potions and a glint of shard dust, taken from the vaults' grave goods.";
+		'RewardExp = 25000;
+		'RewardJobExp = 18000;
+		'RewardZeny = 10000;
+		'RewardPotion = 60011;	// Medium Health Potion
+		break;
+	case 3:
+		'GuideShort$ = "Maren";
+		'Ward$ = "Tide Shrine#3";
+		'Relic$ = "Black Pearl#3";
+		'Brazier$ = "Coral Lamp#3";
+		'Chest$ = "Coral Chest#3";
+		'BossId = 31397;	// Reef Horror
+		'BossX = 230;
+		'BossY = 200;
+		// Smugglers' Cove's and the Drowned Isle's sea monsters: Drowned Pirate, Grotto Pike, Bonefin, Brine Whelp and
+		// Drowned Gunner
+		setarray 'Mobs, 31016, 31315, 31320, 31322, 31323;
+		// Two kinds per wave: Grotto Pikes and Drowned Pirates, Bonefins and Drowned Gunners, Brine Whelps and Smuggler
+		// Lookouts, Drowned Pirates and Cargo Brutes
+		setarray 'WaveMob, 31315, 31016, 31320, 31323, 31322, 31310, 31016, 31317;
+		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
+		setarray 'Rune$, "Wave", "Shell", "Gull", "Moon";
+		setarray 'Goal$, "Hold the tide shrine!", "Bring back " + 'RelicCount + " black pearls!",
+			"Light the coral lamps in order!", "Kill the Reef Horror!";
+		setarray 'Brief$,
+			"The tide shrine in the south cave keeps the deep things back, and the sea is wearing it down.",
+			"Black pearls lie all through these caves, and the drowned guard them now.",
+			"Four coral lamps keep the deep asleep.",
+			"The Reef Horror nests in the far northeast cave. Kill it before it grows.";
+		'Wrong$ = "stirs the deep";
+		'WardLost$ = "The wave swamped the tide shrine.";
+		'Done$ = "Well done. The chest by the entrance is yours, and the way behind me goes back up.";
+		'Retry$ = "Swim back up, and the Pearl Diver will take you down again.";
+		'WardText$ = "Seawater hums around the shrine. Keep the drowned off it.";
+		'RelicNoun$ = "black pearl";
+		'RelicText$ = "A black pearl, half buried in the coral sand.";
+		'RelicGone$ = "An empty shell where a pearl used to lie.";
+		'BrazierNoun$ = "coral lamp";
+		'BrazierWrong$ = "sputters, and the deep answers!";
+		'BossCall$ = "Brood, rise!";
+		'BossRage$ = "The sea takes all!";
+		'ChestText$ = "Coins, potions and a glint of shard dust, washed down from the wrecks above.";
+		'RewardExp = 200000;
+		'RewardJobExp = 140000;
+		'RewardZeny = 20000;
+		'RewardPotion = 60012;	// Large Health Potion
+		break;
+	case 4:
+		'GuideShort$ = "Vess";
+		'Ward$ = "Last Lantern#4";
+		'Relic$ = "Key Ring#4";
+		'Brazier$ = "Vigil Candle#4";
+		'Chest$ = "Jail Chest#4";
+		'BossId = 31395;	// Head Jailer
+		'BossX = 175;
+		'BossY = 155;
+		// The Ashen Cathedral's and the Damned City's undead and hounds: Damned Sellsword, Flagellant, Relic Keeper,
+		// Charred Monk and Gate Hound
+		setarray 'Mobs, 31366, 31361, 31363, 31359, 31367;
+		// Two kinds per wave: Charred Monks and Gate Hounds, Flagellants and Damned Sellswords, Relic Keepers and Gate
+		// Hounds, Damned Sellswords and Throne Guards
+		setarray 'WaveMob, 31359, 31367, 31361, 31366, 31363, 31367, 31366, 31379;
+		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
+		setarray 'Rune$, "Rope", "Bell", "Crow", "Lantern";
+		setarray 'Goal$, "Keep the lantern lit!", "Bring back " + 'RelicCount + " key rings!",
+			"Light the vigil candles in order!", "Kill the Head Jailer!";
+		setarray 'Brief$,
+			"The last lantern down here, to the south, keeps the dead from walking, and its oil is low.",
+			"The jailers' key rings were lost when the cells broke open, and the dead guard them now.",
+			"Four vigil candles keep the condemned asleep.",
+			"The Head Jailer still walks his rounds in the far northeast cells. Put him down for good.";
+		'Wrong$ = "wakes the condemned";
+		'WardLost$ = "The wave put out the lantern.";
+		'Done$ = "Well done. The chest by the entrance is yours, and the stair behind me goes back up.";
+		'Retry$ = "Climb the stair back up, and the Turnkey will let you down again.";
+		'WardText$ = "The lantern gutters in the cold. Keep the dead off it.";
+		'RelicNoun$ = "key ring";
+		'RelicText$ = "A ring of rusted keys, half buried in the dust where its jailer fell.";
+		'RelicGone$ = "Marks in the dust where a key ring used to lie.";
+		'BrazierNoun$ = "candle";
+		'BrazierWrong$ = "gutters, and the cells answer!";
+		'BossCall$ = "Prisoners, to me!";
+		'BossRage$ = "No one leaves my jail!";
+		'ChestText$ = "Coins, potions and a glint of shard dust, left in the jailers' strongbox.";
+		'RewardExp = 1000000;
+		'RewardJobExp = 700000;
+		'RewardZeny = 30000;
+		'RewardPotion = 60012;	// Large Health Potion
+		break;
+	case 5:
+		'GuideShort$ = "Sigrun";
+		'Ward$ = "Rune Ward#5";
+		'Relic$ = "Dragon Egg#5";
+		'Brazier$ = "Beacon#5";
+		'Chest$ = "Hoard Chest#5";
+		'BossId = 31398;	// Hoardmother
+		'BossX = 45;
+		'BossY = 100;
+		// The Wyrm's Roost's monsters: Roost Drake, Venom Wyrm, Roost Wyrmling and Goldscale Drake
+		setarray 'Mobs, 31040, 31041, 31389, 31390;
+		// Two kinds per wave: Wyrmlings and Roost Drakes, Venom Wyrms and Wyrmlings, Goldscale Drakes and Roost
+		// Drakes, Venom Wyrms and Roost Tyrants
+		setarray 'WaveMob, 31389, 31040, 31041, 31389, 31390, 31040, 31041, 31391;
+		setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
+		setarray 'Rune$, "Wolf", "Raven", "Ash", "Frost";
+		setarray 'Goal$, "Hold the rune ward!", "Bring back " + 'RelicCount + " dragon eggs!",
+			"Light the beacons in order!", "Kill the Hoardmother!";
+		setarray 'Brief$, "The rune ward in the middle cavern keeps the wyrms penned in, and it's cracking.",
+			"The wyrms laid their eggs all through the hollow, and they guard them fiercely.",
+			"Four beacons keep the wyrms from waking the whole hollow.",
+			"The Hoardmother sleeps on her gold in the far west cavern. Kill her.";
+		'Wrong$ = "wakes the wyrms";
+		'WardLost$ = "The wave broke the rune ward.";
+		'Done$ = "Well done. The chest by the entrance is yours, and the climb behind me goes back up.";
+		'Retry$ = "Climb back up, and the Wyrm Hunter will lead you in again.";
+		'WardText$ = "Runes glow on the ward stone. Keep the wyrms off it.";
+		'RelicNoun$ = "dragon egg";
+		'RelicText$ = "A dragon egg, half buried in warm ash.";
+		'RelicGone$ = "A hollow in the ash where an egg used to lie.";
+		'BrazierNoun$ = "beacon";
+		'BrazierWrong$ = "smokes, and the wyrms answer!";
+		'BossCall$ = "Children, wake!";
+		'BossRage$ = "My gold! Mine!";
+		'ChestText$ = "Coins, potions and a glint of shard dust, scraped from the Hoardmother's gold.";
+		'RewardExp = 4000000;
+		'RewardJobExp = 2800000;
+		'RewardZeny = 60000;
+		'RewardPotion = 60012;	// Large Health Potion
+		break;
+	}
+	return;
+}
+
+// The act's guide runs its instance: the objective, its timer and the monsters' events. Each act's is a duplicate
+// named <name>#<act> on its map.
+-	script	DeepGuide	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	switch ('State) {
+	case 0:
+		callsub S_Brief;
+		next;
+		if (select("Begin:Wait for the others") == 2)
+			close;
+		if ('State) {
+			mes "[" + strnpcinfo(1) + "]";
+			mes "Someone already started. Go!";
+			close;
+		}
+		close2;
+		callsub S_Start;
+		end;
+	case 1:
+		.@cid = getcharid(0);
+		if ('Obj == 1 && 'Carry[.@cid]) {
+			'RelicsBack += 'Carry[.@cid];
+			mes "You hand over " + 'Carry[.@cid] + " " + 'RelicNoun$ + ('Carry[.@cid] > 1 ? "s" : "") +
+				". That makes " + 'RelicsBack + " of " + 'RelicCount + ".";
+			'Carry[.@cid] = 0;
+			if ('RelicsBack >= 'RelicCount) {
+				close2;
+				callsub S_Clear;
+				end;
+			}
+			close;
+		}
+		callsub S_Brief;
+		close;
+	case 2:
+		mes 'Done$;
+		close;
+	default:
+		mes "It didn't go our way this time. " + 'Retry$;
+		close;
+	}
+
+// S_Brief: explains this run's objective.
+S_Brief:
+	switch ('Obj) {
+	case 0:
+		mes 'Brief$[0] + " Hold it: four waves will come at it, and each must fall within " + 'WaveTime + " seconds.";
+		break;
+	case 1:
+		mes 'Brief$[1] + " Bring me " + 'RelicCount + " within " + ('RelicTime / 60) + " minutes.";
+		break;
+	case 2:
+		mes 'Brief$[2] + " Light them in this order: ^0000FF" + 'Rune$['Order[0]] + "^000000, ^0000FF" +
+			'Rune$['Order[1]] + "^000000, ^0000FF" + 'Rune$['Order[2]] + "^000000, then ^0000FF" + 'Rune$['Order[3]] +
+			"^000000. A wrong one " + 'Wrong$ + ". You have " + ('RitualTime / 60) + " minutes.";
+		break;
+	default:
+		mes 'Brief$[3];
+	}
+	return;
+
+// S_Start: starts the run for everyone inside.
+S_Start:
+	'State = 1;
+	.@map$ = instance_mapname('Map$);
+	'Mult = 10 + 5 * (min(getmapusers(.@map$), 6) - 1);	// tenths
+	switch ('Obj) {
+	case 0:
+		enablenpc instance_npcname('Ward$);
+		'Wave = 0;
+		callsub S_Wave;
+		break;
+	case 1:
+		// Five of the ten relics, each with a few guards
+		for (.@i = 0; .@i < 10; .@i++)
+			.@pick[.@i] = .@i;
+		for (.@i = 0; .@i < 'RelicCount; .@i++) {
+			.@j = .@i + rand(10 - .@i);
+			.@k = .@pick[.@i];
+			.@pick[.@i] = .@pick[.@j];
+			.@pick[.@j] = .@k;
+			.@n$ = instance_npcname('Relic$ + .@pick[.@i]);
+			enablenpc .@n$;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
+			callfunc "F_DeepSpawn", .@x, .@y, 3;
+		}
+		'EndTime = gettimetick(2) + 'RelicTime;
+		areamonster .@map$, 0, 0, 0, 0, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+		break;
+	case 2:
+		for (.@i = 0; .@i < 4; .@i++) {
+			.@n$ = instance_npcname('Brazier$ + .@i);
+			enablenpc .@n$;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, .@n$);
+			callfunc "F_DeepSpawn", .@x, .@y, 3;
+		}
+		'Step = 0;
+		'EndTime = gettimetick(2) + 'RitualTime;
+		areamonster .@map$, 0, 0, 0, 0, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+		break;
+	default:
+		monster .@map$, 'BossX, 'BossY, "--ja--", 'BossId, 1, strnpcinfo(3) + "::OnRunMobDead", Size_Large;
+		'Boss = $@mobid[0];
+		getunitdata 'Boss, .@b;
+		.@hp = .@b[UMOB_MAXHP] * 'Mult / 10;
+		setunitdata 'Boss, UMOB_MAXHP, .@hp;
+		setunitdata 'Boss, UMOB_HP, .@hp;
+		'Calls = 0;
+		'EndTime = 0;
+	}
+	instance_announce 0, strnpcinfo(1) + ": Go! " + 'Goal$['Obj], bc_map, "0xFFFF00";
+	initnpctimer;
+	return;
+
+// S_Wave: sends the next wave at the ward.
+S_Wave:
+	'Wave++;
+	'EndTime = gettimetick(2) + 'WaveTime;
+	.@map$ = instance_mapname('Map$);
+	getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+	.@first = ('Wave - 1) * 2;
+	for (.@i = .@first; .@i < .@first + 2; .@i++)
+		areamonster .@map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", 'WaveMob[.@i],
+			'WaveCount[.@i] * 'Mult / 10, strnpcinfo(3) + "::OnRunMobDead";
+	instance_announce 0, "Wave " + 'Wave + " of 4 is coming! " + 'WaveTime + " seconds to clear it.", bc_map,
+		"0xFFFF00";
+	return;
+
+// S_Clear: the run is won.
+S_Clear:
+	stopnpctimer;
+	'State = 2;
+	enablenpc instance_npcname('Chest$);
+	instance_announce 0, strnpcinfo(1) + ": Done! Each of you can take a share from the chest by the entrance.",
+		bc_map, "0x00FF00";
+	return;
+
+// S_Fail "<why>": the run is lost.
+S_Fail:
+	stopnpctimer;
+	'State = 3;
+	killmonster instance_mapname('Map$), "All";
+	instance_announce 0, strnpcinfo(1) + ": " + getarg(0) + " " + 'Retry$, bc_map, "0xFF6666";
+	return;
+
+OnRunMobDead:
+	if ('State != 1)
+		end;
+	if ('Obj == 0) {
+		if (mobcount(instance_mapname('Map$), strnpcinfo(3) + "::OnRunMobDead"))
+			end;
+		if ('Wave < 4)
+			callsub S_Wave;
+		else
+			callsub S_Clear;
+		end;
+	}
+	// Only the boss carries this event in its run. Its kill counts for the bestiary and the Guild Hall's trophy room.
+	if ('Obj == 3) {
+		if (playerattached())
+			callfunc "F_BestKill", killedrid;
+		callsub S_Clear;
+	}
+	end;
+
+OnRitualDone:
+	if ('State == 1)
+		callsub S_Clear;
+	end;
+
+// Every 2 seconds while a run is on: its time limit, and the boss's calls and rage.
+OnTimer2000:
+	if ('State != 1)
+		end;
+	if ('EndTime && gettimetick(2) > 'EndTime) {
+		callsub S_Fail, ('Obj == 0 ? 'WardLost$ : "We ran out of time.");
+		end;
+	}
+	if ('Obj == 3 && unitexists('Boss)) {
+		getunitdata 'Boss, .@b;
+		.@pct = .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP];
+		.@name$ = getmonsterinfo('BossId, MOB_NAME);
+		if ('Calls < 2 && .@pct <= (70 - 30 * 'Calls)) {
+			'Calls++;
+			unittalk 'Boss, .@name$ + " : " + 'BossCall$;
+			callfunc "F_DeepSpawn", .@b[UMOB_X], .@b[UMOB_Y], 3;
+		}
+		if (!'Raged && .@pct <= 25) {
+			'Raged = 1;
+			unittalk 'Boss, .@name$ + " : " + 'BossRage$;
+			setunitdata 'Boss, UMOB_ADELAY, .@b[UMOB_ADELAY] * 2 / 3;
+			setunitdata 'Boss, UMOB_SPEED, .@b[UMOB_SPEED] * 2 / 3;
+		}
+	}
+	initnpctimer;
+	end;
+
+OnInstanceInit:
+	callfunc "F_DeepSetup", atoi(strnpcinfo(2));
+	'Guide$ = strnpcinfo(3);
+	'Obj = rand(4);
+	'State = 0;
+	// The braziers' order, shuffled
+	for (.@i = 0; .@i < 4; .@i++)
+		'Order[.@i] = .@i;
+	for (.@i = 3; .@i > 0; .@i--) {
+		.@j = rand(.@i + 1);
+		.@k = 'Order[.@i];
+		'Order[.@i] = 'Order[.@j];
+		'Order[.@j] = .@k;
+	}
+	end;
+}
+
+// The ward, shown for Hold the Line.
+-	script	DeepWard	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	mes 'WardText$;
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The relics, five of which are shown for the Relic Hunt. A player carries the ones they dig out ('Carry, by character,
+// so they're kept through a death, leaving or a relog) until they hand them to the guide; 'Dug marks the ones taken,
+// by the number after the relic's #.
+-	script	DeepRelic	-1,{
+	.@i = atoi(strnpcinfo(2));
+	if ('State != 1 || 'Dug[.@i]) {
+		mes 'RelicGone$;
+		close;
+	}
+	mes 'RelicText$;
+	next;
+	if (select("Dig it out:Leave it") == 2)
+		close;
+	close2;
+	progressbar "ffff00", 3;
+	if ('State != 1 || 'Dug[.@i])
+		end;
+	'Dug[.@i] = 1;
+	.@cid = getcharid(0);
+	'Carry[.@cid]++;
+	.@n = 'Carry[.@cid];
+	disablenpc instance_npcname(strnpcinfo(0));
+	dispbottom "You're carrying " + .@n + " " + 'RelicNoun$ + (.@n > 1 ? "s" : "") + ". Bring " +
+		(.@n > 1 ? "them" : "it") + " to " + 'GuideShort$ + ".";
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The braziers, shown for The Braziers. The last digit of the number after # is the rune ('Rune$); 'Order is the
+// order to light them in and 'Step how many are lit.
+-	script	DeepBrazier	-1,{
+	.@rune = atoi(strnpcinfo(2)) % 10;
+	.@name$ = 'Rune$[.@rune];
+	if ('State != 1 || 'Lit[.@rune]) {
+		mes "The " + .@name$ + " " + 'BrazierNoun$ + ".";
+		close;
+	}
+	mes "A cold " + 'BrazierNoun$ + " carved with the " + .@name$ + " rune.";
+	next;
+	if (select("Light it:Leave it") == 2)
+		close;
+	close2;
+	if ('State != 1 || 'Lit[.@rune])
+		end;
+	if ('Order['Step] != .@rune) {
+		getmapxy(.@m$, .@x, .@y, BL_NPC);
+		instance_announce 0, "The " + .@name$ + " " + 'BrazierNoun$ + " " + 'BrazierWrong$ + " That's the wrong one.",
+			bc_map, "0xFF6666";
+		callfunc "F_DeepSpawn", .@x, .@y, 4;
+		end;
+	}
+	'Lit[.@rune] = 1;
+	'Step++;
+	setnpcdisplay instance_npcname(strnpcinfo(0)), 4_BONFIRE;
+	if ('Step < 4) {
+		instance_announce 0, "The " + .@name$ + " " + 'BrazierNoun$ + " blazes. " + (4 - 'Step) + " to go.", bc_map,
+			"0xFFFF00";
+		end;
+	}
+	donpcevent 'Guide$ + "::OnRitualDone";
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The chest, opened by a clear. Each player inside takes one share ('Got, by character ID).
+-	script	DeepChest	-1,{
+	if ('State != 2)
+		end;
+	mes "[" + strnpcinfo(1) + "]";
+	if ('Got[getcharid(0)]) {
+		mes "You've taken your share.";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take your share. Make some room and come back.";
+		close;
+	}
+	'Got[getcharid(0)] = 1;
+	.@bonus = callfunc("F_DeepBonusLeft", 'Act);
+	.@today = gettime(DT_YYYYMMDD);
+	if (getd("A" + 'Act + "DeepDay") != .@today) {
+		setd "A" + 'Act + "DeepDay", .@today;
+		setd "A" + 'Act + "DeepClears", 0;
+	}
+	setd "A" + 'Act + "DeepClears", getd("A" + 'Act + "DeepClears") + 1;
+	mes 'ChestText$;
+	getexp 'RewardExp, 'RewardJobExp;
+	Zeny += 'RewardZeny;
+	getitem 'RewardPotion, 3;
+	getitem 60006, 1;	// Shard Dust
+	if (rand(100) < 25)
+		callfunc "F_SideGear", 1;
+	if (.@bonus) {
+		mes "^0000FFToday's bonus:^000000 a better find at the bottom of the chest.";
+		callfunc "F_SideGear", 2;
+		getitem 60001, 1;	// Awakening Shard
+		if (rand(100) < 10)
+			getitem 60004, 1;	// Turmoil Shard
+		if (rand(100) < 5)
+			getitem 60008, 1;	// Socket Shard
+	}
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+//===== Act 1: the Rotwood Depths ============================
+a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
+	mes "[Old Delver]";
+	mes "I can take you down into the caverns under the Rotwood Den, or open the Memory Rift for you.";
+	next;
+	switch (select("Go down to the Rotwood Depths:Step into the Memory Rift:Not now")) {
+	case 2:
+		close2;
+		// doevent runs once this script ends.
+		doevent "Memory Rift#a1::OnTalk";
+		end;
+	case 3:
+		close;
+	}
+	mes "[Old Delver]";
+	if (callfunc("F_Power", 0) < 300) {
+		mes "There are caverns under the Rotwood Den, half drowned and crawling. Come back at power 300, and I'll " +
+			"lower you down.";
+		mes "^777777(@power shows yours.)^000000";
+		close;
+	}
+	mes "Under the Rotwood Den the roots go down into flooded caverns. Something new stirs there every time I " +
+		"look.";
+	mes "Go down alone or with your party, and do what Rook asks at the bottom. There's a chest in it for you.";
+	mes "^777777(" + callfunc("F_PowerLine", 18, 30) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", 1) + ".)^000000";
+	next;
+	if (select("Go down:Not now") == 2)
+		close;
+	callfunc "F_DeepEnter", 1, "Rotwood Depths", "Old Delver";
+	end;
+}
+
+a1_deep,21,188,0	warp	a1_deep_camp	1,1,a1_camp,48,126
+a1_deep,25,180,2	duplicate(DeepGuide)	Delver Rook#1	4_M_EINMINER
+a1_deep,60,141,4	duplicate(DeepWard)	Ward Stone#1	4_ENERGY_BLUE
+a1_deep,177,18,4	duplicate(DeepRelic)	Sunken Relic#10	4_ENERGY_YELLOW
+a1_deep,33,42,4	duplicate(DeepRelic)	Sunken Relic#11	4_ENERGY_YELLOW
+a1_deep,162,147,4	duplicate(DeepRelic)	Sunken Relic#12	4_ENERGY_YELLOW
+a1_deep,105,36,4	duplicate(DeepRelic)	Sunken Relic#13	4_ENERGY_YELLOW
+a1_deep,36,111,4	duplicate(DeepRelic)	Sunken Relic#14	4_ENERGY_YELLOW
+a1_deep,99,99,4	duplicate(DeepRelic)	Sunken Relic#15	4_ENERGY_YELLOW
+a1_deep,96,165,4	duplicate(DeepRelic)	Sunken Relic#16	4_ENERGY_YELLOW
+a1_deep,69,45,4	duplicate(DeepRelic)	Sunken Relic#17	4_ENERGY_YELLOW
+a1_deep,42,78,4	duplicate(DeepRelic)	Sunken Relic#18	4_ENERGY_YELLOW
+a1_deep,63,144,4	duplicate(DeepRelic)	Sunken Relic#19	4_ENERGY_YELLOW
+a1_deep,60,33,4	duplicate(DeepBrazier)	Brazier#10	4_ENERGY_WHITE
+a1_deep,138,153,4	duplicate(DeepBrazier)	Brazier#11	4_ENERGY_WHITE
+a1_deep,30,108,4	duplicate(DeepBrazier)	Brazier#12	4_ENERGY_WHITE
+a1_deep,90,93,4	duplicate(DeepBrazier)	Brazier#13	4_ENERGY_WHITE
+a1_deep,27,176,4	duplicate(DeepChest)	Depths Chest#1	4_TREASURE_BOX
+
+//===== Act 2: the Sphinx Vaults =============================
+a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
+	mes "[Tomb Digger]";
+	if (callfunc("F_Power", 0) < 700) {
+		mes "Under the dunes there's a buried sphinx, and its vaults are full of the dead. Come back at power 700, " +
+			"and I'll show you the way down.";
+		mes "^777777(@power shows yours.)^000000";
+		close;
+	}
+	mes "We dug down to the vaults under the old sphinx. Something new stirs there every time I look.";
+	mes "Go down alone or with your party, and do what Hadi asks at the bottom. There's a chest in it for you.";
+	mes "^777777(" + callfunc("F_PowerLine", 42, 52) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", 2) + ".)^000000";
+	next;
+	if (select("Go down:Not now") == 2)
+		close;
+	callfunc "F_DeepEnter", 2, "Sphinx Vaults", "Tomb Digger";
+	end;
+}
+
+a2_deep,10,224,0	warp	a2_deep_camp	1,1,a2_camp,346,206
+a2_deep,16,214,4	duplicate(DeepGuide)	Excavator Hadi#2	4_F_DESERT
+a2_deep,120,30,4	duplicate(DeepWard)	Sun Seal#2	4_ENERGY_RED
+a2_deep,30,30,4	duplicate(DeepRelic)	Canopic Jar#20	4_ENERGY_YELLOW
+a2_deep,210,30,4	duplicate(DeepRelic)	Canopic Jar#21	4_ENERGY_YELLOW
+a2_deep,15,120,4	duplicate(DeepRelic)	Canopic Jar#22	4_ENERGY_YELLOW
+a2_deep,100,180,4	duplicate(DeepRelic)	Canopic Jar#23	4_ENERGY_YELLOW
+a2_deep,160,180,4	duplicate(DeepRelic)	Canopic Jar#24	4_ENERGY_YELLOW
+a2_deep,60,60,4	duplicate(DeepRelic)	Canopic Jar#25	4_ENERGY_YELLOW
+a2_deep,140,70,4	duplicate(DeepRelic)	Canopic Jar#26	4_ENERGY_YELLOW
+a2_deep,130,140,4	duplicate(DeepRelic)	Canopic Jar#27	4_ENERGY_YELLOW
+a2_deep,180,100,4	duplicate(DeepRelic)	Canopic Jar#28	4_ENERGY_YELLOW
+a2_deep,60,200,4	duplicate(DeepRelic)	Canopic Jar#29	4_ENERGY_YELLOW
+a2_deep,160,40,4	duplicate(DeepBrazier)	Sun Brazier#20	4_ENERGY_WHITE
+a2_deep,120,200,4	duplicate(DeepBrazier)	Sun Brazier#21	4_ENERGY_WHITE
+a2_deep,45,160,4	duplicate(DeepBrazier)	Sun Brazier#22	4_ENERGY_WHITE
+a2_deep,215,150,4	duplicate(DeepBrazier)	Sun Brazier#23	4_ENERGY_WHITE
+a2_deep,8,210,4	duplicate(DeepChest)	Vault Chest#2	4_TREASURE_BOX
+
+//===== Act 3: the Coral Depths ==============================
+a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
+	mes "[Pearl Diver]";
+	if (callfunc("F_Power", 0) < 1150) {
+		mes "Under the reefs there's a sea cave full of drowned things. Come back at power 1150, and I'll take you " +
+			"down.";
+		mes "^777777(@power shows yours.)^000000";
+		close;
+	}
+	mes "The reef caves go deep, and something new stirs there every time I dive.";
+	mes "Go down alone or with your party, and do what Maren asks at the bottom. There's a chest in it for you.";
+	mes "^777777(" + callfunc("F_PowerLine", 62, 70) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", 3) + ".)^000000";
+	next;
+	if (select("Go down:Not now") == 2)
+		close;
+	callfunc "F_DeepEnter", 3, "Coral Depths", "Pearl Diver";
+	end;
+}
+
+a3_deep,26,24,0	warp	a3_deep_camp	1,1,a3_camp,170,95
+a3_deep,34,40,4	duplicate(DeepGuide)	Diver Maren#3	4_M_SEAMAN
+a3_deep,140,40,4	duplicate(DeepWard)	Tide Shrine#3	4_ENERGY_BLUE
+a3_deep,40,230,4	duplicate(DeepRelic)	Black Pearl#30	4_ENERGY_YELLOW
+a3_deep,120,230,4	duplicate(DeepRelic)	Black Pearl#31	4_ENERGY_YELLOW
+a3_deep,175,240,4	duplicate(DeepRelic)	Black Pearl#32	4_ENERGY_YELLOW
+a3_deep,160,180,4	duplicate(DeepRelic)	Black Pearl#33	4_ENERGY_YELLOW
+a3_deep,60,150,4	duplicate(DeepRelic)	Black Pearl#34	4_ENERGY_YELLOW
+a3_deep,120,130,4	duplicate(DeepRelic)	Black Pearl#35	4_ENERGY_YELLOW
+a3_deep,200,150,4	duplicate(DeepRelic)	Black Pearl#36	4_ENERGY_YELLOW
+a3_deep,230,110,4	duplicate(DeepRelic)	Black Pearl#37	4_ENERGY_YELLOW
+a3_deep,150,90,4	duplicate(DeepRelic)	Black Pearl#38	4_ENERGY_YELLOW
+a3_deep,40,180,4	duplicate(DeepRelic)	Black Pearl#39	4_ENERGY_YELLOW
+a3_deep,90,60,4	duplicate(DeepBrazier)	Coral Lamp#30	4_ENERGY_WHITE
+a3_deep,210,60,4	duplicate(DeepBrazier)	Coral Lamp#31	4_ENERGY_WHITE
+a3_deep,25,120,4	duplicate(DeepBrazier)	Coral Lamp#32	4_ENERGY_WHITE
+a3_deep,100,200,4	duplicate(DeepBrazier)	Coral Lamp#33	4_ENERGY_WHITE
+a3_deep,30,40,4	duplicate(DeepChest)	Coral Chest#3	4_TREASURE_BOX
+
+//===== Act 4: the Gallows Jail ==============================
+a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
+	mes "[Turnkey]";
+	if (callfunc("F_Power", 0) < 1450) {
+		mes "Under the gallows there's a jail that never emptied. Come back at power 1450, and I'll unlock it for you.";
+		mes "^777777(@power shows yours.)^000000";
+		close;
+	}
+	mes "Under the gallows there's a jail that never emptied. The dead still walk its halls, and something new " +
+		"stirs there every time I turn the key.";
+	mes "Go down alone or with your party, and do what Warden Vess asks at the bottom. There's a chest in it for you.";
+	mes "^777777(" + callfunc("F_PowerLine", 78, 86) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", 4) + ".)^000000";
+	next;
+	if (select("Go down:Not now") == 2)
+		close;
+	callfunc "F_DeepEnter", 4, "Gallows Jail", "Turnkey";
+	end;
+}
+
+a4_deep,11,70,0	warp	a4_deep_camp	1,1,a4_camp,214,188
+a4_deep,20,73,4	duplicate(DeepGuide)	Warden Vess#4	4_F_NFDEADMGCIAN
+a4_deep,100,28,4	duplicate(DeepWard)	Last Lantern#4	4_NFWISP
+a4_deep,30,180,4	duplicate(DeepRelic)	Key Ring#40	4_ENERGY_YELLOW
+a4_deep,120,180,4	duplicate(DeepRelic)	Key Ring#41	4_ENERGY_YELLOW
+a4_deep,170,175,4	duplicate(DeepRelic)	Key Ring#42	4_ENERGY_YELLOW
+a4_deep,20,140,4	duplicate(DeepRelic)	Key Ring#43	4_ENERGY_YELLOW
+a4_deep,140,140,4	duplicate(DeepRelic)	Key Ring#44	4_ENERGY_YELLOW
+a4_deep,30,100,4	duplicate(DeepRelic)	Key Ring#45	4_ENERGY_YELLOW
+a4_deep,110,100,4	duplicate(DeepRelic)	Key Ring#46	4_ENERGY_YELLOW
+a4_deep,170,90,4	duplicate(DeepRelic)	Key Ring#47	4_ENERGY_YELLOW
+a4_deep,150,30,4	duplicate(DeepRelic)	Key Ring#48	4_ENERGY_YELLOW
+a4_deep,30,30,4	duplicate(DeepRelic)	Key Ring#49	4_ENERGY_YELLOW
+a4_deep,60,160,4	duplicate(DeepBrazier)	Vigil Candle#40	4_ENERGY_WHITE
+a4_deep,75,120,4	duplicate(DeepBrazier)	Vigil Candle#41	4_ENERGY_WHITE
+a4_deep,130,75,4	duplicate(DeepBrazier)	Vigil Candle#42	4_ENERGY_WHITE
+a4_deep,160,120,4	duplicate(DeepBrazier)	Vigil Candle#43	4_ENERGY_WHITE
+a4_deep,22,67,4	duplicate(DeepChest)	Jail Chest#4	4_TREASURE_BOX
+
+//===== Act 5: the Hoard Hollow ==============================
+a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
+	mes "[Wyrm Hunter]";
+	if (callfunc("F_Power", 0) < 1750) {
+		mes "Below the heights there's a cave where a wyrm sleeps on her gold. Come back at power 1750, and I'll " +
+			"lead you in.";
+		mes "^777777(@power shows yours.)^000000";
+		close;
+	}
+	mes "The wyrms have filled the hoard cave, and something new stirs there every time I look.";
+	mes "Go in alone or with your party, and do what Sigrun asks at the entrance. There's a chest in it for you.";
+	mes "^777777(" + callfunc("F_PowerLine", 90, 98) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", 5) + ".)^000000";
+	next;
+	if (select("Go in:Not now") == 2)
+		close;
+	callfunc "F_DeepEnter", 5, "Hoard Hollow", "Wyrm Hunter";
+	end;
+}
+
+a5_deep,265,274,0	warp	a5_deep_camp	1,1,a5_camp,115,154
+a5_deep,258,262,4	duplicate(DeepGuide)	Huntress Sigrun#5	4_F_JOB_HUNTER
+a5_deep,120,150,4	duplicate(DeepWard)	Rune Ward#5	4_RUNESTONE
+a5_deep,120,240,4	duplicate(DeepRelic)	Dragon Egg#50	4_ENERGY_YELLOW
+a5_deep,40,230,4	duplicate(DeepRelic)	Dragon Egg#51	4_ENERGY_YELLOW
+a5_deep,50,190,4	duplicate(DeepRelic)	Dragon Egg#52	4_ENERGY_YELLOW
+a5_deep,100,180,4	duplicate(DeepRelic)	Dragon Egg#53	4_ENERGY_YELLOW
+a5_deep,60,110,4	duplicate(DeepRelic)	Dragon Egg#54	4_ENERGY_YELLOW
+a5_deep,120,60,4	duplicate(DeepRelic)	Dragon Egg#55	4_ENERGY_YELLOW
+a5_deep,250,60,4	duplicate(DeepRelic)	Dragon Egg#56	4_ENERGY_YELLOW
+a5_deep,180,190,4	duplicate(DeepRelic)	Dragon Egg#57	4_ENERGY_YELLOW
+a5_deep,130,110,4	duplicate(DeepRelic)	Dragon Egg#58	4_ENERGY_YELLOW
+a5_deep,80,240,4	duplicate(DeepRelic)	Dragon Egg#59	4_ENERGY_YELLOW
+a5_deep,250,165,4	duplicate(DeepBrazier)	Beacon#50	4_ENERGY_WHITE
+a5_deep,25,30,4	duplicate(DeepBrazier)	Beacon#51	4_ENERGY_WHITE
+a5_deep,185,255,4	duplicate(DeepBrazier)	Beacon#52	4_ENERGY_WHITE
+a5_deep,190,125,4	duplicate(DeepBrazier)	Beacon#53	4_ENERGY_WHITE
+a5_deep,255,257,4	duplicate(DeepChest)	Hoard Chest#5	4_TREASURE_BOX

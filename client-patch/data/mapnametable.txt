@@ -1412,6 +1412,10 @@ xm_toy01.rsw#Toy Factory F1#
 xm_toy02.rsw#Toy Factory F2#
 guild_hall.rsw#Guild Hall#
 a1_deep.rsw#Rotwood Depths#
+a2_deep.rsw#Sphinx Vaults#
+a3_deep.rsw#Coral Depths#
+a4_deep.rsw#Gallows Jail#
+a5_deep.rsw#Hoard Hollow#
 a1_rift.rsw#Memory Rift: Prontera Field 8#
 a1_rift001.rsw#Memory Rift: Geffen Field 0#
 a1_rift002.rsw#Memory Rift: Geffen Field 7#

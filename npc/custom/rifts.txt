@@ -8,7 +8,7 @@
 //============================================================
 
 // Memory Rift#a<act>: the rift in an act's camp. Its exits in rift_maps.txt land next to it. Act 1's has no portal:
-// the Old Delver (act1_instance.txt) opens it at OnTalk, and its exits land beside him.
+// the Old Delver (instances.txt) opens it at OnTalk, and its exits land beside him.
 -	script	Memory Rift	-1,{
 OnTalk:
 	.@act = atoi(charat(strnpcinfo(2), 1));
