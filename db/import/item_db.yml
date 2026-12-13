@@ -7726,7 +7726,7 @@ Body:
     AegisName: Inkmaw_Card
     Name: Inkmaw Card
     Type: Card
-    Buy: 15800
+    Buy: 47000
     Weight: 10
     Locations:
       Head_Top: true
@@ -18109,6 +18109,226 @@ Body:
       bonus bLongAtkRate,8;
       bonus2 bAddRace,RC_Undead,15;
       bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61401
+    AegisName: Drowned_Mans_Boots
+    Name: Drowned Man's Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61402
+    AegisName: Ghouls_Talons
+    Name: Ghoul's Talons
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 8000
+    Weight: 400
+    Attack: 140
+    Range: 1
+    Slots: 3
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,22; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61403
+    AegisName: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61404
+    AegisName: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61405
+    AegisName: Salt_Crusted_Cloak
+    Name: Salt-Crusted Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bFlee,8;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61406
+    AegisName: Inkwake_Bow
+    Name: Inkwake Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 48000
+    Weight: 1000
+    Attack: 145
+    Range: 5
+    Slots: 2
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHPrate,8;
+      bonus bLongAtkDef,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;
+      bonus bAtkRate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61407
+    AegisName: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -47694,6 +47914,630 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684011
+    AegisName: Drowned_Mans_Boots_S1
+    Original: Drowned_Mans_Boots
+    Name: Drowned Man's Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684012
+    AegisName: Drowned_Mans_Boots_S2
+    Original: Drowned_Mans_Boots
+    Name: Drowned Man's Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684024
+    AegisName: Ghouls_Talons_S4
+    Original: Ghouls_Talons
+    Name: Ghoul's Talons
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 8000
+    Weight: 400
+    Attack: 140
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,22; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684031
+    AegisName: Keening_Rod_S1
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684032
+    AegisName: Keening_Rod_S2
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684033
+    AegisName: Keening_Rod_S3
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684034
+    AegisName: Keening_Rod_S4
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684041
+    AegisName: Crawlers_Carapace_S1
+    Original: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684042
+    AegisName: Crawlers_Carapace_S2
+    Original: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684043
+    AegisName: Crawlers_Carapace_S3
+    Original: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684051
+    AegisName: Salt_Crusted_Cloak_S1
+    Original: Salt_Crusted_Cloak
+    Name: Salt-Crusted Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bFlee,8;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684052
+    AegisName: Salt_Crusted_Cloak_S2
+    Original: Salt_Crusted_Cloak
+    Name: Salt-Crusted Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bFlee,8;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684063
+    AegisName: Inkwake_Bow_S3
+    Original: Inkwake_Bow
+    Name: Inkwake Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 48000
+    Weight: 1000
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHPrate,8;
+      bonus bLongAtkDef,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;
+      bonus bAtkRate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684064
+    AegisName: Inkwake_Bow_S4
+    Original: Inkwake_Bow
+    Name: Inkwake Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 48000
+    Weight: 1000
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHPrate,8;
+      bonus bLongAtkDef,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;
+      bonus bAtkRate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684071
+    AegisName: Bosuns_Cutlass_S1
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684072
+    AegisName: Bosuns_Cutlass_S2
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684073
+    AegisName: Bosuns_Cutlass_S3
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684074
+    AegisName: Bosuns_Cutlass_S4
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -76487,6 +77331,648 @@ Body:
       bonus bLongAtkRate,8;
       bonus2 bAddRace,RC_Undead,15;
       bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614011
+    AegisName: Drowned_Mans_Boots_S1_Old
+    AliasName: Drowned_Mans_Boots_S1
+    Original: Drowned_Mans_Boots
+    Name: Drowned Man's Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614012
+    AegisName: Drowned_Mans_Boots_S2_Old
+    AliasName: Drowned_Mans_Boots_S2
+    Original: Drowned_Mans_Boots
+    Name: Drowned Man's Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614024
+    AegisName: Ghouls_Talons_S4_Old
+    AliasName: Ghouls_Talons_S4
+    Original: Ghouls_Talons
+    Name: Ghoul's Talons
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 8000
+    Weight: 400
+    Attack: 140
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;
+      bonus2 bAddEff,Eff_Poison,500;
+      bonus2 bHPDrainRate,30,5;
+      bonus bAtkRate,22; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614031
+    AegisName: Keening_Rod_S1_Old
+    AliasName: Keening_Rod_S1
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614032
+    AegisName: Keening_Rod_S2_Old
+    AliasName: Keening_Rod_S2
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614033
+    AegisName: Keening_Rod_S3_Old
+    AliasName: Keening_Rod_S3
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614034
+    AegisName: Keening_Rod_S4_Old
+    AliasName: Keening_Rod_S4
+    Original: Keening_Rod
+    Name: Keening Rod
+    Type: Weapon
+    SubType: Staff
+    Buy: 85000
+    Weight: 1000
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bMatkRate,15;
+      bonus bMaxHP,300;
+      bonus bInt,2; bonus bMaxHPrate,8;
+      bonus bNearAtkDef,8;
+      bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614041
+    AegisName: Crawlers_Carapace_S1_Old
+    AliasName: Crawlers_Carapace_S1
+    Original: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614042
+    AegisName: Crawlers_Carapace_S2_Old
+    AliasName: Crawlers_Carapace_S2
+    Original: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614043
+    AegisName: Crawlers_Carapace_S3_Old
+    AliasName: Crawlers_Carapace_S3
+    Original: Crawlers_Carapace
+    Name: Crawler's Carapace
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus2 bSubRace,RC_Fish,10;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614051
+    AegisName: Salt_Crusted_Cloak_S1_Old
+    AliasName: Salt_Crusted_Cloak_S1
+    Original: Salt_Crusted_Cloak
+    Name: Salt-Crusted Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bFlee,8;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614052
+    AegisName: Salt_Crusted_Cloak_S2_Old
+    AliasName: Salt_Crusted_Cloak_S2
+    Original: Salt_Crusted_Cloak
+    Name: Salt-Crusted Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bFlee,8;
+      bonus2 bResEff,Eff_Blind,3000;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bMaxHPrate,7; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614063
+    AegisName: Inkwake_Bow_S3_Old
+    AliasName: Inkwake_Bow_S3
+    Original: Inkwake_Bow
+    Name: Inkwake Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 48000
+    Weight: 1000
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHPrate,8;
+      bonus bLongAtkDef,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;
+      bonus bAtkRate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614064
+    AegisName: Inkwake_Bow_S4_Old
+    AliasName: Inkwake_Bow_S4
+    Original: Inkwake_Bow
+    Name: Inkwake Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 48000
+    Weight: 1000
+    Attack: 145
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bDex,2; bonus bMaxHPrate,8;
+      bonus bLongAtkDef,10;
+      bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;
+      bonus bAtkRate,9; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614071
+    AegisName: Bosuns_Cutlass_S1_Old
+    AliasName: Bosuns_Cutlass_S1
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614072
+    AegisName: Bosuns_Cutlass_S2_Old
+    AliasName: Bosuns_Cutlass_S2
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614073
+    AegisName: Bosuns_Cutlass_S3_Old
+    AliasName: Bosuns_Cutlass_S3
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614074
+    AegisName: Bosuns_Cutlass_S4_Old
+    AliasName: Bosuns_Cutlass_S4
+    Original: Bosuns_Cutlass
+    Name: Bosun's Cutlass
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 20
+    Weight: 900
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      skill "SM_BASH",5;
+      bonus bStr,2;
+      bonus bDef,1;
+      bonus bStr,3; bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;
+      bonus2 bAddEff,Eff_Stun,500;
+      bonus bAtkRate,10; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

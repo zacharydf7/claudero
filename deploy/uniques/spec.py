@@ -2108,6 +2108,45 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
         ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15;'),
     ], [(7, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 150}),
+    # The Nameless Shore (npc/custom/act4.txt): the Drowned Dead drop the boots, the Shore Ghouls the talons, the
+    # Wailing Wives the rod, the Shellback Crawlers the carapace and the Salt Wights the cloak. The Inkmaw drops the
+    # bow and the Drowned Bosun the cutlass. The rod and the bow trade some damage for staying alive.
+    Unique(61401, "Drowned Man's Boots", 2403, 78, [], 'Still full of seawater, however long they dry.', [
+        ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61402, "Ghoul's Talons", 1801, 77, [], 'Long, yellow and never clean.', [
+        ('STR +2, AGI +2, ATK +10', 'bonus bStr,2; bonus bAgi,2; bonus bBaseAtk,10;'),
+        ('Attacks have a 5% chance to Poison the target', 'bonus2 bAddEff,Eff_Poison,500;'),
+        ('Attacks have a 3% chance to drain 5% of their damage as HP', 'bonus2 bHPDrainRate,30,5;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 140}),
+    Unique(61403, 'Keening Rod', 1617, 78, [], 'It hums a dirge for every hurt its bearer takes.', [
+        ('INT +2, Max HP +8%', 'bonus bInt,2; bonus bMaxHPrate,8;'),
+        ('Damage taken from melee attacks -8%', 'bonus bNearAtkDef,8;'),
+        ('Resistance to Silence and Sleep +30%', 'bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Sleep,3000;'),
+    ], [(6, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61404, "Crawler's Carapace", 2103, 77, [], 'The crawler that wore it first still wants it back.', [
+        ('DEF +2, Max HP +4%', 'bonus bDef,2; bonus bMaxHPrate,4;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('Damage taken from Fish monsters -10%', 'bonus2 bSubRace,RC_Fish,10;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61405, 'Salt-Crusted Cloak', 2503, 79, [], 'It crackles like frost when its wearer moves.', [
+        ('Max HP +5%, FLEE +8', 'bonus bMaxHPrate,5; bonus bFlee,8;'),
+        ('Resistance to Blind +30%', 'bonus2 bResEff,Eff_Blind,3000;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+    ], [(1, 100, 200), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61406, 'Inkwake Bow', 1715, 79, [], 'Its shots leave a cloud of ink for its archer to hide behind.', [
+        ('DEX +2, Max HP +8%', 'bonus bDex,2; bonus bMaxHPrate,8;'),
+        ('Damage taken from ranged physical attacks -10%', 'bonus bLongAtkDef,10;'),
+        ('Resistance to Blind and Poison +30%', 'bonus2 bResEff,Eff_Blind,3000; bonus2 bResEff,Eff_Poison,3000;'),
+    ], [(7, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61407, "Bosun's Cutlass", 1135, 80, [], 'He kept the crew in line with it, and he still does.', [
+        ('STR +3, ATK +15', 'bonus bStr,3; bonus bBaseAtk,15;'),
+        ('Damage against Undead and Fish monsters +15%',
+         'bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Fish,15;'),
+        ('Attacks have a 5% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,500;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 190}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

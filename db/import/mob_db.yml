@@ -17819,6 +17819,8 @@ Body:
       - Item: Drowned_Dead_Card
         Rate: 1
         StealProtected: true
+      - Item: Drowned_Mans_Boots
+        Rate: 25
   - Id: 31353
     AegisName: A4_SHORE_GHOUL
     Name: Shore Ghoul
@@ -17863,6 +17865,8 @@ Body:
       - Item: Shore_Ghoul_Card
         Rate: 1
         StealProtected: true
+      - Item: Ghouls_Talons
+        Rate: 25
   - Id: 31354
     AegisName: A4_WAILING_WIFE
     Name: Wailing Wife
@@ -17907,6 +17911,8 @@ Body:
       - Item: Wailing_Wife_Card
         Rate: 1
         StealProtected: true
+      - Item: Keening_Rod
+        Rate: 25
   - Id: 31355
     AegisName: A4_SHELLBACK_CRAWLER
     Name: Shellback Crawler
@@ -17953,6 +17959,8 @@ Body:
       - Item: Shellback_Crawler_Card
         Rate: 1
         StealProtected: true
+      - Item: Crawlers_Carapace
+        Rate: 25
   - Id: 31356
     AegisName: A4_SALT_WIGHT
     Name: Salt Wight
@@ -17999,6 +18007,8 @@ Body:
       - Item: Salt_Wight_Card
         Rate: 1
         StealProtected: true
+      - Item: Salt_Crusted_Cloak
+        Rate: 25
   - Id: 31357
     AegisName: A4_TIDE_REVENANT
     Name: Tide Revenant
@@ -20027,6 +20037,8 @@ Body:
       - Item: Inkmaw_Card
         Rate: 1
         StealProtected: true
+      - Item: Inkwake_Bow
+        Rate: 300
   - Id: 31404
     AegisName: A4_DROWNED_BOSUN
     Name: Drowned Bosun
@@ -20071,3 +20083,5 @@ Body:
       - Item: Drowned_Bosun_Card
         Rate: 1
         StealProtected: true
+      - Item: Bosuns_Cutlass
+        Rate: 300
