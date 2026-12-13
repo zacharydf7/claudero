@@ -20115,7 +20115,7 @@ Body:
     WalkSpeed: 180
     AttackDelay: 1552
     AttackMotion: 1152
-    ClientAttackMotion: 576
+    ClientAttackMotion: 720
     DamageMotion: 336
     Ai: 04
     Drops:
@@ -20158,9 +20158,8 @@ Body:
     ElementLevel: 3
     WalkSpeed: 170
     AttackDelay: 1072
-    AttackMotion: 672
-    ClientAttackMotion: 384
-    DamageMotion: 384
+    AttackMotion: 384
+    DamageMotion: 288
     Ai: 04
     Drops:
       - Item: Steel
