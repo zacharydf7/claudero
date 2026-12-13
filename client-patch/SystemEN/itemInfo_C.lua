@@ -9144,7 +9144,7 @@ tbl_custom = {
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
-	}
+	},
 	-- Socketed uniques and set items, written by deploy/sockets/build.py.
 	[610011] = {
 		unidentifiedDisplayName = "Unique Shoes",
