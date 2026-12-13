@@ -1204,6 +1204,15 @@ in depth; a few starting points:
   adventurer tells a three-chapter story on missions, after levels 10, 25 and 40 (expedition_stories.txt), then takes
   the story's title and stands in the Guild Hall, where only their account sees them. Mastering an act's maps brings
   its legend, who joins at level 1 after a duel, with two traits and a story of their own.
+- Armory (npc/custom/armory.txt, #86): an account-wide Marksman rank for ranged characters. Kills with a bow,
+  instrument, whip or gun equipped (any weapon for Ninjas) earn Marksman XP: 1 for every 4 kills, 20 for an elite, 100
+  for a mini-boss and 300 for an MVP. Act materials donated at the Armory give 3 each, Awakening and Growth Shards 5
+  and 10. Ranks 2 to 5, at 2,000, 8,000, 25,000 and 60,000 XP, each give 500 Legacy XP and 1% ranged damage while a
+  ranged weapon is equipped (Rank 4 also 5 HIT), and open more ammo at the Armory beside the Tool Dealer in each camp
+  and in the Guild Hall. Most special ammo also needs one of 17 trials: kill tasks, some with a hand-in of act
+  materials, which all count at once from the rank that opens them. Ammo costs 1 to 25 zeny, 5% less for each rank
+  above its own, with quivers of 500 from Rank 2. Rank 5 opens two custom arrows (Master's and Wyrmbane) and gives
+  each character a Master's Quiver accessory.
 - Heirlooms: account-bound gear that levels with the character wearing it, so an alt starts strong.
 - Faster replays: waypoints are already account-wide, and an act's quests could be quicker after one character has
   done them.

@@ -593,6 +593,53 @@ Body:
       NoGuildStorage: false
       NoMail: false
       NoAuction: false
+  # Official ammo the Armory (npc/custom/armory.txt) sells for less than its official price: lower sell prices keep
+  # NPCs from paying more for it than the Armory charges, even with Overcharge.
+  - Id: 1764
+    Name: Sharp Arrow
+    Sell: 6
+  - Id: 1765
+    Name: Oridecon Arrow
+    Sell: 4
+  - Id: 1766
+    Name: Arrow of Counter Evil
+    Sell: 6
+  - Id: 13201
+    Name: Silver Bullet
+    Sell: 4
+  - Id: 13202
+    Name: Bloody Shell
+    Sell: 6
+  - Id: 13203
+    Name: Flare Sphere
+    Sell: 5
+  - Id: 13204
+    Name: Lightning Sphere
+    Sell: 5
+  - Id: 13205
+    Name: Poison Sphere
+    Sell: 5
+  - Id: 13206
+    Name: Blind Sphere
+    Sell: 5
+  - Id: 13207
+    Name: Freezing Sphere
+    Sell: 5
+  - Id: 13250
+    Name: Shuriken
+    Sell: 1
+  - Id: 13251
+    Name: Nimbus Shuriken
+    Sell: 2
+  - Id: 13252
+    Name: Flash Shuriken
+    Sell: 4
+  - Id: 13253
+    Name: Sharp Leaf Shuriken
+    Sell: 4
+  - Id: 13254
+    Name: Thorn Needle Shuriken
+    Sell: 6
   # Starter kit: official novice gear, reworked for new characters (start_items_pre in deploy/render-config.sh) and
   # the first-job weapons the Job Master (npc/custom/jobmaster.txt) gives. None of it is limited to Novices, so its
   # names say Adventurer's rather than Novice. Low prices keep it tier 1 for the Artificer, and it can be stored and
@@ -1257,6 +1304,66 @@ Body:
     Weight: 0
     Trade:
       NoSell: true
+  # The Armory's (npc/custom/armory.txt) Rank 5 arrows, licensed by the Master's Contract, and the Master's Quiver it
+  # gives each Rank 5 character, whose DEX and damage need a ranged weapon, as the rank's own perks do (F_MarkRanged).
+  # Arrow bonuses count only for ranged attacks. Low prices keep NPCs from paying more for the arrows than the Armory
+  # charges.
+  - Id: 60206
+    AegisName: Masters_Arrow
+    Name: Master's Arrow
+    Type: Ammo
+    SubType: Arrow
+    Buy: 25
+    Weight: 3
+    Attack: 50
+    Jobs:
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Ammo: true
+    EquipLevelMin: 1
+    Script: |
+      bonus bCritical,10;
+  - Id: 60207
+    AegisName: Wyrmbane_Arrow
+    Name: Wyrmbane Arrow
+    Type: Ammo
+    SubType: Arrow
+    Buy: 25
+    Weight: 3
+    Attack: 35
+    Jobs:
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Ammo: true
+    EquipLevelMin: 1
+    Script: |
+      bonus2 bAddRace,RC_Dragon,25;
+  - Id: 60208
+    AegisName: Masters_Quiver
+    Name: Master's Quiver
+    Type: Armor
+    Buy: 2
+    Weight: 50
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Script: |
+      if (callfunc("F_MarkRanged")) {
+        bonus bDex,2;
+        bonus bLongAtkRate,3;
+      }
+      bonus bAddMaxWeight,3000;
 
   # Health and Mana Potions, dropped by npc/custom/loot.txt in sizes that grow with the monster's level, in place of the
   # official potions (Blue Potions especially), so drops don't flood the market. NPCs pay little for them. Client names

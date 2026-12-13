@@ -1,0 +1,556 @@
+//===== Armory ===============================================
+//= The Armory, beside the Tool Dealer in each act's camp and in the Guild Hall, sells the ammo an account has
+//= licensed (#86). An account-wide Marksman rank, 1 to 5, opens groups of arrows, bullets, spheres, shuriken and kunai,
+//= and most special ammo also needs its trial: a kill task, some with a hand-in, that counts kills of the right
+//= monsters while a ranged weapon is equipped. Every unfinished trial the rank has opened counts at once. Marksman XP
+//= comes from those kills, trials and donated act materials. Each rank above the first adds 1% ranged damage with a
+//= ranged weapon equipped, Rank 4 adds 5 HIT, and Rank 5 gives each character a Master's Quiver.
+//= Account variables: #MarkXP (Marksman XP, which sets the rank: F_MarkRank), #MarkKills (ranged kills toward the next
+//= point), #MarkTrials (bit t is set once trial t is done), #MarkProg[t] (trial t's kills, or the Master's Contract's
+//= different MVPs), #MarkProg2 and #MarkBoss (the Exorcist's Undead kills and its boss), #MarkMvps$ (the Master's
+//= Contract's MVPs so far, as ",<id>,").
+//============================================================
+
+// F_MarkRank(): the attached account's Marksman rank, 1 to 5.
+function	script	F_MarkRank	{
+	for (.@r = 1; .@r < 5; .@r++) {
+		if (#MarkXP < $@MarkNeed[.@r + 1])
+			break;
+	}
+	return .@r;
+}
+
+// F_MarkRanged(): 1 when the attached player's kills count as ranged: a bow, instrument, whip or gun in hand, or any
+// weapon for Ninjas, who throw their shuriken and kunai.
+function	script	F_MarkRanged	{
+	if ((eaclass() & EAJ_BASEMASK) == EAJ_NINJA)
+		return 1;
+	switch (getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_SUBTYPE)) {
+	case W_BOW: case W_MUSICAL: case W_WHIP:
+	case W_REVOLVER: case W_RIFLE: case W_GATLING: case W_SHOTGUN: case W_GRENADE:
+		return 1;
+	}
+	return 0;
+}
+
+// The shop the Armory fills with each player's own stock before opening it. Its purchases go to Armory's OnBuyItem,
+// which charges every player its own prices, so Discount and Compulsion Discount stay off.
+-	shop	Armory#shop	-1,no,1750:1
+
+-	script	Armory	-1,{
+	end;
+
+OnTalk:
+	.@rank = F_MarkRank();
+	mes "[Armory]";
+	mes "Marksman rank " + .@rank + ": " + .Title$[.@rank] + ".";
+	if (.@rank < 5)
+		mes "Marksman XP: " + callfunc("F_InsertComma", #MarkXP) + " of the " +
+			callfunc("F_InsertComma", $@MarkNeed[.@rank + 1]) + " for " + .Title$[.@rank + 1] + ".";
+	else
+		mes "Marksman XP: " + callfunc("F_InsertComma", #MarkXP) + ".";
+	next;
+	// An empty choice is hidden but keeps its number.
+	.@quiver$ = .@rank == 5 ? "Master's Quiver" : "";
+	switch (select("Buy ammo:Trials:Donate materials:What's still locked:" + .@quiver$ +
+		":How ranks work:Never mind")) {
+	case 1:
+		close2;
+		callsub S_Stock, .@rank, 0;
+		callshop "Armory#shop", 1;
+		// callshop has sent the list, so the shop goes back to everything the Armory sells: the engine refuses a
+		// purchase of anything missing from it, even one shown to this player before someone else opened it.
+		callsub S_Stock, 5, 1;
+		end;
+	case 2:
+		callsub S_Trials, .@rank;
+		close;
+	case 3:
+		callsub S_Donate;
+		close;
+	case 4:
+		callsub S_Locked, .@rank;
+		close;
+	case 5:
+		callsub S_Quiver;
+		close;
+	case 6:
+		mes "[Armory]";
+		mes "Kills with a bow, instrument, whip or gun equipped earn Marksman XP: 1 for every 4 kills, plus 20 " +
+			"for an elite, 100 for a mini-boss and 300 for an MVP. Ninjas earn it with any weapon. Trials and " +
+			"donated materials add more.";
+		next;
+		mes "[Armory]";
+		mes "Your rank opens more ammo, and most special ammo also needs its trial. Your rank and licenses are " +
+			"shared by every character on your account.";
+		next;
+		mes "[Armory]";
+		mes "Each rank above the first adds 1% ranged damage while a ranged weapon is equipped, Rank 4 adds 5 HIT, " +
+			"and at Rank 5 I give each of your characters a Master's Quiver. Ammo gets 5% cheaper for each rank you " +
+			"hold above the one that opens it, and from Rank 2 I sell quivers of 500.";
+		close;
+	}
+	close;
+
+// S_Stock <rank>, <all>: fills the shop with the attached account's licensed ammo, each followed by its quiver from
+// Rank 2, or with everything the Armory sells when <all> is 1.
+S_Stock:
+	.@rank = getarg(0);
+	for (.@i = 0; .@i < getarraysize(.Ammo); .@i++) {
+		if (!getarg(1)) {
+			if (!callsub(S_Licensed, .@i, .@rank))
+				continue;
+		}
+		.@price = callsub(S_Price, .@i, .@rank);
+		.@ids[.@n] = .Ammo[.@i];
+		.@prices[.@n] = .@price;
+		.@n++;
+		if (.Quiver[.@i] && .@rank >= 2) {
+			.@ids[.@n] = .Quiver[.@i];
+			.@prices[.@n] = .@price * 500;
+			.@n++;
+		}
+	}
+	// Plain Arrows are always licensed, so the list is never empty.
+	npcshopitem "Armory#shop", .@ids[0], .@prices[0];
+	for (.@i = 1; .@i < .@n; .@i++)
+		npcshopadditem "Armory#shop", .@ids[.@i], .@prices[.@i];
+	return;
+
+// S_Licensed(<ammo index>, <rank>): 1 when the account may buy that ammo.
+S_Licensed:
+	if (getarg(1) < .Rank[getarg(0)])
+		return 0;
+	if (.Trial[getarg(0)] < 0)
+		return 1;
+	return (#MarkTrials & (1 << .Trial[getarg(0)])) != 0;
+
+// S_Price(<ammo index>, <rank>): one of that ammo's price, 5% less for each rank above its own.
+S_Price:
+	return max(1, .Price[getarg(0)] * (100 - 5 * (getarg(1) - .Rank[getarg(0)])) / 100);
+
+// The engine leaves the remaining checks of a script shop's purchase to this label: it takes only the Armory's ammo
+// and quivers the account has licensed, charges each player's own prices and checks the weight.
+OnBuyItem:
+	.@rank = F_MarkRank();
+	.@n = getarraysize(@bought_nameid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@a = inarray(.Ammo, @bought_nameid[.@i]);
+		.@each = 1;
+		if (.@a < 0) {
+			.@a = inarray(.Quiver, @bought_nameid[.@i]);
+			.@each = 500;
+		}
+		if (.@a < 0)
+			end;
+		if (!callsub(S_Licensed, .@a, .@rank) || (.@each == 500 && .@rank < 2)) {
+			dispbottom "Your account hasn't licensed " + getitemname(@bought_nameid[.@i]) + " yet.";
+			end;
+		}
+		// Checking as it adds up keeps the total from overflowing.
+		.@cost += @bought_quantity[.@i] * callsub(S_Price, .@a, .@rank) * .@each;
+		if (.@cost > Zeny) {
+			dispbottom "You don't have enough zeny.";
+			end;
+		}
+	}
+	if (!checkweight2(@bought_nameid, @bought_quantity)) {
+		dispbottom "You can't carry that much.";
+		end;
+	}
+	Zeny -= .@cost;
+	for (.@i = 0; .@i < .@n; .@i++)
+		getitem @bought_nameid[.@i], @bought_quantity[.@i];
+	end;
+
+// S_Trials <rank>: lists the trials and shows the one the player picks.
+S_Trials:
+	.@rank = getarg(0);
+	mes "[Armory]";
+	mes "A trial licenses special ammo. Kills with a ranged weapon count toward every trial your rank has opened, " +
+		"all at once, and your whole account shares the progress.";
+	next;
+	for (.@t = 0; .@t < .Trials; .@t++)
+		.@menu$ += .TName$[.@t] + " - " + callsub(S_State, .@t, .@rank) + ":";
+	.@t = select(.@menu$ + "Never mind") - 1;
+	if (.@t == .Trials)
+		return;
+	mes "[Armory]";
+	for (.@i = 0; .@i < getarraysize(.Ammo); .@i++) {
+		if (.Trial[.@i] == .@t)
+			.@ammo$ += (.@ammo$ == "" ? "" : ", ") + getitemname(.Ammo[.@i]);
+	}
+	mes "^0000FF" + .TName$[.@t] + "^000000 licenses " + .@ammo$ + ".";
+	mes "Task: " + .TTask$[.@t] + ".";
+	mes "Reward: " + callfunc("F_InsertComma", .TXP[.@t]) + " Marksman XP.";
+	if (#MarkTrials & (1 << .@t)) {
+		mes "You've finished it.";
+		return;
+	}
+	if (.@rank < .TRank[.@t]) {
+		mes "It opens at Rank " + .TRank[.@t] + ".";
+		return;
+	}
+	mes "Progress: " + callsub(S_Progress, .@t) + ".";
+	if (!callsub(S_KillsDone, .@t))
+		return;
+	.@item = .TItem[.@t];
+	if (.@item) {
+		if (F_Have(.@item) < .TAmt[.@t]) {
+			mes "Bring all " + .TAmt[.@t] + " to finish it. You have " + F_Have(.@item) + ".";
+			return;
+		}
+	}
+	next;
+	if (select("Finish the trial:Not yet") == 2)
+		return;
+	mes "[Armory]";
+	if (.@item) {
+		if (F_Have(.@item) < .TAmt[.@t]) {
+			mes "You don't have all " + .TAmt[.@t] + " anymore. You have " + F_Have(.@item) + ".";
+			return;
+		}
+		F_Take(.@item, .TAmt[.@t]);
+	}
+	#MarkTrials |= 1 << .@t;
+	if (.@t == .Contract)
+		#MarkMvps$ = "";
+	mes "Well done. Your account is licensed for " + .@ammo$ + ".";
+	specialeffect2 EF_ANGEL2;
+	callsub S_AddXP, .TXP[.@t], 1;
+	return;
+
+// S_State(<trial>, <rank>): a trial's state for the trial list.
+S_State:
+	if (#MarkTrials & (1 << getarg(0)))
+		return "done";
+	if (getarg(1) < .TRank[getarg(0)])
+		return "from Rank " + .TRank[getarg(0)];
+	if (callsub(S_KillsDone, getarg(0)))
+		return .TItem[getarg(0)] ? "kills done, bring the materials" : "ready to finish";
+	return callsub(S_Progress, getarg(0));
+
+// S_Progress(<trial>): its kills so far.
+S_Progress:
+	.@t = getarg(0);
+	if (.@t == .Exorcist)
+		return "Demons " + #MarkProg[.@t] + "/" + .TNeed[.@t] + ", Undead " + #MarkProg2 + "/" + .TNeed[.@t] +
+			", boss " + (#MarkBoss ? "done" : "not yet");
+	if (.@t == .Contract)
+		return "MVPs " + #MarkProg[.@t] + "/" + .TNeed[.@t];
+	return #MarkProg[.@t] + "/" + .TNeed[.@t];
+
+// S_KillsDone(<trial>): 1 when its kills are complete.
+S_KillsDone:
+	.@t = getarg(0);
+	if (.@t == .Exorcist)
+		return #MarkProg[.@t] >= .TNeed[.@t] && #MarkProg2 >= .TNeed[.@t] && #MarkBoss;
+	return #MarkProg[.@t] >= .TNeed[.@t];
+
+// S_Donate: trades act materials and low shards, from the inventory or Kafra storage, for Marksman XP.
+S_Donate:
+	for (.@i = 0; .@i < getarraysize(.Donate); .@i++) {
+		.@have = F_Have(.Donate[.@i]);
+		if (.@have) {
+			.@pick[.@n] = .@i;
+			.@menu$ += getitemname(.Donate[.@i]) + " (you have " + .@have + ", " + .DonateXP[.@i] + " XP each):";
+			.@n++;
+		}
+	}
+	mes "[Armory]";
+	mes "I take act materials for 3 Marksman XP each, Awakening Shards for 5 and Growth Shards for 10. Your Kafra " +
+		"storage counts too.";
+	if (.@n == 0) {
+		mes "You don't have any with you or in storage.";
+		return;
+	}
+	next;
+	.@c = select(.@menu$ + "Never mind") - 1;
+	if (.@c == .@n)
+		return;
+	.@item = .Donate[.@pick[.@c]];
+	.@have = F_Have(.@item);
+	mes "[Armory]";
+	mes "How many " + getitemname(.@item) + " will you donate? You have " + .@have + ".";
+	next;
+	if (input(.@amount, 1, .@have) != 0 || F_Have(.@item) < .@amount) {
+		mes "[Armory]";
+		mes "Come back when you've made up your mind.";
+		return;
+	}
+	F_Take(.@item, .@amount);
+	mes "[Armory]";
+	mes "Thank you. That's worth " + callfunc("F_InsertComma", .@amount * .DonateXP[.@pick[.@c]]) +
+		" Marksman XP.";
+	callsub S_AddXP, .@amount * .DonateXP[.@pick[.@c]], 1;
+	return;
+
+// S_Locked <rank>: lists the ammo the account can't buy yet and what each needs.
+S_Locked:
+	.@rank = getarg(0);
+	mes "[Armory]";
+	for (.@i = 0; .@i < getarraysize(.Ammo); .@i++) {
+		if (callsub(S_Licensed, .@i, .@rank))
+			continue;
+		.@need$ = "";
+		if (.@rank < .Rank[.@i])
+			.@need$ = "Rank " + .Rank[.@i];
+		if (.Trial[.@i] >= 0 && !(#MarkTrials & (1 << .Trial[.@i])))
+			.@need$ += (.@need$ == "" ? "" : " and ") + "the " + .TName$[.Trial[.@i]] + " trial";
+		mes "- " + getitemname(.Ammo[.@i]) + ": " + .@need$;
+		.@n++;
+	}
+	if (.@n == 0)
+		mes "Your account has licensed all the ammo I sell.";
+	return;
+
+// S_Quiver: gives a Rank 5 character its Master's Quiver.
+S_Quiver:
+	mes "[Armory]";
+	if (countitem(.MasterQuiver)) {
+		mes "You already have your Master's Quiver.";
+		return;
+	}
+	if (!checkweight(.MasterQuiver, 1)) {
+		mes "You're carrying too much to take it.";
+		return;
+	}
+	getitembound .MasterQuiver, 1, Bound_Char;
+	mes "A Master Marksman should carry a quiver worthy of the rank. It's yours, and it stays with you.";
+	return;
+
+// S_AddXP <amount>, <show>: adds Marksman XP to the attached account, saying so when <show> is 1, and handles a
+// rank-up.
+S_AddXP:
+	.@before = F_MarkRank();
+	#MarkXP += getarg(0);
+	if (getarg(1))
+		dispbottom "Marksman XP +" + callfunc("F_InsertComma", getarg(0)) + ".";
+	.@after = F_MarkRank();
+	if (.@after == .@before)
+		return;
+	dispbottom "Marksman rank " + .@after + ": " + .Title$[.@after] + "! The Armory has new ammo for you.";
+	specialeffect2 EF_ANGEL2;
+	callfunc "F_LegacyAddXP", 500 * (.@after - .@before), "Marksman rank " + .Title$[.@after];
+	recalculatestat;
+	return;
+
+// S_Count <trial>: counts a kill toward a trial, with a message every 50 kills and when they're done.
+S_Count:
+	.@t = getarg(0);
+	if (#MarkProg[.@t] >= .TNeed[.@t])
+		return;
+	#MarkProg[.@t]++;
+	if (.@t == .Exorcist) {
+		if (callsub(S_KillsDone, .@t))
+			dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ". Finish it at the Armory.";
+		else if (#MarkProg[.@t] % 50 == 0)
+			dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
+		return;
+	}
+	if (#MarkProg[.@t] == .TNeed[.@t])
+		dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ". " +
+			(.TItem[.@t] ? "Bring the materials to the Armory." : "Finish it at the Armory.");
+	else if (#MarkProg[.@t] % 50 == 0 || .@t == .Contract)
+		dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
+	return;
+
+// The killer earns Marksman XP and trial kills.
+OnNPCKillEvent:
+	if (!F_MarkRanged())
+		end;
+	.@mob = killedrid;
+	// Monsters that give no experience, such as plants and eggs, count for nothing.
+	if (getmonsterinfo(.@mob, MOB_BASEEXP) <= 0)
+		end;
+	getunitdata killedgid, .@unit;
+	.@elite = .@unit[UMOB_ELITE] == 1;
+	.@mvp = getmonsterinfo(.@mob, MOB_MVPEXP) > 0;
+	.@boss = .@mvp || (getmonsterinfo(.@mob, MOB_MODE) & MD_STATUSIMMUNE);
+	.@ele = getmonsterinfo(.@mob, MOB_ELEMENT);
+	.@race = getmonsterinfo(.@mob, MOB_RACE);
+	.@rank = F_MarkRank();
+	for (.@t = 0; .@t < .Trials; .@t++) {
+		if (.TRank[.@t] > .@rank || #MarkTrials & (1 << .@t))
+			continue;
+		if (.@t == .Exorcist) {
+			if (.@race == RC_Demon)
+				callsub S_Count, .@t;
+			if (.@race == RC_Undead && #MarkProg2 < .TNeed[.@t]) {
+				#MarkProg2++;
+				if (callsub(S_KillsDone, .@t))
+					dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ". Finish it at the Armory.";
+				else if (#MarkProg2 % 50 == 0)
+					dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
+			}
+			if (.@boss && (.@race == RC_Demon || .@race == RC_Undead) && !#MarkBoss) {
+				#MarkBoss = 1;
+				dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
+			}
+		} else if (.@t == .Deadeye) {
+			if (.@elite)
+				callsub S_Count, .@t;
+		} else if (.@t == .Contract) {
+			if (.@mvp && #MarkProg[.@t] < .TNeed[.@t] && !compare(#MarkMvps$, "," + .@mob + ",")) {
+				#MarkMvps$ += "," + .@mob + ",";
+				callsub S_Count, .@t;
+			}
+		} else if (.@ele == .TEle[.@t] || .@race == .TRace[.@t])
+			callsub S_Count, .@t;
+	}
+	.@xp = 0;
+	#MarkKills++;
+	if (#MarkKills >= 4) {
+		#MarkKills = 0;
+		.@xp = 1;
+	}
+	if (.@mvp)
+		.@xp += 300;
+	else if (.@boss)
+		.@xp += 100;
+	else if (.@elite)
+		.@xp += 20;
+	if (.@xp)
+		callsub S_AddXP, .@xp, .@xp > 1;
+	end;
+
+// Runs without an NPC, so it uses only F_MarkRank's global thresholds.
+OnPCStatCalcEvent:
+	.@rank = F_MarkRank();
+	if (.@rank < 2 || !F_MarkRanged())
+		end;
+	bonus bLongAtkRate, .@rank - 1;
+	if (.@rank >= 4)
+		bonus bHit, 5;
+	end;
+
+// S_Ammo <item>, <rank>, <trial or -1>, <price>, <quiver or 0>
+S_Ammo:
+	.@i = getarraysize(.Ammo);
+	.Ammo[.@i] = getarg(0);
+	.Rank[.@i] = getarg(1);
+	.Trial[.@i] = getarg(2);
+	.Price[.@i] = getarg(3);
+	.Quiver[.@i] = getarg(4);
+	return;
+
+// S_Trial <name>, <rank>, <kills>, <XP>, <element or -1>, <race or -1>, <hand-in or 0>, <amount>, <task>. Kills of
+// the element or the race count. The trial's number is its bit in #MarkTrials, so new ones go at the end.
+S_Trial:
+	.@t = .Trials;
+	.TName$[.@t] = getarg(0);
+	.TRank[.@t] = getarg(1);
+	.TNeed[.@t] = getarg(2);
+	.TXP[.@t] = getarg(3);
+	.TEle[.@t] = getarg(4);
+	.TRace[.@t] = getarg(5);
+	.TItem[.@t] = getarg(6);
+	.TAmt[.@t] = getarg(7);
+	.TTask$[.@t] = getarg(8);
+	.Trials++;
+	return;
+
+OnInit:
+	setarray $@MarkNeed, 0, 0, 2000, 8000, 25000, 60000;	// Marksman XP for each rank
+	setarray .Title$, "", "Recruit", "Marksman", "Sharpshooter", "Expert", "Master";
+	.MasterQuiver = 60208;
+	npcshopattach "Armory#shop";
+
+	callsub S_Trial, "Ember Hunt", 2, 300, 250, Ele_Earth, -1, 0, 0, "Kill 300 Earth-element monsters";
+	callsub S_Trial, "Tidebreaker", 2, 300, 250, Ele_Fire, -1, 0, 0, "Kill 300 Fire-element monsters";
+	callsub S_Trial, "Gale Hunt", 2, 300, 250, Ele_Water, -1, 0, 0, "Kill 300 Water-element monsters";
+	callsub S_Trial, "Stonebreaker", 2, 300, 250, Ele_Wind, -1, 0, 0, "Kill 300 Wind-element monsters";
+	callsub S_Trial, "Gravewalker", 3, 400, 400, -1, RC_Undead, 0, 0, "Kill 400 Undead";
+	callsub S_Trial, "Venom Study", 3, 300, 400, -1, RC_Insect, 60087, 30, "Kill 300 Insects and bring 30 Viper Fangs";
+	callsub S_Trial, "Stun Drill", 3, 250, 300, -1, RC_Brute, 60049, 20, "Kill 250 Brutes and bring 20 Bear Sinews";
+	callsub S_Trial, "Frost Drill", 3, 250, 300, Ele_Fire, -1, 60127, 20,
+		"Kill 250 Fire-element monsters and bring 20 Rime Furs";
+	callsub S_Trial, "Flash Drill", 3, 250, 300, -1, RC_Demon, 60084, 20, "Kill 250 Demons and bring 20 Glow Ichors";
+	callsub S_Trial, "Sleep Drill", 3, 250, 300, -1, RC_Insect, 60111, 20,
+		"Kill 250 Insects and bring 20 Sleepmoth Powders";
+	callsub S_Trial, "Mute Drill", 3, 250, 300, -1, RC_DemiHuman, 60071, 20,
+		"Kill 250 Demi-Humans and bring 20 Mourning Veils";
+	callsub S_Trial, "Curse Drill", 3, 250, 300, -1, RC_Undead, 60093, 20, "Kill 250 Undead and bring 20 Grave Linens";
+	callsub S_Trial, "Lightbane", 4, 200, 600, Ele_Holy, RC_Angel, 0, 0, "Kill 200 Holy-element monsters or Angels";
+	callsub S_Trial, "Spirit Hunt", 4, 400, 800, Ele_Ghost, -1, 0, 0, "Kill 400 Ghost-element monsters";
+	.Exorcist = .Trials;
+	callsub S_Trial, "Exorcist", 4, 300, 1000, -1, -1, 0, 0,
+		"Kill 300 Demons, 300 Undead and a Demon or Undead mini-boss or MVP";
+	.Deadeye = .Trials;
+	callsub S_Trial, "Deadeye", 4, 50, 800, -1, -1, 0, 0, "Kill 50 elites";
+	.Contract = .Trials;
+	callsub S_Trial, "Master's Contract", 5, 3, 1500, -1, -1, 60178, 50,
+		"Kill 3 different MVPs and bring 50 Forge Heartcoals";
+
+	// Prices are per arrow, bullet, sphere, shuriken or kunai, and a quiver costs 500 of them. No price is below what
+	// the ammo sells for to NPCs, even with Overcharge (db/import/item_db.yml lowers some sell prices).
+	callsub S_Ammo, 1750, 1, -1, 1, 12004;	// Arrow
+	callsub S_Ammo, 1770, 1, -1, 2, 12005;	// Iron Arrow
+	callsub S_Ammo, 13200, 1, -1, 1, 12149;	// Bullet
+	callsub S_Ammo, 13250, 1, -1, 2, 0;	// Shuriken
+	callsub S_Ammo, 1753, 2, -1, 5, 12006;	// Steel Arrow
+	callsub S_Ammo, 13251, 2, -1, 5, 0;	// Nimbus Shuriken
+	callsub S_Ammo, 1752, 2, 0, 5, 12008;	// Fire Arrow
+	callsub S_Ammo, 13203, 2, 0, 10, 12148;	// Flare Sphere
+	callsub S_Ammo, 13258, 2, 0, 10, 0;	// Fierce Flame Kunai
+	callsub S_Ammo, 1754, 2, 1, 5, 12012;	// Crystal Arrow
+	callsub S_Ammo, 13207, 2, 1, 10, 12147;	// Freezing Sphere
+	callsub S_Ammo, 13255, 2, 1, 10, 0;	// Icicle Kunai
+	callsub S_Ammo, 1755, 2, 2, 5, 12010;	// Arrow of Wind
+	callsub S_Ammo, 13204, 2, 2, 10, 12144;	// Lightning Sphere
+	callsub S_Ammo, 13257, 2, 2, 10, 0;	// Furious Wind Kunai
+	callsub S_Ammo, 1756, 2, 3, 5, 12011;	// Stone Arrow
+	callsub S_Ammo, 13256, 2, 3, 10, 0;	// Black Soil Kunai
+	callsub S_Ammo, 1765, 3, -1, 8, 12007;	// Oridecon Arrow
+	callsub S_Ammo, 13252, 3, -1, 8, 0;	// Flash Shuriken
+	callsub S_Ammo, 13253, 3, -1, 8, 0;	// Sharp Leaf Shuriken
+	callsub S_Ammo, 1751, 3, 4, 8, 12009;	// Silver Arrow
+	callsub S_Ammo, 13201, 3, 4, 8, 12151;	// Silver Bullet
+	callsub S_Ammo, 1762, 3, 5, 8, 12015;	// Rusty Arrow
+	callsub S_Ammo, 1763, 3, 5, 8, 0;	// Poison Arrow
+	callsub S_Ammo, 13205, 3, 5, 10, 12146;	// Poison Sphere
+	callsub S_Ammo, 13259, 3, 5, 10, 0;	// Deadly Poison Kunai
+	callsub S_Ammo, 1758, 3, 6, 8, 0;	// Stun Arrow
+	callsub S_Ammo, 1759, 3, 7, 8, 0;	// Frozen Arrow
+	callsub S_Ammo, 1760, 3, 8, 8, 0;	// Flash Arrow
+	callsub S_Ammo, 13206, 3, 8, 10, 12145;	// Blind Sphere
+	callsub S_Ammo, 1768, 3, 9, 8, 0;	// Sleep Arrow
+	callsub S_Ammo, 1769, 3, 10, 8, 0;	// Mute Arrow
+	callsub S_Ammo, 1761, 3, 11, 8, 0;	// Cursed Arrow
+	callsub S_Ammo, 1767, 4, 12, 12, 12013;	// Arrow of Shadow
+	callsub S_Ammo, 1757, 4, 13, 12, 12014;	// Immaterial Arrow
+	callsub S_Ammo, 1766, 4, 14, 12, 0;	// Arrow of Counter Evil
+	callsub S_Ammo, 1772, 4, 14, 12, 12183;	// Holy Arrow
+	callsub S_Ammo, 1764, 4, 15, 12, 0;	// Sharp Arrow
+	callsub S_Ammo, 13202, 4, 15, 12, 12150;	// Bloody Shell
+	callsub S_Ammo, 13254, 4, 15, 12, 0;	// Thorn Needle Shuriken
+	callsub S_Ammo, 60206, 5, 16, 25, 0;	// Master's Arrow
+	callsub S_Ammo, 60207, 5, 16, 25, 0;	// Wyrmbane Arrow
+
+	// Donations: the act maps' materials for 3 XP each, Awakening Shards for 5 and Growth Shards for 10.
+	setarray .@ranges, 60038, 60043, 60045, 60050, 60070, 60136, 60146, 60147, 60152, 60180;
+	for (.@r = 0; .@r < getarraysize(.@ranges); .@r += 2) {
+		for (.@id = .@ranges[.@r]; .@id <= .@ranges[.@r + 1]; .@id++) {
+			.@i = getarraysize(.Donate);
+			.Donate[.@i] = .@id;
+			.DonateXP[.@i] = 3;
+		}
+	}
+	.@i = getarraysize(.Donate);
+	setarray .Donate[.@i], 60001, 60002;
+	setarray .DonateXP[.@i], 5, 10;
+	callsub S_Stock, 5, 1;
+	end;
+}
+
+// The Armory in each camp and in the Guild Hall: each hands the player to Armory's OnTalk.
+-	script	ArmoryDoor	-1,{
+	doevent "Armory::OnTalk";
+	end;
+}
+a1_camp,53,132,6	duplicate(ArmoryDoor)	Armory#a1	4_M_JOB_HUNTER
+a2_camp,326,206,6	duplicate(ArmoryDoor)	Armory#a2	4_M_JOB_HUNTER
+a3_camp,128,86,6	duplicate(ArmoryDoor)	Armory#a3	4_M_JOB_HUNTER
+a4_camp,180,188,6	duplicate(ArmoryDoor)	Armory#a4	4_M_JOB_HUNTER
+a5_camp,87,129,6	duplicate(ArmoryDoor)	Armory#a5	4_M_JOB_HUNTER
+guild_hall,243,51,4	duplicate(ArmoryDoor)	Armory#hall	4_M_JOB_HUNTER

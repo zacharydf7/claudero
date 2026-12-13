@@ -391,6 +391,40 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	-- The Armory's Rank 5 arrows and the Master's Quiver (npc/custom/armory.txt).
+	[60206] = {
+		unidentifiedDisplayName = "Master's Arrow",
+		unidentifiedResourceName = "엘프의화살",
+		unidentifiedDescriptionName = { "An arrow of the finest make, sold only to Master Marksmen.", "Critical +10", "Class:^6666CC Arrow^000000", "Attack:^CC0000 50^000000", "Weight:^009900 0.3^000000", "Jobs:^6666CC Archer and Thief classes^000000" },
+		identifiedDisplayName = "Master's Arrow",
+		identifiedResourceName = "엘프의화살",
+		identifiedDescriptionName = { "An arrow of the finest make, sold only to Master Marksmen.", "Critical +10", "Class:^6666CC Arrow^000000", "Attack:^CC0000 50^000000", "Weight:^009900 0.3^000000", "Jobs:^6666CC Archer and Thief classes^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60207] = {
+		unidentifiedDisplayName = "Wyrmbane Arrow",
+		unidentifiedResourceName = "사냥용화살",
+		unidentifiedDescriptionName = { "An arrow tipped with a sliver of dragon tooth, made for felling wyrms.", "Damage against Dragon monsters +25%", "Class:^6666CC Arrow^000000", "Attack:^CC0000 35^000000", "Weight:^009900 0.3^000000", "Jobs:^6666CC Archer and Thief classes^000000" },
+		identifiedDisplayName = "Wyrmbane Arrow",
+		identifiedResourceName = "사냥용화살",
+		identifiedDescriptionName = { "An arrow tipped with a sliver of dragon tooth, made for felling wyrms.", "Damage against Dragon monsters +25%", "Class:^6666CC Arrow^000000", "Attack:^CC0000 35^000000", "Weight:^009900 0.3^000000", "Jobs:^6666CC Archer and Thief classes^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60208] = {
+		unidentifiedDisplayName = "Master's Quiver",
+		unidentifiedResourceName = "엘프의화살통",
+		unidentifiedDescriptionName = { "The quiver the Armory gives a Master Marksman.", "Weight limit +300", "With a bow, instrument, whip or gun equipped (any weapon for Ninjas):", "DEX +2", "Ranged damage +3%", "Class:^6666CC Accessory^000000", "Weight:^009900 5^000000", "Jobs:^6666CC All^000000" },
+		identifiedDisplayName = "Master's Quiver",
+		identifiedResourceName = "엘프의화살통",
+		identifiedDescriptionName = { "The quiver the Armory gives a Master Marksman.", "Weight limit +300", "With a bow, instrument, whip or gun equipped (any weapon for Ninjas):", "DEX +2", "Ranged damage +3%", "Class:^6666CC Accessory^000000", "Weight:^009900 5^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60010] = {
 		unidentifiedDisplayName = "Health Potion",
 		unidentifiedResourceName = "HP증가포션_소",
