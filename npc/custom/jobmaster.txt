@@ -18,6 +18,7 @@
 
 a1_camp,66,142,4	script	Job Master	123,{
 function Get_Job_Equip;
+function Reset_Menu;
 // Checks if the Player has the required level.
 // closes if not, returns if yes
 function	Require_Level	{
@@ -138,6 +139,11 @@ function	Job_Options	{
 }
 
 // Begin of the NPC
+	mes .NPCName$;
+	mes "What can I do for you?";
+	if (select("Change jobs:Reset my stats or skills") == 2)
+		Reset_Menu();
+	clear;
 	mes .NPCName$;
 	Check_Riding();
 	Check_SkillPoints();
@@ -508,6 +514,45 @@ function	Get_Job_Equip	{
 	return;
 }
 
+// Resets stats, skills or both for .ResetCost zeny a base level each (#81). Lasting bonuses stay: the quests' stat
+// points come back with the rest (F_QuestPoints, boons.txt), the act quests' skill points come back with the skills
+// they bought, quest skills stay, and the bonuses from quests, mastery and the like aren't stat or skill points.
+function	Reset_Menu	{
+	.@cost = .ResetCost * BaseLevel;
+	mes "I can make you forget your training, so you can spend the points again. Points you earned from quests come "
+		+ "back too, and your quest skills and bonuses stay.";
+	mes "At your level, a stat or skill reset costs ^0055FF" + callfunc("F_InsertComma", .@cost) + "^000000 zeny, "
+		+ "and resetting both costs ^0055FF" + callfunc("F_InsertComma", 2 * .@cost) + "^000000.";
+	next;
+	.@pick = select("Reset my stats:Reset my skills:Reset both:Cancel");
+	if (.@pick == 4)
+		close;
+	if (.@pick == 3)
+		.@cost *= 2;
+	mes .NPCName$;
+	if (Zeny < .@cost) {
+		mes "That's " + callfunc("F_InsertComma", .@cost) + " zeny, and you don't have enough.";
+		close;
+	}
+	if (.@pick != 2) {
+		resetstatus;
+		// resetstatus gives back only the level's stat points, so F_QuestPoints adds the quests' again.
+		QuestStatPoints = 0;
+		callfunc "F_QuestPoints";
+	}
+	if (.@pick != 1) {
+		.@points = SkillPoint;
+		resetskill;
+		// A ranked Taekwon keeps every skill (pc_resetskill), so that part is free.
+		if (SkillPoint == .@points)
+			.@cost -= .ResetCost * BaseLevel;
+	}
+	Zeny -= .@cost;
+	specialeffect2 EF_ANGEL2;
+	mes "Done. Spend your points again as you like.";
+	close;
+}
+
 OnInit:
 	// Initialisation, do not edit these
 	.NPCName$ = "[Job Master]";
@@ -527,6 +572,7 @@ OnInit:
 	.SkillPointCheck = true;			// Force player to use up all skill points?
 	.Platinum = true;					// Get platinum skills automatically?
 	.GetJobEquip = true;				// Get job equipment (mostly weapons) on job change?
+	.ResetCost = 500;					// Zeny per base level for a stat or skill reset (twice that for both)
 
 	// Level Requirements
 	setarray .Req_First[0],1,10; 		// Minimum base level, job level to turn into 1st class
