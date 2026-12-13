@@ -25133,7 +25133,7 @@ BUILDIN_FUNC(getequiprandomoption) {
 */
 BUILDIN_FUNC(setrandomoption) {
 	map_session_data *sd;
-	int32 pos, index, id, value, param, ep;
+	int32 pos, index, id, value, param;
 	int32 i = -1;
 	if (!script_charid2sd(7, sd))
 		return SCRIPT_CMD_FAILURE;
@@ -25158,16 +25158,15 @@ BUILDIN_FUNC(setrandomoption) {
 	if (equip_index_check(pos))
 		i = pc_checkequip(sd, equip_bitmask[pos]);
 	if (i >= 0) {
-		ep = sd->inventory.u.items_inventory[i].equip;
 		log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[i]);
-		pc_unequipitem(sd, i, 2);
 		sd->inventory.u.items_inventory[i].option[index].id = id;
 		sd->inventory.u.items_inventory[i].option[index].value = value;
 		sd->inventory.u.items_inventory[i].option[index].param = param;
-		clif_delitem( *sd, i, 1, 3 );
 		log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[i]);
-		clif_additem(sd, i, 1, 0);
-		pc_equipitem(sd, i, ep);
+		// Updated in place, like repair, rather than taken off, handed back and put on again, which showed the
+		// player a "taken off", "You got" and "put on" line for every option set.
+		status_calc_pc(sd, SCO_NONE);
+		clif_equiplist(sd);
 		script_pushint(st, 1);
 		return SCRIPT_CMD_SUCCESS;
 	}
