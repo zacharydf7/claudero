@@ -19,6 +19,8 @@ void SkillThrowSpiritSphere::modifyDamageData(Damage& dmg, const block_list& src
 		if (battle_config.finger_offensive_type)
 			dmg.div_ = 1;
 #ifndef RENEWAL
+		else if (sd->bonus.hundred_beads > 0) // bHundredBeads: a hit for each sphere thrown
+			dmg.div_ = max(1, sd->spiritball_old);
 		else if ((sd->spiritball + sd->spiritball_old) < dmg.div_)
 			dmg.div_ = sd->spiritball + sd->spiritball_old;
 #endif

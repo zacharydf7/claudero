@@ -10324,6 +10324,17 @@ tbl_custom = {
 		ClassNum = 16,
 		costume = false
 	},
+	[66002] = {
+		unidentifiedDisplayName = "Mythic Knuckle",
+		unidentifiedResourceName = "¹Ù±×³«",
+		unidentifiedDescriptionName = { "An unidentified ^C0143Cmythic^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tenfold Fury",
+		identifiedResourceName = "ÇÎ°Å",
+		identifiedDescriptionName = { "^C0143CMythic^000000", "Every blow it lands is counted, and none is wasted.", "^C47A00Throw Spirit Sphere damage +100%^000000", "^C47A00STR +20, DEX +20^000000", "^C47A00Unbroken Count: spirit spheres don't lengthen Throw Spirit Sphere's cast time^000000", "^C47A00Hundred Beads: you can hold 10 spirit spheres, Zen summons all 10, and Throw Spirit Sphere throws every sphere you hold, one hit each^000000", "^C47A00Fist of Fury: while Fury is active, Throw Spirit Sphere can land critical hits^000000", "Class:^6666CC Claw^000000", "Attack:^CC0000 160^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 90^000000", "Jobs:^6666CC Champion^000000" },
+		slotCount = 0,
+		ClassNum = 83,
+		costume = false
+	},
 	-- Socketed uniques and set items, written by deploy/sockets/build.py.
 	[680011] = {
 		unidentifiedDisplayName = "Unique Shoes",

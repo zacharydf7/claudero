@@ -3056,7 +3056,12 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 	if (skill_id == NPC_CRITICALSLASH || skill_id == LG_PINPOINTATTACK) //Always critical skills
 		return true;
 
-	if( skill_id && !skill_get_nk(skill_id,NK_CRITICAL) )
+	// bFistOfFury: Finger Offensive can land critical hits while Fury is active.
+	const map_session_data* fury_sd = skill_id == MO_FINGEROFFENSIVE ? BL_CAST(BL_PC, src) : nullptr;
+	bool fist_of_fury = fury_sd != nullptr && fury_sd->bonus.fist_of_fury > 0
+		&& fury_sd->sc.getSCE(SC_EXPLOSIONSPIRITS) != nullptr;
+
+	if( skill_id && !skill_get_nk(skill_id,NK_CRITICAL) && !fist_of_fury )
 		return false;
 
 	status_data* sstatus = status_get_status_data(*src);

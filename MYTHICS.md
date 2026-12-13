@@ -9,7 +9,8 @@ here first when a mythic shows they're wrong.
 
 - **One skill, one class.** Each mythic is built around one iconic skill of a transcendent class and goes on that
   class's own weapon (a katar for Soul Destroyer). Only that class can use it, but it can be traded, so a drop is
-  never wasted on the wrong character.
+  never wasted on the wrong character. A class can have several mythics, each pushing a different skill, and each is
+  designed on its own.
 - **Fixed lines.** A mythic has no random rolls: every copy is the same, so players know what they're chasing. Like a
   unique, it takes more card slots from the Socket Shard; its socketed copies come with its drop sources.
 - **Power.** It raises the build's sustained output with the skill by about 10 to 20 times over the same character
@@ -36,8 +37,9 @@ here first when a mythic shows they're wrong.
   finding one is announced to the whole server in that color.
 - **Where they live.** IDs 66000-66999 in db/import/item_db.yml and client-patch/SystemEN/itemInfo_C.lua, written by
   hand. Crafting treats them like uniques (F_FixedPower in npc/custom/crafting.txt): shards and Essences add no
-  bonuses, and fusion won't take them. The signatures are item bonuses any mythic can reuse: bSkillReap, bSkillEcho
-  (for single-target skills: it repeats each hit) and a formula change of its own, such as bBreakerWill.
+  bonuses, and fusion won't take them. The signatures are item bonuses, so a later mythic can reuse one when it
+  truly fits: bSkillReap, bSkillEcho (for single-target skills: it repeats each hit), and each mythic's own, such as
+  bBreakerWill or Tenfold Fury's bUnbrokenCount, bHundredBeads and bFistOfFury.
 
 ## Last Rite (Assassin Cross, Soul Destroyer)
 
@@ -51,3 +53,26 @@ A katar (ID 66001) with Attack 200, weapon level 4, level 90, for Assassin Cross
 - **Soul Echo** (bSkillEcho): each Soul Destroyer has a 50% chance to strike its target again at once. An echo can't
   echo, but its kills count for Reaping.
 - **Unbroken Will** (bBreakerWill): Soul Destroyer's INT part always rolls its highest base (999) and adds STR to INT.
+
+## Tenfold Fury (Champion, Throw Spirit Sphere)
+
+A knuckle (ID 66002) with Attack 160, weapon level 4, level 90, for Champion only. No drop source yet.
+
+Throw Spirit Sphere (Finger Offensive) is held back by two things of its own: in pre-renewal every sphere thrown adds
+its base cast time again (6 seconds at Lv 5 before DEX), and it spends the spheres it's counted in, so a Champion casts
+Zen before every throw. Its signatures answer those and tie the skill to Fury, the Champion's own buff, rather than
+borrowing Last Rite's kill chain and echo.
+
+- Throw Spirit Sphere damage +100%.
+- STR +20, DEX +20.
+- **Unbroken Count** (bUnbrokenCount): spirit spheres don't lengthen Throw Spirit Sphere's cast time. This is its
+  limiter cut: at Lv 5 the cast goes from 6 seconds to 1 before DEX.
+- **Hundred Beads** (bHundredBeads): you can hold 10 spirit spheres, Zen summons all 10, and Throw Spirit Sphere
+  throws every sphere you hold, one hit each (src/map/skills/acolyte/zen.cpp and throwspiritsphere.cpp).
+- **Fist of Fury** (bFistOfFury): while Fury is active, Throw Spirit Sphere can land critical hits (at your critical
+  rate, which Fury raises), and a critical hit ignores DEF.
+
+Measured like Last Rite: an ordinary Champion (DEX 60) does Zen, a 3.6-second throw and its 0.5-second delay for 5
+hits of 350%. With Tenfold Fury (DEX 80) it does Zen in 0.9 seconds, a 0.5-second throw and the delay for 10 hits of
+700%, about 13 times the damage a second, and more in Fury against monsters with high DEF. Between throws it still
+casts Zen, so spheres and SP stay the Champion's to manage.

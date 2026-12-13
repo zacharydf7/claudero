@@ -67,8 +67,8 @@ and exciting to see.
   Mines around every trap. Each drops from around the level its skill can be learned. UNIQUES.md tracks the skills
   and which uniques support them.
 - Mythics sit above every unique: chase weapons built around a class's iconic skills, one per skill, with fixed
-  lines, and far rarer than a Tier 4 unique. MYTHICS.md has their standards and each mythic. The first, Last Rite, is
-  in the game but drops nowhere yet: mythics get drop sources together once several are ready.
+  lines, and far rarer than a Tier 4 unique. MYTHICS.md has their standards and each mythic. Last Rite and Tenfold
+  Fury are in the game but drop nowhere yet: mythics get drop sources together once several are ready.
 - Uniques and set pieces come in tiers by the lowest monster level they drop from: Tier 1 (Wayfarer) below 30, Tier 2
   (Veteran) from 30, Tier 3 (Heroic) from 45 and Tier 4 (Legendary) from 60. Each tier's lowest level is also the
   minimum level requirement of its items. Each tier also sets floors for base stats (deploy/uniques/build.py): a

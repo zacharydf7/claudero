@@ -692,6 +692,9 @@ public:
 		int32 skill_ratio;
 		int32 hp_leech; // bHPLeech: percent of the damage dealt by weapon attacks and spells healed as HP
 		int32 breaker_will; // bBreakerWill: Soul Destroyer's INT part always rolls its highest and adds STR to INT
+		int32 unbroken_count; // bUnbrokenCount: spirit spheres don't lengthen Finger Offensive's cast
+		int32 hundred_beads; // bHundredBeads: Zen fills 10 spheres and Finger Offensive throws all held, a hit each
+		int32 fist_of_fury; // bFistOfFury: Finger Offensive can land critical hits while Fury is active
 	} bonus;
 	// zeroed vars end here.
 

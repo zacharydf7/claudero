@@ -22422,6 +22422,32 @@ Body:
       bonus2 bSkillReap,"ASC_BREAKER",5000;
       bonus2 bSkillEcho,"ASC_BREAKER",50;
       bonus bBreakerWill,1;
+  - Id: 66002
+    AegisName: Tenfold_Fury
+    Name: Tenfold Fury
+    Type: Weapon
+    SubType: Knuckle
+    Weight: 500
+    Attack: 160
+    Range: 1
+    Jobs:
+      Monk: true
+    Classes:
+      Upper: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 90
+    Trade:
+      NoSell: true
+    Script: |
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",100;
+      bonus bStr,20;
+      bonus bDex,20;
+      bonus bUnbrokenCount,1;
+      bonus bHundredBeads,1;
+      bonus bFistOfFury,1;
   # Sets, written by deploy/uniques/build.py from deploy/uniques/spec.py.
   - Id: 62022
     AegisName: Brawlers_Bandana
