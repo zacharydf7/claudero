@@ -255,14 +255,14 @@ other side were just as strong. Power is the average of the two.
   level shows more. On the act maps the two sides are about even; the later acts' rifts take far more defense than
   attack (Splendide Field 1 takes about 1800 attack but 6200 defense), since their monsters hit very hard for their
   HP. Rifts aren't made easier to match; closing that gap is for future progression.
-- Each act area and event hunting map shows its power under its name on entry with the character's own power and a
-  word for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable or Trivial. When it takes
-  half again as much of one side as the other, a second line says whether attack or defense matters most there. The
-  waypoint menu and the rift menus show the same number beside each map. Where a map's hardest-hitting regular
-  monster (its highest ATK, however few of that monster there are) could kill the character with one normal attack,
-  given their Max HP, DEF and VIT DEF, the area banner warns of it and the rift menu marks the map with "!". Skills
-  can hit harder than the warning allows for. Quests, the instance and the event stones, which have no map of
-  their own, still recommend 20 power per level at the midpoint of the levels they suit.
+- Each act area and event hunting map shows its power under its name on entry with the character's own power and a word
+  for the match: Extremely Dangerous, Dangerous, Challenging, Recommended, Comfortable or Trivial. When it takes half
+  again as much of one side as the other, a second line says whether attack or defense matters most there. The waypoint
+  menu and the rift menus show the same number beside each map. Where a map's hardest-hitting regular monster (its
+  highest ATK, however few of that monster there are) could kill the character with one normal attack, given their Max
+  HP, DEF and VIT DEF, the area banner warns of it. Skills can hit harder than the warning allows for. Quests, the
+  instance and the event stones, which have no map of their own, still recommend 20 power per level at the midpoint of
+  the levels they suit.
 - Side quests show their "!" by power instead of level, 20 power for each level they used to need, and the Old
   Delver lowers players into his caverns from power 300. Power is recalculated at login and on each level-up, so the
   quest markers keep up; a gear change shows at the next area entry or @power. Equipment, job changes and mastery ranks
