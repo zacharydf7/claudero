@@ -18615,6 +18615,228 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61415
+    AegisName: Sellswords_Greatblade
+    Name: Sellsword's Greatblade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 2000
+    Weight: 1000
+    Attack: 200
+    Range: 1
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Bleeding,300;
+      bonus bAtkRate,21; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61416
+    AegisName: Gatechain_Collar
+    Name: Gatechain Collar
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAgi,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bAspdRate,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61417
+    AegisName: Jesters_Cap
+    Name: Jester's Cap
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 89
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2;
+      bonus bMdef,5;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;
+      bonus bCritical,5;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61418
+    AegisName: Ash_Duelists_Dirk
+    Name: Ash Duelist's Dirk
+    Type: Weapon
+    SubType: Dagger
+    Buy: 2400
+    Weight: 600
+    Attack: 140
+    Range: 1
+    Slots: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bAgi,2; bonus bHit,10;
+      bonus bCritAtkRate,10;
+      bonus bLongAtkDef,8;
+      bonus bAtkRate,16; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61419
+    AegisName: Turnkeys_Gauntlets
+    Name: Turnkey's Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDef,1;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61420
+    AegisName: Duchesss_Painted_Wand
+    Name: Duchess's Painted Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 2500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bCastrate,-6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus bMatkRate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61421
+    AegisName: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -49459,6 +49681,381 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684154
+    AegisName: Sellswords_Greatblade_S4
+    Original: Sellswords_Greatblade
+    Name: Sellsword's Greatblade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 2000
+    Weight: 1000
+    Attack: 200
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Bleeding,300;
+      bonus bAtkRate,21; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684161
+    AegisName: Gatechain_Collar_S1
+    Original: Gatechain_Collar
+    Name: Gatechain Collar
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAgi,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bAspdRate,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684162
+    AegisName: Gatechain_Collar_S2
+    Original: Gatechain_Collar
+    Name: Gatechain Collar
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAgi,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bAspdRate,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684171
+    AegisName: Jesters_Cap_S1
+    Original: Jesters_Cap
+    Name: Jester's Cap
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 89
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2;
+      bonus bMdef,5;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;
+      bonus bCritical,5;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684172
+    AegisName: Jesters_Cap_S2
+    Original: Jesters_Cap
+    Name: Jester's Cap
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 89
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2;
+      bonus bMdef,5;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;
+      bonus bCritical,5;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684191
+    AegisName: Turnkeys_Gauntlets_S1
+    Original: Turnkeys_Gauntlets
+    Name: Turnkey's Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDef,1;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684192
+    AegisName: Turnkeys_Gauntlets_S2
+    Original: Turnkeys_Gauntlets
+    Name: Turnkey's Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDef,1;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684203
+    AegisName: Duchesss_Painted_Wand_S3
+    Original: Duchesss_Painted_Wand
+    Name: Duchess's Painted Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 2500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bCastrate,-6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus bMatkRate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684204
+    AegisName: Duchesss_Painted_Wand_S4
+    Original: Duchesss_Painted_Wand
+    Name: Duchess's Painted Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 2500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bCastrate,-6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus bMatkRate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684212
+    AegisName: Executioners_Axe_S2
+    Original: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684213
+    AegisName: Executioners_Axe_S3
+    Original: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684214
+    AegisName: Executioners_Axe_S4
+    Original: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -79553,6 +80150,393 @@ Body:
       bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
       bonus2 bAddEff,Eff_Blind,400;
       bonus bAtkRate,15; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614154
+    AegisName: Sellswords_Greatblade_S4_Old
+    AliasName: Sellswords_Greatblade_S4
+    Original: Sellswords_Greatblade
+    Name: Sellsword's Greatblade
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 2000
+    Weight: 1000
+    Attack: 200
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddRace,RC_Demon,12;
+      bonus2 bAddEff,Eff_Bleeding,300;
+      bonus bAtkRate,21; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614161
+    AegisName: Gatechain_Collar_S1_Old
+    AliasName: Gatechain_Collar_S1
+    Original: Gatechain_Collar
+    Name: Gatechain Collar
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAgi,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bAspdRate,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614162
+    AegisName: Gatechain_Collar_S2_Old
+    AliasName: Gatechain_Collar_S2
+    Original: Gatechain_Collar
+    Name: Gatechain Collar
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bAgi,2; bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bAspdRate,3;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614171
+    AegisName: Jesters_Cap_S1_Old
+    AliasName: Jesters_Cap_S1
+    Original: Jesters_Cap
+    Name: Jester's Cap
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 89
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2;
+      bonus bMdef,5;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;
+      bonus bCritical,5;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614172
+    AegisName: Jesters_Cap_S2_Old
+    AliasName: Jesters_Cap_S2
+    Original: Jesters_Cap
+    Name: Jester's Cap
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 89
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,2;
+      bonus bMdef,5;
+      bonus bLuk,3; bonus bFlee2,3;
+      bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;
+      bonus bCritical,5;
+      bonus bMaxHPrate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614191
+    AegisName: Turnkeys_Gauntlets_S1_Old
+    AliasName: Turnkeys_Gauntlets_S1
+    Original: Turnkeys_Gauntlets
+    Name: Turnkey's Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDef,1;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614192
+    AegisName: Turnkeys_Gauntlets_S2_Old
+    AliasName: Turnkeys_Gauntlets_S2
+    Original: Turnkeys_Gauntlets
+    Name: Turnkey's Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bVit,2; bonus bDef,1;
+      bonus2 bSubRace,RC_Demon,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bAllStats,3; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614203
+    AegisName: Duchesss_Painted_Wand_S3_Old
+    AliasName: Duchesss_Painted_Wand_S3
+    Original: Duchesss_Painted_Wand
+    Name: Duchess's Painted Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 2500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bCastrate,-6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus bMatkRate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614204
+    AegisName: Duchesss_Painted_Wand_S4_Old
+    AliasName: Duchesss_Painted_Wand_S4
+    Original: Duchesss_Painted_Wand
+    Name: Duchess's Painted Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 2500
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,1;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus bCastrate,-6;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus bMatkRate,1; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614212
+    AegisName: Executioners_Axe_S2_Old
+    AliasName: Executioners_Axe_S2
+    Original: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614213
+    AegisName: Executioners_Axe_S3_Old
+    AliasName: Executioners_Axe_S3
+    Original: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614214
+    AegisName: Executioners_Axe_S4_Old
+    AliasName: Executioners_Axe_S4
+    Original: Executioners_Axe
+    Name: Executioner's Axe
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 215
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bBaseAtk,18;
+      bonus bCritical,6; bonus bCritAtkRate,10;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
+      bonus bAtkRate,10; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

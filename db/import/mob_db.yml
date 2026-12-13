@@ -18484,6 +18484,8 @@ Body:
       - Item: Damned_Sellsword_Card
         Rate: 1
         StealProtected: true
+      - Item: Sellswords_Greatblade
+        Rate: 25
   - Id: 31367
     AegisName: A4_GATE_HOUND
     Name: Gate Hound
@@ -18530,6 +18532,8 @@ Body:
       - Item: Gate_Hound_Card
         Rate: 1
         StealProtected: true
+      - Item: Gatechain_Collar
+        Rate: 25
   - Id: 31368
     AegisName: A4_HELLS_JESTER
     Name: Hell's Jester
@@ -18576,6 +18580,8 @@ Body:
       - Item: Hells_Jester_Card
         Rate: 1
         StealProtected: true
+      - Item: Jesters_Cap
+        Rate: 25
   - Id: 31369
     AegisName: A4_ASH_DUELIST
     Name: Ash Duelist
@@ -18620,6 +18626,8 @@ Body:
       - Item: Ash_Duelist_Card
         Rate: 1
         StealProtected: true
+      - Item: Ash_Duelists_Dirk
+        Rate: 25
   - Id: 31370
     AegisName: A4_BLOOD_COUNTESS
     Name: Blood Countess
@@ -20236,6 +20244,8 @@ Body:
       - Item: Iron_Turnkey_Card
         Rate: 1
         StealProtected: true
+      - Item: Turnkeys_Gauntlets
+        Rate: 300
   - Id: 31408
     AegisName: A4_PAINTED_DUCHESS
     Name: Painted Duchess
@@ -20280,6 +20290,8 @@ Body:
       - Item: Painted_Duchess_Card
         Rate: 1
         StealProtected: true
+      - Item: Duchesss_Painted_Wand
+        Rate: 300
   - Id: 31409
     AegisName: A4_PYRE_EXECUTIONER
     Name: Pyre Executioner
@@ -20324,3 +20336,5 @@ Body:
       - Item: Pyre_Executioner_Card
         Rate: 1
         StealProtected: true
+      - Item: Executioners_Axe
+        Rate: 300

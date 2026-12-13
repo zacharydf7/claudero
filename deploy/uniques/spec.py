@@ -2187,6 +2187,46 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;'),
         ('Attacks have a 4% chance to Blind the target', 'bonus2 bAddEff,Eff_Blind,400;'),
     ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 185}),
+    # The Damned City (npc/custom/act4.txt): the Damned Sellswords drop the greatblade, the Gate Hounds the collar, the
+    # Hell's Jesters the cap and the Ash Duelists the dirk. The Iron Turnkey drops the gauntlets, the Painted
+    # Duchess the wand and the Pyre Executioner the axe.
+    Unique(61415, "Sellsword's Greatblade", 1116, 81, [], 'Paid for twice, and it remembers both buyers.', [
+        ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
+        ('Damage against Demon monsters +12%', 'bonus2 bAddRace,RC_Demon,12;'),
+        ('Attacks have a 3% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,300;'),
+    ], [(3, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 200}),
+    Unique(61416, "Gatechain Collar", 2601, 80, [], 'The tag reads a name no one should say aloud.', [
+        ('AGI +2, Max HP +4%', 'bonus bAgi,2; bonus bMaxHPrate,4;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('ASPD +3%', 'bonus bAspdRate,3;'),
+    ], [(4, 1, 2), (1, 100, 200), (22, 3, 6)], exclusive=True),
+    Unique(61417, "Jester's Cap", 5003, 82, [], 'Its bells jingle a beat after its wearer moves.', [
+        ('LUK +3, Perfect Dodge +3', 'bonus bLuk,3; bonus bFlee2,3;'),
+        ('Resistance to Curse and Confusion +30%',
+         'bonus2 bResEff,Eff_Curse,3000; bonus2 bResEff,Eff_Confusion,3000;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+    ], [(8, 1, 2), (22, 3, 6), (21, 1, 3)], exclusive=True),
+    Unique(61418, "Ash Duelist's Dirk", 1208, 84, [], 'It has never once been the second to strike.', [
+        ('DEX +2, AGI +2, HIT +10', 'bonus bDex,2; bonus bAgi,2; bonus bHit,10;'),
+        ('Critical damage +10%', 'bonus bCritAtkRate,10;'),
+        ('Damage taken from ranged physical attacks -8%', 'bonus bLongAtkDef,8;'),
+    ], [(4, 1, 2), (17, 5, 10), (7, 1, 2)], exclusive=True, stats={'Attack': 140}),
+    Unique(61419, "Turnkey's Gauntlets", 2604, 83, [], 'The keys on them open nothing anyone wants opened.', [
+        ('VIT +2, DEF +1', 'bonus bVit,2; bonus bDef,1;'),
+        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61420, "Duchess's Painted Wand", 1604, 84, [], 'Behind it, her smile is always the same.', [
+        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
+        ('Cast time -6%', 'bonus bCastrate,-6;'),
+        ('Damage taken from Ghost attacks -10%', 'bonus2 bSubEle,Ele_Ghost,10;'),
+    ], [(6, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61421, "Executioner's Axe", 1360, 85, [], 'Heavy enough that it rarely needs a second swing.', [
+        ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
+        ('Critical +6, Critical damage +10%', 'bonus bCritical,6; bonus bCritAtkRate,10;'),
+        ('Damage against Demon and Undead monsters +10%',
+         'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 215}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

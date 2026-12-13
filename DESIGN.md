@@ -851,7 +851,11 @@ to the next, so a new player always knows where to go and never has to look up a
   respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every 20 to 30 minutes, and the
   Pyre Executioner on the third every 30 to 50. The Iron Turnkey stuns, provokes and calls Gate Hounds at half HP; the
   Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; and the Pyre Executioner
-  strikes with fire, lands critical slashes and calls Ash Duelists at half HP. Each has a card of its own.
+  strikes with fire, lands critical slashes and calls Ash Duelists at half HP. Each has a card of its own. Seven uniques
+  drop only there: the Sellsword's Greatblade from the Damned Sellswords, the Gatechain Collar from the Gate Hounds, the
+  Jester's Cap from the Hell's Jesters, the Ash Duelist's Dirk from the Ash Duelists, the Turnkey's Gauntlets from
+  the Iron Turnkey, the Duchess's Painted Wand from the Painted Duchess and the Executioner's Axe from the Pyre
+  Executioner.
 - The Burning Deep (levels 79 to 84) has monsters of its own beside the Hellhounds, Cinder Fiends and Ember Skulls, and
   all of them have cards. Every monster in the Deep strikes with fire. On the first floor, Hellfire Mules breathe fire
   and Forge Bulls stun and cast Magnum Break. On the second, Slag Constructs guard against arrows and Magma Sprites cast
