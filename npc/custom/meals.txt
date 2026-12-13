@@ -8,8 +8,9 @@
 //= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
 //= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
 //= experience, drops and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD. All but the resist
-//= survive death (some through db/import/status.yml), and a meal can't be eaten while its status is already active,
-//= whether from a meal or anything else.
+//= survive death (some through db/import/status.yml). A meal can be eaten again while its statuses are active, which
+//= starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave it: the meal would
+//= be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
 //============================================================
 
 // callfunc "F_CampMeal", <act>: the Camp Cook's menu for that act.
@@ -105,12 +106,13 @@ function	script	F_CampMeal	{
 	default:
 		close;
 	}
+	// A status that isn't active reads 0, below every meal's value.
 	for (.@i = 0; .@i < getarraysize(.@sc); .@i++)
-		if (getstatus(.@sc[.@i]))
-			.@busy = 1;
-	if (.@busy) {
+		if (getstatus(.@sc[.@i], 1) > .@val[.@i])
+			.@stronger = 1;
+	if (.@stronger) {
 		mes "[Camp Cook]";
-		mes "You've already got something like that working on you. Come back when it wears off.";
+		mes "You've already got something stronger than this working on you. Come back when it wears off.";
 		close;
 	}
 
