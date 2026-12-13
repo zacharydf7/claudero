@@ -1560,18 +1560,7 @@ int32 skill_additional_effect( block_list* src, block_list *bl, uint16 skill_id,
 			}
 			sd->state.autocast = 0;
 
-			//Set canact delay. [Skotlex]
-			unit_data *ud = unit_bl2ud(src);
-
-			if (ud) {
-				int32 delay = skill_delayfix(src, skill, autospl_skill_lv);
-
-				if (DIFF_TICK(ud->canact_tick, tick + delay) < 0){
-					ud->canact_tick = i64max(tick + delay, ud->canact_tick);
-					if ( battle_config.display_status_timers && sd )
-						clif_status_change(src, EFST_POSTDELAY, 1, delay, 0, 0, 0);
-				}
-			}
+			// No after-cast delay: an item's autospell doesn't keep its wearer from using their own skills.
 		}
 	}
 
@@ -1855,18 +1844,7 @@ int32 skill_counter_additional_effect (block_list* src, block_list *bl, uint16 s
 			}
 			dstsd->state.autocast = 0;
 
-			//Set canact delay. [Skotlex]
-			unit_data *ud = unit_bl2ud(bl);
-
-			if (ud) {
-				int32 delay = skill_delayfix(bl, autospl_skill_id, autospl_skill_lv);
-
-				if (DIFF_TICK(ud->canact_tick, tick + delay) < 0){
-					ud->canact_tick = i64max(tick + delay, ud->canact_tick);
-					if ( battle_config.display_status_timers && dstsd )
-						clif_status_change(bl, EFST_POSTDELAY, 1, delay, 0, 0, 0);
-				}
-			}
+			// No after-cast delay: an item's autospell doesn't keep its wearer from using their own skills.
 		}
 	}
 
