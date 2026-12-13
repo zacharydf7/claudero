@@ -110,7 +110,7 @@ def script_power(script, unknown):
     return total
 
 
-OPTION = re.compile(r'bonus(2?)\s+(\w+)\s*,\s*(?:(\w+)\s*,\s*)?(-?)\(?\s*getrandomoptinfo\(ROA_VALUE\)')
+OPTION = re.compile(r'bonus(2?)\s+(\w+)\s*,\s*(?:"?(\w+)"?\s*,\s*)?(-?)\(?\s*getrandomoptinfo\(ROA_VALUE\)')
 
 
 def options():

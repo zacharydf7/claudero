@@ -74,6 +74,37 @@ Weights are relative within a pool; a blank means the family isn't in that pool.
 | Item Find (better drop chances) | 244 | +20% to +30% | +26% to +39% | +32% to +48% | +40% to +60% | 3 | 3 | 3 | 3 | 3 |
 | Shard Find (shards and catalysts drop more often, on top of Item Find) | 238 | +20% to +30% | +26% to +39% | +32% to +48% | +40% to +60% | 3 | 3 | 3 | 3 | 3 |
 | Experience | 242 | +10% to +15% | +12% to +18% | +14% to +21% | +16% to +24% | 3 | 3 | 3 | 3 | 3 |
+| Skill power: one skill's damage (healing for Heal and Sanctuary) | 15, 35, 36-74 (even), 125-126, 160-162, 165, 185-186, 190-192, 194-203, 206-211, 214-218 | +10% to +20% | +14% to +28% | +18% to +36% | +25% to +50% | 4 | 4 | 4 | 2 | 3 |
+
+Skill power rolls only skills of the class line of the player the item drops for, or who crafts or buys it, so a
+Knight's drop can name Bowling Bash but never Storm Gust. A first class's skills go to its second classes too, and
+Super Novices get the first-class skills they can learn. A class line includes its transcendent class, so a Knight can
+find Spiral Pierce before rebirth. Gear made with no player attached never rolls it. The skills, one to seven per
+class line:
+
+| Class line | Skills |
+|---|---|
+| Swordman (and Super Novice) | Bash, Magnum Break |
+| Knight | Bowling Bash, Brandish Spear, Spiral Pierce |
+| Crusader | Grand Cross, Holy Cross, Shield Boomerang, Shield Chain |
+| Mage (and Super Novice) | Fire Bolt, Cold Bolt, Lightning Bolt, Soul Strike |
+| Wizard | Storm Gust, Lord of Vermilion, Meteor Storm, Jupitel Thunder, Napalm Vulcan, Heaven's Drive, Earth Spike |
+| Sage | Heaven's Drive, Earth Spike |
+| Archer | Double Strafe, Arrow Shower |
+| Hunter | Blitz Beat, Focused Arrow Strike |
+| Bard and Dancer | Arrow Vulcan |
+| Acolyte (and Super Novice) | Heal |
+| Priest | Sanctuary, Magnus Exorcismus |
+| Monk | Asura Strike, Occult Impaction, Throw Spirit Sphere, Raging Thrust, Chain Crush Combo |
+| Merchant | Mammonite (Super Novices too), Cart Revolution |
+| Blacksmith | Cart Termination |
+| Alchemist | Acid Terror, Bomb, Acid Demonstration |
+| Assassin | Sonic Blow, Venom Splasher, Soul Destroyer, Meteor Assault |
+| Rogue | Back Stab, Sightless Mind, Double Strafe |
+| Taekwon | Tornado Kick, Roundhouse Kick |
+| Soul Linker | Esma |
+| Gunslinger | Desperado, Tracking, Full Buster |
+| Ninja | Crimson Fire Petal, Throw Huuma Shuriken, Raging Fire Dragon |
 
 ## Charms
 
@@ -126,7 +157,7 @@ catalysts later.
 Not built yet.
 
 - Armor element (official 76-85, named): makes the wearer that element, which can be very strong
-- Plus levels to one skill, or plus damage to one skill (as some uniques do)
+- Plus levels to one skill (as some uniques do)
 
 ## Elite modifiers
 

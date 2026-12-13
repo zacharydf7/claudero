@@ -73,6 +73,12 @@ class OptionsTests(unittest.TestCase):
         self.assertNotIn(176, per100)
         self.assertEqual(flat[176], MECHANIC)
 
+    def test_options_should_score_skill_power_when_given_quoted_skill_name(self):
+        per100, _ = power.options()
+
+        self.assertEqual(per100[36], round(power.WEIGHT2['bskillatk']['*'] * 100))
+        self.assertEqual(per100[192], round(power.WEIGHT2['bskillheal']['*'] * 100))
+
 
 class AreaPowerTests(unittest.TestCase):
     MOB = {'Hp': 1000, 'Attack': 80, 'Attack2': 120, 'AttackDelay': 1000, 'Ai': 2}

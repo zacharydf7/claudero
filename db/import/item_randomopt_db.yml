@@ -604,6 +604,224 @@ Body:
     Option: VAR_SHARDFIND
     Script: |
       end;
+  # Skill power (#83): damage, or healing for heals, of one skill. Gear rolls one of the skills of its finder's class
+  # line (F_AddBonuses). They take official IDs this server has no other use for, whose client text names the skill.
+  - Id: 36
+    Option: VAR_SKILLPOWER_SM_BASH
+    Script: |
+      bonus2 bSkillAtk,"SM_BASH",getrandomoptinfo(ROA_VALUE);
+  - Id: 38
+    Option: VAR_SKILLPOWER_SM_MAGNUM
+    Script: |
+      bonus2 bSkillAtk,"SM_MAGNUM",getrandomoptinfo(ROA_VALUE);
+  - Id: 40
+    Option: VAR_SKILLPOWER_KN_BOWLINGBASH
+    Script: |
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",getrandomoptinfo(ROA_VALUE);
+  - Id: 42
+    Option: VAR_SKILLPOWER_KN_BRANDISHSPEAR
+    Script: |
+      bonus2 bSkillAtk,"KN_BRANDISHSPEAR",getrandomoptinfo(ROA_VALUE);
+  - Id: 44
+    Option: VAR_SKILLPOWER_LK_SPIRALPIERCE
+    Script: |
+      bonus2 bSkillAtk,"LK_SPIRALPIERCE",getrandomoptinfo(ROA_VALUE);
+  - Id: 46
+    Option: VAR_SKILLPOWER_CR_GRANDCROSS
+    Script: |
+      bonus2 bSkillAtk,"CR_GRANDCROSS",getrandomoptinfo(ROA_VALUE);
+  - Id: 48
+    Option: VAR_SKILLPOWER_CR_HOLYCROSS
+    Script: |
+      bonus2 bSkillAtk,"CR_HOLYCROSS",getrandomoptinfo(ROA_VALUE);
+  - Id: 50
+    Option: VAR_SKILLPOWER_CR_SHIELDBOOMERANG
+    Script: |
+      bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",getrandomoptinfo(ROA_VALUE);
+  - Id: 52
+    Option: VAR_SKILLPOWER_PA_SHIELDCHAIN
+    Script: |
+      bonus2 bSkillAtk,"PA_SHIELDCHAIN",getrandomoptinfo(ROA_VALUE);
+  - Id: 54
+    Option: VAR_SKILLPOWER_MG_FIREBOLT
+    Script: |
+      bonus2 bSkillAtk,"MG_FIREBOLT",getrandomoptinfo(ROA_VALUE);
+  - Id: 56
+    Option: VAR_SKILLPOWER_MG_COLDBOLT
+    Script: |
+      bonus2 bSkillAtk,"MG_COLDBOLT",getrandomoptinfo(ROA_VALUE);
+  - Id: 58
+    Option: VAR_SKILLPOWER_MG_LIGHTNINGBOLT
+    Script: |
+      bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",getrandomoptinfo(ROA_VALUE);
+  - Id: 60
+    Option: VAR_SKILLPOWER_MG_SOULSTRIKE
+    Script: |
+      bonus2 bSkillAtk,"MG_SOULSTRIKE",getrandomoptinfo(ROA_VALUE);
+  - Id: 62
+    Option: VAR_SKILLPOWER_WZ_STORMGUST
+    Script: |
+      bonus2 bSkillAtk,"WZ_STORMGUST",getrandomoptinfo(ROA_VALUE);
+  - Id: 64
+    Option: VAR_SKILLPOWER_WZ_VERMILION
+    Script: |
+      bonus2 bSkillAtk,"WZ_VERMILION",getrandomoptinfo(ROA_VALUE);
+  - Id: 66
+    Option: VAR_SKILLPOWER_WZ_METEOR
+    Script: |
+      bonus2 bSkillAtk,"WZ_METEOR",getrandomoptinfo(ROA_VALUE);
+  - Id: 68
+    Option: VAR_SKILLPOWER_WZ_JUPITEL
+    Script: |
+      bonus2 bSkillAtk,"WZ_JUPITEL",getrandomoptinfo(ROA_VALUE);
+  - Id: 70
+    Option: VAR_SKILLPOWER_HW_NAPALMVULCAN
+    Script: |
+      bonus2 bSkillAtk,"HW_NAPALMVULCAN",getrandomoptinfo(ROA_VALUE);
+  - Id: 72
+    Option: VAR_SKILLPOWER_WZ_HEAVENDRIVE
+    Script: |
+      bonus2 bSkillAtk,"WZ_HEAVENDRIVE",getrandomoptinfo(ROA_VALUE);
+  - Id: 74
+    Option: VAR_SKILLPOWER_WZ_EARTHSPIKE
+    Script: |
+      bonus2 bSkillAtk,"WZ_EARTHSPIKE",getrandomoptinfo(ROA_VALUE);
+  - Id: 160
+    Option: VAR_SKILLPOWER_AC_DOUBLE
+    Script: |
+      bonus2 bSkillAtk,"AC_DOUBLE",getrandomoptinfo(ROA_VALUE);
+  - Id: 161
+    Option: VAR_SKILLPOWER_AC_SHOWER
+    Script: |
+      bonus2 bSkillAtk,"AC_SHOWER",getrandomoptinfo(ROA_VALUE);
+  - Id: 162
+    Option: VAR_SKILLPOWER_HT_BLITZBEAT
+    Script: |
+      bonus2 bSkillAtk,"HT_BLITZBEAT",getrandomoptinfo(ROA_VALUE);
+  - Id: 190
+    Option: VAR_SKILLPOWER_SN_SHARPSHOOTING
+    Script: |
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",getrandomoptinfo(ROA_VALUE);
+  - Id: 191
+    Option: VAR_SKILLPOWER_CG_ARROWVULCAN
+    Script: |
+      bonus2 bSkillAtk,"CG_ARROWVULCAN",getrandomoptinfo(ROA_VALUE);
+  - Id: 192
+    Option: VAR_SKILLPOWER_AL_HEAL
+    Script: |
+      bonus2 bSkillHeal,"AL_HEAL",getrandomoptinfo(ROA_VALUE);
+  - Id: 194
+    Option: VAR_SKILLPOWER_PR_SANCTUARY
+    Script: |
+      bonus2 bSkillHeal,"PR_SANCTUARY",getrandomoptinfo(ROA_VALUE);
+  - Id: 195
+    Option: VAR_SKILLPOWER_PR_MAGNUS
+    Script: |
+      bonus2 bSkillAtk,"PR_MAGNUS",getrandomoptinfo(ROA_VALUE);
+  - Id: 196
+    Option: VAR_SKILLPOWER_MO_EXTREMITYFIST
+    Script: |
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",getrandomoptinfo(ROA_VALUE);
+  - Id: 197
+    Option: VAR_SKILLPOWER_MO_INVESTIGATE
+    Script: |
+      bonus2 bSkillAtk,"MO_INVESTIGATE",getrandomoptinfo(ROA_VALUE);
+  - Id: 198
+    Option: VAR_SKILLPOWER_MO_FINGEROFFENSIVE
+    Script: |
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",getrandomoptinfo(ROA_VALUE);
+  - Id: 199
+    Option: VAR_SKILLPOWER_MO_COMBOFINISH
+    Script: |
+      bonus2 bSkillAtk,"MO_COMBOFINISH",getrandomoptinfo(ROA_VALUE);
+  - Id: 200
+    Option: VAR_SKILLPOWER_CH_CHAINCRUSH
+    Script: |
+      bonus2 bSkillAtk,"CH_CHAINCRUSH",getrandomoptinfo(ROA_VALUE);
+  - Id: 201
+    Option: VAR_SKILLPOWER_MC_MAMMONITE
+    Script: |
+      bonus2 bSkillAtk,"MC_MAMMONITE",getrandomoptinfo(ROA_VALUE);
+  - Id: 202
+    Option: VAR_SKILLPOWER_MC_CARTREVOLUTION
+    Script: |
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",getrandomoptinfo(ROA_VALUE);
+  - Id: 203
+    Option: VAR_SKILLPOWER_WS_CARTTERMINATION
+    Script: |
+      bonus2 bSkillAtk,"WS_CARTTERMINATION",getrandomoptinfo(ROA_VALUE);
+  - Id: 206
+    Option: VAR_SKILLPOWER_AM_ACIDTERROR
+    Script: |
+      bonus2 bSkillAtk,"AM_ACIDTERROR",getrandomoptinfo(ROA_VALUE);
+  - Id: 207
+    Option: VAR_SKILLPOWER_AM_DEMONSTRATION
+    Script: |
+      bonus2 bSkillAtk,"AM_DEMONSTRATION",getrandomoptinfo(ROA_VALUE);
+  - Id: 208
+    Option: VAR_SKILLPOWER_CR_ACIDDEMONSTRATION
+    Script: |
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",getrandomoptinfo(ROA_VALUE);
+  - Id: 209
+    Option: VAR_SKILLPOWER_AS_SONICBLOW
+    Script: |
+      bonus2 bSkillAtk,"AS_SONICBLOW",getrandomoptinfo(ROA_VALUE);
+  - Id: 210
+    Option: VAR_SKILLPOWER_AS_SPLASHER
+    Script: |
+      bonus2 bSkillAtk,"AS_SPLASHER",getrandomoptinfo(ROA_VALUE);
+  - Id: 211
+    Option: VAR_SKILLPOWER_ASC_BREAKER
+    Script: |
+      bonus2 bSkillAtk,"ASC_BREAKER",getrandomoptinfo(ROA_VALUE);
+  - Id: 214
+    Option: VAR_SKILLPOWER_ASC_METEORASSAULT
+    Script: |
+      bonus2 bSkillAtk,"ASC_METEORASSAULT",getrandomoptinfo(ROA_VALUE);
+  - Id: 215
+    Option: VAR_SKILLPOWER_RG_BACKSTAP
+    Script: |
+      bonus2 bSkillAtk,"RG_BACKSTAP",getrandomoptinfo(ROA_VALUE);
+  - Id: 216
+    Option: VAR_SKILLPOWER_RG_RAID
+    Script: |
+      bonus2 bSkillAtk,"RG_RAID",getrandomoptinfo(ROA_VALUE);
+  - Id: 217
+    Option: VAR_SKILLPOWER_TK_STORMKICK
+    Script: |
+      bonus2 bSkillAtk,"TK_STORMKICK",getrandomoptinfo(ROA_VALUE);
+  - Id: 218
+    Option: VAR_SKILLPOWER_TK_TURNKICK
+    Script: |
+      bonus2 bSkillAtk,"TK_TURNKICK",getrandomoptinfo(ROA_VALUE);
+  - Id: 125
+    Option: VAR_SKILLPOWER_SL_SMA
+    Script: |
+      bonus2 bSkillAtk,"SL_SMA",getrandomoptinfo(ROA_VALUE);
+  - Id: 126
+    Option: VAR_SKILLPOWER_GS_DESPERADO
+    Script: |
+      bonus2 bSkillAtk,"GS_DESPERADO",getrandomoptinfo(ROA_VALUE);
+  - Id: 15
+    Option: VAR_SKILLPOWER_GS_TRACKING
+    Script: |
+      bonus2 bSkillAtk,"GS_TRACKING",getrandomoptinfo(ROA_VALUE);
+  - Id: 35
+    Option: VAR_SKILLPOWER_GS_FULLBUSTER
+    Script: |
+      bonus2 bSkillAtk,"GS_FULLBUSTER",getrandomoptinfo(ROA_VALUE);
+  - Id: 165
+    Option: VAR_SKILLPOWER_NJ_KOUENKA
+    Script: |
+      bonus2 bSkillAtk,"NJ_KOUENKA",getrandomoptinfo(ROA_VALUE);
+  - Id: 185
+    Option: VAR_SKILLPOWER_NJ_HUUMA
+    Script: |
+      bonus2 bSkillAtk,"NJ_HUUMA",getrandomoptinfo(ROA_VALUE);
+  - Id: 186
+    Option: VAR_SKILLPOWER_NJ_BAKUENRYU
+    Script: |
+      bonus2 bSkillAtk,"NJ_BAKUENRYU",getrandomoptinfo(ROA_VALUE);
   # Essences (#73, npc/custom/crafting.txt) add these, and nothing else rolls them. They take renewal-only IDs the
   # client already knows. Item movement speed doesn't stack with Increase AGI: the engine takes the higher of the two.
   - Id: 232
