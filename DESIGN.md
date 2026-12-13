@@ -1004,7 +1004,10 @@ in depth; a few starting points:
   Keeper in each camp registers each card once per account and keeps it. Fifteen themed sets (Christmas, Poring Family,
   Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim, one for each act and the Haunted
   Woods) give a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's
-  boss cards are in too (only some sets have them). Each tier pays Marks (25, 100 and 50). The Christmas set, made of
+  boss cards are in too (only some sets have them). Half of the first bonus comes at a quarter of the regular cards
+  and half of the second at three quarters (#53). Each card pays 5 Marks (10 for a set's boss card or an MVP's
+  card), each quarter and three-quarter stage 10, and the tiers 25, 100 and 50. Albums started before #53 are paid
+  their cards' and stages' Marks once, the next time their account visits an Album Keeper. The Christmas set, made of
   the event's own cards, doubles its bonuses in December. Every card also counts toward +3% damage against each element
   the album has a card of, +5% against a size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item
   Find +1% for every 100 cards. The titles show only in the album and its announcements for now: showing them over

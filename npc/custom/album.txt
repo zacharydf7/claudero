@@ -2,8 +2,9 @@
 //= Monster cards turned in for good to fill themed sets (DESIGN.md, "Alts and account progression"). An account can
 //= register each card the album takes (album_cards.txt) once, which uses the card up. A set gives a bonus at half its
 //= regular cards and a bigger one and a title at all of them, and a set with boss cards a third bonus once those are in
-//= too. Each new tier pays Marks. Every card registered also counts toward the element, size, MVP and completion
-//= bonuses, and every character on the account gets all of them.
+//= too. A quarter of the regular cards gives half the first bonus early, and three quarters half the second. Each card
+//= pays Marks, and so does each new stage and tier. Every card registered also counts toward the element, size, MVP and
+//= completion bonuses, and every character on the account gets all of them.
 //=
 //= The album is the account bit field #AlbC (31 cards a word, numbered by F_CardBit). F_AlbRecount works out the rest
 //= from it, at login and after each registration, so the counts follow the current sets and card list: #AlbN, each
@@ -18,8 +19,10 @@
 a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 	mes "[Album Keeper]";
 	mes "Bring me monster cards and I'll bind them into your album for good.";
-	mes "Fill half a set, then all of it, and everyone on your account grows stronger.";
+	mes "Every card pays Marks, and every quarter of a set makes everyone on your account stronger.";
 	next;
+	if (!#AlbBackPaid)
+		callsub S_BackPay;
 	while (true) {
 		mes "[Album Keeper]";
 		mes "Cards in your album: ^0000FF" + #AlbN + "^000000.";
@@ -36,8 +39,11 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 		case 4:
 			mes "[Album Keeper]";
 			mes "Each card can go into your album once, and I keep it: a duplicate stays with you.";
-			mes "Half a set's cards give its first bonus and " + $@AlbMarks[0] + " Marks.";
-			mes "All of them give a bigger bonus, its title and " + $@AlbMarks[1] + " Marks.";
+			mes "Each card pays " + $@AlbCardMarks[0] + " Marks, or " + $@AlbCardMarks[1] + " for a boss or MVP card.";
+			mes "A quarter of a set's cards give half its first bonus and " + $@AlbStageMarks + " Marks.";
+			mes "Half of them give all of that bonus and " + $@AlbMarks[0] + " Marks.";
+			mes "Three quarters give half its second, bigger bonus and " + $@AlbStageMarks + " Marks.";
+			mes "All of them give all of the second bonus, its title and " + $@AlbMarks[1] + " Marks.";
 			mes "Some sets also have boss cards. With those in too, the set gives a third bonus and " + $@AlbMarks[2]
 				+ " Marks more.";
 			mes "Every card also counts toward the other bonuses, whatever its set.";
@@ -70,9 +76,9 @@ S_Register:
 	next;
 	if (select("Register them:Not now") == 2)
 		return;
-	callfunc "F_AlbRecount";
+	.@paid = callfunc("F_AlbRecount");
 	for (.@s = 0; .@s < $@AlbSets; .@s++)
-		.@before[.@s] = callfunc("F_AlbTier", .@s);
+		.@before[.@s] = callfunc("F_AlbStage", .@s);
 	.@mvp = #AlbMvp;
 	.@count = #AlbN;
 	for (.@i = 0; .@i < getarraysize(.@new); .@i++) {
@@ -83,10 +89,11 @@ S_Register:
 			.@done++;
 		}
 	}
-	callfunc "F_AlbRecount";
+	.@marks = callfunc("F_AlbRecount") - .@paid;
 	recalculatestat;
+	#CASHPOINTS += .@marks;
 	mes "[Album Keeper]";
-	mes .@done + (.@done == 1 ? " card" : " cards") + " bound into your album.";
+	mes .@done + (.@done == 1 ? " card" : " cards") + " bound into your album: +" + .@marks + " Marks.";
 	if (#AlbMvp / $@AlbMvpCards > .@mvp / $@AlbMvpCards)
 		announce strcharinfo(0) + "'s album holds " + #AlbMvp + " MVP cards: All stats +"
 			+ (#AlbMvp / $@AlbMvpCards) + "!", bc_all, 0x66CCFF;
@@ -95,9 +102,18 @@ S_Register:
 			+ "%!", bc_all, 0x66CCFF;
 	// Pays for each tier a set reached with this registration. A set that gains cards in an update can drop back a
 	// tier, and reaching it again pays its Marks again, but its Legacy XP only once (#LegacyAlb, legacy.txt).
+	// The quarter and three-quarter stages (odd .@k) pay too, in order with the tiers: stages 2, 4 and 5 are tiers 1,
+	// 2 and 3.
 	for (.@s = 0; .@s < $@AlbSets; .@s++) {
-		.@after = callfunc("F_AlbTier", .@s);
-		for (.@t = .@before[.@s] + 1; .@t <= .@after; .@t++) {
+		.@to = callfunc("F_AlbStage", .@s);
+		for (.@k = .@before[.@s] + 1; .@k <= .@to; .@k++) {
+			if (.@k % 2 && .@k < 5) {
+				#CASHPOINTS += $@AlbStageMarks;
+				mes $@AlbName$[.@s] + " set is " + $@AlbStageName$[.@k] + " full: half of its "
+					+ (.@k == 1 ? "first" : "second") + " bonus, +" + $@AlbStageMarks + " Marks.";
+				continue;
+			}
+			.@t = .@k == 5 ? 3 : .@k / 2;
 			#CASHPOINTS += $@AlbMarks[.@t - 1];
 			if (.@t > #LegacyAlb[.@s]) {
 				#LegacyAlb[.@s] = .@t;
@@ -121,12 +137,30 @@ S_Register:
 	next;
 	return;
 
+// #53 added Marks for each card and for the quarter and three-quarter stages. An album started before then is paid
+// them once, the first time its account talks to an Album Keeper.
+S_BackPay:
+	#AlbBackPaid = 1;
+	.@marks = callfunc("F_AlbRecount");
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		.@stage = callfunc("F_AlbStage", .@s);
+		.@marks += $@AlbStageMarks * ((.@stage >= 1) + (.@stage >= 3));
+	}
+	if (!.@marks)
+		return;
+	#CASHPOINTS += .@marks;
+	mes "[Album Keeper]";
+	mes "Every card and every quarter of a set pays Marks now. For what your album already holds, here are ^0000FF"
+		+ .@marks + "^000000 Marks.";
+	next;
+	return;
+
 S_Sets:
 	for (.@s = 0; .@s < $@AlbSets; .@s++) {
 		.@menu$[.@s] = $@AlbName$[.@s] + " (" + #AlbSet[.@s] + "/" + $@AlbRegular[.@s] + ")";
-		.@tier = callfunc("F_AlbTier", .@s);
-		if (.@tier)
-			.@menu$[.@s] += " - " + $@AlbTierName$[.@tier];
+		.@stage = callfunc("F_AlbStage", .@s);
+		if (.@stage)
+			.@menu$[.@s] += " - " + $@AlbStageName$[.@stage];
 	}
 	.@menu$[$@AlbSets] = "Back";
 	.@s = select(implode(.@menu$, ":")) - 1;
@@ -140,8 +174,10 @@ S_Sets:
 	}
 	next;
 	mes "[" + $@AlbName$[.@s] + "]";
-	mes "Half: " + $@AlbHalf$[.@s];
-	mes "All: ^0000FF" + $@AlbTitle$[.@s] + "^000000, " + $@AlbFull$[.@s];
+	mes "First bonus, half at " + callfunc("F_AlbAt", .@s, 1) + " cards and all at " + callfunc("F_AlbAt", .@s, 2)
+		+ ": " + $@AlbHalf$[.@s];
+	mes "Second bonus, half at " + callfunc("F_AlbAt", .@s, 3) + " cards and all at " + $@AlbRegular[.@s]
+		+ " with the title ^0000FF" + $@AlbTitle$[.@s] + "^000000: " + $@AlbFull$[.@s];
 	if ($@AlbComplete$[.@s] != "")
 		mes "With the boss cards: " + $@AlbComplete$[.@s];
 	if (.@s == 0)
@@ -224,8 +260,11 @@ OnInit:
 	callsub S_Text, "-10% damage from the Holy element.", "EXP +5% and +10% damage against Dragons and Angels.", "";
 	callsub S_Text, "-10% damage from the Ghost element.",
 		"+10% damage against the Undead and Ghost elements, and immunity to Blind.", "immunity to Curse.";
-	setarray $@AlbTierName$, "", "half", "full", "complete";
+	setarray $@AlbStageName$, "", "a quarter", "half", "three quarters", "full", "complete";
 	setarray $@AlbMarks, 25, 100, 50;
+	// Each card registered pays the first, or the second for a set's boss card or an MVP's card.
+	setarray $@AlbCardMarks, 5, 10;
+	$@AlbStageMarks = 10;
 	setarray $@AlbElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead";
 	$@AlbElementBonus = 3;
 	$@AlbSizeBonus = 5;
@@ -269,32 +308,38 @@ S_Text:
 	return;
 
 OnPCStatCalcEvent:
-	for (.@s = 0; .@s < $@AlbSets; .@s++)
-		.@t[.@s] = callfunc("F_AlbTier", .@s);
+	// Each set's first and second bonus are counted in halves (.@h and .@f, 0 to 2): half of each, rounded up, comes a
+	// stage early.
+	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+		.@stage = callfunc("F_AlbStage", .@s);
+		.@t[.@s] = .@stage == 5 ? 3 : .@stage / 2;	// F_AlbTier
+		.@h[.@s] = (.@stage >= 1) + (.@stage >= 2);
+		.@f[.@s] = (.@stage >= 3) + (.@stage >= 4);
+	}
 	// Christmas, doubled in December
 	.@x = gettime(DT_MONTH) == DECEMBER ? 2 : 1;
-	if (.@t[0] >= 1) {
-		bonus2 bAddRace, RC_DemiHuman, 10 * .@x;
-		bonus2 bMagicAddRace, RC_DemiHuman, 10 * .@x;
-		bonus2 bAddRace, RC_Formless, 10 * .@x;
-		bonus2 bMagicAddRace, RC_Formless, 10 * .@x;
+	if (.@h[0]) {
+		bonus2 bAddRace, RC_DemiHuman, (10 * .@x * .@h[0] + 1) / 2;
+		bonus2 bMagicAddRace, RC_DemiHuman, (10 * .@x * .@h[0] + 1) / 2;
+		bonus2 bAddRace, RC_Formless, (10 * .@x * .@h[0] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Formless, (10 * .@x * .@h[0] + 1) / 2;
 	}
-	if (.@t[0] >= 2) {
-		bonus2 bAddMonsterDropItem, 60069, 100 * .@x;	// Christmas Present
-		bonus bAddItemHealRate, 20 * .@x;
-		bonus bAddItemSPHealRate, 20 * .@x;
+	if (.@f[0]) {
+		bonus2 bAddMonsterDropItem, 60069, (100 * .@x * .@f[0] + 1) / 2;	// Christmas Present
+		bonus bAddItemHealRate, (20 * .@x * .@f[0] + 1) / 2;
+		bonus bAddItemSPHealRate, (20 * .@x * .@f[0] + 1) / 2;
 	}
 	if (.@t[0] >= 3)
 		bonus2 bResEff, Eff_Freeze, 10000;
 	// Poring Family: its Item Find is in F_AlbumFind.
 	// Orc Legion
-	if (.@t[2] >= 1) {
-		bonus2 bAddRace2, RC2_Orc, 10;
-		bonus2 bMagicAddRace2, RC2_Orc, 10;
+	if (.@h[2]) {
+		bonus2 bAddRace2, RC2_Orc, (10 * .@h[2] + 1) / 2;
+		bonus2 bMagicAddRace2, RC2_Orc, (10 * .@h[2] + 1) / 2;
 	}
-	if (.@t[2] >= 2) {
-		bonus bAtkRate, 5;
-		bonus bMaxHP, 500;
+	if (.@f[2]) {
+		bonus bAtkRate, (5 * .@f[2] + 1) / 2;
+		bonus bMaxHP, (500 * .@f[2] + 1) / 2;
 	}
 	if (.@t[2] >= 3) {
 		bonus2 bAddRace2, RC2_Orc, 10;
@@ -302,63 +347,63 @@ OnPCStatCalcEvent:
 		bonus bMaxHP, 500;
 	}
 	// Payon Cave
-	if (.@t[3] >= 1)
-		bonus2 bSubRace, RC_Undead, 15;
-	if (.@t[3] >= 2) {
-		bonus2 bAddEle, Ele_Undead, 10;
-		bonus2 bMagicAddEle, Ele_Undead, 10;
-		bonus2 bSkillAtk, "AL_HEAL", 10;
-		bonus2 bSkillHeal, "AL_HEAL", 10;
+	if (.@h[3])
+		bonus2 bSubRace, RC_Undead, (15 * .@h[3] + 1) / 2;
+	if (.@f[3]) {
+		bonus2 bAddEle, Ele_Undead, (10 * .@f[3] + 1) / 2;
+		bonus2 bMagicAddEle, Ele_Undead, (10 * .@f[3] + 1) / 2;
+		bonus2 bSkillAtk, "AL_HEAL", (10 * .@f[3] + 1) / 2;
+		bonus2 bSkillHeal, "AL_HEAL", (10 * .@f[3] + 1) / 2;
 	}
 	if (.@t[3] >= 3)
 		bonus2 bMagicAtkEle, Ele_Holy, 10;
 	// Ant Hell
-	if (.@t[4] >= 1) {
-		bonus2 bAddRace, RC_Insect, 10;
-		bonus2 bMagicAddRace, RC_Insect, 10;
+	if (.@h[4]) {
+		bonus2 bAddRace, RC_Insect, (10 * .@h[4] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Insect, (10 * .@h[4] + 1) / 2;
 	}
-	if (.@t[4] >= 2) {
-		bonus2 bAddRace, RC_Insect, 10;
-		bonus2 bMagicAddRace, RC_Insect, 10;
-		bonus bAddMaxWeight, 5000;
+	if (.@f[4]) {
+		bonus2 bAddRace, RC_Insect, (10 * .@f[4] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Insect, (10 * .@f[4] + 1) / 2;
+		bonus bAddMaxWeight, (5000 * .@f[4] + 1) / 2;
 	}
 	if (.@t[4] >= 3)
 		bonus2 bSubRace, RC_Insect, 15;
 	// Clock Tower
-	if (.@t[5] >= 1)
-		bonus bAspdRate, 3;
-	if (.@t[5] >= 2) {
-		bonus bAspdRate, 5;
-		bonus bDelayrate, -10;
+	if (.@h[5])
+		bonus bAspdRate, (3 * .@h[5] + 1) / 2;
+	if (.@f[5]) {
+		bonus bAspdRate, (5 * .@f[5] + 1) / 2;
+		bonus bDelayrate, -(10 * .@f[5] + 1) / 2;
 	}
 	// Pyramid
-	if (.@t[6] >= 1) {
-		bonus2 bResEff, Eff_Curse, 2500;
-		bonus2 bResEff, Eff_Stun, 2500;
+	if (.@h[6]) {
+		bonus2 bResEff, Eff_Curse, (2500 * .@h[6] + 1) / 2;
+		bonus2 bResEff, Eff_Stun, (2500 * .@h[6] + 1) / 2;
 	}
-	if (.@t[6] >= 2) {
-		bonus2 bResEff, Eff_Curse, 2500;
-		bonus2 bResEff, Eff_Stun, 2500;
-		bonus bSPrecovRate, 30;
+	if (.@f[6]) {
+		bonus2 bResEff, Eff_Curse, (2500 * .@f[6] + 1) / 2;
+		bonus2 bResEff, Eff_Stun, (2500 * .@f[6] + 1) / 2;
+		bonus bSPrecovRate, (30 * .@f[6] + 1) / 2;
 	}
 	if (.@t[6] >= 3)
 		bonus bMatkRate, 5;
 	// Sunken Ship
-	if (.@t[7] >= 1)
-		bonus2 bSubEle, Ele_Water, 15;
-	if (.@t[7] >= 2) {
-		bonus2 bMagicAtkEle, Ele_Water, 15;
-		bonus2 bAddEle, Ele_Fire, 10;
-		bonus2 bMagicAddEle, Ele_Fire, 10;
+	if (.@h[7])
+		bonus2 bSubEle, Ele_Water, (15 * .@h[7] + 1) / 2;
+	if (.@f[7]) {
+		bonus2 bMagicAtkEle, Ele_Water, (15 * .@f[7] + 1) / 2;
+		bonus2 bAddEle, Ele_Fire, (10 * .@f[7] + 1) / 2;
+		bonus2 bMagicAddEle, Ele_Fire, (10 * .@f[7] + 1) / 2;
 	}
 	if (.@t[7] >= 3)
 		bonus bAtkRate, 5;
 	// Glast Heim
-	if (.@t[8] >= 1)
-		bonus bCritical, 5;
-	if (.@t[8] >= 2) {
-		bonus2 bAddClass, Class_Boss, 10;
-		bonus2 bMagicAddClass, Class_Boss, 10;
+	if (.@h[8])
+		bonus bCritical, (5 * .@h[8] + 1) / 2;
+	if (.@f[8]) {
+		bonus2 bAddClass, Class_Boss, (10 * .@f[8] + 1) / 2;
+		bonus2 bMagicAddClass, Class_Boss, (10 * .@f[8] + 1) / 2;
 	}
 	if (.@t[8] >= 3) {
 		bonus bCritical, 5;
@@ -366,70 +411,70 @@ OnPCStatCalcEvent:
 		bonus2 bMagicAddClass, Class_Boss, 5;
 	}
 	// Greenwood (Act 1)
-	if (.@t[9] >= 1)
-		bonus bMaxHPrate, 5;
-	if (.@t[9] >= 2) {
-		bonus2 bExpAddRace, RC_All, 5;
-		bonus2 bAddRace, RC_Brute, 10;
-		bonus2 bMagicAddRace, RC_Brute, 10;
-		bonus2 bAddRace, RC_Plant, 10;
-		bonus2 bMagicAddRace, RC_Plant, 10;
+	if (.@h[9])
+		bonus bMaxHPrate, (5 * .@h[9] + 1) / 2;
+	if (.@f[9]) {
+		bonus2 bExpAddRace, RC_All, (5 * .@f[9] + 1) / 2;
+		bonus2 bAddRace, RC_Brute, (10 * .@f[9] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Brute, (10 * .@f[9] + 1) / 2;
+		bonus2 bAddRace, RC_Plant, (10 * .@f[9] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Plant, (10 * .@f[9] + 1) / 2;
 	}
 	if (.@t[9] >= 3)
 		bonus bSpeedAddRate, 5;
 	// Dunes (Act 2)
-	if (.@t[10] >= 1)
-		bonus bMaxSPrate, 5;
-	if (.@t[10] >= 2) {
-		bonus2 bExpAddRace, RC_All, 5;
-		bonus2 bAddRace, RC_Undead, 10;
-		bonus2 bMagicAddRace, RC_Undead, 10;
-		bonus2 bAddRace, RC_Insect, 10;
-		bonus2 bMagicAddRace, RC_Insect, 10;
+	if (.@h[10])
+		bonus bMaxSPrate, (5 * .@h[10] + 1) / 2;
+	if (.@f[10]) {
+		bonus2 bExpAddRace, RC_All, (5 * .@f[10] + 1) / 2;
+		bonus2 bAddRace, RC_Undead, (10 * .@f[10] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Undead, (10 * .@f[10] + 1) / 2;
+		bonus2 bAddRace, RC_Insect, (10 * .@f[10] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Insect, (10 * .@f[10] + 1) / 2;
 	}
 	// Jungle Coast (Act 3)
-	if (.@t[11] >= 1)
-		bonus bFlee, 10;
-	if (.@t[11] >= 2) {
-		bonus2 bExpAddRace, RC_All, 5;
-		bonus2 bAddRace, RC_Insect, 10;
-		bonus2 bMagicAddRace, RC_Insect, 10;
-		bonus2 bAddRace, RC_Brute, 10;
-		bonus2 bMagicAddRace, RC_Brute, 10;
+	if (.@h[11])
+		bonus bFlee, (10 * .@h[11] + 1) / 2;
+	if (.@f[11]) {
+		bonus2 bExpAddRace, RC_All, (5 * .@f[11] + 1) / 2;
+		bonus2 bAddRace, RC_Insect, (10 * .@f[11] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Insect, (10 * .@f[11] + 1) / 2;
+		bonus2 bAddRace, RC_Brute, (10 * .@f[11] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Brute, (10 * .@f[11] + 1) / 2;
 	}
 	if (.@t[11] >= 3)
 		bonus2 bResEff, Eff_Poison, 10000;
 	// Underworld (Act 4)
-	if (.@t[12] >= 1)
-		bonus2 bSubEle, Ele_Dark, 10;
-	if (.@t[12] >= 2) {
-		bonus2 bExpAddRace, RC_All, 5;
-		bonus2 bAddRace, RC_Demon, 10;
-		bonus2 bMagicAddRace, RC_Demon, 10;
-		bonus2 bAddRace, RC_Undead, 10;
-		bonus2 bMagicAddRace, RC_Undead, 10;
+	if (.@h[12])
+		bonus2 bSubEle, Ele_Dark, (10 * .@h[12] + 1) / 2;
+	if (.@f[12]) {
+		bonus2 bExpAddRace, RC_All, (5 * .@f[12] + 1) / 2;
+		bonus2 bAddRace, RC_Demon, (10 * .@f[12] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Demon, (10 * .@f[12] + 1) / 2;
+		bonus2 bAddRace, RC_Undead, (10 * .@f[12] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Undead, (10 * .@f[12] + 1) / 2;
 	}
 	if (.@t[12] >= 3)
 		bonus2 bResEff, Eff_Curse, 10000;
 	// Summit (Act 5)
-	if (.@t[13] >= 1)
-		bonus2 bSubEle, Ele_Holy, 10;
-	if (.@t[13] >= 2) {
-		bonus2 bExpAddRace, RC_All, 5;
-		bonus2 bAddRace, RC_Dragon, 10;
-		bonus2 bMagicAddRace, RC_Dragon, 10;
-		bonus2 bAddRace, RC_Angel, 10;
-		bonus2 bMagicAddRace, RC_Angel, 10;
+	if (.@h[13])
+		bonus2 bSubEle, Ele_Holy, (10 * .@h[13] + 1) / 2;
+	if (.@f[13]) {
+		bonus2 bExpAddRace, RC_All, (5 * .@f[13] + 1) / 2;
+		bonus2 bAddRace, RC_Dragon, (10 * .@f[13] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Dragon, (10 * .@f[13] + 1) / 2;
+		bonus2 bAddRace, RC_Angel, (10 * .@f[13] + 1) / 2;
+		bonus2 bMagicAddRace, RC_Angel, (10 * .@f[13] + 1) / 2;
 	}
 	// Haunted Woods (Act 1)
-	if (.@t[14] >= 1)
-		bonus2 bSubEle, Ele_Ghost, 10;
-	if (.@t[14] >= 2) {
-		bonus2 bAddEle, Ele_Undead, 10;
-		bonus2 bMagicAddEle, Ele_Undead, 10;
-		bonus2 bAddEle, Ele_Ghost, 10;
-		bonus2 bMagicAddEle, Ele_Ghost, 10;
-		bonus2 bResEff, Eff_Blind, 10000;
+	if (.@h[14])
+		bonus2 bSubEle, Ele_Ghost, (10 * .@h[14] + 1) / 2;
+	if (.@f[14]) {
+		bonus2 bAddEle, Ele_Undead, (10 * .@f[14] + 1) / 2;
+		bonus2 bMagicAddEle, Ele_Undead, (10 * .@f[14] + 1) / 2;
+		bonus2 bAddEle, Ele_Ghost, (10 * .@f[14] + 1) / 2;
+		bonus2 bMagicAddEle, Ele_Ghost, (10 * .@f[14] + 1) / 2;
+		bonus2 bResEff, Eff_Blind, (10000 * .@f[14] + 1) / 2;
 	}
 	if (.@t[14] >= 3)
 		bonus2 bResEff, Eff_Curse, 10000;
@@ -487,12 +532,25 @@ function	script	F_AlbHas	{
 
 // A set's tier: 0, 1 at half its regular cards, 2 at all of them, 3 with its boss cards too. getarg(0): the set.
 function	script	F_AlbTier	{
+	.@stage = callfunc("F_AlbStage", getarg(0));
+	return .@stage == 5 ? 3 : .@stage / 2;
+}
+
+// A set's stage: 0, 1 at a quarter of its regular cards, 2 at half, 3 at three quarters, 4 at all of them, and 5
+// (complete) once its boss cards are in too. getarg(0): the set.
+function	script	F_AlbStage	{
 	.@s = getarg(0);
-	.@regular = $@AlbRegular[.@s];
-	.@bosses = $@AlbFirst[.@s + 1] - $@AlbFirst[.@s] - .@regular;
-	if (#AlbSet[.@s] < .@regular)
-		return #AlbSet[.@s] >= (.@regular + 1) / 2;
-	return .@bosses && #AlbBoss[.@s] == .@bosses ? 3 : 2;
+	// The largest stage whose F_AlbAt count the set has reached, worked out without calling F_AlbAt, since this runs on
+	// every stat recalculation.
+	.@stage = min(4, 4 * #AlbSet[.@s] / $@AlbRegular[.@s]);
+	.@bosses = $@AlbFirst[.@s + 1] - $@AlbFirst[.@s] - $@AlbRegular[.@s];
+	return .@stage == 4 && .@bosses && #AlbBoss[.@s] == .@bosses ? 5 : .@stage;
+}
+
+// How many regular cards a set needs for a stage: a quarter of them per stage, rounded up. getarg(0): the set,
+// getarg(1): the stage (F_AlbStage).
+function	script	F_AlbAt	{
+	return ($@AlbRegular[getarg(0)] * getarg(1) + 3) / 4;
 }
 
 // " (<set>)" for a card in a set, or "" for one that counts only toward the other bonuses. getarg(0): the card.
@@ -502,12 +560,13 @@ function	script	F_AlbSetOf	{
 
 // The Item Find the album gives, in percent, for loot.txt.
 function	script	F_AlbumFind	{
-	.@tier = callfunc("F_AlbTier", 1);
-	return (.@tier >= 1 ? 3 : 0) + (.@tier >= 2 ? 5 : 0) + #AlbN / $@AlbStep;
+	.@stage = callfunc("F_AlbStage", 1);
+	return (3 * ((.@stage >= 1) + (.@stage >= 2)) + 1) / 2 + (5 * ((.@stage >= 3) + (.@stage >= 4)) + 1) / 2
+		+ #AlbN / $@AlbStep;
 }
 
-// Works out the album's counts (see the header) from #AlbC and the current sets and card list. A card the album no
-// longer takes stays registered but counts for nothing.
+// Works out the album's counts (see the header) from #AlbC and the current sets and card list, and returns the Marks
+// its cards pay (S_Register and S_BackPay). A card the album no longer takes stays registered but counts for nothing.
 function	script	F_AlbRecount	{
 	// A full album's bits take more loop jumps than one script run allows.
 	freeloop(1);
@@ -534,6 +593,7 @@ function	script	F_AlbRecount	{
 			#AlbSize[.@v / 10 % 3]++;
 			if (.@v >= 30)
 				#AlbMvp++;
+			.@marks += $@AlbCardMarks[.@v >= 30 || $@AlbBossCard[.@card]];
 			.@s = $@AlbIn[.@card] - 1;
 			if (.@s >= 0 && $@AlbBossCard[.@card])
 				#AlbBoss[.@s]++;
@@ -541,5 +601,5 @@ function	script	F_AlbRecount	{
 				#AlbSet[.@s]++;
 		}
 	}
-	return;
+	return .@marks;
 }
