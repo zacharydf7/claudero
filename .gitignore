@@ -80,6 +80,7 @@ Thumbs.db
 !/db/import/instance_db.yml
 !/db/import/status.yml
 !/db/import/create_arrow_db.yml
+!/db/import/mercenary_db.yml
 
 # /conf/
 /conf/import/*

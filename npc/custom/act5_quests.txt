@@ -48,7 +48,8 @@ a5_camp,97,168,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 			mes "You will find everything the other camps have, around the waypoint. The Kafra, Healer and Job " +
 				"Master are right by it, the Tool Dealer, Gambler and Camp Cook to the west, " +
 				"and the Artisan and Hatter to the east. The Mastery Keeper, Collector and the other " +
-				"keepers are to the south, and the Caravan Master, to the northwest, can take you to the other camps.";
+				"keepers are to the south, and the Caravan Master, to the northwest, can take you to the other " +
+				"camps. The Mercenary Captain near him, by the Rental Master, hires out mercenaries.";
 			next;
 			break;
 		case 3:

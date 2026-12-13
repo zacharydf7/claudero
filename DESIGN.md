@@ -456,6 +456,15 @@ to the next, so a new player always knows where to go and never has to look up a
   +40% experience and drops and also takes an Elunium or Oridecon. Later cooks add one dish each (#64): HIT, FLEE and
   CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP (with recovery) from Act 4, and +40% healing received in Act
   5. Prices and every boost but experience, drops and healing grow with the act.
+- Every camp has a Mercenary Captain beside the Rental Master (npc/custom/mercenaries.txt, #61) who hires out one
+  mercenary for 30 minutes of play, priced by the act the owner's level belongs to: 2,000 zeny up to level 36, then
+  8,000, 20,000, 40,000 and 70,000. A Guardian takes the owner's hits with Devotion, a Hunter fights at range, and a
+  Cleric heals its owner under 70% HP, cures poison, blindness, silence and confusion, and keeps Blessing and Increase
+  AGI up. The 30 official mercenaries are the three roles' 10 tiers, and a hire gets the one nearest the owner's level.
+  They're made strong for their level (db/import/mercenary_db.yml): a Hunter deals about 1.2 times a geared player's
+  damage a second, and a Guardian has four times that player's HP. Too strong is easier to fix later than useless. The
+  client's mercenary AI fights; a server timer casts the Guardian's and Cleric's support, topping up their SP first, so
+  it never runs out. Mercenaries don't count as players, so instances don't grow for them.
 - The Hatter, beside the Artisan in every camp (npc/custom/hatter.txt), keeps hats and costumes apart from the Artisan's
   gear work. It sews favorite official headgear from monster drops plus zeny, each hat with a small bonus of its own and
   materials from one act: the Baseball Cap, Bunny Band, Kitty Band and Renown Detective's Cap from Act 1, the Cowboy

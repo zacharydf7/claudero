@@ -55,6 +55,8 @@ a1_camp,60,128,7	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFArtisan^000000, east of the fire: every gear job, from crafting with shards to refining, " +
 				"salvaging, card fusion and trading shards for Marks.";
 			mes "^0000FFHatter^000000, beside the Artisan: sews hats from monster drops and makes costumes of them.";
+			mes "^0000FFMercenary Captain^000000, west of the fire by the Rental Master: hires out a Guardian, " +
+				"Hunter or Cleric for 30 minutes.";
 			next;
 			break;
 		case 3:
