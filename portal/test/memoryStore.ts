@@ -38,6 +38,7 @@ export class MemoryStore implements Store {
   }
 
   async createAccount(userid: string, passwordHash: string, sex: "M" | "F", groupId: number) {
+    if (this.accounts.some((a) => a.userid === userid)) return null;
     const account = this.addAccount(userid, "", { sex, groupId });
     account.passwordHash = passwordHash;
     return account.accountId;

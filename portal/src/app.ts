@@ -3,8 +3,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
-  decodeSession, encodeSession, FailedLoginLimiter, md5Hex, passwordMatches, passwordProblem, sessionIsValid,
-  SESSION_MAX_AGE_SECONDS,
+  decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
+  passwordProblem, sessionIsValid, SESSION_MAX_AGE_SECONDS, useridProblem,
 } from "./auth.ts";
 import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
@@ -13,7 +13,8 @@ import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, boardPage, downloadPage, issuePage, layout, loginPage, messagePage, newIssuePage, updatesPage,
+  accountPage, boardPage, downloadPage, issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage,
+  updatesPage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -179,13 +180,15 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.body(new Uint8Array(file.data), 200, headers);
   });
 
-  app.get("/account", (c) => page(c, "Account", accountPage(c.get("account").userid, null, null)));
+  const isGm = (c: Context) => c.get("account").groupId >= GM_GROUP;
+
+  app.get("/account", (c) => page(c, "Account", accountPage(c.get("account").userid, isGm(c), null, null)));
 
   app.post("/account/password", async (c) => {
     const account = c.get("account");
     const form = await c.req.parseBody();
     const field = (name: string) => (typeof form[name] === "string" ? (form[name] as string) : "");
-    const fail = (message: string) => page(c, "Account", accountPage(account.userid, message, null), 400);
+    const fail = (message: string) => page(c, "Account", accountPage(account.userid, isGm(c), message, null), 400);
     if (!passwordMatches(field("current"), account.passwordHash)) return fail("Your current password is wrong.");
     const problem = passwordProblem(field("next"));
     if (problem) return fail(problem);
@@ -193,7 +196,28 @@ export function createApp(options: AppOptions): Hono<Env> {
     const hash = md5Hex(field("next"));
     await store.setPasswordHash(account.accountId, hash);
     await startSession(c, account.accountId, hash);
-    return page(c, "Account", accountPage(account.userid, null, "Password changed. Use the new one in the game too."));
+    return page(c, "Account",
+      accountPage(account.userid, isGm(c), null, "Password changed. Use the new one in the game too."));
+  });
+
+  // GMs create player accounts here; to anyone else the pages don't exist.
+  const notFound = (c: Context) => page(c, "Not found", messagePage("Not found", "That page doesn't exist."), 404);
+
+  app.get("/accounts/new", (c) => (isGm(c) ? page(c, "Create account", newAccountPage(null)) : notFound(c)));
+
+  app.post("/accounts", async (c) => {
+    if (!isGm(c)) return notFound(c);
+    const form = await c.req.parseBody();
+    const userid = typeof form.userid === "string" ? form.userid.trim() : "";
+    const sex = form.sex === "F" ? "F" : "M";
+    const fail = (error: string) => page(c, "Create account", newAccountPage(error, { userid, sex }), 400);
+    const problem = useridProblem(userid);
+    if (problem) return fail(problem);
+    const password = generatePassword();
+    const accountId = await store.createAccount(userid, md5Hex(password), sex, 0);
+    if (accountId === null) return fail(`${userid} is already taken.`);
+    console.log(`${c.get("account").userid} created account ${accountId} (${userid})`);
+    return page(c, "Create account", newAccountPage(null, { sex }, { userid, password }));
   });
 
   return app;

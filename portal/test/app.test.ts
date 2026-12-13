@@ -142,6 +142,44 @@ test("changePassword_ShouldRefuse_WhenCurrentPasswordWrongOrConfirmationDiffers"
   assert.equal(store.accounts[0].passwordHash, original);
 });
 
+test("createAccount_ShouldStorePlayerAndShowPasswordOnce_WhenGmGivesNewUsername", async () => {
+  const { get, post, signIn, store } = setup();
+  store.accounts[0].groupId = 99;
+  const cookie = await signIn();
+  assert.match(await (await get("/account", cookie)).text(), /href="\/accounts\/new"/);
+  assert.equal((await get("/accounts/new", cookie)).status, 200);
+
+  const response = await post("/accounts", { userid: "new_friend", sex: "F" }, cookie);
+  assert.equal(response.status, 200);
+  const created = store.accounts.find((a) => a.userid === "new_friend");
+  assert.ok(created);
+  assert.equal(created.sex, "F");
+  assert.equal(created.groupId, 0);
+  const password = /Password: <code>([^<]+)<\/code>/.exec(await response.text())?.[1] ?? "";
+  assert.equal(created.passwordHash, md5Hex(password));
+});
+
+test("createAccount_ShouldRefuse_WhenGivenTakenOrInvalidUsername", async () => {
+  const { post, signIn, store } = setup();
+  store.accounts[0].groupId = 99;
+  const cookie = await signIn();
+  const taken = await post("/accounts", { userid: "zach", sex: "M" }, cookie);
+  assert.equal(taken.status, 400);
+  assert.match(await taken.text(), /already taken/);
+  const invalid = await post("/accounts", { userid: "no spaces", sex: "M" }, cookie);
+  assert.equal(invalid.status, 400);
+  assert.equal(store.accounts.length, 1);
+});
+
+test("createAccount_ShouldNotExist_WhenSignedInAsPlayer", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  assert.doesNotMatch(await (await get("/account", cookie)).text(), /accounts\/new/);
+  assert.equal((await get("/accounts/new", cookie)).status, 404);
+  assert.equal((await post("/accounts", { userid: "sneaky", sex: "M" }, cookie)).status, 404);
+  assert.equal(store.accounts.length, 1);
+});
+
 test("authCheck_ShouldAllowOnlySignedInPlayers_WhenCaddyAsksBeforeServingDownloads", async () => {
   const { get, signIn } = setup();
   assert.equal((await get("/auth/check")).status, 302);

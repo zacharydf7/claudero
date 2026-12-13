@@ -22,6 +22,13 @@ export function passwordProblem(password: string): string | null {
   return null;
 }
 
+export function useridProblem(userid: string): string | null {
+  return /^[A-Za-z0-9_]{4,23}$/.test(userid) ? null : "Use 4-23 letters, digits or underscores for the username.";
+}
+
+/** The rAthena group of GM accounts; accounts in it or above may create accounts on the portal. */
+export const GM_GROUP = 99;
+
 const PASSWORD_ALPHABET = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 /** A random password without look-alike characters, for new accounts and resets. */

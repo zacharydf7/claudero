@@ -223,9 +223,10 @@ export function issuePage({ issue, comments, files }: IssueWithComments, error: 
   </div>`;
 }
 
-export function accountPage(userid: string, error: string | null, notice: string | null) {
+export function accountPage(userid: string, isGm: boolean, error: string | null, notice: string | null) {
   return html`<div class="card" style="max-width: 420px;">
     <h1>${userid}</h1>
+    ${isGm ? html`<p><a href="/accounts/new">Create a game account</a></p>` : ""}
     <h2>Change password</h2>
     <p class="muted">This is also your game password. Other signed-in browsers will be signed out.</p>
     ${error ? html`<p class="error">${error}</p>` : ""}
@@ -238,6 +239,31 @@ export function accountPage(userid: string, error: string | null, notice: string
       <label for="confirm">New password again</label>
       <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
       <div class="actions"><button type="submit">Change password</button></div>
+    </form>
+  </div>`;
+}
+
+/** The GM page that creates player accounts. After a creation, `created` shows the new password, once. */
+export function newAccountPage(error: string | null, form: { userid?: string; sex?: string } = {},
+  created: { userid: string; password: string } | null = null) {
+  return html`<div class="card" style="max-width: 420px;">
+    <h1>Create a game account</h1>
+    ${created ? html`<p class="notice">Created ${created.userid}.</p>
+      <p>Password: <code>${created.password}</code></p>
+      <p class="muted">Copy it now: it isn't shown again. They can change it after signing in here, by clicking their
+        username at the top.</p>` : ""}
+    ${error ? html`<p class="error">${error}</p>` : ""}
+    <form method="post" action="/accounts">
+      <label for="userid">Username</label>
+      <input id="userid" name="userid" value="${form.userid ?? ""}" autocomplete="off" required>
+      <p class="muted">4-23 letters, digits or underscores. It's used to sign in to the game and this site.</p>
+      <label for="sex">Character gender</label>
+      <select id="sex" name="sex">
+        <option value="M" ${form.sex === "F" ? "" : "selected"}>Male</option>
+        <option value="F" ${form.sex === "F" ? "selected" : ""}>Female</option>
+      </select>
+      <p class="muted">Every character on the account uses it.</p>
+      <div class="actions"><button type="submit">Create account</button></div>
     </form>
   </div>`;
 }

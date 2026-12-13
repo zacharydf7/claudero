@@ -1,6 +1,6 @@
 // Maintenance commands, run inside the portal container (deploy/board.sh wraps them over SSH).
 import { text } from "node:stream/consumers";
-import { generatePassword, md5Hex } from "./auth.ts";
+import { generatePassword, GM_GROUP, md5Hex, useridProblem } from "./auth.ts";
 import { formatDigest, formatIssue } from "./digest.ts";
 import { isStatus, parseNewIssue, STATUSES } from "./issues.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
@@ -94,19 +94,18 @@ async function runAccount(store: MariaDbStore, [command, userid, ...rest]: strin
   switch (command) {
     case "list":
       for (const account of await store.listPlayerAccounts()) {
-        const flags = [account.groupId >= 99 ? "GM" : "", account.state !== 0 ? "blocked" : ""].filter(Boolean);
+        const flags = [account.groupId >= GM_GROUP ? "GM" : "", account.state !== 0 ? "blocked" : ""].filter(Boolean);
         console.log(`${account.accountId}\t${account.userid}\t${account.sex}${flags.length ? `\t${flags.join(", ")}` : ""}`);
       }
       return;
     case "create": {
       const sex = rest[0]?.toUpperCase();
-      if (!userid || !/^[A-Za-z0-9_]{4,23}$/.test(userid)) {
-        throw new UsageError("Use 4-23 letters, digits or underscores for the userid.");
-      }
+      const problem = useridProblem(userid ?? "");
+      if (problem) throw new UsageError(problem);
       if (sex !== "M" && sex !== "F") throw new UsageError("Give the sex as M or F (the game uses it for sprites).");
-      if (await store.findAccountByUserid(userid)) throw new UsageError(`${userid} already exists.`);
       const password = generatePassword();
-      const accountId = await store.createAccount(userid, md5Hex(password), sex, rest.includes("--gm") ? 99 : 0);
+      const accountId = await store.createAccount(userid, md5Hex(password), sex, rest.includes("--gm") ? GM_GROUP : 0);
+      if (accountId === null) throw new UsageError(`${userid} already exists.`);
       console.log(`Created ${userid} (account ${accountId}). Password: ${password}`);
       return;
     }

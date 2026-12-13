@@ -29,7 +29,8 @@ export interface Store {
   findAccountByUserid(userid: string): Promise<Account | null>;
   findAccountById(accountId: number): Promise<Account | null>;
   listPlayerAccounts(): Promise<Account[]>;
-  createAccount(userid: string, passwordHash: string, sex: "M" | "F", groupId: number): Promise<number>;
+  /** The new account's id, or null when the userid is taken. */
+  createAccount(userid: string, passwordHash: string, sex: "M" | "F", groupId: number): Promise<number | null>;
   setPasswordHash(accountId: number, passwordHash: string): Promise<void>;
 
   listIssues(): Promise<Issue[]>;

@@ -147,10 +147,13 @@ export class MariaDbStore implements Store {
     return rows.map(toAccount);
   }
 
-  async createAccount(userid: string, passwordHash: string, sex: "M" | "F", groupId: number): Promise<number> {
+  // One statement, so two requests at once can't both create the userid: login has no unique key on it, and MyISAM
+  // locks the table for the whole statement.
+  async createAccount(userid: string, passwordHash: string, sex: "M" | "F", groupId: number): Promise<number | null> {
     const [result] = await this.pool.execute<mysql.ResultSetHeader>(
-      "INSERT INTO login (userid, user_pass, sex, group_id) VALUES (?, ?, ?, ?)", [userid, passwordHash, sex, groupId]);
-    return result.insertId;
+      `INSERT INTO login (userid, user_pass, sex, group_id) SELECT ?, ?, ?, ? FROM DUAL
+       WHERE NOT EXISTS (SELECT 1 FROM login WHERE userid = ?)`, [userid, passwordHash, sex, groupId, userid]);
+    return result.affectedRows ? result.insertId : null;
   }
 
   async setPasswordHash(accountId: number, passwordHash: string): Promise<void> {
