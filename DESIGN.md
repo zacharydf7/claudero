@@ -867,7 +867,10 @@ to the next, so a new player always knows where to go and never has to look up a
   which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows. A rare monster on each floor
   respawns slowly: the Slagforged Colossus on the first every 20 to 30 minutes and the Magma Matriarch on the second
   every 30 to 50. The Slagforged Colossus strikes with fire, stuns and calls Forge Bulls at half HP; the Magma Matriarch
-  strikes with fire, casts Fire Ball and calls Magma Sprites at half HP. Each has a card of its own.
+  strikes with fire, casts Fire Ball and calls Magma Sprites at half HP. Each has a card of its own. Six uniques drop
+  only there: the Hellfire Horseshoes from the Hellfire Mules, the Bullhorn Lance from the Forge Bulls, the Slagplate
+  Hauberk from the Slag Constructs, the Magmaheart Wand from the Magma Sprites, the Slagforged Bulwark from the
+  Slagforged Colossus and the Serpentfire Bow from the Magma Matriarch.
 - The Pale Throne (levels 84 to 86) has monsters of its own, each with a card. Wailing Matrons strike with shadow and
   silence, Throne Guards strike with undeath and stun, and Grief Shades strike as ghosts and curse. Despairs spawn in
   smaller numbers and drop the Throne's chase card; they strike as ghosts, cast Soul Strike and make their targets see

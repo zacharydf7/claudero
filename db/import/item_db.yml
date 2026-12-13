@@ -18868,6 +18868,207 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61422
+    AegisName: Hellfire_Horseshoes
+    Name: Hellfire Horseshoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61423
+    AegisName: Bullhorn_Lance
+    Name: Bullhorn Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 200
+    Range: 3
+    Slots: 2
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61424
+    AegisName: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61425
+    AegisName: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61426
+    AegisName: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61427
+    AegisName: Serpentfire_Bow
+    Name: Serpentfire Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 2500
+    Weight: 600
+    Attack: 160
+    Range: 5
+    Slots: 4
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bBaseAtk,12;
+      bonus bLongAtkRate,8;
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,40;
+      bonus bAtkRate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -50087,6 +50288,470 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684221
+    AegisName: Hellfire_Horseshoes_S1
+    Original: Hellfire_Horseshoes
+    Name: Hellfire Horseshoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684222
+    AegisName: Hellfire_Horseshoes_S2
+    Original: Hellfire_Horseshoes
+    Name: Hellfire Horseshoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684233
+    AegisName: Bullhorn_Lance_S3
+    Original: Bullhorn_Lance
+    Name: Bullhorn Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 200
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684234
+    AegisName: Bullhorn_Lance_S4
+    Original: Bullhorn_Lance
+    Name: Bullhorn Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 200
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684241
+    AegisName: Slagplate_Hauberk_S1
+    Original: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684242
+    AegisName: Slagplate_Hauberk_S2
+    Original: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684243
+    AegisName: Slagplate_Hauberk_S3
+    Original: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684252
+    AegisName: Magmaheart_Wand_S2
+    Original: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684253
+    AegisName: Magmaheart_Wand_S3
+    Original: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684254
+    AegisName: Magmaheart_Wand_S4
+    Original: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684261
+    AegisName: Slagforged_Bulwark_S1
+    Original: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684262
+    AegisName: Slagforged_Bulwark_S2
+    Original: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684263
+    AegisName: Slagforged_Bulwark_S3
+    Original: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -80568,6 +81233,483 @@ Body:
       bonus bCritical,6; bonus bCritAtkRate,10;
       bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;
       bonus bAtkRate,10; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614221
+    AegisName: Hellfire_Horseshoes_S1_Old
+    AliasName: Hellfire_Horseshoes_S1
+    Original: Hellfire_Horseshoes
+    Name: Hellfire Horseshoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614222
+    AegisName: Hellfire_Horseshoes_S2_Old
+    AliasName: Hellfire_Horseshoes_S2
+    Original: Hellfire_Horseshoes
+    Name: Hellfire Horseshoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bMaxHPrate,5;
+      bonus bMaxHPrate,13; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614233
+    AegisName: Bullhorn_Lance_S3_Old
+    AliasName: Bullhorn_Lance_S3
+    Original: Bullhorn_Lance
+    Name: Bullhorn Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 200
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614234
+    AegisName: Bullhorn_Lance_S4_Old
+    AliasName: Bullhorn_Lance_S4
+    Original: Bullhorn_Lance
+    Name: Bullhorn Lance
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 51000
+    Weight: 1200
+    Attack: 200
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2; bonus bBaseAtk,12;
+      bonus2 bAddEle,Ele_Fire,12;
+      bonus2 bAddEff,Eff_Stun,400;
+      bonus bAtkRate,20; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614241
+    AegisName: Slagplate_Hauberk_S1_Old
+    AliasName: Slagplate_Hauberk_S1
+    Original: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614242
+    AegisName: Slagplate_Hauberk_S2_Old
+    AliasName: Slagplate_Hauberk_S2
+    Original: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614243
+    AegisName: Slagplate_Hauberk_S3_Old
+    AliasName: Slagplate_Hauberk_S3
+    Original: Slagplate_Hauberk
+    Name: Slagplate Hauberk
+    Type: Armor
+    Buy: 65000
+    Weight: 3300
+    Defense: 10
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 82
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus bLongAtkDef,8;
+      bonus bMaxHPrate,19; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614252
+    AegisName: Magmaheart_Wand_S2_Old
+    AliasName: Magmaheart_Wand_S2
+    Original: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614253
+    AegisName: Magmaheart_Wand_S3_Old
+    AliasName: Magmaheart_Wand_S3
+    Original: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614254
+    AegisName: Magmaheart_Wand_S4_Old
+    AliasName: Magmaheart_Wand_S4
+    Original: Magmaheart_Wand
+    Name: Magmaheart Wand
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 81
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bMatkRate,15;
+      bonus bInt,3; bonus bMaxSPrate,5;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bCastrate,-5;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614261
+    AegisName: Slagforged_Bulwark_S1_Old
+    AliasName: Slagforged_Bulwark_S1
+    Original: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614262
+    AegisName: Slagforged_Bulwark_S2_Old
+    AliasName: Slagforged_Bulwark_S2
+    Original: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614263
+    AegisName: Slagforged_Bulwark_S3_Old
+    AliasName: Slagforged_Bulwark_S3
+    Original: Slagforged_Bulwark
+    Name: Slagforged Bulwark
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 6
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Rogue: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 83
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDef,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,4; // Tier bonus
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -18770,6 +18770,8 @@ Body:
       - Item: Hellfire_Mule_Card
         Rate: 1
         StealProtected: true
+      - Item: Hellfire_Horseshoes
+        Rate: 25
   - Id: 31373
     AegisName: A4_FORGE_BULL
     Name: Forge Bull
@@ -18816,6 +18818,8 @@ Body:
       - Item: Forge_Bull_Card
         Rate: 1
         StealProtected: true
+      - Item: Bullhorn_Lance
+        Rate: 25
   - Id: 31374
     AegisName: A4_SLAG_CONSTRUCT
     Name: Slag Construct
@@ -18862,6 +18866,8 @@ Body:
       - Item: Slag_Construct_Card
         Rate: 1
         StealProtected: true
+      - Item: Slagplate_Hauberk
+        Rate: 25
   - Id: 31375
     AegisName: A4_MAGMA_SPRITE
     Name: Magma Sprite
@@ -18908,6 +18914,8 @@ Body:
       - Item: Magma_Sprite_Card
         Rate: 1
         StealProtected: true
+      - Item: Magmaheart_Wand
+        Rate: 25
   - Id: 31376
     AegisName: A4_PYRE_KNIGHT
     Name: Pyre Knight
@@ -20385,6 +20393,8 @@ Body:
       - Item: Slagforged_Colossus_Card
         Rate: 1
         StealProtected: true
+      - Item: Slagforged_Bulwark
+        Rate: 300
   - Id: 31411
     AegisName: A4_MAGMA_MATRIARCH
     Name: Magma Matriarch
@@ -20429,3 +20439,5 @@ Body:
       - Item: Magma_Matriarch_Card
         Rate: 1
         StealProtected: true
+      - Item: Serpentfire_Bow
+        Rate: 300

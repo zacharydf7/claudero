@@ -2227,6 +2227,39 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Damage against Demon and Undead monsters +10%',
          'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_Undead,10;'),
     ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 215}),
+    # The Burning Deep (npc/custom/act4.txt): the Hellfire Mules drop the horseshoes, the Forge Bulls the lance, the
+    # Slag Constructs the hauberk and the Magma Sprites the wand. The Slagforged Colossus drops the bulwark and the
+    # Magma Matriarch the bow.
+    Unique(61422, 'Hellfire Horseshoes', 2405, 80, [], 'They leave little burning prints for a while.', [
+        ('AGI +2, FLEE +6', 'bonus bAgi,2; bonus bFlee,6;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+    ], [(4, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61423, 'Bullhorn Lance', 1460, 81, [], 'Ground from a horn that was still attached at the time.', [
+        ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
+        ('Damage against Fire monsters +12%', 'bonus2 bAddEle,Ele_Fire,12;'),
+        ('Attacks have a 4% chance to Stun the target', 'bonus2 bAddEff,Eff_Stun,400;'),
+    ], [(3, 1, 2), (17, 5, 10), (5, 1, 2)], exclusive=True, stats={'Attack': 200}),
+    Unique(61424, 'Slagplate Hauberk', 2314, 82, [], 'Still warm from the furnace, and it never quite cools.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('Damage taken from ranged physical attacks -8%', 'bonus bLongAtkDef,8;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61425, 'Magmaheart Wand', 1610, 81, [], 'Its core glows brighter the angrier its holder gets.', [
+        ('INT +3, Max SP +5%', 'bonus bInt,3; bonus bMaxSPrate,5;'),
+        ('Fire magic damage +12%', 'bonus2 bMagicAtkEle,Ele_Fire,12;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+    ], [(6, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61426, 'Slagforged Bulwark', 2103, 83, [], 'Hammered out of whatever the Colossus shed.', [
+        ('DEF +3, Max HP +6%', 'bonus bDef,3; bonus bMaxHPrate,6;'),
+        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+    ], [(5, 1, 2), (1, 100, 200), (21, 1, 3)], exclusive=True),
+    Unique(61427, 'Serpentfire Bow', 1705, 84, [], 'The string hisses when it is drawn.', [
+        ('DEX +3, ATK +12', 'bonus bDex,3; bonus bBaseAtk,12;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Attacks have a 4% chance to cast Fire Bolt Lv 3 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",3,40;'),
+    ], [(7, 1, 2), (17, 5, 10), (4, 1, 2)], exclusive=True, stats={'Attack': 160}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
