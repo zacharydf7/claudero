@@ -17,7 +17,7 @@
 
 OnInit:
 	setarray .Hooks$, "F_BestHook", "F_StarKill", "F_HallKill", "F_BountyKill", "F_ActBossKill", "F_A1BowKill",
-		"F_MasteryKill";
+		"F_MasteryKill", "F_ParagonKill";
 	end;
 
 OnNPCKillEvent:

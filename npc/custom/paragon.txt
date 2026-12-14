@@ -1,0 +1,344 @@
+//===== Paragon ==============================================
+//= Power after base level 99 (ENDGAME.md, section 4): Paragon levels, each worth one point on a board of five paths.
+//= A character reaches Paragon at base level 99 on a transcendent second class, or at base 99 and the highest job
+//= level on a class that can't be reborn (F_ParagonReady, as pc_is_paragon in src/map/pc.cpp decides). From then on
+//= the engine banks every point of base EXP in the character variable ParagonXP, and the levels come from it:
+//= level n costs (10 + n)% of the transcendent 98-to-99 requirement. Levels stop at $@ParagonCap for now, while the
+//= XP keeps banking for when the cap rises.
+//=
+//= On top of the engine's XP, the kill hook (F_ParagonKill) settles what each character on the killer's party gained
+//= since the last kill and adds:
+//= - Rested XP: time offline banks one level's worth for every 8 hours, up to three levels' worth (ParagonRested),
+//=   and doubles Paragon XP until it's used up.
+//= - Paragon wake: a character below half the account's highest Paragon level (#ParagonBest) gets 50% more.
+//= Each Paragon level also pays $@ParagonLegacy Legacy XP to the account (legacy.txt).
+//=
+//= The board: five paths of five nodes. Each point in a node adds its step ($@ParagonStep), up to $@ParagonMax points,
+//= and ParagonRank[<node>] holds the points spent. OnPCStatCalcEvent runs without an NPC, so it reads only those
+//= variables and the $@ tables. The bonuses add within their categories (bAtkRate, bMatkRate) and power counts them
+//= like gear (F_Power reads the stats). By deploy/power/weights.py a point is worth about 1.8 power on average, so
+//= 200 points, once the board is that deep, come to about one strong Tier 4 unique; the best points come first, and
+//= the best 50 score about 150 (deploy/test_paragon.py checks both).
+//=
+//= Respec is free five times on a character, then costs Marks: 50, and 25 more for each paid respec that week.
+//============================================================
+
+-	script	Paragon	-1,{
+	end;
+
+OnInit:
+	bindatcmd "paragon", strnpcinfo(3) + "::OnCommand";
+	bindatcmd "setparagon", strnpcinfo(3) + "::OnSetParagon";
+	$@ParagonCap = 50;
+	// Base EXP from 98 to 99 on a transcendent class (db/pre-re/job_exp.yml).
+	$@ParagonBase = 343210000;
+	$@ParagonLegacy = 1000;
+	setarray $@ParagonPath$, "Might", "Sorcery", "Precision", "Bulwark", "Flow";
+	// Five nodes per path, in path order. %d is the node's bonus for the points spent on it.
+	setarray $@ParagonNode$,
+		"STR +%d", "ATK +%d", "Damage against every size +%d%%", "Critical damage +%d%%", "ATK +%d%%",
+		"INT +%d", "MATK +%d", "MATK +%d%%", "Cast time -%d%%", "Magic damage against every race +%d%%",
+		"DEX +%d", "HIT +%d", "Critical +%d", "Ranged damage +%d%%", "ASPD +%d%%",
+		"VIT +%d", "Max HP +%d", "DEF +%d", "MDEF +%d", "Damage taken from every element -%d%%",
+		"Max SP +%d%%", "SP cost -%d%%", "After-cast delay -%d%%", "SP regen +%d%%",
+		"HP from healing items +%d%%";
+	// What each point adds, and how many points each node takes.
+	setarray $@ParagonStep,
+		1, 1, 1, 1, 1,
+		1, 1, 1, 1, 1,
+		1, 1, 1, 1, 1,
+		1, 30, 1, 1, 1,
+		1, 1, 1, 5, 2;
+	setarray $@ParagonMax,
+		1, 20, 2, 10, 2,
+		1, 20, 2, 3, 2,
+		1, 20, 10, 3, 1,
+		1, 20, 1, 2, 2,
+		10, 10, 3, 10, 10;
+	end;
+
+OnCommand:
+	callfunc "F_Paragon";
+	end;
+
+// @setparagon <level>: sets the character's Paragon XP to the start of a level, for testing; for GMs and for test
+// accounts in QA mode (commands.txt).
+OnSetParagon:
+	if (getgroupid() < 99 && !QAMode) {
+		dispbottom "@setparagon is only available in QA mode.";
+		end;
+	}
+	.@lv = atoi(.@atcmd_parameters$[0]);
+	if (.@atcmd_numparameters != 1 || .@lv < 0 || .@lv > $@ParagonCap) {
+		dispbottom "Usage: @setparagon <level, 0 to " + $@ParagonCap + ">";
+		end;
+	}
+	ParagonXP = callfunc("F_ParagonTotal", .@lv);
+	ParagonSeen = ParagonXP;
+	ParagonLv = .@lv;
+	if (.@lv > #ParagonBest)
+		#ParagonBest = .@lv;
+	dispbottom "Paragon level set to " + .@lv + ".";
+	end;
+
+OnPCLoginEvent:
+	// XP banked before the board existed gets no bonuses; after that, ParagonSeen carries over between sessions.
+	if (!ParagonSeen)
+		ParagonSeen = ParagonXP;
+	if (!callfunc("F_ParagonReady")) {
+		ParagonOut = 0;
+		end;
+	}
+	if (ParagonOut) {
+		.@need = callfunc("F_ParagonNeed", ParagonLv + 1);
+		.@away = gettimetick(2) - ParagonOut;
+		.@rested = min(ParagonRested + .@need * .@away / (8 * 3600), 3 * .@need);
+		if (.@rested > ParagonRested) {
+			ParagonRested = .@rested;
+			dispbottom "Rested: your next " + callfunc("F_InsertComma", ParagonRested)
+				+ " Paragon XP from kills counts double.";
+		}
+	}
+	ParagonOut = gettimetick(2);
+	end;
+
+OnPCLogoutEvent:
+	if (callfunc("F_ParagonReady"))
+		ParagonOut = gettimetick(2);
+	end;
+
+OnPCStatCalcEvent:
+	for (.@i = 0; .@i < 25; .@i++) {
+		if (!ParagonRank[.@i])
+			continue;
+		.@v = callfunc("F_ParagonValue", .@i, ParagonRank[.@i]);
+		switch (.@i) {
+		case 0:  bonus bStr, .@v; break;
+		case 1:  bonus bAtk, .@v; break;
+		case 2:  bonus2 bAddSize, Size_All, .@v; break;
+		case 3:  bonus bCritAtkRate, .@v; break;
+		case 4:  bonus bAtkRate, .@v; break;
+		case 5:  bonus bInt, .@v; break;
+		case 6:  bonus bMatk, .@v; break;
+		case 7:  bonus bMatkRate, .@v; break;
+		case 8:  bonus bCastrate, -.@v; break;
+		case 9:  bonus2 bMagicAddRace, RC_All, .@v; break;
+		case 10: bonus bDex, .@v; break;
+		case 11: bonus bHit, .@v; break;
+		case 12: bonus bCritical, .@v; break;
+		case 13: bonus bLongAtkRate, .@v; break;
+		case 14: bonus bAspdRate, .@v; break;
+		case 15: bonus bVit, .@v; break;
+		case 16: bonus bMaxHP, .@v; break;
+		case 17: bonus bDef, .@v; break;
+		case 18: bonus bMdef, .@v; break;
+		case 19: bonus2 bSubEle, Ele_All, .@v; break;
+		case 20: bonus bMaxSPrate, .@v; break;
+		case 21: bonus bUseSPrate, -.@v; break;
+		case 22: bonus bDelayRate, -.@v; break;
+		case 23: bonus bSPrecovRate, .@v; break;
+		case 24: bonus bAddItemHealRate, .@v; break;
+		}
+	}
+	end;
+}
+
+// F_ParagonReady: whether the attached character is at Paragon, as pc_is_paragon in src/map/pc.cpp decides.
+function	script	F_ParagonReady	{
+	if (BaseLevel < 99)
+		return false;
+	switch (eaclass() & EAJ_UPPERMASK) {
+	case EAJ_GUNSLINGER:
+	case EAJ_NINJA:
+		return JobLevel >= 70;
+	case EAJ_SUPER_NOVICE:
+		return JobLevel >= 99;
+	case EAJ_STAR_GLADIATOR:
+	case EAJ_SOUL_LINKER:
+		return JobLevel >= 50;
+	}
+	return (eaclass() & EAJL_UPPER) && (eaclass() & EAJL_2);
+}
+
+// F_ParagonNeed <level>: the Paragon XP from the level before to <level>.
+function	script	F_ParagonNeed	{
+	return $@ParagonBase * (10 + getarg(0)) / 100;
+}
+
+// F_ParagonTotal <level>: the Paragon XP from the start to <level>.
+function	script	F_ParagonTotal	{
+	.@n = getarg(0);
+	return $@ParagonBase * (10 * .@n + .@n * (.@n + 1) / 2) / 100;
+}
+
+// F_ParagonValue <node>, <points>: the node's bonus for <points> spent on it.
+function	script	F_ParagonValue	{
+	return getarg(1) * $@ParagonStep[getarg(0)];
+}
+
+// F_ParagonKill (kill hook): settles each character's Paragon XP, adding the rested and wake bonuses.
+function	script	F_ParagonKill	{
+	.@n = getarg(5);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		callfunc "F_ParagonSettle";
+	}
+	return;
+}
+
+// F_ParagonSettle: adds the bonuses on the attached character's Paragon XP gained since the last settle, then raises
+// its Paragon level.
+function	script	F_ParagonSettle	{
+	.@gain = ParagonXP - ParagonSeen;
+	if (.@gain > 0) {
+		.@rested = min(.@gain, ParagonRested);
+		ParagonRested -= .@rested;
+		.@wake = ParagonLv * 2 < #ParagonBest ? .@gain / 2 : 0;
+		ParagonXP += .@rested + .@wake;
+	}
+	ParagonSeen = ParagonXP;
+	.@lv = ParagonLv;
+	while (.@lv < $@ParagonCap && ParagonXP >= callfunc("F_ParagonTotal", .@lv + 1))
+		.@lv++;
+	if (.@lv == ParagonLv)
+		return;
+	callfunc "F_LegacyAddXP", (.@lv - ParagonLv) * $@ParagonLegacy, "Paragon level " + .@lv;
+	ParagonLv = .@lv;
+	if (.@lv > #ParagonBest)
+		#ParagonBest = .@lv;
+	specialeffect2 EF_ANGEL2;
+	dispbottom "You reached Paragon level " + .@lv + ". Spend your points with @paragon.";
+	if (.@lv % 10 == 0)
+		announce strcharinfo(0) + " reached Paragon level " + .@lv + "!", bc_all, 0xFFD700;
+	return;
+}
+
+// F_Paragon: @paragon. The character's Paragon level and XP, and the board to spend points on.
+function	script	F_Paragon	{
+	if (!callfunc("F_ParagonReady")) {
+		mes "[Paragon]";
+		mes "Paragon starts at base level 99 on a transcendent second class.";
+		mes "Gunslingers, Ninjas, Super Novices, Star Gladiators and Soul Linkers can't be reborn,";
+		mes "so for them it starts at base level 99 and the highest job level.";
+		close;
+	}
+	callfunc "F_ParagonSettle";
+	while (true) {
+		.@spent = 0;
+		for (.@i = 0; .@i < 25; .@i++)
+			.@spent += ParagonRank[.@i];
+		.@free = ParagonLv - .@spent;
+		mes "[Paragon]";
+		mes "Paragon level ^0000FF" + ParagonLv + "^000000 (the highest for now is " + $@ParagonCap + ").";
+		if (ParagonLv < $@ParagonCap)
+			mes "XP: " + callfunc("F_InsertComma", ParagonXP - callfunc("F_ParagonTotal", ParagonLv)) + " of "
+				+ callfunc("F_InsertComma", callfunc("F_ParagonNeed", ParagonLv + 1)) + " toward the next level.";
+		else
+			mes "XP past the highest level, kept for when it rises: "
+				+ callfunc("F_InsertComma", ParagonXP - callfunc("F_ParagonTotal", ParagonLv)) + ".";
+		if (ParagonRested)
+			mes "Rested: the next " + callfunc("F_InsertComma", ParagonRested) + " XP from kills counts double.";
+		if (ParagonLv * 2 < #ParagonBest)
+			mes "Paragon wake: +50% XP until Paragon level " + ((#ParagonBest + 1) / 2)
+				+ ", half your account's highest.";
+		mes "Points to spend: " + .@free + ".";
+		.@menu$ = "";
+		for (.@p = 0; .@p < 5; .@p++) {
+			.@in = 0;
+			for (.@i = .@p * 5; .@i < .@p * 5 + 5; .@i++)
+				.@in += ParagonRank[.@i];
+			.@menu$ += $@ParagonPath$[.@p] + " (" + .@in + " point" + (.@in == 1 ? "" : "s") + "):";
+		}
+		.@pick = select(.@menu$ + "Reset my points:Leave") - 1;
+		if (.@pick == 6)
+			close;
+		if (.@pick == 5) {
+			callfunc "F_ParagonRespec", .@spent;
+			continue;
+		}
+		callfunc "F_ParagonPath", .@pick, .@free;
+	}
+}
+
+// F_ParagonPath <path>, <free points>: the path's nodes; picking one spends a point on it.
+function	script	F_ParagonPath	{
+	.@p = getarg(0);
+	.@free = getarg(1);
+	while (true) {
+		mes "[Paragon]";
+		mes "^0000FF" + $@ParagonPath$[.@p] + "^000000. Points to spend: " + .@free + ".";
+		mes "Each point adds the same amount to its node, up to the limit after the slash.";
+		.@menu$ = "";
+		for (.@i = .@p * 5; .@i < .@p * 5 + 5; .@i++) {
+			.@r = ParagonRank[.@i];
+			if (.@r)
+				.@menu$ += sprintf($@ParagonNode$[.@i], callfunc("F_ParagonValue", .@i, .@r));
+			else
+				.@menu$ += sprintf($@ParagonNode$[.@i], $@ParagonStep[.@i]) + " per point";
+			.@menu$ += " (" + .@r + "/" + $@ParagonMax[.@i] + "):";
+		}
+		.@pick = select(.@menu$ + "Back") - 1;
+		if (.@pick == 5) {
+			clear;
+			return;
+		}
+		.@node = .@p * 5 + .@pick;
+		if (!.@free) {
+			mes "[Paragon]";
+			mes "You have no points to spend. Each Paragon level gives one.";
+			next;
+			continue;
+		}
+		if (ParagonRank[.@node] >= $@ParagonMax[.@node]) {
+			mes "[Paragon]";
+			mes "That node is full.";
+			next;
+			continue;
+		}
+		ParagonRank[.@node]++;
+		.@free--;
+		recalculatestat;
+		clear;
+	}
+}
+
+// F_ParagonRespec <spent points>: gives back every point, free the first five times, then for Marks.
+function	script	F_ParagonRespec	{
+	mes "[Paragon]";
+	if (!getarg(0)) {
+		mes "You haven't spent any points yet.";
+		next;
+		return;
+	}
+	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
+	if (ParagonWeek != .@week) {
+		ParagonWeek = .@week;
+		ParagonPaid = 0;
+	}
+	.@cost = ParagonResets < 5 ? 0 : 50 + 25 * ParagonPaid;
+	if (.@cost)
+		mes "Resetting your points costs " + .@cost + " Marks (you have " + #CASHPOINTS + ").";
+	else
+		mes "Resetting your points is free " + (5 - ParagonResets) + " more time" + (ParagonResets == 4 ? "" : "s")
+			+ ", then it costs Marks.";
+	next;
+	if (select("Reset them:Not now") == 2)
+		return;
+	if (#CASHPOINTS < .@cost) {
+		mes "[Paragon]";
+		mes "You don't have enough Marks.";
+		next;
+		return;
+	}
+	if (.@cost) {
+		#CASHPOINTS -= .@cost;
+		ParagonPaid++;
+	}
+	ParagonResets++;
+	deletearray ParagonRank;
+	recalculatestat;
+	mes "[Paragon]";
+	mes "Your points are back, ready to spend again.";
+	next;
+	return;
+}

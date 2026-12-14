@@ -1124,6 +1124,12 @@ in depth; a few starting points:
   a small bonus from a 10-level cycle (EXP, a stat point, Max HP or SP, Item Find, damage against bosses, movement speed
   or regen, healing received), with a milestone every tenth level; levels past 100 add EXP and Item Find, up to +5%
   each. The Legacy Keeper in each camp and @legacy show it.
+- Paragon (npc/custom/paragon.txt, ENDGAME.md section 4): past base level 99 on a transcendent second class (99 at the
+  highest job level for classes that can't be reborn), base EXP fills Paragon levels instead, up to 50 for now. Each
+  level is a point on a board of five paths (Might, Sorcery, Precision, Bulwark and Flow), five nodes each, where
+  every point adds a fixed step, spent with @paragon. Time offline banks rested XP that doubles Paragon XP from
+  kills, a character below half the account's best Paragon level gets 50% more, and each level pays 1,000 Legacy XP.
+  Resetting the points is free five times, then costs Marks.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (10 for a unique or set item,
   3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for

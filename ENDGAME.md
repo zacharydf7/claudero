@@ -121,7 +121,10 @@ counts, as it already does for class mastery's rank 3. Without that, five classe
   reach the middle of the board quickly, but no character gets points it didn't earn.
 - **Pace.** Measured in hours of normal endgame play rather than raw EXP: about 30 hours to level 50, about 180 to
   150 and about 380 to 200. Each level costs a fixed fraction of the transcendent 98-to-99 requirement, rising with
-  the level. The exact curve is tuned against real clear times.
+  the level. The exact curve is tuned against real clear times. Built (phase 1): level n costs (10 + n)% of the
+  98-to-99 requirement, so 50 levels cost about 17.8 of them, about 30 hours at roughly 400 Act 5 kills an hour.
+  Rested XP and Paragon wake are added in the kill hook from the Paragon XP gained since the last kill
+  (npc/custom/paragon.txt), which keeps the engine change to phase 0's one hook.
 
 ### The board
 
@@ -136,7 +139,11 @@ points deep:
 
 Each point is a small fixed step (+1 to a stat, +1% to a damage type, and so on), applied in OnPCStatCalcEvent the
 way class mastery applies its bonuses. There are 250 points of nodes and at most 200 points to spend, so no
-character takes everything.
+character takes everything. Built (phase 1, levels 1 to 50): each path has five nodes, every point in a node adds
+the same step, and the board holds 167 points for now; it deepens when the cap rises past 50, so it again holds more
+than a character can spend. Flow's bonuses are SP, SP cost, after-cast delay, SP regen and HP from healing items
+(movement speed doesn't add to speed buffs in this engine). Bulwark has damage taken from every element, while race
+reductions and status resistance wait for later.
 
 **Keystones.** Spending 10, 25 and 50 points in a path offers a keystone choice in that path, such as "critical hits
 restore 1% SP" or "your Kyrie Eleison also blocks magic". A character can hold three keystones in all, from any
@@ -166,7 +173,10 @@ at a Paragon level.
 ### Power budget
 
 - **All 200 points** should add about as much attack and defense power as one Tier 4 unique, and never more than a
-  quarter of a pinnacle-ready character's power. The power pipeline (deploy/power) can check that.
+  quarter of a pinnacle-ready character's power. The power pipeline (deploy/power) can check that. Built (phase 1):
+  a point averages about 1.8 power by deploy/power/build.py, so 200 points come to about 360, near the strongest
+  Tier 4 uniques (median 218, highest 411). The best points come first: the best 50 for a weapon or spell build
+  score 150, at most half again their even share; deploy/test_paragon.py checks both.
 - **Bonuses that add.** Paragon bonuses use bonus types that add within their category (bAtkRate, bMatkRate,
   bMaxHPrate) rather than new multiplying layers. Each multiplying layer pushes damage toward the limits in section
   20.
