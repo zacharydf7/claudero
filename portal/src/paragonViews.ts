@@ -5,7 +5,7 @@ import {
   FREE_RESETS, nodeText, paragonLevel, paragonNeed, paragonTotal, resetCost, type ParagonData,
 } from "./paragon.ts";
 import type { OwnParagonCharacter, WebRequest } from "./store.ts";
-import { classIcon, count, powerText, REACHING_PARAGON, time } from "./views.ts";
+import { classIcon, count, FLOURISH, powerText, REACHING_PARAGON, time } from "./views.ts";
 
 /** How many of a character's latest requests its board's log lists. */
 const REQUESTS_SHOWN = 3;
@@ -37,6 +37,9 @@ const STYLE = `
   .paragon-main { container-type: inline-size; position: relative; margin-top: -3.5rem; background: var(--parchment);
     border: 1px solid var(--parchment-edge); border-radius: 12px;
     padding: 1rem; box-shadow: 0 4px 14px rgb(60 40 10 / 12%); }
+  main:has(.paragon-layout)::before { display: none; }
+  .paragon-main::before { content: ""; position: absolute; top: -8px; left: 50%; width: 12px; height: 12px;
+    background: #ffd76a; border: 2px solid var(--parchment); transform: translateX(-50%) rotate(45deg); }
   .paragon h2, .paragon h3 { font-family: var(--serif); font-weight: 400; color: var(--navy); }
   .intro { display: grid; grid-template-columns: 200px minmax(0, 1fr) 300px; gap: 1rem; align-items: center;
     padding: .75rem 1rem; margin-bottom: 1rem; border: 1px solid var(--parchment-edge); border-radius: 10px;
@@ -116,7 +119,8 @@ const STYLE = `
   @media (max-width: 1100px) { .paragon-layout { grid-template-columns: 1fr; }
     .side-nav { flex-direction: row; flex-wrap: wrap; } .side-art { display: none; }
     .page-head.paragon .inner { padding-left: 1rem; } .page-head .art-left { display: none; }
-    .page-head .art-right { opacity: .4; } .paragon-main { margin-top: 0; } }
+    .page-head .art-right { opacity: .4; } .paragon-main { margin-top: 0; }
+    main:has(.paragon-layout)::before { display: block; } .paragon-main::before { display: none; } }
 `;
 
 // The board's buttons send their form in the background, so a click changes the board at once: the node's count,
@@ -358,10 +362,10 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
 export const PARAGON_HEAD = html`<div class="page-head paragon">
   <img class="art-left" src="/static/paragon/head-left.jpg" alt="">
   <img class="art-right" src="/static/paragon/head-right.jpg" alt="">
-  <div class="inner">
-    <h1>Paragon Board</h1>
+  <div class="inner"><div class="head-text">
+    <h1>Paragon Board</h1>${FLOURISH}
     <p>Advance beyond level 99. Earn Paragon XP, unlock gradual bonuses and strengthen all of your characters.</p>
-  </div>
+  </div></div>
 </div>`;
 
 /**

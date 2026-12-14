@@ -187,6 +187,22 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
+test("layout_ShouldListBoardUpdatesAndDownloadUnderMore_WhenSignedIn", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  const body = await (await get("/updates", cookie)).text();
+  const more = body.match(/<details class="drop more">[^]*?<\/details>/)?.[0] ?? "";
+  assert.match(more, /<summary class="here">More<\/summary>/);
+  assert.deepEqual([...more.matchAll(/<a href="([^"]+)"/g)].map((link) => link[1]),
+    ["/board", "/updates", "/download"]);
+  assert.match(more, /<a href="\/updates" aria-current="page">Updates<\/a>/);
+});
+
+test("layout_ShouldLeaveOutTheMoreMenu_WhenSignedOut", async () => {
+  const { get } = setup();
+  assert.doesNotMatch(await (await get("/guide")).text(), /class="drop more"/);
+});
+
 test("login_ShouldSetSessionAndShowHome_WhenGivenCorrectPassword", async () => {
   const { get, signIn, store } = setup();
   store.online = [{ name: "Zeny<Hoarder>", classId: 4010, baseLevel: 99, jobLevel: 70, map: "prontera", power: 2450 },
@@ -447,14 +463,14 @@ test("static_ShouldServeTheSitePicturesForADay_WhenGivenTheirPath", async () => 
 test("layout_ShouldShowTheSectionsHeadingInTheBand_WhenGivenASectionsOwnPage", async () => {
   const { get } = setup();
   const body = await (await get("/guide")).text();
-  assert.match(body, /<div class="page-head"><div class="inner">\s*<h1>Guide<\/h1><p>How the server&#39;s own systems/);
+  assert.match(body, /<div class="page-head">[^]*?<h1>Guide<\/h1><svg class="flourish"[^]*?<\/svg><p>How the/);
   assert.equal(body.match(/<h1/g)?.length, 1);
 });
 
 test("layout_ShouldNameTheSectionInTheBand_WhenGivenAPageWithinIt", async () => {
   const { get } = setup();
   const body = await (await get("/guide/first-steps")).text();
-  assert.match(body, /<p class="band-title">Guide<\/p><\/div><\/div>\s*<main>/);
+  assert.match(body, /<p class="band-title">Guide<\/p><svg class="flourish"[^]*?<\/svg><\/div><\/div><\/div>\s*<main>/);
   assert.match(body, /<h1>First steps<\/h1>/);
 });
 

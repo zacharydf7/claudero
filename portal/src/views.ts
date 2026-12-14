@@ -26,22 +26,30 @@ const STYLE = `
     --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
   @font-face { font-family: "Marcellus"; src: url(/static/fonts/Marcellus-Regular.ttf) format("truetype");
     font-display: swap; }
-  :root { --serif: "Marcellus", Georgia, serif; }
+  :root { --serif: "Marcellus", Georgia, serif; --bar-h: 3.4rem; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, sans-serif; color: var(--text);
     background: linear-gradient(180deg, var(--sky) 0, var(--bg) 420px) no-repeat, var(--bg); }
-  .page-head { position: relative; height: 170px; overflow: hidden; border-bottom: 2px solid var(--gold);
+  .page-head { position: relative; height: calc(190px + var(--bar-h)); overflow: hidden;
+    margin-top: calc(-1px - var(--bar-h)); padding-top: var(--bar-h); border-bottom: 2px solid var(--gold);
     background: linear-gradient(90deg, rgb(12 28 64 / 72%), rgb(12 28 64 / 25%) 55%, transparent),
       url(/static/hero-1916.jpg) 50% 15% / cover; }
   @media (max-width: 960px) { .page-head { background-image: linear-gradient(90deg, rgb(12 28 64 / 72%),
     rgb(12 28 64 / 25%) 55%, transparent), url(/static/hero-960.jpg); } }
   .page-head .inner { position: relative; max-width: 1100px; margin: 0 auto; padding: 2.2rem 1rem 0; }
+  .head-text { display: inline-flex; flex-direction: column; align-items: center; text-align: center; }
+  .flourish { width: 300px; max-width: 100%; height: 16px; margin: .3rem 0 0; fill: none; stroke: #ffd76a;
+    stroke-width: 1.4; stroke-linecap: round; filter: drop-shadow(0 1px 1px rgb(20 40 90 / 85%)); }
+  .flourish .gem, .flourish circle { fill: #ffd76a; }
   .page-head h1, .page-head .band-title { margin: 0; font: 2.6rem/1.1 var(--serif); color: #fff;
     text-shadow: 0 2px 0 #1d2f5e, 0 0 8px rgb(20 40 90 / 70%), 0 0 2px #1d2f5e; }
   .page-head p:not(.band-title) { margin: .5rem 0 0; max-width: 32rem; color: #fff; font-size: 1rem;
     text-shadow: 0 1px 2px rgb(20 40 90 / 90%), 0 0 6px rgb(20 40 90 / 60%); }
   .page-head + main { margin-top: 1.25rem; }
-  @media (max-width: 700px) { .page-head { height: auto; min-height: 120px; padding-bottom: 1.25rem; }
+  .page-head + main::before { content: ""; display: block; width: 12px; height: 12px; margin: calc(-1.25rem - 8px)
+    auto calc(1.25rem - 8px); background: #ffd76a; border: 2px solid var(--bg); transform: rotate(45deg); }
+  @media (max-width: 700px) { .page-head { height: auto; min-height: calc(120px + var(--bar-h));
+    padding-bottom: 1.25rem; }
     .page-head .inner { padding-top: 1.5rem; } .page-head h1, .page-head .band-title { font-size: 2rem; } }
   .banner { position: relative; overflow: hidden; margin-bottom: 1rem; border: 2px solid var(--gold);
     border-radius: 12px; box-shadow: 0 6px 18px rgb(30 50 90 / 25%); background: #1b2c4f; }
@@ -55,12 +63,14 @@ const STYLE = `
   @media (max-width: 700px) { .banner-text { position: static; padding: 1rem 1.25rem; background: #1b2c4f; }
     .banner h1 { font-size: 1.5rem; } }
   a { color: var(--accent); }
-  .topbar { position: sticky; top: 0; z-index: 10; color: #fff;
-    background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom)); border-bottom: 2px solid var(--gold); }
+  .topbar { position: sticky; top: 0; z-index: 10; color: #fff; border-bottom: 1px solid #ffd76a;
+    background: linear-gradient(180deg, rgb(14 28 70 / 82%), rgb(20 42 96 / 70%));
+    backdrop-filter: blur(6px); box-shadow: 0 2px 12px rgb(10 20 50 / 30%); }
+  .topbar:has(#menu-toggle:checked) { background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom)); }
   .topbar a, .topbar button.link { color: #fff; }
   .topbar a.button { background: #ffd76a; color: #2b2410; }
-  .topbar .inner { max-width: 1480px; margin: 0 auto; padding: .4rem 1rem; display: flex; align-items: center;
-    gap: .75rem; flex-wrap: wrap; }
+  .topbar .inner { max-width: 1480px; min-height: var(--bar-h); margin: 0 auto; padding: 0 1rem; display: flex;
+    align-items: center; gap: .75rem; }
   .brand { display: flex; align-items: center; gap: .15rem; color: #fff; text-decoration: none;
     font: italic 1.75rem/1 var(--serif); text-shadow: 0 2px 0 #1d2f5e, 0 0 6px rgb(20 40 90 / 80%); }
   .brand .wing { width: 30px; height: 24px; fill: #fff; stroke: #8fb0e6; stroke-width: 1; }
@@ -68,44 +78,57 @@ const STYLE = `
   .wordmark { position: relative; padding: .35rem .1rem 0; }
   .wordmark .halo { position: absolute; top: -.1rem; left: 50%; width: 1.7rem; transform: translateX(-50%);
     fill: none; stroke: #ffd76a; stroke-width: 2; }
-  .site-nav { display: flex; gap: .1rem; flex-wrap: wrap; margin-right: auto; }
+  .site-nav { display: flex; gap: .1rem; margin-right: auto; }
+  .more-links { display: none; }
   .site-nav a { display: flex; align-items: center; gap: .35rem; color: #fff; text-decoration: none;
     padding: .45rem .55rem; font-weight: 550; border-bottom: 2px solid transparent; }
   .site-nav a:hover { color: #ffd76a; }
   .site-nav a.here { color: #ffd76a; border-bottom-color: #ffd76a; }
   .nav-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8;
     stroke-linecap: round; stroke-linejoin: round; }
-  .site-search { display: flex; }
-  .site-search input { width: 2.3rem; padding: .3rem .3rem .3rem 2rem; color: #fff;
+  .site-search { position: relative; width: 2.3rem; height: 2rem; }
+  .site-search input { position: absolute; top: 0; right: 0; height: 100%; width: 2.3rem;
+    padding: .3rem .3rem .3rem 2rem; color: #fff;
     border-color: rgb(255 255 255 / 35%);
     background: rgb(0 0 0 / 18%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' \
 fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath \
 d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2s; }
-  .site-search input:focus { width: 12rem; }
+  .site-search input:focus { width: 12rem; background-color: #1b2f66; }
   .site-search input::placeholder { color: transparent; }
   .site-search input:focus::placeholder { color: rgb(255 255 255 / 85%); }
-  @media (max-width: 1460px) { .nav-icon { display: none; } }
+  @media (max-width: 1400px) { .nav-icon { display: none; } }
   .who { display: flex; align-items: center; gap: .75rem; }
   .who form { margin: 0; }
-  details.account { position: relative; }
-  details.account summary { list-style: none; cursor: pointer; padding: .3rem .75rem; border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 45%); background: rgb(0 0 0 / 16%); font-weight: 600; }
-  details.account summary::-webkit-details-marker { display: none; }
-  details.account summary::after { content: " ▾"; }
-  details.account .menu { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 11; min-width: 10rem;
+  details.drop { position: relative; }
+  details.drop summary { list-style: none; cursor: pointer; white-space: nowrap; }
+  details.drop summary::-webkit-details-marker { display: none; }
+  details.drop summary::after { content: " ▾"; }
+  details.account summary { padding: .3rem .75rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / 45%);
+    background: rgb(0 0 0 / 16%); font-weight: 600; }
+  details.account .name { display: inline-block; max-width: 10rem; overflow: hidden; text-overflow: ellipsis;
+    vertical-align: bottom; }
+  details.more summary { padding: .45rem .55rem; font-weight: 550; border-bottom: 2px solid transparent; }
+  details.more summary:hover { color: #ffd76a; }
+  details.more summary.here { color: #ffd76a; border-bottom-color: #ffd76a; }
+  details.drop .menu { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 11; min-width: 10rem;
     display: flex; flex-direction: column; gap: .5rem; padding: .75rem 1rem; border-radius: 8px;
     background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 18px rgb(20 30 60 / 25%); }
-  details.account .menu a, details.account .menu button.link { color: var(--accent); }
+  details.drop .menu a, details.drop .menu button.link { color: var(--accent); }
   #menu-toggle, .menu-button { display: none; }
   #menu-toggle:focus-visible + .menu-button { outline: 2px solid #ffd76a; outline-offset: 2px; }
-  @media (max-width: 1240px) {
-    #menu-toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }
+  @media (max-width: 1220px) {
+    #menu-toggle { display: block; position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0;
+      pointer-events: none; }
     .menu-button { display: inline-block; margin-left: auto; cursor: pointer; padding: .3rem .6rem;
       border: 1px solid rgb(255 255 255 / 40%); border-radius: 6px; font-weight: 600; }
+    .topbar .inner { flex-wrap: wrap; }
     .site-nav, .site-search, .who { display: none; width: 100%; }
+    .more-links { display: contents; }
+    .more-nav { display: none; }
     #menu-toggle:checked ~ .site-nav { display: flex; flex-direction: column; }
     #menu-toggle:checked ~ .site-search, #menu-toggle:checked ~ .who { display: flex; }
-    .site-search input, .site-search input:focus { flex: 1; width: auto; }
+    .site-search { height: auto; }
+    .site-search input, .site-search input:focus { position: static; flex: 1; width: auto; }
     .site-search input::placeholder { color: rgb(255 255 255 / 85%); }
     .site-nav .nav-icon { display: block; }
   }
@@ -238,7 +261,8 @@ function kindPill(kind: Kind) {
  * The site's sections, in the order the top bar lists them; `signedIn` ones show only to a signed-in player. `icon`
  * is a 24-unit outline path. A section's own page shows `heading` (or its label) and `about` in its header band.
  */
-const NAV: { href: string; label: string; signedIn: boolean; icon: string; heading?: string; about?: string }[] = [
+const NAV: { href: string; label: string; signedIn: boolean; icon: string; heading?: string; about?: string;
+  more?: boolean }[] = [
   { href: "/", label: "Home", signedIn: false, icon: "M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" },
   { href: "/hunt", label: "Hunt", signedIn: false, heading: "Hunt planner",
     about: "Look up a unique, set piece or card and see where to hunt for it.",
@@ -261,13 +285,13 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/records", label: "Ranking", signedIn: true,
     about: "The highest Paragon levels and the best Waystone clears on the server.",
     icon: "M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H3c0 3 2 5 4 5m10-5h4c0 3-2 5-4 5M12 14v4m-4 3h8l-1-3H9l-1 3Z" },
-  { href: "/board", label: "Board", signedIn: true, heading: "Bugs and requests",
+  { href: "/board", label: "Board", signedIn: true, more: true, heading: "Bugs and requests",
     about: "Report a bug or ask for a change, and follow it until it's done.",
     icon: "M9 3h6v3H9V3Zm-3 1.5H5v16.5h14V4.5h-1M8 11h8M8 15h6" },
-  { href: "/updates", label: "Updates", signedIn: true,
+  { href: "/updates", label: "Updates", signedIn: true, more: true,
     about: "What's been released, what's being worked on and what's next.",
     icon: "M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8Zm4 11a2 2 0 0 0 4 0" },
-  { href: "/download", label: "Download", signedIn: true,
+  { href: "/download", label: "Download", signedIn: true, more: true,
     about: "The game client and its launcher, with steps to install them and fix common problems.",
     icon: "M12 3v12m-5-5 5 5 5-5M4 19h16" },
 ];
@@ -278,10 +302,15 @@ const wing = (right: boolean) => html`<svg class="wing${right ? " right" : ""}" 
 
 /** A header band over the site's banner art: the page's heading and, under it, a line about the page. */
 function pageHead(heading: string, about = "") {
-  return html`<div class="page-head"><div class="inner">
-    <h1>${heading}</h1>${about ? html`<p>${about}</p>` : ""}
-  </div></div>`;
+  return html`<div class="page-head"><div class="inner"><div class="head-text">
+    <h1>${heading}</h1>${FLOURISH}${about ? html`<p>${about}</p>` : ""}
+  </div></div></div>`;
 }
+
+/** The gold flourish under a header band's title: a line out to a curl on each side, with a gem in the middle. */
+export const FLOURISH = html`<svg class="flourish" viewBox="0 0 300 16" aria-hidden="true"><path
+  d="M139 8H40c-9 0-15-3-15-5.5 0-2 2.5-2.8 4.5-1.6M161 8h99c9 0 15-3 15-5.5 0-2-2.5-2.8-4.5-1.6"/><path class="gem"
+  d="m150 2.5 5.5 5.5-5.5 5.5-5.5-5.5Z"/><circle cx="131" cy="8" r="1.6"/><circle cx="169" cy="8" r="1.6"/></svg>`;
 
 /**
  * The page around `content`. `path` marks the section the page belongs to in the top bar and picks the header
@@ -301,7 +330,12 @@ export function layout(serverName: string, title: string, userid: string | null,
   const band = path === "/" ? ""
     : own ? pageHead(own.heading ?? own.label, own.about)
     : html`<div class="page-head"><div class="inner">${within
-      ? html`<p class="band-title">${within.label}</p>` : ""}</div></div>`;
+      ? html`<div class="head-text"><p class="band-title">${within.label}</p>${FLOURISH}</div>` : ""}</div></div>`;
+  const shown = NAV.filter((item) => userid || !item.signedIn);
+  const more = shown.filter((item) => item.more);
+  const link = (item: (typeof NAV)[number]) => html`<a href="${item.href}"${here(item.href)
+    ? raw(' class="here" aria-current="page"') : ""}><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="${item.icon}"/></svg>${item.label}</a>`;
   return html`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -318,17 +352,21 @@ export function layout(serverName: string, title: string, userid: string | null,
     <input type="checkbox" id="menu-toggle">
     <label class="menu-button" for="menu-toggle">Menu</label>
     <nav class="site-nav" aria-label="Site">
-      ${NAV.filter((item) => userid || !item.signedIn).map((item) =>
-        html`<a href="${item.href}"${here(item.href) ? raw(' class="here" aria-current="page"') : ""}><svg
-          class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${item.icon}"/></svg>${item.label}</a>`)}
+      ${shown.filter((item) => !item.more).map(link)}
+      ${more.length ? html`<span class="more-links">${more.map(link)}</span>` : ""}
     </nav>
     <form class="site-search" method="get" action="/database" role="search">
       <input name="q" placeholder="Search items" aria-label="Search the database's items">
     </form>
     <div class="who">
+      ${more.length ? html`<nav class="more-nav" aria-label="More"><details class="drop more">
+          <summary${more.some((item) => here(item.href)) ? raw(' class="here"') : ""}>More</summary>
+          <div class="menu">${more.map((item) => html`<a href="${item.href}"${here(item.href)
+            ? raw(' aria-current="page"') : ""}>${item.label}</a>`)}</div>
+        </details></nav>` : ""}
       ${userid
-        ? html`<details class="account">
-            <summary>${userid}</summary>
+        ? html`<details class="drop account">
+            <summary><span class="name" title="${userid}">${userid}</span></summary>
             <div class="menu">
               <a href="/account">Account</a>
               <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>
