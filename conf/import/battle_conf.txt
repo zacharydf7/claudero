@@ -73,6 +73,13 @@ elite_minion_drop_rate: 150
 elite_extra_modifier_chance: 2500
 elite_modifier_reward_rate: 50
 elite_possessed_mob: 31102
+// While a character of an account that made the area Devoted in the bestiary is on the map (#99), elites there come
+// twice as often (three times and with at least two modifiers where it's Exalted), and its rare spawns (as the
+// bestiary marks them) return in half the time.
+devoted_elite_rate: 200
+exalted_elite_rate: 300
+exalted_elite_modifiers: 2
+devoted_rare_respawn_rate: 50
 
 // --- Parties ---
 // Each member of an even-share party gets 105% of a kill's experience, rather than a split. Each member on the map

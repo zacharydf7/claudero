@@ -664,6 +664,10 @@ struct Battle_Config
 	int32 elite_extra_modifier_chance;
 	int32 elite_modifier_reward_rate;
 	int32 elite_possessed_mob;
+	int32 devoted_elite_rate;
+	int32 exalted_elite_rate;
+	int32 exalted_elite_modifiers;
+	int32 devoted_rare_respawn_rate;
 	int32 party_share_each_rate;
 	int32 personal_loot_time;
 	int32 monster_hp_bars_info;

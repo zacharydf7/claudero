@@ -1059,6 +1059,28 @@ TIMER_FUNC(mob_delayspawn){
 	return 0;
 }
 
+/// The highest Devoted (1) or Exalted (2) mark among the accounts with a character on the map, for its own area (#99:
+/// npc/custom/bestiary.txt sets #BestDevoted_<map>), or 0.
+static int32 mob_map_devotion(int16 m)
+{
+	const struct map_data* mapdata = map_getmapdata(m);
+
+	if (mapdata == nullptr || mapdata->users == 0)
+		return 0;
+
+	const int32 reg = add_str((std::string("#BestDevoted_") + mapdata->name).c_str());
+	int32 devotion = 0;
+	s_mapiterator* iter = mapit_getallusers();
+
+	for (map_session_data* sd = (map_session_data*)mapit_first(iter); mapit_exists(iter);
+		sd = (map_session_data*)mapit_next(iter)) {
+		if (sd->m == m)
+			devotion = max(devotion, static_cast<int32>(pc_readaccountreg(sd, reg)));
+	}
+	mapit_free(iter);
+	return devotion;
+}
+
 /*==========================================
  * spawn timing calculation
  *------------------------------------------*/
@@ -1089,6 +1111,11 @@ int32 mob_setdelayspawn(mob_data *md)
 	} else if (battle_config.mob_spawn_delay != 100) {	//Normal mobs
 		spawntime = spawntime/100*battle_config.mob_spawn_delay;
 	}
+
+	// A rare spawn (the bestiary's $@BestRare) comes back sooner while a Devoted account is on its map (#99)
+	if (battle_config.devoted_rare_respawn_rate != 100
+		&& mapreg_readreg(reference_uid(add_str("$@BestRare"), md->spawn->id)) != 0 && mob_map_devotion(md->spawn->m) > 0)
+		spawntime = spawntime / 100 * battle_config.devoted_rare_respawn_rate;
 
 	spawntime = u32max(1000, spawntime); //Monsters should never respawn faster than 1 second
 
@@ -1136,8 +1163,16 @@ static void mob_roll_elite(mob_data& md)
 	md.special_state.size = md.spawn->state.size;
 	memcpy(md.name, md.spawn->name, NAME_LENGTH);
 
-	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0
-		|| !rnd_chance(battle_config.elite_chance, 10000))
+	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0)
+		return;
+
+	// More elites, and Exalted ones with more modifiers, while an account that made the area Devoted is there (#99)
+	const int32 devotion = mob_map_devotion(md.m);
+	const int32 rate = devotion == 2 ? battle_config.exalted_elite_rate : devotion == 1 ? battle_config.devoted_elite_rate
+		: 100;
+	const int32 least_mods = devotion == 2 ? battle_config.exalted_elite_modifiers : 1;
+
+	if (!rnd_chance(battle_config.elite_chance * rate / 100, 10000))
 		return;
 
 	md.elite = MOBELITE_LEADER;
@@ -1167,7 +1202,8 @@ static void mob_roll_elite(mob_data& md)
 
 		md.elite_mods |= mod.flag;
 		names[count++] = mod.name;
-	} while (count - first_random < ELITE_MAX_MODIFIERS && rnd_chance(battle_config.elite_extra_modifier_chance, 10000));
+	} while (count - first_random < ELITE_MAX_MODIFIERS
+		&& (count - first_random < least_mods || rnd_chance(battle_config.elite_extra_modifier_chance, 10000)));
 
 	// Names it after as many of its modifiers as fit, then, when Possessed leaves no room, as many of its random ones as
 	// fit, or "Elite <name>" when none does

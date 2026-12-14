@@ -1295,6 +1295,8 @@ in depth; a few starting points:
   250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters. An act
   area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV, and Exalted
   once its bosses and rare spawns are too, on areas that have any (#99). A Devoted area's hunting streak goes up to 25%.
+  While a character of the account is on its map, its elites come twice as often (three times, with at least two
+  modifiers, where it's Exalted) and its rare spawns return in half the time.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written

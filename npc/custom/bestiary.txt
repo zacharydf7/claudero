@@ -11,7 +11,9 @@
 //= monster of an act's area mastered. Every 50 monsters mastered give +1% damage against all monsters.
 //= An act area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV,
 //= and Exalted once its bosses and rare spawns are too, on areas that have any (#99, F_BestDevotion; #BestDevoted_<map>
-//= is 1 or 2). A Devoted area raises the hunting streak's cap there (stars.txt).
+//= is 1 or 2). A Devoted area raises the hunting streak's cap there (stars.txt). While a character of the account is
+//= on its map, its elites come twice as often, three times with at least two modifiers where it's Exalted, and its
+//= rare spawns return in half the time (mob.cpp, with the rates in the battle config).
 //=
 //= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
 //= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
