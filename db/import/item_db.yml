@@ -21057,7 +21057,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -21081,7 +21081,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -21090,6 +21090,81 @@ Body:
       bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
       bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
       autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61467
+    AegisName: Deepdelvers_Lamp
+    Name: Deepdelver's Lamp
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 116
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61468
+    AegisName: Seamfinder_Ring
+    Name: Seamfinder Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+      bonus bCritical,5;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61469
+    AegisName: Cave_In_Shroud
+    Name: Cave-In Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -55191,7 +55266,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -55217,7 +55292,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -55243,7 +55318,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -55270,7 +55345,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -55279,6 +55354,168 @@ Body:
       bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
       bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
       autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684671
+    AegisName: Deepdelvers_Lamp_S1
+    Original: Deepdelvers_Lamp
+    Name: Deepdelver's Lamp
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 116
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684672
+    AegisName: Deepdelvers_Lamp_S2
+    Original: Deepdelvers_Lamp
+    Name: Deepdelver's Lamp
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 116
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684681
+    AegisName: Seamfinder_Ring_S1
+    Original: Seamfinder_Ring
+    Name: Seamfinder Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+      bonus bCritical,5;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684682
+    AegisName: Seamfinder_Ring_S2
+    Original: Seamfinder_Ring
+    Name: Seamfinder Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+      bonus bCritical,5;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684691
+    AegisName: Cave_In_Shroud_S1
+    Original: Cave_In_Shroud
+    Name: Cave-In Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,9;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684692
+    AegisName: Cave_In_Shroud_S2
+    Original: Cave_In_Shroud
+    Name: Cave-In Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -88668,7 +88905,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -88695,7 +88932,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -88722,7 +88959,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -88750,7 +88987,7 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    EquipLevelMin: 26
+    EquipLevelMin: 25
     Flags:
       DropEffect: RED_PILLAR
     Script: |
@@ -88759,6 +88996,174 @@ Body:
       bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
       bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
       autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614671
+    AegisName: Deepdelvers_Lamp_S1_Old
+    AliasName: Deepdelvers_Lamp_S1
+    Original: Deepdelvers_Lamp
+    Name: Deepdelver's Lamp
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 116
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614672
+    AegisName: Deepdelvers_Lamp_S2_Old
+    AliasName: Deepdelvers_Lamp_S2
+    Original: Deepdelvers_Lamp
+    Name: Deepdelver's Lamp
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 6
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 116
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDef,2;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bResEff,Eff_Stun,3000;
+      bonus bMaxHPrate,12;
+      autobonus2 "{ bonus bDef,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614681
+    AegisName: Seamfinder_Ring_S1_Old
+    AliasName: Seamfinder_Ring_S1
+    Original: Seamfinder_Ring
+    Name: Seamfinder Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+      bonus bCritical,5;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614682
+    AegisName: Seamfinder_Ring_S2_Old
+    AliasName: Seamfinder_Ring_S2
+    Original: Seamfinder_Ring
+    Name: Seamfinder Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bDex,2; bonus bLuk,2;
+      bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+      bonus bCritical,5;
+      bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614691
+    AegisName: Cave_In_Shroud_S1_Old
+    AliasName: Cave_In_Shroud_S1
+    Original: Cave_In_Shroud
+    Name: Cave-In Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,9;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614692
+    AegisName: Cave_In_Shroud_S2_Old
+    AliasName: Cave_In_Shroud_S2
+    Original: Cave_In_Shroud
+    Name: Cave-In Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,6;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubRace,RC_Undead,10;
+      bonus bMaxHPrate,9;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

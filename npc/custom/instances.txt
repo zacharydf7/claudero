@@ -908,8 +908,8 @@ OnInstanceInit:
 	// Room for the most the chest can give at once: the heaviest unique, two of the heaviest gear it could roll (a draw
 	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2). A
 	// charged share needs a third piece of gear (the cache, of the top tier) and room for its doubled draws and the
-	// cache's shards. A Venture's first clear on the account (ventures.txt) adds a piece of gear and its gift, and a
-	// Venture that pays a haul of its own ('Payout$) adds the haul.
+	// cache's shards. A Venture's first clear on the account (ventures.txt) adds one of its uniques and its gift, and
+	// a Venture that pays a haul of its own ('Payout$) adds the haul.
 	.@m = 1 + 2 * .@fortune;
 	.@first = 'Venture && !getd("#Ven" + 'Venture + "Clears");
 	.@heavy = callfunc("F_SideGear", 0, true);
@@ -920,8 +920,12 @@ OnInstanceInit:
 	}
 	setarray .@id, callfunc("F_QuestRoom", true), .@heavy, 'RewardPotion, 60006, 60001, 60002, 60003, 60004, 60005,
 		60007, 60008, 60186, .@lower, .@stone, 60056, 60022, 60023, 60024;
-	setarray .@amount, 1, 2 + .@fortune + .@first, ('Tier <= 2) ? 12 : 1, 40, 20 * .@m, (4 * 'Tier + 4) * .@m,
+	setarray .@amount, 1 + .@first, 2 + .@fortune, ('Tier <= 2) ? 12 : 1, 40, 20 * .@m, (4 * 'Tier + 4) * .@m,
 		5 * .@m, 5 * .@m, 5 * .@m, 4 * .@m, 5 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m;
+	if (.@first) {
+		.@id[getarraysize(.@id)] = 'FirstGift;
+		.@amount[getarraysize(.@amount)] = 1;
+	}
 	if ('Payout$ != "")
 		callfunc 'Payout$, .@id, .@amount;
 	if (!checkweight2(.@id, .@amount) || !callfunc("F_WayRoom", .@m)) {

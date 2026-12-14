@@ -21,7 +21,7 @@
 // F_VenSetup <venture>: defines a Venture's run in its instance variables, like F_DeepSetup does for the acts (see
 // there for the variables they share). 'Goal$ and 'Brief$ hold each stage's text, by the stage's place in 'Stages$,
 // and 'Scene$ names the function that plays before each stage in a story run ("" for none). 'FirstGift is the item an
-// account gets on its first clear.
+// account gets on its first clear, along with one of 'Uniques, the uniques that drop only in the Venture.
 function	script	F_VenSetup	{
 	'Venture = getarg(0);
 	switch ('Venture) {
@@ -80,6 +80,7 @@ function	script	F_VenSetup	{
 		'RewardZeny = 3000;
 		'RewardPotion = 60011;	// Medium Health Potion
 		'FirstGift = 9001;	// Poring Egg
+		setarray 'Uniques, 61465, 61466;
 		break;
 	case 2:
 		// The Forgotten Mines (Act 4, levels 76 to 84): a mine below Lanternhold that caved in years ago, with its
@@ -131,6 +132,7 @@ function	script	F_VenSetup	{
 		'RewardZeny = 20000;
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 617;	// Old Violet Box
+		setarray 'Uniques, 61467, 61468, 61469;
 		'Payout$ = "F_MinePayout";
 		break;
 	}
@@ -195,7 +197,7 @@ function	script	F_VenAlive	{
 }
 
 // F_VenRecord <first>: counts the attached player's clear for their account, keeps its best time and, on <first>
-// (the account's first clear), gives the Venture's gift and a better piece of gear. A run that ended early ('Partial,
+// (the account's first clear), gives the Venture's gift and one of its uniques. A run that ended early ('Partial,
 // such as leaving the Mines before the bottom) sets no best time. The chest calls it.
 function	script	F_VenRecord	{
 	.@key$ = "#Ven" + 'Venture;
@@ -213,7 +215,7 @@ function	script	F_VenRecord	{
 	if (getarg(0)) {
 		mes "^0000FFFirst clear:^000000 a gift for your account's first win here.";
 		getitem 'FirstGift, 1;
-		callfunc "F_SideGear", 2;
+		callfunc "F_GetUnique", 'Uniques[rand(getarraysize('Uniques))];
 	}
 	.@had = getd(.@key$ + "Stars");
 	.@got = .@had | 1 | ('StarSecret << 1) | ('StarBonus << 2) | ('StarChallenge << 4);

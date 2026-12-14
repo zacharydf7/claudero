@@ -42623,6 +42623,75 @@
    ]
   },
   {
+   "id": 61467,
+   "name": "Deepdelver's Lamp",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Mine Tyrant",
+     "level": 85,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_mines",
+       "name": "the Forgotten Mines",
+       "act": 4,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61468,
+   "name": "Seamfinder Ring",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Mine Tyrant",
+     "level": 85,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_mines",
+       "name": "the Forgotten Mines",
+       "act": 4,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61469,
+   "name": "Cave-In Shroud",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Mine Tyrant",
+     "level": 85,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_mines",
+       "name": "the Forgotten Mines",
+       "act": 4,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

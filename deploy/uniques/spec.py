@@ -5,7 +5,8 @@ Each Unique has:
 - id: from 61104 up, after the hand-written uniques, skipping 61354 (the hand-written Twinfang Charm);
 - name, and base: the official item whose stats, sprite, jobs and own bonuses it keeps;
 - level: the lowest monster level that drops it, which is also its level requirement. A skill's unique drops from
-  around the level the skill can be learned;
+  around the level the skill can be learned. A Venture's uniques take the top of its level band instead, so the one
+  its first clear gives can be worn at once;
 - skills: the skills it builds around, for UNIQUES.md;
 - flavor: one line of text under its name;
 - effects: (description line, item script line) pairs, either of which can be None. In a script line, EVENT calls
@@ -3356,7 +3357,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus "{ bonus bStr,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 225}),
     # The Poring King's Feast (npc/custom/ventures.txt): the Poring King drops the signet and the brooch.
-    Unique(61465, "Poring King's Signet", 2601, 26, [], 'Sticky, warm, and it smells faintly of apples.', [
+    Unique(61465, "Poring King's Signet", 2601, 25, [], 'Sticky, warm, and it smells faintly of apples.', [
         ('VIT +1, Max HP +5%', 'bonus bVit,1; bonus bMaxHPrate,5;'),
         ('HP recovered from healing items +20%', 'bonus bAddItemHealRate,20;'),
         ('Attacks have an 8% chance to split off a Poring Kinglet that fights for you for 15 seconds (up to 2)',
@@ -3365,7 +3366,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(5, 5, 10), (1, 150, 300), (11, 20, 40)],
         event='callfunc "F_UniqueSummon", "@kinglets", 2, 31432, 15000;',
         kill='if (rand(100) < 10)\n\tpercentheal 3, 0;', exclusive=True),
-    Unique(61466, 'Clutch-Shell Brooch', 2605, 26, [], 'A piece of Poring eggshell, still a little gooey.', [
+    Unique(61466, 'Clutch-Shell Brooch', 2605, 25, [], 'A piece of Poring eggshell, still a little gooey.', [
         ('AGI +1, FLEE +5', 'bonus bAgi,1; bonus bFlee,5;'),
         ('Damage taken from Water and Poison attacks -10%',
          'bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;'),
@@ -3374,6 +3375,34 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; '
          '}";'),
     ], [(4, 5, 10), (1, 150, 300), (22, 4, 7)], exclusive=True),
+    # The Forgotten Mines (npc/custom/ventures.txt): the Mine Tyrant drops the lamp, the ring and the shroud.
+    Unique(61467, "Deepdelver's Lamp", 2220, 84, [], 'It still burns, and nobody remembers lighting it.', [
+        ('VIT +2, DEF +2', 'bonus bVit,2; bonus bDef,2;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Resistance to Stun +30%', 'bonus2 bResEff,Eff_Stun,3000;'),
+        ('Max HP +12%', 'bonus bMaxHPrate,12;'),
+        ("When hit, 8% chance to dig in for 5 seconds: DEF +15, and you can't be knocked back",
+         'autobonus2 "{ bonus bDef,15; bonus bNoKnockback; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_STEELBODY; }";'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True, look=5031),
+    Unique(61468, 'Seamfinder Ring', 2601, 84, [], 'Tap it on the rock, and it rings truer where the ore runs.', [
+        ('DEX +2, LUK +2', 'bonus bDex,2; bonus bLuk,2;'),
+        ('Damage against Formless monsters +10%',
+         'bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ("Attacks have a 10% chance to strike a seam, casting Heaven's Drive Lv 5 on the target",
+         'bonus3 bAutoSpell,"WZ_HEAVENDRIVE",5,100;'),
+    ], [(8, 12, 24), (22, 30, 60), (21, 10, 16)], exclusive=True),
+    Unique(61469, 'Cave-In Shroud', 2503, 84, [], 'Still gray with the dust of the last collapse.', [
+        ('AGI +2, FLEE +6', 'bonus bAgi,2; bonus bFlee,6;'),
+        ('Damage taken from Earth attacks -10%', 'bonus2 bSubEle,Ele_Earth,10;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ('Max HP +9%', 'bonus bMaxHPrate,9;'),
+        ('Kills have a 15% chance to bring the ceiling down, casting Earth Spike Lv 5 on up to 3 monsters nearby',
+         None),
+    ], [(4, 12, 24), (22, 30, 60), (21, 10, 16)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 3, killedgid;',
+        exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

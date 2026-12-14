@@ -408,7 +408,7 @@ playable on its own.
 **Built so far:** the stage sequencer, scenes between stages, Story and Adventure, the Packs and Nests objectives,
 records (clears and best time per account) and the Poring King's Feast at its own levels (npc/custom/ventures.txt).
 It differs from section 10 for now: whoever begins can skip the story, there's no replay option or ending scene yet,
-and the first clear gives the Venture's gift (the Feast's Poring Egg) and a piece of gear until its uniques exist.
+and the first clear gives the Venture's gift (the Feast's Poring Egg) and one of its uniques, picked at random.
 Stars are in for every star but the Empowered one: the Feast's secret is the Apple Thief in a crate on the west
 road, its optional objective is smashing every clutch within three minutes, and its challenge is beating the King
 before he eats a kinglet. Each star gives 300 Legacy XP once; mastery's title, trophy and cosmetic wait for
@@ -426,8 +426,10 @@ half the haul. The haul pays out at the chest: a Tempering Stone of the act for 
 crystal, and a piece of gear with three bonuses for every three relics, besides the act's chest, whose experience and
 zeny grow with each level. Leaving before the bottom, or a collapse, still counts as a clear but sets no best time. Its
 stars: the secret is Old Brann's lamp in the west tunnels (every vein after it is worth one more), the optional
-objective is beating the Tyrant, and the challenge is beating him with no drill ever jammed. Its uniques and the
-Empowered versions come next.
+objective is beating the Tyrant, and the challenge is beating him with no drill ever jammed. The Tyrant drops its three
+uniques, 8% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
+(attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike). The Empowered
+versions come next.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

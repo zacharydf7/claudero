@@ -582,6 +582,11 @@ OnNPCKillEvent:
 		if (rand(100) < 10)
 			percentheal 3, 0;
 	}
+	// Cave-In Shroud
+	if (isequipped(61469)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 3, killedgid;
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1302,6 +1307,9 @@ OnInit:
 	.Rolls$[61464] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61465] = "5 5 10 1 150 300 11 20 40";
 	.Rolls$[61466] = "4 5 10 1 150 300 22 4 7";
+	.Rolls$[61467] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61468] = "8 12 24 22 30 60 21 10 16";
+	.Rolls$[61469] = "4 12 24 22 30 60 21 10 16";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";

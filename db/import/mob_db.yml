@@ -21668,3 +21668,9 @@ Body:
         Rate: 1000
       - Item: Old_Blue_Box
         Rate: 3000
+      - Item: Deepdelvers_Lamp
+        Rate: 800
+      - Item: Seamfinder_Ring
+        Rate: 800
+      - Item: Cave_In_Shroud
+        Rate: 800

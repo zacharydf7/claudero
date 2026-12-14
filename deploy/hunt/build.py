@@ -56,7 +56,7 @@ GAME_MONSTERS = 3
 # Hill Wolves' bow, F_A1BowKill in act1.txt), or what to do and where (the Woods Hermit, haunted_woods.txt).
 SCRIPT_DROPS = {61177: (31153, 30, 'a1_fild03')}
 # A monster, its instance's map and the instance's name (the Poring King, npc/custom/ventures.txt).
-INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast")}
+INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_mines', 'the Forgotten Mines')}
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
                      " materials", 'a1_fild04')
            for item_id in (61216, 61217, 61218, 61219)}
