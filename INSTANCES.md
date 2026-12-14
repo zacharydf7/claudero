@@ -411,7 +411,9 @@ differs from section 10 for now: whoever begins can skip the story, there's no r
 the first clear gives the Venture's gift (the Feast's Poring Egg) and one of its uniques, picked at random. All five
 stars are in: the Feast's secret is the Apple Thief in a crate on the west road, its optional objective is smashing
 every clutch within three minutes, and its challenge is beating the King before he eats a kinglet. Each star gives 300
-Legacy XP once; mastery's title, trophy and cosmetic come later. Venture stars are kept apart from the maps' stars for
+Legacy XP once. All five give the Venture's title (Feastbreaker, Deepdelver), announced to the server, its boss's
+statue in the Guild Hall with the usual trophy bonus, and a free costume from any Hatter (a Poring Hat, a Safety
+Helmet) that can go in storage but not be traded. Venture stars are kept apart from the maps' stars for
 now; they join the account's totals when the Atlas tree counts them.
 
 The Forgotten Mines are in too (Normal), with the Defend, Choice and Extract objectives: Prospector Wyn in Lanternhold
@@ -442,7 +444,7 @@ the collapse meter rises by half again, and the Pit Foreman fights beside the Ty
 its Venture's chase unique beside the chest, 1% of the time at Tier 1 and up to 3% at Tier 5: the Poring King's Crown
 (feasting on kills for stacking ATK and MATK) and the Mine Tyrant's Pick (ignores a quarter of DEF, Hammer Fall on
 attacks and a cave-in on kills). Still to come: the Hell and Inferno bands, with the chase uniques at their best rate
-there, Waystone modifiers at the entrance, and mastery's rewards.
+there, and Waystone modifiers at the entrance.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

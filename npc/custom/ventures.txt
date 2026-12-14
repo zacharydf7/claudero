@@ -18,7 +18,8 @@
 //= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the
 //=   clear, the second the Venture's secret, the third its optional objective, the fourth a full Empowered clear and
 //=   the fifth its challenge. A run marks the ones it earned in 'StarSecret, 'StarBonus and 'StarChallenge, and the
-//=   chest awards them to everyone who takes a share.
+//=   chest awards them to everyone who takes a share. All five give the Venture's title (F_VenTitle), announced to
+//=   the server, its boss's statue in the Guild Hall (hall.txt) and its costume at the Hatter (hatter.txt).
 //= Each Venture's guide is named <name>#<200 + venture>, and F_VenSetup defines its run. Monsters that carry the
 //= run's event label get the usual kill rewards (F_VenSpawned).
 //============================================================
@@ -35,6 +36,7 @@ function	script	F_VenSetup	{
 		// The Poring King's Feast (Act 1, levels 15 to 25): Porings have overrun Mossbrook, a village near Hunter's
 		// Rest.
 		'Map$ = "a1_feast";
+		'Name$ = "the Poring King's Feast";
 		'Tier = 1;
 		'Daily$ = "V1Feast";
 		'ExitMap$ = "a1_camp";
@@ -94,6 +96,7 @@ function	script	F_VenSetup	{
 		// richest seams still in it. Five levels, each a chamber of its own ('ChamberX, 'ChamberY): get the drill
 		// running and hold it, then mine a vein and leave or go deeper. The fifth wakes the Mine Tyrant.
 		'Map$ = "a4_mines";
+		'Name$ = "the Forgotten Mines";
 		'Tier = 4;
 		'Daily$ = "V2Mines";
 		'ExitMap$ = "a4_camp";
@@ -226,7 +229,8 @@ function	script	F_VenAlive	{
 // F_VenRecord <first>, <first Empowered>: counts the attached player's clear for their account and keeps its best
 // time, or its best tier for an Empowered run. On <first> (the account's first clear) it gives the Venture's gift and
 // one of its uniques, and on <first Empowered> (its first full Empowered clear) another of its uniques. A run that
-// ended early ('Partial, such as leaving the Mines before the bottom) sets no record. The chest calls it.
+// ended early ('Partial, such as leaving the Mines before the bottom) sets no record. It awards the stars the run
+// earned, and when they complete the five, announces the Venture's title. The chest calls it.
 function	script	F_VenRecord	{
 	.@key$ = "#Ven" + 'Venture;
 	setd .@key$ + "Clears", getd(.@key$ + "Clears") + 1;
@@ -269,7 +273,23 @@ function	script	F_VenRecord	{
 	}
 	specialeffect2 EF_ANGEL2;
 	callfunc "F_LegacyAddXP", 300 * .@new, "Venture stars";
+	if (.@got < 31)
+		return;
+	// The statue (F_TrophyHave) and the costume (the Hatter's L_Venture) go by the stars themselves.
+	.@title$ = callfunc("F_VenTitle", 'Venture);
+	announce strcharinfo(0) + " has earned all five stars in " + 'Name$ + " and the title " + .@title$ + "!", bc_all,
+		0x66CCFF;
+	mes "^0000FFMastered:^000000 the title " + .@title$ + ", the " + getmonsterinfo('BossId, MOB_NAME) + "'s statue in "
+		+ "the Guild Hall (" + callfunc("F_TrophyText", 'BossId) + ") and a "
+		+ getitemname(getelementofarray(getvariableofnpc(.VenCostume, "Hatter#camp"), 'Venture)) + " from any Hatter.";
+	recalculatestat;
 	return;
+}
+
+// F_VenTitle <venture>: the title that all five of a Venture's stars give.
+function	script	F_VenTitle	{
+	setarray .@title$[1], "Feastbreaker", "Deepdelver";
+	return .@title$[getarg(0)];
 }
 
 // F_VenStarText <venture>, <star>: what a Venture's star (0 to 4) asks for.
@@ -300,6 +320,11 @@ function	script	F_VenStars	{
 	mes "Stars: " + callfunc("F_BitCount", .@got) + " of 5";
 	for (.@s = 0; .@s < 5; .@s++)
 		mes (.@got & 1 << .@s ? "^008800" : "^777777") + callfunc("F_VenStarText", getarg(0), .@s) + "^000000";
+	if (.@got == 31)
+		mes "^0000FFMastered:^000000 you hold the title " + callfunc("F_VenTitle", getarg(0)) + ".";
+	else
+		mes "^777777All five give the title " + callfunc("F_VenTitle", getarg(0)) + ", the boss's statue in the Guild "
+			+ "Hall and a costume from the Hatter.^000000";
 	return;
 }
 

@@ -10103,6 +10103,28 @@ tbl_custom = {
 		ClassNum = 158,
 		costume = true
 	},
+	[60214] = {
+		unidentifiedDisplayName = "Costume Poring Hat",
+		unidentifiedResourceName = "포링모자",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Poring King's Feast.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Poring Hat",
+		identifiedResourceName = "포링모자",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Poring King's Feast.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 120,
+		costume = true
+	},
+	[60215] = {
+		unidentifiedDisplayName = "Costume Safety Helmet",
+		unidentifiedResourceName = "안전모",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Forgotten Mines.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Safety Helmet",
+		identifiedResourceName = "안전모",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Forgotten Mines.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 95,
+		costume = true
+	},
 	[60146] = {
 		unidentifiedDisplayName = "Black Crepe",
 		unidentifiedResourceName = "검은천조각",

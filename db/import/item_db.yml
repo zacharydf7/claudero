@@ -2845,6 +2845,40 @@ Body:
       Costume_Head_Mid: true
     ArmorLevel: 1
     View: 158
+  # The Ventures' mastery costumes (npc/custom/hatter.txt): the Hatter sews one free for an account with all five of a
+  # Venture's stars. They can go in Kafra storage, so the account's characters can share them, but can't be traded.
+  - Id: 60214
+    AegisName: C_Poring_Hat_Feast
+    Name: Costume Poring Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 120
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 60215
+    AegisName: C_Safety_Helmet_Mines
+    Name: Costume Safety Helmet
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 95
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).

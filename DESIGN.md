@@ -492,7 +492,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Each Venture has five stars, earned once each for 300 Legacy XP: the clear, its secret, its optional objective, a full
   Empowered clear and its challenge. The Feast's secret is an apple crate at the end of Mossbrook's west road that hides
   the Apple Thief; its objective is smashing every clutch within three minutes; its challenge is beating the King before
-  he eats a kinglet. Hetty lists the stars and which are earned.
+  he eats a kinglet. Hetty lists the stars and which are earned. All five give the Venture's title, announced to the
+  server (Feastbreaker for the Feast, Deepdelver for the Mines), its boss's statue in the Guild Hall's trophy room and
+  a free costume from any Hatter.
   The second is the Forgotten Mines (Act 4, levels 76 to 84): Prospector Wyn in Lanternhold sends players down once
   the account has found the Burning Deep. Five levels, each a chamber: keep a drill running for a minute, then the
   run's leader mines a vein (ore for Tempering Stones, crystal for shards, relics for gear) and leaves with the haul
@@ -533,7 +535,10 @@ to the next, so a new player always knows where to go and never has to look up a
   of a "Home run!": Critical +30 for 5 seconds. Tracking a hat puts its recipe in the quest log, and @hats lists the
   tracked hats' materials against what the player has, since the quest log can't count items. The Hatter also turns any
   of these hats into its costume, which shows over the wearer's real headgear but has none of the hat's bonuses; it
-  takes only a plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. It also changes a
+  takes only a plain hat (no refine, cards or crafted bonuses), so nothing put into one is lost. An account with all
+  five of a Venture's stars gets that Venture's costume from any Hatter for free (the Feast's Poring Hat and the
+  Mines' Safety Helmet), again whenever the character has none with them or in storage; it can go in storage but not be
+  traded. It also changes a
   character's hairstyle, hair color and outfit color for free, showing each choice on the player before they keep it
   (#62). Every job has twelve outfit colors (0 to 11): the client's own, two to nine depending on the job, and then
   generated ones that recolor the same parts of the outfit the client's colors change. Generated colors match across
@@ -1228,8 +1233,9 @@ in depth; a few starting points:
   1, 5, 10, 15 and 20. Each player sees only the stages their own account has reached. The trophy room shows a statue of
   every act boss, side-quest boss, field boss (those of the Haunted Woods, Greenwood Road, Spore Hollow, the Rotwood Den
   and the Moonlit Hollows' crypt), instance boss (the Rootmother, Tomb Lord, Reef Horror, Head Jailer and Hoardmother)
-  and Christmas boss (the Blizzard Knight and Krampus) the account has killed, each adding +1% damage against its race
-  (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
+  and Christmas boss (the Blizzard Knight and Krampus) the account has killed, and each Venture's boss (the Poring King
+  and Mine Tyrant, in the hall south of the room) once the account has all five of its Venture's stars, each adding +1%
+  damage against its race (+2% for an MVP), with +1% against all bosses for every 5. The refine, forging and
   Prepare Potion bonuses come from engine edits that read variables the hall sets (HALL_*_VAR in src/map/pc.hpp).
 - Map Stars (npc/custom/stars.txt): every act area, and Lutie's maps while Christmas runs, has four stars to earn for
   the account, five where a boss spawns: Hunter (500 kills there, fewer on maps with few monsters), Elite Slayer (10

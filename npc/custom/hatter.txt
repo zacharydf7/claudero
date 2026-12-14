@@ -8,7 +8,8 @@
 //= tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //= The Hatter also changes a character's hairstyle, hair color and outfit color for free (L_Look, #62), showing each
-//= choice on the player before they keep it.
+//= choice on the player before they keep it, and sews a Venture's costume free for an account with all five of its
+//= stars (L_Venture, ventures.txt).
 //============================================================
 
 -	script	Hatter#camp	-1,{
@@ -17,13 +18,15 @@ OnTalk:
 	mes "A good hat tells folk who you are before you say a word. Bring me the makings and I'll sew you one.";
 	next;
 	.@count = getarraysize(.Hats);
-	switch (select("Make a hat:Make a costume of a hat:Change my hairstyle or colors:Never mind")) {
+	switch (select("Make a hat:Make a costume of a hat:Change my hairstyle or colors:A Venture's costume:Never mind")) {
 	case 1:
 		break;
 	case 2:
 		goto L_Costume;
 	case 3:
 		goto L_Look;
+	case 4:
+		goto L_Venture;
 	default:
 		close;
 	}
@@ -79,6 +82,38 @@ OnTalk:
 		erasequest .Quest + .@i;
 	getitem .Hats[.@i], 1;
 	mes "There you are. Wear it well.";
+	close;
+
+// A Venture's costume, free for an account with all five of the Venture's stars, whenever the player has none with
+// them or in storage. .VenCostume holds each Venture's, by its number.
+L_Venture:
+	mes "[Hatter]";
+	.@menu$ = "";
+	for (.@v = 1; .@v < getarraysize(.VenCostume); .@v++) {
+		.@ok = getd("#Ven" + .@v + "Stars") == 31;
+		.@menu$ += (.@ok ? getitemname(.VenCostume[.@v]) : "") + ":";
+		.@any += .@ok;
+	}
+	if (!.@any) {
+		mes "Earn every one of a Venture's five stars, and I'll sew you its costume for free.";
+		close;
+	}
+	mes "You've mastered a Venture! Which costume shall I sew? It's free, and it stays with your account.";
+	next;
+	.@v = select(.@menu$ + "Never mind");
+	if (.@v == getarraysize(.VenCostume))
+		close;
+	mes "[Hatter]";
+	if (F_Have(.VenCostume[.@v])) {
+		mes "You have that one already, with you or in storage.";
+		close;
+	}
+	if (!checkweight(.VenCostume[.@v], 1)) {
+		mes "You couldn't carry it. Make room in your pack first.";
+		close;
+	}
+	getitem .VenCostume[.@v], 1;
+	mes "There you are. Wear it proudly.";
 	close;
 
 // A hat for its costume. Only a plain hat (no refine, cards or crafted bonuses) is taken, so nothing put into one
@@ -207,6 +242,8 @@ OnInit:
 	// Each hat's costume (db/import/item_db.yml), in the same order.
 	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150,
 		60151;
+	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
+	setarray .VenCostume[1], 60214, 60215;
 	end;
 }
 
