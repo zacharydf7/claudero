@@ -480,9 +480,10 @@ to the next, so a new player always knows where to go and never has to look up a
   given up at the guide, and the next visit starts a fresh one.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
-  +40% experience and drops and also takes an Elunium or Oridecon. Later cooks add one dish each (#64): HIT, FLEE and
-  CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP (with recovery) from Act 4, and +40% healing received in Act
-  5. Prices and every boost but experience, drops and healing grow with the act.
+  +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE
+  and CRIT from Act 2, ATK and MATK from Act 3, Max HP and SP (with recovery) from Act 4, and +40% healing received in
+  Act 5. Prices and every boost but experience, drops and healing grow with the act. A player can order everything a
+  cook makes at once, or a usual of their own choosing (#91).
 - Every camp has a Hire Master who rents Peco Pecos, falcons and pushcarts, and hires out one mercenary
   (npc/custom/mercenaries.txt, #61) for 30 minutes of play, priced by the act the owner's level belongs to: 2,000 zeny
   up to level 36, then 8,000, 20,000, 40,000 and 70,000. A Guardian takes the owner's hits with Devotion, a Hunter

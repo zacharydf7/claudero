@@ -3,7 +3,8 @@
 //= request board). A stew raises every stat and a broth resists every element, Neutral included (#64); a pricey feast
 //= gives experience and drops. Each later act's cook adds one dish to the menu (#52, #64): HIT, FLEE and CRIT from Act
 //= 2, ATK and MATK from Act 3, Max HP and SP with their recovery from Act 4, and more healing received in Act 5. Prices
-//= and every boost but experience, drops and healing grow with the act.
+//= and every boost but experience, drops and healing grow with the act. A player can order everything the cook makes at
+//= once, or a usual of their own choosing, and the stew and the feast cost more for their strength (#91).
 //= Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below.
 //= Meals use their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods,
 //= resist potions, Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's;
@@ -13,19 +14,21 @@
 //= be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a weaker one.
 //============================================================
 
-// callfunc "F_CampMeal", <act>: the Camp Cook's menu for that act.
+// callfunc "F_CampMeal", <act>: the Camp Cook's menu for that act. A player's usual is a bit for each dish in
+// CampUsual, on the character since builds want different meals.
 function	script	F_CampMeal	{
 	.@act = getarg(0);
 	setarray .@price, 0, 1500, 6000, 15000, 30000, 50000;
 	// Two common drops of the act's monsters, and a rarer one for the feast. By act: Sticky Webfoot and Mushroom Spore;
 	// Shining Scales and White Herb; Meat and Turtle Shell; Petite Diablo's Horn and Burning Heart; Dragon Scale and Ice
-	// Piece. The feast takes an Elunium in Acts 1 and 2 and an Oridecon after.
+	// Piece. The feast takes Eluniums in Acts 1 and 2 and Oridecons after.
 	setarray .@ingA, 0, 918, 954, 517, 1038, 1036;
 	setarray .@ingB, 0, 921, 509, 967, 7097, 7066;
 	setarray .@rare, 0, 985, 985, 984, 984, 984;
 	.@p = .@price[.@act];
 	.@a = .@ingA[.@act];
 	.@b = .@ingB[.@act];
+	.@r = .@rare[.@act];
 	.@stat = 5 * .@act;
 	.@res = 10 + 5 * .@act;
 	.@feast = 40;
@@ -38,110 +41,208 @@ function	script	F_CampMeal	{
 	.@regen = 10 * .@act - 20;
 	.@heal = 40;
 
+	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
+	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
+	// and its statuses: .@count of them in .@sc, .@val and .@val2 from .@first. Most take five of each common drop and
+	// the act's price.
+	for (.@d = 0; .@d < 7; .@d++) {
+		.@from[.@d] = 1;
+		.@na[.@d] = 5;
+		.@nb[.@d] = 5;
+		.@zeny[.@d] = .@p;
+		.@first[.@d] = .@s;
+		switch (.@d) {
+		case 0:
+			.@name$[.@d] = "Hearty stew";
+			.@short$[.@d] = "+" + .@stat + " to every stat";
+			.@effect$[.@d] = .@short$[.@d];
+			.@na[.@d] = 10;
+			.@nb[.@d] = 0;
+			.@zeny[.@d] = 3 * .@p;
+			setarray .@sc[.@s], SC_STRFOOD, SC_AGIFOOD, SC_VITFOOD, SC_INTFOOD, SC_DEXFOOD, SC_LUKFOOD;
+			setarray .@val[.@s], .@stat, .@stat, .@stat, .@stat, .@stat, .@stat;
+			break;
+		case 1:
+			.@name$[.@d] = "Warding broth";
+			.@short$[.@d] = .@res + "% less elemental damage";
+			.@effect$[.@d] = .@res + "% less damage from every element";
+			.@na[.@d] = 0;
+			setarray .@sc[.@s], SC_CAMP_WARD;
+			setarray .@val[.@s], .@res;
+			break;
+		case 2:
+			.@name$[.@d] = "Camp feast";
+			.@short$[.@d] = "+" + .@feast + "% experience and drops";
+			.@effect$[.@d] = .@short$[.@d];
+			.@na[.@d] = 15;
+			.@nb[.@d] = 15;
+			.@nr[.@d] = 2;
+			.@zeny[.@d] = 20 * .@p;
+			setarray .@sc[.@s], SC_CAMP_EXP, SC_CAMP_DROP;
+			setarray .@val[.@s], .@feast, .@feast;
+			break;
+		case 3:
+			.@name$[.@d] = "Scout's platter";
+			.@short$[.@d] = "+" + .@hit + " HIT/+" + .@flee + " FLEE/+" + .@crit + " CRIT";
+			.@effect$[.@d] = "+" + .@hit + " HIT, +" + .@flee + " FLEE and +" + .@crit + " CRIT";
+			.@from[.@d] = 2;
+			setarray .@sc[.@s], SC_HITFOOD, SC_FLEEFOOD, SC_CRIFOOD;
+			setarray .@val[.@s], .@hit, .@flee, .@crit;
+			break;
+		case 4:
+			.@name$[.@d] = "Warlord's roast";
+			.@short$[.@d] = "+" + .@atk + " ATK and MATK";
+			.@effect$[.@d] = .@short$[.@d];
+			.@from[.@d] = 3;
+			setarray .@sc[.@s], SC_ATKPOTION, SC_MATKPOTION;
+			setarray .@val[.@s], .@atk, .@atk;
+			break;
+		case 5:
+			.@name$[.@d] = "Iron porridge";
+			.@short$[.@d] = "+" + .@maxhp + "% Max HP and SP";
+			.@effect$[.@d] = "+" + .@maxhp + "% Max HP and SP, and +" + .@regen + "% HP and SP recovery";
+			.@from[.@d] = 4;
+			setarray .@sc[.@s], SC_INCREASE_MAXHP, SC_INCREASE_MAXSP;
+			setarray .@val[.@s], .@maxhp, .@maxhp;
+			setarray .@val2[.@s], .@regen, .@regen;
+			break;
+		case 6:
+			.@name$[.@d] = "Healer's broth";
+			.@short$[.@d] = "+" + .@heal + "% healing received";
+			.@effect$[.@d] = "+" + .@heal + "% healing from potions and skills";
+			.@from[.@d] = 5;
+			.@zeny[.@d] = 2 * .@p;
+			setarray .@sc[.@s], SC_INCHEALRATE;
+			setarray .@val[.@s], .@heal;
+			break;
+		}
+		.@count[.@d] = getarraysize(.@sc) - .@s;
+		.@s += .@count[.@d];
+	}
+
 	mes "[Camp Cook]";
 	mes "Sit down and eat something. A good meal keeps a hunter going for an hour.";
 	next;
 	// select hides an empty option but still counts it, so an earlier cook leaves out a later act's dishes without
-	// renumbering the rest. .@from is the act each dish first appears in.
-	setarray .@from, 1, 1, 1, 2, 3, 4, 5, 1;
-	// Menu options don't wrap, so each stays short; the cook gives the full effect once a dish is picked.
-	.@meal = select("Hearty stew (+" + .@stat + " to every stat):Warding broth (" + .@res
-		+ "% less elemental damage):Camp feast (+" + .@feast + "% experience and drops)"
-		+ ":" + (.@act >= .@from[3] ? "Scout's platter (+" + .@hit + " HIT/+" + .@flee + " FLEE/+" + .@crit
-			+ " CRIT)" : "")
-		+ ":" + (.@act >= .@from[4] ? "Warlord's roast (+" + .@atk + " ATK and MATK)" : "")
-		+ ":" + (.@act >= .@from[5] ? "Iron porridge (+" + .@maxhp + "% Max HP and SP)" : "")
-		+ ":" + (.@act >= .@from[6] ? "Healer's broth (+" + .@heal + "% healing received)" : "")
-		+ ":Never mind");
-	// A hidden dish can still be picked by a tampered client, so check its act here too.
-	if (.@act < .@from[.@meal - 1])
-		close;
-	.@na = 5;
-	.@nb = 5;
-	.@zeny = .@p;
-	switch (.@meal) {
-	case 1:
-		.@nb = 0;
-		setarray .@sc, SC_STRFOOD, SC_AGIFOOD, SC_VITFOOD, SC_INTFOOD, SC_DEXFOOD, SC_LUKFOOD;
-		setarray .@val, .@stat, .@stat, .@stat, .@stat, .@stat, .@stat;
-		.@effect$ = "+" + .@stat + " to every stat";
-		break;
-	case 2:
-		.@na = 0;
-		setarray .@sc, SC_CAMP_WARD;
-		setarray .@val, .@res;
-		.@effect$ = .@res + "% less damage from every element";
-		break;
-	case 3:
-		.@na = 10;
-		.@nb = 10;
-		.@nr = 1;
-		.@zeny = 10 * .@p;
-		setarray .@sc, SC_CAMP_EXP, SC_CAMP_DROP;
-		setarray .@val, .@feast, .@feast;
-		.@effect$ = "+" + .@feast + "% experience and drops";
-		break;
-	case 4:
-		setarray .@sc, SC_HITFOOD, SC_FLEEFOOD, SC_CRIFOOD;
-		setarray .@val, .@hit, .@flee, .@crit;
-		.@effect$ = "+" + .@hit + " HIT, +" + .@flee + " FLEE and +" + .@crit + " CRIT";
-		break;
-	case 5:
-		setarray .@sc, SC_ATKPOTION, SC_MATKPOTION;
-		setarray .@val, .@atk, .@atk;
-		.@effect$ = "+" + .@atk + " ATK and MATK";
-		break;
-	case 6:
-		setarray .@sc, SC_INCREASE_MAXHP, SC_INCREASE_MAXSP;
-		setarray .@val, .@maxhp, .@maxhp;
-		setarray .@val2, .@regen, .@regen;
-		.@effect$ = "+" + .@maxhp + "% Max HP and SP, and +" + .@regen + "% HP and SP recovery";
-		break;
-	case 7:
-		.@zeny = 2 * .@p;
-		setarray .@sc, SC_INCHEALRATE;
-		setarray .@val, .@heal;
-		.@effect$ = "+" + .@heal + "% healing from potions and skills";
-		break;
-	default:
-		close;
+	// renumbering the rest.
+	// .@mine marks the dishes this cook makes.
+	for (.@d = 0; .@d < 7; .@d++) {
+		.@menu$[.@d] = .@act >= .@from[.@d] ? .@name$[.@d] + " (" + .@short$[.@d] + ")" : "";
+		if (.@act >= .@from[.@d])
+			.@mine = .@mine | (1 << .@d);
 	}
-	// A status that isn't active reads 0, below every meal's value.
-	for (.@i = 0; .@i < getarraysize(.@sc); .@i++)
-		if (getstatus(.@sc[.@i], 1) > .@val[.@i])
-			.@stronger = 1;
-	if (.@stronger) {
+	.@menu$[7] = "Everything on the menu";
+	.@menu$[8] = CampUsual ? "My usual" : "";
+	.@menu$[9] = "Choose my usual";
+	.@menu$[10] = "Never mind";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	switch (.@pick) {
+	case 7:
+		.@want = (1 << 7) - 1;
+		break;
+	case 8:
+		.@want = CampUsual;
+		break;
+	case 9:
+		// Dishes a later act's cook makes keep their mark here, out of sight, for when the player orders there.
+		.@want = CampUsual;
+		while (1) {
+			for (.@d = 0; .@d < 7; .@d++)
+				.@opt$[.@d] = .@act >= .@from[.@d] ? ((.@want & (1 << .@d)) ? "[x] " : "[ ] ") + .@name$[.@d] : "";
+			.@opt$[7] = "Done";
+			.@o = select(implode(.@opt$, ":")) - 1;
+			if (.@o == 7)
+				break;
+			.@want = .@want ^ (1 << .@o);
+		}
+		CampUsual = .@want;
 		mes "[Camp Cook]";
-		mes "You've already got something stronger than this working on you. Come back when it wears off.";
+		if (!.@want) {
+			mes "No usual, then. Come back when you're hungry.";
+			close;
+		}
+		if (!(.@want & .@mine)) {
+			mes "Nothing from my menu, then. The rest of your usual keeps for the cooks farther along.";
+			close;
+		}
+		mes "Got it. That's your usual at any camp from now on. Want it now?";
+		next;
+		break;
+	case 10:
 		close;
+	default:
+		.@want = 1 << .@pick;
 	}
 
+	// Dishes this cook doesn't make are left out, which also stops a tampered client from ordering a hidden one, and so
+	// are those something stronger already outdoes. A status that isn't active reads 0, below every meal's value.
+	for (.@d = 0; .@d < 7; .@d++) {
+		if (!(.@want & (1 << .@d)) || .@act < .@from[.@d])
+			continue;
+		.@stronger = 0;
+		for (.@i = .@first[.@d]; .@i < .@first[.@d] + .@count[.@d]; .@i++)
+			if (getstatus(.@sc[.@i], 1) > .@val[.@i])
+				.@stronger = 1;
+		if (.@stronger) {
+			.@skip$[getarraysize(.@skip$)] = .@name$[.@d];
+			continue;
+		}
+		.@cook[.@n] = .@d;
+		.@n++;
+		.@ta += .@na[.@d];
+		.@tb += .@nb[.@d];
+		.@tr += .@nr[.@d];
+		.@tz += .@zeny[.@d];
+	}
 	mes "[Camp Cook]";
-	mes "That gives " + .@effect$ + " for an hour. It takes:";
-	if (.@na)
-		mes "- " + .@na + " " + getitemname(.@a) + " (you have " + F_Have(.@a) + ")";
-	if (.@nb)
-		mes "- " + .@nb + " " + getitemname(.@b) + " (you have " + F_Have(.@b) + ")";
-	if (.@nr)
-		mes "- " + .@nr + " " + getitemname(.@rare[.@act]) + " (you have " + F_Have(.@rare[.@act]) + ")";
-	mes "- " + callfunc("F_InsertComma", .@zeny) + " zeny";
-	if (.@meal == 2)
-		mes "Mind you, it wears off if you fall.";
+	if (!.@n) {
+		if (getarraysize(.@skip$) == 1)
+			mes "You've already got something stronger than this working on you. Come back when it wears off.";
+		else if (getarraysize(.@skip$))
+			mes "You've already got something stronger than all of that working on you. Come back when it wears off.";
+		else
+			mes "I don't make any of those here. Try a cook farther along the road.";
+		close;
+	}
+	if (.@n == 1)
+		mes "The " + strtolower(.@name$[.@cook[0]]) + " gives " + .@effect$[.@cook[0]] + " for an hour.";
+	else {
+		mes "Each of these lasts an hour:";
+		for (.@i = 0; .@i < .@n; .@i++)
+			mes "- " + .@name$[.@cook[.@i]] + ": " + .@effect$[.@cook[.@i]];
+	}
+	if (getarraysize(.@skip$) == 1)
+		mes "Leaving out the " + strtolower(.@skip$[0]) + ": you've already got something stronger working on you.";
+	else if (getarraysize(.@skip$))
+		mes "You've already got something stronger than these, so I'm leaving them out: " + implode(.@skip$, ", ")
+			+ ".";
+	mes "It takes:";
+	if (.@ta)
+		mes "- " + .@ta + " " + getitemname(.@a) + " (you have " + F_Have(.@a) + ")";
+	if (.@tb)
+		mes "- " + .@tb + " " + getitemname(.@b) + " (you have " + F_Have(.@b) + ")";
+	if (.@tr)
+		mes "- " + .@tr + " " + getitemname(.@r) + " (you have " + F_Have(.@r) + ")";
+	mes "- " + callfunc("F_InsertComma", .@tz) + " zeny";
+	if (inarray(.@cook, 1) >= 0)
+		mes "Mind you, the warding broth wears off if you fall.";
 	next;
 	if (select("Cook it:Never mind") == 2)
 		close;
-	if (F_Have(.@a) < .@na || F_Have(.@b) < .@nb || F_Have(.@rare[.@act]) < .@nr || Zeny < .@zeny) {
+	if (F_Have(.@a) < .@ta || F_Have(.@b) < .@tb || F_Have(.@r) < .@tr || Zeny < .@tz) {
 		mes "[Camp Cook]";
 		mes "You're short of something. Bring it all and I'll cook.";
 		close;
 	}
-	F_Take(.@a, .@na);
-	F_Take(.@b, .@nb);
-	F_Take(.@rare[.@act], .@nr);
-	Zeny -= .@zeny;
-	.@time = 3600000;
-	for (.@i = 0; .@i < getarraysize(.@sc); .@i++)
-		sc_start2 .@sc[.@i], .@time, .@val[.@i], .@val2[.@i];
+	F_Take(.@a, .@ta);
+	F_Take(.@b, .@tb);
+	F_Take(.@r, .@tr);
+	Zeny -= .@tz;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@d = .@cook[.@i];
+		for (.@j = .@first[.@d]; .@j < .@first[.@d] + .@count[.@d]; .@j++)
+			sc_start2 .@sc[.@j], 3600000, .@val[.@j], .@val2[.@j];
+	}
 	specialeffect2 EF_HEAL;
 	mes "[Camp Cook]";
 	mes "There you go. Eat up, and good hunting.";
