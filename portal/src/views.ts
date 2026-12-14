@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
 import type { AdventureData, Venture } from "./adventures.ts";
-import type { Database, DbItem } from "./database.ts";
+import type { Database } from "./database.ts";
 import type { Guide } from "./guides.ts";
 import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
@@ -17,7 +17,7 @@ const STYLE = `
   :root { color-scheme: light dark; --bg: #eef4f1; --sky: #b9d9f6; --leaf: #3f7d32; --arcane: #6d45c2;
     --card: #fffdf8; --raised: #f7f2e8;
     --text: #1d2433; --muted: #5b6476; --line: #e2dccf; --accent: #2a62c4; --accent-text: #fff; --soft: #e2ebfa;
-    --heading: #1c4597; --gold: #b07812; --bar-top: #2a5bb5; --bar-bottom: #1d4490; --bug: #c2410c; --feature: #6d28d9;
+    --heading: #1c4597; --gold: #b07812; --bar-top: #395588; --bar-bottom: #406294; --bug: #c2410c; --feature: #6d28d9;
     --up: #15803d; --down: #b91c1c; --shadow: 0 1px 3px rgb(40 60 100 / 12%); }
   @media (prefers-color-scheme: dark) { :root { --bg: #0d1220; --sky: #1b2c4f; --card: #151b2b; --raised: #1c2335;
     --leaf: #7cc46a; --arcane: #b9a0f5; --text: #e6e9f0; --muted: #9aa3b6; --line: #29314a; --accent: #86adff;
@@ -26,12 +26,13 @@ const STYLE = `
     --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
   @font-face { font-family: "Marcellus"; src: url(/static/fonts/Marcellus-Regular.ttf) format("truetype");
     font-display: swap; }
-  :root { --serif: "Marcellus", Georgia, serif; --bar-h: 3.4rem; }
+  @font-face { font-family: "Playfair"; src: url(/static/fonts/PlayfairDisplay-Italic.ttf) format("truetype");
+    font-style: italic; font-weight: 400 900; font-display: swap; }
+  :root { --serif: "Marcellus", Georgia, serif; --display: "Playfair", Georgia, serif; --bar-h: 3.4rem; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, sans-serif; color: var(--text);
     background: linear-gradient(180deg, var(--sky) 0, var(--bg) 420px) no-repeat, var(--bg); }
-  .page-head { position: relative; height: calc(190px + var(--bar-h)); overflow: hidden;
-    margin-top: calc(-1px - var(--bar-h)); padding-top: var(--bar-h); border-bottom: 2px solid var(--gold);
+  .page-head { position: relative; height: 190px; overflow: hidden; border-bottom: 2px solid var(--gold);
     background: linear-gradient(90deg, rgb(12 28 64 / 72%), rgb(12 28 64 / 25%) 55%, transparent),
       url(/static/hero-1916.jpg) 50% 15% / cover; }
   @media (max-width: 960px) { .page-head { background-image: linear-gradient(90deg, rgb(12 28 64 / 72%),
@@ -48,36 +49,53 @@ const STYLE = `
   .page-head + main { margin-top: 1.25rem; }
   .page-head + main::before { content: ""; display: block; width: 12px; height: 12px; margin: calc(-1.25rem - 8px)
     auto calc(1.25rem - 8px); background: #ffd76a; border: 2px solid var(--bg); transform: rotate(45deg); }
-  @media (max-width: 700px) { .page-head { height: auto; min-height: calc(120px + var(--bar-h));
-    padding-bottom: 1.25rem; }
+  @media (max-width: 700px) { .page-head { height: auto; min-height: 120px; padding-bottom: 1.25rem; }
     .page-head .inner { padding-top: 1.5rem; } .page-head h1, .page-head .band-title { font-size: 2rem; } }
-  .banner { position: relative; overflow: hidden; margin-bottom: 1rem; border: 2px solid var(--gold);
-    border-radius: 12px; box-shadow: 0 6px 18px rgb(30 50 90 / 25%); background: #1b2c4f; }
-  .banner img { display: block; width: 100%; height: auto; }
-  .banner-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 5rem 1.5rem 1.25rem; color: #fff;
-    background: linear-gradient(180deg, transparent, rgb(10 22 52 / 82%) 35%); }
-  .banner h1 { margin: 0 0 .35rem; font-size: 2rem; color: #fff; text-shadow: 0 2px 6px rgb(0 0 0 / 60%); }
+  .banner { position: relative; margin: .5rem 0 1.75rem; border: 3px solid #f3d27a; border-radius: 18px;
+    background: #1b2c4f; box-shadow: 0 0 0 2px #fff6d8, 0 0 0 4px #c99a3c, 0 8px 24px rgb(30 50 90 / 30%); }
+  .banner::before, .banner::after { content: ""; position: absolute; left: 50%; z-index: 1; width: 16px;
+    height: 16px; background: linear-gradient(135deg, #fff3c4, #e9b949 55%, #b07812); border: 2px solid #fff6d8;
+    box-shadow: 0 0 0 1px #c99a3c, 0 0 8px rgb(255 215 106 / 70%); transform: translate(-50%, -50%) rotate(45deg); }
+  .banner::before { top: -3px; }
+  .banner::after { top: calc(100% + 3px); }
+  .banner img { display: block; width: 100%; height: auto; border-radius: 15px; }
+  .banner-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 6rem 1.5rem 1.1rem; color: #fff;
+    text-align: center; border-radius: 0 0 15px 15px;
+    background: linear-gradient(180deg, transparent, rgb(10 22 52 / 70%) 45%, rgb(10 22 52 / 85%)); }
+  .banner-title { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+  .banner h1 { margin: 0; font: italic 800 2.6rem/1.15 var(--display); color: #fff; overflow-wrap: anywhere;
+    text-shadow: 0 2px 0 #1d2f5e, 0 0 10px rgb(10 22 52 / 80%); }
   .banner h1 span { color: #ffd76a; }
-  .banner .lead { margin: 0 0 .85rem; color: #e8eefc; }
+  .home .wing { width: 34px; height: 26px; fill: #f3d27a; stroke: #a77a1c; stroke-width: 1; }
+  .tagline { display: flex; align-items: center; gap: .75rem; max-width: 40rem; margin: .35rem auto 0;
+    font: 1.05rem var(--serif); color: #f2f5ff; text-shadow: 0 1px 2px rgb(10 22 52 / 90%); }
+  .tagline::before, .tagline::after { content: ""; flex: 1; min-width: 1.5rem; height: 1px;
+    background: linear-gradient(90deg, transparent, #f3d27a); }
+  .tagline::after { background: linear-gradient(90deg, #f3d27a, transparent); }
+  .banner .lead { margin: .5rem auto .85rem; color: #e8eefc; }
   .banner .button { background: #ffd76a; color: #2b2410; }
-  @media (max-width: 700px) { .banner-text { position: static; padding: 1rem 1.25rem; background: #1b2c4f; }
-    .banner h1 { font-size: 1.5rem; } }
+  @media (max-width: 700px) { .banner-text { position: static; padding: 1rem 1.25rem 1.25rem; background: #1b2c4f; }
+    .banner img { border-radius: 15px 15px 0 0; } .banner h1 { font-size: 1.8rem; }
+    .banner-title .wing { display: none; } }
   a { color: var(--accent); }
-  .topbar { position: sticky; top: 0; z-index: 10; color: #fff; border-bottom: 1px solid #ffd76a;
-    background: linear-gradient(180deg, rgb(14 28 70 / 82%), rgb(20 42 96 / 70%));
-    backdrop-filter: blur(6px); box-shadow: 0 2px 12px rgb(10 20 50 / 30%); }
-  .topbar:has(#menu-toggle:checked) { background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom)); }
+  .topbar { position: sticky; top: 0; z-index: 10; color: #fff; border-bottom: 2px solid #f1dc9c;
+    background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom));
+    box-shadow: 0 2px 10px rgb(10 20 50 / 25%); }
   .topbar a, .topbar button.link { color: #fff; }
   .topbar a.button { background: #ffd76a; color: #2b2410; }
   .topbar .inner { max-width: 1480px; min-height: var(--bar-h); margin: 0 auto; padding: 0 1rem; display: flex;
     align-items: center; gap: .75rem; }
-  .brand { display: flex; align-items: center; gap: .15rem; color: #fff; text-decoration: none;
-    font: italic 1.75rem/1 var(--serif); text-shadow: 0 2px 0 #1d2f5e, 0 0 6px rgb(20 40 90 / 80%); }
-  .brand .wing { width: 30px; height: 24px; fill: #fff; stroke: #8fb0e6; stroke-width: 1; }
-  .brand .wing.right { transform: scaleX(-1); }
-  .wordmark { position: relative; padding: .35rem .1rem 0; }
-  .wordmark .halo { position: absolute; top: -.1rem; left: 50%; width: 1.7rem; transform: translateX(-50%);
+  .brand { display: flex; align-items: center; gap: .1rem; text-decoration: none;
+    filter: drop-shadow(0 2px 0 #1d2f5e) drop-shadow(0 0 5px rgb(20 40 90 / 80%)); }
+  .wing { width: 30px; height: 24px; flex: none; }
+  .wing.right { transform: scaleX(-1); }
+  .brand .wing { fill: #f4f8ff; stroke: #8fb0e6; stroke-width: 1; }
+  .wordmark { position: relative; padding: .4rem .15rem 0; }
+  .wordmark .halo { position: absolute; top: 0; left: 50%; width: 1.8rem; transform: translateX(-50%);
     fill: none; stroke: #ffd76a; stroke-width: 2; }
+  .wordmark .name { display: block; font: italic 800 1.8rem/1.1 var(--display); color: #fff;
+    background: linear-gradient(180deg, #fff 30%, #cfe2ff 60%, #8fb6f0); -webkit-background-clip: text;
+    background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: .5px #1d2f5e; }
   .site-nav { display: flex; gap: .1rem; margin-right: auto; }
   .more-links { display: none; }
   .site-nav a { display: flex; align-items: center; gap: .35rem; color: #fff; text-decoration: none;
@@ -143,12 +161,37 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   .lead { color: var(--muted); max-width: 70ch; }
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 1rem; }
   .grid > .card { margin-bottom: 0; }
-  a.tile { display: grid; grid-template-columns: 56px 1fr; gap: 0 .85rem; align-items: start; align-content: start;
-    color: inherit; text-decoration: none; }
-  a.tile:hover { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--arcane) 18%, transparent); }
-  .tile .tile-icon { grid-row: span 2; width: 56px; height: 56px; border-radius: 12px; background: var(--raised);
-    border: 1px solid var(--line); display: grid; place-items: center; }
-  .tile .tile-icon img { width: 48px; height: 48px; image-rendering: pixelated; }
+  .home .card { --text: #1d2433; --muted: #5b6476; --line: #e6d4a6; --accent: #2a62c4; --bug: #c2410c;
+    --feature: #6d28d9; --up: #15803d; --down: #b91c1c;
+    color: var(--text); border: 1px solid #d8bd7c; border-radius: 16px;
+    background: linear-gradient(180deg, #fffdf6, #f8efdb);
+    box-shadow: inset 0 0 0 4px #fffdf6, inset 0 0 0 5px #ead7a4, 0 4px 14px rgb(40 60 100 / 18%); }
+  .home .card h2 { font: italic 700 1.4rem/1.2 var(--display); color: #1c3f8f; }
+  .home-title { display: flex; align-items: center; justify-content: center; gap: .35rem; margin-bottom: .5rem; }
+  .home-title h2 { margin: 0; }
+  .home .grid { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
+  a.tile { flex: 1 1 180px; max-width: 280px; display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 1rem .75rem 1.1rem;
+    color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  a.tile:hover { transform: translateY(-2px);
+    box-shadow: inset 0 0 0 4px #fffdf6, inset 0 0 0 5px #e9c66b, 0 0 0 2px #f3d27a, 0 8px 20px rgb(40 60 100 / 25%); }
+  .tile-art { width: 100%; max-width: 200px; height: auto; aspect-ratio: 20 / 13;
+    mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  .tile .home-title { margin: .35rem 0 .4rem; gap: .2rem; }
+  .tile .home-title h2 { font-size: 1.25rem; white-space: nowrap; }
+  .tile .home-title .wing { width: 22px; height: 18px; }
+  .tile p { flex: 1; margin: 0 0 .9rem; color: var(--muted); }
+  .tile .go { padding: .05rem 1.1rem; border: 1px solid #c9a75a; border-radius: 999px; color: #1d2433;
+    background: linear-gradient(180deg, #fff, #f3e6c4); box-shadow: 0 1px 2px rgb(120 90 30 / 25%); }
+  a.tile:hover .go { background: linear-gradient(180deg, #fff6d8, #f3d27a); }
+  .status { text-align: center; }
+  .status .row { justify-content: center; }
+  @media (min-width: 1400px) { body:has(.home)::before, body:has(.home)::after { content: ""; position: fixed;
+    z-index: -1; top: var(--bar-h); bottom: 0; width: 112px; background: url(/static/home/side-left.jpg) 0 0 / cover;
+    mask-image: linear-gradient(90deg, #000 70%, transparent); }
+    body:has(.home)::before { left: 0; }
+    body:has(.home)::after { right: 0; background-image: url(/static/home/side-right.jpg); background-position: 100% 0;
+      mask-image: linear-gradient(270deg, #000 70%, transparent); } }
   a.card.character { display: block; color: inherit; text-decoration: none; }
   a.card.character:hover { border-color: var(--gold); }
   a.card.character h2 { color: var(--accent); }
@@ -160,8 +203,6 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   .class-icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: .25rem; }
   .venture-boss { float: right; max-width: 120px; max-height: 120px; margin: 0 0 .5rem 1rem;
     image-rendering: pixelated; }
-  a.tile h2 { color: var(--accent); }
-  .tile p { margin: 0; color: var(--muted); }
   .row { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
   .muted { color: var(--muted); font-size: .875rem; }
   .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
@@ -296,7 +337,7 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     icon: "M12 3v12m-5-5 5 5 5-5M4 19h16" },
 ];
 
-/** One of the wordmark's wings: the left one, or the right one mirrored. */
+/** A wing ornament: the left one, or the right one mirrored. */
 const wing = (right: boolean) => html`<svg class="wing${right ? " right" : ""}" viewBox="0 0 28 22" aria-hidden="true">
   <path d="M27 13C20 13 12 10 5 2c1 4 3 7 5 9-3 0-6-1-9-3 2 4 6 7 10 8-2 1-5 1-8 0 4 3 10 4 15 3 5-1 8-3 9-6Z"/></svg>`;
 
@@ -348,7 +389,8 @@ export function layout(serverName: string, title: string, userid: string | null,
 <body>
   <header class="topbar"><div class="inner">
     <a class="brand" href="/">${wing(false)}<span class="wordmark"><svg class="halo" viewBox="0 0 24 8"
-      aria-hidden="true"><ellipse cx="12" cy="4" rx="10" ry="2.6"/></svg>${serverName}</span>${wing(true)}</a>
+      aria-hidden="true"><ellipse cx="12" cy="4" rx="10" ry="2.6"/></svg><span class="name">${serverName}</span></span>
+      ${wing(true)}</a>
     <input type="checkbox" id="menu-toggle">
     <label class="menu-button" for="menu-toggle">Menu</label>
     <nav class="site-nav" aria-label="Site">
@@ -398,8 +440,8 @@ export function loginPage(error: string | null, userid = "") {
 }
 
 function serverCard(servers: ServerState[], online: OnlineCharacter[] | number) {
-  return html`<div class="card">
-    <h2>Server</h2>
+  return html`<div class="card status">
+    ${homeTitle("Server status")}
     <div class="row">
       ${servers.map((s) => html`<span><span class="${s.up ? "up" : "down"}">●</span> ${s.name} ${s.up ? "up" : "down"}</span>`)}
     </div>
@@ -415,10 +457,15 @@ function serverCard(servers: ServerState[], online: OnlineCharacter[] | number) 
   </div>`;
 }
 
-/** A link to a section, with `item`'s icon from the game. */
-function tile(href: string, title: string, text: string, item: DbItem | undefined) {
-  return html`<a class="card tile" href="${href}"><span class="tile-icon">${item?.icon ? html`<img
-    src="/img/item/${item.icon}.png" alt="" width="24" height="24">` : ""}</span><h2>${title}</h2><p>${text}</p></a>`;
+/** A home page card's heading, between gold wings. */
+function homeTitle(title: string) {
+  return html`<div class="home-title">${wing(false)}<h2>${title}</h2>${wing(true)}</div>`;
+}
+
+/** A link to a section, with its picture from static/home/`art`.jpg. */
+function tile(href: string, title: string, text: string, art: string) {
+  return html`<a class="card tile" href="${href}"><img class="tile-art" src="/static/home/${art}.jpg" alt=""
+    width="200" height="130">${homeTitle(title)}<p>${text}</p><span class="go" aria-hidden="true">→</span></a>`;
 }
 
 /** A character's class icon, from the game's party window. */
@@ -426,30 +473,31 @@ export function classIcon(classId: number) {
   return html`<img class="class-icon" src="/img/class/${classId}.png" alt="" width="20" height="20">`;
 }
 
-/** The home page's banner: the site's art, with the page's heading and anything else over its foot. */
-function banner(content: unknown) {
+/** The home page's banner: the site's art in a gold frame, with `heading` and anything else over its foot. */
+function banner(heading: unknown, content: unknown) {
   return html`<section class="banner">
     <img src="/static/hero-1916.jpg" srcset="/static/hero-960.jpg 960w, /static/hero-1916.jpg 1916w"
       sizes="(max-width: 1100px) 100vw, 1100px" width="1916" height="821" alt="">
-    <div class="banner-text">${content}</div>
+    <div class="banner-text"><div class="banner-title">${wing(false)}<h1>${heading}</h1>${wing(true)}</div>
+      ${content}</div>
   </section>`;
 }
 
 /** The front page for a visitor who isn't signed in: what's open to everyone, and the server's state. */
-export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number, database: Database) {
-  return html`${banner(html`<h1>${serverName}</h1>
+export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number) {
+  return html`<div class="home">${banner(serverName, html`
     <p class="lead">A pre-renewal server with five story acts, Ventures and a Paragon endgame. Sign in with your game
       account to see your characters, the request board and the downloads.</p>
     <a class="button" href="/login">Sign in</a>`)}
   <div class="grid">
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.",
-      database.item.get(616))}
+      "hunt")}
     ${tile("/adventures", "Adventures", "The Ventures: where to start each one, its uniques and its five stars.",
-      database.item.get(7444))}
+      "adventures")}
     ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
-      database.item.get(1550))}
+      "database")}
   </div>
-  ${serverCard(servers, onlineCount)}`;
+  ${serverCard(servers, onlineCount)}</div>`;
 }
 
 /** How many releases and board items the home page shows. */
@@ -457,18 +505,18 @@ const HOME_RELEASES = 3;
 const HOME_ISSUES = 5;
 
 /** The front page for a signed-in player: the server, the newest releases and the board's latest activity. */
-export function homePage(userid: string, servers: ServerState[], online: OnlineCharacter[], updates: Updates,
-  issues: Issue[], database: Database) {
+export function homePage(serverName: string, userid: string, servers: ServerState[], online: OnlineCharacter[],
+  updates: Updates, issues: Issue[]) {
   const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
-  return html`${banner(html`<h1 style="margin: 0;">Welcome back, <span>${userid}</span></h1>`)}
+  return html`<div class="home">${banner(html`Welcome back, <span>${userid}</span>`,
+    html`<p class="tagline">${serverName} — A classic Ragnarok Online experience, reimagined.</p>`)}
   <div class="grid">
-    ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", database.item.get(1000))}
-    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", database.item.get(616))}
-    ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.",
-      database.item.get(7444))}
-    ${tile("/records", "Ranking", "The highest Paragon levels and best Waystone clears.", database.item.get(2235))}
+    ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", "paragon")}
+    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", "hunt")}
+    ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.", "adventures")}
+    ${tile("/records", "Ranking", "The highest Paragon levels and best Waystone clears.", "ranking")}
     ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
-      database.item.get(1550))}
+      "database")}
   </div>
   ${serverCard(servers, online)}
   <div class="card">
@@ -482,7 +530,7 @@ export function homePage(userid: string, servers: ServerState[], online: OnlineC
       <h2 style="margin-right: auto;">Board activity</h2><a href="/board">The whole board</a>
     </div>
     ${active.length ? issueList(active) : html`<p class="muted">Nothing open on the board.</p>`}
-  </div>`;
+  </div></div>`;
 }
 
 function releaseList(released: Updates["released"]) {

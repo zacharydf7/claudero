@@ -151,9 +151,9 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/", async (c) => {
     const account = c.get("account");
     const [servers, online] = await Promise.all([serverStates(), store.onlineCharacters()]);
-    if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length, database));
+    if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length));
     const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
-    return page(c, "Home", homePage(account.userid, servers, online, updates, issues, database));
+    return page(c, "Home", homePage(serverName, account.userid, servers, online, updates, issues));
   });
 
   app.get("/hunt", (c) => {

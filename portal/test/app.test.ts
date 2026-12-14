@@ -135,7 +135,7 @@ test("home_ShouldWelcomeVisitorsWithPublicPagesAndOnlineCount_WhenNotSignedIn", 
   assert.equal(response.status, 200);
   const body = await response.text();
   assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
-  assert.match(body, /<a class="card tile" href="\/hunt">/);
+  assert.match(body, /<a class="card tile" href="\/hunt"><img class="tile-art" src="\/static\/home\/hunt\.jpg"/);
   assert.match(body, /1 character is online\./);
   assert.match(body, /<section class="banner">\s*<img src="\/static\/hero-1916\.jpg"/);
   assert.doesNotMatch(body, /class="page-head"/);
@@ -155,6 +155,7 @@ test("home_ShouldShowReleasesAndOpenBoardItems_WhenSignedIn", async () => {
 
     const body = await (await get("/", cookie)).text();
     assert.match(body, /Welcome back, <span>zach<\/span>/);
+    assert.match(body, /<p class="tagline">TestRO — A classic Ragnarok Online experience, reimagined\.<\/p>/);
     assert.match(body, /<div>Add the Monastery<\/div>/);
     assert.match(body, /<a href="\/issues\/1">Poring bites<\/a>/);
     assert.doesNotMatch(body, /Long done/);
