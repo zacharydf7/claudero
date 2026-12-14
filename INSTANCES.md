@@ -159,11 +159,11 @@ act instances' chest at Act 1, a Poring Egg on the account's first clear and now
 King's two accessories: Poring King's Signet (a ring that splits off kinglets to fight for you) and the Clutch-Shell
 Brooch (FLEE, Water and Poison resistance, and a shell that hardens when hit). Empowered: the King's copies each carry an element, and he eats faster.
 
-**The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes). Escort a Caravan Master's wagon through a desert
+**The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes). Escort a Caravan Master's pack camel through a desert
 copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
 acts) and proves the Escort objective. Stops along the way: a sandstorm survival stage, a raider camp to burn
 (Nests), and the cult's champion at the oasis. Rewards: Act 2 gear, desert materials and travel gear (movement
-speed, weight). Empowered: the wagon has less HP and the ambushes include elites.
+speed, weight). Empowered: the camel has less HP and every ambush brings a Raider Captain.
 
 **The Sunken Temple** (Act 3, levels 62 to 70, about 15 minutes). A drowned temple on a copy of Bakonawa Lake.
 Activate three mechanisms (Braziers with a new look), break corrupted crystals that shield the boss, find an optional
@@ -341,7 +341,7 @@ An extension of Map Stars, not a new system. Each Venture has five stars:
 2. Find its secret (a hidden room, an optional boss, a switch).
 3. Finish its optional objective (save every soldier, leave the Mines at level five, break every crystal).
 4. Clear it Empowered in the Nightmare band.
-5. A challenge written for it (the Feast without letting the King eat, the Caravan without the wagon dropping below
+5. A challenge written for it (the Feast without letting the King eat, the Caravan without the camel dropping below
    half HP).
 
 Stars count with the maps' stars toward the account's totals and the Atlas tree. Full stars on a Venture give a title
@@ -582,8 +582,42 @@ adding the next Venture is mostly data.
 
 ### Phase C: the rest of the act Ventures
 
-- **The Last Caravan** (with Escort), **the Sunken Temple** and **the Fallen Monastery**, each built with its act's
-  pass where possible.
+- **The Last Caravan** first, the Escort Venture (Act 2, levels 45 to 52, about 15 minutes).
+  - **How it plays.** Merchant Hadi stands beside the Caravan Master in Dunewatch and sends players out once the
+    account has reached the Mirage Oasis. The map is a copy of the Sograt Desert's long field (moc_fild12): a road
+    from the south gate across open sand and through two ridges to an oasis at the north end. Caravan Master Odile
+    leads the last caravan that dares the crossing, a pack camel carrying five crates, and walks beside it. A run is
+    six stages: the first leg of the road, the sandstorm, the second leg, the raider camp, the last leg and the cult's
+    champion.
+  - **Escort.** The camel walks the road a few cells at a time, only while a guard is within ten cells of it, and
+    stops while any enemy is within six. Its HP is a script value (more for a party) that drops for each enemy within
+    two cells of it, as the Mines' drill does. At 0 the caravan loses a crate, and the camel kneels for ten seconds
+    and gets back up at half HP; the last crate can't be lost, so a run always reaches the oasis. Ambushes wait at
+    set places along each leg: Sun Cultists and Dune Raiders closing in from both sides at once.
+  - **The sandstorm.** In the open desert a sandstorm rolls in and the caravan halts for 90 seconds. Anyone more than
+    six cells from the camel takes 3% of their max HP every two seconds and is blinded, so the party fights close
+    around it while Dust Wraiths ride in on the wind and go for the camel.
+  - **The raider camp.** Past the first ridge, the raiders' camp holds four wagons taken from earlier caravans. Each
+    keeps sending raiders out until it's smashed (the Nests objective). The caravan waits at the camp's edge, and
+    raiders that reach it hurt it as usual.
+  - **The champion.** At the oasis, the Sun King's champion, Ashur the Sunbrand, waits by the water. At 75%, 50% and
+    25% of his HP he sends zealots running for the camel. Each one that reaches it burns away a fifth of its HP, so
+    they have to be cut down on the way, as the Feast's kinglets are.
+  - **The chest.** The act's chest at Act 2, plus a share of the cargo for each crate delivered: Act 2 materials and
+    a chance at desert and travel gear (movement speed and weight limit). An account's first clear gives a Baby
+    Desert Wolf's egg and one of the uniques.
+  - **The uniques.** Three that Ashur drops, 8% each: the Caravaneer's Boots (movement speed and weight limit), the
+    Sunbrand Mantle (Fire resistance, and a sun flare at whoever strikes its wearer) and the Camel-Bell Charm (weight
+    limit and Max HP, and a bell that slows nearby foes when its wearer is hit). The chase unique is Ashur's spear,
+    the Sunbrand, which only an Empowered Ashur leaves (1% of the time at Tier 1, up to 3% at Tier 5).
+  - **Empowered.** The camel has two-thirds of its HP, and every ambush brings a Raider Captain.
+  - **Stars:** the clear; the secret (the wreck of the caravan before this one lies off the road to the east, and its
+    strongbox adds a sixth crate to the cargo); every crate delivered; a full Empowered clear; and the challenge, the
+    camel never below half HP. All five give the title Dunewarden, Ashur's statue in the Guild Hall and a desert
+    costume at the Hatter.
+  - **Builds.** The first: the map, the run (Escort, the sandstorm, the camp and Ashur), the chest and the uniques.
+    The second: the stars, the secret and mastery.
+- **The Sunken Temple** and **the Fallen Monastery** next, each built with its act's pass where possible.
 - **The Living Laboratory.**
 
 ### Phase D: the big set pieces
