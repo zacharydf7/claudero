@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { loadAdventures } from "../src/adventures.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
@@ -22,7 +23,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "crafting", "paragon", "guild-hall", "waystones"]);
+    ["getting-started", "loot", "crafting", "paragon", "guild-hall", "ventures", "waystones"]);
 });
 
 test("loadGuides_ShouldLeaveNoMarkdownInTheHtml_WhenCalled", () => {
@@ -42,6 +43,17 @@ test("hallGuide_ShouldMatchTheGamesHall_WhenGivenItsHallData", () => {
   assert.match(text, new RegExp(`storage tab at levels ${tabs.slice(0, -1).join(", ")} and ${tabs.at(-1)}\\.`));
   assert.match(text, /Every five trophies/);
   assert.equal(data.trophyStep, 5);
+});
+
+test("venturesGuide_ShouldListEveryActVentureAsTheGameDoes_WhenGivenItsAdventureData", () => {
+  const text = readFileSync(new URL("../src/guides/ventures.md", import.meta.url), "utf8");
+  const ventures = loadAdventures().ventures;
+  for (const { name, act, levels, npc, place } of ventures) {
+    const line = levels && `**${name}:** Act ${act}, levels ${levels[0]} to ${levels[1]}, from ${npc} in ${place}.`;
+    if (line) assert.ok(text.includes(line), name);
+  }
+  assert.match(text, /There are eight Ventures/);
+  assert.equal(ventures.length, 8);
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
