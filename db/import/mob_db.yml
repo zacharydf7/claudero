@@ -21452,3 +21452,219 @@ Body:
         Rate: 3000
       - Item: Old_Blue_Box
         Rate: 500
+  # The Forgotten Mines (npc/custom/ventures.txt): what the drills wake in the collapsed mine below Lanternhold. The
+  # script makes them tougher as the collapse meter rises.
+  - Id: 31434
+    AegisName: VEN_LOST_PITMAN
+    Name: Lost Pitman
+    Level: 77
+    Hp: 24000
+    BaseExp: 6000
+    JobExp: 4200
+    Attack: 1050
+    Attack2: 1450
+    Defense: 45
+    MagicDefense: 25
+    Str: 100
+    Agi: 45
+    Vit: 80
+    Int: 20
+    Dex: 80
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 960
+    AttackMotion: 336
+    ClientAttackMotion: 240
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Iron_Ore
+        Rate: 4000
+      - Item: Coal
+        Rate: 2500
+      - Item: Old_Pick
+        Rate: 1500
+      - Item: Lantern
+        Rate: 800
+      - Item: Oridecon_Stone
+        Rate: 250
+      - Item: Old_Blue_Box
+        Rate: 60
+  - Id: 31435
+    AegisName: VEN_LIVING_ORE
+    Name: Living Ore
+    Level: 78
+    Hp: 21000
+    BaseExp: 6200
+    JobExp: 4300
+    Attack: 950
+    Attack2: 1350
+    Defense: 70
+    MagicDefense: 20
+    Str: 80
+    Agi: 60
+    Vit: 90
+    Int: 10
+    Dex: 85
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 648
+    AttackMotion: 480
+    ClientAttackMotion: 300
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Iron_Ore
+        Rate: 5000
+      - Item: Iron
+        Rate: 2000
+      - Item: Steel
+        Rate: 600
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Crystal_Jewel
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 60
+  - Id: 31436
+    AegisName: VEN_OBSIDIAN_CRAWLER
+    Name: Obsidian Crawler
+    Level: 80
+    Hp: 26000
+    BaseExp: 6800
+    JobExp: 4700
+    Attack: 1150
+    Attack2: 1550
+    Defense: 60
+    MagicDefense: 35
+    Str: 95
+    Agi: 50
+    Vit: 85
+    Int: 30
+    Dex: 90
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 720
+    AttackMotion: 864
+    ClientAttackMotion: 624
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Coal
+        Rate: 4000
+      - Item: Steel
+        Rate: 800
+      - Item: Crystal_Jewel_
+        Rate: 300
+      - Item: Elunium
+        Rate: 120
+      - Item: Old_Blue_Box
+        Rate: 60
+  - Id: 31437
+    AegisName: VEN_SLAG_STOVE
+    Name: Slag Stove
+    Level: 82
+    Hp: 30000
+    BaseExp: 7400
+    JobExp: 5100
+    Attack: 1250
+    Attack2: 1700
+    Defense: 50
+    MagicDefense: 45
+    Str: 105
+    Agi: 35
+    Vit: 95
+    Int: 40
+    Dex: 85
+    Luk: 25
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 300
+    AttackDelay: 1152
+    AttackMotion: 528
+    ClientAttackMotion: 240
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Live_Coal
+        Rate: 3000
+      - Item: Coal
+        Rate: 3000
+      - Item: Burning_Heart
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 120
+      - Item: Old_Violet_Box
+        Rate: 40
+  # The Mine Tyrant, at the bottom of the Forgotten Mines: his HP grows with the party (the script sets it), and at 75%,
+  # 50% and 25% of it he calls Lost Pitmen and shakes the mine.
+  - Id: 31438
+    AegisName: VEN_MINE_TYRANT
+    Name: Mine Tyrant
+    Level: 85
+    Hp: 160000
+    BaseExp: 40000
+    JobExp: 28000
+    Attack: 1800
+    Attack2: 2500
+    Defense: 60
+    MagicDefense: 40
+    Str: 130
+    Agi: 50
+    Vit: 110
+    Int: 40
+    Dex: 110
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 960
+    AttackMotion: 336
+    ClientAttackMotion: 240
+    DamageMotion: 300
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Crystal_Jewel__
+        Rate: 1500
+      - Item: Steel
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 3000

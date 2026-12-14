@@ -375,3 +375,4 @@ ws_pyramid
 ws_ship
 ws_geffen
 a1_feast
+a4_mines

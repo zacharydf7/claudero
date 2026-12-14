@@ -81,6 +81,58 @@ function	script	F_VenSetup	{
 		'RewardPotion = 60011;	// Medium Health Potion
 		'FirstGift = 9001;	// Poring Egg
 		break;
+	case 2:
+		// The Forgotten Mines (Act 4, levels 76 to 84): a mine below Lanternhold that caved in years ago, with its
+		// richest seams still in it. Five levels, each a chamber of its own ('ChamberX, 'ChamberY): get the drill
+		// running and hold it, then mine a vein and leave or go deeper. The fifth wakes the Mine Tyrant.
+		'Map$ = "a4_mines";
+		'Tier = 4;
+		'Daily$ = "V2Mines";
+		'ExitMap$ = "a4_camp";
+		'ExitX = 216;
+		'ExitY = 186;
+		'Home$ = "Lanternhold";
+		'GuideShort$ = "Holt";
+		'Chest$ = "Ore Chest#202";
+		'Drill$ = "Old Drill#202";
+		setarray 'Vein$, "Ore Vein#2020", "Crystal Vein#2021", "Relic Vein#2022";
+		setarray 'VeinName$, "ore", "crystal", "relic";
+		setarray 'Stages$, "F_MineDrill", "F_MineVein", "F_MineDrill", "F_MineVein", "F_MineDrill", "F_MineVein",
+			"F_MineDrill", "F_MineVein", "F_MineDrill", "F_MineTyrant";
+		'Scene$[9] = "F_MineTyrantWakes";
+		for (.@i = 0; .@i < 9; .@i++) {
+			if (.@i % 2) {
+				'Goal$[.@i] = "Mine a vein, then leave with the haul or go deeper!";
+				'Brief$[.@i] = "Three veins are open: ore for Tempering Stones, crystal for shards and relics for " +
+					"gear. Whoever began the run picks one, and the deeper we are, the more it's worth. Then it's " +
+					"their call: take the haul out, or go a level deeper. Every level shakes the mine harder, and if " +
+					"it comes down, we run with half the haul.";
+			} else {
+				'Goal$[.@i] = "Keep the monsters off the drill until it breaks through!";
+				'Brief$[.@i] = "This old drill still works. Keep it running for a minute and it'll break into the " +
+					"seams. Any monster standing next to it grinds it down, and if it jams, the whole mine shakes.";
+			}
+		}
+		'Brief$[0] = "Wyn sent you? Good, I need the hands. " + 'Brief$[0];
+		'Goal$[9] = "Defeat the Mine Tyrant!";
+		'Brief$[9] = "The Mine Tyrant ruled these tunnels before the collapse. Every time he calls his diggers, the " +
+			"roof comes down a little more, so be quick.";
+		setarray 'ChamberX, 102, 198, 280, 148, 168;
+		setarray 'ChamberY, 50, 64, 100, 170, 240;
+		setarray 'MineMob, 31434, 31435, 31436, 31437;	// Lost Pitman, Living Ore, Obsidian Crawler and Slag Stove
+		'BossId = 31438;	// Mine Tyrant
+		'CallId = 31434;	// the Lost Pitmen he calls
+		'Done$ = "Take your share of the haul from the chest, and let's get out of here. It'll send you back to " +
+			"Lanternhold.";
+		'ChestText$ = "Coins, shard dust and a few finds, with your share of the haul.";
+		// Each level deeper adds to these (F_MineDrill).
+		'RewardExp = 400000;
+		'RewardJobExp = 280000;
+		'RewardZeny = 20000;
+		'RewardPotion = 60012;	// Large Health Potion
+		'FirstGift = 617;	// Old Violet Box
+		'Payout$ = "F_MinePayout";
+		break;
 	}
 	setarray 'ObjPool$, 'Stages$[0];
 	return;
@@ -143,16 +195,21 @@ function	script	F_VenAlive	{
 }
 
 // F_VenRecord <first>: counts the attached player's clear for their account, keeps its best time and, on <first>
-// (the account's first clear), gives the Venture's gift and a better piece of gear. The chest calls it.
+// (the account's first clear), gives the Venture's gift and a better piece of gear. A run that ended early ('Partial,
+// such as leaving the Mines before the bottom) sets no best time. The chest calls it.
 function	script	F_VenRecord	{
 	.@key$ = "#Ven" + 'Venture;
 	setd .@key$ + "Clears", getd(.@key$ + "Clears") + 1;
 	.@time = 'ClearTick - 'StartTick;
 	.@best = getd(.@key$ + "Best");
-	if (!.@best || .@time < .@best)
-		setd .@key$ + "Best", .@time;
-	mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + (.@best && .@time >= .@best ? ", best " +
-		callfunc("F_VenTime", .@best) : ", your best yet") + ".";
+	if ('Partial)
+		mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + " (only a full run sets a best time).";
+	else {
+		if (!.@best || .@time < .@best)
+			setd .@key$ + "Best", .@time;
+		mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + (.@best && .@time >= .@best ? ", best " +
+			callfunc("F_VenTime", .@best) : ", your best yet") + ".";
+	}
 	if (getarg(0)) {
 		mes "^0000FFFirst clear:^000000 a gift for your account's first win here.";
 		getitem 'FirstGift, 1;
@@ -187,6 +244,10 @@ function	script	F_VenStarText	{
 		setarray .@text$[1], "Find Mossbrook's secret.", "Save the harvest: smash every clutch within 3 minutes.";
 		.@text$[4] = "Beat the Poring King without letting him eat a single kinglet.";
 		break;
+	case 2:
+		setarray .@text$[1], "Find the Mines' secret.", "Beat the Mine Tyrant at the bottom of the Mines.";
+		.@text$[4] = "Beat the Mine Tyrant without a drill ever jamming.";
+		break;
 	}
 	return .@text$[getarg(1)];
 }
@@ -198,6 +259,30 @@ function	script	F_VenStars	{
 	mes "Stars: " + callfunc("F_BitCount", .@got) + " of 5";
 	for (.@s = 0; .@s < 5; .@s++)
 		mes (.@got & 1 << .@s ? "^008800" : "^777777") + callfunc("F_VenStarText", getarg(0), .@s) + "^000000";
+	return;
+}
+
+// F_VenOffer <venture>, "<speaker>", "<menu>", <min level>, <max level>, "<map>", "<instance>", "<daily key>",
+// "<hint>": the end of a Venture's entrance talk. It shows the recommended power, today's bonus roll and the best
+// time, then <menu>'s three options: go in, the Venture's stars (with <hint> toward its secret until it's found) and
+// leave.
+function	script	F_VenOffer	{
+	.@v = getarg(0);
+	.@best = getd("#Ven" + .@v + "Best");
+	mes "^777777(" + callfunc("F_PowerLine", getarg(3), getarg(4)) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", getarg(7), 1) + "." +
+		(.@best ? " Your best time: " + callfunc("F_VenTime", .@best) + "." : "") + ")^000000";
+	next;
+	while (select(getarg(2)) == 2) {
+		mes "[" + getarg(1) + "]";
+		callfunc "F_VenStars", .@v;
+		if (!(getd("#Ven" + .@v + "Stars") & 2))
+			mes getarg(8);
+		next;
+	}
+	if (@menu == 3)
+		close;
+	callfunc "F_DeepEnter", getarg(5), getarg(6), getarg(1);
 	return;
 }
 
@@ -460,22 +545,9 @@ a1_camp,92,131,4	script	Farmer Hetty	4_F_FRUIT,{
 	}
 	mes "Porings have overrun Mossbrook, my village down the road! My Bram stayed behind to keep an eye on them.";
 	mes "Will you go and help him clear them out? Alone or with your party, it's up to you.";
-	.@best = #Ven1Best;
-	mes "^777777(" + callfunc("F_PowerLine", 15, 25) + " Your bonus rewards left today: " +
-		callfunc("F_DeepBonusLeft", "V1Feast", 1) + "." +
-		(.@best ? " Your best time: " + callfunc("F_VenTime", .@best) + "." : "") + ")^000000";
-	next;
-	while (select("Go to Mossbrook:Mossbrook's stars:Not now") == 2) {
-		mes "[Farmer Hetty]";
-		callfunc "F_VenStars", 1;
-		if (!(#Ven1Stars & 2))
-			mes "And if you're out on the west road, have a look at my apple crate. Something's been getting " +
-				"into it every night.";
-		next;
-	}
-	if (@menu == 3)
-		close;
-	callfunc "F_DeepEnter", "a1_feast", "Poring King's Feast", "Farmer Hetty";
+	callfunc "F_VenOffer", 1, "Farmer Hetty", "Go to Mossbrook:Mossbrook's stars:Not now", 15, 25, "a1_feast",
+		"Poring King's Feast", "V1Feast", "And if you're out on the west road, have a look at my apple crate. " +
+		"Something's been getting into it every night.";
 	end;
 }
 
@@ -515,3 +587,368 @@ OnThiefDead:
 
 a1_feast,124,53,4	duplicate(DeepGuide)	Farmer Bram#201	4_M_ORIENT02
 a1_feast,122,55,4	duplicate(DeepChest)	Feast Chest#201	4_TREASURE_BOX
+
+//===== The Forgotten Mines ==================================
+
+// F_MineShake <amount>{, "<why>"}: raises the collapse meter ('Collapse, in percent), announcing it with <why>. At 100
+// the mine comes down: the run ends at once with half the haul ('Collapsed), the chest opening by the guide, and it
+// returns true. Call it only from the guide.
+function	script	F_MineShake	{
+	'Collapse = min('Collapse + getarg(0), 100);
+	if (getarg(1, "") != "")
+		instance_announce 0, getarg(1) + " (Collapse: " + 'Collapse + "%)", bc_map, "0xFF9900";
+	if ('Collapse < 100)
+		return 0;
+	'Collapsed = 1;
+	'Partial = 1;
+	deletearray 'Stages$['Stage + 1], getarraysize('Stages$);	// so F_DeepClear opens the chest
+	disablenpc instance_npcname('Drill$);
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc instance_npcname('Vein$[.@i]);
+	instance_announce 0, 'GuideShort$ + ": The mine's coming down! Grab what you can carry and get out!", bc_map,
+		"0xFF6666";
+	getmapxy(.@m$, .@x, .@y, BL_NPC, 'Guide$);
+	callfunc "F_DeepClear", .@x, .@y;
+	return 1;
+}
+
+// F_MinePack <x>, <y>: sends a pack of the mine's monsters ('MineMob) at the drill from one of the four tunnels around
+// it: two for one player, more for a party ('Mult) and one more for every 30% on the collapse meter, whose percent they
+// also add to their HP. The first level brings the first two kinds, and each level deeper one more.
+function	script	F_MinePack	{
+	.@map$ = instance_mapname('Map$);
+	setarray .@dx, 0, 8, 0, -8;
+	setarray .@dy, 8, 0, -8, 0;
+	.@s = rand(4);
+	.@x = getarg(0) + .@dx[.@s];
+	.@y = getarg(1) + .@dy[.@s];
+	.@size = (2 + 'Collapse / 30) * 'Mult / 10;
+	.@kinds = min('Level + 1, getarraysize('MineMob));
+	for (.@i = 0; .@i < .@size; .@i++) {
+		areamonster .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'MineMob[rand(.@kinds)], 1,
+			'Guide$ + "::OnRunMobDead";
+		callfunc "F_VenSpawned", 1;
+		.@mob = $@mobid[0];
+		getunitdata .@mob, .@u;
+		.@hp = .@u[UMOB_MAXHP] * (100 + 'Collapse) / 100;
+		setunitdata .@mob, UMOB_MAXHP, .@hp;
+		setunitdata .@mob, UMOB_HP, .@hp;
+		unitwalk .@mob, getarg(0), getarg(1);
+	}
+	return;
+}
+
+// Defend: the drill ('Drill$) in the level's chamber has to run for a minute ('DrillLeft, in the guide's two-second
+// ticks) while packs come at it every twelve seconds. Each monster within two cells of it wears it down ('DrillHP);
+// at 0 it jams, which shakes the mine, sets the drill back ten seconds and loses the Mines' challenge ('Jammed). Each
+// level after the first starts with everyone in the mine moved to its chamber, the guide with them, and the chest's
+// rewards raised. Whoever begins the run is its leader ('Leader), who picks the veins.
+function	script	F_MineDrill	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	.@drill$ = instance_npcname('Drill$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		if (!'Level) {
+			'Leader = getcharid(0);
+			'LeaderName$ = strcharinfo(0);
+		}
+		'Level++;
+		.@x = 'ChamberX['Level - 1];
+		.@y = 'ChamberY['Level - 1];
+		if ('Level > 1) {
+			.@n = getmapunits(BL_PC, .@map$, .@gid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				unitwarp .@gid[.@i], .@map$, .@x - 3, .@y - 3;
+			movenpc 'Guide$, .@x + 3, .@y + 3;
+			'RewardExp += 300000;
+			'RewardJobExp += 210000;
+			'RewardZeny += 5000;
+			instance_announce 0, "Level " + 'Level + " of 5.", bc_map, "0xFFFF00";
+		}
+		movenpc .@drill$, .@x, .@y;
+		enablenpc .@drill$;
+		'DrillMax = 3000 * 'BossMult / 10;
+		'DrillHP = 'DrillMax;
+		'DrillLeft = 30;
+		callfunc "F_MinePack", .@x, .@y;
+	} else if (.@do$ == "mark") {
+		getmapxy(.@m$, .@x, .@y, BL_NPC, .@drill$);
+		viewpointmap .@map$, 1, .@x, .@y, 30, 0x00FF00;
+	} else if (.@do$ == "tick") {
+		getmapxy(.@m$, .@x, .@y, BL_NPC, .@drill$);
+		'DrillHP -= getareaunits(BL_MOB, .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2) * 40;
+		if ('DrillHP <= 0) {
+			'DrillHP = 'DrillMax / 2;
+			'DrillLeft = min('DrillLeft + 5, 30);
+			'Jammed = 1;
+			npctalk "*CLANK!*", .@drill$;
+			if (callfunc("F_MineShake", 10, "The drill jams! Keep them off it while it starts again."))
+				return 0;
+		}
+		'DrillLeft--;
+		if ('DrillLeft <= 0) {
+			disablenpc .@drill$;
+			instance_announce 0, "The drill breaks through!", bc_map, "0x00FF00";
+			callfunc "F_DeepClear", .@x, .@y;
+			return 0;
+		}
+		if ('DrillLeft % 6 == 0)
+			callfunc "F_MinePack", .@x, .@y;
+		if ('DrillLeft % 5 == 0)
+			instance_announce 0, "Drill: " + 'DrillLeft * 2 + " seconds to go, " + 'DrillHP * 100 / 'DrillMax +
+				"% intact.", bc_map, "0xFFFF00";
+	}
+	return 0;
+}
+
+// Choice and Extract: three veins open in the level's chamber ('Vein$, MineVein): ore, crystal and relics. The leader
+// mines one, which adds the level's number to that vein's haul ('Haul), one more once the secret's found, and then
+// chooses to leave with the haul ('Leave) or go deeper, which shakes the mine. The vein tells the guide
+// (OnObjective).
+function	script	F_MineVein	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	.@x = 'ChamberX['Level - 1];
+	.@y = 'ChamberY['Level - 1];
+	setarray .@dx, -6, 6, 0;
+	setarray .@dy, 4, 4, -6;
+	setarray .@color, 0xAAAAAA, 0x66CCFF, 0xFFCC00;
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		'VeinPicked = 0;
+		for (.@i = 0; .@i < 3; .@i++) {
+			movenpc instance_npcname('Vein$[.@i]), .@x + .@dx[.@i], .@y + .@dy[.@i];
+			enablenpc instance_npcname('Vein$[.@i]);
+		}
+	} else if (.@do$ == "mark") {
+		for (.@i = 0; .@i < 3; .@i++)
+			viewpointmap .@map$, 1, .@x + .@dx[.@i], .@y + .@dy[.@i], 30 + .@i, .@color[.@i];
+	} else if (.@do$ == "event") {
+		for (.@i = 0; .@i < 3; .@i++)
+			disablenpc instance_npcname('Vein$[.@i]);
+		if ('Leave) {
+			'Partial = 1;
+			deletearray 'Stages$['Stage + 1], getarraysize('Stages$);	// so F_DeepClear opens the chest
+		} else if (callfunc("F_MineShake", 12, "The mine groans as you head deeper."))
+			return 0;
+		callfunc "F_DeepClear", .@x, .@y;
+	}
+	return 0;
+}
+
+// The Mine Tyrant ('BossId) in the last chamber: his HP grows with the party ('BossMult), and at 75%, 50% and 25% of
+// it he calls Lost Pitmen ('CallId) around him, which shakes the mine; the fight shakes it a little more every ten
+// seconds too. Beating him is the Mines' optional objective ('StarBonus), and beating him with no drill ever jammed
+// its challenge. His hoard adds two to each vein's haul.
+function	script	F_MineTyrant	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		monster .@map$, 'ChamberX[4], 'ChamberY[4] + 4, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
+		'Boss = $@mobid[0];
+		callfunc "F_VenSpawned", 1;
+		getunitdata 'Boss, .@b;
+		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
+		setunitdata 'Boss, UMOB_MAXHP, .@hp;
+		setunitdata 'Boss, UMOB_HP, .@hp;
+		'TyrantTick = 0;
+	} else if (.@do$ == "mark")
+		viewpointmap .@map$, 1, 'ChamberX[4], 'ChamberY[4] + 4, 1, 0xFF0000;
+	else if (.@do$ == "dead") {
+		// A kill event can run late (the killer had a dialog open), and his diggers die too: only his death counts.
+		if (callfunc("F_VenAlive", 'Boss))
+			return 0;
+		'StarBonus = 1;
+		'StarChallenge = !'Jammed;
+		for (.@i = 0; .@i < 3; .@i++)
+			'Haul[.@i] += 2;
+		instance_announce 0, 'GuideShort$ + ": The Tyrant's hoard! That's two more ore, crystal and relics in the " +
+			"haul.", bc_map, "0x66CCFF";
+		.@x = 'ChamberX[4];
+		.@y = 'ChamberY[4];
+		if (playerattached())
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+		callfunc "F_DeepClear", .@x, .@y;
+	} else if (.@do$ == "tick") {
+		if (!unitexists('Boss))
+			return 0;
+		'TyrantTick++;
+		// Nested: rAthena evaluates both sides of &&, which would shake the mine on every tick.
+		if ('TyrantTick % 5 == 0) {
+			if (callfunc("F_MineShake", 1))
+				return 0;
+		}
+		getunitdata 'Boss, .@b;
+		if ('Calls < 3 && .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP] <= 75 - 25 * 'Calls) {
+			'Calls++;
+			unittalk 'Boss, getmonsterinfo('BossId, MOB_NAME) + " : Diggers, to me!";
+			.@n = (2 + 'Calls) * 'Mult / 10;
+			areamonster .@map$, .@b[UMOB_X] - 6, .@b[UMOB_Y] - 6, .@b[UMOB_X] + 6, .@b[UMOB_Y] + 6, "--ja--",
+				'CallId, .@n, 'Guide$ + "::OnRunMobDead";
+			callfunc "F_VenSpawned", .@n;
+			callfunc "F_MineShake", 5, "The Tyrant calls his diggers, and the roof cracks.";
+		}
+	}
+	return 0;
+}
+
+// The scene before the Tyrant.
+function	script	F_MineTyrantWakes	{
+	callfunc "F_VenSay", "Holt: The drill's broken into something... that's the old Tyrant's hall.";
+	callfunc "F_VenSay", "Something huge stirs in the dark, dragging a pick the size of a cart.";
+	callfunc "F_VenSay", "Holt: The Mine Tyrant! Every time he calls his diggers, the roof comes down. Be quick!";
+	return;
+}
+
+// F_MinePayout {<items>, <amounts>}: gives the attached player their share of the Mines' haul ('Haul, halved if the
+// mine came down), or, given the chest's room check lists (items and amounts), adds the haul to them instead. Ore
+// gives the act's Tempering Stones, one for every two, crystal shards and Shard Dust, and relics pieces of gear with
+// three bonuses, one for every three.
+function	script	F_MinePayout	{
+	.@div = 'Collapsed ? 2 : 1;
+	.@ore = 'Haul[0] / .@div;
+	.@crystal = 'Haul[1] / .@div;
+	.@relic = 'Haul[2] / .@div;
+	.@stones = .@ore / 2;
+	.@gear = .@relic / 3;
+	.@stone = getelementofarray(getvariableofnpc(.RefineStones, "Loot"), 'Tier - 1);	// the tier's Tempering Stone
+	if (getargcount()) {
+		setarray .@id, .@stone, 60001, 60002, 60003, 60006, callfunc("F_SideGear", 0, true);
+		setarray .@amount, .@stones, 2 * .@crystal, .@crystal, .@crystal / 3, 10 * .@crystal, .@gear;
+		.@n = getarraysize(getarg(0));
+		for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+			if (.@amount[.@i]) {	// checkweight2 takes no zero
+				set getelementofarray(getarg(0), .@n), .@id[.@i];
+				set getelementofarray(getarg(1), .@n), .@amount[.@i];
+				.@n++;
+			}
+		}
+		return;
+	}
+	if (!(.@ore + .@crystal + .@relic))
+		return;
+	mes "^0000FFThe haul:^000000 ore " + .@ore + ", crystal " + .@crystal + ", relics " + .@relic +
+		('Collapsed ? " (half, since the mine came down)" : "") + ".";
+	if (.@stones)
+		getitem .@stone, .@stones;
+	if (.@crystal) {
+		getitem 60001, 2 * .@crystal;	// Awakening Shards
+		getitem 60002, .@crystal;	// Growth Shards
+		getitem 60006, 10 * .@crystal;	// Shard Dust
+		if (.@crystal >= 3)
+			getitem 60003, .@crystal / 3;	// Ascension Shards
+	}
+	for (.@i = 0; .@i < .@gear; .@i++)
+		callfunc "F_SideGear", 3;
+	return;
+}
+
+// The veins, shown for the Choice stage (F_MineVein): the last digit of the number after the # is the vein.
+-	script	MineVein	-1,{
+	.@v = atoi(strnpcinfo(2)) % 10;
+	if ('State != 1 || 'ObjFunc$ != "F_MineVein" || 'VeinPicked) {
+		mes "The seam's been worked out.";
+		close;
+	}
+	setarray .@text$, "A seam of dark ore runs through the rock, good for Tempering Stones.",
+		"Crystals glitter in the wall, full of shards.",
+		"Old tools and strongboxes, buried in the cave-in. There's gear in there.";
+	mes .@text$[.@v];
+	mes "^777777(Worth " + ('Level + 'StarSecret) + " to the haul. So far: ore " + 'Haul[0] + ", crystal " + 'Haul[1] +
+		", relics " + 'Haul[2] + ". Collapse: " + 'Collapse + "%.)^000000";
+	// The leader picks, while they're in the mine.
+	getmapxy(.@m$, .@x, .@y, BL_PC, 'LeaderName$);
+	if (getcharid(0) != 'Leader && .@m$ == strcharinfo(3)) {
+		mes "It's " + 'LeaderName$ + "'s call which vein to work.";
+		close;
+	}
+	next;
+	if (select("Mine this vein:Leave it") == 2)
+		close;
+	mes "And then?";
+	.@pick = select(('Level < 4 ? "Go a level deeper" : "Go down to the bottom") + " (the mine will shake):" +
+		"Take the haul and leave");
+	close2;
+	progressbar "ffff00", 3;
+	// Someone else may have picked while this dialog was open.
+	if ('State != 1 || 'ObjFunc$ != "F_MineVein" || 'VeinPicked)
+		end;
+	'VeinPicked = 1;
+	'Haul[.@v] += 'Level + 'StarSecret;
+	'Leave = .@pick == 2;
+	instance_announce 0, strcharinfo(0) + " mines the " + 'VeinName$[.@v] + " vein" +
+		('Leave ? " and calls it a day." : " and heads deeper."), bc_map, "0x66CCFF";
+	donpcevent 'Guide$ + "::OnObjective";
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The drill, shown for the Defend stage (F_MineDrill).
+-	script	MineDrill	-1,{
+	mes "An old steam drill, rattling away. " + ('DrillLeft * 2) + " seconds to go, and it's " +
+		('DrillHP * 100 / 'DrillMax) + "% intact.";
+	close;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// Prospector Wyn, by the Turnkey in Lanternhold, sends players down into the Forgotten Mines once the account has
+// found the Burning Deep (its waypoint, bit 7 of #A4Waypoints).
+a4_camp,214,184,4	script	Prospector Wyn	4_M_EINMINER,{
+	mes "[Prospector Wyn]";
+	if (!(#A4Waypoints & (1 << 7))) {
+		mes "The old mines under Lanternhold caved in years ago, and the richest seams went down with them. Find " +
+			"your way to the Burning Deep first, and then come back to me.";
+		close;
+	}
+	mes "The old mines under Lanternhold caved in years ago, and the richest seams went down with them. Foreman " +
+		"Holt dug a way back in. He needs hands to hold off what lives down there now.";
+	mes "Ore, crystal or relics: you pick what you mine, and the deeper you go, the richer it gets. Just get out " +
+		"before the roof comes down.";
+	callfunc "F_VenOffer", 2, "Prospector Wyn", "Go down into the Mines:The Mines' stars:Not now", 76, 84, "a4_mines",
+		"The Forgotten Mines", "V2Mines", "Old Brann, the foreman before Holt, kept a lamp somewhere in the west " +
+		"tunnels. Nobody's found it since the collapse.";
+	end;
+}
+
+// The old foreman's lamp in the west tunnels, the Mines' secret: lit while a run is on, it shows the hidden seams,
+// and every vein mined after that adds one more to the haul ('StarSecret).
+a4_mines,22,100,4	script	Foreman's Lamp#202	4_ENERGY_RED,{
+	if ('StarSecret) {
+		mes "Old Brann's lamp burns bright, and seams glitter all through the walls.";
+		close;
+	}
+	mes "An old miner's lamp hangs on a nail, its wick still dry. Scratched on it: \"Brann\".";
+	if ('State != 1 && 'State != 4)
+		close;
+	next;
+	if (select("Light it:Leave it") == 2)
+		close;
+	'StarSecret = 1;
+	instance_announce 0, 'GuideShort$ + ": Old Brann's lamp! With it lit you can see the hidden seams: every vein " +
+		"you mine now is worth one more. (The Mines' secret found)", bc_map, "0x66CCFF";
+	close;
+}
+
+a4_mines,105,47,4	duplicate(DeepGuide)	Foreman Holt#202	4_M_DWARF
+a4_mines,100,47,4	duplicate(DeepChest)	Ore Chest#202	4_TREASURE_BOX
+a4_mines,102,50,4	duplicate(MineDrill)	Old Drill#202	4_STEELBOX
+a4_mines,96,54,4	duplicate(MineVein)	Ore Vein#2020	4_ENERGY_WHITE
+a4_mines,108,54,4	duplicate(MineVein)	Crystal Vein#2021	4_ENERGY_BLUE
+a4_mines,102,44,4	duplicate(MineVein)	Relic Vein#2022	4_ENERGY_YELLOW

@@ -1080,3 +1080,13 @@ Body:
     Sprite: MASTERING
   - Mob: VEN_APPLE_THIEF
     Sprite: MARIN
+  - Mob: VEN_LOST_PITMAN
+    Sprite: PITMAN
+  - Mob: VEN_LIVING_ORE
+    Sprite: MINERAL
+  - Mob: VEN_OBSIDIAN_CRAWLER
+    Sprite: OBSIDIAN
+  - Mob: VEN_SLAG_STOVE
+    Sprite: WASTE_STOVE
+  - Mob: VEN_MINE_TYRANT
+    Sprite: PITMAN

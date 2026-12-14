@@ -3934,4 +3934,8 @@ a1_feast.rsw#payon.rsw#
 a1_feast.gat#payon.gat#
 a1_feast.gnd#payon.gnd#
 유저인터페이스\map\a1_feast.bmp#유저인터페이스\map\payon.bmp#
+a4_mines.rsw#ein_dun01.rsw#
+a4_mines.gat#ein_dun01.gat#
+a4_mines.gnd#ein_dun01.gnd#
+유저인터페이스\map\a4_mines.bmp#유저인터페이스\map\ein_dun01.bmp#
 // --- End of custom maps ---

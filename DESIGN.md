@@ -492,6 +492,12 @@ to the next, so a new player always knows where to go and never has to look up a
   Empowered clear in the Nightmare band (when Empowered opens) and its challenge. The Feast's secret is an apple crate
   at the end of Mossbrook's west road that hides the Apple Thief; its objective is smashing every clutch within three
   minutes; its challenge is beating the King before he eats a kinglet. Hetty lists the stars and which are earned.
+  The second is the Forgotten Mines (Act 4, levels 76 to 84): Prospector Wyn in Lanternhold sends players down once
+  the account has found the Burning Deep. Five levels, each a chamber: keep a drill running for a minute, then the
+  run's leader mines a vein (ore for Tempering Stones, crystal for shards, relics for gear) and leaves with the haul
+  or goes deeper. Each level is worth more and shakes the mine harder; at 100% collapse the run ends with half the
+  haul. The fifth level holds the Mine Tyrant instead of a vein: he calls his diggers as he weakens, and his hoard adds
+  two to each vein's haul. Only a run to the bottom sets a best time.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

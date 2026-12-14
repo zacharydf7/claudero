@@ -192,3 +192,11 @@ Body:
       Map: a1_feast
       X: 121
       Y: 50
+  - Id: 131
+    Name: The Forgotten Mines
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a4_mines
+      X: 102
+      Y: 43

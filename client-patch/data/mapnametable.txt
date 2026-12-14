@@ -1720,4 +1720,5 @@ ws_pyramid.rsw#Waystone: Pyramid#
 ws_ship.rsw#Waystone: Sunken Ship#
 ws_geffen.rsw#Waystone: Geffen Dungeon#
 a1_feast.rsw#Mossbrook#
+a4_mines.rsw#The Forgotten Mines#
 // --- End of custom maps ---

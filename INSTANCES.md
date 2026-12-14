@@ -171,13 +171,13 @@ treasure chamber behind a hidden switch, then fight the lake's guardian, a pre-r
 (becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and aquatic
 cards. Empowered: the crystals regrow if not broken in time.
 
-**The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes). A collapsed mine on a copy of an official
-mine map. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or relics), then
-choose to leave with the haul or go one level deeper. Every level deeper raises a collapse meter: more and stronger
-monsters, and if it fills, the party is thrown out with half the haul. Five levels, and the fifth has the Mine
-Tyrant. Rewards follow the veins: ore gives Tempering Stones, crystal gives shards and Shard Dust, relics give gear
-bases with good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter
-rises faster and the deepest level adds an elite foreman.
+**The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes; live). A collapsed mine on a copy of an
+official mine map. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or relics),
+then choose to leave with the haul or go one level deeper. Every level deeper raises a collapse meter: more and stronger
+monsters, and if it fills, the party is thrown out with half the haul. Five levels, and the fifth has the Mine Tyrant.
+Rewards follow the veins: ore gives Tempering Stones, crystal gives shards and Shard Dust, relics give gear bases with
+good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter rises faster
+and the deepest level adds an elite foreman.
 
 **The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes). A copy of St. Capitolina Abbey, taken by
 corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike at five (a long telegraph);
@@ -414,6 +414,20 @@ road, its optional objective is smashing every clutch within three minutes, and 
 before he eats a kinglet. Each star gives 300 Legacy XP once; mastery's title, trophy and cosmetic wait for
 Empowered, since the fourth star needs it. Venture stars are kept apart from the maps' stars for now; they join
 the account's totals when the Atlas tree counts them.
+
+The Forgotten Mines are in too (Normal), with the Defend, Choice and Extract objectives: Prospector Wyn in Lanternhold
+sends players down once the account has found the Burning Deep. Each of the five levels is a chamber of a copy of the
+Einbroch mine: the drill runs for a minute while packs of the mine's four monsters come at it (a drill worn down jams,
+shaking the mine and setting it back), then whoever began the run mines one of three veins, worth the level's number,
+and chooses to leave or go deeper. The fifth level has no vein: its drill wakes the Mine Tyrant, whose hoard adds two to
+each vein's haul. Going deeper adds 12% to the collapse meter, a jam 10%, the Mine Tyrant's calls 5% each and his fight
+1% every ten seconds; monsters get one more per pack for every 30% and that much more HP, and at 100% the run ends with
+half the haul. The haul pays out at the chest: a Tempering Stone of the act for every two ore, shards and Shard Dust for
+crystal, and a piece of gear with three bonuses for every three relics, besides the act's chest, whose experience and
+zeny grow with each level. Leaving before the bottom, or a collapse, still counts as a clear but sets no best time. Its
+stars: the secret is Old Brann's lamp in the west tunnels (every vein after it is worth one more), the optional
+objective is beating the Tyrant, and the challenge is beating him with no drill ever jammed. Its uniques and the
+Empowered versions come next.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.
