@@ -1,0 +1,117 @@
+# Loot
+
+What monsters drop on top of their own drop lists, how uniques and bonuses work, and the commands that help you loot.
+
+## Every kill
+
+Every monster that gives experience rolls extra loot for you, on top of its own drop list. Each kind below rolls on its
+own, so one kill can drop several. The chances are before Item Find and other bonuses.
+
+- **Coins:** about one kill in three. They go straight into your zeny when you pick them up, and higher-level monsters
+  drop more.
+- **Supplies:** Health and Mana Potions in three sizes that follow the monster's level, Fly Wings, Butterfly Wings and
+  Magnifiers.
+- **Crafting shards:** from the Awakening Shard, about one kill in 100, to the Corruption Shard, about one in 3,300 from
+  monsters of level 20 and up. See the [Crafting guide](/guide/crafting) for what they do.
+- **Tempering Stones:** for refining. The Rough stone drops from any level, the plain one from level 31, Fine from 57,
+  Flawless from 73 and Divine from 87.
+- **Warding Seals:** about one kill in 3,300, but 2% from elites, 10% from mini-bosses and 40% from MVPs.
+- **Catalysts:** one for the monster's race and one for its element, each about one kill in 330. Elites drop each one 4%
+  of the time, mini-bosses 15%, and MVPs always drop both.
+- **Fusion cards:** each of the twelve fusion cards has an extra chance to drop from the monsters that carry it. The
+  higher the card, the rarer it is, and the top four are announced to everyone.
+- **Chest keys:** Bronze Keys from any monster, Silver from level 40 and Gold from level 70. Elites sometimes drop a key
+  a tier above, and MVPs always drop a Gold Key.
+
+Monsters that give no experience, such as plants and eggs, drop nothing extra. Event hunting maps give coins, chest keys
+and the event's own loot instead.
+
+In a party, each member on the same map who's alive rolls a kill's extra loot for themselves, with their own Item Find.
+Your drops are yours alone for a minute, unless the party shares item pickup. Drops stay on the ground for five minutes.
+
+## Gear and bonuses
+
+About one kill in 25 drops a piece of gear, unidentified. Use a Magnifier on it, or type `@magnify` to identify
+everything you carry at once. Its tier follows the monster's level: tier 1 below level 25, tier 2 from 25, tier 3 from
+45 and tier 4 from 65. Higher tiers roll bigger bonuses. Now and then a **Masterwork**, a base with fixed properties of
+its own, drops in place of a plain piece.
+
+A piece rolls no bonuses 55% of the time, one 28%, two 12%, three 4% and four 1%. An item with no bonuses is **Normal**,
+with one or two **Magic**, and with three or more **Rare**. A Rare item rolls each bonus twice and keeps the better
+value. Gear with bonuses drops with a pillar of light: **blue** for one, **yellow** for two and **purple** for three or
+more. Uniques always show a red pillar, and set items a green one.
+
+Bonuses cover stats, HP and SP, attack and magic attack, hit, critical and attack speed, damage against a race, size or
+element, defenses and resistances, drain, Zeny, Item and Shard Find, experience, and power for one of your class's
+skills. Armor leans defensive, and weapons and accessories offensive. NPCs pay more for gear with bonuses: each bonus
+adds half the item's sell price, plus 50 zeny.
+
+## Charms
+
+About one kill in 170 drops a charm, unidentified, for your shadow gear slots. It has one to three bonuses from its
+theme: the **Fang Charm** offense, **Ward** defense, **Heart** life, stats and recovery, **Stride** speed and evasion,
+**Whisper** spellcasting, and **Star** fortune, such as Item Find and experience. Its tier follows the monster's level
+like gear's: Faint, Glowing, Bright and Blazing.
+
+## Uniques and set items
+
+Uniques come in four tiers. Each tier rolls once per kill, but only on monsters in its level range:
+
+- **Tier 1, Wayfarer** (green): monsters of level 1 to 40, about one kill in 2,000.
+- **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 5,000.
+- **Tier 3, Heroic** (purple): monsters of level 45 to 80, about one kill in 20,000.
+- **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
+
+Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll 5%,
+2%, 0.5% and 0.1% for the four tiers. Mini-bosses roll 15% for Tier 2, 8% for Tier 3 and 3% for Tier 4, and MVPs 30% for
+Tier 3 and 10% for Tier 4.
+
+Set items roll separately, at one and a half times their tier's unique chance. When you find either, a message in the
+tier's color tells you, and only you. Six times in ten, it's picked from those your job can wear. A unique drops
+unidentified, with bonuses rolled within its own ranges, so no two copies are quite alike, and sometimes with an extra
+card slot or two.
+
+The Gambler trades zeny for a random item of the kind you pick: mostly plain gear, with a 1% chance of a unique or set
+item. For 40 Marks, the item is always a unique or set item. Some quests give a random unique or set item, once per
+account.
+
+### Bad-luck protection
+
+Your account keeps count for each tier. If no unique of a tier has dropped for you in twice the kills its normal chance
+would take, the chance doubles, and at three times one drops for certain. For Tier 1, that's 4,000 and 6,000 kills of
+monsters that roll it. Finding a unique of the tier starts the count over.
+
+### Exclusive uniques
+
+Some uniques drop only from their own monster, never from the tier rolls, the Gambler or quest rewards. The
+[Database](/database) shows which monster drops each. Item Find, the bestiary and other drop bonuses raise their chance,
+and Waystone runs (but not Empowered Ventures) drop them three times as often. Finding one doesn't start your bad-luck
+count over.
+
+## Elites
+
+About 1.5% of normal spawns are elites: giant, with 2 to 4 minions. An elite has four times the drop chances, its
+minions one and a half times, and each modifier past the first adds half again. Elites' uniques and set items use the
+chances above instead. An elite always drops gear a tier higher, with at least one bonus per modifier, and its charms
+are a tier higher too. Possessed elites shed Wisps: kill every Wisp before the elite dies for one more piece of gear.
+
+## Raising your chances
+
+- **Item Find:** raises everything above except coins and supplies. It comes from gear bonuses, Rogue mastery, the
+  collection, the card album, Legacy, the Guild Hall's Storehouse, and the map's stars and your hunting streak there.
+- **Shard Find:** raises shards and catalysts on top of Item Find. **Zeny Find** makes coins worth more.
+- **Map stars and hunting streak:** each star raises every drop on its map by 4%, and the Conqueror star by 8%.
+  Earning every star on a map adds 10% more, and earning every star in its region adds another 2%. Every 50 kills
+  on a star map add 1%, up to 15% (25% on an area you've made Devoted in the bestiary).
+
+## Salvaging
+
+The Artisan breaks the gear and charms monsters drop into Shard Dust, which buys crafting shards. The [Crafting
+guide](/guide/crafting) has what it takes and what it gives.
+
+## Useful commands
+
+- `@arealoot`: picking up an item also picks up the loot within 3 cells of it. This turns that off or back on.
+- `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
+- `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
+- `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
