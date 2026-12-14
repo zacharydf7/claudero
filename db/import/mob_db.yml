@@ -21242,7 +21242,7 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Plant
-    Element: Poison
+    Element: Earth
     ElementLevel: 1
     WalkSpeed: 300
     AttackDelay: 1672
@@ -21319,7 +21319,7 @@ Body:
     Size: Large
     Race: Plant
     Element: Water
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 250
     AttackDelay: 1072
     AttackMotion: 672
@@ -21520,7 +21520,7 @@ Body:
     Size: Small
     Race: Formless
     Element: Neutral
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 220
     AttackDelay: 648
     AttackMotion: 480
@@ -21604,7 +21604,7 @@ Body:
     Size: Large
     Race: Formless
     Element: Fire
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 300
     AttackDelay: 1152
     AttackMotion: 528
@@ -21647,7 +21647,7 @@ Body:
     Size: Large
     Race: Undead
     Element: Earth
-    ElementLevel: 3
+    ElementLevel: 2
     WalkSpeed: 200
     AttackDelay: 960
     AttackMotion: 336
@@ -21698,7 +21698,7 @@ Body:
     Size: Large
     Race: Undead
     Element: Earth
-    ElementLevel: 3
+    ElementLevel: 2
     WalkSpeed: 170
     AttackDelay: 900
     AttackMotion: 336
@@ -21741,8 +21741,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Demon
-    Element: Dark
-    ElementLevel: 3
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1076
     AttackMotion: 816
@@ -21795,7 +21795,7 @@ Body:
     Size: Large
     Race: Dragon
     Element: Fire
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1120
     AttackMotion: 576
@@ -21835,7 +21835,7 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Dragon
-    Element: Poison
+    Element: Earth
     ElementLevel: 2
     WalkSpeed: 170
     AttackDelay: 1200
@@ -21876,8 +21876,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Dragon
-    Element: Dark
-    ElementLevel: 3
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 900
     AttackMotion: 672
@@ -21918,8 +21918,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Dragon
-    Element: Dark
-    ElementLevel: 4
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1596
     AttackMotion: 1620
@@ -22009,7 +22009,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Neutral
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 140
     AttackDelay: 800
     AttackMotion: 600
@@ -22049,7 +22049,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Neutral
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 140
     AttackDelay: 800
     AttackMotion: 600
@@ -22093,8 +22093,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Holy
-    ElementLevel: 2
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1000
     AttackMotion: 750
@@ -22133,8 +22133,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Holy
-    ElementLevel: 2
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1000
     AttackMotion: 750
@@ -22179,7 +22179,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Water
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1200
     AttackMotion: 900
@@ -22219,7 +22219,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Water
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1200
     AttackMotion: 900
@@ -22264,7 +22264,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Wind
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 140
     AttackDelay: 700
     AttackMotion: 525
@@ -22304,7 +22304,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Wind
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 140
     AttackDelay: 700
     AttackMotion: 525
@@ -22348,8 +22348,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Poison
-    ElementLevel: 3
+    Element: Earth
+    ElementLevel: 1
     WalkSpeed: 120
     AttackDelay: 600
     AttackMotion: 450
@@ -22388,8 +22388,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Poison
-    ElementLevel: 3
+    Element: Earth
+    ElementLevel: 1
     WalkSpeed: 120
     AttackDelay: 600
     AttackMotion: 450
@@ -22433,8 +22433,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Holy
-    ElementLevel: 3
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1100
     AttackMotion: 825
@@ -22473,8 +22473,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Holy
-    ElementLevel: 3
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 160
     AttackDelay: 1100
     AttackMotion: 825
@@ -22604,7 +22604,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Fire
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1000
     AttackMotion: 750
@@ -22644,7 +22644,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Fire
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1000
     AttackMotion: 750
@@ -22688,8 +22688,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
-    Element: Dark
-    ElementLevel: 3
+    Element: Neutral
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1000
     AttackMotion: 750
@@ -22845,7 +22845,7 @@ Body:
     Size: Medium
     Race: Formless
     Element: Wind
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1200
     AttackMotion: 500
@@ -22926,7 +22926,7 @@ Body:
     Size: Large
     Race: Demihuman
     Element: Fire
-    ElementLevel: 3
+    ElementLevel: 1
     WalkSpeed: 180
     AttackDelay: 1000
     AttackMotion: 500
@@ -23005,7 +23005,7 @@ Body:
     Size: Medium
     Race: Demihuman
     Element: Neutral
-    ElementLevel: 2
+    ElementLevel: 1
     WalkSpeed: 150
     AttackDelay: 1000
     AttackMotion: 500

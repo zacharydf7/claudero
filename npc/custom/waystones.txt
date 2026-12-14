@@ -233,6 +233,10 @@ function	script	F_WayStart	{
 // its modifiers. A monster below that level gets the ATK, MATK, HIT and FLEE of a typical monster of the run's level
 // in proportion to its own, and HP so that its strength (ATK times HP) grows as the power curve does. Monsters that
 // carry the run's event label get the usual kill rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT.
+// Nothing a run spawns is immune to an element (ENDGAME.md's immunity rule; db/pre-re/attr_fix.yml): Neutral, Water,
+// Fire and Wind become immune to something at level 2 and Earth and Ghost at level 3, so their level is capped there;
+// Poison, Holy, Dark and Undead are immune at every level, so Poison becomes Earth and the rest Neutral 1. Spawns that
+// set their own element afterward (the Feast's kinglets) are optional.
 function	script	F_WayScale	{
 	.@to = 'WayLevel;
 	for (.@i = 0; .@i < getarg(0); .@i++) {
@@ -242,6 +246,16 @@ function	script	F_WayScale	{
 		setunitdata .@gid, UMOB_KILLEVENT, 1;
 		getunitdata .@gid, .@u;
 		.@lv = cap_value(.@u[UMOB_LEVEL], 1, 150);
+		.@ele = .@u[UMOB_ELETYPE];
+		.@cap = 1;
+		if (.@ele == Ele_Poison)
+			.@ele = Ele_Earth;
+		else if (.@ele == Ele_Holy || .@ele == Ele_Dark || .@ele == Ele_Undead)
+			.@ele = Ele_Neutral;
+		if (.@ele == Ele_Earth || .@ele == Ele_Ghost)
+			.@cap = 2;
+		setunitdata .@gid, UMOB_ELETYPE, .@ele;
+		setunitdata .@gid, UMOB_ELELEVEL, cap_value(.@u[UMOB_ELELEVEL], 1, .@cap);
 		.@hp = .@u[UMOB_MAXHP];
 		.@atk = 100;	// percent, for ATK and MATK
 		.@hit = .@u[UMOB_HIT];

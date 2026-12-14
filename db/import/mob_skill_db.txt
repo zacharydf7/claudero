@@ -1762,3 +1762,21 @@
 31477,Bakonawa@WZ_FROSTNOVA,attack,88,5,800,1000,6000,yes,target,always,0,,,,,,,
 31477,Bakonawa@NPC_STUNATTACK,attack,179,2,300,0,8000,yes,target,always,0,,,,,,,
 31478,Bakonawa's Will@NPC_CURSEATTACK,attack,181,1,500,0,6000,yes,target,always,0,,,,,,,
+
+// Official monsters in the Labyrinth's and the Waystones' packs (npc/custom/labyrinth_maps.txt, waystone_maps.txt) that
+// change their own element in a fight. They keep their official skills, except Bloody Knight's Fire Attribute Change
+// and Nine-Tail's Elemental Change: either can give it an element at level 2 to 4, past what F_WayScale
+// (npc/custom/waystones.txt) sets, and so an immunity (ENDGAME.md's immunity rule).
+1268,clear,,,,,,,,,,,,,,,,,
+1268,Bloody Knight@AL_TELEPORT,idle,26,1,10000,0,0,yes,self,rudeattacked,,,,,,,,
+1268,Bloody Knight@KN_BRANDISHSPEAR,attack,57,5,500,1000,5000,no,target,always,0,,,,,,9,
+1268,Bloody Knight@NPC_DARKNESSATTACK,attack,190,2,500,500,5000,no,target,always,0,,,,,,9,
+1268,Bloody Knight@CR_SHIELDCHARGE,attack,250,5,500,0,5000,yes,target,always,0,,,,,,9,
+1268,Bloody Knight@WZ_METEOR,attack,83,5,2000,1500,5000,no,target,myhpltmaxrate,20,,,,,,,
+1268,Bloody Knight@WZ_METEOR,chase,83,5,2000,1500,5000,no,target,myhpltmaxrate,20,,,,,,,
+1268,Bloody Knight@NPC_WEAPONBRAKER,attack,343,5,500,0,30000,yes,target,always,0,,,,,,,
+1180,clear,,,,,,,,,,,,,,,,,
+1180,Nine-Tail@AL_TELEPORT,idle,26,1,10000,0,0,yes,self,rudeattacked,,,,,,,,
+1180,Nine-Tail@NPC_EMOTION,chase,197,1,200,0,5000,yes,self,always,0,19,0x81,,,,,
+1180,Nine-Tail@NPC_EMOTION,idle,197,1,2000,0,5000,yes,self,always,0,6,0x3695,,,,,
+1180,Nine-Tail@NPC_RANDOMATTACK,attack,183,3,500,500,5000,no,target,always,0,,,,,,6,

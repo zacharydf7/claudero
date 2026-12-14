@@ -78,6 +78,28 @@ class WaystoneMapsTest(unittest.TestCase):
                 self.assertEqual(options[str(option_id)], option)
                 self.assertIn('[EnumVAR.%s[1]] = "Catalyst: %s %s"' % (option, shown, field.lower()), table)
 
+    def test_endgame_pools_should_have_no_monster_that_changes_its_own_element_when_called(self):
+        # F_WayScale sets every endgame spawn's element to one without an immunity (ENDGAME.md's immunity rule), but a
+        # monster's own element-change skill would undo it. An import 'clear' line replaces a monster's official skills.
+        skills = {}
+        for path in ('db/pre-re/mob_skill_db.txt', 'db/import/mob_skill_db.txt'):
+            for line in (ROOT / path).read_text(encoding='utf-8').splitlines():
+                fields = line.split(',')
+                if line.startswith('//') or len(fields) < 10:
+                    continue
+                if fields[1] == 'clear':
+                    skills[fields[0]] = []
+                else:
+                    skills.setdefault(fields[0], []).append(fields)
+        labyrinth = (ROOT / 'npc/custom/labyrinth_maps.txt').read_text(encoding='utf-8')
+        pools = re.findall(r"(?:'Mobs|'WaveMob|\$@WayCatMob\d+), ([\d, ]+);|'BossId = (\d+);|\$@WayGuardian = (\d+);",
+                           SCRIPT + labyrinth + (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8'))
+        for mob in {n for found in pools for n in ', '.join(filter(None, found)).split(', ')}:
+            with self.subTest(mob=mob):
+                changers = [s[1] for s in skills.get(mob, []) if re.search(r'@NPC_(CHANGE|ATTRICHANGE)', s[1])
+                            and s[9] == 'self']
+                self.assertEqual(changers, [])
+
 
 if __name__ == '__main__':
     unittest.main()
