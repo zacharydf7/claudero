@@ -428,6 +428,7 @@ struct mob_data : public block_list {
 	 **/
 	int32 tomb_nid;
 	uint16 damagetaken;
+	uint16 droprate; // Custom: the percent of its drop chances it keeps (UMOB_DROPRATE), 100 unless a script sets it
 
 	e_mob_bosstype get_bosstype() const;
 	map_session_data* get_mvp_player(map_session_data* first_sd);

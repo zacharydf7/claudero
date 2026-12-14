@@ -13,7 +13,9 @@
 //= and Exalted once its bosses and rare spawns are too, on areas that have any (#99, F_BestDevotion; #BestDevoted_<map>
 //= is 1 or 2). A Devoted area raises the hunting streak's cap there (stars.txt). While a character of the account is
 //= on its map, its elites come twice as often, three times with at least two modifiers where it's Exalted, and its
-//= rare spawns return in half the time (mob.cpp, with the rates in the battle config).
+//= rare spawns return in half the time (mob.cpp, with the rates in the battle config). An elite killed on an Exalted
+//= map calls up, 1 time in $@BestEchoChance, an Echo of one of the area's bosses with half its drop chances
+//= (F_BestEcho).
 //=
 //= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
 //= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
@@ -39,6 +41,8 @@ OnInit:
 	setarray $@BestFoundAt, 50, 100, 250;
 	setarray $@BestFoundMarks, 25, 50, 100;
 	$@BestAreaMarks = 30;
+	$@BestEchoChance = 100;	// 1 elite in this many, on an Exalted map, calls up an Echo of one of its bosses (#99)
+	$@BestEchoDropRate = 50;	// the percent of its boss's drop chances an Echo keeps
 	setarray $@BestRace$, "Formless", "Undead", "Brute", "Plant", "Insect", "Fish", "Demon", "Demihuman", "Angel",
 		"Dragon";
 	setarray $@BestElement$, "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Shadow", "Ghost",
@@ -241,6 +245,37 @@ function	script	F_BestDevotion	{
 				dispbottom "Bestiary: your account is " + .@text$ + ".";
 		}
 	}
+	return;
+}
+
+// F_BestEcho (a kill hook, killhook.txt): an elite the attached player kills on an act area their account has made
+// Exalted calls up, 1 time in $@BestEchoChance, an Echo of one of the area's bosses (its rare spawns where it has no
+// boss): the monster itself, beside the player, keeping half its drop chances (UMOB_DROPRATE).
+function	script	F_BestEcho	{
+	.@map$ = strcharinfo(3);
+	if (getarg(3) != 1 || getd("#BestDevoted_" + .@map$) != 2 || rand($@BestEchoChance))
+		return;
+	freeloop(1);
+	for (.@rare = 0; .@rare < 2 && !.@n; .@rare++) {
+		for (.@i = 0; .@i < getarraysize($@BestMobs); .@i++) {
+			.@m = $@BestMobs[.@i];
+			if ((.@rare ? $@BestRare[.@m] : $@BestBoss[.@m]) && compare($@BestMaps$[.@m], " " + .@map$ + " ")) {
+				.@pick[.@n] = .@m;
+				.@n++;
+			}
+		}
+	}
+	if (!.@n)
+		return;
+	.@boss = .@pick[rand(.@n)];
+	.@name$ = getmonsterinfo(.@boss, MOB_NAME);
+	getmapxy .@at$, .@x, .@y;
+	.@label$ = "Echo of " + .@name$;
+	if (getstrlen(.@label$) > 23)
+		.@label$ = .@name$;	// monster names hold 23 characters; the announcement still calls it an Echo
+	monster .@map$, .@x, .@y, .@label$, .@boss, 1;
+	setunitdata $@mobid[0], UMOB_DROPRATE, $@BestEchoDropRate;
+	mapannounce .@map$, "An Echo of " + .@name$ + " answers " + strcharinfo(0) + "'s kill!", bc_map, 0x66CCFF;
 	return;
 }
 

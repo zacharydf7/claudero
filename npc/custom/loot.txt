@@ -130,13 +130,13 @@ OnNPCKillEvent:
 	for (.@m = 0; .@m < .@n; .@m++) {
 		attachrid .@aids[.@m];
 		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
-			.@unit[UMOB_EXORCISED];
+			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE];
 	}
 	attachrid .@aids[0];
 	end;
 
-// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>: rolls the kill's loot for the attached
-// player.
+// S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>: rolls the kill's loot for the
+// attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an Echo's 50, #99).
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -151,7 +151,7 @@ S_Roll:
 	// with elite_modifier_reward_rate more for each of its modifiers past the first, as for its own drops (mob.cpp).
 	// The uniques' and set pieces' chances (.@chaseboost) leave out an elite's own drop rate, since elites have chances
 	// of their own for them.
-	.@boost = max(1, QADropRate) * 100;	// percent
+	.@boost = max(1, QADropRate) * getarg(7);	// percent
 	if (.@elite == 2)
 		.@boost = .@boost * getbattleflag("elite_minion_drop_rate") / 100;
 	if (.@mods > 1)

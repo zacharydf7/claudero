@@ -9019,6 +9019,8 @@ Parameters (indexes) for monsters are:
 	UMOB_MOBID (read only: the monster's ID, where UMOB_CLASS is the look it shows)
 	UMOB_KILLEVENT (1: a monster with its own event label also runs the OnNPCKillEvent labels, after its label, when
 		a player kills it)
+	UMOB_DROPRATE (the percent of its drop chances the monster keeps, 100 normally: its own and MVP drops, and
+		npc/custom/loot.txt's rolls)
 
 -----
 

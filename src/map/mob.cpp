@@ -3174,6 +3174,10 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 	drop_rate = apply_rate( drop_rate, drop_modifier );
 #endif
 
+	// The share of its drop chances a script leaves the monster (UMOB_DROPRATE: an Echo keeps half, #99)
+	if (md != nullptr)
+		drop_rate = apply_rate( drop_rate, md->droprate );
+
 	// Cap it to 100%
 	drop_rate = min( drop_rate, 10000 * factor );
 
@@ -3856,6 +3860,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 #if defined(RENEWAL_DROP)
 				temp = cap_value( apply_rate( temp, penalty ), 0, 10000 );
 #endif
+				temp = apply_rate( temp, md->droprate );	// UMOB_DROPRATE (#99)
 
 				if (temp != 10000) {
 					if(temp <= 0 && !battle_config.drop_rate0item)

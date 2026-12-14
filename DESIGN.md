@@ -1296,7 +1296,9 @@ in depth; a few starting points:
   area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV, and Exalted
   once its bosses and rare spawns are too, on areas that have any (#99). A Devoted area's hunting streak goes up to 25%.
   While a character of the account is on its map, its elites come twice as often (three times, with at least two
-  modifiers, where it's Exalted) and its rare spawns return in half the time.
+  modifiers, where it's Exalted) and its rare spawns return in half the time. On an Exalted area, 1 elite kill in 100
+  calls up an Echo of one of its bosses (its rare spawns where it has none): the monster itself, keeping half its drop
+  chances (UMOB_DROPRATE).
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
