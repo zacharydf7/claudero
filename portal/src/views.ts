@@ -24,13 +24,25 @@ const STYLE = `
     --accent-text: #0d1220; --soft: #1f2c4d;
     --heading: #b5cbff; --gold: #f0c060; --bar-top: #243a66; --bar-bottom: #18284a; --bug: #fb923c;
     --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
+  @font-face { font-family: "Marcellus"; src: url(/static/fonts/Marcellus-Regular.ttf) format("truetype");
+    font-display: swap; }
+  :root { --serif: "Marcellus", Georgia, serif; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, sans-serif; color: var(--text);
     background: linear-gradient(180deg, var(--sky) 0, var(--bg) 420px) no-repeat, var(--bg); }
-  .strip { height: 140px; background: url(/static/hero-1916.jpg) 50% 15% / cover;
-    border-bottom: 2px solid var(--gold); }
-  @media (max-width: 960px) { .strip { background-image: url(/static/hero-960.jpg); } }
-  .strip + main { margin-top: 1.25rem; }
+  .page-head { position: relative; height: 170px; overflow: hidden; border-bottom: 2px solid var(--gold);
+    background: linear-gradient(90deg, rgb(12 28 64 / 72%), rgb(12 28 64 / 25%) 55%, transparent),
+      url(/static/hero-1916.jpg) 50% 15% / cover; }
+  @media (max-width: 960px) { .page-head { background-image: linear-gradient(90deg, rgb(12 28 64 / 72%),
+    rgb(12 28 64 / 25%) 55%, transparent), url(/static/hero-960.jpg); } }
+  .page-head .inner { position: relative; max-width: 1100px; margin: 0 auto; padding: 2.2rem 1rem 0; }
+  .page-head h1, .page-head .band-title { margin: 0; font: 2.6rem/1.1 var(--serif); color: #fff;
+    text-shadow: 0 2px 0 #1d2f5e, 0 0 8px rgb(20 40 90 / 70%), 0 0 2px #1d2f5e; }
+  .page-head p:not(.band-title) { margin: .5rem 0 0; max-width: 32rem; color: #fff; font-size: 1rem;
+    text-shadow: 0 1px 2px rgb(20 40 90 / 90%), 0 0 6px rgb(20 40 90 / 60%); }
+  .page-head + main { margin-top: 1.25rem; }
+  @media (max-width: 700px) { .page-head { height: auto; min-height: 120px; padding-bottom: 1.25rem; }
+    .page-head .inner { padding-top: 1.5rem; } .page-head h1, .page-head .band-title { font-size: 2rem; } }
   .banner { position: relative; overflow: hidden; margin-bottom: 1rem; border: 2px solid var(--gold);
     border-radius: 12px; box-shadow: 0 6px 18px rgb(30 50 90 / 25%); background: #1b2c4f; }
   .banner img { display: block; width: 100%; height: auto; }
@@ -47,36 +59,59 @@ const STYLE = `
     background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom)); border-bottom: 2px solid var(--gold); }
   .topbar a, .topbar button.link { color: #fff; }
   .topbar a.button { background: #ffd76a; color: #2b2410; }
-  .topbar .inner { max-width: 1100px; margin: 0 auto; padding: .55rem 1rem; display: flex; align-items: center;
+  .topbar .inner { max-width: 1480px; margin: 0 auto; padding: .4rem 1rem; display: flex; align-items: center;
     gap: .75rem; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: .5rem; font-weight: 750; font-size: 1.05rem; color: inherit;
-    text-decoration: none; }
-  .brand svg { color: #ffd76a; }
-  .site-nav { display: flex; gap: .15rem; flex-wrap: wrap; margin-right: auto; }
-  .site-nav a { color: #fff; text-decoration: none; padding: .3rem .6rem; border-radius: 6px;
-    font-weight: 550; }
-  .site-nav a:hover { background: rgb(0 0 0 / 14%); }
-  .site-nav a.here { background: rgb(0 0 0 / 24%); }
+  .brand { display: flex; align-items: center; gap: .15rem; color: #fff; text-decoration: none;
+    font: italic 1.75rem/1 var(--serif); text-shadow: 0 2px 0 #1d2f5e, 0 0 6px rgb(20 40 90 / 80%); }
+  .brand .wing { width: 30px; height: 24px; fill: #fff; stroke: #8fb0e6; stroke-width: 1; }
+  .brand .wing.right { transform: scaleX(-1); }
+  .wordmark { position: relative; padding: .35rem .1rem 0; }
+  .wordmark .halo { position: absolute; top: -.1rem; left: 50%; width: 1.7rem; transform: translateX(-50%);
+    fill: none; stroke: #ffd76a; stroke-width: 2; }
+  .site-nav { display: flex; gap: .1rem; flex-wrap: wrap; margin-right: auto; }
+  .site-nav a { display: flex; align-items: center; gap: .35rem; color: #fff; text-decoration: none;
+    padding: .45rem .55rem; font-weight: 550; border-bottom: 2px solid transparent; }
+  .site-nav a:hover { color: #ffd76a; }
+  .site-nav a.here { color: #ffd76a; border-bottom-color: #ffd76a; }
+  .nav-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; }
   .site-search { display: flex; }
-  .site-search input { width: 12rem; padding: .3rem .6rem; color: #fff; background: rgb(0 0 0 / 18%);
-    border-color: rgb(255 255 255 / 35%); }
-  .site-search input::placeholder { color: rgb(255 255 255 / 85%); }
+  .site-search input { width: 2.3rem; padding: .3rem .3rem .3rem 2rem; color: #fff;
+    border-color: rgb(255 255 255 / 35%);
+    background: rgb(0 0 0 / 18%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' \
+fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath \
+d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2s; }
+  .site-search input:focus { width: 12rem; }
+  .site-search input::placeholder { color: transparent; }
+  .site-search input:focus::placeholder { color: rgb(255 255 255 / 85%); }
+  @media (max-width: 1460px) { .nav-icon { display: none; } }
   .who { display: flex; align-items: center; gap: .75rem; }
   .who form { margin: 0; }
+  details.account { position: relative; }
+  details.account summary { list-style: none; cursor: pointer; padding: .3rem .75rem; border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 45%); background: rgb(0 0 0 / 16%); font-weight: 600; }
+  details.account summary::-webkit-details-marker { display: none; }
+  details.account summary::after { content: " ▾"; }
+  details.account .menu { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 11; min-width: 10rem;
+    display: flex; flex-direction: column; gap: .5rem; padding: .75rem 1rem; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 18px rgb(20 30 60 / 25%); }
+  details.account .menu a, details.account .menu button.link { color: var(--accent); }
   #menu-toggle, .menu-button { display: none; }
   #menu-toggle:focus-visible + .menu-button { outline: 2px solid #ffd76a; outline-offset: 2px; }
-  @media (max-width: 820px) {
+  @media (max-width: 1240px) {
     #menu-toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }
     .menu-button { display: inline-block; margin-left: auto; cursor: pointer; padding: .3rem .6rem;
       border: 1px solid rgb(255 255 255 / 40%); border-radius: 6px; font-weight: 600; }
     .site-nav, .site-search, .who { display: none; width: 100%; }
     #menu-toggle:checked ~ .site-nav { display: flex; flex-direction: column; }
     #menu-toggle:checked ~ .site-search, #menu-toggle:checked ~ .who { display: flex; }
-    .site-search input { flex: 1; width: auto; }
+    .site-search input, .site-search input:focus { flex: 1; width: auto; }
+    .site-search input::placeholder { color: rgb(255 255 255 / 85%); }
+    .site-nav .nav-icon { display: block; }
   }
   main { max-width: 1100px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
-  h1 { font-size: 1.4rem; margin: 0 0 .75rem; letter-spacing: -.01em; color: var(--heading); }
-  h2 { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--heading); }
+  h1 { font: 400 1.6rem/1.2 var(--serif); margin: 0 0 .75rem; color: var(--heading); }
+  h2 { font: 400 1.25rem/1.3 var(--serif); margin: 0 0 .5rem; color: var(--heading); }
   .card > h2:first-child { padding-bottom: .3rem; border-bottom: 2px solid color-mix(in srgb, var(--leaf) 35%,
     transparent); }
   h3 { font-size: .95rem; margin: .75rem 0 .35rem; }
@@ -199,28 +234,60 @@ function kindPill(kind: Kind) {
   return html`<span class="pill ${kind}">${kind === "bug" ? "Bug" : "Feature"}</span>`;
 }
 
-/** The site's sections, in the order the top bar lists them; `signedIn` ones show only to a signed-in player. */
-const NAV: { href: string; label: string; signedIn: boolean }[] = [
-  { href: "/", label: "Home", signedIn: false },
-  { href: "/hunt", label: "Hunt", signedIn: false },
-  { href: "/adventures", label: "Adventures", signedIn: false },
-  { href: "/database", label: "Database", signedIn: false },
-  { href: "/guide", label: "Guide", signedIn: false },
-  { href: "/characters", label: "Characters", signedIn: true },
-  { href: "/paragon", label: "Paragon", signedIn: true },
-  { href: "/records", label: "Records", signedIn: true },
-  { href: "/board", label: "Board", signedIn: true },
-  { href: "/updates", label: "Updates", signedIn: true },
-  { href: "/download", label: "Download", signedIn: true },
+/**
+ * The site's sections, in the order the top bar lists them; `signedIn` ones show only to a signed-in player. `icon`
+ * is a 24-unit outline path. A section's own page shows `heading` (or its label) and `about` in its header band.
+ */
+const NAV: { href: string; label: string; signedIn: boolean; icon: string; heading?: string; about?: string }[] = [
+  { href: "/", label: "Home", signedIn: false, icon: "M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" },
+  { href: "/hunt", label: "Hunt", signedIn: false, heading: "Hunt planner",
+    about: "Look up a unique, set piece or card and see where to hunt for it.",
+    icon: "M12 2v4M12 18v4M2 12h4M18 12h4M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0"
+      + " 0-3Z" },
+  { href: "/adventures", label: "Adventures", signedIn: false,
+    about: "Ventures: story runs, each with its own boss and five stars to earn.",
+    icon: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15" },
+  { href: "/database", label: "Database", signedIn: false, about: "Look up any item, monster or map in the game.",
+    icon: "M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3"
+      + "s8-1.3 8-3" },
+  { href: "/guide", label: "Guide", signedIn: false,
+    about: "How the server's own systems work, from your first camp on.",
+    icon: "M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Zm0 0v14" },
+  { href: "/characters", label: "Characters", signedIn: true,
+    about: "Your characters and their gear, your account's Kafra storage, and how far the account has come.",
+    icon: "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.6-7 8-7s8 3 8 7" },
+  { href: "/paragon", label: "Paragon", signedIn: true,
+    icon: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z" },
+  { href: "/records", label: "Ranking", signedIn: true,
+    about: "The highest Paragon levels and the best Waystone clears on the server.",
+    icon: "M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H3c0 3 2 5 4 5m10-5h4c0 3-2 5-4 5M12 14v4m-4 3h8l-1-3H9l-1 3Z" },
+  { href: "/board", label: "Board", signedIn: true, heading: "Bugs and requests",
+    about: "Report a bug or ask for a change, and follow it until it's done.",
+    icon: "M9 3h6v3H9V3Zm-3 1.5H5v16.5h14V4.5h-1M8 11h8M8 15h6" },
+  { href: "/updates", label: "Updates", signedIn: true,
+    about: "What's been released, what's being worked on and what's next.",
+    icon: "M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8Zm4 11a2 2 0 0 0 4 0" },
+  { href: "/download", label: "Download", signedIn: true,
+    about: "The game client and its launcher, with steps to install them and fix common problems.",
+    icon: "M12 3v12m-5-5 5 5 5-5M4 19h16" },
 ];
 
-const EMBLEM = html`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
-  d="M12 1.5 21 7v10l-9 5.5L3 17V7l9-5.5Zm0 4L7 8.6v6.8l5 3.1 5-3.1V8.6l-5-3.1Z"/></svg>`;
+/** One of the wordmark's wings: the left one, or the right one mirrored. */
+const wing = (right: boolean) => html`<svg class="wing${right ? " right" : ""}" viewBox="0 0 28 22" aria-hidden="true">
+  <path d="M27 13C20 13 12 10 5 2c1 4 3 7 5 9-3 0-6-1-9-3 2 4 6 7 10 8-2 1-5 1-8 0 4 3 10 4 15 3 5-1 8-3 9-6Z"/></svg>`;
+
+/** A header band over the site's banner art: the page's heading and, under it, a line about the page. */
+function pageHead(heading: string, about = "") {
+  return html`<div class="page-head"><div class="inner">
+    <h1>${heading}</h1>${about ? html`<p>${about}</p>` : ""}
+  </div></div>`;
+}
 
 /**
- * The page around `content`. `path` marks the section the page belongs to in the top bar, and whether the
- * page gets the art strip (every page but home). A page with its own `head` shows that in place of the strip.
- * `refreshSeconds` reloads the page only in a browser without scripts: with them, the page's script updates it.
+ * The page around `content`. `path` marks the section the page belongs to in the top bar and picks the header
+ * band: none at home, a section's heading on its own page, and the section's name over a page within it. A page
+ * with its own `head` shows that instead. `refreshSeconds` reloads the page only in a browser without scripts: with
+ * them, the page's script updates it.
  */
 export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string,
   refreshSeconds: number, head: unknown = null) {
@@ -229,6 +296,12 @@ export function layout(serverName: string, title: string, userid: string | null,
     : path.startsWith("/guide/") ? "/guide"
     : path.startsWith("/characters/") || path === "/storage" ? "/characters" : path;
   const here = (href: string) => section === href;
+  const own = NAV.find((item) => item.href === path);
+  const within = NAV.find((item) => item.href === section);
+  const band = path === "/" ? ""
+    : own ? pageHead(own.heading ?? own.label, own.about)
+    : html`<div class="page-head"><div class="inner">${within
+      ? html`<p class="band-title">${within.label}</p>` : ""}</div></div>`;
   return html`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,24 +313,31 @@ export function layout(serverName: string, title: string, userid: string | null,
 </head>
 <body>
   <header class="topbar"><div class="inner">
-    <a class="brand" href="/">${EMBLEM}${serverName}</a>
+    <a class="brand" href="/">${wing(false)}<span class="wordmark"><svg class="halo" viewBox="0 0 24 8"
+      aria-hidden="true"><ellipse cx="12" cy="4" rx="10" ry="2.6"/></svg>${serverName}</span>${wing(true)}</a>
     <input type="checkbox" id="menu-toggle">
     <label class="menu-button" for="menu-toggle">Menu</label>
     <nav class="site-nav" aria-label="Site">
       ${NAV.filter((item) => userid || !item.signedIn).map((item) =>
-        html`<a href="${item.href}"${here(item.href) ? raw(' class="here" aria-current="page"') : ""}>${item.label}</a>`)}
+        html`<a href="${item.href}"${here(item.href) ? raw(' class="here" aria-current="page"') : ""}><svg
+          class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${item.icon}"/></svg>${item.label}</a>`)}
     </nav>
     <form class="site-search" method="get" action="/database" role="search">
       <input name="q" placeholder="Search items" aria-label="Search the database's items">
     </form>
     <div class="who">
       ${userid
-        ? html`<a href="/account">${userid}</a>
-          <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
+        ? html`<details class="account">
+            <summary>${userid}</summary>
+            <div class="menu">
+              <a href="/account">Account</a>
+              <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>
+            </div>
+          </details>`
         : html`<a class="button" href="/login">Sign in</a>`}
     </div>
   </div></header>
-  ${head ?? (path === "/" ? "" : html`<div class="strip" aria-hidden="true"></div>`)}
+  ${head ?? band}
   <main>${content}</main>
   <script>${raw(LOCAL_TIME_SCRIPT)}${raw(PASTE_SCRIPT)}</script>
 </body>
@@ -348,7 +428,7 @@ export function homePage(userid: string, servers: ServerState[], online: OnlineC
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", database.item.get(616))}
     ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.",
       database.item.get(7444))}
-    ${tile("/records", "Records", "The highest Paragon levels and best Waystone clears.", database.item.get(2235))}
+    ${tile("/records", "Ranking", "The highest Paragon levels and best Waystone clears.", database.item.get(2235))}
     ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
       database.item.get(1550))}
   </div>
@@ -388,8 +468,7 @@ export function boardPage(issues: Issue[], showClosed: boolean) {
   const shown = issues.filter((issue) => showClosed || !isClosed(issue.status));
   const closedCount = issues.filter((issue) => isClosed(issue.status)).length;
   return html`<div class="card">
-      <div class="row" style="margin-bottom: .5rem;">
-        <h1 style="margin: 0 auto 0 0;">Bugs and requests</h1>
+      <div class="row" style="margin-bottom: .5rem; justify-content: flex-end;">
         <a href="${showClosed ? "/board" : "/board?closed=1"}">${showClosed ? "Hide closed" : `Show closed (${closedCount})`}</a>
         <a class="button" href="/issues/new">New</a>
       </div>
@@ -504,7 +583,6 @@ const DOWNLOAD_DESCRIPTIONS: Record<string, string> = {
 
 export function downloadPage(serverName: string, files: DownloadFile[]) {
   return html`<div class="card">
-    <h1>Download</h1>
     ${files.length
       ? html`<ul class="issues">${files.map((file) => html`<li>
           <div class="row"><a href="/downloads/${encodeURIComponent(file.name)}">${file.name}</a>
@@ -570,7 +648,7 @@ function roadmapCard(title: string, lines: string[]) {
 
 export function updatesPage({ released, roadmap }: Updates, waiting: Issue[]) {
   return html`<div class="card">
-    <h1>Recently released</h1>
+    <h2>Recently released</h2>
     ${released.length ? releaseList(released) : NOTHING_RECORDED}
   </div>
   ${roadmapCard("In progress", roadmap.inProgress)}
@@ -632,7 +710,6 @@ function huntItem(item: HuntItem, tiers: string[]) {
 
 export function huntPage(data: HuntData, search: string, found: HuntItem[]) {
   return html`<div class="card">
-    <h1>Hunt planner</h1>
     <form method="get" action="/hunt" class="row">
       <input name="q" value="${search}" placeholder="Part of a unique's, set piece's or card's name"
         aria-label="Item name" style="flex: 1; width: auto;" autofocus>
@@ -712,11 +789,7 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
 
 /** The Guide page: every guide, with its summary. */
 export function guideIndexPage(guides: Guide[]) {
-  return html`<div class="card">
-    <h1>Guide</h1>
-    <p class="lead">How the server's own systems work, from your first camp on.</p>
-  </div>
-  ${guides.map((guide) => html`<a class="card character" href="/guide/${guide.slug}"><h2>${guide.title}</h2>
+  return html`${guides.map((guide) => html`<a class="card character" href="/guide/${guide.slug}"><h2>${guide.title}</h2>
     <p class="muted">${raw(guide.summary)}</p></a>`)}`;
 }
 
@@ -732,11 +805,9 @@ export function guidePage(guide: Guide) {
 /** The Ventures; `records` is null for a visitor who isn't signed in. */
 export function adventuresPage(data: AdventureData, records: VentureRecord[] | null, database: Database) {
   return html`<div class="card">
-    <h1>Adventures</h1>
-    <p class="muted">Ventures are runs with a story, a boss of their own and five stars each. All five stars give a
-      title, a statue in the Guild Hall and a costume at the Hatter. In the game, @adventure lists the ones your
-      character can run now, and the Adventure Boards in every camp and in the Guild Hall list them all with your
-      stars.</p>
+    <p class="muted" style="margin: 0;">All five stars give a title, a statue in the Guild Hall and a costume at
+      the Hatter. In the game, @adventure lists the ones your character can run now, and the Adventure Boards in every
+      camp and in the Guild Hall list them all with your stars.</p>
   </div>
   ${data.ventures.map((venture) =>
     ventureCard(venture, records?.find((r) => r.venture === venture.id), records !== null,
@@ -756,9 +827,8 @@ export function powerText(power: number | null) {
 
 export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecord[], data: ParagonData) {
   return html`<div class="card">
-    <h1>Records</h1>
-    <p class="muted">The highest Paragon levels and the best Waystone clears on the server. Waystone records belong
-      to the whole account, so each account is listed under its character with the most Paragon levels.</p>
+    <p class="muted" style="margin: 0;">Waystone records belong to the whole account, so each account is listed under
+      its character with the most Paragon levels.</p>
   </div>
   <div class="card">
     <h2>Paragon</h2>

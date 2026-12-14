@@ -219,7 +219,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     // The ladder lists characters whose XP has reached Paragon level 1, whatever level the game has stored yet.
     const [ladder, waystones] = await Promise.all([store.paragonLadder(RECORDS_SHOWN, paragonTotal(paragon, 1)),
       store.waystoneRecords(RECORDS_SHOWN)]);
-    return page(c, "Records", recordsPage(ladder, waystones, paragon));
+    return page(c, "Ranking", recordsPage(ladder, waystones, paragon));
   });
 
   // The account's characters at Paragon, its latest requests and Marks, and the online characters with a request

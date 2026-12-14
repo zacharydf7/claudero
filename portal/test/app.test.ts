@@ -138,7 +138,7 @@ test("home_ShouldWelcomeVisitorsWithPublicPagesAndOnlineCount_WhenNotSignedIn", 
   assert.match(body, /<a class="card tile" href="\/hunt">/);
   assert.match(body, /1 character is online\./);
   assert.match(body, /<section class="banner">\s*<img src="\/static\/hero-1916\.jpg"/);
-  assert.doesNotMatch(body, /class="strip"/);
+  assert.doesNotMatch(body, /class="page-head"/);
   assert.doesNotMatch(body, /Secretive/);
   assert.doesNotMatch(body, /href="\/board"/);
 });
@@ -158,7 +158,7 @@ test("home_ShouldShowReleasesAndOpenBoardItems_WhenSignedIn", async () => {
     assert.match(body, /<div>Add the Monastery<\/div>/);
     assert.match(body, /<a href="\/issues\/1">Poring bites<\/a>/);
     assert.doesNotMatch(body, /Long done/);
-    assert.match(body, /<a href="\/" class="here" aria-current="page">Home<\/a>/);
+    assert.match(body, /<a href="\/" class="here" aria-current="page"><svg[^]*?<\/svg>Home<\/a>/);
   } finally {
     await rm(directory, { recursive: true });
   }
@@ -182,7 +182,9 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.doesNotMatch(open, /Long done/);
   assert.match(open, /<a href="\/board\?closed=1">Show closed \(1\)<\/a>/);
   assert.match(await (await get("/board?closed=1", cookie)).text(), /<a href="\/issues\/2">Long done<\/a>/);
-  assert.match(await (await get("/issues/1", cookie)).text(), /<a href="\/board" class="here" aria-current="page">Board/);
+  const item = await (await get("/issues/1", cookie)).text();
+  assert.match(item, /<a href="\/board" class="here" aria-current="page"><svg[^]*?<\/svg>Board<\/a>/);
+  assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
 test("login_ShouldSetSessionAndShowHome_WhenGivenCorrectPassword", async () => {
@@ -350,7 +352,7 @@ test("updatesPage_ShouldShowReleasesRoadmapAndWaitingItems_WhenFilesExist", asyn
     await post("/issues", { kind: "feature", title: "Still open" }, cookie);
 
     const body = await (await get("/updates", cookie)).text();
-    assert.match(body, /<a href="\/updates" class="here" aria-current="page">Updates<\/a>/);
+    assert.match(body, /<a href="\/updates" class="here" aria-current="page"><svg[^]*?<\/svg>Updates<\/a>/);
     assert.match(body,
       /Add a Christmas &lt;Present&gt;<\/div>\s*<div class="muted"><time datetime="2026-12-12T04:35:26.000Z">/);
     assert.ok(body.indexOf("Add a Christmas") < body.indexOf("Fix the Act 1 camp"));
@@ -442,9 +444,18 @@ test("static_ShouldServeTheSitePicturesForADay_WhenGivenTheirPath", async () => 
   assert.equal(response.headers.get("cache-control"), "public, max-age=86400");
 });
 
-test("layout_ShouldShowTheArtStrip_WhenGivenAPageOtherThanHome", async () => {
+test("layout_ShouldShowTheSectionsHeadingInTheBand_WhenGivenASectionsOwnPage", async () => {
   const { get } = setup();
-  assert.match(await (await get("/guide")).text(), /<div class="strip" aria-hidden="true"><\/div>\s*<main>/);
+  const body = await (await get("/guide")).text();
+  assert.match(body, /<div class="page-head"><div class="inner">\s*<h1>Guide<\/h1><p>How the server&#39;s own systems/);
+  assert.equal(body.match(/<h1/g)?.length, 1);
+});
+
+test("layout_ShouldNameTheSectionInTheBand_WhenGivenAPageWithinIt", async () => {
+  const { get } = setup();
+  const body = await (await get("/guide/first-steps")).text();
+  assert.match(body, /<p class="band-title">Guide<\/p><\/div><\/div>\s*<main>/);
+  assert.match(body, /<h1>First steps<\/h1>/);
 });
 
 test("hunt_ShouldShowWhereEachMatchDrops_WhenGivenPartOfAName", async () => {
@@ -616,8 +627,8 @@ test("paragon_ShouldShowYourCharactersXpAndBoard_WhenSignedIn", async () => {
       ranks: [] }),
   ];
   const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /<h1>Paragon Board<\/h1>/);
-  assert.doesNotMatch(body, /class="strip"/);
+  assert.match(body, /<div class="page-head paragon">[^]*?<h1>Paragon Board<\/h1>/);
+  assert.equal(body.match(/class="page-head/g)?.length, 1);
   assert.match(body, /Mine<\/h2>\s*<span class="facts">Lord Knight, Paragon level 3 of 50, power 2100</);
   assert.match(body, /<span class="pill">Rested XP: 120<\/span>/);
   assert.match(body, /Paragon XP toward level 4: 7 of 14\s+\(50%\)\. Rested: the next 120 Paragon XP from kills/);

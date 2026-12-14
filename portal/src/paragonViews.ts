@@ -11,24 +11,17 @@ import { classIcon, count, powerText, REACHING_PARAGON, time } from "./views.ts"
 const REQUESTS_SHOWN = 3;
 
 const STYLE = `
-  @font-face { font-family: "Marcellus"; src: url(/static/fonts/Marcellus-Regular.ttf) format("truetype");
-    font-display: swap; }
-  .paragon { --serif: "Marcellus", Georgia, serif; --parchment: #fdf8f1; --parchment-edge: #e6d5b5;
-    --navy: #1d2f5e; --button: #3d76d1; }
+  .paragon { --parchment: #fdf8f1; --parchment-edge: #e6d5b5; --navy: #1d2f5e; }
   @media (prefers-color-scheme: dark) { .paragon { --parchment: #161d2e; --parchment-edge: #3a3f52;
-    --navy: #c9d7ff; --button: #4f86e0; } }
-  .page-head { position: relative; height: 170px; overflow: hidden; border-bottom: 2px solid var(--gold);
-    background: linear-gradient(180deg, #7fb2e5 0, #b9d8f4 60%, #dcecf8 100%); }
+    --navy: #c9d7ff; } }
+  .page-head.paragon { background: linear-gradient(180deg, #7fb2e5 0, #b9d8f4 60%, #dcecf8 100%); }
   .page-head img { position: absolute; bottom: 0; height: 100%; }
   .page-head .art-left { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
     mask-image: linear-gradient(90deg, #000 70%, transparent); }
   .page-head .art-right { right: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
     mask-image: linear-gradient(90deg, transparent, #000 22%); }
-  .page-head .inner { position: relative; max-width: 1480px; margin: 0 auto; padding: 1.4rem 1rem 0 15rem; }
-  .page-head h1 { margin: 0; font: 2.6rem/1.1 var(--serif, Georgia, serif); color: #fff;
-    text-shadow: 0 2px 0 #1d2f5e, 0 0 8px rgb(20 40 90 / 70%), 0 0 2px #1d2f5e; }
-  .page-head p { margin: .5rem 0 0; max-width: 27rem; color: #fff; font-size: 1rem;
-    text-shadow: 0 1px 2px rgb(20 40 90 / 90%), 0 0 6px rgb(20 40 90 / 60%); }
+  .page-head.paragon .inner { max-width: 1480px; padding: 1.4rem 1rem 0 15rem; }
+  .page-head.paragon p { max-width: 27rem; }
   main:has(.paragon-layout) { max-width: 1480px; }
   .paragon-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
   .side-nav { display: flex; flex-direction: column; gap: .6rem; }
@@ -41,7 +34,7 @@ const STYLE = `
   .side-art { margin-top: .4rem; border-radius: 10px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg,
     transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
   .side-art img { display: block; width: 100%; height: auto; }
-  .paragon-main { position: relative; margin-top: -3.5rem; background: var(--parchment);
+  .paragon-main { container-type: inline-size; position: relative; margin-top: -3.5rem; background: var(--parchment);
     border: 1px solid var(--parchment-edge); border-radius: 12px;
     padding: 1rem; box-shadow: 0 4px 14px rgb(60 40 10 / 12%); }
   .paragon h2, .paragon h3 { font-family: var(--serif); font-weight: 400; color: var(--navy); }
@@ -78,8 +71,7 @@ const STYLE = `
     border: 1px solid var(--parchment-edge); border-radius: 8px; background: var(--card);
     box-shadow: 0 6px 18px rgb(30 40 70 / 22%); }
   details.reset .pop p { margin: 0 0 .6rem; font-size: .88rem; }
-  .paths { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
-  @media (max-width: 1000px) { .paths { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: .6rem; }
   .path { border: 1px solid var(--parchment-edge); border-radius: 10px; background: var(--parchment);
     overflow: hidden; }
   .path h3 { display: flex; align-items: center; gap: .45rem; margin: 0; padding: .45rem .55rem; font-size: 1.12rem;
@@ -106,7 +98,10 @@ const STYLE = `
   .paragon button.small, .paragon .pop button { background: linear-gradient(180deg, #4c86de, #2f63bd); color: #fff;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%); }
   .paragon button.small { min-width: 1.9rem; padding: .15rem .4rem; font-size: .8rem; }
-  .pchar.waiting .node-buttons button { cursor: progress; }
+  .paragon button.busy { position: relative; color: transparent; cursor: default; opacity: 1; }
+  .paragon button.busy::after { content: ""; position: absolute; inset: 0; margin: auto; width: .8rem; height: .8rem;
+    border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   details.log { margin-top: .9rem; font-size: .88rem; }
   details.log summary { cursor: pointer; color: var(--muted); }
   details.log ul { list-style: none; padding: 0; margin: .4rem 0 0; }
@@ -115,10 +110,12 @@ const STYLE = `
     box-shadow: 0 8px 24px rgb(20 30 60 / 28%); }
   .toast.bad { border-left-color: var(--down); }
   .toast:empty { opacity: 0; pointer-events: none; }
-  @media (max-width: 900px) { .paragon-layout { grid-template-columns: 1fr; }
+  @container (max-width: 1050px) { .intro { grid-template-columns: 170px minmax(0, 1fr); }
+    .intro .crystal { display: none; } }
+  @container (max-width: 620px) { .intro { grid-template-columns: 1fr; } .intro .chibis { display: none; } }
+  @media (max-width: 1100px) { .paragon-layout { grid-template-columns: 1fr; }
     .side-nav { flex-direction: row; flex-wrap: wrap; } .side-art { display: none; }
-    .intro { grid-template-columns: 1fr; } .intro .chibis, .intro .crystal { display: none; }
-    .page-head .inner { padding-left: 1rem; } .page-head .art-left { display: none; }
+    .page-head.paragon .inner { padding-left: 1rem; } .page-head .art-left { display: none; }
     .page-head .art-right { opacity: .4; } .paragon-main { margin-top: 0; } }
 `;
 
@@ -210,6 +207,8 @@ const SCRIPT = `(() => {
     event.preventDefault();
     const id = card.dataset.char;
     clicks.set(id, (clicks.get(id) || 0) + 1);
+    // Read before settle(), which rewrites the +N form's points for the next click.
+    const body = new URLSearchParams(new FormData(form));
     if (form.classList.contains("spend")) {
       const node = form.closest(".node");
       const points = Number(form.elements.points.value);
@@ -218,17 +217,28 @@ const SCRIPT = `(() => {
     } else {
       card.querySelectorAll(".node").forEach((node) => { node.dataset.points = 0; });
       card.dataset.free = card.dataset.level;
-      form.closest("details").open = false;
     }
     settle(card);
-    card.classList.add("waiting");
+    // Until the site has the click, the clicked button spins, shown even if the click used up what it spends, and
+    // the card's other buttons wait.
+    const clicked = event.submitter;
+    form.hidden = false;
+    const buttons = [...card.querySelectorAll("button")].filter((button) => !button.disabled);
+    buttons.forEach((button) => { button.disabled = true; });
+    clicked.classList.add("busy");
     sending.set(id, (sending.get(id) || 0) + 1);
     let response = null;
     try {
-      response = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)),
+      response = await fetch(form.action, { method: "POST", body,
         headers: { "X-Fetch": "1" } });
     } catch {}
     sending.set(id, sending.get(id) - 1);
+    clicked.classList.remove("busy");
+    buttons.forEach((button) => { button.disabled = false; });
+    settle(card);
+    if (form.closest("details")) form.closest("details").open = false;
+    // Disabling the clicked button took the keyboard's focus away.
+    if (!form.hidden && document.activeElement === document.body) clicked.focus();
     const sent = response && response.status === 204;
     if (sent) {
       say(card.dataset.online === "1" ? "Sent: the game applies it in a few seconds."
@@ -244,8 +254,8 @@ const SCRIPT = `(() => {
 /** A request's line in its character's log: what the game did with it, or that it's waiting. */
 function requestLine(request: WebRequest, online: boolean, name: string) {
   if (request.state === "pending") {
-    return html`<li class="muted" data-id="${request.id}">${online ? "Sent: the game applies it in a few seconds." : `Sent: the game applies
-      it when ${name} logs in.`}</li>`;
+    return html`<li class="muted" data-id="${request.id}">${online
+      ? "Sent: the game applies it in a few seconds." : `Sent: the game applies it when ${name} logs in.`}</li>`;
   }
   const state = request.state === "done" ? "notice" : "error";
   return html`<li class="${state}" data-id="${request.id}">${request.message}

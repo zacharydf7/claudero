@@ -88,7 +88,6 @@ export function databasePage(kind: DatabaseKind, search: string, found: { items?
   const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
   return html`<div class="card">
-    <h1>Database</h1>
     <nav class="tabs" aria-label="What to search">${DATABASE_KINDS.map((k) => html`<a
       href="/database?kind=${k.kind}${search ? `&q=${encodeURIComponent(search)}` : ""}"${
       k.kind === kind ? html` class="here" aria-current="page"` : ""}>${k.label}</a>`)}</nav>

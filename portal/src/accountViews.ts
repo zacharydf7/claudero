@@ -124,7 +124,6 @@ function where(database: Database, map: string) {
 /** The account's characters, each linking to its own page, and what the account has done. */
 export function charactersPage(characters: AccountCharacter[], progress: AccountProgress, database: Database) {
   return html`<div class="card">
-    <h1>Characters</h1>
     ${accountTabs("characters")}
     <p class="lead">Your account's characters as the game last saved them. The game saves an online character every few
       minutes.</p>
