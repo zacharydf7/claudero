@@ -9,7 +9,8 @@
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //= The Hatter also changes a character's hairstyle, hair color and outfit color for free (L_Look, #62), showing each
 //= choice on the player before they keep it, and sews a Venture's costume free for an account with all five of its
-//= stars (L_Venture, ventures.txt).
+//= stars (L_Venture, ventures.txt), and the card album's for one with every album set of all five acts full
+//= (album.txt).
 //============================================================
 
 -	script	Hatter#camp	-1,{
@@ -18,7 +19,7 @@ OnTalk:
 	mes "A good hat tells folk who you are before you say a word. Bring me the makings and I'll sew you one.";
 	next;
 	.@count = getarraysize(.Hats);
-	switch (select("Make a hat:Make a costume of a hat:Change my hairstyle or colors:A Venture's costume:Never mind")) {
+	switch (select("Make a hat:Make a costume of a hat:Change my hairstyle or colors:An earned costume:Never mind")) {
 	case 1:
 		break;
 	case 2:
@@ -84,8 +85,9 @@ OnTalk:
 	mes "There you are. Wear it well.";
 	close;
 
-// A Venture's costume, free for an account with all five of the Venture's stars, whenever the player has none with
-// them or in storage. .VenCostume holds each Venture's, by its number.
+// An earned costume, whenever the player has none with them or in storage: a Venture's, free for an account with all
+// five of the Venture's stars, and the card album's (.AlbumCostume), free for one with every album set of all five
+// acts full. .VenCostume holds each Venture's, by its number, and the album's comes after them in the menu.
 L_Venture:
 	mes "[Hatter]";
 	.@menu$ = "";
@@ -94,25 +96,30 @@ L_Venture:
 		.@menu$ += (.@ok ? getitemname(.VenCostume[.@v]) : "") + ":";
 		.@any += .@ok;
 	}
+	.@ok = callfunc("F_AlbActsDone") == $@AlbActs;
+	.@menu$ += (.@ok ? getitemname(.AlbumCostume) : "") + ":";
+	.@any += .@ok;
 	if (!.@any) {
-		mes "Earn every one of a Venture's five stars, and I'll sew you its costume for free.";
+		mes "Earn every one of a Venture's five stars, or fill every card album set of all five acts, and I'll sew you"
+			+ " a costume for free.";
 		close;
 	}
-	mes "You've mastered a Venture! Which costume shall I sew? It's free, and it stays with your account.";
+	mes "You've earned a costume! Which shall I sew? It's free, and it stays with your account.";
 	next;
 	.@v = select(.@menu$ + "Never mind");
-	if (.@v == getarraysize(.VenCostume))
+	if (.@v == getarraysize(.VenCostume) + 1)
 		close;
+	.@item = .@v == getarraysize(.VenCostume) ? .AlbumCostume : .VenCostume[.@v];
 	mes "[Hatter]";
-	if (F_Have(.VenCostume[.@v])) {
+	if (F_Have(.@item)) {
 		mes "You have that one already, with you or in storage.";
 		close;
 	}
-	if (!checkweight(.VenCostume[.@v], 1)) {
+	if (!checkweight(.@item, 1)) {
 		mes "You couldn't carry it. Make room in your pack first.";
 		close;
 	}
-	getitem .VenCostume[.@v], 1;
+	getitem .@item, 1;
 	mes "There you are. Wear it proudly.";
 	close;
 
@@ -244,6 +251,7 @@ OnInit:
 		60151;
 	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
 	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218, 60219, 60220, 60221;
+	.AlbumCostume = 60222;	// for every album set of all five acts full (L_Venture)
 	end;
 }
 

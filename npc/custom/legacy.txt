@@ -96,7 +96,8 @@ S_Backfill:
 				.@xp += $@LegacyMvp;
 	for (.@act = 1; .@act <= $@Acts; .@act++)
 		.@xp += $@LegacyWaypoint * callfunc("F_BitCount", getd("#A" + .@act + "Waypoints"));
-	for (.@s = 0; .@s < $@AlbSets; .@s++) {
+	// An album still on its old sets is paid by F_AlbRearrange (album.txt) once it moves to the new ones.
+	for (.@s = 0; .@s < $@AlbSets && #AlbV >= 2; .@s++) {
 		#LegacyAlb[.@s] = callfunc("F_AlbTier", .@s);
 		for (.@t = 1; .@t <= #LegacyAlb[.@s]; .@t++)
 			.@xp += $@LegacyAlbum[.@t];

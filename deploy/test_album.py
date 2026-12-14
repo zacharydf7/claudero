@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'album'))
 import bonuses  # noqa: E402
+import sets  # noqa: E402
 
 SKILLS = {s['Name']: s for s in bonuses.load('db/pre-re/skill_db.yml')}
 
@@ -63,6 +64,45 @@ class ParseTests(unittest.TestCase):
 
     def test_parse_should_multiply_close_match_by_rank_when_given_flag_at_rank_three(self):
         self.assertEqual(parse('bonus bNoKnockback;', 3), {('bDef', None): 3})
+
+
+def mob(level, card, boss=False):
+    return {'Level': level, 'Drops': [{'Item': card}], **({'Class': 'Boss'} if boss else {})}
+
+
+class AreaCardsTests(unittest.TestCase):
+    CARDS = {'Wolf_Card': 1, 'Moth_Card': 2, 'Queen_Card': 3}
+
+    def test_area_cards_should_put_a_card_in_its_first_area_when_given_a_monster_in_two_areas(self):
+        spawns = {'a1_fild01': [10], 'a1_fild02': [10, 11]}
+        mobs = {10: mob(5, 'Wolf_Card'), 11: mob(3, 'Moth_Card')}
+
+        result = sets.area_cards(spawns, mobs, self.CARDS)
+
+        self.assertEqual(result[:2], [([1], []), ([2], [])])
+
+    def test_area_cards_should_list_boss_cards_apart_and_by_level_when_given_a_boss(self):
+        spawns = {'a1_fild01': [12, 10, 11]}
+        mobs = {10: mob(5, 'Wolf_Card'), 11: mob(3, 'Moth_Card'), 12: mob(9, 'Queen_Card', boss=True)}
+
+        self.assertEqual(sets.area_cards(spawns, mobs, self.CARDS)[0], ([2, 1], [3]))
+
+
+class DescribeTests(unittest.TestCase):
+    def test_describe_should_raise_by_half_toward_zero_when_given_boost(self):
+        self.assertEqual(sets.describe([('cast', None, 3)], True), 'Cast time -4%')
+
+    def test_describe_should_name_the_element_once_when_given_an_element_that_is_also_a_race(self):
+        self.assertEqual(sets.describe([('ele', 'Undead', 4)]), '+4% damage against the Undead element')
+
+    def test_commands_should_scale_values_when_given_resistance_weight_and_cast_bonuses(self):
+        self.assertEqual(sets.commands([('res', 'Curse', 20), ('weight', None, 500), ('cast', None, 3)]),
+                         [(2, 'bResEff', 'Eff_Curse', 2000), (1, 'bAddMaxWeight', '0', 5000),
+                          (1, 'bCastrate', '0', -3)])
+
+    def test_describe_should_list_with_and_when_given_three_bonuses(self):
+        self.assertEqual(sets.describe([('exp', None, 5), ('atk', None, 2), ('matk', None, 2)]),
+                         'EXP +5%, ATK +2% and MATK +2%')
 
 
 if __name__ == '__main__':

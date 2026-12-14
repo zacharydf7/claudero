@@ -1,0 +1,205 @@
+//===== Album sets ==========================================
+//= Written by deploy/album/sets.py: the card album's area sets (album.txt, #97), each with its act,
+//= name, title, regular card count and cards, then each set's and each act's bonuses. Don't edit it;
+//= rerun deploy/album/build.py.
+//============================================================
+
+// Called by the Album NPC's OnInit after the Christmas set, so the area sets come after it.
+function	script	F_AlbAreaSets	{
+	.@first = $@AlbSets;
+	// Greenwood Road: a1_fild01
+	callfunc "F_AlbSet", 1, "Greenwood Road", "Roadwarden", 13, 0, 0, 4801, 4802, 4803, 4804, 4805, 4806, 4807, 4808,
+		4809, 4810, 4812, 4811, 4813, 4814;
+	// Spore Hollow: a1_fild02
+	callfunc "F_AlbSet", 1, "Spore Hollow", "Sporecaller", 11, 0, 0, 4815, 4816, 4817, 4818, 4819, 4820, 4821, 4824,
+		4822, 4823, 4825, 4826;
+	// Rotwood Den: a1_den
+	callfunc "F_AlbSet", 1, "Rotwood Den", "Broodbane", 9, 0, 0, 4827, 4828, 4829, 4830, 4831, 4834, 4832, 4833, 4835,
+		4836;
+	// Wolfrun Hills: a1_fild03
+	callfunc "F_AlbSet", 1, "Wolfrun Hills", "Packrunner", 9, 0, 0, 4840, 4839, 4837, 4841, 4838, 4842, 4844, 4843,
+		4845, 4183;
+	// Haunted Woods: a1_fild04
+	callfunc "F_AlbSet", 1, "Haunted Woods", "Ghostwalker", 14, 0, 0, 4786, 4787, 4788, 4789, 4790, 4791, 4792, 4793,
+		4794, 4796, 4795, 4797, 4798, 4799, 4800;
+	// Moonlit Waters: a1_dun01
+	callfunc "F_AlbSet", 1, "Moonlit Waters", "Fenwader", 9, 0, 0, 4846, 4847, 4848, 4849, 4850, 4851, 4852, 4853, 4854,
+		4179;
+	// Moonlit Hollows: a1_dun02, a1_dun03, a1_dun04
+	callfunc "F_AlbSet", 1, "Moonlit Hollows", "Moonwarden", 12, 0, 0, 4868, 4867, 4872, 4869, 4870, 4871, 4877, 4878,
+		4873, 4874, 4875, 4876, 4879, 4131;
+	// Sunscorch Flats: a2_fild01
+	callfunc "F_AlbSet", 2, "Sunscorch Flats", "Sunscorched", 10, 0, 0, 4880, 4881, 4882, 4883, 4884, 4885, 4886, 4887,
+		4889, 4888, 4890;
+	// Embalmer's Crypt: a2_crypt
+	callfunc "F_AlbSet", 2, "Embalmer's Crypt", "Embalmer's Bane", 9, 0, 0, 4891, 4892, 4895, 4893, 4896, 4894, 4899,
+		4897, 4898, 4900;
+	// Chittering Canyon: a2_fild02
+	callfunc "F_AlbSet", 2, "Chittering Canyon", "Canyon Stalker", 10, 0, 0, 4901, 4902, 4903, 4904, 4905, 4906, 4910,
+		4907, 4909, 4908, 4911;
+	// The Burrow: a2_hive01, a2_hive02
+	callfunc "F_AlbSet", 2, "The Burrow", "Hive Mind", 9, 0, 0, 4912, 4913, 4914, 4915, 4916, 4919, 4917, 4920, 4918,
+		4921;
+	// Windswept Wastes: a2_fild03
+	callfunc "F_AlbSet", 2, "Windswept Wastes", "Galerider", 10, 0, 0, 4922, 4923, 4924, 4925, 4926, 4930, 4927, 4928,
+		4929, 4931, 4932;
+	// Mirage Oasis: a2_fild04
+	callfunc "F_AlbSet", 2, "Mirage Oasis", "Mirage Seeker", 10, 0, 0, 4933, 4934, 4935, 4936, 4937, 4941, 4938, 4939,
+		4942, 4940, 4943;
+	// Valley of Kings: a2_fild05
+	callfunc "F_AlbSet", 2, "Valley of Kings", "Tomb Raider", 10, 0, 0, 4944, 4945, 4946, 4947, 4948, 4949, 4952, 4950,
+		4953, 4951, 4954;
+	// Sun King's Descent: a2_dun01, a2_dun02, a2_dun03, a2_dun04
+	callfunc "F_AlbSet", 2, "Sun King's Descent", "Kingslayer", 14, 0, 0, 4955, 4956, 4957, 4958, 4959, 4960, 4961,
+		4963, 4962, 4964, 4965, 4968, 4966, 4967, 4969;
+	// Strangler's Path: a3_fild01
+	callfunc "F_AlbSet", 3, "Strangler's Path", "Pathfinder", 8, 0, 0, 4970, 4971, 4972, 4973, 4974, 4975, 4976, 4977;
+	// The Rootdeep: a3_root01, a3_root02
+	callfunc "F_AlbSet", 3, "The Rootdeep", "Rootdelver", 10, 0, 0, 4978, 4980, 4979, 4981, 4982, 4983, 4984, 4987,
+		4985, 4988, 4986;
+	// Deep Jungle: a3_fild02
+	callfunc "F_AlbSet", 3, "Deep Jungle", "Totem Breaker", 8, 0, 0, 4991, 4990, 4992, 4989, 4993, 4994, 4995, 4996,
+		4997;
+	// Webwood: a3_fild03
+	callfunc "F_AlbSet", 3, "Webwood", "Silkcutter", 8, 0, 0, 4998, 4999, 32001, 32002, 32003, 32004, 32005, 32006;
+	// Spider Grotto: a3_nest
+	callfunc "F_AlbSet", 3, "Spider Grotto", "Spiderbane", 9, 0, 0, 32008, 32009, 32013, 32007, 32010, 32012, 32011,
+		32014, 32015;
+	// Overgrown Ruins: a3_fild04
+	callfunc "F_AlbSet", 3, "Overgrown Ruins", "Ruin Seeker", 8, 0, 0, 32018, 32021, 32017, 32020, 32016, 32023, 32019,
+		32022;
+	// Wreckers' Coast: a3_fild05
+	callfunc "F_AlbSet", 3, "Wreckers' Coast", "Wreckhunter", 8, 0, 0, 32026, 32029, 32025, 32027, 32024, 32028, 32031,
+		32030;
+	// Smugglers' Cove: a3_cove
+	callfunc "F_AlbSet", 3, "Smugglers' Cove", "Seafarer", 10, 0, 0, 32033, 32035, 32036, 32037, 32039, 32032, 32034,
+		32038, 32040, 32041;
+	// Drowned Isle: a3_isle
+	callfunc "F_AlbSet", 3, "Drowned Isle", "Isle Pilgrim", 8, 0, 0, 32042, 32044, 32045, 32043, 32046, 32047, 32048,
+		32049;
+	// Drowned Temple: a3_dun01, a3_dun02, a3_dun03
+	callfunc "F_AlbSet", 3, "Drowned Temple", "Tidebreaker", 14, 0, 0, 32050, 32051, 32052, 32053, 32054, 32055, 32058,
+		32060, 32061, 32056, 32057, 32059, 32062, 32063;
+	// Gallows Heath: a4_fild01
+	callfunc "F_AlbSet", 4, "Gallows Heath", "Gallows Walker", 10, 0, 0, 32067, 32069, 32064, 32068, 32066, 32145,
+		32065, 32070, 32071, 32146;
+	// Weeping Fields: a4_fild02
+	callfunc "F_AlbSet", 4, "Weeping Fields", "Mourners' Friend", 9, 0, 0, 32075, 32073, 32076, 32072, 32074, 32147,
+		32077, 32078, 32148;
+	// Nameless Shore: a4_shore
+	callfunc "F_AlbSet", 4, "Nameless Shore", "Shorewalker", 9, 0, 0, 32080, 32082, 32079, 32081, 32083, 32149, 32084,
+		32085, 32150;
+	// Ashen Cathedral: a4_abbey01, a4_abbey02
+	callfunc "F_AlbSet", 4, "Ashen Cathedral", "Exorcist", 10, 0, 0, 32087, 32103, 32086, 32088, 32089, 32090, 32091,
+		32092, 32151, 32152, 4440;
+	// Damned City: a4_dun01, a4_dun02, a4_dun03
+	callfunc "F_AlbSet", 4, "Damned City", "Knight of the Abyss", 11, 0, 0, 32093, 32096, 32094, 32095, 32097, 32153,
+		32098, 32099, 32154, 32100, 32155;
+	// Burning Deep: a4_fire01, a4_fire02
+	callfunc "F_AlbSet", 4, "Burning Deep", "Flamewalker", 10, 0, 0, 32101, 32104, 32105, 32107, 32102, 32106, 32108,
+		32156, 32109, 32157;
+	// Pale Throne: a4_dun04
+	callfunc "F_AlbSet", 4, "Pale Throne", "Throne Breaker", 6, 0, 0, 4320, 32112, 32110, 32111, 32113, 32158;
+	// Storm Peaks: a5_fild01, a5_fild02
+	callfunc "F_AlbSet", 5, "Storm Peaks", "Stormchaser", 8, 0, 0, 32114, 32115, 32116, 32118, 32159, 32117, 32160,
+		32119;
+	// Wyrm's Roost: a5_wyrm01, a5_wyrm02
+	callfunc "F_AlbSet", 5, "Wyrm's Roost", "Wyrmslayer", 7, 0, 0, 32129, 32127, 32128, 32130, 32164, 32131, 32165;
+	// Rimeholt: a5_ice01, a5_ice02, a5_ice03
+	callfunc "F_AlbSet", 5, "Rimeholt", "Frostborn", 10, 0, 0, 32120, 32124, 32121, 32123, 32161, 32122, 32125, 32162,
+		32126, 32163;
+	// Allfather's Temple: a5_tem01, a5_tem02, a5_tem03
+	callfunc "F_AlbSet", 5, "Allfather's Temple", "Valkyrie's Chosen", 10, 0, 0, 32136, 32132, 32133, 32137, 32166,
+		32134, 32167, 32135, 32138, 32168;
+	// Einherjar Forge: a5_forge, a5_dun04
+	callfunc "F_AlbSet", 5, "Einherjar Forge", "Einherjar", 7, 0, 0, 32140, 32141, 32143, 32139, 32142, 32144, 32169;
+	// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.
+	$@AlbFull$[.@first + 0] = "+4% damage against Insects.";
+	$@AlbComplete$[.@first + 0] = "+6% damage against Insects instead.";
+	$@AlbFull$[.@first + 1] = "+4% damage against Plants.";
+	$@AlbComplete$[.@first + 1] = "+6% damage against Plants instead.";
+	$@AlbFull$[.@first + 2] = "+20% resistance to Poison.";
+	$@AlbComplete$[.@first + 2] = "+30% resistance to Poison instead.";
+	$@AlbFull$[.@first + 3] = "+4% damage against Brutes.";
+	$@AlbComplete$[.@first + 3] = "+6% damage against Brutes instead.";
+	$@AlbFull$[.@first + 4] = "-4% damage from the Ghost element.";
+	$@AlbComplete$[.@first + 4] = "-6% damage from the Ghost element instead.";
+	$@AlbFull$[.@first + 5] = "+4% damage against Fish.";
+	$@AlbComplete$[.@first + 5] = "+6% damage against Fish instead.";
+	$@AlbFull$[.@first + 6] = "+4% damage against the Undead element.";
+	$@AlbComplete$[.@first + 6] = "+6% damage against the Undead element instead.";
+	$@AlbFull$[.@first + 7] = "-4% damage from the Fire element.";
+	$@AlbComplete$[.@first + 7] = "-6% damage from the Fire element instead.";
+	$@AlbFull$[.@first + 8] = "+20% resistance to Curse.";
+	$@AlbComplete$[.@first + 8] = "+30% resistance to Curse instead.";
+	$@AlbFull$[.@first + 9] = "-4% damage from Insects.";
+	$@AlbComplete$[.@first + 9] = "-6% damage from Insects instead.";
+	$@AlbFull$[.@first + 10] = "Weight limit +500.";
+	$@AlbComplete$[.@first + 10] = "Weight limit +750 instead.";
+	$@AlbFull$[.@first + 11] = "-4% damage from the Wind element.";
+	$@AlbComplete$[.@first + 11] = "-6% damage from the Wind element instead.";
+	$@AlbFull$[.@first + 12] = "-4% damage from the Water element.";
+	$@AlbComplete$[.@first + 12] = "-6% damage from the Water element instead.";
+	$@AlbFull$[.@first + 13] = "+4% damage against the Undead.";
+	$@AlbComplete$[.@first + 13] = "+6% damage against the Undead instead.";
+	$@AlbFull$[.@first + 14] = "+4% damage against the Fire element.";
+	$@AlbComplete$[.@first + 14] = "+6% damage against the Fire element instead.";
+	$@AlbFull$[.@first + 15] = "-4% damage from the Earth element.";
+	$@AlbFull$[.@first + 16] = "Max HP +2%.";
+	$@AlbComplete$[.@first + 16] = "Max HP +3% instead.";
+	$@AlbFull$[.@first + 17] = "+4% damage against Demi-Humans.";
+	$@AlbComplete$[.@first + 17] = "+6% damage against Demi-Humans instead.";
+	$@AlbFull$[.@first + 18] = "+4% damage against the Poison element.";
+	$@AlbFull$[.@first + 19] = "-4% damage from the Poison element.";
+	$@AlbFull$[.@first + 20] = "+4% damage against Formless.";
+	$@AlbFull$[.@first + 21] = "FLEE +4.";
+	$@AlbFull$[.@first + 22] = "HIT +4.";
+	$@AlbFull$[.@first + 23] = "+20% resistance to Silence.";
+	$@AlbFull$[.@first + 24] = "-4% damage from the Dark element.";
+	$@AlbFull$[.@first + 25] = "-4% damage from the Undead.";
+	$@AlbFull$[.@first + 26] = "Max SP +2%.";
+	$@AlbFull$[.@first + 27] = "+20% resistance to Freeze.";
+	$@AlbFull$[.@first + 28] = "Healing skills +4%.";
+	$@AlbComplete$[.@first + 28] = "Healing skills +6% instead.";
+	$@AlbFull$[.@first + 29] = "+4% damage against Demons.";
+	$@AlbFull$[.@first + 30] = "ASPD +2%.";
+	$@AlbFull$[.@first + 31] = "Critical +2.";
+	$@AlbFull$[.@first + 32] = "+4% damage against the Wind element.";
+	$@AlbFull$[.@first + 33] = "+4% damage against Dragons.";
+	$@AlbFull$[.@first + 34] = "+4% damage against the Water element.";
+	$@AlbFull$[.@first + 35] = "+4% damage against Angels.";
+	$@AlbFull$[.@first + 36] = "Cast time -3%.";
+	setarray $@AlbSBFirst[.@first], 0, 2, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 26, 28, 29, 31,
+		32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 47, 49, 51;
+	setarray $@AlbSBCount[.@first], 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1,
+		1, 2, 1, 1, 2, 2, 2, 2, 1;
+	setarray $@AlbSBForm, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2,
+		1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1;
+	setarray $@AlbSBType, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bResEff, bAddRace, bMagicAddRace, bSubEle,
+		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bResEff, bSubRace, bAddMaxWeight, bSubEle, bSubEle,
+		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bMaxHPrate, bAddRace, bMagicAddRace, bAddEle,
+		bMagicAddEle, bSubEle, bAddRace, bMagicAddRace, bFlee, bHit, bResEff, bSubEle, bSubRace, bMaxSPrate, bResEff,
+		bHealPower, bAddRace, bMagicAddRace, bAspdRate, bCritical, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace,
+		bAddEle, bMagicAddEle, bAddRace, bMagicAddRace, bCastrate;
+	setarray $@AlbSBArg, RC_Insect, RC_Insect, RC_Plant, RC_Plant, Eff_Poison, RC_Brute, RC_Brute, Ele_Ghost, RC_Fish,
+		RC_Fish, Ele_Undead, Ele_Undead, Ele_Fire, Eff_Curse, RC_Insect, 0, Ele_Wind, Ele_Water, RC_Undead, RC_Undead,
+		Ele_Fire, Ele_Fire, Ele_Earth, 0, RC_DemiHuman, RC_DemiHuman, Ele_Poison, Ele_Poison, Ele_Poison, RC_Formless,
+		RC_Formless, 0, 0, Eff_Silence, Ele_Dark, RC_Undead, 0, Eff_Freeze, 0, RC_Demon, RC_Demon, 0, 0, Ele_Wind,
+		Ele_Wind, RC_Dragon, RC_Dragon, Ele_Water, Ele_Water, RC_Angel, RC_Angel, 0;
+	setarray $@AlbSBVal, 4, 4, 4, 4, 2000, 4, 4, 4, 4, 4, 4, 4, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4, 4,
+		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3;
+	// Each act's set, from 1: its name, title, bonus text and bonuses.
+	setarray $@AlbActName$[1], "Greenwood", "Dunes", "Jungle Coast", "Underworld", "Summit";
+	setarray $@AlbActTitle$[1], "Warden of the Wilds", "Dune Strider", "Jungle Stalker", "Lightbringer", "Skybreaker";
+	setarray $@AlbActText$[1], "EXP +5% and Max HP +3%.", "EXP +5% and Max SP +3%.", "EXP +5% and FLEE +5.",
+		"EXP +5%, -5% damage from Demons and -5% damage from the Undead.", "EXP +5%, ATK +2% and MATK +2%.";
+	setarray $@AlbABFirst[1], 0, 2, 4, 6, 9;
+	setarray $@AlbABCount[1], 2, 2, 2, 3, 3;
+	setarray $@AlbABForm, 2, 1, 2, 1, 2, 1, 2, 2, 2, 2, 1, 1;
+	setarray $@AlbABType, bExpAddRace, bMaxHPrate, bExpAddRace, bMaxSPrate, bExpAddRace, bFlee, bExpAddRace, bSubRace,
+		bSubRace, bExpAddRace, bAtkRate, bMatkRate;
+	setarray $@AlbABArg, RC_All, 0, RC_All, 0, RC_All, 0, RC_All, RC_Demon, RC_Undead, RC_All, 0, 0;
+	setarray $@AlbABVal, 5, 3, 5, 3, 5, 5, 5, 5, 5, 5, 2, 2;
+	$@AlbActs = 5;
+	return;
+}

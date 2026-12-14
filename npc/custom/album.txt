@@ -1,15 +1,18 @@
 //===== Card album ===========================================
-//= Monster cards turned in for good to fill themed sets (DESIGN.md, "Alts and account progression"). An account can
-//= register each card the album takes (album_cards.txt) once, which uses the card up. A set gives a bonus at half its
-//= regular cards and a bigger one and a title at all of them, and a set with boss cards a third bonus once those are in
-//= too. A quarter of the regular cards gives half the first bonus early, and three quarters half the second. Each card
-//= pays Marks, and so does each new stage and tier. Every card registered also counts toward the element, size, MVP and
-//= completion bonuses, and every character on the account gets all of them. Each card also gives a small bonus of its
-//= own, about a tenth of what it does in a socket (album_bonuses.txt, #53).
+//= Monster cards turned in for good to fill sets (DESIGN.md, "Alts and account progression"). An account can register
+//= each card the album takes (album_cards.txt) once, which uses the card up. Each area of the acts has a set of the
+//= cards found there (album_sets.txt, #97): a quarter, half and three quarters of its regular cards pay Marks, and all
+//= of them give its bonus and title, raised by half once its boss cards are in too. Every set of an act full gives the
+//= act's title and a bigger bonus, and every act's a costume at the Hatter (hatter.txt). The Christmas set works the
+//= older way: a bonus at half its regular cards, a bigger one and a title at all of them and a third with its boss
+//= cards, half of the first early at a quarter and half of the second at three quarters. Each card pays Marks, and so
+//= does each new stage and tier. Every card registered, in a set or not, also counts toward the element, size, MVP
+//= and completion bonuses, and every character on the account gets all of them. Each card also gives a small bonus of
+//= its own, about a tenth of what it does in a socket (album_bonuses.txt, #53).
 //=
 //= Spare copies of a card the album holds keep their worth (#60): one ranks the card up to rank 2 and two more to rank
-//= 3, raising its own bonus (album_bonuses.txt has each rank's values) and paying its Marks again; three spares trade
-//= for a random card the album is missing from a set it hasn't finished (no boss, MVP or event cards); and any spare
+//= 3, raising its own bonus (album_bonuses.txt has each rank's values) and paying its Marks again; three spares from
+//= one set trade for any regular card of that set the player picks (#97; no boss, MVP or event cards); and any spare
 //= breaks down into Shard Dust ($@AlbCardDust). #AlbSpare[<bit>] counts the spares each card has taken.
 //=
 //= The album is the account bit field #AlbC (31 cards a word, numbered by F_CardBit). F_AlbRecount works out the rest
@@ -60,13 +63,18 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			mes "[Album Keeper]";
 			mes "Each card can go into your album once, and I keep it: a duplicate stays with you.";
 			mes "Each card pays " + $@AlbCardMarks[0] + " Marks, or " + $@AlbCardMarks[1] + " for a boss or MVP card.";
-			mes "A quarter of a set's cards give half its first bonus and " + $@AlbStageMarks + " Marks.";
-			mes "Half of them give all of that bonus and " + $@AlbMarks[0] + " Marks.";
-			mes "Three quarters give half its second, bigger bonus and " + $@AlbStageMarks + " Marks.";
-			mes "All of them give all of the second bonus, its title and " + $@AlbMarks[1] + " Marks.";
-			mes "Some sets also have boss cards. With those in too, the set gives a third bonus and " + $@AlbMarks[2]
-				+ " Marks more.";
-			mes "Every card also counts toward the other bonuses, whatever its set.";
+			mes "Every place you hunt in the five acts has a set of the cards its monsters drop.";
+			mes "A set pays Marks as you fill in its regular cards: " + $@AlbStageMarks + " at a quarter, " + $@AlbMarks[0]
+				+ " at half and " + $@AlbStageMarks + " at three quarters.";
+			mes "All of them give the set's bonus, its title and " + $@AlbMarks[1] + " Marks.";
+			mes "Some sets also have boss cards. With those in too, the set's bonus grows by half, and you get "
+				+ $@AlbMarks[2] + " Marks more.";
+			mes "Fill every set of an act for the act's title, a bigger bonus and " + $@AlbActMarks + " Marks.";
+			mes "Fill every set in all five acts, and the Hatter will sew you a costume.";
+			mes "The Christmas set has three bonuses of its own: at half its cards, at all of them, and with its boss"
+				+ " cards.";
+			mes "Every card also counts toward the other bonuses, in a set or not. Cards found only in rifts belong to no"
+				+ " set but still count.";
 			mes "And every card gives a small bonus of its own, about a tenth of what it does in a socket.";
 			mes "Bonuses of the same kind add up, and the Card bonuses page lists them.";
 			next;
@@ -75,8 +83,8 @@ a1_camp,82,146,3	script	Album Keeper	1_F_LIBRARYGIRL,{
 			mes "A card takes " + $@AlbRankSpares[1] + ($@AlbRankSpares[1] == 1 ? " spare" : " spares")
 				+ " to reach rank 2 and " + ($@AlbRankSpares[2] - $@AlbRankSpares[1]) + " more to reach rank 3.";
 			mes "Each rank raises its bonus, and each spare pays the card's Marks again.";
-			mes $@AlbTrade + " spares trade for a random card your album is missing from a set you"
-				+ " haven't finished, though never a boss, MVP or event card.";
+			mes $@AlbTrade + " spares from one set trade for any regular card of that set you pick, even one your album"
+				+ " already holds. Boss, MVP and event cards can't be had this way.";
 			mes "And any spare breaks down into Shard Dust, more for a boss or MVP card.";
 			mes "Cards you've marked as favorites stay out of all of it.";
 			next;
@@ -111,6 +119,9 @@ S_Register:
 	.@paid = callfunc("F_AlbRecount");
 	for (.@s = 0; .@s < $@AlbSets; .@s++)
 		.@before[.@s] = callfunc("F_AlbStage", .@s);
+	.@acts = callfunc("F_AlbActsDone");
+	for (.@a = 1; .@a <= $@AlbActs; .@a++)
+		.@actBefore[.@a] = callfunc("F_AlbActDone", .@a);
 	.@mvp = #AlbMvp;
 	.@count = #AlbN;
 	for (.@i = 0; .@i < getarraysize(.@new); .@i++) {
@@ -145,14 +156,16 @@ S_Register:
 	// Pays for each tier a set reached with this registration. A set that gains cards in an update can drop back a
 	// tier, and reaching it again pays its Marks again, but its Legacy XP only once (#LegacyAlb, legacy.txt).
 	// The quarter and three-quarter stages (odd .@k) pay too, in order with the tiers: stages 2, 4 and 5 are tiers 1,
-	// 2 and 3.
+	// 2 and 3. Only the Christmas set (no act) has bonuses before it's full.
 	for (.@s = 0; .@s < $@AlbSets; .@s++) {
 		.@to = callfunc("F_AlbStage", .@s);
+		.@early = !$@AlbAct[.@s];
 		for (.@k = .@before[.@s] + 1; .@k <= .@to; .@k++) {
 			if (.@k % 2 && .@k < 5) {
 				#CASHPOINTS += $@AlbStageMarks;
-				mes $@AlbName$[.@s] + " set is " + $@AlbStageName$[.@k] + " full: half of its "
-					+ (.@k == 1 ? "first" : "second") + " bonus, +" + $@AlbStageMarks + " Marks.";
+				mes $@AlbName$[.@s] + " set is " + $@AlbStageName$[.@k] + " full: "
+					+ (.@early ? "half of its " + (.@k == 1 ? "first" : "second") + " bonus, " : "") + "+"
+					+ $@AlbStageMarks + " Marks.";
 				continue;
 			}
 			.@t = .@k == 5 ? 3 : .@k / 2;
@@ -167,7 +180,8 @@ S_Register:
 			else if (.@item)
 				getitem .@item, 1;
 			if (.@t == 1)
-				mes $@AlbName$[.@s] + " set is half full: " + $@AlbHalf$[.@s] + " +" + $@AlbMarks[0] + " Marks.";
+				mes $@AlbName$[.@s] + " set is half full: " + (.@early ? $@AlbHalf$[.@s] + " " : "") + "+"
+					+ $@AlbMarks[0] + " Marks.";
 			else if (.@t == 2)
 				announce strcharinfo(0) + " has filled the " + $@AlbName$[.@s] + " album set and earned the title "
 					+ $@AlbTitle$[.@s] + "!", bc_all, 0x66CCFF;
@@ -175,6 +189,21 @@ S_Register:
 				announce strcharinfo(0) + " has added every boss card to the " + $@AlbName$[.@s] + " album set!",
 					bc_all, 0x66CCFF;
 		}
+	}
+	// An act whose sets are now all full pays its Marks. One that a new set reopens pays again when it's refilled, as
+	// a set does.
+	for (.@a = 1; .@a <= $@AlbActs; .@a++) {
+		if (.@actBefore[.@a] || !callfunc("F_AlbActDone", .@a))
+			continue;
+		#CASHPOINTS += $@AlbActMarks;
+		mes "Every Act " + .@a + " set is full: " + $@AlbActText$[.@a] + " +" + $@AlbActMarks + " Marks.";
+		announce strcharinfo(0) + " has filled every album set of Act " + .@a + " and earned the title "
+			+ $@AlbActTitle$[.@a] + "!", bc_all, 0x66CCFF;
+	}
+	if (.@acts < $@AlbActs && callfunc("F_AlbActsDone") == $@AlbActs) {
+		mes "Every set in all five acts is full! The Hatter will sew you a costume for it.";
+		announce strcharinfo(0) + " has filled every album set of all five acts and earned the title " + $@AlbAllTitle$
+			+ "!", bc_all, 0x66CCFF;
 	}
 	next;
 	return;
@@ -240,78 +269,117 @@ S_Rank:
 	next;
 	return;
 
-// Trades three spare cards the album already holds for a random card it doesn't, from a set it hasn't finished (#60).
-// Boss and MVP cards stay out of the pool, so they still have to be hunted, and so do event sets' cards. So do cards
-// the player carries, so the trade always brings a new one.
+// Trades three spare cards of one set for any regular card of that set the player picks (#60, #97). Each card shows its
+// standing, missing or in the album at its rank, so a player after a spare to rank a card up doesn't pick the wrong
+// one. Boss and MVP cards stay out, so they still have to be hunted, and so do event sets' cards. The card picked
+// isn't offered as a spare to pay with.
 S_Exchange:
+	callsub S_Spares;
 	for (.@s = 0; .@s < $@AlbSets; .@s++) {
 		if ($@AlbNoTrade[.@s])
 			continue;
-		for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
-			.@card = $@AlbCards[.@i];
-			if ($@AlbCard[.@card] <= 30 && !callfunc("F_AlbHas", .@card) && !countitem(.@card))
-				.@pool[getarraysize(.@pool)] = .@card;
-		}
+		.@have = 0;
+		for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
+			if ($@AlbIn[@AlbSpare[.@i]] == .@s + 1)
+				.@have += @AlbSpareN[.@i];
+		if (.@have < $@AlbTrade)
+			continue;
+		.@sets[.@n] = .@s;
+		.@menu$[.@n] = $@AlbName$[.@s] + " (" + .@have + " spares)";
+		.@n++;
 	}
 	mes "[Album Keeper]";
-	if (!getarraysize(.@pool)) {
-		mes "There's no card left I can trade you: every regular card I could offer is already in your album or your"
-			+ " bag.";
+	if (!.@n) {
+		mes "Bring me " + $@AlbTrade + " spares from one set, cards your album already holds, and I'll trade them for"
+			+ " any regular card of that set you like.";
 		next;
 		return;
 	}
-	.@total = callsub(S_Spares);
-	copyarray .@left[0], @AlbSpareN[0], getarraysize(@AlbSpareN);
+	mes "Which set's spares will you trade? You'll pick the card you want from the same set.";
+	.@menu$[.@n] = "Never mind";
+	.@c = select(implode(.@menu$, ":")) - 1;
+	if (.@c == .@n)
+		return;
+	.@s = .@sets[.@c];
+	deletearray .@menu$;
+	for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
+		.@card = $@AlbCards[.@i];
+		if ($@AlbCard[.@card] > 30)
+			continue;
+		.@pool[.@p] = .@card;
+		.@menu$[.@p] = getitemname(.@card) + " - " + (callfunc("F_AlbHas", .@card) ? "in album, rank "
+			+ callfunc("F_AlbRank", .@card) : "missing");
+		.@p++;
+	}
+	clear;
+	mes "[Album Keeper]";
+	mes "Which card of the " + $@AlbName$[.@s] + " set do you want?";
+	.@menu$[.@p] = "Never mind";
+	.@c = select(implode(.@menu$, ":")) - 1;
+	if (.@c == .@p)
+		return;
+	.@want = .@pool[.@c];
+	// The set's spares, without the card picked.
+	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
+		if ($@AlbIn[@AlbSpare[.@i]] != .@s + 1 || @AlbSpare[.@i] == .@want)
+			continue;
+		.@spare[.@m] = @AlbSpare[.@i];
+		.@left[.@m] = @AlbSpareN[.@i];
+		.@total += .@left[.@m];
+		.@m++;
+	}
 	if (.@total < $@AlbTrade) {
-		mes "Bring me " + $@AlbTrade + " spare cards your album already holds, and I'll trade them for one it's missing.";
+		clear;
+		mes "[Album Keeper]";
+		mes "You can't pay with spares of " + getitemname(.@want) + " itself, and without them you have fewer than "
+			+ $@AlbTrade + " spares from this set.";
 		next;
 		return;
 	}
-	mes "Pick " + $@AlbTrade + " spares, and I'll trade them for one of the " + getarraysize(.@pool)
-		+ " regular cards your unfinished sets are missing.";
-	next;
 	for (.@k = 0; .@k < $@AlbTrade; .@k++) {
 		clear;
 		mes "[Album Keeper]";
-		mes "Pick spare " + (.@k + 1) + " of " + $@AlbTrade + ".";
+		mes "Pick spare " + (.@k + 1) + " of " + $@AlbTrade + " for " + getitemname(.@want) + ".";
 		deletearray .@menu$;
-		for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
-			.@menu$[.@i] = getitemname(@AlbSpare[.@i]) + " x" + .@left[.@i] + " (rank "
-				+ callfunc("F_AlbRank", @AlbSpare[.@i]) + ")";
-		.@menu$[.@i] = "Never mind";
+		for (.@i = 0; .@i < .@m; .@i++)
+			.@menu$[.@i] = getitemname(.@spare[.@i]) + " x" + .@left[.@i] + " (rank "
+				+ callfunc("F_AlbRank", .@spare[.@i]) + ")";
+		.@menu$[.@m] = "Never mind";
 		.@c = select(implode(.@menu$, ":")) - 1;
-		if (.@c == getarraysize(@AlbSpare))
+		if (.@c == .@m)
 			return;
 		if (!.@left[.@c]) {
 			.@k--;
 			continue;
 		}
 		.@left[.@c]--;
-		.@pick[.@k] = @AlbSpare[.@c];
+		.@used[.@c]++;
+		.@names$[.@k] = getitemname(.@spare[.@c]);
 	}
-	for (.@k = 0; .@k < $@AlbTrade; .@k++)
-		.@names$[.@k] = getitemname(.@pick[.@k]);
+	clear;
 	mes "[Album Keeper]";
-	mes "Trade " + implode(.@names$, ", ") + " for a random card your album is missing?";
+	mes "Trade " + implode(.@names$, ", ") + " for " + getitemname(.@want) + "?";
 	next;
 	if (select("Trade them:Not now") == 2)
 		return;
-	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
-		if (countitem(@AlbSpare[.@i]) < @AlbSpareN[.@i] - .@left[.@i]) {
+	for (.@i = 0; .@i < .@m; .@i++) {
+		if (countitem(.@spare[.@i]) < .@used[.@i]) {
 			mes "[Album Keeper]";
 			mes "You're no longer carrying the cards you picked.";
 			next;
 			return;
 		}
 	}
-	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++)
-		if (@AlbSpareN[.@i] > .@left[.@i])
-			delitem @AlbSpare[.@i], @AlbSpareN[.@i] - .@left[.@i];
-	.@card = .@pool[rand(getarraysize(.@pool))];
-	getitem .@card, 1;
+	for (.@i = 0; .@i < .@m; .@i++)
+		if (.@used[.@i])
+			delitem .@spare[.@i], .@used[.@i];
+	getitem .@want, 1;
 	mes "[Album Keeper]";
-	mes "Here's your new card: " + getitemname(.@card) + callfunc("F_AlbSetOf", .@card)
-		+ ". Register it whenever you like.";
+	if (callfunc("F_AlbHas", .@want))
+		mes "Here's your " + getitemname(.@want) + ". Your album holds it already, so it's a spare: rank it up"
+			+ " whenever you like.";
+	else
+		mes "Here's your new card: " + getitemname(.@want) + ". Register it whenever you like.";
 	next;
 	return;
 
@@ -380,7 +448,7 @@ S_Salvage:
 	return;
 
 // The spare cards the player carries: each card the album holds, unfavorited, in @AlbSpare and its count in
-// @AlbSpareN (a subroutine's .@ variables end with it). Returns how many there are in all.
+// @AlbSpareN (a subroutine's .@ variables end with it).
 S_Spares:
 	deletearray @AlbSpare;
 	deletearray @AlbSpareN;
@@ -394,9 +462,8 @@ S_Spares:
 		.@n = getarraysize(@AlbSpare);
 		@AlbSpare[.@n] = .@id;
 		@AlbSpareN[.@n] = countitem(.@id);
-		.@total += @AlbSpareN[.@n];
 	}
-	return .@total;
+	return;
 
 // #53 added Marks for each card and for the quarter and three-quarter stages. An album started before then is paid
 // them once, the first time its account talks to an Album Keeper.
@@ -416,33 +483,113 @@ S_BackPay:
 	next;
 	return;
 
+// The sets, by act, with the Christmas set and the titles earned.
 S_Sets:
-	for (.@s = 0; .@s < $@AlbSets; .@s++) {
-		.@menu$[.@s] = $@AlbName$[.@s] + " (" + #AlbSet[.@s] + "/" + $@AlbRegular[.@s] + ")";
-		.@stage = callfunc("F_AlbStage", .@s);
-		if (.@stage)
-			.@menu$[.@s] += " - " + $@AlbStageName$[.@stage];
+	while (true) {
+		clear;
+		deletearray .@menu$;
+		for (.@a = 1; .@a <= $@AlbActs; .@a++) {
+			.@full = 0;
+			.@n = 0;
+			for (.@s = 0; .@s < $@AlbSets; .@s++) {
+				if ($@AlbAct[.@s] != .@a)
+					continue;
+				.@n++;
+				.@full += callfunc("F_AlbStage", .@s) >= 4;
+			}
+			.@menu$[.@a - 1] = "Act " + .@a + ", " + $@AlbActName$[.@a] + " (" + .@full + "/" + .@n + " sets full)";
+		}
+		.@menu$[$@AlbActs] = $@AlbName$[0] + " (" + #AlbSet[0] + "/" + $@AlbRegular[0] + ")";
+		.@menu$[$@AlbActs + 1] = "Your titles";
+		.@menu$[$@AlbActs + 2] = "Back";
+		.@c = select(implode(.@menu$, ":"));
+		if (.@c == $@AlbActs + 3)
+			return;
+		if (.@c == $@AlbActs + 2)
+			callsub S_Titles;
+		else if (.@c == $@AlbActs + 1)
+			callsub S_ShowSet, 0;
+		else
+			callsub S_Act, .@c;
 	}
-	.@menu$[$@AlbSets] = "Back";
-	.@s = select(implode(.@menu$, ":")) - 1;
-	if (.@s == $@AlbSets)
-		return;
+
+// An act's sets. getarg(0): the act.
+S_Act:
+	.@a = getarg(0);
+	while (true) {
+		clear;
+		mes "[Act " + .@a + ", " + $@AlbActName$[.@a] + "]";
+		mes "Fill every set here for the title ^0000FF" + $@AlbActTitle$[.@a] + "^000000, " + $@AlbActMarks
+			+ " Marks and this bonus: " + $@AlbActText$[.@a];
+		deletearray .@menu$;
+		.@n = 0;
+		for (.@s = 0; .@s < $@AlbSets; .@s++) {
+			if ($@AlbAct[.@s] != .@a)
+				continue;
+			.@sets[.@n] = .@s;
+			.@stage = callfunc("F_AlbStage", .@s);
+			.@menu$[.@n] = $@AlbName$[.@s] + " (" + #AlbSet[.@s] + "/" + $@AlbRegular[.@s] + ")"
+				+ (.@stage ? " - " + $@AlbStageName$[.@stage] : "");
+			.@n++;
+		}
+		.@menu$[.@n] = "Back";
+		.@c = select(implode(.@menu$, ":")) - 1;
+		if (.@c == .@n)
+			return;
+		callsub S_ShowSet, .@sets[.@c];
+	}
+
+// A set's cards, with each one's standing, and its bonuses. getarg(0): the set.
+S_ShowSet:
+	.@s = getarg(0);
+	clear;
 	mes "[" + $@AlbName$[.@s] + "]";
 	for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s + 1]; .@i++) {
 		.@card = $@AlbCards[.@i];
-		mes (callfunc("F_AlbHas", .@card) ? "^008800" : "^999999") + getitemname(.@card) + "^000000"
+		.@has = callfunc("F_AlbHas", .@card);
+		mes (.@has ? "^008800" : "^999999") + getitemname(.@card) + "^000000"
+			+ (.@has ? " (rank " + callfunc("F_AlbRank", .@card) + ")" : "")
 			+ (.@i - $@AlbFirst[.@s] >= $@AlbRegular[.@s] ? " (boss)" : "");
 	}
 	next;
 	mes "[" + $@AlbName$[.@s] + "]";
-	mes "First bonus, half at " + callfunc("F_AlbAt", .@s, 1) + " cards and all at " + callfunc("F_AlbAt", .@s, 2)
-		+ ": " + $@AlbHalf$[.@s];
-	mes "Second bonus, half at " + callfunc("F_AlbAt", .@s, 3) + " cards and all at " + $@AlbRegular[.@s]
-		+ " with the title ^0000FF" + $@AlbTitle$[.@s] + "^000000: " + $@AlbFull$[.@s];
+	if ($@AlbAct[.@s]) {
+		mes "A quarter, half and three quarters of its " + $@AlbRegular[.@s] + " regular cards pay Marks.";
+		mes "All of them give the title ^0000FF" + $@AlbTitle$[.@s] + "^000000 and this bonus: " + $@AlbFull$[.@s];
+	} else {
+		mes "First bonus, half at " + callfunc("F_AlbAt", .@s, 1) + " cards and all at " + callfunc("F_AlbAt", .@s, 2)
+			+ ": " + $@AlbHalf$[.@s];
+		mes "Second bonus, half at " + callfunc("F_AlbAt", .@s, 3) + " cards and all at " + $@AlbRegular[.@s]
+			+ " with the title ^0000FF" + $@AlbTitle$[.@s] + "^000000: " + $@AlbFull$[.@s];
+	}
 	if ($@AlbComplete$[.@s] != "")
 		mes "With the boss cards: " + $@AlbComplete$[.@s];
 	if (.@s == 0)
 		mes "Every number doubles in December.";
+	next;
+	return;
+
+// The titles the account has earned: each full set's and each act's, every act's together, and those of the sets
+// the album had before #97 (#AlbOldTitles$, F_AlbRearrange).
+S_Titles:
+	for (.@s = 0; .@s < $@AlbSets; .@s++)
+		if (callfunc("F_AlbStage", .@s) >= 4)
+			.@t$[getarraysize(.@t$)] = $@AlbTitle$[.@s];
+	for (.@a = 1; .@a <= $@AlbActs; .@a++)
+		if (callfunc("F_AlbActDone", .@a))
+			.@t$[getarraysize(.@t$)] = $@AlbActTitle$[.@a];
+	if (callfunc("F_AlbActsDone") == $@AlbActs)
+		.@t$[getarraysize(.@t$)] = $@AlbAllTitle$;
+	mes "[Album Keeper]";
+	if (!getarraysize(.@t$) && #AlbOldTitles$ == "") {
+		mes "You haven't earned a title yet. Fill a set, and its title is yours.";
+		next;
+		return;
+	}
+	if (getarraysize(.@t$))
+		mes "Your titles: ^0000FF" + implode(.@t$, ", ") + "^000000.";
+	if (#AlbOldTitles$ != "")
+		mes "From the album's old sets: ^0000FF" + #AlbOldTitles$ + "^000000.";
 	next;
 	return;
 
@@ -496,52 +643,17 @@ OnInit:
 	$@CardBits = 0;
 	for (.@r = 0; .@r < getarraysize($@CardFirst); .@r++)
 		$@CardBits += $@CardLast[.@r] - $@CardFirst[.@r] + 1;
-	// Each set: its name, title, regular card count, the items its full and complete tiers give (0 for none), then its
-	// regular cards and its boss cards. Its bonuses are in OnPCStatCalcEvent below, in the same order, and described
-	// in the S_Text calls after these.
-	callsub S_Set, "Christmas", "Santa's Helper", 10, 61247, 61246, 4855, 4856, 4857, 4858, 4859, 4860, 4861, 4862,
-		4865, 4866, 4863, 4864;
-	$@AlbNoTrade[$@AlbSets - 1] = 1;	// an event set: its cards come only from the event, never from a trade
-	callsub S_Set, "Poring Family", "Poring Whisperer", 8, 5035, 0, 4001, 4004, 4033, 4196, 4341, 4054, 4174, 4047;
-	callsub S_Set, "Orc Legion", "Orc Slayer", 7, 0, 0, 4066, 4255, 4256, 4071, 4085, 4322, 4375, 4143, 4135;
-	callsub S_Set, "Payon Cave", "Exorcist", 8, 0, 0, 4025, 4038, 4094, 4086, 4090, 4212, 4100, 4103, 4131;
-	callsub S_Set, "Ant Hell", "Hive Mind", 4, 0, 0, 4043, 4053, 4087, 4013, 4146;
-	callsub S_Set, "Clock Tower", "Timekeeper", 9, 0, 0, 4244, 4299, 4313, 4185, 4205, 4119, 4139, 4238, 4237;
-	callsub S_Set, "Pyramid", "Tomb Raider", 7, 0, 0, 4106, 4116, 4107, 4097, 4112, 4099, 4248, 4144, 4148;
-	callsub S_Set, "Sunken Ship", "Seafarer", 7, 0, 0, 4035, 4095, 4027, 4024, 4055, 4093, 4314, 4137;
-	callsub S_Set, "Glast Heim", "Knight of the Abyss", 6, 0, 0, 4133, 4136, 4140, 4190, 4141, 4110, 4168;
-	callsub S_Set, "Greenwood", "Warden of the Wilds", 8, 0, 0, 4022, 4029, 4030, 4052, 4074, 4080, 4079, 4044, 4183;
-	callsub S_Set, "Dunes", "Dune Strider", 9, 0, 0, 4101, 4088, 4091, 4292, 4104, 4115, 4918, 4126, 4065;
-	callsub S_Set, "Jungle Coast", "Jungle Stalker", 10, 0, 0, 4377, 4301, 4420, 4280, 4261, 4260, 4270, 4282, 4073,
-		4220, 4336;
-	callsub S_Set, "Underworld", "Lightbringer", 12, 0, 0, 4278, 4176, 4181, 4191, 4214, 4436, 4435, 4438,
-		4439, 4204, 4316, 4218, 4440;
-	callsub S_Set, "Summit", "Skybreaker", 17, 0, 0, 4325, 4150, 4390, 4415, 4418, 4417, 4380, 4379, 4405, 4404,
-		4406, 4358, 4360, 4362, 4364, 4368, 4366;
-	callsub S_Set, "Haunted Woods", "Ghostwalker", 14, 0, 0, 4786, 4787, 4788, 4789, 4790, 4791, 4792, 4793, 4794,
-		4795, 4796, 4797, 4798, 4799, 4800;
-	callsub S_Text, "+10% damage against Demi-Human and Formless.",
-		"a 1% chance on each kill of a Christmas Present, and +20% healing from items.", "immunity to Freezing.";
-	callsub S_Text, "Item Find +3%.", "Item Find +5% more.", "";
-	callsub S_Text, "+10% damage against Orcs.", "ATK +5% and Max HP +500.",
-		"+10% more damage against Orcs, and Max HP +500 more.";
-	callsub S_Text, "-15% damage from Undead.", "+10% damage against the Undead element, and Heal +10%.",
-		"+10% Holy magic.";
-	callsub S_Text, "+10% damage against Insects.", "+10% more against Insects, and weight limit +500.",
-		"-15% damage from Insects.";
-	callsub S_Text, "ASPD +3%.", "ASPD +5% more and cast delay -10%.", "";
-	callsub S_Text, "+25% resistance to Curse and Stun.", "+25% more against both, and SP recovery +30%.", "MATK +5%.";
-	callsub S_Text, "-15% damage from the Water element.",
-		"+15% Water magic and +10% damage against the Fire element.", "ATK +5%.";
-	callsub S_Text, "Critical +5.", "+10% damage against bosses.", "Critical +5 more and +5% more damage against bosses.";
-	callsub S_Text, "Max HP +5%.", "EXP +5% and +10% damage against Brutes and Plants.", "movement speed +5%.";
-	callsub S_Text, "Max SP +5%.", "EXP +5% and +10% damage against the Undead and Insects.", "";
-	callsub S_Text, "FLEE +10.", "EXP +5% and +10% damage against Insects and Brutes.", "immunity to Poison.";
-	callsub S_Text, "-10% damage from the Dark element.", "EXP +5% and +10% damage against Demons and the Undead.",
-		"immunity to Curse.";
-	callsub S_Text, "-10% damage from the Holy element.", "EXP +5% and +10% damage against Dragons and Angels.", "";
-	callsub S_Text, "-10% damage from the Ghost element.",
-		"+10% damage against the Undead and Ghost elements, and immunity to Blind.", "immunity to Curse.";
+	// The Christmas set first, then the area sets (album_sets.txt). The Christmas set's bonuses are in
+	// OnPCStatCalcEvent below.
+	callfunc "F_AlbSet", 0, "Christmas", "Santa's Helper", 10, 61247, 61246, 4855, 4856, 4857, 4858, 4859, 4860, 4861,
+		4862, 4865, 4866, 4863, 4864;
+	$@AlbNoTrade[0] = 1;	// an event set: its cards come only from the event, never from a trade
+	$@AlbHalf$[0] = "+10% damage against Demi-Human and Formless.";
+	$@AlbFull$[0] = "a 1% chance on each kill of a Christmas Present, and +20% healing from items.";
+	$@AlbComplete$[0] = "immunity to Freezing.";
+	callfunc "F_AlbAreaSets";
+	$@AlbActMarks = 300;	// for every set of an act full
+	$@AlbAllTitle$ = "Master Archivist";	// for every act's
 	setarray $@AlbStageName$, "", "a quarter", "half", "three quarters", "full", "complete";
 	setarray $@AlbMarks, 25, 100, 50;
 	// Each card registered pays the first, or the second for a set's boss card or an MVP's card.
@@ -563,41 +675,14 @@ OnInit:
 
 OnPCLoginEvent:
 	callfunc "F_AlbRecount";
+	if (#AlbV < 2)
+		callfunc "F_AlbRearrange";
 	recalculatestat;
 	end;
 
-// getarg: name, title, regular cards, full item, complete item, then the cards.
-S_Set:
-	.@s = $@AlbSets;
-	$@AlbName$[.@s] = getarg(0);
-	$@AlbTitle$[.@s] = getarg(1);
-	$@AlbRegular[.@s] = getarg(2);
-	$@AlbFullItem[.@s] = getarg(3);
-	$@AlbCompleteItem[.@s] = getarg(4);
-	$@AlbFirst[.@s] = getarraysize($@AlbCards);
-	for (.@i = 5; .@i < getargcount(); .@i++) {
-		.@card = getarg(.@i);
-		if ($@AlbIn[.@card])
-			debugmes "Album: card " + .@card + " is in two sets.";
-		$@AlbIn[.@card] = .@s + 1;
-		$@AlbBossCard[.@card] = .@i - 5 >= getarg(2);
-		$@AlbCards[getarraysize($@AlbCards)] = .@card;
-	}
-	$@AlbFirst[.@s + 1] = getarraysize($@AlbCards);
-	$@AlbSets = .@s + 1;
-	return;
-
-// getarg: the half, full and complete bonuses' descriptions, for the next set without them.
-S_Text:
-	.@s = getarraysize($@AlbHalf$);
-	$@AlbHalf$[.@s] = getarg(0);
-	$@AlbFull$[.@s] = getarg(1);
-	$@AlbComplete$[.@s] = getarg(2);
-	return;
-
 OnPCStatCalcEvent:
-	// Each set's first and second bonus are counted in halves (.@h and .@f, 0 to 2): half of each, rounded up, comes a
-	// stage early.
+	// The Christmas set's first and second bonus are counted in halves (.@h and .@f, 0 to 2): half of each, rounded
+	// up, comes a stage early.
 	for (.@s = 0; .@s < $@AlbSets; .@s++) {
 		.@stage = callfunc("F_AlbStage", .@s);
 		.@t[.@s] = .@stage == 5 ? 3 : .@stage / 2;	// F_AlbTier
@@ -619,153 +704,31 @@ OnPCStatCalcEvent:
 	}
 	if (.@t[0] >= 3)
 		bonus2 bResEff, Eff_Freeze, 10000;
-	// Poring Family: its Item Find is in F_AlbumFind.
-	// Orc Legion
-	if (.@h[2]) {
-		bonus2 bAddRace2, RC2_Orc, (10 * .@h[2] + 1) / 2;
-		bonus2 bMagicAddRace2, RC2_Orc, (10 * .@h[2] + 1) / 2;
+	// The area sets (album_sets.txt): each full set's bonus, half again with its boss cards, and each act's bonus once
+	// all of its sets are full (none left open).
+	for (.@s = 1; .@s < $@AlbSets; .@s++) {
+		if (.@t[.@s] < 2) {
+			.@open[$@AlbAct[.@s]]++;
+			continue;
+		}
+		for (.@i = $@AlbSBFirst[.@s]; .@i < $@AlbSBFirst[.@s] + $@AlbSBCount[.@s]; .@i++) {
+			.@v = .@t[.@s] == 3 ? $@AlbSBVal[.@i] * 3 / 2 : $@AlbSBVal[.@i];
+			if ($@AlbSBForm[.@i] == 1)
+				bonus $@AlbSBType[.@i], .@v;
+			else
+				bonus2 $@AlbSBType[.@i], $@AlbSBArg[.@i], .@v;
+		}
 	}
-	if (.@f[2]) {
-		bonus bAtkRate, (5 * .@f[2] + 1) / 2;
-		bonus bMaxHP, (500 * .@f[2] + 1) / 2;
+	for (.@a = 1; .@a <= $@AlbActs; .@a++) {
+		if (.@open[.@a])
+			continue;
+		for (.@i = $@AlbABFirst[.@a]; .@i < $@AlbABFirst[.@a] + $@AlbABCount[.@a]; .@i++) {
+			if ($@AlbABForm[.@i] == 1)
+				bonus $@AlbABType[.@i], $@AlbABVal[.@i];
+			else
+				bonus2 $@AlbABType[.@i], $@AlbABArg[.@i], $@AlbABVal[.@i];
+		}
 	}
-	if (.@t[2] >= 3) {
-		bonus2 bAddRace2, RC2_Orc, 10;
-		bonus2 bMagicAddRace2, RC2_Orc, 10;
-		bonus bMaxHP, 500;
-	}
-	// Payon Cave
-	if (.@h[3])
-		bonus2 bSubRace, RC_Undead, (15 * .@h[3] + 1) / 2;
-	if (.@f[3]) {
-		bonus2 bAddEle, Ele_Undead, (10 * .@f[3] + 1) / 2;
-		bonus2 bMagicAddEle, Ele_Undead, (10 * .@f[3] + 1) / 2;
-		bonus2 bSkillAtk, "AL_HEAL", (10 * .@f[3] + 1) / 2;
-		bonus2 bSkillHeal, "AL_HEAL", (10 * .@f[3] + 1) / 2;
-	}
-	if (.@t[3] >= 3)
-		bonus2 bMagicAtkEle, Ele_Holy, 10;
-	// Ant Hell
-	if (.@h[4]) {
-		bonus2 bAddRace, RC_Insect, (10 * .@h[4] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Insect, (10 * .@h[4] + 1) / 2;
-	}
-	if (.@f[4]) {
-		bonus2 bAddRace, RC_Insect, (10 * .@f[4] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Insect, (10 * .@f[4] + 1) / 2;
-		bonus bAddMaxWeight, (5000 * .@f[4] + 1) / 2;
-	}
-	if (.@t[4] >= 3)
-		bonus2 bSubRace, RC_Insect, 15;
-	// Clock Tower
-	if (.@h[5])
-		bonus bAspdRate, (3 * .@h[5] + 1) / 2;
-	if (.@f[5]) {
-		bonus bAspdRate, (5 * .@f[5] + 1) / 2;
-		bonus bDelayrate, -(10 * .@f[5] + 1) / 2;
-	}
-	// Pyramid
-	if (.@h[6]) {
-		bonus2 bResEff, Eff_Curse, (2500 * .@h[6] + 1) / 2;
-		bonus2 bResEff, Eff_Stun, (2500 * .@h[6] + 1) / 2;
-	}
-	if (.@f[6]) {
-		bonus2 bResEff, Eff_Curse, (2500 * .@f[6] + 1) / 2;
-		bonus2 bResEff, Eff_Stun, (2500 * .@f[6] + 1) / 2;
-		bonus bSPrecovRate, (30 * .@f[6] + 1) / 2;
-	}
-	if (.@t[6] >= 3)
-		bonus bMatkRate, 5;
-	// Sunken Ship
-	if (.@h[7])
-		bonus2 bSubEle, Ele_Water, (15 * .@h[7] + 1) / 2;
-	if (.@f[7]) {
-		bonus2 bMagicAtkEle, Ele_Water, (15 * .@f[7] + 1) / 2;
-		bonus2 bAddEle, Ele_Fire, (10 * .@f[7] + 1) / 2;
-		bonus2 bMagicAddEle, Ele_Fire, (10 * .@f[7] + 1) / 2;
-	}
-	if (.@t[7] >= 3)
-		bonus bAtkRate, 5;
-	// Glast Heim
-	if (.@h[8])
-		bonus bCritical, (5 * .@h[8] + 1) / 2;
-	if (.@f[8]) {
-		bonus2 bAddClass, Class_Boss, (10 * .@f[8] + 1) / 2;
-		bonus2 bMagicAddClass, Class_Boss, (10 * .@f[8] + 1) / 2;
-	}
-	if (.@t[8] >= 3) {
-		bonus bCritical, 5;
-		bonus2 bAddClass, Class_Boss, 5;
-		bonus2 bMagicAddClass, Class_Boss, 5;
-	}
-	// Greenwood (Act 1)
-	if (.@h[9])
-		bonus bMaxHPrate, (5 * .@h[9] + 1) / 2;
-	if (.@f[9]) {
-		bonus2 bExpAddRace, RC_All, (5 * .@f[9] + 1) / 2;
-		bonus2 bAddRace, RC_Brute, (10 * .@f[9] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Brute, (10 * .@f[9] + 1) / 2;
-		bonus2 bAddRace, RC_Plant, (10 * .@f[9] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Plant, (10 * .@f[9] + 1) / 2;
-	}
-	if (.@t[9] >= 3)
-		bonus bSpeedAddRate, 5;
-	// Dunes (Act 2)
-	if (.@h[10])
-		bonus bMaxSPrate, (5 * .@h[10] + 1) / 2;
-	if (.@f[10]) {
-		bonus2 bExpAddRace, RC_All, (5 * .@f[10] + 1) / 2;
-		bonus2 bAddRace, RC_Undead, (10 * .@f[10] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Undead, (10 * .@f[10] + 1) / 2;
-		bonus2 bAddRace, RC_Insect, (10 * .@f[10] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Insect, (10 * .@f[10] + 1) / 2;
-	}
-	// Jungle Coast (Act 3)
-	if (.@h[11])
-		bonus bFlee, (10 * .@h[11] + 1) / 2;
-	if (.@f[11]) {
-		bonus2 bExpAddRace, RC_All, (5 * .@f[11] + 1) / 2;
-		bonus2 bAddRace, RC_Insect, (10 * .@f[11] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Insect, (10 * .@f[11] + 1) / 2;
-		bonus2 bAddRace, RC_Brute, (10 * .@f[11] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Brute, (10 * .@f[11] + 1) / 2;
-	}
-	if (.@t[11] >= 3)
-		bonus2 bResEff, Eff_Poison, 10000;
-	// Underworld (Act 4)
-	if (.@h[12])
-		bonus2 bSubEle, Ele_Dark, (10 * .@h[12] + 1) / 2;
-	if (.@f[12]) {
-		bonus2 bExpAddRace, RC_All, (5 * .@f[12] + 1) / 2;
-		bonus2 bAddRace, RC_Demon, (10 * .@f[12] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Demon, (10 * .@f[12] + 1) / 2;
-		bonus2 bAddRace, RC_Undead, (10 * .@f[12] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Undead, (10 * .@f[12] + 1) / 2;
-	}
-	if (.@t[12] >= 3)
-		bonus2 bResEff, Eff_Curse, 10000;
-	// Summit (Act 5)
-	if (.@h[13])
-		bonus2 bSubEle, Ele_Holy, (10 * .@h[13] + 1) / 2;
-	if (.@f[13]) {
-		bonus2 bExpAddRace, RC_All, (5 * .@f[13] + 1) / 2;
-		bonus2 bAddRace, RC_Dragon, (10 * .@f[13] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Dragon, (10 * .@f[13] + 1) / 2;
-		bonus2 bAddRace, RC_Angel, (10 * .@f[13] + 1) / 2;
-		bonus2 bMagicAddRace, RC_Angel, (10 * .@f[13] + 1) / 2;
-	}
-	// Haunted Woods (Act 1)
-	if (.@h[14])
-		bonus2 bSubEle, Ele_Ghost, (10 * .@h[14] + 1) / 2;
-	if (.@f[14]) {
-		bonus2 bAddEle, Ele_Undead, (10 * .@f[14] + 1) / 2;
-		bonus2 bMagicAddEle, Ele_Undead, (10 * .@f[14] + 1) / 2;
-		bonus2 bAddEle, Ele_Ghost, (10 * .@f[14] + 1) / 2;
-		bonus2 bMagicAddEle, Ele_Ghost, (10 * .@f[14] + 1) / 2;
-		bonus2 bResEff, Eff_Blind, (10000 * .@f[14] + 1) / 2;
-	}
-	if (.@t[14] >= 3)
-		bonus2 bResEff, Eff_Curse, 10000;
 	// Every card: elements, sizes, MVPs and the count
 	for (.@e = 0; .@e < 10; .@e++) {
 		if (#AlbEle & (1 << .@e)) {
@@ -881,9 +844,87 @@ function	script	F_AlbSetOf	{
 
 // The Item Find the album gives, in percent, for loot.txt.
 function	script	F_AlbumFind	{
-	.@stage = callfunc("F_AlbStage", 1);
-	return (3 * ((.@stage >= 1) + (.@stage >= 2)) + 1) / 2 + (5 * ((.@stage >= 3) + (.@stage >= 4)) + 1) / 2
-		+ #AlbN / $@AlbStep + @AlbFind;
+	return #AlbN / $@AlbStep + @AlbFind;
+}
+
+// Adds a set. getarg: its act (0 for the Christmas set), name, title, regular card count, the items its full and
+// complete tiers give (0 for none), then its regular cards and its boss cards.
+function	script	F_AlbSet	{
+	.@s = $@AlbSets;
+	$@AlbAct[.@s] = getarg(0);
+	$@AlbName$[.@s] = getarg(1);
+	$@AlbTitle$[.@s] = getarg(2);
+	$@AlbRegular[.@s] = getarg(3);
+	$@AlbFullItem[.@s] = getarg(4);
+	$@AlbCompleteItem[.@s] = getarg(5);
+	$@AlbFirst[.@s] = getarraysize($@AlbCards);
+	for (.@i = 6; .@i < getargcount(); .@i++) {
+		.@card = getarg(.@i);
+		if ($@AlbIn[.@card])
+			debugmes "Album: card " + .@card + " is in two sets.";
+		$@AlbIn[.@card] = .@s + 1;
+		$@AlbBossCard[.@card] = .@i - 6 >= getarg(3);
+		$@AlbCards[getarraysize($@AlbCards)] = .@card;
+	}
+	$@AlbFirst[.@s + 1] = getarraysize($@AlbCards);
+	$@AlbSets = .@s + 1;
+	return;
+}
+
+// Whether every set of an act is full. getarg(0): the act, 1 to $@AlbActs.
+function	script	F_AlbActDone	{
+	for (.@s = 0; .@s < $@AlbSets; .@s++)
+		if ($@AlbAct[.@s] == getarg(0) && callfunc("F_AlbStage", .@s) < 4)
+			return 0;
+	return 1;
+}
+
+// How many acts have every set full (F_AlbActDone): all of them earn the title $@AlbAllTitle$ and the Hatter's
+// costume (hatter.txt).
+function	script	F_AlbActsDone	{
+	for (.@a = 1; .@a <= $@AlbActs; .@a++)
+		.@done += callfunc("F_AlbActDone", .@a);
+	return .@done;
+}
+
+// #97 replaced the album's themed sets with sets by area. The account's first login after (#AlbV 2) pays each new set's
+// stages and each full act's Marks, keeps the titles of the old sets it had filled (#AlbOldTitles$; an account Legacy
+// hadn't backfilled has no record of them and keeps none), and pays the Legacy XP the new sets' tiers are worth beyond
+// what the old sets' paid. The old sets were 1 to 14, after the Christmas set, which keeps its place. Two older
+// one-time payments may still be due, in either order: an album the Keeper hasn't back-paid (S_BackPay) gets its
+// quarter and three-quarter stages from there instead, and an account Legacy hasn't backfilled yet (#LegacyInit,
+// legacy.txt) gets its sets' Legacy XP from the backfill.
+function	script	F_AlbRearrange	{
+	#AlbV = 2;
+	setarray .@old$[1], "Poring Whisperer", "Orc Slayer", "Exorcist", "Hive Mind", "Timekeeper", "Tomb Raider",
+		"Seafarer", "Knight of the Abyss", "Warden of the Wilds", "Dune Strider", "Jungle Stalker", "Lightbringer",
+		"Skybreaker", "Ghostwalker";
+	for (.@s = 1; .@s < getarraysize(.@old$); .@s++) {
+		for (.@t = 1; .@t <= #LegacyAlb[.@s]; .@t++)
+			.@paid += $@LegacyAlbum[.@t];
+		if (#LegacyAlb[.@s] >= 2)
+			.@titles$[getarraysize(.@titles$)] = .@old$[.@s];
+		#LegacyAlb[.@s] = 0;
+	}
+	if (getarraysize(.@titles$))
+		#AlbOldTitles$ = implode(.@titles$, ", ");
+	for (.@s = 1; .@s < $@AlbSets; .@s++) {
+		.@stage = callfunc("F_AlbStage", .@s);
+		.@marks += $@AlbStageMarks * ((.@stage >= 1) + (.@stage >= 3)) * #AlbBackPaid + $@AlbMarks[0] * (.@stage >= 2)
+			+ $@AlbMarks[1] * (.@stage >= 4) + $@AlbMarks[2] * (.@stage >= 5);
+		#LegacyAlb[.@s] = .@stage == 5 ? 3 : .@stage / 2;
+		for (.@t = 1; .@t <= #LegacyAlb[.@s]; .@t++)
+			.@xp += $@LegacyAlbum[.@t];
+	}
+	.@marks += $@AlbActMarks * callfunc("F_AlbActsDone");
+	if (#LegacyInit && .@xp > .@paid)
+		callfunc "F_LegacyAddXP", .@xp - .@paid, "the album's sets by area";
+	if (!.@marks)
+		return;
+	#CASHPOINTS += .@marks;
+	dispbottom "The card album now has a set for each area of the acts. For what your album holds: +" + .@marks
+		+ " Marks.";
+	return;
 }
 
 // Works out the album's counts and card bonuses (see the header) from #AlbC and the current sets and card list, and

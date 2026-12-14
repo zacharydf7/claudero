@@ -1295,20 +1295,27 @@ in depth; a few starting points:
   100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
   monsters.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
-  Keeper in each camp registers each card once per account and keeps it. Fifteen themed sets (Christmas, Poring Family,
-  Orc Legion, Payon Cave, Ant Hell, Clock Tower, Pyramid, Sunken Ship, Glast Heim, one for each act and the Haunted
-  Woods) give a bonus at half their regular cards, a bigger one and a title at all of them, and a third once the set's
-  boss cards are in too (only some sets have them). Half of the first bonus comes at a quarter of the regular cards
-  and half of the second at three quarters (#53). Each card pays 5 Marks (10 for a set's boss card or an MVP's
-  card), each quarter and three-quarter stage 10, and the tiers 25, 100 and 50. Albums started before #53 are paid
-  their cards' and stages' Marks once, the next time their account visits an Album Keeper. The Christmas set, made of
-  the event's own cards, doubles its bonuses in December. Every card also counts toward +3% damage against each element
-  the album has a card of, +5% against a size at 10 of its cards, All stats +1 for every 5 MVP cards, and EXP and Item
-  Find +1% for every 100 cards. Each card also gives a small bonus of its own (npc/custom/album_bonuses.txt, written
-  by deploy/album/build.py): a tenth of what it does in a socket, rounded up so no card gives nothing, or a close match
-  for what can't shrink, such as an auto-cast's element as magic damage. Drawbacks don't carry over. These add up by
-  kind, and EXP and Item Find from them stop at +25% each. The Album Keeper's Card bonuses page lists them (#53).
-  The titles show only in the album and its announcements for now: showing them over characters needs a client patch.
+  Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
+  a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
+  by deploy/album/sets.py). A monster found in several areas belongs to the first one players meet, and bosses' cards
+  are a set's boss cards. All of a set's regular cards give a small bonus and a title, and its boss cards raise the
+  bonus by half. Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or two more) and 300
+  Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards found only in rifts
+  and Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at half its regular
+  cards, a bigger one and a title at all of them, and a third with its boss cards; half of the first comes at a quarter
+  and half of the second at three quarters (#53), and it doubles its bonuses in December. Each card pays 5 Marks (10 for
+  a set's boss card or an MVP's card), each quarter and three-quarter stage 10, and the tiers 25, 100 and 50. Albums
+  started before #53 are paid their cards' and stages' Marks once, the next time their account visits an Album Keeper.
+  The album had 15 themed sets before #97: each account's first login after pays the new sets' stages, keeps the old
+  sets' titles it had earned, and pays any Legacy XP the new tiers add. Three spares of one set trade for any regular
+  card of that set the player picks, shown as missing or at its rank (#60, #97). Every card also counts toward +3%
+  damage against each element the album has a card of, +5% against a size at 10 of its cards, All stats +1 for every 5
+  MVP cards, and EXP and Item Find +1% for every 100 cards. Each card also gives a small bonus of its own
+  (npc/custom/album_bonuses.txt, written by deploy/album/build.py): a tenth of what it does in a socket, rounded up so
+  no card gives nothing, or a close match for what can't shrink, such as an auto-cast's element as magic damage.
+  Drawbacks don't carry over. These add up by kind, and EXP and Item Find from them stop at +25% each. The Album
+  Keeper's Card bonuses page lists them (#53). The titles show only in the album and its announcements for now: showing
+  them over characters needs a client patch.
 - Guild Hall (npc/custom/hall.txt): an account's hall of five buildings that turns spare monster materials into
   bonuses for every character on the account. Legacy rewards playing anything, and the hall rewards farming particular
   materials. The Quartermaster takes etc drops as Supplies for one building: metal and stone feed the Forge (STR, DEX,

@@ -1,7 +1,7 @@
 """Writes npc/custom/album_cards.txt, the cards the card album (npc/custom/album.txt) takes: every monster card that a
 monster in the bestiary (npc/custom/bestiary_spawns.txt) drops, with the element and size of the lowest-level such
-monster and whether any is an MVP, for the album's element, size and MVP bonuses. It also checks that every card in
-the album's sets is one of them, and writes each card's own bonus (bonuses.py).
+monster and whether any is an MVP, for the album's element, size and MVP bonuses. It also writes the area sets
+(sets.py), checks that every card in the album's sets is one of them, and writes each card's own bonus (bonuses.py).
 
 Rerun it after deploy/bestiary/build.py or a change to a card's script, from anywhere:
 python deploy/album/build.py
@@ -9,6 +9,7 @@ python deploy/album/build.py
 import re
 
 from bonuses import ROOT, load, write as write_bonuses
+from sets import write as write_sets
 
 OUT = ROOT / 'npc/custom/album_cards.txt'
 ELEMENTS = ['Neutral', 'Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Dark', 'Ghost', 'Undead']
@@ -45,8 +46,10 @@ def main():
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     print('%d cards written' % len(found))
-    album = (ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
-    for name, args in re.findall(r'callsub S_Set, "([^"]+)", "[^"]+", ((?:[^;])+);', album):
+    write_sets(mobs, cards)
+    album = ''.join((ROOT / 'npc/custom' / name).read_text(encoding='utf-8')
+                    for name in ('album.txt', 'album_sets.txt'))
+    for name, args in re.findall(r'callfunc "F_AlbSet", \d+, "([^"]+)", "[^"]+", ((?:[^;])+);', album):
         missing = [int(card) for card in re.findall(r'\d+', args)[3:] if int(card) not in found]
         if missing:
             raise SystemExit('%s has cards no monster in the bestiary drops: %s' % (name, missing))

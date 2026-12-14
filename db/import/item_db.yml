@@ -2976,6 +2976,23 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # The card album's costume (album.txt): the Hatter sews it for an account with every album set of all five acts full.
+  - Id: 60222
+    AegisName: C_Spare_Card_Album
+    Name: Costume Spare Card
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Low: true
+    ArmorLevel: 1
+    View: 526
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).

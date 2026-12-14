@@ -1,0 +1,213 @@
+"""Writes npc/custom/album_sets.txt, the card album's area sets (board #97): one set for each field and named area of
+the acts, a dungeon's floors sharing one, with the cards of the monsters that spawn there. A monster that spawns in
+several areas belongs to the first one in AREAS, the order players meet them. Bosses' cards are a set's boss cards.
+Cards found only in rifts and Waystones are in no set, and the Christmas set stays in album.txt.
+
+A set full gives its bonus and title, and its boss cards raise the bonus by half. Every set of an act full gives the
+act's title and bonus (ACTS). build.py calls write() before it checks the sets' cards, from anywhere:
+python deploy/album/build.py
+"""
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+# Loaded by path: other builders are modules named build too.
+_spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
+bestiary = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bestiary)
+
+OUT = ROOT / 'npc/custom/album_sets.txt'
+
+# Each area: its act, its set's name and title, its maps, and the bonus its set gives when full (a kind of BONUSES and
+# a value).
+AREAS = [
+    (1, 'Greenwood Road', 'Roadwarden', ['a1_fild01'], ('race', 'Insect', 4)),
+    (1, 'Spore Hollow', 'Sporecaller', ['a1_fild02'], ('race', 'Plant', 4)),
+    (1, 'Rotwood Den', 'Broodbane', ['a1_den'], ('res', 'Poison', 20)),
+    (1, 'Wolfrun Hills', 'Packrunner', ['a1_fild03'], ('race', 'Brute', 4)),
+    (1, 'Haunted Woods', 'Ghostwalker', ['a1_fild04'], ('subele', 'Ghost', 4)),
+    (1, 'Moonlit Waters', 'Fenwader', ['a1_dun01'], ('race', 'Fish', 4)),
+    (1, 'Moonlit Hollows', 'Moonwarden', ['a1_dun02', 'a1_dun03', 'a1_dun04'], ('ele', 'Undead', 4)),
+    (2, 'Sunscorch Flats', 'Sunscorched', ['a2_fild01'], ('subele', 'Fire', 4)),
+    (2, "Embalmer's Crypt", "Embalmer's Bane", ['a2_crypt'], ('res', 'Curse', 20)),
+    (2, 'Chittering Canyon', 'Canyon Stalker', ['a2_fild02'], ('subrace', 'Insect', 4)),
+    (2, 'The Burrow', 'Hive Mind', ['a2_hive01', 'a2_hive02'], ('weight', None, 500)),
+    (2, 'Windswept Wastes', 'Galerider', ['a2_fild03'], ('subele', 'Wind', 4)),
+    (2, 'Mirage Oasis', 'Mirage Seeker', ['a2_fild04'], ('subele', 'Water', 4)),
+    (2, 'Valley of Kings', 'Tomb Raider', ['a2_fild05'], ('race', 'Undead', 4)),
+    (2, "Sun King's Descent", 'Kingslayer', ['a2_dun01', 'a2_dun02', 'a2_dun03', 'a2_dun04'], ('ele', 'Fire', 4)),
+    (3, "Strangler's Path", 'Pathfinder', ['a3_fild01'], ('subele', 'Earth', 4)),
+    (3, 'The Rootdeep', 'Rootdelver', ['a3_root01', 'a3_root02'], ('maxhp', None, 2)),
+    (3, 'Deep Jungle', 'Totem Breaker', ['a3_fild02'], ('race', 'DemiHuman', 4)),
+    (3, 'Webwood', 'Silkcutter', ['a3_fild03'], ('ele', 'Poison', 4)),
+    (3, 'Spider Grotto', 'Spiderbane', ['a3_nest'], ('subele', 'Poison', 4)),
+    (3, 'Overgrown Ruins', 'Ruin Seeker', ['a3_fild04'], ('race', 'Formless', 4)),
+    (3, "Wreckers' Coast", 'Wreckhunter', ['a3_fild05'], ('flee', None, 4)),
+    (3, "Smugglers' Cove", 'Seafarer', ['a3_cove'], ('hit', None, 4)),
+    (3, 'Drowned Isle', 'Isle Pilgrim', ['a3_isle'], ('res', 'Silence', 20)),
+    (3, 'Drowned Temple', 'Tidebreaker', ['a3_dun01', 'a3_dun02', 'a3_dun03'], ('subele', 'Dark', 4)),
+    (4, 'Gallows Heath', 'Gallows Walker', ['a4_fild01'], ('subrace', 'Undead', 4)),
+    (4, 'Weeping Fields', "Mourners' Friend", ['a4_fild02'], ('maxsp', None, 2)),
+    (4, 'Nameless Shore', 'Shorewalker', ['a4_shore'], ('res', 'Freeze', 20)),
+    (4, 'Ashen Cathedral', 'Exorcist', ['a4_abbey01', 'a4_abbey02'], ('heal', None, 4)),
+    (4, 'Damned City', 'Knight of the Abyss', ['a4_dun01', 'a4_dun02', 'a4_dun03'], ('race', 'Demon', 4)),
+    (4, 'Burning Deep', 'Flamewalker', ['a4_fire01', 'a4_fire02'], ('aspd', None, 2)),
+    (4, 'Pale Throne', 'Throne Breaker', ['a4_dun04'], ('crit', None, 2)),
+    (5, 'Storm Peaks', 'Stormchaser', ['a5_fild01', 'a5_fild02'], ('ele', 'Wind', 4)),
+    (5, "Wyrm's Roost", 'Wyrmslayer', ['a5_wyrm01', 'a5_wyrm02'], ('race', 'Dragon', 4)),
+    (5, 'Rimeholt', 'Frostborn', ['a5_ice01', 'a5_ice02', 'a5_ice03'], ('ele', 'Water', 4)),
+    (5, "Allfather's Temple", "Valkyrie's Chosen", ['a5_tem01', 'a5_tem02', 'a5_tem03'], ('race', 'Angel', 4)),
+    (5, 'Einherjar Forge', 'Einherjar', ['a5_forge', 'a5_dun04'], ('cast', None, 3)),
+]
+
+# Each act's set, done when every area set of the act is full: its name, title and bonuses.
+ACTS = [
+    ('Greenwood', 'Warden of the Wilds', [('exp', None, 5), ('maxhp', None, 3)]),
+    ('Dunes', 'Dune Strider', [('exp', None, 5), ('maxsp', None, 3)]),
+    ('Jungle Coast', 'Jungle Stalker', [('exp', None, 5), ('flee', None, 5)]),
+    ('Underworld', 'Lightbringer', [('exp', None, 5), ('subrace', 'Demon', 5), ('subrace', 'Undead', 5)]),
+    ('Summit', 'Skybreaker', [('exp', None, 5), ('atk', None, 2), ('matk', None, 2)]),
+]
+
+RACES = {'Insect': 'Insects', 'Plant': 'Plants', 'Brute': 'Brutes', 'Fish': 'Fish', 'DemiHuman': 'Demi-Humans',
+         'Undead': 'the Undead', 'Demon': 'Demons', 'Formless': 'Formless', 'Dragon': 'Dragons', 'Angel': 'Angels'}
+
+# Each kind of bonus: its text, the bonus commands it gives (form 1 for bonus, 2 for bonus2, the bonus type and its
+# argument, with {} for the area's), and what its value is multiplied by in the script (a resistance in hundredths, a
+# weight in tenths, a cast time as a reduction).
+BONUSES = {
+    'race': ('+{v}% damage against {name}', [(2, 'bAddRace', 'RC_{}'), (2, 'bMagicAddRace', 'RC_{}')], 1),
+    'subrace': ('-{v}% damage from {name}', [(2, 'bSubRace', 'RC_{}')], 1),
+    'ele': ('+{v}% damage against the {name} element', [(2, 'bAddEle', 'Ele_{}'), (2, 'bMagicAddEle', 'Ele_{}')], 1),
+    'subele': ('-{v}% damage from the {name} element', [(2, 'bSubEle', 'Ele_{}')], 1),
+    'res': ('+{v}% resistance to {name}', [(2, 'bResEff', 'Eff_{}')], 100),
+    'exp': ('EXP +{v}%', [(2, 'bExpAddRace', 'RC_All')], 1),
+    'maxhp': ('Max HP +{v}%', [(1, 'bMaxHPrate', None)], 1),
+    'maxsp': ('Max SP +{v}%', [(1, 'bMaxSPrate', None)], 1),
+    'flee': ('FLEE +{v}', [(1, 'bFlee', None)], 1),
+    'hit': ('HIT +{v}', [(1, 'bHit', None)], 1),
+    'crit': ('Critical +{v}', [(1, 'bCritical', None)], 1),
+    'aspd': ('ASPD +{v}%', [(1, 'bAspdRate', None)], 1),
+    'atk': ('ATK +{v}%', [(1, 'bAtkRate', None)], 1),
+    'matk': ('MATK +{v}%', [(1, 'bMatkRate', None)], 1),
+    'heal': ('healing skills +{v}%', [(1, 'bHealPower', None)], 1),
+    'weight': ('weight limit +{v}', [(1, 'bAddMaxWeight', None)], 10),
+    'cast': ('cast time -{v}%', [(1, 'bCastrate', None)], -1),
+}
+
+
+def boosted(value):
+    """A set's bonus value with its boss cards in, as the script works it out: half again, rounded toward zero."""
+    return int(value * 3 / 2)
+
+
+def describe(bonuses, boost=False):
+    texts = []
+    for kind, arg, value in bonuses:
+        text = BONUSES[kind][0]
+        name = RACES.get(arg, arg) if kind in ('race', 'subrace') else arg
+        texts.append(text.format(v=boosted(value) if boost else value, name=name))
+    text = texts[-1] if len(texts) == 1 else ', '.join(texts[:-1]) + ' and ' + texts[-1]
+    return text[0].upper() + text[1:]
+
+
+def commands(bonuses):
+    """The (form, type, argument, value) of each bonus command the bonuses give."""
+    out = []
+    for kind, arg, value in bonuses:
+        _, parts, scale = BONUSES[kind]
+        out += [(form, kind_type, kind_arg.format(arg) if kind_arg else '0', value * scale)
+                for form, kind_type, kind_arg in parts]
+    return out
+
+
+def area_cards(spawns, mobs, cards):
+    """Each area's regular and boss cards, in AREAS order. spawns: the monster IDs spawning on each map, in order;
+    mobs: the monster database by ID; cards: card item IDs by AegisName."""
+    seen, out = set(), []
+    for _, _, _, maps, _ in AREAS:
+        regular, bosses = [], []
+        for name in maps:
+            for mob_id in dict.fromkeys(spawns.get(name, [])):
+                mob = mobs[mob_id]
+                found = [cards[drop['Item']] for drop in mob.get('Drops') or [] if drop['Item'] in cards]
+                if not found or found[0] in seen:
+                    continue
+                seen.add(found[0])
+                (bosses if bestiary.is_boss(mob) else regular).append((mob.get('Level', 1), found[0]))
+        out.append(([card for _, card in sorted(regular)], [card for _, card in sorted(bosses)]))
+    return out
+
+
+def spawns_by_map(mobs):
+    """The monster IDs spawning on each map, in the order the scripts spawn them."""
+    spawns = {}
+    for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set()):
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            m = bestiary.SPAWN.match(line)
+            if m and int(m[2]) in mobs:
+                spawns.setdefault(m[1], []).append(int(m[2]))
+    return spawns
+
+
+def wrap(head, items, indent='\t'):
+    """A script statement of head and comma-separated items, wrapped at 120 columns (a tab counts as four)."""
+    lines, line = [], indent + head
+    for i, item in enumerate(items):
+        piece = item + (', ' if i < len(items) - 1 else ';')
+        if len(line.expandtabs(4)) + len(piece.rstrip()) > 120:
+            lines.append(line.rstrip())
+            line = indent + '\t'
+        line += piece
+    return lines + [line]
+
+
+def quote(text):
+    return '"' + text.replace('"', '\\"') + '"'
+
+
+def arrays(prefix, groups, first_index):
+    """The setarray lines for bonus commands grouped by set or act: where each group's commands start and how many
+    there are, then each command's form, type, argument and value."""
+    flat, first, count = [], [], []
+    for group in groups:
+        first.append(str(len(flat)))
+        count.append(str(len(group)))
+        flat += group
+    lines = wrap('setarray %sFirst[%s], ' % (prefix, first_index), first)
+    lines += wrap('setarray %sCount[%s], ' % (prefix, first_index), count)
+    for name, field in (('Form', 0), ('Type', 1), ('Arg', 2), ('Val', 3)):
+        lines += wrap('setarray %s%s, ' % (prefix, name), [str(c[field]) for c in flat])
+    return lines
+
+
+def write(mobs, cards):
+    """mobs: the monster database by ID; cards: card item IDs by AegisName (build.py has both)."""
+    sets = area_cards(spawns_by_map(mobs), mobs, cards)
+    lines = ['//===== Album sets ==========================================',
+             '//= Written by deploy/album/sets.py: the card album\'s area sets (album.txt, #97), each with its act,',
+             "//= name, title, regular card count and cards, then each set's and each act's bonuses. Don't edit it;",
+             '//= rerun deploy/album/build.py.',
+             '//============================================================', '',
+             '// Called by the Album NPC\'s OnInit after the Christmas set, so the area sets come after it.',
+             'function\tscript\tF_AlbAreaSets\t{',
+             '\t.@first = $@AlbSets;']
+    for (act, name, title, maps, _), (regular, bosses) in zip(AREAS, sets):
+        if not regular:
+            raise SystemExit('%s has no cards' % name)
+        lines.append('\t// %s: %s' % (name, ', '.join(maps)))
+        lines += wrap('callfunc "F_AlbSet", %d, %s, %s, %d, 0, 0, ' % (act, quote(name), quote(title), len(regular)),
+                      [str(c) for c in regular + bosses])
+    lines.append("\t// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.")
+    for i, ((_, _, _, _, bonus), (_, bosses)) in enumerate(zip(AREAS, sets)):
+        lines.append('\t$@AlbFull$[.@first + %d] = %s;' % (i, quote(describe([bonus]) + '.')))
+        if bosses:
+            lines.append('\t$@AlbComplete$[.@first + %d] = %s;' % (i, quote(describe([bonus], True) + ' instead.')))
+    lines += arrays('$@AlbSB', [commands([b]) for *_, b in AREAS], '.@first')
+    lines.append("\t// Each act's set, from 1: its name, title, bonus text and bonuses.")
+    lines += wrap('setarray $@AlbActName$[1], ', [quote(a[0]) for a in ACTS])
+    lines += wrap('setarray $@AlbActTitle$[1], ', [quote(a[1]) for a in ACTS])
+    lines += wrap('setarray $@AlbActText$[1], ', [quote(describe(a[2]) + '.') for a in ACTS])
+    lines += arrays('$@AlbAB', [commands(a[2]) for a in ACTS], '1')
+    lines += ['\t$@AlbActs = %d;' % len(ACTS), '\treturn;', '}', '']
+    OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
