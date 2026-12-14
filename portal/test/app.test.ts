@@ -753,22 +753,82 @@ test("paragonSpend_ShouldAnswerWithoutAPage_WhenSentByThePageScript", async () =
   const invalid = await send({ node: "9", points: "1" });
   assert.equal(invalid.status, 400);
   assert.equal(await invalid.text(), "That isn't a node on the board.");
-  for (let i = 0; i < 4; i++) await send({ node: "1", points: "1" });
+  for (let i = 0; i < 19; i++) await send({ node: "1", points: "1" });
   const full = await send({ node: "1", points: "1" });
   assert.equal(full.status, 400);
-  assert.equal(await full.text(), "Eager has 5 changes waiting for the game. Try again once they're applied.");
-  assert.equal(store.requests.length, 5);
+  assert.equal(await full.text(),
+    "Eager has 20 changes waiting for the game. Take some back, or try again once they're applied.");
+  assert.equal(store.requests.length, 20);
 });
 
-test("paragonSpend_ShouldWaitForLoginWithoutReloading_WhenGivenOfflineCharacter", async () => {
+test("paragonSpend_ShouldShowTheWaitingPointsAsSpentWithoutReloading_WhenGivenOfflineCharacter", async () => {
   const { get, post, signIn, store } = setup();
   store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Resting", classId: 4008, level: 3,
     xp: 43, rested: 0, power: null, ranks: [], charId: 7 })];
   const cookie = await signIn();
-  await post("/paragon/7/spend", { node: "1", points: "1" }, cookie);
+  await post("/paragon/7/spend", { node: "1", points: "2" }, cookie);
   const body = await (await get("/paragon", cookie)).text();
-  assert.match(body, /Sent: the game applies\s+it when Resting logs in\./);
-  assert.doesNotMatch(body, /http-equiv="refresh"/);
+  assert.match(body,
+    /<strong class="free">1<\/strong> <span class="free-word">point<\/span> to\s+spend, <span class="spent">2<\/span> of 3/);
+  assert.match(body, /<div class="node taken queued"[^>]*data-points="2">[^]*?<div class="node-queued">2 of them/);
+  assert.match(body, /Waiting for Resting to log in\./);
+  assert.match(body, /<li><span>2 points on ATK \+1 per point<\/span>/);
+  assert.match(body,
+    /value="1">\s*<button type="submit" aria-label="Take back 2 points on ATK \+1 per point for Resting">Take back</);
+  assert.doesNotMatch(body, /Take back all|<li class="muted"|http-equiv="refresh"/);
+});
+
+test("paragonCard_ShouldWorkOutTheBoardAsTheGameWill_WhenGivenAWaitingResetAndMorePointsThanFit", async () => {
+  const { get, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [atParagon({ accountId: you, name: "Resting", classId: 4008, level: 3, xp: 43, rested: 0,
+    power: null, ranks: [1, 1], charId: 7 })];
+  await store.addWebRequest(you, 7, "ParagonSpend", "3,5");
+  await store.addWebRequest(you, 7, "ParagonReset", "0");
+  await store.addWebRequest(you, 7, "ParagonSpend", "2,5");
+  const body = await (await get("/paragon", await signIn())).text();
+  assert.match(body, /<span class="spent">2<\/span> of 3/);
+  assert.equal(body.match(/data-points="0"/g)?.length, 4);
+  assert.match(body, /<div class="node taken full queued"[^>]*data-points="2">/);
+  assert.match(body, /<div class="node-count">2 \/ 2<\/div>\s*<div class="node-queued">2 of them waiting<\/div>/);
+  assert.match(body, /5 points on Critical damage \+1% per point[^]*Reset every point[^]*2 points on Damage against/);
+  assert.match(body, /aria-label="Take back Resting&#39;s reset">Take back</);
+  assert.match(body, /aria-label="Take back all of Resting&#39;s waiting changes">Take back all</);
+});
+
+test("paragonCancel_ShouldTakeBackOnlyWaitingRequests_WhenGivenOwnOfflineCharacter", async () => {
+  const { post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [
+    atParagon({ accountId: you, name: "Resting", classId: 4008, level: 3, xp: 43, rested: 0, power: null, ranks: [],
+      charId: 7 }),
+    atParagon({ accountId: you, name: "Busy", classId: 4008, level: 3, xp: 43, rested: 0, power: null, ranks: [],
+      charId: 8, online: true }),
+    atParagon({ accountId: you + 1, name: "Theirs", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [], charId: 9 }),
+  ];
+  for (const charId of [7, 7, 7, 8]) await store.addWebRequest(you, charId, "ParagonSpend", "1,1");
+  Object.assign(store.requests[0], { state: "done", doneAt: new Date() });
+  const cookie = await signIn();
+  const ids = () => store.requests.map((r) => r.id);
+
+  const one = await post("/paragon/7/cancel", { request: "2" }, cookie);
+  assert.equal(one.status, 302);
+  assert.equal(one.headers.get("location"), "/paragon#c7");
+  assert.deepEqual(ids(), [1, 3, 4]);
+  assert.equal((await post("/paragon/7/cancel", {}, cookie, undefined, { "X-Fetch": "1" })).status, 204);
+  assert.deepEqual(ids(), [1, 4]);
+  const online = await post("/paragon/8/cancel", {}, cookie, undefined, { "X-Fetch": "1" });
+  assert.equal(online.status, 400);
+  assert.equal(await online.text(),
+    "Busy is online now, so the game is already applying these changes and they can't be taken back.");
+  assert.equal((await post("/paragon/9/cancel", {}, cookie)).status, 404);
+  for (const request of ["1", "2", "abc", ""]) {
+    const gone = await post("/paragon/7/cancel", { request }, cookie, undefined, { "X-Fetch": "1" });
+    assert.equal(gone.status, 400);
+    assert.equal(await gone.text(), "That change isn't waiting anymore. Reload the page to see where it stands.");
+  }
+  assert.deepEqual(ids(), [1, 4]);
 });
 
 test("paragonSpend_ShouldRefuse_WhenGivenAnotherAccountsCharacterOrNoNode", async () => {
@@ -791,18 +851,18 @@ test("paragonSpend_ShouldRefuse_WhenGivenAnotherAccountsCharacterOrNoNode", asyn
   assert.equal(store.requests.length, 0);
 });
 
-test("paragonSpend_ShouldRefuse_WhenFiveRequestsAreWaiting", async () => {
+test("paragonSpend_ShouldRefuse_WhenTheMostRequestsAreWaiting", async () => {
   const { post, signIn, store } = setup();
   store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Eager", classId: 4008, level: 30,
     xp: 800, rested: 0, power: null, ranks: [], charId: 7 })];
   const cookie = await signIn();
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 20; i++) {
     assert.equal((await post("/paragon/7/spend", { node: "1", points: "1" }, cookie)).status, 302);
   }
   const response = await post("/paragon/7/spend", { node: "1", points: "1" }, cookie);
   assert.equal(response.status, 400);
-  assert.match(await response.text(), /Eager has 5 changes waiting for the game\. Try again once they&#39;re applied\./);
-  assert.equal(store.requests.length, 5);
+  assert.match(await response.text(), /Eager has 20 changes waiting for the game\. Take some back, or try again/);
+  assert.equal(store.requests.length, 20);
 });
 
 test("paragonReset_ShouldShowTheCostAndSendIt_WhenFeesAreOn", async () => {

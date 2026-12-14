@@ -140,13 +140,20 @@ export class MemoryStore implements Store {
   }
 
   async addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string) {
-    this.requests.push({ id: this.requests.length + 1, accountId, charId, kind, arg, createdAt: this.tick(),
+    this.requests.push({ id: (this.requests.at(-1)?.id ?? 0) + 1, accountId, charId, kind, arg, createdAt: this.tick(),
       state: "pending", message: "", doneAt: null });
   }
 
   async webRequests(accountId: number, limit: number) {
-    return this.requests.filter((r) => r.accountId === accountId).reverse().slice(0, limit)
-      .map(({ accountId: _, ...request }) => request);
+    return this.requests.filter((r) => r.accountId === accountId).reverse()
+      .filter((r, i) => i < limit || r.state === "pending").map(({ accountId: _, ...request }) => request);
+  }
+
+  async cancelWebRequests(accountId: number, charId: number, id: number | null) {
+    const before = this.requests.length;
+    this.requests = this.requests.filter((r) => r.accountId !== accountId || r.charId !== charId
+      || r.state !== "pending" || (id !== null && r.id !== id));
+    return before - this.requests.length;
   }
 
   async accountVentures(accountId: number) {

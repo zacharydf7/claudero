@@ -67,8 +67,8 @@ const PROBE_SECONDS = 15;
 const RECORDS_SHOWN = 50;
 /** The latest web requests the Paragon page reads, for all the account's characters together. */
 const REQUESTS_READ = 30;
-/** A character can have this many requests waiting for the game at once. */
-const MAX_PENDING = 5;
+/** A character can have this many requests waiting for the game at once: enough to spend a few points one by one. */
+const MAX_PENDING = 20;
 /** How often a page with a request waiting for the game reloads in a browser without scripts, in seconds. */
 const PENDING_REFRESH_SECONDS = 3;
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
@@ -278,24 +278,30 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/storage", async (c) =>
     page(c, "Storage", storagePage(await store.storageItems(me(c).accountId), c.req.query("q") ?? "", database)));
 
-  // A button on a character's board: the request goes to the game, which checks it again and applies it. The page's
-  // script sends X-Fetch and gets 204, or the refusal as text; a plain form post gets the page back.
+  // The Paragon board's buttons: the page's script sends X-Fetch and gets 204, or the refusal as text; a plain form
+  // post gets the page back.
+  const refuseParagon = (c: Context<Env>, error: string) =>
+    c.req.header("X-Fetch") ? c.text(error, 400) : showParagon(c, error);
+  const paragonDone = (c: Context<Env>, charId: number) =>
+    c.req.header("X-Fetch") ? c.body(null, 204) : c.redirect(`/paragon#c${charId}`);
+
+  // A button on a character's board: the request goes to the game, which checks it again and applies it.
   const sendParagon = async (c: Context<Env>, kind: WebRequest["kind"],
     arg: (form: Record<string, unknown>) => string | null, invalid: string) => {
     const { accountId } = me(c);
     const charId = Number(c.req.param("char"));
     const character = (await store.accountParagon(accountId)).find((ch) => ch.charId === charId);
     if (!character) return notFound(c);
-    const refuse = (error: string) => (c.req.header("X-Fetch") ? c.text(error, 400) : showParagon(c, error));
     const value = arg(await c.req.parseBody());
-    if (value === null) return refuse(invalid);
+    if (value === null) return refuseParagon(c, invalid);
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => r.charId === charId && r.state === "pending").length;
     if (pending >= MAX_PENDING) {
-      return refuse(`${character.name} has ${pending} changes waiting for the game. Try again once they're applied.`);
+      return refuseParagon(c, `${character.name} has ${pending} changes waiting for the game. Take some back, or try `
+        + "again once they're applied.");
     }
     await store.addWebRequest(accountId, charId, kind, value);
-    return c.req.header("X-Fetch") ? c.body(null, 204) : c.redirect(`/paragon#c${charId}`);
+    return paragonDone(c, charId);
   };
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
@@ -311,6 +317,25 @@ export function createApp(options: AppOptions): Hono<Env> {
     const cost = wholeNumber(form.cost);
     return cost === null ? null : String(cost);
   }, "That reset isn't valid. Reload the page and try again."));
+
+  // Takes back an offline character's waiting request, or all of them when the form names none. An online character's
+  // are applied within seconds, so there's nothing left to take back.
+  app.post("/paragon/:char/cancel", async (c) => {
+    const { accountId } = me(c);
+    const charId = Number(c.req.param("char"));
+    const character = (await store.accountParagon(accountId)).find((ch) => ch.charId === charId);
+    if (!character) return notFound(c);
+    if (character.online) {
+      return refuseParagon(c,
+        `${character.name} is online now, so the game is already applying these changes and they can't be taken back.`);
+    }
+    const field = (await c.req.parseBody()).request;
+    const id = field === undefined ? null : wholeNumber(field);
+    if ((field !== undefined && id === null) || !await store.cancelWebRequests(accountId, charId, id)) {
+      return refuseParagon(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return paragonDone(c, charId);
+  });
 
   app.get("/board", async (c) =>
     page(c, "Board", boardPage(await store.listIssues(), c.req.query("closed") === "1")));

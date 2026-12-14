@@ -96,6 +96,16 @@ const STYLE = `
   .node.full { background: color-mix(in srgb, var(--gold) 10%, transparent); }
   .node.full .node-icon { color: var(--gold); }
   .node-count { color: var(--muted); }
+  .node.queued { outline: 2px dashed color-mix(in srgb, var(--gold) 75%, transparent); outline-offset: -3px; }
+  .node-queued { color: #9a6b00; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .node-queued { color: var(--gold); } }
+  .queue { margin: 0 0 .9rem; padding: .6rem .8rem; border: 1px dashed var(--gold); border-radius: 8px;
+    background: color-mix(in srgb, var(--gold) 8%, transparent); font-size: .88rem; }
+  .queue p { margin: 0 0 .3rem; }
+  .queue ul { list-style: none; padding: 0; margin: 0 0 .3rem; }
+  .queue li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .15rem 0; }
+  .queue form { margin: 0; }
+  .queue button { padding: .15rem .6rem; font-size: .8rem; }
   .node-buttons { display: flex; gap: .25rem; }
   .node-buttons form { margin: 0; }
   .paragon button.small, .paragon .pop button { background: linear-gradient(180deg, #4c86de, #2f63bd); color: #fff;
@@ -218,7 +228,7 @@ const SCRIPT = `(() => {
       const points = Number(form.elements.points.value);
       node.dataset.points = Number(node.dataset.points) + points;
       card.dataset.free = Number(card.dataset.free) - points;
-    } else {
+    } else if (form.classList.contains("reset")) {
       card.querySelectorAll(".node").forEach((node) => { node.dataset.points = 0; });
       card.dataset.free = card.dataset.level;
     }
@@ -245,31 +255,38 @@ const SCRIPT = `(() => {
     if (!form.hidden && document.activeElement === document.body) clicked.focus();
     const sent = response && response.status === 204;
     if (sent) {
-      say(card.dataset.online === "1" ? "Sent: the game applies it in a few seconds."
-        : "Sent: the game applies it when " + card.dataset.name + " logs in.");
+      say(form.classList.contains("cancel") ? "Taken back." : card.dataset.online === "1"
+        ? "Sent: the game applies it in a few seconds." : "Sent: the game applies it when " + card.dataset.name
+        + " logs in.");
     } else {
       say(response && response.status === 400 ? await response.text() : "That didn't go through. Try again.", true);
     }
-    if (!sent || card.dataset.online === "1") watch(id);
+    // The card fetched again shows what's still waiting.
+    watch(id);
   });
   document.querySelectorAll(".pchar[data-waiting='1']").forEach((card) => watch(card.dataset.char));
 })();`;
 
-/** A request's line in its character's log: what the game did with it, or that it's waiting. */
-function requestLine(request: WebRequest, online: boolean, name: string) {
+/**
+ * A request's line in its character's log: what the game did with it, or that it's waiting. An offline character's
+ * waiting requests are in its queue instead.
+ */
+function requestLine(request: WebRequest) {
   if (request.state === "pending") {
-    return html`<li class="muted" data-id="${request.id}">${online
-      ? "Sent: the game applies it in a few seconds." : `Sent: the game applies it when ${name} logs in.`}</li>`;
+    return html`<li class="muted" data-id="${request.id}">Sent: the game applies it in a few seconds.</li>`;
   }
   const state = request.state === "done" ? "notice" : "error";
   return html`<li class="${state}" data-id="${request.id}">${request.message}
     <span class="muted">${time(request.createdAt)}</span></li>`;
 }
 
-/** A node's row: its icon, text and count, and its +1 and +N buttons, hidden while they can't be used. */
-function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, free: number) {
+/**
+ * A node's row: its icon, text and count, with the `queued` points of those still waiting for the game, and its +1
+ * and +N buttons, hidden while they can't be used.
+ */
+function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, free: number, points: number,
+  queued: number) {
   const node = data.nodes[index];
-  const points = c.ranks[index] ?? 0;
   const most = Math.min(free, node.max - points);
   const spend = (amount: number, shown: boolean) => html`<form class="spend" method="post"
       action="/paragon/${c.charId}/spend"${shown ? "" : raw(" hidden")}>
@@ -278,14 +295,56 @@ function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, f
         aria-label="${`Spend ${amount} ${amount === 1 ? "point" : "points"} on ${nodeText(node, 1)} per point`}"
         >+${amount}</button>
     </form>`;
-  return html`<div class="node${points ? " taken" : ""}${points === node.max ? " full" : ""}" data-text="${node.text}"
-    data-step="${node.step}" data-max="${node.max}" data-points="${points}">
+  return html`<div class="node${points ? " taken" : ""}${points === node.max ? " full" : ""}${queued ? " queued" : ""}"
+    data-text="${node.text}" data-step="${node.step}" data-max="${node.max}" data-points="${points}">
     ${nodeIcon(node.text)}
     <div>
       <div class="node-label">${points ? nodeText(node, points) : `${nodeText(node, 1)} per point`}</div>
       <div class="node-count">${points} / ${node.max}</div>
+      ${queued ? html`<div class="node-queued">${queued} of them waiting</div>` : ""}
     </div>
     <div class="node-buttons">${spend(1, most >= 1)}${spend(Math.max(most, 2), most >= 2)}</div>
+  </div>`;
+}
+
+/**
+ * The character's board as it will be once the game applies its waiting `requests` (newest first, as the store gives
+ * them), worked out as the game does: oldest first, a reset clears the board, and a spend adds what fits in the points
+ * left and the node's room. `queued` holds each node's points still waiting.
+ */
+function plannedBoard(c: OwnParagonCharacter, data: ParagonData, level: number, requests: WebRequest[]) {
+  const ranks = data.nodes.map((_, i) => c.ranks[i] ?? 0);
+  const queued = ranks.map(() => 0);
+  for (const request of requests.filter((r) => r.state === "pending").reverse()) {
+    if (request.kind === "ParagonReset") {
+      ranks.fill(0);
+      queued.fill(0);
+      continue;
+    }
+    const [node, want] = request.arg.split(",").map(Number);
+    const free = level - ranks.reduce((sum, points) => sum + points, 0);
+    const add = Math.max(0, Math.min(want, free, data.nodes[node].max - ranks[node]));
+    ranks[node] += add;
+    queued[node] += add;
+  }
+  return { ranks, queued };
+}
+
+/** An offline character's waiting requests, oldest first, each with a button that takes it back. */
+function queuePanel(c: OwnParagonCharacter, data: ParagonData, waiting: WebRequest[]) {
+  const cancel = (label: string, id: number | null, about: string) => html`<form class="cancel" method="post"
+    action="/paragon/${c.charId}/cancel">${id === null ? "" : html`<input type="hidden" name="request" value="${id}">`}
+    <button type="submit" aria-label="${about}">${label}</button></form>`;
+  return html`<div class="queue">
+    <p><strong>Waiting for ${c.name} to log in.</strong> The board below shows these as done already.</p>
+    <ul>${[...waiting].reverse().map((r) => {
+      const [node, points] = r.arg.split(",").map(Number);
+      const text = r.kind === "ParagonReset" ? "Reset every point"
+        : `${points} ${points === 1 ? "point" : "points"} on ${nodeText(data.nodes[node], 1)} per point`;
+      return html`<li><span>${text}</span>${cancel("Take back", r.id,
+        r.kind === "ParagonReset" ? `Take back ${c.name}'s reset` : `Take back ${text} for ${c.name}`)}</li>`;
+    })}</ul>
+    ${waiting.length > 1 ? cancel("Take back all", null, `Take back all of ${c.name}'s waiting changes`) : ""}
   </div>`;
 }
 
@@ -296,14 +355,16 @@ function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, f
 export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests: WebRequest[], marks: number,
   nowSeconds: number, waiting: boolean) {
   const level = paragonLevel(data, c.level, c.xp);
-  const spent = c.ranks.reduce((sum, points) => sum + points, 0);
+  const { ranks, queued } = plannedBoard(c, data, level, requests);
+  const spent = ranks.reduce((sum, points) => sum + points, 0);
   const free = Math.max(0, level - spent);
   const into = c.xp - paragonTotal(data, level);
   const need = paragonNeed(data, level + 1);
   const percent = Math.floor(into * 100 / need);
   const perPath = data.nodes.length / data.paths.length;
   const cost = data.fees ? resetCost(c, nowSeconds) : 0;
-  const shown = requests.slice(0, REQUESTS_SHOWN);
+  const pending = c.online ? [] : requests.filter((r) => r.state === "pending");
+  const shown = requests.filter((r) => !pending.includes(r)).slice(0, REQUESTS_SHOWN);
   return html`<section class="pchar" id="c${c.charId}" data-char="${c.charId}" data-name="${c.name}"
     data-online="${c.online ? 1 : 0}" data-level="${level}" data-free="${free}" data-waiting="${waiting ? 1 : 0}">
     <div class="pchar-head">
@@ -340,19 +401,21 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
           </details>`
         : ""}
     </div>
+    ${pending.length ? queuePanel(c, data, pending) : ""}
     <div class="paths">${data.paths.map((path, p) => {
-      const inPath = c.ranks.slice(perPath * p, perPath * (p + 1)).reduce((sum, points) => sum + (points ?? 0), 0);
+      const inPath = ranks.slice(perPath * p, perPath * (p + 1)).reduce((sum, points) => sum + (points ?? 0), 0);
       // Each path's header takes its color and its icon in static/paragon from its name.
       return html`<div class="path ${path.toLowerCase()}">
         <h3><img src="/static/paragon/${path.toLowerCase()}.png" alt="">${path}
           <small class="path-points">(${inPath} ${inPath === 1 ? "point" : "points"})</small></h3>
-        ${Array.from({ length: perPath }, (_, i) => paragonNode(c, data, perPath * p + i, free))}
+        ${Array.from({ length: perPath }, (_, i) => paragonNode(c, data, perPath * p + i, free, ranks[perPath * p + i],
+          queued[perPath * p + i]))}
       </div>`;
     })}</div>
     ${shown.length
       ? html`<details class="log">
           <summary>Recent changes</summary>
-          <ul class="requests">${shown.map((r) => requestLine(r, c.online, c.name))}</ul>
+          <ul class="requests">${shown.map(requestLine)}</ul>
         </details>`
       : ""}
   </section>`;

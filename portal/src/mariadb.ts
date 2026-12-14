@@ -316,12 +316,20 @@ export class MariaDbStore implements Store {
   }
 
   async webRequests(accountId: number, limit: number): Promise<WebRequest[]> {
-    const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT id, char_id, kind, arg, created, state, message, done FROM web_request WHERE account_id = ? "
-      + "ORDER BY id DESC LIMIT ?", [accountId, limit]);
+    const ofAccount = "SELECT id, char_id, kind, arg, created, state, message, done FROM web_request "
+      + "WHERE account_id = ?";
+    const [rows] = await this.pool.query<RowDataPacket[]>(`(${ofAccount} AND state = 0) UNION `
+      + `(${ofAccount} ORDER BY id DESC LIMIT ?) ORDER BY id DESC`, [accountId, accountId, limit]);
     const states = ["pending", "done", "refused"] as const;
     return rows.map((row) => ({ id: row.id, charId: row.char_id, kind: row.kind, arg: row.arg, createdAt: row.created,
       state: states[row.state] ?? "refused", message: row.message, doneAt: row.done }));
+  }
+
+  async cancelWebRequests(accountId: number, charId: number, id: number | null): Promise<number> {
+    const [result] = await this.pool.query<mysql.ResultSetHeader>(
+      "DELETE FROM web_request WHERE account_id = ? AND char_id = ? AND state = 0"
+      + (id === null ? "" : " AND id = ?"), id === null ? [accountId, charId] : [accountId, charId, id]);
+    return result.affectedRows;
   }
 
   async accountVentures(accountId: number): Promise<VentureRecord[]> {
