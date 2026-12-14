@@ -26,7 +26,8 @@
 // F_VenSetup <venture>: defines a Venture's run in its instance variables, like F_DeepSetup does for the acts (see
 // there for the variables they share). 'Goal$ and 'Brief$ hold each stage's text, by the stage's place in 'Stages$,
 // and 'Scene$ names the function that plays before each stage in a story run ("" for none). 'FirstGift is the item an
-// account gets on its first clear, along with one of 'Uniques, the uniques that drop only in the Venture.
+// account gets on its first clear, along with one of 'Uniques, the uniques that drop only in the Venture. 'Chase is
+// its chase unique, which only an Empowered run's boss leaves (F_VenChase).
 function	script	F_VenSetup	{
 	'Venture = getarg(0);
 	switch ('Venture) {
@@ -86,6 +87,7 @@ function	script	F_VenSetup	{
 		'RewardPotion = 60011;	// Medium Health Potion
 		'FirstGift = 9001;	// Poring Egg
 		setarray 'Uniques, 61465, 61466;
+		'Chase = 61470;	// Poring King's Crown
 		break;
 	case 2:
 		// The Forgotten Mines (Act 4, levels 76 to 84): a mine below Lanternhold that caved in years ago, with its
@@ -138,6 +140,7 @@ function	script	F_VenSetup	{
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 617;	// Old Violet Box
 		setarray 'Uniques, 61467, 61468, 61469;
+		'Chase = 61471;	// Mine Tyrant's Pick
 		'ForemanId = 31439;	// Pit Foreman, beside the Tyrant in an Empowered run
 		'Payout$ = "F_MinePayout";
 		break;
@@ -195,6 +198,19 @@ function	script	F_VenSpawned	{
 	}
 	for (.@i = 0; .@i < getarg(0); .@i++)
 		setunitdata $@mobid[.@i], UMOB_KILLEVENT, 1;
+	return;
+}
+
+// F_VenChase <x>, <y>: in an Empowered run, the boss sometimes leaves the Venture's chase unique ('Chase) at the
+// chest's spot, unidentified with rolled bonuses and maybe extra slots, for anyone inside to pick up: 1% of the time
+// at Tier 1 and half a point more for each tier above it.
+function	script	F_VenChase	{
+	if (!'WayTier || rand(10000) >= 50 + 50 * 'WayTier)
+		return;
+	callfunc "F_RollUnique", 'Chase, .@id, .@value;
+	makeitem3 callfunc("F_RandomSlots", 'Chase), 1, instance_mapname('Map$), getarg(0), getarg(1), 0, 0, 0, 0, 0, 0,
+		0, .@id, .@value, .@param, true;
+	instance_announce 0, "Something glints beside the chest: " + getitemname('Chase) + "!", bc_map, "0xFFAA00";
 	return;
 }
 
@@ -533,6 +549,7 @@ function	script	F_FeastKing	{
 		.@y = 'BossY;
 		if (playerattached())
 			getmapxy(.@m$, .@x, .@y, BL_PC);
+		callfunc "F_VenChase", .@x, .@y;
 		callfunc "F_DeepClear", .@x, .@y;
 	} else if (.@do$ == "tick") {
 		if (!unitexists('Boss))
@@ -877,6 +894,7 @@ function	script	F_MineTyrant	{
 		.@y = 'ChamberY[4];
 		if (playerattached())
 			getmapxy(.@m$, .@x, .@y, BL_PC);
+		callfunc "F_VenChase", .@x, .@y;
 		callfunc "F_DeepClear", .@x, .@y;
 	} else if (.@do$ == "tick") {
 		if (!unitexists('Boss))

@@ -3403,6 +3403,28 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 12, 24), (22, 30, 60), (21, 10, 16)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 3, killedgid;',
         exclusive=True),
+    # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
+    # npc/custom/ventures.txt): the Poring King's crown and the Mine Tyrant's pick.
+    Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
+        ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
+        ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
+        ('Kills are a feast: ATK and MATK +2% for 20 seconds, stacking up to 10 times',
+         'bonus bAtkRate,2*@charge61470; bonus bMatkRate,2*@charge61470;'),
+        ('All stats +2', 'bonus bAllStats,2;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        kill='callfunc "F_UniqueCharge", 61470, 10, 20, "Feast";', exclusive=True),
+    Unique(61471, "Mine Tyrant's Pick", 1301, 99, [],
+           'Every tunnel in the Mines was dug with it, and so was every grave.', [
+        ('STR +4, ATK +20', 'bonus bStr,4; bonus bBaseAtk,20;'),
+        ("Ignores 25% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,25;'),
+        ('Damage against Undead and Formless monsters +12%',
+         'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;'),
+        ('Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target', 'bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;'),
+        ("Kills have a 10% chance to bring the tunnel down, casting Heaven's Drive Lv 5 on up to 5 monsters nearby",
+         None),
+    ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 5, .@x, .@y, 4, 5, killedgid;',
+        exclusive=True, stats={'Attack': 220}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

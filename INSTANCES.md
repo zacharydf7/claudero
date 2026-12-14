@@ -438,9 +438,11 @@ Waystone tier, and the Venture's own uniques drop at their usual rate. In the Mi
 a fifth for each level reached, and leaving early gives no Waystone back. A full Empowered clear earns the fourth star
 and keeps the account's best tier, the account's first one gives another of the Venture's uniques, and Empowered runs
 keep no best time. The Feast's twist: each kinglet carries an element and hurries back to the King faster. The Mines':
-the collapse meter rises by half again, and the Pit Foreman fights beside the Tyrant. Still to come: the Hell and
-Inferno bands, the chase uniques (the Poring King's crown, the Mine Tyrant's pick), Waystone modifiers at the entrance,
-and mastery's rewards.
+the collapse meter rises by half again, and the Pit Foreman fights beside the Tyrant. An Empowered boss sometimes leaves
+its Venture's chase unique beside the chest, 1% of the time at Tier 1 and up to 3% at Tier 5: the Poring King's Crown
+(feasting on kills for stacking ATK and MATK) and the Mine Tyrant's Pick (ignores a quarter of DEF, Hammer Fall on
+attacks and a cave-in on kills). Still to come: the Hell and Inferno bands, with the chase uniques at their best rate
+there, Waystone modifiers at the entrance, and mastery's rewards.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

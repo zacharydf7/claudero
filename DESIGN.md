@@ -505,6 +505,8 @@ to the next, so a new player always knows where to go and never has to look up a
   entrance, monsters raised to it, and Act 5's chest with a Waystone's extras. The Feast's kinglets each carry an
   element and hurry faster, and the Mines collapse half again as fast with a Pit Foreman beside the Tyrant. A full
   Empowered clear earns the fourth star, and the account's first one gives another of the Venture's uniques.
+  Empowered, the boss sometimes leaves its chase unique (1% at Tier 1 to 3% at Tier 5): the Poring King's Crown and
+  the Mine Tyrant's Pick.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

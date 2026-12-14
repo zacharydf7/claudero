@@ -60,6 +60,12 @@ INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_min
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
                      " materials", 'a1_fild04')
            for item_id in (61216, 61217, 61218, 61219)}
+# The Ventures' chase uniques, which only an Empowered run's boss leaves (F_VenChase in npc/custom/ventures.txt).
+CRAFTED.update({
+    61470: ("The Poring King leaves it only in an Empowered run of his Feast: 1% of the time at Tier 1, up to 3% at"
+            " Tier 5", 'a1_feast'),
+    61471: ("The Mine Tyrant leaves it only in an Empowered run of the Mines: 1% of the time at Tier 1, up to 3% at"
+            " Tier 5", 'a4_mines')})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
 EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an"
               " elite, 15% from a boss and 30% from an MVP")

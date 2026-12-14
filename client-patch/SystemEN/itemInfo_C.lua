@@ -5409,6 +5409,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61470] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poring King's Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Heavy with jewels, and sticky with everything he ever ate.", "^C47A00VIT +4, Max HP +10%^000000", "^C47A00HP recovered from healing items +30%^000000", "^C47A00Kills are a feast: ATK and MATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00All stats +2^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 45,
+		costume = false
+	},
+	[61471] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mine Tyrant's Pick",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every tunnel in the Mines was dug with it, and so was every grave.", "^C47A00STR +4, ATK +20^000000", "^C47A00Ignores 25% of monsters' DEF^000000", "^C47A00Damage against Undead and Formless monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to bring the tunnel down, casting Heaven's Drive Lv 5 on up to 5 monsters nearby^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 220^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 3,
+		ClassNum = 6,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -20278,6 +20300,39 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Still gray with the dust of the last collapse.", "^C47A00AGI +2, FLEE +6^000000", "^C47A00Damage taken from Earth attacks -10%^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00Max HP +9%^000000", "^C47A00Kills have a 15% chance to bring the ceiling down, casting Earth Spike Lv 5 on up to 3 monsters nearby^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 84^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 0,
+		costume = false
+	},
+	[684701] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poring King's Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Heavy with jewels, and sticky with everything he ever ate.", "^C47A00VIT +4, Max HP +10%^000000", "^C47A00HP recovered from healing items +30%^000000", "^C47A00Kills are a feast: ATK and MATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00All stats +2^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 45,
+		costume = false
+	},
+	[684702] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poring King's Crown",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Heavy with jewels, and sticky with everything he ever ate.", "^C47A00VIT +4, Max HP +10%^000000", "^C47A00HP recovered from healing items +30%^000000", "^C47A00Kills are a feast: ATK and MATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00All stats +2^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 45,
+		costume = false
+	},
+	[684714] = {
+		unidentifiedDisplayName = "Unique Axe",
+		unidentifiedResourceName = "액스",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Mine Tyrant's Pick",
+		identifiedResourceName = "액스",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every tunnel in the Mines was dug with it, and so was every grave.", "^C47A00STR +4, ATK +20^000000", "^C47A00Ignores 25% of monsters' DEF^000000", "^C47A00Damage against Undead and Formless monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to bring the tunnel down, casting Heaven's Drive Lv 5 on up to 5 monsters nearby^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 220^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
+		slotCount = 4,
+		ClassNum = 6,
 		costume = false
 	},
 	[681921] = {

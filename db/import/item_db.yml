@@ -21168,6 +21168,71 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61470
+    AegisName: Poring_Kings_Crown
+    Name: Poring King's Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bVit,4; bonus bMaxHPrate,10;
+      bonus bAddItemHealRate,30;
+      bonus bAtkRate,2*@charge61470; bonus bMatkRate,2*@charge61470;
+      bonus bAllStats,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61471
+    AegisName: Mine_Tyrants_Pick
+    Name: Mine Tyrant's Pick
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 220
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;
+      bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -55519,6 +55584,104 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684701
+    AegisName: Poring_Kings_Crown_S1
+    Original: Poring_Kings_Crown
+    Name: Poring King's Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bVit,4; bonus bMaxHPrate,10;
+      bonus bAddItemHealRate,30;
+      bonus bAtkRate,2*@charge61470; bonus bMatkRate,2*@charge61470;
+      bonus bAllStats,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684702
+    AegisName: Poring_Kings_Crown_S2
+    Original: Poring_Kings_Crown
+    Name: Poring King's Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bVit,4; bonus bMaxHPrate,10;
+      bonus bAddItemHealRate,30;
+      bonus bAtkRate,2*@charge61470; bonus bMatkRate,2*@charge61470;
+      bonus bAllStats,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684714
+    AegisName: Mine_Tyrants_Pick_S4
+    Original: Mine_Tyrants_Pick
+    Name: Mine Tyrant's Pick
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 220
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;
+      bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -89164,6 +89327,107 @@ Body:
       bonus2 bSubEle,Ele_Earth,10;
       bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,9;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614701
+    AegisName: Poring_Kings_Crown_S1_Old
+    AliasName: Poring_Kings_Crown_S1
+    Original: Poring_Kings_Crown
+    Name: Poring King's Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bVit,4; bonus bMaxHPrate,10;
+      bonus bAddItemHealRate,30;
+      bonus bAtkRate,2*@charge61470; bonus bMatkRate,2*@charge61470;
+      bonus bAllStats,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614702
+    AegisName: Poring_Kings_Crown_S2_Old
+    AliasName: Poring_Kings_Crown_S2
+    Original: Poring_Kings_Crown
+    Name: Poring King's Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bVit,4; bonus bMaxHPrate,10;
+      bonus bAddItemHealRate,30;
+      bonus bAtkRate,2*@charge61470; bonus bMatkRate,2*@charge61470;
+      bonus bAllStats,2;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614714
+    AegisName: Mine_Tyrants_Pick_S4_Old
+    AliasName: Mine_Tyrants_Pick_S4
+    Original: Mine_Tyrants_Pick
+    Name: Mine Tyrant's Pick
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 220
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus2 bIgnoreDefRaceRate,RC_All,25;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;
+      bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
