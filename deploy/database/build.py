@@ -43,7 +43,6 @@ IMAGES = ROOT / 'deploy/generated/images'
 CUSTOM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 OPTION_DB = ROOT / 'db/import/item_randomopt_db.yml'
 OPTION_NAMES = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/addrandomoptionnametable.lub'
-MAP_NAMES = ROOT / 'client-patch/data/mapnametable.txt'
 # Description lines the item's own table already shows, from the server's databases rather than the client's text.
 TABLE_LINES = ('Class:', 'Attack:', 'Defense:', 'Weight:', 'Weapon Level:', 'Level Requirement:', 'Required Level:',
                'Equipped on:', 'Location:', 'Position:')
@@ -77,11 +76,6 @@ def random_options(client):
     names = client.random_option_names()
     return {option['Id']: texts[names[option['Id']]]
             for option in yaml.safe_load(OPTION_DB.read_text(encoding='utf-8'))['Body']}
-
-
-def map_names():
-    """{map: the name the client shows for it}, from the client's map name table."""
-    return dict(re.findall(r'^([^#/\s]+)\.rsw#([^#]+)#', MAP_NAMES.read_text(encoding='cp949'), re.M))
 
 
 def mob_looks(mobs):
@@ -214,6 +208,7 @@ def main():
         for map_name, amount in where.items():
             on_map[map_name][mob_id] += amount
     minimaps = minimap_names()
+    map_names = {key.removesuffix('.rsw'): name for key, name in maps.read_table('mapnametable.txt').items()}
     places = []
     for map_name, amounts in sorted(on_map.items()):
         entry = dict(place(map_name), monsters=sorted(([i, n] for i, n in amounts.items()), key=lambda p: -p[1]))
@@ -226,7 +221,7 @@ def main():
         save(icon, 'class', class_id, written)
 
     JSON_OUT.write_text(json.dumps({'items': entries, 'monsters': monsters, 'maps': places,
-                                    'options': random_options(client), 'mapNames': map_names()}, ensure_ascii=False,
+                                    'options': random_options(client), 'mapNames': map_names}, ensure_ascii=False,
                                    separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     print('%d items, %d monsters, %d maps, %d pictures' % (len(entries), len(monsters), len(places),
                                                            sum(written.values())))
