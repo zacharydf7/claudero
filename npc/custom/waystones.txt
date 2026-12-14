@@ -230,13 +230,14 @@ function	script	F_WayStart	{
 }
 
 // F_WayScale <count>: raises the <count> monsters just spawned ($@mobid) to the run's level ('WayLevel), then applies
-// its modifiers. A monster below that level gets the ATK, MATK, HIT and FLEE of a typical monster of the run's level
-// in proportion to its own, and HP so that its strength (ATK times HP) grows as the power curve does. Monsters that
-// carry the run's event label get the usual kill rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT.
-// Nothing a run spawns is immune to an element (ENDGAME.md's immunity rule; db/pre-re/attr_fix.yml): Neutral, Water,
-// Fire and Wind become immune to something at level 2 and Earth and Ghost at level 3, so their level is capped there;
-// Poison, Holy, Dark and Undead are immune at every level, so Poison becomes Earth and the rest Neutral 1. Spawns that
-// set their own element afterward (the Feast's kinglets) are optional.
+// its modifiers. A monster below that level gets the ATK, MATK, HIT and FLEE of a typical monster of the run's level in
+// proportion to its own, and its HP grows as the power curve does, since power counts the damage it takes to kill a
+// monster (its HP) apart from the damage it deals (deploy/power/areas.py). Monsters that carry the run's event label
+// get the usual kill rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT. Nothing a run spawns is immune
+// to an element (ENDGAME.md's immunity rule; db/pre-re/attr_fix.yml): Neutral, Water, Fire and Wind become immune to
+// something at level 2 and Earth and Ghost at level 3, so their level is capped there; Poison, Holy, Dark and Undead
+// are immune at every level, so Poison becomes Earth and the rest Neutral 1. Spawns that set their own element
+// afterward (the Feast's kinglets) are optional.
 function	script	F_WayScale	{
 	.@to = 'WayLevel;
 	for (.@i = 0; .@i < getarg(0); .@i++) {
@@ -262,7 +263,7 @@ function	script	F_WayScale	{
 		.@flee = .@u[UMOB_FLEE];
 		if (.@lv < .@to) {
 			.@atk = $@RefAtk[.@to] * 100 / $@RefAtk[.@lv];
-			.@hp = .@hp * $@PowerCurve[.@to] / $@PowerCurve[.@lv] * 100 / .@atk;
+			.@hp = .@hp * $@PowerCurve[.@to] / $@PowerCurve[.@lv];
 			.@hit = .@hit * $@RefHit[.@to] / $@RefHit[.@lv];
 			.@flee = .@flee * $@RefFlee[.@to] / $@RefFlee[.@lv];
 			setunitdata .@gid, UMOB_LEVEL, .@to;
