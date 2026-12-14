@@ -113,17 +113,13 @@ OnNPCKillEvent:
 	.@y = .@unit[UMOB_Y];
 	if (.@x == 0 && .@y == 0)
 		end;
-	// A Waystone run (waystones.txt) raises its monsters' level, and their loot goes by it. A level past 150 is a bad
-	// reading (#95): it's logged and ignored.
-	if (.@unit[UMOB_LEVEL] > 150)
-		logmes "Loot: monster " + .@mob + " (unit " + killedgid + ") read back at level " + .@unit[UMOB_LEVEL];
-	else
-		.@level = max(.@level, .@unit[UMOB_LEVEL]);
+	// A Waystone run (waystones.txt) raises its monsters' level, and their loot goes by it. Not max(): given an array
+	// element, min() and max() read the rest of the array from it too (#95).
+	if (.@unit[UMOB_LEVEL] > .@level)
+		.@level = .@unit[UMOB_LEVEL];
 	// The killer and each member of their party on the map roll it all for themselves, as personal loot
 	// (personal_loot_time in conf/import/battle_conf.txt), each with their own Item Find and Zeny Find.
 	.@n = callfunc("F_PartyHere", .@aids);
-	if (.@level > 150)	// #95 diagnostic
-		logmes "Loot: level " + .@level + " for monster " + .@mob + " before the roll, unit " + .@unit[UMOB_LEVEL];
 	// A whole party's rolls can take more jumps than one script run allows.
 	freeloop(1);
 	for (.@m = 0; .@m < .@n; .@m++) {
@@ -139,9 +135,6 @@ OnNPCKillEvent:
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
-	if (.@level > 150)	// #95 diagnostic
-		logmes "Loot: the roll got " + getarg(0) + ", " + getarg(1) + ", " + getarg(2) + ", " + getarg(3) + ", "
-			+ getarg(4) + ", " + getarg(5) + ", " + getarg(6);
 	.@x = getarg(2);
 	.@y = getarg(3);
 	.@elite = getarg(4);
@@ -168,8 +161,9 @@ S_Roll:
 	// to 20%, the Guild Hall's Storehouse (hall.txt) up to 7%, and the map's stars and the hunting streak there
 	// (@DropBonus, from stars.txt) up to 51%. Shard Find (238) raises the chance of shards and catalysts on top.
 	.@zenyfind = callfunc("F_EquippedBonus", 243);
-	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * min(#Mastery[11], 2) + 3 * #CollSets + callfunc("F_AlbumFind")
-		+ callfunc("F_LegacyFind") + callfunc("F_HallFind") + (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
+	.@itemfind = callfunc("F_EquippedBonus", 244) + 5 * cap_value(#Mastery[11], 0, 2) + 3 * #CollSets
+		+ callfunc("F_AlbumFind") + callfunc("F_LegacyFind") + callfunc("F_HallFind")
+		+ (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
 	@LastKill = .@mob;	// for @drops (stars.txt)
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 	.@shardboost = .@findboost * (100 + callfunc("F_EquippedBonus", 238)) / 100;
@@ -206,16 +200,10 @@ S_Roll:
 		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
 	}
 
-	// Coinsplitter doubles the chance of coins. A pile below 1 or past 30,000 (MAX_AMOUNT) can't be picked up or wraps
-	// negative, so it isn't dropped (#95).
-	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1)) {
-		.@coins = (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100;
-		if (.@coins < 1 || .@coins > 5000)
-			logmes "Loot: " + .@coins + " zeny from monster " + .@mob + " at level " + .@level + " with Zeny Find "
-				+ .@zenyfind;
-		if (.@coins >= 1 && .@coins <= 30000)
-			makeitem .ZenyItem, .@coins, "this", .@x, .@y, false, .@owner;
-	}
+	// Coinsplitter doubles the chance of coins.
+	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
+		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,
+			.@owner;
 
 	// Besides the coins, which every event's monsters drop too (#55), the Christmas event's hunting maps (christmas.txt)
 	// give only the event's own loot (F_XmasLoot) and chest keys.
@@ -266,12 +254,12 @@ S_Roll:
 		if (.@level > .ChaseMax[.@t])
 			continue;
 		.@chance = .ChaseChance[.@t];
-		if (.@elite == 1)
-			.@chance = max(.@chance, .EliteChase[.@t]);
-		if (.@boss)
-			.@chance = max(.@chance, .BossChase[.@t]);
-		if (.@mvp)
-			.@chance = max(.@chance, .MvpChase[.@t]);
+		if (.@elite == 1 && .EliteChase[.@t] > .@chance)
+			.@chance = .EliteChase[.@t];
+		if (.@boss && .BossChase[.@t] > .@chance)
+			.@chance = .BossChase[.@t];
+		if (.@mvp && .MvpChase[.@t] > .@chance)
+			.@chance = .MvpChase[.@t];
 		.@chance = .@chance * .@chaseboost / 100;
 		// Bad-luck protection, for each account and tier: the chance doubles once a unique of the tier hasn't dropped
 		// in twice the kills the tier's normal chance (.ChaseChance) would take, and one drops for sure at three times.

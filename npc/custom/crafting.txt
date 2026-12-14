@@ -348,8 +348,9 @@ L_Special:
 	delitem 60005, 1;
 	.@count = callfunc("F_RollUnique", .@base, .@id, .@value);
 	for (.@i = 0; .@i < .@count; .@i++) {
-		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i])
-			.@value[.@i] = max(.@value[.@i], getequiprandomoption(.@slot, .@i, ROA_VALUE));
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i]
+			&& getequiprandomoption(.@slot, .@i, ROA_VALUE) > .@value[.@i])
+			.@value[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
 		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
 	}
 	specialeffect2 EF_REFINEOK;

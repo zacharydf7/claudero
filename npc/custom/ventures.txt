@@ -887,7 +887,7 @@ function	script	F_FeastKing	{
 			getunitdata .@k, .@u;
 			if (distance(.@u[UMOB_X], .@u[UMOB_Y], .@b[UMOB_X], .@b[UMOB_Y]) <= 2) {
 				removemonster .@k;	// eaten: no drops, experience or kill rewards
-				.@b[UMOB_HP] = min(.@b[UMOB_HP] + .@b[UMOB_MAXHP] / 20, .@b[UMOB_MAXHP]);
+				.@b[UMOB_HP] = cap_value(.@b[UMOB_HP] + .@b[UMOB_MAXHP] / 20, 0, .@b[UMOB_MAXHP]);
 				setunitdata 'Boss, UMOB_HP, .@b[UMOB_HP];
 				unittalk 'Boss, .@name$ + " : *Gulp!*";
 				'StarChallenge = 0;
@@ -1859,7 +1859,7 @@ function	script	F_TourSig	{
 		return 0;
 	getunitdata .@gid, .@u;
 	if (.@c == 5) {	// the High Priest's: a tenth of its HP back, and Kyrie Eleison
-		setunitdata .@gid, UMOB_HP, min(.@u[UMOB_HP] + .@u[UMOB_MAXHP] / 10, .@u[UMOB_MAXHP]);
+		setunitdata .@gid, UMOB_HP, cap_value(.@u[UMOB_HP] + .@u[UMOB_MAXHP] / 10, 0, .@u[UMOB_MAXHP]);
 		unitskilluseid .@gid, "PR_KYRIE", 10, .@gid, -30, 0, 0, 1;
 		return 1;
 	}

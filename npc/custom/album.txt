@@ -185,7 +185,8 @@ S_Rank:
 	callsub S_Spares;
 	for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
 		.@id = @AlbSpare[.@i];
-		.@use = min(@AlbSpareN[.@i], $@AlbRankSpares[2] - #AlbSpare[callfunc("F_CardBit", .@id)]);
+		.@use = @AlbSpareN[.@i];	// min() would read the rest of @AlbSpareN from .@i on
+		.@use = min(.@use, $@AlbRankSpares[2] - #AlbSpare[callfunc("F_CardBit", .@id)]);
 		if (.@use <= 0)
 			continue;
 		.@ids[.@n] = .@id;
@@ -211,7 +212,8 @@ S_Rank:
 		return;
 	for (.@i = 0; .@i < .@n; .@i++) {
 		.@id = .@ids[.@i];
-		.@use = min(.@uses[.@i], countitem(.@id));
+		.@use = .@uses[.@i];	// min() would read the rest of .@uses from .@i on
+		.@use = min(.@use, countitem(.@id));
 		if (.@use <= 0)
 			continue;
 		delitem .@id, .@use;
@@ -349,7 +351,8 @@ S_Salvage:
 			return;
 		.@dust = 0;
 		for (.@i = 0; .@i < getarraysize(@AlbSpare); .@i++) {
-			.@count = min(@AlbSpareN[.@i], countitem(@AlbSpare[.@i]));
+			.@count = @AlbSpareN[.@i];	// min() would read the rest of @AlbSpareN from .@i on
+			.@count = min(.@count, countitem(@AlbSpare[.@i]));
 			if (callfunc("F_AlbRank", @AlbSpare[.@i]) < 3 || .@count <= 0)
 				continue;
 			delitem @AlbSpare[.@i], .@count;
@@ -933,7 +936,8 @@ function	script	F_AlbRecount	{
 	for (.@k = 0; .@k < $@AlbBonKinds; .@k++) {
 		.@v = .@total[.@k];
 		if ($@AlbBonGroup[.@k]) {
-			.@v = min(.@v, .@room[$@AlbBonGroup[.@k]]);
+			.@left = .@room[$@AlbBonGroup[.@k]];	// min() would read the rest of .@room from the group on
+			.@v = min(.@v, .@left);
 			.@room[$@AlbBonGroup[.@k]] -= .@v;
 		}
 		if (!.@v)

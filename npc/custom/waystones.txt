@@ -241,7 +241,7 @@ function	script	F_WayScale	{
 			continue;
 		setunitdata .@gid, UMOB_KILLEVENT, 1;
 		getunitdata .@gid, .@u;
-		.@lv = min(max(.@u[UMOB_LEVEL], 1), 150);
+		.@lv = cap_value(.@u[UMOB_LEVEL], 1, 150);
 		.@hp = .@u[UMOB_MAXHP];
 		.@atk = 100;	// percent, for ATK and MATK
 		.@hit = .@u[UMOB_HIT];

@@ -281,8 +281,8 @@ function	script	F_HallWhere	{
 			continue;
 		.@rate = 0;
 		for (.@d = 0; .@d < $@MobDrop_count; .@d++) {
-			if ($@MobDrop_item[.@d] == getarg(0))
-				.@rate = max(.@rate, $@MobDrop_rate[.@d]);
+			if ($@MobDrop_item[.@d] == getarg(0) && $@MobDrop_rate[.@d] > .@rate)
+				.@rate = $@MobDrop_rate[.@d];
 		}
 		if (!.@rate)
 			continue;

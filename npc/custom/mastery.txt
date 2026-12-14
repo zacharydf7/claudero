@@ -132,22 +132,22 @@ S_Check:
 
 OnPCStatCalcEvent:
 	if (#Mastery[0]) {	// Knight
-		bonus bMaxHPrate, 3 * min(#Mastery[0], 2);
+		bonus bMaxHPrate, 3 * cap_value(#Mastery[0], 0, 2);
 		if (#Mastery[0] >= 3)
 			bonus bSpeedAddRate, 10;
 	}
 	if (#Mastery[1]) {	// Crusader
-		bonus2 bSubRace, RC_All, 3 * min(#Mastery[1], 2);
+		bonus2 bSubRace, RC_All, 3 * cap_value(#Mastery[1], 0, 2);
 		if (#Mastery[1] >= 3)
 			bonus bNoKnockback;
 	}
 	if (#Mastery[2]) {	// Wizard
-		bonus bMatkRate, 3 * min(#Mastery[2], 2);
+		bonus bMatkRate, 3 * cap_value(#Mastery[2], 0, 2);
 		if (#Mastery[2] >= 3)
 			skill "MG_ENERGYCOAT", 1;
 	}
 	if (#Mastery[3]) {	// Sage
-		bonus bCastrate, -3 * min(#Mastery[3], 2);
+		bonus bCastrate, -3 * cap_value(#Mastery[3], 0, 2);
 		if (#Mastery[3] >= 3) {
 			bonus3 bAutoSpell, "MG_FIREBOLT", 3, 20;
 			bonus3 bAutoSpell, "MG_COLDBOLT", 3, 20;
@@ -155,33 +155,33 @@ OnPCStatCalcEvent:
 		}
 	}
 	if (#Mastery[4]) {	// Hunter
-		bonus bLongAtkRate, 3 * min(#Mastery[4], 2);
+		bonus bLongAtkRate, 3 * cap_value(#Mastery[4], 0, 2);
 		if (#Mastery[4] >= 3)
 			skill "AC_CONCENTRATION", 5;
 	}
 	if (#Mastery[5])	// Bard; the perk is on kill
-		bonus bDelayrate, -3 * min(#Mastery[5], 2);
+		bonus bDelayrate, -3 * cap_value(#Mastery[5], 0, 2);
 	if (#Mastery[6]) {	// Priest
-		bonus bHealPower2, 5 * min(#Mastery[6], 2);
+		bonus bHealPower2, 5 * cap_value(#Mastery[6], 0, 2);
 		if (#Mastery[6] >= 3)
 			skill "AL_HEAL", 5;
 	}
 	if (#Mastery[7])	// Monk; the perk is on kill
-		bonus bAspdRate, 3 * min(#Mastery[7], 2);
+		bonus bAspdRate, 3 * cap_value(#Mastery[7], 0, 2);
 	if (#Mastery[8]) {	// Blacksmith
-		bonus bAtkRate, 3 * min(#Mastery[8], 2);
+		bonus bAtkRate, 3 * cap_value(#Mastery[8], 0, 2);
 		if (#Mastery[8] >= 3)
 			bonus bNoSizeFix;
 	}
 	if (#Mastery[9]) {	// Alchemist
-		bonus bAddItemHealRate, 5 * min(#Mastery[9], 2);
+		bonus bAddItemHealRate, 5 * cap_value(#Mastery[9], 0, 2);
 		if (#Mastery[9] >= 3) {
 			skill "MC_DISCOUNT", 10;
 			skill "MC_OVERCHARGE", 10;
 		}
 	}
 	if (#Mastery[10]) {	// Assassin
-		bonus bCritical, 3 * min(#Mastery[10], 2);
+		bonus bCritical, 3 * cap_value(#Mastery[10], 0, 2);
 		if (#Mastery[10] >= 3)
 			skill "AS_CLOAKING", 10;
 	}
@@ -190,26 +190,26 @@ OnPCStatCalcEvent:
 		skill "RG_SNATCHER", 10;
 	}
 	if (#Mastery[12]) {	// Star Gladiator
-		bonus2 bAddClass, Class_Boss, 3 * min(#Mastery[12], 2);
+		bonus2 bAddClass, Class_Boss, 3 * cap_value(#Mastery[12], 0, 2);
 		if (#Mastery[12] >= 3)
 			skill "TK_HIGHJUMP", 5;
 	}
 	if (#Mastery[13])	// Soul Linker; the perk is on death
-		bonus bMaxSPrate, 3 * min(#Mastery[13], 2);
+		bonus bMaxSPrate, 3 * cap_value(#Mastery[13], 0, 2);
 	if (#Mastery[14])	// Gunslinger; the perk is on kill
-		bonus bCritAtkRate, 5 * min(#Mastery[14], 2);
+		bonus bCritAtkRate, 5 * cap_value(#Mastery[14], 0, 2);
 	if (#Mastery[15]) {	// Ninja
-		bonus bFlee, 5 * min(#Mastery[15], 2);
+		bonus bFlee, 5 * cap_value(#Mastery[15], 0, 2);
 		if (#Mastery[15] >= 3)
 			skill "NJ_UTSUSEMI", 5;
 	}
 	if (#Mastery[16]) {	// Super Novice
-		bonus bAllStats, 2 * min(#Mastery[16], 2);
+		bonus bAllStats, 2 * cap_value(#Mastery[16], 0, 2);
 		if (#Mastery[16] >= 3)
 			bonus2 bExpAddRace, RC_All, 10;
 	}
 	if (#Mastery[17])	// Dancer; the perk is on kill
-		bonus bUseSPrate, -3 * min(#Mastery[17], 2);
+		bonus bUseSPrate, -3 * cap_value(#Mastery[17], 0, 2);
 	end;
 
 // Soul Linker: Kaizel, once every 10 minutes.

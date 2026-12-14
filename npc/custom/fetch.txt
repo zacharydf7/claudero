@@ -15,7 +15,8 @@ function	script	F_Have	{
 // F_Take(<item>, <amount>): takes <amount> of <item> from the attached player, from the inventory first and the rest
 // from Kafra storage. Check F_Have first.
 function	script	F_Take	{
-	.@bag = min(countitem(getarg(0)), getarg(1));
+	.@need = getarg(1);	// callers pass array elements, and min() would read the rest of the array
+	.@bag = min(countitem(getarg(0)), .@need);
 	if (.@bag)
 		delitem getarg(0), .@bag;
 	if (getarg(1) > .@bag)

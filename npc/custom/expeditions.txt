@@ -444,8 +444,11 @@ function	script	F_ExpOut	{
 // F_ExpTier <region>: the highest tier of the region's treasure chests (stars_maps.txt), 1 to 3.
 function	script	F_ExpTier	{
 	explode(.@maps$, getelementofarray(getvariableofnpc(.Maps$, "Expedition Table"), getarg(0)), " ");
-	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++)
-		.@tier = max(.@tier, $@StarTier[callfunc("F_StarAt", .@maps$[.@m])]);
+	for (.@m = 0; .@m < getarraysize(.@maps$); .@m++) {
+		.@t = $@StarTier[callfunc("F_StarAt", .@maps$[.@m])];
+		if (.@t > .@tier)
+			.@tier = .@t;
+	}
 	return .@tier;
 }
 
