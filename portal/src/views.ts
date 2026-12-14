@@ -6,9 +6,14 @@ import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
-import { nodeText, paragonLevel, paragonNeed, paragonTotal, type ParagonData } from "./paragon.ts";
+import { nodeIcon } from "./icons.ts";
+import {
+  FREE_RESETS, nodeText, paragonLevel, paragonNeed, paragonTotal, resetCost, type ParagonData,
+} from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
-import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord } from "./store.ts";
+import type {
+  OnlineCharacter, OwnParagonCharacter, ParagonCharacter, VentureRecord, WaystoneRecord, WebRequest,
+} from "./store.ts";
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
@@ -84,6 +89,25 @@ const STYLE = `
   .images img { display: block; max-width: 240px; max-height: 180px; border: 1px solid var(--line);
     border-radius: 6px; }
   .files { margin: .5rem 0 0; padding-left: 1.25rem; }
+  button.small { padding: .15rem .5rem; font-size: .8rem; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .bar { height: 6px; border-radius: 3px; background: var(--raised); overflow: hidden; margin: .75rem 0 .35rem; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  ul.requests { list-style: none; padding: 0; margin: 0 0 .75rem; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+  @media (max-width: 900px) { .board { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+  .board h3 { margin: 0 0 .4rem; }
+  .node { display: grid; grid-template-columns: 30px 1fr; gap: .25rem .5rem; align-items: center; padding: .45rem .5rem;
+    margin-bottom: .4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); font-size: .85rem; }
+  .node .node-icon { width: 28px; height: 28px; color: var(--muted); }
+  .node.taken { border-color: var(--accent); }
+  .node.taken .node-icon { color: var(--accent); }
+  .node.full { background: var(--soft); }
+  .node.full .node-icon { color: var(--gold); }
+  .node-buttons { grid-column: 2; display: flex; gap: .35rem; }
+  .node-buttons form { margin: 0; }
+  details.reset { margin-top: .75rem; }
+  details.reset summary { cursor: pointer; color: var(--accent); }
 `;
 
 // Dates are rendered in UTC on the server and converted to the reader's local time in the browser.
@@ -147,7 +171,8 @@ const EMBLEM = html`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden=
   d="M12 1.5 21 7v10l-9 5.5L3 17V7l9-5.5Zm0 4L7 8.6v6.8l5 3.1 5-3.1V8.6l-5-3.1Z"/></svg>`;
 
 /** The page around `content`. `path` marks the section the page belongs to in the top bar. */
-export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string) {
+export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string,
+  refreshSeconds: number) {
   // Board items live under /issues.
   const section = path.startsWith("/issues/") ? "/board" : path;
   const here = (href: string) => section === href;
@@ -157,6 +182,7 @@ export function layout(serverName: string, title: string, userid: string | null,
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · ${serverName}</title>
+  ${refreshSeconds ? html`<meta http-equiv="refresh" content="${refreshSeconds}">` : ""}
   <style>${raw(STYLE)}</style>
 </head>
 <body>
@@ -650,46 +676,106 @@ export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecor
   </div>`;
 }
 
-function paragonCard(c: ParagonCharacter, data: ParagonData) {
-  const level = paragonLevel(data, c.level, c.xp);
-  const spent = c.ranks.reduce((sum, points) => sum + points, 0);
-  const into = c.xp - paragonTotal(data, level);
-  const need = paragonNeed(data, level + 1);
-  const perPath = data.nodes.length / data.paths.length;
-  return html`<div class="card">
-    <h2>${c.name}</h2>
-    <p class="muted">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}</p>
-    <p>${level < data.cap
-      ? `Paragon XP toward level ${level + 1}: ${count(into)} of ${count(need)} (${Math.floor(into * 100 / need)}%).`
-      : `At the level cap. Paragon XP keeps banking for when the cap rises: ${count(into)} so far.`}
-      ${c.rested > 0 ? `Rested: the next ${count(c.rested)} Paragon XP from kills counts double.` : ""}</p>
-    ${level > 0
-      ? html`<p>Points spent: ${spent} of ${level}${
-          spent < level ? ` (${level - spent} to spend with @paragon)` : ""}.</p>`
-      : ""}
-    ${data.paths.map((path, p) => {
-      const nodes = data.nodes.slice(perPath * p, perPath * (p + 1))
-        .map((node, i) => ({ node, points: c.ranks[perPath * p + i] ?? 0 })).filter(({ points }) => points > 0);
-      return nodes.length
-        ? html`<p style="margin-bottom: 0;"><strong>${path}</strong></p>
-          <ul class="files">${nodes.map(({ node, points }) => html`<li>${nodeText(node, points)}
-            (${points} of ${node.max} ${node.max === 1 ? "point" : "points"})</li>`)}</ul>`
-        : "";
-    })}
+/** A request's line under its character's board: what the game did with it, or that it's waiting. */
+function requestLine(request: WebRequest, online: boolean, name: string) {
+  if (request.state === "pending") {
+    return html`<li class="muted">${online ? "Sent: the game applies it in a few seconds." : `Sent: the game applies
+      it when ${name} logs in.`}</li>`;
+  }
+  return html`<li class="${request.state === "done" ? "notice" : "error"}">${request.message}
+    <span class="muted">${time(request.createdAt)}</span></li>`;
+}
+
+function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, free: number) {
+  const node = data.nodes[index];
+  const points = c.ranks[index] ?? 0;
+  const room = node.max - points;
+  const spend = (count: number, label: string) => html`<form method="post" action="/paragon/${c.charId}/spend">
+      <input type="hidden" name="node" value="${index}"><input type="hidden" name="points" value="${count}">
+      <button class="small" type="submit"
+        aria-label="${`${label} ${count === 1 ? "point" : "points"} on ${nodeText(node, 1)} per point`}">${label}</button>
+    </form>`;
+  return html`<div class="node${points ? " taken" : ""}${room ? "" : " full"}">
+    ${nodeIcon(node.text)}
+    <div class="node-text">
+      <div>${points ? nodeText(node, points) : `${nodeText(node, 1)} per point`}</div>
+      <div class="muted">${points} / ${node.max}</div>
+    </div>
+    ${free && room ? html`<div class="node-buttons">${spend(1, "+1")}${
+      Math.min(free, room) > 1 ? spend(Math.min(free, room), `+${Math.min(free, room)}`) : ""}</div>` : ""}
   </div>`;
 }
 
-export function paragonPage(characters: ParagonCharacter[], data: ParagonData) {
+function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests: WebRequest[], marks: number,
+  nowSeconds: number) {
+  const level = paragonLevel(data, c.level, c.xp);
+  const spent = c.ranks.reduce((sum, points) => sum + points, 0);
+  const free = Math.max(0, level - spent);
+  const into = c.xp - paragonTotal(data, level);
+  const need = paragonNeed(data, level + 1);
+  const percent = Math.floor(into * 100 / need);
+  const perPath = data.nodes.length / data.paths.length;
+  const cost = resetCost(c, nowSeconds);
+  return html`<div class="card" id="c${c.charId}">
+    <div class="row">
+      <h2 style="margin: 0;">${c.name}</h2>
+      <span class="muted">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}${
+        c.online ? ", online" : ""}</span>
+    </div>
+    ${level < data.cap
+      ? html`<div class="bar" role="img" aria-label="${percent}% of the way to level ${level + 1}">
+          <span style="width: ${Math.min(100, percent)}%"></span></div>
+        <p class="muted">Paragon XP toward level ${level + 1}: ${count(into)} of ${count(need)}
+          (${percent}%).${c.rested > 0
+            ? ` Rested: the next ${count(c.rested)} Paragon XP from kills counts double.` : ""}</p>`
+      : html`<p class="muted">At the level cap. Paragon XP keeps banking for when the cap rises: ${count(into)} so
+          far.</p>`}
+    <p><strong>${free}</strong> ${free === 1 ? "point" : "points"} to spend, ${spent} of ${level} spent.</p>
+    ${requests.length ? html`<ul class="requests">${requests.map((r) => requestLine(r, c.online, c.name))}</ul>` : ""}
+    <div class="board">${data.paths.map((path, p) => {
+      const inPath = c.ranks.slice(perPath * p, perPath * (p + 1)).reduce((sum, points) => sum + (points ?? 0), 0);
+      return html`<section>
+        <h3>${path} <span class="muted">${inPath} ${inPath === 1 ? "point" : "points"}</span></h3>
+        ${Array.from({ length: perPath }, (_, i) => paragonNode(c, data, perPath * p + i, free))}
+      </section>`;
+    })}</div>
+    ${spent
+      ? html`<details class="reset">
+          <summary>Reset points</summary>
+          <p>${cost
+            ? `Resetting gives back every point for ${cost} Marks. You have ${count(marks)}.`
+            : `Resetting gives back every point. It's free ${FREE_RESETS - c.resets} more
+              ${FREE_RESETS - c.resets === 1 ? "time" : "times"}, then it costs Marks.`}</p>
+          <form method="post" action="/paragon/${c.charId}/reset">
+            <input type="hidden" name="cost" value="${cost}">
+            <button type="submit"${cost > marks ? raw(" disabled") : ""}>Reset ${c.name}'s points</button>
+          </form>
+        </details>`
+      : ""}
+  </div>`;
+}
+
+/**
+ * The account's characters at Paragon, each with its board. `requests` holds the account's latest requests;
+ * `error` explains a request the site refused.
+ */
+export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData, requests: WebRequest[],
+  marks: number, nowSeconds: number, error: string | null = null) {
   return html`<div class="card">
     <h1>Your Paragon</h1>
-    <p class="muted">${REACHING_PARAGON} From then on base EXP banks as Paragon XP, and each Paragon level gives a
-      point to spend on the Paragon board's five paths with @paragon in the game. Time offline adds rested XP when a
-      character logs in, so this page shows rested XP as of each character's last login.</p>
+    <p class="lead">${REACHING_PARAGON} From then on base EXP banks as Paragon XP, and each Paragon level gives a
+      point to spend on the Paragon board's five paths. Spend points here or with @paragon in the game. Rested XP on
+      this page is from each character's last login.</p>
+    ${error ? html`<p class="error">${error}</p>` : ""}
   </div>
   ${characters.length
-    ? characters.map((c) => paragonCard(c, data))
+    ? characters.map((c) => paragonCard(c, data,
+      requests.filter((r) => r.charId === c.charId).slice(0, REQUESTS_SHOWN), marks, nowSeconds))
     : html`<div class="card"><p class="muted">None of your characters has reached Paragon yet.</p></div>`}`;
 }
+
+/** How many of a character's latest requests its board lists. */
+const REQUESTS_SHOWN = 3;
 
 export function messagePage(title: string, message: string) {
   return html`<div class="card"><h1>${title}</h1><p>${message}</p><p><a href="/">Back to the home page</a></p></div>`;

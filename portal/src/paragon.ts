@@ -32,6 +32,20 @@ export function paragonLevel(data: ParagonData, level: number, xp: number): numb
   return reached;
 }
 
+/** Resets the game gives for free before they cost Marks (F_ParagonRespecCost in paragon.txt). */
+export const FREE_RESETS = 5;
+
+/**
+ * What resetting the character's points costs in Marks at `nowSeconds`, as F_ParagonRespecCost works it out: free
+ * for the first resets, then 50 Marks and 25 more for each paid reset that week. The game's weeks start on Monday
+ * at midnight UTC.
+ */
+export function resetCost(c: { resets: number; paid: number; week: number }, nowSeconds: number): number {
+  if (c.resets < FREE_RESETS) return 0;
+  const week = Math.floor((nowSeconds + 3 * 86400) / 604800);
+  return 50 + 25 * (c.week === week ? c.paid : 0);
+}
+
 /** A node's text for the points spent on it, as the board in the game shows it. */
 export function nodeText(node: ParagonNode, points: number): string {
   return node.text.replace("%d", String(points * node.step));

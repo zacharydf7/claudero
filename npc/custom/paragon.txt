@@ -224,9 +224,7 @@ function	script	F_Paragon	{
 	}
 	callfunc "F_ParagonSettle";
 	while (true) {
-		.@spent = 0;
-		for (.@i = 0; .@i < 25; .@i++)
-			.@spent += ParagonRank[.@i];
+		.@spent = callfunc("F_ParagonSpent");
 		.@free = ParagonLv - .@spent;
 		mes "[Paragon]";
 		mes "Paragon level ^0000FF" + ParagonLv + "^000000 (the highest for now is " + $@ParagonCap + ").";
@@ -253,18 +251,19 @@ function	script	F_Paragon	{
 		if (.@pick == 6)
 			close;
 		if (.@pick == 5) {
-			callfunc "F_ParagonRespec", .@spent;
+			callfunc "F_ParagonRespec";
 			continue;
 		}
-		callfunc "F_ParagonPath", .@pick, .@free;
+		callfunc "F_ParagonPath", .@pick;
 	}
 }
 
-// F_ParagonPath <path>, <free points>: the path's nodes; picking one spends a point on it.
+// F_ParagonPath <path>: the path's nodes; picking one spends a point on it. The free points are counted again before
+// each spend, since the portal can spend them while this menu is open (webrequests.txt).
 function	script	F_ParagonPath	{
 	.@p = getarg(0);
-	.@free = getarg(1);
 	while (true) {
+		.@free = ParagonLv - callfunc("F_ParagonSpent");
 		mes "[Paragon]";
 		mes "^0000FF" + $@ParagonPath$[.@p] + "^000000. Points to spend: " + .@free + ".";
 		mes "Each point adds the same amount to its node, up to the limit after the slash.";
@@ -283,6 +282,7 @@ function	script	F_ParagonPath	{
 			return;
 		}
 		.@node = .@p * 5 + .@pick;
+		.@free = ParagonLv - callfunc("F_ParagonSpent");
 		if (!.@free) {
 			mes "[Paragon]";
 			mes "You have no points to spend. Each Paragon level gives one.";
@@ -296,26 +296,21 @@ function	script	F_ParagonPath	{
 			continue;
 		}
 		ParagonRank[.@node]++;
-		.@free--;
 		recalculatestat;
 		clear;
 	}
 }
 
-// F_ParagonRespec <spent points>: gives back every point, free the first five times, then for Marks.
+// F_ParagonRespec: gives back every point, free the first five times, then for Marks. The points and the price are
+// checked again once the player confirms, since the portal can change them while this menu is open (webrequests.txt).
 function	script	F_ParagonRespec	{
 	mes "[Paragon]";
-	if (!getarg(0)) {
+	if (!callfunc("F_ParagonSpent")) {
 		mes "You haven't spent any points yet.";
 		next;
 		return;
 	}
-	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
-	if (ParagonWeek != .@week) {
-		ParagonWeek = .@week;
-		ParagonPaid = 0;
-	}
-	.@cost = ParagonResets < 5 ? 0 : 50 + 25 * ParagonPaid;
+	.@cost = callfunc("F_ParagonRespecCost");
 	if (.@cost)
 		mes "Resetting your points costs " + .@cost + " Marks (you have " + #CASHPOINTS + ").";
 	else
@@ -324,21 +319,93 @@ function	script	F_ParagonRespec	{
 	next;
 	if (select("Reset them:Not now") == 2)
 		return;
+	if (!callfunc("F_ParagonSpent") || callfunc("F_ParagonRespecCost") != .@cost) {
+		mes "[Paragon]";
+		mes "Your points or the price changed while this was open, so nothing was reset. Check them and try again.";
+		next;
+		return;
+	}
 	if (#CASHPOINTS < .@cost) {
 		mes "[Paragon]";
 		mes "You don't have enough Marks.";
 		next;
 		return;
 	}
-	if (.@cost) {
-		#CASHPOINTS -= .@cost;
+	callfunc "F_ParagonClear", .@cost;
+	mes "[Paragon]";
+	mes "Your points are back, ready to spend again.";
+	next;
+	return;
+}
+
+// F_ParagonSpent: the points the attached character has spent on the board.
+function	script	F_ParagonSpent	{
+	for (.@i = 0; .@i < 25; .@i++)
+		.@spent += ParagonRank[.@i];
+	return .@spent;
+}
+
+// F_ParagonRespecCost: what resetting the attached character's points costs in Marks now. A new week starts the
+// count of paid resets over.
+function	script	F_ParagonRespecCost	{
+	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
+	if (ParagonWeek != .@week) {
+		ParagonWeek = .@week;
+		ParagonPaid = 0;
+	}
+	return ParagonResets < 5 ? 0 : 50 + 25 * ParagonPaid;
+}
+
+// F_ParagonClear <cost>: takes <cost> Marks and gives back every point.
+function	script	F_ParagonClear	{
+	if (getarg(0)) {
+		#CASHPOINTS -= getarg(0);
 		ParagonPaid++;
 	}
 	ParagonResets++;
 	deletearray ParagonRank;
 	recalculatestat;
-	mes "[Paragon]";
-	mes "Your points are back, ready to spend again.";
-	next;
 	return;
+}
+
+// F_WebParagonSpend "<node>,<points>": the portal's Paragon board (webrequests.txt) spends up to <points> points on
+// <node>, as many as the free points and the node's room allow.
+function	script	F_WebParagonSpend	{
+	if (!callfunc("F_ParagonReady"))
+		return "This character hasn't reached Paragon.";
+	callfunc "F_ParagonSettle";
+	explode .@arg$, getarg(0), ",";
+	.@node = atoi(.@arg$[0]);
+	.@want = atoi(.@arg$[1]);
+	if (.@node < 0 || .@node >= getarraysize($@ParagonMax) || .@want < 1)
+		return "That isn't a node on the board.";
+	.@free = ParagonLv - callfunc("F_ParagonSpent");
+	.@room = $@ParagonMax[.@node] - ParagonRank[.@node];
+	if (!.@free)
+		return "No points to spend. Each Paragon level gives one.";
+	if (!.@room)
+		return "That node is full.";
+	.@add = min(.@want, .@free, .@room);
+	ParagonRank[.@node] += .@add;
+	recalculatestat;
+	@web_ok = 1;
+	return "Spent " + .@add + " point" + (.@add == 1 ? "" : "s") + ": "
+		+ sprintf($@ParagonNode$[.@node], callfunc("F_ParagonValue", .@node, ParagonRank[.@node])) + ".";
+}
+
+// F_WebParagonReset "<cost>": the portal's reset button gives back every point for the <cost> in Marks the page showed,
+// and refuses if the price has changed since.
+function	script	F_WebParagonReset	{
+	if (!callfunc("F_ParagonReady"))
+		return "This character hasn't reached Paragon.";
+	if (!callfunc("F_ParagonSpent"))
+		return "No points to reset.";
+	.@cost = callfunc("F_ParagonRespecCost");
+	if (.@cost != atoi(getarg(0)))
+		return "The reset costs " + .@cost + " Marks now. Check the page and try again.";
+	if (#CASHPOINTS < .@cost)
+		return "Not enough Marks: the reset costs " + .@cost + ".";
+	callfunc "F_ParagonClear", .@cost;
+	@web_ok = 1;
+	return .@cost ? "Points reset for " + .@cost + " Marks." : "Points reset.";
 }

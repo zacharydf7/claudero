@@ -4,7 +4,8 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, Author, OnlineCharacter, ParagonCharacter, Store, VentureRecord, WaystoneRecord,
+  Account, Author, OnlineCharacter, OwnParagonCharacter, ParagonCharacter, Store, VentureRecord, WaystoneRecord,
+  WebRequest,
 } from "./store.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
@@ -243,12 +244,13 @@ export class MariaDbStore implements Store {
   // first: the stored level can lag the XP (paragonLevel in paragon.ts) but never runs ahead of it. `where` picks
   // them, with `values` for its ?s, and `limit` caps how many.
   private async paragonRows(where: string, values: unknown[], limit?: number)
-    : Promise<(ParagonCharacter & { charId: number })[]> {
+    : Promise<(ParagonCharacter & { charId: number; online: boolean })[]> {
     const variable = (alias: string, key: string) =>
       `LEFT JOIN char_reg_num ${alias} ON ${alias}.char_id = c.char_id AND ${alias}.\`key\` = '${key}' `
       + `AND ${alias}.\`index\` = 0 `;
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT c.char_id, c.name, c.class, lv.value AS level, xp.value AS xp, rs.value AS rested, pw.value AS power "
+      "SELECT c.char_id, c.name, c.class, c.online, lv.value AS level, xp.value AS xp, rs.value AS rested, "
+      + "pw.value AS power "
       + "FROM `char` c JOIN login l ON l.account_id = c.account_id "
       + variable("lv", "ParagonLv") + variable("xp", "ParagonXP") + variable("rs", "ParagonRested")
       + variable("pw", "Power") + `WHERE ${where} `
@@ -256,7 +258,8 @@ export class MariaDbStore implements Store {
       + (limit === undefined ? "" : " LIMIT ?"),
       limit === undefined ? values : [...values, limit]);
     return rows.map((row) => ({
-      charId: row.char_id, name: row.name, classId: row.class, level: Number(row.level ?? 0), xp: Number(row.xp ?? 0),
+      charId: row.char_id, online: row.online === 1, name: row.name, classId: row.class, level: Number(row.level ?? 0),
+      xp: Number(row.xp ?? 0),
       rested: Number(row.rested ?? 0), power: row.power === null ? null : Number(row.power), ranks: [],
     }));
   }
@@ -264,20 +267,48 @@ export class MariaDbStore implements Store {
   async paragonLadder(limit: number, minXp: number): Promise<ParagonCharacter[]> {
     const rows = await this.paragonRows("xp.value >= ? AND l.sex <> 'S' AND l.group_id < ?", [minXp, GM_GROUP],
       limit);
-    return rows.map(({ charId: _, ...character }) => character);
+    return rows.map(({ charId: _, online: __, ...character }) => character);
   }
 
-  async accountParagon(accountId: number): Promise<ParagonCharacter[]> {
+  async accountParagon(accountId: number): Promise<OwnParagonCharacter[]> {
     // Paragon XP banks from the moment a character reaches Paragon, so level 0 counts once there's some.
     const rows = await this.paragonRows("c.account_id = ? AND (lv.value > 0 OR xp.value > 0)", [accountId]);
     if (!rows.length) return [];
-    const [ranks] = await this.pool.query<RowDataPacket[]>(
-      "SELECT char_id, `index`, value FROM char_reg_num WHERE `key` = 'ParagonRank' AND char_id IN (?)",
+    const [variables] = await this.pool.query<RowDataPacket[]>(
+      "SELECT char_id, `key`, `index`, value FROM char_reg_num "
+      + "WHERE `key` IN ('ParagonRank', 'ParagonResets', 'ParagonPaid', 'ParagonWeek') AND char_id IN (?)",
       [rows.map((row) => row.charId)]);
-    return rows.map(({ charId, ...character }) => {
-      for (const rank of ranks.filter((r) => r.char_id === charId)) character.ranks[rank.index] = Number(rank.value);
+    return rows.map((row) => {
+      const character: OwnParagonCharacter = { ...row, resets: 0, paid: 0, week: 0 };
+      for (const v of variables.filter((v) => v.char_id === row.charId)) {
+        if (v.key === "ParagonRank") character.ranks[v.index] = Number(v.value);
+        else if (v.key === "ParagonResets") character.resets = Number(v.value);
+        else if (v.key === "ParagonPaid") character.paid = Number(v.value);
+        else character.week = Number(v.value);
+      }
       return character;
     });
+  }
+
+  async accountMarks(accountId: number): Promise<number> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT value FROM acc_reg_num WHERE account_id = ? AND `key` = '#CASHPOINTS' AND `index` = 0", [accountId]);
+    return rows[0] ? Number(rows[0].value) : 0;
+  }
+
+  // npc/custom/webrequests.txt creates web_request and applies its rows.
+  async addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string): Promise<void> {
+    await this.pool.query("INSERT INTO web_request (account_id, char_id, kind, arg) VALUES (?, ?, ?, ?)",
+      [accountId, charId, kind, arg]);
+  }
+
+  async webRequests(accountId: number, limit: number): Promise<WebRequest[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT id, char_id, kind, arg, created, state, message, done FROM web_request WHERE account_id = ? "
+      + "ORDER BY id DESC LIMIT ?", [accountId, limit]);
+    const states = ["pending", "done", "refused"] as const;
+    return rows.map((row) => ({ id: row.id, charId: row.char_id, kind: row.kind, arg: row.arg, createdAt: row.created,
+      state: states[row.state] ?? "refused", message: row.message, doneAt: row.done }));
   }
 
   async accountVentures(accountId: number): Promise<VentureRecord[]> {

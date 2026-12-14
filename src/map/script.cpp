@@ -24987,6 +24987,17 @@ BUILDIN_FUNC(recalculatestat) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#104): saves the attached character now, as an autosave does, so the portal reads a change at once.
+BUILDIN_FUNC(savechar) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	chrif_save(sd, CSAVE_INVENTORY|CSAVE_CART);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 BUILDIN_FUNC(hateffect){
 #if PACKETVER_MAIN_NUM >= 20150507 || PACKETVER_RE_NUM >= 20150429 || defined(PACKETVER_ZERO)
 	block_list* bl;
@@ -28760,6 +28771,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(adopt,"vv"),
 	BUILDIN_DEF(getexp2,"ii?"),
 	BUILDIN_DEF(recalculatestat,""),
+	BUILDIN_DEF(savechar,""),
 	BUILDIN_DEF(hateffect,"ii?"),
 	BUILDIN_DEF(has_hateffect, "i?"),
 	BUILDIN_DEF(getrandomoptinfo, "i"),

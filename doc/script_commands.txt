@@ -4991,6 +4991,14 @@ This command will force a stat recalculation for the attached player.
 
 ---------------------------------------
 
+*savechar;
+
+Custom: saves the attached character to the database now, the way an autosave does: its status, variables, inventory
+and cart. Scripts that change a character for the portal (npc/custom/webrequests.txt) call it so the portal shows the
+change at once.
+
+---------------------------------------
+
 *needed_status_point(<type>,<val>{,<char id>});
 
 Returns the number of stat points needed to change the specified stat <type> by <val>.

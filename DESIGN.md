@@ -1259,6 +1259,10 @@ in depth; a few starting points:
   every point adds a fixed step, spent with @paragon. Time offline banks rested XP that doubles Paragon XP from
   kills, a character below half the account's best Paragon level gets 50% more, and each level pays 1,000 Legacy XP.
   Resetting the points is free five times, then costs Marks.
+- The portal's Paragon page (#104) shows each character's board as a tree and spends and resets points too. The
+  portal can't change a character the map server holds, so it adds a row to web_request, and
+  npc/custom/webrequests.txt applies it within seconds (or at the character's next login), checks it as @paragon
+  would, and saves the character with savechar so the page shows the change at once.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
   dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier

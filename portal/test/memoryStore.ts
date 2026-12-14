@@ -2,7 +2,7 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, Author, OnlineCharacter, ParagonCharacter, Store, VentureRecord, WaystoneRecord,
+  Account, Author, OnlineCharacter, OwnParagonCharacter, Store, VentureRecord, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 
 /** An in-memory Store for tests. */
@@ -13,7 +13,11 @@ export class MemoryStore implements Store {
   files: (Attachment & { issueId: number; data: Uint8Array })[] = [];
   online: OnlineCharacter[] = [];
   /** Players' characters at Paragon, each with its account. */
-  paragon: (ParagonCharacter & { accountId: number })[] = [];
+  paragon: (OwnParagonCharacter & { accountId: number })[] = [];
+  /** Accounts' Marks, by account id. */
+  marks = new Map<number, number>();
+  /** Every web request, each with its account, oldest first. */
+  requests: (WebRequest & { accountId: number })[] = [];
   /** The players' Waystone records, in any order. */
   waystones: WaystoneRecord[] = [];
   /** Accounts' Venture records, in any order. */
@@ -118,6 +122,20 @@ export class MemoryStore implements Store {
 
   async accountParagon(accountId: number) {
     return this.byParagon().filter((c) => c.accountId === accountId).map(({ accountId: _, ...character }) => character);
+  }
+
+  async accountMarks(accountId: number) {
+    return this.marks.get(accountId) ?? 0;
+  }
+
+  async addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string) {
+    this.requests.push({ id: this.requests.length + 1, accountId, charId, kind, arg, createdAt: this.tick(),
+      state: "pending", message: "", doneAt: null });
+  }
+
+  async webRequests(accountId: number, limit: number) {
+    return this.requests.filter((r) => r.accountId === accountId).reverse().slice(0, limit)
+      .map(({ accountId: _, ...request }) => request);
   }
 
   async accountVentures(accountId: number) {

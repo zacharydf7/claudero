@@ -8,6 +8,7 @@ import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import type { HuntData } from "../src/hunt.ts";
 import type { ParagonData } from "../src/paragon.ts";
+import type { OwnParagonCharacter } from "../src/store.ts";
 import { updatesReader } from "../src/updates.ts";
 import { MemoryStore } from "./memoryStore.ts";
 
@@ -49,6 +50,13 @@ const PARAGON: ParagonData = {
     { text: "Damage against every size +%d%", step: 1, max: 2 }, { text: "Critical damage +%d%", step: 1, max: 10 },
     { text: "ATK +%d%", step: 1, max: 2 }],
 };
+
+let nextCharId = 150000;
+/** A character at Paragon for the store, offline and never reset unless `fields` says otherwise. */
+function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "resets" | "paid" | "week">
+  & Partial<OwnParagonCharacter> & { accountId: number }) {
+  return { charId: nextCharId++, online: false, resets: 0, paid: 0, week: 0, ...fields };
+}
 
 function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
   const store = new MemoryStore();
@@ -465,10 +473,10 @@ test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async 
   // Levels 12, 16 and 30 start at 198, 296 and 765 XP, and level 1 at 11. "Unsettled" has the XP for level 16 but
   // no kill since, so the game still stores level 0.
   store.paragon = [
-    { accountId: 1, name: "Second", classId: 4010, level: 12, xp: 200, rested: 0, power: null, ranks: [] },
-    { accountId: 2, name: "Top<Dog>", classId: 4008, level: 30, xp: 800, rested: 0, power: 2400, ranks: [] },
-    { accountId: 3, name: "Unsettled", classId: 4012, level: 0, xp: 300, rested: 0, power: null, ranks: [] },
-    { accountId: 4, name: "Newcomer", classId: 4011, level: 0, xp: 5, rested: 0, power: null, ranks: [] },
+    atParagon({ accountId: 1, name: "Second", classId: 4010, level: 12, xp: 200, rested: 0, power: null, ranks: [] }),
+    atParagon({ accountId: 2, name: "Top<Dog>", classId: 4008, level: 30, xp: 800, rested: 0, power: 2400, ranks: [] }),
+    atParagon({ accountId: 3, name: "Unsettled", classId: 4012, level: 0, xp: 300, rested: 0, power: null, ranks: [] }),
+    atParagon({ accountId: 4, name: "Newcomer", classId: 4011, level: 0, xp: 5, rested: 0, power: null, ranks: [] }),
   ];
   store.waystones = [{ name: "Climber", classId: 4012, bestTier: 3, guardianKills: 0 },
     { name: "Slayer", classId: 4011, bestTier: 5, guardianKills: 3 },
@@ -495,19 +503,25 @@ test("paragon_ShouldShowYourCharactersXpAndBoard_WhenSignedIn", async () => {
   const you = store.accounts[0].accountId;
   // Level 3 starts at 36 XP and level 4 costs 14 more.
   store.paragon = [
-    { accountId: you, name: "Mine", classId: 4008, level: 3, xp: 43, rested: 120, power: 2100, ranks: [1, 1] },
-    { accountId: you, name: "Capped", classId: 4010, level: 50, xp: 1900, rested: 0, power: null, ranks: [] },
-    { accountId: you + 1, name: "Theirs", classId: 4010, level: 9, xp: 0, rested: 0, power: null, ranks: [] },
+    atParagon({ accountId: you, name: "Mine", classId: 4008, level: 3, xp: 43, rested: 120, power: 2100,
+      ranks: [1, 1], charId: 7 }),
+    atParagon({ accountId: you, name: "Capped", classId: 4010, level: 50, xp: 1900, rested: 0, power: null,
+      ranks: [] }),
+    atParagon({ accountId: you + 1, name: "Theirs", classId: 4010, level: 9, xp: 0, rested: 0, power: null,
+      ranks: [] }),
   ];
   const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /<h2>Mine<\/h2>\s*<p class="muted">Lord Knight, Paragon level 3 of 50, power 2100<\/p>/);
-  assert.match(body, /Paragon XP toward level 4: 7 of 14 \(50%\)\./);
-  assert.match(body, /Rested: the next 120 Paragon XP from kills counts double\./);
-  assert.match(body, /Points spent: 2 of 3 \(1 to spend with @paragon\)\./);
-  assert.match(body, /<li>STR \+1\s+\(1 of 1 point\)<\/li>/);
-  assert.match(body, /<li>ATK \+1\s+\(1 of 20 points\)<\/li>/);
+  assert.match(body, /Mine<\/h2>\s*<span class="muted">Lord Knight, Paragon level 3 of 50, power 2100</);
+  assert.match(body, /Paragon XP toward level 4: 7 of 14\s+\(50%\)\. Rested: the next 120 Paragon XP from kills/);
+  assert.match(body, /<strong>1<\/strong> point to spend, 2 of 3 spent\./);
+  assert.match(body, /<div>STR \+1<\/div>\s*<div class="muted">1 \/ 1<\/div>/);
+  assert.match(body, /<div>ATK \+1<\/div>\s*<div class="muted">1 \/ 20<\/div>/);
+  assert.match(body, /<div>Damage against every size \+1% per point<\/div>\s*<div class="muted">0 \/ 2<\/div>/);
+  // One free point: a +1 button on each node with room, none on the full STR node.
+  assert.equal(body.match(/action="\/paragon\/7\/spend"/g)?.length, 4);
+  assert.doesNotMatch(body, /paragon\/7\/spend">\s*<input type="hidden" name="node" value="0"/);
   // Level 50 starts at 1775 XP.
-  assert.match(body, /At the level cap\. Paragon XP keeps banking for when the cap rises: 125 so far\./);
+  assert.match(body, /At the level cap\. Paragon XP keeps banking for when the cap rises: 125 so\s+far\./);
   assert.doesNotMatch(body, /Theirs/);
 });
 
@@ -516,16 +530,109 @@ test("paragon_ShouldShowTheLevelItsXpReached_WhenGivenUnsettledXp", async () => 
   const you = store.accounts[0].accountId;
   // Level 1 takes 11 XP and level 2 starts at 23; the game raises the stored level only on a kill or @paragon.
   store.paragon = [
-    { accountId: you, name: "Fresh", classId: 4008, level: 0, xp: 5, rested: 0, power: null, ranks: [] },
-    { accountId: you, name: "Quester", classId: 4010, level: 0, xp: 30, rested: 0, power: null, ranks: [] },
+    atParagon({ accountId: you, name: "Fresh", classId: 4008, level: 0, xp: 5, rested: 0, power: null, ranks: [] }),
+    atParagon({ accountId: you, name: "Quester", classId: 4010, level: 0, xp: 30, rested: 0, power: null,
+      ranks: [], charId: 8 }),
   ];
   const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /<h2>Fresh<\/h2>\s*<p class="muted">Lord Knight, Paragon level 0 of 50<\/p>/);
-  assert.match(body, /Paragon XP toward level 1: 5 of 11 \(45%\)\./);
-  assert.match(body, /High Wizard, Paragon level 2 of 50<\/p>/);
-  assert.match(body, /Paragon XP toward level 3: 7 of 13 \(53%\)\./);
-  assert.match(body, /Points spent: 0 of 2 \(2 to spend with @paragon\)\./);
-  assert.equal(body.match(/Points spent/g)?.length, 1);
+  assert.match(body, /Fresh<\/h2>\s*<span class="muted">Lord Knight, Paragon level 0 of 50</);
+  assert.match(body, /Paragon XP toward level 1: 5 of 11\s+\(45%\)\./);
+  assert.match(body, /High Wizard, Paragon level 2 of 50</);
+  assert.match(body, /Paragon XP toward level 3: 7 of 13\s+\(53%\)\./);
+  assert.match(body, /<strong>2<\/strong> points to spend, 0 of 2 spent\./);
+  assert.match(body, /<input type="hidden" name="node" value="1"><input type="hidden" name="points" value="2">/);
+  assert.doesNotMatch(body, /Reset/);
+});
+
+test("paragonSpend_ShouldQueueRequestAndReloadUntilApplied_WhenGivenOwnOnlineCharacter", async () => {
+  const { get, post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [atParagon({ accountId: you, name: "Mine", classId: 4008, level: 3, xp: 43, rested: 0,
+    power: null, ranks: [], charId: 7, online: true })];
+  const cookie = await signIn();
+
+  const response = await post("/paragon/7/spend", { node: "1", points: "2" }, cookie);
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/paragon#c7");
+  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
+    [[you, 7, "ParagonSpend", "1,2"]]);
+  const waiting = await (await get("/paragon", cookie)).text();
+  assert.match(waiting, /<meta http-equiv="refresh" content="3">/);
+  assert.match(waiting, /Sent: the game applies it in a few seconds\./);
+
+  // The page reloads a few seconds more while the game saves the character, then stops.
+  Object.assign(store.requests[0], { state: "done", message: "Spent 2 points: ATK +2.", doneAt: new Date() });
+  const applied = await (await get("/paragon", cookie)).text();
+  assert.match(applied, /<li class="notice">Spent 2 points: ATK \+2\./);
+  assert.match(applied, /<meta http-equiv="refresh" content="3">/);
+  store.requests[0].doneAt = new Date(Date.now() - 10_000);
+  assert.doesNotMatch(await (await get("/paragon", cookie)).text(), /http-equiv="refresh"/);
+});
+
+test("paragonSpend_ShouldWaitForLoginWithoutReloading_WhenGivenOfflineCharacter", async () => {
+  const { get, post, signIn, store } = setup();
+  store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Resting", classId: 4008, level: 3,
+    xp: 43, rested: 0, power: null, ranks: [], charId: 7 })];
+  const cookie = await signIn();
+  await post("/paragon/7/spend", { node: "1", points: "1" }, cookie);
+  const body = await (await get("/paragon", cookie)).text();
+  assert.match(body, /Sent: the game applies\s+it when Resting logs in\./);
+  assert.doesNotMatch(body, /http-equiv="refresh"/);
+});
+
+test("paragonSpend_ShouldRefuse_WhenGivenAnotherAccountsCharacterOrNoNode", async () => {
+  const { post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [
+    atParagon({ accountId: you, name: "Mine", classId: 4008, level: 3, xp: 43, rested: 0, power: null, ranks: [],
+      charId: 7 }),
+    atParagon({ accountId: you + 1, name: "Theirs", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [], charId: 9 }),
+  ];
+  const cookie = await signIn();
+  assert.equal((await post("/paragon/9/spend", { node: "1", points: "1" }, cookie)).status, 404);
+  for (const form of [{ node: "5", points: "1" }, { node: "1", points: "0" }, { node: "1", points: "21" },
+    { node: "-1", points: "1" }, { node: "one", points: "1" }]) {
+    const response = await post("/paragon/7/spend", form, cookie);
+    assert.equal(response.status, 400);
+    assert.match(await response.text(), /That isn&#39;t a node on the board\./);
+  }
+  assert.equal(store.requests.length, 0);
+});
+
+test("paragonSpend_ShouldRefuse_WhenFiveRequestsAreWaiting", async () => {
+  const { post, signIn, store } = setup();
+  store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Eager", classId: 4008, level: 30,
+    xp: 800, rested: 0, power: null, ranks: [], charId: 7 })];
+  const cookie = await signIn();
+  for (let i = 0; i < 5; i++) {
+    assert.equal((await post("/paragon/7/spend", { node: "1", points: "1" }, cookie)).status, 302);
+  }
+  const response = await post("/paragon/7/spend", { node: "1", points: "1" }, cookie);
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /Eager has 5 changes waiting for the game\. Try again once they&#39;re applied\./);
+  assert.equal(store.requests.length, 5);
+});
+
+test("paragonReset_ShouldShowTheCostAndSendIt_WhenGivenSpentPoints", async () => {
+  const { get, post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  const week = Math.floor((Date.now() / 1000 + 3 * 86400) / 604800);
+  store.paragon = [
+    atParagon({ accountId: you, name: "Paying", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [1, 1], charId: 7, resets: 5, paid: 1, week }),
+    atParagon({ accountId: you, name: "Thrifty", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [1], charId: 8, resets: 3 }),
+  ];
+  store.marks.set(you, 60);
+  const cookie = await signIn();
+  const body = await (await get("/paragon", cookie)).text();
+  assert.match(body, /Resetting gives back every point for 75 Marks\. You have 60\./);
+  assert.match(body, /name="cost" value="75">\s*<button type="submit" disabled>Reset Paying's points/);
+  assert.match(body, /It&#39;s free 2 more\s+times, then it costs Marks\./);
+
+  assert.equal((await post("/paragon/8/reset", { cost: "0" }, cookie)).status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[8, "ParagonReset", "0"]]);
 });
 
 test("paragon_ShouldSayNoneYet_WhenGivenNoParagonCharacters", async () => {

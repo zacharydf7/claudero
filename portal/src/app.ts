@@ -13,7 +13,7 @@ import { searchHunt, type HuntData } from "./hunt.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import type { Probe, ServerState } from "./probe.ts";
-import type { Account, Store } from "./store.ts";
+import type { Account, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, adventuresPage, boardPage, downloadPage, homePage, huntPage, issuePage, layout, loginPage, messagePage,
@@ -54,6 +54,14 @@ const SESSION_COOKIE = "session";
 const PROBE_SECONDS = 15;
 /** The most characters and accounts each list on the records page shows. */
 const RECORDS_SHOWN = 50;
+/** The latest web requests the Paragon page reads, for all the account's characters together. */
+const REQUESTS_READ = 30;
+/** A character can have this many requests waiting for the game at once. */
+const MAX_PENDING = 5;
+/** How often a page with a request waiting for the game reloads, in seconds. */
+const PENDING_REFRESH_SECONDS = 3;
+/** The game saves a character just after it marks a request done, so the page reloads this long after. */
+const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const { store, probe, listDownloads, readUpdates, hunt, adventures, paragon, serverName, secret } = options;
@@ -61,8 +69,9 @@ export function createApp(options: AppOptions): Hono<Env> {
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
 
-  const page = (c: Context<Env>, title: string, content: unknown, status: 200 | 400 | 404 | 413 | 429 = 200) =>
-    c.html(layout(serverName, title, c.get("account")?.userid ?? null, content, c.req.path), status);
+  const page = (c: Context<Env>, title: string, content: unknown, status: 200 | 400 | 404 | 413 | 429 = 200,
+    refreshSeconds = 0) =>
+    c.html(layout(serverName, title, c.get("account")?.userid ?? null, content, c.req.path, refreshSeconds), status);
 
   // Caddy is the only client of this app and sets X-Forwarded-For to the real client address.
   const clientAddress = (c: Context) => c.req.header("x-forwarded-for")?.split(",")[0].trim() || "local";
@@ -161,8 +170,53 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, "Records", recordsPage(ladder, waystones, paragon));
   });
 
-  app.get("/paragon", async (c) =>
-    page(c, "Paragon", paragonPage(await store.accountParagon(me(c).accountId), paragon)));
+  // The Paragon page, after a refused request with its `error`. It reloads while an online character has a request
+  // waiting or one just done, so the board shows the change once the game applies and saves it.
+  const showParagon = async (c: Context<Env>, error: string | null = null) => {
+    const { accountId } = me(c);
+    const [characters, requests, marks] = await Promise.all([store.accountParagon(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId)]);
+    const settling = (r: WebRequest) => r.state === "pending"
+      || (r.doneAt !== null && now() - r.doneAt.getTime() / 1000 < SAVING_SECONDS);
+    const waiting = requests.some((r) => settling(r) && characters.some((ch) => ch.online && ch.charId === r.charId));
+    return page(c, "Paragon", paragonPage(characters, paragon, requests, marks, now(), error), error ? 400 : 200,
+      waiting ? PENDING_REFRESH_SECONDS : 0);
+  };
+
+  app.get("/paragon", (c) => showParagon(c));
+
+  // A button on a character's board: the request goes to the game, which checks it again and applies it.
+  const sendParagon = async (c: Context<Env>, kind: WebRequest["kind"],
+    arg: (form: Record<string, unknown>) => string | null, invalid: string) => {
+    const { accountId } = me(c);
+    const charId = Number(c.req.param("char"));
+    const character = (await store.accountParagon(accountId)).find((ch) => ch.charId === charId);
+    if (!character) return notFound(c);
+    const value = arg(await c.req.parseBody());
+    if (value === null) return showParagon(c, invalid);
+    const pending = (await store.webRequests(accountId, REQUESTS_READ))
+      .filter((r) => r.charId === charId && r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showParagon(c,
+        `${character.name} has ${pending} changes waiting for the game. Try again once they're applied.`);
+    }
+    await store.addWebRequest(accountId, charId, kind, value);
+    return c.redirect(`/paragon#c${charId}`);
+  };
+
+  const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
+
+  app.post("/paragon/:char/spend", (c) => sendParagon(c, "ParagonSpend", (form) => {
+    const node = wholeNumber(form.node);
+    const points = wholeNumber(form.points);
+    return node === null || points === null || node >= paragon.nodes.length || points < 1
+      || points > paragon.nodes[node].max ? null : `${node},${points}`;
+  }, "That isn't a node on the board."));
+
+  app.post("/paragon/:char/reset", (c) => sendParagon(c, "ParagonReset", (form) => {
+    const cost = wholeNumber(form.cost);
+    return cost === null ? null : String(cost);
+  }, "That reset isn't valid. Reload the page and try again."));
 
   app.get("/board", async (c) =>
     page(c, "Board", boardPage(await store.listIssues(), c.req.query("closed") === "1")));

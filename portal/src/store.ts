@@ -38,6 +38,30 @@ export interface ParagonCharacter {
   ranks: number[];
 }
 
+/** One of the signed-in account's own characters at Paragon, with what its board's buttons need. */
+export interface OwnParagonCharacter extends ParagonCharacter {
+  charId: number;
+  online: boolean;
+  /** Resets so far (ParagonResets), and paid resets (ParagonPaid) in the week ParagonWeek. */
+  resets: number;
+  paid: number;
+  week: number;
+}
+
+/** A change asked for on the portal, which the game applies within seconds (npc/custom/webrequests.txt). */
+export interface WebRequest {
+  id: number;
+  charId: number;
+  kind: "ParagonSpend" | "ParagonReset";
+  arg: string;
+  createdAt: Date;
+  state: "pending" | "done" | "refused";
+  /** What the game said when it applied or refused it. */
+  message: string;
+  /** When the game applied or refused it; null while it's pending. */
+  doneAt: Date | null;
+}
+
 /** An account's Waystone records (npc/custom/waystones.txt), under the name of its highest-Paragon character. */
 export interface WaystoneRecord {
   name: string;
@@ -79,7 +103,12 @@ export interface Store {
   /** The players' characters with at least `minXp` Paragon XP, most first, at most `limit`; ranks are left empty. */
   paragonLadder(limit: number, minXp: number): Promise<ParagonCharacter[]>;
   /** The account's characters at Paragon (a level or some Paragon XP), most Paragon XP first. */
-  accountParagon(accountId: number): Promise<ParagonCharacter[]>;
+  accountParagon(accountId: number): Promise<OwnParagonCharacter[]>;
+  /** The account's Marks (#CASHPOINTS). */
+  accountMarks(accountId: number): Promise<number>;
+  addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string): Promise<void>;
+  /** The account's latest requests, newest first, at most `limit`. */
+  webRequests(accountId: number, limit: number): Promise<WebRequest[]>;
   /** The players' accounts that have cleared a Waystone, best tier first, then most guardian kills, at most `limit`. */
   waystoneRecords(limit: number): Promise<WaystoneRecord[]>;
   /** The account's records in each Venture it has any in, by Venture number. */
