@@ -360,13 +360,8 @@ function	script	F_VenOffer	{
 		if (.@empbest)
 			mes "^777777(Your account's best Empowered clear here: Tier " + .@empbest + ".)^000000";
 		next;
-		.@top = min(#WayBest + 1, 5);
-		.@menu$ = "";
-		for (.@t = 1; .@t <= .@top; .@t++)
-			.@menu$ += "Tier " + .@t + " - monsters at level " + callfunc("F_WayLevel", .@t) + ", power " +
-				callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
-		.@tier = select(.@menu$ + "Never mind");
-		if (.@tier > .@top)
+		.@tier = callfunc("F_WayTierMenu");
+		if (!.@tier)
 			close;
 	}
 	// Whoever opens the run sets its difficulty. Once someone is inside, or it has begun, it keeps it.

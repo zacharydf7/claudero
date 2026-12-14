@@ -182,6 +182,15 @@ CLONES += [
     ("a4_mines", "ein_dun01", "The Forgotten Mines", None),
 ]
 
+# The Labyrinth's floors (npc/custom/labyrinth.txt, deploy/labyrinth.py): instance copies of three act areas, whose
+# monsters they take, last for the same reason.
+LABYRINTH = [
+    ("lab_f1", "um_dun01", "The Labyrinth F1", "a3_root01"),
+    ("lab_f2", "ve_fild02", "The Labyrinth F2", "a2_fild05"),
+    ("lab_f3", "gefenia04", "The Labyrinth F3", "a4_dun04"),
+]
+CLONES += [(name, source, shown, None) for name, source, shown, _ in LABYRINTH]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

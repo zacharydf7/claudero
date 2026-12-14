@@ -1868,4 +1868,7 @@ ws_ship.rsw#bgm\\17.mp3#
 ws_geffen.rsw#bgm\\21.mp3#
 a1_feast.rsw#bgm\\14.mp3#
 a4_mines.rsw#bgm\\88.mp3#
+lab_f1.rsw#bgm\\69.mp3#
+lab_f2.rsw#bgm\\105.mp3#
+lab_f3.rsw#bgm\\44.mp3#
 // --- End of custom maps ---

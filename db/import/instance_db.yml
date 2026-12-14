@@ -200,3 +200,16 @@ Body:
       Map: a4_mines
       X: 102
       Y: 43
+  # --- The Labyrinth, written by deploy/labyrinth.py ---
+  - Id: 132
+    Name: The Labyrinth
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: lab_f1
+      X: 151
+      Y: 150
+    AdditionalMaps:
+      lab_f2: true
+      lab_f3: true
+  # --- End of the Labyrinth ---

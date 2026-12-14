@@ -864,7 +864,8 @@ OnWraithBlink:
 // End of skill uniques' labels.
 
 OnInit:
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470;
+	// The Labyrinth's Favors (labyrinth.txt) use 9105, 9108 and 9110, which aren't items.
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 9105, 9108, 9110;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 5 10 22 10 20 1 150 300";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 5 10";
@@ -1400,7 +1401,7 @@ function	script	F_UniqueCharge	{
 
 // F_UniqueSummon "<list>", <max>, <monster>, <milliseconds>: summons the monster to fight for the attached player for
 // <milliseconds>, unless <max> of the ones listed in the player array variable <list> are still alive. Summons never
-// pick up loot, since whatever they held would be lost when they vanish.
+// pick up loot, since whatever they held would be lost when they vanish. Returns the summon's game ID, or 0 if none.
 function	script	F_UniqueSummon	{
 	.@list$ = getarg(0);
 	for (.@i = 0; .@i < getarraysize(getd(.@list$)); .@i++) {
@@ -1416,8 +1417,9 @@ function	script	F_UniqueSummon	{
 		getunitdata .@gid, .@data;
 		setunitdata .@gid, UMOB_MODE, .@data[UMOB_MODE] & ~MD_LOOTER;
 		setd .@list$ + "[" + getarraysize(.@alive) + "]", .@gid;
+		return .@gid;
 	}
-	return;
+	return 0;
 }
 
 // F_UniqueAllies <range>, <char ids>{, <game ids>}: fills the arrays with the living attached player and party members

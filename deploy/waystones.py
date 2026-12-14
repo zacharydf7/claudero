@@ -69,9 +69,37 @@ def walkable(cells, xs, ys, x, y):
     return 0 <= x < xs and 0 <= y < ys and cells[x + y * xs] == 0
 
 
-def open_ground(cells, xs, ys, x, y):
-    """Whether the cell and the eight around it can be walked on, so an NPC or a pack fits there."""
-    return all(walkable(cells, xs, ys, x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1))
+def open_ground(cells, xs, ys, x, y, r=1):
+    """Whether every cell within <r> of the cell can be walked on: with the default, the cell and the eight around
+    it, so an NPC or a pack fits there."""
+    return all(walkable(cells, xs, ys, x + i, y + j) for i in range(-r, r + 1) for j in range(-r, r + 1))
+
+
+def area_monsters(mobs, here, plants):
+    """An area's pack monsters and its boss, from its spawns <here> ((monster, count) pairs). The pack monsters are
+    its regular ones (not bosses, spawned in groups, at least REGULAR in all), plants only when <plants> is true, most
+    common first and at most six. The boss is an MVP, else the area's own boss (a monster that spawns alone), else
+    the strongest monster there."""
+    regular, total = {}, {}
+    for mob, count in here:
+        total[mob] = total.get(mob, 0) + count
+        if count > 1 and not strength(mobs[mob])[0] and (plants or mobs[mob].get('Race') != 'Plant'):
+            regular[mob] = regular.get(mob, 0) + count
+    pool = sorted((m for m in regular if regular[m] >= REGULAR), key=lambda m: -regular[m])[:6]
+    boss = max(total, key=lambda m: (strength(mobs[m])[0], total[m] == 1, *strength(mobs[m])[1:]))
+    return pool, boss
+
+
+def write_block(path, begin, end, lines):
+    """Puts <lines> between the marker lines <begin> and <end> in the file, in place of what was there, or adds them
+    all at its end the first time."""
+    text = path.read_text(encoding='utf-8')
+    block = '\n'.join([begin, *lines, end])
+    if begin in text:
+        text = re.sub(re.escape(begin) + r'.*?' + re.escape(end), lambda _: block, text, flags=re.S)
+    else:
+        text = text.rstrip('\n') + '\n' + block + '\n'
+    path.write_text(text, encoding='utf-8', newline='\n')
 
 
 def steps_from(cells, xs, ys, start):
@@ -163,18 +191,8 @@ def main():
     setup, places, instances = [], [], []
     names, shown = [], []
     for index, (name, source, title, area) in enumerate(WAYSTONES, 1):
-        here = found[area or source]
-        regular = {}
-        for mob, count in here:
-            if count > 1 and not strength(mobs[mob])[0] and mobs[mob].get('Race') != 'Plant':
-                regular[mob] = regular.get(mob, 0) + count
-        pool = sorted((m for m in regular if regular[m] >= REGULAR), key=lambda m: -regular[m])[:6]
+        pool, boss = area_monsters(mobs, found[area or source], False)
         assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {area or source}'
-        # The boss: an MVP, else the area's own boss (a monster that spawns alone), else the strongest monster there.
-        total = {}
-        for mob, count in here:
-            total[mob] = total.get(mob, 0) + count
-        boss = max(total, key=lambda m: (strength(mobs[m])[0], total[m] == 1, *strength(mobs[m])[1:]))
 
         xs, ys, packed = cache[source]
         cells = zlib.decompress(packed)
@@ -253,13 +271,7 @@ def main():
         *places,
         '']), encoding='utf-8', newline='\n')
 
-    text = INSTANCE_DB.read_text(encoding='utf-8')
-    block = '\n'.join([INSTANCE_BEGIN, *instances, INSTANCE_END])
-    if INSTANCE_BEGIN in text:
-        text = re.sub(re.escape(INSTANCE_BEGIN) + r'.*?' + re.escape(INSTANCE_END), lambda _: block, text, flags=re.S)
-    else:
-        text = text.rstrip('\n') + '\n' + block + '\n'
-    INSTANCE_DB.write_text(text, encoding='utf-8', newline='\n')
+    write_block(INSTANCE_DB, INSTANCE_BEGIN, INSTANCE_END, instances)
 
     assert len(WAYSTONES) <= len(MAP_OPTIONS), 'more Waystone maps than map options'
     table = NAME_TABLE.read_bytes()

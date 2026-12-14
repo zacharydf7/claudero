@@ -1721,4 +1721,7 @@ ws_ship.rsw#Waystone: Sunken Ship#
 ws_geffen.rsw#Waystone: Geffen Dungeon#
 a1_feast.rsw#Mossbrook#
 a4_mines.rsw#The Forgotten Mines#
+lab_f1.rsw#The Labyrinth F1#
+lab_f2.rsw#The Labyrinth F2#
+lab_f3.rsw#The Labyrinth F3#
 // --- End of custom maps ---

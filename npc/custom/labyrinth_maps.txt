@@ -1,0 +1,83 @@
+//===== The Labyrinth's floors ================================
+//= Written by deploy/labyrinth.py: the Labyrinth's floors (npc/custom/labyrinth.txt), with their monsters,
+//= bosses and places. Don't edit it; rerun the script.
+//============================================================
+
+// F_LabFloor <floor>: the floor's run variables. Its places are indexed 0 for the start, 1 to 4 for the
+// rooms and 5 for the boss's room, and its doors three to a place.
+function	script	F_LabFloor	{
+	deletearray 'Mobs;	// floors have different numbers of monsters
+	switch (getarg(0)) {
+	case 1:	// The Labyrinth F1 (a3_root01)
+		'Map$ = "lab_f1";
+		setarray 'Mobs, 31262, 31263, 31264, 31265;
+		'BossId = 31270;	// Elder Rootworm
+		setarray 'RoomX, 151, 274, 276, 165, 171, 40;
+		setarray 'RoomY, 150, 244, 73, 47, 236, 31;
+		setarray 'DoorX, 149, 151, 155, 270, 274, 278, 272, 276, 280, 161, 165, 169, 167, 171, 175, 36, 40, 44;
+		setarray 'DoorY, 155, 155, 154, 248, 249, 248, 77, 78, 77, 51, 52, 51, 240, 240, 240, 35, 36, 35;
+		setarray 'FeatX, 151, 274, 276, 165, 171, 40;
+		setarray 'FeatY, 147, 241, 70, 44, 233, 28;
+		break;
+	case 2:	// The Labyrinth F2 (a2_fild05)
+		'Map$ = "lab_f2";
+		setarray 'Mobs, 31231, 31232, 31233, 31235, 31236, 31234;
+		'BossId = 31241;	// Pharaoh's Shade
+		setarray 'RoomX, 200, 64, 336, 179, 58, 26;
+		setarray 'RoomY, 200, 10, 364, 356, 245, 390;
+		setarray 'DoorX, 196, 200, 204, 60, 64, 68, 332, 336, 340, 175, 179, 183, 54, 58, 62, 22, 26, 30;
+		setarray 'DoorY, 204, 205, 204, 14, 15, 14, 368, 368, 368, 360, 361, 360, 249, 250, 249, 394, 394, 394;
+		setarray 'FeatX, 200, 64, 336, 179, 58, 26;
+		setarray 'FeatY, 197, 7, 361, 353, 242, 387;
+		break;
+	case 3:	// The Labyrinth F3 (a4_dun04)
+		'Map$ = "lab_f3";
+		setarray 'Mobs, 31378, 31379, 31380, 1268;
+		'BossId = 31033;	// Pale King
+		setarray 'RoomX, 152, 282, 156, 134, 57, 15;
+		setarray 'RoomY, 152, 85, 23, 270, 172, 266;
+		setarray 'DoorX, 148, 151, 153, 278, 282, 286, 152, 156, 160, 130, 134, 138, 53, 57, 61, 11, 15, 19;
+		setarray 'DoorY, 156, 156, 154, 89, 90, 89, 27, 28, 27, 274, 274, 274, 176, 177, 176, 270, 271, 270;
+		setarray 'FeatX, 154, 282, 156, 134, 57, 15;
+		setarray 'FeatY, 151, 82, 20, 267, 169, 263;
+		break;
+	}
+	return;
+}
+
+// The Labyrinth F1 (um_dun01)
+lab_f1,154,150,4	duplicate(LabGuide)	Thread Keeper#301	4_M_SAGE_A
+lab_f1,149,155,4	duplicate(LabDoor)	Door#3010	4_ENERGY_WHITE
+lab_f1,151,155,4	duplicate(LabDoor)	Door#3011	4_ENERGY_WHITE
+lab_f1,155,154,4	duplicate(LabDoor)	Door#3012	4_ENERGY_WHITE
+lab_f1,151,147,4	duplicate(LabFeature)	Altar#301	4_ENERGY_BLUE
+
+// The Labyrinth F2 (ve_fild02)
+lab_f2,203,200,4	duplicate(LabGuide)	Thread Keeper#302	4_M_SAGE_A
+lab_f2,196,204,4	duplicate(LabDoor)	Door#3020	4_ENERGY_WHITE
+lab_f2,200,205,4	duplicate(LabDoor)	Door#3021	4_ENERGY_WHITE
+lab_f2,204,204,4	duplicate(LabDoor)	Door#3022	4_ENERGY_WHITE
+lab_f2,200,197,4	duplicate(LabFeature)	Altar#302	4_ENERGY_BLUE
+
+// The Labyrinth F3 (gefenia04)
+lab_f3,155,152,4	duplicate(LabGuide)	Thread Keeper#303	4_M_SAGE_A
+lab_f3,148,156,4	duplicate(LabDoor)	Door#3030	4_ENERGY_WHITE
+lab_f3,151,156,4	duplicate(LabDoor)	Door#3031	4_ENERGY_WHITE
+lab_f3,153,154,4	duplicate(LabDoor)	Door#3032	4_ENERGY_WHITE
+lab_f3,154,151,4	duplicate(LabFeature)	Altar#303	4_ENERGY_BLUE
+
+lab_f1	mapflag	noteleport
+lab_f1	mapflag	noreturn
+lab_f1	mapflag	nomemo
+lab_f1	mapflag	nosave	SavePoint
+lab_f1	mapflag	nobranch
+lab_f2	mapflag	noteleport
+lab_f2	mapflag	noreturn
+lab_f2	mapflag	nomemo
+lab_f2	mapflag	nosave	SavePoint
+lab_f2	mapflag	nobranch
+lab_f3	mapflag	noteleport
+lab_f3	mapflag	noreturn
+lab_f3	mapflag	nomemo
+lab_f3	mapflag	nosave	SavePoint
+lab_f3	mapflag	nobranch

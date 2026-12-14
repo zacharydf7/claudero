@@ -1,0 +1,769 @@
+//===== The Labyrinth ========================================
+//= The roguelike Venture (#93, INSTANCES.md phase B), Venture 3 for the Venture code that tells runs apart. The
+//= Labyrinth Warden beside the Star Atlas opens a run for a character who could open Waystones, at a Waystone tier
+//= of the Nightmare band up to one past the account's best. A run has three floors (labyrinth_maps.txt, written by
+//= deploy/labyrinth.py), each a copy of an act area with that area's monsters, raised to the tier (F_WayScale).
+//= - A floor has a start, four rooms and its boss's room. In each place, doors (LabDoor) say what's behind them, and
+//=   the party's leader picks one: everyone inside goes there together. Fight and Elite rooms end at an altar where
+//=   each player picks a Favor (Greater after an Elite), a Treasure room at a cache and a Rest room at a spring.
+//= - Favors (FAVORS.md) last for the run and work only inside it: OnPCStatCalcEvent gives the stat ones and F_LabKill
+//=   (a kill hook, killhook.txt) the ones that act on kills. A pick adds 2 points to a Favor, a Greater pick 3, up to
+//=   9; each Favor's value grows with its points. Characters keep their run in LabRun and their Favors in LabFav.
+//= - Resolve (LabRes, in tenths): 100 at the start. A player loses 5 for each tenth of their Max HP they lose, and
+//=   healing doesn't give it back. At 0, or on death, they fall out of the run (F_LabFall), keeping what the floors'
+//=   bosses paid them. The run goes on while anyone is still in, and if the party's leader is out, anyone left picks
+//=   the doors (F_LabMayChoose).
+//= - Each floor's boss opens the floor's chest: EXP like a Waystone of the tier, which a Paragon character gets as
+//=   Paragon XP, zeny, gear, shards and Threads (#LabThreads, the account's Labyrinth currency). After the third
+//=   floor's chest, the run is won.
+//= The floor's guide, the Thread Keeper, starts the run on the first floor and lets anyone leave. The first floor's
+//= keeps the run's timer, which drains Resolve (F_LabResolve) and moves rooms on (F_LabCheck) each second.
+//============================================================
+
+-	script	Labyrinth	-1,{
+	end;
+
+OnInit:
+	// The Favors, by number (LabFav): their names, and their families for the altar's text.
+	setarray .FavName$, "Firebrand", "Pyre", "Cinder Skin", "Keen Eye", "Lethal Edge", "Bloodied", "Pack Call",
+		"Spirit Ward", "Frenzy", "Feast", "Quickening", "Stoneskin", "Vigor", "Steadfast", "Second Wind";
+	setarray .FavFamily$, "Fire", "Fire", "Fire", "Crits", "Crits", "Crits", "Summons", "Summons", "Kill chains",
+		"Kill chains", "Kill chains", "Defense", "Defense", "Defense", "Defense";
+	end;
+
+// The Favors' stat bonuses, inside the run only. F_LabFall recalculates when a player leaves it.
+OnPCStatCalcEvent:
+	if (!callfunc("F_LabIn"))
+		end;
+	if (LabFav[0])
+		bonus3 bAutoSpell, MG_FIREBOLT, 5, 50 * LabFav[0];
+	if (LabFav[2]) {
+		bonus3 bAutoSpellWhenHit, MG_FIREBALL, 5, 50 * LabFav[2];
+		bonus2 bSubEle, Ele_Fire, 10 * LabFav[2];
+	}
+	if (LabFav[3])
+		bonus bCritical, 15 * LabFav[3] / 2;
+	if (LabFav[4])
+		bonus bCritAtkRate, 15 * LabFav[4];
+	if (LabFav[5])
+		bonus bCritical, @charge9105 * LabFav[5];
+	if (LabFav[8]) {
+		bonus bAtkRate, @charge9108 * LabFav[8];
+		bonus bMatkRate, @charge9108 * LabFav[8];
+	}
+	if (LabFav[10])
+		bonus bDelayrate, -(@charge9110 * 3 * LabFav[10] / 2);
+	if (LabFav[11])
+		bonus2 bSubRace, RC_All, 6 * LabFav[11];
+	if (LabFav[12])
+		bonus bMaxHPrate, 10 * LabFav[12];
+	end;
+
+// A death inside the run: the player is out of it at once, and sent back once they've hit the ground.
+OnPCDieEvent:
+	if (callfunc("F_LabIn")) {
+		LabOut = 1;
+		addtimer 2000, strnpcinfo(3) + "::OnLabDied";
+	}
+	end;
+
+OnLabDied:
+	callfunc "F_LabFall", "You fell in the Labyrinth.";
+	end;
+}
+
+// callfunc("F_LabIn"): true if the attached player is on a floor of their Labyrinth run and hasn't fallen out of it.
+// Instance IDs start over when the server restarts, so a run is its instance (LabRun) and its start (LabStamp).
+function	script	F_LabIn	{
+	if (!LabRun || LabOut)
+		return false;
+	.@map$ = strcharinfo(3);
+	for (.@f = 1; .@f <= 3; .@f++)
+		if (.@map$ == instance_mapname("lab_f" + .@f, LabRun))
+			return LabStamp == getinstancevar('StartTick, LabRun);
+	return false;
+}
+
+// F_LabJoin <instance>: makes the run the attached player's, with full Resolve and no Favors, unless it already is.
+function	script	F_LabJoin	{
+	if (LabRun != getarg(0) || LabStamp != getinstancevar('StartTick, getarg(0))) {
+		LabRun = getarg(0);
+		LabStamp = getinstancevar('StartTick, getarg(0));
+		LabOut = 0;
+		LabRes = 1000;
+		LabKills = 0;
+		LabClaim = 0;
+		LabOfferAt = 0;
+		deletearray LabFav;
+	}
+	LabHp = Hp;
+	return;
+}
+
+// F_LabResolve: the run's timer, each second, for the attached player: Resolve drains with the HP they've lost since
+// the last second.
+function	script	F_LabResolve	{
+	if (!callfunc("F_LabIn"))
+		return;
+	.@hp = Hp;
+	if (.@hp > 0 && .@hp < LabHp) {
+		// 5 Resolve, in tenths, for each tenth of Max HP; Steadfast slows it, by 15% a point up to 80%.
+		.@drain = (LabHp - .@hp) * 500 / MaxHp * (100 - min(80, 15 * LabFav[13])) / 100;
+		.@was = LabRes / 100;
+		LabRes = max(0, LabRes - .@drain);
+		if (LabRes <= 0) {
+			LabHp = .@hp;
+			callfunc "F_LabFall", "Your Resolve breaks, and the Labyrinth casts you out.";
+			return;
+		}
+		if (LabRes / 100 < .@was)
+			dispbottom "Resolve: " + callfunc("F_LabTenths", LabRes) + " of 100.", 0xFF9999;
+	}
+	LabHp = .@hp;
+	return;
+}
+
+// callfunc("F_LabMayChoose"): true if the attached player may begin the run or pick its doors: they have no party,
+// they lead it, or its leader isn't in the run on this floor.
+function	script	F_LabMayChoose	{
+	if (!getcharid(1) || is_party_leader())
+		return true;
+	.@leader = getpartyleader(getcharid(1), 2);
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (convertpcinfo(.@gid[.@i], CPC_CHAR) == .@leader) {
+			if ('State == 0)
+				return false;
+			return getvar(LabOut, .@leader) != 0;
+		}
+	return true;
+}
+
+// F_LabFall "<message>": the attached player falls out of their run: revived if they died, sent to the Warden, and
+// left with what they've earned. When the last one falls out, the run is over.
+function	script	F_LabFall	{
+	.@id = LabRun;
+	LabOut = 1;
+	if (Hp <= 0)
+		recovery 0, getcharid(0);
+	dispbottom getarg(0) + " What the floors' chests gave you is yours to keep.", 0xFF9999;
+	instance_announce .@id, strcharinfo(0) + " is out of the Labyrinth.", bc_map, "0xFF9999";
+	warp "guild_hall", 251, 46;
+	recalculatestat;
+	for (.@f = 1; .@f <= 3; .@f++)
+		.@left += getmapusers(instance_mapname("lab_f" + .@f, .@id));
+	if (!.@left && getinstancevar('State, .@id) == 1)
+		setinstancevar 'State, 3, .@id;
+	return;
+}
+
+// callfunc("F_LabTenths", <tenths>): the number as text, with a decimal only when it has one: 15 is "1.5".
+function	script	F_LabTenths	{
+	.@n = getarg(0);
+	return (.@n / 10) + (.@n % 10 ? "." + (.@n % 10) : "");
+}
+
+// callfunc("F_LabFavText", <favor>, <points>): what the Favor does at <points>.
+function	script	F_LabFavText	{
+	.@p = getarg(1);
+	switch (getarg(0)) {
+	case 0: return "Attacks have a " + (5 * .@p) + "% chance to cast Fire Bolt Lv 5 on the target.";
+	case 1: return "Kills have a " + (10 * .@p) + "% chance to cast Meteor Storm Lv 3 on up to three monsters nearby.";
+	case 2: return "When hit, a " + (5 * .@p) + "% chance to cast Fire Ball Lv 5 on the attacker. Fire resistance +"
+		+ (10 * .@p) + "%.";
+	case 3: return "Critical +" + (15 * .@p / 2) + ".";
+	case 4: return "Critical damage +" + (15 * .@p) + "%.";
+	case 5: return "Critical +" + .@p + " for 15 seconds on each kill, stacking up to 10 times.";
+	case 6: return "Kills have a " + (5 * .@p) + "% chance to call a wolf that fights for you for 20 seconds.";
+	case 7: return "Every 10th kill calls a guardian spirit that fights for you for " + (15 * .@p) + " seconds.";
+	case 8: return "ATK and MATK +" + .@p + "% for 15 seconds on each kill, stacking up to 10 times.";
+	case 9: return "Each kill heals " + .@p + "% of your Max HP.";
+	case 10: return "Cast delay -" + callfunc("F_LabTenths", 15 * .@p) + "% for 15 seconds on each kill, stacking up "
+		+ "to 10 times.";
+	case 11: return "Damage taken -" + (6 * .@p) + "%.";
+	case 12: return "Max HP +" + (10 * .@p) + "%.";
+	case 13: return "Resolve drains " + min(80, 15 * .@p) + "% more slowly.";
+	case 14: return "Each kill restores " + callfunc("F_LabTenths", 5 * .@p) + " Resolve.";
+	}
+	return "";
+}
+
+// F_LabKill (kill hook, killhook.txt): the Favors that act on the attached killer's kills, inside their run.
+function	script	F_LabKill	{
+	if (!callfunc("F_LabIn"))
+		return;
+	LabKills++;
+	if (LabFav[1] && getarg(1) && rand(100) < 10 * LabFav[1])
+		callfunc "F_UniqueAreaCast", "WZ_METEOR", 3, getarg(1), getarg(2), 4, 3, 0;
+	if (LabFav[5])
+		callfunc "F_UniqueCharge", 9105, 10, 15, "Bloodied";
+	if (LabFav[6] && rand(100) < 5 * LabFav[6])
+		callfunc "F_LabAlly", 1106, 20000;	// a Desert Wolf
+	if (LabFav[7] && LabKills % 10 == 0)
+		callfunc "F_LabAlly", 1388, 15000 * LabFav[7];	// an Arc Angeling
+	if (LabFav[8])
+		callfunc "F_UniqueCharge", 9108, 10, 15, "Frenzy";
+	if (LabFav[9])
+		percentheal LabFav[9], 0;
+	if (LabFav[10])
+		callfunc "F_UniqueCharge", 9110, 10, 15, "Quickening";
+	if (LabFav[14])
+		LabRes = min(1000, LabRes + 5 * LabFav[14]);
+	return;
+}
+
+// F_LabAlly <monster>, <milliseconds>: calls an ally for the attached player (F_UniqueSummon, at most three at a
+// time), raised to the run's level with half the player's Max HP.
+function	script	F_LabAlly	{
+	.@gid = callfunc("F_UniqueSummon", "@LabAllies", 3, getarg(0), getarg(1));
+	if (!.@gid)
+		return;
+	.@lv = getinstancevar('WayLevel, LabRun);
+	setunitdata .@gid, UMOB_LEVEL, .@lv;
+	setunitdata .@gid, UMOB_MAXHP, MaxHp / 2;
+	setunitdata .@gid, UMOB_HP, MaxHp / 2;
+	setunitdata .@gid, UMOB_ATKMIN, min(65535, $@RefAtk[.@lv]);
+	setunitdata .@gid, UMOB_ATKMAX, min(65535, $@RefAtk[.@lv] * 13 / 10);
+	return;
+}
+
+// F_LabDoors: shows the doors out of the current place ('Place): the boss's after the fourth room, the stairs (or
+// nothing, on the last floor) after the boss, and otherwise two or three different rooms. 'Offer holds each door's
+// room kind: 1 Fight, 2 Elite, 3 Treasure, 4 Rest, 5 the boss, 6 the stairs.
+function	script	F_LabDoors	{
+	deletearray 'Offer;
+	if ('Place == 5) {
+		if ('Floor < 3)
+			'Offer[0] = 6;
+	} else if ('Rooms == 4)
+		'Offer[0] = 5;
+	else {
+		setarray .@kinds, 1, 2, 3, 4;
+		setarray .@weight, 40, 25, 15, 20;
+		.@n = 2 + rand(2);
+		for (.@k = 0; .@k < .@n; .@k++) {
+			.@total = 0;
+			for (.@i = 0; .@i < 4; .@i++)
+				.@total += .@weight[.@i];
+			.@roll = rand(.@total);
+			.@i = 0;
+			while (.@roll >= .@weight[.@i]) {
+				.@roll -= .@weight[.@i];
+				.@i++;
+			}
+			'Offer[.@k] = .@kinds[.@i];
+			.@weight[.@i] = 0;	// each kind once
+		}
+	}
+	setarray .@label$, "", "Fight", "Elite", "Treasure", "Rest", "Boss", "Stairs down";
+	setarray .@look, 0, 4_ENERGY_RED, 4_ENERGY_BLACK, 4_ENERGY_YELLOW, 4_ENERGY_BLUE, 4_ENERGY_RED, 4_ENERGY_WHITE;
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@npc$ = instance_npcname("Door#" + (300 + 'Floor) + .@k);
+		if (!'Offer[.@k]) {
+			disablenpc .@npc$;
+			continue;
+		}
+		movenpc .@npc$, 'DoorX['Place * 3 + .@k], 'DoorY['Place * 3 + .@k];
+		setnpcdisplay .@npc$, .@label$['Offer[.@k]], .@look['Offer[.@k]];
+		enablenpc .@npc$;
+	}
+	'Step = 0;
+	return;
+}
+
+// F_LabFeature <kind>: puts the current place's feature out: 1 an altar of Favors, 2 a spring, 3 a cache, 4 the
+// floor's chest. Each player can use it once ('Serial, LabClaim).
+function	script	F_LabFeature	{
+	'Feature = getarg(0);
+	setarray .@label$, "", "Altar of Favors", "Spring", "Cache", "Floor Chest";
+	setarray .@look, 0, 4_ENERGY_YELLOW, 4_ENERGY_BLUE, 4_TREASURE_BOX, 4_TREASURE_BOX;
+	.@npc$ = instance_npcname("Altar#" + (300 + 'Floor));
+	movenpc .@npc$, 'FeatX['Place], 'FeatY['Place];
+	setnpcdisplay .@npc$, .@label$['Feature], .@look['Feature];
+	enablenpc .@npc$;
+	return;
+}
+
+// F_LabPack <count>, <champion>: spawns <count> of the floor's monsters around the current room (more for a party,
+// 'Mult), raised to the tier. With <champion> true it spawns one champion instead: a big one with six times the HP
+// and a third more ATK.
+function	script	F_LabPack	{
+	.@map$ = instance_mapname('Map$);
+	.@x = 'RoomX['Place];
+	.@y = 'RoomY['Place];
+	.@label$ = instance_npcname("Thread Keeper#" + (300 + 'Floor)) + "::OnRoomKill";
+	.@count = getarg(1) ? 1 : max(1, getarg(0) * 'Mult / 10);
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@mob = 'Mobs[rand(getarraysize('Mobs))];
+		areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, getarg(1) ? "Champion " + getmonsterinfo(.@mob,
+			MOB_NAME) : "--ja--", .@mob, 1, .@label$;
+		callfunc "F_WayScale", 1;
+		if (getarg(1)) {
+			.@gid = $@mobid[0];
+			getunitdata .@gid, .@u;
+			setunitdata .@gid, UMOB_MAXHP, .@u[UMOB_MAXHP] * 6 * 'BossMult / 10;
+			setunitdata .@gid, UMOB_HP, .@u[UMOB_MAXHP] * 6 * 'BossMult / 10;
+			setunitdata .@gid, UMOB_ATKMIN, min(65535, .@u[UMOB_ATKMIN] * 4 / 3);
+			setunitdata .@gid, UMOB_ATKMAX, min(65535, .@u[UMOB_ATKMAX] * 4 / 3);
+			setunitdata .@gid, UMOB_SIZE, Size_Large;
+		}
+	}
+	return;
+}
+
+// F_LabGo <kind>: a door was picked: everyone inside goes to the next place, and its room begins.
+function	script	F_LabGo	{
+	.@kind = getarg(0);
+	for (.@k = 0; .@k < 3; .@k++)
+		disablenpc instance_npcname("Door#" + (300 + 'Floor) + .@k);
+	disablenpc instance_npcname("Altar#" + (300 + 'Floor));
+	'Feature = 0;
+	'Serial++;
+	if (.@kind == 6) {
+		'Floor++;
+		callfunc "F_LabFloor", 'Floor;
+		'Rooms = 0;
+		'Place = 0;
+		instance_warpall instance_mapname('Map$), 'RoomX[0], 'RoomY[0], instance_id();
+		instance_announce 0, "Floor " + 'Floor + " of the Labyrinth.", bc_map, "0xFFFF00";
+		callfunc "F_LabDoors";
+		return;
+	}
+	if (.@kind == 5)
+		'Place = 5;
+	else {
+		'Rooms++;
+		'Place = 'Rooms;
+	}
+	'Kind = .@kind;
+	'Step = 1;
+	'Wave = 0;
+	instance_warpall instance_mapname('Map$), 'RoomX['Place], 'RoomY['Place], instance_id();
+	if (.@kind == 4) {
+		instance_announce 0, "A quiet room, with a spring. Drink, and take a breath.", bc_map, "0xFFFF00";
+		callfunc "F_LabFeature", 2;
+		callfunc "F_LabDoors";
+		return;
+	}
+	donpcevent instance_npcname("Thread Keeper#" + (300 + 'Floor)) + "::OnRoomStart";
+	return;
+}
+
+// F_LabCheck: moves the current room on once its monsters are down: the second wave comes when three or fewer of the
+// first are left, and the room is won when the last one falls. Room kills call it, and so does the run's timer each
+// second, since a kill's event is lost when the killer already has two waiting behind a dialog.
+function	script	F_LabCheck	{
+	if ('Step != 1 || !'Wave)
+		return;
+	if ('Kind == 5) {
+		if (!unitexists('Boss))
+			callfunc "F_LabBossDown";
+		return;
+	}
+	.@label$ = instance_npcname("Thread Keeper#" + (300 + 'Floor)) + "::OnRoomKill";
+	.@left = mobcount(instance_mapname('Map$), .@label$);
+	if ('Wave == 1 && .@left <= 3 && ('Kind == 1 || 'Kind == 2)) {
+		'Wave = 2;
+		callfunc "F_LabPack", 'Kind == 1 ? 12 : 10, false;
+		instance_announce 0, "More of them!", bc_map, "0xFFFF00";
+		return;
+	}
+	if (.@left)
+		return;
+	'Step = 2;
+	if ('Kind == 3) {
+		instance_announce 0, "The guards are down. The cache is yours.", bc_map, "0xFFFF00";
+		callfunc "F_LabFeature", 3;
+	} else {
+		instance_announce 0, "Room cleared. The altar offers each of you " + ('Kind == 2 ? "a Greater Favor." :
+			"a Favor."), bc_map, "0xFFFF00";
+		callfunc "F_LabFeature", 1;
+	}
+	callfunc "F_LabDoors";
+	return;
+}
+
+// F_LabBossDown: the floor's boss has fallen: its monsters vanish with it, and the floor's chest opens.
+function	script	F_LabBossDown	{
+	if ('Step != 1)
+		return;
+	'Step = 2;
+	killmonster instance_mapname('Map$), instance_npcname("Thread Keeper#" + (300 + 'Floor)) + "::OnRoomKill";
+	if ('Floor == 3) {
+		'State = 2;
+		'ClearTick = gettimetick(2);
+		instance_announce 0, "The Labyrinth is beaten! Take your share from the chest.", bc_map, "0xFFFF00";
+	} else
+		instance_announce 0, "The floor is yours. Take your share from the chest, then go down.", bc_map,
+			"0xFFFF00";
+	callfunc "F_LabFeature", 4;
+	callfunc "F_LabDoors";
+	return;
+}
+
+// The floor's guide: starts the run on the first floor, runs each room's waves and lets anyone leave.
+-	script	LabGuide	-1,{
+	mes "[Thread Keeper]";
+	if ('State == 0) {
+		if (strnpcinfo(2) != "301")
+			end;
+		mes "Three floors, each a memory of somewhere you've fought. Behind every door is a fight, a treasure or a "
+			+ "rest, and your leader chooses which. Win a fight and the Labyrinth grants each of you a Favor.";
+		mes "^777777(Tier " + 'WayTier + ": monsters at level " + callfunc("F_WayLevel", 'WayTier) + ".)^000000";
+		next;
+		mes "[Thread Keeper]";
+		mes "Mind your Resolve. Every wound wears it down, and no potion brings it back. If it breaks, or you die, "
+			+ "you're out. Whatever a floor's chest gave you, you keep.";
+		next;
+		if (!callfunc("F_LabMayChoose")) {
+			mes "[Thread Keeper]";
+			mes "Your party's leader begins the run.";
+			close;
+		}
+		if (select("Begin:Not yet") == 2)
+			close;
+		close2;
+		callsub S_Begin;
+		end;
+	}
+	if (!callfunc("F_LabIn")) {
+		mes "This run isn't yours anymore.";
+		close;
+	}
+	mes "Floor " + 'Floor + ", " + ('Place == 0 ? "at the start" : "room " + 'Rooms + " of 4") + ". Your Resolve: "
+		+ callfunc("F_LabTenths", LabRes) + " of 100.";
+	for (.@i = 0; .@i < 15; .@i++)
+		if (LabFav[.@i])
+			mes "^0000FF" + getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@i) + ":^000000 "
+				+ callfunc("F_LabFavText", .@i, LabFav[.@i]);
+	next;
+	if (select("Carry on:Leave the Labyrinth") == 1)
+		close;
+	mes "[Thread Keeper]";
+	mes "Leave now, and you can't come back into this run. What the floors' chests gave you stays yours.";
+	next;
+	if (select("Leave:Stay") == 2)
+		close;
+	close2;
+	callfunc "F_LabFall", "You leave the Labyrinth.";
+	end;
+
+// S_Begin: everyone inside joins the run, with full Resolve and no Favors, and the first doors appear.
+S_Begin:
+	if ('State != 0)
+		return;
+	'State = 1;
+	'StartTick = gettimetick(2);
+	'Mult = 10 + 5 * (min(getmapusers(instance_mapname('Map$)), 6) - 1);	// tenths
+	'BossMult = 'Mult;
+	callfunc "F_WayStart";
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@gid[.@i];
+		callfunc "F_LabJoin", instance_id();
+		recalculatestat;
+	}
+	detachrid;
+	instance_announce 0, "The Labyrinth opens. Choose a door.", bc_map, "0xFFFF00";
+	callfunc "F_LabDoors";
+	initnpctimer;
+	return;
+
+// The run's timer, on the first floor's guide from S_Begin until the run ends: each second, Resolve for everyone on
+// the current floor, and the room's progress.
+OnTimer1000:
+	if ('State != 1) {
+		stopnpctimer;
+		end;
+	}
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@gid[.@i];
+		callfunc "F_LabResolve";
+	}
+	detachrid;
+	callfunc "F_LabCheck";
+	initnpctimer;
+	end;
+
+// OnRoomStart: the room's first wave, a moment after everyone arrives. A Fight is two waves of 12, an Elite two of 10
+// with a champion in the first, a Treasure room 6 guards, and the boss comes with 8 of the floor's monsters.
+OnRoomStart:
+	sleep 1500;
+	switch ('Kind) {
+	case 1:
+		callfunc "F_LabPack", 12, false;
+		break;
+	case 2:
+		callfunc "F_LabPack", 10, false;
+		callfunc "F_LabPack", 1, true;
+		break;
+	case 3:
+		callfunc "F_LabPack", 6, false;
+		break;
+	case 5:
+		.@label$ = instance_npcname(strnpcinfo(0)) + "::OnBossKill";
+		monster instance_mapname('Map$), 'RoomX[5], 'RoomY[5], "--ja--", 'BossId, 1, .@label$;
+		'Boss = $@mobid[0];
+		callfunc "F_WayScale", 1;
+		getunitdata $@mobid[0], .@b;
+		setunitdata $@mobid[0], UMOB_MAXHP, .@b[UMOB_MAXHP] * 'BossMult / 10;
+		setunitdata $@mobid[0], UMOB_HP, .@b[UMOB_MAXHP] * 'BossMult / 10;
+		callfunc "F_LabPack", 8, false;
+		instance_announce 0, getmonsterinfo('BossId, MOB_NAME) + " guards the floor's chest!", bc_map, "0xFF6666";
+		break;
+	}
+	'Wave = 1;
+	end;
+
+OnRoomKill:
+	callfunc "F_LabCheck";
+	end;
+
+OnBossKill:
+	callfunc "F_LabBossDown";
+	end;
+
+OnInstanceInit:
+	if (strnpcinfo(2) != "301")
+		end;
+	'Venture = 3;
+	'Floor = 1;
+	callfunc "F_LabFloor", 1;
+	end;
+}
+
+// A door: what's behind it, and for whoever picks the doors (F_LabMayChoose), the way through.
+-	script	LabDoor	-1,{
+	// Its place among the floor's doors: setnpcdisplay renames it, so it's found by its unique name.
+	for (.@k = 0; .@k < 3; .@k++)
+		if (strnpcinfo(3) == instance_npcname("Door#" + (300 + 'Floor) + .@k))
+			break;
+	if (.@k == 3)
+		end;
+	.@kind = 'Offer[.@k];
+	if ('State != 1 && .@kind != 6)
+		end;
+	setarray .@text$, "", "A fight: two waves of monsters, then a Favor for each of you.",
+		"An elite fight: two waves of monsters, the first led by a champion, then a Greater Favor for each of you.",
+		"Treasure: a cache behind a few guards, with Threads and a find for each of you.",
+		"A rest: a spring that gives back 30 Resolve and heals you, once each.",
+		"The floor's boss. Beat it, and the floor's chest opens.", "The stairs to the next floor.";
+	mes "[" + strnpcinfo(1) + "]";
+	mes .@text$[.@kind];
+	if (!callfunc("F_LabMayChoose")) {
+		mes "^777777(Your party's leader chooses the way.)^000000";
+		close;
+	}
+	if ('Step != 0)
+		close;
+	.@serial = 'Serial;	// a menu left open after the party has moved on doesn't count
+	// Going on leaves this place's altar or chest behind, for anyone who hasn't used it yet.
+	if ('Feature == 1 || 'Feature == 4) {
+		.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@cid = convertpcinfo(.@gid[.@i], CPC_CHAR);
+			if (getvar(LabClaim, .@cid) != 'Serial && !getvar(LabOut, .@cid))
+				.@wait++;
+		}
+		if (.@wait)
+			mes "^FF0000" + (.@wait == 1 ? "One of you hasn't" : .@wait + " of you haven't") + " "
+				+ ('Feature == 1 ? "chosen a Favor" : "opened the chest") + " yet. Go through, and it's left "
+				+ "behind.^000000";
+	}
+	next;
+	if (select("Go through:Not yet") == 2)
+		close;
+	close2;
+	if ('Step == 0 && 'Serial == .@serial)
+		callfunc "F_LabGo", .@kind;
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The current place's feature: an altar of Favors, a spring, a cache or the floor's chest, once for each player.
+-	script	LabFeature	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	if (!callfunc("F_LabIn"))
+		close;
+	if (LabClaim == 'Serial) {
+		mes "You've had yours here.";
+		close;
+	}
+	switch ('Feature) {
+	case 1:
+		callsub S_Altar;
+		break;
+	case 2:
+		LabClaim = 'Serial;
+		LabRes = min(1000, LabRes + 300);
+		percentheal 100, 100;
+		mes "The water is cold and clear. Your Resolve: " + callfunc("F_LabTenths", LabRes) + " of 100.";
+		break;
+	case 3:
+		// The gear's room too, when the job can wear any (F_SideGear's heaviest piece).
+		.@heavy = callfunc("F_SideGear", 0, true);
+		if (.@heavy)
+			.@room = checkweight(60001, 3 * 'WayTier, .@heavy, 1);
+		else
+			.@room = checkweight(60001, 3 * 'WayTier);
+		if (!.@room) {
+			mes "You're carrying too much. Make some room first.";
+			close;
+		}
+		LabClaim = 'Serial;
+		.@threads = 3 + 'WayTier;
+		#LabThreads += .@threads;
+		getitem 60001, 3 * 'WayTier;	// Awakening Shards
+		callfunc "F_SideGear", 1;
+		mes "Inside: " + .@threads + " Threads (" + #LabThreads + " now), a find and a few shards.";
+		break;
+	case 4:
+		callsub S_Chest;
+		break;
+	}
+	close;
+
+// S_Altar: three Favors to pick from, the same each time this player looks until they pick. After an Elite room,
+// each is Greater.
+S_Altar:
+	.@add = 'Kind == 2 ? 3 : 2;
+	if (LabOfferAt != 'Serial) {
+		deletearray LabOffer;
+		for (.@i = 0; .@i < 15; .@i++)
+			if (LabFav[.@i] < 9)
+				.@pool[getarraysize(.@pool)] = .@i;
+		for (.@k = 0; .@k < 3 && getarraysize(.@pool); .@k++) {
+			.@r = rand(getarraysize(.@pool));
+			LabOffer[.@k] = .@pool[.@r] + 1;	// 1 more than the Favor, so 0 means none
+			deletearray .@pool[.@r], 1;
+		}
+		LabOfferAt = 'Serial;
+	}
+	mes "Choose " + (.@add == 3 ? "a Greater Favor" : "a Favor") + " for the rest of the run:";
+	.@menu$ = "";
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!LabOffer[.@k])
+			continue;
+		.@f = LabOffer[.@k] - 1;
+		.@name$ = getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f);
+		mes "^0000FF" + .@name$ + "^000000 (" + getelementofarray(getvariableofnpc(.FavFamily$, "Labyrinth"), .@f)
+			+ (LabFav[.@f] ? ", stronger" : "") + "): " + callfunc("F_LabFavText", .@f, min(9, LabFav[.@f] + .@add));
+		.@menu$ += .@name$;
+		.@menu$ += ":";
+	}
+	next;
+	.@k = select(.@menu$ + "Not yet") - 1;
+	if (.@k >= 3 || !LabOffer[.@k])
+		return;
+	if (LabClaim == 'Serial || LabOfferAt != 'Serial)
+		return;
+	.@f = LabOffer[.@k] - 1;
+	LabClaim = 'Serial;
+	LabFav[.@f] = min(9, LabFav[.@f] + .@add);
+	recalculatestat;
+	mes "[" + strnpcinfo(1) + "]";
+	mes getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f) + " is yours.";
+	return;
+
+// S_Chest: the floor's share: EXP like a Waystone of the tier (F_WayStart's), zeny, gear, shards and Threads. The
+// last floor's adds a better find, and sends the player back to the Guild Hall.
+S_Chest:
+	.@last = 'Floor == 3;
+	.@heavy = callfunc("F_SideGear", 0, true);
+	if (.@heavy)
+		.@room = checkweight(60001, 10 * 'WayTier, 60002, 2 * 'Floor, .@heavy, 1);
+	else
+		.@room = checkweight(60001, 10 * 'WayTier, 60002, 2 * 'Floor);
+	if (!.@room) {
+		mes "You're carrying too much. Make some room first.";
+		close;
+	}
+	LabClaim = 'Serial;
+	.@threads = 5 * 'Floor + 2 * 'WayTier;
+	#LabThreads += .@threads;
+	getexp 'RewardExp, 'RewardJobExp;
+	Zeny += 'RewardZeny;
+	getitem 60001, 10 * 'WayTier;	// Awakening Shards
+	getitem 60002, 2 * 'Floor;	// Growth Shards
+	callfunc "F_SideGear", 1 + .@last + ('WayTier >= 3);
+	if (callfunc("F_ParagonReady"))
+		callfunc "F_ParagonSettle";
+	mes "Coins, shards, a find and " + .@threads + " Threads for your account (" + #LabThreads + " now). The "
+		+ "Warden will trade Threads for new Favors soon.";
+	if (!.@last)
+		return;
+	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Guild Hall in a moment.^000000";
+	close2;
+	sleep2 3000;
+	if (callfunc("F_LabIn")) {
+		LabOut = 1;
+		warp "guild_hall", 251, 46;
+		recalculatestat;
+	}
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The Labyrinth's entrance.
+guild_hall,251,48,4	script	Labyrinth Warden	4_M_SAGE_C,{
+	mes "[Labyrinth Warden]";
+	if (!callfunc("F_ParagonReady") || !(#WayOpen || checkquest(90404) == 2)) {
+		mes "The Labyrinth is a maze of memories, and what waits inside is far stronger than anything in the five "
+			+ "acts. Come back once you can open Waystones at the Star Atlas.";
+		close;
+	}
+	.@party = getcharid(1);
+	.@id = instance_id(.@party ? IM_PARTY : IM_CHAR);
+	// A run of the Labyrinth already under way: go back in, unless this character has fallen out of it.
+	if (.@id > 0) {
+		if (getinstancevar('Venture, .@id) == 3 && getinstancevar('State, .@id) == 1) {
+			if (LabRun == .@id && LabStamp == getinstancevar('StartTick, .@id) && LabOut) {
+				mes "You're out of this run. It ends once the last of your party falls out or wins.";
+				close;
+			}
+			mes "Your run is still going. Go back in?";
+			next;
+			if (select("Go back in:Not now") == 2)
+				close;
+			callfunc "F_LabJoin", .@id;
+			.@map$ = instance_mapname(getinstancevar('Map$, .@id), .@id);
+			.@place = getinstancevar('Place, .@id);
+			warp .@map$, getinstancevar('RoomX[.@place], .@id), getinstancevar('RoomY[.@place], .@id);
+			recalculatestat;
+			end;
+		}
+	}
+	mes "Three floors of memories, a door to choose at every turn, and Favors that last as long as your nerve does. "
+		+ "Your account has " + #LabThreads + " Threads.";
+	next;
+	if (select("Go in:Not now") == 2)
+		close;
+	mes "[Labyrinth Warden]";
+	mes "It's as hard as a Waystone of the same tier, and each floor's chest pays like one. Which tier?";
+	next;
+	.@tier = callfunc("F_WayTierMenu");
+	if (!.@tier)
+		close;
+	.@id = callfunc("F_DeepOpen", "lab_f1", "The Labyrinth", "Labyrinth Warden");
+	if (!getinstancevar('State, .@id)) {
+		if (getmapusers(instance_mapname("lab_f1", .@id))) {
+			mes "[Labyrinth Warden]";
+			mes "Your party is already inside, at the tier it was opened with.";
+			next;
+		} else
+			setinstancevar 'WayTier, .@tier, .@id;
+	}
+	if (instance_enter("The Labyrinth", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Labyrinth Warden]";
+		mes "Something's blocking the way in. Try again in a moment.";
+		close;
+	}
+	end;
+}

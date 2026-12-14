@@ -509,6 +509,15 @@ to the next, so a new player always knows where to go and never has to look up a
   Empowered clear earns the fourth star, and the account's first one gives another of the Venture's uniques.
   Empowered, the boss sometimes leaves its chase unique (1% at Tier 1 to 3% at Tier 5): the Poring King's Crown and
   the Mine Tyrant's Pick.
+  The third is the Labyrinth (npc/custom/labyrinth.txt, the first endgame Venture), opened by the Labyrinth Warden
+  beside the Star Atlas at a Waystone tier from 1 to 5. Its three floors are copies of the Rootdeep's first floor, the
+  Valley of Kings and the Pale Throne, with their monsters and bosses raised to the tier (deploy/labyrinth.py places
+  the rooms). Each floor has four rooms and its boss; after each, the leader picks the next from two or three doors:
+  Fight (two waves, then a Favor), Elite (a champion and two waves, then a Greater Favor), Treasure (a guarded cache
+  of Threads and a find) and Rest (a spring with 30 Resolve). Favors (FAVORS.md) last for the run only. Resolve starts
+  at 100 and drains 5 for each tenth of Max HP lost; at 0, or on death, the player falls out, keeping what the floors'
+  chests gave. Each boss opens a chest with a Waystone's EXP, zeny, shards, gear and Threads (#LabThreads), the
+  account's currency for the Favor unlocks to come.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

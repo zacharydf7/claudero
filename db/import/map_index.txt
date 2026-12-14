@@ -376,3 +376,6 @@ ws_ship
 ws_geffen
 a1_feast
 a4_mines
+lab_f1
+lab_f2
+lab_f3

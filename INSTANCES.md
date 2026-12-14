@@ -471,15 +471,16 @@ adding the next Venture is mostly data.
     Threads) and Bargain (a big Favor with a curse).
   - **Resolve.** Each player starts with 100. Losing HP drains it: a tenth of Max HP lost costs 5 Resolve, and healing
     doesn't give it back. At 0 the player falls out of the run, like a death. The run goes on while anyone is in.
-  - **The bank.** Each floor's boss banks that floor's share for everyone still in: Paragon XP like a Waystone of
-    the tier, Threads and a chest. Falling out keeps the bank. Clearing the third floor adds the last boss's chest,
-    with the Labyrinth's own uniques (third build).
+  - **The bank.** Each floor's boss opens the floor's chest, and each player still in opens it for their share:
+    Paragon XP like a Waystone of the tier, Threads and gear. The stairs warn whoever picks the doors while anyone
+    hasn't opened it. Falling out keeps what the chests paid. The third floor's chest will add the Labyrinth's own
+    uniques (third build).
   - **Threads** are kept for the account. The Warden trades them for Favors and bargains that join the pool for every
     run after, and the Shop spends the ones found in the run, so spending power now competes with unlocks later.
   - **Favors** are listed in FAVORS.md. They apply only inside the run, through the same stat recalculation the Guild
     Hall's trophies use, and the kill hooks give the ones that act on kills.
-  - **Builds.** The first has the Warden, the three floors and their bosses, Fight, Elite, Treasure and Rest rooms,
-    Resolve, the bank and the starting Favors. The second adds Threads unlocks, Shops and Bargains. The third adds the
+  - **Builds.** The first (live 2026-12-14) has the Warden, the three floors and their bosses, Fight, Elite, Treasure
+    and Rest rooms, Resolve, the bank and the starting Favors. The second adds Threads unlocks, Shops and Bargains. The third adds the
     uniques, the stars and mastery.
 - **The Dragon's Hoard** and **the Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).

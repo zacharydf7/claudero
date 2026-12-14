@@ -3938,4 +3938,16 @@ a4_mines.rsw#ein_dun01.rsw#
 a4_mines.gat#ein_dun01.gat#
 a4_mines.gnd#ein_dun01.gnd#
 유저인터페이스\map\a4_mines.bmp#유저인터페이스\map\ein_dun01.bmp#
+lab_f1.rsw#um_dun01.rsw#
+lab_f1.gat#um_dun01.gat#
+lab_f1.gnd#um_dun01.gnd#
+유저인터페이스\map\lab_f1.bmp#유저인터페이스\map\um_dun01.bmp#
+lab_f2.rsw#ve_fild02.rsw#
+lab_f2.gat#ve_fild02.gat#
+lab_f2.gnd#ve_fild02.gnd#
+유저인터페이스\map\lab_f2.bmp#유저인터페이스\map\ve_fild02.bmp#
+lab_f3.rsw#gefenia04.rsw#
+lab_f3.gat#gefenia04.gat#
+lab_f3.gnd#gefenia04.gnd#
+유저인터페이스\map\lab_f3.bmp#유저인터페이스\map\gefenia04.bmp#
 // --- End of custom maps ---

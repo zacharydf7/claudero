@@ -170,6 +170,17 @@ function	script	F_WayLevel	{
 	return 98 + 4 * getarg(0);
 }
 
+// callfunc("F_WayTierMenu"): a menu of the tiers the account can take, up to one past its best Waystone (#WayBest),
+// with each tier's level and power. Returns the tier picked, or 0 for "Never mind".
+function	script	F_WayTierMenu	{
+	.@top = min(#WayBest + 1, 5);
+	for (.@t = 1; .@t <= .@top; .@t++)
+		.@menu$ += "Tier " + .@t + " - monsters at level " + callfunc("F_WayLevel", .@t) + ", power " +
+			callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
+	.@tier = select(.@menu$ + "Never mind");
+	return .@tier > .@top ? 0 : .@tier;
+}
+
 // F_WayStart: sets a Waystone run's level and modifiers when it begins (S_Start in DeepGuide), after the party
 // scaling: Swarming raises the monster counts ('Mult) but not the boss's HP ('BossMult). A catalyst adds half as many
 // of its monsters again to the map's own ('Mobs), so they make up about a third of each pack, and gives them the
