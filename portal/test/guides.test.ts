@@ -20,7 +20,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 });
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
-  assert.deepEqual(loadGuides().map((guide) => guide.slug), ["getting-started", "loot", "crafting", "paragon"]);
+  assert.deepEqual(loadGuides().map((guide) => guide.slug),
+    ["getting-started", "loot", "crafting", "paragon", "waystones"]);
 });
 
 test("loadGuides_ShouldLeaveNoMarkdownInTheHtml_WhenCalled", () => {

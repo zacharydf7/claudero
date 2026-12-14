@@ -1,0 +1,95 @@
+# Waystones
+
+The first endgame mode: runs through memories of twelve maps at five tiers, all stronger than anything in the acts,
+with modifiers that make a run harder and pay more.
+
+## Opening Waystones
+
+Waystones open at the Star Atlas in the Guild Hall, for a character who has reached Paragon and beaten the Valkyrie
+Queen at the top of Act 5. Once one of your characters has opened them, your account's other Paragon characters can
+use them without beating Act 5.
+
+The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to
+one tier past your account's best clear. A Waystone is used up when its run opens. The run belongs to your party: the
+others go in by talking to the Atlas and choosing **Go back in**.
+
+Elites and MVPs on Act 5's maps and in Act 4's and Act 5's Memory Rifts sometimes drop a Waystone for each party member
+there who has reached Paragon: an elite 1 time in 40 and an MVP 1 time in 4. It's Tier 1, 2 or 3, on a random map, with
+up to one modifier.
+
+## Tiers and maps
+
+A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5. Their
+attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. The Atlas shows each tier's power,
+and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's advice only:
+nothing stops you from going in under it.
+
+The twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt, Allfather's Temple, Glast
+Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Each run picks one of five
+objectives:
+
+- **Hold the ward** against waves of monsters.
+- **Bring back five star shards** scattered across the map.
+- **Light the beacons** in the right order.
+- **Kill the map's boss.**
+- **Fill the rift:** kill monsters until it's full, then kill the guardian that comes through.
+
+The Waykeeper inside can send you back to the Guild Hall, or give up the run for everyone in it. A run given up has no
+chest.
+
+## Modifiers
+
+A Waystone carries up to four modifiers:
+
+- **Swarming:** 20% to 50% more monsters.
+- **Hardened:** monster HP +20% to 60%.
+- **Savage:** monster ATK and MATK +15% to 40%.
+- **Hasty:** monster movement and attack speed +10% to 25%.
+- **Evasive:** monster FLEE +15% to 40%.
+- **Armored:** monster DEF and MDEF +20% to 50%.
+- **Accurate:** monster HIT +15% to 40%.
+- **Timed:** clear the run within 10 to 15 minutes for a bonus.
+
+## Working a Waystone
+
+Choose **Work a Waystone from my bag** at the Atlas. It takes the same shards as the Artisan does for gear (see
+[Crafting](/guide/crafting)), counting your Kafra storage:
+
+- **Awakening Shards** (two for each tier) add a first modifier.
+- **A Growth Shard** adds a second, and **an Ascension Shard** a third or fourth.
+- **A Turmoil Shard** rerolls the modifiers, and **a Radiant Shard** their values.
+- **A catalyst** takes a modifier's slot and steers the run's monsters: about a third of each pack are of its race or
+  element, all of them kinds that drop cards.
+- **A Corruption Shard** is final. The Waystone can't be worked again, and its chest has two more finds. It also has a
+  30% chance to rise a tier, a 15% chance to fall one, and a 35% chance to get two modifiers, other than Timed, at 1.5
+  times their highest value. If it has fewer than two modifiers besides Timed, it gains new ones first. A rise at Tier 5
+  or a fall at Tier 1 gives the two modifiers instead. Otherwise nothing more happens.
+
+## The chest
+
+Clearing a run earns Act 5's chest, plus:
+
+- **EXP and zeny** that grow with the tier, and 10% more EXP for each modifier.
+- **One more find** for each modifier other than Timed, three for beating Timed's clock, and two for a corrupted
+  Waystone.
+- **A Waystone back** 70% of the time, of the same tier. After the map's boss or the rift's guardian, there's also a
+  one in three chance of one a tier higher.
+
+Each character's first three clears a day, counted across all the Waystone maps, add one more find and a better one at
+the bottom of the chest: a piece of higher-tier gear, five Growth Shards, and a chance at other shards and a unique. In
+a run, kills that give less EXP than the tier's floor are topped up to it, and the map's own uniques drop three times as
+often.
+
+**Fortune charges:** your account gains four a day and banks up to 28. Each Waystone chest uses one while you have
+any: it gives twice as many finds and adds a cache of the kind you pick, such as a weapon, a card or shards. To keep
+them for later, choose **Save my Fortune charges for later** at the Atlas.
+
+## The Nightmare guardian
+
+Once your account has cleared Tier 5, you can use a Tier 5 Waystone to face Dreadmare, the Nightmare guardian, instead
+of the run's objective: choose **Face the Nightmare guardian with it** when the Atlas opens it. At 75% of its HP it
+calls the run's monsters. At 50% it raises four Nightmare Shards, each healing it until broken. At 25% it calls more
+monsters and gets faster. Its chest's EXP is doubled, it always gives a Tier 5 Waystone back, and beating it earns your
+account an Honor.
+
+Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.
