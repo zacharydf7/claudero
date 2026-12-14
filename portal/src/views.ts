@@ -489,6 +489,7 @@ export function welcomePage(serverName: string, servers: ServerState[], onlineCo
     <p class="lead">A pre-renewal server with five story acts, Ventures and a Paragon endgame. Sign in with your game
       account to see your characters, the request board and the downloads.</p>
     <a class="button" href="/login">Sign in</a>`)}
+  ${serverCard(servers, onlineCount)}
   <div class="grid">
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.",
       "hunt")}
@@ -496,8 +497,7 @@ export function welcomePage(serverName: string, servers: ServerState[], onlineCo
       "adventures")}
     ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
       "database")}
-  </div>
-  ${serverCard(servers, onlineCount)}</div>`;
+  </div></div>`;
 }
 
 /** How many releases and board items the home page shows. */
@@ -510,6 +510,7 @@ export function homePage(serverName: string, userid: string, servers: ServerStat
   const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
   return html`<div class="home">${banner(html`Welcome back, <span>${userid}</span>`,
     html`<p class="tagline">${serverName} — A classic Ragnarok Online experience, reimagined.</p>`)}
+  ${serverCard(servers, online)}
   <div class="grid">
     ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", "paragon")}
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", "hunt")}
@@ -518,7 +519,6 @@ export function homePage(serverName: string, userid: string, servers: ServerStat
     ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
       "database")}
   </div>
-  ${serverCard(servers, online)}
   <div class="card">
     <div class="row" style="margin-bottom: .5rem;">
       <h2 style="margin-right: auto;">Recently released</h2><a href="/updates">All updates</a>

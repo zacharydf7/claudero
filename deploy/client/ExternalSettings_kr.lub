@@ -22,7 +22,7 @@ MaxLevelTable = {
 	JobLevelUpperJob = 70,
 	JobLevelDoram = 60
 }
-MakeableRace = { Doram = true }
+MakeableRace = { Doram = false }
 -- Change the "AssistAddr" to your IP
 AssistAddr = "{PUBLIC_IP}:8888"
 -----------------------------------------
