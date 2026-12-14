@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
+import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
 
 test("renderMarkdown_ShouldRenderHeadingsListsAndParagraphs_WhenGivenAGuide", () => {
@@ -21,11 +22,26 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "crafting", "paragon", "waystones"]);
+    ["getting-started", "loot", "crafting", "paragon", "guild-hall", "waystones"]);
 });
 
 test("loadGuides_ShouldLeaveNoMarkdownInTheHtml_WhenCalled", () => {
   for (const guide of loadGuides()) assert.doesNotMatch(guide.html, />\s*(#|\d+\. )|(>|\s)(- |\* )|\*\*|`/, guide.slug);
+});
+
+test("hallGuide_ShouldMatchTheGamesHall_WhenGivenItsHallData", () => {
+  const data = loadHall();
+  const text = readFileSync(new URL("../src/guides/guild-hall.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const supplies = (n: number) => n.toLocaleString("en-US");
+  assert.match(text, new RegExp(`Level 1 takes ${supplies(data.costs[0])} Supplies`));
+  assert.match(text, new RegExp(`up to ${supplies(data.costs[MAX_LEVEL - 1])} for level ${MAX_LEVEL}`));
+  const total = data.costs.reduce((sum, cost) => sum + cost, 0);
+  assert.match(text, new RegExp(`about ${supplies(Math.round(total / 10000) * 10000)} to take one building`));
+  const tabs = data.levels[STOREHOUSE].flatMap((level, i) => (level.some(([bonus]) => bonus === data.tabBonus)
+    ? [i + 1] : []));
+  assert.match(text, new RegExp(`storage tab at levels ${tabs.slice(0, -1).join(", ")} and ${tabs.at(-1)}\\.`));
+  assert.match(text, /Every five trophies/);
+  assert.equal(data.trophyStep, 5);
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
