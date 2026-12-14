@@ -12,21 +12,55 @@ import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord }
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
-  :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e3e6eb;
-    --accent: #3b6fd8; --bug: #c2410c; --feature: #6d28d9; --up: #15803d; --down: #b91c1c; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #14171c; --card: #1d2128; --text: #e6e8ec; --muted: #98a2b3;
-    --line: #2d333d; --accent: #7aa2f7; --bug: #fb923c; --feature: #c4b5fd; --up: #4ade80; --down: #f87171; } }
+  :root { color-scheme: light dark; --bg: #f3f4f8; --card: #fff; --raised: #f8f9fc; --text: #1b2030; --muted: #5f6879;
+    --line: #e1e4eb; --accent: #4657d0; --accent-text: #fff; --soft: #e8ebfb; --gold: #a86b12; --bug: #c2410c;
+    --feature: #6d28d9; --up: #15803d; --down: #b91c1c; --shadow: 0 1px 2px rgb(16 24 40 / 6%); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e1117; --card: #161a22; --raised: #1c212b; --text: #e6e8ee;
+    --muted: #98a1b3; --line: #272d39; --accent: #8c9bff; --accent-text: #0e1117; --soft: #232946; --gold: #e3b45a;
+    --bug: #fb923c; --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
-  header { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line);
-    background: var(--card); }
-  header .name { font-weight: 700; margin-right: auto; color: inherit; text-decoration: none; }
-  header form { margin: 0; }
-  main { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; }
+  body { margin: 0; font: 15px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--text); }
   a { color: var(--accent); }
-  h1 { font-size: 1.35rem; margin: 0 0 1rem; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar .inner { max-width: 1100px; margin: 0 auto; padding: .55rem 1rem; display: flex; align-items: center;
+    gap: .75rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: .5rem; font-weight: 750; font-size: 1.05rem; color: inherit;
+    text-decoration: none; }
+  .brand svg { color: var(--accent); }
+  .site-nav { display: flex; gap: .15rem; flex-wrap: wrap; margin-right: auto; }
+  .site-nav a { color: var(--muted); text-decoration: none; padding: .3rem .6rem; border-radius: 6px; font-weight: 550; }
+  .site-nav a:hover { color: var(--text); background: var(--raised); }
+  .site-nav a.here { color: var(--accent); background: var(--soft); }
+  .site-search { display: flex; }
+  .site-search input { width: 12rem; padding: .3rem .6rem; }
+  .who { display: flex; align-items: center; gap: .75rem; }
+  .who form { margin: 0; }
+  #menu-toggle, .menu-button { display: none; }
+  #menu-toggle:focus-visible + .menu-button { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 820px) {
+    #menu-toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }
+    .menu-button { display: inline-block; margin-left: auto; cursor: pointer; padding: .3rem .6rem;
+      border: 1px solid var(--line); border-radius: 6px; font-weight: 600; }
+    .site-nav, .site-search, .who { display: none; width: 100%; }
+    #menu-toggle:checked ~ .site-nav { display: flex; flex-direction: column; }
+    #menu-toggle:checked ~ .site-search, #menu-toggle:checked ~ .who { display: flex; }
+    .site-search input { flex: 1; width: auto; }
+  }
+  main { max-width: 1100px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .75rem; letter-spacing: -.01em; }
   h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  h3 { font-size: .95rem; margin: .75rem 0 .35rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem;
+    margin-bottom: 1rem; box-shadow: var(--shadow); }
+  .lead { color: var(--muted); max-width: 70ch; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 1rem; }
+  .grid > .card { margin-bottom: 0; }
+  a.tile { display: block; color: inherit; text-decoration: none; }
+  a.tile:hover { border-color: var(--accent); }
+  a.tile h2 { color: var(--accent); }
+  .tile p { margin: 0; color: var(--muted); }
+  .hero { padding: 1.5rem 1.5rem 1.25rem; }
+  .hero h1 { font-size: 1.75rem; }
   .row { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
   .muted { color: var(--muted); font-size: .875rem; }
   .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
@@ -42,7 +76,7 @@ const STYLE = `
     border-radius: 6px; background: var(--bg); color: inherit; }
   textarea { min-height: 8rem; resize: vertical; }
   button, .button { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 6px; border: 0; cursor: pointer;
-    background: var(--accent); color: #fff; text-decoration: none; display: inline-block; }
+    background: var(--accent); color: var(--accent-text); text-decoration: none; display: inline-block; }
   button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; }
   .actions { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; }
   .timeline > div { border-top: 1px solid var(--line); padding: .75rem 0; }
@@ -97,7 +131,26 @@ function kindPill(kind: Kind) {
   return html`<span class="pill ${kind}">${kind === "bug" ? "Bug" : "Feature"}</span>`;
 }
 
-export function layout(serverName: string, title: string, userid: string | null, content: unknown) {
+/** The site's sections, in the order the top bar lists them; `signedIn` ones show only to a signed-in player. */
+const NAV: { href: string; label: string; signedIn: boolean }[] = [
+  { href: "/", label: "Home", signedIn: false },
+  { href: "/hunt", label: "Hunt", signedIn: false },
+  { href: "/adventures", label: "Adventures", signedIn: false },
+  { href: "/paragon", label: "Paragon", signedIn: true },
+  { href: "/records", label: "Records", signedIn: true },
+  { href: "/board", label: "Board", signedIn: true },
+  { href: "/updates", label: "Updates", signedIn: true },
+  { href: "/download", label: "Download", signedIn: true },
+];
+
+const EMBLEM = html`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+  d="M12 1.5 21 7v10l-9 5.5L3 17V7l9-5.5Zm0 4L7 8.6v6.8l5 3.1 5-3.1V8.6l-5-3.1Z"/></svg>`;
+
+/** The page around `content`. `path` marks the section the page belongs to in the top bar. */
+export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string) {
+  // Board items live under /issues.
+  const section = path.startsWith("/issues/") ? "/board" : path;
+  const here = (href: string) => section === href;
   return html`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,19 +160,24 @@ export function layout(serverName: string, title: string, userid: string | null,
   <style>${raw(STYLE)}</style>
 </head>
 <body>
-  <header>
-    <a class="name" href="/">${serverName}</a>
-    ${userid
-      ? html`<a href="/updates">Updates</a>
-        <a href="/hunt">Hunt</a>
-        <a href="/adventures">Adventures</a>
-        <a href="/records">Records</a>
-        <a href="/paragon">Paragon</a>
-        <a href="/download">Download</a>
-        <a href="/account">${userid}</a>
-        <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
-      : ""}
-  </header>
+  <header class="topbar"><div class="inner">
+    <a class="brand" href="/">${EMBLEM}${serverName}</a>
+    <input type="checkbox" id="menu-toggle">
+    <label class="menu-button" for="menu-toggle">Menu</label>
+    <nav class="site-nav" aria-label="Site">
+      ${NAV.filter((item) => userid || !item.signedIn).map((item) =>
+        html`<a href="${item.href}"${here(item.href) ? raw(' class="here" aria-current="page"') : ""}>${item.label}</a>`)}
+    </nav>
+    <form class="site-search" method="get" action="/hunt" role="search">
+      <input name="q" placeholder="Search uniques and cards" aria-label="Search uniques, set pieces and cards">
+    </form>
+    <div class="who">
+      ${userid
+        ? html`<a href="/account">${userid}</a>
+          <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
+        : html`<a class="button" href="/login">Sign in</a>`}
+    </div>
+  </div></header>
   <main>${content}</main>
   <script>${raw(LOCAL_TIME_SCRIPT)}${raw(PASTE_SCRIPT)}</script>
 </body>
@@ -141,37 +199,102 @@ export function loginPage(error: string | null, userid = "") {
   </div>`;
 }
 
-export function boardPage(issues: Issue[], showClosed: boolean, servers: ServerState[], online: OnlineCharacter[]) {
+function serverCard(servers: ServerState[], online: OnlineCharacter[] | number) {
+  return html`<div class="card">
+    <h2>Server</h2>
+    <div class="row">
+      ${servers.map((s) => html`<span><span class="${s.up ? "up" : "down"}">●</span> ${s.name} ${s.up ? "up" : "down"}</span>`)}
+    </div>
+    <p class="muted" style="margin-bottom: 0;">
+      ${typeof online === "number"
+        ? online === 0 ? "Nobody is online." : `${online} ${online === 1 ? "character is" : "characters are"} online.`
+        : online.length
+        ? html`Online: ${online.map((c, i) => html`${i ? ", " : ""}<strong>${c.name}</strong>
+            (${jobName(c.classId)} ${c.baseLevel}/${c.jobLevel}${c.power === null ? "" : `, power ${c.power}`},
+            ${c.map})`)}`
+        : "Nobody is online."}
+    </p>
+  </div>`;
+}
+
+function tile(href: string, title: string, text: string) {
+  return html`<a class="card tile" href="${href}"><h2>${title}</h2><p>${text}</p></a>`;
+}
+
+/** The front page for a visitor who isn't signed in: what's open to everyone, and the server's state. */
+export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number) {
+  return html`<div class="card hero">
+    <h1>${serverName}</h1>
+    <p class="lead">A pre-renewal server with five story acts, Ventures and a Paragon endgame. Sign in with your game
+      account to see your characters, the request board and the downloads.</p>
+    <a class="button" href="/login">Sign in</a>
+  </div>
+  <div class="grid">
+    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.")}
+    ${tile("/adventures", "Adventures", "The Ventures: where to start each one, its uniques and its five stars.")}
+  </div>
+  ${serverCard(servers, onlineCount)}`;
+}
+
+/** How many releases and board items the home page shows. */
+const HOME_RELEASES = 3;
+const HOME_ISSUES = 5;
+
+/** The front page for a signed-in player: the server, the newest releases and the board's latest activity. */
+export function homePage(userid: string, servers: ServerState[], online: OnlineCharacter[], updates: Updates,
+  issues: Issue[]) {
+  const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
+  return html`<div class="card hero">
+    <h1 style="margin: 0;">Welcome back, ${userid}</h1>
+  </div>
+  <div class="grid">
+    ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.")}
+    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.")}
+    ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.")}
+    ${tile("/records", "Records", "The highest Paragon levels and best Waystone clears.")}
+  </div>
+  ${serverCard(servers, online)}
+  <div class="card">
+    <div class="row" style="margin-bottom: .5rem;">
+      <h2 style="margin-right: auto;">Recently released</h2><a href="/updates">All updates</a>
+    </div>
+    ${updates.released.length ? releaseList(updates.released.slice(0, HOME_RELEASES)) : NOTHING_RECORDED}
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom: .5rem;">
+      <h2 style="margin-right: auto;">Board activity</h2><a href="/board">The whole board</a>
+    </div>
+    ${active.length ? issueList(active) : html`<p class="muted">Nothing open on the board.</p>`}
+  </div>`;
+}
+
+function releaseList(released: Updates["released"]) {
+  return html`<ul class="issues">${released.map((release) => html`<li>
+      <div>${release.subject}</div>
+      <div class="muted">${time(release.date)}</div>
+    </li>`)}</ul>`;
+}
+
+function issueList(issues: Issue[]) {
+  return html`<ul class="issues">${issues.map((issue) => html`<li>
+      <div class="row">
+        ${kindPill(issue.kind)}
+        <a href="/issues/${issue.id}">${issue.title}</a>
+      </div>
+      <div class="muted">#${issue.id} · ${statusLabel(issue.status)} · ${issue.authorName} · updated ${time(issue.updatedAt)}</div>
+    </li>`)}</ul>`;
+}
+
+export function boardPage(issues: Issue[], showClosed: boolean) {
   const shown = issues.filter((issue) => showClosed || !isClosed(issue.status));
   const closedCount = issues.filter((issue) => isClosed(issue.status)).length;
   return html`<div class="card">
-      <h2>Server</h2>
-      <div class="row">
-        ${servers.map((s) => html`<span><span class="${s.up ? "up" : "down"}">●</span> ${s.name} ${s.up ? "up" : "down"}</span>`)}
-      </div>
-      <p class="muted" style="margin-bottom: 0;">
-        ${online.length
-          ? html`Online: ${online.map((c, i) => html`${i ? ", " : ""}<strong>${c.name}</strong>
-              (${jobName(c.classId)} ${c.baseLevel}/${c.jobLevel}${c.power === null ? "" : `, power ${c.power}`},
-              ${c.map})`)}`
-          : "Nobody is online."}
-      </p>
-    </div>
-    <div class="card">
       <div class="row" style="margin-bottom: .5rem;">
-        <h2 style="margin-right: auto;">Bugs and requests</h2>
-        <a href="${showClosed ? "/" : "/?closed=1"}">${showClosed ? "Hide closed" : `Show closed (${closedCount})`}</a>
+        <h1 style="margin: 0 auto 0 0;">Bugs and requests</h1>
+        <a href="${showClosed ? "/board" : "/board?closed=1"}">${showClosed ? "Hide closed" : `Show closed (${closedCount})`}</a>
         <a class="button" href="/issues/new">New</a>
       </div>
-      ${shown.length
-        ? html`<ul class="issues">${shown.map((issue) => html`<li>
-            <div class="row">
-              ${kindPill(issue.kind)}
-              <a href="/issues/${issue.id}">${issue.title}</a>
-            </div>
-            <div class="muted">#${issue.id} · ${statusLabel(issue.status)} · ${issue.authorName} · updated ${time(issue.updatedAt)}</div>
-          </li>`)}</ul>`
-        : html`<p class="muted">Nothing here yet.</p>`}
+      ${shown.length ? issueList(shown) : html`<p class="muted">Nothing here yet.</p>`}
     </div>`;
 }
 
@@ -190,13 +313,13 @@ export function newIssuePage(error: string | null, values: { kind?: string; titl
       <label for="body">Details</label>
       <textarea id="body" name="body" placeholder="What happened, where (map, NPC, skill), and what you expected.">${values.body ?? ""}</textarea>
       ${fileField()}
-      <div class="actions"><button type="submit">Submit</button><a href="/">Cancel</a></div>
+      <div class="actions"><button type="submit">Submit</button><a href="/board">Cancel</a></div>
     </form>
   </div>`;
 }
 
 export function issuePage({ issue, comments, files }: IssueWithComments, error: string | null) {
-  return html`<p><a href="/">← Board</a></p>
+  return html`<p><a href="/board">← Board</a></p>
   <div class="card">
     <div class="row">${kindPill(issue.kind)}<h1 style="margin: 0;">${issue.title}</h1></div>
     <p class="muted">#${issue.id} · <strong>${statusLabel(issue.status)}</strong> · opened by ${issue.authorName} ${time(issue.createdAt)}</p>
@@ -349,12 +472,7 @@ function roadmapCard(title: string, lines: string[]) {
 export function updatesPage({ released, roadmap }: Updates, waiting: Issue[]) {
   return html`<div class="card">
     <h1>Recently released</h1>
-    ${released.length
-      ? html`<ul class="issues">${released.map((release) => html`<li>
-          <div>${release.subject}</div>
-          <div class="muted">${time(release.date)}</div>
-        </li>`)}</ul>`
-      : NOTHING_RECORDED}
+    ${released.length ? releaseList(released) : NOTHING_RECORDED}
   </div>
   ${roadmapCard("In progress", roadmap.inProgress)}
   ${roadmapCard("Next", roadmap.next)}
@@ -447,7 +565,8 @@ function ventureRecord(record: VentureRecord | undefined) {
     record.bestTier ? `best Empowered clear at Tier ${record.bestTier}` : ""].filter(Boolean).join(", ") + ".";
 }
 
-function ventureCard(venture: Venture, record: VentureRecord | undefined) {
+/** A Venture's card, with the account's stars and records when `signedIn`. */
+function ventureCard(venture: Venture, record: VentureRecord | undefined, signedIn: boolean) {
   // As the game's star list (F_VenStars): a clear from before stars came in counts as the first.
   const earned = (record?.stars ?? 0) | (record?.clears ? 1 : 0);
   const starCount = venture.stars.filter((_, i) => earned & (1 << i)).length;
@@ -471,14 +590,15 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined) {
         html`${list}${i === 0 ? "" : i === all.length - 1 ? " and " : ", "}${link}`, html``)}, and ${
         unique(venture.chase)} from an Empowered run's boss</li>
     </ul>
-    <h3>Stars: ${starCount} of 5</h3>
+    <h3>${signedIn ? `Stars: ${starCount} of 5` : "Stars"}</h3>
     <ul class="files">${venture.stars.map((text, i) => html`<li>${earned & (1 << i)
       ? html`<strong>${text}</strong> (earned)` : text}</li>`)}</ul>
-    <p class="muted">${ventureRecord(record)}</p>
+    ${signedIn ? html`<p class="muted">${ventureRecord(record)}</p>` : ""}
   </div>`;
 }
 
-export function adventuresPage(data: AdventureData, records: VentureRecord[]) {
+/** The Ventures; `records` is null for a visitor who isn't signed in. */
+export function adventuresPage(data: AdventureData, records: VentureRecord[] | null) {
   return html`<div class="card">
     <h1>Adventures</h1>
     <p class="muted">Ventures are runs with a story, a boss of their own and five stars each. All five stars give a
@@ -486,7 +606,8 @@ export function adventuresPage(data: AdventureData, records: VentureRecord[]) {
       character can run now, and the Adventure Boards in every camp and in the Guild Hall list them all with your
       stars.</p>
   </div>
-  ${data.ventures.map((venture) => ventureCard(venture, records.find((r) => r.venture === venture.id)))}`;
+  ${data.ventures.map((venture) =>
+    ventureCard(venture, records?.find((r) => r.venture === venture.id), records !== null))}`;
 }
 
 const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a transcendent second class, or at base " +
@@ -571,5 +692,5 @@ export function paragonPage(characters: ParagonCharacter[], data: ParagonData) {
 }
 
 export function messagePage(title: string, message: string) {
-  return html`<div class="card"><h1>${title}</h1><p>${message}</p><p><a href="/">Back to the board</a></p></div>`;
+  return html`<div class="card"><h1>${title}</h1><p>${message}</p><p><a href="/">Back to the home page</a></p></div>`;
 }

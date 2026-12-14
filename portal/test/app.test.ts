@@ -53,9 +53,13 @@ const PARAGON: ParagonData = {
 function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
   const store = new MemoryStore();
   store.addAccount("zach", "correct-horse");
+  const probes = { count: 0 };
   const app = createApp({
     store,
-    probe: async () => [{ name: "Login", up: true }, { name: "Map", up: false }],
+    probe: async () => {
+      probes.count++;
+      return [{ name: "Login", up: true }, { name: "Map", up: false }];
+    },
     listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
     readUpdates: updatesReader(updatesDirectory),
     hunt: HUNT,
@@ -79,17 +83,72 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     const response = await post("/login", { userid: "zach", password });
     return (response.headers.get("set-cookie") ?? "").split(";")[0];
   };
-  return { store, post, upload, get, signIn };
+  return { store, post, upload, get, signIn, probes };
 }
 
 test("board_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
-  const response = await get("/");
+  const response = await get("/board");
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), "/login");
 });
 
-test("login_ShouldSetSessionAndShowBoard_WhenGivenCorrectPassword", async () => {
+test("home_ShouldWelcomeVisitorsWithPublicPagesAndOnlineCount_WhenNotSignedIn", async () => {
+  const { get, store } = setup();
+  store.online = [{ name: "Secretive", classId: 0, baseLevel: 1, jobLevel: 1, map: "a1_camp", power: null }];
+  const response = await get("/");
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
+  assert.match(body, /<a class="card tile" href="\/hunt">/);
+  assert.match(body, /1 character is online\./);
+  assert.doesNotMatch(body, /Secretive/);
+  assert.doesNotMatch(body, /href="\/board"/);
+});
+
+test("home_ShouldShowReleasesAndOpenBoardItems_WhenSignedIn", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "updates-"));
+  try {
+    await writeFile(join(directory, "released.tsv"), "2026-12-11T23:35:26-05:00\tAdd the Monastery\n");
+    const { get, post, signIn } = setup(directory);
+    const cookie = await signIn();
+    await post("/issues", { kind: "bug", title: "Poring bites" }, cookie);
+    await post("/issues", { kind: "feature", title: "Long done" }, cookie);
+    await post("/issues/2/comments", { body: "Live", status: "done" }, cookie);
+
+    const body = await (await get("/", cookie)).text();
+    assert.match(body, /Welcome back, zach/);
+    assert.match(body, /<div>Add the Monastery<\/div>/);
+    assert.match(body, /<a href="\/issues\/1">Poring bites<\/a>/);
+    assert.doesNotMatch(body, /Long done/);
+    assert.match(body, /<a href="\/" class="here" aria-current="page">Home<\/a>/);
+  } finally {
+    await rm(directory, { recursive: true });
+  }
+});
+
+test("home_ShouldShareOneServerProbe_WhenLoadedRepeatedly", async () => {
+  const { get, probes } = setup();
+  for (let i = 0; i < 6; i++) assert.equal((await get("/")).status, 200);
+  assert.equal(probes.count, 1);
+});
+
+test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
+  const { get, post, signIn } = setup();
+  const cookie = await signIn();
+  await post("/issues", { kind: "bug", title: "Poring bites" }, cookie);
+  await post("/issues", { kind: "feature", title: "Long done" }, cookie);
+  await post("/issues/2/comments", { body: "Live", status: "done" }, cookie);
+
+  const open = await (await get("/board", cookie)).text();
+  assert.match(open, /<a href="\/issues\/1">Poring bites<\/a>/);
+  assert.doesNotMatch(open, /Long done/);
+  assert.match(open, /<a href="\/board\?closed=1">Show closed \(1\)<\/a>/);
+  assert.match(await (await get("/board?closed=1", cookie)).text(), /<a href="\/issues\/2">Long done<\/a>/);
+  assert.match(await (await get("/issues/1", cookie)).text(), /<a href="\/board" class="here" aria-current="page">Board/);
+});
+
+test("login_ShouldSetSessionAndShowHome_WhenGivenCorrectPassword", async () => {
   const { get, signIn, store } = setup();
   store.online = [{ name: "Zeny<Hoarder>", classId: 4010, baseLevel: 99, jobLevel: 70, map: "prontera", power: 2450 },
     { name: "Fresh", classId: 0, baseLevel: 1, jobLevel: 1, map: "a1_camp", power: null }];
@@ -169,8 +228,8 @@ test("changePassword_ShouldStoreMd5AndEndOtherSessions_WhenGivenValidPasswords",
   assert.equal(store.accounts[0].passwordHash, md5Hex("battery-staple"));
 
   const newCookie = (response.headers.get("set-cookie") ?? "").split(";")[0];
-  assert.equal((await get("/", newCookie)).status, 200);
-  assert.equal((await get("/", otherBrowser)).status, 302);
+  assert.equal((await get("/board", newCookie)).status, 200);
+  assert.equal((await get("/board", otherBrowser)).status, 302);
 });
 
 test("changePassword_ShouldRefuse_WhenCurrentPasswordWrongOrConfirmationDiffers", async () => {
@@ -254,7 +313,7 @@ test("updatesPage_ShouldShowReleasesRoadmapAndWaitingItems_WhenFilesExist", asyn
     await post("/issues", { kind: "feature", title: "Still open" }, cookie);
 
     const body = await (await get("/updates", cookie)).text();
-    assert.match(body, /<a href="\/updates">Updates<\/a>/);
+    assert.match(body, /<a href="\/updates" class="here" aria-current="page">Updates<\/a>/);
     assert.match(body,
       /Add a Christmas &lt;Present&gt;<\/div>\s*<div class="muted"><time datetime="2026-12-12T04:35:26.000Z">/);
     assert.ok(body.indexOf("Add a Christmas") < body.indexOf("Fix the Act 1 camp"));
@@ -364,11 +423,13 @@ test("hunt_ShouldSayNothingMatches_WhenGivenAnUnknownName", async () => {
   assert.match(body, /No unique, set piece or card has &quot;excalibur&quot; in its name\./);
 });
 
-test("hunt_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+test("hunt_ShouldBeOpenToVisitors_WhenNotSignedIn", async () => {
   const { get } = setup();
   const response = await get("/hunt?q=club");
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/login");
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.match(body, /<h2>Brawler&#39;s Club<\/h2>/);
+  assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
 });
 
 test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", async () => {
@@ -389,11 +450,14 @@ test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", asy
   assert.match(body, /Your account hasn&#39;t cleared it yet\./);
 });
 
-test("adventures_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+test("adventures_ShouldListVenturesWithoutRecords_WhenNotSignedIn", async () => {
   const { get } = setup();
   const response = await get("/adventures");
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/login");
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.match(body, /Opened by <strong>Farmer Hetty<\/strong>/);
+  assert.match(body, /<h3>Stars<\/h3>/);
+  assert.doesNotMatch(body, /of 5<\/h3>|Your account/);
 });
 
 test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async () => {

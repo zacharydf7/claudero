@@ -12,12 +12,12 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import { searchHunt, type HuntData } from "./hunt.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
-import type { Probe } from "./probe.ts";
+import type { Probe, ServerState } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, adventuresPage, boardPage, downloadPage, huntPage, issuePage, layout, loginPage, messagePage,
-  newAccountPage, newIssuePage, paragonPage, recordsPage, updatesPage,
+  accountPage, adventuresPage, boardPage, downloadPage, homePage, huntPage, issuePage, layout, loginPage, messagePage,
+  newAccountPage, newIssuePage, paragonPage, recordsPage, updatesPage, welcomePage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -43,9 +43,15 @@ export interface AppOptions {
   limiter?: FailedLoginLimiter;
 }
 
-type Env = { Variables: { account: Account } };
+/** `account` is set when the request carries a valid session, on every page. */
+type Env = { Variables: { account: Account | undefined } };
 
 const SESSION_COOKIE = "session";
+/**
+ * How long pages share one probe of the game servers. Each probe connects to all three, and rAthena refuses an address
+ * that connects more than five times within three seconds (ddos_count in conf/packet_athena.conf).
+ */
+const PROBE_SECONDS = 15;
 /** The most characters and accounts each list on the records page shows. */
 const RECORDS_SHOWN = 50;
 
@@ -55,11 +61,17 @@ export function createApp(options: AppOptions): Hono<Env> {
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
 
-  const page = (c: Context, title: string, content: unknown, status: 200 | 400 | 404 | 413 | 429 = 200) =>
-    c.html(layout(serverName, title, c.get("account")?.userid ?? null, content), status);
+  const page = (c: Context<Env>, title: string, content: unknown, status: 200 | 400 | 404 | 413 | 429 = 200) =>
+    c.html(layout(serverName, title, c.get("account")?.userid ?? null, content, c.req.path), status);
 
   // Caddy is the only client of this app and sets X-Forwarded-For to the real client address.
   const clientAddress = (c: Context) => c.req.header("x-forwarded-for")?.split(",")[0].trim() || "local";
+
+  let probed: { at: number; servers: Promise<ServerState[]> } | null = null;
+  const serverStates = () => {
+    if (!probed || now() - probed.at >= PROBE_SECONDS) probed = { at: now(), servers: probe() };
+    return probed.servers;
+  };
 
   const startSession = (c: Context, accountId: number, passwordHash: string) =>
     setSignedCookie(c, SESSION_COOKIE, encodeSession(accountId, passwordHash, now()), secret, {
@@ -69,6 +81,20 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.use(csrf(options.publicOrigin ? { origin: options.publicOrigin } : undefined));
 
   app.get("/healthz", (c) => c.text("ok"));
+
+  // Every page knows the signed-in account, if any. The pages after the public ones below are for signed-in players.
+  app.use(async (c, next) => {
+    const cookie = await getSignedCookie(c, secret, SESSION_COOKIE);
+    const session = typeof cookie === "string" ? decodeSession(cookie) : null;
+    const account = session ? await store.findAccountById(session.accountId) : null;
+    if (session && account && account.state === 0 && sessionIsValid(session, account.passwordHash, now())) {
+      c.set("account", account);
+    }
+    await next();
+  });
+
+  /** The signed-in account, on a page after the public ones. */
+  const me = (c: Context<Env>) => c.get("account") as Account;
 
   app.get("/login", (c) => page(c, "Sign in", loginPage(null)));
 
@@ -95,17 +121,28 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect("/login");
   });
 
-  // Everything below requires a signed-in account.
-  app.use(async (c, next) => {
-    const cookie = await getSignedCookie(c, secret, SESSION_COOKIE);
-    const session = typeof cookie === "string" ? decodeSession(cookie) : null;
-    const account = session ? await store.findAccountById(session.accountId) : null;
-    if (!session || !account || account.state !== 0 || !sessionIsValid(session, account.passwordHash, now())) {
-      return c.redirect("/login");
-    }
-    c.set("account", account);
-    await next();
+  // Open to everyone.
+  app.get("/", async (c) => {
+    const account = c.get("account");
+    const [servers, online] = await Promise.all([serverStates(), store.onlineCharacters()]);
+    if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length));
+    const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
+    return page(c, "Home", homePage(account.userid, servers, online, updates, issues));
   });
+
+  app.get("/hunt", (c) => {
+    const search = (c.req.query("q") ?? "").trim();
+    return page(c, "Hunt", huntPage(hunt, search, searchHunt(hunt, search)));
+  });
+
+  app.get("/adventures", async (c) => {
+    const account = c.get("account");
+    return page(c, "Adventures", adventuresPage(adventures,
+      account ? await store.accountVentures(account.accountId) : null));
+  });
+
+  // Everything below requires a signed-in account.
+  app.use(async (c, next) => (c.get("account") ? next() : c.redirect("/login")));
 
   // Caddy asks this before serving /downloads/*; reaching it means the session above was valid.
   app.get("/auth/check", (c) => c.body(null, 204));
@@ -117,14 +154,6 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, "Updates", updatesPage(updates, issues.filter((issue) => issue.status === "awaiting_feedback")));
   });
 
-  app.get("/hunt", (c) => {
-    const search = (c.req.query("q") ?? "").trim();
-    return page(c, "Hunt", huntPage(hunt, search, searchHunt(hunt, search)));
-  });
-
-  app.get("/adventures", async (c) =>
-    page(c, "Adventures", adventuresPage(adventures, await store.accountVentures(c.get("account").accountId))));
-
   app.get("/records", async (c) => {
     // The ladder lists characters whose XP has reached Paragon level 1, whatever level the game has stored yet.
     const [ladder, waystones] = await Promise.all([store.paragonLadder(RECORDS_SHOWN, paragonTotal(paragon, 1)),
@@ -133,12 +162,10 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   app.get("/paragon", async (c) =>
-    page(c, "Paragon", paragonPage(await store.accountParagon(c.get("account").accountId), paragon)));
+    page(c, "Paragon", paragonPage(await store.accountParagon(me(c).accountId), paragon)));
 
-  app.get("/", async (c) => {
-    const [issues, servers, online] = await Promise.all([store.listIssues(), probe(), store.onlineCharacters()]);
-    return page(c, "Board", boardPage(issues, c.req.query("closed") === "1", servers, online));
-  });
+  app.get("/board", async (c) =>
+    page(c, "Board", boardPage(await store.listIssues(), c.req.query("closed") === "1")));
 
   app.get("/issues/new", (c) => page(c, "New", newIssuePage(null)));
 
@@ -156,7 +183,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if ("error" in input) return fail(input.error);
     const files = await parseFiles(form.files);
     if ("error" in files) return fail(files.error);
-    const account = c.get("account");
+    const account = me(c);
     const id = await store.createIssue(input.kind, input.title, input.body,
       { accountId: account.accountId, name: account.userid }, files);
     return c.redirect(`/issues/${id}`);
@@ -184,7 +211,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if ("error" in files) return fail(files.error);
     const input = parseNewComment(form, item.issue.status, files.length > 0);
     if ("error" in input) return fail(input.error);
-    const account = c.get("account");
+    const account = me(c);
     await store.addComment(item.issue.id, { accountId: account.accountId, name: account.userid }, input.body,
       input.status, files);
     return c.redirect(`/issues/${item.issue.id}`);
@@ -209,12 +236,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.body(new Uint8Array(file.data), 200, headers);
   });
 
-  const isGm = (c: Context) => c.get("account").groupId >= GM_GROUP;
+  const isGm = (c: Context) => me(c).groupId >= GM_GROUP;
 
-  app.get("/account", (c) => page(c, "Account", accountPage(c.get("account").userid, isGm(c), null, null)));
+  app.get("/account", (c) => page(c, "Account", accountPage(me(c).userid, isGm(c), null, null)));
 
   app.post("/account/password", async (c) => {
-    const account = c.get("account");
+    const account = me(c);
     const form = await c.req.parseBody();
     const field = (name: string) => (typeof form[name] === "string" ? (form[name] as string) : "");
     const fail = (message: string) => page(c, "Account", accountPage(account.userid, isGm(c), message, null), 400);
@@ -245,7 +272,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const password = generatePassword();
     const accountId = await store.createAccount(userid, md5Hex(password), sex, 0);
     if (accountId === null) return fail(`${userid} is already taken.`);
-    console.log(`${c.get("account").userid} created account ${accountId} (${userid})`);
+    console.log(`${me(c).userid} created account ${accountId} (${userid})`);
     return page(c, "Create account", newAccountPage(null, { sex }, { userid, password }));
   });
 
