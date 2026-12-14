@@ -19,33 +19,46 @@
 //= Crypt Warden (Scholar, Moonlit Hollows F3)
 //============================================================
 
-// F_SideGear <bonuses>{, <heaviest>}: gives the attached player a random piece of gear of its level's tier (the loot
-// table's, in loot.txt) that its job can wear, unidentified, with <bonuses> random bonuses. With <heaviest> true, it
-// gives nothing and returns the heaviest piece it could give, for a room check.
+// F_SideGear <bonuses>{, <heaviest>{, <kind>{, <top>}}}: gives the attached player a random piece of gear of its
+// level's tier (the loot table's, in loot.txt), or of the top tier when <top> is true, that its job can wear,
+// unidentified, with <bonuses> random bonuses. <kind> narrows it to a weapon (1), armor (2) or an accessory (3); when
+// the job can wear nothing of that kind, any piece will do, and it returns true. With <heaviest> true, it gives
+// nothing and returns the heaviest piece it could give, for a room check.
 function	script	F_SideGear	{
 	// Checking every base item of a tier can take more jumps than one script run allows.
 	freeloop(1);
+	.@tiers = getarraysize(getvariableofnpc(.TierMinLevel, "Loot"));
 	.@tier = 1;
-	while (.@tier < 4 && BaseLevel >= getelementofarray(getvariableofnpc(.TierMinLevel, "Loot"), .@tier))
+	while (.@tier < .@tiers && BaseLevel >= getelementofarray(getvariableofnpc(.TierMinLevel, "Loot"), .@tier))
 		.@tier++;
+	if (getarg(3, false))
+		.@tier = .@tiers;
+	.@kind = getarg(2, 0);
 	.@first = getelementofarray(getvariableofnpc(.TierFirst, "Loot"), .@tier);
 	.@count = getelementofarray(getvariableofnpc(.TierCount, "Loot"), .@tier);
 	for (.@i = .@first; .@i < .@first + .@count; .@i++) {
 		.@base = getelementofarray(getvariableofnpc(.TierBases, "Loot"), .@i);
 		if (!canwear(.@base))
 			continue;
-		.@pool[getarraysize(.@pool)] = .@base;
+		.@any[getarraysize(.@any)] = .@base;
 		if (getiteminfo(.@base, ITEMINFO_WEIGHT) > .@weight) {
 			.@weight = getiteminfo(.@base, ITEMINFO_WEIGHT);
 			.@heaviest = .@base;
 		}
+		.@weapon = getiteminfo(.@base, ITEMINFO_TYPE) == IT_WEAPON;
+		.@acc = (getiteminfo(.@base, ITEMINFO_LOCATIONS) & EQP_ACC_RL) != 0;
+		if ((.@kind == 1 && .@weapon) || (.@kind == 2 && !.@weapon && !.@acc) || (.@kind == 3 && .@acc))
+			.@pool[getarraysize(.@pool)] = .@base;
 	}
 	if (getarg(1, 0))
 		return .@heaviest;
+	.@other = !getarraysize(.@pool);
+	if (.@other)
+		copyarray .@pool[0], .@any[0], getarraysize(.@any);
 	.@item = .@pool[rand(getarraysize(.@pool))];
 	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0);
 	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
-	return;
+	return .@other && .@kind;
 }
 
 //===== Spoiled Rations ======================================

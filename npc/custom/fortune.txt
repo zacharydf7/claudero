@@ -1,0 +1,79 @@
+//===== rAthena Script =======================================
+//= Fortune
+//===== Description: =========================================
+//= Fortune charges (ENDGAME.md, section 9). The account gains four a day and banks up to 28. Each share of a Waystone
+//= chest (DeepChest, instances.txt) uses a charge while one is left, unless the account saves its charges at the Star
+//= Atlas. A charged share draws twice as much and adds a targeted cache: the player picks a weapon, armor, an
+//= accessory, a charm, a card of the run's monsters or shards, and what's inside is still random.
+//============================================================
+
+// callfunc("F_Fortune"): the account's charges, after adding four for each day (UTC) since they were last counted, up
+// to 28. An account starts with four.
+function	script	F_Fortune	{
+	.@today = gettimetick(2) / 86400;
+	if (!#FortuneDay)
+		#Fortune = 4;
+	else if (#FortuneDay < .@today)
+		#Fortune = min(28, #Fortune + 4 * (.@today - #FortuneDay));
+	#FortuneDay = .@today;
+	return #Fortune;
+}
+
+// callfunc("F_FortuneReady"): whether the attached player's share of a Waystone chest will use a charge.
+function	script	F_FortuneReady	{
+	if (#FortuneSave)
+		return false;
+	return callfunc("F_Fortune") > 0;
+}
+
+// callfunc("F_FortunePick"): asks a player whose share of a Waystone chest will use a charge what its cache should
+// hold, before anything is taken, so a Cancel costs nothing. Returns the pick (1 to 6) for F_FortuneCache.
+function	script	F_FortunePick	{
+	mes "^0000FFFortune:^000000 a charge will double your finds, and a cache waits under the rest. " +
+		"Pick what it holds.";
+	next;
+	.@c = select("A weapon:A piece of armor:An accessory:A charm:A card from this memory's monsters:Shards");
+	mes "[" + strnpcinfo(1) + "]";
+	return .@c;
+}
+
+// F_FortuneCache <pick>: a charged share's targeted cache, as picked with F_FortunePick: a top-tier weapon (1), armor
+// piece (2) or accessory (3) the player's job can wear with 3 or 4 bonuses, a top-tier charm with 2 or 3 (4), a card
+// that one of the run's monsters ('Mobs) drops (5), or four of the rarer shards (6). The room check is the chest's.
+function	script	F_FortuneCache	{
+	.@c = getarg(0);
+	if (.@c == 5) {
+		for (.@m = 0; .@m < getarraysize('Mobs); .@m++) {
+			if (!getmobdrops('Mobs[.@m]))
+				continue;
+			for (.@d = 0; .@d < $@MobDrop_count; .@d++)
+				if (getiteminfo($@MobDrop_item[.@d], ITEMINFO_TYPE) == IT_CARD)
+					.@cards[getarraysize(.@cards)] = $@MobDrop_item[.@d];
+		}
+		if (getarraysize(.@cards)) {
+			getitem .@cards[rand(getarraysize(.@cards))], 1;
+			return;
+		}
+		mes "None of this memory's monsters drop a card, so the cache holds shards instead.";
+		.@c = 6;
+	}
+	switch (.@c) {
+	case 4:
+		.@tiers = getarraysize(getvariableofnpc(.TierMinLevel, "Loot"));
+		.@item = getvariableofnpc(.CharmFirst, "Loot") + (.@tiers - 1) * 10 +
+			rand(getvariableofnpc(.CharmSlots, "Loot"));
+		callfunc "F_AddBonuses", .@item, .@id, .@value, 2 + rand(2);
+		getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+		break;
+	case 6:
+		getitem 60003, 1;	// Ascension Shard
+		getitem 60005, 1;	// Radiant Shard
+		getitem 60007, 1;	// Corruption Shard
+		getitem 60008, 1;	// Socket Shard
+		break;
+	default:
+		if (callfunc("F_SideGear", 3 + rand(2), false, .@c, true))
+			mes "Nothing of that kind fits your job, so the cache holds another piece you can wear.";
+	}
+	return;
+}

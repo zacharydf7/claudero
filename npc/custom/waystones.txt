@@ -295,17 +295,21 @@ S_Pack:
 	return;
 }
 
-// callfunc("F_WayRoom"): whether the attached player has room for the most a Waystone run's chest adds (F_WayChest):
-// two Waystones and six extra finds. Any other run needs no room for it.
+// callfunc("F_WayRoom", <multiplier>): whether the attached player has room for the most a Waystone run's chest adds
+// (F_WayChest): two Waystones and six extra finds, the finds times <multiplier> (more for a Fortune charge). Any
+// other run needs no room for it.
 function	script	F_WayRoom	{
 	if (!'WayTier)
 		return true;
-	return checkweight($@WayItem[5], 2, 60001, 30, 60002, 6, 60003, 6, 60004, 6, 60005, 6, 60186, 6);
+	.@m = getarg(0);
+	return checkweight($@WayItem[5], 2, 60001, 30 * .@m, 60002, 6 * .@m, 60003, 6 * .@m, 60004, 6 * .@m,
+		60005, 6 * .@m, 60186, 6 * .@m);
 }
 
-// F_WayChest: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each modifier
-// except Timed, three more for clearing within Timed's minutes, a Waystone back 70% of the time, another a tier
-// higher a third of the time after the boss or the Rift's guardian, and the account's best clear (#WayBest).
+// F_WayChest <cache>: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each
+// modifier except Timed, three more for clearing within Timed's minutes (all doubled, and the Fortune cache picked,
+// when <cache> isn't 0 because the share used a charge), a Waystone back 70% of the time, another a tier higher a
+// third of the time after the boss or the Rift's guardian, and the account's best clear (#WayBest).
 function	script	F_WayChest	{
 	.@finds = 'WayMods;
 	if ('WayTimed) {
@@ -315,6 +319,7 @@ function	script	F_WayChest	{
 			mes "^0000FFBeat the clock:^000000 three more finds.";
 		}
 	}
+	.@finds *= 1 + (getarg(0) > 0);
 	for (.@d = 0; .@d < .@finds; .@d++) {
 		.@r = rand(100);
 		if (.@r < 40)
@@ -339,6 +344,8 @@ function	script	F_WayChest	{
 		mes "^0000FFNew best:^000000 Tier " + 'WayTier + " cleared." + ('WayTier < 5 ? " The Star Atlas sells " +
 			"Waystones up to Tier " + ('WayTier + 1) + " now." : "");
 	}
+	if (getarg(0))
+		callfunc "F_FortuneCache", getarg(0);
 	// The chest's EXP is banked as Paragon XP: settle it now rather than at the next kill.
 	if (callfunc("F_ParagonReady"))
 		callfunc "F_ParagonSettle";
@@ -413,9 +420,12 @@ function	script	F_WayAtlas	{
 			.@way = getinstancevar('Way, .@id);
 			mes "Your " + (.@party ? "party's " : "") + "Tier " + .@tier + " Waystone to " + $@WayName$[.@way] +
 				" is still open.";
+			mes callsub(S_Charges);
 			next;
-			.@c = select("Go back in:Close it and open another:Never mind");
+			.@c = select("Go back in:Close it and open another:" + callsub(S_Toggle) + ":Never mind");
 			if (.@c == 3)
+				callsub S_Save;
+			if (.@c == 4)
 				close;
 			if (.@c == 1) {
 				callsub S_Enter, .@way, .@id;
@@ -440,10 +450,12 @@ function	script	F_WayAtlas	{
 	}
 	mes "Give me a Waystone, and I'll open its memory for you" + (.@party ? " and your party" : "") + ".";
 	mes "^777777(Your bonus rewards left today: " + callfunc("F_DeepBonusLeft", "Way") + ".)^000000";
+	mes callsub(S_Charges);
 	next;
 	.@entry = -1;
 	.@mods = 0;
-	switch (select("Use a Waystone from my bag:Open a plain Tier 1 Waystone (free):Buy a Waystone:Never mind")) {
+	switch (select("Use a Waystone from my bag:Open a plain Tier 1 Waystone (free):Buy a Waystone:" + callsub(S_Toggle)
+		+ ":Never mind")) {
 	case 1:
 		getinventorylist;
 		.@n = 0;
@@ -536,6 +548,8 @@ function	script	F_WayAtlas	{
 		callfunc "F_WayGive", .@t, .@way, 0;
 		mes "Here's your Tier " + .@t + " Waystone to " + $@WayName$[.@way] + ". Bring it back when you're ready.";
 		close;
+	case 4:
+		callsub S_Save;
 	default:
 		close;
 	}
@@ -550,6 +564,26 @@ function	script	F_WayAtlas	{
 	}
 	callsub S_Enter, .@way, .@id;
 	end;
+
+// S_Charges: the line that shows the account's Fortune charges (fortune.txt).
+S_Charges:
+	return "^777777(Fortune charges: " + callfunc("F_Fortune") + (#FortuneSave ? ", saved for later" : "") +
+		".)^000000";
+
+// S_Toggle: the menu choice that saves the Fortune charges or uses them again.
+S_Toggle:
+	return #FortuneSave ? "Use my Fortune charges again" : "Save my Fortune charges for later";
+
+// S_Save: saves the Fortune charges or uses them again, and ends the conversation.
+S_Save:
+	#FortuneSave = !#FortuneSave;
+	mes "[Star Atlas]";
+	if (#FortuneSave)
+		mes "Your Fortune charges are saved. Waystone chests won't use them until you tell me otherwise.";
+	else
+		mes "Waystone chests will use your Fortune charges again, one per chest while they last: twice the finds, " +
+			"and a cache you choose.";
+	close;
 
 // S_Tier <item>: the tier of a Waystone item, or 0 for any other item.
 S_Tier:

@@ -875,15 +875,30 @@ OnInstanceInit:
 	.@total = 0;
 	for (.@i = 2; .@i < getarraysize(.@pool); .@i += 3)
 		.@total += .@pool[.@i];
+	// A Waystone share can use a Fortune charge (fortune.txt): twice the draws and a cache.
+	if ('WayTier)
+		.@fortune = callfunc("F_FortuneReady");
 	// Room for the most the chest can give at once: the heaviest unique, two of the heaviest gear it could roll (a draw
-	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2)
-	if (!checkweight(callfunc("F_QuestRoom", true), 1, callfunc("F_SideGear", 0, true), 2,
-		'RewardPotion, ('Tier <= 2) ? 12 : 1, 60006, 40,
-		60001, 20, 60002, 4 * 'Tier + 4, 60003, 5, 60004, 5, 60005, 5, 60007, 4, 60008, 5, 60186, 4, .@lower, 4,
-		.@stone, 4, 60056, 4, 60022, 4, 60023, 4, 60024, 4) || !callfunc("F_WayRoom")) {
+	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2). A
+	// charged share needs a third piece of gear (the cache, of the top tier) and room for its doubled draws and the
+	// cache's shards.
+	.@m = 1 + 2 * .@fortune;
+	.@heavy = callfunc("F_SideGear", 0, true);
+	if (.@fortune) {
+		.@top = callfunc("F_SideGear", 0, true, 0, true);
+		if (getiteminfo(.@top, ITEMINFO_WEIGHT) > getiteminfo(.@heavy, ITEMINFO_WEIGHT))
+			.@heavy = .@top;
+	}
+	if (!checkweight(callfunc("F_QuestRoom", true), 1, .@heavy, 2 + .@fortune,
+		'RewardPotion, ('Tier <= 2) ? 12 : 1, 60006, 40, 60001, 20 * .@m, 60002, (4 * 'Tier + 4) * .@m,
+		60003, 5 * .@m, 60004, 5 * .@m, 60005, 5 * .@m, 60007, 4 * .@m, 60008, 5 * .@m, 60186, 4 * .@m,
+		.@lower, 4 * .@m, .@stone, 4 * .@m, 60056, 4 * .@m, 60022, 4 * .@m, 60023, 4 * .@m, 60024, 4 * .@m)
+		|| !callfunc("F_WayRoom", .@m)) {
 		mes "You're carrying too much to take your share. Make some room and come back.";
 		close;
 	}
+	if (.@fortune)
+		.@cache = callfunc("F_FortunePick");
 	'Got[getcharid(0)] = 1;
 	.@bonus = callfunc("F_DeepBonusLeft", 'Daily$);
 	.@today = gettime(DT_YYYYMMDD);
@@ -893,10 +908,14 @@ OnInstanceInit:
 	}
 	setd 'Daily$ + "Clears", getd('Daily$ + "Clears") + 1;
 	mes 'ChestText$;
+	if (.@fortune) {
+		#Fortune--;
+		mes "^0000FFFortune:^000000 a charge doubles your finds (" + #Fortune + " left).";
+	}
 	getexp 'RewardExp, 'RewardJobExp;
 	Zeny += 'RewardZeny;
 	getitem 60006, rand(2, 8) * 'Tier;	// Shard Dust, which grows with the act (#79)
-	for (.@d = 0; .@d < 3 + (.@bonus > 0); .@d++) {
+	for (.@d = 0; .@d < (3 + (.@bonus > 0)) * (1 + .@fortune); .@d++) {
 		.@roll = rand(.@total);
 		.@i = 0;
 		while (.@roll >= .@pool[.@i + 2]) {
@@ -940,7 +959,7 @@ OnInstanceInit:
 		}
 	}
 	if ('WayTier)
-		callfunc "F_WayChest";
+		callfunc "F_WayChest", .@cache;
 	mes "^0000FFYou'll be back in " + 'Home$ + " in a moment.^000000";
 	close2;
 	sleep2 3000;

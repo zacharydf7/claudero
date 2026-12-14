@@ -525,6 +525,10 @@ The rule: bonuses add to play, never demand it, and are never lost to one missed
   that adds 50% to rewards when a run has it, a featured MVP whose fragments drop twice as often, and a featured
   monster race that gives 25% more Paragon XP. An Omen is a reason to try something different, not a requirement.
 - **The Hot Zone,** daily, as in section 6.
+- **Built (phase 1): Fortune for Waystones.** npc/custom/fortune.txt. Charges are counted per UTC day, and each
+  player's share of a Waystone chest uses one. The cache offers weapon, armor, accessory, charm, a card of the run's
+  monsters, or rare shards; gear for one class isn't a separate choice, since every piece it gives fits the player's
+  job. Ledger points join when the Ledger exists, and later activities use the same charges.
 
 After the bonuses are spent, everything stays fully farmable at the normal rate. Bonuses never decide whether a
 player can play, only how much extra they get today.
