@@ -79,7 +79,7 @@ OnInit:
 	$@HallBuilding[719] = 3;	$@HallValue[719] = 5;
 	$@HallBuilding[720] = 3;	$@HallValue[720] = 25;
 	$@HallBuilding[722] = 3;	$@HallValue[722] = 5;
-	$@HallBuilding[724] = 3;	$@HallValue[724] = 5;
+	$@HallBuilding[724] = 3;	$@HallValue[724] = 1;
 	$@HallBuilding[725] = 3;	$@HallValue[725] = 25;
 	$@HallBuilding[727] = 3;	$@HallValue[727] = 5;
 	$@HallBuilding[731] = 3;	$@HallValue[731] = 25;
@@ -159,12 +159,12 @@ OnInit:
 	$@HallBuilding[984] = 0;	$@HallValue[984] = 5;
 	$@HallBuilding[985] = 0;	$@HallValue[985] = 5;
 	$@HallBuilding[990] = 4;	$@HallValue[990] = 1;
-	$@HallBuilding[991] = 3;	$@HallValue[991] = 5;
+	$@HallBuilding[991] = 3;	$@HallValue[991] = 1;
 	$@HallBuilding[992] = 3;	$@HallValue[992] = 1;
 	$@HallBuilding[993] = 3;	$@HallValue[993] = 5;
-	$@HallBuilding[994] = 3;	$@HallValue[994] = 5;
-	$@HallBuilding[995] = 3;	$@HallValue[995] = 5;
-	$@HallBuilding[996] = 3;	$@HallValue[996] = 5;
+	$@HallBuilding[994] = 3;	$@HallValue[994] = 1;
+	$@HallBuilding[995] = 3;	$@HallValue[995] = 1;
+	$@HallBuilding[996] = 3;	$@HallValue[996] = 1;
 	$@HallBuilding[997] = 3;	$@HallValue[997] = 1;
 	$@HallBuilding[998] = 0;	$@HallValue[998] = 1;
 	$@HallBuilding[999] = 0;	$@HallValue[999] = 1;

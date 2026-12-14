@@ -4,8 +4,8 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, ParagonCharacter,
-  Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemStack, OnlineCharacter, OwnParagonCharacter,
+  ParagonCharacter, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
 
@@ -415,6 +415,17 @@ export class MariaDbStore implements Store {
       + "AND `key` IN ('#WayBest', '#WayGuardian')", [accountId]);
     const value = (key: string) => Number(rows.find((row) => row.key === key)?.value ?? 0);
     return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian") };
+  }
+
+  async accountHall(accountId: number): Promise<HallRecord> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN ('#HallLv', '#HallSup')",
+      [accountId]);
+    const record: HallRecord = { levels: [0, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] };
+    for (const row of rows) {
+      (row.key === "#HallLv" ? record.levels : record.supplies)[Number(row.index)] = Number(row.value);
+    }
+    return record;
   }
 
   async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {

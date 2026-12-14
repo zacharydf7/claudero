@@ -336,9 +336,10 @@ function	script	F_HallWhere	{
 	return .@text$;
 }
 
-// F_HallAdd <building>, <supplies>: adds Supplies to the attached player's account and raises the building's level as
-// far as they reach. Past level 20, a building's Supplies go to the Storehouse, and past the Storehouse's level 20 each
-// 1,000 Supplies pays out a shard.
+// F_HallAdd <building>, <supplies>{, <quiet>}: adds Supplies to the attached player's account and raises the
+// building's level as far as they reach. Past level 20, a building's Supplies go to the Storehouse, and past the
+// Storehouse's level 20 each 1,000 Supplies pays out a shard. Each new level is said in the dialog, or in the chat with
+// <quiet> 1, for a donation from the portal, which has no dialog open.
 function	script	F_HallAdd	{
 	.@b = getarg(0);
 	#HallSup[.@b] += getarg(1);
@@ -350,8 +351,12 @@ function	script	F_HallAdd	{
 		#HallSup[.@b] -= .@cost;
 		#HallLv[.@b]++;
 		.@raised = 1;
-		mes "^0055AAThe " + .@name$ + " is now level " + #HallLv[.@b] + ": "
-			+ callfunc("F_HallLevelText", .@b, #HallLv[.@b]) + ".^000000";
+		.@text$ = "The " + .@name$ + " is now level " + #HallLv[.@b] + ": "
+			+ callfunc("F_HallLevelText", .@b, #HallLv[.@b]) + ".";
+		if (getarg(2, 0))
+			dispbottom "Guild Hall: " + .@text$;
+		else
+			mes "^0055AA" + .@text$ + "^000000";
 		if (#HallLv[.@b] == 20)
 			announce strcharinfo(0) + "'s " + .@name$ + " has reached level 20!", bc_all, 0x66CCFF;
 	}
@@ -359,7 +364,7 @@ function	script	F_HallAdd	{
 		.@over = #HallSup[.@b];
 		#HallSup[.@b] = 0;
 		if (.@b != 4)
-			callfunc "F_HallAdd", 4, .@over;
+			callfunc "F_HallAdd", 4, .@over, getarg(2, 0);
 		else {
 			#HallSup[4] = .@over % 1000;
 			// Awakening, Growth, Turmoil, Ascension or Radiant Shard, the rarer ones less often
@@ -475,6 +480,55 @@ guild_hall,243,48,4	script	Quartermaster	4_M_KNIGHT_GOLD,{
 	mes "That's " + callfunc("F_InsertComma", .@gain) + " Supplies for the " + .@name$ + ". Much obliged.";
 	callfunc "F_HallAdd", .@b, .@gain;
 	close;
+}
+
+// F_WebHallDonate "<building>,<item>": gives <building> every <item> in the account's Kafra storage, or with item 0
+// every material there that it takes, worth what the Quartermaster pays for them. For the portal (webrequests.txt),
+// which can't reach the bag, so it takes from storage only.
+function	script	F_WebHallDonate	{
+	explode(.@arg$, getarg(0), ",");
+	.@b = atoi(.@arg$[0]);
+	.@item = atoi(.@arg$[1]);
+	if (.@b < 0 || .@b > 4)
+		return "That isn't one of the hall's buildings.";
+	// Anything else is refused up front: storagecountitem logs an error for an ID that isn't an item, and storagedelitem
+	// would end the script.
+	if (.@item && !$@HallValue[.@item])
+		return "The hall doesn't take that.";
+	if (.@item)
+		setarray .@ids, .@item;
+	else
+		copyarray .@ids, $@HallMats, getarraysize($@HallMats);
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(.@ids[0]) < 0)
+		return "Close your Kafra storage in the game, then donate again.";
+	.@name$ = getelementofarray(getvariableofnpc(.Names$, "Guild Hall"), .@b);
+	.@weekly = callfunc("F_HallWeekly");
+	freeloop(1);
+	for (.@i = 0; .@i < getarraysize(.@ids); .@i++) {
+		.@id = .@ids[.@i];
+		.@v = $@HallValue[.@id];
+		// As at the Quartermaster: another building's material can only go to the Storehouse, at half its worth,
+		// rounded up for the whole stack.
+		.@half = $@HallBuilding[.@id] != .@b;
+		if (.@half && .@b != 4)
+			continue;
+		.@have = storagecountitem(.@id);
+		if (!.@have)
+			continue;
+		if (.@id == .@weekly)
+			.@v *= 2;
+		.@gain += .@half ? (.@v * .@have + 1) / 2 : .@v * .@have;
+		storagedelitem .@id, .@have;
+	}
+	freeloop(0);
+	if (!.@gain)
+		return "Your Kafra storage has nothing the " + .@name$ + " takes.";
+	.@lv = #HallLv[.@b];
+	callfunc "F_HallAdd", .@b, .@gain, 1;
+	@web_ok = 1;
+	return callfunc("F_InsertComma", .@gain) + " Supplies for the " + .@name$
+		+ (#HallLv[.@b] > .@lv ? ", now level " + #HallLv[.@b] : "") + ".";
 }
 
 // The buildings' stewards: each shows its building's bonuses so far. The Storehouse's also opens its storage tabs.

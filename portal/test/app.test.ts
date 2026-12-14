@@ -8,6 +8,7 @@ import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
+import { loadHall, type HallData } from "../src/hall.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import type { ParagonData } from "../src/paragon.ts";
@@ -81,6 +82,14 @@ const JOURNAL: JournalData = {
     monsters: [], bosses: [] }] },
 };
 
+// Each building's odd levels give +1 STR and its even ones +1% ATK. Poring Cards feed the Forge, Jellopies the
+// Storehouse, and Jellopy is the weekly material every week.
+const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"],
+  levels: [0, 1, 2, 3, 4].map(() => Array.from({ length: 20 }, (_, i) => [[i % 2, 1]] as [number, number][])),
+  trophyStep: 2, materials: [[4001, 0, 5], [909, 4, 1]], weekly: [909],
+  trophies: [{ mob: 1002, venture: 0, where: "on Greenwood Road" },
+    { mob: 1063, venture: 1, where: "for all five stars in the Poring King's Feast" }] };
+
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
   cap: 50, base: 100, fees: 0, paths: ["Might"],
@@ -113,6 +122,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     adventures: ADVENTURES,
     paragon,
     journal: JOURNAL,
+    hall: HALL,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -1010,7 +1020,7 @@ test("storage_ShouldListOnlyMatchingItems_WhenGivenASearch", async () => {
 
 test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
-  for (const path of ["/characters", "/characters/150000", "/storage", "/journal"]) {
+  for (const path of ["/characters", "/characters/150000", "/storage", "/journal", "/hall"]) {
     assert.equal((await get(path)).headers.get("location"), "/login");
   }
 });
@@ -1126,4 +1136,96 @@ test("journal_ShouldCountDownOnlyTheStreaksStillRunning_WhenGivenStreaks", async
   assert.match(body, /<strong>Suyin<\/strong>\s*<span>Hunter&#39;s Rest<\/span>\s*<span>120 kills, \+2% drops<\/span>/);
   assert.match(body, /<span class="countdown muted" data-expires="\d+">lapses in (49|50):\d\d/);
   assert.doesNotMatch(body, /Brambleback/);
+});
+
+test("hall_ShouldShowEachBuildingsLevelProgressAndBonuses_WhenGivenAHall", async () => {
+  const { get, signIn, store } = setup();
+  store.halls.set(2000000, { levels: [2, 0, 0, 0, 20], supplies: [100, 0, 0, 0, 0] });
+  const body = await (await get("/hall", await signIn())).text();
+  assert.match(body, /<h3>Forge<\/h3>\s*<div><strong>Level 2<\/strong> of 20<\/div>[^]*?100 \/ 450 Supplies/);
+  assert.match(body, /100 \/ 450 Supplies to level 3[^]*?Next: \+1 STR\.[^]*?<li>\+1 STR<\/li><li>\+1% ATK<\/li>/);
+  assert.match(body, /<h3>Storehouse<\/h3>[^]*?The highest level\.[^]*?<li>\+10 STR<\/li><li>\+10% ATK<\/li>/);
+  assert.match(body, /<a href="\/database\/items\/909">Jellopy<\/a> counts double/);
+});
+
+test("hall_ShouldOfferOnlyTheBuildingsOwnMaterials_WhenGivenAnotherBuilding", async () => {
+  const { get, signIn, store } = setup();
+  store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 3 }]);
+  const body = await (await get("/hall", await signIn())).text();
+  assert.match(body, /Poring Card<\/a><\/td>\s*<td>3<\/td><td>15<\/td>/);
+  assert.doesNotMatch(body, /Jellopy<\/a> <span class="badge">/);
+  assert.doesNotMatch(body, /Donate everything/);
+});
+
+// The Storehouse takes the Forge's Poring Cards at half, 15 rounded up to 8, and the weekly Jellopies at double.
+test("hall_ShouldOfferEveryMaterialAtTheStorehouse_WhenGivenTheStorehouse", async () => {
+  const { get, signIn, store } = setup();
+  store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 3 }]);
+  const body = await (await get("/hall?building=4", await signIn())).text();
+  assert.match(body, /Jellopy<\/a> <span class="badge">Double this week<\/span><\/td>\s*<td>5<\/td><td>10<\/td>/);
+  assert.match(body, /Poring Card<\/a> <span class="muted">\(half\)<\/span><\/td>\s*<td>3<\/td><td>8<\/td>/);
+  assert.match(body, /Donate everything \(18 Supplies\)/);
+});
+
+test("hall_ShouldQueueADonationForTheWholeAccount_WhenGivenADonation", async () => {
+  const { post, signIn, store } = setup();
+  const response = await post("/hall/donate", { building: "4", item: "0" }, await signIn());
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/hall?building=4#donate");
+  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
+    [[2000000, 0, "HallDonate", "4,0"]]);
+});
+
+test("hall_ShouldRefuseTheDonation_WhenGivenAnItemThatIsntAMaterial", async () => {
+  const { post, signIn, store } = setup();
+  const response = await post("/hall/donate", { building: "0", item: "1201" }, await signIn());
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /That donation isn&#39;t valid/);
+  assert.equal(store.requests.length, 0);
+});
+
+test("hall_ShouldTakeBackAWaitingDonation_WhenNoCharacterIsOnline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
+  await post("/hall/donate", { building: "0", item: "4001" }, cookie);
+  assert.match(await (await get("/hall", cookie)).text(), /Forge: Poring Card<\/span>\s*<span class="muted">Waiting/);
+  const response = await post("/hall/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(response.status, 302);
+  assert.equal(store.requests.length, 0);
+});
+
+test("hall_ShouldReloadUntilTheDonationIsSaved_WhenACharacterIsOnline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  await post("/hall/donate", { building: "0", item: "4001" }, cookie);
+  assert.match(await (await get("/hall", cookie)).text(), /setTimeout\(\(\) => location\.reload\(\), 3000\)/);
+  const refused = await post("/hall/donate", { building: "0", item: "1201" }, cookie);
+  assert.equal(refused.status, 400);
+  assert.doesNotMatch(await refused.text(), /location\.reload|http-equiv="refresh"/);
+  Object.assign(store.requests[0], { state: "done", message: "15 Supplies for the Forge.", doneAt: new Date(0) });
+  assert.doesNotMatch(await (await get("/hall", cookie)).text(), /location\.reload/);
+});
+
+test("hall_ShouldKeepTheDonation_WhenACharacterIsOnline", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  await post("/hall/donate", { building: "0", item: "4001" }, cookie);
+  const response = await post("/hall/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(response.status, 400);
+  assert.equal(store.requests.length, 1);
+});
+
+test("hall_ShouldShowEarnedTrophiesAndTheirBonus_WhenGivenAKillAndAVentureWithAllStars", async () => {
+  const { get, signIn, store } = setup();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1]]) });
+  store.ventures = [{ accountId: 2000000, venture: 1, stars: 31, clears: 1, bestTime: 0, bestTier: 0 }];
+  const body = await (await get("/hall", await signIn())).text();
+  assert.match(body, /<strong>2 of 2<\/strong> trophies[^]*?<strong>\+1%<\/strong> so far/);
+  assert.doesNotMatch(body, /class="unseen"|Not yet/);
+  store.ventures[0].stars = 30;
+  assert.match(await (await get("/hall", await signIn())).text(),
+    /<a href="\/database\/monsters\/1063" class="unseen">[^]*?Lunatic<\/span>\s*<span class="tier">Not yet/);
 });

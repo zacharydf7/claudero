@@ -9,10 +9,14 @@ go to the Storehouse at half its worth (hall.txt). The weekly request comes from
 drops on the act maps count, since those maps are always open and most of the Memory Rifts' maps aren't. Rare
 monsters' drops don't count either, since they respawn too seldom to farm.
 
+The same tables go to portal/src/hall.json for the portal's Guild Hall page, with the buildings' names, costs and
+levels' bonuses and the trophy room's bosses, read from hall.txt.
+
 Rerun it after changing spawns, monsters' drops or BUILDINGS, from anywhere:
 python deploy/hall/build.py
 """
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -29,9 +33,11 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/hall_supplies.txt'
+JSON_OUT = ROOT / 'portal/src/hall.json'
+HALL = ROOT / 'npc/custom/hall.txt'
 FORGE, LAB, BARRACKS, ARCANUM, STOREHOUSE = range(5)
-# A shop's items, after its sprite: <item>:<price>, or <item>:<price>:<stock> in a market shop.
-SHOP = re.compile(r'[^\t]+\t(?:shop|marketshop)\t[^\t]+\t[^,]+,(.+)')
+# A shop's items, after its sprite and any discount flag: <item>:<price>, or <item>:<price>:<stock> in a market shop.
+SHOP = re.compile(r'[^\t]+\t(?:shop|marketshop)\t[^\t]+\t[^,]+,(?:(?:yes|no),)?(.+)')
 
 # Materials by building, as in the Guild Hall's design: metal and minerals feed the Forge; plants, fluids and bottles
 # the Alchemy Lab; hides, bones, scales and claws the Barracks; gems, dust and magic items the Arcanum.
@@ -62,6 +68,36 @@ def worth(rate):
     """Supplies for a material whose best drop rate (per 10,000) on a monster other than a boss is <rate>, which is 0
     when only bosses drop it."""
     return 1 if rate >= 1000 else 5 if rate >= 100 else 25 if rate >= 10 else 100
+
+
+def npc_array(script, name):
+    """The values hall.txt's Guild Hall sets with `setarray .<name>, ...;`: strings for a name ending in $, else
+    numbers."""
+    values = re.search(r'setarray \.%s,(.*?);\n' % re.escape(name), script, re.S).group(1)
+    if name.endswith('$'):
+        return [text.replace('\\"', '"') for text in re.findall(r'"((?:[^"\\]|\\.)*)"', values)]
+    return [int(n) for n in values.split(',')]
+
+
+def hall_tables(script):
+    """The Guild Hall's buildings and trophy room from hall.txt, for the portal: each level's bonuses as
+    [<bonus>, <amount>] pairs, a bonus being an index in `bonuses` (the texts, # standing for the amount)."""
+    stats = npc_array(script, 'Stat$')
+    levels = {}
+    for start, values in re.findall(r'setarray \.Level\$\[(\d+)\],(.*?);\n', script, re.S):
+        for i, level in enumerate(re.findall(r'"([^"]*)"', values)):
+            levels[int(start) + i] = [[stats.index(part.split()[0]), int(part.split()[1])]
+                                      for part in level.split('|')]
+    names = npc_array(script, 'Names$')
+    assert sorted(levels) == list(range(len(names) * 20)), 'hall.txt: a building is missing levels'
+    trophies = npc_array(script, 'Trophy')
+    ventures = {int(mob): int(venture)
+                for mob, venture in re.findall(r'\.TrophyVen\[inarray\(\.Trophy, (\d+)\)\] = (\d+);', script)}
+    return {'names': names, 'costs': npc_array(script, 'Cost'), 'bonuses': npc_array(script, 'Text$'),
+            'levels': [[levels[b * 20 + i] for i in range(20)] for b in range(len(names))],
+            'trophyStep': int(re.search(r'\.TrophyStep = (\d+);', script).group(1)),
+            'trophies': [{'mob': mob, 'venture': ventures.get(mob, 0), 'where': where}
+                         for mob, where in zip(trophies, npc_array(script, 'TrophyWhere$'), strict=True)]}
 
 
 def main():
@@ -126,6 +162,11 @@ def main():
                      % (item, building.get(item, STOREHOUSE), item, worth(best[item])))
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    data = hall_tables(HALL.read_text(encoding='utf-8'))
+    data['materials'] = [[item, building.get(item, STOREHOUSE), worth(best[item])] for item in ids]
+    data['weekly'] = weekly
+    JSON_OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
+                        newline='\n')
     counts = [sum(building.get(i, STOREHOUSE) == b for i in ids) for b in range(5)]
     print('%d materials written (Forge %d, Alchemy Lab %d, Barracks %d, Arcanum %d, Storehouse %d)'
           % (len(ids), *counts))

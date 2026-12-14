@@ -2,8 +2,8 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, Store, Streak,
-  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemStack, OnlineCharacter, OwnParagonCharacter, Store,
+  Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { journalRecord, type JournalRecord } from "../src/journal.ts";
 
@@ -34,6 +34,8 @@ export class MemoryStore implements Store {
   /** Accounts' act progress and own Waystone records, by account id. */
   acts = new Map<number, ActProgress[]>();
   ownWaystones = new Map<number, WaystoneProgress>();
+  /** Accounts' Guild Halls, by account id. */
+  halls = new Map<number, HallRecord>();
   /** Accounts' bestiary and Map Stars records, and their characters' hunting streaks, by account id. */
   journals = new Map<number, JournalRecord>();
   streaks = new Map<number, Streak[]>();
@@ -192,6 +194,10 @@ export class MemoryStore implements Store {
 
   async accountWaystones(accountId: number) {
     return this.ownWaystones.get(accountId) ?? { bestTier: 0, guardianKills: 0 };
+  }
+
+  async accountHall(accountId: number) {
+    return this.halls.get(accountId) ?? { levels: [0, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] };
   }
 
   async waystoneRecords(limit: number) {

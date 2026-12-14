@@ -7,7 +7,8 @@ import {
 import type { Streak } from "./store.ts";
 import { count } from "./views.ts";
 
-const STYLE = `
+/** The Journal's styles, which the Guild Hall page shares. */
+export const JOURNAL_STYLE = `
   .journal-filters { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 1rem; }
   .journal-filters a { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem;
     color: var(--muted); text-decoration: none; }
@@ -102,7 +103,7 @@ function inAct(monster: BestiaryMonster, database: Database, act: number) {
 const percent = (done: number, needed: number) => (needed ? Math.min(100, Math.floor(done * 100 / needed)) : 100);
 
 /** A progress bar, gold once `full`: by default, once `done` reaches `needed`. */
-function meter(done: number, needed: number, label: string, full = done >= needed) {
+export function meter(done: number, needed: number, label: string, full = done >= needed) {
   const p = percent(done, needed);
   return html`<div class="meter${full ? " full" : ""}" role="img" aria-label="${label}"><span
     style="width: ${p}%"></span></div>`;
@@ -309,7 +310,7 @@ export function journalPage(journal: JournalData, database: Database, record: Jo
   view: JournalView, nowSeconds: number) {
   const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${view.tab === name
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
-  return html`<style>${raw(STYLE)}</style>
+  return html`<style>${raw(JOURNAL_STYLE)}</style>
     ${streaksCard(journal.stars, streaks, record, database, nowSeconds)}
     <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}</nav>
     ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, database, record, view)

@@ -17,6 +17,8 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
+import { trophiesHave, type HallData } from "./hall.ts";
+import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
@@ -46,6 +48,8 @@ export interface AppOptions {
   paragon: ParagonData;
   /** The bestiary's monsters and the maps with stars, from bestiary.json and stars.json. */
   journal: JournalData;
+  /** The Guild Hall's buildings, materials and trophies, from hall.json. */
+  hall: HallData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -80,7 +84,8 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, guides, serverName, secret,
+    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, hall, guides, serverName,
+    secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -227,13 +232,15 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, "Ranking", recordsPage(ladder, waystones, paragon));
   });
 
+  // A request the game hasn't applied yet, or applied too recently to have saved.
+  const settling = (r: WebRequest) => r.state === "pending"
+    || (r.doneAt !== null && now() - r.doneAt.getTime() / 1000 < SAVING_SECONDS);
+
   // The account's characters at Paragon, its latest requests and Marks, and the online characters with a request
   // waiting or one just done: their boards change once the game applies and saves it.
   const loadParagon = async (accountId: number) => {
     const [characters, requests, marks] = await Promise.all([store.accountParagon(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId)]);
-    const settling = (r: WebRequest) => r.state === "pending"
-      || (r.doneAt !== null && now() - r.doneAt.getTime() / 1000 < SAVING_SECONDS);
     const waiting = new Set(characters.filter((ch) => ch.online
       && requests.some((r) => r.charId === ch.charId && settling(r))).map((ch) => ch.charId));
     return { characters, requests, marks, waiting };
@@ -356,6 +363,60 @@ export function createApp(options: AppOptions): Hono<Env> {
       return refuseParagon(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
     }
     return paragonDone(c, charId);
+  });
+
+  // The Guild Hall, its Donate card showing `building`'s materials, after a refused donation with its `error`. While a
+  // character is online and a donation is settling, the page reloads until the game has saved it.
+  const showHall = async (c: Context<Env>, building: number, error: string | null = null) => {
+    const { accountId } = me(c);
+    const [record, bestiary, ventures, storage, requests, characters] = await Promise.all([store.accountHall(accountId),
+      store.accountJournal(accountId), store.accountVentures(accountId), store.storageItems(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
+    const donations = requests.filter((r) => r.kind === "HallDonate");
+    const online = characters.some((ch) => ch.online);
+    // A refused post's page stays put, since reloading it would post again.
+    const reload = !error && online && donations.some(settling) ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, "Guild Hall", hallPage(hall, database, record, trophiesHave(hall, bestiary.kills, ventures), storage,
+      donations, online, building, now(), reload, error), error ? 400 : 200, reload);
+  };
+
+  app.get("/hall", (c) => {
+    const building = wholeNumber(c.req.query("building"));
+    return showHall(c, building !== null && building < hall.names.length ? building : 0);
+  });
+
+  // A Donate button: the game takes the material (item 0 for all the building takes) from the account's storage.
+  app.post("/hall/donate", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const building = wholeNumber(form.building);
+    const item = wholeNumber(form.item);
+    if (building === null || building >= hall.names.length || item === null
+      || (item !== 0 && !hall.materials.some(([material]) => material === item))) {
+      return showHall(c, 0, "That donation isn't valid. Reload the page and try again.");
+    }
+    const pending = (await store.webRequests(accountId, REQUESTS_READ))
+      .filter((r) => r.kind === "HallDonate" && r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showHall(c, building, `You have ${pending} donations waiting for the game. Take some back, or try `
+        + "again once they're applied.");
+    }
+    await store.addWebRequest(accountId, 0, "HallDonate", `${building},${item}`);
+    return c.redirect(`/hall?building=${building}#donate`);
+  });
+
+  // Takes back a waiting donation. While a character is online, the game applies donations within seconds.
+  app.post("/hall/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).request);
+    if ((await store.accountCharacters(accountId)).some((ch) => ch.online)) {
+      return showHall(c, 0, "One of your characters is online, so the game is already applying your donations and "
+        + "they can't be taken back.");
+    }
+    if (id === null || !await store.cancelWebRequests(accountId, 0, id)) {
+      return showHall(c, 0, "That donation isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect("/hall#donate");
   });
 
   app.get("/board", async (c) =>

@@ -49,11 +49,14 @@ export interface OwnParagonCharacter extends ParagonCharacter {
   week: number;
 }
 
-/** A change asked for on the portal, which the game applies within seconds (npc/custom/webrequests.txt). */
+/**
+ * A change asked for on the portal, which the game applies within seconds (npc/custom/webrequests.txt). A request for
+ * the whole account, such as a Guild Hall donation, has `charId` 0, and any of its characters applies it.
+ */
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset";
+  kind: "ParagonSpend" | "ParagonReset" | "HallDonate";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -136,6 +139,12 @@ export interface ActProgress {
   waypoints: number;
 }
 
+/** An account's Guild Hall (npc/custom/hall.txt): each building's level and its Supplies toward the next. */
+export interface HallRecord {
+  levels: number[];
+  supplies: number[];
+}
+
 /** An account's own Waystone records (npc/custom/waystones.txt). */
 export interface WaystoneProgress {
   /** The best tier cleared, or 0 for none. */
@@ -191,4 +200,5 @@ export interface Store {
   /** The account's progress in each act it has found any area of, by act. */
   accountActs(accountId: number): Promise<ActProgress[]>;
   accountWaystones(accountId: number): Promise<WaystoneProgress>;
+  accountHall(accountId: number): Promise<HallRecord>;
 }
