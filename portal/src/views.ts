@@ -5,8 +5,9 @@ import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
+import { nodeText, paragonLevel, paragonNeed, paragonTotal, type ParagonData } from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
-import type { OnlineCharacter } from "./store.ts";
+import type { OnlineCharacter, ParagonCharacter, WaystoneRecord } from "./store.ts";
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
@@ -110,6 +111,8 @@ export function layout(serverName: string, title: string, userid: string | null,
     ${userid
       ? html`<a href="/updates">Updates</a>
         <a href="/hunt">Hunt</a>
+        <a href="/records">Records</a>
+        <a href="/paragon">Paragon</a>
         <a href="/download">Download</a>
         <a href="/account">${userid}</a>
         <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
@@ -428,6 +431,87 @@ export function huntPage(data: HuntData, search: string, found: HuntItem[]) {
           shorter version.</p>`}
   </div>
   ${found.slice(0, HUNT_RESULTS).map((item) => huntItem(item, data.tiers))}`;
+}
+
+const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a transcendent second class, or at base " +
+  "level 99 and the top job level on a class that can't be reborn.";
+
+function count(n: number) {
+  return n.toLocaleString("en-US");
+}
+
+function powerText(power: number | null) {
+  return power === null ? "" : `, power ${power}`;
+}
+
+export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecord[], data: ParagonData) {
+  return html`<div class="card">
+    <h1>Records</h1>
+    <p class="muted">The highest Paragon levels and the best Waystone clears on the server. Waystone records belong
+      to the whole account, so each account is listed under its character with the most Paragon levels.</p>
+  </div>
+  <div class="card">
+    <h2>Paragon</h2>
+    ${ladder.length
+      ? html`<ul class="issues">${ladder.map((c, i) => html`<li class="row">
+          <span>${i + 1}. <strong>${c.name}</strong></span>
+          <span class="muted">${jobName(c.classId)}, Paragon level ${paragonLevel(data, c.level, c.xp)}${
+            powerText(c.power)}</span>
+        </li>`)}</ul>`
+      : html`<p class="muted">No one has a Paragon level yet. ${REACHING_PARAGON}</p>`}
+  </div>
+  <div class="card">
+    <h2>Waystones</h2>
+    ${waystones.length
+      ? html`<ul class="issues">${waystones.map((r, i) => html`<li class="row">
+          <span>${i + 1}. <strong>${r.name}</strong></span>
+          <span class="muted">${jobName(r.classId)}, best clear Tier ${r.bestTier}${r.guardianKills === 0 ? ""
+            : `, Nightmare guardian slain ${r.guardianKills === 1 ? "once" : `${count(r.guardianKills)} times`}`}</span>
+        </li>`)}</ul>`
+      : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
+          characters at Paragon who have beaten Act 5.</p>`}
+  </div>`;
+}
+
+function paragonCard(c: ParagonCharacter, data: ParagonData) {
+  const level = paragonLevel(data, c.level, c.xp);
+  const spent = c.ranks.reduce((sum, points) => sum + points, 0);
+  const into = c.xp - paragonTotal(data, level);
+  const need = paragonNeed(data, level + 1);
+  const perPath = data.nodes.length / data.paths.length;
+  return html`<div class="card">
+    <h2>${c.name}</h2>
+    <p class="muted">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}</p>
+    <p>${level < data.cap
+      ? `Paragon XP toward level ${level + 1}: ${count(into)} of ${count(need)} (${Math.floor(into * 100 / need)}%).`
+      : `At the level cap. Paragon XP keeps banking for when the cap rises: ${count(into)} so far.`}
+      ${c.rested > 0 ? `Rested: the next ${count(c.rested)} Paragon XP from kills counts double.` : ""}</p>
+    ${level > 0
+      ? html`<p>Points spent: ${spent} of ${level}${
+          spent < level ? ` (${level - spent} to spend with @paragon)` : ""}.</p>`
+      : ""}
+    ${data.paths.map((path, p) => {
+      const nodes = data.nodes.slice(perPath * p, perPath * (p + 1))
+        .map((node, i) => ({ node, points: c.ranks[perPath * p + i] ?? 0 })).filter(({ points }) => points > 0);
+      return nodes.length
+        ? html`<p style="margin-bottom: 0;"><strong>${path}</strong></p>
+          <ul class="files">${nodes.map(({ node, points }) => html`<li>${nodeText(node, points)}
+            (${points} of ${node.max} ${node.max === 1 ? "point" : "points"})</li>`)}</ul>`
+        : "";
+    })}
+  </div>`;
+}
+
+export function paragonPage(characters: ParagonCharacter[], data: ParagonData) {
+  return html`<div class="card">
+    <h1>Your Paragon</h1>
+    <p class="muted">${REACHING_PARAGON} From then on base EXP banks as Paragon XP, and each Paragon level gives a
+      point to spend on the Paragon board's five paths with @paragon in the game. Time offline adds rested XP when a
+      character logs in, so this page shows rested XP as of each character's last login.</p>
+  </div>
+  ${characters.length
+    ? characters.map((c) => paragonCard(c, data))
+    : html`<div class="card"><p class="muted">None of your characters has reached Paragon yet.</p></div>`}`;
 }
 
 export function messagePage(title: string, message: string) {

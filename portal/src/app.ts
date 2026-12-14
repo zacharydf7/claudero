@@ -10,12 +10,13 @@ import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import { searchHunt, type HuntData } from "./hunt.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
+import { paragonTotal, type ParagonData } from "./paragon.ts";
 import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, boardPage, downloadPage, huntPage, issuePage, layout, loginPage, messagePage, newAccountPage,
-  newIssuePage, updatesPage,
+  newIssuePage, paragonPage, recordsPage, updatesPage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -27,6 +28,8 @@ export interface AppOptions {
   readUpdates: ReadUpdates;
   /** The hunt planner's items, from hunt.json. */
   hunt: HuntData;
+  /** The Paragon board, from paragon.json. */
+  paragon: ParagonData;
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -40,9 +43,11 @@ export interface AppOptions {
 type Env = { Variables: { account: Account } };
 
 const SESSION_COOKIE = "session";
+/** The most characters and accounts each list on the records page shows. */
+const RECORDS_SHOWN = 50;
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, readUpdates, hunt, serverName, secret } = options;
+  const { store, probe, listDownloads, readUpdates, hunt, paragon, serverName, secret } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -113,6 +118,16 @@ export function createApp(options: AppOptions): Hono<Env> {
     const search = (c.req.query("q") ?? "").trim();
     return page(c, "Hunt", huntPage(hunt, search, searchHunt(hunt, search)));
   });
+
+  app.get("/records", async (c) => {
+    // The ladder lists characters whose XP has reached Paragon level 1, whatever level the game has stored yet.
+    const [ladder, waystones] = await Promise.all([store.paragonLadder(RECORDS_SHOWN, paragonTotal(paragon, 1)),
+      store.waystoneRecords(RECORDS_SHOWN)]);
+    return page(c, "Records", recordsPage(ladder, waystones, paragon));
+  });
+
+  app.get("/paragon", async (c) =>
+    page(c, "Paragon", paragonPage(await store.accountParagon(c.get("account").accountId), paragon)));
 
   app.get("/", async (c) => {
     const [issues, servers, online] = await Promise.all([store.listIssues(), probe(), store.onlineCharacters()]);

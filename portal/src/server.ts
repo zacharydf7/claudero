@@ -4,6 +4,7 @@ import { createApp } from "./app.ts";
 import { directoryListing } from "./downloads.ts";
 import { loadHunt } from "./hunt.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
+import { loadParagon } from "./paragon.ts";
 import { tcpProbe } from "./probe.ts";
 import { updatesReader } from "./updates.ts";
 
@@ -30,6 +31,7 @@ const app = createApp({
   listDownloads: directoryListing(process.env.DOWNLOADS_DIR ?? "/downloads"),
   readUpdates: updatesReader(process.env.UPDATES_DIR ?? "/updates"),
   hunt: loadHunt(),
+  paragon: loadParagon(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

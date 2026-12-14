@@ -1,7 +1,7 @@
 import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
-import type { Account, Author, OnlineCharacter, Store } from "../src/store.ts";
+import type { Account, Author, OnlineCharacter, ParagonCharacter, Store, WaystoneRecord } from "../src/store.ts";
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -10,6 +10,10 @@ export class MemoryStore implements Store {
   comments: Comment[] = [];
   files: (Attachment & { issueId: number; data: Uint8Array })[] = [];
   online: OnlineCharacter[] = [];
+  /** Players' characters at Paragon, each with its account. */
+  paragon: (ParagonCharacter & { accountId: number })[] = [];
+  /** The players' Waystone records, in any order. */
+  waystones: WaystoneRecord[] = [];
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -97,5 +101,23 @@ export class MemoryStore implements Store {
 
   async onlineCharacters() {
     return this.online;
+  }
+
+  private byParagon() {
+    return [...this.paragon].sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+  }
+
+  async paragonLadder(limit: number, minXp: number) {
+    return this.byParagon().filter((c) => c.xp >= minXp).slice(0, limit)
+      .map(({ accountId: _, ...character }) => ({ ...character, ranks: [] }));
+  }
+
+  async accountParagon(accountId: number) {
+    return this.byParagon().filter((c) => c.accountId === accountId).map(({ accountId: _, ...character }) => character);
+  }
+
+  async waystoneRecords(limit: number) {
+    return [...this.waystones].sort((a, b) => b.bestTier - a.bestTier || b.guardianKills - a.guardianKills)
+      .slice(0, limit);
   }
 }

@@ -23,6 +23,29 @@ export interface OnlineCharacter {
   power: number | null;
 }
 
+/** A character with Paragon levels, from its character variables (npc/custom/paragon.txt). */
+export interface ParagonCharacter {
+  name: string;
+  classId: number;
+  level: number;
+  /** Every point of Paragon XP banked, past the level cap too. */
+  xp: number;
+  /** Rested XP still to double Paragon XP. */
+  rested: number;
+  /** As OnlineCharacter's. */
+  power: number | null;
+  /** Points spent on each board node, by node number. */
+  ranks: number[];
+}
+
+/** An account's Waystone records (npc/custom/waystones.txt), under the name of its highest-Paragon character. */
+export interface WaystoneRecord {
+  name: string;
+  classId: number;
+  bestTier: number;
+  guardianKills: number;
+}
+
 export type Author = { accountId: number | null; name: string };
 
 export interface Store {
@@ -41,4 +64,10 @@ export interface Store {
   getFile(id: number): Promise<{ name: string; contentType: string; data: Uint8Array } | null>;
 
   onlineCharacters(): Promise<OnlineCharacter[]>;
+  /** The players' characters with at least `minXp` Paragon XP, most first, at most `limit`; ranks are left empty. */
+  paragonLadder(limit: number, minXp: number): Promise<ParagonCharacter[]>;
+  /** The account's characters at Paragon (a level or some Paragon XP), most Paragon XP first. */
+  accountParagon(accountId: number): Promise<ParagonCharacter[]>;
+  /** The players' accounts that have cleared a Waystone, best tier first, then most guardian kills, at most `limit`. */
+  waystoneRecords(limit: number): Promise<WaystoneRecord[]>;
 }

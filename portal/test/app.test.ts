@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import type { HuntData } from "../src/hunt.ts";
+import type { ParagonData } from "../src/paragon.ts";
 import { updatesReader } from "../src/updates.ts";
 import { MemoryStore } from "./memoryStore.ts";
 
@@ -23,6 +24,14 @@ const HUNT: HuntData = {
   ],
 };
 
+// One path, with a base small enough to count by hand: level n costs 10 + n XP.
+const PARAGON: ParagonData = {
+  cap: 50, base: 100, paths: ["Might"],
+  nodes: [{ text: "STR +%d", step: 1, max: 1 }, { text: "ATK +%d", step: 1, max: 20 },
+    { text: "Damage against every size +%d%", step: 1, max: 2 }, { text: "Critical damage +%d%", step: 1, max: 10 },
+    { text: "ATK +%d%", step: 1, max: 2 }],
+};
+
 function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
   const store = new MemoryStore();
   store.addAccount("zach", "correct-horse");
@@ -32,6 +41,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
     readUpdates: updatesReader(updatesDirectory),
     hunt: HUNT,
+    paragon: PARAGON,
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -340,4 +350,87 @@ test("hunt_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const response = await get("/hunt?q=club");
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), "/login");
+});
+
+test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async () => {
+  const { get, signIn, store } = setup();
+  // Levels 12, 16 and 30 start at 198, 296 and 765 XP, and level 1 at 11. "Unsettled" has the XP for level 16 but
+  // no kill since, so the game still stores level 0.
+  store.paragon = [
+    { accountId: 1, name: "Second", classId: 4010, level: 12, xp: 200, rested: 0, power: null, ranks: [] },
+    { accountId: 2, name: "Top<Dog>", classId: 4008, level: 30, xp: 800, rested: 0, power: 2400, ranks: [] },
+    { accountId: 3, name: "Unsettled", classId: 4012, level: 0, xp: 300, rested: 0, power: null, ranks: [] },
+    { accountId: 4, name: "Newcomer", classId: 4011, level: 0, xp: 5, rested: 0, power: null, ranks: [] },
+  ];
+  store.waystones = [{ name: "Climber", classId: 4012, bestTier: 3, guardianKills: 0 },
+    { name: "Slayer", classId: 4011, bestTier: 5, guardianKills: 3 },
+    { name: "Lucky", classId: 4010, bestTier: 5, guardianKills: 1 }];
+  const body = await (await get("/records", await signIn())).text();
+  assert.match(body, /1\. <strong>Top&lt;Dog&gt;<\/strong>[\s\S]*?Lord Knight, Paragon level 30, power 2400/);
+  assert.match(body, /2\. <strong>Unsettled<\/strong>[\s\S]*?Sniper, Paragon level 16<\/span>/);
+  assert.match(body, /3\. <strong>Second<\/strong>[\s\S]*?High Wizard, Paragon level 12<\/span>/);
+  assert.doesNotMatch(body, /Newcomer/);
+  assert.match(body, /1\. <strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain 3 times/);
+  assert.match(body, /2\. <strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain once/);
+  assert.match(body, /3\. <strong>Climber<\/strong>[\s\S]*best clear Tier 3<\/span>/);
+});
+
+test("records_ShouldSayNoOneHasThemYet_WhenGivenNoRecords", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/records", await signIn())).text();
+  assert.match(body, /No one has a Paragon level yet\./);
+  assert.match(body, /No one has cleared a Waystone yet\./);
+});
+
+test("paragon_ShouldShowYourCharactersXpAndBoard_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  // Level 3 starts at 36 XP and level 4 costs 14 more.
+  store.paragon = [
+    { accountId: you, name: "Mine", classId: 4008, level: 3, xp: 43, rested: 120, power: 2100, ranks: [1, 1] },
+    { accountId: you, name: "Capped", classId: 4010, level: 50, xp: 1900, rested: 0, power: null, ranks: [] },
+    { accountId: you + 1, name: "Theirs", classId: 4010, level: 9, xp: 0, rested: 0, power: null, ranks: [] },
+  ];
+  const body = await (await get("/paragon", await signIn())).text();
+  assert.match(body, /<h2>Mine<\/h2>\s*<p class="muted">Lord Knight, Paragon level 3 of 50, power 2100<\/p>/);
+  assert.match(body, /Paragon XP toward level 4: 7 of 14 \(50%\)\./);
+  assert.match(body, /Rested: the next 120 Paragon XP from kills counts double\./);
+  assert.match(body, /Points spent: 2 of 3 \(1 to spend with @paragon\)\./);
+  assert.match(body, /<li>STR \+1\s+\(1 of 1 point\)<\/li>/);
+  assert.match(body, /<li>ATK \+1\s+\(1 of 20 points\)<\/li>/);
+  // Level 50 starts at 1775 XP.
+  assert.match(body, /At the level cap\. Paragon XP keeps banking for when the cap rises: 125 so far\./);
+  assert.doesNotMatch(body, /Theirs/);
+});
+
+test("paragon_ShouldShowTheLevelItsXpReached_WhenGivenUnsettledXp", async () => {
+  const { get, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  // Level 1 takes 11 XP and level 2 starts at 23; the game raises the stored level only on a kill or @paragon.
+  store.paragon = [
+    { accountId: you, name: "Fresh", classId: 4008, level: 0, xp: 5, rested: 0, power: null, ranks: [] },
+    { accountId: you, name: "Quester", classId: 4010, level: 0, xp: 30, rested: 0, power: null, ranks: [] },
+  ];
+  const body = await (await get("/paragon", await signIn())).text();
+  assert.match(body, /<h2>Fresh<\/h2>\s*<p class="muted">Lord Knight, Paragon level 0 of 50<\/p>/);
+  assert.match(body, /Paragon XP toward level 1: 5 of 11 \(45%\)\./);
+  assert.match(body, /High Wizard, Paragon level 2 of 50<\/p>/);
+  assert.match(body, /Paragon XP toward level 3: 7 of 13 \(53%\)\./);
+  assert.match(body, /Points spent: 0 of 2 \(2 to spend with @paragon\)\./);
+  assert.equal(body.match(/Points spent/g)?.length, 1);
+});
+
+test("paragon_ShouldSayNoneYet_WhenGivenNoParagonCharacters", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/paragon", await signIn())).text();
+  assert.match(body, /None of your characters has reached Paragon yet\./);
+});
+
+test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  for (const path of ["/records", "/paragon"]) {
+    const response = await get(path);
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), "/login");
+  }
 });

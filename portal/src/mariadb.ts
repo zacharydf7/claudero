@@ -2,7 +2,8 @@ import mysql, { type Pool, type PoolConnection, type RowDataPacket } from "mysql
 import type { IssueWithComments } from "./digest.ts";
 import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
-import type { Account, Author, OnlineCharacter, Store } from "./store.ts";
+import { GM_GROUP } from "./auth.ts";
+import type { Account, Author, OnlineCharacter, ParagonCharacter, Store, WaystoneRecord } from "./store.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
 const SCHEMA = [
@@ -234,5 +235,69 @@ export class MariaDbStore implements Store {
       name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level, map: row.last_map,
       power: row.power === null ? null : Number(row.power),
     }));
+  }
+
+  // Characters with their Paragon level (0 when the variable is unset), XP, rested XP and power, most Paragon XP
+  // first: the stored level can lag the XP (paragonLevel in paragon.ts) but never runs ahead of it. `where` picks
+  // them, with `values` for its ?s, and `limit` caps how many.
+  private async paragonRows(where: string, values: unknown[], limit?: number)
+    : Promise<(ParagonCharacter & { charId: number })[]> {
+    const variable = (alias: string, key: string) =>
+      `LEFT JOIN char_reg_num ${alias} ON ${alias}.char_id = c.char_id AND ${alias}.\`key\` = '${key}' `
+      + `AND ${alias}.\`index\` = 0 `;
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT c.char_id, c.name, c.class, lv.value AS level, xp.value AS xp, rs.value AS rested, pw.value AS power "
+      + "FROM `char` c JOIN login l ON l.account_id = c.account_id "
+      + variable("lv", "ParagonLv") + variable("xp", "ParagonXP") + variable("rs", "ParagonRested")
+      + variable("pw", "Power") + `WHERE ${where} `
+      + "ORDER BY COALESCE(xp.value, 0) DESC, c.name"
+      + (limit === undefined ? "" : " LIMIT ?"),
+      limit === undefined ? values : [...values, limit]);
+    return rows.map((row) => ({
+      charId: row.char_id, name: row.name, classId: row.class, level: Number(row.level ?? 0), xp: Number(row.xp ?? 0),
+      rested: Number(row.rested ?? 0), power: row.power === null ? null : Number(row.power), ranks: [],
+    }));
+  }
+
+  async paragonLadder(limit: number, minXp: number): Promise<ParagonCharacter[]> {
+    const rows = await this.paragonRows("xp.value >= ? AND l.sex <> 'S' AND l.group_id < ?", [minXp, GM_GROUP],
+      limit);
+    return rows.map(({ charId: _, ...character }) => character);
+  }
+
+  async accountParagon(accountId: number): Promise<ParagonCharacter[]> {
+    // Paragon XP banks from the moment a character reaches Paragon, so level 0 counts once there's some.
+    const rows = await this.paragonRows("c.account_id = ? AND (lv.value > 0 OR xp.value > 0)", [accountId]);
+    if (!rows.length) return [];
+    const [ranks] = await this.pool.query<RowDataPacket[]>(
+      "SELECT char_id, `index`, value FROM char_reg_num WHERE `key` = 'ParagonRank' AND char_id IN (?)",
+      [rows.map((row) => row.charId)]);
+    return rows.map(({ charId, ...character }) => {
+      for (const rank of ranks.filter((r) => r.char_id === charId)) character.ranks[rank.index] = Number(rank.value);
+      return character;
+    });
+  }
+
+  async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {
+    const [records] = await this.pool.query<RowDataPacket[]>(
+      "SELECT b.account_id, b.value AS best, COALESCE(g.value, 0) AS kills FROM acc_reg_num b "
+      + "JOIN login l ON l.account_id = b.account_id "
+      + "LEFT JOIN acc_reg_num g ON g.account_id = b.account_id AND g.`key` = '#WayGuardian' AND g.`index` = 0 "
+      + "WHERE b.`key` = '#WayBest' AND b.`index` = 0 AND b.value > 0 AND l.sex <> 'S' AND l.group_id < ? "
+      + "ORDER BY best DESC, kills DESC, b.account_id LIMIT ?", [GM_GROUP, limit]);
+    if (!records.length) return [];
+    // Each account goes by its character with the most Paragon levels, then the highest base level.
+    const [characters] = await this.pool.query<RowDataPacket[]>(
+      "SELECT c.account_id, c.name, c.class FROM `char` c "
+      + "LEFT JOIN char_reg_num p ON p.char_id = c.char_id AND p.`key` = 'ParagonXP' AND p.`index` = 0 "
+      + "WHERE c.account_id IN (?) ORDER BY COALESCE(p.value, 0) DESC, c.base_level DESC, c.char_id",
+      [records.map((record) => record.account_id)]);
+    return records.flatMap((record) => {
+      const character = characters.find((c) => c.account_id === record.account_id);
+      return character
+        ? [{ name: character.name, classId: character.class, bestTier: Number(record.best),
+          guardianKills: Number(record.kills) }]
+        : [];
+    });
   }
 }

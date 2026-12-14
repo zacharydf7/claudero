@@ -11,6 +11,9 @@ sys.path.insert(0, str(POWER))
 _spec = importlib.util.spec_from_file_location('power_build', POWER / 'build.py')
 power = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(power)
+_board = importlib.util.spec_from_file_location('paragon_build', ROOT / 'deploy/paragon/build.py')
+board = importlib.util.module_from_spec(_board)
+_board.loader.exec_module(board)
 
 SCRIPT = (ROOT / 'npc/custom/paragon.txt').read_text(encoding='utf-8')
 
@@ -66,6 +69,9 @@ class ParagonBoardTests(unittest.TestCase):
         # A character fights with weapons or with spells, so its build leaves out Sorcery (path 1) or Might (path 0).
         self.assertLessEqual(max(best(50, skip=1), best(50, skip=0)),
                              STRONG_TIER_4 * 50 / FULL_BOARD * FRONT_LOADING)
+
+    def test_portal_data_should_match_the_board_when_called(self):
+        self.assertEqual((ROOT / 'portal/src/paragon.json').read_text(encoding='utf-8'), board.render())
 
 
 if __name__ == '__main__':

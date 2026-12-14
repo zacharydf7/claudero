@@ -865,7 +865,11 @@ sits alongside the Acts 2 to 5 pass and #44: it adds to them, and the order betw
 - **Recommended attack and defense power** for each tier, at the Atlas.
 - **The Nightmare guardian** at tier 5. Killing it is recorded and earns the first Honor, so Hell has something to
   unlock when it arrives.
-- **Portal pages** for Paragon and best tiers.
+- **Portal pages** for Paragon and best tiers. Built: the portal's Records page lists the top 50 Paragon levels and
+  the top 50 accounts by best Waystone tier and Nightmare guardian kills, each account under its highest-Paragon
+  character's name and never its login. The Paragon page shows the signed-in account's characters: level, XP toward
+  the next level, rested XP and the points on each board node, whose text deploy/paragon/build.py copies from
+  paragon.txt into portal/src/paragon.json.
 
 **Done when** a new 99 can go from the Atlas to tier 5 and the guardian in about two to four weeks of normal play.
 Every run should pay Paragon XP, materials and Waystones, and nothing should need a second player.
