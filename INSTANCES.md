@@ -490,7 +490,32 @@ adding the next Venture is mostly data.
   - **Builds.** The first (live 2026-12-14) has the Warden, the three floors and their bosses, Fight, Elite, Treasure
     and Rest rooms, Resolve, the bank and the starting Favors. The second (live 2026-12-14) adds Threads unlocks,
     Shops and Bargains. The third (live 2026-12-14) adds the Memory Eater, its uniques, the stars and mastery.
-- **The Dragon's Hoard** and **the Tournament of Champions.**
+- **The Dragon's Hoard** next, the treasure extraction.
+  - **How it plays.** The Hoard Seeker stands in the Guild Hall beside the Labyrinth Warden and opens a run the same
+    way, at a Waystone tier up to one past the account's best. The map is a copy of Nidhoggur's Nest's second floor:
+    a maze of tunnels, and above it the nest where Nidhoggur's Shadow sleeps. The run starts at the tunnels' south
+    end, where the guide waits.
+  - **The take.** Twelve treasure piles and four gilded hoards lie through the tunnels, each guarded by dragonkin.
+    Opening one takes three seconds and adds it to the party's take. Each share of the chest pays the whole take:
+    zeny, Growth and Ascension Shards and Shard Dust for every pile, and a piece of top gear, a Gold Key and an Old
+    Violet Box for every gilded hoard, with a Radiant Shard and a Socket Shard for every two and a Waystone of the
+    run's tier one time in three.
+  - **Wrath.** Every pile raises the dragon's Wrath by 5 and every gilded hoard by 12, and it rises by 1 every 20
+    seconds anyway. At 25, 50 and 75, dragonkin come hunting around each player in the tunnels, the last time with a
+    Hoard Warden. All the treasure would add up to more than 100, so a party can't take it all before the dragon
+    wakes.
+  - **Leaving.** The take is only safe once the party is out. Whoever began the run (or anyone, if they've left) can
+    take it out from the guide at the entrance at any time, which brings everyone inside back to the chest. Leaving
+    early sets no record and gives no Waystone back, as leaving the Mines early does.
+  - **Nidhoggur's Shadow.** At 100 Wrath it wakes, a ledge at the tunnels' north end opens up to the nest, and
+    dragonkin pour into the tunnels every 15 seconds while it lives. The party flees to the guide, or climbs up and
+    fights it. Its rule: greed feeds it, so every pile taken gives it 3% more HP. It calls dragonkin at 75%, 50% and
+    25%. Beating it doubles the take and is the full clear, with the chest in the nest.
+  - **Builds.** The first: the map, the run, Wrath, the take, the Shadow and the chest. The second: the Shadow's
+    uniques and chase unique, the stars, the secret and mastery (title, statue and costume). Vault Waystones, the
+    rare find the catalog promises, come with the Vault Waystones themselves (ENDGAME, section 7), and the gilded
+    hoards will hold them then.
+- **The Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.
 
