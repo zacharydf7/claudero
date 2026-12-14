@@ -3962,4 +3962,8 @@ a2_caravan.rsw#moc_fild12.rsw#
 a2_caravan.gat#moc_fild12.gat#
 a2_caravan.gnd#moc_fild12.gnd#
 유저인터페이스\map\a2_caravan.bmp#유저인터페이스\map\moc_fild12.bmp#
+a3_temple.rsw#1@ma_b.rsw#
+a3_temple.gat#1@ma_b.gat#
+a3_temple.gnd#1@ma_b.gnd#
+유저인터페이스\map\a3_temple.bmp#유저인터페이스\map\1@ma_b.bmp#
 // --- End of custom maps ---

@@ -629,28 +629,29 @@ adding the next Venture is mostly data.
     cells of it. Drowned acolytes and kappas climb out of the lake at it while it turns, and one that reaches the
     wheel jams it, setting it back five seconds. The wheels can be taken in any order, one at a time or all at once.
   - **The flooded court.** With the water down, the court south of the lake holds the cult's packs (the Packs
-    objective): drowned acolytes, kappas and swordfish, led by a Tide Priest.
+    objective): kappas, swordfish and Temple Mermen, and two Tide Priests by the lake.
   - **Bakonawa.** The serpent surfaces at the shore with four corrupted crystals around the lake. While any crystal
     stands, Bakonawa can't be hurt (the engine's damage immunity) and the crystals glow on the minimap. Breaking all
     four drops the shield. Every 45 seconds above water it dives: it leaves the map for 15 seconds, Bakonawa's Wills
     rise from the lake, and it surfaces at another shore spot with its HP as it left it and two fresh crystals (three
     once below half HP).
-  - **The secret.** A cracked idol on the east shore is a hidden switch. Pressing it opens the wall across the mouth
-    of the northwest court, where the temple's treasury holds a reliquary of moon pearls: the chest pays a Water
-    piece of gear more to every share.
-  - **The chest.** The act's chest at Act 3, Act 3 materials, and Water gear (Water property armor, Water
-    resistance). The temple's monsters drop official aquatic cards (Merman, Kapha, Swordfish, Obeaque and Marse) at
-    the usual card rates. An account's first clear gives a Medusa's pet egg and one of the uniques.
-  - **The uniques.** Three that Bakonawa drops, 8% each: Moon-Eater's Scales (Water property armor with Max HP),
-    the Tidewall Shield (Water resistance, and a wave that pushes back whoever strikes its bearer) and the Pearl of
-    the Drowned Moon (an accessory for casters, with Frost Diver when its wearer casts). The chase unique is
-    Bakonawa's Fang, which only an Empowered Bakonawa leaves (1% of the time at Tier 1, up to 3% at Tier 5).
-  - **Empowered.** A crystal left standing for 30 seconds after another breaks makes the broken one regrow, so all
-    four have to go down together, and the acolytes carry an element each.
+  - **The secret.** A cracked stone on the east shore is a hidden switch. Pressing it opens the wall across the
+    mouth of the northwest court, where the temple's treasury holds a reliquary of moon pearls: taking them adds a
+    second piece of armor to every share of the chest.
+  - **The chest.** The act's chest at Act 3, four each of three Act 3 materials, and a piece of armor with Water
+    resistance among its bonuses. The temple's monsters drop official aquatic cards (Kapha, Swordfish, Merman, Marse
+    and Marc) at the usual card rates. An account's first clear gives a Medusa's pet egg and one of the uniques.
+  - **The uniques.** Three that Bakonawa drops, 8% each: Moon-Eater's Scales (Water property armor with Max HP, and
+    Frost Nova when its wearer is hit), the Tidewall Shield (Water and Fish resistance, and Frost Diver at whoever
+    strikes its bearer) and the Pearl of the Drowned Moon (a necklace for casters, with Cold Bolt on their magic
+    attacks). The chase unique is Bakonawa's Fang, a Water katar with Sonic Blow, which only an Empowered Bakonawa
+    leaves (1% of the time at Tier 1, up to 3% at Tier 5).
+  - **Empowered.** Broken crystals grow back 30 seconds after the first of a set breaks unless the rest are broken
+    by then, so a set has to go down together, and the acolytes carry an element each.
   - **Stars:** the clear; the secret (the treasury); every wheel turned without a jam; a full Empowered clear; and
     the challenge, Bakonawa beaten before its third dive. All five give the title Moonkeeper, Bakonawa's statue in
-    the Guild Hall and an aquatic costume at the Hatter.
-  - **Builds.** One: the map, the run, the chest, the uniques, the stars, the secret and mastery.
+    the Guild Hall and the Costume Shark Hat at the Hatter.
+  - **Builds.** One (live 2026-12-14): the map, the run, the chest, the uniques, the stars, the secret and mastery.
 - **The Fallen Monastery** next, built with Act 5's pass where possible.
 - **The Living Laboratory.**
 

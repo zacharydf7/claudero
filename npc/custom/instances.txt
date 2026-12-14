@@ -366,9 +366,10 @@ function	script	F_DeepSetup	{
 // F_DeepUnmark: takes the run's marks off the mini-map of everyone inside.
 function	script	F_DeepUnmark	{
 	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
-	// A Venture (ventures.txt) has no relics or braziers, and marks its own spots with 30 to 49.
+	// A Venture (ventures.txt) has no relics or braziers. It marks a stage's spots with 30 to 49, which go when the
+	// stage ends ('State 4), and the Sunken Temple's treasury with 50, which stays until the run ends.
 	if ('Venture) {
-		for (.@i = 30; .@i < 50; .@i++)
+		for (.@i = 30; .@i < ('State == 4 ? 50 : 51); .@i++)
 			viewpointmap instance_mapname('Map$), 2, 0, 0, .@i, 0;
 		return;
 	}

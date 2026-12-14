@@ -40,9 +40,12 @@ ENTRANCES = {
     6: ('Merchant Zafir', 'About 15 minutes',
         "Act 2 leveling, a share of the cargo for every crate delivered, and Ashur's uniques",
         'Guarding a moving target'),
+    7: ('Sister Maren', 'About 15 minutes',
+        "Act 3 leveling, Act 3 materials, armor with Water resistance, and Bakonawa's uniques",
+        'Hitting hard between dives'),
 }
 # By Venture number: the name of the waypoint its entrance asks for, when it asks for one.
-WAYPOINTS = {1: 'Wolfrun Hills', 2: 'the Burning Deep', 6: 'the Mirage Oasis'}
+WAYPOINTS = {1: 'Wolfrun Hills', 2: 'the Burning Deep', 6: 'the Mirage Oasis', 7: 'the Rootdeep'}
 # Places whose mapnametable name reads wrong after "in".
 PLACE_NAMES = {'guild_hall': 'the Guild Hall'}
 

@@ -43173,6 +43173,90 @@
    }
   },
   {
+   "id": 61493,
+   "name": "Moon-Eater's Scales",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Bakonawa",
+     "level": 72,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_temple",
+       "name": "the Sunken Temple",
+       "act": 3,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61494,
+   "name": "Tidewall Shield",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Bakonawa",
+     "level": 72,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_temple",
+       "name": "the Sunken Temple",
+       "act": 3,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61495,
+   "name": "Pearl of the Drowned Moon",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Bakonawa",
+     "level": 72,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a3_temple",
+       "name": "the Sunken Temple",
+       "act": 3,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61496,
+   "name": "Bakonawa's Fang",
+   "kind": "unique",
+   "tier": 4,
+   "crafted": {
+    "text": "Bakonawa leaves it only in an Empowered run of the Sunken Temple: 1% of the time at Tier 1, up to 3% at Tier 5",
+    "place": {
+     "map": "a3_temple",
+     "name": "the Sunken Temple",
+     "act": 3,
+     "power": null
+    }
+   }
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

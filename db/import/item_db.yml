@@ -2944,6 +2944,22 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  - Id: 60220
+    AegisName: C_Shark_Hat_Temple
+    Name: Costume Shark Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 503
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).
@@ -21764,6 +21780,85 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61493
+    AegisName: Moon_Eaters_Scales
+    Name: Moon-Eater's Scales
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,10;
+      bonus bDefEle,Ele_Water;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61494
+    AegisName: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61495
+    AegisName: Pearl_of_the_Drowned_Moon
+    Name: Pearl of the Drowned Moon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bMaxSPrate,10;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+      bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61470
     AegisName: Poring_Kings_Crown
     Name: Poring King's Crown
@@ -21941,6 +22036,34 @@ Body:
       bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
       bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
       bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61496
+    AegisName: Bakonawas_Fang
+    Name: Bakonawa's Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Slots: 2
+    Jobs:
+      Assassin: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Water;
+      bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
+      bonus bAtkRate,2*@charge61496;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -57344,6 +57467,203 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684932
+    AegisName: Moon_Eaters_Scales_S2
+    Original: Moon_Eaters_Scales
+    Name: Moon-Eater's Scales
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,10;
+      bonus bDefEle,Ele_Water;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684933
+    AegisName: Moon_Eaters_Scales_S3
+    Original: Moon_Eaters_Scales
+    Name: Moon-Eater's Scales
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,10;
+      bonus bDefEle,Ele_Water;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684941
+    AegisName: Tidewall_Shield_S1
+    Original: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684942
+    AegisName: Tidewall_Shield_S2
+    Original: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684943
+    AegisName: Tidewall_Shield_S3
+    Original: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684951
+    AegisName: Pearl_of_the_Drowned_Moon_S1
+    Original: Pearl_of_the_Drowned_Moon
+    Name: Pearl of the Drowned Moon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bMaxSPrate,10;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+      bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684952
+    AegisName: Pearl_of_the_Drowned_Moon_S2
+    Original: Pearl_of_the_Drowned_Moon
+    Name: Pearl of the Drowned Moon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bMaxSPrate,10;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+      bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 684701
     AegisName: Poring_Kings_Crown_S1
     Original: Poring_Kings_Crown
@@ -57747,6 +58067,64 @@ Body:
       bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
       bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
       bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684963
+    AegisName: Bakonawas_Fang_S3
+    Original: Bakonawas_Fang
+    Name: Bakonawa's Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Water;
+      bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
+      bonus bAtkRate,2*@charge61496;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684964
+    AegisName: Bakonawas_Fang_S4
+    Original: Bakonawas_Fang
+    Name: Bakonawa's Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Water;
+      bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
+      bonus bAtkRate,2*@charge61496;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -92481,6 +92859,210 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614932
+    AegisName: Moon_Eaters_Scales_S2_Old
+    AliasName: Moon_Eaters_Scales_S2
+    Original: Moon_Eaters_Scales
+    Name: Moon-Eater's Scales
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,10;
+      bonus bDefEle,Ele_Water;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614933
+    AegisName: Moon_Eaters_Scales_S3_Old
+    AliasName: Moon_Eaters_Scales_S3
+    Original: Moon_Eaters_Scales
+    Name: Moon-Eater's Scales
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,10;
+      bonus bDefEle,Ele_Water;
+      bonus2 bSubRace,RC_Dragon,10;
+      bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614941
+    AegisName: Tidewall_Shield_S1_Old
+    AliasName: Tidewall_Shield_S1
+    Original: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614942
+    AegisName: Tidewall_Shield_S2_Old
+    AliasName: Tidewall_Shield_S2
+    Original: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614943
+    AegisName: Tidewall_Shield_S3_Old
+    AliasName: Tidewall_Shield_S3
+    Original: Tidewall_Shield
+    Name: Tidewall Shield
+    Type: Armor
+    Buy: 56000
+    Weight: 1300
+    Defense: 6
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 3
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubRace,RC_Fish,15;
+      bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614951
+    AegisName: Pearl_of_the_Drowned_Moon_S1_Old
+    AliasName: Pearl_of_the_Drowned_Moon_S1
+    Original: Pearl_of_the_Drowned_Moon
+    Name: Pearl of the Drowned Moon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bMaxSPrate,10;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+      bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614952
+    AegisName: Pearl_of_the_Drowned_Moon_S2_Old
+    AliasName: Pearl_of_the_Drowned_Moon_S2
+    Original: Pearl_of_the_Drowned_Moon
+    Name: Pearl of the Drowned Moon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 70
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bMaxSPrate,10;
+      bonus bMatkRate,5;
+      bonus bCastrate,-5;
+      bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 614701
     AegisName: Poring_Kings_Crown_S1_Old
     AliasName: Poring_Kings_Crown_S1
@@ -92897,6 +93479,66 @@ Body:
       bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
       bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
       bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614963
+    AegisName: Bakonawas_Fang_S3_Old
+    AliasName: Bakonawas_Fang_S3
+    Original: Bakonawas_Fang
+    Name: Bakonawa's Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Water;
+      bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
+      bonus bAtkRate,2*@charge61496;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614964
+    AegisName: Bakonawas_Fang_S4_Old
+    AliasName: Bakonawas_Fang_S4
+    Original: Bakonawas_Fang
+    Name: Bakonawa's Fang
+    Type: Weapon
+    SubType: Katar
+    Buy: 19500
+    Weight: 800
+    Attack: 180
+    Range: 1
+    Jobs:
+      Assassin: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Water;
+      bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
+      bonus bAtkRate,2*@charge61496;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -19,11 +19,12 @@
 //= Crypt Warden (Scholar, Moonlit Hollows F3)
 //============================================================
 
-// F_SideGear <bonuses>{, <heaviest>{, <kind>{, <top>}}}: gives the attached player a random piece of gear of its
-// level's tier (the loot table's, in loot.txt), or of the top tier when <top> is true, that its job can wear,
+// F_SideGear <bonuses>{, <heaviest>{, <kind>{, <top>{, <option>}}}}: gives the attached player a random piece of gear
+// of its level's tier (the loot table's, in loot.txt), or of the top tier when <top> is true, that its job can wear,
 // unidentified, with <bonuses> random bonuses. <kind> narrows it to a weapon (1), armor (2) or an accessory (3); when
-// the job can wear nothing of that kind, any piece will do, and it returns true. With <heaviest> true, it gives
-// nothing and returns the heaviest piece it could give, for a room check.
+// the job can wear nothing of that kind, any piece will do, and it returns true. <option>, a random option ID, makes
+// that option one of the bonuses. With <heaviest> true, it gives nothing and returns the heaviest piece it could
+// give, for a room check.
 function	script	F_SideGear	{
 	// Checking every base item of a tier can take more jumps than one script run allows.
 	freeloop(1);
@@ -56,7 +57,12 @@ function	script	F_SideGear	{
 	if (.@other)
 		copyarray .@pool[0], .@any[0], getarraysize(.@any);
 	.@item = .@pool[rand(getarraysize(.@pool))];
-	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0);
+	.@option = getarg(0) ? getarg(4, 0) : 0;
+	if (.@option) {
+		.@id[0] = .@option;
+		.@value[0] = callfunc("F_BonusValue", .@option, callfunc("F_ItemTier", .@item), getarg(0) >= 3);
+	}
+	callfunc "F_AddBonuses", .@item, .@id, .@value, getarg(0) - (.@option > 0);
 	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	return .@other && .@kind;
 }

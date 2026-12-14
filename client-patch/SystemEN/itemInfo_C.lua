@@ -5596,6 +5596,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61493] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Moon-Eater's Scales",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Shed by the serpent in its sleep. They are still cold.", "^C47A00VIT +3, Max HP +10%^000000", "^C47A00Water property armor^000000", "^C47A00Damage taken from Dragon monsters -10%^000000", "^C47A00When hit, 8% chance to breathe out the lake's cold, casting Frost Nova Lv 5^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61494] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tidewall Shield",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Carved from the temple door, with the tide still in the grain.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Water attacks -20%^000000", "^C47A00Damage taken from Fish monsters -15%^000000", "^C47A00When hit, 8% chance to break over the attacker like a wave, casting Frost Diver Lv 10^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[61495] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pearl of the Drowned Moon",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Bakonawa swallowed the moon once. This is what it gave back.", "^C47A00INT +3, Max SP +10%^000000", "^C47A00MATK +5%^000000", "^C47A00Cast time -5%^000000", "^C47A00Magic attacks have an 8% chance to cast Cold Bolt Lv 5 at the target^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00Natural HP recovery +55~110%^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61470] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "Çï¸§",
@@ -5660,6 +5693,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
 		slotCount = 0,
 		ClassNum = 52,
+		costume = false
+	},
+	[61496] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "Ä«Å¸¸£",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bakonawa's Fang",
+		identifiedResourceName = "Áê¸£",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The serpent lost it biting at the moon, and grew another.", "^C47A00AGI +4, ATK +20^000000", "^C47A00Water property attacks^000000", "^C47A00Damage against Fire and Dragon monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Sonic Blow Lv 5 on the target^000000", "^C47A00Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 180^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 2,
+		ClassNum = 16,
 		costume = false
 	},
 	[61192] = {
@@ -10398,6 +10442,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Last Caravan.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 138,
+		costume = true
+	},
+	[60220] = {
+		unidentifiedDisplayName = "Costume Shark Hat",
+		unidentifiedResourceName = "»ó¾î¸ðÀÚ",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Sunken Temple.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Shark Hat",
+		identifiedResourceName = "»ó¾î¸ðÀÚ",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Sunken Temple.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 503,
 		costume = true
 	},
 	[60146] = {
@@ -20973,6 +21028,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[684932] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Moon-Eater's Scales",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Shed by the serpent in its sleep. They are still cold.", "^C47A00VIT +3, Max HP +10%^000000", "^C47A00Water property armor^000000", "^C47A00Damage taken from Dragon monsters -10%^000000", "^C47A00When hit, 8% chance to breathe out the lake's cold, casting Frost Nova Lv 5^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684933] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Moon-Eater's Scales",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Shed by the serpent in its sleep. They are still cold.", "^C47A00VIT +3, Max HP +10%^000000", "^C47A00Water property armor^000000", "^C47A00Damage taken from Dragon monsters -10%^000000", "^C47A00When hit, 8% chance to breathe out the lake's cold, casting Frost Nova Lv 5^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[684941] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tidewall Shield",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Carved from the temple door, with the tide still in the grain.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Water attacks -20%^000000", "^C47A00Damage taken from Fish monsters -15%^000000", "^C47A00When hit, 8% chance to break over the attacker like a wave, casting Frost Diver Lv 10^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[684942] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tidewall Shield",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Carved from the temple door, with the tide still in the grain.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Water attacks -20%^000000", "^C47A00Damage taken from Fish monsters -15%^000000", "^C47A00When hit, 8% chance to break over the attacker like a wave, casting Frost Diver Lv 10^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 2,
+		ClassNum = 3,
+		costume = false
+	},
+	[684943] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "°¡µå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tidewall Shield",
+		identifiedResourceName = "½¯µå",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Carved from the temple door, with the tide still in the grain.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Water attacks -20%^000000", "^C47A00Damage taken from Fish monsters -15%^000000", "^C47A00When hit, 8% chance to break over the attacker like a wave, casting Frost Diver Lv 10^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "^C47A00FLEE +30~60^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 6^000000", "Weight:^009900 130^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 3,
+		costume = false
+	},
+	[684951] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pearl of the Drowned Moon",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Bakonawa swallowed the moon once. This is what it gave back.", "^C47A00INT +3, Max SP +10%^000000", "^C47A00MATK +5%^000000", "^C47A00Cast time -5%^000000", "^C47A00Magic attacks have an 8% chance to cast Cold Bolt Lv 5 at the target^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00Natural HP recovery +55~110%^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684952] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Pearl of the Drowned Moon",
+		identifiedResourceName = "³×Å¬¸®½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Bakonawa swallowed the moon once. This is what it gave back.", "^C47A00INT +3, Max SP +10%^000000", "^C47A00MATK +5%^000000", "^C47A00Cast time -5%^000000", "^C47A00Magic attacks have an 8% chance to cast Cold Bolt Lv 5 at the target^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00Natural HP recovery +55~110%^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 70^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[684701] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "Çï¸§",
@@ -21114,6 +21246,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
 		slotCount = 4,
 		ClassNum = 52,
+		costume = false
+	},
+	[684963] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "Ä«Å¸¸£",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bakonawa's Fang",
+		identifiedResourceName = "Áê¸£",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The serpent lost it biting at the moon, and grew another.", "^C47A00AGI +4, ATK +20^000000", "^C47A00Water property attacks^000000", "^C47A00Damage against Fire and Dragon monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Sonic Blow Lv 5 on the target^000000", "^C47A00Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 180^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 3,
+		ClassNum = 16,
+		costume = false
+	},
+	[684964] = {
+		unidentifiedDisplayName = "Unique Katar",
+		unidentifiedResourceName = "Ä«Å¸¸£",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bakonawa's Fang",
+		identifiedResourceName = "Áê¸£",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The serpent lost it biting at the moon, and grew another.", "^C47A00AGI +4, ATK +20^000000", "^C47A00Water property attacks^000000", "^C47A00Damage against Fire and Dragon monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Sonic Blow Lv 5 on the target^000000", "^C47A00Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 180^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Assassin^000000" },
+		slotCount = 4,
+		ClassNum = 16,
 		costume = false
 	},
 	[681921] = {

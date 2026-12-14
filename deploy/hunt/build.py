@@ -59,7 +59,7 @@ SCRIPT_DROPS = {61177: (31153, 30, 'a1_fild03')}
 # labyrinth.txt).
 INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_mines', 'the Forgotten Mines'),
                  31440: ('lab_f3', 'the Labyrinth'), 31444: ('dra_hoard', "the Dragon's Hoard"),
-                 31468: ('a2_caravan', 'the Last Caravan')}
+                 31468: ('a2_caravan', 'the Last Caravan'), 31477: ('a3_temple', 'the Sunken Temple')}
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
@@ -78,7 +78,9 @@ CRAFTED.update({
     61488: ("Any champion beaten in the Tournament of Champions' final leaves it: 1% of the time at Tier 1, up to 3%"
             " at Tier 5", 'tou_ring'),
     61492: ("Ashur the Sunbrand leaves it only in an Empowered run of the Last Caravan: 1% of the time at Tier 1,"
-            " up to 3% at Tier 5", 'a2_caravan')})
+            " up to 3% at Tier 5", 'a2_caravan'),
+    61496: ("Bakonawa leaves it only in an Empowered run of the Sunken Temple: 1% of the time at Tier 1, up to 3% at"
+            " Tier 5", 'a3_temple')})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
 EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an"
               " elite, 15% from a boss and 30% from an MVP")

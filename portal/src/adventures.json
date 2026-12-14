@@ -282,6 +282,54 @@
     "Clear it Empowered, all the way through.",
     "Beat Ashur without the camel ever dropping below half its strength."
    ]
+  },
+  {
+   "id": 7,
+   "name": "The Sunken Temple",
+   "npc": "Sister Maren",
+   "map": "a3_camp",
+   "x": 124,
+   "y": 93,
+   "place": "Vinehaven",
+   "act": 3,
+   "levels": [
+    62,
+    70
+   ],
+   "waypoint": {
+    "var": "#A3Waypoints",
+    "bit": 2,
+    "name": "the Rootdeep"
+   },
+   "power": 1320,
+   "length": "About 15 minutes",
+   "knownFor": "Act 3 leveling, Act 3 materials, armor with Water resistance, and Bakonawa's uniques",
+   "style": "Hitting hard between dives",
+   "uniques": [
+    {
+     "id": 61493,
+     "name": "Moon-Eater's Scales"
+    },
+    {
+     "id": 61494,
+     "name": "Tidewall Shield"
+    },
+    {
+     "id": 61495,
+     "name": "Pearl of the Drowned Moon"
+    }
+   ],
+   "chase": {
+    "id": 61496,
+    "name": "Bakonawa's Fang"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Temple's secret.",
+    "Turn all three tide wheels without a single jam.",
+    "Clear it Empowered, all the way through.",
+    "Beat Bakonawa before it dives a third time."
+   ]
   }
  ]
 }

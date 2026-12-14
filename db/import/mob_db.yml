@@ -23022,3 +23022,327 @@ Body:
         Rate: 3000
       - Item: Gold
         Rate: 100
+  # The Sunken Temple (npc/custom/ventures.txt): the drowned acolytes who climb out of the lake at the tide
+  # wheels, the cult's kappas, swordfish and Temple Mermen with their Tide Priest in the flooded court, the
+  # corrupted crystals that shield Bakonawa, Bakonawa itself and the Wills it sends while it's under water.
+  # Like every required monster, none is immune to an element (ENDGAME.md's immunity rule).
+  - Id: 31471
+    AegisName: VEN_DROWNED_ACOLYTE
+    Name: Drowned Acolyte
+    Level: 64
+    Hp: 3000
+    BaseExp: 900
+    JobExp: 640
+    Attack: 1
+    Attack2: 2
+    Defense: 10
+    MagicDefense: 20
+    Str: 10
+    Agi: 40
+    Vit: 20
+    Int: 20
+    Dex: 40
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 250
+    AttackDelay: 1500
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Blessed_Salt
+        Rate: 1500
+      - Item: Mistic_Frozen
+        Rate: 100
+  - Id: 31472
+    AegisName: VEN_LAKE_KAPPA
+    Name: Lake Kappa
+    Level: 65
+    Hp: 7200
+    BaseExp: 2600
+    JobExp: 1850
+    Attack: 520
+    Attack2: 660
+    Defense: 18
+    MagicDefense: 15
+    Str: 60
+    Agi: 45
+    Vit: 55
+    Int: 20
+    Dex: 70
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 165
+    AttackDelay: 1400
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Brine_Crystal
+        Rate: 2500
+      - Item: Pike_Fang
+        Rate: 1500
+      - Item: Crystal_Blue
+        Rate: 300
+      - Item: Kapha_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31473
+    AegisName: VEN_TEMPLE_SWORDFISH
+    Name: Temple Swordfish
+    Level: 66
+    Hp: 7600
+    BaseExp: 2750
+    JobExp: 1950
+    Attack: 600
+    Attack2: 740
+    Defense: 14
+    MagicDefense: 10
+    Str: 70
+    Agi: 60
+    Vit: 45
+    Int: 15
+    Dex: 75
+    Luk: 25
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1300
+    AttackMotion: 500
+    DamageMotion: 400
+    Ai: 04
+    Drops:
+      - Item: Kraken_Ink
+        Rate: 2500
+      - Item: Abyssal_Brine
+        Rate: 1200
+      - Item: Sharp_Scale
+        Rate: 2000
+      - Item: Sword_Fish_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31474
+    AegisName: VEN_TEMPLE_MERMAN
+    Name: Temple Merman
+    Level: 66
+    Hp: 8200
+    BaseExp: 2900
+    JobExp: 2050
+    Attack: 580
+    Attack2: 720
+    Defense: 22
+    MagicDefense: 18
+    Str: 65
+    Agi: 40
+    Vit: 60
+    Int: 30
+    Dex: 72
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 165
+    AttackDelay: 1400
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Abyssal_Brine
+        Rate: 2000
+      - Item: Brine_Crystal
+        Rate: 1500
+      - Item: Trident
+        Rate: 20
+      - Item: Merman_Card
+        Rate: 1
+        StealProtected: true
+  # The Tide Priest leads the flooded court's packs.
+  - Id: 31475
+    AegisName: VEN_TIDE_PRIEST
+    Name: Tide Priest
+    Level: 68
+    Hp: 22000
+    BaseExp: 7000
+    JobExp: 5000
+    Attack: 500
+    Attack2: 680
+    Defense: 20
+    MagicDefense: 45
+    Str: 50
+    Agi: 50
+    Vit: 60
+    Int: 80
+    Dex: 85
+    Luk: 40
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 180
+    AttackDelay: 1500
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Blessed_Salt
+        Rate: 4000
+      - Item: Blotted_Hymnal
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 300
+      - Item: Marse_Card
+        Rate: 1
+        StealProtected: true
+  # The corrupted crystals: they don't move or fight, and Bakonawa can't be hurt while one stands.
+  - Id: 31476
+    AegisName: VEN_CORRUPT_CRYSTAL
+    Name: Corrupted Crystal
+    Level: 68
+    Hp: 9000
+    BaseExp: 1800
+    JobExp: 1300
+    Attack: 1
+    Attack2: 2
+    Defense: 30
+    MagicDefense: 30
+    Str: 1
+    Agi: 1
+    Vit: 60
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1001
+    AttackMotion: 1
+    DamageMotion: 1
+    Ai: 06
+    Drops:
+      - Item: Crystal_Blue
+        Rate: 2000
+      - Item: Mistic_Frozen
+        Rate: 200
+      - Item: Brine_Crystal
+        Rate: 2500
+  # Bakonawa, the serpent that swallows the moon: its HP grows with the party (the script sets it), it dives every
+  # 45 seconds and surfaces elsewhere, and it can't be hurt while a corrupted crystal stands.
+  - Id: 31477
+    AegisName: VEN_BAKONAWA
+    Name: Bakonawa
+    Level: 72
+    Hp: 110000
+    BaseExp: 14000
+    JobExp: 9800
+    Attack: 720
+    Attack2: 960
+    Defense: 35
+    MagicDefense: 40
+    Str: 85
+    Agi: 50
+    Vit: 80
+    Int: 60
+    Dex: 90
+    Luk: 40
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1200
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Mistic_Frozen
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Violet_Box
+        Rate: 500
+      - Item: Moon_Eaters_Scales
+        Rate: 800
+      - Item: Tidewall_Shield
+        Rate: 800
+      - Item: Pearl_of_the_Drowned_Moon
+        Rate: 800
+  # Bakonawa's Wills rise from the lake while it's under water.
+  - Id: 31478
+    AegisName: VEN_BAKONAWA_WILL
+    Name: Bakonawa's Will
+    Level: 66
+    Hp: 5200
+    BaseExp: 1900
+    JobExp: 1350
+    Attack: 540
+    Attack2: 680
+    Defense: 10
+    MagicDefense: 30
+    Str: 50
+    Agi: 55
+    Vit: 40
+    Int: 50
+    Dex: 70
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 400
+    Ai: 04
+    Drops:
+      - Item: Abyssal_Brine
+        Rate: 2000
+      - Item: Marc_Card
+        Rate: 1
+        StealProtected: true
+  # Only for its look: the official Bakonawa isn't in the pre-renewal database, and the Sunken Temple's Bakonawa
+  # (VEN_BAKONAWA) borrows its sprite through mob_avail.yml. Nothing spawns it.
+  - Id: 2320
+    AegisName: BAKONAWA_1
+    Name: Bakonawa
+    Level: 1
+    Hp: 1

@@ -3577,10 +3577,33 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('When hit, 8% chance to ring the bell, casting Quagmire Lv 5 where the attacker stands',
          'bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;'),
     ], [(5, 9, 18), (1, 550, 1100), (11, 40, 80)], exclusive=True),
+    # The Sunken Temple (npc/custom/ventures.txt): Bakonawa drops the scales, the shield and the pearl.
+    Unique(61493, "Moon-Eater's Scales", 2310, 70, [], 'Shed by the serpent in its sleep. They are still cold.', [
+        ('VIT +3, Max HP +10%', 'bonus bVit,3; bonus bMaxHPrate,10;'),
+        ('Water property armor', 'bonus bDefEle,Ele_Water;'),
+        ('Damage taken from Dragon monsters -10%', 'bonus2 bSubRace,RC_Dragon,10;'),
+        ("When hit, 8% chance to breathe out the lake's cold, casting Frost Nova Lv 5",
+         'bonus3 bAutoSpellWhenHit,"WZ_FROSTNOVA",5,80;'),
+    ], [(1, 900, 1800), (21, 10, 16), (22, 30, 60)], exclusive=True),
+    Unique(61494, 'Tidewall Shield', 2105, 70, [], 'Carved from the temple door, with the tide still in the grain.', [
+        ('Max HP +5%, MDEF +3', 'bonus bMaxHPrate,5; bonus bMdef,3;'),
+        ('Damage taken from Water attacks -20%', 'bonus2 bSubEle,Ele_Water,20;'),
+        ('Damage taken from Fish monsters -15%', 'bonus2 bSubRace,RC_Fish,15;'),
+        ('When hit, 8% chance to break over the attacker like a wave, casting Frost Diver Lv 10',
+         'bonus3 bAutoSpellWhenHit,"MG_FROSTDIVER",10,80;'),
+    ], [(1, 900, 1800), (21, 10, 16), (22, 30, 60)], exclusive=True),
+    Unique(61495, 'Pearl of the Drowned Moon', 2603, 70, [],
+           'Bakonawa swallowed the moon once. This is what it gave back.', [
+        ('INT +3, Max SP +10%', 'bonus bInt,3; bonus bMaxSPrate,10;'),
+        ('MATK +5%', 'bonus bMatkRate,5;'),
+        ('Cast time -5%', 'bonus bCastrate,-5;'),
+        ('Magic attacks have an 8% chance to cast Cold Bolt Lv 5 at the target',
+         'bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;'),
+    ], [(5, 12, 24), (1, 900, 1800), (11, 55, 110)], exclusive=True),
     # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
     # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick, the Memory Eater's veil, the Shadow's
-    # heart, the Champion's Laurel and Ashur's spear. Every Labyrinth, Hoard and Tournament run is at a tier, so their
-    # bosses can leave theirs in any run.
+    # heart, the Champion's Laurel, Ashur's spear and Bakonawa's fang. Every Labyrinth, Hoard and Tournament run is at a
+    # tier, so their bosses can leave theirs in any run.
     Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
         ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
         ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
@@ -3637,6 +3660,15 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times', 'bonus bAtkRate,2*@charge61492;'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
         kill='callfunc "F_UniqueCharge", 61492, 10, 20, "Brand";', exclusive=True, stats={'Attack': 220}),
+    Unique(61496, "Bakonawa's Fang", 1250, 99, [], 'The serpent lost it biting at the moon, and grew another.', [
+        ('AGI +4, ATK +20', 'bonus bAgi,4; bonus bBaseAtk,20;'),
+        ('Water property attacks', 'bonus bAtkEle,Ele_Water;'),
+        ('Damage against Fire and Dragon monsters +12%',
+         'bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;'),
+        ('Attacks have an 8% chance to cast Sonic Blow Lv 5 on the target', 'bonus3 bAutoSpell,"AS_SONICBLOW",5,80;'),
+        ('Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times', 'bonus bAtkRate,2*@charge61496;'),
+    ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='callfunc "F_UniqueCharge", 61496, 10, 20, "Swallow";', exclusive=True, stats={'Attack': 180}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

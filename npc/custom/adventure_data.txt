@@ -7,7 +7,7 @@
 	end;
 
 OnInit:
-	$@AdvCount = 6;
+	$@AdvCount = 7;
 	// The Poring King's Feast
 	$@AdvName$[1] = "The Poring King's Feast";
 	$@AdvNpc$[1] = "Farmer Hetty";
@@ -110,5 +110,22 @@ OnInit:
 	$@AdvStyle$[6] = "Guarding a moving target";
 	$@AdvUniques$[6] = "Caravaneer's Boots, Sunbrand Mantle, Camel-Bell Charm";
 	$@AdvChase$[6] = "Ashur's Sunbrand";
+	// The Sunken Temple
+	$@AdvName$[7] = "The Sunken Temple";
+	$@AdvNpc$[7] = "Sister Maren";
+	$@AdvMap$[7] = "a3_camp";
+	$@AdvX[7] = 124;
+	$@AdvY[7] = 93;
+	$@AdvPlace$[7] = "Vinehaven";
+	$@AdvLow[7] = 62;
+	$@AdvHigh[7] = 70;
+	$@AdvWayVar$[7] = "#A3Waypoints";
+	$@AdvWayBit[7] = 2;
+	$@AdvWayName$[7] = "the Rootdeep";
+	$@AdvLength$[7] = "About 15 minutes";
+	$@AdvKnown$[7] = "Act 3 leveling, Act 3 materials, armor with Water resistance, and Bakonawa's uniques";
+	$@AdvStyle$[7] = "Hitting hard between dives";
+	$@AdvUniques$[7] = "Moon-Eater's Scales, Tidewall Shield, Pearl of the Drowned Moon";
+	$@AdvChase$[7] = "Bakonawa's Fang";
 	end;
 }

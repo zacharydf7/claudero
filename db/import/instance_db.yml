@@ -237,3 +237,11 @@ Body:
       Map: a2_caravan
       X: 215
       Y: 47
+  - Id: 136
+    Name: The Sunken Temple
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a3_temple
+      X: 64
+      Y: 51

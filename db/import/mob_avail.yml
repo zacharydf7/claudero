@@ -1280,3 +1280,25 @@ Body:
     ClothColor: 1
     Weapon: Damascus
     HeadTop: Pirate_Bandana
+  - Mob: VEN_DROWNED_ACOLYTE
+    Sprite: SOHEE
+  - Mob: VEN_LAKE_KAPPA
+    Sprite: KAPHA
+  - Mob: VEN_TEMPLE_SWORDFISH
+    Sprite: SWORD_FISH
+  - Mob: VEN_TEMPLE_MERMAN
+    Sprite: MERMAN
+  - Mob: VEN_TIDE_PRIEST
+    Sprite: JOB_PRIEST
+    Sex: Male
+    HairStyle: 4
+    HairColor: 6
+    ClothColor: 1
+    Weapon: Rod
+    HeadTop: Bandana
+  - Mob: VEN_CORRUPT_CRYSTAL
+    Sprite: CRYSTAL_4
+  - Mob: VEN_BAKONAWA
+    Sprite: BAKONAWA_1
+  - Mob: VEN_BAKONAWA_WILL
+    Sprite: MARC

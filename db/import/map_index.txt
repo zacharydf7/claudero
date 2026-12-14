@@ -382,3 +382,4 @@ lab_f3
 dra_hoard
 tou_ring
 a2_caravan
+a3_temple

@@ -207,6 +207,11 @@ CLONES += [
 CLONES += [
     ("a2_caravan", "moc_fild12", "The Caravan Road", None),
 ]
+# The Sunken Temple (npc/custom/ventures.txt), last for the same reason: Bakonawa Lake, a ring of shore and flooded
+# temple steps around the lake.
+CLONES += [
+    ("a3_temple", "1@ma_b", "The Sunken Temple", None),
+]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

@@ -559,6 +559,17 @@ to the next, so a new player always knows where to go and never has to look up a
   camel with two-thirds of its HP, a Raider Captain in every ambush) sometimes leaves Ashur's Sunbrand. Its secret is
   the wreck east of the road, whose strongbox adds a sixth crate, and its five stars give the title Dunewarden,
   Ashur's statue and the Costume Hat of the Sun God.
+  The seventh is the Sunken Temple (npc/custom/ventures.txt), opened by Sister Maren in Vinehaven once the account
+  has reached the Rootdeep, on a copy of Bakonawa Lake for levels 62 to 70. Three tide wheels on the shore drain the
+  flooded temple: each turns for 20 seconds while a player stays beside it, and every drowned acolyte that climbs out
+  of the lake and reaches it jams it back five seconds. Then the cult's packs in the drained court, and Bakonawa,
+  which can't be targeted while any of its corrupted crystals stands, dives every 45 seconds while its Wills rise, and
+  surfaces elsewhere with new crystals. The chest adds Act 3 materials and armor with Water resistance, and the
+  temple's monsters drop aquatic cards. Bakonawa drops Moon-Eater's Scales, the Tidewall Shield and the Pearl of the
+  Drowned Moon, and Empowered (crystals that grow back unless a set is broken within 30 seconds, and acolytes with
+  elements) sometimes leaves Bakonawa's Fang. Its secret is a cracked stone on the east shore that opens the
+  treasury, whose pearls add a second piece of armor to every share, and its five stars give the title Moonkeeper,
+  Bakonawa's statue and the Costume Shark Hat.
   The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
   account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside

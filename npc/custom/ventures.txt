@@ -315,6 +315,68 @@ function	script	F_VenSetup	{
 		'Chase = 61492;	// Ashur's Sunbrand
 		'Payout$ = "F_CarPayout";
 		break;
+	case 7:
+		// The Sunken Temple (Act 3, levels 62 to 70): the temple under Bakonawa Lake, built to keep the serpent that
+		// swallows the moon asleep, flooded by the Drowned Tyrant's cult. Three stages: the tide wheels
+		// (F_TemWheels), the flooded court's packs (F_VenPacks) and Bakonawa (F_TemBakonawa).
+		'Map$ = "a3_temple";
+		'Name$ = "the Sunken Temple";
+		'Tier = 3;
+		'Daily$ = "V7Temple";
+		'ExitMap$ = "a3_camp";
+		'ExitX = 123;
+		'ExitY = 91;
+		'Home$ = "Vinehaven";
+		'GuideShort$ = "Talo";
+		'Chest$ = "Temple Chest#207";
+		setarray 'Stages$, "F_TemWheels", "F_VenPacks", "F_TemBakonawa";
+		setarray 'Scene$, "", "F_TemDrained", "F_TemSerpent";
+		setarray 'Goal$, "Turn the three tide wheels!", "Clear the cult out of the flooded court!",
+			"Break the crystals and defeat Bakonawa!";
+		setarray 'Brief$,
+			"Maren sent you? Then listen. The cult has flooded the temple to wake what sleeps under the lake. Three " +
+			"tide wheels stand on the shore, west, north and east. Start each one and stay beside it while it " +
+			"turns, and once all three have turned, the water drains. The drowned will climb out to stop you. Each " +
+			"one that reaches a wheel jams it.",
+			"The court is clear of water, but not of the cult. Their kappas, swordfish and mermen are camped all " +
+			"over it, and two Tide Priests with them. Clear them out before they flood it again.",
+			"Bakonawa. While its crystals glow, nothing can touch it: break every one of them, then strike. It " +
+			"dives when it tires of us, and comes up somewhere else with new crystals around it.";
+		// The tide wheels, west, north and east ('WheelNpc$ at 'WheelX, 'WheelY, named 'WheelName$), the drowned
+		// acolytes who rush them ('RusherId) and the kappas who come with them ('WheelMob)
+		setarray 'WheelNpc$, "West Wheel#207", "North Wheel#207", "East Wheel#207";
+		setarray 'WheelName$, "west", "north", "east";
+		setarray 'WheelX, 30, 108, 120;
+		setarray 'WheelY, 88, 98, 43;
+		'RusherId = 31471;	// Drowned Acolyte
+		'WheelMob = 31472;	// Lake Kappa
+		// The flooded court's packs
+		setarray 'PackMob, 31472, 31473, 31474, 31475;	// Lake Kappas, Temple Swordfish, Temple Mermen, Tide Priests
+		setarray 'PackN, 4, 4, 4, 2;
+		setarray 'PackX, 42, 75, 110, 75;
+		setarray 'PackY, 42, 34, 37, 72;
+		setarray 'PackName$, "kappas", "swordfish", "mermen", "Tide Priests";
+		// Bakonawa: where it surfaces ('SurfX, 'SurfY, 'SurfName$), where its crystals grow ('CrystalX, 'CrystalY)
+		// and the Wills it sends while under water
+		'BossId = 31477;	// Bakonawa
+		setarray 'SurfX, 78, 60, 94, 75;
+		setarray 'SurfY, 79, 87, 88, 72;
+		setarray 'SurfName$, "pier", "west shore", "east shore", "south court";
+		'CrystalId = 31476;	// Corrupted Crystal
+		setarray 'CrystalX, 61, 96, 62, 90;
+		setarray 'CrystalY, 96, 96, 70, 74;
+		'WillId = 31478;	// Bakonawa's Will
+		'Done$ = "The lake is quiet again. Take your share from the chest; it'll send you back to Vinehaven.";
+		'ChestText$ = "Coins, shard dust and a few finds, with the temple's thanks.";
+		'RewardExp = 180000;
+		'RewardJobExp = 125000;
+		'RewardZeny = 18000;
+		'RewardPotion = 60012;	// Large Health Potion
+		'FirstGift = 9050;	// Medusa Egg
+		setarray 'Uniques, 61493, 61494, 61495;
+		'Chase = 61496;	// Bakonawa's Fang
+		'Payout$ = "F_TemPayout";
+		break;
 	}
 	setarray 'ObjPool$, 'Stages$[0];
 	return;
@@ -462,7 +524,7 @@ function	script	F_VenRecord	{
 // F_VenTitle <venture>: the title that all five of a Venture's stars give.
 function	script	F_VenTitle	{
 	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker", "Hoardbreaker", "Grand Champion",
-		"Dunewarden";
+		"Dunewarden", "Moonkeeper";
 	return .@title$[getarg(0)];
 }
 
@@ -495,6 +557,10 @@ function	script	F_VenStarText	{
 	case 6:
 		setarray .@text$[1], "Find the Caravan's secret.", "Deliver every crate to the oasis.";
 		.@text$[4] = "Beat Ashur without the camel ever dropping below half its strength.";
+		break;
+	case 7:
+		setarray .@text$[1], "Find the Temple's secret.", "Turn all three tide wheels without a single jam.";
+		.@text$[4] = "Beat Bakonawa before it dives a third time.";
 		break;
 	}
 	// A Venture that doesn't say otherwise: the fourth star is a full Empowered clear.
@@ -2584,3 +2650,438 @@ a2_caravan,240,102,4	script	Wrecked Wagon#206	4_EP18_WAGON,{
 a2_caravan,212,45,4	duplicate(DeepGuide)	Caravan Master Odile#206	4_F_DESERT
 a2_caravan,218,45,4	duplicate(DeepChest)	Cargo Chest#206	4_TREASURE_BOX
 a2_caravan,215,42,0	duplicate(CaravanCamel)	Pack Camel#206	4_DST_CAMEL
+//===== The Sunken Temple =====================================
+
+// The tide wheels: three wheels ('WheelNpc$), each started by a player (F_TemWheel) and turned once 'WheelSec[i]
+// reaches 20 seconds, two for each tick with a guard within four cells of it ('WheelOn, 'WheelDone). While a wheel
+// turns, drowned acolytes ('RusherId) climb out at one of its three spots ('RushX, 'RushY, three by three) every
+// three ticks, two for one player and more for a party, with a kappa ('WheelMob) every other time. The acolytes don't
+// fight: each one that reaches the wheel jams it, setting it back five seconds ('Jammed, which loses the optional
+// objective). 'Rush holds the live acolytes' IDs and 'RushTo their wheels. Empowered, each acolyte carries an element.
+function	script	F_TemWheels	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		setarray 'RushX, 32, 31, 42, 105, 117, 110, 108, 127, 128;
+		setarray 'RushY, 76, 100, 88, 86, 88, 90, 35, 54, 42;
+	} else if (.@do$ == "mark") {
+		for (.@i = 0; .@i < 3; .@i++)
+			if (!'WheelDone[.@i])
+				viewpointmap .@map$, 1, 'WheelX[.@i], 'WheelY[.@i], 30 + .@i, 'WheelOn[.@i] ? 0x00FFFF : 0xFFFF00;
+	} else if (.@do$ == "tick") {
+		for (.@i = 0; .@i < 3; .@i++) {
+			if (!'WheelOn[.@i] || 'WheelDone[.@i])
+				continue;
+			.@x = 'WheelX[.@i];
+			.@y = 'WheelY[.@i];
+			if (getareaunits(BL_PC, .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4)) {
+				'WheelSec[.@i] += 2;
+				specialeffect EF_BUBBLE, AREA, instance_npcname('WheelNpc$[.@i]);
+			}
+			if ('WheelSec[.@i] >= 20) {
+				'WheelDone[.@i] = 1;
+				viewpointmap .@map$, 2, 0, 0, 30 + .@i, 0;
+				.@left = !'WheelDone[0] + !'WheelDone[1] + !'WheelDone[2];
+				if (!.@left) {
+					'StarBonus = !'Jammed;
+					instance_announce 0, "The last wheel locks into place, and the water drains from the court!",
+						bc_map, "0x00FF00";
+					callfunc "F_DeepClear", .@x, .@y;
+					return 0;
+				}
+				instance_announce 0, "The " + 'WheelName$[.@i] + " wheel locks into place! " + .@left + " to go.",
+					bc_map, "0xFFFF00";
+				continue;
+			}
+			'WheelTick[.@i]++;
+			if ('WheelTick[.@i] % 3 != 1)
+				continue;
+			.@s = .@i * 3 + rand(3);
+			.@sx = 'RushX[.@s];
+			.@sy = 'RushY[.@s];
+			// Empowered, they'd pay a Waystone's EXP top-up (F_WayKill) at the tier's level: a quiet label stops it.
+			.@quiet$ = 'WayTier ? 'Guide$ + "::OnNoReward" : "";
+			.@n = getarraysize('Rush);
+			for (.@k = 0; .@k < 2 * 'Mult / 10; .@k++) {
+				areamonster .@map$, .@sx - 1, .@sy - 1, .@sx + 1, .@sy + 1, "--ja--", 'RusherId, 1, .@quiet$;
+				setunitdata $@mobid[0], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+				if ('WayTier) {
+					callfunc "F_WayScale", 1;
+					setunitdata $@mobid[0], UMOB_KILLEVENT, 0;	// with .@quiet$, no kill rewards
+					setunitdata $@mobid[0], UMOB_ELETYPE, rand(Ele_Water, Ele_Wind);	// water, earth, fire or wind
+				}
+				unitwalk $@mobid[0], .@x, .@y;
+				'Rush[.@n] = $@mobid[0];
+				'RushTo[.@n] = .@i;
+				.@n++;
+			}
+			if ('WheelTick[.@i] % 6 == 1) {
+				areamonster .@map$, .@sx - 1, .@sy - 1, .@sx + 1, .@sy + 1, "--ja--", 'WheelMob, 1,
+					'Guide$ + "::OnRunMobDead";
+				callfunc "F_VenSpawned", 1;
+				unitwalk $@mobid[0], .@x, .@y;
+			}
+		}
+		// The acolytes make for their wheels, and each one that reaches a wheel still turning jams it.
+		.@n = 0;
+		for (.@i = 0; .@i < getarraysize('Rush); .@i++) {
+			.@r = 'Rush[.@i];
+			.@w = 'RushTo[.@i];
+			if (!callfunc("F_VenAlive", .@r))
+				continue;
+			getunitdata .@r, .@u;
+			if (distance(.@u[UMOB_X], .@u[UMOB_Y], 'WheelX[.@w], 'WheelY[.@w]) <= 2) {
+				removemonster .@r;	// gone into the wheel: no drops, experience or kill rewards
+				if ('WheelDone[.@w])
+					continue;
+				'WheelSec[.@w] = max(0, 'WheelSec[.@w] - 5);
+				'Jammed = 1;
+				specialeffect EF_SPLASHER, AREA, instance_npcname('WheelNpc$[.@w]);
+				instance_announce 0, "A drowned acolyte jams the " + 'WheelName$[.@w] + " wheel!", bc_map,
+					"0xFF6666";
+				continue;
+			}
+			unitstopwalk .@r, USW_FORCE_STOP;
+			unitwalk .@r, 'WheelX[.@w], 'WheelY[.@w];
+			'Rush[.@n] = .@r;
+			'RushTo[.@n] = .@w;
+			.@n++;
+		}
+		deletearray 'Rush[.@n], getarraysize('Rush) - .@n;
+		deletearray 'RushTo[.@n], getarraysize('RushTo) - .@n;
+	}
+	return 0;
+}
+
+// F_TemWheel <wheel>: a tide wheel's talk. During the wheels' stage a player can start it turning.
+function	script	F_TemWheel	{
+	.@i = getarg(0);
+	if ('WheelDone[.@i]) {
+		mes "The " + 'WheelName$[.@i] + " wheel is locked in place. Water gurgles away through the channels under it.";
+		close;
+	}
+	if ('State != 1 || 'ObjFunc$ != "F_TemWheels") {
+		mes "A great stone wheel, carved with waves and crescent moons. It won't budge.";
+		close;
+	}
+	if ('WheelOn[.@i]) {
+		mes "The wheel grinds slowly around: " + 'WheelSec[.@i] * 5 + "% of the way. Stay beside it.";
+		close;
+	}
+	mes "A great stone wheel, carved with waves and crescent moons. It could be turned, but it'll take a while, and " +
+		"something in the water is watching.";
+	next;
+	if (select("Turn it:Leave it") == 2)
+		close;
+	if ('WheelOn[.@i] || 'State != 1 || 'ObjFunc$ != "F_TemWheels")	// someone else started it, or the stage ended
+		close;
+	'WheelOn[.@i] = 1;
+	callfunc "F_TemWheels", "mark";
+	instance_announce 0, 'GuideShort$ + ": The " + 'WheelName$[.@i] + " wheel is turning! Stay with it!", bc_map,
+		"0x66CCFF";
+	close;
+}
+
+// Bakonawa ('BossId), with its HP as it left the water ('BossHp of 'BossMax, more for a party). It surfaces at one of
+// four spots ('Surf: 'SurfX, 'SurfY) with corrupted crystals ('CrystalId) at the first of the four crystal spots,
+// shuffled ('CryAt): four the first time, then two, or three below half HP. 'Cry holds their IDs, 'CryN how many
+// there are and 'CryDown the ones gone. While any stands, Bakonawa can't be targeted. After 23 ticks above water
+// ('UpTicks, about 45 seconds) it dives for 8 ('Under), takes its crystals with it and sends its Wills ('WillId) at
+// the party; 'Dives counts the dives. Empowered, a crystal broken while others stand regrows after 15 ticks
+// ('CryClock). Beating it before its third dive is the Temple's challenge ('StarChallenge).
+function	script	F_TemBakonawa	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start")
+		callfunc "F_TemSurface";
+	else if (.@do$ == "mark") {
+		if (!'Under)
+			viewpointmap .@map$, 1, 'SurfX['Surf], 'SurfY['Surf], 1, 0xFF0000;
+		for (.@k = 0; .@k < 'CryN; .@k++)
+			if (!'CryDown[.@k])
+				viewpointmap .@map$, 1, 'CrystalX['CryAt[.@k]], 'CrystalY['CryAt[.@k]], 40 + .@k, 0x00FFFF;
+	} else if (.@do$ == "dead") {
+		// A kill event can run late (the killer had a dialog open), even after a dive: only Bakonawa's death or a
+		// crystal newly broken counts.
+		if (!'Under && !callfunc("F_VenAlive", 'Boss)) {
+			'StarChallenge = 'Dives < 3;
+			.@x = 'SurfX['Surf];
+			.@y = 'SurfY['Surf];
+			callfunc "F_VenChase", .@x, .@y;
+			callfunc "F_DeepClear", .@x, .@y;
+			return 0;
+		}
+		for (.@k = 0; .@k < 'CryN; .@k++) {
+			if ('CryDown[.@k] || callfunc("F_VenAlive", 'Cry[.@k]))
+				continue;
+			'CryDown[.@k] = 1;
+			viewpointmap .@map$, 2, 0, 0, 40 + .@k, 0;
+			.@broken = 1;
+		}
+		if (.@broken)
+			callfunc "F_TemShield";
+	} else if (.@do$ == "tick") {
+		if ('Under) {
+			'Under--;
+			if (!'Under) {
+				'Surf = ('Surf + 1 + rand(3)) % 4;
+				callfunc "F_TemSurface";
+			}
+			return 0;
+		}
+		if ('WayTier && 'ShieldUp) {
+			// Empowered: a crystal broken while others stand grows back.
+			for (.@k = 0; .@k < 'CryN; .@k++)
+				.@down += 'CryDown[.@k];
+			if (.@down) {
+				'CryClock++;
+				if ('CryClock >= 15) {
+					for (.@k = 0; .@k < 'CryN; .@k++)
+						if ('CryDown[.@k])
+							callfunc "F_TemCrystal", .@k;
+					'CryClock = 0;
+					callfunc "F_TemBakonawa", "mark";
+					instance_announce 0, 'GuideShort$ + ": The broken crystals have grown back! Break them all " +
+						"quickly, or they'll keep coming back!", bc_map, "0xFF6666";
+				}
+			}
+		}
+		if (!callfunc("F_VenAlive", 'Boss))	// its death's kill event is still to come
+			return 0;
+		'UpTicks++;
+		if ('UpTicks < 23)
+			return 0;
+		// It dives: its HP goes with it, its crystals sink, and its Wills rise.
+		getunitdata 'Boss, .@b;
+		'BossHp = .@b[UMOB_HP];
+		removemonster 'Boss;
+		for (.@k = 0; .@k < 'CryN; .@k++) {
+			if (!'CryDown[.@k])
+				removemonster 'Cry[.@k];
+			'CryDown[.@k] = 1;
+			viewpointmap .@map$, 2, 0, 0, 40 + .@k, 0;
+		}
+		viewpointmap .@map$, 2, 0, 0, 1, 0;
+		'Under = 8;
+		'Dives++;
+		.@x = 'SurfX['Surf];
+		.@y = 'SurfY['Surf];
+		areamonster .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 'WillId, 3 * 'Mult / 10,
+			'Guide$ + "::OnRunMobDead";
+		callfunc "F_VenSpawned", 3 * 'Mult / 10;
+		instance_announce 0, "Bakonawa dives under the lake, and its Wills rise from the water!", bc_map, "0xFF6666";
+	}
+	return 0;
+}
+
+// F_TemSurface: Bakonawa rises at its spot ('Surf) with its HP as it dove, behind a new set of crystals.
+function	script	F_TemSurface	{
+	.@map$ = instance_mapname('Map$);
+	monster .@map$, 'SurfX['Surf], 'SurfY['Surf], "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
+	'Boss = $@mobid[0];
+	callfunc "F_VenSpawned", 1;
+	if (!'BossMax) {
+		getunitdata 'Boss, .@b;
+		'BossMax = .@b[UMOB_MAXHP] * 'BossMult / 10;
+		'BossHp = 'BossMax;
+	}
+	setunitdata 'Boss, UMOB_MAXHP, 'BossMax;
+	setunitdata 'Boss, UMOB_HP, 'BossHp;
+	// The crystals: four the first time, then two, or three below half HP, at shuffled spots.
+	'CryN = 4;
+	if ('Dives)
+		'CryN = ('BossHp * 2 < 'BossMax) ? 3 : 2;
+	setarray 'CryAt, 0, 1, 2, 3;
+	for (.@i = 3; .@i > 0; .@i--) {
+		.@j = rand(.@i + 1);
+		.@k = 'CryAt[.@i];
+		'CryAt[.@i] = 'CryAt[.@j];
+		'CryAt[.@j] = .@k;
+	}
+	for (.@k = 0; .@k < 'CryN; .@k++)
+		callfunc "F_TemCrystal", .@k;
+	'ShieldUp = 1;
+	'CryClock = 0;
+	'UpTicks = 0;
+	setunitdata 'Boss, UMOB_DMGIMMUNE, 1;
+	unittalk 'Boss, "Bakonawa : Hssssss...";
+	instance_announce 0, "Bakonawa rises at the " + 'SurfName$['Surf] + "! Break its " + 'CryN + " crystals!",
+		bc_map, "0xFF6666";
+	callfunc "F_TemBakonawa", "mark";
+	return;
+}
+
+// F_TemCrystal <k>: grows the set's crystal <k> at its spot, with more HP for a party.
+function	script	F_TemCrystal	{
+	.@k = getarg(0);
+	monster instance_mapname('Map$), 'CrystalX['CryAt[.@k]], 'CrystalY['CryAt[.@k]], "--ja--", 'CrystalId, 1,
+		'Guide$ + "::OnRunMobDead";
+	'Cry[.@k] = $@mobid[0];
+	'CryDown[.@k] = 0;
+	callfunc "F_VenSpawned", 1;
+	getunitdata 'Cry[.@k], .@u;
+	.@hp = .@u[UMOB_MAXHP] * 'BossMult / 10;
+	setunitdata 'Cry[.@k], UMOB_MAXHP, .@hp;
+	setunitdata 'Cry[.@k], UMOB_HP, .@hp;
+	return;
+}
+
+// F_TemShield: after a crystal breaks, says how many are left, or drops Bakonawa's shield with the last.
+function	script	F_TemShield	{
+	for (.@k = 0; .@k < 'CryN; .@k++)
+		.@up += !'CryDown[.@k];
+	if (.@up) {
+		instance_announce 0, "A crystal shatters! " + .@up + " to go.", bc_map, "0xFFFF00";
+		return;
+	}
+	'ShieldUp = 0;
+	setunitdata 'Boss, UMOB_DMGIMMUNE, 0;
+	instance_announce 0, 'GuideShort$ + ": The last crystal's gone! Strike now, before it dives!", bc_map, "0x66CCFF";
+	return;
+}
+
+// F_TemPayout{ <IDs>, <amounts> }: the temple's thanks: four each of three Act 3 materials (60102 to 60133, which all
+// weigh the same) and a piece of armor with Water resistance among its two bonuses, and a second one with the
+// treasury's pearls ('StarSecret). With the arrays, it only adds what it would give to them, for the chest's room
+// check, and rolls the materials (@TemMat) that the payout right after it gives.
+function	script	F_TemPayout	{
+	.@gear = 1 + 'StarSecret;
+	if (getargcount()) {
+		setarray .@id, callfunc("F_SideGear", 0, true);
+		setarray .@amount, .@gear;
+		deletearray @TemMat;
+		for (.@i = 0; .@i < 3; .@i++) {
+			@TemMat[.@i] = 60102 + rand(32);	// one of Act 3's materials
+			.@id[getarraysize(.@id)] = @TemMat[.@i];
+			.@amount[getarraysize(.@amount)] = 4;
+		}
+		.@n = getarraysize(getarg(0));
+		for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+			set getelementofarray(getarg(0), .@n), .@id[.@i];
+			set getelementofarray(getarg(1), .@n), .@amount[.@i];
+			.@n++;
+		}
+		return;
+	}
+	mes "^0000FFThe temple's thanks:^000000 lake treasures" + ('StarSecret ? ", and pearls from the treasury." : ".");
+	for (.@i = 0; .@i < 3; .@i++)
+		getitem @TemMat[.@i], 4;
+	for (.@i = 0; .@i < .@gear; .@i++)
+		callfunc "F_SideGear", 2, false, 2, false, 26;	// armor, with Water resistance (option 26) first
+	return;
+}
+
+// The scenes before the flooded court and Bakonawa.
+function	script	F_TemDrained	{
+	callfunc "F_VenSay", "Talo: Listen... the water's going down.";
+	callfunc "F_VenSay", "The flooded court drains with a long sigh, and the cult's camp is laid bare on its stones.";
+	callfunc "F_VenSay", "Talo: There they are. Clear them out before they open the channels again.";
+	return;
+}
+
+function	script	F_TemSerpent	{
+	callfunc "F_VenSay", "Talo: The court's ours. Now the lake...";
+	callfunc "F_VenSay", "The lake heaves. Glowing crystals break the surface, and something vast moves under " +
+		"them.";
+	callfunc "F_VenSay", "Talo: Bakonawa. The cult has been feeding it those crystals. Break them, or it can't be " +
+		"hurt!";
+	return;
+}
+
+// Sister Maren, beside the Caravan Master in Vinehaven, sends players into the Sunken Temple once the account has
+// reached the Rootdeep (its first waypoint, bit 2 of #A3Waypoints).
+a3_camp,124,93,4	script	Sister Maren	4_F_SISTER,{
+	mes "[Sister Maren]";
+	if (!(#A3Waypoints & (1 << 2))) {
+		mes "The temple under the lake has gone dark, and the sisters who kept it haven't come back. I need people " +
+			"who can fight in the deep places. Find your way down into the Rootdeep first, and then return to me.";
+		close;
+	}
+	mes "Our temple under Bakonawa Lake was built to keep the serpent asleep. The Drowned Tyrant's cult has flooded " +
+		"it, and Talo, our last keeper, is holding the door alone.";
+	mes "Drain it and put Bakonawa back to sleep, and the temple will thank you from its treasury.";
+	callfunc "F_VenOffer", 7, "Sister Maren", "Go to the temple:The Temple's stars:Not now", 62, 70, "a3_temple",
+		"The Sunken Temple", "V7Temple", "The old keepers hid their treasury from thieves. They say the way in " +
+		"is somewhere on the east shore.";
+	end;
+}
+
+// The Temple's tide wheels (F_TemWheel).
+a3_temple,30,88,4	script	West Wheel#207	4_EP20_DEVICE_BLUE,{
+	callfunc "F_TemWheel", 0;
+}
+
+a3_temple,108,98,4	script	North Wheel#207	4_EP20_DEVICE_BLUE,{
+	callfunc "F_TemWheel", 1;
+}
+
+a3_temple,120,43,4	script	East Wheel#207	4_EP20_DEVICE_BLUE,{
+	callfunc "F_TemWheel", 2;
+}
+
+// The Temple's secret: a cracked stone on the east shore opens the wall across the northwest court ('VaultWall$), and
+// the treasury's reliquary there adds a second piece of armor to every share ('StarSecret, F_TemPayout). The wall goes
+// up when the instance starts and comes down with it.
+a3_temple,126,90,4	script	Cracked Stone#207	4_CRACK,{
+	if ('VaultOpen) {
+		mes "The stone is pressed flat. Somewhere to the northwest, the treasury stands open.";
+		close;
+	}
+	mes "A crack runs through a stone set in the shore. One edge is worn smooth, as if hands pressed it for " +
+		"centuries.";
+	if ('State != 1 && 'State != 4)
+		close;
+	next;
+	if (select("Press it:Leave it") == 2)
+		close;
+	if ('VaultOpen || ('State != 1 && 'State != 4))	// someone else pressed it, or the run ended, meanwhile
+		close;
+	'VaultOpen = 1;
+	delwall 'VaultWall$;
+	viewpointmap instance_mapname("a3_temple"), 1, 47, 100, 50, 0x66CCFF;
+	instance_announce 0, 'GuideShort$ + ": Hear that? Stone grinding, far off to the northwest. The keepers' treasury!",
+		bc_map, "0x66CCFF";
+	close;
+
+OnInstanceInit:
+	'VaultWall$ = "TempleVault" + instance_id();
+	setwall instance_mapname("a3_temple"), 43, 94, 9, 6, 0, 'VaultWall$;
+	end;
+
+OnInstanceDestroy:
+	if (!'VaultOpen)
+		delwall 'VaultWall$;
+	end;
+}
+
+a3_temple,46,106,4	script	Reliquary#207	4_TREASURE_BOX,{
+	if ('StarSecret) {
+		mes "The reliquary's moon pearls are counted and set aside. Every share of the chest gets a piece of the " +
+			"treasury.";
+		close;
+	}
+	mes "A reliquary of black stone, brimming with pale pearls that glow like the moon on water.";
+	if (!'VaultOpen || ('State != 1 && 'State != 4))	// behind the treasury wall until the stone opens it
+		close;
+	next;
+	if (select("Take the pearls to Talo:Leave them") == 2)
+		close;
+	if ('StarSecret || ('State != 1 && 'State != 4))	// someone else took them, or the run ended, meanwhile
+		close;
+	'StarSecret = 1;
+	viewpointmap instance_mapname("a3_temple"), 2, 0, 0, 50, 0;
+	instance_announce 0, 'GuideShort$ + ": The keepers' pearls! The temple will hand them out at the end. (The " +
+		"Temple's secret found)", bc_map, "0x66CCFF";
+	close;
+}
+
+a3_temple,62,52,4	duplicate(DeepGuide)	Diver Talo#207	4_M_MALAYA
+a3_temple,66,51,4	duplicate(DeepChest)	Temple Chest#207	4_TREASURE_BOX

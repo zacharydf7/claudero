@@ -101,10 +101,10 @@ OnInit:
 		61445, 61446, 61447, 61448, 61449, 61450, 61451, 61452, 61453, 61454, 61455, 61456, 61457, 61458,
 		61459, 61460, 61461, 61462, 61463, 61464, 61465, 61466, 61467, 61468, 61469, 61470, 61471, 61472,
 		61473, 61474, 61475, 61476, 61477, 61478, 61479, 61480, 61481, 61482, 61483, 61484, 61485, 61486,
-		61487, 61488, 61489, 61490, 61491, 61492, 62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008,
-		62009, 62010, 62011, 62012, 62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022,
-		62023, 62024, 62025, 62026, 62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036,
-		62037, 62038, 62039, 62040, 62041, 62042, 62043, 62044, 62045, 62046;
+		61487, 61488, 61489, 61490, 61491, 61492, 61493, 61494, 61495, 61496, 62001, 62002, 62003, 62004,
+		62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012, 62013, 62014, 62015, 62016, 62017, 62018,
+		62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026, 62027, 62028, 62029, 62030, 62031, 62032,
+		62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043, 62044, 62045, 62046;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -1414,6 +1414,10 @@ OnInit:
 		"Sunbrand Mantle",
 		"Camel-Bell Charm",
 		"Ashur's Sunbrand",
+		"Moon-Eater's Scales",
+		"Tidewall Shield",
+		"Pearl of the Drowned Moon",
+		"Bakonawa's Fang",
 		"Wanderer's Hat",
 		"Wanderer's Hood",
 		"Wanderer's Shoes",
@@ -5797,6 +5801,18 @@ OnInit:
 	setarray $@Hunt_61492$,
 		"Tier 4 Legendary unique",
 		"Ashur the Sunbrand leaves it only in an Empowered run of the Last Caravan: 1% of the time at Tier 1, up to 3% at Tier 5.";
+	setarray $@Hunt_61493$,
+		"Tier 4 Legendary unique",
+		"Bakonawa, 8%, in the Sunken Temple (Act 3).";
+	setarray $@Hunt_61494$,
+		"Tier 4 Legendary unique",
+		"Bakonawa, 8%, in the Sunken Temple (Act 3).";
+	setarray $@Hunt_61495$,
+		"Tier 4 Legendary unique",
+		"Bakonawa, 8%, in the Sunken Temple (Act 3).";
+	setarray $@Hunt_61496$,
+		"Tier 4 Legendary unique",
+		"Bakonawa leaves it only in an Empowered run of the Sunken Temple: 1% of the time at Tier 1, up to 3% at Tier 5.";
 	setarray $@Hunt_62001$,
 		"Tier 1 Wayfarer set piece",
 		"Any monster of level 1 to 40.",
