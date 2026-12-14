@@ -9,6 +9,9 @@
 //=   experience from it, and Marks ($@BestDrop and the other arrays below). Each tier replaces the one before.
 //= A monster counts as mastered from Mastery I. Milestones pay Marks: 50, 100 and 250 monsters discovered, and every
 //= monster of an act's area mastered. Every 50 monsters mastered give +1% damage against all monsters.
+//= An act area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV,
+//= and Exalted once its bosses and rare spawns are too, on areas that have any (#99, F_BestDevotion; #BestDevoted_<map>
+//= is 1 or 2). A Devoted area raises the hunting streak's cap there (stars.txt).
 //=
 //= @bestiary opens it anywhere, as does the Bestiary Keeper in each camp. The monsters it lists, with their maps, are
 //= in bestiary_spawns.txt (deploy/bestiary/build.py). Kills are kept in #BestKill[<monster>], and the mastered
@@ -43,6 +46,14 @@ OnInit:
 
 OnCommand:
 	callfunc "F_Bestiary";
+	end;
+
+// Accounts that were already Devoted or Exalted somewhere before #99 get it on their next login.
+OnPCLoginEvent:
+	if (#BestDevV < 1) {
+		callfunc "F_BestDevotion", 0;
+		#BestDevV = 1;
+	}
 	end;
 
 // Like an item script: +1% damage against all monsters for every 50 mastered.
@@ -119,6 +130,8 @@ function	script	F_BestCount	{
 	dispbottom "Bestiary: " + .@name$ + " reached " + $@BestTierName$[.@new] + ": " + callfunc("F_BestPerks", .@new)
 		+ ", and +" + $@BestMarks[.@new] + " Marks.";
 	specialeffect2 EF_ANGEL2;
+	if (.@new == getarraysize($@BestTier))
+		callfunc "F_BestDevotion", .@mob;
 	if (.@new > 3)
 		return;
 	// Mastery I: it counts as mastered.
@@ -176,6 +189,54 @@ function	script	F_BestAreas	{
 			#CASHPOINTS += $@BestAreaMarks;
 			announce strcharinfo(0) + " has mastered every monster of " + getd("$@A" + .@act + "Names$[" + .@a + "]")
 				+ ", +" + $@BestAreaMarks + " Marks!", bc_all, 0x66CCFF;
+		}
+	}
+	return;
+}
+
+// F_BestDevotion <monster>: marks each act area the monster spawns in that the account has made Devoted or Exalted
+// (#BestDevoted_<map>: 1 or 2), and announces it. 0 for <monster> checks every act area and only tells the player.
+function	script	F_BestDevotion	{
+	.@mob = getarg(0);
+	.@top = getarraysize($@BestTier);	// Mastery IV
+	freeloop(1);
+	for (.@act = 1; .@act <= $@Acts; .@act++) {
+		.@maps$ = "$@A" + .@act + "Maps$";
+		for (.@a = 0; .@a < getarraysize(getd(.@maps$)); .@a++) {
+			.@map$ = getd(.@maps$ + "[" + .@a + "]");
+			.@had = getd("#BestDevoted_" + .@map$);
+			if (!getd("$@A" + .@act + "MinLevel[" + .@a + "]") || .@had == 2
+				|| .@mob && !compare($@BestMaps$[.@mob], " " + .@map$ + " "))
+				continue;
+			// The area's regular monsters, and its bosses and rare spawns, with how many of each are at Mastery IV.
+			.@regular = .@regular_done = .@rare = .@rare_done = 0;
+			for (.@i = 0; .@i < getarraysize($@BestMobs); .@i++) {
+				.@m = $@BestMobs[.@i];
+				if (!compare($@BestMaps$[.@m], " " + .@map$ + " "))
+					continue;
+				.@done = callfunc("F_BestTier", .@m, #BestKill[.@m]) >= .@top;
+				if ($@BestBoss[.@m] || $@BestRare[.@m]) {
+					.@rare++;
+					.@rare_done += .@done;
+				} else {
+					.@regular++;
+					.@regular_done += .@done;
+				}
+			}
+			if (!.@regular || .@regular_done < .@regular)
+				continue;
+			.@now = 1 + (.@rare && .@rare_done == .@rare);
+			if (.@now <= .@had)
+				continue;
+			setd "#BestDevoted_" + .@map$, .@now;
+			.@name$ = getd("$@A" + .@act + "Names$[" + .@a + "]");
+			.@text$ = .@now == 2
+				? "Exalted in " + .@name$ + ": every monster there, bosses and rare ones included, at Mastery IV"
+				: "Devoted to " + .@name$ + ": every regular monster there at Mastery IV";
+			if (.@mob)
+				announce strcharinfo(0) + "'s account is now " + .@text$ + "!", bc_all, 0x66CCFF;
+			else
+				dispbottom "Bestiary: your account is " + .@text$ + ".";
 		}
 	}
 	return;
@@ -241,8 +302,9 @@ function	script	F_Bestiary	{
 					if (!getd("$@A" + .@act + "MinLevel[" + .@a + "]"))
 						continue;
 					.@area$[getarraysize(.@area$)] = getd("$@A" + .@act + "Maps$[" + .@a + "]");
+					.@dev = getd("#BestDevoted_" + getd("$@A" + .@act + "Maps$[" + .@a + "]"));
 					.@menu$[getarraysize(.@menu$)] = "Act " + .@act + " - " + getd("$@A" + .@act + "Names$[" + .@a
-						+ "]");
+						+ "]") + (.@dev == 2 ? " (Exalted)" : .@dev ? " (Devoted)" : "");
 				}
 			}
 			.@menu$[getarraysize(.@menu$)] = "Another map (type its name)";

@@ -1289,11 +1289,12 @@ in depth; a few starting points:
   Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps) and studied at
   25 (stats, the HIT and FLEE it takes, drops over 1%, +10% to its own drops). Mastery I to IV at 100, 250, 500 and
   1,000 kills show every drop and give +20% to +50% to its own drops, +2% to +5% damage to it, -2% to -5% damage from
-  it, +3% to +10% experience from it, and 2, 3, 5 and 10 Marks. Bosses and rare spawns reach the six tiers at 1, 3,
-  10, 25, 50 and 100 kills. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus).
-  Kills count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50,
-  100 and 250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all
-  monsters.
+  it, +3% to +10% experience from it, and 2, 3, 5 and 10 Marks. Bosses and rare spawns reach the six tiers at 1, 3, 10,
+  25, 50 and 100 kills. Each tier replaces the one before, and the map server applies them (pc_bestiary_bonus). Kills
+  count for the whole party on the map. A monster counts as mastered from Mastery I. Milestones pay Marks (50, 100 and
+  250 discovered, every monster of an area mastered), and every 50 mastered add +1% damage against all monsters. An act
+  area is Devoted for the account once every monster there but its bosses and rare spawns is at Mastery IV, and Exalted
+  once its bosses and rare spawns are too, on areas that have any (#99). A Devoted area's hunting streak goes up to 25%.
 - Card album (npc/custom/album.txt): where the Collector logs the cards found, the album takes them for good. The Album
   Keeper in each camp registers each card once per account and keeps it. Each field and named area of the five acts has
   a set of the cards its monsters drop, a dungeon's floors sharing one (37 sets, #97; npc/custom/album_sets.txt, written
@@ -1345,16 +1346,16 @@ in depth; a few starting points:
   (each of its bosses once). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
   the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
   gives 5,000 and another 2% on all of them. A hunting streak adds 1% to a map's drops for every 50 kills there, up to
-  15%. A character keeps a streak on up to five maps at once, each for an hour after its last kill there (#102), so
-  hunting elsewhere while a boss respawns doesn't lose it. Each field hides one treasure chest and each dungeon floor
-  two, each at one of three or four spots (picked by deploy/stars/build.py) chosen again at midnight. A chest needs a
-  Bronze, Silver or Gold Key, depending on its monsters' levels, and gives potions, the map's materials (but not the
-  official refine ores), its act's Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills
-  once a day per account. Keys drop from any monster, more from elites, and always a Gold Key from an MVP. The Star
-  Atlas in the Guild Hall shows every map's stars and trades three keys for one of the next tier; @stars shows the map
-  you're on, and @drops everything that raises your drops there. Card luck: each kill that misses a card raises its
-  chance for the account, doubling it after as many misses as the card takes on average and tripling it, the most it
-  goes, after twice that; the card dropping resets it (#CardLuck, in mob.cpp).
+  15% (25% where the account is Devoted). A character keeps a streak on up to five maps at once, each for an hour after
+  its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it. Each field hides one treasure
+  chest and each dungeon floor two, each at one of three or four spots (picked by deploy/stars/build.py) chosen again at
+  midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, and gives potions, the map's
+  materials (but not the official refine ores), its act's Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or
+  a card, and refills once a day per account. Keys drop from any monster, more from elites, and always a Gold Key from
+  an MVP. The Star Atlas in the Guild Hall shows every map's stars and trades three keys for one of the next tier;
+  @stars shows the map you're on, and @drops everything that raises your drops there. Card luck: each kill that misses a
+  card raises its chance for the account, doubling it after as many misses as the card takes on average and tripling it,
+  the most it goes, after twice that; the card dropping resets it (#CardLuck, in mob.cpp).
 - Expeditions (npc/custom/expeditions.txt): an account keeps a crew of up to 12 NPC adventurers at the Expedition
   Table in the Guild Hall, starting with one Novice, and sends crews of 1 to 3 on 2, 6, 12 or 24-hour missions to the
   act regions it has reached. Success depends on the crew's levels against the region's, how many suit the region by

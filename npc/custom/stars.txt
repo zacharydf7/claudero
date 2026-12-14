@@ -8,11 +8,11 @@
 //= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
 //= has) adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star), and mastering every map of
 //= an act (or Lutie) gives 5,000 and 2% more on all of them.
-//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a
-//= streak on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and
-//= StreakLast (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted
-//= longest ago. F_DropBonus keeps the stars' and the streak's bonus for the player's current map in @DropBonus, for
-//= the map server (mob_getdroprate) and loot.txt.
+//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a streak
+//= on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and StreakLast
+//= (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted longest ago.
+//= The cap is 25% on an act area the account has made Devoted in the bestiary (#99). F_DropBonus keeps the stars' and
+//= the streak's bonus for the player's current map in @DropBonus, for the map server (mob_getdroprate) and loot.txt.
 //= @stars shows the map's stars, and @drops what raises the player's drops there.
 //= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
 //= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), and each refills
@@ -49,6 +49,7 @@ OnInit:
 	$@StarRegionDrop = 2;
 	$@StreakStep = 50;		// kills for each 1% of a hunting streak
 	$@StreakMax = 15;		// the most a hunting streak gives, in percent
+	$@StreakMaxDevoted = 25;	// the same on an area the account has made Devoted (bestiary.txt)
 	$@StreakMaps = 5;		// how many maps' streaks a character keeps at once
 	$@StreakHold = 3600;	// seconds a map's streak lasts after the last kill there
 	$@CardLuckMax = 200;	// the most card luck gives, in percent, for @drops; must match card_luck_max in mob.cpp
@@ -97,6 +98,10 @@ OnCommand:
 	callfunc "F_StarCount", .@i, .@done, .@need;
 	dispbottom $@StarNames$[.@i] + " (" + $@StarRegionName$[$@StarRegion[.@i]] + "): "
 		+ callfunc("F_StarSummary", .@i) + ".";
+	.@dev = getd("#BestDevoted_" + strcharinfo(3));
+	if (.@dev)
+		dispbottom "  " + (.@dev == 2 ? "Exalted" : "Devoted") + " (bestiary): your hunting streak here goes up to +"
+			+ callfunc("F_StreakMax", strcharinfo(3)) + "%.";
 	setarray .@unit$, "kills", "elites", "chests opened", "monsters with " + $@StarBestiary + " bestiary kills",
 		"bosses killed";
 	for (.@s = 0; .@s < 5; .@s++) {
@@ -118,17 +123,17 @@ OnDrops:
 	else
 		dispbottom "  Stars: " + callfunc("F_StarSummary", .@i);
 	.@s = callfunc("F_StreakAt", strcharinfo(3));
+	.@max = callfunc("F_StreakMax", strcharinfo(3));
 	.@streak = 0;
 	if (.@s >= 0) {
 		.@kills = StreakKills[.@s];
-		.@streak = min(.@kills / $@StreakStep, $@StreakMax);
+		.@streak = min(.@kills / $@StreakStep, .@max);
 	}
 	if (.@streak)
 		dispbottom "  Hunting streak: +" + .@streak + "% (" + .@kills + " kills here"
-			+ (.@streak < $@StreakMax ? ", +1% more at " + (.@streak + 1) * $@StreakStep : ", the most") + ")";
+			+ (.@streak < .@max ? ", +1% more at " + (.@streak + 1) * $@StreakStep : ", the most") + ")";
 	else if (.@i >= 0)
-		dispbottom "  Hunting streak: +0% (+1% for every " + $@StreakStep + " kills on this map, up to " + $@StreakMax
-			+ "%)";
+		dispbottom "  Hunting streak: +0% (+1% for every " + $@StreakStep + " kills on this map, up to " + .@max + "%)";
 	// The streaks kept on other maps, while they last.
 	.@now = gettimetick(2);
 	for (.@s = 0; .@s < $@StreakMaps; .@s++) {
@@ -269,7 +274,7 @@ function	script	F_StarKill	{
 		}
 		StreakLast[.@s] = gettimetick(2);
 		.@kills = StreakKills[.@s];
-		if (.@kills < $@StreakMax * $@StreakStep) {
+		if (.@kills < callfunc("F_StreakMax", .@map$) * $@StreakStep) {
 			StreakKills[.@s] = ++.@kills;
 			if (.@kills % $@StreakStep == 0)
 				dispbottom "Hunting streak: " + .@kills + " kills, +" + .@kills / $@StreakStep + "% drops in "
@@ -286,7 +291,13 @@ function	script	F_Streak	{
 	if (.@s < 0)
 		return 0;
 	.@kills = StreakKills[.@s];
-	return min(.@kills / $@StreakStep, $@StreakMax);
+	return min(.@kills / $@StreakStep, callfunc("F_StreakMax", strcharinfo(3)));
+}
+
+// F_StreakMax <map>: the most a hunting streak on the map gives the attached player, in percent: more on an act area
+// their account has made Devoted (#99, bestiary.txt).
+function	script	F_StreakMax	{
+	return getd("#BestDevoted_" + getarg(0)) ? $@StreakMaxDevoted : $@StreakMax;
 }
 
 // F_StreakAt <map>: the attached player's streak slot for <map>, or -1 if they have none there or it has lapsed. The
