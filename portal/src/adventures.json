@@ -42,7 +42,8 @@
     "Save the harvest: smash every clutch within 3 minutes.",
     "Clear it Empowered, all the way through.",
     "Beat the Poring King without letting him eat a single kinglet."
-   ]
+   ],
+   "boss": 31430
   },
   {
    "id": 2,
@@ -90,7 +91,8 @@
     "Beat the Mine Tyrant at the bottom of the Mines.",
     "Clear it Empowered, all the way through.",
     "Beat the Mine Tyrant without a drill ever jamming."
-   ]
+   ],
+   "boss": 31438
   },
   {
    "id": 3,
@@ -131,7 +133,8 @@
     "Win an Elite room on every floor.",
     "Beat it at Tier 5.",
     "Beat it without anyone falling out or leaving."
-   ]
+   ],
+   "boss": 31440
   },
   {
    "id": 4,
@@ -172,7 +175,8 @@
     "Leave no treasure behind: take all sixteen pieces.",
     "Beat Nidhoggur's Shadow at Tier 5.",
     "Beat the Shadow within 3 minutes of it waking."
-   ]
+   ],
+   "boss": 31444
   },
   {
    "id": 5,
@@ -233,7 +237,8 @@
     "Beat each of the eight champions in a final, over as many runs as it takes.",
     "Win the final at Tier 5.",
     "Win all five bouts with at least a minute left in each."
-   ]
+   ],
+   "boss": 31462
   },
   {
    "id": 6,
@@ -281,7 +286,8 @@
     "Deliver every crate to the oasis.",
     "Clear it Empowered, all the way through.",
     "Beat Ashur without the camel ever dropping below half its strength."
-   ]
+   ],
+   "boss": 31468
   },
   {
    "id": 7,
@@ -329,7 +335,8 @@
     "Turn all three tide wheels without a single jam.",
     "Clear it Empowered, all the way through.",
     "Beat Bakonawa before it dives a third time."
-   ]
+   ],
+   "boss": 31477
   },
   {
    "id": 8,
@@ -377,7 +384,8 @@
     "Clear it without a single Asura Strike landing.",
     "Clear it Empowered, all the way through.",
     "Beat the Spirit of the Abbey within five minutes of the first bell."
-   ]
+   ],
+   "boss": 31485
   }
  ]
 }

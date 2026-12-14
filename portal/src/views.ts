@@ -2,6 +2,7 @@ import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
 import type { AdventureData, Venture } from "./adventures.ts";
+import type { Database, DbItem } from "./database.ts";
 import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
@@ -17,54 +18,77 @@ import type {
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
-  :root { color-scheme: light dark; --bg: #f3f4f8; --card: #fff; --raised: #f8f9fc; --text: #1b2030; --muted: #5f6879;
-    --line: #e1e4eb; --accent: #4657d0; --accent-text: #fff; --soft: #e8ebfb; --gold: #a86b12; --bug: #c2410c;
-    --feature: #6d28d9; --up: #15803d; --down: #b91c1c; --shadow: 0 1px 2px rgb(16 24 40 / 6%); }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0e1117; --card: #161a22; --raised: #1c212b; --text: #e6e8ee;
-    --muted: #98a1b3; --line: #272d39; --accent: #8c9bff; --accent-text: #0e1117; --soft: #232946; --gold: #e3b45a;
-    --bug: #fb923c; --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
+  :root { color-scheme: light dark; --bg: #edf3fb; --sky: #bcd8f8; --card: #fffdf8; --raised: #f7f2e8;
+    --text: #1d2433; --muted: #5b6476; --line: #e2dccf; --accent: #2a62c4; --accent-text: #fff; --soft: #e2ebfa;
+    --heading: #1c4597; --gold: #b07812; --bar-top: #2a5bb5; --bar-bottom: #1d4490; --bug: #c2410c; --feature: #6d28d9;
+    --up: #15803d; --down: #b91c1c; --shadow: 0 1px 3px rgb(40 60 100 / 12%); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1220; --sky: #1b2c4f; --card: #151b2b; --raised: #1c2335;
+    --text: #e6e9f0; --muted: #9aa3b6; --line: #29314a; --accent: #86adff; --accent-text: #0d1220; --soft: #1f2c4d;
+    --heading: #b5cbff; --gold: #f0c060; --bar-top: #243a66; --bar-bottom: #18284a; --bug: #fb923c;
+    --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  body { margin: 0; font: 15px/1.55 system-ui, sans-serif; color: var(--text);
+    background: linear-gradient(180deg, var(--sky) 0, var(--bg) 420px) no-repeat, var(--bg); }
   a { color: var(--accent); }
-  .topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar { position: sticky; top: 0; z-index: 10; color: #fff;
+    background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom)); border-bottom: 2px solid var(--gold); }
+  .topbar a, .topbar button.link { color: #fff; }
+  .topbar a.button { background: #ffd76a; color: #2b2410; }
   .topbar .inner { max-width: 1100px; margin: 0 auto; padding: .55rem 1rem; display: flex; align-items: center;
     gap: .75rem; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: .5rem; font-weight: 750; font-size: 1.05rem; color: inherit;
     text-decoration: none; }
-  .brand svg { color: var(--accent); }
+  .brand svg { color: #ffd76a; }
   .site-nav { display: flex; gap: .15rem; flex-wrap: wrap; margin-right: auto; }
-  .site-nav a { color: var(--muted); text-decoration: none; padding: .3rem .6rem; border-radius: 6px; font-weight: 550; }
-  .site-nav a:hover { color: var(--text); background: var(--raised); }
-  .site-nav a.here { color: var(--accent); background: var(--soft); }
+  .site-nav a { color: #fff; text-decoration: none; padding: .3rem .6rem; border-radius: 6px;
+    font-weight: 550; }
+  .site-nav a:hover { background: rgb(0 0 0 / 14%); }
+  .site-nav a.here { background: rgb(0 0 0 / 24%); }
   .site-search { display: flex; }
-  .site-search input { width: 12rem; padding: .3rem .6rem; }
+  .site-search input { width: 12rem; padding: .3rem .6rem; color: #fff; background: rgb(0 0 0 / 18%);
+    border-color: rgb(255 255 255 / 35%); }
+  .site-search input::placeholder { color: rgb(255 255 255 / 85%); }
   .who { display: flex; align-items: center; gap: .75rem; }
   .who form { margin: 0; }
   #menu-toggle, .menu-button { display: none; }
-  #menu-toggle:focus-visible + .menu-button { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #menu-toggle:focus-visible + .menu-button { outline: 2px solid #ffd76a; outline-offset: 2px; }
   @media (max-width: 820px) {
     #menu-toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }
     .menu-button { display: inline-block; margin-left: auto; cursor: pointer; padding: .3rem .6rem;
-      border: 1px solid var(--line); border-radius: 6px; font-weight: 600; }
+      border: 1px solid rgb(255 255 255 / 40%); border-radius: 6px; font-weight: 600; }
     .site-nav, .site-search, .who { display: none; width: 100%; }
     #menu-toggle:checked ~ .site-nav { display: flex; flex-direction: column; }
     #menu-toggle:checked ~ .site-search, #menu-toggle:checked ~ .who { display: flex; }
     .site-search input { flex: 1; width: auto; }
   }
   main { max-width: 1100px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
-  h1 { font-size: 1.4rem; margin: 0 0 .75rem; letter-spacing: -.01em; }
-  h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .75rem; letter-spacing: -.01em; color: var(--heading); }
+  h2 { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--heading); }
   h3 { font-size: .95rem; margin: .75rem 0 .35rem; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem;
     margin-bottom: 1rem; box-shadow: var(--shadow); }
   .lead { color: var(--muted); max-width: 70ch; }
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 1rem; }
   .grid > .card { margin-bottom: 0; }
-  a.tile { display: block; color: inherit; text-decoration: none; }
-  a.tile:hover { border-color: var(--accent); }
+  a.tile { display: grid; grid-template-columns: 56px 1fr; gap: 0 .85rem; align-items: start; align-content: start;
+    color: inherit; text-decoration: none; }
+  a.tile:hover { border-color: var(--gold); }
+  .tile .tile-icon { grid-row: span 2; width: 56px; height: 56px; border-radius: 12px; background: var(--raised);
+    border: 1px solid var(--line); display: grid; place-items: center; }
+  .tile .tile-icon img { width: 48px; height: 48px; image-rendering: pixelated; }
+  .scene { position: relative; height: 150px; margin: 1rem -1.5rem -1.25rem; overflow: hidden;
+    border-radius: 0 0 10px 10px; background: linear-gradient(180deg, transparent 0, transparent 68%, #86c56c 68%,
+    #5e9e4c 100%); }
+  .scene img { position: absolute; bottom: 22px; transform: translateX(-50%); image-rendering: pixelated; }
+  @media (prefers-color-scheme: dark) { .scene { background: linear-gradient(180deg, transparent 0, transparent 68%,
+    #2f5a36 68%, #1f3d26 100%); } }
+  .class-icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: .25rem; }
+  .venture-boss { float: right; max-width: 120px; max-height: 120px; margin: 0 0 .5rem 1rem;
+    image-rendering: pixelated; }
   a.tile h2 { color: var(--accent); }
   .tile p { margin: 0; color: var(--muted); }
-  .hero { padding: 1.5rem 1.5rem 1.25rem; }
+  .hero { padding: 1.5rem 1.5rem 1.25rem; background: linear-gradient(180deg, var(--card) 0, var(--soft) 55%,
+    var(--sky) 100%); }
   .hero h1 { font-size: 1.75rem; }
   .row { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
   .muted { color: var(--muted); font-size: .875rem; }
@@ -258,7 +282,7 @@ function serverCard(servers: ServerState[], online: OnlineCharacter[] | number) 
       ${typeof online === "number"
         ? online === 0 ? "Nobody is online." : `${online} ${online === 1 ? "character is" : "characters are"} online.`
         : online.length
-        ? html`Online: ${online.map((c, i) => html`${i ? ", " : ""}<strong>${c.name}</strong>
+        ? html`Online: ${online.map((c, i) => html`${i ? ", " : ""}${classIcon(c.classId)}<strong>${c.name}</strong>
             (${jobName(c.classId)} ${c.baseLevel}/${c.jobLevel}${c.power === null ? "" : `, power ${c.power}`},
             ${c.map})`)}`
         : "Nobody is online."}
@@ -266,22 +290,45 @@ function serverCard(servers: ServerState[], online: OnlineCharacter[] | number) 
   </div>`;
 }
 
-function tile(href: string, title: string, text: string) {
-  return html`<a class="card tile" href="${href}"><h2>${title}</h2><p>${text}</p></a>`;
+/** A link to a section, with `item`'s icon from the game. */
+function tile(href: string, title: string, text: string, item: DbItem | undefined) {
+  return html`<a class="card tile" href="${href}"><span class="tile-icon">${item?.icon ? html`<img
+    src="/img/item/${item.icon}.png" alt="" width="24" height="24">` : ""}</span><h2>${title}</h2><p>${text}</p></a>`;
+}
+
+/** A character's class icon, from the game's party window. */
+function classIcon(classId: number) {
+  return html`<img class="class-icon" src="/img/class/${classId}.png" alt="" width="20" height="20">`;
+}
+
+// The home page's scene: each act's boss among monsters from the acts, left to right, by monster ID and where its
+// feet stand (% of the width).
+const SCENE: [number, number][] = [[1002, 5], [1063, 11], [31001, 19], [1113, 28], [31006, 37], [1031, 46],
+  [31021, 55], [1007, 64], [31033, 73], [1090, 82], [31055, 92]];
+
+function scene(database: Database) {
+  return html`<div class="scene" aria-hidden="true">${SCENE.map(([id, x]) => {
+    const picture = database.monster.get(id)?.picture;
+    return picture ? html`<img src="/img/monster/${picture}.png" alt="" style="left: ${x}%">` : "";
+  })}</div>`;
 }
 
 /** The front page for a visitor who isn't signed in: what's open to everyone, and the server's state. */
-export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number) {
+export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number, database: Database) {
   return html`<div class="card hero">
     <h1>${serverName}</h1>
     <p class="lead">A pre-renewal server with five story acts, Ventures and a Paragon endgame. Sign in with your game
       account to see your characters, the request board and the downloads.</p>
     <a class="button" href="/login">Sign in</a>
+    ${scene(database)}
   </div>
   <div class="grid">
-    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.")}
-    ${tile("/adventures", "Adventures", "The Ventures: where to start each one, its uniques and its five stars.")}
-    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.")}
+    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.",
+      database.item.get(616))}
+    ${tile("/adventures", "Adventures", "The Ventures: where to start each one, its uniques and its five stars.",
+      database.item.get(7444))}
+    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
+      database.item.get(1550))}
   </div>
   ${serverCard(servers, onlineCount)}`;
 }
@@ -292,17 +339,20 @@ const HOME_ISSUES = 5;
 
 /** The front page for a signed-in player: the server, the newest releases and the board's latest activity. */
 export function homePage(userid: string, servers: ServerState[], online: OnlineCharacter[], updates: Updates,
-  issues: Issue[]) {
+  issues: Issue[], database: Database) {
   const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
   return html`<div class="card hero">
     <h1 style="margin: 0;">Welcome back, ${userid}</h1>
+    ${scene(database)}
   </div>
   <div class="grid">
-    ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.")}
-    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.")}
-    ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.")}
-    ${tile("/records", "Records", "The highest Paragon levels and best Waystone clears.")}
-    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.")}
+    ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", database.item.get(1000))}
+    ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", database.item.get(616))}
+    ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.",
+      database.item.get(7444))}
+    ${tile("/records", "Records", "The highest Paragon levels and best Waystone clears.", database.item.get(2235))}
+    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
+      database.item.get(1550))}
   </div>
   ${serverCard(servers, online)}
   <div class="card">
@@ -617,14 +667,16 @@ function ventureRecord(record: VentureRecord | undefined) {
     record.bestTier ? `best Empowered clear at Tier ${record.bestTier}` : ""].filter(Boolean).join(", ") + ".";
 }
 
-/** A Venture's card, with the account's stars and records when `signedIn`. */
-function ventureCard(venture: Venture, record: VentureRecord | undefined, signedIn: boolean) {
+/** A Venture's card, with the account's stars and records when `signedIn`, and its boss's `picture` from the game. */
+function ventureCard(venture: Venture, record: VentureRecord | undefined, signedIn: boolean,
+  picture: number | undefined) {
   // As the game's star list (F_VenStars): a clear from before stars came in counts as the first.
   const earned = (record?.stars ?? 0) | (record?.clears ? 1 : 0);
   const starCount = venture.stars.filter((_, i) => earned & (1 << i)).length;
   const unique = (item: { name: string }) =>
     html`<a href="/hunt?q=${encodeURIComponent(item.name)}">${item.name}</a>`;
   return html`<div class="card">
+    ${picture ? html`<img class="venture-boss" src="/img/monster/${picture}.png" alt="">` : ""}
     <h2>${venture.name}</h2>
     <p>Opened by <strong>${venture.npc}</strong> in ${venture.place}${
       venture.act === null ? "" : ` (Act ${venture.act})`}.
@@ -650,7 +702,7 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
 }
 
 /** The Ventures; `records` is null for a visitor who isn't signed in. */
-export function adventuresPage(data: AdventureData, records: VentureRecord[] | null) {
+export function adventuresPage(data: AdventureData, records: VentureRecord[] | null, database: Database) {
   return html`<div class="card">
     <h1>Adventures</h1>
     <p class="muted">Ventures are runs with a story, a boss of their own and five stars each. All five stars give a
@@ -659,7 +711,8 @@ export function adventuresPage(data: AdventureData, records: VentureRecord[] | n
       stars.</p>
   </div>
   ${data.ventures.map((venture) =>
-    ventureCard(venture, records?.find((r) => r.venture === venture.id), records !== null))}`;
+    ventureCard(venture, records?.find((r) => r.venture === venture.id), records !== null,
+      database.monster.get(venture.boss)?.picture))}`;
 }
 
 const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a transcendent second class, or at base " +
@@ -683,7 +736,7 @@ export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecor
     <h2>Paragon</h2>
     ${ladder.length
       ? html`<ul class="issues">${ladder.map((c, i) => html`<li class="row">
-          <span>${i + 1}. <strong>${c.name}</strong></span>
+          <span>${i + 1}. ${classIcon(c.classId)}<strong>${c.name}</strong></span>
           <span class="muted">${jobName(c.classId)}, Paragon level ${paragonLevel(data, c.level, c.xp)}${
             powerText(c.power)}</span>
         </li>`)}</ul>`
@@ -693,7 +746,7 @@ export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecor
     <h2>Waystones</h2>
     ${waystones.length
       ? html`<ul class="issues">${waystones.map((r, i) => html`<li class="row">
-          <span>${i + 1}. <strong>${r.name}</strong></span>
+          <span>${i + 1}. ${classIcon(r.classId)}<strong>${r.name}</strong></span>
           <span class="muted">${jobName(r.classId)}, best clear Tier ${r.bestTier}${r.guardianKills === 0 ? ""
             : `, Nightmare guardian slain ${r.guardianKills === 1 ? "once" : `${count(r.guardianKills)} times`}`}</span>
         </li>`)}</ul>`
@@ -744,7 +797,7 @@ function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests: WebReq
   const cost = resetCost(c, nowSeconds);
   return html`<div class="card" id="c${c.charId}">
     <div class="row">
-      <h2 style="margin: 0;">${c.name}</h2>
+      <h2 style="margin: 0;">${classIcon(c.classId)}${c.name}</h2>
       <span class="muted">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}${
         c.online ? ", online" : ""}</span>
     </div>

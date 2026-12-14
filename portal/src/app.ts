@@ -138,9 +138,9 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/", async (c) => {
     const account = c.get("account");
     const [servers, online] = await Promise.all([serverStates(), store.onlineCharacters()]);
-    if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length));
+    if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length, database));
     const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
-    return page(c, "Home", homePage(account.userid, servers, online, updates, issues));
+    return page(c, "Home", homePage(account.userid, servers, online, updates, issues, database));
   });
 
   app.get("/hunt", (c) => {
@@ -178,7 +178,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/adventures", async (c) => {
     const account = c.get("account");
     return page(c, "Adventures", adventuresPage(adventures,
-      account ? await store.accountVentures(account.accountId) : null));
+      account ? await store.accountVentures(account.accountId) : null, database));
   });
 
   // Everything below requires a signed-in account.

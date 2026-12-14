@@ -27,6 +27,8 @@ export type Venture = {
   chase: AdventureItem;
   /** What each of the five stars asks for. */
   stars: string[];
+  /** Its boss's monster ID. */
+  boss: number;
 };
 export type AdventureData = { ventures: Venture[] };
 

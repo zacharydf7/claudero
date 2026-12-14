@@ -5,6 +5,7 @@ Files are looked up as the client does: the server's own patch files (client-pat
 the order DATA.INI lists them (new.grf, then data.grf).
 """
 import io
+import re
 import struct
 import sys
 from pathlib import Path
@@ -58,6 +59,12 @@ class Client:
 
     def minimap(self, resource):
         return self.bitmap(UI + 'map\\' + resource + '.bmp')
+
+    def class_icons(self):
+        """{class ID: its icon in the party window}, for every class the client has one for."""
+        icon = re.compile(r'data\\texture\\유저인터페이스\\renewalparty\\icon_jobs_(\d+)\.bmp')
+        names = {int(m[1]): m[0] for archive in self.archives for m in map(icon.fullmatch, archive.entries) if m}
+        return {class_id: self.bitmap(name) for class_id, name in names.items()}
 
     def monster_sprites(self):
         """{monster ID: sprite name} from the client's npcidentity and jobname tables."""

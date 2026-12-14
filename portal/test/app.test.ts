@@ -53,12 +53,12 @@ const ADVENTURES: AdventureData = {
       knownFor: "Act 1 leveling", style: "Crowds, then one boss",
       uniques: [{ id: 61465, name: "Poring King's Signet" }, { id: 61466, name: "Clutch-Shell Brooch" }],
       chase: { id: 61470, name: "Poring King's Crown" },
-      stars: ["Clear it.", "Find Mossbrook's secret.", "Save the harvest.", "Clear it Empowered.", "Beat the King."] },
+      stars: ["Clear it.", "Find Mossbrook's secret.", "Save the harvest.", "Clear it Empowered.", "Beat the King."], boss: 1002 },
     { id: 5, name: "The Tournament of Champions", npc: "Tournament Herald", map: "guild_hall", x: 247, y: 51,
       place: "the Guild Hall", act: null, levels: null, power: null, waypoint: null, length: "About 20 minutes",
       knownFor: "Class uniques", style: "Single targets", uniques: [{ id: 61480, name: "Caddoc's Pennant" }],
       chase: { id: 61488, name: "Champion's Laurel" },
-      stars: ["Clear it.", "Find the secret.", "Beat all eight.", "Win at Tier 5.", "Win with time left."] },
+      stars: ["Clear it.", "Find the secret.", "Beat all eight.", "Win at Tier 5.", "Win with time left."], boss: 1063 },
   ],
 };
 
@@ -130,6 +130,8 @@ test("home_ShouldWelcomeVisitorsWithPublicPagesAndOnlineCount_WhenNotSignedIn", 
   assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
   assert.match(body, /<a class="card tile" href="\/hunt">/);
   assert.match(body, /1 character is online\./);
+  // Of the scene's monsters, the fixture knows only Poring and Lunatic, both drawn with Poring's sprite.
+  assert.equal(body.match(/<img src="\/img\/monster\/1002\.png"/g)?.length, 2);
   assert.doesNotMatch(body, /Secretive/);
   assert.doesNotMatch(body, /href="\/board"/);
 });
@@ -531,6 +533,7 @@ test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", asy
   assert.match(body, /Farmer Hetty offers it once you&#39;ve found Wolfrun Hills\./);
   assert.match(body, /Levels 15 to 25, recommended power 400\./);
   assert.match(body, /<a href="\/hunt\?q=Poring%20King&#39;s%20Signet">Poring King&#39;s Signet<\/a> and/);
+  assert.match(body, /<img class="venture-boss" src="\/img\/monster\/1002\.png"/);
   assert.match(body, /<h3>Stars: 2 of 5<\/h3>/);
   assert.match(body, /<li><strong>Find Mossbrook&#39;s secret\.<\/strong> \(earned\)<\/li>/);
   assert.match(body, /cleared it 3 times, best time 4:07, best Empowered clear at Tier 2\./);
@@ -563,13 +566,14 @@ test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async 
     { name: "Slayer", classId: 4011, bestTier: 5, guardianKills: 3 },
     { name: "Lucky", classId: 4010, bestTier: 5, guardianKills: 1 }];
   const body = await (await get("/records", await signIn())).text();
-  assert.match(body, /1\. <strong>Top&lt;Dog&gt;<\/strong>[\s\S]*?Lord Knight, Paragon level 30, power 2400/);
-  assert.match(body, /2\. <strong>Unsettled<\/strong>[\s\S]*?Sniper, Paragon level 16<\/span>/);
-  assert.match(body, /3\. <strong>Second<\/strong>[\s\S]*?High Wizard, Paragon level 12<\/span>/);
+  assert.match(body, /1\. <img class="class-icon" src="\/img\/class\/4008\.png"[^>]*><strong>Top&lt;Dog&gt;<\/strong>/);
+  assert.match(body, /1\. <img[^>]*><strong>Top&lt;Dog&gt;<\/strong>[\s\S]*?Lord Knight, Paragon level 30, power 2400/);
+  assert.match(body, /2\. <img[^>]*><strong>Unsettled<\/strong>[\s\S]*?Sniper, Paragon level 16<\/span>/);
+  assert.match(body, /3\. <img[^>]*><strong>Second<\/strong>[\s\S]*?High Wizard, Paragon level 12<\/span>/);
   assert.doesNotMatch(body, /Newcomer/);
-  assert.match(body, /1\. <strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain 3 times/);
-  assert.match(body, /2\. <strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain once/);
-  assert.match(body, /3\. <strong>Climber<\/strong>[\s\S]*best clear Tier 3<\/span>/);
+  assert.match(body, /1\. <img[^>]*><strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain 3 times/);
+  assert.match(body, /2\. <img[^>]*><strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain once/);
+  assert.match(body, /3\. <img[^>]*><strong>Climber<\/strong>[\s\S]*best clear Tier 3<\/span>/);
 });
 
 test("records_ShouldSayNoOneHasThemYet_WhenGivenNoRecords", async () => {

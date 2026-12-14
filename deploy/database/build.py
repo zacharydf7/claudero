@@ -2,7 +2,8 @@
 - portal/src/database.json: every item and monster in the server's databases, and every map the server spawns
   monsters on, with drops, spawns and each item's description from the client;
 - deploy/generated/images/: the pictures those pages show, from the game client: item icons (item/<id>.png) and
-  pictures (picture/<id>.webp), monsters (monster/<id>.png) and minimaps (map/<name>.webp). Items or monsters that look
+  pictures (picture/<id>.webp), monsters (monster/<id>.png), minimaps (map/<name>.webp) and class icons
+  (class/<class ID>.png). Items or monsters that look
   alike share the picture named after the first of them. deploy/database/publish.sh uploads them to the server.
 
 Drop chances are scaled by the battle settings and places come from the hunt planner's tables (deploy/hunt/build.py).
@@ -203,6 +204,9 @@ def main():
         if save(client.minimap(minimap), 'map', minimap, written):
             entry['minimap'] = minimap
         places.append(entry)
+
+    for class_id, icon in client.class_icons().items():
+        save(icon, 'class', class_id, written)
 
     JSON_OUT.write_text(json.dumps({'items': entries, 'monsters': monsters, 'maps': places}, ensure_ascii=False,
                                    separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')

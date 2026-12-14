@@ -50,6 +50,9 @@ ENTRANCES = {
 # By Venture number: the name of the waypoint its entrance asks for, when it asks for one.
 WAYPOINTS = {1: 'Wolfrun Hills', 2: 'the Burning Deep', 6: 'the Mirage Oasis', 7: 'the Rootdeep',
              8: 'Rimeholt'}
+# The Labyrinth picks each floor's boss as the run goes; the Memory Eater ends it. The others name theirs in their
+# setup ('BossId, or the Tournament's masked champion).
+BOSSES = {3: 31440}
 # Places whose mapnametable name reads wrong after "in".
 PLACE_NAMES = {'guild_hall': 'the Guild Hall'}
 
@@ -138,6 +141,7 @@ def ventures():
         found = re.search(r'if \(!\((#A\dWaypoints) & \(1 << (\d+)\)\)\)', body)
         uniques = numbers(re.search(r"setarray 'Uniques, ([\d, ]+);", block).group(1))
         chase = int(re.search(r"'Chase = (\d+);", block).group(1))
+        boss = re.search(r"'(?:BossId|MaskedId) = (\d+);", block)
         out.append({
             'id': v, 'name': name[0].upper() + name[1:], 'npc': npc, 'map': map_name, 'x': x, 'y': y,
             'place': PLACE_NAMES.get(map_name, names[map_name]), 'act': int(act.group(1)) if act else None,
@@ -148,6 +152,7 @@ def ventures():
             'length': length, 'knownFor': known, 'style': style,
             'uniques': [{'id': u, 'name': item_names[u]} for u in uniques],
             'chase': {'id': chase, 'name': item_names[chase]}, 'stars': stars[v],
+            'boss': int(boss.group(1)) if boss else BOSSES[v],
         })
     return out
 
