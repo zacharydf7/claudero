@@ -19378,7 +19378,7 @@ BUILDIN_FUNC(getunitdata)
 			s_mercenary_data* mc = reinterpret_cast<s_mercenary_data*>( bl );
 
 			getunitdata_sub(UMER_SIZE, mc->base_status.size);
-			getunitdata_sub(UMER_HP, mc->base_status.hp);
+			getunitdata_sub(UMER_HP, mc->battle_status.hp);	// the live HP, which damage lowers
 			getunitdata_sub(UMER_MAXHP, mc->base_status.max_hp);
 			getunitdata_sub(UMER_MASTERCID, mc->mercenary.char_id);
 			getunitdata_sub(UMER_MAPID, mc->m);

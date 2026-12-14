@@ -537,6 +537,14 @@ to the next, so a new player always knows where to go and never has to look up a
   times a geared player's damage a second, and a Guardian has four times that player's HP. Too strong is easier to fix
   later than useless. The client's mercenary AI fights; a server timer casts the Guardian's and Cleric's support,
   topping up their SP first, so it never runs out. Mercenaries don't count as players, so instances don't grow for them.
+  Each role has a rank from 1 to 10 for the whole account (#94), trained by every kill the owner or the mercenary makes
+  while it's hired (1 XP, 3 for an elite, 10 for an MVP; 100 XP for rank 2 and 11,000 for rank 10, weeks of regular
+  hires). Each rank above 1 makes it 5% stronger (not DEF, which caps at 100), hires it for 2 more minutes and 3% less
+  zeny, and ranks 3, 5, 7 and 10 add perks that change how it plays. Guardian: Taunt pulls monsters attacking the owner
+  onto it, Second Wind, Brandish Spear sweeps and Unbreakable (half damage for it and the owner, half the time). Hunter:
+  Lex Aeterna marks, pins, Arrow Shower volleys and falcon strikes. Cleric: Kyrie Eleison, Magnificat and Gloria,
+  Aspersio against Undead and Demons, and Saving Grace (a full heal below 25% HP, every 2 minutes; the owner's death
+  still ends a hire). The Hire Master lists ranks, progress and perks.
 - The Hatter, beside the Artisan in every camp (npc/custom/hatter.txt), keeps hats and costumes apart from the Artisan's
   gear work. It sews favorite official headgear from monster drops plus zeny, each hat with a small bonus of its own and
   materials from one act: the Baseball Cap, Bunny Band, Kitty Band and Renown Detective's Cap from Act 1, the Cowboy

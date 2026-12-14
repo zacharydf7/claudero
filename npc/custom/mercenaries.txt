@@ -9,6 +9,10 @@
 //= Devotion on them, taking their hits; the Cleric heals them under 70% HP, cures poison, blindness, silence and
 //= confusion, and keeps Blessing and Increase AGI up. One mercenary at a time; hiring again sends the last one home.
 //= Mercenaries aren't players, so instances (instances.txt counts players on the map) don't grow for them.
+//= Ranks (#94): each role has a rank from 1 to 10 for the whole account, trained by every kill its owner or the
+//= mercenary makes while it's hired (#MercXP, by role; F_MercKill, a kill hook). Each rank above 1 makes the role's
+//= mercenaries 5% stronger (Max HP, ATK and MDEF), hires them for 2 more minutes and 3% less zeny, and ranks 3,
+//= 5, 7 and 10 each add a perk (.Perk$), which the support timer runs (F_MercPerks).
 //============================================================
 
 // F_Mercenary: the Hire Master's mercenary hire.
@@ -19,7 +23,7 @@ function	script	F_Mercenary	{
 	.@a = 0;
 	while (.@a < 4 && BaseLevel > .@tops[.@a])
 		.@a++;
-	.@price = .@prices[.@a];
+	.@base = .@prices[.@a];
 	// Each role's first mercenary and its 10 tiers' levels: Guardians are lancers, Hunters archers, Clerics
 	// swordsmen.
 	setarray .@first, 6027, 6017, 6037;
@@ -27,28 +31,44 @@ function	script	F_Mercenary	{
 	setarray .@level1, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99;
 	copyarray .@level2, .@level1, 10;
 	mes "[Hire Master]";
-	mes "Need a blade at your side? Thirty minutes of work for " + callfunc("F_InsertComma", .@price) + " zeny.";
+	mes "Need a blade at your side? The ones you've worked with most stay longer and charge less:";
+	// Each role's terms at its rank: 2 more minutes and 3% less zeny for each rank above 1.
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@rank = callfunc("F_MercRank", .@i);
+		.@mins[.@i] = 30 + 2 * (.@rank - 1);
+		.@cost[.@i] = .@base * (100 - 3 * (.@rank - 1)) / 100;
+		mes "^777777" + getelementofarray(getvariableofnpc(.Role$, "Mercenary Support"), .@i) + ", rank " + .@rank
+			+ ": " + .@mins[.@i] + " minutes for " + callfunc("F_InsertComma", .@cost[.@i]) + " zeny.^000000";
+	}
 	if (getmercinfo(0))
 		mes "^777777(Hiring again sends your current mercenary home.)^000000";
 	next;
 	.@r = select("Guardian (takes the hits meant for you):Hunter (shoots what you fight):"
-		+ "Cleric (heals, cures and blesses you):How it works:"
+		+ "Cleric (heals, cures and blesses you):How it works:Ranks and perks:"
 		+ (getmercinfo(0) ? "Dismiss my mercenary" : "") + ":Never mind") - 1;
 	mes "[Hire Master]";
 	if (.@r == 3) {
 		mes "One at a time, matched to your level. The Guardian shields you with Devotion, taking your hits; the "
 			+ "Hunter fights at range; the Cleric heals you, cures poison, blindness, silence and confusion, and "
 			+ "keeps Blessing and Increase AGI up.";
-		mes "A contract runs for 30 minutes of play, and instances don't get harder for a mercenary.";
+		mes "A contract starts at 30 minutes of play, and instances don't get harder for a mercenary.";
+		mes "Every kill you or your mercenary makes trains that kind of mercenary for all your characters. Each rank "
+			+ "makes them stronger, lets them stay longer and lowers their price, and ranks 3, 5, 7 and 10 teach them "
+			+ "something new.";
 		close;
 	}
 	if (.@r == 4) {
+		callfunc "F_MercRanks";
+		close;
+	}
+	if (.@r == 5) {
 		mercenary_delete getcharid(0), 2;
 		mes "Done. They'll be back here waiting for the next job.";
 		close;
 	}
-	if (.@r > 4)
+	if (.@r > 5)
 		close;
+	.@price = .@cost[.@r];
 	// The role's tier nearest the hirer's level.
 	.@t = 0;
 	for (.@i = 1; .@i < 10; .@i++) {
@@ -74,7 +94,7 @@ function	script	F_Mercenary	{
 	Zeny -= .@price;
 	if (getmercinfo(0))
 		mercenary_delete getcharid(0), 2;
-	mercenary_create .@first[.@r] + .@t, 1800000;
+	mercenary_create .@first[.@r] + .@t, 60000 * .@mins[.@r];
 	MercRole = .@r;
 	// The mercenary arrives from the char server a moment later.
 	addtimer 3000, "Mercenary Support::OnTick";
@@ -84,6 +104,26 @@ function	script	F_Mercenary	{
 
 // The roles' support, every second while the attached player has a mercenary out.
 -	script	Mercenary Support	-1,{
+	end;
+
+OnInit:
+	setarray .Role$, "Guardian", "Hunter", "Cleric";
+	// The XP a role needs for each rank, by rank: about 100 kills for rank 2, and weeks of regular hires for 10.
+	setarray .Need[2], 100, 300, 700, 1300, 2200, 3500, 5300, 7700, 11000;
+	// The perks, four for each role in its order, at the ranks in .PerkRank.
+	setarray .PerkRank, 3, 5, 7, 10;
+	setarray .Perk$, "Taunt: every 5 seconds, up to 3 monsters attacking you turn on the Guardian.",
+		"Second Wind: once a minute, below 30% HP, the Guardian recovers 40% of its HP.",
+		"Sweep: every 6 seconds, with two or more monsters beside it, the Guardian swings Brandish Spear.",
+		"Unbreakable: in a fight, for 15 seconds out of every 30, the Guardian and you take half damage.",
+		"Mark: every 6 seconds, the Hunter puts Lex Aeterna on a monster attacking you.",
+		"Pin: every 10 seconds, the Hunter traps a monster attacking you so it can't move for 3 seconds.",
+		"Volley: every 8 seconds, with two or more monsters attacking you, the Hunter calls an Arrow Shower.",
+		"Falcon: every 4 seconds, a falcon's Blitz Beat strikes a monster attacking you.",
+		"Kyrie: the Cleric keeps Kyrie Eleison on you.",
+		"Hymns: the Cleric keeps Magnificat and Gloria on you.",
+		"Holy Arms: against Undead and Demons, the Cleric blesses your weapon with Aspersio.",
+		"Saving Grace: once every 2 minutes, when you drop below 25% HP, the Cleric heals you fully.";
 	end;
 
 OnPCLoginEvent:
@@ -128,7 +168,217 @@ OnTick:
 			unitskilluseid .@gid, .@skill$, .@lv, .@me, 0, 0, 0, 1;
 		}
 	}
+	.@rank = callfunc("F_MercRank", MercRole);
+	if (@MercBoosted != .@gid)
+		callfunc "F_MercBoost", .@gid, .@rank;
+	if (.@rank >= 3)
+		callfunc "F_MercPerks", .@gid, .@rank;
 	addtimer 1000, strnpcinfo(3) + "::OnTick";
 	end;
+}
+
+// callfunc("F_MercRank", <role>): the attached player's account's rank, 1 to 10, with that role (0 Guardian, 1 Hunter,
+// 2 Cleric).
+function	script	F_MercRank	{
+	.@xp = #MercXP[getarg(0)];
+	.@rank = 1;
+	while (.@rank < 10) {
+		if (.@xp < getelementofarray(getvariableofnpc(.Need, "Mercenary Support"), .@rank + 1))
+			break;
+		.@rank++;
+	}
+	return .@rank;
+}
+
+// F_MercBoost <mercenary>, <rank>: makes the attached player's hired mercenary 5% stronger for each rank above 1. The
+// base stats are kept from the first time it's seen (@MercBoosted), so a new rank mid-hire starts from them again. DEF
+// stays as it is: the top Guardians would pass pre-renewal's cap of 100, where physical hits do nothing.
+function	script	F_MercBoost	{
+	.@gid = getarg(0);
+	if (@MercBoosted != .@gid) {
+		@MercBoosted = .@gid;
+		getunitdata .@gid, .@m;
+		setarray @MercBase, .@m[UMER_MAXHP], .@m[UMER_ATKMIN], .@m[UMER_ATKMAX], .@m[UMER_MDEF];
+	}
+	.@pct = 100 + 5 * (getarg(1) - 1);
+	if (.@pct == 100)
+		return;
+	setunitdata .@gid, UMER_MAXHP, @MercBase[0] * .@pct / 100;
+	setunitdata .@gid, UMER_ATKMIN, @MercBase[1] * .@pct / 100;
+	setunitdata .@gid, UMER_ATKMAX, @MercBase[2] * .@pct / 100;
+	setunitdata .@gid, UMER_MDEF, @MercBase[3] * .@pct / 100;
+	return;
+}
+
+// callfunc("F_MercFoes", <mercenary>, <array>): fills <array> with the living monsters within 9 cells of the attached
+// player that are attacking them or their mercenary, and returns how many.
+function	script	F_MercFoes	{
+	.@me = getcharid(3);
+	getmapxy(.@map$, .@x, .@y);
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@mob);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@mob[.@i], .@u;
+		if (.@u[UMOB_HP] <= 0)
+			continue;
+		if (.@u[UMOB_TARGETID] == .@me || .@u[UMOB_TARGETID] == getarg(0)) {
+			set getelementofarray(getarg(1), .@found), .@mob[.@i];
+			.@found++;
+		}
+	}
+	return .@found;
+}
+
+// F_MercPerks <mercenary>, <rank>: the perks the hired mercenary's rank has unlocked (.Perk$ in Mercenary Support),
+// each on its own cooldown. The ones that cast do it as the owner, as the uniques' casts do (uniquecast), so they cost
+// nothing and need no traps, falcon or Holy Water.
+function	script	F_MercPerks	{
+	.@gid = getarg(0);
+	.@rank = getarg(1);
+	.@now = gettimetick(0);
+	.@me = getcharid(3);
+	getmapxy(.@map$, .@x, .@y);
+	.@n = callfunc("F_MercFoes", .@gid, .@foe);
+	switch (MercRole) {
+	case 0:	// Guardian
+		if (.@n && .@now >= @MercTaunt) {
+			@MercTaunt = .@now + 5000;
+			for (.@i = 0; .@i < .@n && .@pulled < 3; .@i++) {
+				getunitdata .@foe[.@i], .@u;
+				if (.@u[UMOB_TARGETID] == .@me) {
+					unitattack .@foe[.@i], .@gid;
+					.@pulled++;
+				}
+			}
+			if (.@pulled)
+				showscript "Taunt!", .@gid;
+		}
+		getunitdata .@gid, .@m;
+		if (.@rank >= 5 && .@now >= @MercWind && .@m[UMER_HP] * 10 < .@m[UMER_MAXHP] * 3) {
+			@MercWind = .@now + 60000;
+			mercenary_heal .@m[UMER_MAXHP] * 2 / 5, 0;
+			showscript "Second Wind!", .@gid;
+		}
+		if (.@rank >= 7 && .@now >= @MercSweep) {
+			// Only the monsters already fighting, within 2 cells of the Guardian.
+			for (.@i = 0; .@i < .@n; .@i++) {
+				getunitdata .@foe[.@i], .@u;
+				if (max(.@u[UMOB_X] - .@m[UMER_X], .@m[UMER_X] - .@u[UMOB_X]) <= 2) {
+					if (max(.@u[UMOB_Y] - .@m[UMER_Y], .@m[UMER_Y] - .@u[UMOB_Y]) <= 2) {
+						.@side[.@near] = .@foe[.@i];
+						.@near++;
+					}
+				}
+			}
+			if (.@near >= 2) {
+				@MercSweep = .@now + 6000;
+				mercenary_heal 0, 100;
+				unitskilluseid .@gid, "KN_BRANDISHSPEAR", 10, .@side[0], 0, 0, 0, 1;
+			}
+		}
+		if (.@rank >= 10 && .@n && .@now >= @MercWall) {
+			@MercWall = .@now + 30000;
+			// The owner too: the hits Devotion passes to the Guardian are reduced on the owner, not the Guardian. Not
+			// over the owner's Kyrie Eleison or Kaite, which Assumptio would end.
+			sc_start SC_ASSUMPTIO, 15000, 5, 10000, SCSTART_NOAVOID, .@gid;
+			if (!getstatus(SC_KYRIE) && !getstatus(SC_KAITE))
+				sc_start SC_ASSUMPTIO, 15000, 5, 10000, SCSTART_NOAVOID, .@me;
+			showscript "Unbreakable!", .@gid;
+		}
+		break;
+	case 1:	// Hunter
+		if (!.@n)
+			break;
+		if (.@now >= @MercMark) {
+			@MercMark = .@now + 6000;
+			uniquecast "PR_LEXAETERNA", 1, .@foe[0];
+		}
+		if (.@rank >= 5 && .@now >= @MercPin) {
+			@MercPin = .@now + 10000;
+			.@pin = .@foe[rand(.@n)];
+			sc_start SC_ANKLE, 3000, 0, 10000, SCSTART_NOAVOID, .@pin;
+			showscript "Pinned!", .@pin;
+		}
+		if (.@rank >= 7 && .@n >= 2 && .@now >= @MercVolley) {
+			@MercVolley = .@now + 8000;
+			getunitdata .@foe[0], .@u;
+			uniquecastpos "AC_SHOWER", 10, .@u[UMOB_X], .@u[UMOB_Y];
+		}
+		if (.@rank >= 10 && .@now >= @MercFalcon) {
+			@MercFalcon = .@now + 4000;
+			uniquecast "HT_BLITZBEAT", 5, .@foe[rand(.@n)];
+		}
+		break;
+	case 2:	// Cleric
+		if (!getstatus(SC_KYRIE) && .@now >= @MercKyrie) {
+			@MercKyrie = .@now + 10000;
+			uniquecast "PR_KYRIE", 10, .@me;
+		}
+		if (.@rank >= 5) {
+			if (!getstatus(SC_MAGNIFICAT))
+				uniquecast "PR_MAGNIFICAT", 5, .@me;
+			if (!getstatus(SC_GLORIA))
+				uniquecast "PR_GLORIA", 5, .@me;
+		}
+		if (.@rank >= 7 && .@n && !getstatus(SC_ASPERSIO)) {
+			getunitdata .@foe[0], .@u;
+			if (.@u[UMOB_RACE] == RC_UNDEAD || .@u[UMOB_RACE] == RC_DEMON)
+				uniquecast "PR_ASPERSIO", 5, .@me;
+		}
+		if (.@rank >= 10 && Hp * 4 < MaxHp && .@now >= @MercGrace) {
+			@MercGrace = .@now + 120000;
+			percentheal 100, 0;
+			showscript "Saving Grace!", .@gid;
+		}
+		break;
+	}
+	return;
+}
+
+// F_MercKill <monster>, <x>, <y>, <elite>, ...: a kill hook (killhook.txt). A kill by the attached player or their
+// mercenary while one is hired trains its role for the account: 1 XP, 3 for an elite and 10 for an MVP.
+function	script	F_MercKill	{
+	if (!getmercinfo(0))
+		return;
+	.@xp = 1;
+	if (getarg(3) == 1)
+		.@xp = 3;
+	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0)
+		.@xp = 10;
+	.@was = callfunc("F_MercRank", MercRole);
+	#MercXP[MercRole] += .@xp;
+	.@rank = callfunc("F_MercRank", MercRole);
+	if (.@rank == .@was)
+		return;
+	.@role$ = getelementofarray(getvariableofnpc(.Role$, "Mercenary Support"), MercRole);
+	.@p = inarray(getvariableofnpc(.PerkRank, "Mercenary Support"), .@rank);
+	dispbottom "Your " + .@role$ + "s are now rank " + .@rank + ": stronger, longer hires and lower prices.", 0x66CCFF;
+	if (.@p >= 0)
+		dispbottom "New perk! " + getelementofarray(getvariableofnpc(.Perk$, "Mercenary Support"), 4 * MercRole + .@p),
+			0x66CCFF;
+	showscript "Rank " + .@rank + "!", getmercinfo(8);
+	if (.@rank == 10)
+		announce strcharinfo(0) + "'s " + .@role$ + "s have reached rank 10!", bc_all, 0x66CCFF;
+	// The mercenary out now gets the new rank's stats.
+	callfunc "F_MercBoost", getmercinfo(8), .@rank;
+	return;
+}
+
+// F_MercRanks: the Hire Master's list of the account's ranks, its progress to the next and each role's perks, the
+// unlocked ones in green.
+function	script	F_MercRanks	{
+	for (.@r = 0; .@r < 3; .@r++) {
+		.@rank = callfunc("F_MercRank", .@r);
+		.@next = getelementofarray(getvariableofnpc(.Need, "Mercenary Support"), .@rank + 1);
+		mes getelementofarray(getvariableofnpc(.Role$, "Mercenary Support"), .@r) + ": rank " + .@rank
+			+ (.@rank < 10 ? " (" + #MercXP[.@r] + " of " + .@next + " XP to rank " + (.@rank + 1) + ")" : "");
+		for (.@p = 0; .@p < 4; .@p++) {
+			.@at = getelementofarray(getvariableofnpc(.PerkRank, "Mercenary Support"), .@p);
+			mes (.@rank >= .@at ? "^008800" : "^777777") + "(Rank " + .@at + ") " + getelementofarray(
+				getvariableofnpc(.Perk$, "Mercenary Support"), 4 * .@r + .@p) + "^000000";
+		}
+		if (.@r < 2)
+			next;
+	}
+	return;
 }
 
