@@ -1,0 +1,59 @@
+//===== Hunt =================================================
+//= @hunt <name>: where a unique, set piece or card drops, its tier and the recommended power there, in short, from
+//= hunt_data.txt (deploy/hunt/build.py). The portal's Hunt page shows the same in full (ENDGAME.md section 10).
+//============================================================
+
+-	script	Hunt	-1,{
+	end;
+
+OnInit:
+	bindatcmd "hunt", strnpcinfo(3) + "::OnCommand";
+	// A search that matches more items than this asks for more of the name instead of listing them.
+	.MaxChoices = 15;
+	end;
+
+OnCommand:
+	// implode on no parameters gives "NULL", so check the count first.
+	if (!.@atcmd_numparameters) {
+		dispbottom "Type @hunt and part of a unique's, set piece's or card's name, such as @hunt poring card.";
+		end;
+	}
+	.@search$ = implode(.@atcmd_parameters$, " ");
+	// Looping over every item can take more jumps than one script run allows.
+	freeloop(1);
+	for (.@i = 0; .@i < getarraysize($@HuntItem); .@i++) {
+		if (!compare($@HuntName$[.@i], .@search$))
+			continue;
+		.@found[.@n] = .@i;
+		.@n++;
+		if (strtolower($@HuntName$[.@i]) == strtolower(.@search$))
+			.@exact = .@n;
+	}
+	freeloop(0);
+	if (!.@n) {
+		dispbottom "No unique, set piece or card has \"" + .@search$ + "\" in its name.";
+		end;
+	}
+	if (.@exact)
+		.@pick = .@found[.@exact - 1];
+	else if (.@n == 1)
+		.@pick = .@found[0];
+	else if (.@n > .MaxChoices) {
+		dispbottom .@n + " items have \"" + .@search$ + "\" in their names. Type more of the name.";
+		end;
+	} else {
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$[.@i] = $@HuntName$[.@found[.@i]];
+		mes "[Hunt]";
+		mes "Which one?";
+		.@pick = .@found[select(implode(.@menu$, ":")) - 1];
+	}
+	.@item = $@HuntItem[.@pick];
+	mes "[Hunt]";
+	mes "^0055AA" + $@HuntName$[.@pick] + "^000000";
+	copyarray .@lines$[0], getd("$@Hunt_" + .@item + "$[0]"), getarraysize(getd("$@Hunt_" + .@item + "$"));
+	for (.@i = 0; .@i < getarraysize(.@lines$); .@i++)
+		mes .@lines$[.@i];
+	mes "The portal's Hunt page lists every place.";
+	close;
+}

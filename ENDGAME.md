@@ -1,10 +1,10 @@
 # Endgame
 
 A design proposal for what comes after level 99, written from the endgame brainstorming brief (December 2026).
-Nothing here is built yet. It reviews what the server already has, takes a position on each idea in the brief
-(keep, change, merge, defer or drop), and ends with a phased roadmap and a first milestone. Names are placeholders
-unless they already exist in the game. Section 21 maps each of the brief's 24 questions to the section that answers
-it, and section 22 lists the decisions the owners still need to make.
+Only the groundwork (phase 0) is built so far. It reviews what the server already has, takes a position on each idea
+in the brief (keep, change, merge, defer or drop), and ends with a phased roadmap and a first milestone. Names are
+placeholders unless they already exist in the game. Section 21 maps each of the brief's 24 questions to the section
+that answers it, and section 22 lists the decisions the owners still need to make.
 
 ## 1. The short version
 
@@ -516,7 +516,10 @@ Ordered from the most certain to the most random. Each step narrows the search w
 1. **Know where to look.** Hand-written uniques already have fixed sources (Rimeholt's eight, the Forge's five, and
    so on). The portal gets a hunt planner: pick any unique, card or set item to see where it drops, its tier, the
    recommended power there, and which Waystone, catalyst or Sigil helps. An in-game command shows the same thing in
-   short. This helps today's players even before the endgame exists.
+   short. This helps today's players even before the endgame exists. Built for today's sources (phase 0): the
+   portal's Hunt page and @hunt (deploy/hunt/build.py writes their data) show each item's tier, the level range or
+   monsters it drops from with their real drop rates, and the easiest maps for it with their recommended power.
+   Waystones, catalysts and Sigils join it as they're built.
 2. **Go there harder.** A map's Waystone triples that map's own uniques, and the account's Map Stars bonus for the
    map applies inside it.
 3. **Steer the monsters.** A catalyst on a Waystone sets its race or element. A Lure adds one monster in numbers.

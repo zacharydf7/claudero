@@ -5,10 +5,23 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
+import type { HuntData } from "../src/hunt.ts";
 import { updatesReader } from "../src/updates.ts";
 import { MemoryStore } from "./memoryStore.ts";
 
 const ORIGIN = "https://portal.test";
+
+const HUNT: HuntData = {
+  tiers: ["", "Wayfarer", "Veteran"],
+  items: [
+    { id: 61001, name: "Brawler's Club", kind: "unique", tier: 1, marks: 100,
+      roll: { low: 1, high: 40, total: 3,
+        places: [{ map: "a1_fild01", name: "Greenwood Road", act: 1, power: 150 }] } },
+    { id: 4001, name: "Poring Card", kind: "card",
+      monsters: [{ name: "Poring", level: 1, chance: 0.1, boss: false, total: 12,
+        places: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150 }] }] },
+  ],
+};
 
 function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
   const store = new MemoryStore();
@@ -18,6 +31,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     probe: async () => [{ name: "Login", up: true }, { name: "Map", up: false }],
     listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
     readUpdates: updatesReader(updatesDirectory),
+    hunt: HUNT,
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -293,4 +307,37 @@ test("upload_ShouldBeRefused_WhenGivenUnsupportedFileOrTooLargeBody", async () =
   const huge = new File([new Uint8Array(30 * 1024 * 1024)], "huge.png");
   assert.equal((await upload("/issues", multipart({ kind: "bug", title: "x" }, [huge]), cookie)).status, 413);
   assert.equal(store.issues.length, 0);
+});
+
+test("hunt_ShouldShowWhereEachMatchDrops_WhenGivenPartOfAName", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/hunt?q=club", await signIn())).text();
+  assert.match(body, /<h2>Brawler&#39;s Club<\/h2>/);
+  assert.match(body, /Tier 1 Wayfarer unique/);
+  assert.match(body, /Drops from any monster of level 1 to 40\./);
+  assert.match(body, /<li>Greenwood Road \(Act 1, power 150\)<\/li>/);
+  assert.match(body, /And 2 more places with stronger monsters\./);
+  assert.match(body, /Also in the Cash Shop for 100 Marks\./);
+  assert.doesNotMatch(body, /Poring Card/);
+});
+
+test("hunt_ShouldListEachMonsterWithItsChanceAndPlaces_WhenGivenACardName", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/hunt?q=poring", await signIn())).text();
+  assert.match(body, /<h2>Poring Card<\/h2>/);
+  assert.match(body,
+    /Poring \(level 1\): 0\.1% each kill,\s*in Memory Rift: El Mes Plateau \(Act 1, power 150\), and 11 more places/);
+});
+
+test("hunt_ShouldSayNothingMatches_WhenGivenAnUnknownName", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/hunt?q=excalibur", await signIn())).text();
+  assert.match(body, /No unique, set piece or card has &quot;excalibur&quot; in its name\./);
+});
+
+test("hunt_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  const response = await get("/hunt?q=club");
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/login");
 });

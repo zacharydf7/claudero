@@ -2,6 +2,7 @@ import { serve } from "@hono/node-server";
 import { setTimeout as sleep } from "node:timers/promises";
 import { createApp } from "./app.ts";
 import { directoryListing } from "./downloads.ts";
+import { loadHunt } from "./hunt.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 import { tcpProbe } from "./probe.ts";
 import { updatesReader } from "./updates.ts";
@@ -28,6 +29,7 @@ const app = createApp({
   probe: tcpProbe(process.env),
   listDownloads: directoryListing(process.env.DOWNLOADS_DIR ?? "/downloads"),
   readUpdates: updatesReader(process.env.UPDATES_DIR ?? "/updates"),
+  hunt: loadHunt(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

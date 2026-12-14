@@ -1,6 +1,7 @@
 import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
+import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
@@ -108,6 +109,7 @@ export function layout(serverName: string, title: string, userid: string | null,
     <a class="name" href="/">${serverName}</a>
     ${userid
       ? html`<a href="/updates">Updates</a>
+        <a href="/hunt">Hunt</a>
         <a href="/download">Download</a>
         <a href="/account">${userid}</a>
         <form method="post" action="/logout"><button class="link" type="submit">Sign out</button></form>`
@@ -361,6 +363,71 @@ export function updatesPage({ released, roadmap }: Updates, waiting: Issue[]) {
         </li>`)}</ul>`
       : html`<p class="muted">Nothing is awaiting feedback.</p>`}
   </div>`;
+}
+
+/** The hunt planner shows this many matching items at most; a wider search asks for more of the name. */
+export const HUNT_RESULTS = 20;
+
+function huntPlace(place: HuntPlace) {
+  const details = [place.act === null ? "" : `Act ${place.act}`, place.power === null ? "" : `power ${place.power}`]
+    .filter(Boolean);
+  return details.length ? `${place.name} (${details.join(", ")})` : place.name;
+}
+
+function huntItem(item: HuntItem, tiers: string[]) {
+  const what = item.kind === "card"
+    ? "Card"
+    : `Tier ${item.tier} ${tiers[item.tier ?? 0]} ${item.kind === "unique" ? "unique" : "set piece"}`;
+  const roll = item.roll;
+  return html`<div class="card">
+    <h2>${item.name}</h2>
+    <p class="muted">${what}</p>
+    ${roll
+      ? html`<p>Drops from any monster of level ${roll.low}${roll.high >= 999 ? " and up" : ` to ${roll.high}`}.
+          ${roll.places.length ? "The easiest places for it:" : ""}</p>
+        ${roll.places.length
+          ? html`<ul class="files">${roll.places.map((place) => html`<li>${huntPlace(place)}</li>`)}</ul>`
+          : ""}
+        ${roll.total > roll.places.length
+          ? html`<p class="muted">And ${roll.total - roll.places.length} more places with stronger monsters.</p>`
+          : ""}`
+      : ""}
+    ${item.monsters
+      ? html`<p>${item.monsters.length === 1 ? "Dropped by:" : "Dropped by these monsters:"}</p>
+        <ul class="files">${item.monsters.map((monster) => html`<li>
+          ${monster.name} (level ${monster.level}${monster.boss ? ", boss" : ""}): ${monster.chance}% each kill,
+          ${monster.places.length ? html`in ${monster.places.map(huntPlace).join(", ")}` : "not on any hunting map"}${
+            monster.total > monster.places.length
+              ? html`, and ${monster.total - monster.places.length} more places` : ""}
+        </li>`)}</ul>`
+      : ""}
+    ${item.event ? html`<p>${item.event.text}. Event maps: ${item.event.places.map(huntPlace).join(", ")}.</p>` : ""}
+    ${item.crafted ? html`<p>${item.crafted.text}. Where to go: ${huntPlace(item.crafted.place)}.</p>` : ""}
+    ${item.marks ? html`<p class="muted">Also in the Cash Shop for ${item.marks} Marks.</p>` : ""}
+  </div>`;
+}
+
+export function huntPage(data: HuntData, search: string, found: HuntItem[]) {
+  return html`<div class="card">
+    <h1>Hunt planner</h1>
+    <form method="get" action="/hunt" class="row">
+      <input name="q" value="${search}" placeholder="Part of a unique's, set piece's or card's name"
+        aria-label="Item name" style="flex: 1; width: auto;" autofocus>
+      <button type="submit">Search</button>
+    </form>
+    ${search
+      ? html`<p class="muted">${found.length === 0
+          ? `No unique, set piece or card has "${search}" in its name.`
+          : found.length > HUNT_RESULTS
+          ? `${found.length} items match. Showing the first ${HUNT_RESULTS}: type more of the name to narrow it down.`
+          : `${found.length} ${found.length === 1 ? "item matches" : "items match"}.`}</p>`
+      : html`<p class="muted">Find where any unique, set piece or card drops and how strong you need to be there.
+          Power uses the same scale as @power in the game. Uniques and set pieces drop from any monster in their level
+          range, and each one's tier says how rare it is:
+          ${data.tiers.slice(1).map((name, i) => `Tier ${i + 1} ${name}`).join(", ")}. In the game, @hunt shows a
+          shorter version.</p>`}
+  </div>
+  ${found.slice(0, HUNT_RESULTS).map((item) => huntItem(item, data.tiers))}`;
 }
 
 export function messagePage(title: string, message: string) {

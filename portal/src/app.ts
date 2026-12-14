@@ -8,13 +8,14 @@ import {
 } from "./auth.ts";
 import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
+import { searchHunt, type HuntData } from "./hunt.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, boardPage, downloadPage, issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage,
-  updatesPage,
+  accountPage, boardPage, downloadPage, huntPage, issuePage, layout, loginPage, messagePage, newAccountPage,
+  newIssuePage, updatesPage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -24,6 +25,8 @@ export interface AppOptions {
   listDownloads: ListDownloads;
   /** The recent releases and roadmap that deploy/update.sh writes on each deploy. */
   readUpdates: ReadUpdates;
+  /** The hunt planner's items, from hunt.json. */
+  hunt: HuntData;
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -39,7 +42,7 @@ type Env = { Variables: { account: Account } };
 const SESSION_COOKIE = "session";
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, readUpdates, serverName, secret } = options;
+  const { store, probe, listDownloads, readUpdates, hunt, serverName, secret } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -104,6 +107,11 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/updates", async (c) => {
     const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
     return page(c, "Updates", updatesPage(updates, issues.filter((issue) => issue.status === "awaiting_feedback")));
+  });
+
+  app.get("/hunt", (c) => {
+    const search = (c.req.query("q") ?? "").trim();
+    return page(c, "Hunt", huntPage(hunt, search, searchHunt(hunt, search)));
   });
 
   app.get("/", async (c) => {
