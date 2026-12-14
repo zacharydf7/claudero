@@ -407,6 +407,15 @@ adding the next Venture is mostly data.
 
 ### Phase B: the endgame's first Ventures
 
+- **The Labyrinth** first (approved on #93, 2026-12-14): the roguelike Venture where Favors are born. Three floors of a
+  few rooms and a floor boss each, rooms drawn from act, rift and Waystone maps. At each door the player picks one of
+  two or three rooms by what they give (a Favor, an elite with a better Favor, treasure, a shop, a rest or a cursed
+  bargain). After a fight each player picks one of three Favors for the run only, in families (fire, crits, summons,
+  kill chains, defense). A Resolve meter that drains on hits replaces lives; each finished floor banks part of the
+  reward, and a death keeps what was banked. Solo or duo, scaled to the party. Rewards: Paragon XP, Labyrinth-only
+  uniques from the last boss, and a run currency that unlocks new Favors and bargains into the pool for the account.
+  The Proving Hall (ENDGAME, section 11) reuses its Favors later. The owners' Favor and bargain ideas go in a list
+  like AFFIXES.md as they come in.
 - **The Dragon's Hoard** and **the Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.

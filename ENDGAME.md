@@ -465,11 +465,9 @@ Valhalla's training hall, where the Einherjar fight forever. It's a wave arena o
 
 ### Later modes
 
-- **The Labyrinth (roguelite).** A run of about ten rooms. At each door the player picks one of two or three rooms
-  whose reward type is shown, such as combat, elite, treasure, shrine, merchant, rest or a cursed bargain. It reuses
-  the Proving Hall's Favors and the framework's objectives, and adds "Resolve", a meter that drains when the player
-  is hit (borrowed from Path of Exile's Sanctum) instead of lives. It's worth building only once the Favors have
-  proved fun.
+- **The Labyrinth (roguelite).** Moved into INSTANCES.md's phase B as the first endgame Venture (#93). Its Favors
+  are built there first, and the Proving Hall reuses them. It keeps this sketch's door choices, cursed bargains and
+  Resolve, a meter that drains when the player is hit (borrowed from Path of Exile's Sanctum) instead of lives.
 - **Sieges.** Copies of War of Emperium castles, which the Guild Hall already uses. Attack a castle held by a monster
   army, breaking barricades and guardian stones (WoE objects the engine already has) to reach its lord, or hold the
   Emperium against waves. This is very RO and almost free in maps.
@@ -813,7 +811,7 @@ depth, records, more classes and rare drops.
 | Daily quests | Replace with Fortune, the Ledger and Omens | No checklist |
 | Seasons and ladders | Drop (as DESIGN.md already says) | Two-player population |
 | Skill runes | Keep, later | High value, high engine cost |
-| The Labyrinth, Sieges, the Mirror | Keep, later | Good fits once the framework and Favors exist |
+| The Labyrinth, Sieges, the Mirror | Keep; the Labyrinth and Sieges as Ventures (INSTANCES.md) | Good fits once the framework and Favors exist |
 | Challenge characters | Keep, last | Cheap rewards, but Self-found needs engine work |
 
 ## 18. Ideas from other games
@@ -906,7 +904,7 @@ Every run should pay Paragon XP, materials and Waystones, and nothing should nee
 
 - Pinnacle bosses, keys and Torment.
 - Mythic affinities.
-- The Labyrinth, Sieges and the Mirror.
+- The Mirror. (The Labyrinth and Sieges moved into INSTANCES.md's Ventures, phases B and D.)
 - Breaches.
 - Challenge characters.
 
