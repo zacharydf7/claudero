@@ -15537,17 +15537,13 @@ int16 pc_get_itemgroup_bonus_group(map_session_data* sd, uint16 group_id, std::v
 int32 current_refine_scale = 0;
 
 /**
- * Returns the percentage by which refining scales the bonuses of the items worn at the given positions. Each refine
- * level adds 10% of a bonus's base value, so +10 doubles it. A set (several positions) uses its pieces' average refine.
- * @param pos Equip positions of the item, or of every piece of a set
- * @param custom_only Scale only when one of the items is a custom item (REFINE_SCALE_FIRST_ID and up). True for item
- *	scripts and sets; random options, and autobonuses whose registering script scaled, pass false
+ * Returns the percentage by which refining scales the bonuses of the item worn at the given positions. Each refine
+ * level adds 10% of a bonus's base value, so +10 doubles it. Only uniques (61000-61999) and mythics (66000-66999)
+ * scale, socketed copies included; other gear gets just refining's usual ATK or DEF.
+ * @param pos Equip positions of the item
  * @return 100 + 10 per refine level, or 0 when nothing scales
  */
-int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool custom_only ){
-	int32 refine = 0, count = 0;
-	bool custom = !custom_only;
-
+int32 pc_refine_scale( const map_session_data* sd, uint32 pos ){
 	for( int32 i = 0; i < EQI_MAX; i++ ){
 		int16 index = sd->equip_index[i];
 
@@ -15555,16 +15551,12 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool custom_only 
 			continue;
 		if( !( sd->inventory.u.items_inventory[index].equip & pos ) )
 			continue;
-		if( pc_is_same_equip_index( static_cast<equip_index>( i ), sd->equip_index, index ) )
-			continue;
-		refine += sd->inventory.u.items_inventory[index].refine;
-		count++;
-		if( sd->inventory_data[index]->nameid >= REFINE_SCALE_FIRST_ID )
-			custom = true;
+		t_itemid nameid = itemdb_original( sd->inventory_data[index] );
+
+		if( ( nameid >= 61000 && nameid < 62000 ) || ( nameid >= 66000 && nameid < 67000 ) )
+			return 100 + 10 * sd->inventory.u.items_inventory[index].refine;
 	}
-	if( !custom || count == 0 )
-		return 0;
-	return 100 + 10 * refine / count;
+	return 0;
 }
 
 /**

@@ -4057,7 +4057,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 
 			wa->range += sd->inventory_data[index]->range;
 			if(sd->inventory_data[index]->script && (pc_has_permission(sd,PC_PERM_USE_ALL_EQUIPMENT) || !itemdb_isNoEquip(sd->inventory_data[index],sd->m))) {
-				current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip, true );
+				current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip );
 				if (wd == &sd->left_weapon) {
 					sd->state.lr_flag = LR_FLAG_WEAPON;
 					run_script(sd->inventory_data[index]->script,0,sd->id,0);
@@ -4095,7 +4095,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 			if(sd->inventory_data[index]->script && (pc_has_permission(sd,PC_PERM_USE_ALL_EQUIPMENT) || !itemdb_isNoEquip(sd->inventory_data[index],sd->m))) {
 				if( i == EQI_HAND_L ) // Shield
 					sd->state.lr_flag = LR_FLAG_SHIELD;
-				current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip, true );
+				current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip );
 				run_script(sd->inventory_data[index]->script,0,sd->id,0);
 				current_refine_scale = 0;
 				if( i == EQI_HAND_L ) // Shield
@@ -4136,15 +4136,13 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 			if (combo->bonus == nullptr || !(item_combo = itemdb_combo.find(combo->id)))
 				continue;
 
-			bool no_run = false, has_card = false;
+			bool no_run = false;
 			size_t j = 0;
 
 			// Check combo items
 			while (j < item_combo->nameid.size()) {
 				std::shared_ptr<item_data> id = item_db.find(item_combo->nameid[j]);
 
-				if (id && id->type == IT_CARD)
-					has_card = true;
 				// Don't run the script if at least one of combo's pair has restriction
 				if (id && !pc_has_permission(sd, PC_PERM_USE_ALL_EQUIPMENT) && itemdb_isNoEquip(id.get(), sd->m)) {
 					no_run = true;
@@ -4157,10 +4155,8 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 			if (no_run)
 				continue;
 
-			// Sets that include a card keep their values, like the cards' own bonuses.
-			current_refine_scale = has_card ? 0 : pc_refine_scale( sd, combo->pos, true );
+			// Set bonuses keep their values: refining scales only uniques' and mythics' own bonuses (pc_refine_scale).
 			run_script(combo->bonus, 0, sd->id, 0);
-			current_refine_scale = 0;
 
 			if (!calculating) // Abort, run_script retriggered this
 				return 1;
@@ -4236,7 +4232,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 			continue;
 		
 		if (sd->inventory_data[index]) {
-			current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip, false );
+			current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip );
 			for (uint8 j = 0; j < MAX_ITEM_RDM_OPT; j++) {
 				int16 opt_id = sd->inventory.u.items_inventory[index].option[j].id;
 

@@ -31,7 +31,7 @@ here first when a mythic shows they're wrong.
   once in 100,000 kills). Every mythic drop comes from one shared roll per kill, so adding mythics doesn't make each
   kill more likely to drop one. They aren't sold anywhere. Mythics launch in groups: until several are ready, they
   have no drop source.
-- **Refining** grows a mythic's damage bonus and stats by 10% a level, like other custom gear, but never its
+- **Refining** grows a mythic's damage bonus and stats by 10% a level, like a unique's, but never its
   signatures (src/map/script.cpp, script_refine_scaled).
 - **Look.** A mythic's description starts with "Mythic" in its own color (crimson, ^C0143C). Once mythics drop,
   finding one is announced to the whole server in that color.

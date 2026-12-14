@@ -1,8 +1,8 @@
 """Writes the power values (#45 on the request board) that npc/custom/power.txt adds up into its OnInit, between
 POWER_START and POWER_END: one for each piece of equipment (its ATK or DEF and its bonuses), each card and each random
-option, plus the part of a custom item's value that refining scales. Weights are in weights.py. A bonus the weights
-can't score (an autospell, a bonus under an if) counts DEFAULT_MECHANIC, and a bonus type with no weight is listed so
-it can get one.
+option, plus the part of a unique's or mythic's value that refining scales. Weights are in weights.py. A bonus the
+weights can't score (an autospell, a bonus under an if) counts DEFAULT_MECHANIC, and a bonus type with no weight is
+listed so it can get one.
 
 Rerun it after changing item, card or option scripts, from anywhere:
 python deploy/power/build.py
@@ -21,8 +21,8 @@ NPC = ROOT / 'npc/custom/power.txt'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 POWER_START = '\t// Power values, written by deploy/power/build.py.\n'
 POWER_END = '\t// End of power values.\n'
-# Refining scales the script bonuses of items from this ID up (REFINE_SCALE_FIRST_ID in src/map/pc.hpp).
-REFINE_SCALE_FIRST_ID = 60000
+# Refining scales the script bonuses of uniques and mythics only (pc_refine_scale in src/map/pc.cpp).
+REFINE_SCALES = (range(61000, 62000), range(66000, 67000))
 
 PLAIN = re.compile(r'^bonus\s+(\w+)\s*(?:,\s*(-?\d+))?$')
 # A quoted target (a skill name) reaches here as "", since script_power blanks quoted text.
@@ -191,7 +191,7 @@ def main():
         if kind == 'Card':
             out['Card'][i] = round(p)
             continue
-        if i >= REFINE_SCALE_FIRST_ID:
+        if any(i in r for r in REFINE_SCALES):
             out['Scale'][i] = round(p)
         p += aura_power(i)
         if kind == 'Weapon':

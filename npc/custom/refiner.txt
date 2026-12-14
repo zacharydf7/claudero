@@ -1,7 +1,7 @@
 //===== Refiner ==============================================
 //= Replaces the official refiners, which are hidden, with a Refiner in each one's place, and refines for the Artisan
-//= (crafting.txt) in every camp. Gear goes up to +10, and each level adds 10% of every bonus on a custom item (bonuses
-//= that refining scales, pc_refine_scale in src/map/pc.cpp) on top of the usual ATK or DEF.
+//= (crafting.txt) in every camp. Gear goes up to +10, and each level adds the usual ATK or DEF and, on a unique or
+//= mythic, 10% of every bonus it has (F_RefineScales, bonuses.txt).
 //= Each try costs one Tempering Stone of the tier for the level it aims at, plus zeny that grows with that level. Up
 //= to +4 it can't fail, so the Refiner offers to take an item there in one go, with the player paying for every level
 //= at once. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it: then the seal
@@ -37,9 +37,10 @@ function	script	F_WornParts	{
 }
 
 // F_RefinedBonuses "<speaker>": shows the attached player's refined gear in a dialog headed by <speaker>, since the
-// client's tooltip always shows base values. A custom item's own bonuses are raised by its multiplier (10% of their
-// base value per level, pc_refine_scale in src/map/pc.cpp), and each random bonus is listed at its refined value. For
-// HP and SP drain (options 173 and 174) that's the share drained; the chance stays as it is.
+// client's tooltip always shows base values. A unique's or mythic's own bonuses are raised by its multiplier (10% of
+// their base value per level, F_RefineScales in bonuses.txt), and its random bonuses are listed at their refined
+// values; other gear's keep theirs. For HP and SP drain (options 173 and 174) that's the share drained; the chance
+// stays as it is.
 function	script	F_RefinedBonuses	{
 	.@npc$ = getarg(0);
 	mes .@npc$;
@@ -52,8 +53,11 @@ function	script	F_RefinedBonuses	{
 		.@id = getequipid(.@s);
 		.@shown++;
 		.@x$ = "x" + (10 + .@r) / 10 + "." + (10 + .@r) % 10;
-		mes "^0055FF+" + .@r + " " + getitemname(.@id) + "^000000"
-			+ (.@id >= 60000 ? ": its own bonuses " + .@x$ : "");	// REFINE_SCALE_FIRST_ID in src/map/pc.hpp
+		.@scales = callfunc("F_RefineScales", .@id);
+		mes "^0055FF+" + .@r + " " + getitemname(.@id) + "^000000" + (.@scales ? ": its own bonuses " + .@x$ : "");
+		// Other gear's rolled bonuses keep their values.
+		if (!.@scales)
+			.@r = 0;
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@s, .@o, ROA_ID);
 			if (.@opt == 0)
@@ -85,8 +89,8 @@ OnTalk:
 	// Refiner#camp itself is only reached through the Artisan; the town Refiners are its duplicates.
 	.@npc$ = strnpcinfo(3) == "Refiner#camp" ? "[Artisan]" : "[Refiner]";
 	mes .@npc$;
-	mes "I refine gear up to +10. On top of the usual ATK or DEF, every level adds a tenth of an item's own bonuses,";
-	mes "so at +10 they're doubled.";
+	mes "I refine gear up to +10. Every level adds the usual ATK or DEF. On a unique or mythic it also adds a tenth";
+	mes "of each of its bonuses, so +10 doubles them.";
 	next;
 	switch (select("Refine an item:See my gear's refined bonuses:Trade Shard Dust for stones:How does refining work?:"
 		+ "Never mind")) {

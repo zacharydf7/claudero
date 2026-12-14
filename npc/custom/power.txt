@@ -2517,8 +2517,6 @@ OnInit:
 	.Item[65094] = 26;
 	.Item[66001] = 520;
 	.Item[66002] = 460;
-	.Scale[60068] = 12;
-	.Scale[60208] = 40;
 	.Scale[61001] = 70;
 	.Scale[61003] = 32;
 	.Scale[61004] = 60;
@@ -3008,115 +3006,6 @@ OnInit:
 	.Scale[61494] = 94;
 	.Scale[61495] = 110;
 	.Scale[61496] = 136;
-	.Scale[62001] = 65;
-	.Scale[62002] = 64;
-	.Scale[62003] = 62;
-	.Scale[62004] = 90;
-	.Scale[62005] = 90;
-	.Scale[62006] = 120;
-	.Scale[62007] = 124;
-	.Scale[62008] = 110;
-	.Scale[62009] = 88;
-	.Scale[62010] = 80;
-	.Scale[62011] = 92;
-	.Scale[62012] = 105;
-	.Scale[62013] = 112;
-	.Scale[62014] = 110;
-	.Scale[62015] = 66;
-	.Scale[62016] = 68;
-	.Scale[62017] = 70;
-	.Scale[62018] = 112;
-	.Scale[62019] = 120;
-	.Scale[62020] = 116;
-	.Scale[62021] = 110;
-	.Scale[62022] = 70;
-	.Scale[62023] = 65;
-	.Scale[62024] = 70;
-	.Scale[62025] = 90;
-	.Scale[62026] = 84;
-	.Scale[62027] = 90;
-	.Scale[62028] = 70;
-	.Scale[62029] = 68;
-	.Scale[62030] = 70;
-	.Scale[62031] = 115;
-	.Scale[62032] = 120;
-	.Scale[62033] = 110;
-	.Scale[62034] = 130;
-	.Scale[62035] = 95;
-	.Scale[62036] = 100;
-	.Scale[62037] = 100;
-	.Scale[62038] = 100;
-	.Scale[62039] = 135;
-	.Scale[62040] = 152;
-	.Scale[62041] = 135;
-	.Scale[62042] = 135;
-	.Scale[62043] = 115;
-	.Scale[62044] = 115;
-	.Scale[62045] = 112;
-	.Scale[62046] = 119;
-	.Scale[63001] = 165;
-	.Scale[63002] = 165;
-	.Scale[63003] = 280;
-	.Scale[63004] = 165;
-	.Scale[63005] = 217;
-	.Scale[63006] = 226;
-	.Scale[63007] = 218;
-	.Scale[63008] = 165;
-	.Scale[63009] = 165;
-	.Scale[63010] = 210;
-	.Scale[63011] = 270;
-	.Scale[63012] = 173;
-	.Scale[63013] = 319;
-	.Scale[63101] = 245;
-	.Scale[63102] = 229;
-	.Scale[63103] = 177;
-	.Scale[63104] = 165;
-	.Scale[63105] = 183;
-	.Scale[63106] = 122;
-	.Scale[63107] = 151;
-	.Scale[63108] = 135;
-	.Scale[63109] = 141;
-	.Scale[63110] = 128;
-	.Scale[63111] = 146;
-	.Scale[63112] = 162;
-	.Scale[63113] = 102;
-	.Scale[63114] = 120;
-	.Scale[64001] = 3;
-	.Scale[65001] = 2;
-	.Scale[65005] = 20;
-	.Scale[65006] = 20;
-	.Scale[65007] = 12;
-	.Scale[65013] = 5;
-	.Scale[65014] = 5;
-	.Scale[65020] = 12;
-	.Scale[65021] = 12;
-	.Scale[65026] = 5;
-	.Scale[65027] = 5;
-	.Scale[65028] = 8;
-	.Scale[65029] = 8;
-	.Scale[65049] = 40;
-	.Scale[65050] = 40;
-	.Scale[65053] = 20;
-	.Scale[65054] = 20;
-	.Scale[65057] = 5;
-	.Scale[65058] = 5;
-	.Scale[65061] = 5;
-	.Scale[65062] = 5;
-	.Scale[65071] = 20;
-	.Scale[65072] = 20;
-	.Scale[65082] = 10;
-	.Scale[65083] = 10;
-	.Scale[65084] = 10;
-	.Scale[65085] = 10;
-	.Scale[65086] = 10;
-	.Scale[65087] = 10;
-	.Scale[65088] = 10;
-	.Scale[65089] = 10;
-	.Scale[65090] = 10;
-	.Scale[65091] = 10;
-	.Scale[65092] = 1;
-	.Scale[65093] = 26;
-	.Scale[65094] = 26;
 	.Scale[66001] = 320;
 	.Scale[66002] = 300;
 	.Card[4001] = 42;
@@ -4352,7 +4241,7 @@ function	script	F_GearScores	{
 		.@p = getelementofarray(getvariableofnpc(.Item, "Power"), .@id);
 		.@refine = getequiprefinerycnt(.@slot);
 		if (.@refine) {
-			// Each level adds its ATK or DEF step and, on a custom item, 10% of its own bonuses (.Scale, as
+			// Each level adds its ATK or DEF step and, on a unique or mythic, 10% of its own bonuses (.Scale, as
 			// pc_refine_scale in src/map/pc.cpp does).
 			.@wlv = getequipweaponlv(.@slot);
 			.@p += getelementofarray(getvariableofnpc(.Scale, "Power"), .@id) * .@refine / 10
@@ -4360,11 +4249,12 @@ function	script	F_GearScores	{
 		}
 		for (.@c = 0; .@c < 4; .@c++)
 			.@p += getelementofarray(getvariableofnpc(.Card, "Power"), getequipcardid(.@slot, .@c));
+		// Refining raises a unique's or mythic's rolled bonuses 10% a level, as F_RefinedBonuses (refiner.txt) shows.
+		.@scaled = callfunc("F_RefineScales", .@id) ? .@refine : 0;
 		for (.@o = 0; .@o < 5; .@o++) {
 			.@opt = getequiprandomoption(.@slot, .@o, ROA_ID);
-			// Refining raises every rolled bonus by 10% a level, as F_RefinedBonuses (refiner.txt) shows.
 			if (.@opt)
-				.@p += (getequiprandomoption(.@slot, .@o, ROA_VALUE) * (10 + .@refine) + 5) / 10
+				.@p += (getequiprandomoption(.@slot, .@o, ROA_VALUE) * (10 + .@scaled) + 5) / 10
 					* getelementofarray(getvariableofnpc(.Opt, "Power"), .@opt) / 100
 					+ getelementofarray(getvariableofnpc(.OptFlat, "Power"), .@opt);
 		}

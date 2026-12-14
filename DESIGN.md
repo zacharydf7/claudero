@@ -193,9 +193,10 @@ random, so gear keeps improving between drops and there's a reason to keep every
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.
 
-- The Artisan in every camp, and a Refiner in each town refiner's place, take gear to +10. Each level adds 10% of every
-  bonus on a custom item (affixes, uniques' bonuses, set bonuses and their effects) on top of the usual ATK or DEF, so
-  +10 doubles them. Proc chances stay the same; their effects scale. Cards keep their values.
+- The Artisan in every camp, and a Refiner in each town refiner's place, take gear to +10. Each level adds the usual
+  ATK or DEF and, on a unique or mythic (socketed copies included), 10% of every bonus it has, fixed and rolled, so
+  +10 doubles them (#96). Proc chances stay the same; their effects scale. Other gear's bonuses, set bonuses and cards
+  keep their values.
 - Each try costs a Tempering Stone and zeny that grows with the level. The stone's tier, one for each act, follows the
   level aimed at: Rough to +4, then plain, Fine, Flawless and Divine, so the last levels wait for the late acts.
 - Up to +4 it can't fail, so the Artisan and the Refiners offer to take an item two or more levels short of +4

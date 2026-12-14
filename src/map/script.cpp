@@ -4604,7 +4604,7 @@ void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 po
 			current_equip_item_index = -1;
 			current_equip_combo_pos = pos;
 		}
-		current_refine_scale = refine_scales ? pc_refine_scale( sd, pos, false ) : 0;
+		current_refine_scale = refine_scales ? pc_refine_scale( sd, pos ) : 0;
 		run_script(script,0,sd->id,0);
 		current_refine_scale = 0;
 	}
