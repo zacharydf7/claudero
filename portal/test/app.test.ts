@@ -9,6 +9,7 @@ import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
 import type { HuntData } from "../src/hunt.ts";
+import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import type { OwnParagonCharacter } from "../src/store.ts";
 import { updatesReader } from "../src/updates.ts";
@@ -67,6 +68,16 @@ const ADVENTURES: AdventureData = {
   ],
 };
 
+// The game's tiers and star goals, with a regular monster of Greenwood Road, a rare one outside the acts, and the
+// road's stars.
+const GAME_JOURNAL = loadJournal();
+const JOURNAL: JournalData = {
+  bestiary: { ...GAME_JOURNAL.bestiary, monsters: [{ id: 1002, kind: "normal", maps: ["a1_rift3", "a1_fild01"] },
+    { id: 1063, kind: "rare", maps: [] }] },
+  stars: { ...GAME_JOURNAL.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
+    monsters: [1002], bosses: [1063] }] },
+};
+
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
   cap: 50, base: 100, fees: 0, paths: ["Might"],
@@ -98,6 +109,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     database: DATABASE,
     adventures: ADVENTURES,
     paragon,
+    journal: JOURNAL,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -995,7 +1007,7 @@ test("storage_ShouldListOnlyMatchingItems_WhenGivenASearch", async () => {
 
 test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
-  for (const path of ["/characters", "/characters/150000", "/storage"]) {
+  for (const path of ["/characters", "/characters/150000", "/storage", "/journal"]) {
     assert.equal((await get(path)).headers.get("location"), "/login");
   }
 });
@@ -1016,4 +1028,56 @@ test("guide_ShouldShowTheGuide_WhenGivenItsName", async () => {
 test("guide_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {
   const { get } = setup();
   assert.equal((await get("/guide/no-such-guide")).status, 404);
+});
+
+test("journal_ShouldShowEachMonstersTierAndTheAreasProgress_WhenGivenKills", async () => {
+  const { get, signIn, store } = setup();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000]]),
+    devoted: new Map([["a1_fild01", 1]]) });
+  const body = await (await get("/journal", await signIn())).text();
+  assert.match(body, /<a href="\/database\/monsters\/1002">[^]*?Poring[^]*?Mastery IV<\/span>/);
+  assert.match(body, /<a href="\/database\/monsters\/1063" class="unseen">[^]*?Undiscovered · Rare/);
+  assert.match(body, /Greenwood Road<\/span>\s*<span class="badge">Devoted<\/span>[^]*?1 of 1 at Mastery IV/);
+});
+
+// The game also counts monsters the bestiary doesn't list, such as summons.
+test("journal_ShouldShowTheGamesOwnCounts_WhenGivenItsCounters", async () => {
+  const { get, signIn, store } = setup();
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1]]), found: 49, mastered: 100 });
+  const body = await (await get("/journal", await signIn())).text();
+  assert.match(body, /<strong>49 of 2<\/strong> discovered/);
+  assert.match(body, /<strong>100<\/strong> mastered/);
+  assert.match(body, /<strong>\+2%<\/strong> damage against all monsters/);
+  assert.match(body, /<strong>1 more<\/strong> to discover:\s*50 discovered pays 25 Marks/);
+});
+
+test("journal_ShouldListOnlyMonstersOutsideTheActs_WhenGivenActZero", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/journal?act=0", await signIn())).text();
+  assert.match(body, /\/database\/monsters\/1063/);
+  assert.doesNotMatch(body, /\/database\/monsters\/1002/);
+  assert.doesNotMatch(body, /<h2>Areas<\/h2>/);
+});
+
+test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", async () => {
+  const { get, signIn, store } = setup();
+  store.journals.set(2000000, { ...journalRecord([]),
+    stars: new Map([["a1_fild01", { kills: 500, elites: 3, chests: 1, got: 0b101 }]]) });
+  const body = await (await get("/journal?tab=stars", await signIn())).text();
+  assert.match(body, /aria-label="2 of 5 stars"/);
+  assert.match(body, /Elite Slayer<\/span>\s*<span class="muted">3 \/ 10<\/span>/);
+  assert.match(body, /Hunter<\/span>\s*<span class="muted">Earned<\/span>/);
+  assert.match(body, /\+8% drops on this map/);
+  assert.match(body, /0 of 1 maps mastered/);
+});
+
+test("journal_ShouldCountDownOnlyTheStreaksStillRunning_WhenGivenStreaks", async () => {
+  const { get, signIn, store } = setup();
+  const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);
+  store.streaks.set(2000000, [{ name: "Suyin", map: "a1_camp", kills: 120, last: ago(600) },
+    { name: "Brambleback", map: "a1_fild01", kills: 300, last: ago(4000) }]);
+  const body = await (await get("/journal", await signIn())).text();
+  assert.match(body, /<strong>Suyin<\/strong>\s*<span>Hunter&#39;s Rest<\/span>\s*<span>120 kills, \+2% drops<\/span>/);
+  assert.match(body, /<span class="countdown muted" data-expires="\d+">lapses in (49|50):\d\d/);
+  assert.doesNotMatch(body, /Brambleback/);
 });

@@ -2,6 +2,7 @@ import { html } from "hono/html";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
+import { bitCount } from "./journal.ts";
 import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress } from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, waystoneText } from "./views.ts";
 
@@ -15,8 +16,6 @@ export type AccountProgress = {
   waystones: WaystoneProgress;
   marks: number;
 };
-
-const bitCount = (bits: number) => bits.toString(2).replaceAll("0", "").length;
 
 function progressCard(progress: AccountProgress, database: Database) {
   const acts = progress.acts.flatMap((p) => {

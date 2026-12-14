@@ -2,11 +2,13 @@
 spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml), that gives experience, ordered by
 level, with the maps each spawns on and whether it's a boss or a rare spawn (one that only spawns on a respawn
 delay of RARE_DELAY or more, or is listed in RARE_ANYWAY). A script can't list spawns itself, since monsters on maps
-nobody is on aren't spawned (dynamic_mobs).
+nobody is on aren't spawned (dynamic_mobs). The same list goes to portal/src/bestiary.json, for the portal's Journal,
+with the tiers, bonuses and milestones from bestiary.txt.
 
 Rerun it after adding spawns or monsters, from anywhere:
 python deploy/bestiary/build.py
 """
+import json
 import re
 from pathlib import Path
 
@@ -14,6 +16,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
+JSON_OUT = ROOT / 'portal/src/bestiary.json'
+SCRIPT = ROOT / 'npc/custom/bestiary.txt'
 # A spawn line's map, monster, amount and respawn delay, if it has one.
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),(\d+)(?:,(\d+))?')
 # A monster whose every spawn waits at least this long (in milliseconds) to respawn is a rare spawn.
@@ -23,6 +27,21 @@ RARE_ANYWAY = {31166, 31167}
 # Copies the bestiary leaves out: the Spirit of the Abbey's first life in an Empowered run (ventures.txt, F_AbbRise),
 # which gives no kill events, so it could never be discovered.
 UNLISTED = {31486}
+
+
+def number(script, name):
+    """The value a script sets with `$@<name> = <n>;`."""
+    return int(re.search(r'\$@%s = (\d+);' % name, script).group(1))
+
+
+def table(script, name):
+    """The numbers a script sets with `setarray $@<name>, ...;`."""
+    return [int(n) for n in re.search(r'setarray \$@%s,([\d,\s]+);' % name, script).group(1).split(',')]
+
+
+def texts(script, name):
+    """The strings a script sets with `setarray $@<name>$, ...;`."""
+    return re.findall(r'"([^"]*)"', re.search(r'setarray \$@%s\$,(.*?);' % name, script, re.S).group(1))
 
 
 def loaded_files(conf, seen):
@@ -77,17 +96,28 @@ def main():
     ids = [str(i) for i in listed]
     rows = [', '.join(ids[i:i + 14]) for i in range(0, len(ids), 14)]
     lines.append('\tsetarray $@BestMobs, ' + ',\n\t\t'.join(rows) + ';')
+    kind = lambda i: 'boss' if is_boss(mobs[i]) else 'rare' if rare.get(i) == {True} else 'normal'
     for i in listed:
         on = list(dict.fromkeys(maps.get(i, [])))
         if on:
             # Spaces around every name, so a script can look for " <map> ".
             lines.append('\t$@BestMaps$[%d] = " %s ";' % (i, ' '.join(on)))
-        if is_boss(mobs[i]):
-            lines.append('\t$@BestBoss[%d] = 1;' % i)
-        elif rare.get(i) == {True}:
-            lines.append('\t$@BestRare[%d] = 1;' % i)
+        if kind(i) != 'normal':
+            lines.append('\t$@Best%s[%d] = 1;' % (kind(i).capitalize(), i))
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    script = SCRIPT.read_text(encoding='utf-8')
+    data = {
+        'tiers': table(script, 'BestTier'),
+        'bossTiers': table(script, 'BestBossTier'),
+        # The script's name for tier 0 is empty.
+        'tierNames': ['Undiscovered'] + texts(script, 'BestTierName')[1:],
+        'bonuses': {key.lower(): table(script, 'Best' + key) for key in ('Drop', 'Damage', 'Defense', 'Exp')},
+        'foundAt': table(script, 'BestFoundAt'),
+        'foundMarks': table(script, 'BestFoundMarks'),
+        'monsters': [{'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))} for i in listed],
+    }
+    JSON_OUT.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     print('%d monsters written' % len(listed))
 
 

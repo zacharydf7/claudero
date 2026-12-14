@@ -2,9 +2,10 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, Store,
+  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, Store, Streak,
   VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
+import { journalRecord, type JournalRecord } from "../src/journal.ts";
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -33,6 +34,9 @@ export class MemoryStore implements Store {
   /** Accounts' act progress and own Waystone records, by account id. */
   acts = new Map<number, ActProgress[]>();
   ownWaystones = new Map<number, WaystoneProgress>();
+  /** Accounts' bestiary and Map Stars records, and their characters' hunting streaks, by account id. */
+  journals = new Map<number, JournalRecord>();
+  streaks = new Map<number, Streak[]>();
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -137,6 +141,14 @@ export class MemoryStore implements Store {
 
   async accountMarks(accountId: number) {
     return this.marks.get(accountId) ?? 0;
+  }
+
+  async accountJournal(accountId: number) {
+    return this.journals.get(accountId) ?? journalRecord([]);
+  }
+
+  async accountStreaks(accountId: number) {
+    return this.streaks.get(accountId) ?? [];
   }
 
   async addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string) {

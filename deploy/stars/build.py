@@ -7,10 +7,14 @@ from where the warps from town land: spread apart, away from the entrance and fr
 second chest hides in the farthest parts of the floor.
 The picks are seeded by the map's name, so rerunning gives the same spots until the map or its NPCs change.
 
+The maps and what their stars need go to portal/src/stars.json too, for the portal's Journal, with the stars' goals,
+drop bonuses and hunting streaks' numbers from stars.txt.
+
 Rerun it after adding spawns or act areas, from anywhere:
 python deploy/stars/build.py
 """
 import importlib.util
+import json
 import random
 import re
 import sys
@@ -29,6 +33,8 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/stars_maps.txt'
+JSON_OUT = ROOT / 'portal/src/stars.json'
+SCRIPT = ROOT / 'npc/custom/stars.txt'
 PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|duplicate\([^)]*\)|shop|cashshop)\t')
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
@@ -173,6 +179,17 @@ def main():
                             i * 2 + c, len(spots)))
     lines += ['\treturn;', '}', ''] + chests + ['']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    script = SCRIPT.read_text(encoding='utf-8')
+    data = {key: bestiary.number(script, name) for key, name in (
+        ('elites', 'StarElites'), ('bestiary', 'StarBestiary'), ('drop', 'StarDrop'),
+        ('conquerorDrop', 'StarConquerorDrop'), ('masteredDrop', 'StarMasteredDrop'), ('regionDrop', 'StarRegionDrop'),
+        ('streakStep', 'StreakStep'), ('streakMax', 'StreakMax'), ('streakMaxDevoted', 'StreakMaxDevoted'),
+        ('streakHold', 'StreakHold'))}
+    data['maps'] = [{'map': name, 'name': title, 'region': region, 'hunt': hunt, 'chests': len(spot_sets),
+                     'monsters': normal, 'bosses': bosses}
+                    for name, title, region, hunt, tier, normal, bosses, spot_sets in rows]
+    JSON_OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
+                        newline='\n')
     print('%d maps, %d chests written' % (len(rows), len(chests)))
 
 

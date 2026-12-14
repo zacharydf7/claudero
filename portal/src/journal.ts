@@ -1,0 +1,167 @@
+import { readFileSync } from "node:fs";
+
+/** A monster the bestiary lists (npc/custom/bestiary_spawns.txt), with the maps it spawns on. */
+export interface BestiaryMonster {
+  id: number;
+  kind: "normal" | "boss" | "rare";
+  maps: string[];
+}
+
+/** The bestiary's monsters, with its tiers, bonuses and milestones from npc/custom/bestiary.txt. */
+export interface Bestiary {
+  /** The kills for each tier, Discovered to Mastery IV, and the same for bosses and rare spawns. */
+  tiers: number[];
+  bossTiers: number[];
+  /** Each tier's name, Undiscovered first. */
+  tierNames: string[];
+  /** Each tier's bonuses against its monster, in percent: more of its drops, more damage to it, less from it, more
+   * EXP. */
+  bonuses: { drop: number[]; damage: number[]; defense: number[]; exp: number[] };
+  /** Monsters discovered for each milestone, and the Marks each pays. */
+  foundAt: number[];
+  foundMarks: number[];
+  monsters: BestiaryMonster[];
+}
+
+/** A map with stars (npc/custom/stars_maps.txt): what each of its stars needs. */
+export interface StarMap {
+  map: string;
+  name: string;
+  /** 1 to 5 for the acts, 6 for Lutie. */
+  region: number;
+  /** Kills for the Hunter star. */
+  hunt: number;
+  chests: number;
+  /** The monsters the Bestiary star counts, and the bosses the Conqueror star needs. */
+  monsters: number[];
+  bosses: number[];
+}
+
+/** The maps with stars, with the stars' goals, drop bonuses and hunting streaks from npc/custom/stars.txt. */
+export interface Stars {
+  /** Elite kills for the Elite Slayer star, and bestiary kills of each monster for the Bestiary star. */
+  elites: number;
+  bestiary: number;
+  /** How much the stars raise every drop on their map, in percent: each star, Conqueror on top, mastery, the
+   * region's. */
+  drop: number;
+  conquerorDrop: number;
+  masteredDrop: number;
+  regionDrop: number;
+  /** Kills for each 1% of a hunting streak, its cap (higher on a Devoted area), and how long it lasts after a kill. */
+  streakStep: number;
+  streakMax: number;
+  streakMaxDevoted: number;
+  streakHold: number;
+  maps: StarMap[];
+}
+
+export interface JournalData {
+  bestiary: Bestiary;
+  stars: Stars;
+}
+
+/** deploy/bestiary/build.py and deploy/stars/build.py write bestiary.json and stars.json. */
+export function loadJournal(): JournalData {
+  const read = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
+  return { bestiary: read("./bestiary.json"), stars: read("./stars.json") };
+}
+
+/** Tiers from here on (Mastery I) count as mastered, and every this many mastered add +1% damage against all. */
+export const MASTERED_TIER = 3;
+export const MASTERED_STEP = 50;
+
+/** The tier a monster's kills reach (0 undiscovered to Mastery IV), and the kills the next tier takes, if any. */
+export function bestiaryTier(bestiary: Bestiary, kind: BestiaryMonster["kind"], kills: number) {
+  const steps = kind === "normal" ? bestiary.tiers : bestiary.bossTiers;
+  const tier = steps.filter((needed) => kills >= needed).length;
+  return { tier, next: steps[tier] ?? null };
+}
+
+/** The star names, in the order of #StarGot_<map>'s bits. */
+export const STAR_NAMES = ["Hunter", "Elite Slayer", "Explorer", "Bestiary", "Conqueror"];
+
+/** An account's Map Stars progress on one map, from its account variables (npc/custom/stars.txt). */
+export interface StarProgress {
+  kills: number;
+  elites: number;
+  /** A bit per chest ever opened. */
+  chests: number;
+  /** A bit per star earned, in STAR_NAMES' order, plus a bit once the map's mastery paid out. */
+  got: number;
+}
+
+/** An account's bestiary and Map Stars records (npc/custom/bestiary.txt and stars.txt). */
+export interface JournalRecord {
+  /** Kills of each monster, by monster id (#BestKill). */
+  kills: Map<number, number>;
+  /** Monsters discovered and mastered, as the game counts them (#BestFound and #BestMastered). */
+  found: number;
+  mastered: number;
+  /** The act areas the account made Devoted (1) or Exalted (2), by map (#BestDevoted_<map>). */
+  devoted: Map<string, number>;
+  stars: Map<string, StarProgress>;
+  /** A bit per region mastered (#StarRegions). */
+  regions: number;
+}
+
+/** An account variable's row in acc_reg_num. */
+export interface AccountVariable {
+  key: string;
+  index: number;
+  value: number;
+}
+
+const STAR_FIELDS = { Kill: "kills", Elite: "elites", Chest: "chests", Got: "got" } as const;
+
+/** The record the account's bestiary and Map Stars variables make up. */
+export function journalRecord(variables: AccountVariable[]): JournalRecord {
+  const record: JournalRecord = { kills: new Map(), found: 0, mastered: 0, devoted: new Map(), stars: new Map(),
+    regions: 0 };
+  for (const { key, index, value } of variables) {
+    const star = /^#Star(Kill|Elite|Chest|Got)_(.+)$/.exec(key);
+    if (key === "#BestKill") record.kills.set(index, value);
+    else if (key === "#BestFound") record.found = value;
+    // The game counts #BestMastered's size: its last index plus one.
+    else if (key === "#BestMastered") record.mastered = Math.max(record.mastered, index + 1);
+    else if (key === "#StarRegions") record.regions = value;
+    else if (key.startsWith("#BestDevoted_")) record.devoted.set(key.slice("#BestDevoted_".length), value);
+    else if (star) {
+      const progress = record.stars.get(star[2]) ?? { kills: 0, elites: 0, chests: 0, got: 0 };
+      progress[STAR_FIELDS[star[1] as keyof typeof STAR_FIELDS]] = value;
+      record.stars.set(star[2], progress);
+    }
+  }
+  return record;
+}
+
+export const bitCount = (bits: number) => bits.toString(2).replaceAll("0", "").length;
+
+/**
+ * Each star of the map that it has, with the account's progress toward it and whether it's earned, the drop bonus
+ * the earned ones give, and whether the map is mastered.
+ */
+export function mapStars(data: Stars, map: StarMap, progress: StarProgress | undefined, kills: Map<number, number>,
+  regionMastered: boolean) {
+  const got = progress?.got ?? 0;
+  const counts = [
+    [progress?.kills ?? 0, map.hunt],
+    [progress?.elites ?? 0, data.elites],
+    [bitCount(progress?.chests ?? 0), map.chests],
+    [map.monsters.filter((id) => (kills.get(id) ?? 0) >= data.bestiary).length, map.monsters.length],
+    [map.bosses.filter((id) => (kills.get(id) ?? 0) > 0).length, map.bosses.length],
+  ];
+  const stars = STAR_NAMES.map((name, i) => ({ name, done: Math.min(counts[i][0], counts[i][1]), needed: counts[i][1],
+    earned: (got >> i & 1) === 1 })).filter((star) => star.needed > 0);
+  const mastered = stars.every((star) => star.earned);
+  const earned = stars.filter((star) => star.earned).length;
+  const conqueror = stars.some((star) => star.name === "Conqueror" && star.earned);
+  const drops = data.drop * earned + (conqueror ? data.conquerorDrop : 0) + (mastered ? data.masteredDrop : 0)
+    + (regionMastered ? data.regionDrop : 0);
+  return { stars, mastered, drops };
+}
+
+/** A hunting streak's drop bonus, in percent, from its kills: capped higher on an act area the account made Devoted. */
+export function streakBonus(data: Stars, kills: number, devoted: boolean) {
+  return Math.min(Math.floor(kills / data.streakStep), devoted ? data.streakMaxDevoted : data.streakMax);
+}

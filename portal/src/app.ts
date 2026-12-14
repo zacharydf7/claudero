@@ -17,6 +17,8 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
+import type { JournalData } from "./journal.ts";
+import { journalPage } from "./journalViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -42,6 +44,8 @@ export interface AppOptions {
   adventures: AdventureData;
   /** The Paragon board, from paragon.json. */
   paragon: ParagonData;
+  /** The bestiary's monsters and the maps with stars, from bestiary.json and stars.json. */
+  journal: JournalData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -75,8 +79,9 @@ const PENDING_REFRESH_SECONDS = 3;
 const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, guides, serverName, secret }
-    = options;
+  const {
+    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, guides, serverName, secret,
+  } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -252,6 +257,18 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!character) return notFound(c);
     return c.html(paragonCard(character, paragon, requests.filter((r) => r.charId === charId), marks, now(),
       waiting.has(charId)));
+  });
+
+  // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
+  // outside the acts, 6 the Map Stars of Lutie.
+  app.get("/journal", async (c) => {
+    const { accountId } = me(c);
+    const tab = c.req.query("tab") === "stars" ? "stars" : "bestiary";
+    const act = Number(c.req.query("act") ?? "-1");
+    const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
+    const [record, streaks] = await Promise.all([store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    return page(c, "Journal", journalPage(journal, database, record, streaks,
+      { tab, act: acts.includes(act) ? act : null }, now()));
   });
 
   app.get("/characters", async (c) => {

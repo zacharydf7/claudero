@@ -1,6 +1,7 @@
 import type { IssueWithComments } from "./digest.ts";
 import type { NewFile } from "./files.ts";
 import type { Issue, Kind, Status } from "./issues.ts";
+import type { JournalRecord } from "./journal.ts";
 
 /** A row of rAthena's `login` table. */
 export interface Account {
@@ -60,6 +61,15 @@ export interface WebRequest {
   message: string;
   /** When the game applied or refused it; null while it's pending. */
   doneAt: Date | null;
+}
+
+/** A character's hunting streak on one map (StreakMap$, StreakKills and StreakLast in npc/custom/stars.txt). */
+export interface Streak {
+  name: string;
+  map: string;
+  kills: number;
+  /** When the character last killed there; the streak lapses an hour later. */
+  last: Date;
 }
 
 /** An account's Waystone records (npc/custom/waystones.txt), under the name of its highest-Paragon character. */
@@ -157,6 +167,9 @@ export interface Store {
   accountParagon(accountId: number): Promise<OwnParagonCharacter[]>;
   /** The account's Marks (#CASHPOINTS). */
   accountMarks(accountId: number): Promise<number>;
+  accountJournal(accountId: number): Promise<JournalRecord>;
+  /** The streaks the account's characters keep, as of each character's last save, lapsed ones included. */
+  accountStreaks(accountId: number): Promise<Streak[]>;
   addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string): Promise<void>;
   /** The account's latest requests, newest first: at most `limit`, and every one still pending besides. */
   webRequests(accountId: number, limit: number): Promise<WebRequest[]>;

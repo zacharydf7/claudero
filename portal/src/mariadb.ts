@@ -4,9 +4,10 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, ParagonCharacter, Store,
-  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, ParagonCharacter,
+  Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
+import { journalRecord, type JournalRecord } from "./journal.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
 const SCHEMA = [
@@ -307,6 +308,24 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT value FROM acc_reg_num WHERE account_id = ? AND `key` = '#CASHPOINTS' AND `index` = 0", [accountId]);
     return rows[0] ? Number(rows[0].value) : 0;
+  }
+
+  async accountJournal(accountId: number): Promise<JournalRecord> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN ('#BestKill', '#BestFound', "
+      + "'#BestMastered') OR `key` LIKE '#BestDevoted\\_%' OR `key` LIKE '#Star%')", [accountId]);
+    return journalRecord(rows.map((row) => ({ key: row.key, index: Number(row.index), value: Number(row.value) })));
+  }
+
+  async accountStreaks(accountId: number): Promise<Streak[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT c.name, m.value AS map, k.value AS kills, l.value AS last FROM `char` c "
+      + "JOIN char_reg_str m ON m.char_id = c.char_id AND m.`key` = 'StreakMap$' "
+      + "JOIN char_reg_num l ON l.char_id = c.char_id AND l.`key` = 'StreakLast' AND l.`index` = m.`index` "
+      + "LEFT JOIN char_reg_num k ON k.char_id = c.char_id AND k.`key` = 'StreakKills' AND k.`index` = m.`index` "
+      + "WHERE c.account_id = ? ORDER BY l.value DESC", [accountId]);
+    return rows.map((row) => ({ name: row.name, map: row.map, kills: Number(row.kills ?? 0),
+      last: new Date(Number(row.last) * 1000) }));
   }
 
   // npc/custom/webrequests.txt creates web_request and applies its rows.
