@@ -578,6 +578,20 @@ to the next, so a new player always knows where to go and never has to look up a
   elements) sometimes leaves Bakonawa's Fang. Its secret is a cracked stone on the east shore that opens the
   treasury, whose pearls add a second piece of armor to every share, and its five stars give the title Moonkeeper,
   Bakonawa's statue and the Costume Shark Hat.
+  The eighth is the Fallen Monastery (npc/custom/ventures.txt), opened by Brother Anselm in Skyreach once the account
+  has reached Rimeholt, on a copy of St. Capitolina Abbey for levels 90 to 99. Fallen Monks and Acolytes hold the
+  cloister's courts. Each monk near a player gathers a spirit sphere every six seconds, shown as a Spirit Orb beside
+  it, and at five it announces Asura Strike, which lands four seconds later on the nearest player within nine cells
+  for 60% of their Max HP unless one of its orbs is broken first. Then the abbey bell calls three masters one at a
+  time: the Master of the Fist, who gathers spheres twice as fast, the Master of Litanies, who brings acolytes, heals
+  them and lays Evil Land under players, and the Master of the Bell, who casts Assumptio and Safety Wall and follows
+  Lex Aeterna with a heavy blow. Last, the Spirit of the Abbey at the altar calls an echo of a master at two thirds
+  and one third of its HP. The chest adds Act 5 materials and a piece of gear. The Spirit drops the First Master's
+  Knuckles, the Litany Vestment and the Abbot's Rosary, and Empowered (the masters together, and a Spirit that rises
+  once more at a third of its HP) sometimes leaves the Tolling Bell. Its secret is three spirit bells around the
+  courts, rung in the order the scripture in the hall names, which unseal a reliquary whose relic gives every share a
+  one in ten chance at one of the Spirit's uniques. Its five stars give the title Abbot, the Spirit's statue and the
+  Costume Monk Hat.
   The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
   account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside

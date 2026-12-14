@@ -383,3 +383,4 @@ dra_hoard
 tou_ring
 a2_caravan
 a3_temple
+a5_abbey

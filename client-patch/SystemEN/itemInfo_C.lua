@@ -5629,6 +5629,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61497] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "First Master's Knuckles",
+		identifiedResourceName = "크로",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The abbey's first master broke a mountain with them. The mountain is still there, only smaller.", "^C47A00STR +5, ATK +15%^000000", "^C47A00ASPD +8%^000000", "^C47A00Finger Offensive and Asura Strike damage +20%^000000", "^C47A00Attacks have a 10% chance to gather a spirit sphere, up to 5^000000", "^C47A00STR +12~24^000000", "^C47A00ASPD +10~15%^000000", "^C47A00Critical +11~22^000000", "STR +2", "Class:^6666CC Claw^000000", "Attack:^CC0000 190^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 2,
+		ClassNum = 82,
+		costume = false
+	},
+	[61498] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Litany Vestment",
+		identifiedResourceName = "스캐퓰러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every prayer of the abbey is stitched into the hem, twice.", "^C47A00VIT +4, INT +4, Max HP +10%^000000", "^C47A00MDEF +5^000000", "^C47A00Damage taken from Demon and Undead monsters -12%^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61499] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Abbot's Rosary",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Worn smooth by a thousand years of counted prayers.", "^C47A00INT +5, Max SP +12%^000000", "^C47A00Healing skills +20%^000000", "^C47A00SP recovery +20%^000000", "^C47A00Heal costs 25% less SP^000000", "^C47A00INT +12~24^000000", "^C47A00Healing skills +22~44%^000000", "^C47A00SP recovery +55~110%^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61470] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "헬름",
@@ -5704,6 +5737,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The serpent lost it biting at the moon, and grew another.", "^C47A00AGI +4, ATK +20^000000", "^C47A00Water property attacks^000000", "^C47A00Damage against Fire and Dragon monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Sonic Blow Lv 5 on the target^000000", "^C47A00Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 180^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Assassin^000000" },
 		slotCount = 2,
 		ClassNum = 16,
+		costume = false
+	},
+	[61500] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tolling Bell",
+		identifiedResourceName = "플레일",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The abbey bell, melted down and cast again. It still tolls for someone.", "^C47A00STR +5, ATK +15%^000000", "^C47A00Damage against Demon and Undead monsters +15%^000000", "^C47A00Ignores 20% of monsters' DEF^000000", "^C47A00Attacks have a 15% chance to toll for the target, casting Lex Aeterna on it^000000", "^C47A00Kills toll the bell: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00Critical +11~22^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 200^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 2,
+		ClassNum = 8,
 		costume = false
 	},
 	[61192] = {
@@ -10554,6 +10598,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Sunken Temple.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 503,
+		costume = true
+	},
+	[60221] = {
+		unidentifiedDisplayName = "Costume Monk Hat",
+		unidentifiedResourceName = "성직자의모자",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Fallen Monastery.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Monk Hat",
+		identifiedResourceName = "성직자의모자",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Fallen Monastery.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 35,
 		costume = true
 	},
 	[60146] = {
@@ -21206,6 +21261,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[684973] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "First Master's Knuckles",
+		identifiedResourceName = "크로",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The abbey's first master broke a mountain with them. The mountain is still there, only smaller.", "^C47A00STR +5, ATK +15%^000000", "^C47A00ASPD +8%^000000", "^C47A00Finger Offensive and Asura Strike damage +20%^000000", "^C47A00Attacks have a 10% chance to gather a spirit sphere, up to 5^000000", "^C47A00STR +12~24^000000", "^C47A00ASPD +10~15%^000000", "^C47A00Critical +11~22^000000", "STR +2", "Class:^6666CC Claw^000000", "Attack:^CC0000 190^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 3,
+		ClassNum = 82,
+		costume = false
+	},
+	[684974] = {
+		unidentifiedDisplayName = "Unique Knuckle",
+		unidentifiedResourceName = "바그낙",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "First Master's Knuckles",
+		identifiedResourceName = "크로",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The abbey's first master broke a mountain with them. The mountain is still there, only smaller.", "^C47A00STR +5, ATK +15%^000000", "^C47A00ASPD +8%^000000", "^C47A00Finger Offensive and Asura Strike damage +20%^000000", "^C47A00Attacks have a 10% chance to gather a spirit sphere, up to 5^000000", "^C47A00STR +12~24^000000", "^C47A00ASPD +10~15%^000000", "^C47A00Critical +11~22^000000", "STR +2", "Class:^6666CC Claw^000000", "Attack:^CC0000 190^000000", "Weight:^009900 50^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Priest and Monk Jobs^000000" },
+		slotCount = 4,
+		ClassNum = 82,
+		costume = false
+	},
+	[684981] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Litany Vestment",
+		identifiedResourceName = "스캐퓰러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every prayer of the abbey is stitched into the hem, twice.", "^C47A00VIT +4, INT +4, Max HP +10%^000000", "^C47A00MDEF +5^000000", "^C47A00Damage taken from Demon and Undead monsters -12%^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684982] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Litany Vestment",
+		identifiedResourceName = "스캐퓰러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every prayer of the abbey is stitched into the hem, twice.", "^C47A00VIT +4, INT +4, Max HP +10%^000000", "^C47A00MDEF +5^000000", "^C47A00Damage taken from Demon and Undead monsters -12%^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684983] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Litany Vestment",
+		identifiedResourceName = "스캐퓰러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every prayer of the abbey is stitched into the hem, twice.", "^C47A00VIT +4, INT +4, Max HP +10%^000000", "^C47A00MDEF +5^000000", "^C47A00Damage taken from Demon and Undead monsters -12%^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00MDEF +10~16^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Acolyte^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[684991] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Abbot's Rosary",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Worn smooth by a thousand years of counted prayers.", "^C47A00INT +5, Max SP +12%^000000", "^C47A00Healing skills +20%^000000", "^C47A00SP recovery +20%^000000", "^C47A00Heal costs 25% less SP^000000", "^C47A00INT +12~24^000000", "^C47A00Healing skills +22~44%^000000", "^C47A00SP recovery +55~110%^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684992] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Abbot's Rosary",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Worn smooth by a thousand years of counted prayers.", "^C47A00INT +5, Max SP +12%^000000", "^C47A00Healing skills +20%^000000", "^C47A00SP recovery +20%^000000", "^C47A00Heal costs 25% less SP^000000", "^C47A00INT +12~24^000000", "^C47A00Healing skills +22~44%^000000", "^C47A00SP recovery +55~110%^000000", "MDEF +5", "LUK +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[684701] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "헬름",
@@ -21369,6 +21501,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The serpent lost it biting at the moon, and grew another.", "^C47A00AGI +4, ATK +20^000000", "^C47A00Water property attacks^000000", "^C47A00Damage against Fire and Dragon monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Sonic Blow Lv 5 on the target^000000", "^C47A00Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Katar^000000", "Attack:^CC0000 180^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Assassin^000000" },
 		slotCount = 4,
 		ClassNum = 16,
+		costume = false
+	},
+	[685003] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tolling Bell",
+		identifiedResourceName = "플레일",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The abbey bell, melted down and cast again. It still tolls for someone.", "^C47A00STR +5, ATK +15%^000000", "^C47A00Damage against Demon and Undead monsters +15%^000000", "^C47A00Ignores 20% of monsters' DEF^000000", "^C47A00Attacks have a 15% chance to toll for the target, casting Lex Aeterna on it^000000", "^C47A00Kills toll the bell: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00Critical +11~22^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 200^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 3,
+		ClassNum = 8,
+		costume = false
+	},
+	[685004] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tolling Bell",
+		identifiedResourceName = "플레일",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "The abbey bell, melted down and cast again. It still tolls for someone.", "^C47A00STR +5, ATK +15%^000000", "^C47A00Damage against Demon and Undead monsters +15%^000000", "^C47A00Ignores 20% of monsters' DEF^000000", "^C47A00Attacks have a 15% chance to toll for the target, casting Lex Aeterna on it^000000", "^C47A00Kills toll the bell: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00Critical +11~22^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 200^000000", "Weight:^009900 90^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Acolyte, and Merchant Classes^000000" },
+		slotCount = 4,
+		ClassNum = 8,
 		costume = false
 	},
 	[681921] = {

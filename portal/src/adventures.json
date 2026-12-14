@@ -330,6 +330,54 @@
     "Clear it Empowered, all the way through.",
     "Beat Bakonawa before it dives a third time."
    ]
+  },
+  {
+   "id": 8,
+   "name": "The Fallen Monastery",
+   "npc": "Brother Anselm",
+   "map": "a5_camp",
+   "x": 107,
+   "y": 121,
+   "place": "Skyreach",
+   "act": 5,
+   "levels": [
+    90,
+    99
+   ],
+   "waypoint": {
+    "var": "#A5Waypoints",
+    "bit": 5,
+    "name": "Rimeholt"
+   },
+   "power": 1890,
+   "length": "About 20 minutes",
+   "knownFor": "Act 5 leveling, Act 5 materials, a piece of gear, and the Spirit of the Abbey's uniques",
+   "style": "Breaking spirit orbs before Asura Strike",
+   "uniques": [
+    {
+     "id": 61497,
+     "name": "First Master's Knuckles"
+    },
+    {
+     "id": 61498,
+     "name": "Litany Vestment"
+    },
+    {
+     "id": 61499,
+     "name": "Abbot's Rosary"
+    }
+   ],
+   "chase": {
+    "id": 61500,
+    "name": "Tolling Bell"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Monastery's secret.",
+    "Clear it without a single Asura Strike landing.",
+    "Clear it Empowered, all the way through.",
+    "Beat the Spirit of the Abbey within five minutes of the first bell."
+   ]
   }
  ]
 }

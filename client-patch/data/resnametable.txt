@@ -3966,4 +3966,8 @@ a3_temple.rsw#1@ma_b.rsw#
 a3_temple.gat#1@ma_b.gat#
 a3_temple.gnd#1@ma_b.gnd#
 유저인터페이스\map\a3_temple.bmp#유저인터페이스\map\1@ma_b.bmp#
+a5_abbey.rsw#prt_monk.rsw#
+a5_abbey.gat#prt_monk.gat#
+a5_abbey.gnd#prt_monk.gnd#
+유저인터페이스\map\a5_abbey.bmp#유저인터페이스\map\prt_monk.bmp#
 // --- End of custom maps ---

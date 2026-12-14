@@ -212,6 +212,11 @@ CLONES += [
 CLONES += [
     ("a3_temple", "1@ma_b", "The Sunken Temple", None),
 ]
+# The Fallen Monastery (npc/custom/ventures.txt), last for the same reason: St. Capitolina Abbey's grounds, the Monk
+# guild's mountain monastery.
+CLONES += [
+    ("a5_abbey", "prt_monk", "The Fallen Monastery", None),
+]
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

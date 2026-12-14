@@ -245,3 +245,11 @@ Body:
       Map: a3_temple
       X: 64
       Y: 51
+  - Id: 137
+    Name: The Fallen Monastery
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a5_abbey
+      X: 240
+      Y: 90

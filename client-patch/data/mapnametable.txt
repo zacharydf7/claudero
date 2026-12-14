@@ -1728,4 +1728,5 @@ dra_hoard.rsw#The Dragon's Hoard#
 tou_ring.rsw#The Tournament of Champions#
 a2_caravan.rsw#The Caravan Road#
 a3_temple.rsw#The Sunken Temple#
+a5_abbey.rsw#The Fallen Monastery#
 // --- End of custom maps ---

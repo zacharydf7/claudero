@@ -3600,10 +3600,35 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('Magic attacks have an 8% chance to cast Cold Bolt Lv 5 at the target',
          'bonus5 bAutoSpell,"MG_COLDBOLT",5,80,BF_MAGIC,1;'),
     ], [(5, 12, 24), (1, 900, 1800), (11, 55, 110)], exclusive=True),
+    # The Fallen Monastery (npc/custom/ventures.txt): the Spirit of the Abbey drops the knuckles, the vestment and the
+    # rosary.
+    Unique(61497, "First Master's Knuckles", 1810, 99, [],
+           "The abbey's first master broke a mountain with them. The mountain is still there, only smaller.", [
+        ('STR +5, ATK +15%', 'bonus bStr,5; bonus bAtkRate,15;'),
+        ('ASPD +8%', 'bonus bAspdRate,8;'),
+        ('Finger Offensive and Asura Strike damage +20%',
+         'bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20; bonus2 bSkillAtk,"MO_EXTREMITYFIST",20;'),
+        ('Attacks have a 10% chance to gather a spirit sphere, up to 5',
+         'bonus4 bAutoSpell,"MO_CALLSPIRITS",5,100,0;'),
+    ], [(3, 12, 24), (16, 10, 15), (24, 11, 22)], exclusive=True, stats={'Attack': 190}),
+    Unique(61498, 'Litany Vestment', 2323, 99, [], 'Every prayer of the abbey is stitched into the hem, twice.', [
+        ('VIT +4, INT +4, Max HP +10%', 'bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;'),
+        ('MDEF +5', 'bonus bMdef,5;'),
+        ('Damage taken from Demon and Undead monsters -12%',
+         'bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;'),
+        ('When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself',
+         'bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;'),
+    ], [(9, 12, 24), (21, 10, 16), (5, 12, 24)], exclusive=True),
+    Unique(61499, "Abbot's Rosary", 2608, 99, [], 'Worn smooth by a thousand years of counted prayers.', [
+        ('INT +5, Max SP +12%', 'bonus bInt,5; bonus bMaxSPrate,12;'),
+        ('Healing skills +20%', 'bonus bHealPower,20;'),
+        ('SP recovery +20%', 'bonus bSPrecovRate,20;'),
+        ('Heal costs 25% less SP', 'bonus2 bSkillUseSPrate,"AL_HEAL",25;'),
+    ], [(6, 12, 24), (168, 22, 44), (12, 55, 110)], exclusive=True),
     # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
     # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick, the Memory Eater's veil, the Shadow's
-    # heart, the Champion's Laurel, Ashur's spear and Bakonawa's fang. Every Labyrinth, Hoard and Tournament run is at a
-    # tier, so their bosses can leave theirs in any run.
+    # heart, the Champion's Laurel, Ashur's spear, Bakonawa's fang and the Spirit of the Abbey's bell. Every Labyrinth,
+    # Hoard and Tournament run is at a tier, so their bosses can leave theirs in any run.
     Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
         ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
         ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
@@ -3669,6 +3694,17 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
         ('Kills feed the serpent: ATK +2% for 20 seconds, stacking up to 10 times', 'bonus bAtkRate,2*@charge61496;'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
         kill='callfunc "F_UniqueCharge", 61496, 10, 20, "Swallow";', exclusive=True, stats={'Attack': 180}),
+    Unique(61500, 'Tolling Bell', 1510, 99, [],
+           'The abbey bell, melted down and cast again. It still tolls for someone.', [
+        ('STR +5, ATK +15%', 'bonus bStr,5; bonus bAtkRate,15;'),
+        ('Damage against Demon and Undead monsters +15%',
+         'bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;'),
+        ("Ignores 20% of monsters' DEF", 'bonus2 bIgnoreDefRaceRate,RC_All,20;'),
+        ('Attacks have a 15% chance to toll for the target, casting Lex Aeterna on it',
+         'bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;'),
+        ('Kills toll the bell: ATK +2% for 20 seconds, stacking up to 10 times', 'bonus bAtkRate,2*@charge61500;'),
+    ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)],
+        kill='callfunc "F_UniqueCharge", 61500, 10, 20, "Toll";', exclusive=True, stats={'Attack': 200}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

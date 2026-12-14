@@ -23339,6 +23339,305 @@ Body:
       - Item: Marc_Card
         Rate: 1
         StealProtected: true
+  # The Fallen Monastery (npc/custom/ventures.txt): the abbey's monks and acolytes, fallen to the Valkyrie Queen's
+  # crusade. A Fallen Monk gathers spirit spheres, each a Spirit Orb floating beside it, and the script casts its
+  # Asura Strike at five.
+  - Id: 31479
+    AegisName: VEN_FALLEN_MONK
+    Name: Fallen Monk
+    Level: 93
+    Hp: 38000
+    BaseExp: 18000
+    JobExp: 12600
+    Attack: 1900
+    Attack2: 2600
+    Defense: 45
+    MagicDefense: 30
+    Str: 110
+    Agi: 100
+    Vit: 70
+    Int: 40
+    Dex: 100
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 800
+    AttackMotion: 525
+    ClientAttackMotion: 525
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Sacred_Masque
+        Rate: 300
+      - Item: Elunium
+        Rate: 200
+  - Id: 31480
+    AegisName: VEN_FALLEN_ACOLYTE
+    Name: Fallen Acolyte
+    Level: 91
+    Hp: 30000
+    BaseExp: 15000
+    JobExp: 10500
+    Attack: 1200
+    Attack2: 1700
+    Defense: 30
+    MagicDefense: 60
+    Str: 60
+    Agi: 60
+    Vit: 60
+    Int: 100
+    Dex: 90
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Herald_Plume
+        Rate: 2000
+      - Item: Fallen_Memory
+        Rate: 1500
+      - Item: Rosary
+        Rate: 10
+  # A Fallen Monk's spirit spheres: they don't move or fight and give nothing, and each one broken takes a sphere
+  # away from its monk.
+  - Id: 31481
+    AegisName: VEN_SPIRIT_ORB
+    Name: Spirit Orb
+    Level: 90
+    Hp: 6000
+    Attack: 1
+    Attack2: 2
+    Defense: 20
+    MagicDefense: 20
+    Str: 1
+    Agi: 1
+    Vit: 40
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1001
+    AttackMotion: 1
+    DamageMotion: 1
+    Ai: 06
+  # The abbey's three masters, called one at a time by the abbey's bell, their HP growing with the party (the script
+  # sets it). The Master of the Fist gathers spirit spheres twice as fast as the monks.
+  - Id: 31482
+    AegisName: VEN_MASTER_FIST
+    Name: Master of the Fist
+    Level: 95
+    Hp: 160000
+    BaseExp: 45000
+    JobExp: 31500
+    Attack: 2300
+    Attack2: 3100
+    Defense: 55
+    MagicDefense: 40
+    Str: 140
+    Agi: 120
+    Vit: 90
+    Int: 60
+    Dex: 120
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 700
+    AttackMotion: 525
+    ClientAttackMotion: 525
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1500
+  - Id: 31483
+    AegisName: VEN_MASTER_LITANIES
+    Name: Master of Litanies
+    Level: 95
+    Hp: 150000
+    BaseExp: 45000
+    JobExp: 31500
+    Attack: 1400
+    Attack2: 2000
+    Defense: 45
+    MagicDefense: 80
+    Str: 70
+    Agi: 70
+    Vit: 90
+    Int: 130
+    Dex: 120
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 180
+    AttackDelay: 1200
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Herald_Plume
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 500
+  - Id: 31484
+    AegisName: VEN_MASTER_BELL
+    Name: Master of the Bell
+    Level: 95
+    Hp: 170000
+    BaseExp: 45000
+    JobExp: 31500
+    Attack: 2100
+    Attack2: 2900
+    Defense: 70
+    MagicDefense: 60
+    Str: 120
+    Agi: 70
+    Vit: 110
+    Int: 90
+    Dex: 110
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1500
+  # The Spirit of the Abbey, at the altar in the hall: its HP grows with the party (the script sets it), and it calls
+  # an echo of one of the masters at two thirds and one third of its HP. Neutral, since a Ghost spirit would cut
+  # physical damage to a quarter.
+  - Id: 31485
+    AegisName: VEN_ABBEY_SPIRIT
+    Name: Spirit of the Abbey
+    Level: 98
+    Hp: 420000
+    BaseExp: 120000
+    JobExp: 84000
+    Attack: 2600
+    Attack2: 3600
+    Defense: 70
+    MagicDefense: 70
+    Str: 120
+    Agi: 80
+    Vit: 120
+    Int: 120
+    Dex: 130
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Violet_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Yggdrasilberry
+        Rate: 1000
+      - Item: First_Masters_Knuckles
+        Rate: 800
+      - Item: Litany_Vestment
+        Rate: 800
+      - Item: Abbots_Rosary
+        Rate: 800
+  # The Spirit of the Abbey's first life in an Empowered run (the script spawns it): the same monster without
+  # drops, so they roll once, when it rises again as VEN_ABBEY_SPIRIT.
+  - Id: 31486
+    AegisName: VEN_ABBEY_SPIRIT_FIRST
+    Name: Spirit of the Abbey
+    Level: 98
+    Hp: 420000
+    BaseExp: 120000
+    JobExp: 84000
+    Attack: 2600
+    Attack2: 3600
+    Defense: 70
+    MagicDefense: 70
+    Str: 120
+    Agi: 80
+    Vit: 120
+    Int: 120
+    Dex: 130
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 600
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
   # Only for its look: the official Bakonawa isn't in the pre-renewal database, and the Sunken Temple's Bakonawa
   # (VEN_BAKONAWA) borrows its sprite through mob_avail.yml. Nothing spawns it.
   - Id: 2320

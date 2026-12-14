@@ -2960,6 +2960,22 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  - Id: 60221
+    AegisName: C_Monk_Hat_Abbey
+    Name: Costume Monk Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 35
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).
@@ -21859,6 +21875,87 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61497
+    AegisName: First_Masters_Knuckles
+    Name: First Master's Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 67000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Slots: 2
+    Jobs:
+      Monk: true
+      Priest: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus bAspdRate,8;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20; bonus2 bSkillAtk,"MO_EXTREMITYFIST",20;
+      bonus4 bAutoSpell,"MO_CALLSPIRITS",5,100,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61498
+    AegisName: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61499
+    AegisName: Abbots_Rosary
+    Name: Abbot's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,5; bonus bMaxSPrate,12;
+      bonus bHealPower,20;
+      bonus bSPrecovRate,20;
+      bonus2 bSkillUseSPrate,"AL_HEAL",25;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61470
     AegisName: Poring_Kings_Crown
     Name: Poring King's Crown
@@ -22064,6 +22161,42 @@ Body:
       bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
       bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
       bonus bAtkRate,2*@charge61496;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61500
+    AegisName: Tolling_Bell
+    Name: Tolling Bell
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Slots: 2
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;
+      bonus bAtkRate,2*@charge61500;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -57881,6 +58014,206 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684973
+    AegisName: First_Masters_Knuckles_S3
+    Original: First_Masters_Knuckles
+    Name: First Master's Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 67000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus bAspdRate,8;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20; bonus2 bSkillAtk,"MO_EXTREMITYFIST",20;
+      bonus4 bAutoSpell,"MO_CALLSPIRITS",5,100,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684974
+    AegisName: First_Masters_Knuckles_S4
+    Original: First_Masters_Knuckles
+    Name: First Master's Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 67000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus bAspdRate,8;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20; bonus2 bSkillAtk,"MO_EXTREMITYFIST",20;
+      bonus4 bAutoSpell,"MO_CALLSPIRITS",5,100,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684981
+    AegisName: Litany_Vestment_S1
+    Original: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684982
+    AegisName: Litany_Vestment_S2
+    Original: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684983
+    AegisName: Litany_Vestment_S3
+    Original: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684991
+    AegisName: Abbots_Rosary_S1
+    Original: Abbots_Rosary
+    Name: Abbot's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,5; bonus bMaxSPrate,12;
+      bonus bHealPower,20;
+      bonus bSPrecovRate,20;
+      bonus2 bSkillUseSPrate,"AL_HEAL",25;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684992
+    AegisName: Abbots_Rosary_S2
+    Original: Abbots_Rosary
+    Name: Abbot's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,5; bonus bMaxSPrate,12;
+      bonus bHealPower,20;
+      bonus bSPrecovRate,20;
+      bonus2 bSkillUseSPrate,"AL_HEAL",25;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 684701
     AegisName: Poring_Kings_Crown_S1
     Original: Poring_Kings_Crown
@@ -58342,6 +58675,80 @@ Body:
       bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
       bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
       bonus bAtkRate,2*@charge61496;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685003
+    AegisName: Tolling_Bell_S3
+    Original: Tolling_Bell
+    Name: Tolling Bell
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;
+      bonus bAtkRate,2*@charge61500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 685004
+    AegisName: Tolling_Bell_S4
+    Original: Tolling_Bell
+    Name: Tolling Bell
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;
+      bonus bAtkRate,2*@charge61500;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -93280,6 +93687,213 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614973
+    AegisName: First_Masters_Knuckles_S3_Old
+    AliasName: First_Masters_Knuckles_S3
+    Original: First_Masters_Knuckles
+    Name: First Master's Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 67000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus bAspdRate,8;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20; bonus2 bSkillAtk,"MO_EXTREMITYFIST",20;
+      bonus4 bAutoSpell,"MO_CALLSPIRITS",5,100,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614974
+    AegisName: First_Masters_Knuckles_S4_Old
+    AliasName: First_Masters_Knuckles_S4
+    Original: First_Masters_Knuckles
+    Name: First Master's Knuckles
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 67000
+    Weight: 500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus bAspdRate,8;
+      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20; bonus2 bSkillAtk,"MO_EXTREMITYFIST",20;
+      bonus4 bAutoSpell,"MO_CALLSPIRITS",5,100,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614981
+    AegisName: Litany_Vestment_S1_Old
+    AliasName: Litany_Vestment_S1
+    Original: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614982
+    AegisName: Litany_Vestment_S2_Old
+    AliasName: Litany_Vestment_S2
+    Original: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614983
+    AegisName: Litany_Vestment_S3_Old
+    AliasName: Litany_Vestment_S3
+    Original: Litany_Vestment
+    Name: Litany Vestment
+    Type: Armor
+    Buy: 6500
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Demon,12; bonus2 bSubRace,RC_Undead,12;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614991
+    AegisName: Abbots_Rosary_S1_Old
+    AliasName: Abbots_Rosary_S1
+    Original: Abbots_Rosary
+    Name: Abbot's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,5; bonus bMaxSPrate,12;
+      bonus bHealPower,20;
+      bonus bSPrecovRate,20;
+      bonus2 bSkillUseSPrate,"AL_HEAL",25;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614992
+    AegisName: Abbots_Rosary_S2_Old
+    AliasName: Abbots_Rosary_S2
+    Original: Abbots_Rosary
+    Name: Abbot's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,5; bonus bMaxSPrate,12;
+      bonus bHealPower,20;
+      bonus bSPrecovRate,20;
+      bonus2 bSkillUseSPrate,"AL_HEAL",25;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 614701
     AegisName: Poring_Kings_Crown_S1_Old
     AliasName: Poring_Kings_Crown_S1
@@ -93756,6 +94370,82 @@ Body:
       bonus2 bAddEle,Ele_Fire,12; bonus2 bAddRace,RC_Dragon,12;
       bonus3 bAutoSpell,"AS_SONICBLOW",5,80;
       bonus bAtkRate,2*@charge61496;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615003
+    AegisName: Tolling_Bell_S3_Old
+    AliasName: Tolling_Bell_S3
+    Original: Tolling_Bell
+    Name: Tolling Bell
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;
+      bonus bAtkRate,2*@charge61500;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 615004
+    AegisName: Tolling_Bell_S4_Old
+    AliasName: Tolling_Bell_S4
+    Original: Tolling_Bell
+    Name: Tolling Bell
+    Type: Weapon
+    SubType: Mace
+    Buy: 16000
+    Weight: 900
+    Attack: 200
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bAtkRate,15;
+      bonus2 bAddRace,RC_Demon,15; bonus2 bAddRace,RC_Undead,15;
+      bonus2 bIgnoreDefRaceRate,RC_All,20;
+      bonus3 bAutoSpell,"PR_LEXAETERNA",1,150;
+      bonus bAtkRate,2*@charge61500;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

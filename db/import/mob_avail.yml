@@ -1302,3 +1302,46 @@ Body:
     Sprite: BAKONAWA_1
   - Mob: VEN_BAKONAWA_WILL
     Sprite: MARC
+  - Mob: VEN_FALLEN_MONK
+    Sprite: JOB_MONK
+    Sex: Male
+    HairStyle: 6
+    HairColor: 0
+    ClothColor: 3
+    Weapon: Claw
+  - Mob: VEN_FALLEN_ACOLYTE
+    Sprite: JOB_ACOLYTE
+    Sex: Female
+    HairStyle: 2
+    HairColor: 0
+    ClothColor: 3
+    Weapon: Mace
+  - Mob: VEN_SPIRIT_ORB
+    Sprite: MARINE_SPHERE
+  - Mob: VEN_MASTER_FIST
+    Sprite: JOB_CHAMPION
+    Sex: Male
+    HairStyle: 6
+    HairColor: 7
+    ClothColor: 3
+    Weapon: Berserk
+  - Mob: VEN_MASTER_LITANIES
+    Sprite: JOB_HIGH_PRIEST
+    Sex: Male
+    HairStyle: 4
+    HairColor: 7
+    ClothColor: 3
+    Weapon: Golden_Mace
+    HeadTop: Biretta
+  - Mob: VEN_MASTER_BELL
+    Sprite: JOB_PRIEST
+    Sex: Female
+    HairStyle: 3
+    HairColor: 7
+    ClothColor: 3
+    Weapon: Chain
+    HeadTop: Holy_Bonnet
+  - Mob: VEN_ABBEY_SPIRIT
+    Sprite: DARK_PRIEST
+  - Mob: VEN_ABBEY_SPIRIT_FIRST
+    Sprite: DARK_PRIEST

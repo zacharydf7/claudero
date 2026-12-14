@@ -7,7 +7,7 @@
 	end;
 
 OnInit:
-	$@AdvCount = 7;
+	$@AdvCount = 8;
 	// The Poring King's Feast
 	$@AdvName$[1] = "The Poring King's Feast";
 	$@AdvNpc$[1] = "Farmer Hetty";
@@ -127,5 +127,22 @@ OnInit:
 	$@AdvStyle$[7] = "Hitting hard between dives";
 	$@AdvUniques$[7] = "Moon-Eater's Scales, Tidewall Shield, Pearl of the Drowned Moon";
 	$@AdvChase$[7] = "Bakonawa's Fang";
+	// The Fallen Monastery
+	$@AdvName$[8] = "The Fallen Monastery";
+	$@AdvNpc$[8] = "Brother Anselm";
+	$@AdvMap$[8] = "a5_camp";
+	$@AdvX[8] = 107;
+	$@AdvY[8] = 121;
+	$@AdvPlace$[8] = "Skyreach";
+	$@AdvLow[8] = 90;
+	$@AdvHigh[8] = 99;
+	$@AdvWayVar$[8] = "#A5Waypoints";
+	$@AdvWayBit[8] = 5;
+	$@AdvWayName$[8] = "Rimeholt";
+	$@AdvLength$[8] = "About 20 minutes";
+	$@AdvKnown$[8] = "Act 5 leveling, Act 5 materials, a piece of gear, and the Spirit of the Abbey's uniques";
+	$@AdvStyle$[8] = "Breaking spirit orbs before Asura Strike";
+	$@AdvUniques$[8] = "First Master's Knuckles, Litany Vestment, Abbot's Rosary";
+	$@AdvChase$[8] = "Tolling Bell";
 	end;
 }
