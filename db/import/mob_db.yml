@@ -21986,3 +21986,683 @@ Body:
         Rate: 5000
       - Item: Old_Violet_Box
         Rate: 1000
+  - Id: 31446
+    AegisName: VEN_TOUR_LORD_KNIGHT
+    Name: Sir Caddoc
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 2200
+    Attack2: 3000
+    Defense: 60
+    MagicDefense: 30
+    Str: 140
+    Agi: 90
+    Vit: 100
+    Int: 40
+    Dex: 110
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 140
+    AttackDelay: 800
+    AttackMotion: 600
+    ClientAttackMotion: 600
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31454
+    AegisName: VEN_TOUR_LORD_KNIGHT_F
+    Name: Sir Caddoc
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 2200
+    Attack2: 3000
+    Defense: 60
+    MagicDefense: 30
+    Str: 140
+    Agi: 90
+    Vit: 100
+    Int: 40
+    Dex: 110
+    Luk: 50
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 140
+    AttackDelay: 800
+    AttackMotion: 600
+    ClientAttackMotion: 600
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Caddocs_Pennant
+        Rate: 800
+  - Id: 31447
+    AegisName: VEN_TOUR_PALADIN
+    Name: Dame Ysolde
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 1800
+    Attack2: 2400
+    Defense: 85
+    MagicDefense: 50
+    Str: 110
+    Agi: 50
+    Vit: 150
+    Int: 80
+    Dex: 100
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 750
+    ClientAttackMotion: 750
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31455
+    AegisName: VEN_TOUR_PALADIN_F
+    Name: Dame Ysolde
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 1800
+    Attack2: 2400
+    Defense: 85
+    MagicDefense: 50
+    Str: 110
+    Agi: 50
+    Vit: 150
+    Int: 80
+    Dex: 100
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 750
+    ClientAttackMotion: 750
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Ysoldes_Aegis
+        Rate: 800
+  - Id: 31448
+    AegisName: VEN_TOUR_HIGH_WIZARD
+    Name: Magister Orrin
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 800
+    Attack2: 1200
+    Defense: 30
+    MagicDefense: 80
+    Str: 40
+    Agi: 70
+    Vit: 60
+    Int: 180
+    Dex: 150
+    Luk: 40
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 900
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31456
+    AegisName: VEN_TOUR_HIGH_WIZARD_F
+    Name: Magister Orrin
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 800
+    Attack2: 1200
+    Defense: 30
+    MagicDefense: 80
+    Str: 40
+    Agi: 70
+    Vit: 60
+    Int: 180
+    Dex: 150
+    Luk: 40
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 900
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Orrins_Stormglass
+        Rate: 800
+  - Id: 31449
+    AegisName: VEN_TOUR_SNIPER
+    Name: Wren Farshot
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 1600
+    Attack2: 2200
+    Defense: 40
+    MagicDefense: 40
+    Str: 80
+    Agi: 150
+    Vit: 60
+    Int: 60
+    Dex: 180
+    Luk: 60
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 700
+    AttackMotion: 525
+    ClientAttackMotion: 525
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31457
+    AegisName: VEN_TOUR_SNIPER_F
+    Name: Wren Farshot
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 1600
+    Attack2: 2200
+    Defense: 40
+    MagicDefense: 40
+    Str: 80
+    Agi: 150
+    Vit: 60
+    Int: 60
+    Dex: 180
+    Luk: 60
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 700
+    AttackMotion: 525
+    ClientAttackMotion: 525
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Farshots_Quiver
+        Rate: 800
+  - Id: 31450
+    AegisName: VEN_TOUR_ASSASSIN
+    Name: Vesper
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 2000
+    Attack2: 2800
+    Defense: 45
+    MagicDefense: 35
+    Str: 120
+    Agi: 160
+    Vit: 70
+    Int: 50
+    Dex: 120
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 120
+    AttackDelay: 600
+    AttackMotion: 450
+    ClientAttackMotion: 450
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31458
+    AegisName: VEN_TOUR_ASSASSIN_F
+    Name: Vesper
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 2000
+    Attack2: 2800
+    Defense: 45
+    MagicDefense: 35
+    Str: 120
+    Agi: 160
+    Vit: 70
+    Int: 50
+    Dex: 120
+    Luk: 70
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Poison
+    ElementLevel: 3
+    WalkSpeed: 120
+    AttackDelay: 600
+    AttackMotion: 450
+    ClientAttackMotion: 450
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Vespers_Shroud
+        Rate: 800
+  - Id: 31451
+    AegisName: VEN_TOUR_HIGH_PRIEST
+    Name: Mother Agathe
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 1000
+    Attack2: 1400
+    Defense: 55
+    MagicDefense: 85
+    Str: 60
+    Agi: 70
+    Vit: 100
+    Int: 170
+    Dex: 130
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1100
+    AttackMotion: 825
+    ClientAttackMotion: 825
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31459
+    AegisName: VEN_TOUR_HIGH_PRIEST_F
+    Name: Mother Agathe
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 1000
+    Attack2: 1400
+    Defense: 55
+    MagicDefense: 85
+    Str: 60
+    Agi: 70
+    Vit: 100
+    Int: 170
+    Dex: 130
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1100
+    AttackMotion: 825
+    ClientAttackMotion: 825
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Agathes_Rosary
+        Rate: 800
+  - Id: 31452
+    AegisName: VEN_TOUR_CHAMPION
+    Name: Brother Kai
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 2000
+    Attack2: 2700
+    Defense: 55
+    MagicDefense: 45
+    Str: 140
+    Agi: 120
+    Vit: 90
+    Int: 60
+    Dex: 120
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 700
+    AttackMotion: 525
+    ClientAttackMotion: 525
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31460
+    AegisName: VEN_TOUR_CHAMPION_F
+    Name: Brother Kai
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 2000
+    Attack2: 2700
+    Defense: 55
+    MagicDefense: 45
+    Str: 140
+    Agi: 120
+    Vit: 90
+    Int: 60
+    Dex: 120
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 700
+    AttackMotion: 525
+    ClientAttackMotion: 525
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Kais_Wraps
+        Rate: 800
+  - Id: 31453
+    AegisName: VEN_TOUR_CREATOR
+    Name: Doctor Sabine
+    Level: 92
+    Hp: 80000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 1600
+    Attack2: 2200
+    Defense: 50
+    MagicDefense: 50
+    Str: 110
+    Agi: 70
+    Vit: 100
+    Int: 130
+    Dex: 140
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 750
+    ClientAttackMotion: 750
+    DamageMotion: 288
+    Ai: 21
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Yggdrasilberry
+        Rate: 300
+  - Id: 31461
+    AegisName: VEN_TOUR_CREATOR_F
+    Name: Doctor Sabine
+    Level: 95
+    Hp: 280000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 1600
+    Attack2: 2200
+    Defense: 50
+    MagicDefense: 50
+    Str: 110
+    Agi: 70
+    Vit: 100
+    Int: 130
+    Dex: 140
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 750
+    ClientAttackMotion: 750
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Sabines_Satchel
+        Rate: 800

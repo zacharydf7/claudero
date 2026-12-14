@@ -532,11 +532,11 @@ adding the next Venture is mostly data.
     Before each, the guide names two champions the party hasn't faced this run, and whoever began the run picks one.
     Each bout has a 3-minute limit, and each champion is stronger than the one before. Running out of time ends the
     run, and the chest pays for the bouts won, as leaving the Mines early does.
-  - **How they fight.** Each fights like its class: the Lord Knight Berserks and Spiral Pierces at half HP, the
+  - **How they fight.** Each fights like its class: the Lord Knight goes all out and Spiral Pierces at half HP, the
     Paladin Grand Crosses and reflects, the High Wizard drops Storm Gust and Meteor Storm behind a Safety Wall, the
-    Sniper traps and kites, the Assassin Cross cloaks and Soul Destroys, the High Priest heals itself and casts
-    Magnus Exorcismus, the Champion combos into Asura Strike, and the Creator throws Acid Demonstration and plants
-    its summons.
+    Sniper traps and kites, the Assassin Cross cloaks and Soul Destroys, the High Priest heals itself and strikes
+    with holy light (Magnus Exorcismus can't hit players in pre-renewal), the Champion combos into Asura Strike, and
+    the Creator throws Acid Demonstration and summons plants.
   - **The final.** The fifth bout is the final, and the champion picked for it fights at full strength. That pick
     steers the chest: the final champion leaves its class's unique 8% of the time, so a player hunting one class's
     unique keeps that champion for the final when it's offered.
@@ -544,7 +544,9 @@ adding the next Venture is mostly data.
     Waystone of the run's tier for the final. Winning the final is the full clear.
   - **The uniques.** Eight, one per champion, each for its class and built around the skill that champion fights
     with, and a chase unique, the Champion's Laurel, that any final champion leaves 1% of the time at Tier 1, up to
-    3% at Tier 5. An account's first clear gives an Old Card Album and the final champion's unique.
+    3% at Tier 5. An account's first clear gives an Old Card Album and the final champion's unique, or one of the
+    eight if time runs out before the final (a run that wins a bout and runs out of time counts as a clear, as
+    leaving the Mines early does).
   - **Stars**, listed at the Herald: the clear; the secret (a Masked Challenger in the stands takes on whoever
     talks to it between bouts, fighting with every class's skills in turn, and beating it adds a quarter to the
     purse); every one of the eight beaten in a final, across runs; the final won at Tier 5; and all five bouts won
@@ -552,8 +554,8 @@ adding the next Venture is mostly data.
   - **Signatures.** At Tier 4 and 5 the final champion gains a signature after our mythics and uniques: the
     Champion throws ten spheres at once (Tenfold Fury), the Assassin Cross's Soul Destroyer strikes twice (Last
     Rite), and each of the others gets one of its own.
-  - **Builds.** The first: the map, the run, the eight champions, the chest and the nine uniques, so no account's
-    first-clear unique is missed. The second: the stars, the secret, the signatures and mastery.
+  - **Builds.** The first (live 2026-12-14): the map, the run, the eight champions, the chest and the nine uniques,
+    so no account's first-clear unique is missed. The second: the stars, the secret, the signatures and mastery.
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.
 

@@ -21400,6 +21400,239 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61480
+    AegisName: Caddocs_Pennant
+    Name: Caddoc's Pennant
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,6; bonus bAtkRate,10; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"LK_SPIRALPIERCE",40;
+      bonus2 bSkillDelay,"LK_SPIRALPIERCE",-1000;
+      autobonus3 "{}",1000,1,"LK_SPIRALPIERCE","{ callfunc \"F_UniqueEvent\",61480; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61481
+    AegisName: Ysoldes_Aegis
+    Name: Ysolde's Aegis
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 6
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus bMdef,5;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSkillAtk,"CR_GRANDCROSS",40;
+      bonus2 bCastrate,"CR_GRANDCROSS",-50;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus3 "{}",1000,1,"CR_GRANDCROSS","{ callfunc \"F_UniqueEvent\",61481; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61482
+    AegisName: Orrins_Stormglass
+    Name: Orrin's Stormglass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,6; bonus bMatkRate,12;
+      bonus bCastrate,-10;
+      bonus2 bSkillAtk,"WZ_STORMGUST",25; bonus2 bSkillAtk,"WZ_METEOR",25;
+      bonus2 bCastrate,"WZ_STORMGUST",-20; bonus2 bCastrate,"WZ_METEOR",-20;
+      autobonus3 "{}",1000,1,"WZ_METEOR","{ callfunc \"F_UniqueEvent\",61482; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61483
+    AegisName: Farshots_Quiver
+    Name: Farshot's Quiver
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6; bonus bAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",40;
+      autobonus3 "{}",1000,1,"SN_SHARPSHOOTING","{ callfunc \"F_UniqueEvent\",61483; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61484
+    AegisName: Vespers_Shroud
+    Name: Vesper's Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6; bonus bCritical,10; bonus bAtkRate,10;
+      bonus bCritAtkRate,15;
+      bonus2 bSkillAtk,"AS_SONICBLOW",40;
+      bonus2 bSkillDelay,"AS_SONICBLOW",-1000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61485
+    AegisName: Agathes_Rosary
+    Name: Agathe's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,6; bonus bMatkRate,10; bonus bMaxSPrate,10;
+      bonus2 bSkillAtk,"PR_MAGNUS",40;
+      bonus2 bCastrate,"PR_MAGNUS",-30;
+      bonus bHealPower,15;
+      autobonus3 "{}",1000,1,"AL_HEAL","{ callfunc \"F_UniqueEvent\",61485; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61486
+    AegisName: Kais_Wraps
+    Name: Kai's Wraps
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,6; bonus bAtkRate,12;
+      bonus bMaxSPrate,15;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",25;
+      bonus2 bSkillAtk,"MO_CHAINCOMBO",40; bonus2 bSkillAtk,"MO_COMBOFINISH",40;
+      autobonus3 "{}",1000,1,"MO_EXTREMITYFIST","{ callfunc \"F_UniqueEvent\",61486; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61487
+    AegisName: Sabines_Satchel
+    Name: Sabine's Satchel
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",40;
+      bonus2 bCastrate,"CR_ACIDDEMONSTRATION",-30;
+      autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61487; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61470
     AegisName: Poring_Kings_Crown
     Name: Poring King's Crown
@@ -21521,6 +21754,33 @@ Body:
       bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
       bonus2 bSubRace,RC_Dragon,15;
       bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61488
+    AegisName: Champions_Laurel
+    Name: Champion's Laurel
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -56222,6 +56482,500 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684801
+    AegisName: Caddocs_Pennant_S1
+    Original: Caddocs_Pennant
+    Name: Caddoc's Pennant
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,6; bonus bAtkRate,10; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"LK_SPIRALPIERCE",40;
+      bonus2 bSkillDelay,"LK_SPIRALPIERCE",-1000;
+      autobonus3 "{}",1000,1,"LK_SPIRALPIERCE","{ callfunc \"F_UniqueEvent\",61480; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684802
+    AegisName: Caddocs_Pennant_S2
+    Original: Caddocs_Pennant
+    Name: Caddoc's Pennant
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,6; bonus bAtkRate,10; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"LK_SPIRALPIERCE",40;
+      bonus2 bSkillDelay,"LK_SPIRALPIERCE",-1000;
+      autobonus3 "{}",1000,1,"LK_SPIRALPIERCE","{ callfunc \"F_UniqueEvent\",61480; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684812
+    AegisName: Ysoldes_Aegis_S2
+    Original: Ysoldes_Aegis
+    Name: Ysolde's Aegis
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus bMdef,5;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSkillAtk,"CR_GRANDCROSS",40;
+      bonus2 bCastrate,"CR_GRANDCROSS",-50;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus3 "{}",1000,1,"CR_GRANDCROSS","{ callfunc \"F_UniqueEvent\",61481; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684813
+    AegisName: Ysoldes_Aegis_S3
+    Original: Ysoldes_Aegis
+    Name: Ysolde's Aegis
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus bMdef,5;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSkillAtk,"CR_GRANDCROSS",40;
+      bonus2 bCastrate,"CR_GRANDCROSS",-50;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus3 "{}",1000,1,"CR_GRANDCROSS","{ callfunc \"F_UniqueEvent\",61481; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684821
+    AegisName: Orrins_Stormglass_S1
+    Original: Orrins_Stormglass
+    Name: Orrin's Stormglass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,6; bonus bMatkRate,12;
+      bonus bCastrate,-10;
+      bonus2 bSkillAtk,"WZ_STORMGUST",25; bonus2 bSkillAtk,"WZ_METEOR",25;
+      bonus2 bCastrate,"WZ_STORMGUST",-20; bonus2 bCastrate,"WZ_METEOR",-20;
+      autobonus3 "{}",1000,1,"WZ_METEOR","{ callfunc \"F_UniqueEvent\",61482; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684822
+    AegisName: Orrins_Stormglass_S2
+    Original: Orrins_Stormglass
+    Name: Orrin's Stormglass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,6; bonus bMatkRate,12;
+      bonus bCastrate,-10;
+      bonus2 bSkillAtk,"WZ_STORMGUST",25; bonus2 bSkillAtk,"WZ_METEOR",25;
+      bonus2 bCastrate,"WZ_STORMGUST",-20; bonus2 bCastrate,"WZ_METEOR",-20;
+      autobonus3 "{}",1000,1,"WZ_METEOR","{ callfunc \"F_UniqueEvent\",61482; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684831
+    AegisName: Farshots_Quiver_S1
+    Original: Farshots_Quiver
+    Name: Farshot's Quiver
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6; bonus bAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",40;
+      autobonus3 "{}",1000,1,"SN_SHARPSHOOTING","{ callfunc \"F_UniqueEvent\",61483; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684832
+    AegisName: Farshots_Quiver_S2
+    Original: Farshots_Quiver
+    Name: Farshot's Quiver
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6; bonus bAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",40;
+      autobonus3 "{}",1000,1,"SN_SHARPSHOOTING","{ callfunc \"F_UniqueEvent\",61483; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684841
+    AegisName: Vespers_Shroud_S1
+    Original: Vespers_Shroud
+    Name: Vesper's Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6; bonus bCritical,10; bonus bAtkRate,10;
+      bonus bCritAtkRate,15;
+      bonus2 bSkillAtk,"AS_SONICBLOW",40;
+      bonus2 bSkillDelay,"AS_SONICBLOW",-1000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684842
+    AegisName: Vespers_Shroud_S2
+    Original: Vespers_Shroud
+    Name: Vesper's Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6; bonus bCritical,10; bonus bAtkRate,10;
+      bonus bCritAtkRate,15;
+      bonus2 bSkillAtk,"AS_SONICBLOW",40;
+      bonus2 bSkillDelay,"AS_SONICBLOW",-1000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684851
+    AegisName: Agathes_Rosary_S1
+    Original: Agathes_Rosary
+    Name: Agathe's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,6; bonus bMatkRate,10; bonus bMaxSPrate,10;
+      bonus2 bSkillAtk,"PR_MAGNUS",40;
+      bonus2 bCastrate,"PR_MAGNUS",-30;
+      bonus bHealPower,15;
+      autobonus3 "{}",1000,1,"AL_HEAL","{ callfunc \"F_UniqueEvent\",61485; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684852
+    AegisName: Agathes_Rosary_S2
+    Original: Agathes_Rosary
+    Name: Agathe's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,6; bonus bMatkRate,10; bonus bMaxSPrate,10;
+      bonus2 bSkillAtk,"PR_MAGNUS",40;
+      bonus2 bCastrate,"PR_MAGNUS",-30;
+      bonus bHealPower,15;
+      autobonus3 "{}",1000,1,"AL_HEAL","{ callfunc \"F_UniqueEvent\",61485; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684861
+    AegisName: Kais_Wraps_S1
+    Original: Kais_Wraps
+    Name: Kai's Wraps
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,6; bonus bAtkRate,12;
+      bonus bMaxSPrate,15;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",25;
+      bonus2 bSkillAtk,"MO_CHAINCOMBO",40; bonus2 bSkillAtk,"MO_COMBOFINISH",40;
+      autobonus3 "{}",1000,1,"MO_EXTREMITYFIST","{ callfunc \"F_UniqueEvent\",61486; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684862
+    AegisName: Kais_Wraps_S2
+    Original: Kais_Wraps
+    Name: Kai's Wraps
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,6; bonus bAtkRate,12;
+      bonus bMaxSPrate,15;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",25;
+      bonus2 bSkillAtk,"MO_CHAINCOMBO",40; bonus2 bSkillAtk,"MO_COMBOFINISH",40;
+      autobonus3 "{}",1000,1,"MO_EXTREMITYFIST","{ callfunc \"F_UniqueEvent\",61486; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684872
+    AegisName: Sabines_Satchel_S2
+    Original: Sabines_Satchel
+    Name: Sabine's Satchel
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",40;
+      bonus2 bCastrate,"CR_ACIDDEMONSTRATION",-30;
+      autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61487; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684873
+    AegisName: Sabines_Satchel_S3
+    Original: Sabines_Satchel
+    Name: Sabine's Satchel
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",40;
+      bonus2 bCastrate,"CR_ACIDDEMONSTRATION",-30;
+      autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61487; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 684701
     AegisName: Poring_Kings_Crown_S1
     Original: Poring_Kings_Crown
@@ -56443,6 +57197,64 @@ Body:
       bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
       bonus2 bSubRace,RC_Dragon,15;
       bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684881
+    AegisName: Champions_Laurel_S1
+    Original: Champions_Laurel
+    Name: Champion's Laurel
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684882
+    AegisName: Champions_Laurel_S2
+    Original: Champions_Laurel
+    Name: Champion's Laurel
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -90453,6 +91265,516 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614801
+    AegisName: Caddocs_Pennant_S1_Old
+    AliasName: Caddocs_Pennant_S1
+    Original: Caddocs_Pennant
+    Name: Caddoc's Pennant
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,6; bonus bAtkRate,10; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"LK_SPIRALPIERCE",40;
+      bonus2 bSkillDelay,"LK_SPIRALPIERCE",-1000;
+      autobonus3 "{}",1000,1,"LK_SPIRALPIERCE","{ callfunc \"F_UniqueEvent\",61480; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614802
+    AegisName: Caddocs_Pennant_S2_Old
+    AliasName: Caddocs_Pennant_S2
+    Original: Caddocs_Pennant
+    Name: Caddoc's Pennant
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,6; bonus bAtkRate,10; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"LK_SPIRALPIERCE",40;
+      bonus2 bSkillDelay,"LK_SPIRALPIERCE",-1000;
+      autobonus3 "{}",1000,1,"LK_SPIRALPIERCE","{ callfunc \"F_UniqueEvent\",61480; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614812
+    AegisName: Ysoldes_Aegis_S2_Old
+    AliasName: Ysoldes_Aegis_S2
+    Original: Ysoldes_Aegis
+    Name: Ysolde's Aegis
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus bMdef,5;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSkillAtk,"CR_GRANDCROSS",40;
+      bonus2 bCastrate,"CR_GRANDCROSS",-50;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus3 "{}",1000,1,"CR_GRANDCROSS","{ callfunc \"F_UniqueEvent\",61481; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614813
+    AegisName: Ysoldes_Aegis_S3_Old
+    AliasName: Ysoldes_Aegis_S3
+    Original: Ysoldes_Aegis
+    Name: Ysolde's Aegis
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 4
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,20;
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus2 bSubEle,Ele_Dark,20;
+      bonus2 bSubEle,Ele_Undead,20;
+      bonus bMdef,5;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSkillAtk,"CR_GRANDCROSS",40;
+      bonus2 bCastrate,"CR_GRANDCROSS",-50;
+      bonus bShortWeaponDamageReturn,10;
+      autobonus3 "{}",1000,1,"CR_GRANDCROSS","{ callfunc \"F_UniqueEvent\",61481; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614821
+    AegisName: Orrins_Stormglass_S1_Old
+    AliasName: Orrins_Stormglass_S1
+    Original: Orrins_Stormglass
+    Name: Orrin's Stormglass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,6; bonus bMatkRate,12;
+      bonus bCastrate,-10;
+      bonus2 bSkillAtk,"WZ_STORMGUST",25; bonus2 bSkillAtk,"WZ_METEOR",25;
+      bonus2 bCastrate,"WZ_STORMGUST",-20; bonus2 bCastrate,"WZ_METEOR",-20;
+      autobonus3 "{}",1000,1,"WZ_METEOR","{ callfunc \"F_UniqueEvent\",61482; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614822
+    AegisName: Orrins_Stormglass_S2_Old
+    AliasName: Orrins_Stormglass_S2
+    Original: Orrins_Stormglass
+    Name: Orrin's Stormglass
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,6; bonus bMatkRate,12;
+      bonus bCastrate,-10;
+      bonus2 bSkillAtk,"WZ_STORMGUST",25; bonus2 bSkillAtk,"WZ_METEOR",25;
+      bonus2 bCastrate,"WZ_STORMGUST",-20; bonus2 bCastrate,"WZ_METEOR",-20;
+      autobonus3 "{}",1000,1,"WZ_METEOR","{ callfunc \"F_UniqueEvent\",61482; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614831
+    AegisName: Farshots_Quiver_S1_Old
+    AliasName: Farshots_Quiver_S1
+    Original: Farshots_Quiver
+    Name: Farshot's Quiver
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6; bonus bAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",40;
+      autobonus3 "{}",1000,1,"SN_SHARPSHOOTING","{ callfunc \"F_UniqueEvent\",61483; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614832
+    AegisName: Farshots_Quiver_S2_Old
+    AliasName: Farshots_Quiver_S2
+    Original: Farshots_Quiver
+    Name: Farshot's Quiver
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,6; bonus bAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",40;
+      autobonus3 "{}",1000,1,"SN_SHARPSHOOTING","{ callfunc \"F_UniqueEvent\",61483; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614841
+    AegisName: Vespers_Shroud_S1_Old
+    AliasName: Vespers_Shroud_S1
+    Original: Vespers_Shroud
+    Name: Vesper's Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6; bonus bCritical,10; bonus bAtkRate,10;
+      bonus bCritAtkRate,15;
+      bonus2 bSkillAtk,"AS_SONICBLOW",40;
+      bonus2 bSkillDelay,"AS_SONICBLOW",-1000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614842
+    AegisName: Vespers_Shroud_S2_Old
+    AliasName: Vespers_Shroud_S2
+    Original: Vespers_Shroud
+    Name: Vesper's Shroud
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 4
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,6; bonus bCritical,10; bonus bAtkRate,10;
+      bonus bCritAtkRate,15;
+      bonus2 bSkillAtk,"AS_SONICBLOW",40;
+      bonus2 bSkillDelay,"AS_SONICBLOW",-1000;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614851
+    AegisName: Agathes_Rosary_S1_Old
+    AliasName: Agathes_Rosary_S1
+    Original: Agathes_Rosary
+    Name: Agathe's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,6; bonus bMatkRate,10; bonus bMaxSPrate,10;
+      bonus2 bSkillAtk,"PR_MAGNUS",40;
+      bonus2 bCastrate,"PR_MAGNUS",-30;
+      bonus bHealPower,15;
+      autobonus3 "{}",1000,1,"AL_HEAL","{ callfunc \"F_UniqueEvent\",61485; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614852
+    AegisName: Agathes_Rosary_S2_Old
+    AliasName: Agathes_Rosary_S2
+    Original: Agathes_Rosary
+    Name: Agathe's Rosary
+    Type: Armor
+    Buy: 15000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bLuk,2;
+      bonus bInt,6; bonus bMatkRate,10; bonus bMaxSPrate,10;
+      bonus2 bSkillAtk,"PR_MAGNUS",40;
+      bonus2 bCastrate,"PR_MAGNUS",-30;
+      bonus bHealPower,15;
+      autobonus3 "{}",1000,1,"AL_HEAL","{ callfunc \"F_UniqueEvent\",61485; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614861
+    AegisName: Kais_Wraps_S1_Old
+    AliasName: Kais_Wraps_S1
+    Original: Kais_Wraps
+    Name: Kai's Wraps
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,6; bonus bAtkRate,12;
+      bonus bMaxSPrate,15;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",25;
+      bonus2 bSkillAtk,"MO_CHAINCOMBO",40; bonus2 bSkillAtk,"MO_COMBOFINISH",40;
+      autobonus3 "{}",1000,1,"MO_EXTREMITYFIST","{ callfunc \"F_UniqueEvent\",61486; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614862
+    AegisName: Kais_Wraps_S2_Old
+    AliasName: Kais_Wraps_S2
+    Original: Kais_Wraps
+    Name: Kai's Wraps
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2;
+      bonus bStr,6; bonus bAtkRate,12;
+      bonus bMaxSPrate,15;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",25;
+      bonus2 bSkillAtk,"MO_CHAINCOMBO",40; bonus2 bSkillAtk,"MO_COMBOFINISH",40;
+      autobonus3 "{}",1000,1,"MO_EXTREMITYFIST","{ callfunc \"F_UniqueEvent\",61486; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614872
+    AegisName: Sabines_Satchel_S2_Old
+    AliasName: Sabines_Satchel_S2
+    Original: Sabines_Satchel
+    Name: Sabine's Satchel
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",40;
+      bonus2 bCastrate,"CR_ACIDDEMONSTRATION",-30;
+      autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61487; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614873
+    AegisName: Sabines_Satchel_S3_Old
+    AliasName: Sabines_Satchel_S3
+    Original: Sabines_Satchel
+    Name: Sabine's Satchel
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 10
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      Swordman: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,10;
+      bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",40;
+      bonus2 bCastrate,"CR_ACIDDEMONSTRATION",-30;
+      autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION","{ callfunc \"F_UniqueEvent\",61487; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 614701
     AegisName: Poring_Kings_Crown_S1_Old
     AliasName: Poring_Kings_Crown_S1
@@ -90681,6 +92003,66 @@ Body:
       bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
       bonus2 bSubRace,RC_Dragon,15;
       bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614881
+    AegisName: Champions_Laurel_S1_Old
+    AliasName: Champions_Laurel_S1
+    Original: Champions_Laurel
+    Name: Champion's Laurel
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614882
+    AegisName: Champions_Laurel_S2_Old
+    AliasName: Champions_Laurel_S2
+    Original: Champions_Laurel
+    Name: Champion's Laurel
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 19
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
+      bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

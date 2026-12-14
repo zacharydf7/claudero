@@ -3461,9 +3461,101 @@ for (.@i = 0; .@i < .@n; .@i++)
         ("In the Dragon's Hoard, treasure opens in 1 second instead of 3", None),
     ], [(4, 12, 24), (22, 30, 60), (1, 900, 1800)],
         kill='if (rand(100) < 20)\n\tuniquecast "AL_INCAGI", 10, getcharid(3);', exclusive=True),
+    # The Tournament of Champions (npc/custom/ventures.txt): each champion, fought in the final, drops its own, built
+    # around the skill it fights with.
+    Unique(61480, "Caddoc's Pennant", 2505, 99, ['LK_SPIRALPIERCE'],
+           'Sir Caddoc never lowered it, not once in forty bouts.', [
+        ('STR +6, ATK +10%, Max HP +10%', 'bonus bStr,6; bonus bAtkRate,10; bonus bMaxHPrate,10;'),
+        ('Spiral Pierce damage +40%', 'bonus2 bSkillAtk,"LK_SPIRALPIERCE",40;'),
+        ('Spiral Pierce after-cast delay -1 second', 'bonus2 bSkillDelay,"LK_SPIRALPIERCE",-1000;'),
+        ('Spiral Pierce also strikes up to 2 more monsters within 2 cells of its target',
+         'autobonus3 "{}",1000,1,"LK_SPIRALPIERCE",EVENT;'),
+    ], [(3, 12, 24), (13, 11, 22), (1, 900, 1800)],
+        event=area('LK_SPIRALPIERCE', lv('LK_SPIRALPIERCE'), 2, 2), exclusive=True),
+    Unique(61481, "Ysolde's Aegis", 2115, 99, ['CR_GRANDCROSS', 'CR_REFLECTSHIELD'],
+           'Struck a thousand times, and it shines brighter for each.', [
+        ('VIT +4, Max HP +12%', 'bonus bVit,4; bonus bMaxHPrate,12;'),
+        ('Grand Cross damage +40%', 'bonus2 bSkillAtk,"CR_GRANDCROSS",40;'),
+        ('Grand Cross cast time -50%', 'bonus2 bCastrate,"CR_GRANDCROSS",-50;'),
+        ('Reflects 10% of melee damage taken', 'bonus bShortWeaponDamageReturn,10;'),
+        ('Grand Cross restores 3% of your Max HP', 'autobonus3 "{}",1000,1,"CR_GRANDCROSS",EVENT;'),
+    ], [(5, 12, 24), (20, 10, 16), (21, 10, 16)],
+        event='percentheal 3, 0;', exclusive=True),
+    Unique(61482, "Orrin's Stormglass", 2603, 99, ['WZ_STORMGUST', 'WZ_METEOR'],
+           'A storm in a bottle, and the bottle is cracked.', [
+        ('INT +6, MATK +12%', 'bonus bInt,6; bonus bMatkRate,12;'),
+        ('Cast time -10%', 'bonus bCastrate,-10;'),
+        ('Storm Gust and Meteor Storm damage +25%',
+         'bonus2 bSkillAtk,"WZ_STORMGUST",25; bonus2 bSkillAtk,"WZ_METEOR",25;'),
+        ('Storm Gust and Meteor Storm cast time -20%',
+         'bonus2 bCastrate,"WZ_STORMGUST",-20; bonus2 bCastrate,"WZ_METEOR",-20;'),
+        ('Meteor Storm also casts Lord of Vermilion Lv 5 where it lands (once every 5 seconds)',
+         'autobonus3 "{}",1000,1,"WZ_METEOR",EVENT;'),
+    ], [(6, 12, 24), (14, 11, 22), (10, 13, 26)],
+        event='''if (@stormglass > gettimetick(0))
+	break;
+@stormglass = gettimetick(0) + 5000;
+uniquecastpos "WZ_VERMILION", 5, @skillx, @skilly;''', exclusive=True),
+    Unique(61483, "Farshot's Quiver", 2501, 99, ['SN_SHARPSHOOTING'],
+           'Wren never missed. Sometimes she hit something else first.', [
+        ('DEX +6, ATK +10%', 'bonus bDex,6; bonus bAtkRate,10;'),
+        ('Ranged physical damage +10%', 'bonus bLongAtkRate,10;'),
+        ('Focused Arrow Strike damage +40%', 'bonus2 bSkillAtk,"SN_SHARPSHOOTING",40;'),
+        ('Focused Arrow Strike has a 25% chance to strike its target again at once',
+         'autobonus3 "{}",1000,1,"SN_SHARPSHOOTING",EVENT;'),
+    ], [(7, 12, 24), (166, 13, 26), (4, 12, 24)],
+        event='''if (rand(100) < 25)
+	uniquecast "SN_SHARPSHOOTING", %s, @skilltarget;''' % lv('SN_SHARPSHOOTING'), exclusive=True),
+    Unique(61484, "Vesper's Shroud", 2503, 99, ['AS_SONICBLOW', 'AS_CLOAKING'],
+           'Nobody saw Vesper walk into the ring. Nobody saw him leave.', [
+        ('AGI +6, Critical +10, ATK +10%', 'bonus bAgi,6; bonus bCritical,10; bonus bAtkRate,10;'),
+        ('Critical damage +15%', 'bonus bCritAtkRate,15;'),
+        ('Sonic Blow damage +40%', 'bonus2 bSkillAtk,"AS_SONICBLOW",40;'),
+        ('Sonic Blow after-cast delay -1 second', 'bonus2 bSkillDelay,"AS_SONICBLOW",-1000;'),
+        ('Kills have a 20% chance to fade into the crowd, casting Cloaking Lv 10 on you', None),
+    ], [(4, 12, 24), (164, 35, 70), (22, 30, 60)],
+        kill='if (rand(100) < 20)\n\tuniquecast "AS_CLOAKING", 10, getcharid(3);', exclusive=True),
+    Unique(61485, "Agathe's Rosary", 2608, 99, ['PR_MAGNUS', 'AL_HEAL'],
+           "Mother Agathe counted her prayers on it, and her opponents' falls.", [
+        ('INT +6, MATK +10%, Max SP +10%', 'bonus bInt,6; bonus bMatkRate,10; bonus bMaxSPrate,10;'),
+        ('Magnus Exorcismus damage +40%', 'bonus2 bSkillAtk,"PR_MAGNUS",40;'),
+        ('Magnus Exorcismus cast time -30%', 'bonus2 bCastrate,"PR_MAGNUS",-30;'),
+        ('Healing skills +15%', 'bonus bHealPower,15;'),
+        ('Heal on yourself also casts Kyrie Eleison Lv 10 on you (once every 10 seconds)',
+         'autobonus3 "{}",1000,1,"AL_HEAL",EVENT;'),
+    ], [(6, 12, 24), (168, 22, 44), (12, 55, 110)],
+        event='''if (@skilltarget != getcharid(3) || @rosary > gettimetick(0))
+	break;
+@rosary = gettimetick(0) + 10000;
+uniquecast "PR_KYRIE", 10, getcharid(3);''', exclusive=True),
+    Unique(61486, "Kai's Wraps", 2604, 99, ['MO_EXTREMITYFIST', 'MO_CHAINCOMBO', 'MO_COMBOFINISH'],
+           'Brother Kai wrapped his fists the same way before every bout, and lost only once.', [
+        ('STR +6, ATK +12%', 'bonus bStr,6; bonus bAtkRate,12;'),
+        ('Max SP +15%', 'bonus bMaxSPrate,15;'),
+        ('Asura Strike damage +25%', 'bonus2 bSkillAtk,"MO_EXTREMITYFIST",25;'),
+        ('Chain Combo and Combo Finish damage +40%',
+         'bonus2 bSkillAtk,"MO_CHAINCOMBO",40; bonus2 bSkillAtk,"MO_COMBOFINISH",40;'),
+        ('Asura Strike has a 20% chance to call back 5 spirit spheres',
+         'autobonus3 "{}",1000,1,"MO_EXTREMITYFIST",EVENT;'),
+    ], [(3, 12, 24), (16, 10, 15), (164, 35, 70)],
+        event='''if (rand(100) < 20)
+	addspiritball 5, 600000;''', exclusive=True),
+    Unique(61487, "Sabine's Satchel", 2322, 99, ['CR_ACIDDEMONSTRATION', 'AM_DEMONSTRATION'],
+           "Doctor Sabine's notes say there's nothing dangerous in it. It ticks.", [
+        ('VIT +4, INT +4, Max HP +10%', 'bonus bVit,4; bonus bInt,4; bonus bMaxHPrate,10;'),
+        ('Acid Demonstration damage +40%', 'bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",40;'),
+        ('Acid Demonstration cast time -30%', 'bonus2 bCastrate,"CR_ACIDDEMONSTRATION",-30;'),
+        ('Acid Demonstration leaves a Bomb (Demonstration Lv 5) where it hits (once every 3 seconds)',
+         'autobonus3 "{}",1000,1,"CR_ACIDDEMONSTRATION",EVENT;'),
+    ], [(5, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        event='''if (@satchel > gettimetick(0))
+	break;
+@satchel = gettimetick(0) + 3000;
+uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
     # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
-    # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick, the Memory Eater's veil and the
-    # Shadow's heart. Every Labyrinth and Hoard run is at a tier, so their bosses can leave theirs in any run.
+    # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick, the Memory Eater's veil, the Shadow's
+    # heart and the Champion's Laurel. Every Labyrinth, Hoard and Tournament run is at a tier, so their bosses can
+    # leave theirs in any run.
     Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
         ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
         ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
@@ -3502,6 +3594,14 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;'),
     ], [(9, 12, 24), (13, 11, 22), (14, 11, 22)],
         kill='callfunc "F_UniqueCharge", 61479, 10, 20, "Hoard";', exclusive=True),
+    Unique(61488, "Champion's Laurel", 2234, 99, [], 'Woven for the last champion standing, and rewoven often.', [
+        ('All stats +3, Max HP +8%, Max SP +8%', 'bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;'),
+        ('Damage against Demi-Human monsters +12%',
+         'bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;'),
+        ('Kills rouse the crowd: damage against all monsters +2% for 20 seconds, stacking up to 10 times',
+         'bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;'),
+    ], [(9, 12, 24), (13, 11, 22), (14, 11, 22)],
+        kill='callfunc "F_UniqueCharge", 61488, 10, 20, "Crowd";', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

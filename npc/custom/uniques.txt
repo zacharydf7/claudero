@@ -607,6 +607,11 @@ OnNPCKillEvent:
 		if (rand(100) < 20)
 			uniquecast "AL_INCAGI", 10, getcharid(3);
 	}
+	// Vesper's Shroud
+	if (isequipped(61484)) {
+		if (rand(100) < 20)
+			uniquecast "AS_CLOAKING", 10, getcharid(3);
+	}
 	// Poring King's Crown
 	if (isequipped(61470)) {
 		callfunc "F_UniqueCharge", 61470, 10, 20, "Feast";
@@ -623,6 +628,10 @@ OnNPCKillEvent:
 	// Nidhoggur's Hoardheart
 	if (isequipped(61479)) {
 		callfunc "F_UniqueCharge", 61479, 10, 20, "Hoard";
+	}
+	// Champion's Laurel
+	if (isequipped(61488)) {
+		callfunc "F_UniqueCharge", 61488, 10, 20, "Crowd";
 	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
@@ -893,7 +902,7 @@ OnWraithBlink:
 
 OnInit:
 	// The Labyrinth's Favors (labyrinth.txt) use 9105, 9108, 9110 and 9118, which aren't items.
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 61475, 61479, 9105, 9108, 9110, 9118;
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 61475, 61479, 61488, 9105, 9108, 9110, 9118;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 5 10 22 10 20 1 150 300";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 5 10";
@@ -1354,10 +1363,19 @@ OnInit:
 	.Rolls$[61476] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61477] = "13 11 22 14 11 22 24 11 22";
 	.Rolls$[61478] = "4 12 24 22 30 60 1 900 1800";
+	.Rolls$[61480] = "3 12 24 13 11 22 1 900 1800";
+	.Rolls$[61481] = "5 12 24 20 10 16 21 10 16";
+	.Rolls$[61482] = "6 12 24 14 11 22 10 13 26";
+	.Rolls$[61483] = "7 12 24 166 13 26 4 12 24";
+	.Rolls$[61484] = "4 12 24 164 35 70 22 30 60";
+	.Rolls$[61485] = "6 12 24 168 22 44 12 55 110";
+	.Rolls$[61486] = "3 12 24 16 10 15 164 35 70";
+	.Rolls$[61487] = "5 12 24 6 12 24 1 900 1800";
 	.Rolls$[61470] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61471] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61475] = "9 12 24 22 30 60 21 10 16";
 	.Rolls$[61479] = "9 12 24 13 11 22 14 11 22";
+	.Rolls$[61488] = "9 12 24 13 11 22 14 11 22";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -2058,6 +2076,53 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		callfunc "F_UniqueSummon", "@kinglets", 2, 31432, 15000;
+		break;
+	case 61480:	// Caddoc's Pennant
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueAreaCast", "LK_SPIRALPIERCE", max(1, getskilllv("LK_SPIRALPIERCE")),
+			@skillx, @skilly, 2, 2, @skilltarget;
+		break;
+	case 61481:	// Ysolde's Aegis
+		if (@uniquecast)
+			break;
+		percentheal 3, 0;
+		break;
+	case 61482:	// Orrin's Stormglass
+		if (@uniquecast)
+			break;
+		if (@stormglass > gettimetick(0))
+			break;
+		@stormglass = gettimetick(0) + 5000;
+		uniquecastpos "WZ_VERMILION", 5, @skillx, @skilly;
+		break;
+	case 61483:	// Farshot's Quiver
+		if (@uniquecast)
+			break;
+		if (rand(100) < 25)
+			uniquecast "SN_SHARPSHOOTING", max(1, getskilllv("SN_SHARPSHOOTING")), @skilltarget;
+		break;
+	case 61485:	// Agathe's Rosary
+		if (@uniquecast)
+			break;
+		if (@skilltarget != getcharid(3) || @rosary > gettimetick(0))
+			break;
+		@rosary = gettimetick(0) + 10000;
+		uniquecast "PR_KYRIE", 10, getcharid(3);
+		break;
+	case 61486:	// Kai's Wraps
+		if (@uniquecast)
+			break;
+		if (rand(100) < 20)
+			addspiritball 5, 600000;
+		break;
+	case 61487:	// Sabine's Satchel
+		if (@uniquecast)
+			break;
+		if (@satchel > gettimetick(0))
+			break;
+		@satchel = gettimetick(0) + 3000;
+		uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

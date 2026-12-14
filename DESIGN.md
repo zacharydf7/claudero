@@ -534,6 +534,16 @@ to the next, so a new player always knows where to go and never has to look up a
   Shadow drops Hoardscale Mail, the Wyrmfire Ring and the Shadowwing Mantle and sometimes leaves Nidhoggur's
   Hoardheart. Its secret is a Dragon Egg in the far west tunnels, whose hatchling's nest adds a quarter to the take's
   zeny, and its five stars give the title Hoardbreaker, the Shadow's statue and the Costume Gold Dragon Helm.
+  The fifth is the Tournament of Champions (npc/custom/ventures.txt), opened by the Tournament Herald beside the
+  Hoard Seeker at a Waystone tier from 1 to 5, in a copy of the Geffen Magic Tournament's ring. Eight champions, one
+  per class (Lord Knight, Paladin, High Wizard, Sniper, Assassin Cross, High Priest, Champion and Creator), each with
+  its class's skills; a run is five bouts of 3 minutes, each against one of two champions the party hasn't faced,
+  picked by the leader at the guide, with a quarter more HP for each bout won. Running out of time ends the run with
+  the purse for the bouts won (zeny, Growth and Ascension Shards and Shard Dust, and for the final gear, a Gold Key,
+  Radiant and Socket Shards and a Waystone). The final champion drops its class's unique (Caddoc's Pennant, Ysolde's
+  Aegis, Orrin's Stormglass, Farshot's Quiver, Vesper's Shroud, Agathe's Rosary, Kai's Wraps or Sabine's Satchel),
+  which an account's first clear also gives (one of the eight if time runs out first), and sometimes leaves the
+  Champion's Laurel.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

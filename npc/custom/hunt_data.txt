@@ -100,10 +100,11 @@ OnInit:
 		61431, 61432, 61433, 61434, 61435, 61436, 61437, 61438, 61439, 61440, 61441, 61442, 61443, 61444,
 		61445, 61446, 61447, 61448, 61449, 61450, 61451, 61452, 61453, 61454, 61455, 61456, 61457, 61458,
 		61459, 61460, 61461, 61462, 61463, 61464, 61465, 61466, 61467, 61468, 61469, 61470, 61471, 61472,
-		61473, 61474, 61475, 61476, 61477, 61478, 61479, 62001, 62002, 62003, 62004, 62005, 62006, 62007,
-		62008, 62009, 62010, 62011, 62012, 62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021,
-		62022, 62023, 62024, 62025, 62026, 62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035,
-		62036, 62037, 62038, 62039, 62040, 62041, 62042, 62043, 62044, 62045, 62046;
+		61473, 61474, 61475, 61476, 61477, 61478, 61479, 61480, 61481, 61482, 61483, 61484, 61485, 61486,
+		61487, 61488, 62001, 62002, 62003, 62004, 62005, 62006, 62007, 62008, 62009, 62010, 62011, 62012,
+		62013, 62014, 62015, 62016, 62017, 62018, 62019, 62020, 62021, 62022, 62023, 62024, 62025, 62026,
+		62027, 62028, 62029, 62030, 62031, 62032, 62033, 62034, 62035, 62036, 62037, 62038, 62039, 62040,
+		62041, 62042, 62043, 62044, 62045, 62046;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -1400,6 +1401,15 @@ OnInit:
 		"Wyrmfire Ring",
 		"Shadowwing Mantle",
 		"Nidhoggur's Hoardheart",
+		"Caddoc's Pennant",
+		"Ysolde's Aegis",
+		"Orrin's Stormglass",
+		"Farshot's Quiver",
+		"Vesper's Shroud",
+		"Agathe's Rosary",
+		"Kai's Wraps",
+		"Sabine's Satchel",
+		"Champion's Laurel",
 		"Wanderer's Hat",
 		"Wanderer's Hood",
 		"Wanderer's Shoes",
@@ -5744,6 +5754,33 @@ OnInit:
 	setarray $@Hunt_61479$,
 		"Tier 4 Legendary unique",
 		"Nidhoggur's Shadow leaves it in the Dragon's Hoard: 1% of the time at Tier 1, up to 3% at Tier 5.";
+	setarray $@Hunt_61480$,
+		"Tier 4 Legendary unique",
+		"Sir Caddoc, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61481$,
+		"Tier 4 Legendary unique",
+		"Dame Ysolde, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61482$,
+		"Tier 4 Legendary unique",
+		"Magister Orrin, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61483$,
+		"Tier 4 Legendary unique",
+		"Wren Farshot, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61484$,
+		"Tier 4 Legendary unique",
+		"Vesper, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61485$,
+		"Tier 4 Legendary unique",
+		"Mother Agathe, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61486$,
+		"Tier 4 Legendary unique",
+		"Brother Kai, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61487$,
+		"Tier 4 Legendary unique",
+		"Doctor Sabine, 8%, in the Tournament of Champions.";
+	setarray $@Hunt_61488$,
+		"Tier 4 Legendary unique",
+		"Any champion beaten in the Tournament of Champions' final leaves it: 1% of the time at Tier 1, up to 3% at Tier 5.";
 	setarray $@Hunt_62001$,
 		"Tier 1 Wayfarer set piece",
 		"Any monster of level 1 to 40.",

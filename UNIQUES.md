@@ -43,7 +43,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Heal | Gospel of Embers, Mitre of Absolution, Pilgrim's Muffler, Rosary of Mercy |
+| Heal | Agathe's Rosary, Gospel of Embers, Mitre of Absolution, Pilgrim's Muffler, Rosary of Mercy |
 | Holy Light | Censer of the Faithful, Gospel of Embers, Mirror Buckler |
 | Blessing | Benediction Bell |
 | Increase AGI | Benediction Bell, Windrunner Tights |
@@ -88,13 +88,13 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Fire Pillar | Kindler Wand |
 | Sightrasher | Sunflare Hat |
-| Meteor Storm | Starlight Pendant |
+| Meteor Storm | Orrin's Stormglass, Starlight Pendant |
 | Jupitel Thunder | Thunderhead Crown |
 | Lord of Vermilion | Stormwhisper Charm, Thunderhead Crown |
 | Water Ball | Tidecaller's Staff |
 | Ice Wall | Rimeward Hood |
 | Frost Nova | Winterheart Amulet |
-| Storm Gust | Stormcaller |
+| Storm Gust | Orrin's Stormglass, Stormcaller |
 | Earth Spike | Tome of Quakes |
 | Heaven's Drive | Tome of Quakes |
 | Quagmire | Rootbound Greaves |
@@ -124,7 +124,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Lex Aeterna | Seal of Judgment |
 | Lex Divina | Cowl of the Silent Order |
 | Turn Undead | Exorcist's Staff |
-| Magnus Exorcismus | Gospel of Embers |
+| Magnus Exorcismus | Agathe's Rosary, Gospel of Embers |
 
 ## Blacksmith
 
@@ -139,8 +139,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Cloaking | Veil of the Unseen |
-| Sonic Blow | Nightfang, Ninefold Katar |
+| Cloaking | Veil of the Unseen, Vesper's Shroud |
+| Sonic Blow | Nightfang, Ninefold Katar, Vesper's Shroud |
 | Grimtooth | Ninefold Katar |
 | Venom Dust | Plaguebearer's Katar |
 | Venom Splasher | Plaguebearer's Katar |
@@ -151,9 +151,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Smite | Aegis of Echoes |
 | Shield Boomerang | Bulwark of Dawn |
-| Shield Reflect | Mirrorguard Buckler |
+| Shield Reflect | Mirrorguard Buckler, Ysolde's Aegis |
 | Holy Cross | Bulwark of Dawn |
-| Grand Cross | Martyr's Cross |
+| Grand Cross | Martyr's Cross, Ysolde's Aegis |
 | Spear Quicken | Zealot's Partizan |
 
 ## Sage
@@ -199,16 +199,16 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Occult Impaction | Stonefist |
 | Throw Spirit Sphere | Orbcaster's Ring |
-| Asura Strike | Asura's Grip |
-| Raging Quadruple Blow | Hundred-Palm Waghnak, Thousandfist Wraps |
-| Raging Thrust | Thousandfist Wraps |
+| Asura Strike | Asura's Grip, Kai's Wraps |
+| Raging Quadruple Blow | Hundred-Palm Waghnak, Kai's Wraps, Thousandfist Wraps |
+| Raging Thrust | Kai's Wraps, Thousandfist Wraps |
 | Summon Spirit Sphere | Orbcaster's Ring |
 
 ## Alchemist
 
 | Skill | Uniques |
 | --- | --- |
-| Bomb | Volatile Pestle |
+| Bomb | Sabine's Satchel, Volatile Pestle |
 | Acid Terror | Volatile Pestle |
 | Summon Flora | Greenthumb Axe |
 | Aid Potion | Greenthumb Axe |
@@ -229,7 +229,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Spiral Pierce | Wyrmspine Pike |
+| Spiral Pierce | Caddoc's Pennant, Wyrmspine Pike |
 | Frenzy | Oath of the Frenzied |
 | Aura Blade | Oath of the Frenzied |
 | Concentration | Oath of the Frenzied |
@@ -248,7 +248,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Focused Arrow Strike | Windpiercer |
+| Focused Arrow Strike | Farshot's Quiver, Windpiercer |
 | Falcon Assault | Talonmaster's Glove |
 
 ## High Priest
@@ -304,7 +304,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Acid Demonstration | Alembic Axe |
+| Acid Demonstration | Alembic Axe, Sabine's Satchel |
 
 ## Stalker
 

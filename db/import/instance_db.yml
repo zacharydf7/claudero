@@ -221,3 +221,11 @@ Body:
       Map: dra_hoard
       X: 200
       Y: 12
+  - Id: 134
+    Name: The Tournament of Champions
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: tou_ring
+      X: 96
+      Y: 48

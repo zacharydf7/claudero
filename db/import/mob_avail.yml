@@ -1104,3 +1104,133 @@ Body:
     Sprite: S_NYDHOG
   - Mob: VEN_HOARD_HATCHLING
     Sprite: DRACO
+  - Mob: VEN_TOUR_LORD_KNIGHT
+    Sprite: JOB_LORD_KNIGHT
+    Sex: Male
+    HairStyle: 2
+    HairColor: 3
+    ClothColor: 1
+    Weapon: Lance
+    HeadTop: Helm
+  - Mob: VEN_TOUR_LORD_KNIGHT_F
+    Sprite: JOB_LORD_KNIGHT
+    Sex: Male
+    HairStyle: 2
+    HairColor: 3
+    ClothColor: 1
+    Weapon: Lance
+    HeadTop: Helm
+  - Mob: VEN_TOUR_PALADIN
+    Sprite: JOB_PALADIN
+    Sex: Female
+    HairStyle: 4
+    HairColor: 1
+    ClothColor: 2
+    Weapon: Holy_Avenger
+    Shield: Valkyrja's_Shield
+    HeadTop: Coronet
+  - Mob: VEN_TOUR_PALADIN_F
+    Sprite: JOB_PALADIN
+    Sex: Female
+    HairStyle: 4
+    HairColor: 1
+    ClothColor: 2
+    Weapon: Holy_Avenger
+    Shield: Valkyrja's_Shield
+    HeadTop: Coronet
+  - Mob: VEN_TOUR_HIGH_WIZARD
+    Sprite: JOB_HIGH_WIZARD
+    Sex: Male
+    HairStyle: 5
+    HairColor: 6
+    ClothColor: 3
+    Weapon: Wizardy_Staff
+    HeadTop: Circlet
+  - Mob: VEN_TOUR_HIGH_WIZARD_F
+    Sprite: JOB_HIGH_WIZARD
+    Sex: Male
+    HairStyle: 5
+    HairColor: 6
+    ClothColor: 3
+    Weapon: Wizardy_Staff
+    HeadTop: Circlet
+  - Mob: VEN_TOUR_SNIPER
+    Sprite: JOB_SNIPER
+    Sex: Female
+    HairStyle: 7
+    HairColor: 2
+    ClothColor: 1
+    Weapon: Composite_Bow
+    HeadTop: Bandana
+    HeadMid: Sunglasses
+  - Mob: VEN_TOUR_SNIPER_F
+    Sprite: JOB_SNIPER
+    Sex: Female
+    HairStyle: 7
+    HairColor: 2
+    ClothColor: 1
+    Weapon: Composite_Bow
+    HeadTop: Bandana
+    HeadMid: Sunglasses
+  - Mob: VEN_TOUR_ASSASSIN
+    Sprite: JOB_ASSASSIN_CROSS
+    Sex: Male
+    HairStyle: 9
+    HairColor: 0
+    ClothColor: 4
+    Weapon: Jamadhar
+    HeadMid: Masquerade
+  - Mob: VEN_TOUR_ASSASSIN_F
+    Sprite: JOB_ASSASSIN_CROSS
+    Sex: Male
+    HairStyle: 9
+    HairColor: 0
+    ClothColor: 4
+    Weapon: Jamadhar
+    HeadMid: Masquerade
+  - Mob: VEN_TOUR_HIGH_PRIEST
+    Sprite: JOB_HIGH_PRIEST
+    Sex: Female
+    HairStyle: 3
+    HairColor: 5
+    ClothColor: 2
+    Weapon: Golden_Mace
+    HeadTop: Biretta
+  - Mob: VEN_TOUR_HIGH_PRIEST_F
+    Sprite: JOB_HIGH_PRIEST
+    Sex: Female
+    HairStyle: 3
+    HairColor: 5
+    ClothColor: 2
+    Weapon: Golden_Mace
+    HeadTop: Biretta
+  - Mob: VEN_TOUR_CHAMPION
+    Sprite: JOB_CHAMPION
+    Sex: Male
+    HairStyle: 1
+    HairColor: 4
+    ClothColor: 3
+    Weapon: Berserk
+  - Mob: VEN_TOUR_CHAMPION_F
+    Sprite: JOB_CHAMPION
+    Sex: Male
+    HairStyle: 1
+    HairColor: 4
+    ClothColor: 3
+    Weapon: Berserk
+  - Mob: VEN_TOUR_CREATOR
+    Sprite: JOB_CREATOR
+    Sex: Female
+    HairStyle: 6
+    HairColor: 7
+    ClothColor: 4
+    Weapon: Guillotine
+    HeadTop: Goggle
+  - Mob: VEN_TOUR_CREATOR_F
+    Sprite: JOB_CREATOR
+    Sex: Female
+    HairStyle: 6
+    HairColor: 7
+    ClothColor: 4
+    Weapon: Guillotine
+    HeadTop: Goggle

@@ -3954,4 +3954,8 @@ dra_hoard.rsw#2@nyd.rsw#
 dra_hoard.gat#2@nyd.gat#
 dra_hoard.gnd#2@nyd.gnd#
 유저인터페이스\map\dra_hoard.bmp#유저인터페이스\map\2@nyd.bmp#
+tou_ring.rsw#1@ge_st.rsw#
+tou_ring.gat#1@ge_st.gat#
+tou_ring.gnd#1@ge_st.gnd#
+유저인터페이스\map\tou_ring.bmp#유저인터페이스\map\1@ge_st.bmp#
 // --- End of custom maps ---

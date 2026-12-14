@@ -197,6 +197,11 @@ CLONES += [
     ("dra_hoard", "2@nyd", "The Dragon's Hoard", None),
 ]
 
+# The Tournament of Champions (npc/custom/ventures.txt), last for the same reason: the Geffen Magic Tournament's ring.
+CLONES += [
+    ("tou_ring", "1@ge_st", "The Tournament of Champions", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"
