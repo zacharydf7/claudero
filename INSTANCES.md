@@ -406,14 +406,13 @@ playable on its own.
 - Both with Empowered versions, and Venture stars.
 
 **Built so far:** the stage sequencer, scenes between stages, Story and Adventure, the Packs and Nests objectives,
-records (clears and best time per account) and the Poring King's Feast at its own levels (npc/custom/ventures.txt).
-It differs from section 10 for now: whoever begins can skip the story, there's no replay option or ending scene yet,
-and the first clear gives the Venture's gift (the Feast's Poring Egg) and one of its uniques, picked at random.
-Stars are in for every star but the Empowered one: the Feast's secret is the Apple Thief in a crate on the west
-road, its optional objective is smashing every clutch within three minutes, and its challenge is beating the King
-before he eats a kinglet. Each star gives 300 Legacy XP once; mastery's title, trophy and cosmetic wait for
-Empowered, since the fourth star needs it. Venture stars are kept apart from the maps' stars for now; they join
-the account's totals when the Atlas tree counts them.
+records (clears and best time per account) and the Poring King's Feast at its own levels (npc/custom/ventures.txt). It
+differs from section 10 for now: whoever begins can skip the story, there's no replay option or ending scene yet, and
+the first clear gives the Venture's gift (the Feast's Poring Egg) and one of its uniques, picked at random. All five
+stars are in: the Feast's secret is the Apple Thief in a crate on the west road, its optional objective is smashing
+every clutch within three minutes, and its challenge is beating the King before he eats a kinglet. Each star gives 300
+Legacy XP once; mastery's title, trophy and cosmetic come later. Venture stars are kept apart from the maps' stars for
+now; they join the account's totals when the Atlas tree counts them.
 
 The Forgotten Mines are in too (Normal), with the Defend, Choice and Extract objectives: Prospector Wyn in Lanternhold
 sends players down once the account has found the Burning Deep. Each of the five levels is a chamber of a copy of the
@@ -428,8 +427,20 @@ zeny grow with each level. Leaving before the bottom, or a collapse, still count
 stars: the secret is Old Brann's lamp in the west tunnels (every vein after it is worth one more), the optional
 objective is beating the Tyrant, and the challenge is beating him with no drill ever jammed. The Tyrant drops its three
 uniques, 8% each: Deepdelver's Lamp (a hat whose wearer digs in against knockback when hit), the Seamfinder Ring
-(attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike). The Empowered
-versions come next.
+(attacks cast Heaven's Drive) and the Cave-In Shroud (kills bring the ceiling down as Earth Spike).
+
+Both Ventures have their Empowered versions, in the Nightmare band only for now, since Waystones stop at Tier 5. A
+character who could open Waystones at the Star Atlas picks "Go in Empowered" at the entrance and a tier up to one past
+the account's best Waystone clear, as the Atlas sells them. The run's monsters are raised to the tier as a Waystone's
+are (F_WayScale), kills top up the party's experience the same way, and the chest is Act 5's with a Waystone's extras
+(finds, a Waystone back most of the time, Fortune charges, Paragon XP), but a clear doesn't raise the account's best
+Waystone tier, and the Venture's own uniques drop at their usual rate. In the Mines the chest's experience and zeny come
+a fifth for each level reached, and leaving early gives no Waystone back. A full Empowered clear earns the fourth star
+and keeps the account's best tier, the account's first one gives another of the Venture's uniques, and Empowered runs
+keep no best time. The Feast's twist: each kinglet carries an element and hurries back to the King faster. The Mines':
+the collapse meter rises by half again, and the Pit Foreman fights beside the Tyrant. Still to come: the Hell and
+Inferno bands, the chase uniques (the Poring King's crown, the Mine Tyrant's pick), Waystone modifiers at the entrance,
+and mastery's rewards.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

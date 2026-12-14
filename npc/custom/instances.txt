@@ -71,7 +71,7 @@ function	script	F_DeepOpen	{
 			close;
 		}
 		.@state = getinstancevar('State, .@id);
-		if (.@other$ != .@map$ && getinstancevar('WayTier, .@id) && !.@state) {
+		if (.@other$ != .@map$ && getinstancevar('WayTier, .@id) && !getinstancevar('Venture, .@id) && !.@state) {
 			mes "[" + getarg(2) + "]";
 			mes "You or your party have a Waystone open at the Star Atlas. Go in from there, or close it there first.";
 			close;
@@ -737,6 +737,10 @@ OnRunMobDead:
 		callfunc 'ObjFunc$, "dead";
 	end;
 
+// A monster spawned with this label and UMOB_KILLEVENT off gives no kill rewards: its kill runs this, and nothing else.
+OnNoReward:
+	end;
+
 OnObjective:
 	if ('State == 1)
 		callfunc 'ObjFunc$, "event";
@@ -908,10 +912,11 @@ OnInstanceInit:
 	// Room for the most the chest can give at once: the heaviest unique, two of the heaviest gear it could roll (a draw
 	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2). A
 	// charged share needs a third piece of gear (the cache, of the top tier) and room for its doubled draws and the
-	// cache's shards. A Venture's first clear on the account (ventures.txt) adds one of its uniques and its gift, and
-	// a Venture that pays a haul of its own ('Payout$) adds the haul.
+	// cache's shards. A Venture's first clear on the account (ventures.txt) adds one of its uniques and its gift, its
+	// first full Empowered clear another unique, and a Venture that pays a haul of its own ('Payout$) adds the haul.
 	.@m = 1 + 2 * .@fortune;
 	.@first = 'Venture && !getd("#Ven" + 'Venture + "Clears");
+	.@empfirst = 'Venture && 'WayTier && !'Partial && !getd("#Ven" + 'Venture + "Emp");
 	.@heavy = callfunc("F_SideGear", 0, true);
 	if (.@fortune) {
 		.@top = callfunc("F_SideGear", 0, true, 0, true);
@@ -920,8 +925,9 @@ OnInstanceInit:
 	}
 	setarray .@id, callfunc("F_QuestRoom", true), .@heavy, 'RewardPotion, 60006, 60001, 60002, 60003, 60004, 60005,
 		60007, 60008, 60186, .@lower, .@stone, 60056, 60022, 60023, 60024;
-	setarray .@amount, 1 + .@first, 2 + .@fortune, ('Tier <= 2) ? 12 : 1, 40, 20 * .@m, (4 * 'Tier + 4) * .@m,
-		5 * .@m, 5 * .@m, 5 * .@m, 4 * .@m, 5 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m;
+	setarray .@amount, 1 + .@first + .@empfirst, 2 + .@fortune, ('Tier <= 2) ? 12 : 1, 40, 20 * .@m,
+		(4 * 'Tier + 4) * .@m, 5 * .@m, 5 * .@m, 5 * .@m, 4 * .@m, 5 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m, 4 * .@m,
+		4 * .@m, 4 * .@m;
 	if (.@first) {
 		.@id[getarraysize(.@id)] = 'FirstGift;
 		.@amount[getarraysize(.@amount)] = 1;
@@ -998,7 +1004,7 @@ OnInstanceInit:
 	if ('Payout$ != "")
 		callfunc 'Payout$;
 	if ('Venture)
-		callfunc "F_VenRecord", .@first;
+		callfunc "F_VenRecord", .@first, .@empfirst;
 	mes "^0000FFYou'll be back in " + 'Home$ + " in a moment.^000000";
 	close2;
 	sleep2 3000;

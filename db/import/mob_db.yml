@@ -21674,3 +21674,45 @@ Body:
         Rate: 800
       - Item: Cave_In_Shroud
         Rate: 800
+  # The old foreman that an Empowered run's fifth level adds beside the Mine Tyrant (npc/custom/ventures.txt).
+  - Id: 31439
+    AegisName: VEN_PIT_FOREMAN
+    Name: Pit Foreman
+    Level: 84
+    Hp: 70000
+    BaseExp: 30000
+    JobExp: 21000
+    Attack: 1400
+    Attack2: 1900
+    Defense: 55
+    MagicDefense: 35
+    Str: 120
+    Agi: 55
+    Vit: 100
+    Int: 30
+    Dex: 100
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Undead
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 900
+    AttackMotion: 336
+    ClientAttackMotion: 240
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Iron_Ore
+        Rate: 5000
+      - Item: Coal
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Elunium
+        Rate: 1500
+      - Item: Old_Violet_Box
+        Rate: 300

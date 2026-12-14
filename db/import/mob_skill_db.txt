@@ -1584,3 +1584,5 @@
 31438,Mine Tyrant@NPC_GROUNDATTACK,attack,185,3,1000,0,4000,yes,target,always,0,,,,,,,
 31438,Mine Tyrant@NPC_STUNATTACK,attack,179,3,300,0,8000,yes,target,always,0,,,,,,,
 31438,Mine Tyrant@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
+31439,Pit Foreman@NPC_GROUNDATTACK,attack,185,3,800,0,5000,yes,target,always,0,,,,,,,
+31439,Pit Foreman@NPC_STUNATTACK,attack,179,2,300,0,8000,yes,target,always,0,,,,,,,

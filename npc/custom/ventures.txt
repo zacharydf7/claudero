@@ -8,12 +8,17 @@
 //=   (F_VenNext) instead of opening the chest, after the stage's scene ('Scene$) or a short pause.
 //= - Story and Adventure: the scenes play only while someone inside hasn't cleared the Venture yet, and whoever
 //=   begins can skip them. Later runs go straight from stage to stage.
-//= - Records: each account's clears ("#Ven<venture>Clears") and best time ("#Ven<venture>Best", in seconds), and a
-//=   gift on its first clear.
+//= - Records: each account's clears ("#Ven<venture>Clears"), best Normal time ("#Ven<venture>Best", in seconds) and
+//=   best Empowered tier ("#Ven<venture>Emp"), a gift and one of the Venture's uniques on its first clear, and another
+//=   unique on its first full Empowered clear.
+//= - Empowered: a character who could open Waystones can run a Venture at a Waystone tier of the Nightmare band
+//=   ('WayTier, 1 to 5, up to one past the account's best Waystone clear). Its monsters are raised to the tier
+//=   (F_WayScale in waystones.txt), its chest is Act 5's with a Waystone's extras, and each Venture adds a twist of its
+//=   own.
 //= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the
-//=   clear, the second the Venture's secret, the third its optional objective, the fourth an Empowered clear in the
-//=   Nightmare band (when Empowered Ventures open) and the fifth its challenge. A run marks the ones it earned in
-//=   'StarSecret, 'StarBonus and 'StarChallenge, and the chest awards them to everyone who takes a share.
+//=   clear, the second the Venture's secret, the third its optional objective, the fourth a full Empowered clear and
+//=   the fifth its challenge. A run marks the ones it earned in 'StarSecret, 'StarBonus and 'StarChallenge, and the
+//=   chest awards them to everyone who takes a share.
 //= Each Venture's guide is named <name>#<200 + venture>, and F_VenSetup defines its run. Monsters that carry the
 //= run's event label get the usual kill rewards (F_VenSpawned).
 //============================================================
@@ -133,6 +138,7 @@ function	script	F_VenSetup	{
 		'RewardPotion = 60012;	// Large Health Potion
 		'FirstGift = 617;	// Old Violet Box
 		setarray 'Uniques, 61467, 61468, 61469;
+		'ForemanId = 31439;	// Pit Foreman, beside the Tyrant in an Empowered run
 		'Payout$ = "F_MinePayout";
 		break;
 	}
@@ -180,8 +186,13 @@ function	script	F_VenSay	{
 }
 
 // F_VenSpawned <count>: the <count> monsters just spawned ($@mobid) with the run's event label get the usual kill
-// rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT.
+// rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT. In an Empowered run, F_WayScale raises them to
+// the run's tier and sets it.
 function	script	F_VenSpawned	{
+	if ('WayTier) {
+		callfunc "F_WayScale", getarg(0);
+		return;
+	}
 	for (.@i = 0; .@i < getarg(0); .@i++)
 		setunitdata $@mobid[.@i], UMOB_KILLEVENT, 1;
 	return;
@@ -196,17 +207,24 @@ function	script	F_VenAlive	{
 	return .@u[UMOB_HP] > 0;
 }
 
-// F_VenRecord <first>: counts the attached player's clear for their account, keeps its best time and, on <first>
-// (the account's first clear), gives the Venture's gift and one of its uniques. A run that ended early ('Partial,
-// such as leaving the Mines before the bottom) sets no best time. The chest calls it.
+// F_VenRecord <first>, <first Empowered>: counts the attached player's clear for their account and keeps its best
+// time, or its best tier for an Empowered run. On <first> (the account's first clear) it gives the Venture's gift and
+// one of its uniques, and on <first Empowered> (its first full Empowered clear) another of its uniques. A run that
+// ended early ('Partial, such as leaving the Mines before the bottom) sets no record. The chest calls it.
 function	script	F_VenRecord	{
 	.@key$ = "#Ven" + 'Venture;
 	setd .@key$ + "Clears", getd(.@key$ + "Clears") + 1;
 	.@time = 'ClearTick - 'StartTick;
 	.@best = getd(.@key$ + "Best");
 	if ('Partial)
-		mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + " (only a full run sets a best time).";
-	else {
+		mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + " (only a full run sets a record).";
+	else if ('WayTier) {
+		mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + " (Empowered runs don't set a best time).";
+		if ('WayTier > getd(.@key$ + "Emp")) {
+			setd .@key$ + "Emp", 'WayTier;
+			mes "^0000FFEmpowered:^000000 Tier " + 'WayTier + " is your account's best clear here.";
+		}
+	} else {
 		if (!.@best || .@time < .@best)
 			setd .@key$ + "Best", .@time;
 		mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + (.@best && .@time >= .@best ? ", best " +
@@ -217,8 +235,13 @@ function	script	F_VenRecord	{
 		getitem 'FirstGift, 1;
 		callfunc "F_GetUnique", 'Uniques[rand(getarraysize('Uniques))];
 	}
+	if (getarg(1)) {
+		mes "^0000FFFirst Empowered clear:^000000 another of this Venture's uniques.";
+		callfunc "F_GetUnique", 'Uniques[rand(getarraysize('Uniques))];
+	}
 	.@had = getd(.@key$ + "Stars");
-	.@got = .@had | 1 | ('StarSecret << 1) | ('StarBonus << 2) | ('StarChallenge << 4);
+	.@got = .@had | 1 | ('StarSecret << 1) | ('StarBonus << 2) | (('WayTier && !'Partial) << 3) |
+		('StarChallenge << 4);
 	if (.@got == .@had)
 		return;
 	setd .@key$ + "Stars", .@got;
@@ -239,7 +262,7 @@ function	script	F_VenStarText	{
 	case 0:
 		return "Clear it.";
 	case 3:
-		return "Clear it Empowered in the Nightmare band (when Empowered Ventures open).";
+		return "Clear it Empowered, all the way through.";
 	}
 	switch (getarg(0)) {
 	case 1:
@@ -267,7 +290,9 @@ function	script	F_VenStars	{
 // F_VenOffer <venture>, "<speaker>", "<menu>", <min level>, <max level>, "<map>", "<instance>", "<daily key>",
 // "<hint>": the end of a Venture's entrance talk. It shows the recommended power, today's bonus roll and the best
 // time, then <menu>'s three options: go in, the Venture's stars (with <hint> toward its secret until it's found) and
-// leave.
+// leave. A character who could open Waystones at the Star Atlas (Paragon, and Act 5 beaten or the Atlas opened) also
+// gets an Empowered run, at a Waystone tier up to one past the account's best Waystone clear. A run already under way
+// or that someone is already in keeps the difficulty it was opened with.
 function	script	F_VenOffer	{
 	.@v = getarg(0);
 	.@best = getd("#Ven" + .@v + "Best");
@@ -275,7 +300,8 @@ function	script	F_VenOffer	{
 		callfunc("F_DeepBonusLeft", getarg(7), 1) + "." +
 		(.@best ? " Your best time: " + callfunc("F_VenTime", .@best) + "." : "") + ")^000000";
 	next;
-	while (select(getarg(2)) == 2) {
+	.@emp = callfunc("F_ParagonReady") && (#WayOpen || checkquest(90404) == 2);
+	while (select(getarg(2) + (.@emp ? ":Go in Empowered" : "")) == 2) {
 		mes "[" + getarg(1) + "]";
 		callfunc "F_VenStars", .@v;
 		if (!(getd("#Ven" + .@v + "Stars") & 2))
@@ -284,7 +310,39 @@ function	script	F_VenOffer	{
 	}
 	if (@menu == 3)
 		close;
-	callfunc "F_DeepEnter", getarg(5), getarg(6), getarg(1);
+	.@tier = 0;
+	if (@menu == 4) {
+		mes "[" + getarg(1) + "]";
+		mes "An Empowered run is as hard as a Waystone of the same tier, and it pays like one on top of the chest. " +
+			"Which tier?";
+		.@empbest = getd("#Ven" + .@v + "Emp");
+		if (.@empbest)
+			mes "^777777(Your account's best Empowered clear here: Tier " + .@empbest + ".)^000000";
+		next;
+		.@top = min(#WayBest + 1, 5);
+		.@menu$ = "";
+		for (.@t = 1; .@t <= .@top; .@t++)
+			.@menu$ += "Tier " + .@t + " - monsters at level " + callfunc("F_WayLevel", .@t) + ", power " +
+				callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
+		.@tier = select(.@menu$ + "Never mind");
+		if (.@tier > .@top)
+			close;
+	}
+	// Whoever opens the run sets its difficulty. Once someone is inside, or it has begun, it keeps it.
+	.@old = instance_id(getcharid(1) ? IM_PARTY : IM_CHAR);
+	.@id = callfunc("F_DeepOpen", getarg(5), getarg(6), getarg(1));
+	if (.@id != .@old || (!getinstancevar('State, .@id) && !getmapusers(instance_mapname(getarg(5), .@id))))
+		setinstancevar 'WayTier, .@tier, .@id;
+	else if (getinstancevar('WayTier, .@id) != .@tier) {
+		mes "[" + getarg(1) + "]";
+		mes "Your run in there is already open, so you'll go in at the difficulty it was opened with.";
+		next;
+	}
+	if (instance_enter(getarg(5), -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[" + getarg(1) + "]";
+		mes "Something's blocking the way in. Try again in a moment.";
+		close;
+	}
 	return;
 }
 
@@ -427,8 +485,13 @@ function	script	F_VenNests	{
 			if (!callfunc("F_VenAlive", 'Nest[.@i]))
 				continue;
 			for (.@j = 0; .@j < 'Mult / 10 && .@n < .@cap; .@j++) {
+				// Empowered, raised to the tier with a quiet label: an endless stream of top-ups (F_WayKill) otherwise.
 				areamonster .@map$, 'NestX[.@i] - 3, 'NestY[.@i] - 3, 'NestX[.@i] + 3, 'NestY[.@i] + 3, "--ja--",
-					'HatchMob[rand(getarraysize('HatchMob))], 1;
+					'HatchMob[rand(getarraysize('HatchMob))], 1, 'WayTier ? 'Guide$ + "::OnNoReward" : "";
+				if ('WayTier) {
+					callfunc "F_WayScale", 1;
+					setunitdata $@mobid[0], UMOB_KILLEVENT, 0;
+				}
 				'Hatch[.@n] = $@mobid[0];
 				.@n++;
 			}
@@ -484,16 +547,28 @@ function	script	F_FeastKing	{
 			// In a ring nine cells out, or anywhere near him where the ring is blocked.
 			setarray .@dx, 9, 6, 0, -6, -9, -6, 0, 6;
 			setarray .@dy, 0, 6, 9, 6, 0, -6, -9, -6;
+			setarray .@ele, Ele_Fire, Ele_Water, Ele_Earth, Ele_Wind;
+			// Empowered, they'd pay a Waystone's EXP top-up (F_WayKill) at the tier's level: a quiet label stops it.
+			.@quiet$ = 'WayTier ? 'Guide$ + "::OnNoReward" : "";
 			.@n = getarraysize('Kin);
 			for (.@i = 0; .@i < (2 + 'Splits) * 'Mult / 10; .@i++) {
 				.@x = .@b[UMOB_X] + .@dx[.@i % 8];
 				.@y = .@b[UMOB_Y] + .@dy[.@i % 8];
 				if (checkcell(.@map$, .@x, .@y, cell_chkpass))
-					monster .@map$, .@x, .@y, "--ja--", 'KingletId, 1;
+					monster .@map$, .@x, .@y, "--ja--", 'KingletId, 1, .@quiet$;
 				else
 					areamonster .@map$, .@b[UMOB_X] - 9, .@b[UMOB_Y] - 9, .@b[UMOB_X] + 9, .@b[UMOB_Y] + 9, "--ja--",
-						'KingletId, 1;
+						'KingletId, 1, .@quiet$;
 				setunitdata $@mobid[0], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+				// Empowered, each carries an element and hurries back faster.
+				if ('WayTier) {
+					callfunc "F_WayScale", 1;
+					setunitdata $@mobid[0], UMOB_KILLEVENT, 0;	// with .@quiet$, no kill rewards
+					setunitdata $@mobid[0], UMOB_ELETYPE, .@ele[rand(4)];
+					setunitdata $@mobid[0], UMOB_ELELEVEL, 2;
+					getunitdata $@mobid[0], .@u;
+					setunitdata $@mobid[0], UMOB_SPEED, .@u[UMOB_SPEED] * 2 / 3;
+				}
 				'Kin[.@n] = $@mobid[0];
 				.@n++;
 			}
@@ -592,11 +667,12 @@ a1_feast,122,55,4	duplicate(DeepChest)	Feast Chest#201	4_TREASURE_BOX
 
 //===== The Forgotten Mines ==================================
 
-// F_MineShake <amount>{, "<why>"}: raises the collapse meter ('Collapse, in percent), announcing it with <why>. At 100
-// the mine comes down: the run ends at once with half the haul ('Collapsed), the chest opening by the guide, and it
-// returns true. Call it only from the guide.
+// F_MineShake <amount>{, "<why>"}: raises the collapse meter ('Collapse, in percent), by half again in an Empowered
+// run, announcing it with <why>. At 100 the mine comes down: the run ends at once with half the haul ('Collapsed),
+// the chest opening by the guide, and it returns true. Call it only from the guide.
 function	script	F_MineShake	{
-	'Collapse = min('Collapse + getarg(0), 100);
+	.@emp = 'WayTier > 0;
+	'Collapse = min('Collapse + (getarg(0) * (2 + .@emp) + .@emp) / 2, 100);	// rounded up
 	if (getarg(1, "") != "")
 		instance_announce 0, getarg(1) + " (Collapse: " + 'Collapse + "%)", bc_map, "0xFF9900";
 	if ('Collapse < 100)
@@ -657,6 +733,14 @@ function	script	F_MineDrill	{
 		if (!'Level) {
 			'Leader = getcharid(0);
 			'LeaderName$ = strcharinfo(0);
+			// Empowered, the chest's EXP and zeny (F_WayStart) come a fifth at a time, one for each level reached.
+			if ('WayTier) {
+				'RewardExp /= 5;
+				'RewardJobExp /= 5;
+				'RewardZeny /= 5;
+				setarray 'RewardStep, 'RewardExp, 'RewardJobExp, 'RewardZeny;
+			} else
+				setarray 'RewardStep, 300000, 210000, 5000;
 		}
 		'Level++;
 		.@x = 'ChamberX['Level - 1];
@@ -666,9 +750,9 @@ function	script	F_MineDrill	{
 			for (.@i = 0; .@i < .@n; .@i++)
 				unitwarp .@gid[.@i], .@map$, .@x - 3, .@y - 3;
 			movenpc 'Guide$, .@x + 3, .@y + 3;
-			'RewardExp += 300000;
-			'RewardJobExp += 210000;
-			'RewardZeny += 5000;
+			'RewardExp += 'RewardStep[0];
+			'RewardJobExp += 'RewardStep[1];
+			'RewardZeny += 'RewardStep[2];
 			instance_announce 0, "Level " + 'Level + " of 5.", bc_map, "0xFFFF00";
 		}
 		movenpc .@drill$, .@x, .@y;
@@ -765,6 +849,18 @@ function	script	F_MineTyrant	{
 		setunitdata 'Boss, UMOB_MAXHP, .@hp;
 		setunitdata 'Boss, UMOB_HP, .@hp;
 		'TyrantTick = 0;
+		// Empowered, the old foreman stands beside him.
+		if ('WayTier) {
+			monster .@map$, 'ChamberX[4] + 4, 'ChamberY[4] + 4, "--ja--", 'ForemanId, 1, 'Guide$ + "::OnRunMobDead",
+				Size_Large;
+			.@f = $@mobid[0];
+			callfunc "F_VenSpawned", 1;
+			getunitdata .@f, .@u;
+			.@hp = .@u[UMOB_MAXHP] * 'BossMult / 10;
+			setunitdata .@f, UMOB_MAXHP, .@hp;
+			setunitdata .@f, UMOB_HP, .@hp;
+			unittalk .@f, getmonsterinfo('ForemanId, MOB_NAME) + " : Back to work, the lot of you!";
+		}
 	} else if (.@do$ == "mark")
 		viewpointmap .@map$, 1, 'ChamberX[4], 'ChamberY[4] + 4, 1, 0xFF0000;
 	else if (.@do$ == "dead") {

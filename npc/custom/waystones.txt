@@ -174,7 +174,7 @@ function	script	F_WayLevel	{
 // scaling: Swarming raises the monster counts ('Mult) but not the boss's HP ('BossMult). A catalyst adds half as many
 // of its monsters again to the map's own ('Mobs), so they make up about a third of each pack, and gives them the
 // second kind of monster in the first three waves ('WaveMob). Its chest's EXP and zeny grow with the tier, and its
-// EXP by a tenth for each modifier.
+// EXP by a tenth for each modifier. An Empowered Venture (ventures.txt) pays Act 5's chest, as a Waystone does.
 function	script	F_WayStart	{
 	'WayLevel = callfunc("F_WayLevel", 'WayTier);
 	if ('WayCat) {
@@ -211,6 +211,10 @@ function	script	F_WayStart	{
 	'RewardExp = 5000000 * ('WayTier + 1) * (10 + 'WayMods) / 10;
 	'RewardJobExp = 'RewardExp * 7 / 10;
 	'RewardZeny = 60000 + 20000 * 'WayTier;
+	if ('Venture) {
+		'Tier = 5;
+		'RewardPotion = 60012;	// Large Health Potion
+	}
 	return;
 }
 
@@ -482,12 +486,12 @@ function	script	F_WayRoom	{
 		60005, 8 * .@m, 60186, 8 * .@m);
 }
 
-// F_WayChest <cache>: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each
-// modifier except Timed, three more for clearing within Timed's minutes, two more for a corrupted Waystone (all
-// doubled, and the Fortune cache picked, when <cache> isn't 0 because the share used a charge), a Waystone back 70%
-// of the time, another a tier higher a third of the time after the boss or the Rift's guardian (a Tier 5 every time
-// after the Nightmare guardian, whose kill is also recorded for the account), and the account's best clear
-// (#WayBest).
+// F_WayChest <cache>: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each modifier
+// except Timed, three more for clearing within Timed's minutes, two more for a corrupted Waystone (all doubled, and the
+// Fortune cache picked, when <cache> isn't 0 because the share used a charge), a Waystone back 70% of the time after a
+// full run ('Partial: a Venture left early), another a tier higher a third of the time after the boss or the Rift's
+// guardian (a Tier 5 every time after the Nightmare guardian, whose kill is also recorded for the account), and the
+// account's best clear (#WayBest), which an Empowered Venture leaves alone.
 function	script	F_WayChest	{
 	.@finds = 'WayMods;
 	if ('WayTimed) {
@@ -515,7 +519,7 @@ function	script	F_WayChest	{
 		else
 			getitem 60186 + rand(20), 1;	// a race's or an element's catalyst
 	}
-	if (rand(100) < 70)
+	if (!'Partial && rand(100) < 70)
 		callfunc "F_WayGive", 'WayTier, 0, rand(3);
 	if ('ObjFunc$ == "F_WayGuardian")
 		callfunc "F_WayGive", 5, 0, rand(3);
@@ -530,7 +534,7 @@ function	script	F_WayChest	{
 			#WayGuardianJob$ = #WayGuardianJob$ + (#WayGuardianJob$ == "" ? "" : " ") + Class;
 		callfunc "F_HonorCheck";
 	}
-	if ('WayTier > #WayBest) {
+	if (!'Venture && 'WayTier > #WayBest) {
 		#WayBest = 'WayTier;
 		mes "^0000FFNew best:^000000 Tier " + 'WayTier + " cleared." + ('WayTier < 5 ? " The Star Atlas sells " +
 			"Waystones up to Tier " + ('WayTier + 1) + " now." : "");
@@ -607,7 +611,7 @@ function	script	F_WayAtlas	{
 	if (.@id > 0) {
 		.@tier = getinstancevar('WayTier, .@id);
 		.@state = getinstancevar('State, .@id);
-		if (.@tier && .@state <= 1) {
+		if (.@tier && .@state <= 1 && !getinstancevar('Venture, .@id)) {	// an Empowered Venture isn't one
 			.@way = getinstancevar('Way, .@id);
 			mes "Your " + (.@party ? "party's " : "") + "Tier " + .@tier + " Waystone to " + $@WayName$[.@way] +
 				" is still open.";

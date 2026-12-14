@@ -1090,3 +1090,5 @@ Body:
     Sprite: WASTE_STOVE
   - Mob: VEN_MINE_TYRANT
     Sprite: PITMAN
+  - Mob: VEN_PIT_FOREMAN
+    Sprite: PITMAN
