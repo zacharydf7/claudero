@@ -227,8 +227,9 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
     border-radius: 6px; }
   .files { margin: .5rem 0 0; padding-left: 1.25rem; }
   button:disabled { opacity: .45; cursor: not-allowed; }
-  .tabs { display: flex; gap: .25rem; margin-bottom: .75rem; }
-  .tabs a { padding: .3rem .75rem; border-radius: 6px; text-decoration: none; font-weight: 550; color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .75rem; }
+  .tabs a { padding: .3rem .75rem; border-radius: 6px; text-decoration: none; font-weight: 550; color: var(--muted);
+    white-space: nowrap; }
   .tabs a.here { color: var(--accent); background: var(--soft); }
   table.data { width: 100%; border-collapse: collapse; font-size: .9rem; }
   table.data th { text-align: left; color: var(--muted); font-weight: 600; font-size: .8rem; }

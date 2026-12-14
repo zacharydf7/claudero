@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bonusesAt, donations, levelText, loadHall, trophiesHave, weeklyMaterial, type HallData } from "../src/hall.ts";
+import { bonusesAt, donations, levelText, loadHall, storageTabs, trophiesHave, weeklyMaterial, type HallData }
+  from "../src/hall.ts";
 
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][] };
@@ -27,6 +28,11 @@ test("donations_ShouldHalveOtherBuildingsMaterialsRoundingUp_WhenGivenTheStoreho
   assert.deepEqual(donations(HALL, 4, storage, 909), [{ item: 909, amount: 7, half: false, supplies: 14 },
     { item: 1002, amount: 5, half: true, supplies: 13 }]);
   assert.deepEqual(donations(HALL, 0, storage, 909), [{ item: 1002, amount: 5, half: false, supplies: 25 }]);
+});
+
+test("storageTabs_ShouldSumTheTabBonusUpToThree_WhenGivenAStorehouseLevel", () => {
+  const tabs = { ...HALL, tabBonus: 1 };
+  assert.deepEqual([0, 1, 2, 3].map((level) => storageTabs(tabs, level)), [0, 0, 2, 3]);
 });
 
 test("trophiesHave_ShouldCountKillsAndVenturesWithAllStars_WhenGivenRecords", () => {

@@ -195,8 +195,8 @@ export interface Store {
   accountCharacters(accountId: number): Promise<AccountCharacter[]>;
   /** The items in a character's inventory or cart, if the character is the account's; else none. */
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
-  /** The items in the account's Kafra storage. */
-  storageItems(accountId: number): Promise<ItemStack[]>;
+  /** The items in the account's Kafra storage, or with `tab` 1 to 3, in that Storehouse storage tab. */
+  storageItems(accountId: number, tab?: number): Promise<ItemStack[]>;
   /** The account's progress in each act it has found any area of, by act. */
   accountActs(accountId: number): Promise<ActProgress[]>;
   accountWaystones(accountId: number): Promise<WaystoneProgress>;

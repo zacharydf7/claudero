@@ -9,6 +9,8 @@ export interface HallData {
   costs: number[];
   /** Each bonus's text, # standing for its amount. */
   bonuses: string[];
+  /** The bonus that adds the Storehouse's storage tabs. */
+  tabBonus: number;
   /** levels[building][level - 1]: that level's bonuses, as [bonus, amount]. */
   levels: [number, number][][][];
   /** Trophies for each +1% damage against all bosses. */
@@ -24,6 +26,8 @@ export interface HallData {
 
 export const STOREHOUSE = 4;
 export const MAX_LEVEL = 20;
+/** The Storehouse's storage tabs (hall_storage1 to 3, conf/import/inter_server.yml). */
+export const STORAGE_TABS = 3;
 /** A Venture's stars once all five are earned (#Ven<n>Stars). */
 export const ALL_STARS = 31;
 
@@ -56,6 +60,13 @@ export function bonusesAt(data: HallData, building: number, level: number) {
     for (const [bonus, amount] of parts) totals.set(bonus, (totals.get(bonus) ?? 0) + amount);
   }
   return [...totals].sort((a, b) => a[0] - b[0]).map((bonus) => bonusText(data, bonus));
+}
+
+/** How many of its storage tabs the Storehouse has opened at `level`. */
+export function storageTabs(data: HallData, level: number) {
+  const tabs = data.levels[STOREHOUSE].slice(0, level).flat().filter(([bonus]) => bonus === data.tabBonus)
+    .reduce((sum, [, amount]) => sum + amount, 0);
+  return Math.min(tabs, STORAGE_TABS);
 }
 
 /** Which of the trophy room's bosses the account has, given its kills and its Venture records (F_TrophyHave). */

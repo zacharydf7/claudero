@@ -388,8 +388,9 @@ export class MariaDbStore implements Store {
     return rows.map(toItemStack);
   }
 
-  async storageItems(accountId: number): Promise<ItemStack[]> {
-    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT * FROM storage WHERE account_id = ? ORDER BY id",
+  async storageItems(accountId: number, tab = 0): Promise<ItemStack[]> {
+    const table = ["storage", "hall_storage1", "hall_storage2", "hall_storage3"][tab];
+    const [rows] = await this.pool.query<RowDataPacket[]>(`SELECT * FROM ${table} WHERE account_id = ? ORDER BY id`,
       [accountId]);
     return rows.map(toItemStack);
   }

@@ -168,23 +168,30 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
 }
 
 /** The account's Kafra storage, or what in it matches `search`. */
-export function storagePage(stored: ItemStack[], search: string, database: Database) {
+export function storagePage(stored: ItemStack[], search: string, database: Database, tab = 0, tabs = 0) {
   const stacks = shown(stored);
   const wanted = search.trim().toLowerCase();
   const matching = wanted
     ? stacks.filter((stack) => database.item.get(stack.itemId)?.name.toLowerCase().includes(wanted)) : stacks;
   const stackCount = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
+  const tabLink = (n: number) => {
+    const query = new URLSearchParams({ ...(n ? { tab: String(n) } : {}), ...(search ? { q: search } : {}) });
+    return html`<a href="/storage${query.size ? `?${query}` : ""}"${n === tab ? html` class="here" aria-current="page"`
+      : ""}>${n ? `Storehouse tab ${n}` : "Kafra storage"}</a>`;
+  };
   return html`<div class="card">
     <h1>Storage</h1>
     ${accountTabs("storage")}
+    ${tabs ? html`<nav class="tabs" aria-label="Storage">${[...Array(tabs + 1).keys()].map(tabLink)}</nav>` : ""}
     <form method="get" action="/storage" class="row">
+      ${tab ? html`<input type="hidden" name="tab" value="${tab}">` : ""}
       <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;">
       <button type="submit">Search</button>
     </form>
   </div>
   <div class="card">
-    ${!stacks.length ? html`<p class="muted">Your storage is empty.</p>`
-      : !matching.length ? html`<p class="muted">Nothing in your storage has "${search}" in its name.</p>`
+    ${!stacks.length ? html`<p class="muted">${tabs ? "This tab" : "Your storage"} is empty.</p>`
+      : !matching.length ? html`<p class="muted">Nothing in ${tabs ? "this tab" : "your storage"} has "${search}" in its name.</p>`
       : html`<p class="muted">${wanted
         ? `${count(matching.length)} of ${stackCount(stacks.length)} ${matching.length === 1 ? "matches" : "match"}.`
         : `${stackCount(stacks.length)}.`}</p>${stackTable(database, matching)}`}

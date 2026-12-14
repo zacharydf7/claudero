@@ -31,6 +31,8 @@ export class MemoryStore implements Store {
   carts = new Map<number, ItemStack[]>();
   /** Items in accounts' storage, by account id. */
   storages = new Map<number, ItemStack[]>();
+  /** Items in accounts' Storehouse storage tabs, by account id, then tab (1 to 3) less one. */
+  storageTabs = new Map<number, ItemStack[][]>();
   /** Accounts' act progress and own Waystone records, by account id. */
   acts = new Map<number, ActProgress[]>();
   ownWaystones = new Map<number, WaystoneProgress>();
@@ -184,8 +186,8 @@ export class MemoryStore implements Store {
     return (where === "cart" ? this.carts : this.inventories).get(charId) ?? [];
   }
 
-  async storageItems(accountId: number) {
-    return this.storages.get(accountId) ?? [];
+  async storageItems(accountId: number, tab = 0) {
+    return (tab ? this.storageTabs.get(accountId)?.[tab - 1] : this.storages.get(accountId)) ?? [];
   }
 
   async accountActs(accountId: number) {

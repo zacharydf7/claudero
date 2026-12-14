@@ -84,7 +84,7 @@ const JOURNAL: JournalData = {
 
 // Each building's odd levels give +1 STR and its even ones +1% ATK. Poring Cards feed the Forge, Jellopies the
 // Storehouse, and Jellopy is the weekly material every week.
-const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"],
+const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus: 1,
   levels: [0, 1, 2, 3, 4].map(() => Array.from({ length: 20 }, (_, i) => [[i % 2, 1]] as [number, number][])),
   trophyStep: 2, materials: [[4001, 0, 5], [909, 4, 1]], weekly: [909],
   trophies: [{ mob: 1002, venture: 0, where: "on Greenwood Road" },
@@ -1016,6 +1016,44 @@ test("storage_ShouldListOnlyMatchingItems_WhenGivenASearch", async () => {
   assert.match(body, /1 of 2 stacks matches\./);
   assert.match(body, /Poring Card/);
   assert.doesNotMatch(body, /Jellopy/);
+});
+
+test("storage_ShouldListATabsItems_WhenGivenATabTheStorehouseHasOpened", async () => {
+  const { get, signIn, store } = setup();
+  // Every second level of the test hall adds a tab, so level 4 opens two.
+  store.halls.set(2000000, { levels: [0, 0, 0, 0, 4], supplies: [0, 0, 0, 0, 0] });
+  store.storages.set(2000000, [STACK]);
+  store.storageTabs.set(2000000, [[], [{ ...STACK, itemId: 4001 }]]);
+  const body = await (await get("/storage?tab=2", await signIn())).text();
+  assert.match(body, /Poring Card/);
+  assert.doesNotMatch(body, /Jellopy/);
+  assert.match(body, /href="\/storage\?tab=2" class="here" aria-current="page">Storehouse tab 2</);
+  assert.doesNotMatch(body, /Storehouse tab 3/);
+});
+
+test("storage_ShouldSearchWithinTheTab_WhenGivenATabAndASearch", async () => {
+  const { get, signIn, store } = setup();
+  store.halls.set(2000000, { levels: [0, 0, 0, 0, 4], supplies: [0, 0, 0, 0, 0] });
+  store.storages.set(2000000, [{ ...STACK, itemId: 4001, amount: 7 }]);
+  store.storageTabs.set(2000000, [[], [STACK, { ...STACK, itemId: 4001 }]]);
+  const body = await (await get("/storage?tab=2&q=poring", await signIn())).text();
+  assert.match(body, /1 of 2 stacks matches\./);
+  assert.doesNotMatch(body, /Jellopy/);
+  assert.match(body, /name="tab" value="2"/);
+  assert.match(body, /href="\/storage\?q=poring">Kafra storage</);
+});
+
+test("storage_ShouldReturnNotFound_WhenGivenATabTheStorehouseHasNotOpened", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  assert.equal((await get("/storage?tab=1", cookie)).status, 404);
+  store.halls.set(2000000, { levels: [0, 0, 0, 0, 4], supplies: [0, 0, 0, 0, 0] });
+  assert.equal((await get("/storage?tab=3", cookie)).status, 404);
+});
+
+test("storage_ShouldShowNoTabs_WhenTheStorehouseHasNone", async () => {
+  const { get, signIn } = setup();
+  assert.doesNotMatch(await (await get("/storage", await signIn())).text(), /Storehouse tab|Kafra storage</);
 });
 
 test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {

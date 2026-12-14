@@ -81,7 +81,8 @@ def npc_array(script, name):
 
 def hall_tables(script):
     """The Guild Hall's buildings and trophy room from hall.txt, for the portal: each level's bonuses as
-    [<bonus>, <amount>] pairs, a bonus being an index in `bonuses` (the texts, # standing for the amount)."""
+    [<bonus>, <amount>] pairs, a bonus being an index in `bonuses` (the texts, # standing for the amount), and
+    `tabBonus` the one that adds the Storehouse's storage tabs."""
     stats = npc_array(script, 'Stat$')
     levels = {}
     for start, values in re.findall(r'setarray \.Level\$\[(\d+)\],(.*?);\n', script, re.S):
@@ -94,6 +95,7 @@ def hall_tables(script):
     ventures = {int(mob): int(venture)
                 for mob, venture in re.findall(r'\.TrophyVen\[inarray\(\.Trophy, (\d+)\)\] = (\d+);', script)}
     return {'names': names, 'costs': npc_array(script, 'Cost'), 'bonuses': npc_array(script, 'Text$'),
+            'tabBonus': stats.index('TAB'),
             'levels': [[levels[b * 20 + i] for i in range(20)] for b in range(len(names))],
             'trophyStep': int(re.search(r'\.TrophyStep = (\d+);', script).group(1)),
             'trophies': [{'mob': mob, 'venture': ventures.get(mob, 0), 'where': where}

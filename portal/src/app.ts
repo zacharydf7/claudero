@@ -17,7 +17,7 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
-import { trophiesHave, type HallData } from "./hall.ts";
+import { STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
@@ -303,8 +303,18 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, character.name, characterPage(character, inventory, cart, database));
   });
 
-  app.get("/storage", async (c) =>
-    page(c, "Storage", storagePage(await store.storageItems(me(c).accountId), c.req.query("q") ?? "", database)));
+  const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
+
+  // Kafra storage, or with ?tab= one of the storage tabs the account's Storehouse has opened.
+  app.get("/storage", async (c) => {
+    const accountId = me(c).accountId;
+    const query = c.req.query("tab");
+    const tab = query === undefined ? 0 : wholeNumber(query);
+    const tabs = storageTabs(hall, (await store.accountHall(accountId)).levels[STOREHOUSE]);
+    if (tab === null || tab > tabs) return notFound(c);
+    return page(c, "Storage",
+      storagePage(await store.storageItems(accountId, tab), c.req.query("q") ?? "", database, tab, tabs));
+  });
 
   // The Paragon board's buttons: the page's script sends X-Fetch and gets 204, or the refusal as text; a plain form
   // post gets the page back.
@@ -331,8 +341,6 @@ export function createApp(options: AppOptions): Hono<Env> {
     await store.addWebRequest(accountId, charId, kind, value);
     return paragonDone(c, charId);
   };
-
-  const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
 
   app.post("/paragon/:char/spend", (c) => sendParagon(c, "ParagonSpend", (form) => {
     const node = wholeNumber(form.node);
