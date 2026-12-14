@@ -560,7 +560,24 @@ adding the next Venture is mostly data.
   - **Builds.** The first (live 2026-12-14): the map, the run, the eight champions, the chest and the nine uniques,
     so no account's first-clear unique is missed. The second (live 2026-12-14): the stars, the secret, the
     signatures and mastery.
-- The Adventure Board (portal page, @adventure, the Board NPC).
+- **The Adventure Board** next, the way to find a Venture (section 14).
+  - **One list.** deploy/adventure/build.py writes it from the Ventures' own scripts, plus a short table for what
+    they can't say (each one's length and what it favors). For each Venture: its name; who opens it, where and in
+    which act; its levels, or Paragon and Waystone tiers 1 to 5 for the endgame ones; its recommended power (the
+    entrance's own figure for a Normal run, and as hard as a Waystone of the same tier for an Empowered one); how
+    long it takes; what it's known for and what it favors (crowds, single targets, moving); its own uniques and its
+    chase unique; and its five stars. The portal reads the list as JSON, and the game as data lines, as with the hunt
+    planner.
+  - **The portal's Adventures page**, beside the Hunt page: every Venture, with the account's stars (the earned ones
+    marked), clears, best time and best Empowered tier. Each unique links to its Hunt page entry.
+  - **@adventure**: the Ventures the character can run now (a Normal one from its lowest level, the Empowered ones
+    once it can open Waystones), each with where to go and the account's stars, and the rest in one line each with
+    what opens them.
+  - **The Adventure Board**, a notice board beside the Hall Porter in each camp and beside the Venture entrances in
+    the Guild Hall, with the same list as a menu. Picking one shows its details and, when its entrance is on the same
+    map, marks it on the minimap.
+  - **The featured Venture** waits for the Omens (section 12), so the page and the board leave it out until then.
+  - **Builds.** One: the list, the page, @adventure and the boards.
 - Featured Ventures in the Omens, once the Omens exist.
 
 ### Phase C: the rest of the act Ventures
