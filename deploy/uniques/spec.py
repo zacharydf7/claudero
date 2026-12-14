@@ -3403,8 +3403,36 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(4, 12, 24), (22, 30, 60), (21, 10, 16)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 3, killedgid;',
         exclusive=True),
+    # The Labyrinth (npc/custom/labyrinth.txt): the Memory Eater drops the coat, the boots and the spindle. Their
+    # Labyrinth lines are in its script (F_LabResolve, S_Chest).
+    Unique(61472, 'Coat of Many Doors', 2309, 99, [], 'Every pocket opens somewhere else.', [
+        ('VIT +4, Max HP +15%', 'bonus bVit,4; bonus bMaxHPrate,15;'),
+        ('Damage taken from monsters -8%', 'bonus2 bSubRace,RC_All,8;'),
+        ('When hit, 8% chance to slip through a door for 3 seconds: Perfect Dodge +30 and movement speed +25%',
+         'autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_TELEPORTATION; }";'),
+        ('In the Labyrinth, Resolve drains 25% slower', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
+    Unique(61473, "Wayfinder's Boots", 2405, 99, [], 'They know the way out, and they never tell.', [
+        ('AGI +4, FLEE +15, Perfect Dodge +5', 'bonus bAgi,4; bonus bFlee,15; bonus bFlee2,5;'),
+        ('Max HP +10%, Max SP +10%', 'bonus bMaxHPrate,10; bonus bMaxSPrate,10;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Kills have a 20% chance to find the thread again: restore 4% of Max HP and 3% of Max SP', None),
+        ("In the Labyrinth, the floors' chests give 25% more Threads", None),
+    ], [(4, 12, 24), (22, 30, 60), (1, 900, 1800)],
+        kill='if (rand(100) < 20)\n\tpercentheal 4, 3;', exclusive=True),
+    Unique(61474, 'Spindle of Memories', 2602, 99, [], 'Wound tight with things nobody wants to remember.', [
+        ('All stats +3', 'bonus bAllStats,3;'),
+        ('ATK +8%, MATK +8%', 'bonus bAtkRate,8; bonus bMatkRate,8;'),
+        ('Damage against Boss monsters +10%',
+         'bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10;'),
+        ('Kills have a 15% chance to set a memory loose, casting Soul Strike Lv 10 on up to 4 monsters nearby', None),
+    ], [(13, 11, 22), (14, 11, 22), (24, 11, 22)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_SOULSTRIKE", 10, .@x, .@y, 4, 4, killedgid;',
+        exclusive=True),
     # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
-    # npc/custom/ventures.txt): the Poring King's crown and the Mine Tyrant's pick.
+    # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick and the Memory Eater's veil. Every
+    # Labyrinth run is at a tier, so the Memory Eater can leave its veil in any run.
     Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
         ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
         ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
@@ -3425,6 +3453,15 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
         kill='if (rand(100) < 10)\n\tcallfunc "F_UniqueAreaCast", "WZ_HEAVENDRIVE", 5, .@x, .@y, 4, 5, killedgid;',
         exclusive=True, stats={'Attack': 220}),
+    Unique(61475, "Memory Eater's Veil", 2505, 99, [], 'It remembers you, long after you forget it.', [
+        ('All stats +3, Max HP +12%', 'bonus bAllStats,3; bonus bMaxHPrate,12;'),
+        ('Damage against all monsters +8%', 'bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;'),
+        ('Kills feed it a memory: damage taken -2% for 20 seconds, stacking up to 8 times',
+         'bonus2 bSubRace,RC_All,2*@charge61475;'),
+        ('When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself',
+         'bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;'),
+    ], [(9, 12, 24), (22, 30, 60), (21, 10, 16)],
+        kill='callfunc "F_UniqueCharge", 61475, 8, 20, "Devour";', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

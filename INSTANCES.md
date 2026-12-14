@@ -473,15 +473,23 @@ adding the next Venture is mostly data.
     doesn't give it back. At 0 the player falls out of the run, like a death. The run goes on while anyone is in.
   - **The bank.** Each floor's boss opens the floor's chest, and each player still in opens it for their share:
     Paragon XP like a Waystone of the tier, Threads and gear. The stairs warn whoever picks the doors while anyone
-    hasn't opened it. Falling out keeps what the chests paid. The third floor's chest will add the Labyrinth's own
-    uniques (third build).
+    hasn't opened it. Falling out keeps what the chests paid.
+  - **The Memory Eater** is the third floor's boss, the Labyrinth's own, so its drops stay in the Labyrinth: the Coat
+    of Many Doors (Resolve drains a quarter slower in the Labyrinth), Wayfinder's Boots (a quarter more Threads from
+    the floors' chests) and the Spindle of Memories (Soul Strike on kills), 8% each. An account's first clear gives an
+    Old Card Album and one of the three. Every run has a tier, so the Memory Eater can leave its chase unique, the
+    Memory Eater's Veil (stacking damage reduction on kills), in any run: 1% of the time at Tier 1, up to 3% at Tier 5.
+  - **Stars**, like the other Ventures': the clear, the secret (someone still in holds a Favor of all five families
+    when the Memory Eater falls), an Elite room won on every floor, a clear at Tier 5, and a clear with no one
+    falling out or leaving. All five give the title Threadwalker, the Memory Eater's statue in the Guild Hall and the Costume
+    Evil Wings at the Hatter. The Warden lists them.
   - **Threads** are kept for the account. The Warden trades them for Favors and bargains that join the pool for every
     run after, and the Shop spends the ones found in the run, so spending power now competes with unlocks later.
   - **Favors** are listed in FAVORS.md. They apply only inside the run, through the same stat recalculation the Guild
     Hall's trophies use, and the kill hooks give the ones that act on kills.
   - **Builds.** The first (live 2026-12-14) has the Warden, the three floors and their bosses, Fight, Elite, Treasure
     and Rest rooms, Resolve, the bank and the starting Favors. The second (live 2026-12-14) adds Threads unlocks,
-    Shops and Bargains. The third adds the uniques, the stars and mastery.
+    Shops and Bargains. The third (live 2026-12-14) adds the Memory Eater, its uniques, the stars and mastery.
 - **The Dragon's Hoard** and **the Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.

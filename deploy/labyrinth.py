@@ -1,7 +1,8 @@
 """Writes npc/custom/labyrinth_maps.txt: the Labyrinth's floors (deploy/maps.py's LABYRINTH), for
-npc/custom/labyrinth.txt. For each floor it takes the act area's monsters and boss, and spreads the floor's places over
-the ground players can walk to from its entrance: the start, four rooms and the boss's room, each with spots for the
-three doors and the room's feature (an altar, a spring, a cache or the chest). It writes:
+npc/custom/labyrinth.txt. For each floor it takes the act area's monsters and boss (on the last floor, the Labyrinth's
+own boss instead), and spreads the floor's places over the ground players can walk to from its entrance: the start,
+four rooms and the boss's room, each with spots for the three doors and the room's feature (an altar, a spring, a cache
+or the chest). It writes:
 - F_LabFloor <floor>, which sets the floor's run variables (its map, monsters, boss and places)
 - each floor's NPCs: its guide at the start, its three doors and its feature, named <name>#<300 + floor>, the doors
   with a last digit of their own
@@ -26,6 +27,8 @@ INSTANCE_ID = 132
 INSTANCE_BEGIN = '  # --- The Labyrinth, written by deploy/labyrinth.py ---'
 INSTANCE_END = '  # --- End of the Labyrinth ---'
 ROOMS = 6  # the start, four rooms and the boss's room
+# The last floor's boss is the Labyrinth's own, the Memory Eater (db/import/mob_db.yml), so its uniques drop only here.
+LAST_BOSS = 31440
 # Where a room's doors and feature go, as offsets from its middle: the nearest open cell to each is taken.
 DOOR_AT = [(-4, 4), (0, 5), (4, 4)]
 FEATURE_AT = (0, -3)
@@ -46,6 +49,8 @@ def main():
     setup, places = [], []
     for floor, (name, source, title, area) in enumerate(LABYRINTH, 1):
         pool, boss = area_monsters(mobs, found[area], True)
+        if floor == len(LABYRINTH):
+            boss = LAST_BOSS
         assert len(pool) >= 3, f'{name}: fewer than three regular monsters on {area}'
 
         xs, ys, packed = cache[source]

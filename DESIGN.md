@@ -518,7 +518,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Favor, or more Threads, for a curse that lasts the run). Favors (FAVORS.md) last for the run only. Resolve starts at
   100 and drains 5 for each tenth of Max HP lost; at 0, or on death, the player falls out, keeping what the floors'
   chests gave. Each boss opens a chest with a Waystone's EXP, zeny, shards, gear and Threads (#LabThreads), the
-  account's currency: the Warden trades them for five more Favors and two more pacts for every run after.
+  account's currency: the Warden trades them for five more Favors and two more pacts for every run after. The third
+  floor's boss is the Labyrinth's own, the Memory Eater, which drops the Coat of Many Doors, Wayfinder's Boots and the
+  Spindle of Memories and sometimes leaves its chase unique, the Memory Eater's Veil. Its five stars (the Warden lists
+  them) give the title Threadwalker, its statue in the Guild Hall and the Costume Evil Wings at the Hatter.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

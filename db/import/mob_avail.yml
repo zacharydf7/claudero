@@ -1092,3 +1092,5 @@ Body:
     Sprite: PITMAN
   - Mob: VEN_PIT_FOREMAN
     Sprite: PITMAN
+  - Mob: VEN_MEMORY_EATER
+    Sprite: THANATOS

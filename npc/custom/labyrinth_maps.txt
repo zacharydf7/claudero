@@ -33,7 +33,7 @@ function	script	F_LabFloor	{
 	case 3:	// The Labyrinth F3 (a4_dun04)
 		'Map$ = "lab_f3";
 		setarray 'Mobs, 31378, 31379, 31380, 1268;
-		'BossId = 31033;	// Pale King
+		'BossId = 31440;	// Memory Eater
 		setarray 'RoomX, 152, 282, 156, 134, 57, 15;
 		setarray 'RoomY, 152, 85, 23, 270, 172, 266;
 		setarray 'DoorX, 148, 151, 153, 278, 282, 286, 152, 156, 160, 130, 134, 138, 53, 57, 61, 11, 15, 19;

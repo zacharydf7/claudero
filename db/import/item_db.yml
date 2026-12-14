@@ -2879,6 +2879,22 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  - Id: 60216
+    AegisName: C_Evil_Wings_Labyrinth
+    Name: Costume Evil Wings
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 39
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).
@@ -21202,6 +21218,92 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61472
+    AegisName: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61473
+    AegisName: Wayfinders_Boots
+    Name: Wayfinder's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bFlee,15; bonus bFlee2,5;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61474
+    AegisName: Spindle_of_Memories
+    Name: Spindle of Memories
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61470
     AegisName: Poring_Kings_Crown
     Name: Poring King's Crown
@@ -21264,6 +21366,40 @@ Body:
       bonus2 bIgnoreDefRaceRate,RC_All,25;
       bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;
       bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61475
+    AegisName: Memory_Eaters_Veil
+    Name: Memory Eater's Veil
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,3; bonus bMaxHPrate,12;
+      bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
+      bonus2 bSubRace,RC_All,2*@charge61475;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -55618,6 +55754,217 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684721
+    AegisName: Coat_of_Many_Doors_S1
+    Original: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684722
+    AegisName: Coat_of_Many_Doors_S2
+    Original: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684723
+    AegisName: Coat_of_Many_Doors_S3
+    Original: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684731
+    AegisName: Wayfinders_Boots_S1
+    Original: Wayfinders_Boots
+    Name: Wayfinder's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bFlee,15; bonus bFlee2,5;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684732
+    AegisName: Wayfinders_Boots_S2
+    Original: Wayfinders_Boots
+    Name: Wayfinder's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bFlee,15; bonus bFlee2,5;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684741
+    AegisName: Spindle_of_Memories_S1
+    Original: Spindle_of_Memories
+    Name: Spindle of Memories
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684742
+    AegisName: Spindle_of_Memories_S2
+    Original: Spindle_of_Memories
+    Name: Spindle of Memories
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 684701
     AegisName: Poring_Kings_Crown_S1
     Original: Poring_Kings_Crown
@@ -55713,6 +56060,78 @@ Body:
       bonus2 bIgnoreDefRaceRate,RC_All,25;
       bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;
       bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684751
+    AegisName: Memory_Eaters_Veil_S1
+    Original: Memory_Eaters_Veil
+    Name: Memory Eater's Veil
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,3; bonus bMaxHPrate,12;
+      bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
+      bonus2 bSubRace,RC_All,2*@charge61475;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684752
+    AegisName: Memory_Eaters_Veil_S2
+    Original: Memory_Eaters_Veil
+    Name: Memory Eater's Veil
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,3; bonus bMaxHPrate,12;
+      bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
+      bonus2 bSubRace,RC_All,2*@charge61475;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -89364,6 +89783,224 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614721
+    AegisName: Coat_of_Many_Doors_S1_Old
+    AliasName: Coat_of_Many_Doors_S1
+    Original: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614722
+    AegisName: Coat_of_Many_Doors_S2_Old
+    AliasName: Coat_of_Many_Doors_S2
+    Original: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614723
+    AegisName: Coat_of_Many_Doors_S3_Old
+    AliasName: Coat_of_Many_Doors_S3
+    Original: Coat_of_Many_Doors
+    Name: Coat of Many Doors
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bMaxHPrate,15;
+      bonus2 bSubRace,RC_All,8;
+      autobonus2 "{ bonus bFlee2,30; bonus bSpeedRate,25; }",80,3000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TELEPORTATION; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614731
+    AegisName: Wayfinders_Boots_S1_Old
+    AliasName: Wayfinders_Boots_S1
+    Original: Wayfinders_Boots
+    Name: Wayfinder's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bFlee,15; bonus bFlee2,5;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614732
+    AegisName: Wayfinders_Boots_S2_Old
+    AliasName: Wayfinders_Boots_S2
+    Original: Wayfinders_Boots
+    Name: Wayfinder's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bFlee,15; bonus bFlee2,5;
+      bonus bMaxHPrate,10; bonus bMaxSPrate,10;
+      bonus bSpeedRate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614741
+    AegisName: Spindle_of_Memories_S1_Old
+    AliasName: Spindle_of_Memories_S1
+    Original: Spindle_of_Memories
+    Name: Spindle of Memories
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614742
+    AegisName: Spindle_of_Memories_S2_Old
+    AliasName: Spindle_of_Memories_S2
+    Original: Spindle_of_Memories
+    Name: Spindle of Memories
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus bAtkRate,8; bonus bMatkRate,8;
+      bonus2 bAddClass,Class_Boss,10; bonus2 bMagicAddClass,Class_Boss,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 614701
     AegisName: Poring_Kings_Crown_S1_Old
     AliasName: Poring_Kings_Crown_S1
@@ -89462,6 +90099,80 @@ Body:
       bonus2 bIgnoreDefRaceRate,RC_All,25;
       bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Formless,12;
       bonus3 bAutoSpell,"BS_HAMMERFALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614751
+    AegisName: Memory_Eaters_Veil_S1_Old
+    AliasName: Memory_Eaters_Veil_S1
+    Original: Memory_Eaters_Veil
+    Name: Memory Eater's Veil
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,3; bonus bMaxHPrate,12;
+      bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
+      bonus2 bSubRace,RC_All,2*@charge61475;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614752
+    AegisName: Memory_Eaters_Veil_S2_Old
+    AliasName: Memory_Eaters_Veil_S2
+    Original: Memory_Eaters_Veil
+    Name: Memory Eater's Veil
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,3; bonus bMaxHPrate,12;
+      bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
+      bonus2 bSubRace,RC_All,2*@charge61475;
+      bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

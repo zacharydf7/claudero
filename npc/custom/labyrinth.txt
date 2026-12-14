@@ -19,6 +19,10 @@
 //= - Each floor's boss opens the floor's chest: EXP like a Waystone of the tier, which a Paragon character gets as
 //=   Paragon XP, zeny, gear, shards and Threads (#LabThreads, the account's Labyrinth currency). After the third
 //=   floor's chest, the run is won.
+//= - The third floor's boss is the Labyrinth's own, the Memory Eater, which drops its uniques and sometimes leaves its
+//=   chase unique (F_VenChase). Its chest keeps the Venture's records (F_VenRecord): the first clear's gift and unique,
+//=   and the five stars (F_LabStars), which give the title Threadwalker, the Memory Eater's statue in the Guild Hall
+//=   and a costume at the Hatter.
 //= The floor's guide, the Thread Keeper, starts the run on the first floor and lets anyone leave. The first floor's
 //= keeps the run's timer, which drains Resolve (F_LabResolve) and moves rooms on (F_LabCheck) each second.
 //============================================================
@@ -99,6 +103,9 @@ OnPCStatCalcEvent:
 OnPCDieEvent:
 	if (callfunc("F_LabIn")) {
 		LabOut = 1;
+		// Marked now: the boss may fall, or the player log out, before OnLabDied.
+		if (getinstancevar('State, LabRun) == 1)
+			setinstancevar 'Fell, 1, LabRun;
 		addtimer 2000, strnpcinfo(3) + "::OnLabDied";
 	}
 	end;
@@ -151,9 +158,11 @@ function	script	F_LabResolve	{
 	if (LabHp > MaxHp)
 		LabHp = MaxHp;
 	if (.@hp > 0 && .@hp < LabHp) {
-		// 5 Resolve, in tenths, for each tenth of Max HP; Steadfast slows it, by 15% a point up to 80%, and each
-		// Fraying curse speeds it up by half.
+		// 5 Resolve, in tenths, for each tenth of Max HP; Steadfast slows it, by 15% a point up to 80%, each
+		// Fraying curse speeds it up by half, and the Coat of Many Doors slows it by a quarter.
 		.@drain = (LabHp - .@hp) * 500 / MaxHp * (100 - min(80, 15 * LabFav[13])) / 100 * (2 + LabCurse[1]) / 2;
+		if (isequipped(61472))
+			.@drain = .@drain * 3 / 4;
 		.@was = LabRes / 100;
 		LabRes = max(0, LabRes - .@drain);
 		if (LabRes <= 0) {
@@ -201,6 +210,8 @@ function	script	F_LabFall	{
 	instance_announce .@id, strcharinfo(0) + " is out of the Labyrinth.", bc_map, "0xFF9999";
 	warp "guild_hall", 251, 46;
 	recalculatestat;
+	if (getinstancevar('State, .@id) == 1)
+		setinstancevar 'Fell, 1, .@id;	// no challenge star for this run (F_LabStars)
 	for (.@f = 1; .@f <= 3; .@f++)
 		.@left += getmapusers(instance_mapname("lab_f" + .@f, .@id));
 	if (!.@left && getinstancevar('State, .@id) == 1)
@@ -490,6 +501,8 @@ function	script	F_LabCheck	{
 		instance_announce 0, "The guards are down. The cache is yours.", bc_map, "0xFFFF00";
 		callfunc "F_LabFeature", 3;
 	} else {
+		if ('Kind == 2)
+			'Elites = 'Elites | 1 << 'Floor;
 		instance_announce 0, "Room cleared. The altar offers each of you " + ('Kind == 2 ? "a Greater Favor." :
 			"a Favor."), bc_map, "0xFFFF00";
 		callfunc "F_LabFeature", 1;
@@ -498,7 +511,8 @@ function	script	F_LabCheck	{
 	return;
 }
 
-// F_LabBossDown: the floor's boss has fallen: its monsters vanish with it, and the floor's chest opens.
+// F_LabBossDown: the floor's boss has fallen: its monsters vanish with it, and the floor's chest opens. On the last
+// floor, the run is won, and the Memory Eater sometimes leaves its chase unique by the chest.
 function	script	F_LabBossDown	{
 	if ('Step != 1)
 		return;
@@ -507,13 +521,51 @@ function	script	F_LabBossDown	{
 	if ('Floor == 3) {
 		'State = 2;
 		'ClearTick = gettimetick(2);
+		callfunc "F_LabStars";
 		instance_announce 0, "The Labyrinth is beaten! Take your share from the chest.", bc_map, "0xFFFF00";
 	} else
 		instance_announce 0, "The floor is yours. Take your share from the chest, then go down.", bc_map,
 			"0xFFFF00";
 	callfunc "F_LabFeature", 4;
+	if ('Floor == 3)
+		callfunc "F_VenChase", 'FeatX[5], 'FeatY[5];
 	callfunc "F_LabDoors";
 	return;
+}
+
+// F_LabStars: the stars the won run earned, for F_VenRecord to give out at the last chest: the secret, if a player
+// still in holds a Favor of all five families; the bonus, if it won an Elite room on every floor ('Elites, a bit per
+// floor); and the challenge, if no one fell out ('Fell, set on a death or by F_LabFall).
+function	script	F_LabStars	{
+	.@rid = playerattached();
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@gid[.@i];
+		if (callfunc("F_LabIn")) {
+			if (callfunc("F_LabFamilies") == 5)
+				'StarSecret = 1;
+		}
+	}
+	if (.@rid)
+		attachrid .@rid;
+	else
+		detachrid;
+	'StarBonus = 'Elites == (1 << 1 | 1 << 2 | 1 << 3);
+	'StarChallenge = !'Fell;
+	return;
+}
+
+// callfunc("F_LabFamilies"): how many Favor families the attached player holds a Favor of.
+function	script	F_LabFamilies	{
+	.@n = getvariableofnpc(.Favors, "Labyrinth");
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!LabFav[.@i])
+			continue;
+		.@family$ = getelementofarray(getvariableofnpc(.FavFamily$, "Labyrinth"), .@i);
+		if (inarray(.@seen$, .@family$) < 0)
+			.@seen$[getarraysize(.@seen$)] = .@family$;
+	}
+	return getarraysize(.@seen$);
 }
 
 // The floor's guide: starts the run on the first floor, runs each room's waves and lets anyone leave.
@@ -647,7 +699,13 @@ OnBossKill:
 OnInstanceInit:
 	if (strnpcinfo(2) != "301")
 		end;
+	// The Venture records (F_VenRecord in ventures.txt): their name, and what a first clear and the chase give.
 	'Venture = 3;
+	'Name$ = "the Labyrinth";
+	'StarTier = 5;	// every run has a tier, so the fourth star asks for the top one
+	'FirstGift = 616;	// Old Card Album
+	setarray 'Uniques, 61472, 61473, 61474;
+	'Chase = 61475;	// Memory Eater's Veil
 	'Floor = 1;
 	callfunc "F_LabFloor", 1;
 	end;
@@ -912,20 +970,30 @@ S_Bargain:
 	return;
 
 // S_Chest: the floor's share: EXP like a Waystone of the tier (F_WayStart's), zeny, gear, shards and Threads. The
-// last floor's adds a better find, and sends the player back to the Guild Hall.
+// last floor's adds a better find, keeps the Venture's records (F_VenRecord: on the account's first clear, its gift
+// and a unique) and sends the player back to the Guild Hall.
 S_Chest:
 	.@last = 'Floor == 3;
+	.@first = .@last && !#Ven3Clears;
+	setarray .@id, 60001, 60002;
+	setarray .@amount, 10 * 'WayTier, 2 * 'Floor;
 	.@heavy = callfunc("F_SideGear", 0, true);
-	if (.@heavy)
-		.@room = checkweight(60001, 10 * 'WayTier, 60002, 2 * 'Floor, .@heavy, 1);
-	else
-		.@room = checkweight(60001, 10 * 'WayTier, 60002, 2 * 'Floor);
-	if (!.@room) {
+	if (.@heavy) {
+		.@id[getarraysize(.@id)] = .@heavy;
+		.@amount[getarraysize(.@amount)] = 1;
+	}
+	if (.@first) {
+		setarray .@id[getarraysize(.@id)], callfunc("F_QuestRoom", true), 'FirstGift;
+		setarray .@amount[getarraysize(.@amount)], 1, 1;
+	}
+	if (!checkweight2(.@id, .@amount)) {
 		mes "You're carrying too much. Make some room first.";
 		close;
 	}
 	LabClaim = 'Serial;
 	.@threads = (5 * 'Floor + 2 * 'WayTier) * (1 + LabGold);
+	if (isequipped(61473))
+		.@threads += .@threads / 4;	// Wayfinder's Boots
 	#LabThreads += .@threads;
 	getexp 'RewardExp, 'RewardJobExp;
 	Zeny += 'RewardZeny;
@@ -938,6 +1006,7 @@ S_Chest:
 		+ "in a Shop, or with the Warden.";
 	if (!.@last)
 		return;
+	callfunc "F_VenRecord", .@first, false;
 	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Guild Hall in a moment.^000000";
 	close2;
 	sleep2 3000;
@@ -985,8 +1054,15 @@ guild_hall,251,48,4	script	Labyrinth Warden	4_M_SAGE_C,{
 	mes "Three floors of memories, a door to choose at every turn, and Favors that last as long as your nerve does. "
 		+ "Your account has " + #LabThreads + " Threads.";
 	next;
-	.@do = select("Go in:Trade Threads:Not now");
-	if (.@do == 3)
+	while (select("Go in:Trade Threads:Stars:Not now") == 3) {
+		mes "[Labyrinth Warden]";
+		callfunc "F_VenStars", 3;
+		if (!(#Ven3Stars & 2))
+			mes "Those who carry a Favor from every family into the last fight say the Memory Eater has a secret.";
+		next;
+	}
+	.@do = @menu;
+	if (.@do == 4)
 		close;
 	if (.@do == 2) {
 		callsub S_Trade;

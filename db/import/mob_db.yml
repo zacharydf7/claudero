@@ -21716,3 +21716,59 @@ Body:
         Rate: 1500
       - Item: Old_Violet_Box
         Rate: 300
+  # The Memory Eater, at the heart of the Labyrinth (npc/custom/labyrinth.txt): the last floor's boss, raised to the
+  # run's tier and the party's size by the script like the floors' other bosses.
+  - Id: 31440
+    AegisName: VEN_MEMORY_EATER
+    Name: Memory Eater
+    Level: 90
+    Hp: 260000
+    BaseExp: 72000
+    JobExp: 50000
+    MvpExp: 36000
+    Attack: 2100
+    Attack2: 3100
+    Defense: 70
+    MagicDefense: 70
+    Str: 110
+    Agi: 85
+    Vit: 90
+    Int: 110
+    Dex: 125
+    Luk: 80
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1076
+    AttackMotion: 816
+    ClientAttackMotion: 672
+    DamageMotion: 504
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 4000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Elunium
+        Rate: 3500
+      - Item: Oridecon
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Coat_of_Many_Doors
+        Rate: 800
+      - Item: Wayfinders_Boots
+        Rate: 800
+      - Item: Spindle_of_Memories
+        Rate: 800

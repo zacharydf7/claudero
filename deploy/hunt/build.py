@@ -55,8 +55,10 @@ GAME_MONSTERS = 3
 # Exclusive uniques that a script gives instead of a drop list. A monster and map with the chance out of 10000 (the
 # Hill Wolves' bow, F_A1BowKill in act1.txt), or what to do and where (the Woods Hermit, haunted_woods.txt).
 SCRIPT_DROPS = {61177: (31153, 30, 'a1_fild03')}
-# A monster, its instance's map and the instance's name (the Poring King, npc/custom/ventures.txt).
-INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_mines', 'the Forgotten Mines')}
+# A monster, its instance's map and the instance's name (the Ventures' bosses, npc/custom/ventures.txt and
+# labyrinth.txt).
+INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_mines', 'the Forgotten Mines'),
+                 31440: ('lab_f3', 'the Labyrinth')}
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
                      " materials", 'a1_fild04')
            for item_id in (61216, 61217, 61218, 61219)}
@@ -65,7 +67,9 @@ CRAFTED.update({
     61470: ("The Poring King leaves it only in an Empowered run of his Feast: 1% of the time at Tier 1, up to 3% at"
             " Tier 5", 'a1_feast'),
     61471: ("The Mine Tyrant leaves it only in an Empowered run of the Mines: 1% of the time at Tier 1, up to 3% at"
-            " Tier 5", 'a4_mines')})
+            " Tier 5", 'a4_mines'),
+    61475: ("The Memory Eater leaves it at the end of the Labyrinth: 1% of the time at Tier 1, up to 3% at Tier 5",
+            'lab_f3')})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
 EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an"
               " elite, 15% from a boss and 30% from an MVP")

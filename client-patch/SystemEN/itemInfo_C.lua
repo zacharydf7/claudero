@@ -5409,6 +5409,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61472] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Coat of Many Doors",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every pocket opens somewhere else.", "^C47A00VIT +4, Max HP +15%^000000", "^C47A00Damage taken from monsters -8%^000000", "^C47A00When hit, 8% chance to slip through a door for 3 seconds: Perfect Dodge +30 and movement speed +25%^000000", "^C47A00In the Labyrinth, Resolve drains 25% slower^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61473] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wayfinder's Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "They know the way out, and they never tell.", "^C47A00AGI +4, FLEE +15, Perfect Dodge +5^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00Movement speed +10%^000000", "^C47A00Kills have a 20% chance to find the thread again: restore 4% of Max HP and 3% of Max SP^000000", "^C47A00In the Labyrinth, the floors' chests give 25% more Threads^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00Max HP +900~1800^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61474] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spindle of Memories",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Wound tight with things nobody wants to remember.", "^C47A00All stats +3^000000", "^C47A00ATK +8%, MATK +8%^000000", "^C47A00Damage against Boss monsters +10%^000000", "^C47A00Kills have a 15% chance to set a memory loose, casting Soul Strike Lv 10 on up to 4 monsters nearby^000000", "^C47A00ATK +11~22%^000000", "^C47A00MATK +11~22%^000000", "^C47A00Critical +11~22^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61470] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "Çï¸§",
@@ -5429,6 +5462,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every tunnel in the Mines was dug with it, and so was every grave.", "^C47A00STR +4, ATK +20^000000", "^C47A00Ignores 25% of monsters' DEF^000000", "^C47A00Damage against Undead and Formless monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to bring the tunnel down, casting Heaven's Drive Lv 5 on up to 5 monsters nearby^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 220^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
 		slotCount = 3,
 		ClassNum = 6,
+		costume = false
+	},
+	[61475] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Memory Eater's Veil",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It remembers you, long after you forget it.", "^C47A00All stats +3, Max HP +12%^000000", "^C47A00Damage against all monsters +8%^000000", "^C47A00Kills feed it a memory: damage taken -2% for 20 seconds, stacking up to 8 times^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
 		costume = false
 	},
 	[61192] = {
@@ -10123,6 +10167,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Forgotten Mines.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 95,
+		costume = true
+	},
+	[60216] = {
+		unidentifiedDisplayName = "Costume Evil Wings",
+		unidentifiedResourceName = "¾Ç¸¶ÀÇ¸Ó¸®¶ì",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Labyrinth.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Evil Wings",
+		identifiedResourceName = "¾Ç¸¶ÀÇ¸Ó¸®¶ì",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Labyrinth.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 39,
 		costume = true
 	},
 	[60146] = {
@@ -20324,6 +20379,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[684721] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Coat of Many Doors",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every pocket opens somewhere else.", "^C47A00VIT +4, Max HP +15%^000000", "^C47A00Damage taken from monsters -8%^000000", "^C47A00When hit, 8% chance to slip through a door for 3 seconds: Perfect Dodge +30 and movement speed +25%^000000", "^C47A00In the Labyrinth, Resolve drains 25% slower^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684722] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Coat of Many Doors",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every pocket opens somewhere else.", "^C47A00VIT +4, Max HP +15%^000000", "^C47A00Damage taken from monsters -8%^000000", "^C47A00When hit, 8% chance to slip through a door for 3 seconds: Perfect Dodge +30 and movement speed +25%^000000", "^C47A00In the Labyrinth, Resolve drains 25% slower^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684723] = {
+		unidentifiedDisplayName = "Unique Clothing",
+		unidentifiedResourceName = "ÄÚÆ°¼ÅÃ÷",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Coat of Many Doors",
+		identifiedResourceName = "·ÕÄÚÆ®",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every pocket opens somewhere else.", "^C47A00VIT +4, Max HP +15%^000000", "^C47A00Damage taken from monsters -8%^000000", "^C47A00When hit, 8% chance to slip through a door for 3 seconds: Perfect Dodge +30 and movement speed +25%^000000", "^C47A00In the Labyrinth, Resolve drains 25% slower^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 10^000000", "Weight:^009900 120^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[684731] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wayfinder's Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "They know the way out, and they never tell.", "^C47A00AGI +4, FLEE +15, Perfect Dodge +5^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00Movement speed +10%^000000", "^C47A00Kills have a 20% chance to find the thread again: restore 4% of Max HP and 3% of Max SP^000000", "^C47A00In the Labyrinth, the floors' chests give 25% more Threads^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00Max HP +900~1800^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684732] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wayfinder's Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "They know the way out, and they never tell.", "^C47A00AGI +4, FLEE +15, Perfect Dodge +5^000000", "^C47A00Max HP +10%, Max SP +10%^000000", "^C47A00Movement speed +10%^000000", "^C47A00Kills have a 20% chance to find the thread again: restore 4% of Max HP and 3% of Max SP^000000", "^C47A00In the Labyrinth, the floors' chests give 25% more Threads^000000", "^C47A00AGI +12~24^000000", "^C47A00FLEE +30~60^000000", "^C47A00Max HP +900~1800^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684741] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spindle of Memories",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Wound tight with things nobody wants to remember.", "^C47A00All stats +3^000000", "^C47A00ATK +8%, MATK +8%^000000", "^C47A00Damage against Boss monsters +10%^000000", "^C47A00Kills have a 15% chance to set a memory loose, casting Soul Strike Lv 10 on up to 4 monsters nearby^000000", "^C47A00ATK +11~22%^000000", "^C47A00MATK +11~22%^000000", "^C47A00Critical +11~22^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684742] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spindle of Memories",
+		identifiedResourceName = "ÀÌ¾î¸µ",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Wound tight with things nobody wants to remember.", "^C47A00All stats +3^000000", "^C47A00ATK +8%, MATK +8%^000000", "^C47A00Damage against Boss monsters +10%^000000", "^C47A00Kills have a 15% chance to set a memory loose, casting Soul Strike Lv 10 on up to 4 monsters nearby^000000", "^C47A00ATK +11~22%^000000", "^C47A00MATK +11~22%^000000", "^C47A00Critical +11~22^000000", "INT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[684701] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "Çï¸§",
@@ -20355,6 +20487,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Every tunnel in the Mines was dug with it, and so was every grave.", "^C47A00STR +4, ATK +20^000000", "^C47A00Ignores 25% of monsters' DEF^000000", "^C47A00Damage against Undead and Formless monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Hammer Fall Lv 5 on the target^000000", "^C47A00Kills have a 10% chance to bring the tunnel down, casting Heaven's Drive Lv 5 on up to 5 monsters nearby^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC One-Handed Axe^000000", "Attack:^CC0000 220^000000", "Weight:^009900 80^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Novice, Swordman, Merchant and Thief Classes^000000" },
 		slotCount = 4,
 		ClassNum = 6,
+		costume = false
+	},
+	[684751] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Memory Eater's Veil",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It remembers you, long after you forget it.", "^C47A00All stats +3, Max HP +12%^000000", "^C47A00Damage against all monsters +8%^000000", "^C47A00Kills feed it a memory: damage taken -2% for 20 seconds, stacking up to 8 times^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684752] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Memory Eater's Veil",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It remembers you, long after you forget it.", "^C47A00All stats +3, Max HP +12%^000000", "^C47A00Damage against all monsters +8%^000000", "^C47A00Kills feed it a memory: damage taken -2% for 20 seconds, stacking up to 8 times^000000", "^C47A00When hit, 8% chance to cast Kyrie Eleison Lv 10 on yourself^000000", "^C47A00Max HP +12~24%^000000", "^C47A00FLEE +30~60^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681921] = {
