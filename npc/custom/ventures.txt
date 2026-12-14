@@ -172,6 +172,7 @@ function	script	F_VenSetup	{
 		setarray 'Mobs, 31441, 31442;	// Hoard Drake and Hoard Wyrm
 		'WardenId = 31443;	// Hoard Warden
 		'BossId = 31444;	// Nidhoggur's Shadow
+		'HatchId = 31445;	// Hoard Hatchling, the secret
 		'BossX = 201;
 		'BossY = 322;
 		'Done$ = "We made it! Take your share from the chest. It'll send you back to the Guild Hall.";
@@ -326,7 +327,7 @@ function	script	F_VenRecord	{
 
 // F_VenTitle <venture>: the title that all five of a Venture's stars give.
 function	script	F_VenTitle	{
-	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker";
+	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker", "Hoardbreaker";
 	return .@title$[getarg(0)];
 }
 
@@ -348,7 +349,8 @@ function	script	F_VenStarText	{
 			"Beat it without anyone falling out or leaving.";
 		break;
 	case 4:
-		.@text$[3] = "Beat Nidhoggur's Shadow at Tier 5.";
+		setarray .@text$[1], "Find the Hoard's secret.", "Leave no treasure behind: take all sixteen pieces.",
+			"Beat Nidhoggur's Shadow at Tier 5.", "Beat the Shadow within 3 minutes of it waking.";
 		break;
 	}
 	// A Venture that doesn't say otherwise: the fourth star is a full Empowered clear.
@@ -1138,8 +1140,10 @@ a4_mines,102,44,4	duplicate(MineVein)	Relic Vein#2022	4_ENERGY_YELLOW
 // The run (F_HoardRun): sixteen pieces of treasure in the tunnels ('Opened, by pile: 0 to 11 the treasure piles, 12 to
 // 15 the gilded hoards) go into the take ('Piles and 'Gilded), which every share of the chest pays (F_HoardPayout).
 // Each raises the dragon's Wrath ('Wrath, 0 to 100), and so does time; at 25, 50 and 75 ('WrathStep) dragonkin come
-// hunting. At 100 Nidhoggur's Shadow wakes in the nest ('Woke), the ledges between the tunnels and the nest open, and
-// dragonkin flood the tunnels while it lives.
+// hunting. At 100 Nidhoggur's Shadow wakes in the nest ('Woke, at 'WokeTick), the ledges between the tunnels and the
+// nest open, and dragonkin flood the tunnels while it lives. The stars: the secret (the Dragon Egg), all sixteen
+// pieces taken ('StarBonus), the Shadow beaten at Tier 5 and the Shadow beaten within 3 minutes of waking
+// ('StarChallenge).
 
 // F_HoardPile <pile>: the name of a pile's NPC. The last two digits of the number after its # are the pile.
 function	script	F_HoardPile	{
@@ -1189,6 +1193,7 @@ function	script	F_HoardHunt	{
 // by 3% for every piece of treasure taken, since greed feeds it, and the ledges open. Call it only from the guide.
 function	script	F_HoardWake	{
 	'Woke = 1;
+	'WokeTick = gettimetick(2);
 	monster instance_mapname('Map$), 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
 	'Boss = $@mobid[0];
 	callfunc "F_VenSpawned", 1;
@@ -1294,6 +1299,7 @@ function	script	F_HoardRun	{
 		if (!'Woke || 'Slain || callfunc("F_VenAlive", 'Boss))
 			return 0;
 		'Slain = 1;
+		'StarChallenge = gettimetick(2) - 'WokeTick <= 180;
 		callfunc "F_HoardReward";
 		instance_announce 0, 'GuideShort$ + ": The Shadow's down! Its own hoard is ours too: the take is doubled!",
 			bc_map, "0x66CCFF";
@@ -1336,7 +1342,8 @@ function	script	F_HoardRun	{
 // fallen, or, given the chest's room check lists (items and amounts), adds the take to them instead. Each pile gives
 // 30,000 zeny, two Growth Shards and ten Shard Dust, and an Ascension Shard for every three. Each gilded hoard gives
 // 100,000 zeny, a piece of gear with three bonuses, a Gold Key and an Old Violet Box, a Radiant Shard and a Socket
-// Shard for every two, and a Waystone of the run's tier one time in three.
+// Shard for every two, and a Waystone of the run's tier one time in three. With the secret found, the zeny is a
+// quarter more.
 function	script	F_HoardPayout	{
 	.@m = 'Slain ? 2 : 1;
 	.@p = 'Piles * .@m;
@@ -1359,7 +1366,9 @@ function	script	F_HoardPayout	{
 		return;
 	mes "^0000FFThe take:^000000 " + 'Piles + " pile" + ('Piles == 1 ? "" : "s") + " and " + 'Gilded +
 		" gilded hoard" + ('Gilded == 1 ? "" : "s") + ('Slain ? ", doubled by the Shadow's own hoard" : "") + ".";
-	Zeny += 30000 * .@p + 100000 * .@g;
+	Zeny += (30000 * .@p + 100000 * .@g) * (4 + 'StarSecret) / 4;
+	if ('StarSecret)
+		mes "^0000FFThe hatchling's nest:^000000 a quarter more zeny.";
 	if (.@p) {
 		getitem 60002, 2 * .@p;	// Growth Shards
 		getitem 60006, 10 * .@p;	// Shard Dust
@@ -1416,11 +1425,51 @@ function	script	F_HoardPayout	{
 	if (!'Woke)
 		'Wrath = min('Wrath + .@wrath, 100);
 	callfunc "F_HoardReward";
+	if ('Piles + 'Gilded == 16)
+		'StarBonus = 1;
 	disablenpc instance_npcname(strnpcinfo(0));
 	viewpointmap instance_mapname('Map$), 2, 0, 0, 30 + .@i, 0;
 	instance_announce 0, strcharinfo(0) + " takes " + (.@gilded ? "a gilded hoard" : "a treasure pile") +
 		"! (The take: " + 'Piles + " pile" + ('Piles == 1 ? "" : "s") + " and " + 'Gilded + " gilded hoard" +
 		('Gilded == 1 ? "" : "s") + ". Wrath: " + 'Wrath + "%)", bc_map, "0xFFCC00";
+	if ('StarBonus)
+		instance_announce 0, 'GuideShort$ + ": That's every last coin in the tunnels! Not a thing left behind.",
+			bc_map, "0x66CCFF";
+	end;
+}
+
+// The Dragon Egg in a dead end of the tunnels' far west, the Hoard's secret: cracked open while the run is on, it lets
+// out a Hoard Hatchling ('HatchId), and beating it earns the secret's star ('StarSecret). Its nest is lined with gold
+// (F_HoardPayout).
+dra_hoard,63,172,4	script	Dragon Egg#204	4_DRAGON_EGG,{
+	if ('StarSecret || callfunc("F_VenAlive", 'Hatchling)) {
+		mes "Only bits of shell left.";
+		close;
+	}
+	mes "A dragon's egg, warm to the touch. Something taps inside, harder as you come closer.";
+	if ('State != 1)
+		close;
+	next;
+	if (select("Crack it open:Leave it") == 2)
+		close;
+	close2;
+	// The dialog can stay open: another player may have cracked it, or the run may be over.
+	if ('State != 1 || 'StarSecret || callfunc("F_VenAlive", 'Hatchling))
+		end;
+	monster instance_mapname('Map$), 63, 172, "--ja--", 'HatchId, 1, strnpcinfo(3) + "::OnHatchlingDead";
+	'Hatchling = $@mobid[0];
+	callfunc "F_VenSpawned", 1;
+	getunitdata 'Hatchling, .@u;
+	.@hp = .@u[UMOB_MAXHP] * 'BossMult / 10;
+	setunitdata 'Hatchling, UMOB_MAXHP, .@hp;
+	setunitdata 'Hatchling, UMOB_HP, .@hp;
+	unittalk 'Hatchling, getmonsterinfo('HatchId, MOB_NAME) + " : Skree!";
+	end;
+
+OnHatchlingDead:
+	'StarSecret = 1;
+	instance_announce 0, 'GuideShort$ + ": A hatchling, and its nest is lined with gold! That's a quarter more zeny " +
+		"in the take. (The Hoard's secret found)", bc_map, "0x66CCFF";
 	end;
 }
 
@@ -1483,7 +1532,14 @@ guild_hall,250,51,4	script	Hoard Seeker	4_M_SAGE_A,{
 	mes "^777777(Your bonus rewards left today: " + callfunc("F_DeepBonusLeft", "V4Hoard", 1) + "." +
 		(.@best ? " Your account's best clear here: Tier " + .@best + "." : "") + ")^000000";
 	next;
-	if (select("Go in:Not now") == 2)
+	while (select("Go in:Stars:Not now") == 2) {
+		mes "[Hoard Seeker]";
+		callfunc "F_VenStars", 4;
+		if (!(#Ven4Stars & 2))
+			mes "Ragna swears she's heard something tapping inside a shell, out at the far west end of the tunnels.";
+		next;
+	}
+	if (@menu == 3)
 		close;
 	mes "[Hoard Seeker]";
 	mes "It's as hard as a Waystone of the same tier. Take the whole hoard or beat the Shadow, and the chest pays " +

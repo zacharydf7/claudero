@@ -515,9 +515,13 @@ adding the next Venture is mostly data.
     (dragonfire on kills) and the Shadowwing Mantle (treasure opens in a second). An account's first clear gives an
     Old Card Album and one of the three, and the Shadow can leave its chase unique, Nidhoggur's Hoardheart (stacking
     damage against bosses on kills), 1% of the time at Tier 1, up to 3% at Tier 5.
+  - **Stars**, listed at the Hoard Seeker: the clear; the secret (a Dragon Egg in a dead end of the far west
+    tunnels hatches a Hoard Hatchling, and beating it lines the take with a quarter more zeny); all sixteen pieces
+    taken; the Shadow beaten at Tier 5; and the Shadow beaten within 3 minutes of waking. All five give the title
+    Hoardbreaker, the Shadow's statue in the Guild Hall and the Costume Gold Dragon Helm at the Hatter.
   - **Builds.** The first (live 2026-12-14): the map, the run, Wrath, the take, the Shadow, the chest and the
-    uniques, which come first so no account's first-clear unique is missed. The second: the stars, the secret and
-    mastery (title, statue and costume). Vault Waystones, the rare find the catalog promises, come with the Vault
+    uniques, which come first so no account's first-clear unique is missed. The second (live 2026-12-14): the
+    stars, the secret and mastery. Vault Waystones, the rare find the catalog promises, come with the Vault
     Waystones themselves (ENDGAME, section 7), and the gilded hoards will hold them then.
 - **The Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).

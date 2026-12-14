@@ -10224,6 +10224,17 @@ tbl_custom = {
 		ClassNum = 39,
 		costume = true
 	},
+	[60217] = {
+		unidentifiedDisplayName = "Costume Gold Dragon Helm",
+		unidentifiedResourceName = "용투구_금",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Dragon's Hoard.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Gold Dragon Helm",
+		identifiedResourceName = "용투구_금",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Dragon's Hoard.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 452,
+		costume = true
+	},
 	[60146] = {
 		unidentifiedDisplayName = "Black Crepe",
 		unidentifiedResourceName = "검은천조각",

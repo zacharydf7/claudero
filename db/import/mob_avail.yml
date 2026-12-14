@@ -1102,3 +1102,5 @@ Body:
     Sprite: HYDRO
   - Mob: VEN_NIDHOGGURS_SHADOW
     Sprite: S_NYDHOG
+  - Mob: VEN_HOARD_HATCHLING
+    Sprite: DRACO

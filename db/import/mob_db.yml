@@ -21949,3 +21949,40 @@ Body:
         Rate: 800
       - Item: Shadowwing_Mantle
         Rate: 800
+  - Id: 31445
+    AegisName: VEN_HOARD_HATCHLING
+    Name: Hoard Hatchling
+    Level: 90
+    Hp: 60000
+    BaseExp: 20000
+    JobExp: 14000
+    Attack: 600
+    Attack2: 900
+    Defense: 40
+    MagicDefense: 40
+    Str: 60
+    Agi: 120
+    Vit: 60
+    Int: 60
+    Dex: 120
+    Luk: 80
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Dragon
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 500
+    ClientAttackMotion: 416
+    DamageMotion: 300
+    Ai: 01
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 5000
+      - Item: Dragon_Canine
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 1000

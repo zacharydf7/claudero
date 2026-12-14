@@ -88,7 +88,7 @@ OnInit:
 	setarray .Trophy, 31002, 31012, 31001, 31003, 31004, 31005, 31006, 31018, 31019, 31020, 31021, 31030, 31031,
 		31032, 31033, 31052, 31053, 31054, 31055, 31081, 31082, 31083, 31084, 31085, 31086, 31087, 31088, 31089,
 		31090, 31091, 31113, 31114, 31130, 31142, 31152, 31172, 31183, 31200, 31220, 31241, 31064, 31065,
-		31395, 31396, 31397, 31398, 31430, 31438, 31440;
+		31395, 31396, 31397, 31398, 31430, 31438, 31440, 31444;
 	setarray .TrophyWhere$, "in Wolfrun Hills", "in the Moonlit Hollows F1", "in the Moonlit Hollows F4",
 		"in the Embalmer's Crypt", "in the Burrow F2", "in the Mirage Oasis", "in the Sun King's Sanctum",
 		"in the Rootdeep F2", "in the Deep Jungle", "in Smugglers' Cove", "in the Tyrant's Throne",
@@ -105,13 +105,14 @@ OnInit:
 		"on Lutie Snowfield at Christmas", "in the Toy Factory F2 at Christmas", "in the Gallows Jail",
 		"in the Sphinx Vaults", "in the Coral Depths", "in the Hoard Hollow",
 		"for all five stars in the Poring King's Feast", "for all five stars in the Forgotten Mines",
-		"for all five stars in the Labyrinth";
+		"for all five stars in the Labyrinth", "for all five stars in the Dragon's Hoard";
 	bindatcmd "hall", strnpcinfo(3) + "::OnHallCommand";
 	bindatcmd "sethall", strnpcinfo(3) + "::OnSetHall", 99, 99;
 	// Last, since a boss missing from .Trophy would make inarray -1, which ends the script.
 	.TrophyVen[inarray(.Trophy, 31430)] = 1;
 	.TrophyVen[inarray(.Trophy, 31438)] = 2;
 	.TrophyVen[inarray(.Trophy, 31440)] = 3;
+	.TrophyVen[inarray(.Trophy, 31444)] = 4;
 	end;
 
 // Like an item script: every building's bonuses at the account's levels, and the trophies'.
@@ -798,3 +799,4 @@ guild_hall,266,80,4	duplicate(HallTrophy)	Pharaoh's Shade#ht39	1157
 guild_hall,268,76,0	duplicate(HallTrophy)	Poring King#ht46	1090
 guild_hall,272,76,0	duplicate(HallTrophy)	Mine Tyrant#ht47	1616
 guild_hall,276,76,0	duplicate(HallTrophy)	Memory Eater#ht48	1708
+guild_hall,280,76,0	duplicate(HallTrophy)	Nidhoggur's Shadow#ht49	2022

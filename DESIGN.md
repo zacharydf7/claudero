@@ -532,7 +532,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Nidhoggur's Shadow wakes in the nest with 3% more HP for every piece taken, the ledges up to it open and dragonkin
   flood the tunnels: the party flees with the take, or beats the Shadow for the full clear and twice the take. The
   Shadow drops Hoardscale Mail, the Wyrmfire Ring and the Shadowwing Mantle and sometimes leaves Nidhoggur's
-  Hoardheart.
+  Hoardheart. Its secret is a Dragon Egg in the far west tunnels, whose hatchling's nest adds a quarter to the take's
+  zeny, and its five stars give the title Hoardbreaker, the Shadow's statue and the Costume Gold Dragon Helm.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE
