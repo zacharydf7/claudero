@@ -3148,6 +3148,11 @@ bonus_script), in these character variables. Custom, for Power.
 	@perm_flee2   - Perfect Dodge, in tenths
 	@perm_cri     - Critical, in tenths
 	@perm_adelay  - milliseconds between attacks
+	@perm_damage    - physical damage % added against any monster, by the two-argument bonuses for every race,
+	                  element, size or class
+	@perm_magic     - magic damage % added the same way
+	@perm_reduction - % less damage taken from a monster's melee attack, by the same kind of bonuses and melee
+	                  attack defense
 
 ---------------------------------------
 

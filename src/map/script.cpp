@@ -8902,8 +8902,9 @@ BUILDIN_FUNC(readparam)
  * getpermanentstats: sets the attached character's stats without temporary bonuses (buffs, foods, used items'
  * effects and bonus_script; see status_calc_pc_permanent) in @perm_maxhp, @perm_atk (base ATK plus both hands'
  * weapon ATK, refine included), @perm_atkrate (the melee or ranged damage % bonus), @perm_matk (the middle of the
- * MATK range), @perm_def, @perm_vitdef, @perm_hit, @perm_flee, @perm_flee2 and @perm_cri (both in tenths) and
- * @perm_adelay (milliseconds between attacks). Custom, for Power (board #69).
+ * MATK range), @perm_def, @perm_vitdef, @perm_hit, @perm_flee, @perm_flee2 and @perm_cri (both in tenths),
+ * @perm_adelay (milliseconds between attacks), and @perm_damage, @perm_magic and @perm_reduction (the damage % bonuses
+ * that hold against any monster; see s_permanent_rates). Custom, for Power (board #69).
  *------------------------------------------*/
 BUILDIN_FUNC(getpermanentstats)
 {
@@ -8913,12 +8914,12 @@ BUILDIN_FUNC(getpermanentstats)
 		return SCRIPT_CMD_FAILURE;
 
 	status_data stats;
-	int32 atk_rate;
+	s_permanent_rates rates;
 
-	status_calc_pc_permanent(*sd, stats, atk_rate);
+	status_calc_pc_permanent(*sd, stats, rates);
 	pc_setreg(sd, add_str("@perm_maxhp"), stats.max_hp);
 	pc_setreg(sd, add_str("@perm_atk"), stats.batk + stats.rhw.atk + stats.rhw.atk2 + stats.lhw.atk + stats.lhw.atk2);
-	pc_setreg(sd, add_str("@perm_atkrate"), atk_rate);
+	pc_setreg(sd, add_str("@perm_atkrate"), rates.atk_rate);
 	pc_setreg(sd, add_str("@perm_matk"), (stats.matk_min + stats.matk_max) / 2);
 	pc_setreg(sd, add_str("@perm_def"), stats.def);
 	pc_setreg(sd, add_str("@perm_vitdef"), stats.def2);
@@ -8927,6 +8928,9 @@ BUILDIN_FUNC(getpermanentstats)
 	pc_setreg(sd, add_str("@perm_flee2"), stats.flee2);
 	pc_setreg(sd, add_str("@perm_cri"), stats.cri);
 	pc_setreg(sd, add_str("@perm_adelay"), stats.adelay);
+	pc_setreg(sd, add_str("@perm_damage"), rates.damage);
+	pc_setreg(sd, add_str("@perm_magic"), rates.magic);
+	pc_setreg(sd, add_str("@perm_reduction"), rates.reduction);
 	return SCRIPT_CMD_SUCCESS;
 }
 

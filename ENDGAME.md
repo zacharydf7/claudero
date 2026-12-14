@@ -179,7 +179,10 @@ for each area and @power. The plan is to extend it rather than replace it:
 - **Keep two numbers.** The later acts' rifts already need far more defense than attack. A single number would hide
   why a character dies, while two numbers tell the player what to fix.
 - **Count everything.** Paragon, Honors, the Codex and the account bonuses (mastery, album, hall) count in the power
-  score, so the recommendations stay right as those grow.
+  score, so the recommendations stay right as those grow. Built for today's bonuses (phase 0): power already read
+  every lasting bonus to stats, and now it also counts damage dealt and melee damage taken bonuses that hold against
+  any monster, such as the Bestiary's mastery bonus and the Guild Hall's building bonuses. Bonuses against one race,
+  element, size or monster, or only against bosses, still don't count.
 - **Recommend; never gate.** Every Waystone tier, Sanctum boss, guardian and World Root depth shows a recommended
   attack and defense power, and the entrance NPC says plainly if the character is far below it ("Your defense is
   well below what tier 4 expects"). Nothing is locked by power.

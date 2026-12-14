@@ -4184,11 +4184,15 @@ OnPCJobChangeEvent:
 }
 
 // F_Power <breakdown>: the attached character's power, also saved in Power, from their permanent stats
-// (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. The damage a second they deal to a
-// typical monster of their level and the damage they can take from it each go on the curve (F_PowerOnCurve) as if
-// the other matched it, as @power_attack and @power_defense, and power is their average. @power_hit gets the smallest
-// single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps and @power_takes get the two numbers
-// attack and defense come from and @power_slot$ a line for each worn slot with its gear score.
+// (getpermanentstats): gear, cards, skills and lasting bonuses, no buffs or meals. Damage % bonuses count when they're
+// the plain kind for every race, element, size or class, such as the Bestiary's mastery bonus and the Guild Hall's
+// building bonuses, or melee attack defense; those for one race, element, size or monster, only against bosses, or only
+// for some attacks, don't.
+// The damage a second they deal to a typical monster of their level and the damage they can take from it each go on
+// the curve (F_PowerOnCurve) as if the other matched it, as @power_attack and @power_defense, and power is their
+// average. @power_hit gets the smallest single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps and
+// @power_takes get the two numbers attack and defense come from and @power_slot$ a line for each worn slot with its
+// gear score.
 function	script	F_Power	{
 	getpermanentstats;
 	.@lv = min(BaseLevel, 150);
@@ -4197,12 +4201,16 @@ function	script	F_Power	{
 	.@crit = min(@perm_cri / 10, 100);
 	.@hit = cap_value(80 + @perm_hit - $@RefFlee[.@lv], 5, 95);
 	.@phys = @perm_atk * (100 + @perm_atkrate) * ((100 - .@crit) * .@hit * (100 - $@RefDef[.@lv]) + .@crit * 14000)
-		/ max(@perm_adelay, 1) / 100000 * getvariableofnpc(.SkillBoost, "Power") / 10;
-	.@magic = @perm_matk * (100 - $@RefMdef[.@lv]) / 100 * getvariableofnpc(.SpellBoost, "Power") / 10;
+		/ max(@perm_adelay, 1) / 100000 * getvariableofnpc(.SkillBoost, "Power") / 10 * (100 + @perm_damage) / 100;
+	.@magic = @perm_matk * (100 - $@RefMdef[.@lv]) / 100 * getvariableofnpc(.SpellBoost, "Power") / 10
+		* (100 + @perm_magic) / 100;
 	.@dps = max(.@phys, .@magic);
-	// Taken: the monster's hit after DEF and VIT DEF (at least a twentieth of it), as often as it lands.
+	// Taken: the monster's hit after DEF and VIT DEF (at least a twentieth of it), then the damage % reductions, as
+	// often as it lands.
 	.@mobatk = $@RefAtk[.@lv];
-	.@taken = max(.@mobatk / 20, .@mobatk * (100 - min(@perm_def, 99)) / 100 - @perm_vitdef, 1);
+	.@taken = max(.@mobatk / 20, .@mobatk * (100 - min(@perm_def, 99)) / 100 - @perm_vitdef)
+		* (100 - min(@perm_reduction, 99)) / 100;
+	.@taken = max(.@taken, 1);
 	.@landed = max(cap_value(80 + $@RefHit[.@lv] - @perm_flee, 5, 95) * (1000 - min(@perm_flee2, 990)),
 		getvariableofnpc(.FleeFloor, "Power") * 1000);
 	.@takes = @perm_maxhp * .@mobatk / .@taken * 100000 / .@landed * getvariableofnpc(.SustainBoost, "Power") / 10;
@@ -4211,7 +4219,8 @@ function	script	F_Power	{
 	@power_attack = callfunc("F_PowerOnCurve", .@dps * $@RefSplit[.@lv] / 100);
 	@power_defense = callfunc("F_PowerOnCurve", .@takes * 100 / $@RefSplit[.@lv]);
 	.@total = (@power_attack + @power_defense) / 2;
-	@power_hit = ((@perm_maxhp + @perm_vitdef) * 100 + 99 - min(@perm_def, 99)) / (100 - min(@perm_def, 99));
+	.@hp = (@perm_maxhp * 100 + 99 - min(@perm_reduction, 99)) / (100 - min(@perm_reduction, 99));
+	@power_hit = ((.@hp + @perm_vitdef) * 100 + 99 - min(@perm_def, 99)) / (100 - min(@perm_def, 99));
 	if (getarg(0)) {
 		@power_dps = .@dps;
 		@power_takes = .@takes;

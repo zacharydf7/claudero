@@ -3698,7 +3698,15 @@ void status_calc_bl_(block_list *bl, std::bitset<SCB_MAX> flag, uint8 opt = SCO_
 int32 status_calc_mob_(mob_data* md, uint8 opt);
 void status_calc_pet_(pet_data* pd, uint8 opt);
 int32 status_calc_pc_(map_session_data* sd, uint8 opt);
-void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, int32& atk_rate);
+/// Damage % bonuses that hold against any monster (the two-argument bonuses for every race, element, size or class, and
+/// melee attack defense), for status_calc_pc_permanent
+struct s_permanent_rates {
+	int32 atk_rate; ///< The melee or ranged damage % bonus, whichever is higher
+	int32 damage; ///< Physical damage % added against any race, element, size and class
+	int32 magic; ///< Magic damage % added the same way
+	int32 reduction; ///< % less damage taken from a monster's melee attack, from any race, element, size and class
+};
+void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_permanent_rates& rates);
 int32 status_calc_homunculus_(homun_data *hd, uint8 opt);
 int32 status_calc_mercenary_(s_mercenary_data *md, uint8 opt);
 int32 status_calc_elemental_(s_elemental_data *ed, uint8 opt);

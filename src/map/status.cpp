@@ -5105,15 +5105,36 @@ int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
  * refreshes the client's stats. Custom, for Power (board #69).
  * @param sd: Player
  * @param permanent: Set to the base status without the temporary bonuses
- * @param atk_rate: Set to the melee or ranged damage % bonus without them, whichever is higher
+ * @param rates: Set to the damage % bonuses without them that hold against any monster (the two-argument bonuses for
+ *   every race, element, size or class, and melee attack defense), multiplied together as battle_calc_cardfix
+ *   multiplies them
  */
-void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, int32& atk_rate)
+void status_calc_pc_permanent(map_session_data& sd, status_data& permanent, s_permanent_rates& rates)
 {
 	calc_permanent = true;
 	status_calc_pc_(&sd, SCO_NONE);
 	calc_permanent = false;
 	permanent = sd.base_status;
-	atk_rate = std::max(sd.bonus.short_attack_atk_rate, sd.bonus.long_attack_atk_rate);
+	rates.atk_rate = std::max(sd.bonus.short_attack_atk_rate, sd.bonus.long_attack_atk_rate);
+	// Like battle_calc_cardfix, add the left weapon's bonuses to the right's when left_cardfix_to_right is on.
+	const weapon_data& right = sd.right_weapon;
+	const weapon_data& left = sd.left_weapon;
+	auto hands = [](int32 right_rate, int32 left_rate) {
+		return 100 + right_rate + (battle_config.left_cardfix_to_right ? left_rate : 0);
+	};
+	const int32 race = hands(right.addrace[RC_ALL], left.addrace[RC_ALL]);
+	const int32 element = hands(right.addele[ELE_ALL], left.addele[ELE_ALL]);
+	const int32 size = hands(right.addsize[SZ_ALL], left.addsize[SZ_ALL]);
+	const int32 job_class = hands(right.addclass[CLASS_ALL], left.addclass[CLASS_ALL]);
+	rates.damage = race * element / 100 * size / 100 * job_class / 100 - 100;
+	const auto& bonus = sd.indexed_bonus;
+	rates.magic = (100 + bonus.magic_addrace[RC_ALL]) * (100 + bonus.magic_addele_script[ELE_ALL]) / 100
+		* (100 + bonus.magic_atk_ele[ELE_ALL]) / 100 * (100 + bonus.magic_addsize[SZ_ALL]) / 100
+		* (100 + bonus.magic_addclass[CLASS_ALL]) / 100 - 100;
+	rates.reduction = 100 - (100 - bonus.subele[ELE_ALL] - bonus.subele_script[ELE_ALL])
+		* (100 - bonus.subsize[SZ_ALL]) / 100 * (100 - bonus.weapon_subsize[SZ_ALL]) / 100
+		* (100 - bonus.subrace[RC_ALL]) / 100 * (100 - bonus.subclass[CLASS_ALL]) / 100
+		* (100 - sd.bonus.near_attack_def_rate) / 100;
 	// Forced: status_calc_bl_ holds a recalculation back while damage is still to land, which would leave the player on
 	// the first pass's stats, without buffs, until it lands.
 	status_calc_pc(&sd, SCO_FORCE);
