@@ -45,7 +45,7 @@ function element(monster: DbMonster) {
   return `${monster.element} ${monster.elementLevel}`;
 }
 
-function itemIcon(item: DbItem) {
+export function itemIcon(item: DbItem) {
   return item.icon
     ? html`<img class="db-icon" src="/img/item/${item.icon}.png" alt="" width="24" height="24" loading="lazy">`
     : html`<span class="db-icon"></span>`;
@@ -57,7 +57,7 @@ function monsterPicture(monster: DbMonster, size: "small" | "large") {
     : html`<span class="db-${size}"></span>`;
 }
 
-const itemLink = (item: DbItem) => html`<a href="/database/items/${item.id}">${item.name}</a>`;
+export const itemLink = (item: DbItem) => html`<a href="/database/items/${item.id}">${item.name}</a>`;
 const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
 const mapLink = (place: DbMap) => html`<a href="/database/maps/${place.map}">${huntPlace(place)}</a>`;
 
@@ -77,7 +77,7 @@ export function descriptionLine(line: string) {
   return html`<div>${spans}</div>`;
 }
 
-function facts(rows: [string, unknown][]) {
+export function facts(rows: [string, unknown][]) {
   return html`<dl class="facts">${rows.filter(([, value]) => value !== undefined && value !== "")
     .map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
 }

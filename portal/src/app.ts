@@ -2,6 +2,7 @@ import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
+import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database } from "./database.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
@@ -215,6 +216,22 @@ export function createApp(options: AppOptions): Hono<Env> {
   };
 
   app.get("/paragon", (c) => showParagon(c));
+
+  app.get("/characters", async (c) =>
+    page(c, "Characters", charactersPage(await store.accountCharacters(me(c).accountId), database)));
+
+  app.get("/characters/:char", async (c) => {
+    const { accountId } = me(c);
+    const charId = Number(c.req.param("char"));
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    if (!character) return notFound(c);
+    const [inventory, cart] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
+      store.characterItems(accountId, charId, "cart")]);
+    return page(c, character.name, characterPage(character, inventory, cart, database));
+  });
+
+  app.get("/storage", async (c) =>
+    page(c, "Storage", storagePage(await store.storageItems(me(c).accountId), c.req.query("q") ?? "", database)));
 
   // A button on a character's board: the request goes to the game, which checks it again and applies it.
   const sendParagon = async (c: Context<Env>, kind: WebRequest["kind"],

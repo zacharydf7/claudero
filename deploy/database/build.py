@@ -1,6 +1,7 @@
 """Writes the portal's database (its Items, Monsters and Maps pages):
 - portal/src/database.json: every item and monster in the server's databases, and every map the server spawns
-  monsters on, with drops, spawns and each item's description from the client;
+  monsters on, with drops, spawns and each item's description from the client, and the client's names for the random
+  options gear rolls and for every map;
 - deploy/generated/images/: the pictures those pages show, from the game client: item icons (item/<id>.png) and
   pictures (picture/<id>.webp), monsters (monster/<id>.png), minimaps (map/<name>.webp) and class icons
   (class/<class ID>.png). Items or monsters that look
@@ -40,6 +41,9 @@ bestiary = hunt.bestiary
 JSON_OUT = ROOT / 'portal/src/database.json'
 IMAGES = ROOT / 'deploy/generated/images'
 CUSTOM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
+OPTION_DB = ROOT / 'db/import/item_randomopt_db.yml'
+OPTION_NAMES = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/addrandomoptionnametable.lub'
+MAP_NAMES = ROOT / 'client-patch/data/mapnametable.txt'
 # Description lines the item's own table already shows, from the server's databases rather than the client's text.
 TABLE_LINES = ('Class:', 'Attack:', 'Defense:', 'Weight:', 'Weapon Level:', 'Level Requirement:', 'Required Level:',
                'Equipped on:', 'Location:', 'Position:')
@@ -65,6 +69,19 @@ def read_item_info(text, info):
         lines = [re.sub(r'\\(.)', r'\1', line) for line in re.findall(r'"((?:[^"\\]|\\.)*)"', description[1])
                  ] if description else []
         info[int(m[1])] = (name[1] if name else None, resource[1] if resource else None, lines)
+
+
+def random_options(client):
+    """{random option ID: the client's text for it, with %d for its value}, for the options gear can roll."""
+    texts = dict(re.findall(r'\[EnumVAR\.(\w+)\[1\]\] = "([^"]*)"', OPTION_NAMES.read_text(encoding='utf-8')))
+    names = client.random_option_names()
+    return {option['Id']: texts[names[option['Id']]]
+            for option in yaml.safe_load(OPTION_DB.read_text(encoding='utf-8'))['Body']}
+
+
+def map_names():
+    """{map: the name the client shows for it}, from the client's map name table."""
+    return dict(re.findall(r'^([^#/\s]+)\.rsw#([^#]+)#', MAP_NAMES.read_text(encoding='cp949'), re.M))
 
 
 def mob_looks(mobs):
@@ -208,7 +225,8 @@ def main():
     for class_id, icon in client.class_icons().items():
         save(icon, 'class', class_id, written)
 
-    JSON_OUT.write_text(json.dumps({'items': entries, 'monsters': monsters, 'maps': places}, ensure_ascii=False,
+    JSON_OUT.write_text(json.dumps({'items': entries, 'monsters': monsters, 'maps': places,
+                                    'options': random_options(client), 'mapNames': map_names()}, ensure_ascii=False,
                                    separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     print('%d items, %d monsters, %d maps, %d pictures' % (len(entries), len(monsters), len(places),
                                                            sum(written.values())))

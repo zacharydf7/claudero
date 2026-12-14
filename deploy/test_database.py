@@ -76,6 +76,18 @@ class TableEntriesTests(unittest.TestCase):
         self.assertEqual(table_entries(lua_chunk(code, constants)),
                          [(b'JT_PORING', 1002.0), (b'JT_BIG', b'big'), (b'JT_WOLF', b'Wolf')])
 
+    def test_table_entries_should_read_a_table_value_as_its_items_when_given_a_nested_table(self):
+        constants = [b'VAR_MAXHPAMOUNT', 1.0, 109.0]
+        code = [
+            abc(10, 1, 2, 0),                        # NEWTABLE r1
+            1 | 2 << 6 | 1 << 14,                    # LOADK r2, K1
+            1 | 3 << 6 | 2 << 14,                    # LOADK r3, K109
+            abc(34, 1, 2, 1),                        # SETLIST r1: r1 = {r2, r3}
+            abc(9, 0, 256 + 0, 1),                   # t[K"VAR_MAXHPAMOUNT"] = r1
+        ]
+
+        self.assertEqual(table_entries(lua_chunk(code, constants)), [(b'VAR_MAXHPAMOUNT', [1.0, 109.0])])
+
 
 class ReadItemInfoTests(unittest.TestCase):
     def test_read_item_info_should_unescape_lines_and_let_later_text_win_when_given_two_files(self):

@@ -82,6 +82,10 @@ const STYLE = `
   .scene img { position: absolute; bottom: 22px; transform: translateX(-50%); image-rendering: pixelated; }
   @media (prefers-color-scheme: dark) { .scene { background: linear-gradient(180deg, transparent 0, transparent 68%,
     #2f5a36 68%, #1f3d26 100%); } }
+  a.card.character { display: block; color: inherit; text-decoration: none; }
+  a.card.character:hover { border-color: var(--gold); }
+  a.card.character h2 { color: var(--accent); }
+  ul.options { margin: .2rem 0 0; padding-left: 1.25rem; font-size: .85rem; color: var(--accent); }
   .class-icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: .25rem; }
   .venture-boss { float: right; max-width: 120px; max-height: 120px; margin: 0 0 .5rem 1rem;
     image-rendering: pixelated; }
@@ -207,6 +211,7 @@ const NAV: { href: string; label: string; signedIn: boolean }[] = [
   { href: "/hunt", label: "Hunt", signedIn: false },
   { href: "/adventures", label: "Adventures", signedIn: false },
   { href: "/database", label: "Database", signedIn: false },
+  { href: "/characters", label: "Characters", signedIn: true },
   { href: "/paragon", label: "Paragon", signedIn: true },
   { href: "/records", label: "Records", signedIn: true },
   { href: "/board", label: "Board", signedIn: true },
@@ -221,7 +226,8 @@ const EMBLEM = html`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden=
 export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string,
   refreshSeconds: number) {
   // Board items live under /issues.
-  const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database" : path;
+  const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database"
+    : path.startsWith("/characters/") || path === "/storage" ? "/characters" : path;
   const here = (href: string) => section === href;
   return html`<!DOCTYPE html>
 <html lang="en">
@@ -297,7 +303,7 @@ function tile(href: string, title: string, text: string, item: DbItem | undefine
 }
 
 /** A character's class icon, from the game's party window. */
-function classIcon(classId: number) {
+export function classIcon(classId: number) {
   return html`<img class="class-icon" src="/img/class/${classId}.png" alt="" width="20" height="20">`;
 }
 

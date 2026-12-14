@@ -4,8 +4,8 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, Author, OnlineCharacter, OwnParagonCharacter, ParagonCharacter, Store, VentureRecord, WaystoneRecord,
-  WebRequest,
+  Account, AccountCharacter, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, ParagonCharacter, Store,
+  VentureRecord, WaystoneRecord, WebRequest,
 } from "./store.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
@@ -105,6 +105,19 @@ const toAttachment = (row: RowDataPacket): Attachment => ({
   commentId: row.comment_id,
   name: row.name,
   contentType: row.content_type,
+});
+
+// A row of rAthena's inventory, cart_inventory or storage table.
+const toItemStack = (row: RowDataPacket): ItemStack => ({
+  itemId: row.nameid,
+  amount: row.amount,
+  equip: row.equip,
+  identified: row.identify !== 0,
+  refine: row.refine,
+  broken: row.attribute !== 0,
+  cards: [row.card0, row.card1, row.card2, row.card3],
+  options: [0, 1, 2, 3, 4].filter((i) => row[`option_id${i}`])
+    .map((i) => [row[`option_id${i}`], row[`option_val${i}`]] as [number, number]),
 });
 
 async function insertFiles(connection: PoolConnection, issueId: number, commentId: number | null, files: NewFile[]) {
@@ -325,6 +338,33 @@ export class MariaDbStore implements Store {
       records.set(venture, record);
     }
     return [...records.values()].sort((a, b) => a.venture - b.venture);
+  }
+
+  async accountCharacters(accountId: number): Promise<AccountCharacter[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT c.*, r.value AS power FROM `char` c "
+      + "LEFT JOIN char_reg_num r ON r.char_id = c.char_id AND r.`key` = 'Power' AND r.`index` = 0 "
+      + "WHERE c.account_id = ? ORDER BY c.char_num", [accountId]);
+    return rows.map((row) => ({
+      charId: row.char_id, name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level,
+      zeny: row.zeny, map: row.last_map, online: row.online === 1, power: row.power === null ? null : Number(row.power),
+      stats: [row.str, row.agi, row.vit, row.int, row.dex, row.luk], maxHp: row.max_hp, maxSp: row.max_sp,
+      statusPoints: row.status_point, skillPoints: row.skill_point,
+    }));
+  }
+
+  async characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      `SELECT i.* FROM ${where === "cart" ? "cart_inventory" : "inventory"} i `
+      + "JOIN `char` c ON c.char_id = i.char_id WHERE i.char_id = ? AND c.account_id = ? ORDER BY i.id",
+      [charId, accountId]);
+    return rows.map(toItemStack);
+  }
+
+  async storageItems(accountId: number): Promise<ItemStack[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT * FROM storage WHERE account_id = ? ORDER BY id",
+      [accountId]);
+    return rows.map(toItemStack);
   }
 
   async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {

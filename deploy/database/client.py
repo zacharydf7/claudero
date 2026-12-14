@@ -20,8 +20,9 @@ PATCH = ROOT / 'client-patch'
 UI = 'data\\texture\\유저인터페이스\\'
 JOB_NAMES = 'data\\luafiles514\\lua files\\datainfo\\jobname.lub'
 NPC_IDENTITY = 'data\\luafiles514\\lua files\\datainfo\\npcidentity.lub'
+ENUM_VAR = 'data\\luafiles514\\lua files\\datainfo\\enumvar.lub'
 # Lua 5.1 opcodes that build the tables: LOADK, GETTABLE, SETTABLE.
-LOADK, GETTABLE, SETTABLE = 1, 6, 9
+LOADK, GETTABLE, SETTABLE, NEWTABLE, SETLIST = 1, 6, 9, 10, 34
 
 
 class Client:
@@ -72,6 +73,11 @@ class Client:
         names = dict(table_entries(self.read(JOB_NAMES)))
         return {mob_id: names[key].decode('cp949') for mob_id, key in ids.items() if key in names}
 
+    def random_option_names(self):
+        """{random option ID: its EnumVAR name}, which the client's option texts are keyed on."""
+        return {int(value[0]): key.decode() for key, value in table_entries(self.read(ENUM_VAR))
+                if isinstance(value, list)}
+
     def monster_picture(self, sprite):
         """The first frame of a monster's sprite, which is it standing, or None (a 3D model or a missing sprite)."""
         data = self.read('data\\sprite\\몬스터\\' + sprite + '.spr')
@@ -114,7 +120,8 @@ def _chunk_main(data):
 
 
 def table_entries(data):
-    """(key, value) for each table entry a compiled Lua table file sets, a key given as jobtbl.X read as X."""
+    """(key, value) for each table entry a compiled Lua table file sets, a key given as jobtbl.X read as X and a
+    table value as the list of its array items."""
     code, constants = _chunk_main(data)
     registers = {}
 
@@ -129,6 +136,10 @@ def table_entries(data):
             registers[a] = constants[instruction >> 14]
         elif op == GETTABLE:
             registers[a] = operand(c)
+        elif op == NEWTABLE:
+            registers[a] = []
+        elif op == SETLIST:
+            registers[a] += [registers.get(a + i) for i in range(1, b + 1)]
         elif op == SETTABLE:
             entries.append((operand(b), operand(c)))
     return entries

@@ -82,6 +82,41 @@ export interface VentureRecord {
   bestTier: number;
 }
 
+/** One of an account's characters, from rAthena's `char` table. */
+export interface AccountCharacter {
+  charId: number;
+  name: string;
+  classId: number;
+  baseLevel: number;
+  jobLevel: number;
+  zeny: number;
+  map: string;
+  online: boolean;
+  /** As OnlineCharacter's. */
+  power: number | null;
+  /** STR, AGI, VIT, INT, DEX and LUK, without gear. */
+  stats: number[];
+  maxHp: number;
+  maxSp: number;
+  statusPoints: number;
+  skillPoints: number;
+}
+
+/** A stack of items in an inventory, a cart or storage. */
+export interface ItemStack {
+  itemId: number;
+  amount: number;
+  /** The equipment slots it's worn in (rAthena's EQP_ bits), or 0. */
+  equip: number;
+  identified: boolean;
+  refine: number;
+  broken: boolean;
+  /** card0 to card3: the cards in its slots, unless card0 marks a made item or a pet egg (see slotCards). */
+  cards: number[];
+  /** [random option ID, value] for each random option it rolled. */
+  options: [number, number][];
+}
+
 export type Author = { accountId: number | null; name: string };
 
 export interface Store {
@@ -113,4 +148,10 @@ export interface Store {
   waystoneRecords(limit: number): Promise<WaystoneRecord[]>;
   /** The account's records in each Venture it has any in, by Venture number. */
   accountVentures(accountId: number): Promise<VentureRecord[]>;
+  /** The account's characters, in their order on the character select screen. */
+  accountCharacters(accountId: number): Promise<AccountCharacter[]>;
+  /** The items in a character's inventory or cart, if the character is the account's; else none. */
+  characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
+  /** The items in the account's Kafra storage. */
+  storageItems(accountId: number): Promise<ItemStack[]>;
 }

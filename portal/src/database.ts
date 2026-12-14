@@ -70,6 +70,10 @@ export type Database = {
   items: DbItem[];
   monsters: DbMonster[];
   maps: DbMap[];
+  /** The client's text for each random option gear can roll, by option ID, with %d for its value. */
+  options: Record<string, string>;
+  /** The name the client shows for each map, by map. */
+  mapNames: Record<string, string>;
   item: Map<number, DbItem>;
   monster: Map<number, DbMonster>;
   place: Map<string, DbMap>;
@@ -80,7 +84,7 @@ export function loadDatabase(): Database {
 }
 
 /** The database with its lookups by ID and map name. */
-export function indexDatabase(data: Pick<Database, "items" | "monsters" | "maps">): Database {
+export function indexDatabase(data: Pick<Database, "items" | "monsters" | "maps" | "options" | "mapNames">): Database {
   return {
     ...data,
     item: new Map(data.items.map((item) => [item.id, item])),

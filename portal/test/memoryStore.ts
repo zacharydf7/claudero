@@ -2,7 +2,8 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, Author, OnlineCharacter, OwnParagonCharacter, Store, VentureRecord, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, Store, VentureRecord,
+  WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 
 /** An in-memory Store for tests. */
@@ -22,6 +23,13 @@ export class MemoryStore implements Store {
   waystones: WaystoneRecord[] = [];
   /** Accounts' Venture records, in any order. */
   ventures: (VentureRecord & { accountId: number })[] = [];
+  /** Characters, each with its account, in their select-screen order. */
+  characters: (AccountCharacter & { accountId: number })[] = [];
+  /** Items in characters' inventories and carts, by character id. */
+  inventories = new Map<number, ItemStack[]>();
+  carts = new Map<number, ItemStack[]>();
+  /** Items in accounts' storage, by account id. */
+  storages = new Map<number, ItemStack[]>();
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -141,6 +149,19 @@ export class MemoryStore implements Store {
   async accountVentures(accountId: number) {
     return this.ventures.filter((r) => r.accountId === accountId).sort((a, b) => a.venture - b.venture)
       .map(({ accountId: _, ...record }) => record);
+  }
+
+  async accountCharacters(accountId: number) {
+    return this.characters.filter((c) => c.accountId === accountId).map(({ accountId: _, ...character }) => character);
+  }
+
+  async characterItems(accountId: number, charId: number, where: "inventory" | "cart") {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
+    return (where === "cart" ? this.carts : this.inventories).get(charId) ?? [];
+  }
+
+  async storageItems(accountId: number) {
+    return this.storages.get(accountId) ?? [];
   }
 
   async waystoneRecords(limit: number) {

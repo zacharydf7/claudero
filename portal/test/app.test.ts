@@ -43,6 +43,8 @@ const DATABASE = indexDatabase({
   maps: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150, monsters: [[1002, 70]],
     minimap: "prt_fild08" }, { map: "a1_feast", name: "the Poring King's Feast", act: 1, power: null,
     monsters: [[1063, 0]] }],
+  options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%" },
+  mapNames: { a1_camp: "Hunter's Rest" },
 });
 
 const ADVENTURES: AdventureData = {
@@ -732,5 +734,62 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
     const response = await get(path);
     assert.equal(response.status, 302);
     assert.equal(response.headers.get("location"), "/login");
+  }
+});
+
+const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
+  map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
+  statusPoints: 3, skillPoints: 0 };
+const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
+  options: [] as [number, number][] };
+
+test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 },
+    { ...CHARACTER, charId: 150001, name: "Stranger", accountId: 2000001 },
+    { ...CHARACTER, charId: 150002, name: "Homebody", map: "a1_camp", accountId: 2000000 }];
+  const body = await (await get("/characters", await signIn())).text();
+  assert.match(body, /Homebody[\s\S]*?<br>Hunter&#39;s Rest<br>/);
+  assert.match(body, /<a class="card character"\s+href="\/characters\/150000">/);
+  assert.match(body, /High Wizard, level 99\/70, power 2450<br>Memory Rift: El Mes Plateau \(Act 1, power 150\)<br>/);
+  assert.match(body, /1,234,567 zeny/);
+  assert.doesNotMatch(body, /Stranger/);
+});
+
+test("character_ShouldShowEquipmentWithRefineCardsAndOptions_WhenTheCharacterIsTheAccounts", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, amount: 7 },
+    { ...STACK, itemId: 1201, equip: 0x2, refine: 7, cards: [4001, 4001, 0, 0], options: [[9, 5], [1, 300]] }]);
+  store.carts.set(150000, [{ ...STACK, amount: 40 }]);
+  // A hatched pet's egg stays in the inventory, marked broken, and the game hides it.
+  store.inventories.get(150000)!.push({ ...STACK, itemId: 4001, broken: true, cards: [0x0100, 1002, 0, 0] });
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.match(body, /<td>Weapon<\/td>[\s\S]*?\+7 <a href="\/database\/items\/1201">Knife<\/a> <span class="muted">with/);
+  assert.equal(body.match(/<a href="\/database\/items\/4001">Poring Card<\/a>/g)?.length, 2);
+  assert.match(body, /<li>MaxHP \+5%<\/li><li>MaxHP \+300<\/li>/);
+  assert.match(body, /<h2>Inventory<\/h2>[\s\S]*?Jellopy<\/a><\/td><td>7<\/td>/);
+  assert.match(body, /<h2>Cart<\/h2>[\s\S]*?Jellopy<\/a><\/td><td>40<\/td>/);
+});
+
+test("character_ShouldReturnNotFound_WhenTheCharacterIsAnotherAccounts", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000001 }];
+  assert.equal((await get("/characters/150000", await signIn())).status, 404);
+});
+
+test("storage_ShouldListOnlyMatchingItems_WhenGivenASearch", async () => {
+  const { get, signIn, store } = setup();
+  store.storages.set(2000000, [{ ...STACK, amount: 12 }, { ...STACK, itemId: 4001 }]);
+  const body = await (await get("/storage?q=card", await signIn())).text();
+  assert.match(body, /1 of 2 stacks matches\./);
+  assert.match(body, /Poring Card/);
+  assert.doesNotMatch(body, /Jellopy/);
+});
+
+test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  for (const path of ["/characters", "/characters/150000", "/storage"]) {
+    assert.equal((await get(path)).headers.get("location"), "/login");
   }
 });

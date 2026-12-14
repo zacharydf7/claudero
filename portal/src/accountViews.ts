@@ -1,0 +1,160 @@
+import { html } from "hono/html";
+import type { Database } from "./database.ts";
+import { facts, itemIcon, itemLink } from "./databaseViews.ts";
+import { jobName } from "./jobs.ts";
+import type { AccountCharacter, ItemStack } from "./store.ts";
+import { classIcon, count, huntPlace } from "./views.ts";
+
+// card0 values that mark an item whose card fields hold something other than cards: a forged weapon, a made item and
+// a pet egg (rAthena's CARD0_FORGE, CARD0_CREATE and CARD0_PET).
+const PET_EGG = 0x0100;
+const NOT_CARDS = [0x00ff, 0x00fe, PET_EGG];
+
+// Equipment slots in the equipment window's order, by rAthena's EQP_ bit.
+const SLOTS: [number, string][] = [
+  [0x100, "Upper headgear"], [0x200, "Middle headgear"], [0x1, "Lower headgear"], [0x10, "Body"], [0x2, "Weapon"],
+  [0x20, "Shield"], [0x4, "Garment"], [0x40, "Footgear"], [0x80, "Accessory"], [0x8, "Accessory"],
+  [0x8000, "Ammunition"], [0x400, "Costume upper headgear"], [0x800, "Costume middle headgear"],
+  [0x1000, "Costume lower headgear"], [0x2000, "Costume garment"], [0x10000, "Shadow armor"],
+  [0x20000, "Shadow weapon"], [0x40000, "Shadow shield"], [0x80000, "Shadow footgear"],
+  [0x100000, "Shadow accessory"], [0x200000, "Shadow accessory"],
+];
+const BOTH_HANDS = 0x22;
+
+/** The cards in a stack's slots. */
+export function slotCards(stack: ItemStack) {
+  return NOT_CARDS.includes(stack.cards[0]) ? [] : stack.cards.filter((card) => card > 0);
+}
+
+/** A random option as the game words it, such as "MaxHP +5%". */
+export function optionText(database: Database, id: number, value: number) {
+  const text = database.options[id];
+  return text ? text.replace("%d", String(value)).replaceAll("%%", "%") : `Bonus ${id}: ${value}`;
+}
+
+/** The stacks the game shows: it keeps a hatched pet's egg, marked broken, out of sight. */
+function shown(stacks: ItemStack[]) {
+  return stacks.filter((stack) => !(stack.broken && stack.cards[0] === PET_EGG));
+}
+
+/** The slots an equipped item covers, such as "Both hands" or "Upper headgear and middle headgear". */
+export function slotName(equip: number) {
+  if ((equip & BOTH_HANDS) === BOTH_HANDS) return "Both hands";
+  const names = SLOTS.filter(([bit]) => equip & bit).map(([, name], i) => (i ? name.toLowerCase() : name));
+  return names.join(" and ") || "Equipped";
+}
+
+const slotOrder = (equip: number) => SLOTS.findIndex(([bit]) => equip & bit);
+
+/** An item's icon cell. */
+function stackIcon(database: Database, stack: ItemStack) {
+  const item = database.item.get(stack.itemId);
+  return html`<td class="pic">${item ? itemIcon(item) : ""}</td>`;
+}
+
+/** An item with its refine, cards, random options and state. */
+function stackCell(database: Database, stack: ItemStack) {
+  const item = database.item.get(stack.itemId);
+  const name = item ? itemLink(item) : `Item ${stack.itemId}`;
+  const cards = slotCards(stack).map((id) => database.item.get(id));
+  const withCards = cards.length ? html` <span class="muted">with ${cards.map((card, i) =>
+    html`${i ? ", " : ""}${card ? itemLink(card) : "a card"}`)}</span>` : "";
+  const state = html`${stack.identified ? "" : html` <span class="muted">(unidentified)</span>`}${stack.broken
+    ? html` <span class="down">(broken)</span>` : ""}`;
+  const options = stack.options.length ? html`<ul class="options">${stack.options.map(([id, value]) =>
+    html`<li>${optionText(database, id, value)}</li>`)}</ul>` : "";
+  return html`${stack.refine ? `+${stack.refine} ` : ""}${name}${withCards}${state}${options}`;
+}
+
+const byName = (database: Database) => (a: ItemStack, b: ItemStack) =>
+  (database.item.get(a.itemId)?.name ?? "").localeCompare(database.item.get(b.itemId)?.name ?? "");
+
+function stackTable(database: Database, stacks: ItemStack[]) {
+  return html`<table class="data"><thead><tr><th></th><th>Item</th><th>Amount</th></tr></thead><tbody>
+    ${[...stacks].sort(byName(database)).map((stack) => html`<tr>${stackIcon(database, stack)}
+      <td>${stackCell(database, stack)}</td><td>${count(stack.amount)}</td></tr>`)}
+  </tbody></table>`;
+}
+
+function accountTabs(here: "characters" | "storage") {
+  const tab = (href: string, label: string, name: typeof here) =>
+    html`<a href="${href}"${name === here ? html` class="here" aria-current="page"` : ""}>${label}</a>`;
+  return html`<nav class="tabs" aria-label="Account">${tab("/characters", "Characters", "characters")}${tab("/storage",
+    "Storage", "storage")}</nav>`;
+}
+
+function where(database: Database, map: string) {
+  const place = database.place.get(map);
+  return place ? huntPlace(place) : database.mapNames[map] ?? map;
+}
+
+/** The account's characters, each linking to its own page. */
+export function charactersPage(characters: AccountCharacter[], database: Database) {
+  return html`<div class="card">
+    <h1>Characters</h1>
+    ${accountTabs("characters")}
+    <p class="lead">Your account's characters as the game last saved them. The game saves an online character every few
+      minutes.</p>
+  </div>
+  ${characters.length ? html`<div class="grid">${characters.map((c) => html`<a class="card character"
+    href="/characters/${c.charId}">
+    <h2>${classIcon(c.classId)}${c.name}${c.online ? html` <span class="pill up">Online</span>` : ""}</h2>
+    <p class="muted">${jobName(c.classId)}, level ${c.baseLevel}/${c.jobLevel}${c.power === null ? ""
+      : `, power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny</p>
+  </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}`;
+}
+
+/** A character's stats, equipment, inventory and cart. */
+export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
+  database: Database) {
+  const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
+  const carried = shown(inventory.filter((stack) => !stack.equip));
+  const [str, agi, vit, int, dex, luk] = character.stats;
+  return html`<div class="card">
+    <p class="muted"><a href="/characters">Characters</a></p>
+    <h1>${classIcon(character.classId)}${character.name}${character.online
+      ? html` <span class="pill up">Online</span>` : ""}</h1>
+    ${facts([["Class", jobName(character.classId)], ["Base level", character.baseLevel],
+      ["Job level", character.jobLevel], ["Power", character.power ?? undefined], ["Zeny", count(character.zeny)],
+      ["Where", where(database, character.map)], ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)],
+      ["STR", str], ["AGI", agi], ["VIT", vit], ["INT", int], ["DEX", dex], ["LUK", luk],
+      ["Status points", character.statusPoints], ["Skill points", character.skillPoints]])}
+    <p class="muted">STR to LUK are without gear bonuses. Everything here is as the game last saved it.</p>
+  </div>
+  <div class="card">
+    <h2>Equipment</h2>
+    ${equipped.length ? html`<table class="data"><thead><tr><th>Slot</th><th></th><th>Item</th></tr></thead><tbody>
+      ${equipped.map((stack) => html`<tr><td>${slotName(stack.equip)}</td>${stackIcon(database, stack)}
+        <td>${stackCell(database, stack)}</td></tr>`)}
+    </tbody></table>` : html`<p class="muted">Nothing equipped.</p>`}
+  </div>
+  <div class="card">
+    <h2>Inventory</h2>
+    ${carried.length ? stackTable(database, carried) : html`<p class="muted">The inventory is empty.</p>`}
+  </div>
+  ${shown(cart).length ? html`<div class="card"><h2>Cart</h2>${stackTable(database, shown(cart))}</div>` : ""}`;
+}
+
+/** The account's Kafra storage, or what in it matches `search`. */
+export function storagePage(stored: ItemStack[], search: string, database: Database) {
+  const stacks = shown(stored);
+  const wanted = search.trim().toLowerCase();
+  const matching = wanted
+    ? stacks.filter((stack) => database.item.get(stack.itemId)?.name.toLowerCase().includes(wanted)) : stacks;
+  const stackCount = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
+  return html`<div class="card">
+    <h1>Storage</h1>
+    ${accountTabs("storage")}
+    <form method="get" action="/storage" class="row">
+      <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="card">
+    ${!stacks.length ? html`<p class="muted">Your storage is empty.</p>`
+      : !matching.length ? html`<p class="muted">Nothing in your storage has "${search}" in its name.</p>`
+      : html`<p class="muted">${wanted
+        ? `${count(matching.length)} of ${stackCount(stacks.length)} ${matching.length === 1 ? "matches" : "match"}.`
+        : `${stackCount(stacks.length)}.`}</p>${stackTable(database, matching)}`}
+  </div>`;
+}
