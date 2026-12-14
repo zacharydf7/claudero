@@ -165,13 +165,18 @@ function	script	F_WaySetup	{
 	return;
 }
 
+// F_WayLevel <tier>: the level a Waystone of the tier raises its monsters to.
+function	script	F_WayLevel	{
+	return 98 + 4 * getarg(0);
+}
+
 // F_WayStart: sets a Waystone run's level and modifiers when it begins (S_Start in DeepGuide), after the party
 // scaling: Swarming raises the monster counts ('Mult) but not the boss's HP ('BossMult). A catalyst adds half as many
 // of its monsters again to the map's own ('Mobs), so they make up about a third of each pack, and gives them the
 // second kind of monster in the first three waves ('WaveMob). Its chest's EXP and zeny grow with the tier, and its
 // EXP by a tenth for each modifier.
 function	script	F_WayStart	{
-	'WayLevel = 98 + 4 * 'WayTier;
+	'WayLevel = callfunc("F_WayLevel", 'WayTier);
 	if ('WayCat) {
 		.@pool$ = "$@WayCatMob" + 'WayCat;
 		.@size = getarraysize(getd(.@pool$));
@@ -258,7 +263,8 @@ function	script	F_WayScale	{
 // F_WayBrief: the guide's lines on a Waystone run's tier, modifiers, catalyst and corruption, and the time left for
 // Timed's bonus.
 function	script	F_WayBrief	{
-	mes "^0000FFTier " + 'WayTier + "^000000: monsters at level " + (98 + 4 * 'WayTier) + ".";
+	mes "^0000FFTier " + 'WayTier + "^000000: monsters at level " + callfunc("F_WayLevel", 'WayTier) + ".";
+	mes "^777777(" + callfunc("F_WayRec", 'WayTier, 'WayMod, 'WayModVal, 'WayMods) + ")^000000";
 	for (.@k = 0; .@k < 'WayMods; .@k++)
 		mes "^CC3333" + callfunc("F_WayModText", 'WayMod[.@k], 'WayModVal[.@k]) + "^000000";
 	if ('WayCat)
@@ -274,6 +280,46 @@ function	script	F_WayBrief	{
 			mes "Time's up for the Timed bonus.";
 	}
 	return;
+}
+
+// F_WayRec <tier>, <modifiers>, <values>, <count>: the recommended attack and defense power for a Waystone and how the
+// attached character's compare, with a warning when either is well below, as a line for the Atlas and the guide.
+// Advice only: nothing checks it. A run's monsters are raised to a typical area of its level (F_WayScale), so each side
+// starts at that level's power. Along the power curve, Hardened raises the attack it takes by the HP it adds, and
+// Armored by how much less of the character's damage a typical monster of that level takes through its raised DEF
+// (as F_Power counts DEF; criticals ignore it); Savage and Hasty raise the defense it takes. Swarming, Evasive and
+// Accurate aren't counted: they don't scale one monster's HP or hits in a way the power model can follow.
+function	script	F_WayRec	{
+	.@lv = callfunc("F_WayLevel", getarg(0));
+	.@raw = $@PowerCurve[.@lv];
+	callfunc "F_Power", 0;
+	.@hp = .@hits = 100;
+	for (.@k = 0; .@k < getarg(3); .@k++) {
+		.@v = getelementofarray(getarg(2), .@k);
+		switch (getelementofarray(getarg(1), .@k)) {
+		case 1: .@hp = .@hp * (100 + .@v) / 100; break;
+		case 2:
+		case 3: .@hits = .@hits * (100 + .@v) / 100; break;
+		case 5:
+			// The % of the character's damage that still lands: criticals in full, other hits cut by the raise.
+			.@def = $@RefDef[.@lv];
+			.@left = (100 - @power_crit) * (100 - min(99, .@def * (100 + .@v) / 100)) / (100 - .@def) + @power_crit;
+			.@hp = .@hp * 100 / max(.@left, 1);
+			break;
+		}
+	}
+	.@attack = callfunc("F_PowerOnCurve", .@raw * .@hp / 100);
+	.@defense = callfunc("F_PowerOnCurve", .@raw * .@hits / 100);
+	.@a = @power_attack * 100 / .@attack;
+	.@d = @power_defense * 100 / .@defense;
+	.@line$ = "Recommended attack " + .@attack + ", defense " + .@defense + ". Yours: attack " + @power_attack +
+		", defense " + @power_defense + ", " + callfunc("F_PowerWord", min(.@a, .@d), 100) + ".";
+	.@low = getvariableofnpc(.Dangerous, "Power");
+	if (.@a < .@low && .@d < .@low)
+		.@line$ += " Your attack and defense are well below what this Waystone expects.";
+	else if (min(.@a, .@d) < .@low)
+		.@line$ += " Your " + (.@a < .@d ? "attack" : "defense") + " is well below what this Waystone expects.";
+	return .@line$;
 }
 
 // The Rift: the run's monsters keep coming until 'RiftNeed of them fall. Then its guardian, the map's boss, comes
@@ -635,7 +681,8 @@ function	script	F_WayAtlas	{
 		next;
 		.@menu$ = "";
 		for (.@t = 1; .@t <= .@top; .@t++)
-			.@menu$ += "Tier " + .@t + " - " + (.@t * $@WayPrice) + " Marks:";
+			.@menu$ += "Tier " + .@t + " - " + (.@t * $@WayPrice) + " Marks, power " +
+				callfunc("F_RecPower", callfunc("F_WayLevel", .@t), callfunc("F_WayLevel", .@t)) + ":";
 		.@t = select(.@menu$ + "Never mind");
 		if (.@t > .@top)
 			close;
@@ -718,6 +765,8 @@ S_Show:
 			"^000000";
 	if (.@cat)
 		mes "^0000FF" + callfunc("F_WayCatText", .@cat) + "^000000";
+	mes "^777777(" + callfunc("F_WayRec", callsub(S_Tier, @inventorylist_id[.@e]), getarg(1), getarg(2), .@k) +
+		")^000000";
 	return .@k;
 
 // S_Sig <entry>: the item at the entry in the last getinventorylist, with its place in the bag and its options, as a

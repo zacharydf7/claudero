@@ -20,6 +20,7 @@ OnInit:
 	.SpellBoost = 100;
 	.SustainBoost = 30;
 	.FleeFloor = 30;	// the % of monsters' swings that land however high FLEE is, as they crowd in
+	.Dangerous = 80;	// the % of the recommended power below which F_PowerWord says "Dangerous"
 	setarray .RefineAtk[1], 2, 3, 5, 7;	// ATK per refine level by weapon level
 	// Each slot's name in @power, by its EQI_ number.
 	.SlotName$[EQI_HEAD_TOP] = "Upper headgear";
@@ -4191,7 +4192,8 @@ OnPCJobChangeEvent:
 // for some attacks, don't.
 // The damage a second they deal to a typical monster of their level and the damage they can take from it each go on
 // the curve (F_PowerOnCurve) as if the other matched it, as @power_attack and @power_defense, and power is their
-// average. @power_hit gets the smallest single hit that kills them (F_HitWarning). With <breakdown> 1, @power_dps and
+// average. @power_hit gets the smallest single hit that kills them (F_HitWarning), and @power_crit the % of their
+// damage from criticals, which ignore DEF (0 when spells hit harder). With <breakdown> 1, @power_dps and
 // @power_takes get the two numbers attack and defense come from and @power_slot$ a line for each worn slot with its
 // gear score.
 function	script	F_Power	{
@@ -4201,11 +4203,13 @@ function	script	F_Power	{
 	// critical, times attacks a second. Crit and perfect dodge are in tenths.
 	.@crit = min(@perm_cri / 10, 100);
 	.@hit = cap_value(80 + @perm_hit - $@RefFlee[.@lv], 5, 95);
-	.@phys = @perm_atk * (100 + @perm_atkrate) * ((100 - .@crit) * .@hit * (100 - $@RefDef[.@lv]) + .@crit * 14000)
-		/ max(@perm_adelay, 1) / 100000 * getvariableofnpc(.SkillBoost, "Power") / 10 * (100 + @perm_damage) / 100;
+	.@swing = (100 - .@crit) * .@hit * (100 - $@RefDef[.@lv]) + .@crit * 14000;
+	.@phys = @perm_atk * (100 + @perm_atkrate) * .@swing / max(@perm_adelay, 1) / 100000
+		* getvariableofnpc(.SkillBoost, "Power") / 10 * (100 + @perm_damage) / 100;
 	.@magic = @perm_matk * (100 - $@RefMdef[.@lv]) / 100 * getvariableofnpc(.SpellBoost, "Power") / 10
 		* (100 + @perm_magic) / 100;
 	.@dps = max(.@phys, .@magic);
+	@power_crit = .@phys >= .@magic ? .@crit * 14000 * 100 / max(.@swing, 1) : 0;
 	// Taken: the monster's hit after DEF and VIT DEF (at least a twentieth of it), then the damage % reductions, as
 	// often as it lands.
 	.@mobatk = $@RefAtk[.@lv];
@@ -4311,7 +4315,7 @@ function	script	F_PowerWord	{
 	.@r = getarg(0) * 100 / max(getarg(1), 1);
 	if (.@r < 60)
 		return "Extremely Dangerous";
-	if (.@r < 80)
+	if (.@r < getvariableofnpc(.Dangerous, "Power"))
 		return "Dangerous";
 	if (.@r < 95)
 		return "Challenging";
