@@ -4,8 +4,8 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, ParagonCharacter, Store,
-  VentureRecord, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, ParagonCharacter, Store,
+  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
@@ -365,6 +365,29 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>("SELECT * FROM storage WHERE account_id = ? ORDER BY id",
       [accountId]);
     return rows.map(toItemStack);
+  }
+
+  async accountActs(accountId: number): Promise<ActProgress[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 AND `key` LIKE '#A%'", [accountId]);
+    const acts = new Map<number, ActProgress>();
+    for (const row of rows) {
+      const match = /^#A(\d+)(Reached|Waypoints)$/.exec(row.key);
+      if (!match) continue;
+      const act = Number(match[1]);
+      const progress = acts.get(act) ?? { act, reached: 0, waypoints: 0 };
+      progress[match[2] === "Reached" ? "reached" : "waypoints"] = Number(row.value);
+      acts.set(act, progress);
+    }
+    return [...acts.values()].filter((progress) => progress.reached).sort((a, b) => a.act - b.act);
+  }
+
+  async accountWaystones(accountId: number): Promise<WaystoneProgress> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 "
+      + "AND `key` IN ('#WayBest', '#WayGuardian')", [accountId]);
+    const value = (key: string) => Number(rows.find((row) => row.key === key)?.value ?? 0);
+    return { bestTier: value("#WayBest"), guardianKills: value("#WayGuardian") };
   }
 
   async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {

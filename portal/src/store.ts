@@ -117,6 +117,22 @@ export interface ItemStack {
   options: [number, number][];
 }
 
+/** Which of an act's areas and waypoints an account has found (npc/custom/acts.txt). */
+export interface ActProgress {
+  act: number;
+  /** A bit for each area found, by its index in the act's areas. */
+  reached: number;
+  /** A bit for each waypoint found, by its index in the act's waypoints. */
+  waypoints: number;
+}
+
+/** An account's own Waystone records (npc/custom/waystones.txt). */
+export interface WaystoneProgress {
+  /** The best tier cleared, or 0 for none. */
+  bestTier: number;
+  guardianKills: number;
+}
+
 export type Author = { accountId: number | null; name: string };
 
 export interface Store {
@@ -154,4 +170,7 @@ export interface Store {
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
   /** The items in the account's Kafra storage. */
   storageItems(accountId: number): Promise<ItemStack[]>;
+  /** The account's progress in each act it has found any area of, by act. */
+  accountActs(accountId: number): Promise<ActProgress[]>;
+  accountWaystones(accountId: number): Promise<WaystoneProgress>;
 }

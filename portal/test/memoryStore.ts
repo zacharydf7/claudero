@@ -2,8 +2,8 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, Store, VentureRecord,
-  WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, ItemStack, OnlineCharacter, OwnParagonCharacter, Store,
+  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 
 /** An in-memory Store for tests. */
@@ -30,6 +30,9 @@ export class MemoryStore implements Store {
   carts = new Map<number, ItemStack[]>();
   /** Items in accounts' storage, by account id. */
   storages = new Map<number, ItemStack[]>();
+  /** Accounts' act progress and own Waystone records, by account id. */
+  acts = new Map<number, ActProgress[]>();
+  ownWaystones = new Map<number, WaystoneProgress>();
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -162,6 +165,14 @@ export class MemoryStore implements Store {
 
   async storageItems(accountId: number) {
     return this.storages.get(accountId) ?? [];
+  }
+
+  async accountActs(accountId: number) {
+    return this.acts.get(accountId) ?? [];
+  }
+
+  async accountWaystones(accountId: number) {
+    return this.ownWaystones.get(accountId) ?? { bestTier: 0, guardianKills: 0 };
   }
 
   async waystoneRecords(limit: number) {

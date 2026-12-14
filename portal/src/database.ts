@@ -65,6 +65,14 @@ export type DbMap = {
   minimap?: string;
 };
 
+/** An act's areas, [map, name] in the order of their bits in #A<act>Reached, and its waypoints' maps in the order of
+ * their bits in #A<act>Waypoints. */
+export type DbAct = {
+  act: number;
+  areas: [string, string][];
+  waypoints: string[];
+};
+
 /** deploy/database/build.py writes it to database.json. */
 export type Database = {
   items: DbItem[];
@@ -74,6 +82,7 @@ export type Database = {
   options: Record<string, string>;
   /** The name the client shows for each map, by map. */
   mapNames: Record<string, string>;
+  acts: DbAct[];
   item: Map<number, DbItem>;
   monster: Map<number, DbMonster>;
   place: Map<string, DbMap>;
@@ -84,7 +93,7 @@ export function loadDatabase(): Database {
 }
 
 /** The database with its lookups by ID and map name. */
-export function indexDatabase(data: Pick<Database, "items" | "monsters" | "maps" | "options" | "mapNames">): Database {
+export function indexDatabase(data: Omit<Database, "item" | "monster" | "place">): Database {
   return {
     ...data,
     item: new Map(data.items.map((item) => [item.id, item])),

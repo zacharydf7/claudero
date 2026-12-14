@@ -217,8 +217,16 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/paragon", (c) => showParagon(c));
 
-  app.get("/characters", async (c) =>
-    page(c, "Characters", charactersPage(await store.accountCharacters(me(c).accountId), database)));
+  app.get("/characters", async (c) => {
+    const { accountId } = me(c);
+    const [characters, acts, ventures, waystones, marks] = await Promise.all([store.accountCharacters(accountId),
+      store.accountActs(accountId), store.accountVentures(accountId), store.accountWaystones(accountId),
+      store.accountMarks(accountId)]);
+    return page(c, "Characters", charactersPage(characters,
+      { acts, ventures, ventureCount: adventures.ventures.length,
+        starCount: adventures.ventures.reduce((sum, venture) => sum + venture.stars.length, 0), waystones, marks },
+      database));
+  });
 
   app.get("/characters/:char", async (c) => {
     const { accountId } = me(c);

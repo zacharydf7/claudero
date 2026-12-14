@@ -85,6 +85,8 @@ const STYLE = `
   a.card.character { display: block; color: inherit; text-decoration: none; }
   a.card.character:hover { border-color: var(--gold); }
   a.card.character h2 { color: var(--accent); }
+  ul.progress { margin: 0; padding-left: 1.25rem; }
+  ul.progress li { margin-bottom: .35rem; }
   ul.options { margin: .2rem 0 0; padding-left: 1.25rem; font-size: .85rem; color: var(--accent); }
   .class-icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: .25rem; }
   .venture-boss { float: right; max-width: 120px; max-height: 120px; margin: 0 0 .5rem 1rem;
@@ -673,11 +675,22 @@ function ventureRecord(record: VentureRecord | undefined) {
     record.bestTier ? `best Empowered clear at Tier ${record.bestTier}` : ""].filter(Boolean).join(", ") + ".";
 }
 
+/** A bit for each of a Venture's stars the account has earned. */
+export function earnedStars(record: VentureRecord | undefined) {
+  // As the game's star list (F_VenStars): a clear from before stars came in counts as the first.
+  return (record?.stars ?? 0) | (record?.clears ? 1 : 0);
+}
+
+/** "best clear Tier 5, Nightmare guardian slain 3 times": an account's Waystone records. */
+export function waystoneText(bestTier: number, guardianKills: number) {
+  return `best clear Tier ${bestTier}${guardianKills === 0 ? ""
+    : `, Nightmare guardian slain ${guardianKills === 1 ? "once" : `${count(guardianKills)} times`}`}`;
+}
+
 /** A Venture's card, with the account's stars and records when `signedIn`, and its boss's `picture` from the game. */
 function ventureCard(venture: Venture, record: VentureRecord | undefined, signedIn: boolean,
   picture: number | undefined) {
-  // As the game's star list (F_VenStars): a clear from before stars came in counts as the first.
-  const earned = (record?.stars ?? 0) | (record?.clears ? 1 : 0);
+  const earned = earnedStars(record);
   const starCount = venture.stars.filter((_, i) => earned & (1 << i)).length;
   const unique = (item: { name: string }) =>
     html`<a href="/hunt?q=${encodeURIComponent(item.name)}">${item.name}</a>`;
@@ -753,8 +766,7 @@ export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecor
     ${waystones.length
       ? html`<ul class="issues">${waystones.map((r, i) => html`<li class="row">
           <span>${i + 1}. ${classIcon(r.classId)}<strong>${r.name}</strong></span>
-          <span class="muted">${jobName(r.classId)}, best clear Tier ${r.bestTier}${r.guardianKills === 0 ? ""
-            : `, Nightmare guardian slain ${r.guardianKills === 1 ? "once" : `${count(r.guardianKills)} times`}`}</span>
+          <span class="muted">${jobName(r.classId)}, ${waystoneText(r.bestTier, r.guardianKills)}</span>
         </li>`)}</ul>`
       : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
           characters at Paragon who have beaten Act 5.</p>`}

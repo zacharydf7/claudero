@@ -2,8 +2,41 @@ import { html } from "hono/html";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
-import type { AccountCharacter, ItemStack } from "./store.ts";
-import { classIcon, count, huntPlace } from "./views.ts";
+import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress } from "./store.ts";
+import { classIcon, count, earnedStars, huntPlace, waystoneText } from "./views.ts";
+
+/** What the account has done, for the Characters page: each part shows once there's something in it. */
+export type AccountProgress = {
+  acts: ActProgress[];
+  ventures: VentureRecord[];
+  /** How many Ventures there are, and how many stars they have in all. */
+  ventureCount: number;
+  starCount: number;
+  waystones: WaystoneProgress;
+  marks: number;
+};
+
+const bitCount = (bits: number) => bits.toString(2).replaceAll("0", "").length;
+
+function progressCard(progress: AccountProgress, database: Database) {
+  const acts = progress.acts.flatMap((p) => {
+    const act = database.acts.find((a) => a.act === p.act);
+    if (!act) return [];
+    const found = act.areas.filter((_, i) => p.reached & (1 << i)).map(([, name]) => name);
+    return [html`<li><strong>Act ${p.act}:</strong> ${found.length} of ${act.areas.length} areas found,
+      ${bitCount(p.waypoints)} of ${act.waypoints.length} waypoints.
+      <span class="muted">${found.join(", ")}</span></li>`];
+  });
+  const stars = progress.ventures.reduce((sum, record) => sum + bitCount(earnedStars(record)), 0);
+  const cleared = progress.ventures.filter((record) => record.clears).length;
+  const parts = [...acts,
+    stars ? html`<li><strong><a href="/adventures">Ventures</a>:</strong> ${stars} of ${progress.starCount}
+      stars, ${cleared} of ${progress.ventureCount} cleared.</li>` : "",
+    progress.waystones.bestTier ? html`<li><strong>Waystones:</strong> ${waystoneText(progress.waystones.bestTier,
+      progress.waystones.guardianKills)}.</li>` : "",
+    progress.marks ? html`<li><strong>Marks:</strong> ${count(progress.marks)}.</li>` : ""].filter(Boolean);
+  return parts.length ? html`<div class="card"><h2>Your account</h2><ul class="progress">${parts}</ul></div>` : "";
+}
 
 // card0 values that mark an item whose card fields hold something other than cards: a forged weapon, a made item and
 // a pet egg (rAthena's CARD0_FORGE, CARD0_CREATE and CARD0_PET).
@@ -88,8 +121,8 @@ function where(database: Database, map: string) {
   return place ? huntPlace(place) : database.mapNames[map] ?? map;
 }
 
-/** The account's characters, each linking to its own page. */
-export function charactersPage(characters: AccountCharacter[], database: Database) {
+/** The account's characters, each linking to its own page, and what the account has done. */
+export function charactersPage(characters: AccountCharacter[], progress: AccountProgress, database: Database) {
   return html`<div class="card">
     <h1>Characters</h1>
     ${accountTabs("characters")}
@@ -101,7 +134,8 @@ export function charactersPage(characters: AccountCharacter[], database: Databas
     <h2>${classIcon(c.classId)}${c.name}${c.online ? html` <span class="pill up">Online</span>` : ""}</h2>
     <p class="muted">${jobName(c.classId)}, level ${c.baseLevel}/${c.jobLevel}${c.power === null ? ""
       : `, power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny</p>
-  </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}`;
+  </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}
+  ${progressCard(progress, database)}`;
 }
 
 /** A character's stats, equipment, inventory and cart. */

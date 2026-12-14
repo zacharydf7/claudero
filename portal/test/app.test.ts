@@ -45,6 +45,8 @@ const DATABASE = indexDatabase({
     monsters: [[1063, 0]] }],
   options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%" },
   mapNames: { a1_camp: "Hunter's Rest" },
+  acts: [{ act: 1, areas: [["a1_camp", "Hunter's Rest"], ["a1_fild01", "Greenwood Road"], ["a1_den", "Rotwood Den"]],
+    waypoints: ["a1_camp", "a1_den"] }],
 });
 
 const ADVENTURES: AdventureData = {
@@ -754,6 +756,26 @@ test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => 
   assert.match(body, /High Wizard, level 99\/70, power 2450<br>Memory Rift: El Mes Plateau \(Act 1, power 150\)<br>/);
   assert.match(body, /1,234,567 zeny/);
   assert.doesNotMatch(body, /Stranger/);
+});
+
+test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () => {
+  const { get, signIn, store } = setup();
+  store.acts.set(2000000, [{ act: 1, reached: 0b101, waypoints: 0b1 }]);
+  store.ventures = [{ accountId: 2000000, venture: 1, stars: 0b110, clears: 2, bestTime: 0, bestTier: 0 }];
+  store.ownWaystones.set(2000000, { bestTier: 3, guardianKills: 1 });
+  store.marks.set(2000000, 1500);
+  const body = await (await get("/characters", await signIn())).text();
+  assert.match(body, /<strong>Act 1:<\/strong> 2 of 3 areas found,\s+1 of 2 waypoints\./);
+  assert.match(body, /<span class="muted">Hunter&#39;s Rest, Rotwood Den<\/span>/);
+  assert.match(body, /<a href="\/adventures">Ventures<\/a>:<\/strong> 3 of 10\s+stars, 1 of 2 cleared\./);
+  assert.match(body, /<strong>Waystones:<\/strong> best clear Tier 3, Nightmare guardian slain once\./);
+  assert.match(body, /<strong>Marks:<\/strong> 1,500\./);
+});
+
+test("characters_ShouldLeaveOutTheProgressCard_WhenTheAccountHasNone", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/characters", await signIn())).text();
+  assert.doesNotMatch(body, /Your account<\/h2>/);
 });
 
 test("character_ShouldShowEquipmentWithRefineCardsAndOptions_WhenTheCharacterIsTheAccounts", async () => {
