@@ -1707,4 +1707,16 @@ a5_rift003.rsw#Memory Rift: Sograt Desert - Dimensional Rift#
 a5_rift004.rsw#Memory Rift: Manuk Field 2#
 a5_rift005.rsw#Memory Rift: Manuk Field 3#
 a5_rift006.rsw#Memory Rift: Splendide Field 3#
+ws_heath.rsw#Waystone: Gallows Heath#
+ws_abbey.rsw#Waystone: Ashen Cathedral#
+ws_damned.rsw#Waystone: Damned City#
+ws_cloud.rsw#Waystone: Cloudbreak Ridge#
+ws_rime.rsw#Waystone: Rimeholt#
+ws_temple.rsw#Waystone: Allfather's Temple#
+ws_church.rsw#Waystone: Glast Heim Churchyard#
+ws_payon.rsw#Waystone: Payon Cave#
+ws_clock.rsw#Waystone: Clock Tower#
+ws_pyramid.rsw#Waystone: Pyramid#
+ws_ship.rsw#Waystone: Sunken Ship#
+ws_geffen.rsw#Waystone: Geffen Dungeon#
 // --- End of custom maps ---

@@ -1,0 +1,356 @@
+//===== Waystone maps =========================================
+//= Written by deploy/waystones.py: the Star Atlas's Waystone maps (npc/custom/waystones.txt), with their
+//= monsters and their objectives' places. Don't edit it; rerun the script.
+//============================================================
+
+-	script	Waystone Maps	-1,{
+	end;
+
+OnInit:
+	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen";
+	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon";
+	end;
+}
+
+// F_WayMap <map>: the map's run variables, for F_WaySetup.
+function	script	F_WayMap	{
+	switch (getarg(0)) {
+	case 1:	// Waystone: Gallows Heath
+		'Map$ = "ws_heath";
+		setarray 'Mobs, 31022, 31340, 31341, 31342, 31343, 31023;
+		setarray 'WaveMob, 31022, 31340, 31341, 31342, 31340, 31341, 31022, 31023;
+		'BossId = 31030;	// Headless Rider
+		'BossX = 140;
+		'BossY = 220;
+		setarray 'Roam, 140, 203, 280, 248;
+		break;
+	case 2:	// Waystone: Ashen Cathedral
+		'Map$ = "ws_abbey";
+		setarray 'Mobs, 31362, 31363, 31025, 31361;
+		setarray 'WaveMob, 31362, 31363, 31025, 31361, 31363, 31025, 31362, 31363;
+		'BossId = 31031;	// Ash Bishop
+		'BossX = 80;
+		'BossY = 141;
+		setarray 'Roam, 80, 80, 220, 174;
+		break;
+	case 3:	// Waystone: Damned City
+		'Map$ = "ws_damned";
+		setarray 'Mobs, 31028, 31368, 31366, 31026;
+		setarray 'WaveMob, 31028, 31368, 31366, 31026, 31368, 31366, 31028, 31368;
+		'BossId = 31408;	// Painted Duchess
+		'BossX = 181;
+		'BossY = 218;
+		setarray 'Roam, 181, 148, 247, 218;
+		break;
+	case 4:	// Waystone: Cloudbreak Ridge
+		'Map$ = "ws_cloud";
+		setarray 'Mobs, 31382, 31383, 31035, 31036;
+		setarray 'WaveMob, 31382, 31383, 31035, 31036, 31383, 31035, 31382, 31382;
+		'BossId = 31052;	// Stormwing
+		'BossX = 153;
+		'BossY = 51;
+		setarray 'Roam, 153, 46, 291, 147;
+		break;
+	case 5:	// Waystone: Rimeholt
+		'Map$ = "ws_rime";
+		setarray 'Mobs, 31037, 31038, 31387, 31039;
+		setarray 'WaveMob, 31037, 31038, 31387, 31039, 31038, 31387, 31037, 31387;
+		'BossId = 31416;	// Rimemane Prowler
+		'BossX = 147;
+		'BossY = 80;
+		setarray 'Roam, 131, 80, 168, 160;
+		break;
+	case 6:	// Waystone: Allfather's Temple
+		'Map$ = "ws_temple";
+		setarray 'Mobs, 31042, 31043, 31044, 31393, 31392;
+		setarray 'WaveMob, 31042, 31043, 31044, 31393, 31043, 31044, 31042, 31044;
+		'BossId = 31421;	// Fallen Valkyrie
+		'BossX = 203;
+		'BossY = 132;
+		setarray 'Roam, 179, 132, 236, 272;
+		break;
+	case 7:	// Waystone: Glast Heim Churchyard
+		'Map$ = "ws_church";
+		setarray 'Mobs, 1192, 1036, 1015, 1117;
+		setarray 'WaveMob, 1192, 1036, 1015, 1117, 1036, 1015, 1192, 1117;
+		'BossId = 1272;	// Dark Lord
+		'BossX = 110;
+		'BossY = 151;
+		setarray 'Roam, 110, 109, 221, 222;
+		break;
+	case 8:	// Waystone: Payon Cave
+		'Map$ = "ws_payon";
+		setarray 'Mobs, 1110, 1129, 1180, 1277, 1016;
+		setarray 'WaveMob, 1110, 1129, 1180, 1277, 1129, 1180, 1110, 1180;
+		'BossId = 1150;	// Moonlight Flower
+		'BossX = 71;
+		'BossY = 75;
+		setarray 'Roam, 71, 64, 161, 177;
+		break;
+	case 9:	// Waystone: Clock Tower
+		'Map$ = "ws_clock";
+		setarray 'Mobs, 1269, 1193, 1320, 1179;
+		setarray 'WaveMob, 1269, 1193, 1320, 1179, 1193, 1320, 1269, 1320;
+		'BossId = 1205;	// Executioner
+		'BossX = 125;
+		'BossY = 101;
+		setarray 'Roam, 83, 81, 129, 135;
+		break;
+	case 10:	// Waystone: Pyramid
+		'Map$ = "ws_pyramid";
+		setarray 'Mobs, 1029, 1041, 1146, 1191;
+		setarray 'WaveMob, 1029, 1041, 1146, 1191, 1041, 1146, 1029, 1191;
+		'BossId = 1038;	// Osiris
+		'BossX = 30;
+		'BossY = 63;
+		setarray 'Roam, 30, 61, 170, 187;
+		break;
+	case 11:	// Waystone: Sunken Ship
+		'Map$ = "ws_ship";
+		setarray 'Mobs, 1216, 1070, 1071, 1191, 1179;
+		setarray 'WaveMob, 1216, 1070, 1071, 1191, 1070, 1071, 1216, 1216;
+		'BossId = 1112;	// Drake
+		'BossX = 95;
+		'BossY = 25;
+		setarray 'Roam, 95, 25, 112, 56;
+		break;
+	case 12:	// Waystone: Geffen Dungeon
+		'Map$ = "ws_geffen";
+		setarray 'Mobs, 1036, 1130, 1061, 1015, 1111;
+		setarray 'WaveMob, 1036, 1130, 1061, 1015, 1130, 1061, 1036, 1061;
+		'BossId = 1389;	// Dracula
+		'BossX = 83;
+		'BossY = 105;
+		setarray 'Roam, 83, 96, 223, 190;
+		break;
+	}
+	return;
+}
+
+// Waystone: Gallows Heath (nif_fild02)
+ws_heath,212,231,4	duplicate(DeepGuide)	Waykeeper#101	4_M_SAGE_A
+ws_heath,280,209,4	duplicate(DeepWard)	Waystone Ward#101	4_ENERGY_BLUE
+ws_heath,261,204,4	duplicate(DeepRelic)	Star Shard#1010	4_ENERGY_YELLOW
+ws_heath,229,226,4	duplicate(DeepRelic)	Star Shard#1011	4_ENERGY_YELLOW
+ws_heath,155,233,4	duplicate(DeepRelic)	Star Shard#1012	4_ENERGY_YELLOW
+ws_heath,140,235,4	duplicate(DeepRelic)	Star Shard#1013	4_ENERGY_YELLOW
+ws_heath,250,203,4	duplicate(DeepRelic)	Star Shard#1014	4_ENERGY_YELLOW
+ws_heath,147,227,4	duplicate(DeepRelic)	Star Shard#1015	4_ENERGY_YELLOW
+ws_heath,270,208,4	duplicate(DeepRelic)	Star Shard#1016	4_ENERGY_YELLOW
+ws_heath,236,220,4	duplicate(DeepRelic)	Star Shard#1017	4_ENERGY_YELLOW
+ws_heath,164,234,4	duplicate(DeepRelic)	Star Shard#1018	4_ENERGY_YELLOW
+ws_heath,148,239,4	duplicate(DeepRelic)	Star Shard#1019	4_ENERGY_YELLOW
+ws_heath,243,213,4	duplicate(DeepBrazier)	Beacon#1010	4_ENERGY_WHITE
+ws_heath,173,236,4	duplicate(DeepBrazier)	Beacon#1011	4_ENERGY_WHITE
+ws_heath,146,248,4	duplicate(DeepBrazier)	Beacon#1012	4_ENERGY_WHITE
+ws_heath,193,241,4	duplicate(DeepBrazier)	Beacon#1013	4_ENERGY_WHITE
+ws_heath,210,231,4	duplicate(DeepChest)	Waystone Chest#101	4_TREASURE_BOX
+
+// Waystone: Ashen Cathedral (abbey02)
+ws_abbey,152,150,4	duplicate(DeepGuide)	Waykeeper#102	4_M_SAGE_A
+ws_abbey,184,88,4	duplicate(DeepWard)	Waystone Ward#102	4_ENERGY_BLUE
+ws_abbey,151,110,4	duplicate(DeepRelic)	Star Shard#1020	4_ENERGY_YELLOW
+ws_abbey,117,128,4	duplicate(DeepRelic)	Star Shard#1021	4_ENERGY_YELLOW
+ws_abbey,186,124,4	duplicate(DeepRelic)	Star Shard#1022	4_ENERGY_YELLOW
+ws_abbey,148,80,4	duplicate(DeepRelic)	Star Shard#1023	4_ENERGY_YELLOW
+ws_abbey,138,174,4	duplicate(DeepRelic)	Star Shard#1024	4_ENERGY_YELLOW
+ws_abbey,177,149,4	duplicate(DeepRelic)	Star Shard#1025	4_ENERGY_YELLOW
+ws_abbey,104,150,4	duplicate(DeepRelic)	Star Shard#1026	4_ENERGY_YELLOW
+ws_abbey,162,171,4	duplicate(DeepRelic)	Star Shard#1027	4_ENERGY_YELLOW
+ws_abbey,127,148,4	duplicate(DeepRelic)	Star Shard#1028	4_ENERGY_YELLOW
+ws_abbey,199,142,4	duplicate(DeepRelic)	Star Shard#1029	4_ENERGY_YELLOW
+ws_abbey,220,149,4	duplicate(DeepBrazier)	Beacon#1020	4_ENERGY_WHITE
+ws_abbey,118,88,4	duplicate(DeepBrazier)	Beacon#1021	4_ENERGY_WHITE
+ws_abbey,111,174,4	duplicate(DeepBrazier)	Beacon#1022	4_ENERGY_WHITE
+ws_abbey,187,174,4	duplicate(DeepBrazier)	Beacon#1023	4_ENERGY_WHITE
+ws_abbey,150,150,4	duplicate(DeepChest)	Waystone Chest#102	4_TREASURE_BOX
+
+// Waystone: Damned City (gefenia02)
+ws_damned,179,148,4	duplicate(DeepGuide)	Waykeeper#103	4_M_SAGE_A
+ws_damned,247,189,4	duplicate(DeepWard)	Waystone Ward#103	4_ENERGY_BLUE
+ws_damned,181,167,4	duplicate(DeepRelic)	Star Shard#1030	4_ENERGY_YELLOW
+ws_damned,183,202,4	duplicate(DeepRelic)	Star Shard#1031	4_ENERGY_YELLOW
+ws_damned,230,182,4	duplicate(DeepRelic)	Star Shard#1032	4_ENERGY_YELLOW
+ws_damned,244,202,4	duplicate(DeepRelic)	Star Shard#1033	4_ENERGY_YELLOW
+ws_damned,216,183,4	duplicate(DeepRelic)	Star Shard#1034	4_ENERGY_YELLOW
+ws_damned,235,193,4	duplicate(DeepRelic)	Star Shard#1035	4_ENERGY_YELLOW
+ws_damned,189,148,4	duplicate(DeepRelic)	Star Shard#1036	4_ENERGY_YELLOW
+ws_damned,203,164,4	duplicate(DeepRelic)	Star Shard#1037	4_ENERGY_YELLOW
+ws_damned,183,176,4	duplicate(DeepRelic)	Star Shard#1038	4_ENERGY_YELLOW
+ws_damned,218,175,4	duplicate(DeepRelic)	Star Shard#1039	4_ENERGY_YELLOW
+ws_damned,210,172,4	duplicate(DeepBrazier)	Beacon#1030	4_ENERGY_WHITE
+ws_damned,181,186,4	duplicate(DeepBrazier)	Beacon#1031	4_ENERGY_WHITE
+ws_damned,222,194,4	duplicate(DeepBrazier)	Beacon#1032	4_ENERGY_WHITE
+ws_damned,196,156,4	duplicate(DeepBrazier)	Beacon#1033	4_ENERGY_WHITE
+ws_damned,177,148,4	duplicate(DeepChest)	Waystone Chest#103	4_TREASURE_BOX
+
+// Waystone: Cloudbreak Ridge (hu_fild05)
+ws_cloud,223,116,4	duplicate(DeepGuide)	Waykeeper#104	4_M_SAGE_A
+ws_cloud,291,63,4	duplicate(DeepWard)	Waystone Ward#104	4_ENERGY_BLUE
+ws_cloud,189,81,4	duplicate(DeepRelic)	Star Shard#1040	4_ENERGY_YELLOW
+ws_cloud,256,71,4	duplicate(DeepRelic)	Star Shard#1041	4_ENERGY_YELLOW
+ws_cloud,156,84,4	duplicate(DeepRelic)	Star Shard#1042	4_ENERGY_YELLOW
+ws_cloud,226,84,4	duplicate(DeepRelic)	Star Shard#1043	4_ENERGY_YELLOW
+ws_cloud,185,112,4	duplicate(DeepRelic)	Star Shard#1044	4_ENERGY_YELLOW
+ws_cloud,261,132,4	duplicate(DeepRelic)	Star Shard#1045	4_ENERGY_YELLOW
+ws_cloud,269,46,4	duplicate(DeepRelic)	Star Shard#1046	4_ENERGY_YELLOW
+ws_cloud,291,90,4	duplicate(DeepRelic)	Star Shard#1047	4_ENERGY_YELLOW
+ws_cloud,291,118,4	duplicate(DeepRelic)	Star Shard#1048	4_ENERGY_YELLOW
+ws_cloud,243,103,4	duplicate(DeepRelic)	Star Shard#1049	4_ENERGY_YELLOW
+ws_cloud,291,147,4	duplicate(DeepBrazier)	Beacon#1040	4_ENERGY_WHITE
+ws_cloud,154,118,4	duplicate(DeepBrazier)	Beacon#1041	4_ENERGY_WHITE
+ws_cloud,226,51,4	duplicate(DeepBrazier)	Beacon#1042	4_ENERGY_WHITE
+ws_cloud,268,105,4	duplicate(DeepBrazier)	Beacon#1043	4_ENERGY_WHITE
+ws_cloud,221,116,4	duplicate(DeepChest)	Waystone Chest#104	4_TREASURE_BOX
+
+// Waystone: Rimeholt (ice_dun02)
+ws_rime,152,150,4	duplicate(DeepGuide)	Waykeeper#105	4_M_SAGE_A
+ws_rime,152,115,4	duplicate(DeepWard)	Waystone Ward#105	4_ENERGY_BLUE
+ws_rime,147,98,4	duplicate(DeepRelic)	Star Shard#1050	4_ENERGY_YELLOW
+ws_rime,139,160,4	duplicate(DeepRelic)	Star Shard#1051	4_ENERGY_YELLOW
+ws_rime,160,160,4	duplicate(DeepRelic)	Star Shard#1052	4_ENERGY_YELLOW
+ws_rime,158,131,4	duplicate(DeepRelic)	Star Shard#1053	4_ENERGY_YELLOW
+ws_rime,168,151,4	duplicate(DeepRelic)	Star Shard#1054	4_ENERGY_YELLOW
+ws_rime,154,89,4	duplicate(DeepRelic)	Star Shard#1055	4_ENERGY_YELLOW
+ws_rime,132,152,4	duplicate(DeepRelic)	Star Shard#1056	4_ENERGY_YELLOW
+ws_rime,141,140,4	duplicate(DeepRelic)	Star Shard#1057	4_ENERGY_YELLOW
+ws_rime,151,124,4	duplicate(DeepRelic)	Star Shard#1058	4_ENERGY_YELLOW
+ws_rime,147,107,4	duplicate(DeepRelic)	Star Shard#1059	4_ENERGY_YELLOW
+ws_rime,168,139,4	duplicate(DeepBrazier)	Beacon#1050	4_ENERGY_WHITE
+ws_rime,131,142,4	duplicate(DeepBrazier)	Beacon#1051	4_ENERGY_WHITE
+ws_rime,165,88,4	duplicate(DeepBrazier)	Beacon#1052	4_ENERGY_WHITE
+ws_rime,146,132,4	duplicate(DeepBrazier)	Beacon#1053	4_ENERGY_WHITE
+ws_rime,150,150,4	duplicate(DeepChest)	Waystone Chest#105	4_TREASURE_BOX
+
+// Waystone: Allfather's Temple (odin_tem02)
+ws_temple,207,202,4	duplicate(DeepGuide)	Waykeeper#106	4_M_SAGE_A
+ws_temple,179,272,4	duplicate(DeepWard)	Waystone Ward#106	4_ENERGY_BLUE
+ws_temple,199,220,4	duplicate(DeepRelic)	Star Shard#1060	4_ENERGY_YELLOW
+ws_temple,186,255,4	duplicate(DeepRelic)	Star Shard#1061	4_ENERGY_YELLOW
+ws_temple,221,159,4	duplicate(DeepRelic)	Star Shard#1062	4_ENERGY_YELLOW
+ws_temple,210,188,4	duplicate(DeepRelic)	Star Shard#1063	4_ENERGY_YELLOW
+ws_temple,205,144,4	duplicate(DeepRelic)	Star Shard#1064	4_ENERGY_YELLOW
+ws_temple,225,149,4	duplicate(DeepRelic)	Star Shard#1065	4_ENERGY_YELLOW
+ws_temple,213,133,4	duplicate(DeepRelic)	Star Shard#1066	4_ENERGY_YELLOW
+ws_temple,215,145,4	duplicate(DeepRelic)	Star Shard#1067	4_ENERGY_YELLOW
+ws_temple,189,246,4	duplicate(DeepRelic)	Star Shard#1068	4_ENERGY_YELLOW
+ws_temple,196,229,4	duplicate(DeepRelic)	Star Shard#1069	4_ENERGY_YELLOW
+ws_temple,236,153,4	duplicate(DeepBrazier)	Beacon#1060	4_ENERGY_WHITE
+ws_temple,194,238,4	duplicate(DeepBrazier)	Beacon#1061	4_ENERGY_WHITE
+ws_temple,215,174,4	duplicate(DeepBrazier)	Beacon#1062	4_ENERGY_WHITE
+ws_temple,222,138,4	duplicate(DeepBrazier)	Beacon#1063	4_ENERGY_WHITE
+ws_temple,205,202,4	duplicate(DeepChest)	Waystone Chest#106	4_TREASURE_BOX
+
+// Waystone: Glast Heim Churchyard (gl_chyard)
+ws_church,153,152,4	duplicate(DeepGuide)	Waykeeper#107	4_M_SAGE_A
+ws_church,137,222,4	duplicate(DeepWard)	Waystone Ward#107	4_ENERGY_BLUE
+ws_church,153,189,4	duplicate(DeepRelic)	Star Shard#1070	4_ENERGY_YELLOW
+ws_church,188,157,4	duplicate(DeepRelic)	Star Shard#1071	4_ENERGY_YELLOW
+ws_church,150,118,4	duplicate(DeepRelic)	Star Shard#1072	4_ENERGY_YELLOW
+ws_church,172,135,4	duplicate(DeepRelic)	Star Shard#1073	4_ENERGY_YELLOW
+ws_church,132,172,4	duplicate(DeepRelic)	Star Shard#1074	4_ENERGY_YELLOW
+ws_church,198,128,4	duplicate(DeepRelic)	Star Shard#1075	4_ENERGY_YELLOW
+ws_church,168,170,4	duplicate(DeepRelic)	Star Shard#1076	4_ENERGY_YELLOW
+ws_church,158,212,4	duplicate(DeepRelic)	Star Shard#1077	4_ENERGY_YELLOW
+ws_church,208,159,4	duplicate(DeepRelic)	Star Shard#1078	4_ENERGY_YELLOW
+ws_church,137,201,4	duplicate(DeepRelic)	Star Shard#1079	4_ENERGY_YELLOW
+ws_church,221,141,4	duplicate(DeepBrazier)	Beacon#1070	4_ENERGY_WHITE
+ws_church,190,194,4	duplicate(DeepBrazier)	Beacon#1071	4_ENERGY_WHITE
+ws_church,180,109,4	duplicate(DeepBrazier)	Beacon#1072	4_ENERGY_WHITE
+ws_church,112,190,4	duplicate(DeepBrazier)	Beacon#1073	4_ENERGY_WHITE
+ws_church,151,152,4	duplicate(DeepChest)	Waystone Chest#107	4_TREASURE_BOX
+
+// Waystone: Payon Cave (pay_dun04)
+ws_payon,117,122,4	duplicate(DeepGuide)	Waykeeper#108	4_M_SAGE_A
+ws_payon,161,64,4	duplicate(DeepWard)	Waystone Ward#108	4_ENERGY_BLUE
+ws_payon,75,131,4	duplicate(DeepRelic)	Star Shard#1080	4_ENERGY_YELLOW
+ws_payon,116,164,4	duplicate(DeepRelic)	Star Shard#1081	4_ENERGY_YELLOW
+ws_payon,148,143,4	duplicate(DeepRelic)	Star Shard#1082	4_ENERGY_YELLOW
+ws_payon,89,102,4	duplicate(DeepRelic)	Star Shard#1083	4_ENERGY_YELLOW
+ws_payon,98,144,4	duplicate(DeepRelic)	Star Shard#1084	4_ENERGY_YELLOW
+ws_payon,143,84,4	duplicate(DeepRelic)	Star Shard#1085	4_ENERGY_YELLOW
+ws_payon,124,99,4	duplicate(DeepRelic)	Star Shard#1086	4_ENERGY_YELLOW
+ws_payon,140,166,4	duplicate(DeepRelic)	Star Shard#1087	4_ENERGY_YELLOW
+ws_payon,94,79,4	duplicate(DeepRelic)	Star Shard#1088	4_ENERGY_YELLOW
+ws_payon,125,143,4	duplicate(DeepRelic)	Star Shard#1089	4_ENERGY_YELLOW
+ws_payon,161,177,4	duplicate(DeepBrazier)	Beacon#1080	4_ENERGY_WHITE
+ws_payon,75,173,4	duplicate(DeepBrazier)	Beacon#1081	4_ENERGY_WHITE
+ws_payon,117,76,4	duplicate(DeepBrazier)	Beacon#1082	4_ENERGY_WHITE
+ws_payon,156,107,4	duplicate(DeepBrazier)	Beacon#1083	4_ENERGY_WHITE
+ws_payon,116,122,4	duplicate(DeepChest)	Waystone Chest#108	4_TREASURE_BOX
+
+// Waystone: Clock Tower (c_tower4)
+ws_clock,101,109,4	duplicate(DeepGuide)	Waykeeper#109	4_M_SAGE_A
+ws_clock,121,135,4	duplicate(DeepWard)	Waystone Ward#109	4_ENERGY_BLUE
+ws_clock,124,84,4	duplicate(DeepRelic)	Star Shard#1090	4_ENERGY_YELLOW
+ws_clock,86,119,4	duplicate(DeepRelic)	Star Shard#1091	4_ENERGY_YELLOW
+ws_clock,90,96,4	duplicate(DeepRelic)	Star Shard#1092	4_ENERGY_YELLOW
+ws_clock,106,133,4	duplicate(DeepRelic)	Star Shard#1093	4_ENERGY_YELLOW
+ws_clock,95,85,4	duplicate(DeepRelic)	Star Shard#1094	4_ENERGY_YELLOW
+ws_clock,89,108,4	duplicate(DeepRelic)	Star Shard#1095	4_ENERGY_YELLOW
+ws_clock,115,91,4	duplicate(DeepRelic)	Star Shard#1096	4_ENERGY_YELLOW
+ws_clock,100,96,4	duplicate(DeepRelic)	Star Shard#1097	4_ENERGY_YELLOW
+ws_clock,129,92,4	duplicate(DeepRelic)	Star Shard#1098	4_ENERGY_YELLOW
+ws_clock,126,127,4	duplicate(DeepRelic)	Star Shard#1099	4_ENERGY_YELLOW
+ws_clock,83,81,4	duplicate(DeepBrazier)	Beacon#1090	4_ENERGY_WHITE
+ws_clock,91,135,4	duplicate(DeepBrazier)	Beacon#1091	4_ENERGY_WHITE
+ws_clock,107,84,4	duplicate(DeepBrazier)	Beacon#1092	4_ENERGY_WHITE
+ws_clock,126,118,4	duplicate(DeepBrazier)	Beacon#1093	4_ENERGY_WHITE
+ws_clock,100,109,4	duplicate(DeepChest)	Waystone Chest#109	4_TREASURE_BOX
+
+// Waystone: Pyramid (moc_pryd04)
+ws_pyramid,102,117,4	duplicate(DeepGuide)	Waykeeper#110	4_M_SAGE_A
+ws_pyramid,33,187,4	duplicate(DeepWard)	Waystone Ward#110	4_ENERGY_BLUE
+ws_pyramid,162,123,4	duplicate(DeepRelic)	Star Shard#1100	4_ENERGY_YELLOW
+ws_pyramid,112,61,4	duplicate(DeepRelic)	Star Shard#1101	4_ENERGY_YELLOW
+ws_pyramid,71,82,4	duplicate(DeepRelic)	Star Shard#1102	4_ENERGY_YELLOW
+ws_pyramid,73,153,4	duplicate(DeepRelic)	Star Shard#1103	4_ENERGY_YELLOW
+ws_pyramid,128,151,4	duplicate(DeepRelic)	Star Shard#1104	4_ENERGY_YELLOW
+ws_pyramid,137,92,4	duplicate(DeepRelic)	Star Shard#1105	4_ENERGY_YELLOW
+ws_pyramid,136,185,4	duplicate(DeepRelic)	Star Shard#1106	4_ENERGY_YELLOW
+ws_pyramid,67,187,4	duplicate(DeepRelic)	Star Shard#1107	4_ENERGY_YELLOW
+ws_pyramid,68,114,4	duplicate(DeepRelic)	Star Shard#1108	4_ENERGY_YELLOW
+ws_pyramid,41,93,4	duplicate(DeepRelic)	Star Shard#1109	4_ENERGY_YELLOW
+ws_pyramid,170,184,4	duplicate(DeepBrazier)	Beacon#1100	4_ENERGY_WHITE
+ws_pyramid,170,62,4	duplicate(DeepBrazier)	Beacon#1101	4_ENERGY_WHITE
+ws_pyramid,102,187,4	duplicate(DeepBrazier)	Beacon#1102	4_ENERGY_WHITE
+ws_pyramid,38,125,4	duplicate(DeepBrazier)	Beacon#1103	4_ENERGY_WHITE
+ws_pyramid,100,117,4	duplicate(DeepChest)	Waystone Chest#110	4_TREASURE_BOX
+
+// Waystone: Sunken Ship (treasure02)
+ws_ship,97,56,4	duplicate(DeepGuide)	Waykeeper#111	4_M_SAGE_A
+ws_ship,110,45,4	duplicate(DeepWard)	Waystone Ward#111	4_ENERGY_BLUE
+ws_ship,112,51,4	duplicate(DeepRelic)	Star Shard#1110	4_ENERGY_YELLOW
+ws_ship,95,32,4	duplicate(DeepRelic)	Star Shard#1111	4_ENERGY_YELLOW
+ws_ship,102,25,4	duplicate(DeepRelic)	Star Shard#1112	4_ENERGY_YELLOW
+ws_ship,104,40,4	duplicate(DeepRelic)	Star Shard#1113	4_ENERGY_YELLOW
+ws_ship,107,50,4	duplicate(DeepRelic)	Star Shard#1114	4_ENERGY_YELLOW
+ws_ship,104,35,4	duplicate(DeepRelic)	Star Shard#1115	4_ENERGY_YELLOW
+ws_ship,98,28,4	duplicate(DeepRelic)	Star Shard#1116	4_ENERGY_YELLOW
+ws_ship,107,25,4	duplicate(DeepRelic)	Star Shard#1117	4_ENERGY_YELLOW
+ws_ship,99,34,4	duplicate(DeepRelic)	Star Shard#1118	4_ENERGY_YELLOW
+ws_ship,104,29,4	duplicate(DeepRelic)	Star Shard#1119	4_ENERGY_YELLOW
+ws_ship,108,29,4	duplicate(DeepBrazier)	Beacon#1110	4_ENERGY_WHITE
+ws_ship,99,38,4	duplicate(DeepBrazier)	Beacon#1111	4_ENERGY_WHITE
+ws_ship,108,56,4	duplicate(DeepBrazier)	Beacon#1112	4_ENERGY_WHITE
+ws_ship,101,31,4	duplicate(DeepBrazier)	Beacon#1113	4_ENERGY_WHITE
+ws_ship,95,56,4	duplicate(DeepChest)	Waystone Chest#111	4_TREASURE_BOX
+
+// Waystone: Geffen Dungeon (gef_dun01)
+ws_geffen,155,151,4	duplicate(DeepGuide)	Waykeeper#112	4_M_SAGE_A
+ws_geffen,83,188,4	duplicate(DeepWard)	Waystone Ward#112	4_ENERGY_BLUE
+ws_geffen,182,125,4	duplicate(DeepRelic)	Star Shard#1120	4_ENERGY_YELLOW
+ws_geffen,187,159,4	duplicate(DeepRelic)	Star Shard#1121	4_ENERGY_YELLOW
+ws_geffen,123,168,4	duplicate(DeepRelic)	Star Shard#1122	4_ENERGY_YELLOW
+ws_geffen,83,134,4	duplicate(DeepRelic)	Star Shard#1123	4_ENERGY_YELLOW
+ws_geffen,96,164,4	duplicate(DeepRelic)	Star Shard#1124	4_ENERGY_YELLOW
+ws_geffen,108,190,4	duplicate(DeepRelic)	Star Shard#1125	4_ENERGY_YELLOW
+ws_geffen,209,147,4	duplicate(DeepRelic)	Star Shard#1126	4_ENERGY_YELLOW
+ws_geffen,106,115,4	duplicate(DeepRelic)	Star Shard#1127	4_ENERGY_YELLOW
+ws_geffen,133,141,4	duplicate(DeepRelic)	Star Shard#1128	4_ENERGY_YELLOW
+ws_geffen,163,133,4	duplicate(DeepRelic)	Star Shard#1129	4_ENERGY_YELLOW
+ws_geffen,223,126,4	duplicate(DeepBrazier)	Beacon#1120	4_ENERGY_WHITE
+ws_geffen,219,170,4	duplicate(DeepBrazier)	Beacon#1121	4_ENERGY_WHITE
+ws_geffen,111,139,4	duplicate(DeepBrazier)	Beacon#1122	4_ENERGY_WHITE
+ws_geffen,121,96,4	duplicate(DeepBrazier)	Beacon#1123	4_ENERGY_WHITE
+ws_geffen,153,151,4	duplicate(DeepChest)	Waystone Chest#112	4_TREASURE_BOX

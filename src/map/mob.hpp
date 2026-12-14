@@ -386,6 +386,7 @@ struct mob_data : public block_list {
 		uint32 rebirth: 1; // NPC_Rebirth used
 		uint32 boss : 1;
 		uint32 copy_master_mode : 1; ///< Whether the spawned monster should copy the master's mode.
+		uint32 killevent : 1; // Custom: runs the OnNPCKillEvent labels after its own event label (UMOB_KILLEVENT)
 		enum MobSkillState skillstate;
 		unsigned char steal_flag; //number of steal tries (to prevent steal exploit on mobs with few items) [Lupus]
 		unsigned char attacked_count; //For rude attacked.

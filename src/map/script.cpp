@@ -19282,6 +19282,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_ELITEMODS, mob_elite_modifier_count(*md));
 			getunitdata_sub(UMOB_EXORCISED, mob_elite_exorcised(*md));
 			getunitdata_sub(UMOB_MOBID, md->mob_id);
+			getunitdata_sub(UMOB_KILLEVENT, md->state.killevent);
 			} break;
 
 		case BL_HOM: {
@@ -19658,6 +19659,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RES: md->base_status->res = (int16)value; calc_status = true; break;
 			case UMOB_MRES: md->base_status->mres = (int16)value; calc_status = true; break;
 			case UMOB_DAMAGETAKEN: md->damagetaken = (uint16)value; break;
+			case UMOB_KILLEVENT: md->state.killevent = value > 0; break;
 			default:
 				ShowError("buildin_setunitdata: Unknown data identifier %d for BL_MOB.\n", type);
 				return SCRIPT_CMD_FAILURE;

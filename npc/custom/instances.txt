@@ -12,9 +12,11 @@
 //= - Act 5, the Hoard Hollow: a dragon's cave under the heights (a copy of lasa_dun01), entered from the Wyrm Hunter
 //=   in Skyreach and run by Huntress Sigrun.
 //= Each camp's guide also opens the act's Memory Rift (rifts.txt, #92), so the camp has one place for both.
-//= The acts share this file's code, the run framework that the endgame's modes are to use too (ENDGAME.md, section 7):
+//= The acts share this file's code, the run framework that the endgame's modes use too (ENDGAME.md, section 7). The
+//= Star Atlas's Waystone runs (waystones.txt) are the first of those modes.
 //= - A run is defined by instance variables set when its instance starts: its map, monsters, boss, places, dialog,
-//=   reward tier ('Tier), daily bonus key ('Daily$) and the cell it sends players back to. F_DeepSetup sets each act's.
+//=   reward tier ('Tier), daily bonus key ('Daily$) and the cell it sends players back to. F_DeepSetup sets each act's
+//=   and F_WaySetup each Waystone map's.
 //= - Each objective is a function the guide calls with an action (F_DeepHold, F_DeepRelics, F_DeepBraziers and
 //=   F_DeepBoss; the comment above F_DeepHold lists the actions and what a new objective needs). A run draws one
 //=   from its pool ('ObjPool$).
@@ -50,31 +52,36 @@ function	script	F_DeepBonusLeft	{
 	return max(.@daily - getd(getarg(0) + "Clears"), 0);
 }
 
-// F_DeepEnter <act>, "<instance>", "<speaker>": sends the player into the act's instance, with their party if they're
-// in one, starting a run if there's none. <speaker> is the camp NPC, who says why if they can't go in.
-function	script	F_DeepEnter	{
-	.@act = getarg(0);
+// F_DeepOpen "<map>", "<instance>", "<speaker>": the ID of the player's run on <map>, or their party's if they're in
+// one: the one already open there, or a new one. <speaker> is the NPC that sends them in, who says why if it can't.
+function	script	F_DeepOpen	{
+	.@map$ = getarg(0);
 	.@party = getcharid(1);
 	.@mode = .@party ? IM_PARTY : IM_CHAR;
 	.@id = instance_id(.@mode);
-	// A finished run, or another act's run that hasn't started, makes way for a new one once everyone is out. Another
-	// act's run in progress is kept. rAthena evaluates both sides of && and ||, so the checks are nested to read the
+	// A finished run, or a run elsewhere that hasn't started, makes way for a new one once everyone is out. A run
+	// elsewhere in progress is kept. rAthena evaluates both sides of && and ||, so the checks are nested to read the
 	// instance only when there is one.
 	if (.@id > 0) {
-		.@other = getinstancevar('Act, .@id);
-		if (!.@other) {
+		.@other$ = getinstancevar('Map$, .@id);
+		if (.@other$ == "") {
 			mes "[" + getarg(2) + "]";
 			mes "There's already another instance open for you or your party. Finish it or let it close first.";
 			close;
 		}
 		.@state = getinstancevar('State, .@id);
-		if (.@other != .@act && .@state == 1) {
+		if (.@other$ != .@map$ && getinstancevar('WayTier, .@id) && !.@state) {
 			mes "[" + getarg(2) + "]";
-			mes "You or your party have a run going in another act. Finish it, or let it close once everyone has left.";
+			mes "You or your party have a Waystone open at the Star Atlas. Go in from there, or close it there first.";
 			close;
 		}
-		if (.@other != .@act || .@state >= 2) {
-			if (getmapusers(instance_mapname("a" + .@other + "_deep", .@id))) {
+		if (.@other$ != .@map$ && .@state == 1) {
+			mes "[" + getarg(2) + "]";
+			mes "You or your party have a run going somewhere else. Finish it, or let it close once everyone has left.";
+			close;
+		}
+		if (.@other$ != .@map$ || .@state >= 2) {
+			if (getmapusers(instance_mapname(.@other$, .@id))) {
 				mes "[" + getarg(2) + "]";
 				mes "Someone in your party is still inside. Wait for them to come out.";
 				close;
@@ -87,36 +94,47 @@ function	script	F_DeepEnter	{
 		.@id = instance_create(getarg(1), .@mode, .@party ? .@party : getcharid(0));
 		if (.@id < 0) {
 			mes "[" + getarg(2) + "]";
-			mes "Something's blocking the way down. Try again in a moment.";
+			mes "Something's blocking the way in. Try again in a moment.";
 			close;
 		}
 	}
+	return .@id;
+}
+
+// F_DeepEnter "<map>", "<instance>", "<speaker>": sends the player into their run on <map> (F_DeepOpen), with their
+// party if they're in one.
+function	script	F_DeepEnter	{
+	.@id = callfunc("F_DeepOpen", getarg(0), getarg(1), getarg(2));
 	if (instance_enter(getarg(1), -1, -1, getcharid(0), .@id) != IE_OK) {
 		mes "[" + getarg(2) + "]";
-		mes "Something's blocking the way down. Try again in a moment.";
+		mes "Something's blocking the way in. Try again in a moment.";
 		close;
 	}
 	return;
 }
 
-// F_DeepSpawn <x>, <y>, <count>: spawns random monsters from the act's list ('Mobs) around a spot, <count> for one
+// F_DeepSpawn <x>, <y>, <count>: spawns random monsters from the run's list ('Mobs) around a spot, <count> for one
 // player and more for a party ('Mult). Call it only from an NPC in the instance, since it reads the instance's
-// variables.
+// variables. A Waystone run ('WayTier) raises each monster the framework spawns to its tier (F_WayScale in
+// waystones.txt).
 function	script	F_DeepSpawn	{
 	.@count = getarg(2) * 'Mult / 10;
 	.@map$ = instance_mapname('Map$);
-	for (.@i = 0; .@i < .@count; .@i++)
+	for (.@i = 0; .@i < .@count; .@i++) {
 		areamonster .@map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, "--ja--",
 			'Mobs[rand(getarraysize('Mobs))], 1;
+		if ('WayTier)
+			callfunc "F_WayScale", 1;
+	}
 	return;
 }
 
 // F_DeepSetup <act>: defines the act's run in its instance variables. The guide calls it when the instance starts.
 // 'Tier is the chest's reward level, 'Daily$ the key of the daily bonus (F_DeepBonusLeft) and 'ExitMap$, 'ExitX and
 // 'ExitY the camp cell, beside the act's entrance NPC, where the chest sends a player after their share and the guide
-// sends anyone who asks to leave. 'Ward$ and 'Chest$ name the act's ward and chest NPCs, and 'Relic$ and 'Brazier$
-// begin the names of its relics and braziers, which add a digit: 0 to 9 for the relics and the rune's number, 0 to
-// 3, for the braziers.
+// sends anyone who asks to leave; 'Home$ names that place in the guide's and the chest's text. 'Ward$ and 'Chest$
+// name the act's ward and chest NPCs, and 'Relic$ and 'Brazier$ begin the names of its relics and braziers, which add
+// a digit: 0 to 9 for the relics and the rune's number, 0 to 3, for the braziers.
 // 'Roam is the box (x1, y1, x2, y2) that the Relic Hunt's and The Braziers' roaming monsters spawn in. It's set
 // around the objectives, since much of a map can be out of reach or far from them. 'Goal$ and 'Brief$ hold each
 // objective's text in its own slot: 0 Hold the Line, 1 Relic Hunt, 2 The Braziers, 3 the boss.
@@ -126,6 +144,7 @@ function	script	F_DeepSetup	{
 	'Tier = 'Act;
 	'Daily$ = "A" + 'Act + "Deep";
 	'ExitMap$ = "a" + 'Act + "_camp";
+	'Home$ = "camp";
 	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss";
 	'RelicCount = 5;
 	switch ('Act) {
@@ -357,6 +376,7 @@ function	script	F_DeepUnmark	{
 function	script	F_DeepClear	{
 	stopnpctimer;
 	'State = 2;
+	'ClearTick = gettimetick(2);
 	callfunc "F_DeepUnmark";
 	.@map$ = instance_mapname('Map$);
 	killmonster .@map$, "All";
@@ -452,6 +472,8 @@ S_Pack:
 	for (.@i = 0; .@i < .@size && 'QueueAt < 'QueueLen; .@i++) {
 		areamonster instance_mapname('Map$), .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'Queue['QueueAt], 1,
 			'Guide$ + "::OnRunMobDead";
+		if ('WayTier)
+			callfunc "F_WayScale", 1;
 		'QueueAt++;
 	}
 	return;
@@ -482,6 +504,8 @@ function	script	F_DeepRelics	{
 		}
 		areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
 			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+		if ('WayTier)
+			callfunc "F_WayScale", 15 * 'Mult / 10;
 	} else if (.@do$ == "mark") {
 		for (.@i = 0; .@i < 10; .@i++)
 			if ('Picked[.@i] && !'Dug[.@i])
@@ -533,6 +557,8 @@ function	script	F_DeepBraziers	{
 		'Step = 0;
 		areamonster instance_mapname('Map$), 'Roam[0], 'Roam[1], 'Roam[2], 'Roam[3], "--ja--",
 			'Mobs[rand(getarraysize('Mobs))], 15 * 'Mult / 10;
+		if ('WayTier)
+			callfunc "F_WayScale", 15 * 'Mult / 10;
 	} else if (.@do$ == "mark") {
 		if ('Step < 4)
 			donpcevent instance_npcname('Brazier$ + 'Order['Step]) + "::OnMark";
@@ -543,8 +569,8 @@ function	script	F_DeepBraziers	{
 	return 0;
 }
 
-// The boss ('BossId at 'BossX, 'BossY): its HP grows with the party ('Mult), it calls monsters at 70% and 40% of its
-// HP and speeds up below 25%. Only the boss carries OnRunMobDead in its run, and its kill counts for the bestiary
+// The boss ('BossId at 'BossX, 'BossY): its HP grows with the party ('BossMult), it calls monsters at 70% and 40% of
+// its HP and speeds up below 25%. Only the boss carries OnRunMobDead in its run, and its kill counts for the bestiary
 // and the Guild Hall's trophy room.
 function	script	F_DeepBoss	{
 	.@do$ = getarg(0);
@@ -555,8 +581,10 @@ function	script	F_DeepBoss	{
 	else if (.@do$ == "start") {
 		monster instance_mapname('Map$), 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
 		'Boss = $@mobid[0];
+		if ('WayTier)
+			callfunc "F_WayScale", 1;
 		getunitdata 'Boss, .@b;
-		.@hp = .@b[UMOB_MAXHP] * 'Mult / 10;
+		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
 		setunitdata 'Boss, UMOB_MAXHP, .@hp;
 		setunitdata 'Boss, UMOB_HP, .@hp;
 		'Calls = 0;
@@ -566,7 +594,9 @@ function	script	F_DeepBoss	{
 		.@x = 'BossX;
 		.@y = 'BossY;
 		if (playerattached()) {
-			callfunc "F_BestKill", killedrid;
+			// A Waystone run's boss counts through the kill hooks instead (F_WayScale).
+			if (!'WayTier)
+				callfunc "F_BestKill", killedrid;
 			getmapxy(.@m$, .@x, .@y, BL_PC);
 		}
 		callfunc "F_DeepClear", .@x, .@y;
@@ -592,14 +622,17 @@ function	script	F_DeepBoss	{
 }
 
 // The guide runs its instance: the run's objective ('ObjFunc$) and the monsters' events. Each instance map places
-// its own duplicate, named <name>#<act> for the acts.
+// its own duplicate, named <name>#<act> for the acts and <name>#<100 + map> for the Waystone maps (waystones.txt),
+// whose guide also tells the run's tier and modifiers (F_WayBrief).
 -	script	DeepGuide	-1,{
 	mes "[" + strnpcinfo(1) + "]";
 	switch ('State) {
 	case 0:
 		callfunc 'ObjFunc$, "brief";
+		if ('WayTier)
+			callfunc "F_WayBrief";
 		next;
-		switch (select("Begin:Wait for the others:Go back to camp")) {
+		switch (select("Begin:Wait for the others:Go back to " + 'Home$)) {
 		case 2:
 			close;
 		case 3:
@@ -617,8 +650,10 @@ function	script	F_DeepBoss	{
 		if (callfunc('ObjFunc$, "talk"))
 			end;
 		callfunc 'ObjFunc$, "brief";
+		if ('WayTier)
+			callfunc "F_WayBrief";
 		callfunc 'ObjFunc$, "mark";
-		switch (select("Stay:Go back to camp:Give up this run")) {
+		switch (select("Stay:Go back to " + 'Home$ + ":Give up this run")) {
 		case 2:
 			callsub S_Leave;
 		case 3:
@@ -629,14 +664,14 @@ function	script	F_DeepBoss	{
 		mes 'Done$;
 		break;
 	default:
-		mes "We gave this one up. Head back to camp, and the next run starts fresh.";
+		mes "We gave this one up. Head back to " + 'Home$ + ", and the next run starts fresh.";
 	}
-	if (select("Stay:Go back to camp") == 2)
+	if (select("Stay:Go back to " + 'Home$) == 2)
 		callsub S_Leave;
 	close;
 
-// S_Leave: sends the player back to camp. A run still going carries on, and its entrance lets them back in while it
-// lasts.
+// S_Leave: sends the player back where the run is entered from ('ExitMap$). A run still going carries on, and its
+// entrance lets them back in while it lasts.
 S_Leave:
 	close2;
 	warp 'ExitMap$, 'ExitX, 'ExitY;
@@ -654,14 +689,18 @@ S_GiveUp:
 	'State = 3;
 	callfunc "F_DeepUnmark";
 	killmonster instance_mapname('Map$), "All";
-	instance_announce 0, strnpcinfo(1) + ": " + strcharinfo(0) + " gave up the run. Talk to me to go back to camp.",
-		bc_map, "0xFF6666";
+	instance_announce 0, strnpcinfo(1) + ": " + strcharinfo(0) + " gave up the run. Talk to me to go back to " +
+		'Home$ + ".", bc_map, "0xFF6666";
 	close;
 
-// S_Start: starts the run for everyone inside, and marks its objective on their mini-maps.
+// S_Start: starts the run for everyone inside, and marks its objective on their mini-maps. 'BossMult is the boss's
+// share of the party scaling, which a Waystone's modifiers (F_WayStart) can leave apart from the monster counts.
 S_Start:
 	'State = 1;
 	'Mult = 10 + 5 * (min(getmapusers(instance_mapname('Map$)), 6) - 1);	// tenths
+	'BossMult = 'Mult;
+	if ('WayTier)
+		callfunc "F_WayStart";
 	callfunc 'ObjFunc$, "start";
 	instance_announce 0, strnpcinfo(1) + ": Go! " + callfunc('ObjFunc$, "goal"), bc_map, "0xFFFF00";
 	callfunc 'ObjFunc$, "mark";
@@ -686,7 +725,11 @@ OnTimer2000:
 	end;
 
 OnInstanceInit:
-	callfunc "F_DeepSetup", atoi(strnpcinfo(2));
+	.@tag = atoi(strnpcinfo(2));
+	if (.@tag > 100)
+		callfunc "F_WaySetup", .@tag - 100;
+	else
+		callfunc "F_DeepSetup", .@tag;
 	'Guide$ = strnpcinfo(3);
 	'ObjFunc$ = 'ObjPool$[rand(getarraysize('ObjPool$))];
 	'State = 0;
@@ -837,7 +880,7 @@ OnInstanceInit:
 	if (!checkweight(callfunc("F_QuestRoom", true), 1, callfunc("F_SideGear", 0, true), 2,
 		'RewardPotion, ('Tier <= 2) ? 12 : 1, 60006, 40,
 		60001, 20, 60002, 4 * 'Tier + 4, 60003, 5, 60004, 5, 60005, 5, 60007, 4, 60008, 5, 60186, 4, .@lower, 4,
-		.@stone, 4, 60056, 4, 60022, 4, 60023, 4, 60024, 4)) {
+		.@stone, 4, 60056, 4, 60022, 4, 60023, 4, 60024, 4) || !callfunc("F_WayRoom")) {
 		mes "You're carrying too much to take your share. Make some room and come back.";
 		close;
 	}
@@ -896,7 +939,9 @@ OnInstanceInit:
 			}
 		}
 	}
-	mes "^0000FFYou'll be back in camp in a moment.^000000";
+	if ('WayTier)
+		callfunc "F_WayChest";
+	mes "^0000FFYou'll be back in " + 'Home$ + " in a moment.^000000";
 	close2;
 	sleep2 3000;
 	if (strcharinfo(3) == instance_mapname('Map$))
@@ -946,7 +991,7 @@ a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
-	callfunc "F_DeepEnter", 1, "Rotwood Depths", "Old Delver";
+	callfunc "F_DeepEnter", "a1_deep", "Rotwood Depths", "Old Delver";
 	end;
 }
 
@@ -987,7 +1032,7 @@ a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
-	callfunc "F_DeepEnter", 2, "Sphinx Vaults", "Tomb Digger";
+	callfunc "F_DeepEnter", "a2_deep", "Sphinx Vaults", "Tomb Digger";
 	end;
 }
 
@@ -1028,7 +1073,7 @@ a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
-	callfunc "F_DeepEnter", 3, "Coral Depths", "Pearl Diver";
+	callfunc "F_DeepEnter", "a3_deep", "Coral Depths", "Pearl Diver";
 	end;
 }
 
@@ -1068,7 +1113,7 @@ a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
 	next;
 	if (select("Go down:Not now") == 2)
 		close;
-	callfunc "F_DeepEnter", 4, "Gallows Jail", "Turnkey";
+	callfunc "F_DeepEnter", "a4_deep", "Gallows Jail", "Turnkey";
 	end;
 }
 
@@ -1108,7 +1153,7 @@ a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
 	next;
 	if (select("Go in:Not now") == 2)
 		close;
-	callfunc "F_DeepEnter", 5, "Hoard Hollow", "Wyrm Hunter";
+	callfunc "F_DeepEnter", "a5_deep", "Hoard Hollow", "Wyrm Hunter";
 	end;
 }
 

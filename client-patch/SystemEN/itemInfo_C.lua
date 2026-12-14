@@ -425,6 +425,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60209] = {
+		unidentifiedDisplayName = "Waystone (Tier 1)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 1 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 102.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 1)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 1 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 102.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60210] = {
+		unidentifiedDisplayName = "Waystone (Tier 2)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 2 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 106.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 2)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 2 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 106.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60211] = {
+		unidentifiedDisplayName = "Waystone (Tier 3)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 3 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 110.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 3)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 3 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 110.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60212] = {
+		unidentifiedDisplayName = "Waystone (Tier 4)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 4 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 114.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 4)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 4 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 114.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60213] = {
+		unidentifiedDisplayName = "Waystone (Tier 5)",
+		unidentifiedResourceName = "喉风联胶沛",
+		unidentifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 5 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 118.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Waystone (Tier 5)",
+		identifiedResourceName = "喉风联胶沛",
+		identifiedDescriptionName = { "A stone that holds the memory of a place. Bring it to the Star Atlas in the Guild Hall to open a Tier 5 run on the map and with the modifiers listed below. Opening it uses up the stone.", "Monsters in the run are level 118.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60010] = {
 		unidentifiedDisplayName = "Health Potion",
 		unidentifiedResourceName = "HP刘啊器记_家",

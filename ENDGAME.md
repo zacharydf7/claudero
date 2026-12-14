@@ -381,6 +381,16 @@ without being expensive.
 - **Timed runs.** A Rift-objective Waystone with the Timed modifier pays more the faster it's cleared and keeps a
   record. These are the brief's Timed Rifts, as one choice among others rather than a mode that pushes everyone to
   build for speed.
+- **Built (phase 1, tiers 1 to 5).** npc/custom/waystones.txt, with the maps' places and monsters written by
+  deploy/waystones.py. The twelve maps are copies of Act 4's Gallows Heath, Ashen Cathedral and Damned City, Act 5's
+  Cloudbreak Ridge, Rimeholt and Allfather's Temple, and the rifts' Glast Heim Churchyard, Payon Cave, Clock Tower,
+  Pyramid, Sunken Ship and Geffen Dungeon, each with its area's or floor's monsters and its boss (an MVP where the
+  floor has one). Monsters are raised to level 98 + 4 per tier with a typical monster's attack, HIT and FLEE for that
+  level and HP to match. The eight modifiers are Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and
+  Timed: an Elite modifier would need the engine, which rolls elites only for a map's own spawns, so Accurate (more
+  HIT) took its place. Timed works with any objective, and its record waits for the portal's records. World drops are
+  1 in 40 elites and 1 in 4 MVPs. The Map Star drop bonus doesn't reach the runs yet, and shards, catalysts and Lures
+  come in a later step.
 
 ### The Sanctum (bosses on demand)
 

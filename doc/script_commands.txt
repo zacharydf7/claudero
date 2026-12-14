@@ -9017,6 +9017,8 @@ Parameters (indexes) for monsters are:
 	UMOB_ELITEMODS (read only: the number of an elite's or minion's random modifiers)
 	UMOB_EXORCISED (read only: 1 when a Possessed elite has shed spirits and all of them are dead)
 	UMOB_MOBID (read only: the monster's ID, where UMOB_CLASS is the look it shows)
+	UMOB_KILLEVENT (1: a monster with its own event label also runs the OnNPCKillEvent labels, after its label, when
+		a player kills it)
 
 -----
 

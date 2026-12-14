@@ -362,3 +362,15 @@ a5_rift003
 a5_rift004
 a5_rift005
 a5_rift006
+ws_heath
+ws_abbey
+ws_damned
+ws_cloud
+ws_rime
+ws_temple
+ws_church
+ws_payon
+ws_clock
+ws_pyramid
+ws_ship
+ws_geffen

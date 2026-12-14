@@ -4067,6 +4067,7 @@
 	export_constant(UMOB_ELITEMODS);
 	export_constant(UMOB_EXORCISED);
 	export_constant(UMOB_MOBID);
+	export_constant(UMOB_KILLEVENT);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

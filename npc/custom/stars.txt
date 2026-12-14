@@ -466,12 +466,12 @@ OnTouch:
 	end;
 }
 
-// The Star Atlas, in the Guild Hall: every map's stars, by region, and the key exchange.
+// The Star Atlas, in the Guild Hall: every map's stars, by region, the key exchange and the Waystones (waystones.txt).
 guild_hall,247,48,4	script	Star Atlas	4_M_SAGE_C,{
 	mes "[Star Atlas]";
 	mes "Every map our explorers know, and the stars your account has earned on each. @stars shows the map you're on.";
 	next;
-	switch (select("Look at a region:Trade 3 keys for 1 of the next tier:Leave")) {
+	switch (select("Look at a region:Trade 3 keys for 1 of the next tier:Open a Waystone:Leave")) {
 	case 1:
 		// Counting every map's stars takes more loop steps than the script engine's runaway-loop guard allows.
 		freeloop(1);
@@ -510,6 +510,8 @@ guild_hall,247,48,4	script	Star Atlas	4_M_SAGE_C,{
 		getitem $@StarKey[.@t + 1], 1;
 		mes "Here's your " + getitemname($@StarKey[.@t + 1]) + ".";
 		close;
+	case 3:
+		callfunc "F_WayAtlas";
 	}
 	close;
 }

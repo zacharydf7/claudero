@@ -155,6 +155,25 @@ CLONES = [
     ("a5_deep", "lasa_dun01", "Hoard Hollow", None),
 ] + [(rift_name(act, i), source, None, None) for act, sources in RIFTS.items() for i, source in enumerate(sources)]
 
+# The Star Atlas's Waystone maps (npc/custom/waystones.txt, deploy/waystones.py): instance copies of six Act 4 and 5
+# areas, whose monsters they take, and six classic dungeon floors, with their official monsters. They come after the
+# rifts so that adding them keeps every other map's ID.
+WAYSTONES = [
+    ("ws_heath", "nif_fild02", "Waystone: Gallows Heath", "a4_fild01"),
+    ("ws_abbey", "abbey02", "Waystone: Ashen Cathedral", "a4_abbey02"),
+    ("ws_damned", "gefenia02", "Waystone: Damned City", "a4_dun02"),
+    ("ws_cloud", "hu_fild05", "Waystone: Cloudbreak Ridge", "a5_fild02"),
+    ("ws_rime", "ice_dun02", "Waystone: Rimeholt", "a5_ice02"),
+    ("ws_temple", "odin_tem02", "Waystone: Allfather's Temple", "a5_tem02"),
+    ("ws_church", "gl_chyard", "Waystone: Glast Heim Churchyard", None),
+    ("ws_payon", "pay_dun04", "Waystone: Payon Cave", None),
+    ("ws_clock", "c_tower4", "Waystone: Clock Tower", None),
+    ("ws_pyramid", "moc_pryd04", "Waystone: Pyramid", None),
+    ("ws_ship", "treasure02", "Waystone: Sunken Ship", None),
+    ("ws_geffen", "gef_dun01", "Waystone: Geffen Dungeon", None),
+]
+CLONES += [(name, source, shown, None) for name, source, shown, _ in WAYSTONES]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

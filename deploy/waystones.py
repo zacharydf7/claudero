@@ -1,0 +1,220 @@
+"""Writes npc/custom/waystone_maps.txt: the Star Atlas's Waystone maps (deploy/maps.py's WAYSTONES), for the run
+framework in npc/custom/instances.txt. For each map it picks the entrance and spreads the objectives over the ground
+players can walk to from it, and it takes the monsters: an Act 4 or 5 area's own spawns, or a classic floor's
+official ones. It writes:
+- F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss, roaming box and entrance), and
+  $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
+- each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, named <name>#<100 + map> so the
+  framework's number after # still ends in the relic's or brazier's digit
+- db/import/instance_db.yml's Waystone entries, between their markers
+- the client's text for the map options (127 to 138, in addrandomoptionnametable.lub), "Map: <name>"
+
+Rerun it after changing WAYSTONES or the areas' spawns, from anywhere:
+python deploy/waystones.py
+"""
+import importlib.util
+import re
+import sys
+import zlib
+from collections import deque
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'deploy'))
+from maps import WAYSTONES, read_cache  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
+bestiary = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bestiary)
+
+OUT = ROOT / 'npc/custom/waystone_maps.txt'
+INSTANCE_DB = ROOT / 'db/import/instance_db.yml'
+FIRST_INSTANCE = 110
+# Objectives stay within this many steps of the entrance, so a run's walking stays short on big fields.
+REACH = 70
+# A monster with at least this many on the map, in lines of two or more, is a regular one; fewer is a rare.
+REGULAR = 5
+NAME_TABLE = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/addrandomoptionnametable.lub'
+# The client entries the map options reuse (IDs 127 to 138), in the maps' order
+MAP_OPTIONS = ['RACE_IGNORE_DEF_PERCENT_' + race for race in
+               ('NOTHING', 'UNDEAD', 'ANIMAL', 'PLANT', 'INSECT', 'FISHS', 'DEVIL', 'HUMAN', 'ANGEL', 'DRAGON')]
+MAP_OPTIONS += ['RACE_IGNORE_MDEF_PERCENT_NOTHING', 'RACE_IGNORE_MDEF_PERCENT_UNDEAD']
+INSTANCE_BEGIN = '  # --- Waystone maps, written by deploy/waystones.py ---'
+INSTANCE_END = '  # --- End of Waystone maps ---'
+
+
+def walkable(cells, xs, ys, x, y):
+    return 0 <= x < xs and 0 <= y < ys and cells[x + y * xs] == 0
+
+
+def open_ground(cells, xs, ys, x, y):
+    """Whether the cell and the eight around it can be walked on, so an NPC or a pack fits there."""
+    return all(walkable(cells, xs, ys, x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1))
+
+
+def steps_from(cells, xs, ys, start):
+    """Walking steps (eight directions) from <start> to every cell reachable from it."""
+    steps = {start: 0}
+    queue = deque([start])
+    while queue:
+        x, y = queue.popleft()
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                cell = (x + i, y + j)
+                if cell not in steps and walkable(cells, xs, ys, *cell):
+                    steps[cell] = steps[(x, y)] + 1
+                    queue.append(cell)
+    return steps
+
+
+def entrance(cells, xs, ys):
+    """The open cell nearest the map's middle within its largest walkable area."""
+    seen, best = set(), {}
+    for y in range(ys):
+        for x in range(xs):
+            if (x, y) not in seen and walkable(cells, xs, ys, x, y):
+                area = steps_from(cells, xs, ys, (x, y))
+                seen |= area.keys()
+                if len(area) > len(best):
+                    best = area
+    return min((cell for cell in best if open_ground(cells, xs, ys, *cell)),
+               key=lambda c: (c[0] - xs // 2) ** 2 + (c[1] - ys // 2) ** 2)
+
+
+def spread(candidates, chosen, count):
+    """<count> more cells from <candidates>, each as far as possible from the cells chosen so far."""
+    picked = []
+    for _ in range(count):
+        best = max(candidates, key=lambda c: min((c[0] - o[0]) ** 2 + (c[1] - o[1]) ** 2 for o in chosen + picked))
+        picked.append(best)
+    return picked
+
+
+def spawns(mobs):
+    """{map: [(monster, count)]} from the official spawn files and npc/custom/'s act scripts."""
+    found = {}
+    files = [ROOT / path for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set())
+             if not path.startswith('npc/custom/')] + sorted((ROOT / 'npc/custom').glob('act[45]*.txt'))
+    for path in files:
+        for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
+            if (m := bestiary.SPAWN.match(line)) and int(m[2]) in mobs:
+                found.setdefault(m[1], []).append((int(m[2]), int(m[3])))
+    return found
+
+
+def strength(mob):
+    """Sorts a map's monsters: MVPs first, then boss monsters, then by level."""
+    return mob.get('MvpExp', 0) > 0, mob.get('Class') == 'Boss', mob.get('Level', 1)
+
+
+def main():
+    mobs = bestiary.monsters()
+    cache = read_cache(ROOT / 'db/map_cache.dat') | read_cache(ROOT / 'db/pre-re/map_cache.dat')
+    found = spawns(mobs)
+    setup, places, instances = [], [], []
+    names, shown = [], []
+    for index, (name, source, title, area) in enumerate(WAYSTONES, 1):
+        here = found[area or source]
+        regular = {}
+        for mob, count in here:
+            if count > 1 and not strength(mobs[mob])[0] and mobs[mob].get('Race') != 'Plant':
+                regular[mob] = regular.get(mob, 0) + count
+        pool = sorted((m for m in regular if regular[m] >= REGULAR), key=lambda m: -regular[m])[:6]
+        assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {area or source}'
+        # The boss: an MVP, else the area's own boss (a monster that spawns alone), else the strongest monster there.
+        total = {}
+        for mob, count in here:
+            total[mob] = total.get(mob, 0) + count
+        boss = max(total, key=lambda m: (strength(mobs[m])[0], total[m] == 1, *strength(mobs[m])[1:]))
+
+        xs, ys, packed = cache[source]
+        cells = zlib.decompress(packed)
+        door = entrance(cells, xs, ys)
+        reach = steps_from(cells, xs, ys, door)
+        near = [c for c, s in reach.items() if 12 <= s <= REACH and open_ground(cells, xs, ys, *c)]
+        boss_at = max(near, key=lambda c: reach[c])
+        ward, *braziers = spread(near, [door, boss_at], 5)
+        relics = spread(near, [door, boss_at, ward, *braziers], 10)
+        spots = [boss_at, ward, *braziers, *relics]
+        roam = (min(x for x, _ in spots), min(y for _, y in spots), max(x for x, _ in spots),
+                max(y for _, y in spots))
+        guide = next(c for c in sorted(reach, key=lambda c: (abs(c[0] - door[0] - 2) + abs(c[1] - door[1])))
+                     if c != door)
+
+        # Waves: two kinds each, from the four commonest monsters, and the strongest regular one in the last.
+        a, b, c, d = pool[:4]
+        last = max(pool, key=lambda m: mobs[m].get('Level', 1))
+        tag = 100 + index
+        names.append(name)
+        shown.append(title.split(': ', 1)[1])
+        setup += [f'\tcase {index}:\t// {title}',
+                  f'\t\t\'Map$ = "{name}";',
+                  f'\t\tsetarray \'Mobs, {", ".join(map(str, pool))};',
+                  f'\t\tsetarray \'WaveMob, {a}, {b}, {c}, {d}, {b}, {c}, {a}, {last};',
+                  f'\t\t\'BossId = {boss};\t// {mobs[boss]["Name"]}',
+                  f'\t\t\'BossX = {boss_at[0]};',
+                  f'\t\t\'BossY = {boss_at[1]};',
+                  f'\t\tsetarray \'Roam, {roam[0]}, {roam[1]}, {roam[2]}, {roam[3]};',
+                  '\t\tbreak;']
+        places += ['', f'// {title} ({source})',
+                   f'{name},{guide[0]},{guide[1]},4\tduplicate(DeepGuide)\tWaykeeper#{tag}\t4_M_SAGE_A',
+                   f'{name},{ward[0]},{ward[1]},4\tduplicate(DeepWard)\tWaystone Ward#{tag}\t4_ENERGY_BLUE']
+        places += [f'{name},{x},{y},4\tduplicate(DeepRelic)\tStar Shard#{tag}{i}\t4_ENERGY_YELLOW'
+                   for i, (x, y) in enumerate(relics)]
+        places += [f'{name},{x},{y},4\tduplicate(DeepBrazier)\tBeacon#{tag}{i}\t4_ENERGY_WHITE'
+                   for i, (x, y) in enumerate(braziers)]
+        places.append(f'{name},{door[0]},{door[1]},4\tduplicate(DeepChest)\tWaystone Chest#{tag}\t4_TREASURE_BOX')
+        instances += [f'  - Id: {FIRST_INSTANCE + index - 1}',
+                      f'    Name: "{title}"',
+                      '    TimeLimit: 0',
+                      '    IdleTimeOut: 300',
+                      '    Enter:',
+                      f'      Map: {name}',
+                      f'      X: {door[0]}',
+                      f'      Y: {door[1]}']
+
+    OUT.write_text('\n'.join([
+        '//===== Waystone maps =========================================',
+        '//= Written by deploy/waystones.py: the Star Atlas\'s Waystone maps (npc/custom/waystones.txt), with their',
+        '//= monsters and their objectives\' places. Don\'t edit it; rerun the script.',
+        '//============================================================',
+        '',
+        '-\tscript\tWaystone Maps\t-1,{',
+        '\tend;',
+        '',
+        'OnInit:',
+        f'\tsetarray $@WayMap$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in names)};',
+        f'\tsetarray $@WayName$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in shown)};',
+        '\tend;',
+        '}',
+        '',
+        '// F_WayMap <map>: the map\'s run variables, for F_WaySetup.',
+        'function\tscript\tF_WayMap\t{',
+        '\tswitch (getarg(0)) {',
+        *setup,
+        '\t}',
+        '\treturn;',
+        '}',
+        *places,
+        '']), encoding='utf-8', newline='\n')
+
+    text = INSTANCE_DB.read_text(encoding='utf-8')
+    block = '\n'.join([INSTANCE_BEGIN, *instances, INSTANCE_END])
+    if INSTANCE_BEGIN in text:
+        text = re.sub(re.escape(INSTANCE_BEGIN) + r'.*?' + re.escape(INSTANCE_END), lambda _: block, text, flags=re.S)
+    else:
+        text = text.rstrip('\n') + '\n' + block + '\n'
+    INSTANCE_DB.write_text(text, encoding='utf-8', newline='\n')
+
+    assert len(WAYSTONES) <= len(MAP_OPTIONS), 'more Waystone maps than map options'
+    table = NAME_TABLE.read_bytes()
+    for option, name in zip(MAP_OPTIONS, shown):
+        table, count = re.subn(rb'(\[EnumVAR\.' + option.encode() + rb'\[1\]\] = ")[^"]*"',
+                               lambda m: m[1] + f'Map: {name}"'.encode(), table)
+        assert count == 1, option
+    NAME_TABLE.write_bytes(table)
+    print(f'{len(WAYSTONES)} Waystone maps')
+
+
+if __name__ == '__main__':
+    main()

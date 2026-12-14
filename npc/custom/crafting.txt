@@ -408,10 +408,11 @@ OnInit:
 }
 
 // callfunc("F_FixedPower", <item ID>): whether the item's power is set, so shards and Essences don't add bonuses to
-// it and fusion won't take it: uniques (61000-61999), set items (62000-62999), fused items (63000-63999) and mythics
-// (66000-66999).
+// it and fusion won't take it: uniques (61000-61999), set items (62000-62999), fused items (63000-63999), mythics
+// (66000-66999) and Waystones (60209-60213, waystones.txt).
 function	script	F_FixedPower	{
-	return (getarg(0) >= 61000 && getarg(0) < 64000) || (getarg(0) >= 66000 && getarg(0) < 67000);
+	return (getarg(0) >= 61000 && getarg(0) < 64000) || (getarg(0) >= 66000 && getarg(0) < 67000)
+		|| (getarg(0) >= 60209 && getarg(0) <= 60213);
 }
 
 // callfunc("F_IsCorrupted", <option ID in an item's fifth slot>): whether the item is corrupted (F_Corrupt).

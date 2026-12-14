@@ -3622,10 +3622,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 				// The loot script (npc/custom/loot.txt) drops the items it marks in $@ScriptDrop itself, with their
 				// bonuses rolled, and announces them. It runs on OnNPCKillEvent, so only kills that raise that event
-				// (below) leave them out here.
+				// (below: no event label of their own, or UMOB_KILLEVENT) leave them out here.
 				static const int32 script_drop = add_str("$@ScriptDrop");
-				if (md->npc_event[0] == '\0' && first_sd != nullptr && !md->state.npc_killmonster
-					&& mapreg_readreg(reference_uid(script_drop, entry->nameid)) != 0)
+				if ((md->npc_event[0] == '\0' || md->state.killevent) && first_sd != nullptr
+					&& !md->state.npc_killmonster && mapreg_readreg(reference_uid(script_drop, entry->nameid)) != 0)
 					continue;
 
 				// Card luck: each roll that misses a card adds its own chance, in percent, to the card's luck for
@@ -3923,11 +3923,15 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				pc_setparam(sd, SP_KILLEDRID, md->mob_id);
 				pc_setparam(sd, SP_KILLERRID, sd->id);
 				npc_event(sd,md->npc_event,0);
+				if( md->state.killevent )
+					npc_script_killevent( *sd ); // Custom
 			} else if( first_sd != nullptr ) {
 				pc_setparam(first_sd, SP_KILLEDGID, md->id);
 				pc_setparam(first_sd, SP_KILLEDRID, md->mob_id);
 				pc_setparam(first_sd, SP_KILLERRID, sd?sd->id:0);
 				npc_event(first_sd,md->npc_event,0);
+				if( md->state.killevent )
+					npc_script_killevent( *first_sd ); // Custom
 			} else
 				npc_event_do(md->npc_event);
 		} else if( first_sd != nullptr && !md->state.npc_killmonster ) {

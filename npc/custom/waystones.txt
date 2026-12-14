@@ -1,0 +1,575 @@
+//===== Waystones ============================================
+//= The endgame's first mode (ENDGAME.md, section 7): the Star Atlas in the Guild Hall (stars.txt) opens a run from a
+//= Waystone on one of twelve maps (waystone_maps.txt, written by deploy/waystones.py), for a character who has reached
+//= Paragon (paragon.txt) and has beaten Act 5, or whose account has opened the Atlas's Waystones before (#WayOpen).
+//= The runs use the act instances' framework (instances.txt), with one more objective, the Rift (F_DeepRift).
+//= - A Waystone ($@WayItem, one item for each tier from 1 to 5) holds its map and up to four modifiers in its random
+//=   options: option $@WayMapOpt - 1 + <map> for the map (value 1), then $@WayModOpt + <modifier> with its value. They
+//=   are armor that no job can wear, so the client shows the options, whose text is in the client's
+//=   addrandomoptionnametable.lub.
+//= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
+//=   of any tier up to one past the account's best clear (#WayBest) for Marks.
+//= - A run's monsters are raised to level 98 + 4 per tier, with the ATK, MATK, HIT and FLEE of a typical monster of
+//=   that level (area_power.txt) in proportion to their own and HP to match, and then by the modifiers (F_WayScale).
+//=   Party scaling works as in the acts.
+//= - The chest is Act 5's with EXP that grows with the tier and the modifiers, an extra find for each modifier and a
+//=   Waystone back most of the time: the same tier, plus one a tier higher a third of the time after a boss
+//=   (F_WayChest). The daily bonus rolls (key "Way") are shared by all the Waystone maps.
+//= - Kills in a run top up the party's EXP to a floor that grows with the tier (F_WayKill), and the map's exclusive
+//=   uniques drop three times as often (loot.txt). Elites and MVPs on Act 5's maps and on Act 4's and Act 5's Memory
+//=   Rifts sometimes drop a Tier 1 to 3 Waystone for a party member who has reached Paragon.
+//============================================================
+
+-	script	Waystones	-1,{
+	end;
+
+OnInit:
+	setarray $@WayItem[1], 60209, 60210, 60211, 60212, 60213;
+	$@WayMapOpt = 127;
+	$@WayModOpt = 139;
+	// The modifiers, in option order: Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and Timed, with the
+	// lowest and highest value a Waystone rolls. Timed's value is the minutes to clear the run in for its bonus. Their
+	// text is the client's option text (OptionNames in option_names.txt).
+	setarray $@WayModLow,  20, 20, 15, 10, 15, 20, 15, 10;
+	setarray $@WayModHigh, 50, 60, 40, 25, 40, 50, 40, 15;
+	$@WayPrice = 10;	// Marks per tier for a plain Waystone
+	end;
+}
+
+// F_WayRoll <map>, <modifiers>, <option IDs>, <values>, <params>: fills the arrays with a Waystone's random options
+// for the map (1 to 12, or 0 for a random one) and that many different random modifiers.
+function	script	F_WayRoll	{
+	.@map = getarg(0) ? getarg(0) : rand(1, getarraysize($@WayMap$) - 1);
+	set getelementofarray(getarg(2), 0), $@WayMapOpt - 1 + .@map;
+	set getelementofarray(getarg(3), 0), 1;
+	set getelementofarray(getarg(4), 0), 0;
+	.@kinds = getarraysize($@WayModLow);
+	for (.@m = 0; .@m < .@kinds; .@m++)
+		.@pick[.@m] = .@m;
+	for (.@k = 0; .@k < getarg(1); .@k++) {
+		.@j = .@k + rand(.@kinds - .@k);
+		.@mod = .@pick[.@j];
+		.@pick[.@j] = .@pick[.@k];
+		set getelementofarray(getarg(2), .@k + 1), $@WayModOpt + .@mod;
+		set getelementofarray(getarg(3), .@k + 1), rand($@WayModLow[.@mod], $@WayModHigh[.@mod]);
+		set getelementofarray(getarg(4), .@k + 1), 0;
+	}
+	return;
+}
+
+// F_WayGive <tier>, <map>, <modifiers>: gives the attached player a Waystone of the tier, as F_WayRoll rolls it.
+function	script	F_WayGive	{
+	callfunc "F_WayRoll", getarg(1), getarg(2), .@id, .@val, .@par;
+	getitem3 $@WayItem[getarg(0)], 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@val, .@par;
+	return;
+}
+
+// callfunc("F_WayModText", <modifier>, <value>): the modifier's text as the client shows it on a Waystone.
+function	script	F_WayModText	{
+	return sprintf(getelementofarray(getvariableofnpc(.Text$, "OptionNames"), $@WayModOpt + getarg(0)), getarg(1));
+}
+
+// callfunc("F_WayHere"): the ID of the Waystone run the attached player is in, or 0 if they aren't in one. A run
+// opened alone stays the character's when they join a party, so both kinds are checked.
+function	script	F_WayHere	{
+	setarray .@modes, IM_CHAR, IM_PARTY;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@id = instance_id(.@modes[.@i]);
+		if (.@id > 0) {
+			if (getinstancevar('WayTier, .@id)) {
+				if (instance_mapname(getinstancevar('Map$, .@id), .@id) == strcharinfo(3))
+					return .@id;
+			}
+		}
+	}
+	return 0;
+}
+
+// F_WaySetup <map>: defines a Waystone map's run in its instance variables, as F_DeepSetup does an act's. The guide
+// calls it when the instance starts, before the Atlas sets the run's tier and modifiers ('WayTier, 'WayMods, 'WayMod
+// and 'WayModVal), which F_WayStart reads when the run begins.
+function	script	F_WaySetup	{
+	callfunc "F_WayMap", getarg(0);
+	.@tag$ = "#" + (100 + getarg(0));
+	'Way = getarg(0);
+	'Tier = 5;	// Act 5's chest; F_WayChest adds the tier's rewards
+	'Daily$ = "Way";
+	'ExitMap$ = "guild_hall";
+	'ExitX = 247;
+	'ExitY = 46;
+	'Home$ = "the Guild Hall";
+	setarray 'ObjPool$, "F_DeepHold", "F_DeepRelics", "F_DeepBraziers", "F_DeepBoss", "F_DeepRift";
+	'RelicCount = 5;
+	'GuideShort$ = "the Waykeeper";
+	'Ward$ = "Waystone Ward" + .@tag$;
+	'Relic$ = "Star Shard" + .@tag$;
+	'Brazier$ = "Beacon" + .@tag$;
+	'Chest$ = "Waystone Chest" + .@tag$;
+	setarray 'WaveCount, 4, 3, 4, 4, 4, 3, 4, 2;
+	setarray 'Rune$, "Sun", "Moon", "Star", "Comet";
+	.@boss$ = getmonsterinfo('BossId, MOB_NAME);
+	setarray 'Goal$, "Hold the ward!", "Bring back " + 'RelicCount + " star shards!", "Light the beacons in order!",
+		"Kill " + .@boss$ + "!", "Fill the rift, then kill its guardian!";
+	setarray 'Brief$, "This memory holds together around the ward, and the ward is failing.",
+		"Star shards are scattered all over this memory, and its monsters guard them.",
+		"Four beacons hold this memory in place.",
+		.@boss$ + " rules this memory from its far edge. Kill it.",
+		"This memory is tearing open.";
+	'Wrong$ = "stirs the memory";
+	'Done$ = "Well done. Take your share from the chest where you won, and it'll send you back to the Guild Hall.";
+	'WardText$ = "Starlight pulses in the ward. Keep the monsters off it.";
+	'RelicNoun$ = "star shard";
+	'RelicText$ = "A shard of starlight, caught in the ground.";
+	'RelicGone$ = "A faint glow where a star shard used to lie.";
+	'BrazierNoun$ = "beacon";
+	'BrazierWrong$ = "flickers, and the memory answers!";
+	'BossCall$ = "To me!";
+	'BossRage$ = "You don't belong here!";
+	'ChestText$ = "Coins, shard dust and a few finds, pulled out of the memory.";
+	'RewardPotion = 60012;	// Large Health Potion
+	return;
+}
+
+// F_WayStart: sets a Waystone run's level and modifiers when it begins (S_Start in DeepGuide), after the party
+// scaling: Swarming raises the monster counts ('Mult) but not the boss's HP ('BossMult). Its chest's EXP and zeny
+// grow with the tier, and its EXP by a tenth for each modifier.
+function	script	F_WayStart	{
+	'WayLevel = 98 + 4 * 'WayTier;
+	for (.@k = 0; .@k < 'WayMods; .@k++) {
+		.@v = 'WayModVal[.@k];
+		switch ('WayMod[.@k]) {
+		case 0: 'Mult = 'Mult * (100 + .@v) / 100; break;
+		case 1: 'WayHp = .@v; break;
+		case 2: 'WayAtk = .@v; break;
+		case 3: 'WaySpeed = .@v; break;
+		case 4: 'WayFlee = .@v; break;
+		case 5: 'WayDef = .@v; break;
+		case 6: 'WayHit = .@v; break;
+		case 7: 'WayTimed = .@v; break;
+		}
+	}
+	'RewardExp = 5000000 * ('WayTier + 1) * (10 + 'WayMods) / 10;
+	'RewardJobExp = 'RewardExp * 7 / 10;
+	'RewardZeny = 60000 + 20000 * 'WayTier;
+	'StartTick = gettimetick(2);
+	return;
+}
+
+// F_WayScale <count>: raises the <count> monsters just spawned ($@mobid) to the run's level ('WayLevel), then applies
+// its modifiers. A monster below that level gets the ATK, MATK, HIT and FLEE of a typical monster of the run's level
+// in proportion to its own, and HP so that its strength (ATK times HP) grows as the power curve does. Monsters that
+// carry the run's event label get the usual kill rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT.
+function	script	F_WayScale	{
+	.@to = 'WayLevel;
+	for (.@i = 0; .@i < getarg(0); .@i++) {
+		.@gid = $@mobid[.@i];
+		if (!unitexists(.@gid))
+			continue;
+		setunitdata .@gid, UMOB_KILLEVENT, 1;
+		getunitdata .@gid, .@u;
+		.@lv = min(max(.@u[UMOB_LEVEL], 1), 150);
+		.@hp = .@u[UMOB_MAXHP];
+		.@atk = 100;	// percent, for ATK and MATK
+		.@hit = .@u[UMOB_HIT];
+		.@flee = .@u[UMOB_FLEE];
+		if (.@lv < .@to) {
+			.@atk = $@RefAtk[.@to] * 100 / $@RefAtk[.@lv];
+			.@hp = .@hp * $@PowerCurve[.@to] / $@PowerCurve[.@lv] * 100 / .@atk;
+			.@hit = .@hit * $@RefHit[.@to] / $@RefHit[.@lv];
+			.@flee = .@flee * $@RefFlee[.@to] / $@RefFlee[.@lv];
+			setunitdata .@gid, UMOB_LEVEL, .@to;
+		}
+		.@atk = .@atk * (100 + 'WayAtk) / 100;
+		.@hp = max(1, .@hp * (100 + 'WayHp) / 100);
+		setunitdata .@gid, UMOB_MAXHP, .@hp;
+		setunitdata .@gid, UMOB_HP, .@hp;
+		setunitdata .@gid, UMOB_ATKMIN, min(65535, .@u[UMOB_ATKMIN] * .@atk / 100);
+		setunitdata .@gid, UMOB_ATKMAX, min(65535, .@u[UMOB_ATKMAX] * .@atk / 100);
+		setunitdata .@gid, UMOB_MATKMIN, min(65535, .@u[UMOB_MATKMIN] * .@atk / 100);
+		setunitdata .@gid, UMOB_MATKMAX, min(65535, .@u[UMOB_MATKMAX] * .@atk / 100);
+		setunitdata .@gid, UMOB_HIT, .@hit * (100 + 'WayHit) / 100;
+		setunitdata .@gid, UMOB_FLEE, .@flee * (100 + 'WayFlee) / 100;
+		// Pre-renewal DEF and MDEF are percentages, so they stop at 99.
+		setunitdata .@gid, UMOB_DEF, min(99, .@u[UMOB_DEF] * (100 + 'WayDef) / 100);
+		setunitdata .@gid, UMOB_MDEF, min(99, .@u[UMOB_MDEF] * (100 + 'WayDef) / 100);
+		if ('WaySpeed) {
+			setunitdata .@gid, UMOB_SPEED, .@u[UMOB_SPEED] * 100 / (100 + 'WaySpeed);
+			setunitdata .@gid, UMOB_ADELAY, .@u[UMOB_ADELAY] * 100 / (100 + 'WaySpeed);
+		}
+	}
+	return;
+}
+
+// F_WayBrief: the guide's lines on a Waystone run's tier and modifiers, and the time left for Timed's bonus.
+function	script	F_WayBrief	{
+	mes "^0000FFTier " + 'WayTier + "^000000: monsters at level " + (98 + 4 * 'WayTier) + ".";
+	for (.@k = 0; .@k < 'WayMods; .@k++)
+		mes "^CC3333" + callfunc("F_WayModText", 'WayMod[.@k], 'WayModVal[.@k]) + "^000000";
+	if ('WayTimed && 'State == 1) {
+		.@left = 'WayTimed * 60 - (gettimetick(2) - 'StartTick);
+		if (.@left > 0)
+			mes "Time left for the Timed bonus: " + (.@left / 60) + ":" + (.@left % 60 < 10 ? "0" : "") +
+				(.@left % 60) + ".";
+		else
+			mes "Time's up for the Timed bonus.";
+	}
+	return;
+}
+
+// The Rift: the run's monsters keep coming until 'RiftNeed of them fall. Then its guardian, the map's boss, comes
+// through at the ward's spot, and killing it wins, as in the boss objective (F_DeepBoss). Packs start at four random
+// relic spots, and later ones come around whoever made a kill, whenever fewer than 'RiftKeep monsters are left.
+// 'RiftStage is 1 once the guardian is out.
+function	script	F_DeepRift	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$[4] + " Kill its monsters to fill the rift. Once it's full, its guardian, " +
+			getmonsterinfo('BossId, MOB_NAME) + ", comes through. Kill it to win.";
+	else if (.@do$ == "goal")
+		return 'Goal$[4];
+	else if (.@do$ == "start") {
+		'RiftNeed = 40 * 'Mult / 10;
+		'RiftKeep = 9 * 'Mult / 10;
+		for (.@i = 0; .@i < 4; .@i++) {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Relic$ + rand(10)));
+			callsub S_Pack, .@x, .@y;
+		}
+	} else if (.@do$ == "mark") {
+		if ('RiftStage)
+			callfunc "F_DeepBoss", "mark";
+		else {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+			viewpointmap instance_mapname('Map$), 1, .@x, .@y, 1, 0xAA44FF;
+		}
+	} else if (.@do$ == "dead") {
+		// The guardian's own death event runs while it still exists, so its kill is told by its ID, or by its HP when
+		// nobody is attached. An event queued behind the killer's dialog runs once it's gone, after other kills may
+		// have changed killedgid.
+		if ('RiftStage) {
+			if (playerattached())
+				.@dead = killedgid == 'Boss || !unitexists('Boss);
+			else {
+				getunitdata 'Boss, .@b;
+				.@dead = .@b[UMOB_HP] <= 0;
+			}
+			if (.@dead)
+				callfunc "F_DeepBoss", "dead";
+			return 0;
+		}
+		'RiftKills++;
+		if ('RiftKills >= 'RiftNeed) {
+			'RiftStage = 1;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Ward$));
+			'BossX = .@x;
+			'BossY = .@y;
+			callfunc "F_DeepBoss", "start";
+			instance_announce 0, "The rift is full! " + getmonsterinfo('BossId, MOB_NAME) + " comes through!", bc_map,
+				"0xFF6666";
+			callfunc "F_DeepBoss", "mark";
+			return 0;
+		}
+		if ('RiftKills * 4 / 'RiftNeed > ('RiftKills - 1) * 4 / 'RiftNeed)
+			instance_announce 0, "The rift is " + ('RiftKills * 4 / 'RiftNeed * 25) + "% full.", bc_map, "0xFFFF00";
+		if (mobcount(instance_mapname('Map$), 'Guide$ + "::OnRunMobDead") < 'RiftKeep) {
+			if (playerattached())
+				getmapxy(.@m$, .@x, .@y, BL_PC);
+			else
+				getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Relic$ + rand(10)));
+			callsub S_Pack, .@x, .@y;
+		}
+	} else if (.@do$ == "tick") {
+		if ('RiftStage)
+			callfunc "F_DeepBoss", "tick";
+	}
+	return 0;
+
+// S_Pack <x>, <y>: three of the run's monsters for one player, more for a party ('Mult), around a spot.
+S_Pack:
+	.@n = 3 * 'Mult / 10;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		areamonster instance_mapname('Map$), getarg(0) - 6, getarg(1) - 6, getarg(0) + 6, getarg(1) + 6, "--ja--",
+			'Mobs[rand(getarraysize('Mobs))], 1, 'Guide$ + "::OnRunMobDead";
+		if ('WayTier)
+			callfunc "F_WayScale", 1;
+	}
+	return;
+}
+
+// callfunc("F_WayRoom"): whether the attached player has room for the most a Waystone run's chest adds (F_WayChest):
+// two Waystones and six extra finds. Any other run needs no room for it.
+function	script	F_WayRoom	{
+	if (!'WayTier)
+		return true;
+	return checkweight($@WayItem[5], 2, 60001, 30, 60002, 6, 60003, 6, 60004, 6, 60005, 6, 60186, 6);
+}
+
+// F_WayChest: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each modifier
+// except Timed, three more for clearing within Timed's minutes, a Waystone back 70% of the time, another a tier
+// higher a third of the time after the boss or the Rift's guardian, and the account's best clear (#WayBest).
+function	script	F_WayChest	{
+	.@finds = 'WayMods;
+	if ('WayTimed) {
+		.@finds--;
+		if ('ClearTick - 'StartTick <= 'WayTimed * 60) {
+			.@finds += 3;
+			mes "^0000FFBeat the clock:^000000 three more finds.";
+		}
+	}
+	for (.@d = 0; .@d < .@finds; .@d++) {
+		.@r = rand(100);
+		if (.@r < 40)
+			getitem 60001, 'WayTier;	// Awakening Shards
+		else if (.@r < 60)
+			getitem 60002, 1;	// Growth Shard
+		else if (.@r < 75)
+			getitem 60004, 1;	// Turmoil Shard
+		else if (.@r < 85)
+			getitem 60003, 1;	// Ascension Shard
+		else if (.@r < 88)
+			getitem 60005, 1;	// Radiant Shard
+		else
+			getitem 60186 + rand(20), 1;	// a race's or an element's catalyst
+	}
+	if (rand(100) < 70)
+		callfunc "F_WayGive", 'WayTier, 0, rand(3);
+	if (('ObjFunc$ == "F_DeepBoss" || 'ObjFunc$ == "F_DeepRift") && rand(3) == 0)
+		callfunc "F_WayGive", min('WayTier + 1, 5), 0, rand(3);
+	if ('WayTier > #WayBest) {
+		#WayBest = 'WayTier;
+		mes "^0000FFNew best:^000000 Tier " + 'WayTier + " cleared." + ('WayTier < 5 ? " The Star Atlas sells " +
+			"Waystones up to Tier " + ('WayTier + 1) + " now." : "");
+	}
+	// The chest's EXP is banked as Paragon XP: settle it now rather than at the next kill.
+	if (callfunc("F_ParagonReady"))
+		callfunc "F_ParagonSettle";
+	return;
+}
+
+// F_WayKill <monster>, <x>, <y>, <elite>, <account ids>, <count>: the kill hook (killhook.txt). In a Waystone run, a
+// kill whose EXP falls short of the tier's floor tops up the party's EXP, shared out as the party's members on the
+// map. Elsewhere, an elite on Act 5's maps or Act 4's and Act 5's Memory Rifts drops a Waystone 1 time in 40 and an
+// MVP 1 time in 4, for each party member there who has reached Paragon: Tier 1, 2 or 3 (60%, 30% and 10%), on a
+// random map with up to one modifier.
+function	script	F_WayKill	{
+	.@mob = getarg(0);
+	.@n = getarg(5);
+	.@id = callfunc("F_WayHere");
+	if (.@id) {
+		.@got = getmonsterinfo(.@mob, MOB_BASEEXP) * getbattleflag("base_exp_rate") / 100;
+		.@want = 400000 + 100000 * getinstancevar('WayTier, .@id);
+		if (.@got >= .@want)
+			return;
+		.@each = (.@want - .@got) / .@n;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			getexp .@each, 0;
+		}
+		return;
+	}
+	.@mvp = getmonsterinfo(.@mob, MOB_MVPEXP) > 0;
+	if ((getarg(3) != 1 && !.@mvp) || !getarg(1))
+		return;
+	.@map$ = strcharinfo(3);
+	if (strpos(.@map$, "a5_") != 0 && strpos(.@map$, "a4_rift") != 0)
+		return;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (!callfunc("F_ParagonReady") || rand(1000) >= (.@mvp ? 250 : 25))
+			continue;
+		.@r = rand(10);
+		.@tier = .@r < 6 ? 1 : (.@r < 9 ? 2 : 3);
+		callfunc "F_WayRoll", 0, rand(2), .@wid, .@wval, .@wpar;
+		makeitem3 $@WayItem[.@tier], 1, "this", getarg(1), getarg(2), 1, 0, 0, 0, 0, 0, 0, .@wid, .@wval, .@wpar, true,
+			getcharid(0), 250;
+		dispbottom "A Waystone fell from the " + getmonsterinfo(.@mob, MOB_NAME) + ".";
+	}
+	return;
+}
+
+// F_WayAtlas: the Star Atlas's Waystone menu. It opens a Waystone from the bag, a plain Tier 1 for free, or sells a
+// plain Waystone, and sends the player (with their party) in. A run already open can be gone back into, or closed
+// while nobody is inside and it hasn't begun.
+function	script	F_WayAtlas	{
+	mes "[Star Atlas]";
+	if (!callfunc("F_ParagonReady")) {
+		mes "Waystones open memories far stronger than anything in the five acts. Come back once you've reached " +
+			"Paragon: @paragon says how.";
+		close;
+	}
+	if (!#WayOpen) {
+		if (checkquest(90404) != 2) {
+			mes "Waystones are for those who have beaten the Valkyrie Queen at the top of Act 5. Come back once " +
+				"she has fallen.";
+			close;
+		}
+		#WayOpen = 1;
+	}
+	.@party = getcharid(1);
+	.@id = instance_id(.@party ? IM_PARTY : IM_CHAR);
+	if (.@id > 0) {
+		.@tier = getinstancevar('WayTier, .@id);
+		.@state = getinstancevar('State, .@id);
+		if (.@tier && .@state <= 1) {
+			.@way = getinstancevar('Way, .@id);
+			mes "Your " + (.@party ? "party's " : "") + "Tier " + .@tier + " Waystone to " + $@WayName$[.@way] +
+				" is still open.";
+			next;
+			.@c = select("Go back in:Close it and open another:Never mind");
+			if (.@c == 3)
+				close;
+			if (.@c == 1) {
+				callsub S_Enter, .@way, .@id;
+				end;
+			}
+			mes "[Star Atlas]";
+			if (.@state == 1) {
+				mes "A run is going on in there. Finish it, or give it up with the Waykeeper inside.";
+				close;
+			}
+			if (getmapusers(instance_mapname($@WayMap$[.@way], .@id))) {
+				mes "Someone is still inside. Wait for them to come out.";
+				close;
+			}
+			mes "Close it? Its Waystone is gone for good.";
+			next;
+			if (select("Close it:Keep it") == 2)
+				close;
+			instance_destroy .@id;
+			mes "[Star Atlas]";
+		}
+	}
+	mes "Give me a Waystone, and I'll open its memory for you" + (.@party ? " and your party" : "") + ".";
+	mes "^777777(Your bonus rewards left today: " + callfunc("F_DeepBonusLeft", "Way") + ".)^000000";
+	next;
+	.@entry = -1;
+	.@mods = 0;
+	switch (select("Use a Waystone from my bag:Open a plain Tier 1 Waystone (free):Buy a Waystone:Never mind")) {
+	case 1:
+		getinventorylist;
+		.@n = 0;
+		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+			.@t = callsub(S_Tier, @inventorylist_id[.@i]);
+			if (!.@t)
+				continue;
+			.@pick[.@n] = .@i;
+			.@n++;
+			.@k = 0;
+			while (.@k < 4 && getd("@inventorylist_option_id" + (.@k + 2) + "[" + .@i + "]"))
+				.@k++;
+			.@menu$ += "Tier " + .@t + ": " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" +
+				.@k + " modifier" + (.@k == 1 ? "" : "s") + "):";
+		}
+		mes "[Star Atlas]";
+		if (!.@n) {
+			mes "You aren't carrying any Waystones. Elites and bosses on Act 5's maps and in Act 4's and Act 5's " +
+				"Memory Rifts drop them, and a Waystone run usually gives one back.";
+			close;
+		}
+		.@c = select(.@menu$ + "Never mind") - 1;
+		if (.@c == .@n)
+			close;
+		.@entry = .@pick[.@c];
+		.@tier = callsub(S_Tier, @inventorylist_id[.@entry]);
+		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
+		mes "Tier " + .@tier + ", " + $@WayName$[.@way] + ".";
+		for (.@k = 0; .@k < 4; .@k++) {
+			.@opt = getd("@inventorylist_option_id" + (.@k + 2) + "[" + .@entry + "]");
+			if (!.@opt)
+				break;
+			.@mod[.@k] = .@opt - $@WayModOpt;
+			.@val[.@k] = getd("@inventorylist_option_value" + (.@k + 2) + "[" + .@entry + "]");
+			mes "^CC3333" + callfunc("F_WayModText", .@mod[.@k], .@val[.@k]) + "^000000";
+		}
+		.@mods = .@k;
+		next;
+		if (select("Open it:Not now") == 2)
+			close;
+		// The Waystone must still be where the list found it.
+		.@idx = @inventorylist_idx[.@entry];
+		.@item = @inventorylist_id[.@entry];
+		.@opt = @inventorylist_option_id1[.@entry];
+		getinventorylist;
+		.@found = 0;
+		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+			if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@item)
+				.@found = @inventorylist_option_id1[.@i] == .@opt;
+		}
+		if (!.@found) {
+			mes "[Star Atlas]";
+			mes "That Waystone isn't in your bag anymore.";
+			close;
+		}
+		break;
+	case 2:
+		.@tier = 1;
+		mes "[Star Atlas]";
+		mes "Which memory?";
+		next;
+		.@way = callsub(S_Map);
+		break;
+	case 3:
+		mes "[Star Atlas]";
+		.@top = min(#WayBest + 1, 5);
+		mes "I sell plain Waystones, with no modifiers, up to one tier past your account's best clear. You have " +
+			#CASHPOINTS + " Marks.";
+		next;
+		.@menu$ = "";
+		for (.@t = 1; .@t <= .@top; .@t++)
+			.@menu$ += "Tier " + .@t + " - " + (.@t * $@WayPrice) + " Marks:";
+		.@t = select(.@menu$ + "Never mind");
+		if (.@t > .@top)
+			close;
+		mes "[Star Atlas]";
+		mes "Which memory?";
+		next;
+		.@way = callsub(S_Map);
+		mes "[Star Atlas]";
+		if (#CASHPOINTS < .@t * $@WayPrice) {
+			mes "You don't have enough Marks.";
+			close;
+		}
+		if (!checkweight($@WayItem[.@t], 1)) {
+			mes "You're carrying too much. Make some room and come back.";
+			close;
+		}
+		#CASHPOINTS -= .@t * $@WayPrice;
+		callfunc "F_WayGive", .@t, .@way, 0;
+		mes "Here's your Tier " + .@t + " Waystone to " + $@WayName$[.@way] + ". Bring it back when you're ready.";
+		close;
+	default:
+		close;
+	}
+	.@id = callfunc("F_DeepOpen", $@WayMap$[.@way], "Waystone: " + $@WayName$[.@way], "Star Atlas");
+	if (.@entry >= 0)
+		delitemidx .@idx, 1;
+	setinstancevar 'WayTier, .@tier, .@id;
+	setinstancevar 'WayMods, .@mods, .@id;
+	for (.@k = 0; .@k < .@mods; .@k++) {
+		setinstancevar 'WayMod[.@k], .@mod[.@k], .@id;
+		setinstancevar 'WayModVal[.@k], .@val[.@k], .@id;
+	}
+	callsub S_Enter, .@way, .@id;
+	end;
+
+// S_Tier <item>: the tier of a Waystone item, or 0 for any other item.
+S_Tier:
+	for (.@t = 1; .@t <= 5; .@t++)
+		if ($@WayItem[.@t] == getarg(0))
+			return .@t;
+	return 0;
+
+// S_Map: the player's pick of the Waystone maps, from 1.
+S_Map:
+	for (.@m = 1; .@m < getarraysize($@WayName$); .@m++)
+		.@menu$ += $@WayName$[.@m] + ":";
+	return select(.@menu$);
+
+// S_Enter <map>, <instance>: sends the player into the open run.
+S_Enter:
+	if (instance_enter("Waystone: " + $@WayName$[getarg(0)], -1, -1, getcharid(0), getarg(1)) != IE_OK) {
+		mes "[Star Atlas]";
+		mes "Something's blocking the way in. Try again in a moment.";
+		close;
+	}
+	return;
+}

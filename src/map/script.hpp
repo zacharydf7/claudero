@@ -508,6 +508,7 @@ enum unitdata_mobtypes {
 	UMOB_ELITEMODS,
 	UMOB_EXORCISED,
 	UMOB_MOBID,
+	UMOB_KILLEVENT,
 };
 
 enum unitdata_homuntypes {

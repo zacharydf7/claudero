@@ -1130,6 +1130,15 @@ in depth; a few starting points:
   every point adds a fixed step, spent with @paragon. Time offline banks rested XP that doubles Paragon XP from
   kills, a character below half the account's best Paragon level gets 50% more, and each level pays 1,000 Legacy XP.
   Resetting the points is free five times, then costs Marks.
+- Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a
+  run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
+  dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier
+  (1 to 5) whose random options hold its map and up to four modifiers (more monsters, or monsters with more HP,
+  attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per
+  tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds
+  that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three times as
+  often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's best clear
+  for Marks. Elites and MVPs on Act 5's maps and the later Memory Rifts drop Tier 1 to 3 Waystones.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (10 for a unique or set item,
   3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for

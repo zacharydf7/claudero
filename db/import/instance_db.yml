@@ -84,3 +84,101 @@ Body:
       Map: a5_deep
       X: 119
       Y: 113
+  # --- Waystone maps, written by deploy/waystones.py ---
+  - Id: 110
+    Name: "Waystone: Gallows Heath"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_heath
+      X: 210
+      Y: 231
+  - Id: 111
+    Name: "Waystone: Ashen Cathedral"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_abbey
+      X: 150
+      Y: 150
+  - Id: 112
+    Name: "Waystone: Damned City"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_damned
+      X: 177
+      Y: 148
+  - Id: 113
+    Name: "Waystone: Cloudbreak Ridge"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_cloud
+      X: 221
+      Y: 116
+  - Id: 114
+    Name: "Waystone: Rimeholt"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_rime
+      X: 150
+      Y: 150
+  - Id: 115
+    Name: "Waystone: Allfather's Temple"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_temple
+      X: 205
+      Y: 202
+  - Id: 116
+    Name: "Waystone: Glast Heim Churchyard"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_church
+      X: 151
+      Y: 152
+  - Id: 117
+    Name: "Waystone: Payon Cave"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_payon
+      X: 116
+      Y: 122
+  - Id: 118
+    Name: "Waystone: Clock Tower"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_clock
+      X: 100
+      Y: 109
+  - Id: 119
+    Name: "Waystone: Pyramid"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_pyramid
+      X: 100
+      Y: 117
+  - Id: 120
+    Name: "Waystone: Sunken Ship"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_ship
+      X: 95
+      Y: 56
+  - Id: 121
+    Name: "Waystone: Geffen Dungeon"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_geffen
+      X: 153
+      Y: 151
+  # --- End of Waystone maps ---

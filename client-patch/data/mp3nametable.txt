@@ -1854,4 +1854,16 @@ a5_rift003.rsw#bgm\\121.mp3#
 a5_rift004.rsw#bgm\\127.mp3#
 a5_rift005.rsw#bgm\\127.mp3#
 a5_rift006.rsw#bgm\\128.mp3#
+ws_heath.rsw#bgm\\85.mp3#
+ws_abbey.rsw#bgm\\113.mp3#
+ws_damned.rsw#bgm\\44.mp3#
+ws_cloud.rsw#bgm\\99.mp3#
+ws_rime.rsw#bgm\\96.mp3#
+ws_temple.rsw#bgm\\110.mp3#
+ws_church.rsw#bgm\\40.mp3#
+ws_payon.rsw#bgm\\47.mp3#
+ws_clock.rsw#bgm\\60.mp3#
+ws_pyramid.rsw#bgm\\22.mp3#
+ws_ship.rsw#bgm\\17.mp3#
+ws_geffen.rsw#bgm\\21.mp3#
 // --- End of custom maps ---
