@@ -642,7 +642,7 @@ function	script	F_VenOffer	{
 		mes "Your run in there is already open, so you'll go in at the difficulty it was opened with.";
 		next;
 	}
-	if (instance_enter(getarg(5), -1, -1, getcharid(0), .@id) != IE_OK) {
+	if (instance_enter(getarg(6), -1, -1, getcharid(0), .@id) != IE_OK) {
 		mes "[" + getarg(1) + "]";
 		mes "Something's blocking the way in. Try again in a moment.";
 		close;
