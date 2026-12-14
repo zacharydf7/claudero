@@ -1241,12 +1241,12 @@ who sticks to one character shouldn't feel punished, so the rewards add to play 
 in depth; a few starting points:
 
 - Class mastery, the backbone (npc/custom/mastery.txt): taking a class to a milestone gives every character on the
-  account a permanent bonus in that class's flavor, so having one of each class adds up. Each of the 18 job lines
-  (Bard and Dancer apart) has three ranks: its second job, base level 99, and 99 again as its transcendent class.
-  Ranks 1 and 2 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged damage), and rank 3 a
-  perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks ignore size) or an
-  effect on kill or death. The Mastery Keeper in the camp shows the ranks. Each account has 18 character slots, one
-  for every final class.
+  account a permanent bonus in that class's flavor, so having one of each class adds up. Each of the 18 job lines (Bard
+  and Dancer apart) has three ranks: its second job, base level 99, and base 99 and job 70 as its transcendent class
+  (#101). Ranks 1 and 2 each give about 3% of something (Knight Max HP, Wizard MATK, Hunter ranged damage), and rank 3 a
+  perk: a borrowed skill (Priest's Heal, Assassin's Cloaking), a passive (Blacksmith's attacks ignore size) or an effect
+  on kill or death. The Mastery Keeper in the camp shows the ranks. Each account has 18 character slots, one for every
+  final class.
 - Legacy (npc/custom/legacy.txt): an account-wide level that every character feeds. Legacy XP comes from kills (0.1% of
   the monster's base EXP, half that at base level 99; in a party, each member on the map gets 105% of that), mastery
   ranks, each MVP's first kill, waypoints and album set tiers. Each level up to 100 gives every character on the account
