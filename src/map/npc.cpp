@@ -2202,6 +2202,17 @@ void run_tomb(map_session_data* sd, npc_data* nd)
 	snprintf( buffer, sizeof( buffer ), msg_txt( sd, 661 ), nd->u.tomb.killer_name[0] ? nd->u.tomb.killer_name : "Unknown" ); // [^EE0000%s^000000]
 	clif_scriptmes( *sd, nd->id, buffer );
 
+	// How long until the boss comes back (#100), from its own respawn timer.
+	// A boss that revived itself (Kaizel, Rebirth) has none.
+	const TimerData* respawn = get_timer( nd->u.tomb.md->spawn_timer );
+	if( respawn != nullptr ){
+		t_tick left = std::max<t_tick>( DIFF_TICK( respawn->tick, gettick() ), 1 );
+		int32 minutes = static_cast<int32>( ( left + 59999 ) / 60000 );
+		snprintf( buffer, sizeof( buffer ), "Returns in about ^EE0000%d^000000 %s",
+			minutes, minutes == 1 ? "minute" : "minutes" );
+		clif_scriptmes( *sd, nd->id, buffer );
+	}
+
 	clif_scriptclose( *sd, nd->id );
 }
 
