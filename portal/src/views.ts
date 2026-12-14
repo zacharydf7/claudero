@@ -108,6 +108,28 @@ const STYLE = `
   .node-buttons form { margin: 0; }
   details.reset { margin-top: .75rem; }
   details.reset summary { cursor: pointer; color: var(--accent); }
+  .tabs { display: flex; gap: .25rem; margin-bottom: .75rem; }
+  .tabs a { padding: .3rem .75rem; border-radius: 6px; text-decoration: none; font-weight: 550; color: var(--muted); }
+  .tabs a.here { color: var(--accent); background: var(--soft); }
+  table.data { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  table.data th { text-align: left; color: var(--muted); font-weight: 600; font-size: .8rem; }
+  table.data th, table.data td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .db-icon { display: inline-block; width: 24px; height: 24px; vertical-align: middle; }
+  .db-small { display: inline-block; max-width: 40px; max-height: 40px; vertical-align: middle; }
+  .db-large { max-width: 160px; max-height: 160px; }
+  .db-picture { width: 75px; height: 100px; }
+  .db-minimap { width: 200px; height: 200px; border-radius: 8px; border: 1px solid var(--line); }
+  .db-head { display: flex; gap: 1.25rem; align-items: flex-start; flex-wrap: wrap; }
+  .db-head > div { flex: 1; min-width: 240px; }
+  table.data td.pic { width: 48px; text-align: center; }
+  .db-head img { image-rendering: pixelated; }
+  dl.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .25rem 1rem;
+    margin: .5rem 0; }
+  dl.facts div { min-width: 0; }
+  dl.facts dt { color: var(--muted); font-size: .8rem; }
+  dl.facts dd { margin: 0 0 .25rem; font-weight: 600; }
+  .desc { background: var(--raised); border-radius: 8px; padding: .75rem 1rem; margin-top: .75rem; }
+  @media (prefers-color-scheme: dark) { .desc span { filter: brightness(1.7); } }
 `;
 
 // Dates are rendered in UTC on the server and converted to the reader's local time in the browser.
@@ -160,6 +182,7 @@ const NAV: { href: string; label: string; signedIn: boolean }[] = [
   { href: "/", label: "Home", signedIn: false },
   { href: "/hunt", label: "Hunt", signedIn: false },
   { href: "/adventures", label: "Adventures", signedIn: false },
+  { href: "/database", label: "Database", signedIn: false },
   { href: "/paragon", label: "Paragon", signedIn: true },
   { href: "/records", label: "Records", signedIn: true },
   { href: "/board", label: "Board", signedIn: true },
@@ -174,7 +197,7 @@ const EMBLEM = html`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden=
 export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string,
   refreshSeconds: number) {
   // Board items live under /issues.
-  const section = path.startsWith("/issues/") ? "/board" : path;
+  const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database" : path;
   const here = (href: string) => section === href;
   return html`<!DOCTYPE html>
 <html lang="en">
@@ -194,8 +217,8 @@ export function layout(serverName: string, title: string, userid: string | null,
       ${NAV.filter((item) => userid || !item.signedIn).map((item) =>
         html`<a href="${item.href}"${here(item.href) ? raw(' class="here" aria-current="page"') : ""}>${item.label}</a>`)}
     </nav>
-    <form class="site-search" method="get" action="/hunt" role="search">
-      <input name="q" placeholder="Search uniques and cards" aria-label="Search uniques, set pieces and cards">
+    <form class="site-search" method="get" action="/database" role="search">
+      <input name="q" placeholder="Search items" aria-label="Search the database's items">
     </form>
     <div class="who">
       ${userid
@@ -258,6 +281,7 @@ export function welcomePage(serverName: string, servers: ServerState[], onlineCo
   <div class="grid">
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.")}
     ${tile("/adventures", "Adventures", "The Ventures: where to start each one, its uniques and its five stars.")}
+    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.")}
   </div>
   ${serverCard(servers, onlineCount)}`;
 }
@@ -278,6 +302,7 @@ export function homePage(userid: string, servers: ServerState[], online: OnlineC
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.")}
     ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.")}
     ${tile("/records", "Records", "The highest Paragon levels and best Waystone clears.")}
+    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.")}
   </div>
   ${serverCard(servers, online)}
   <div class="card">
@@ -517,7 +542,8 @@ export function updatesPage({ released, roadmap }: Updates, waiting: Issue[]) {
 /** The hunt planner shows this many matching items at most; a wider search asks for more of the name. */
 export const HUNT_RESULTS = 20;
 
-function huntPlace(place: HuntPlace) {
+/** A place's name, with its act and recommended power when it has them. */
+export function huntPlace(place: HuntPlace) {
   const details = [place.act === null ? "" : `Act ${place.act}`, place.power === null ? "" : `power ${place.power}`]
     .filter(Boolean);
   return details.length ? `${place.name} (${details.join(", ")})` : place.name;
@@ -639,7 +665,7 @@ export function adventuresPage(data: AdventureData, records: VentureRecord[] | n
 const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a transcendent second class, or at base " +
   "level 99 and the top job level on a class that can't be reborn.";
 
-function count(n: number) {
+export function count(n: number) {
   return n.toLocaleString("en-US");
 }
 

@@ -1,0 +1,99 @@
+"""Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import importlib.util
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'database'))
+from client import first_frame, table_entries  # noqa: E402
+
+spec = importlib.util.spec_from_file_location('database_build', Path(__file__).resolve().parent / 'database/build.py')
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
+
+
+def lua_chunk(code, constants):
+    """A compiled Lua 5.1 chunk whose main function runs code (instructions) with constants (strings and numbers)."""
+    data = b'\x1bLua' + bytes([0x51, 0, 1, 4, 4, 4, 8, 0])
+    data += struct.pack('<I', 0) + struct.pack('<II', 0, 0) + bytes([0, 0, 2, 3])
+    data += struct.pack('<I', len(code)) + struct.pack('<%dI' % len(code), *code)
+    data += struct.pack('<I', len(constants))
+    for constant in constants:
+        if isinstance(constant, float):
+            data += bytes([3]) + struct.pack('<d', constant)
+        else:
+            data += bytes([4]) + struct.pack('<I', len(constant) + 1) + constant + b'\0'
+    return data
+
+
+def abc(op, a, b, c):
+    return op | a << 6 | c << 14 | b << 23
+
+
+def sprite(version, width, height, pixels, packed=None):
+    """A .spr with one palette image: palette index 1 is red, 2 is blue."""
+    data = b'SP' + bytes([version[1], version[0]]) + struct.pack('<H', 1)
+    if version >= (2, 0):
+        data += struct.pack('<H', 0)
+    data += struct.pack('<HH', width, height)
+    data += struct.pack('<H', len(packed)) + packed if packed is not None else bytes(pixels)
+    palette = bytearray(1024)
+    palette[4:8] = bytes([255, 0, 0, 0])
+    palette[8:12] = bytes([0, 0, 255, 0])
+    return data + bytes(palette)
+
+
+class FirstFrameTests(unittest.TestCase):
+    def test_first_frame_should_expand_transparent_runs_when_given_a_version_21_sprite(self):
+        # 3x2: red, two transparent, transparent, blue, red. A 0 byte is followed by how many transparent pixels.
+        image = first_frame(sprite((2, 1), 3, 2, None, packed=bytes([1, 0, 3, 2, 1])))
+
+        self.assertEqual(list(image.get_flattened_data()), [(255, 0, 0, 255), (0, 0, 0, 0), (0, 0, 0, 0),
+                                                            (0, 0, 0, 0), (0, 0, 255, 255), (255, 0, 0, 255)])
+
+    def test_first_frame_should_read_raw_pixels_when_given_a_version_20_sprite(self):
+        image = first_frame(sprite((2, 0), 2, 1, [2, 0]))
+
+        self.assertEqual(list(image.get_flattened_data()), [(0, 0, 255, 255), (0, 0, 0, 0)])
+
+    def test_first_frame_should_return_none_when_given_something_else(self):
+        self.assertIsNone(first_frame(b'GIF89a' + bytes(1024)))
+
+
+class TableEntriesTests(unittest.TestCase):
+    def test_table_entries_should_read_each_key_and_value_when_given_the_ways_a_table_sets_them(self):
+        constants = [b'JT_PORING', 1002.0, b'JT_BIG', b'big', b'jobtbl', b'JT_WOLF', b'Wolf']
+        code = [
+            abc(9, 0, 256 + 0, 256 + 1),            # t[K"JT_PORING"] = K1002
+            1 | 1 << 6 | 2 << 14,                    # LOADK r1, K"JT_BIG"
+            abc(9, 0, 1, 256 + 3),                   # t[r1] = K"big"
+            5 | 2 << 6 | 4 << 14,                    # GETGLOBAL r2, "jobtbl"
+            abc(6, 2, 2, 256 + 5),                   # r2 = r2[K"JT_WOLF"], read as the key JT_WOLF
+            abc(9, 0, 2, 256 + 6),                   # t[r2] = K"Wolf"
+        ]
+
+        self.assertEqual(table_entries(lua_chunk(code, constants)),
+                         [(b'JT_PORING', 1002.0), (b'JT_BIG', b'big'), (b'JT_WOLF', b'Wolf')])
+
+
+class ReadItemInfoTests(unittest.TestCase):
+    def test_read_item_info_should_unescape_lines_and_let_later_text_win_when_given_two_files(self):
+        official = ('tbl = {\r\n\t[501] = {\r\n\t\tidentifiedDisplayName = "Red Potion",\r\n'
+                    '\t\tidentifiedResourceName = "red",\r\n'
+                    '\t\tidentifiedDescriptionName = {\r\n\t\t\t"Say \\"hi\\"",\r\n\t\t\t"Weight: 7"\r\n\t\t},\r\n'
+                    '\t\tslotCount = 0\r\n\t},\r\n\t[502] = {\r\n\t\tidentifiedDisplayName = "Orange Potion",\r\n'
+                    '\t\tidentifiedDescriptionName = { "Old" }\r\n\t},\r\n}')
+        custom = ('\n\t[502] = {\n\t\tidentifiedDisplayName = "Orange Potion",\n'
+                  '\t\tidentifiedDescriptionName = { "New" }\n\t},')
+        info = {}
+
+        build.read_item_info(official, info)
+        build.read_item_info(custom, info)
+
+        self.assertEqual(info, {501: ('Red Potion', 'red', ['Say "hi"', 'Weight: 7']),
+                                502: ('Orange Potion', None, ['New'])})
+
+
+if __name__ == '__main__':
+    unittest.main()

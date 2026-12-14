@@ -123,6 +123,41 @@ def event_maps():
     return re.findall(r'== "([\w-]+)"', body)
 
 
+def item_table():
+    """{item ID: item} from the item databases, an import entry on top of the official one, and {AegisName: ID}."""
+    items = {}
+    for db in ITEM_DBS:
+        for item in load(db):
+            items.setdefault(item['Id'], {}).update(item)
+    return items, {item['AegisName']: item_id for item_id, item in items.items() if 'AegisName' in item}
+
+
+def spawn_table(mobs):
+    """{map: [(monster ID, amount)]}: the monsters npc/scripts_custom.conf's files spawn on each map."""
+    spawns = defaultdict(list)
+    for path in bestiary.loaded_files('npc/scripts_custom.conf', set()):
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            m = bestiary.SPAWN.match(line)
+            if m and int(m[2]) in mobs:
+                spawns[m[1]].append((int(m[2]), int(m[3])))
+    return spawns
+
+
+def place_finder():
+    """A function that gives a map's place: its name, act and recommended power."""
+    area = (ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')
+    power = {m[1]: int(m[2]) for m in re.finditer(r'\$@MapPower_([\w-]+) = (\d+);', area)}
+    names = {key.removesuffix('.rsw'): name for key, name in maps.read_table('mapnametable.txt').items()}
+    names.update(INSTANCE_MOBS.values())
+
+    def place(map_name):
+        # The act tells apart the Memory Rifts that copy the same official map.
+        act = re.match(r'a(\d)_', map_name)
+        return {'map': map_name, 'name': names.get(map_name, map_name), 'act': int(act[1]) if act else None,
+                'power': power.get(map_name)}
+    return place
+
+
 def roll_maps(regulars, low, high):
     """The maps in regulars ({map: [(monster level, amount)]}) where at least MAP_SHARE of the monsters are of a level
     from low to high."""
@@ -143,21 +178,12 @@ def main():
     event_uniques = {int(n) for n in re.findall(r'\d+', event)}
     xmas = event_maps()
 
-    items = {}
-    for db in ITEM_DBS:
-        for item in load(db):
-            items.setdefault(item['Id'], {}).update(item)
-    by_aegis = {item['AegisName']: item_id for item_id, item in items.items() if 'AegisName' in item}
+    items, by_aegis = item_table()
     marks = {by_aegis[i['Item']]: i['Price'] for tab in load('db/import/item_cash.yml') for i in tab['Items']
              if i['Item'] in by_aegis}
 
     mobs = bestiary.monsters()
-    spawns = defaultdict(list)   # map: [(monster ID, amount)]
-    for path in bestiary.loaded_files('npc/scripts_custom.conf', set()):
-        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
-            m = bestiary.SPAWN.match(line)
-            if m and int(m[2]) in mobs:
-                spawns[m[1]].append((int(m[2]), int(m[3])))
+    spawns = spawn_table(mobs)
     mob_maps = defaultdict(list)
     for map_name, lines in spawns.items():
         for mob_id, _ in lines:
@@ -165,16 +191,7 @@ def main():
                 mob_maps[mob_id].append(map_name)
     for mob_id, (map_name, _) in INSTANCE_MOBS.items():
         mob_maps[mob_id].append(map_name)
-    area = (ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')
-    power = {m[1]: int(m[2]) for m in re.finditer(r'\$@MapPower_([\w-]+) = (\d+);', area)}
-    names = {key.removesuffix('.rsw'): name for key, name in maps.read_table('mapnametable.txt').items()}
-    names.update(INSTANCE_MOBS.values())
-
-    def place(map_name):
-        # The act tells apart the Memory Rifts that copy the same official map.
-        act = re.match(r'a(\d)_', map_name)
-        return {'map': map_name, 'name': names.get(map_name, map_name), 'act': int(act[1]) if act else None,
-                'power': power.get(map_name)}
+    place = place_finder()
 
     def easiest(map_names):
         return sorted((place(m) for m in map_names), key=lambda p: (p['power'] is None, p['power'] or 0, p['name']))

@@ -1,0 +1,103 @@
+import { readFileSync } from "node:fs";
+
+/** An item from the server's databases, with its description from the client. */
+export type DbItem = {
+  id: number;
+  name: string;
+  type: string;
+  /** The weapon's or ammunition's kind. */
+  sub?: string;
+  slots?: number;
+  buy?: number;
+  attack?: number;
+  defense?: number;
+  range?: number;
+  weaponLevel?: number;
+  level?: number;
+  weight: number;
+  locations?: string[];
+  refineable?: true;
+  /** The client's description, with its ^RRGGBB color codes. */
+  description: string[];
+  /** The item whose icon (and picture) it shows, under /img. */
+  icon?: number;
+  picture?: number;
+  /** [monster ID, chance in percent] for each monster that spawns somewhere and drops it, likeliest first. */
+  drops?: [number, number][];
+};
+
+export type DbMonster = {
+  id: number;
+  name: string;
+  level: number;
+  hp: number;
+  sp: number;
+  exp: number;
+  jobExp: number;
+  attack: [number, number];
+  defense: number;
+  magicDefense: number;
+  /** STR, AGI, VIT, INT, DEX and LUK. */
+  stats: number[];
+  range: number;
+  element: string;
+  elementLevel: number;
+  race: string;
+  size: string;
+  kind: "normal" | "boss" | "mvp";
+  /** Milliseconds a step takes. */
+  speed: number;
+  /** [item ID, chance in percent], plus a 1 for an MVP prize: likeliest first, the MVP prizes last. */
+  drops: ([number, number] | [number, number, 1])[];
+  /** [map, how many] for each map it spawns on, most first; 0 for an instance's boss, which its script spawns. */
+  maps: [string, number][];
+  /** The monster whose picture it shows, under /img. */
+  picture?: number;
+};
+
+export type DbMap = {
+  map: string;
+  name: string;
+  act: number | null;
+  power: number | null;
+  /** [monster ID, how many], most first. */
+  monsters: [number, number][];
+  minimap?: string;
+};
+
+/** deploy/database/build.py writes it to database.json. */
+export type Database = {
+  items: DbItem[];
+  monsters: DbMonster[];
+  maps: DbMap[];
+  item: Map<number, DbItem>;
+  monster: Map<number, DbMonster>;
+  place: Map<string, DbMap>;
+};
+
+export function loadDatabase(): Database {
+  return indexDatabase(JSON.parse(readFileSync(new URL("./database.json", import.meta.url), "utf8")));
+}
+
+/** The database with its lookups by ID and map name. */
+export function indexDatabase(data: Pick<Database, "items" | "monsters" | "maps">): Database {
+  return {
+    ...data,
+    item: new Map(data.items.map((item) => [item.id, item])),
+    monster: new Map(data.monsters.map((monster) => [monster.id, monster])),
+    place: new Map(data.maps.map((place) => [place.map, place])),
+  };
+}
+
+/**
+ * The entries whose names contain the search, ignoring case: an exact name first, then names that start with it, then
+ * the rest, each group by name.
+ */
+export function searchByName<T extends { name: string }>(entries: T[], search: string): T[] {
+  const wanted = search.trim().toLowerCase();
+  if (!wanted) return [];
+  const rank = (name: string) => (name === wanted ? 0 : name.startsWith(wanted) ? 1 : 2);
+  return entries
+    .filter((entry) => entry.name.toLowerCase().includes(wanted))
+    .sort((a, b) => rank(a.name.toLowerCase()) - rank(b.name.toLowerCase()) || a.name.localeCompare(b.name));
+}

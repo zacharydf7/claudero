@@ -1,9 +1,14 @@
-"""Writes GRF archives (version 0x200), the format the game client reads its data/ files from.
+"""Writes GRF archives (version 0x200), the format the game client reads its data/ files from, and reads the client's
+own (0x200 or 0x300) without loading them whole.
 
 Layout: a 46-byte header, then each file zlib-compressed, then the zlib-compressed file table. Offsets are relative
 to the end of the header. Output is deterministic (sorted names, fixed compression level), so an unchanged patch
 keeps the same checksum and the launcher doesn't download it again.
+
+Version 0x300, which the client's data.grf and new.grf use, has a different signature, a 64-bit table offset in the
+header, 4 more bytes before the table and 64-bit file offsets in it.
 """
+import mmap
 import struct
 import zlib
 
@@ -30,25 +35,37 @@ def build_grf(files: dict[str, bytes]) -> bytes:
     return header + bytes(body) + struct.pack("<II", len(packed_table), len(table)) + packed_table
 
 
-def read_grf(data: bytes) -> dict[str, bytes]:
-    """Reads a version 0x200 GRF without encryption (what build_grf writes)."""
-    if data[:16] != SIGNATURE:
-        raise ValueError("Not a GRF archive")
-    table_offset, seed, stored_count, version = struct.unpack("<IIII", data[30:HEADER_SIZE])
-    if version != VERSION:
-        raise ValueError(f"Unsupported GRF version {version:#x}")
-    position = HEADER_SIZE + table_offset
-    packed_size, table_size = struct.unpack("<II", data[position:position + 8])
-    table = zlib.decompress(data[position + 8:position + 8 + packed_size])
-    files = {}
-    cursor = 0
-    while cursor < table_size:
-        end = table.index(b"\0", cursor)
-        name = table[cursor:end].decode("cp949")
-        packed, _aligned, size, _flags, offset = struct.unpack("<IIIBI", table[end + 1:end + 18])
+class ClientGrf:
+    """One of the client's archives, mapped into memory: its file table up front, each file read when asked for.
+    Names are looked up without regard to case, as the client does."""
+
+    def __init__(self, path):
+        with open(path, "rb") as file:
+            self.data = mmap.mmap(file.fileno(), 0, access=mmap.ACCESS_READ)
+        version = struct.unpack("<I", self.data[42:HEADER_SIZE])[0]
+        if version == 0x300:
+            position = HEADER_SIZE + struct.unpack("<Q", self.data[30:38])[0] + 4
+            entry = struct.Struct("<IIIBQ")
+        elif version == VERSION and self.data[:16] == SIGNATURE:
+            position = HEADER_SIZE + struct.unpack("<I", self.data[30:34])[0]
+            entry = struct.Struct("<IIIBI")
+        else:
+            raise ValueError(f"Unsupported GRF version {version:#x}")
+        packed_size, table_size = struct.unpack("<II", self.data[position:position + 8])
+        table = zlib.decompress(self.data[position + 8:position + 8 + packed_size])
+        self.entries = {}   # lowercased name: (compressed size, size, flags, offset)
+        cursor = 0
+        while cursor < table_size:
+            end = table.index(b"\0", cursor)
+            packed, _aligned, size, flags, offset = entry.unpack_from(table, end + 1)
+            self.entries[table[cursor:end].decode("cp949", "replace").lower()] = (packed, size, flags, offset)
+            cursor = end + 1 + entry.size
+
+    def read(self, name):
+        """The file's bytes, or None if the archive doesn't have it."""
+        found = self.entries.get(name.lower())
+        if found is None or not found[2] & FLAG_FILE:
+            return None
+        packed, size, _flags, offset = found
         start = HEADER_SIZE + offset
-        files[name] = zlib.decompress(data[start:start + packed])[:size]
-        cursor = end + 18
-    if len(files) != stored_count - seed - 7:
-        raise ValueError("GRF file count doesn't match its table")
-    return files
+        return zlib.decompress(self.data[start:start + packed])[:size]

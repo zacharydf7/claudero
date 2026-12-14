@@ -27,16 +27,3 @@ export type HuntData = { tiers: string[]; items: HuntItem[] };
 export function loadHunt(): HuntData {
   return JSON.parse(readFileSync(new URL("./hunt.json", import.meta.url), "utf8")) as HuntData;
 }
-
-/**
- * The items whose names contain the search, ignoring case: an exact name first, then names that start with it, then the
- * rest, each group by name.
- */
-export function searchHunt(data: HuntData, search: string): HuntItem[] {
-  const wanted = search.trim().toLowerCase();
-  if (!wanted) return [];
-  const rank = (name: string) => (name === wanted ? 0 : name.startsWith(wanted) ? 1 : 2);
-  return data.items
-    .filter((item) => item.name.toLowerCase().includes(wanted))
-    .sort((a, b) => rank(a.name.toLowerCase()) - rank(b.name.toLowerCase()) || a.name.localeCompare(b.name));
-}

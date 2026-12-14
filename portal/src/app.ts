@@ -3,13 +3,15 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import type { AdventureData } from "./adventures.ts";
+import { searchByName, type Database } from "./database.ts";
+import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
   passwordProblem, sessionIsValid, SESSION_MAX_AGE_SECONDS, useridProblem,
 } from "./auth.ts";
 import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
-import { searchHunt, type HuntData } from "./hunt.ts";
+import type { HuntData } from "./hunt.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -29,6 +31,8 @@ export interface AppOptions {
   readUpdates: ReadUpdates;
   /** The hunt planner's items, from hunt.json. */
   hunt: HuntData;
+  /** The Database pages' items, monsters and maps, from database.json. */
+  database: Database;
   /** The Ventures, from adventures.json. */
   adventures: AdventureData;
   /** The Paragon board, from paragon.json. */
@@ -64,7 +68,7 @@ const PENDING_REFRESH_SECONDS = 3;
 const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, readUpdates, hunt, adventures, paragon, serverName, secret } = options;
+  const { store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, serverName, secret } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -141,7 +145,34 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/hunt", (c) => {
     const search = (c.req.query("q") ?? "").trim();
-    return page(c, "Hunt", huntPage(hunt, search, searchHunt(hunt, search)));
+    return page(c, "Hunt", huntPage(hunt, search, searchByName(hunt.items, search)));
+  });
+
+  app.get("/database", (c) => {
+    const search = (c.req.query("q") ?? "").trim();
+    const kind = DATABASE_KINDS.find((k) => k.kind === c.req.query("kind"))?.kind ?? "items";
+    const found = kind === "items" ? { items: searchByName(database.items, search) }
+      : kind === "monsters" ? { monsters: searchByName(database.monsters, search) }
+      : { maps: searchByName(database.maps, search) };
+    return page(c, "Database", databasePage(kind, search, found));
+  });
+
+  app.get("/database/items/:id", (c) => {
+    const item = database.item.get(Number(c.req.param("id")));
+    if (!item) return page(c, "Not found", messagePage("Not found", "There's no item with that ID."), 404);
+    return page(c, item.name, itemPage(database, item, hunt.items.some((hunted) => hunted.id === item.id)));
+  });
+
+  app.get("/database/monsters/:id", (c) => {
+    const monster = database.monster.get(Number(c.req.param("id")));
+    if (!monster) return page(c, "Not found", messagePage("Not found", "There's no monster with that ID."), 404);
+    return page(c, monster.name, monsterPage(database, monster));
+  });
+
+  app.get("/database/maps/:map", (c) => {
+    const place = database.place.get(c.req.param("map"));
+    if (!place) return page(c, "Not found", messagePage("Not found", "No monsters spawn on a map by that name."), 404);
+    return page(c, place.name, mapPage(database, place));
   });
 
   app.get("/adventures", async (c) => {

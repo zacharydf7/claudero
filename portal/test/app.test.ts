@@ -6,6 +6,7 @@ import { test } from "node:test";
 import type { AdventureData } from "../src/adventures.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
+import { indexDatabase } from "../src/database.ts";
 import type { HuntData } from "../src/hunt.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import type { OwnParagonCharacter } from "../src/store.ts";
@@ -25,6 +26,24 @@ const HUNT: HuntData = {
         places: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150 }] }] },
   ],
 };
+
+const PORING = { id: 1002, name: "Poring", level: 1, hp: 50, sp: 0, exp: 2, jobExp: 1,
+  attack: [7, 10] as [number, number], defense: 0, magicDefense: 5, stats: [1, 1, 1, 0, 6, 30], range: 1, element: "Water", elementLevel: 1, race: "Plant",
+  size: "Medium", kind: "normal" as const, speed: 400, picture: 1002,
+  drops: [[4001, 0.1], [909, 100]] as [number, number][], maps: [["a1_rift3", 70]] as [string, number][] };
+const DATABASE = indexDatabase({
+  items: [
+    { id: 4001, name: "Poring Card", type: "Card", weight: 1, icon: 4001,
+      description: ["MaxHP ^0000FF+100^000000", "^FFFFFF_^000000", "Card of a pink blob."], drops: [[1002, 0.1]] },
+    { id: 909, name: "Jellopy", type: "Etc", weight: 1, buy: 6, description: [] },
+    { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
+      locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
+  ],
+  monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], maps: [] }],
+  maps: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150, monsters: [[1002, 70]],
+    minimap: "prt_fild08" }, { map: "a1_feast", name: "the Poring King's Feast", act: 1, power: null,
+    monsters: [[1063, 0]] }],
+});
 
 const ADVENTURES: AdventureData = {
   ventures: [
@@ -71,6 +90,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
     readUpdates: updatesReader(updatesDirectory),
     hunt: HUNT,
+    database: DATABASE,
     adventures: ADVENTURES,
     paragon: PARAGON,
     serverName: "TestRO",
@@ -438,6 +458,67 @@ test("hunt_ShouldBeOpenToVisitors_WhenNotSignedIn", async () => {
   const body = await response.text();
   assert.match(body, /<h2>Brawler&#39;s Club<\/h2>/);
   assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
+});
+
+test("database_ShouldListMatchingItems_WhenGivenPartOfANameWithoutSigningIn", async () => {
+  const { get } = setup();
+  const response = await get("/database?q=card");
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.match(body, /<a href="\/database\/items\/4001">Poring Card<\/a>/);
+  assert.doesNotMatch(body, /Jellopy/);
+  assert.match(body, /1 item matches\./);
+});
+
+test("database_ShouldSearchMonsters_WhenGivenMonstersKind", async () => {
+  const { get } = setup();
+  const body = await (await get("/database?kind=monsters&q=lun")).text();
+  assert.match(body, /<a href="\/database\/monsters\/1063">Lunatic<\/a>/);
+  assert.doesNotMatch(body, /\/database\/monsters\/1002/);
+});
+
+test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async () => {
+  const { get } = setup();
+  const card = await (await get("/database/items/4001")).text();
+  assert.match(card, /MaxHP <span style="color: #0000ff">\+100<\/span>/);
+  assert.match(card, /<br>/);
+  assert.match(card, /<a href="\/database\/monsters\/1002">Poring<\/a><\/td><td>1<\/td><td>0.1%<\/td>/);
+  assert.match(card, /<a href="\/hunt\?q=Poring%20Card">/);
+  const knife = await (await get("/database/items/1201")).text();
+  assert.match(knife, /<h1>Knife \[3\]<\/h1>/);
+  assert.match(knife, /Dagger \(weapon\)/);
+  assert.match(knife, /<dt>Attack<\/dt><dd>17<\/dd>/);
+  assert.match(knife, /No monster on the server's maps has it on its drop list\./);
+});
+
+test("databaseMonster_ShouldListDropsAndMaps_WhenGivenAnId", async () => {
+  const { get } = setup();
+  const body = await (await get("/database/monsters/1002")).text();
+  assert.match(body, /<img class="db-large" src="\/img\/monster\/1002.png"/);
+  assert.match(body, /<a href="\/database\/items\/909">Jellopy<\/a><\/td><td>100%<\/td>/);
+  assert.match(body, /<a href="\/database\/maps\/a1_rift3">Memory Rift: El Mes Plateau \(Act 1, power 150\)<\/a>/);
+  assert.match(body, /<\/a>: 70 at a time<\/li>/);
+});
+
+test("databaseMap_ShouldListItsMonsters_WhenGivenAMapName", async () => {
+  const { get } = setup();
+  const body = await (await get("/database/maps/a1_rift3")).text();
+  assert.match(body, /<img class="db-minimap" src="\/img\/map\/prt_fild08.webp"/);
+  assert.match(body, /monsters\/1002">Poring<\/a><\/td><td>1<\/td><td>Water 1<\/td>\s*<td>70<\/td>/);
+});
+
+test("database_ShouldCountMonstersOrSayInstance_WhenGivenMapsKind", async () => {
+  const { get } = setup();
+  const body = await (await get("/database?kind=maps&q=a")).text();
+  assert.match(body, /Plateau<\/a><\/td><td>1<\/td>\s*<td>150<\/td><td>70<\/td>/);
+  assert.match(body, /Feast<\/a><\/td><td>1<\/td>\s*<td><\/td><td>Instance<\/td>/);
+});
+
+test("database_ShouldReturnNotFound_WhenGivenAnUnknownIdOrMap", async () => {
+  const { get } = setup();
+  assert.equal((await get("/database/items/99999")).status, 404);
+  assert.equal((await get("/database/monsters/abc")).status, 404);
+  assert.equal((await get("/database/maps/nowhere")).status, 404);
 });
 
 test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", async () => {

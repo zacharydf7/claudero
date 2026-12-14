@@ -596,6 +596,11 @@ to the next, so a new player always knows where to go and never has to look up a
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
   account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside
   the Hall Porter in each camp and beside the Venture entrances in the Guild Hall.
+- The portal's Database pages (#104) list every item and monster in the databases and every map with monsters:
+  deploy/database/build.py writes them to portal/src/database.json, with drop chances scaled as the map server scales
+  them and each item's description from the client. It also cuts the pictures out of the game client (item icons and
+  pictures, monster sprites, minimaps) into deploy/generated/images, which stays out of the repo:
+  deploy/database/publish.sh uploads them, and Caddy serves them under /img/.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

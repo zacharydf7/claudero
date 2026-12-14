@@ -6,6 +6,13 @@
 		file_server
 	}
 
+	# The Database pages' pictures, from the game client (deploy/database/publish.sh uploads them).
+	handle_path /img/* {
+		root * /srv/images
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+
 	# The client download: Caddy serves it (with resumable range requests) once the portal confirms a sign-in.
 	handle /downloads/* {
 		forward_auth portal:3000 {

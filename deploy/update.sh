@@ -29,7 +29,7 @@ before="$(cat deploy/generated/*.txt 2>/dev/null | sha256sum)"
 deploy/render-config.sh
 [ "$before" = "$(cat deploy/generated/*.txt | sha256sum)" ] || restart=1
 (set -a; . deploy/.env; set +a; python3 -I deploy/build-patch.py)
-mkdir -p /srv/claudero/downloads
+mkdir -p /srv/claudero/downloads /srv/claudero/images
 # The portal mounts this folder, so it has to exist before `up` creates the portal container.
 mkdir -p deploy/generated/updates
 

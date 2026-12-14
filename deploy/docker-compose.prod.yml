@@ -80,6 +80,7 @@ services:
             - "../../deploy/Caddyfile:/etc/caddy/Caddyfile:ro"
             - "../../deploy/generated/patch:/srv/patch:ro"
             - "/srv/claudero/downloads:/srv/downloads:ro"
+            - "/srv/claudero/images:/srv/images:ro"
             - "caddy_data:/data"
             - "caddy_config:/config"
         depends_on:

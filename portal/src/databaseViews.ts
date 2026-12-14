@@ -1,0 +1,231 @@
+import { html } from "hono/html";
+import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
+import { count, huntPlace } from "./views.ts";
+
+/** How many matches a search shows. */
+export const DATABASE_RESULTS = 50;
+
+export type DatabaseKind = "items" | "monsters" | "maps";
+export const DATABASE_KINDS: { kind: DatabaseKind; label: string }[] = [
+  { kind: "items", label: "Items" }, { kind: "monsters", label: "Monsters" }, { kind: "maps", label: "Maps" }];
+
+const TYPES: Record<string, string> = {
+  Healing: "Healing item", Usable: "Usable item", Delayconsume: "Usable item", Etc: "Miscellaneous", Armor: "Armor",
+  Weapon: "Weapon", Card: "Card", Petegg: "Pet egg", Petarmor: "Pet armor", Ammo: "Ammunition", Cash: "Cash Shop item",
+  ShadowGear: "Shadow gear",
+};
+const SUBTYPES: Record<string, string> = {
+  "1hSword": "One-handed sword", "2hSword": "Two-handed sword", "1hSpear": "One-handed spear",
+  "2hSpear": "Two-handed spear", "1hAxe": "One-handed axe", "2hAxe": "Two-handed axe", "2hStaff": "Two-handed staff",
+  Musical: "Instrument", Huuma: "Huuma shuriken", Gatling: "Gatling gun", Grenade: "Grenade launcher",
+  Throwweapon: "Throwing weapon", Enchant: "Enchantment",
+};
+const LOCATIONS: Record<string, string> = {
+  Head_Top: "Upper headgear", Head_Mid: "Middle headgear", Head_Low: "Lower headgear", Armor: "Body",
+  Right_Hand: "Weapon", Left_Hand: "Shield", Both_Hand: "Both hands", Garment: "Garment", Shoes: "Footgear",
+  Both_Accessory: "Accessory", Right_Accessory: "Accessory", Left_Accessory: "Accessory", Ammo: "Ammunition",
+  Costume_Head_Top: "Costume upper headgear", Costume_Head_Mid: "Costume middle headgear",
+  Costume_Head_Low: "Costume lower headgear", Shadow_Weapon: "Shadow weapon", Shadow_Armor: "Shadow armor",
+  Shadow_Shield: "Shadow shield", Shadow_Shoes: "Shadow footgear", Shadow_Right_Accessory: "Shadow accessory",
+  Shadow_Left_Accessory: "Shadow accessory",
+};
+const KINDS = { normal: "", boss: "Boss", mvp: "MVP" };
+
+function itemType(item: DbItem) {
+  const type = TYPES[item.type] ?? item.type;
+  return item.sub ? `${SUBTYPES[item.sub] ?? item.sub} (${type.toLowerCase()})` : type;
+}
+
+function race(name: string) {
+  return /^demihuman$/i.test(name) ? "Demi-Human" : name;
+}
+
+/** "Fire 2": a monster's element and its level. */
+function element(monster: DbMonster) {
+  return `${monster.element} ${monster.elementLevel}`;
+}
+
+function itemIcon(item: DbItem) {
+  return item.icon
+    ? html`<img class="db-icon" src="/img/item/${item.icon}.png" alt="" width="24" height="24" loading="lazy">`
+    : html`<span class="db-icon"></span>`;
+}
+
+function monsterPicture(monster: DbMonster, size: "small" | "large") {
+  return monster.picture
+    ? html`<img class="db-${size}" src="/img/monster/${monster.picture}.png" alt="" loading="lazy">`
+    : html`<span class="db-${size}"></span>`;
+}
+
+const itemLink = (item: DbItem) => html`<a href="/database/items/${item.id}">${item.name}</a>`;
+const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
+const mapLink = (place: DbMap) => html`<a href="/database/maps/${place.map}">${huntPlace(place)}</a>`;
+
+/**
+ * One line of a client description: each ^RRGGBB code colors the text after it, and ^000000 goes back to the page's
+ * own color. A line that is only a white underscore is the client's way of leaving a blank line.
+ */
+export function descriptionLine(line: string) {
+  if (/^\^ffffff_\^000000$/i.test(line)) return html`<br>`;
+  const parts = line.split(/\^([0-9a-fA-F]{6})/);
+  let color = "000000";
+  const spans: ReturnType<typeof html>[] = [];
+  parts.forEach((part, i) => {
+    if (i % 2 === 1) color = part.toLowerCase();
+    else if (part) spans.push(color === "000000" ? html`${part}` : html`<span style="color: #${color}">${part}</span>`);
+  });
+  return html`<div>${spans}</div>`;
+}
+
+function facts(rows: [string, unknown][]) {
+  return html`<dl class="facts">${rows.filter(([, value]) => value !== undefined && value !== "")
+    .map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
+}
+
+/** The search page: a box, the kinds to search and what matched. */
+export function databasePage(kind: DatabaseKind, search: string, found: { items?: DbItem[]; monsters?: DbMonster[];
+  maps?: DbMap[] }) {
+  const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
+  const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
+  return html`<div class="card">
+    <h1>Database</h1>
+    <nav class="tabs" aria-label="What to search">${DATABASE_KINDS.map((k) => html`<a
+      href="/database?kind=${k.kind}${search ? `&q=${encodeURIComponent(search)}` : ""}"${
+      k.kind === kind ? html` class="here" aria-current="page"` : ""}>${k.label}</a>`)}</nav>
+    <form method="get" action="/database" class="row">
+      <input type="hidden" name="kind" value="${kind}">
+      <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;"
+        autofocus>
+      <button type="submit">Search</button>
+    </form>
+    ${search
+      ? html`<p class="muted">${matches === 0
+          ? `No ${label} have "${search}" in their names.`
+          : matches > DATABASE_RESULTS
+          ? `${count(matches)} ${label} match. Showing the first ${DATABASE_RESULTS}: type more of the name to narrow it
+            down.`
+          : `${count(matches)} ${matches === 1 ? label.replace(/s$/, "") + " matches" : label + " match"}.`}</p>`
+      : html`<p class="muted">Every item and monster on the server, and every map with monsters: stats, the client's
+          descriptions, this server's drop chances and where each monster spawns.</p>`}
+  </div>
+  ${found.items?.length ? html`<div class="card"><table class="data">
+      <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th></tr></thead>
+      <tbody>${found.items.slice(0, DATABASE_RESULTS).map((item) => html`<tr><td class="pic">${itemIcon(item)}</td>
+        <td>${itemLink(item)}</td><td>${itemType(item)}</td><td>${item.id}</td></tr>`)}</tbody></table></div>` : ""}
+  ${found.monsters?.length ? html`<div class="card"><table class="data">
+      <thead><tr><th></th><th>Name</th><th>Level</th><th>Element</th><th>Race</th><th>Size</th><th></th></tr></thead>
+      <tbody>${found.monsters.slice(0, DATABASE_RESULTS).map((monster) => html`<tr>
+        <td class="pic">${monsterPicture(monster, "small")}</td><td>${monsterLink(monster)}</td>
+        <td>${monster.level}</td>
+        <td>${element(monster)}</td><td>${race(monster.race)}</td><td>${monster.size}</td>
+        <td>${KINDS[monster.kind]}</td></tr>`)}</tbody></table></div>` : ""}
+  ${found.maps?.length ? html`<div class="card"><table class="data">
+      <thead><tr><th>Map</th><th>Act</th><th>Power</th><th>Monsters</th></tr></thead>
+      <tbody>${found.maps.slice(0, DATABASE_RESULTS).map((place) => html`<tr>
+        <td><a href="/database/maps/${place.map}">${place.name}</a></td><td>${place.act ?? ""}</td>
+        <td>${place.power ?? ""}</td><td>${place.monsters.some(([, n]) => n)
+          ? count(place.monsters.reduce((sum, [, n]) => sum + n, 0)) : "Instance"}</td></tr>`)}
+      </tbody></table></div>` : ""}`;
+}
+
+/** An item's page. `hunted` when the hunt planner knows it, which links there. */
+export function itemPage(db: Database, item: DbItem, hunted: boolean) {
+  const droppers = (item.drops ?? []).flatMap(([id, chance]) => {
+    const monster = db.monster.get(id);
+    return monster ? [{ monster, chance }] : [];
+  });
+  return html`<div class="card">
+    <div class="db-head">
+      ${item.picture ? html`<img class="db-picture" src="/img/picture/${item.picture}.webp" alt="">` : itemIcon(item)}
+      <div>
+        <h1>${item.name}${item.slots ? ` [${item.slots}]` : ""}</h1>
+        <p class="muted">${itemType(item)} · ID ${item.id}</p>
+        ${facts([[item.type === "Card" ? "Goes into" : "Equips on", item.locations
+          ? [...new Set(item.locations.map((l) => LOCATIONS[l] ?? l))].join(", ") : undefined],
+          ["Attack", item.attack], ["Defense", item.defense], ["Weapon level", item.weaponLevel],
+          ["Range", item.type === "Weapon" ? item.range : undefined], ["Required level", item.level],
+          ["Weight", item.weight], ["Price", item.buy ? `${count(item.buy)} zeny` : undefined],
+          ["Refinable", item.locations && item.type !== "Card" ? (item.refineable ? "Yes" : "No") : undefined]])}
+      </div>
+    </div>
+    ${item.description.length ? html`<div class="desc">${item.description.map(descriptionLine)}</div>` : ""}
+    ${hunted ? html`<p><a href="/hunt?q=${encodeURIComponent(item.name)}">Where it drops, in the hunt planner</a></p>`
+      : ""}
+  </div>
+  <div class="card">
+    <h2>Dropped by</h2>
+    ${droppers.length ? html`<table class="data">
+        <thead><tr><th></th><th>Monster</th><th>Level</th><th>Chance</th></tr></thead>
+        <tbody>${droppers.map(({ monster, chance }) => html`<tr><td class="pic">${monsterPicture(monster, "small")}</td>
+          <td>${monsterLink(monster)}</td><td>${monster.level}</td><td>${chance}%</td></tr>`)}</tbody></table>`
+      : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
+  </div>`;
+}
+
+export function monsterPage(db: Database, monster: DbMonster) {
+  const drops = monster.drops.flatMap(([id, chance, prize]) => {
+    const item = db.item.get(id);
+    return item ? [{ item, chance, prize: prize === 1 }] : [];
+  });
+  const places = monster.maps.flatMap(([map, n]) => {
+    const place = db.place.get(map);
+    return place ? [{ place, n }] : [];
+  });
+  return html`<div class="card">
+    <div class="db-head">
+      ${monsterPicture(monster, "large")}
+      <div>
+        <h1>${monster.name}</h1>
+        <p class="muted">Level ${monster.level} · ${element(monster)} · ${race(monster.race)} · ${monster.size}${
+          monster.kind === "normal" ? "" : ` · ${KINDS[monster.kind]}`} · ID ${monster.id}</p>
+        ${facts([["HP", count(monster.hp)], ["SP", count(monster.sp)], ["Base experience", count(monster.exp)],
+          ["Job experience", count(monster.jobExp)], ["Attack", `${count(monster.attack[0])} to ${
+            count(monster.attack[1])}`], ["Defense", monster.defense], ["Magic defense", monster.magicDefense],
+          ["Attack range", monster.range], ["Walk speed", `${monster.speed} ms a step`]])}
+        ${facts(["STR", "AGI", "VIT", "INT", "DEX", "LUK"].map((stat, i) => [stat, monster.stats[i]]))}
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Drops</h2>
+    ${drops.length ? html`<table class="data">
+        <thead><tr><th></th><th>Item</th><th>Chance</th></tr></thead>
+        <tbody>${drops.map(({ item, chance, prize }) => html`<tr><td class="pic">${itemIcon(item)}</td>
+          <td>${itemLink(item)}${prize ? html` <span class="muted">(MVP prize)</span>` : ""}</td><td>${chance}%</td>
+          </tr>`)}</tbody></table>`
+      : html`<p class="muted">It has nothing on its drop list.</p>`}
+  </div>
+  <div class="card">
+    <h2>Spawns</h2>
+    ${places.length ? html`<ul class="files">${places.map(({ place, n }) => html`<li>${mapLink(place)}${
+        n ? `: ${n} at a time` : ", spawned by the instance"}</li>`)}</ul>`
+      : html`<p class="muted">It doesn't spawn on the server's maps.</p>`}
+  </div>`;
+}
+
+export function mapPage(db: Database, place: DbMap) {
+  const monsters = place.monsters.flatMap(([id, n]) => {
+    const monster = db.monster.get(id);
+    return monster ? [{ monster, n }] : [];
+  });
+  return html`<div class="card">
+    <div class="db-head">
+      ${place.minimap ? html`<img class="db-minimap" src="/img/map/${place.minimap}.webp" alt="">` : ""}
+      <div>
+        <h1>${place.name}</h1>
+        <p class="muted">${[place.act === null ? "" : `Act ${place.act}`,
+          place.power === null ? "" : `recommended power ${place.power}`, place.map].filter(Boolean).join(" · ")}</p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Monsters</h2>
+    <table class="data">
+      <thead><tr><th></th><th>Monster</th><th>Level</th><th>Element</th><th>How many</th></tr></thead>
+      <tbody>${monsters.map(({ monster, n }) => html`<tr><td class="pic">${monsterPicture(monster, "small")}</td>
+        <td>${monsterLink(monster)}${monster.kind === "normal" ? "" : html` <span class="muted">(${
+          KINDS[monster.kind]})</span>`}</td><td>${monster.level}</td><td>${element(monster)}</td>
+        <td>${n || "The instance's boss"}</td></tr>`)}</tbody>
+    </table>
+  </div>`;
+}
