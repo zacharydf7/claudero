@@ -42,7 +42,8 @@ function	script	F_PartyHere	{
 }
 
 // F_LootGear <level>, <tiers up>, <fewest bonuses>, <ids>, <values>: picks a random gear base from the tier for a
-// monster of <level>, raised <tiers up> tiers (up to the top), and returns its ID. Its random bonuses (bonuses.txt) go
+// monster of <level>, raised <tiers up> tiers (up to the top), and returns its ID. .MasterworkShare percent of the
+// time, when the tier has Masterwork bases (#96), it picks one of those instead. Its random bonuses (bonuses.txt) go
 // into the two arrays: as many as .BonusCountOdds rolls, and at least <fewest bonuses>.
 function	script	F_LootGear	{
 	.@tiers = getarraysize(getvariableofnpc(.TierMinLevel, "Loot"));
@@ -53,6 +54,10 @@ function	script	F_LootGear	{
 	.@first = getelementofarray(getvariableofnpc(.TierFirst, "Loot"), .@tier);
 	.@bases = getelementofarray(getvariableofnpc(.TierCount, "Loot"), .@tier);
 	.@item = getelementofarray(getvariableofnpc(.TierBases, "Loot"), .@first + rand(.@bases));
+	.@mw = getelementofarray(getvariableofnpc(.MwCount, "Loot"), .@tier);
+	if (.@mw && rand(100) < getvariableofnpc(.MasterworkShare, "Loot"))
+		.@item = getelementofarray(getvariableofnpc(.TierMasterworks, "Loot"),
+			getelementofarray(getvariableofnpc(.MwFirst, "Loot"), .@tier) + rand(.@mw));
 	.@roll = rand(100);
 	.@count = 0;
 	.@odds = getarraysize(getvariableofnpc(.BonusCountOdds, "Loot"));
@@ -847,10 +852,18 @@ OnInit:
 		2501, 2503, 2505,	// garments
 		2401, 2403, 2405, 2411,	// shoes
 		2601, 2602, 2603, 2604, 2605, 2607, 2608, 2609, 2612, 2613, 2627;	// accessories
+	// Masterwork bases (#96): gear bases with fixed properties of their own, dropped in place of a plain base of their
+	// tier .MasterworkShare percent of the time.
+	.MasterworkShare = 10;
+	// Masterwork bases, written by deploy/masterwork/build.py.
+	setarray .Masterworks, 67000, 67001, 67002, 67003, 67004, 67005, 67006, 67007, 67008;
+	// End of Masterwork bases.
 	// .TierBases holds .Bases grouped by tier: tier t's are the .TierCount[t] starting at .TierFirst[t].
+	// .TierMasterworks, .MwCount and .MwFirst hold .Masterworks the same way.
 	// The sort takes more loop steps than the script engine's runaway-loop guard allows, so lift the guard for it.
 	freeloop(1);
 	deletearray .TierBases;
+	deletearray .TierMasterworks;
 	for (.@tier = 1; .@tier <= getarraysize(.TierMinLevel); .@tier++) {
 		.TierFirst[.@tier] = getarraysize(.TierBases);
 		for (.@i = 0; .@i < getarraysize(.Bases); .@i++) {
@@ -858,6 +871,12 @@ OnInit:
 				.TierBases[getarraysize(.TierBases)] = .Bases[.@i];
 		}
 		.TierCount[.@tier] = getarraysize(.TierBases) - .TierFirst[.@tier];
+		.MwFirst[.@tier] = getarraysize(.TierMasterworks);
+		for (.@i = 0; .@i < getarraysize(.Masterworks); .@i++) {
+			if (callfunc("F_ItemTier", .Masterworks[.@i]) == .@tier)
+				.TierMasterworks[getarraysize(.TierMasterworks)] = .Masterworks[.@i];
+		}
+		.MwCount[.@tier] = getarraysize(.TierMasterworks) - .MwFirst[.@tier];
 	}
 	freeloop(0);
 

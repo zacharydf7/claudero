@@ -26909,6 +26909,223 @@ Body:
       Shadow_Left_Accessory: true
     EquipLevelMin: 65
 
+  # Masterwork bases: gear bases with fixed properties (#96), written by deploy/masterwork/build.py.
+  # Their steps read the base stat (readparam) and the item's own refine (getrefine).
+  - Id: 67000
+    AegisName: MW_Ironstride_Boots
+    Name: Ironstride Boots
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 5
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bStr,6;
+      bonus bMaxHP,300;
+      .@stat = readparam(bStr);
+      if (.@stat >= 50) { bonus bBaseAtk,20; }
+      if (.@stat >= 70) { bonus bBaseAtk,20; }
+      if (.@stat >= 90) { bonus bAtkRate,5; }
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bStr,2; }
+      if (.@refine >= 7) { bonus bMaxHPrate,4; }
+      if (.@refine >= 9) { bonus bBaseAtk,20; }
+  - Id: 67001
+    AegisName: MW_Windstep_Boots
+    Name: Windstep Boots
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 5
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bAgi,6;
+      bonus bFlee,8;
+      .@stat = readparam(bAgi);
+      if (.@stat >= 50) { bonus bFlee,10; }
+      if (.@stat >= 70) { bonus bAspdRate,3; }
+      if (.@stat >= 90) { bonus bAspdRate,4; bonus bFlee2,3; }
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bAgi,2; }
+      if (.@refine >= 7) { bonus bFlee,10; }
+      if (.@refine >= 9) { bonus bAspdRate,3; }
+  - Id: 67002
+    AegisName: MW_Stonefoot_Boots
+    Name: Stonefoot Boots
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 5
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bVit,6;
+      bonus bDef,2;
+      .@stat = readparam(bVit);
+      if (.@stat >= 50) { bonus bMaxHPrate,5; }
+      if (.@stat >= 70) { bonus bHPrecovRate,30; }
+      if (.@stat >= 90) { bonus2 bSubRace,RC_All,5; }
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bVit,2; }
+      if (.@refine >= 7) { bonus bMaxHPrate,5; }
+      if (.@refine >= 9) { bonus2 bSubEle,Ele_Neutral,5; }
+  - Id: 67003
+    AegisName: MW_Sagewalk_Boots
+    Name: Sagewalk Boots
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 5
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bInt,6;
+      bonus bMaxSP,80;
+      .@stat = readparam(bInt);
+      if (.@stat >= 50) { bonus bMatkRate,3; }
+      if (.@stat >= 70) { bonus bCastrate,-5; }
+      if (.@stat >= 90) { bonus bMatkRate,5; }
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bInt,2; }
+      if (.@refine >= 7) { bonus bMaxSPrate,5; }
+      if (.@refine >= 9) { bonus bDelayrate,-5; }
+  - Id: 67004
+    AegisName: MW_Keeneye_Boots
+    Name: Keeneye Boots
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 5
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bDex,6;
+      bonus bHit,8;
+      .@stat = readparam(bDex);
+      if (.@stat >= 50) { bonus bHit,10; }
+      if (.@stat >= 70) { bonus bLongAtkRate,4; }
+      if (.@stat >= 90) { bonus bLongAtkRate,4; bonus bCastrate,-4; }
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bDex,2; }
+      if (.@refine >= 7) { bonus bHit,10; }
+      if (.@refine >= 9) { bonus bLongAtkRate,4; }
+  - Id: 67005
+    AegisName: MW_Dicewalk_Boots
+    Name: Dicewalk Boots
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 5
+    Jobs:
+      All: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bLuk,6;
+      bonus bCritical,3;
+      .@stat = readparam(bLuk);
+      if (.@stat >= 50) { bonus bCritical,4; }
+      if (.@stat >= 70) { bonus bCritAtkRate,8; }
+      if (.@stat >= 90) { bonus bCritAtkRate,8; bonus bFlee2,3; }
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bLuk,2; }
+      if (.@refine >= 7) { bonus bCritical,4; }
+      if (.@refine >= 9) { bonus bCritAtkRate,8; }
+  - Id: 67006
+    AegisName: MW_Wardweave_Mantle
+    Name: Wardweave Mantle
+    Type: Armor
+    Buy: 50000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      All: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Refineable: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bDef,4;
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus2 bSubEle,Ele_Neutral,6; }
+      if (.@refine >= 7) { bonus bMaxHPrate,5; }
+      if (.@refine >= 9) { bonus2 bSubRace,RC_All,6; }
+  - Id: 67007
+    AegisName: MW_Hawkfeather_Cloak
+    Name: Hawkfeather Cloak
+    Type: Armor
+    Buy: 50000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      All: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Refineable: true
+    Script: |
+      bonus bDex,6;
+      bonus bLongAtkRate,6;
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bHit,15; }
+      if (.@refine >= 7) { bonus bLongAtkRate,4; }
+      if (.@refine >= 9) { bonus bLongAtkDef,10; }
+  - Id: 67008
+    AegisName: MW_Spiritweave_Mantle
+    Name: Spiritweave Mantle
+    Type: Armor
+    Buy: 50000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      All: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Refineable: true
+    Script: |
+      bonus bInt,6;
+      bonus bMaxSPrate,8;
+      .@refine = getrefine();
+      if (.@refine >= 5) { bonus bCastrate,-6; }
+      if (.@refine >= 7) { bonus bMatkRate,6; }
+      if (.@refine >= 9) { bonus bDelayrate,-8; }
+  # End of Masterwork bases.
+
   # Fused armor: the Card Fuser's armor recipes (npc/custom/fusion.txt), written by deploy/fusion/build.py.
   # Their scripts are the fusion cards' (deploy/cards/spec.py) and then their own.
   - Id: 63101

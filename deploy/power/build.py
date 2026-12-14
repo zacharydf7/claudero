@@ -1,12 +1,13 @@
 """Writes the power values (#45 on the request board) that npc/custom/power.txt adds up into its OnInit, between
 POWER_START and POWER_END: one for each piece of equipment (its ATK or DEF and its bonuses), each card and each random
-option, plus the part of a unique's or mythic's value that refining scales. Weights are in weights.py. A bonus the
-weights can't score (an autospell, a bonus under an if) counts DEFAULT_MECHANIC, and a bonus type with no weight is
-listed so it can get one.
+option, plus the part of a unique's or mythic's value that refining scales and each Masterwork step's value (#96).
+Weights are in weights.py. A bonus the weights can't score (an autospell, a bonus under an if) counts
+DEFAULT_MECHANIC, and a bonus type with no weight is listed so it can get one.
 
 Rerun it after changing item, card or option scripts, from anywhere:
 python deploy/power/build.py
 """
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -17,6 +18,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from weights import BONUS, BONUS2, DEFAULT_MECHANIC, OPTION_PER_POINT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+# Loaded under its own name: several builders have a spec.py.
+_spec = importlib.util.spec_from_file_location('masterwork_spec', ROOT / 'deploy/masterwork/spec.py')
+masterwork_spec = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(masterwork_spec)
+MASTERWORKS = masterwork_spec.MASTERWORKS
 NPC = ROOT / 'npc/custom/power.txt'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 POWER_START = '\t// Power values, written by deploy/power/build.py.\n'
@@ -155,6 +161,12 @@ def script_power(script, unknown):
 OPTION = re.compile(r'bonus(2?)\s+(\w+)\s*,\s*(?:"?(\w+)"?\s*,\s*)?(-?)\(?\s*getrandomoptinfo\(ROA_VALUE\)')
 
 
+def step_powers(steps, unknown):
+    """A Masterwork's steps as "<base stat or refine>, <power>" pairs for a setarray."""
+    return ', '.join('%d, %d' % (at, round(script_power(' '.join(s for s, _ in bonuses), unknown)))
+                     for at, bonuses in steps)
+
+
 def options():
     """Two dicts by option id: power per 100 points of the option's value, and a flat power for options with no value
     (weapon element)."""
@@ -182,12 +194,23 @@ def main():
     db = items()
     unknown = {}
     out = {'Item': {}, 'Scale': {}, 'Card': {}}
+    masterworks = {m[0]: m[-4:] for m in MASTERWORKS}
+    steps = []
     for i, item in db.items():
         kind = item.get('Type')
         # A copy with more card slots counts as its original (originalitem in power.txt).
         if kind not in ('Weapon', 'Armor', 'Card', 'ShadowGear') or 'Original' in item:
             continue
-        p = script_power(item.get('Script'), unknown)
+        if i in masterworks:
+            # A Masterwork's inherent bonuses always count; its steps count once they're active (.MwStats, .MwRefines).
+            _, inherent, requires, refine = masterworks[i]
+            p = script_power(' '.join(script for script, _ in inherent), unknown)
+            if requires:
+                steps += ['\t.MwStat[%d] = %s;\n' % (i, requires[0]),
+                          '\tsetarray .MwStats%d, %s;\n' % (i, step_powers(requires[1], unknown))]
+            steps.append('\tsetarray .MwRefines%d, %s;\n' % (i, step_powers(refine, unknown)))
+        else:
+            p = script_power(item.get('Script'), unknown)
         if kind == 'Card':
             out['Card'][i] = round(p)
             continue
@@ -203,6 +226,7 @@ def main():
     lines = [POWER_START]
     for table, values in out.items():
         lines += ['\t.%s[%d] = %d;\n' % (table, i, v) for i, v in sorted(values.items()) if v]
+    lines += steps
     lines.append(POWER_END)
     text = NPC.read_text(encoding='utf-8')
     start, end = text.index(POWER_START), text.index(POWER_END) + len(POWER_END)

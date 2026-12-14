@@ -2517,6 +2517,15 @@ OnInit:
 	.Item[65094] = 26;
 	.Item[66001] = 520;
 	.Item[66002] = 460;
+	.Item[67000] = 85;
+	.Item[67001] = 82;
+	.Item[67002] = 86;
+	.Item[67003] = 78;
+	.Item[67004] = 78;
+	.Item[67005] = 64;
+	.Item[67006] = 96;
+	.Item[67007] = 78;
+	.Item[67008] = 70;
 	.Scale[61001] = 70;
 	.Scale[61003] = 32;
 	.Scale[61004] = 60;
@@ -4112,6 +4121,27 @@ OnInit:
 	.OptFlat[182] = 20;
 	.OptFlat[183] = 20;
 	.OptFlat[184] = 20;
+	.MwStat[67000] = bStr;
+	setarray .MwStats67000, 50, 20, 70, 20, 90, 25;
+	setarray .MwRefines67000, 5, 10, 7, 16, 9, 20;
+	.MwStat[67001] = bAgi;
+	setarray .MwStats67001, 50, 15, 70, 18, 90, 36;
+	setarray .MwRefines67001, 5, 10, 7, 15, 9, 18;
+	.MwStat[67002] = bVit;
+	setarray .MwStats67002, 50, 20, 70, 9, 90, 20;
+	setarray .MwRefines67002, 5, 10, 7, 20, 9, 15;
+	.MwStat[67003] = bInt;
+	setarray .MwStats67003, 50, 15, 70, 20, 90, 25;
+	setarray .MwRefines67003, 5, 10, 7, 10, 9, 15;
+	.MwStat[67004] = bDex;
+	setarray .MwStats67004, 50, 10, 70, 16, 90, 32;
+	setarray .MwRefines67004, 5, 10, 7, 10, 9, 16;
+	.MwStat[67005] = bLuk;
+	setarray .MwStats67005, 50, 8, 70, 16, 90, 28;
+	setarray .MwRefines67005, 5, 6, 7, 8, 9, 16;
+	setarray .MwRefines67006, 5, 18, 7, 20, 9, 24;
+	setarray .MwRefines67007, 5, 15, 7, 16, 9, 20;
+	setarray .MwRefines67008, 5, 24, 7, 30, 9, 24;
 	// End of power values.
 	end;
 
@@ -4221,8 +4251,28 @@ function	script	F_HitWarning	{
 		+ " or more kills you.";
 }
 
+// callfunc("F_MwPower", <item>, <refine>): the power of the Masterwork <item>'s steps (#96) that are active: those the
+// attached character's base stat (.MwStat and .MwStats<item>) or the item's <refine> (.MwRefines<item>) reaches. Each
+// array holds pairs of the level a step needs and its power.
+function	script	F_MwPower	{
+	.@stat = getelementofarray(getvariableofnpc(.MwStat, "Power"), getarg(0));
+	if (.@stat)
+		.@reach[0] = readparam(.@stat);
+	.@reach[1] = getarg(1);
+	setarray .@name$, ".MwStats", ".MwRefines";
+	for (.@k = 0; .@k < 2; .@k++) {
+		.@n = getarraysize(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"));
+		for (.@i = 0; .@i < .@n; .@i += 2) {
+			if (.@reach[.@k] >= getelementofarray(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"), .@i))
+				.@p += getelementofarray(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"), .@i + 1);
+		}
+	}
+	return .@p;
+}
+
 // F_GearScores: @power_slot$ gets a line for each slot the attached character wears, with its gear score: the piece's
-// value (OnInit, written by deploy/power/build.py), its refine, its cards and its rolled bonuses.
+// value (OnInit, written by deploy/power/build.py), its refine, its active Masterwork steps, its cards and its rolled
+// bonuses.
 function	script	F_GearScores	{
 	deletearray @power_slot$;
 	// F_WornParts (refiner.txt) lists an item worn in several slots once; charms take one slot each.
@@ -4247,6 +4297,8 @@ function	script	F_GearScores	{
 			.@p += getelementofarray(getvariableofnpc(.Scale, "Power"), .@id) * .@refine / 10
 				+ .@refine * (.@wlv ? getelementofarray(getvariableofnpc(.RefineAtk, "Power"), .@wlv) : 6);
 		}
+		if (.@id >= 67000 && .@id < 68000)
+			.@p += callfunc("F_MwPower", .@id, .@refine);
 		for (.@c = 0; .@c < 4; .@c++)
 			.@p += getelementofarray(getvariableofnpc(.Card, "Power"), getequipcardid(.@slot, .@c));
 		// Refining raises a unique's or mythic's rolled bonuses 10% a level, as F_RefinedBonuses (refiner.txt) shows.

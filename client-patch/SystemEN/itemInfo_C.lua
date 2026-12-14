@@ -7029,6 +7029,107 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	-- Masterwork bases, written by deploy/masterwork/build.py.
+	[67000] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "弊府宏",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 3 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ironstride Boots",
+		identifiedResourceName = "弊府宏",
+		identifiedDescriptionName = { "^1C6EA4Tier 3 Masterwork^000000", "Every step lands like a hammer.", "^C47A00STR +6^000000", "^C47A00Max HP +300^000000", "^777777Base STR 50:^000000 ATK +20", "^777777Base STR 70:^000000 ATK +20", "^777777Base STR 90:^000000 ATK +5%", "^777777Refine +5:^000000 STR +2", "^777777Refine +7:^000000 Max HP +4%", "^777777Refine +9:^000000 ATK +20", "Class:^6666CC Footgear^000000", "Defense:^0000FF 5^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67001] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "何明",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 3 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Windstep Boots",
+		identifiedResourceName = "何明",
+		identifiedDescriptionName = { "^1C6EA4Tier 3 Masterwork^000000", "The ground forgets them as soon as they pass.", "^C47A00AGI +6^000000", "^C47A00FLEE +8^000000", "^777777Base AGI 50:^000000 FLEE +10", "^777777Base AGI 70:^000000 ASPD +3%", "^777777Base AGI 90:^000000 ASPD +4%, Perfect Dodge +3", "^777777Refine +5:^000000 AGI +2", "^777777Refine +7:^000000 FLEE +10", "^777777Refine +9:^000000 ASPD +3%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 5^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67002] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "弊府宏",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 3 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Stonefoot Boots",
+		identifiedResourceName = "弊府宏",
+		identifiedDescriptionName = { "^1C6EA4Tier 3 Masterwork^000000", "Planted, and staying that way.", "^C47A00VIT +6^000000", "^C47A00DEF +2^000000", "^777777Base VIT 50:^000000 Max HP +5%", "^777777Base VIT 70:^000000 Natural HP recovery +30%", "^777777Base VIT 90:^000000 Damage taken from all monsters -5%", "^777777Refine +5:^000000 VIT +2", "^777777Refine +7:^000000 Max HP +5%", "^777777Refine +9:^000000 Damage taken from Neutral attacks -5%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 5^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67003] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "何明",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 3 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sagewalk Boots",
+		identifiedResourceName = "何明",
+		identifiedDescriptionName = { "^1C6EA4Tier 3 Masterwork^000000", "Worn thin by someone who walked while reading.", "^C47A00INT +6^000000", "^C47A00Max SP +80^000000", "^777777Base INT 50:^000000 MATK +3%", "^777777Base INT 70:^000000 Cast time -5%", "^777777Base INT 90:^000000 MATK +5%", "^777777Refine +5:^000000 INT +2", "^777777Refine +7:^000000 Max SP +5%", "^777777Refine +9:^000000 After-cast delay -5%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 5^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67004] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "何明",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 3 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Keeneye Boots",
+		identifiedResourceName = "何明",
+		identifiedDescriptionName = { "^1C6EA4Tier 3 Masterwork^000000", "Made for standing still and letting the eyes do the work.", "^C47A00DEX +6^000000", "^C47A00HIT +8^000000", "^777777Base DEX 50:^000000 HIT +10", "^777777Base DEX 70:^000000 Ranged physical damage +4%", "^777777Base DEX 90:^000000 Ranged physical damage +4%, Cast time -4%", "^777777Refine +5:^000000 DEX +2", "^777777Refine +7:^000000 HIT +10", "^777777Refine +9:^000000 Ranged physical damage +4%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 5^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67005] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "何明",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 3 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Dicewalk Boots",
+		identifiedResourceName = "何明",
+		identifiedDescriptionName = { "^1C6EA4Tier 3 Masterwork^000000", "Won in a bet, and never lost since.", "^C47A00LUK +6^000000", "^C47A00Critical +3^000000", "^777777Base LUK 50:^000000 Critical +4", "^777777Base LUK 70:^000000 Critical damage +8%", "^777777Base LUK 90:^000000 Critical damage +8%, Perfect Dodge +3", "^777777Refine +5:^000000 LUK +2", "^777777Refine +7:^000000 Critical +4", "^777777Refine +9:^000000 Critical damage +8%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 5^000000", "Weight:^009900 50^000000", "Level Requirement:^009900 45^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67006] = {
+		unidentifiedDisplayName = "Masterwork Garment",
+		unidentifiedResourceName = "噶配",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Wardweave Mantle",
+		identifiedResourceName = "噶配",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "Each layer was woven to stop something different.", "^C47A00Max HP +10%^000000", "^C47A00DEF +4^000000", "^777777Refine +5:^000000 Damage taken from Neutral attacks -6%", "^777777Refine +7:^000000 Max HP +5%", "^777777Refine +9:^000000 Damage taken from all monsters -6%", "Class:^6666CC Garment^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67007] = {
+		unidentifiedDisplayName = "Masterwork Garment",
+		unidentifiedResourceName = "赣敲矾",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hawkfeather Cloak",
+		identifiedResourceName = "赣敲矾",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "It catches the wind before the arrow does.", "^C47A00DEX +6^000000", "^C47A00Ranged physical damage +6%^000000", "^777777Refine +5:^000000 HIT +15", "^777777Refine +7:^000000 Ranged physical damage +4%", "^777777Refine +9:^000000 Damage taken from ranged attacks -10%", "Class:^6666CC Garment^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67008] = {
+		unidentifiedDisplayName = "Masterwork Garment",
+		unidentifiedResourceName = "噶配",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Spiritweave Mantle",
+		identifiedResourceName = "噶配",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "The thread hums when a spell is close.", "^C47A00INT +6^000000", "^C47A00Max SP +8%^000000", "^777777Refine +5:^000000 Cast time -6%", "^777777Refine +7:^000000 MATK +6%", "^777777Refine +9:^000000 After-cast delay -8%", "Class:^6666CC Garment^000000", "Defense:^0000FF 3^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	-- End of Masterwork bases.
 	-- Fused armor, written by deploy/fusion/build.py.
 	[63101] = {
 		unidentifiedDisplayName = "Bulwark",

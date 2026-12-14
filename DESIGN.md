@@ -110,6 +110,13 @@ and exciting to see.
   Magnum Break pulse on kill, Second Wind at low HP, Lord of Vermilion off bolt spells, shards from kills and double
   attack with any weapon (more with the Double Attack skill), plus two level 1 charms for leveling (healing on kill,
   Lightning Bolt on attack). They drop and roll like any unique.
+- Masterwork bases (#96, deploy/masterwork/spec.py) sit between a plain base and a unique: gear bases with fixed
+  properties of their own, on top of the 0 to 4 random bonuses every dropped base rolls, so they craft like any base.
+  Each has inherent bonuses, steps that turn on at a base stat of 50, 70 and 90 (base stats only, so the bonus doesn't
+  flicker as other gear changes) and steps at refine +5, +7 and +9. Refining raises only their DEF and turns on their
+  refine steps. A tier with Masterworks drops one in place of a plain base 10% of the time. The Salvager takes them
+  only one at a time, for twice the dust. The first family fills the gaps in the plain bases: six Tier 3 boots, one
+  for each stat, and three Tier 4 garments with refine steps only.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.

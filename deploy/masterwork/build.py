@@ -1,0 +1,142 @@
+"""Writes the Masterwork bases in spec.py's MASTERWORKS into the server and client:
+- db/import/item_db.yml: the items, between DB_START and DB_END, with their steps in the item script;
+- client-patch/SystemEN/itemInfo_C.lua: their client entries, between INFO_START and INFO_END;
+- npc/custom/loot.txt: their IDs in .Masterworks, between NPC_START and NPC_END, which F_LootGear drops in place of a
+  plain base of the same tier now and then.
+
+Run deploy/power/build.py after it. Run it from anywhere after changing the spec: python deploy/masterwork/build.py
+"""
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'deploy'))
+from translation import translation_files  # noqa: E402
+
+# Loaded under its own name: several builders have a spec.py.
+_spec = importlib.util.spec_from_file_location('masterwork_spec', Path(__file__).parent / 'spec.py')
+masterwork_spec = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(masterwork_spec)
+MASTERWORKS = masterwork_spec.MASTERWORKS
+
+ITEM_DB = ROOT / 'db/import/item_db.yml'
+ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
+LOOT_NPC = ROOT / 'npc/custom/loot.txt'
+DB_START = '\n  # Masterwork bases: '
+DB_END = '\n  # End of Masterwork bases.\n'
+INFO_START = '\t-- Masterwork bases, written by deploy/masterwork/build.py.\r\n'
+INFO_END = '\t-- End of Masterwork bases.\r\n'
+NPC_START = '\t// Masterwork bases, written by deploy/masterwork/build.py.\n'
+NPC_END = '\t// End of Masterwork bases.\n'
+
+# Slot: (item_db Locations key, client Class, unidentified name).
+SLOTS = {
+    'shoes': ('Shoes', 'Footgear', 'Masterwork Shoes'),
+    'garment': ('Garment', 'Garment', 'Masterwork Garment'),
+}
+# Shop price by tier: F_ItemTier (bonuses.txt) reads the tier from it.
+PRICE = {3: 30000, 4: 50000}
+STAT_NAMES = {'bStr': 'STR', 'bAgi': 'AGI', 'bVit': 'VIT', 'bInt': 'INT', 'bDex': 'DEX', 'bLuk': 'LUK'}
+COLOR = '^1C6EA4'
+
+
+def script_lines(inherent, requires, refine):
+    """The item script: the inherent bonuses, then each step behind its check."""
+    lines = [script for script, _ in inherent]
+    if requires:
+        stat, steps = requires
+        lines.append('.@stat = readparam(%s);' % stat)
+        lines += ['if (.@stat >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in steps]
+    lines.append('.@refine = getrefine();')
+    lines += ['if (.@refine >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in refine]
+    return lines
+
+
+def item_db_block():
+    out = ['', '  # Masterwork bases: gear bases with fixed properties (#96), written by deploy/masterwork/build.py.',
+           '  # Their steps read the base stat (readparam) and the item\'s own refine (getrefine).']
+    for (item_id, aegis, name, slot, _, tier, defense, weight, level, _,
+         inherent, requires, refine) in MASTERWORKS:
+        out += ['  - Id: %d' % item_id, '    AegisName: %s' % aegis, '    Name: %s' % name, '    Type: Armor',
+                '    Buy: %d' % PRICE[tier], '    Weight: %d' % weight, '    Defense: %d' % defense, '    Jobs:',
+                '      All: true', '    Locations:', '      %s: true' % SLOTS[slot][0], '    ArmorLevel: 1',
+                '    EquipLevelMin: %d' % level, '    Refineable: true', '    Script: |']
+        out += ['      ' + line for line in script_lines(inherent, requires, refine)]
+    return '\n'.join(out) + DB_END
+
+
+def description(tier, flavor, inherent, requires, refine, slot, defense, weight, level):
+    lines = ['%sTier %d Masterwork^000000' % (COLOR, tier), flavor]
+    lines += ['^C47A00%s^000000' % line for _, line in inherent]
+    if requires:
+        stat, steps = requires
+        lines += ['^777777Base %s %d:^000000 %s' % (STAT_NAMES[stat], at, ', '.join(l for _, l in bonuses))
+                  for at, bonuses in steps]
+    lines += ['^777777Refine +%d:^000000 %s' % (at, ', '.join(l for _, l in bonuses)) for at, bonuses in refine]
+    lines += ['Class:^6666CC %s^000000' % SLOTS[slot][1], 'Defense:^0000FF %d^000000' % defense,
+              'Weight:^009900 %d^000000' % (weight // 10), 'Level Requirement:^009900 %d^000000' % level,
+              'Jobs:^6666CC All^000000']
+    return ', '.join('"%s"' % line.replace('"', '\\"') for line in lines)
+
+
+def item_info_block(official):
+    out = [INFO_START]
+    for (item_id, _, name, slot, look, tier, defense, weight, level, flavor,
+         inherent, requires, refine) in MASTERWORKS:
+        entry = official[official.index('[%d] = {' % look):]
+        resource = re.search(r'\sidentifiedResourceName = ("[^"]*")', entry).group(1)
+        unidentified = ('"An unidentified %sTier %d Masterwork^000000 item.", '
+                        '"Use a ^6666CCMagnifier^000000 to reveal it."' % (COLOR, tier))
+        out += ['\t[%d] = {\r\n' % item_id,
+                '\t\tunidentifiedDisplayName = "%s",\r\n' % SLOTS[slot][2],
+                '\t\tunidentifiedResourceName = %s,\r\n' % resource,
+                '\t\tunidentifiedDescriptionName = { %s },\r\n' % unidentified,
+                '\t\tidentifiedDisplayName = "%s",\r\n' % name,
+                '\t\tidentifiedResourceName = %s,\r\n' % resource,
+                '\t\tidentifiedDescriptionName = { %s },\r\n'
+                % description(tier, flavor, inherent, requires, refine, slot, defense, weight, level),
+                '\t\tslotCount = 0,\r\n',
+                '\t\tClassNum = 0,\r\n',
+                '\t\tcostume = false\r\n',
+                '\t},\r\n']
+    return ''.join(out) + INFO_END
+
+
+def npc_block():
+    ids = ', '.join(str(masterwork[0]) for masterwork in MASTERWORKS)
+    return NPC_START + '\tsetarray .Masterworks, %s;\n' % ids + NPC_END
+
+
+def replace_between(text, start, end, block, anchor):
+    if start in text:
+        return text[:text.index(start)] + block + text[text.index(end) + len(end):]
+    assert anchor in text, 'anchor not found: %r' % anchor
+    return text.replace(anchor, block + anchor, 1)
+
+
+def main():
+    ids = [masterwork[0] for masterwork in MASTERWORKS]
+    assert len(ids) == len(set(ids)), 'an ID is in MASTERWORKS twice'
+    assert all(67000 <= i < 68000 for i in ids), 'Masterwork IDs are 67000-67999'
+    official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
+
+    text = ITEM_DB.read_text(encoding='utf-8')
+    text = replace_between(text, DB_START, DB_END, item_db_block(), '\n  # Fused armor: ')
+    ITEM_DB.write_text(text, encoding='utf-8', newline='')
+
+    info = ITEM_INFO.read_bytes().decode('cp949')
+    info = replace_between(info, INFO_START, INFO_END, item_info_block(official.decode('cp949')),
+                           '\t-- Fused armor, written by deploy/fusion/build.py.\r\n')
+    ITEM_INFO.write_bytes(info.encode('cp949'))
+
+    npc = LOOT_NPC.read_text(encoding='utf-8')
+    npc = replace_between(npc, NPC_START, NPC_END, npc_block(),
+                          '\t// .TierBases holds .Bases grouped by tier')
+    LOOT_NPC.write_text(npc, encoding='utf-8', newline='')
+    print('%d Masterwork bases written' % len(MASTERWORKS))
+
+
+if __name__ == '__main__':
+    main()
