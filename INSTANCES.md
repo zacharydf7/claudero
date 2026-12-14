@@ -460,6 +460,27 @@ adding the next Venture is mostly data.
   uniques from the last boss, and a run currency that unlocks new Favors and bargains into the pool for the account.
   The Proving Hall (ENDGAME, section 11) reuses its Favors later. The owners' Favor and bargain ideas go in a list
   like AFFIXES.md as they come in.
+  - **How it plays.** The Labyrinth Warden stands in the Guild Hall beside the Star Atlas and opens a run for a
+    Paragon character who could open Waystones, at a Waystone tier up to one past the account's best, like an
+    Empowered Venture. Each floor is a copy of an act map: the Rootdeep's first floor, then the Valley of Kings,
+    then the Pale Throne. A floor has four rooms and its boss. After each room, a door for each of two or three rooms
+    ahead says what's behind it, and the party's leader picks. Every room's monsters come from its map and are
+    raised to the tier.
+  - **Rooms.** Fight (a pack, then a Favor), Elite (a harder pack with an elite, then a Greater Favor), Treasure (a
+    lightly guarded chest of Threads and gear), Rest (Resolve back), and from the second build Shop (Favors for
+    Threads) and Bargain (a big Favor with a curse).
+  - **Resolve.** Each player starts with 100. Losing HP drains it: a tenth of Max HP lost costs 5 Resolve, and healing
+    doesn't give it back. At 0 the player falls out of the run, like a death. The run goes on while anyone is in.
+  - **The bank.** Each floor's boss banks that floor's share for everyone still in: Paragon XP like a Waystone of
+    the tier, Threads and a chest. Falling out keeps the bank. Clearing the third floor adds the last boss's chest,
+    with the Labyrinth's own uniques (third build).
+  - **Threads** are kept for the account. The Warden trades them for Favors and bargains that join the pool for every
+    run after, and the Shop spends the ones found in the run, so spending power now competes with unlocks later.
+  - **Favors** are listed in FAVORS.md. They apply only inside the run, through the same stat recalculation the Guild
+    Hall's trophies use, and the kill hooks give the ones that act on kills.
+  - **Builds.** The first has the Warden, the three floors and their bosses, Fight, Elite, Treasure and Rest rooms,
+    Resolve, the bank and the starting Favors. The second adds Threads unlocks, Shops and Bargains. The third adds the
+    uniques, the stars and mastery.
 - **The Dragon's Hoard** and **the Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.
