@@ -523,7 +523,37 @@ adding the next Venture is mostly data.
     uniques, which come first so no account's first-clear unique is missed. The second (live 2026-12-14): the
     stars, the secret and mastery. Vault Waystones, the rare find the catalog promises, come with the Vault
     Waystones themselves (ENDGAME, section 7), and the gilded hoards will hold them then.
-- **The Tournament of Champions.**
+- **The Tournament of Champions** next, the duel ladder.
+  - **How it plays.** The Tournament Herald stands in the Guild Hall beside the Hoard Seeker and opens a run the same
+    way, at a Waystone tier up to one past the account's best. The map is a copy of the Geffen Magic Tournament's
+    stadium (1@ge_st): one ring, with the guide waiting at ringside.
+  - **The bracket.** Eight champions, one per class: a Lord Knight, a Paladin, a High Wizard, a Sniper, an Assassin
+    Cross, a High Priest, a Champion and a Creator, each with a name and the look of its class. A run is five bouts.
+    Before each, the guide names two champions the party hasn't faced this run, and whoever began the run picks one.
+    Each bout has a 3-minute limit, and each champion is stronger than the one before. Running out of time ends the
+    run, and the chest pays for the bouts won, as leaving the Mines early does.
+  - **How they fight.** Each fights like its class: the Lord Knight Berserks and Spiral Pierces at half HP, the
+    Paladin Grand Crosses and reflects, the High Wizard drops Storm Gust and Meteor Storm behind a Safety Wall, the
+    Sniper traps and kites, the Assassin Cross cloaks and Soul Destroys, the High Priest heals itself and casts
+    Magnus Exorcismus, the Champion combos into Asura Strike, and the Creator throws Acid Demonstration and plants
+    its summons.
+  - **The final.** The fifth bout is the final, and the champion picked for it fights at full strength. That pick
+    steers the chest: the final champion leaves its class's unique 8% of the time, so a player hunting one class's
+    unique keeps that champion for the final when it's offered.
+  - **The chest.** Each bout won adds to the purse: zeny, Shards and Shard Dust, with a piece of top gear and a
+    Waystone of the run's tier for the final. Winning the final is the full clear.
+  - **The uniques.** Eight, one per champion, each for its class and built around the skill that champion fights
+    with, and a chase unique, the Champion's Laurel, that any final champion leaves 1% of the time at Tier 1, up to
+    3% at Tier 5. An account's first clear gives an Old Card Album and the final champion's unique.
+  - **Stars**, listed at the Herald: the clear; the secret (a Masked Challenger in the stands takes on whoever
+    talks to it between bouts, fighting with every class's skills in turn, and beating it adds a quarter to the
+    purse); every one of the eight beaten in a final, across runs; the final won at Tier 5; and all five bouts won
+    with a minute to spare. All five give a title, a statue in the Guild Hall and a costume at the Hatter.
+  - **Signatures.** At Tier 4 and 5 the final champion gains a signature after our mythics and uniques: the
+    Champion throws ten spheres at once (Tenfold Fury), the Assassin Cross's Soul Destroyer strikes twice (Last
+    Rite), and each of the others gets one of its own.
+  - **Builds.** The first: the map, the run, the eight champions, the chest and the nine uniques, so no account's
+    first-clear unique is missed. The second: the stars, the secret, the signatures and mastery.
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.
 
