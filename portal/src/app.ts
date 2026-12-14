@@ -18,7 +18,7 @@ import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { JournalData } from "./journal.ts";
-import { journalPage } from "./journalViews.ts";
+import { JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -260,15 +260,16 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts, 6 the Map Stars of Lutie.
+  // outside the acts, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show, and in what order.
   app.get("/journal", async (c) => {
     const { accountId } = me(c);
     const tab = c.req.query("tab") === "stars" ? "stars" : "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
     const [record, streaks] = await Promise.all([store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
     return page(c, "Journal", journalPage(journal, database, record, streaks,
-      { tab, act: acts.includes(act) ? act : null }, now()));
+      { tab, act: acts.includes(act) ? act : null, show }, now()));
   });
 
   app.get("/characters", async (c) => {

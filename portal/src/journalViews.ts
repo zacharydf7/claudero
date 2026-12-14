@@ -71,7 +71,17 @@ export type JournalTab = "bestiary" | "stars";
 export interface JournalView {
   tab: JournalTab;
   act: number | null;
+  /** On the Map Stars tab: every map, the maps not mastered yet, or those in one list across the acts, ordered by the
+   * star closest to earned. */
+  show: JournalShow;
 }
+
+export type JournalShow = "all" | "open" | "closest";
+export const JOURNAL_SHOWS: { show: JournalShow; label: string }[] = [{ show: "all", label: "Every map" },
+  { show: "open", label: "Not mastered" }, { show: "closest", label: "Closest to a star" }];
+
+const journalHref = (view: JournalView) => `/journal?tab=${view.tab}${view.act === null ? "" : `&act=${view.act}`}${
+  view.tab === "stars" && view.show !== "all" ? `&show=${view.show}` : ""}`;
 
 /** Whether a monster spawns in the act, or for act 0, in none of the acts. */
 function inAct(monster: BestiaryMonster, database: Database, act: number) {
@@ -97,9 +107,9 @@ function devotedBadge(level: number | undefined) {
 function filters(view: JournalView, extra: [number, string]) {
   const choices: [number | null, string][] = [[null, "All"], [1, "Act 1"], [2, "Act 2"], [3, "Act 3"], [4, "Act 4"],
     [5, "Act 5"], extra];
-  const href = (act: number | null) => `/journal?tab=${view.tab}${act === null ? "" : `&act=${act}`}`;
   return html`<nav class="journal-filters" aria-label="Act">${choices.map(([act, label]) => html`<a
-    href="${href(act)}"${act === view.act ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`)}</nav>`;
+    href="${journalHref({ ...view, act })}"${act === view.act ? raw(' class="here" aria-current="page"') : ""}>${label
+    }</a>`)}</nav>`;
 }
 
 /** The hunting streaks still running, each with its bonus and a countdown to when it lapses. */
@@ -209,14 +219,16 @@ function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalReco
     </section>`;
 }
 
-/** A map's card: its stars lit or dark, the progress toward each, and the drops they add there. */
-function mapCard(data: Stars, map: StarMap, record: JournalRecord) {
+/** A map's card: its stars lit or dark, the progress toward each, and the drops they add there; `region` labels it
+ * outside its region's section. */
+function mapCard(data: Stars, map: StarMap, record: JournalRecord, region = "") {
   const { stars, mastered, drops } = mapStars(data, map, record.stars.get(map.map), record.kills,
     (record.regions >> map.region & 1) === 1);
   const earned = stars.filter((star) => star.earned).length;
   return html`<section class="card">
     <div class="row" style="justify-content: space-between"><h3 style="margin: 0">${map.name}</h3>
       ${mastered ? html`<span class="badge">Mastered</span>` : ""}</div>
+    ${region ? html`<div class="muted">${region}</div>` : ""}
     <div class="lit" role="img" aria-label="${earned} of ${stars.length} stars">${stars.map((star) =>
       html`<span${star.earned ? raw(' class="on"') : ""} aria-hidden="true">★</span>`)}</div>
     <ul class="star-goals">${stars.map((star) => html`<li>
@@ -229,21 +241,42 @@ function mapCard(data: Stars, map: StarMap, record: JournalRecord) {
   </section>`;
 }
 
+/** How close a map is to its next star: the best share done of a star not earned yet, 0 to 1. */
+function closeness(stars: ReturnType<typeof mapStars>["stars"]) {
+  return Math.max(0, ...stars.filter((star) => !star.earned).map((star) => star.done / star.needed));
+}
+
 function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
   const regions = [1, 2, 3, 4, 5, 6].filter((region) => view.act === null || region === view.act);
-  return html`${filters(view, [6, "Lutie"])}
+  const entries = data.maps.filter((map) => regions.includes(map.region))
+    .map((map) => ({ map, ...mapStars(data, map, record.stars.get(map.map), record.kills, false) }));
+  const nav = html`${filters(view, [6, "Lutie"])}
+    <nav class="journal-filters" aria-label="Show">${JOURNAL_SHOWS.map(({ show, label }) => html`<a
+      href="${journalHref({ ...view, show })}"${show === view.show ? raw(' class="here" aria-current="page"') : ""}>${
+      label}</a>`)}</nav>`;
+  if (view.show === "closest") {
+    // One list across the acts, so the map nearest a star comes first wherever it is.
+    const open = entries.filter((entry) => !entry.mastered)
+      .sort((a, b) => closeness(b.stars) - closeness(a.stars));
+    return html`${nav}
+      ${open.length ? html`<div class="stars-grid">${open.map(({ map }) =>
+        mapCard(data, map, record, view.act === null ? REGION_NAMES[map.region] : ""))}</div>`
+        : html`<p class="muted">Every map here is mastered.</p>`}`;
+  }
+  return html`${nav}
     ${regions.map((region) => {
-      const maps = data.maps.filter((map) => map.region === region);
-      if (!maps.length) return "";
-      const mastered = maps.filter((map) => mapStars(data, map, record.stars.get(map.map), record.kills, false)
-        .mastered);
+      const all = entries.filter((entry) => entry.map.region === region);
+      if (!all.length) return "";
+      const mastered = all.filter((entry) => entry.mastered);
+      const maps = (view.show === "all" ? all : all.filter((entry) => !entry.mastered)).map((entry) => entry.map);
       return html`<section>
         <div class="row"><h2>${REGION_NAMES[region]}</h2>
-          <span class="muted">${mastered.length} of ${maps.length} maps mastered</span>
+          <span class="muted">${mastered.length} of ${all.length} maps mastered</span>
           ${(record.regions >> region & 1) === 1
             ? html`<span class="badge">Region mastered: +${data.regionDrop}% drops</span>` : ""}
         </div>
-        <div class="stars-grid">${maps.map((map) => mapCard(data, map, record))}</div>
+        ${maps.length ? html`<div class="stars-grid">${maps.map((map) => mapCard(data, map, record))}</div>`
+          : html`<p class="muted">Every map here is mastered.</p>`}
       </section>`;
     })}`;
 }

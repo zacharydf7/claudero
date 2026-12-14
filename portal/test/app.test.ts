@@ -69,13 +69,16 @@ const ADVENTURES: AdventureData = {
 };
 
 // The game's tiers and star goals, with a regular monster of Greenwood Road, a rare one outside the acts, and the
-// road's stars.
+// stars of the road, of Spore Hollow and of Lutie's Toy Factory, the last two with only a Hunter and an Elite Slayer
+// star.
 const GAME_JOURNAL = loadJournal();
 const JOURNAL: JournalData = {
   bestiary: { ...GAME_JOURNAL.bestiary, monsters: [{ id: 1002, kind: "normal", maps: ["a1_rift3", "a1_fild01"] },
     { id: 1063, kind: "rare", maps: [] }] },
   stars: { ...GAME_JOURNAL.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
-    monsters: [1002], bosses: [1063] }] },
+    monsters: [1002], bosses: [1063] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
+    monsters: [], bosses: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
+    monsters: [], bosses: [] }] },
 };
 
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
@@ -1068,7 +1071,29 @@ test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", asy
   assert.match(body, /Elite Slayer<\/span>\s*<span class="muted">3 \/ 10<\/span>/);
   assert.match(body, /Hunter<\/span>\s*<span class="muted">Earned<\/span>/);
   assert.match(body, /\+8% drops on this map/);
-  assert.match(body, /0 of 1 maps mastered/);
+  assert.match(body, /0 of 2 maps mastered/);
+});
+
+test("journal_ShouldHideMasteredMaps_WhenGivenNotMastered", async () => {
+  const { get, signIn, store } = setup();
+  store.journals.set(2000000, { ...journalRecord([]),
+    stars: new Map([["a1_fild02", { kills: 500, elites: 10, chests: 0, got: 0b11 }]]) });
+  const body = await (await get("/journal?tab=stars&show=open", await signIn())).text();
+  assert.match(body, /1 of 2 maps mastered/);
+  assert.match(body, /Greenwood Road/);
+  assert.doesNotMatch(body, /Spore Hollow/);
+  assert.match(body, /<a\s+href="\/journal\?tab=stars&amp;act=1&amp;show=open">Act 1<\/a>/);
+});
+
+test("journal_ShouldListTheMapsNearestAStarFirstAcrossTheActs_WhenGivenClosestToAStar", async () => {
+  const { get, signIn, store } = setup();
+  store.journals.set(2000000, { ...journalRecord([]),
+    stars: new Map([["a1_fild01", { kills: 100, elites: 0, chests: 0, got: 0 }],
+      ["a1_fild02", { kills: 450, elites: 0, chests: 0, got: 0 }],
+      ["xm_toy01", { kills: 490, elites: 0, chests: 0, got: 0 }]]) });
+  const body = await (await get("/journal?tab=stars&show=closest", await signIn())).text();
+  assert.match(body, /Toy Factory F1<\/h3>[^]*?<div class="muted">Lutie<\/div>[^]*Spore Hollow[^]*Greenwood Road/);
+  assert.doesNotMatch(body, /<h2>Act 1<\/h2>/);
 });
 
 test("journal_ShouldCountDownOnlyTheStreaksStillRunning_WhenGivenStreaks", async () => {
