@@ -3,6 +3,7 @@ import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
 import type { AdventureData, Venture } from "./adventures.ts";
 import type { Database, DbItem } from "./database.ts";
+import type { Guide } from "./guides.ts";
 import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
@@ -85,6 +86,8 @@ const STYLE = `
   a.card.character { display: block; color: inherit; text-decoration: none; }
   a.card.character:hover { border-color: var(--gold); }
   a.card.character h2 { color: var(--accent); }
+  .guide h2 { margin-top: 1.25rem; }
+  .guide p, .guide ul { max-width: 75ch; }
   ul.progress { margin: 0; padding-left: 1.25rem; }
   ul.progress li { margin-bottom: .35rem; }
   ul.options { margin: .2rem 0 0; padding-left: 1.25rem; font-size: .85rem; color: var(--accent); }
@@ -213,6 +216,7 @@ const NAV: { href: string; label: string; signedIn: boolean }[] = [
   { href: "/hunt", label: "Hunt", signedIn: false },
   { href: "/adventures", label: "Adventures", signedIn: false },
   { href: "/database", label: "Database", signedIn: false },
+  { href: "/guide", label: "Guide", signedIn: false },
   { href: "/characters", label: "Characters", signedIn: true },
   { href: "/paragon", label: "Paragon", signedIn: true },
   { href: "/records", label: "Records", signedIn: true },
@@ -229,6 +233,7 @@ export function layout(serverName: string, title: string, userid: string | null,
   refreshSeconds: number) {
   // Board items live under /issues.
   const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database"
+    : path.startsWith("/guide/") ? "/guide"
     : path.startsWith("/characters/") || path === "/storage" ? "/characters" : path;
   const here = (href: string) => section === href;
   return html`<!DOCTYPE html>
@@ -717,6 +722,25 @@ function ventureCard(venture: Venture, record: VentureRecord | undefined, signed
     <ul class="files">${venture.stars.map((text, i) => html`<li>${earned & (1 << i)
       ? html`<strong>${text}</strong> (earned)` : text}</li>`)}</ul>
     ${signedIn ? html`<p class="muted">${ventureRecord(record)}</p>` : ""}
+  </div>`;
+}
+
+/** The Guide page: every guide, with its summary. */
+export function guideIndexPage(guides: Guide[]) {
+  return html`<div class="card">
+    <h1>Guide</h1>
+    <p class="lead">How the server's own systems work, from your first camp on.</p>
+  </div>
+  ${guides.map((guide) => html`<a class="card character" href="/guide/${guide.slug}"><h2>${guide.title}</h2>
+    <p class="muted">${raw(guide.summary)}</p></a>`)}`;
+}
+
+/** One guide's page. */
+export function guidePage(guide: Guide) {
+  return html`<div class="card guide">
+    <p class="muted"><a href="/guide">Guide</a></p>
+    <h1>${guide.title}</h1>
+    ${raw(guide.html)}
   </div>`;
 }
 

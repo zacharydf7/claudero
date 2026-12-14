@@ -1,6 +1,7 @@
 import { serve } from "@hono/node-server";
 import { setTimeout as sleep } from "node:timers/promises";
 import { loadAdventures } from "./adventures.ts";
+import { loadGuides } from "./guides.ts";
 import { createApp } from "./app.ts";
 import { directoryListing } from "./downloads.ts";
 import { loadDatabase } from "./database.ts";
@@ -36,6 +37,7 @@ const app = createApp({
   database: loadDatabase(),
   adventures: loadAdventures(),
   paragon: loadParagon(),
+  guides: loadGuides(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,

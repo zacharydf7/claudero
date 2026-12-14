@@ -1,0 +1,50 @@
+import { readFileSync } from "node:fs";
+
+/** A player guide from src/guides: its title, its first paragraph as a summary, and its page as HTML. */
+export type Guide = { slug: string; title: string; summary: string; html: string };
+
+/** The guides in the order the Guide page lists them, by file name without .md. */
+export const GUIDE_ORDER = ["getting-started"];
+
+export function loadGuides(): Guide[] {
+  return GUIDE_ORDER.map((slug) =>
+    parseGuide(slug, readFileSync(new URL(`./guides/${slug}.md`, import.meta.url), "utf8")));
+}
+
+/** A guide from its Markdown: a "# Title" line, then the text renderMarkdown takes. */
+export function parseGuide(slug: string, text: string): Guide {
+  const [first, ...rest] = text.replaceAll("\r\n", "\n").split("\n");
+  const title = /^# (.+)$/.exec(first)?.[1];
+  if (!title) throw new Error(`Guide ${slug} must start with a "# Title" line.`);
+  const body = rest.join("\n");
+  const summary = body.split(/\n\s*\n/).map((block) => block.trim()).find((block) => block && !block.startsWith("#"));
+  return { slug, title, summary: inline(summary ?? ""), html: renderMarkdown(body) };
+}
+
+const escape = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+/** **bold**, `code` and [text](link) in escaped text. */
+function inline(text: string) {
+  return escape(text.replace(/\s*\n\s*/g, " "))
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+
+/**
+ * The guides' Markdown as HTML: "## " and "### " headings, "- " lists, and paragraphs (lines up to a blank one), each
+ * with the inline marks above. Nothing else: the guides are written for it.
+ */
+export function renderMarkdown(text: string) {
+  const out: string[] = [];
+  for (const block of text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)) {
+    const heading = /^(#{2,3}) (.+)$/.exec(block);
+    if (heading) out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`);
+    else if (block.startsWith("- ")) {
+      const items = block.split(/\n(?=- )/).map((item) => `<li>${inline(item.slice(2))}</li>`);
+      out.push(`<ul>${items.join("")}</ul>`);
+    } else out.push(`<p>${inline(block)}</p>`);
+  }
+  return out.join("\n");
+}

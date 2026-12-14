@@ -1,0 +1,47 @@
+# Getting started
+
+Where you start, how acts, waypoints and power work, and the commands that help along the way.
+
+## Your first camp
+
+New characters start in Hunter's Rest, the camp of Act 1. Everything you need is close to its fire:
+
+- **West:** the Kafra, the Hire Master and the Tool Dealer.
+- **By the fire:** the Healer and the Job Master.
+- **East:** the Artisan, who handles crafting, refining, salvaging and card fusion for your gear.
+- **Southwest:** the Gambler.
+
+## Acts and areas
+
+The story runs through five acts, each a region with its own camp and areas. When you enter an area, its name and
+recommended power show on screen.
+
+Your account remembers every area it has found. A camp's gate into a later area opens once you've found your way there,
+so it's a shortcut back, not a way to skip ahead. If you die, or use a Butterfly Wing, anywhere in an act, you return to
+its camp.
+
+## Waypoints
+
+Walk up to a waypoint stone to discover it for your whole account. Click any stone to travel to a waypoint you've found
+in the same act. The Caravan Masters ride between the acts' camps, and the Guild Hall's waypoint takes you to any camp
+that's open to you.
+
+## Power
+
+Your power estimates how strong you are in a fight, on the same scale as each area's recommended power. Compared with
+an area's recommendation, it reads:
+
+- **Trivial:** 150% or more.
+- **Comfortable:** 115% or more.
+- **Recommended:** 95% or more.
+- **Challenging:** 80% or more.
+- **Dangerous:** 60% or more.
+- **Extremely Dangerous:** less than 60%.
+
+Type `@power` to see yours and what it's made of. It's based on your permanent stats and gear. A gear change shows up
+the next time your power is recalculated, such as when you enter an area, level up or type `@power`.
+
+## Useful commands
+
+- `@act`: your progress in the act you're in, or `@act 2` for another act.
+- `@power`: your power, what it's made of, and a gear score for each worn piece to compare them.

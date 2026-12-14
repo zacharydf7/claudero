@@ -7,6 +7,7 @@ import type { AdventureData } from "../src/adventures.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { indexDatabase } from "../src/database.ts";
+import { parseGuide } from "../src/guides.ts";
 import type { HuntData } from "../src/hunt.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import type { OwnParagonCharacter } from "../src/store.ts";
@@ -97,6 +98,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     database: DATABASE,
     adventures: ADVENTURES,
     paragon: PARAGON,
+    guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
@@ -814,4 +816,22 @@ test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   for (const path of ["/characters", "/characters/150000", "/storage"]) {
     assert.equal((await get(path)).headers.get("location"), "/login");
   }
+});
+
+test("guide_ShouldListEveryGuideWithItsSummary_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  const body = await (await get("/guide")).text();
+  assert.match(body, /<a class="card character" href="\/guide\/first-steps"><h2>First steps<\/h2>/);
+  assert.match(body, /Where it all <strong>begins<\/strong>\./);
+});
+
+test("guide_ShouldShowTheGuide_WhenGivenItsName", async () => {
+  const { get } = setup();
+  const body = await (await get("/guide/first-steps")).text();
+  assert.match(body, /<h1>First steps<\/h1>[\s\S]*<h2>Camp<\/h2>\s*<ul><li>The fire\.<\/li><\/ul>/);
+});
+
+test("guide_ShouldReturnNotFound_WhenGivenAnUnknownName", async () => {
+  const { get } = setup();
+  assert.equal((await get("/guide/no-such-guide")).status, 404);
 });

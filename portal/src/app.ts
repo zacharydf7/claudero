@@ -13,14 +13,15 @@ import {
 import type { ListDownloads } from "./downloads.ts";
 import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./files.ts";
 import type { HuntData } from "./hunt.ts";
+import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import type { Probe, ServerState } from "./probe.ts";
 import type { Account, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, adventuresPage, boardPage, downloadPage, homePage, huntPage, issuePage, layout, loginPage, messagePage,
-  newAccountPage, newIssuePage, paragonPage, recordsPage, updatesPage, welcomePage,
+  accountPage, adventuresPage, boardPage, downloadPage, guideIndexPage, guidePage, homePage, huntPage, issuePage,
+  layout, loginPage, messagePage, newAccountPage, newIssuePage, paragonPage, recordsPage, updatesPage, welcomePage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -38,6 +39,8 @@ export interface AppOptions {
   adventures: AdventureData;
   /** The Paragon board, from paragon.json. */
   paragon: ParagonData;
+  /** The player guides, from src/guides. */
+  guides: Guide[];
   serverName: string;
   /** Signs the session cookie. */
   secret: string;
@@ -69,7 +72,8 @@ const PENDING_REFRESH_SECONDS = 3;
 const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, serverName, secret } = options;
+  const { store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, guides, serverName, secret }
+    = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -180,6 +184,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     const account = c.get("account");
     return page(c, "Adventures", adventuresPage(adventures,
       account ? await store.accountVentures(account.accountId) : null, database));
+  });
+
+  app.get("/guide", (c) => page(c, "Guide", guideIndexPage(guides)));
+
+  app.get("/guide/:slug", (c) => {
+    const guide = guides.find((g) => g.slug === c.req.param("slug"));
+    if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
+    return page(c, guide.title, guidePage(guide));
   });
 
   // Everything below requires a signed-in account.
