@@ -42577,6 +42577,52 @@
    ]
   },
   {
+   "id": 61465,
+   "name": "Poring King's Signet",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Poring King",
+     "level": 26,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_feast",
+       "name": "the Poring King's Feast",
+       "act": 1,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61466,
+   "name": "Clutch-Shell Brooch",
+   "kind": "unique",
+   "tier": 1,
+   "monsters": [
+    {
+     "name": "Poring King",
+     "level": 26,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_feast",
+       "name": "the Poring King's Feast",
+       "act": 1,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

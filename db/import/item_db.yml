@@ -21044,6 +21044,55 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61465
+    AegisName: Poring_Kings_Signet
+    Name: Poring King's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,1; bonus bMaxHPrate,5;
+      bonus bAddItemHealRate,20;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61465; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61466
+    AegisName: Clutch_Shell_Brooch
+    Name: Clutch-Shell Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bAgi,1; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
+      bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
+      autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -55127,6 +55176,112 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684651
+    AegisName: Poring_Kings_Signet_S1
+    Original: Poring_Kings_Signet
+    Name: Poring King's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,1; bonus bMaxHPrate,5;
+      bonus bAddItemHealRate,20;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61465; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684652
+    AegisName: Poring_Kings_Signet_S2
+    Original: Poring_Kings_Signet
+    Name: Poring King's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,1; bonus bMaxHPrate,5;
+      bonus bAddItemHealRate,20;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61465; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684661
+    AegisName: Clutch_Shell_Brooch_S1
+    Original: Clutch_Shell_Brooch
+    Name: Clutch-Shell Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bAgi,1; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
+      bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
+      autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684662
+    AegisName: Clutch_Shell_Brooch_S2
+    Original: Clutch_Shell_Brooch
+    Name: Clutch-Shell Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bAgi,1; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
+      bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
+      autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -88494,6 +88649,116 @@ Body:
       bonus bAspdRate,5;
       bonus bAtkRate,13;
       autobonus "{ bonus bStr,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614651
+    AegisName: Poring_Kings_Signet_S1_Old
+    AliasName: Poring_Kings_Signet_S1
+    Original: Poring_Kings_Signet
+    Name: Poring King's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,1; bonus bMaxHPrate,5;
+      bonus bAddItemHealRate,20;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61465; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614652
+    AegisName: Poring_Kings_Signet_S2_Old
+    AliasName: Poring_Kings_Signet_S2
+    Original: Poring_Kings_Signet
+    Name: Poring King's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,1; bonus bMaxHPrate,5;
+      bonus bAddItemHealRate,20;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61465; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614661
+    AegisName: Clutch_Shell_Brooch_S1_Old
+    AliasName: Clutch_Shell_Brooch_S1
+    Original: Clutch_Shell_Brooch
+    Name: Clutch-Shell Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bAgi,1; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
+      bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
+      autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614662
+    AegisName: Clutch_Shell_Brooch_S2_Old
+    AliasName: Clutch_Shell_Brooch_S2
+    Original: Clutch_Shell_Brooch
+    Name: Clutch-Shell Brooch
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bAgi,1; bonus bFlee,5;
+      bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;
+      bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;
+      autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

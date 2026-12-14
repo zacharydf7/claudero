@@ -577,6 +577,11 @@ OnNPCKillEvent:
 		if (rand(100) < 15)
 			bonus_script "{ bonus bFlee2,10; }", 6, 1|8|1024, 1;
 	}
+	// Poring King's Signet
+	if (isequipped(61465)) {
+		if (rand(100) < 10)
+			percentheal 3, 0;
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1295,6 +1300,8 @@ OnInit:
 	.Rolls$[61462] = "7 12 24 17 60 120 4 12 24";
 	.Rolls$[61463] = "6 12 24 2 160 320 21 10 16";
 	.Rolls$[61464] = "3 12 24 17 60 120 4 12 24";
+	.Rolls$[61465] = "5 5 10 1 150 300 11 20 40";
+	.Rolls$[61466] = "4 5 10 1 150 300 22 4 7";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -1989,6 +1996,11 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		callfunc "F_UniqueSummon", "@wardenmourner", 1, 31071, 20000;
+		break;
+	case 61465:	// Poring King's Signet
+		if (@uniquecast)
+			break;
+		callfunc "F_UniqueSummon", "@kinglets", 2, 31432, 15000;
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

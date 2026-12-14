@@ -155,8 +155,9 @@ a village near Hunter's Rest (a copy of Payon). Stage 1: clear three Poring fami
 from three parts of the village. Stage 2: smash four Poring clutches (Nests) while they keep hatching Porings.
 Stage 3: the Poring King, a giant crowned Poring that splits off kinglets at 75%, 50% and 25% HP; they waddle back to
 him, and each one he eats heals him by 5% of his HP. It teaches stages, Nests and a boss with a rule. Rewards: the
-act instances' chest at Act 1, a Poring Egg on the account's first clear and now and then from a clutch; two
-accessories of its own come later. Empowered: the King's copies each carry an element, and he eats faster.
+act instances' chest at Act 1, a Poring Egg on the account's first clear and now and then from a clutch, and the
+King's two accessories: Poring King's Signet (a ring that splits off kinglets to fight for you) and the Clutch-Shell
+Brooch (FLEE, Water and Poison resistance, and a shell that hardens when hit). Empowered: the King's copies each carry an element, and he eats faster.
 
 **The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes). Escort a Caravan Master's wagon through a desert
 copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between

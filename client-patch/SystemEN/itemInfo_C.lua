@@ -5354,6 +5354,28 @@ tbl_custom = {
 		ClassNum = 3,
 		costume = false
 	},
+	[61465] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poring King's Signet",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Sticky, warm, and it smells faintly of apples.", "^C47A00VIT +1, Max HP +5%^000000", "^C47A00HP recovered from healing items +20%^000000", "^C47A00Attacks have an 8% chance to split off a Poring Kinglet that fights for you for 15 seconds (up to 2)^000000", "^C47A00Kills have a 10% chance to gulp down the leftovers: restore 3% of Max HP^000000", "^C47A00VIT +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00Natural HP recovery +20~40%^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61466] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Clutch-Shell Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "A piece of Poring eggshell, still a little gooey.", "^C47A00AGI +1, FLEE +5^000000", "^C47A00Damage taken from Water and Poison attacks -10%^000000", "^C47A00Damage against Plant monsters +10%^000000", "^C47A00When hit, 8% chance to harden the shell for 5 seconds: DEF +8 and MDEF +8^000000", "^C47A00AGI +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00FLEE +4~7^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -20113,6 +20135,50 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It has led more charges than its owner has.", "^C47A00STR +3, ATK +20^000000", "^C47A00Damage against Demi-Human and Demon monsters +12%^000000", "^C47A00ASPD +5%^000000", "^C47A00ATK +13%^000000", "^C47A00Attacks have an 8% chance to lead the charge for 5 seconds: STR +10 and ASPD +10%^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Sword^000000", "Attack:^CC0000 225^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 98^000000", "Jobs:^6666CC Knight, Crusader^000000" },
 		slotCount = 4,
 		ClassNum = 3,
+		costume = false
+	},
+	[684651] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poring King's Signet",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Sticky, warm, and it smells faintly of apples.", "^C47A00VIT +1, Max HP +5%^000000", "^C47A00HP recovered from healing items +20%^000000", "^C47A00Attacks have an 8% chance to split off a Poring Kinglet that fights for you for 15 seconds (up to 2)^000000", "^C47A00Kills have a 10% chance to gulp down the leftovers: restore 3% of Max HP^000000", "^C47A00VIT +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00Natural HP recovery +20~40%^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684652] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Poring King's Signet",
+		identifiedResourceName = "링",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "Sticky, warm, and it smells faintly of apples.", "^C47A00VIT +1, Max HP +5%^000000", "^C47A00HP recovered from healing items +20%^000000", "^C47A00Attacks have an 8% chance to split off a Poring Kinglet that fights for you for 15 seconds (up to 2)^000000", "^C47A00Kills have a 10% chance to gulp down the leftovers: restore 3% of Max HP^000000", "^C47A00VIT +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00Natural HP recovery +20~40%^000000", "STR +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684661] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Clutch-Shell Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "A piece of Poring eggshell, still a little gooey.", "^C47A00AGI +1, FLEE +5^000000", "^C47A00Damage taken from Water and Poison attacks -10%^000000", "^C47A00Damage against Plant monsters +10%^000000", "^C47A00When hit, 8% chance to harden the shell for 5 seconds: DEF +8 and MDEF +8^000000", "^C47A00AGI +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00FLEE +4~7^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684662] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^1E9E1ETier 1 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Clutch-Shell Brooch",
+		identifiedResourceName = "브로치",
+		identifiedDescriptionName = { "^1E9E1ETier 1 Wayfarer Unique^000000", "A piece of Poring eggshell, still a little gooey.", "^C47A00AGI +1, FLEE +5^000000", "^C47A00Damage taken from Water and Poison attacks -10%^000000", "^C47A00Damage against Plant monsters +10%^000000", "^C47A00When hit, 8% chance to harden the shell for 5 seconds: DEF +8 and MDEF +8^000000", "^C47A00AGI +5~10^000000", "^C47A00Max HP +150~300^000000", "^C47A00FLEE +4~7^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 26^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681921] = {

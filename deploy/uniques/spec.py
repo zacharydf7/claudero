@@ -3355,6 +3355,25 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have an 8% chance to lead the charge for 5 seconds: STR +10 and ASPD +10%',
          'autobonus "{ bonus bStr,10; bonus bAspdRate,10; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_LOUD; }";'),
     ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 225}),
+    # The Poring King's Feast (npc/custom/ventures.txt): the Poring King drops the signet and the brooch.
+    Unique(61465, "Poring King's Signet", 2601, 26, [], 'Sticky, warm, and it smells faintly of apples.', [
+        ('VIT +1, Max HP +5%', 'bonus bVit,1; bonus bMaxHPrate,5;'),
+        ('HP recovered from healing items +20%', 'bonus bAddItemHealRate,20;'),
+        ('Attacks have an 8% chance to split off a Poring Kinglet that fights for you for 15 seconds (up to 2)',
+         'autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+        ('Kills have a 10% chance to gulp down the leftovers: restore 3% of Max HP', None),
+    ], [(5, 5, 10), (1, 150, 300), (11, 20, 40)],
+        event='callfunc "F_UniqueSummon", "@kinglets", 2, 31432, 15000;',
+        kill='if (rand(100) < 10)\n\tpercentheal 3, 0;', exclusive=True),
+    Unique(61466, 'Clutch-Shell Brooch', 2605, 26, [], 'A piece of Poring eggshell, still a little gooey.', [
+        ('AGI +1, FLEE +5', 'bonus bAgi,1; bonus bFlee,5;'),
+        ('Damage taken from Water and Poison attacks -10%',
+         'bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Poison,10;'),
+        ('Damage against Plant monsters +10%', 'bonus2 bAddRace,RC_Plant,10; bonus2 bMagicAddRace,RC_Plant,10;'),
+        ('When hit, 8% chance to harden the shell for 5 seconds: DEF +8 and MDEF +8',
+         'autobonus2 "{ bonus bDef,8; bonus bMdef,8; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; '
+         '}";'),
+    ], [(4, 5, 10), (1, 150, 300), (22, 4, 7)], exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

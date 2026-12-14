@@ -486,7 +486,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Porings, once the account has found Wolfrun Hills' waypoint. Players clear three Poring families, smash four
   clutches that keep hatching more, then fight the Poring King, who splits off kinglets at 75%, 50% and 25% HP and
   heals by eating the ones that waddle back to him. The first clear gives a Poring Egg, which clutches drop now and
-  then too.
+  then too. The King drops two uniques of his own (8% each): Poring King's Signet, a ring whose attacks now and then
+  split off a Poring Kinglet to fight beside its wearer, and the Clutch-Shell Brooch.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

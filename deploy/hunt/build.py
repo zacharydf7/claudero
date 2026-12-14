@@ -10,7 +10,8 @@ An item drops in one or more of these ways:
   roll them: they give the event's own loot instead, which is how the event's uniques drop;
 - a monster's drop list (db/pre-re and db/import mob_db.yml), scaled by the battle settings as the map server does: the
   exclusive uniques and the cards. The places listed are the maps each monster spawns on;
-- a script: the few exclusive uniques in SCRIPT_DROPS and CRAFTED.
+- a script: the few exclusive uniques in SCRIPT_DROPS and CRAFTED, and the drop lists of the monsters that only an
+  instance's script spawns (INSTANCE_MOBS), listed on that instance's map.
 Only the server's own maps count, the ones npc/scripts_custom.conf spawns monsters on; the official maps aren't reached
 in play. A map's recommended power comes from npc/custom/area_power.txt and its name from the client's mapnametable.
 
@@ -54,6 +55,8 @@ GAME_MONSTERS = 3
 # Exclusive uniques that a script gives instead of a drop list. A monster and map with the chance out of 10000 (the
 # Hill Wolves' bow, F_A1BowKill in act1.txt), or what to do and where (the Woods Hermit, haunted_woods.txt).
 SCRIPT_DROPS = {61177: (31153, 30, 'a1_fild03')}
+# A monster, its instance's map and the instance's name (the Poring King, npc/custom/ventures.txt).
+INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast")}
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
                      " materials", 'a1_fild04')
            for item_id in (61216, 61217, 61218, 61219)}
@@ -136,9 +139,12 @@ def main():
         for mob_id, _ in lines:
             if map_name not in mob_maps[mob_id]:
                 mob_maps[mob_id].append(map_name)
+    for mob_id, (map_name, _) in INSTANCE_MOBS.items():
+        mob_maps[mob_id].append(map_name)
     area = (ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')
     power = {m[1]: int(m[2]) for m in re.finditer(r'\$@MapPower_([\w-]+) = (\d+);', area)}
     names = {key.removesuffix('.rsw'): name for key, name in maps.read_table('mapnametable.txt').items()}
+    names.update(INSTANCE_MOBS.values())
 
     def place(map_name):
         # The act tells apart the Memory Rifts that copy the same official map.

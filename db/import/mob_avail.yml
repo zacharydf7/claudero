@@ -1076,3 +1076,5 @@ Body:
     Sprite: MASTERING
   - Mob: VEN_PORING_KINGLET
     Sprite: MASTERING
+  - Mob: VEN_KINGLET_ALLY
+    Sprite: MASTERING

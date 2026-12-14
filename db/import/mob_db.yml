@@ -21340,6 +21340,10 @@ Body:
         Rate: 100
       - Item: Crown
         Rate: 50
+      - Item: Poring_Kings_Signet
+        Rate: 800
+      - Item: Clutch_Shell_Brooch
+        Rate: 800
   # The kinglets the Poring King splits into. The script stops them fighting and walks them back to him.
   - Id: 31431
     AegisName: VEN_PORING_KINGLET
@@ -21376,3 +21380,34 @@ Body:
         Rate: 3000
       - Item: Apple
         Rate: 1000
+  # The kinglet that the Poring King's Signet summons: the boss fight's kinglet at a pace that keeps up with its owner.
+  - Id: 31432
+    AegisName: VEN_KINGLET_ALLY
+    Name: Poring Kinglet
+    Level: 18
+    Hp: 260
+    BaseExp: 40
+    JobExp: 30
+    Attack: 30
+    Attack2: 40
+    Defense: 5
+    MagicDefense: 5
+    Str: 10
+    Agi: 15
+    Vit: 10
+    Int: 5
+    Dex: 20
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
