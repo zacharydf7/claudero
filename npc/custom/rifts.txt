@@ -7,8 +7,8 @@
 //= Act 5 has only seven, so its rift always opens onto all of them.
 //============================================================
 
-// Memory Rift#a<act>: the rift in an act's camp. Its exits in rift_maps.txt land next to it. Act 1's has no portal:
-// the Old Delver (instances.txt) opens it at OnTalk, and its exits land beside him.
+// Memory Rift#a<act>: the rift in an act's camp. It has no portal of its own: the camp's instance guide (instances.txt,
+// #92) opens it at OnTalk, and its exits in rift_maps.txt land beside the guide.
 -	script	Memory Rift	-1,{
 OnTalk:
 	.@act = atoi(charat(strnpcinfo(2), 1));
@@ -56,7 +56,7 @@ OnInit:
 	end;
 }
 -	duplicate(Memory Rift)	Memory Rift#a1	-1
-a2_camp,349,209,4	duplicate(Memory Rift)	Memory Rift#a2	4_PURPLE_WARP
-a3_camp,166,96,4	duplicate(Memory Rift)	Memory Rift#a3	4_PURPLE_WARP
-a4_camp,213,193,4	duplicate(Memory Rift)	Memory Rift#a4	4_PURPLE_WARP
-a5_camp,113,156,4	duplicate(Memory Rift)	Memory Rift#a5	4_PURPLE_WARP
+-	duplicate(Memory Rift)	Memory Rift#a2	-1
+-	duplicate(Memory Rift)	Memory Rift#a3	-1
+-	duplicate(Memory Rift)	Memory Rift#a4	-1
+-	duplicate(Memory Rift)	Memory Rift#a5	-1

@@ -366,7 +366,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
   Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
-  Each camp has one, reached in Act 1 through the Old Delver, that opens onto copies of the official maps whose levels
+  Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps whose levels
   fit the act, kept apart from the rest of the world: 140 in Act 1, 81 in Act 2, 44 in Act 3, 19 in Act 4 and 7 in Act
   5. Each copy has its official spawns exactly, MVPs included, so the album's sets and the fusion cards stay
   collectible. A rift opens onto ten of its act's maps a week, a new ten every Monday, and works through them all (Act 5
@@ -463,9 +463,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Rotwood Depths under the Rotwood Den (Act 1), the Sphinx Vaults under a buried sphinx (Act 2), the Coral Depths
   under the reefs (Act 3), the Gallows Jail under Lanternhold's gallows (Act 4) and the Hoard Hollow, a dragon's cave
   (Act 5). On every map the ward, relics, braziers and boss are all a short walk from the entrance.
-  Each one's entrance NPC stands beside the camp's Memory Rift; in Act 1 that's the Old Delver, who also
-  opens the rift. Each run draws one of four objectives: hold the act's ward against four waves, carry five
-  guarded relics back to the entrance, light four braziers in a given order, or kill the act's boss (the Rootmother,
+  Each one's entrance NPC stands in the act's camp and also opens the camp's Memory Rift. Each run draws one of four
+  objectives: hold the act's ward against four waves, carry five guarded relics back to the entrance, light four
+  braziers in a given order, or kill the act's boss (the Rootmother,
   Tomb Lord, Reef Horror, Head Jailer or Hoardmother, one per act). While a run is on, the mini-map marks the ward,
   the relics still to dig, the next brazier to light or the boss's lair (talking to the guide sends the marks again
   after a relog). Monster counts and the boss's HP grow with the party, and a wave comes at the ward a pack at a time

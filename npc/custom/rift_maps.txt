@@ -4068,8 +4068,8 @@ a2_rift080,102,85,1,1	boss_monster	Amon Ra	1511,1,3600000,600000,0
 
 // a3_rift000: lou_dun03
 a3_rift000	mapflag	nomemo
-a3_rift000	mapflag	nosave	a3_camp,164,94
-a3_rift000,165,35,0	warp	a3_rift000_camp	1,1,a3_camp,164,94
+a3_rift000	mapflag	nosave	a3_camp,172,94
+a3_rift000,165,35,0	warp	a3_rift000_camp	1,1,a3_camp,172,94
 a3_rift000,0,0	monster	Yao Jun	1512,25,120000,60000
 a3_rift000,0,0	monster	Zhu Po Long	1514,25,120000,60000
 a3_rift000,0,0	monster	Mao Guai	1513,15
@@ -4078,8 +4078,8 @@ a3_rift000,0,0,0,0	boss_monster	White Lady	1630,1,7000000,600000,1
 
 // a3_rift001: mag_dun01
 a3_rift001	mapflag	nomemo
-a3_rift001	mapflag	nosave	a3_camp,164,94
-a3_rift001,242,241,0	warp	a3_rift001_camp	1,1,a3_camp,164,94
+a3_rift001	mapflag	nosave	a3_camp,172,94
+a3_rift001,242,241,0	warp	a3_rift001_camp	1,1,a3_camp,172,94
 a3_rift001,0,0	monster	Blazer	1367,20
 a3_rift001,0,0	monster	Lava Golem	1366,20,600000,300000
 a3_rift001,0,0	monster	Kaho	1072,20
@@ -4088,8 +4088,8 @@ a3_rift001,0,0	monster	Grizzly	1381,10
 
 // a3_rift002: c_tower3
 a3_rift002	mapflag	nomemo
-a3_rift002	mapflag	nosave	a3_camp,164,94
-a3_rift002,42,41,0	warp	a3_rift002_camp	1,1,a3_camp,164,94
+a3_rift002	mapflag	nosave	a3_camp,172,94
+a3_rift002,42,41,0	warp	a3_rift002_camp	1,1,a3_camp,172,94
 a3_rift002,0,0	monster	Alarm	1193,80
 a3_rift002,0,0	monster	Rideword	1195,5
 a3_rift002,153,220,10,10	monster	Rideword	1195,1,126000,100000
@@ -4098,8 +4098,8 @@ a3_rift002,0,0	monster	Clock Tower Manager	1270,3
 
 // a3_rift003: gl_knt02
 a3_rift003	mapflag	nomemo
-a3_rift003	mapflag	nosave	a3_camp,164,94
-a3_rift003,10,138,0	warp	a3_rift003_camp	1,1,a3_camp,164,94
+a3_rift003	mapflag	nosave	a3_camp,172,94
+a3_rift003,10,138,0	warp	a3_rift003_camp	1,1,a3_camp,172,94
 a3_rift003,0,0	monster	Raydric	1163,50
 a3_rift003,0,0	monster	Raydric Archer	1276,20
 a3_rift003,0,0	monster	Khalitzburg	1132,30
@@ -4121,8 +4121,8 @@ a3_rift003,232,132,5,5	monster	Khalitzburg	1132,1,1800000,900000
 
 // a3_rift004: in_sphinx4
 a3_rift004	mapflag	nomemo
-a3_rift004	mapflag	nosave	a3_camp,164,94
-a3_rift004,10,224,0	warp	a3_rift004_camp	2,1,a3_camp,164,94
+a3_rift004	mapflag	nosave	a3_camp,172,94
+a3_rift004,10,224,0	warp	a3_rift004_camp	2,1,a3_camp,172,94
 a3_rift004,0,0	monster	Minorous	1149,50
 a3_rift004,0,0	monster	Anubis	1098,15
 a3_rift004,0,0	monster	Mimic	1191,4,600000,300000
@@ -4130,8 +4130,8 @@ a3_rift004,0,0	monster	Pasana	1154,20
 
 // a3_rift005: tha_t02
 a3_rift005	mapflag	nomemo
-a3_rift005	mapflag	nosave	a3_camp,164,94
-a3_rift005,149,125,0	warp	a3_rift005_camp	1,1,a3_camp,164,94
+a3_rift005	mapflag	nosave	a3_camp,172,94
+a3_rift005,149,125,0	warp	a3_rift005_camp	1,1,a3_camp,172,94
 a3_rift005,0,0	monster	Alice	1275,10
 a3_rift005,0,0	monster	Plasma	1697,20
 a3_rift005,0,0	monster	Mimic	1191,30
@@ -4143,8 +4143,8 @@ a3_rift005,0,0	monster	Baroness of Retribution	1702,4,1800000,1200000
 
 // a3_rift006: gld_dun02
 a3_rift006	mapflag	nomemo
-a3_rift006	mapflag	nosave	a3_camp,164,94
-a3_rift006,96,96,0	warp	a3_rift006_camp	1,1,a3_camp,164,94
+a3_rift006	mapflag	nosave	a3_camp,172,94
+a3_rift006,96,96,0	warp	a3_rift006_camp	1,1,a3_camp,172,94
 a3_rift006,0,0	monster	Owl Baron	1295,3
 a3_rift006,0,0	monster	Giant Spider	1304,10,240000,120000
 a3_rift006,0,0	monster	Ancient Worm	1305,5,120000,60000
@@ -4154,8 +4154,8 @@ a3_rift006,0,0,0,0	boss_monster	Doppelganger	1046,1,28800000,600000,1
 
 // a3_rift007: ra_san01
 a3_rift007	mapflag	nomemo
-a3_rift007	mapflag	nosave	a3_camp,164,94
-a3_rift007,136,15,0	warp	a3_rift007_camp	1,1,a3_camp,164,94
+a3_rift007	mapflag	nosave	a3_camp,172,94
+a3_rift007,136,15,0	warp	a3_rift007_camp	1,1,a3_camp,172,94
 a3_rift007,0,0	monster	Vanberk	1771,20,180000
 a3_rift007,0,0	monster	Isilla	1772,10
 a3_rift007,61,141,58,98	monster	Vanberk	1771,20,300000
@@ -4181,8 +4181,8 @@ a3_rift007,215,65,23,23	monster	Vanberk	1771,2,420000
 
 // a3_rift008: ein_dun02
 a3_rift008	mapflag	nomemo
-a3_rift008	mapflag	nosave	a3_camp,164,94
-a3_rift008,286,292,0	warp	a3_rift008_camp	1,1,a3_camp,164,94
+a3_rift008	mapflag	nosave	a3_camp,172,94
+a3_rift008,286,292,0	warp	a3_rift008_camp	1,1,a3_camp,172,94
 a3_rift008,216,210,0	warp	a3_rift008_w0	1,1,a3_rift008,208,228
 a3_rift008,228,109,0	warp	a3_rift008_w1	1,1,a3_rift008,191,130
 a3_rift008,210,225,0	warp	a3_rift008_w2	1,1,a3_rift008,216,207
@@ -4199,15 +4199,15 @@ a3_rift008,0,0,0,0	boss_monster	RSX-0806	1623,1,7500000,600000,0
 
 // a3_rift009: gl_dun01
 a3_rift009	mapflag	nomemo
-a3_rift009	mapflag	nosave	a3_camp,164,94
-a3_rift009,225,18,0	warp	a3_rift009_camp	1,1,a3_camp,164,94
+a3_rift009	mapflag	nosave	a3_camp,172,94
+a3_rift009,225,18,0	warp	a3_rift009_camp	1,1,a3_camp,172,94
 a3_rift009,0,0	monster	Arclouze	1194,50
 a3_rift009,0,0	monster	Sting	1207,40
 
 // a3_rift010: nif_fild02
 a3_rift010	mapflag	nomemo
-a3_rift010	mapflag	nosave	a3_camp,164,94
-a3_rift010,21,312,0	warp	a3_rift010_camp	1,1,a3_camp,164,94
+a3_rift010	mapflag	nosave	a3_camp,172,94
+a3_rift010,21,312,0	warp	a3_rift010_camp	1,1,a3_camp,172,94
 a3_rift010,366,236,15,15	monster	Lude	1509,10,360000,150000
 a3_rift010,356,139,10,10	monster	Bloody Murderer	1507,1,1200000,600000
 a3_rift010,144,232,10,10	monster	Bloody Murderer	1507,1,1200000,600000
@@ -4226,8 +4226,8 @@ a3_rift010,0,0	monster	Gibbet	1503,10
 
 // a3_rift011: ra_san02
 a3_rift011	mapflag	nomemo
-a3_rift011	mapflag	nosave	a3_camp,164,94
-a3_rift011,289,149,0	warp	a3_rift011_camp	1,1,a3_camp,164,94
+a3_rift011	mapflag	nosave	a3_camp,172,94
+a3_rift011,289,149,0	warp	a3_rift011_camp	1,1,a3_camp,172,94
 a3_rift011,0,0	monster	Isilla	1772,35
 a3_rift011,100,150,92,140	monster	Isilla	1772,25
 a3_rift011,240,147,50,145	monster	Isilla	1772,25
@@ -4241,8 +4241,8 @@ a3_rift011,0,0	monster	Seeker	1774,2
 
 // a3_rift012: tha_t04
 a3_rift012	mapflag	nomemo
-a3_rift012	mapflag	nosave	a3_camp,164,94
-a3_rift012,60,137,0	warp	a3_rift012_camp	1,1,a3_camp,164,94
+a3_rift012	mapflag	nosave	a3_camp,172,94
+a3_rift012,60,137,0	warp	a3_rift012_camp	1,1,a3_camp,172,94
 a3_rift012,0,0	monster	Plasma	1694,20
 a3_rift012,0,0	monster	Rideword	1195,20
 a3_rift012,0,0	monster	Death Word	1698,20
@@ -4255,8 +4255,8 @@ a3_rift012,0,0	monster	Dame of Sentinel	1700,4,1800000,1200000
 
 // a3_rift013: abyss_01
 a3_rift013	mapflag	nomemo
-a3_rift013	mapflag	nosave	a3_camp,164,94
-a3_rift013,25,24,0	warp	a3_rift013_camp	1,1,a3_camp,164,94
+a3_rift013	mapflag	nosave	a3_camp,172,94
+a3_rift013,25,24,0	warp	a3_rift013_camp	1,1,a3_camp,172,94
 a3_rift013,0,0	monster	Mimic	1191,10,600000
 a3_rift013,0,0	monster	Ancient Mimic	1699,10,600000
 a3_rift013,152,205,130,70	monster	Ferus	1714,10
@@ -4279,8 +4279,8 @@ a3_rift013,150,160,50,50	monster	Dragon Egg	1721,5,1800000,600000
 
 // a3_rift014: c_tower4
 a3_rift014	mapflag	nomemo
-a3_rift014	mapflag	nosave	a3_camp,164,94
-a3_rift014,96,108,0	warp	a3_rift014_camp	1,1,a3_camp,164,94
+a3_rift014	mapflag	nosave	a3_camp,172,94
+a3_rift014,96,108,0	warp	a3_rift014_camp	1,1,a3_camp,172,94
 a3_rift014,68,46,0	warp	a3_rift014_w0	1,1,a3_rift014,73,154
 a3_rift014,79,49,0	warp	a3_rift014_w1	2,2,a3_rift014,204,60
 a3_rift014,133,202,0	warp	a3_rift014_w2	1,1,a3_rift014,140,149
@@ -4342,8 +4342,8 @@ a3_rift014,42,41	monster	Executioner	1205,1,7200000,3600000
 
 // a3_rift015: gl_cas02
 a3_rift015	mapflag	nomemo
-a3_rift015	mapflag	nosave	a3_camp,164,94
-a3_rift015,104,15,0	warp	a3_rift015_camp	1,1,a3_camp,164,94
+a3_rift015	mapflag	nosave	a3_camp,172,94
+a3_rift015,104,15,0	warp	a3_rift015_camp	1,1,a3_camp,172,94
 a3_rift015,0,0	monster	Wanderer	1208,40
 a3_rift015,0,0	monster	Raydric	1163,30
 a3_rift015,0,0	monster	Rideword	1195,10
@@ -4379,8 +4379,8 @@ a3_rift015,190,38,1,1	monster	Raydric Archer	1276,1,360000,180000
 
 // a3_rift016: lhz_dun02
 a3_rift016	mapflag	nomemo
-a3_rift016	mapflag	nosave	a3_camp,164,94
-a3_rift016,282,161,0	warp	a3_rift016_camp	1,1,a3_camp,164,94
+a3_rift016	mapflag	nosave	a3_camp,172,94
+a3_rift016,282,161,0	warp	a3_rift016_camp	1,1,a3_camp,172,94
 a3_rift016,0,0	monster	Egnigem Cenia	1652,26
 a3_rift016,0,0	monster	Wickebine Tres	1653,26
 a3_rift016,0,0	monster	Armeyer Dinze	1654,26
@@ -4412,8 +4412,8 @@ a3_rift016,0,0,0,0	boss_monster	Egnigem Cenia	1658,1,7200000,600000,1
 
 // a3_rift017: nameless_n
 a3_rift017	mapflag	nomemo
-a3_rift017	mapflag	nosave	a3_camp,164,94
-a3_rift017,157,184,0	warp	a3_rift017_camp	1,1,a3_camp,164,94
+a3_rift017	mapflag	nosave	a3_camp,172,94
+a3_rift017,157,184,0	warp	a3_rift017_camp	1,1,a3_camp,172,94
 a3_rift017,93,211,51,62	monster	Zombie Slaughter	1864,3,15000
 a3_rift017,93,211,51,62	monster	Ragged Zombie	1865,3,15000
 a3_rift017,93,211,51,62	monster	Hell Poodle	1866,5,15000
@@ -4440,8 +4440,8 @@ a3_rift017,234,95,40,58	monster	Ghoul	1036,10,30000
 
 // a3_rift018: odin_tem02
 a3_rift018	mapflag	nomemo
-a3_rift018	mapflag	nosave	a3_camp,164,94
-a3_rift018,21,180,0	warp	a3_rift018_camp	1,1,a3_camp,164,94
+a3_rift018	mapflag	nosave	a3_camp,172,94
+a3_rift018,21,180,0	warp	a3_rift018_camp	1,1,a3_camp,172,94
 a3_rift018,0,0	monster	Plasma	1693,15,900000,300000
 a3_rift018,0,0	monster	Skeggiold	1754,1,1800000
 a3_rift018,0,0	monster	Skeggiold	1755,1,1800000
@@ -4457,8 +4457,8 @@ a3_rift018,0,0	monster	Blue Plant	1079,10,1800000,900000
 
 // a3_rift019: tha_t03
 a3_rift019	mapflag	nomemo
-a3_rift019	mapflag	nosave	a3_camp,164,94
-a3_rift019,59,140,0	warp	a3_rift019_camp	1,1,a3_camp,164,94
+a3_rift019	mapflag	nosave	a3_camp,172,94
+a3_rift019,59,140,0	warp	a3_rift019_camp	1,1,a3_camp,172,94
 a3_rift019,0,0	monster	Plasma	1696,20
 a3_rift019,0,0	monster	Rideword	1195,30
 a3_rift019,0,0	monster	Death Word	1698,80
@@ -4469,8 +4469,8 @@ a3_rift019,0,0	monster	Mistress of Shelter	1701,4,1800000,1200000
 
 // a3_rift020: ama_dun03
 a3_rift020	mapflag	nomemo
-a3_rift020	mapflag	nosave	a3_camp,164,94
-a3_rift020,120,9,0	warp	a3_rift020_camp	1,1,a3_camp,164,94
+a3_rift020	mapflag	nosave	a3_camp,172,94
+a3_rift020,120,9,0	warp	a3_rift020_camp	1,1,a3_camp,172,94
 a3_rift020,0,0	monster	Shinobi	1401,35,600000,300000
 a3_rift020,0,0	monster	Firelock Soldier	1403,25
 a3_rift020,0,0	monster	Miyabi Doll	1404,1
@@ -4483,15 +4483,15 @@ a3_rift020,0,0	monster	Tengu	1405,15,5440000,3600000
 
 // a3_rift021: gl_dun02
 a3_rift021	mapflag	nomemo
-a3_rift021	mapflag	nosave	a3_camp,164,94
-a3_rift021,224,277,0	warp	a3_rift021_camp	1,1,a3_camp,164,94
+a3_rift021	mapflag	nosave	a3_camp,172,94
+a3_rift021,224,277,0	warp	a3_rift021_camp	1,1,a3_camp,172,94
 a3_rift021,0,0	monster	Majoruros	1310,45
 a3_rift021,0,0	monster	Gargoyle	1253,15
 
 // a3_rift022: gld_dun03
 a3_rift022	mapflag	nomemo
-a3_rift022	mapflag	nosave	a3_camp,164,94
-a3_rift022,153,157,0	warp	a3_rift022_camp	1,1,a3_camp,164,94
+a3_rift022	mapflag	nosave	a3_camp,172,94
+a3_rift022,153,157,0	warp	a3_rift022_camp	1,1,a3_camp,172,94
 a3_rift022,0,0	monster	Maya Purple	1289,3,1200000,600000
 a3_rift022,0,0	monster	Caterpillar	1300,20
 a3_rift022,0,0	monster	Gullinbursti	1311,10
@@ -4501,8 +4501,8 @@ a3_rift022,0,0,0,0	boss_monster	Maya	1147,1,28800000,600000,1
 
 // a3_rift023: ra_san03
 a3_rift023	mapflag	nomemo
-a3_rift023	mapflag	nosave	a3_camp,164,94
-a3_rift023,85,15,0	warp	a3_rift023_camp	1,1,a3_camp,164,94
+a3_rift023	mapflag	nosave	a3_camp,172,94
+a3_rift023,85,15,0	warp	a3_rift023_camp	1,1,a3_camp,172,94
 a3_rift023,0,0	monster	Beholder	1633,5
 a3_rift023,0,0	monster	Gremlin	1632,5
 a3_rift023,148,221,145,71	monster	Seeker	1774,40
@@ -4511,8 +4511,8 @@ a3_rift023,148,79,146,71	monster	Hodremlin	1773,40
 
 // a3_rift024: beach_dun
 a3_rift024	mapflag	nomemo
-a3_rift024	mapflag	nosave	a3_camp,164,94
-a3_rift024,276,67,0	warp	a3_rift024_camp	1,1,a3_camp,164,94
+a3_rift024	mapflag	nosave	a3_camp,172,94
+a3_rift024,276,67,0	warp	a3_rift024_camp	1,1,a3_camp,172,94
 a3_rift024,0,0	monster	Medusa	1148,60
 a3_rift024,0,0	monster	Merman	1264,3,10000,5000
 a3_rift024,0,0	monster	Nereid	1255,20
@@ -4521,8 +4521,8 @@ a3_rift024,0,0,0,0	boss_monster	Tao Gunka	1583,1,18000000,600000,0
 
 // a3_rift025: gld_dun01
 a3_rift025	mapflag	nomemo
-a3_rift025	mapflag	nosave	a3_camp,164,94
-a3_rift025,116,120,0	warp	a3_rift025_camp	1,1,a3_camp,164,94
+a3_rift025	mapflag	nosave	a3_camp,172,94
+a3_rift025,116,120,0	warp	a3_rift025_camp	1,1,a3_camp,172,94
 a3_rift025,0,0	monster	Skeleton General	1290,10
 a3_rift025,0,0	monster	Am Mut	1301,20
 a3_rift025,0,0	monster	Cat o' Nine Tails	1307,3,1200000,0,0
@@ -4532,8 +4532,8 @@ a3_rift025,0,0	monster	Vagabond Wolf	1092,1,14400000,7200000
 
 // a3_rift026: tha_t06
 a3_rift026	mapflag	nomemo
-a3_rift026	mapflag	nosave	a3_camp,164,94
-a3_rift026,202,8,0	warp	a3_rift026_camp	1,1,a3_camp,164,94
+a3_rift026	mapflag	nosave	a3_camp,172,94
+a3_rift026,202,8,0	warp	a3_rift026_camp	1,1,a3_camp,172,94
 a3_rift026,61,179,55,55	monster	Elder	1377,5
 a3_rift026,61,179,55,55	monster	Plasma	1697,10
 a3_rift026,61,179,55,55	monster	Death Word	1698,10
@@ -4562,8 +4562,8 @@ a3_rift026,0,0	monster	Maero of Thanatos	1706,2,1800000,1200000
 
 // a3_rift027: tur_dun02
 a3_rift027	mapflag	nomemo
-a3_rift027	mapflag	nosave	a3_camp,164,94
-a3_rift027,148,268,0	warp	a3_rift027_camp	1,1,a3_camp,164,94
+a3_rift027	mapflag	nosave	a3_camp,172,94
+a3_rift027,148,268,0	warp	a3_rift027_camp	1,1,a3_camp,172,94
 a3_rift027,0,0	monster	Permeter	1314,40
 a3_rift027,0,0	monster	Solider	1316,40
 a3_rift027,0,0	monster	Freezer	1319,20
@@ -4571,8 +4571,8 @@ a3_rift027,0,0	monster	Pest	1256,15
 
 // a3_rift028: kh_dun01
 a3_rift028	mapflag	nomemo
-a3_rift028	mapflag	nosave	a3_camp,164,94
-a3_rift028,114,114,0	warp	a3_rift028_camp	1,1,a3_camp,164,94
+a3_rift028	mapflag	nosave	a3_camp,172,94
+a3_rift028,114,114,0	warp	a3_rift028_camp	1,1,a3_camp,172,94
 a3_rift028,232,226,0	warp	a3_rift028_w0	1,1,a3_rift028,13,12
 a3_rift028,63,7,0	warp	a3_rift028_w1	1,1,a3_rift028,227,176
 a3_rift028,232,176,0	warp	a3_rift028_w2	1,1,a3_rift028,63,12
@@ -4588,8 +4588,8 @@ a3_rift028,0,0	monster	Alicel	1735,3,600000,300000
 
 // a3_rift029: tha_t05
 a3_rift029	mapflag	nomemo
-a3_rift029	mapflag	nosave	a3_camp,164,94
-a3_rift029,59,4,0	warp	a3_rift029_camp	1,1,a3_camp,164,94
+a3_rift029	mapflag	nosave	a3_camp,172,94
+a3_rift029,59,4,0	warp	a3_rift029_camp	1,1,a3_camp,172,94
 a3_rift029,62,157,0	warp	a3_rift029_w0	1,1,a3_rift029,213,97
 a3_rift029,208,97,0	warp	a3_rift029_w1	1,1,a3_rift029,62,162
 a3_rift029,61,179,55,55	monster	Elder	1377,5
@@ -4620,8 +4620,8 @@ a3_rift029,0,0	monster	Dolor of Thanatos	1707,2,1800000,1200000
 
 // a3_rift030: mag_dun02
 a3_rift030	mapflag	nomemo
-a3_rift030	mapflag	nosave	a3_camp,164,94
-a3_rift030,47,28,0	warp	a3_rift030_camp	1,1,a3_camp,164,94
+a3_rift030	mapflag	nosave	a3_camp,172,94
+a3_rift030,47,28,0	warp	a3_rift030_camp	1,1,a3_camp,172,94
 a3_rift030,0,0	monster	Gig	1387,10
 a3_rift030,0,0	monster	Deleter	1384,25
 a3_rift030,0,0	monster	Deleter	1385,25
@@ -4642,8 +4642,8 @@ a3_rift030,197,59,50,37	monster	Diabolic	1382,5,300000,30000
 
 // a3_rift031: kh_kiehl01
 a3_rift031	mapflag	nomemo
-a3_rift031	mapflag	nosave	a3_camp,164,94
-a3_rift031,95,97,0	warp	a3_rift031_camp	1,1,a3_camp,164,94
+a3_rift031	mapflag	nosave	a3_camp,172,94
+a3_rift031,95,97,0	warp	a3_rift031_camp	1,1,a3_camp,172,94
 a3_rift031,0,0	monster	Constant	1745,10
 a3_rift031,80,22,3,3	monster	Aliot	1740,1,180000,120000
 a3_rift031,105,40,3,3	monster	Aliza	1746,1,180000,120000
@@ -4668,8 +4668,8 @@ a3_rift031,122,155,3,3	monster	Aliza	1746,1,180000,120000
 
 // a3_rift032: abbey01
 a3_rift032	mapflag	nomemo
-a3_rift032	mapflag	nosave	a3_camp,164,94
-a3_rift032,51,9,0	warp	a3_rift032_camp	1,1,a3_camp,164,94
+a3_rift032	mapflag	nosave	a3_camp,172,94
+a3_rift032,51,9,0	warp	a3_rift032_camp	1,1,a3_camp,172,94
 a3_rift032,87,122,0	warp	a3_rift032_w0	1,1,a3_rift032,13,201
 a3_rift032,13,204,0	warp	a3_rift032_w1	1,1,a3_rift032,88,118
 a3_rift032,0,0	monster	Banshee	1867,30
@@ -4721,8 +4721,8 @@ a3_rift032,260,100,35,30	monster	Ghoul	1036,4
 
 // a3_rift033: abyss_02
 a3_rift033	mapflag	nomemo
-a3_rift033	mapflag	nosave	a3_camp,164,94
-a3_rift033,277,270,0	warp	a3_rift033_camp	1,1,a3_camp,164,94
+a3_rift033	mapflag	nosave	a3_camp,172,94
+a3_rift033,277,270,0	warp	a3_rift033_camp	1,1,a3_camp,172,94
 a3_rift033,0,0	monster	Mimic	1191,10,900000
 a3_rift033,0,0	monster	Ancient Mimic	1699,10,900000
 a3_rift033,0,0	monster	Ferus	1714,50,300000
@@ -4734,8 +4734,8 @@ a3_rift033,0,0	monster	Dragon Egg	1721,10,1800000,600000
 
 // a3_rift034: gld_dun04
 a3_rift034	mapflag	nomemo
-a3_rift034	mapflag	nosave	a3_camp,164,94
-a3_rift034,134,162,0	warp	a3_rift034_camp	1,1,a3_camp,164,94
+a3_rift034	mapflag	nosave	a3_camp,172,94
+a3_rift034,134,162,0	warp	a3_rift034_camp	1,1,a3_camp,172,94
 a3_rift034,0,0	monster	Wraith Dead	1291,20
 a3_rift034,0,0	monster	Mini Demon	1292,20
 a3_rift034,0,0	monster	Zombie Master	1298,20
@@ -4745,8 +4745,8 @@ a3_rift034,0,0	monster	Ghostring	1120,1,14400000,7200000
 
 // a3_rift035: ra_san04
 a3_rift035	mapflag	nomemo
-a3_rift035	mapflag	nosave	a3_camp,164,94
-a3_rift035,203,221,0	warp	a3_rift035_camp	1,1,a3_camp,164,94
+a3_rift035	mapflag	nosave	a3_camp,172,94
+a3_rift035,203,221,0	warp	a3_rift035_camp	1,1,a3_camp,172,94
 a3_rift035,0,0	monster	Echio	1770,60
 a3_rift035,0,0	monster	Agav	1769,20
 a3_rift035,0,0	monster	Seeker	1774,10
@@ -4754,8 +4754,8 @@ a3_rift035,0,0	monster	Hodremlin	1773,10
 
 // a3_rift036: ra_san05
 a3_rift036	mapflag	nomemo
-a3_rift036	mapflag	nosave	a3_camp,164,94
-a3_rift036,278,147,0	warp	a3_rift036_camp	1,1,a3_camp,164,94
+a3_rift036	mapflag	nosave	a3_camp,172,94
+a3_rift036,278,147,0	warp	a3_rift036_camp	1,1,a3_camp,172,94
 a3_rift036,0,0	monster	Agav	1769,70
 a3_rift036,0,0	monster	Echio	1770,20
 a3_rift036,0,0	monster	Isilla	1772,10
@@ -4767,8 +4767,8 @@ a3_rift036,0,0,0,0	boss_monster	Gloom Under Night	1768,1,18000000,600000,0
 
 // a3_rift037: kh_dun02
 a3_rift037	mapflag	nomemo
-a3_rift037	mapflag	nosave	a3_camp,164,94
-a3_rift037,116,121,0	warp	a3_rift037_camp	1,1,a3_camp,164,94
+a3_rift037	mapflag	nosave	a3_camp,172,94
+a3_rift037,116,121,0	warp	a3_rift037_camp	1,1,a3_camp,172,94
 a3_rift037,0,0	monster	Aliot	1736,25
 a3_rift037,0,0	monster	Alicel	1735,30
 a3_rift037,0,0	monster	Aliza	1737,10
@@ -4778,8 +4778,8 @@ a3_rift037,0,0,0,0	boss_monster	Kiel D-01	1734,1,7200000,3600000,0
 
 // a3_rift038: tur_dun03
 a3_rift038	mapflag	nomemo
-a3_rift038	mapflag	nosave	a3_camp,164,94
-a3_rift038,132,193,0	warp	a3_rift038_camp	1,1,a3_camp,164,94
+a3_rift038	mapflag	nosave	a3_camp,172,94
+a3_rift038,132,193,0	warp	a3_rift038_camp	1,1,a3_camp,172,94
 a3_rift038,0,0	monster	Permeter	1314,15
 a3_rift038,0,0	monster	Freezer	1319,40
 a3_rift038,0,0	monster	Assaulter	1315,35
@@ -4787,8 +4787,8 @@ a3_rift038,0,0	monster	Heater	1318,10,50000
 
 // a3_rift039: tur_dun04
 a3_rift039	mapflag	nomemo
-a3_rift039	mapflag	nosave	a3_camp,164,94
-a3_rift039,100,196,0	warp	a3_rift039_camp	1,1,a3_camp,164,94
+a3_rift039	mapflag	nosave	a3_camp,172,94
+a3_rift039,100,196,0	warp	a3_rift039_camp	1,1,a3_camp,172,94
 a3_rift039,99,92,10,10	monster	Wanderer	1208,1,60000,30000
 a3_rift039,99,93,20,20	boss_monster	Turtle General	1312,1,3600000,600000,0
 a3_rift039,100,93,20,20	monster	Heater	1318,3,120000,60000
@@ -4817,8 +4817,8 @@ a3_rift039,0,0	monster	Permeter	1314,2,640000,320000
 
 // a3_rift040: abyss_03
 a3_rift040	mapflag	nomemo
-a3_rift040	mapflag	nosave	a3_camp,164,94
-a3_rift040,115,25,0	warp	a3_rift040_camp	1,1,a3_camp,164,94
+a3_rift040	mapflag	nosave	a3_camp,172,94
+a3_rift040,115,25,0	warp	a3_rift040_camp	1,1,a3_camp,172,94
 a3_rift040,0,0	monster	Mimic	1191,10,300000
 a3_rift040,0,0	monster	Ancient Mimic	1699,10,300000
 a3_rift040,0,0	monster	Acidus	1713,60,600000
@@ -4831,8 +4831,8 @@ a3_rift040,0,0,0,0	boss_monster	Detardeurus	1719,1,10800000,600000,0
 
 // a3_rift041: gefenia01
 a3_rift041	mapflag	nomemo
-a3_rift041	mapflag	nosave	a3_camp,164,94
-a3_rift041,199,269,0	warp	a3_rift041_camp	1,1,a3_camp,164,94
+a3_rift041	mapflag	nosave	a3_camp,172,94
+a3_rift041,199,269,0	warp	a3_rift041_camp	1,1,a3_camp,172,94
 a3_rift041,0,0	monster	False Angel	1371,60
 a3_rift041,0,0	monster	Succubus	1370,10
 a3_rift041,0,0	monster	Incubus	1374,10
@@ -4846,8 +4846,8 @@ a3_rift041,0,0	monster	Ogretooth	1204,1,18000000,14400000
 
 // a3_rift042: gefenia03
 a3_rift042	mapflag	nomemo
-a3_rift042	mapflag	nosave	a3_camp,164,94
-a3_rift042,269,168,0	warp	a3_rift042_camp	1,1,a3_camp,164,94
+a3_rift042	mapflag	nosave	a3_camp,172,94
+a3_rift042,269,168,0	warp	a3_rift042_camp	1,1,a3_camp,172,94
 a3_rift042,0,0	monster	False Angel	1371,40
 a3_rift042,0,0	monster	Succubus	1370,10
 a3_rift042,0,0	monster	Incubus	1374,20
@@ -4861,8 +4861,8 @@ a3_rift042,0,0	monster	Ogretooth	1204,1,18000000,14400000
 
 // a3_rift043: gefenia04
 a3_rift043	mapflag	nomemo
-a3_rift043	mapflag	nosave	a3_camp,164,94
-a3_rift043,287,95,0	warp	a3_rift043_camp	1,1,a3_camp,164,94
+a3_rift043	mapflag	nosave	a3_camp,172,94
+a3_rift043,287,95,0	warp	a3_rift043_camp	1,1,a3_camp,172,94
 a3_rift043,0,0	monster	False Angel	1371,30
 a3_rift043,0,0	monster	Succubus	1370,10,600000,300000
 a3_rift043,0,0	monster	Incubus	1374,10,600000,300000
@@ -4876,8 +4876,8 @@ a3_rift043,0,0	monster	Ogretooth	1204,1,18000000,14400000
 
 // a4_rift000: gefenia02
 a4_rift000	mapflag	nomemo
-a4_rift000	mapflag	nosave	a4_camp,211,194
-a4_rift000,203,31,0	warp	a4_rift000_camp	1,1,a4_camp,211,194
+a4_rift000	mapflag	nosave	a4_camp,214,188
+a4_rift000,203,31,0	warp	a4_rift000_camp	1,1,a4_camp,214,188
 a4_rift000,0,0	monster	False Angel	1371,30
 a4_rift000,0,0	monster	Succubus	1370,20
 a4_rift000,0,0	monster	Incubus	1374,10
@@ -4891,8 +4891,8 @@ a4_rift000,0,0	monster	Ogretooth	1204,1,10800000,7200000
 
 // a4_rift001: arug_dun01
 a4_rift001	mapflag	nomemo
-a4_rift001	mapflag	nosave	a4_camp,211,194
-a4_rift001,199,188,0	warp	a4_rift001_camp	1,1,a4_camp,211,194
+a4_rift001	mapflag	nosave	a4_camp,214,188
+a4_rift001,199,188,0	warp	a4_rift001_camp	1,1,a4_camp,214,188
 a4_rift001,0,0	monster	Banshee Master	1974,22
 a4_rift001,0,0	monster	Necromancer	1870,18
 a4_rift001,0,0	monster	Beholder Master	1975,17
@@ -4901,8 +4901,8 @@ a4_rift001,0,0	monster	Aunoe	1796,17
 
 // a4_rift002: juperos_02
 a4_rift002	mapflag	nomemo
-a4_rift002	mapflag	nosave	a4_camp,211,194
-a4_rift002,146,146,0	warp	a4_rift002_camp	1,1,a4_camp,211,194
+a4_rift002	mapflag	nosave	a4_camp,214,188
+a4_rift002,146,146,0	warp	a4_rift002_camp	1,1,a4_camp,214,188
 a4_rift002,0,0	monster	Venatu	1679,50
 a4_rift002,0,0	monster	Venatu	1676,65
 a4_rift002,0,0	monster	Venatu	1677,65
@@ -4911,8 +4911,8 @@ a4_rift002,0,0	monster	Apocalypse	1365,70
 
 // a4_rift003: tha_t07
 a4_rift003	mapflag	nomemo
-a4_rift003	mapflag	nosave	a4_camp,211,194
-a4_rift003,26,164,0	warp	a4_rift003_camp	1,1,a4_camp,211,194
+a4_rift003	mapflag	nosave	a4_camp,214,188
+a4_rift003,26,164,0	warp	a4_rift003_camp	1,1,a4_camp,214,188
 a4_rift003,70,105,40,75	monster	Death Word	1698,10,300000,120000
 a4_rift003,70,105,40,75	monster	Ancient Mimic	1699,10,300000,120000
 a4_rift003,70,105,40,75	monster	Lady Solace	1703,7,300000,120000
@@ -4923,8 +4923,8 @@ a4_rift003,70,105,40,75	monster	Despero of Thanatos	1705,2,1800000,1200000
 
 // a4_rift004: tha_t08
 a4_rift004	mapflag	nomemo
-a4_rift004	mapflag	nosave	a4_camp,211,194
-a4_rift004,27,39,0	warp	a4_rift004_camp	1,1,a4_camp,211,194
+a4_rift004	mapflag	nosave	a4_camp,214,188
+a4_rift004,27,39,0	warp	a4_rift004_camp	1,1,a4_camp,214,188
 a4_rift004,70,105,40,80	monster	Death Word	1698,10,300000,120000
 a4_rift004,70,105,40,80	monster	Ancient Mimic	1699,10,300000,120000
 a4_rift004,70,105,40,80	monster	Lady Solace	1703,5
@@ -4935,8 +4935,8 @@ a4_rift004,70,105,40,80	monster	Odium of Thanatos	1704,2,1800000,1200000
 
 // a4_rift005: moc_fild21
 a4_rift005	mapflag	nomemo
-a4_rift005	mapflag	nosave	a4_camp,211,194
-a4_rift005,196,196,0	warp	a4_rift005_camp	1,1,a4_camp,211,194
+a4_rift005	mapflag	nosave	a4_camp,214,188
+a4_rift005,196,196,0	warp	a4_rift005_camp	1,1,a4_camp,214,188
 a4_rift005,0,0	monster	Golem	1040,61
 a4_rift005,0,0	monster	Stalactic Golem	1278,46
 a4_rift005,0,0	monster	Lava Golem	1366,46
@@ -4947,8 +4947,8 @@ a4_rift005,0,0	monster	Incarnation of Morocc	1921,34,30000,0,0
 
 // a4_rift006: tha_t09
 a4_rift006	mapflag	nomemo
-a4_rift006	mapflag	nosave	a4_camp,211,194
-a4_rift006,16,93,0	warp	a4_rift006_camp	1,1,a4_camp,211,194
+a4_rift006	mapflag	nosave	a4_camp,214,188
+a4_rift006,16,93,0	warp	a4_rift006_camp	1,1,a4_camp,214,188
 a4_rift006,50,129,35,35	monster	Plasma	1694,5
 a4_rift006,50,129,35,35	monster	Lady Solace	1703,20,600000
 a4_rift006,50,129,35,35	monster	Baroness of Retribution	1702,5,420000
@@ -4959,8 +4959,8 @@ a4_rift006,50,129,35,35	monster	Dolor of Thanatos	1712,3,1800000,1200000
 
 // a4_rift007: abbey02
 a4_rift007	mapflag	nomemo
-a4_rift007	mapflag	nosave	a4_camp,211,194
-a4_rift007,149,8,0	warp	a4_rift007_camp	1,1,a4_camp,211,194
+a4_rift007	mapflag	nosave	a4_camp,214,188
+a4_rift007,149,8,0	warp	a4_rift007_camp	1,1,a4_camp,214,188
 a4_rift007,150,66,36,64	monster	Zombie Slaughter	1864,30,60000
 a4_rift007,150,66,36,64	monster	Ragged Zombie	1865,10
 a4_rift007,150,66,36,64	monster	Flame Skull	1869,3
@@ -4993,8 +4993,8 @@ a4_rift007,232,220,46,58	monster	Necromancer	1870,1
 
 // a4_rift008: tha_t10
 a4_rift008	mapflag	nomemo
-a4_rift008	mapflag	nosave	a4_camp,211,194
-a4_rift008,151,96,0	warp	a4_rift008_camp	1,1,a4_camp,211,194
+a4_rift008	mapflag	nosave	a4_camp,214,188
+a4_rift008,151,96,0	warp	a4_rift008_camp	1,1,a4_camp,214,188
 a4_rift008,129,129,35,35	monster	Plasma	1697,5
 a4_rift008,129,129,35,35	monster	Baroness of Retribution	1702,20,600000
 a4_rift008,129,129,35,35	monster	Lady Solace	1703,5,420000
@@ -5005,8 +5005,8 @@ a4_rift008,129,129,35,35	monster	Maero of Thanatos	1711,3,1800000,1200000
 
 // a4_rift009: juperos_01
 a4_rift009	mapflag	nomemo
-a4_rift009	mapflag	nosave	a4_camp,211,194
-a4_rift009,50,250,0	warp	a4_rift009_camp	1,1,a4_camp,211,194
+a4_rift009	mapflag	nosave	a4_camp,214,188
+a4_rift009,50,250,0	warp	a4_rift009_camp	1,1,a4_camp,214,188
 a4_rift009,100,180,60,70	monster	Venatu	1679,15,300000
 a4_rift009,100,180,60,70	monster	Venatu	1676,25,300000
 a4_rift009,100,180,60,70	monster	Venatu	1677,20,300000
@@ -5023,8 +5023,8 @@ a4_rift009,232,202,25,25	monster	Dimik	1670,5,420000
 
 // a4_rift010: tha_t11
 a4_rift010	mapflag	nomemo
-a4_rift010	mapflag	nosave	a4_camp,211,194
-a4_rift010,46,13,0	warp	a4_rift010_camp	1,1,a4_camp,211,194
+a4_rift010	mapflag	nosave	a4_camp,214,188
+a4_rift010,46,13,0	warp	a4_rift010_camp	1,1,a4_camp,214,188
 a4_rift010,50,51,35,35	monster	Plasma	1695,5
 a4_rift010,50,51,35,35	monster	Mistress of Shelter	1701,20,600000
 a4_rift010,50,51,35,35	monster	Lady Solace	1703,5,420000
@@ -5035,8 +5035,8 @@ a4_rift010,50,51,35,35	monster	Despero of Thanatos	1710,3,1800000,1200000
 
 // a4_rift011: tha_t12
 a4_rift011	mapflag	nomemo
-a4_rift011	mapflag	nosave	a4_camp,211,194
-a4_rift011,111,13,0	warp	a4_rift011_camp	1,1,a4_camp,211,194
+a4_rift011	mapflag	nosave	a4_camp,214,188
+a4_rift011,111,13,0	warp	a4_rift011_camp	1,1,a4_camp,214,188
 a4_rift011,129,51,35,35	monster	Plasma	1693,5
 a4_rift011,129,51,35,35	monster	Dame of Sentinel	1700,13,600000
 a4_rift011,129,51,35,35	monster	Lady Solace	1703,5,420000
@@ -5046,8 +5046,8 @@ a4_rift011,129,51,35,35	monster	Odium of Thanatos	1709,4,1800000,1200000
 
 // a4_rift012: thor_v01
 a4_rift012	mapflag	nomemo
-a4_rift012	mapflag	nosave	a4_camp,211,194
-a4_rift012,21,224,0	warp	a4_rift012_camp	1,1,a4_camp,211,194
+a4_rift012	mapflag	nosave	a4_camp,214,188
+a4_rift012,21,224,0	warp	a4_rift012_camp	1,1,a4_camp,214,188
 a4_rift012,0,0	monster	Magmaring	1836,10
 a4_rift012,0,0	monster	Fire Imp	1837,5
 a4_rift012,0,0	monster	Fire Imp	1837,12,1800000
@@ -5067,8 +5067,8 @@ a4_rift012,0,0	monster	Byorgue	1839,1,3600000
 
 // a4_rift013: man_fild01
 a4_rift013	mapflag	nomemo
-a4_rift013	mapflag	nosave	a4_camp,211,194
-a4_rift013,103,55,0	warp	a4_rift013_camp	1,1,a4_camp,211,194
+a4_rift013	mapflag	nosave	a4_camp,214,188
+a4_rift013,103,55,0	warp	a4_rift013_camp	1,1,a4_camp,214,188
 a4_rift013,0,0	monster	Nepenthes	1988,105
 a4_rift013,0,0	monster	Hillthion	1989,10
 a4_rift013,0,0	monster	Centipede Larva	1999,30
@@ -5076,8 +5076,8 @@ a4_rift013,0,0	monster	Centipede	1987,2
 
 // a4_rift014: schg_dun01
 a4_rift014	mapflag	nomemo
-a4_rift014	mapflag	nosave	a4_camp,211,194
-a4_rift014,213,203,0	warp	a4_rift014_camp	1,1,a4_camp,211,194
+a4_rift014	mapflag	nosave	a4_camp,214,188
+a4_rift014,213,203,0	warp	a4_rift014_camp	1,1,a4_camp,214,188
 a4_rift014,0,0	monster	Hell Apocalypse	1978,20
 a4_rift014,0,0	monster	Zakudam	1979,20
 a4_rift014,0,0	monster	Heavy Metaling	1977,15
@@ -5085,8 +5085,8 @@ a4_rift014,0,0	monster	Cobalt Mineral	1976,15
 
 // a4_rift015: abbey03
 a4_rift015	mapflag	nomemo
-a4_rift015	mapflag	nosave	a4_camp,211,194
-a4_rift015,119,5,0	warp	a4_rift015_camp	1,1,a4_camp,211,194
+a4_rift015	mapflag	nosave	a4_camp,214,188
+a4_rift015,119,5,0	warp	a4_rift015_camp	1,1,a4_camp,214,188
 a4_rift015,0,0,0,0	boss_monster	Beelzebub	1873,1,43200000,600000,1
 a4_rift015,120,212,116,24	monster	Necromancer	1870,10
 a4_rift015,120,212,116,24	monster	Banshee	1867,10
@@ -5100,8 +5100,8 @@ a4_rift015,120,64,117,53	monster	Flame Skull	1869,10
 
 // a4_rift016: jupe_core
 a4_rift016	mapflag	nomemo
-a4_rift016	mapflag	nosave	a4_camp,211,194
-a4_rift016,146,147,0	warp	a4_rift016_camp	1,1,a4_camp,211,194
+a4_rift016	mapflag	nosave	a4_camp,214,188
+a4_rift016,146,147,0	warp	a4_rift016_camp	1,1,a4_camp,214,188
 a4_rift016,0,0	monster	Venatu	1676,25
 a4_rift016,0,0	monster	Venatu	1677,25
 a4_rift016,0,0	monster	Venatu	1678,25
@@ -5114,8 +5114,8 @@ a4_rift016,0,0,0,0	boss_monster	Vesper	1685,1,7200000,600000,1
 
 // a4_rift017: nyd_dun01
 a4_rift017	mapflag	nomemo
-a4_rift017	mapflag	nosave	a4_camp,211,194
-a4_rift017,255,142,0	warp	a4_rift017_camp	1,1,a4_camp,211,194
+a4_rift017	mapflag	nosave	a4_camp,214,188
+a4_rift017,255,142,0	warp	a4_rift017_camp	1,1,a4_camp,214,188
 a4_rift017,0,0	monster	Draco	2013,40
 a4_rift017,0,0	monster	Draco's Egg	2014,10
 a4_rift017,0,0	monster	Aqua Elemental	2016,20
@@ -5125,15 +5125,15 @@ a4_rift017,0,0	monster	Duneyrr	2018,2,900000
 
 // a4_rift018: spl_fild02
 a4_rift018	mapflag	nomemo
-a4_rift018	mapflag	nosave	a4_camp,211,194
-a4_rift018,103,30,0	warp	a4_rift018_camp	1,1,a4_camp,211,194
+a4_rift018	mapflag	nosave	a4_camp,214,188
+a4_rift018,103,30,0	warp	a4_rift018_camp	1,1,a4_camp,214,188
 a4_rift018,0,0	monster	Pinguicula	1995,95
 a4_rift018,0,0	monster	Luciola Vespa	1994,15
 
 // a5_rift000: lhz_dun03
 a5_rift000	mapflag	nomemo
-a5_rift000	mapflag	nosave	a5_camp,111,157
-a5_rift000,132,127,0	warp	a5_rift000_camp	1,1,a5_camp,111,157
+a5_rift000	mapflag	nosave	a5_camp,115,154
+a5_rift000,132,127,0	warp	a5_rift000_camp	1,1,a5_camp,115,154
 a5_rift000,140,235,116,30	monster	Seyren Windsor	1634,4,180000,120000
 a5_rift000,140,235,116,30	monster	Eremes Guile	1635,4,180000,120000
 a5_rift000,140,235,116,30	monster	Howard Alt-Eisen	1636,4,180000,120000
@@ -5245,8 +5245,8 @@ a5_rift000,138,138,36,34	monster	High Wizard Kathryne	1645,1,2580000,2460000
 
 // a5_rift001: thor_v03
 a5_rift001	mapflag	nomemo
-a5_rift001	mapflag	nosave	a5_camp,111,157
-a5_rift001,30,262,0	warp	a5_rift001_camp	1,1,a5_camp,111,157
+a5_rift001	mapflag	nosave	a5_camp,115,154
+a5_rift001,30,262,0	warp	a5_rift001_camp	1,1,a5_camp,115,154
 a5_rift001,0,0	monster	Kasa	1833,16
 a5_rift001,95,220,64,55	monster	Kasa	1833,6
 a5_rift001,223,224,65,60	monster	Kasa	1833,6
@@ -5266,16 +5266,16 @@ a5_rift001,0,0,0,0	boss_monster	Ifrit	1832,1,39600000,600000,0
 
 // a5_rift002: spl_fild01
 a5_rift002	mapflag	nomemo
-a5_rift002	mapflag	nosave	a5_camp,111,157
-a5_rift002,289,28,0	warp	a5_rift002_camp	1,1,a5_camp,111,157
+a5_rift002	mapflag	nosave	a5_camp,115,154
+a5_rift002,289,28,0	warp	a5_rift002_camp	1,1,a5_camp,115,154
 a5_rift002,0,0	monster	Pinguicula	1995,50
 a5_rift002,0,0	monster	Naga	1993,35
 a5_rift002,0,0	monster	Cornus	1992,25
 
 // a5_rift003: moc_fild22
 a5_rift003	mapflag	nomemo
-a5_rift003	mapflag	nosave	a5_camp,111,157
-a5_rift003,217,218,0	warp	a5_rift003_camp	1,1,a5_camp,111,157
+a5_rift003	mapflag	nosave	a5_camp,115,154
+a5_rift003,217,218,0	warp	a5_rift003_camp	1,1,a5_camp,115,154
 a5_rift003,0,0	monster	Incarnation of Morocc	1918,60,30000,0,0
 a5_rift003,0,0	monster	Incarnation of Morocc	1919,60,30000,0,0
 a5_rift003,0,0	monster	Incarnation of Morocc	1920,60,30000,0,0
@@ -5284,16 +5284,16 @@ a5_rift003,0,0	boss_monster	Wounded Morocc	1917,1,43200000,3600000
 
 // a5_rift004: man_fild02
 a5_rift004	mapflag	nomemo
-a5_rift004	mapflag	nosave	a5_camp,111,157
-a5_rift004,32,261,0	warp	a5_rift004_camp	1,1,a5_camp,111,157
+a5_rift004	mapflag	nosave	a5_camp,115,154
+a5_rift004,32,261,0	warp	a5_rift004_camp	1,1,a5_camp,115,154
 a5_rift004,0,0	monster	Bradium Golem	2024,50
 a5_rift004,0,0	monster	Centipede	1987,35
 a5_rift004,0,0	monster	Tatacho	1986,25
 
 // a5_rift005: man_fild03
 a5_rift005	mapflag	nomemo
-a5_rift005	mapflag	nosave	a5_camp,111,157
-a5_rift005,84,369,0	warp	a5_rift005_camp	1,1,a5_camp,111,157
+a5_rift005	mapflag	nosave	a5_camp,115,154
+a5_rift005,84,369,0	warp	a5_rift005_camp	1,1,a5_camp,115,154
 a5_rift005,0,0	monster	Hillthion	1989,25
 a5_rift005,0,0	monster	Tatacho	1986,25
 a5_rift005,0,0	monster	Centipede	1987,25
@@ -5301,8 +5301,8 @@ a5_rift005,0,0	monster	Hardrock Mammoth	1990,1,14400000
 
 // a5_rift006: spl_fild03
 a5_rift006	mapflag	nomemo
-a5_rift006	mapflag	nosave	a5_camp,111,157
-a5_rift006,306,379,0	warp	a5_rift006_camp	1,1,a5_camp,111,157
+a5_rift006	mapflag	nosave	a5_camp,115,154
+a5_rift006,306,379,0	warp	a5_rift006_camp	1,1,a5_camp,115,154
 a5_rift006,0,0	monster	Luciola Vespa	1994,35
 a5_rift006,0,0	monster	Cornus	1992,25
 a5_rift006,0,0	monster	Naga	1993,20

@@ -4,13 +4,14 @@
 //= - Act 1, the Rotwood Depths: flooded caverns under the Rotwood Den (a copy of bra_dun01), entered from the Old
 //=   Delver in Hunter's Rest and run by Delver Rook.
 //= - Act 2, the Sphinx Vaults: grave vaults under a buried sphinx (a copy of 2@cata), entered from the Tomb Digger
-//=   beside Dunewatch's Memory Rift and run by Excavator Hadi.
-//= - Act 3, the Coral Depths: a sea cave under the reefs (a copy of mal_dun01), entered from the Pearl Diver beside
-//=   Vinehaven's Memory Rift and run by Diver Maren.
-//= - Act 4, the Gallows Jail: the prison under Lanternhold's gallows (a copy of gl_in01), entered from the Turnkey
-//=   beside Lanternhold's Memory Rift and run by Warden Vess.
+//=   in Dunewatch and run by Excavator Hadi.
+//= - Act 3, the Coral Depths: a sea cave under the reefs (a copy of mal_dun01), entered from the Pearl Diver in
+//=   Vinehaven and run by Diver Maren.
+//= - Act 4, the Gallows Jail: the prison under Lanternhold's gallows (a copy of gl_in01), entered from the Turnkey in
+//=   Lanternhold and run by Warden Vess.
 //= - Act 5, the Hoard Hollow: a dragon's cave under the heights (a copy of lasa_dun01), entered from the Wyrm Hunter
-//=   beside Skyreach's Memory Rift and run by Huntress Sigrun.
+//=   in Skyreach and run by Huntress Sigrun.
+//= Each camp's guide also opens the act's Memory Rift (rifts.txt, #92), so the camp has one place for both.
 //= The acts share this file's code, the run framework that the endgame's modes are to use too (ENDGAME.md, section 7):
 //= - A run is defined by instance variables set when its instance starts: its map, monsters, boss, places, dialog,
 //=   reward tier ('Tier), daily bonus key ('Daily$) and the cell it sends players back to. F_DeepSetup sets each act's.
@@ -907,20 +908,29 @@ OnInstanceInit:
 	end;
 }
 
-//===== Act 1: the Rotwood Depths ============================
-a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
-	mes "[Old Delver]";
-	mes "I can take you down into the caverns under the Rotwood Den, or open the Memory Rift for you.";
+// F_GuideMenu <act>, "<guide>", "<offer>", "<option>": a camp guide's first menu, between its act's instance and the
+// act's Memory Rift. It returns when the player picks the instance; the rift and "Not now" end the conversation.
+function	script	F_GuideMenu	{
+	mes "[" + getarg(1) + "]";
+	mes getarg(2);
 	next;
-	switch (select("Go down to the Rotwood Depths:Step into the Memory Rift:Not now")) {
+	switch (select(getarg(3) + ":Step into the Memory Rift:Not now")) {
+	case 1:
+		return;
 	case 2:
 		close2;
 		// doevent runs once this script ends.
-		doevent "Memory Rift#a1::OnTalk";
+		doevent "Memory Rift#a" + getarg(0) + "::OnTalk";
 		end;
-	case 3:
-		close;
 	}
+	close;
+}
+
+//===== Act 1: the Rotwood Depths ============================
+a1_camp,46,128,6	script	Old Delver	4_M_DWARF,{
+	callfunc "F_GuideMenu", 1, "Old Delver",
+		"I can take you down into the caverns under the Rotwood Den, or open the Memory Rift for you.",
+		"Go down to the Rotwood Depths";
 	mes "[Old Delver]";
 	if (callfunc("F_Power", 0) < 300) {
 		mes "There are caverns under the Rotwood Den, half drowned and crawling. Come back at power 300, and I'll " +
@@ -960,6 +970,9 @@ a1_deep,117,125,4	duplicate(DeepChest)	Depths Chest#1	4_TREASURE_BOX
 
 //===== Act 2: the Sphinx Vaults =============================
 a2_camp,344,207,4	script	Tomb Digger	4_M_MOCASS1,{
+	callfunc "F_GuideMenu", 2, "Tomb Digger",
+		"I can show you the way down to the Sphinx Vaults, or open the Memory Rift for you.",
+		"Go down to the Sphinx Vaults";
 	mes "[Tomb Digger]";
 	if (callfunc("F_Power", 0) < 700) {
 		mes "Under the dunes there's a buried sphinx, and its vaults are full of the dead. Come back at power 700, " +
@@ -998,6 +1011,9 @@ a2_deep,107,77,4	duplicate(DeepChest)	Vault Chest#2	4_TREASURE_BOX
 
 //===== Act 3: the Coral Depths ==============================
 a3_camp,172,96,4	script	Pearl Diver	4_F_UMWOMAN,{
+	callfunc "F_GuideMenu", 3, "Pearl Diver",
+		"I can take you down to the Coral Depths, or open the Memory Rift for you.",
+		"Dive to the Coral Depths";
 	mes "[Pearl Diver]";
 	if (callfunc("F_Power", 0) < 1150) {
 		mes "Under the reefs there's a sea cave full of drowned things. Come back at power 1150, and I'll take you " +
@@ -1036,6 +1052,8 @@ a3_deep,140,161,4	duplicate(DeepChest)	Coral Chest#3	4_TREASURE_BOX
 
 //===== Act 4: the Gallows Jail ==============================
 a4_camp,216,190,3	script	Turnkey	4_M_NFDEADMAN2,{
+	callfunc "F_GuideMenu", 4, "Turnkey", "I can unlock the Gallows Jail for you, or open the Memory Rift.",
+		"Go down to the Gallows Jail";
 	mes "[Turnkey]";
 	if (callfunc("F_Power", 0) < 1450) {
 		mes "Under the gallows there's a jail that never emptied. Come back at power 1450, and I'll unlock it for you.";
@@ -1074,6 +1092,8 @@ a4_deep,144,141,4	duplicate(DeepChest)	Jail Chest#4	4_TREASURE_BOX
 
 //===== Act 5: the Hoard Hollow ==============================
 a5_camp,117,154,4	script	Wyrm Hunter	4_M_HUOLDARMY,{
+	callfunc "F_GuideMenu", 5, "Wyrm Hunter", "I can lead you into the Hoard Hollow, or open the Memory Rift for you.",
+		"Go into the Hoard Hollow";
 	mes "[Wyrm Hunter]";
 	if (callfunc("F_Power", 0) < 1750) {
 		mes "Below the heights there's a cave where a wyrm sleeps on her gold. Come back at power 1750, and I'll " +
