@@ -874,6 +874,12 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Einherjar Sorceress (chase) | Einherjar Forge | Footgear | MATK +7%; Jupitel Thunder damage +25%; INT +3 |
 | Einherjar Warlord | Einherjar Forge | Weapon | Damage against Demi-Human monsters +15%; Damage against large monsters +10%; STR +3; ATK +20; ASPD +3% |
 
+The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the act bosses' cards:
+
+| Card | Source | Slot | Bonuses |
+|---|---|---|---|
+| Dreadmare | The Nightmare guardian (Waystone Tier 5) | Garment | Immune to Sleep; Damage taken from Boss monsters -10%; Max HP +8%; 10% chance to put the attacker to Sleep when hit |
+
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
 cards and the bonus.

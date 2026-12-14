@@ -35422,4 +35422,16 @@ tbl_override = {
 		costume = false,
 		EffectID = 1186
 	},
+	[32170] = {
+		unidentifiedDisplayName = "Dreadmare Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Immune to Sleep", "Damage taken from Boss monsters -10%", "Max HP +8%", "10% chance to put the attacker to Sleep when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dreadmare Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Immune to Sleep", "Damage taken from Boss monsters -10%", "Max HP +8%", "10% chance to put the attacker to Sleep when hit", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 }

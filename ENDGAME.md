@@ -254,6 +254,12 @@ Honors will need tuning for as long as the endgame grows, so changing one should
   restoring it later brings it back.
 - **Checked by tests.** A test sums the strongest Honors that fit the slots, plus Renown's cap, and fails when the
   total passes the combat budget, as test_uniques.py does for unique tiers.
+- **Built (phase 1): the first Honor.** deploy/honors/spec.py holds the table, the slot settings and the budget;
+  deploy/honors/build.py writes npc/custom/honors_data.txt, and npc/custom/honors.txt grants Honors when their feat
+  is done (and at login, for feats done before), applies them on characters at Paragon and lists them with @honors.
+  Nightmare's Bane (damage and magic damage against Boss monsters +5%) comes from killing the Nightmare guardian.
+  Until slots are built, every earned Honor applies, and a test keeps the table within the starting three. Renown
+  and conveniences wait for more Honors.
 
 ### Why this doesn't let a new 99 skip the endgame
 
@@ -500,6 +506,14 @@ than inventing an "ultimate" boss, and it never runs out.
 - Clones.
 - SP-draining auras.
 - Optional side objectives that weaken the boss.
+
+**Built (phase 1): the Nightmare guardian.** Dreadmare (db/import/mob_db.yml, on the Nightmare Terror's sprite) is
+faced at the Star Atlas with a Tier 5 Waystone once the account has cleared Tier 5, so the Waystone's map and
+modifiers apply (F_WayGuardian in npc/custom/waystones.txt). It calls the run's monsters at 75%, raises four Nightmare
+Shards at 50% that mend it until broken (the healing crystals above), and enrages at 25%. Its chest doubles the EXP
+and always gives a Tier 5 Waystone, and each share records the kill for the account (#WayGuardian, with the classes
+that made it in #WayGuardianJob$ for the class Honors) and earns the first Honor. It drops its own card. Mythic
+chances and opening Hell come with phase 2.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.

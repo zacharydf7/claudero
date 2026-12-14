@@ -8521,6 +8521,22 @@ Body:
       bonus bStr,3;
       bonus bBaseAtk,20;
       bonus bAspdRate,3;
+  # The Nightmare guardian's card (mob_db.yml, waystones.txt).
+  - Id: 32170
+    AegisName: Dreadmare_Card
+    Name: Dreadmare Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bSubClass,Class_Boss,10;
+      bonus bMaxHPrate,8;
+      bonus2 bAddEffWhenHit,Eff_Sleep,1000;
 
   # Uniques: fixed powers on an existing base, with its stats and sprite. They use IDs 61000-61999 (crafting.txt
   # refuses that range), drop unidentified from npc/custom/loot.txt with a server announcement, and show a red pillar.

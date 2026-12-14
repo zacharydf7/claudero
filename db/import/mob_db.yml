@@ -21061,3 +21061,76 @@ Body:
         StealProtected: true
       - Item: Warlords_Claymore
         Rate: 300
+  # The Nightmare guardian (npc/custom/waystones.txt, F_WayGuardian): the boss at the end of the Waystones' Nightmare
+  # band, faced at the Star Atlas with a Tier 5 Waystone. The run raises it to the tier's level (F_WayScale). It
+  # puts its foes to sleep and makes them see things, strikes with shadow and breathes darkness (mob_skill_db.txt);
+  # the run's script calls its servants, raises the Nightmare Shards that mend it and enrages it.
+  - Id: 31424
+    AegisName: WAY_DREADMARE
+    Name: Dreadmare
+    Level: 99
+    Hp: 1200000
+    BaseExp: 400000
+    JobExp: 280000
+    MvpExp: 200000
+    Attack: 3000
+    Attack2: 4400
+    Defense: 75
+    MagicDefense: 75
+    Str: 140
+    Agi: 120
+    Vit: 130
+    Int: 120
+    Dex: 170
+    Luk: 100
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 120
+    AttackDelay: 1216
+    AttackMotion: 816
+    ClientAttackMotion: 720
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Old_Blue_Box
+        Rate: 4000
+      - Item: Old_Card_Album
+        Rate: 200
+      - Item: Dreadmare_Card
+        Rate: 1
+        StealProtected: true
+  # The Nightmare Shards that Dreadmare raises at half its HP: they don't move or fight, and mend it while they last.
+  - Id: 31425
+    AegisName: WAY_NIGHTMARE_SHARD
+    Name: Nightmare Shard
+    Level: 99
+    Hp: 40000
+    Defense: 40
+    MagicDefense: 40
+    Vit: 60
+    Size: Medium
+    Race: Formless
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 1288
+    AttackMotion: 288
+    DamageMotion: 288
+    Ai: 06

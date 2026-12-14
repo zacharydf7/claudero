@@ -1,0 +1,46 @@
+"""The Honors (ENDGAME.md, section 5): account-wide bonuses earned by endgame feats, for characters at Paragon.
+deploy/honors/build.py writes them into npc/custom/honors_data.txt; npc/custom/honors.txt grants and applies them.
+
+An account keeps the Honors it has earned by ID (#Honor[<id>]), never their bonuses, so changing an Honor here changes
+it for everyone at the next restart. Each Honor names a feat from FEATS, and an account that has already done a feat
+gets the Honor at its next login.
+
+Each Honor has:
+- id: from 1 up, never reused;
+- name, and text: its bonus as the player reads it;
+- feat: a key of FEATS;
+- script: its bonus, run in OnPCStatCalcEvent on a character at Paragon;
+- retired: True to take it out of the game while keeping its ID and every account's record of it, so setting it
+  back to False restores it. Retire an Honor this way rather than removing or renumbering it.
+"""
+from dataclasses import dataclass
+
+# How many Honors a character slots. Slots come with the second Honor's phase (ENDGAME.md, section 19); until then
+# every earned Honor applies, so there must be no more Honors than this.
+SLOTS = 3
+# The most slots a character can reach, and the power (deploy/power/build.py) the strongest Honors that fill them may
+# add: about half of a full Paragon board, which scores about 360 (deploy/test_paragon.py).
+MAX_SLOTS = 5
+BUDGET = 180
+
+# Each feat: the condition, on the attached account's variables, that says it's done, and how the player earns it.
+FEATS = {
+    'nightmare_guardian': ('#WayGuardian > 0', 'Kill the Nightmare guardian, Dreadmare, in a Tier 5 Waystone run '
+                           "(the Star Atlas offers the fight once you've cleared Tier 5)"),
+}
+
+
+@dataclass
+class Honor:
+    id: int
+    name: str
+    text: str
+    feat: str
+    script: str
+    retired: bool = False
+
+
+HONORS = [
+    Honor(1, "Nightmare's Bane", 'Damage and magic damage against Boss monsters +5%', 'nightmare_guardian',
+          'bonus2 bAddClass,Class_Boss,5; bonus2 bMagicAddClass,Class_Boss,5;'),
+]

@@ -1,0 +1,31 @@
+//===== Honor data ===========================================
+//= Written by deploy/honors/build.py from deploy/honors/spec.py; rerun it rather than editing this.
+//= $@HonorName$, $@HonorText$ and $@HonorHow$ are each Honor's name, bonus and how to earn it, by ID
+//= from 1; a retired Honor's are empty, and it has no bonus or feat.
+//============================================================
+-	script	Honor Data	-1,{
+OnInit:
+	setarray $@HonorName$[1], "Nightmare's Bane";
+	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%";
+	setarray $@HonorHow$[1], "Kill the Nightmare guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)";
+	end;
+}
+
+// F_HonorBonus <honor>: gives the attached character the Honor's bonus (OnPCStatCalcEvent).
+function	script	F_HonorBonus	{
+	switch (getarg(0)) {
+	case 1:	// Nightmare's Bane
+		bonus2 bAddClass,Class_Boss,5;
+		bonus2 bMagicAddClass,Class_Boss,5;
+		break;
+	}
+	return;
+}
+
+// callfunc("F_HonorFeat", <honor>): whether the attached account has done the Honor's feat.
+function	script	F_HonorFeat	{
+	switch (getarg(0)) {
+	case 1: return #WayGuardian > 0;
+	}
+	return false;
+}

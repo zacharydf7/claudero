@@ -1145,6 +1145,10 @@ in depth; a few starting points:
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare
   shards). The Star Atlas can save the charges for harder runs.
+- The Nightmare guardian and Honors (npc/custom/waystones.txt and honors.txt, ENDGAME.md sections 5 and 8): once an
+  account has cleared Tier 5, a Tier 5 Waystone can call Dreadmare, a guardian that calls monsters, raises Nightmare
+  Shards that mend it and enrages. Killing it is recorded for the account and earns the first Honor, Nightmare's Bane,
+  an account-wide bonus for characters at Paragon; @honors lists the Honors.
 - Collections (npc/custom/collections.txt): an account-wide log of the uniques, set items and monster cards found,
   each logged the first time a character carries or wears it. Each new entry pays Marks (10 for a unique or set item,
   3 for a card, 50 more for a set's last piece), and the log gives every character on the account All stats +1 for
