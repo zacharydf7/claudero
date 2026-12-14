@@ -288,7 +288,7 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
   const need = paragonNeed(data, level + 1);
   const percent = Math.floor(into * 100 / need);
   const perPath = data.nodes.length / data.paths.length;
-  const cost = resetCost(c, nowSeconds);
+  const cost = data.fees ? resetCost(c, nowSeconds) : 0;
   const shown = requests.slice(0, REQUESTS_SHOWN);
   return html`<section class="pchar" id="c${c.charId}" data-char="${c.charId}" data-name="${c.name}"
     data-online="${c.online ? 1 : 0}" data-level="${level}" data-free="${free}" data-waiting="${waiting ? 1 : 0}">
@@ -315,6 +315,7 @@ export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests:
             <div class="pop">
               <p>${cost
                 ? `Resetting gives back every point for ${cost} Marks. You have ${count(marks)}.`
+                : !data.fees ? "Resetting gives back every point. It's free."
                 : `Resetting gives back every point. It's free ${FREE_RESETS - c.resets} more
                   ${FREE_RESETS - c.resets === 1 ? "time" : "times"}, then it costs Marks.`}</p>
               <form class="reset" method="post" action="/paragon/${c.charId}/reset">

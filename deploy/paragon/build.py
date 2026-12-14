@@ -1,5 +1,6 @@
 """Writes portal/src/paragon.json from npc/custom/paragon.txt, for the portal's Paragon page (portal/src/paragon.ts):
-the board's paths, each node's text, step and most points, and the numbers Paragon XP comes from.
+the board's paths, each node's text, step and most points, the numbers Paragon XP comes from, and whether resets
+cost Marks.
 
 Rerun it after changing the board or the XP curve in paragon.txt, from anywhere:
 python deploy/paragon/build.py
@@ -31,6 +32,7 @@ def render():
     data = {
         'cap': number('ParagonCap'),
         'base': number('ParagonBase'),
+        'fees': number('ParagonFees'),
         'paths': paths,
         # The script's %d is the bonus and %% a percent sign (sprintf in F_ParagonValue's callers).
         'nodes': [{'text': text.replace('%%', '%'), 'step': step, 'max': top}

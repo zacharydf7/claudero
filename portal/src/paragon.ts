@@ -4,9 +4,10 @@ import { readFileSync } from "node:fs";
 export type ParagonNode = { text: string; step: number; max: number };
 /**
  * deploy/paragon/build.py writes it to paragon.json from npc/custom/paragon.txt: the level cap, the XP that level costs
- * are a share of, the five paths and their nodes, five to a path in path order.
+ * are a share of, whether resets cost Marks after the free ones (`fees`, 0 or 1), and the five paths and their nodes,
+ * five to a path in path order.
  */
-export type ParagonData = { cap: number; base: number; paths: string[]; nodes: ParagonNode[] };
+export type ParagonData = { cap: number; base: number; fees: number; paths: string[]; nodes: ParagonNode[] };
 
 export function loadParagon(): ParagonData {
   return JSON.parse(readFileSync(new URL("./paragon.json", import.meta.url), "utf8")) as ParagonData;

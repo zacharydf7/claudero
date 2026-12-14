@@ -20,7 +20,8 @@
 //= 200 points, once the board is that deep, come to about one strong Tier 4 unique; the best points come first, and
 //= the best 50 score about 150 (deploy/test_paragon.py checks both).
 //=
-//= Respec is free five times on a character, then costs Marks: 50, and 25 more for each paid respec that week.
+//= Respec is free while $@ParagonFees is 0. With it at 1, respec is free five times on a character, then costs Marks:
+//= 50, and 25 more for each paid respec that week.
 //============================================================
 
 -	script	Paragon	-1,{
@@ -30,6 +31,9 @@ OnInit:
 	bindatcmd "paragon", strnpcinfo(3) + "::OnCommand";
 	bindatcmd "setparagon", strnpcinfo(3) + "::OnSetParagon";
 	$@ParagonCap = 50;
+	// 0 makes every reset free while the owners test the board, and those resets don't count toward the five free
+	// ones; 1 charges Marks after a character's fifth reset.
+	$@ParagonFees = 0;
 	// Base EXP from 98 to 99 on a transcendent class (db/pre-re/job_exp.yml).
 	$@ParagonBase = 343210000;
 	$@ParagonLegacy = 1000;
@@ -301,7 +305,8 @@ function	script	F_ParagonPath	{
 	}
 }
 
-// F_ParagonRespec: gives back every point, free the first five times, then for Marks. The points and the price are
+// F_ParagonRespec: gives back every point, free the first five times (or always, while $@ParagonFees is 0), then for
+// Marks. The points and the price are
 // checked again once the player confirms, since the portal can change them while this menu is open (webrequests.txt).
 function	script	F_ParagonRespec	{
 	mes "[Paragon]";
@@ -313,6 +318,8 @@ function	script	F_ParagonRespec	{
 	.@cost = callfunc("F_ParagonRespecCost");
 	if (.@cost)
 		mes "Resetting your points costs " + .@cost + " Marks (you have " + #CASHPOINTS + ").";
+	else if (!$@ParagonFees)
+		mes "Resetting your points is free.";
 	else
 		mes "Resetting your points is free " + (5 - ParagonResets) + " more time" + (ParagonResets == 4 ? "" : "s")
 			+ ", then it costs Marks.";
@@ -348,6 +355,8 @@ function	script	F_ParagonSpent	{
 // F_ParagonRespecCost: what resetting the attached character's points costs in Marks now. A new week starts the
 // count of paid resets over.
 function	script	F_ParagonRespecCost	{
+	if (!$@ParagonFees)
+		return 0;
 	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_HallWeekly: 1 January 1970 was a Thursday
 	if (ParagonWeek != .@week) {
 		ParagonWeek = .@week;
@@ -362,7 +371,8 @@ function	script	F_ParagonClear	{
 		#CASHPOINTS -= getarg(0);
 		ParagonPaid++;
 	}
-	ParagonResets++;
+	if ($@ParagonFees)
+		ParagonResets++;
 	deletearray ParagonRank;
 	recalculatestat;
 	return;

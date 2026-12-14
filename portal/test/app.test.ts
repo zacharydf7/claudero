@@ -69,7 +69,7 @@ const ADVENTURES: AdventureData = {
 
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
-  cap: 50, base: 100, paths: ["Might"],
+  cap: 50, base: 100, fees: 0, paths: ["Might"],
   nodes: [{ text: "STR +%d", step: 1, max: 1 }, { text: "ATK +%d", step: 1, max: 20 },
     { text: "Damage against every size +%d%", step: 1, max: 2 }, { text: "Critical damage +%d%", step: 1, max: 10 },
     { text: "ATK +%d%", step: 1, max: 2 }],
@@ -82,7 +82,7 @@ function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "rese
   return { charId: nextCharId++, online: false, resets: 0, paid: 0, week: 0, ...fields };
 }
 
-function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
+function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), paragon = PARAGON) {
   const store = new MemoryStore();
   store.addAccount("zach", "correct-horse");
   const probes = { count: 0 };
@@ -97,7 +97,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     hunt: HUNT,
     database: DATABASE,
     adventures: ADVENTURES,
-    paragon: PARAGON,
+    paragon,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -775,8 +775,8 @@ test("paragonSpend_ShouldRefuse_WhenFiveRequestsAreWaiting", async () => {
   assert.equal(store.requests.length, 5);
 });
 
-test("paragonReset_ShouldShowTheCostAndSendIt_WhenGivenSpentPoints", async () => {
-  const { get, post, signIn, store } = setup();
+test("paragonReset_ShouldShowTheCostAndSendIt_WhenFeesAreOn", async () => {
+  const { get, post, signIn, store } = setup(undefined, { ...PARAGON, fees: 1 });
   const you = store.accounts[0].accountId;
   const week = Math.floor((Date.now() / 1000 + 3 * 86400) / 604800);
   store.paragon = [
@@ -791,6 +791,28 @@ test("paragonReset_ShouldShowTheCostAndSendIt_WhenGivenSpentPoints", async () =>
   assert.match(body, /Resetting gives back every point for 75 Marks\. You have 60\./);
   assert.match(body, /name="cost" value="75">\s*<button type="submit" disabled>Reset Paying's points/);
   assert.match(body, /It&#39;s free 2 more\s+times, then it costs Marks\./);
+
+  assert.equal((await post("/paragon/8/reset", { cost: "0" }, cookie)).status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[8, "ParagonReset", "0"]]);
+});
+
+test("paragonReset_ShouldBeFreeAndSendIt_WhenFeesAreOff", async () => {
+  const { get, post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  const week = Math.floor((Date.now() / 1000 + 3 * 86400) / 604800);
+  // Past its free resets, with one paid this week: 75 Marks once fees are on.
+  store.paragon = [
+    atParagon({ accountId: you, name: "Paying", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [1, 1], charId: 7, resets: 5, paid: 1, week }),
+    atParagon({ accountId: you, name: "Thrifty", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [1], charId: 8, resets: 3 }),
+  ];
+  store.marks.set(you, 60);
+  const cookie = await signIn();
+  const body = await (await get("/paragon", cookie)).text();
+  assert.equal(body.match(/Resetting gives back every point\. It&#39;s free\./g)?.length, 2);
+  assert.match(body, /name="cost" value="0">\s*<button type="submit">Reset Paying's points/);
+  assert.doesNotMatch(body, /Marks\. You have|then it costs Marks/);
 
   assert.equal((await post("/paragon/8/reset", { cost: "0" }, cookie)).status, 302);
   assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[8, "ParagonReset", "0"]]);

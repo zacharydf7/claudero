@@ -1,6 +1,7 @@
 {
  "cap": 50,
  "base": 343210000,
+ "fees": 0,
  "paths": [
   "Might",
   "Sorcery",
