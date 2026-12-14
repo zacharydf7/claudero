@@ -389,8 +389,16 @@ without being expensive.
   level and HP to match. The eight modifiers are Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and
   Timed: an Elite modifier would need the engine, which rolls elites only for a map's own spawns, so Accurate (more
   HIT) took its place. Timed works with any objective, and its record waits for the portal's records. World drops are
-  1 in 40 elites and 1 in 4 MVPs. The Map Star drop bonus doesn't reach the runs yet, and shards, catalysts and Lures
-  come in a later step.
+  1 in 40 elites and 1 in 4 MVPs. The Map Star drop bonus doesn't reach the runs yet.
+- **Built (phase 1): Waystone crafting.** The Star Atlas works a Waystone from the bag, since no one can wear one and
+  the Artisan works only worn gear. Awakening Shards (two for each tier), a Growth Shard and an Ascension Shard add
+  the first, second, and third or fourth modifier; Turmoil rerolls the modifiers and Radiant their values. A catalyst
+  takes a modifier's slot and adds half as many monsters again of its race or element (the strongest regular
+  monsters of that kind with a card, from deploy/waystones.py) to the map's own, so they're about a third of each
+  pack, and to the first three waves. Corruption is final and gives the chest two more finds; it also raises the
+  tier (30%), lowers it (15%), or pushes two harmful modifiers to half again their highest roll (35%) instead of a
+  helpful and a harmful one, since the modifiers have no helpful kind. Lures wait: an item for each monster is too
+  many items, and an option can only name a monster by number.
 
 ### The Sanctum (bosses on demand)
 

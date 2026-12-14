@@ -970,3 +970,86 @@ Body:
     Option: RACE_IGNORE_MDEF_PERCENT_DRAGON
     Script: |
       end;
+  # A Waystone's catalyst (waystones.txt), on official IDs the server had no use for: 76-85 are the elements'
+  # catalysts and 147, 151, 153-156, 175 and 239-241 the races'. Their client names are in
+  # addrandomoptionnametable.lub, written by deploy/waystones.py.
+  - Id: 76
+    Option: BODY_ATTR_NOTHING
+    Script: |
+      end;
+  - Id: 77
+    Option: BODY_ATTR_WATER
+    Script: |
+      end;
+  - Id: 78
+    Option: BODY_ATTR_GROUND
+    Script: |
+      end;
+  - Id: 79
+    Option: BODY_ATTR_FIRE
+    Script: |
+      end;
+  - Id: 80
+    Option: BODY_ATTR_WIND
+    Script: |
+      end;
+  - Id: 81
+    Option: BODY_ATTR_POISON
+    Script: |
+      end;
+  - Id: 82
+    Option: BODY_ATTR_SAINT
+    Script: |
+      end;
+  - Id: 83
+    Option: BODY_ATTR_DARKNESS
+    Script: |
+      end;
+  - Id: 84
+    Option: BODY_ATTR_TELEKINESIS
+    Script: |
+      end;
+  - Id: 85
+    Option: BODY_ATTR_UNDEAD
+    Script: |
+      end;
+  - Id: 147
+    Option: CLASS_DAMAGE_NORMAL_TARGET
+    Script: |
+      end;
+  - Id: 151
+    Option: CLASS_MDAMAGE_NORMAL
+    Script: |
+      end;
+  - Id: 153
+    Option: CLASS_IGNORE_DEF_PERCENT_NORMAL
+    Script: |
+      end;
+  - Id: 154
+    Option: CLASS_IGNORE_DEF_PERCENT_BOSS
+    Script: |
+      end;
+  - Id: 155
+    Option: CLASS_IGNORE_MDEF_PERCENT_NORMAL
+    Script: |
+      end;
+  - Id: 156
+    Option: CLASS_IGNORE_MDEF_PERCENT_BOSS
+    Script: |
+      end;
+  - Id: 175
+    Option: WEAPON_ATTR_NOTHING
+    Script: |
+      end;
+  - Id: 239
+    Option: ADDEXPPERCENT_KILLRACE_HUMAN
+    Script: |
+      end;
+  - Id: 240
+    Option: ADDEXPPERCENT_KILLRACE_ANGEL
+    Script: |
+      end;
+  - Id: 241
+    Option: ADDEXPPERCENT_KILLRACE_DRAGON
+    Script: |
+      end;

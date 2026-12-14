@@ -1138,7 +1138,9 @@ in depth; a few starting points:
   tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds
   that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three times as
   often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's best clear
-  for Marks. Elites and MVPs on Act 5's maps and the later Memory Rifts drop Tier 1 to 3 Waystones.
+  for Marks. Elites and MVPs on Act 5's maps and the later Memory Rifts drop Tier 1 to 3 Waystones. The Atlas also
+  works Waystones with the shards, and with catalysts that bring monsters of a race or element with cards; a
+  Corruption Shard is final and may change the tier.
 - Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains four charges a day and banks up to 28.
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare

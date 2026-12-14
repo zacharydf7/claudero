@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
 from maps import WAYSTONES, read_cache  # noqa: E402
-from waystones import NAME_TABLE, REACH, steps_from  # noqa: E402
+from waystones import CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, bestiary, steps_from  # noqa: E402
 
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
@@ -57,6 +57,26 @@ class WaystoneMapsTest(unittest.TestCase):
         table = NAME_TABLE.read_text(encoding='utf-8', errors='replace')
         names = re.findall(r'\] = "Map: ([^"]*)"', table)
         self.assertEqual(names, [shown.split(': ', 1)[1] for _, _, shown, _ in WAYSTONES])
+
+    def test_catalysts_should_bring_monsters_of_their_race_or_element_when_called(self):
+        mobs = bestiary.monsters()
+        defaults = {'Race': 'Formless', 'Element': 'Neutral'}
+        for k, (_option, field, value, _shown) in enumerate(CATALYSTS, 1):
+            with self.subTest(catalyst=value):
+                pool = [int(n) for n in re.search(r'setarray \$@WayCatMob%d, ([\d, ]+);' % k, SCRIPT)[1].split(', ')]
+                self.assertGreaterEqual(len(pool), CATALYST_LEAST)
+                for mob in pool:
+                    self.assertEqual(mobs[mob].get(field, defaults[field]), value, mob)
+                    self.assertFalse(bestiary.is_boss(mobs[mob]), mob)
+
+    def test_catalyst_options_should_name_their_catalyst_in_the_client_when_called(self):
+        ids = [int(n) for n in re.search(r'setarray \$@WayCatOpt\[1\], ([\d, ]+);', SCRIPT)[1].split(', ')]
+        options = dict(re.findall(r'- Id: (\d+)\s+Option: (\w+)', OPTION_DB.read_text(encoding='utf-8')))
+        table = NAME_TABLE.read_text(encoding='utf-8', errors='replace')
+        for option_id, (option, field, _value, shown) in zip(ids, CATALYSTS, strict=True):
+            with self.subTest(catalyst=shown):
+                self.assertEqual(options[str(option_id)], option)
+                self.assertIn('[EnumVAR.%s[1]] = "Catalyst: %s %s"' % (option, shown, field.lower()), table)
 
 
 if __name__ == '__main__':

@@ -6,7 +6,10 @@
 //= - A Waystone ($@WayItem, one item for each tier from 1 to 5) holds its map and up to four modifiers in its random
 //=   options: option $@WayMapOpt - 1 + <map> for the map (value 1), then $@WayModOpt + <modifier> with its value. They
 //=   are armor that no job can wear, so the client shows the options, whose text is in the client's
-//=   addrandomoptionnametable.lub.
+//=   addrandomoptionnametable.lub. A catalyst takes a modifier's slot: option $@WayCatOpt[<catalyst>] (value 1). A
+//=   corrupted Waystone's map option has the value 2.
+//= - The Atlas works a Waystone from the bag with shards and catalysts, as the Artisan works gear (S_Work). A
+//=   catalyst brings monsters of its race or element that drop cards ($@WayCatMob<catalyst>) into the run.
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
 //= - A run's monsters are raised to level 98 + 4 per tier, with the ATK, MATK, HIT and FLEE of a typical monster of
@@ -69,6 +72,34 @@ function	script	F_WayModText	{
 	return sprintf(getelementofarray(getvariableofnpc(.Text$, "OptionNames"), $@WayModOpt + getarg(0)), getarg(1));
 }
 
+// callfunc("F_WayCatText", <catalyst>): the catalyst's text as the client shows it on a Waystone.
+function	script	F_WayCatText	{
+	return getelementofarray(getvariableofnpc(.Text$, "OptionNames"), $@WayCatOpt[getarg(0)]);
+}
+
+// callfunc("F_WayRead", <entry>, <modifiers>, <values>, <state>): reads the Waystone at <entry> in the attached
+// player's last getinventorylist. It fills <modifiers> and <values> with its modifiers, and <state> with its catalyst
+// (0 for none, else 1 to 20 in $@WayCatOpt's order) and whether it's corrupted, and returns how many modifiers it has.
+function	script	F_WayRead	{
+	.@e = getarg(0);
+	set getelementofarray(getarg(3), 0), 0;
+	set getelementofarray(getarg(3), 1), @inventorylist_option_value1[.@e] == 2;
+	.@n = 0;
+	for (.@s = 2; .@s <= 5; .@s++) {
+		.@opt = getd("@inventorylist_option_id" + .@s + "[" + .@e + "]");
+		if (.@opt >= $@WayModOpt && .@opt < $@WayModOpt + getarraysize($@WayModLow)) {
+			set getelementofarray(getarg(1), .@n), .@opt - $@WayModOpt;
+			set getelementofarray(getarg(2), .@n), getd("@inventorylist_option_value" + .@s + "[" + .@e + "]");
+			.@n++;
+		} else if (.@opt) {
+			for (.@c = 1; .@c < getarraysize($@WayCatOpt); .@c++)
+				if ($@WayCatOpt[.@c] == .@opt)
+					set getelementofarray(getarg(3), 0), .@c;
+		}
+	}
+	return .@n;
+}
+
 // callfunc("F_WayHere"): the ID of the Waystone run the attached player is in, or 0 if they aren't in one. A run
 // opened alone stays the character's when they join a party, so both kinds are checked.
 function	script	F_WayHere	{
@@ -86,8 +117,8 @@ function	script	F_WayHere	{
 }
 
 // F_WaySetup <map>: defines a Waystone map's run in its instance variables, as F_DeepSetup does an act's. The guide
-// calls it when the instance starts, before the Atlas sets the run's tier and modifiers ('WayTier, 'WayMods, 'WayMod
-// and 'WayModVal), which F_WayStart reads when the run begins.
+// calls it when the instance starts, before the Atlas sets the run's tier, modifiers, catalyst and corruption
+// ('WayTier, 'WayMods, 'WayMod, 'WayModVal, 'WayCat and 'WayCorrupt), which F_WayStart reads when the run begins.
 function	script	F_WaySetup	{
 	callfunc "F_WayMap", getarg(0);
 	.@tag$ = "#" + (100 + getarg(0));
@@ -131,10 +162,30 @@ function	script	F_WaySetup	{
 }
 
 // F_WayStart: sets a Waystone run's level and modifiers when it begins (S_Start in DeepGuide), after the party
-// scaling: Swarming raises the monster counts ('Mult) but not the boss's HP ('BossMult). Its chest's EXP and zeny
-// grow with the tier, and its EXP by a tenth for each modifier.
+// scaling: Swarming raises the monster counts ('Mult) but not the boss's HP ('BossMult). A catalyst adds half as many
+// of its monsters again to the map's own ('Mobs), so they make up about a third of each pack, and gives them the
+// second kind of monster in the first three waves ('WaveMob). Its chest's EXP and zeny grow with the tier, and its
+// EXP by a tenth for each modifier.
 function	script	F_WayStart	{
 	'WayLevel = 98 + 4 * 'WayTier;
+	if ('WayCat) {
+		.@pool$ = "$@WayCatMob" + 'WayCat;
+		.@size = getarraysize(getd(.@pool$));
+		for (.@i = 0; .@i < .@size; .@i++)
+			.@pick[.@i] = getd(.@pool$ + "[" + .@i + "]");
+		for (.@i = 0; .@i < .@size - 1; .@i++) {
+			.@j = .@i + rand(.@size - .@i);
+			.@m = .@pick[.@i];
+			.@pick[.@i] = .@pick[.@j];
+			.@pick[.@j] = .@m;
+		}
+		.@n = getarraysize('Mobs);
+		.@add = min((.@n + 1) / 2, .@size);
+		for (.@i = 0; .@i < .@add; .@i++)
+			'Mobs[.@n + .@i] = .@pick[.@i];
+		for (.@w = 1; .@w <= 5; .@w += 2)
+			'WaveMob[.@w] = .@pick[rand(.@size)];
+	}
 	for (.@k = 0; .@k < 'WayMods; .@k++) {
 		.@v = 'WayModVal[.@k];
 		switch ('WayMod[.@k]) {
@@ -200,11 +251,16 @@ function	script	F_WayScale	{
 	return;
 }
 
-// F_WayBrief: the guide's lines on a Waystone run's tier and modifiers, and the time left for Timed's bonus.
+// F_WayBrief: the guide's lines on a Waystone run's tier, modifiers, catalyst and corruption, and the time left for
+// Timed's bonus.
 function	script	F_WayBrief	{
 	mes "^0000FFTier " + 'WayTier + "^000000: monsters at level " + (98 + 4 * 'WayTier) + ".";
 	for (.@k = 0; .@k < 'WayMods; .@k++)
 		mes "^CC3333" + callfunc("F_WayModText", 'WayMod[.@k], 'WayModVal[.@k]) + "^000000";
+	if ('WayCat)
+		mes "^0000FF" + callfunc("F_WayCatText", 'WayCat) + "^000000";
+	if ('WayCorrupt)
+		mes "^990099Corrupted:^000000 two more finds in the chest.";
 	if ('WayTimed && 'State == 1) {
 		.@left = 'WayTimed * 60 - (gettimetick(2) - 'StartTick);
 		if (.@left > 0)
@@ -296,20 +352,21 @@ S_Pack:
 }
 
 // callfunc("F_WayRoom", <multiplier>): whether the attached player has room for the most a Waystone run's chest adds
-// (F_WayChest): two Waystones and six extra finds, the finds times <multiplier> (more for a Fortune charge). Any
+// (F_WayChest): two Waystones and eight extra finds, the finds times <multiplier> (more for a Fortune charge). Any
 // other run needs no room for it.
 function	script	F_WayRoom	{
 	if (!'WayTier)
 		return true;
 	.@m = getarg(0);
-	return checkweight($@WayItem[5], 2, 60001, 30 * .@m, 60002, 6 * .@m, 60003, 6 * .@m, 60004, 6 * .@m,
-		60005, 6 * .@m, 60186, 6 * .@m);
+	return checkweight($@WayItem[5], 2, 60001, 40 * .@m, 60002, 8 * .@m, 60003, 8 * .@m, 60004, 8 * .@m,
+		60005, 8 * .@m, 60186, 8 * .@m);
 }
 
 // F_WayChest <cache>: a Waystone run's extras in each player's share of the chest (DeepChest): a find for each
-// modifier except Timed, three more for clearing within Timed's minutes (all doubled, and the Fortune cache picked,
-// when <cache> isn't 0 because the share used a charge), a Waystone back 70% of the time, another a tier higher a
-// third of the time after the boss or the Rift's guardian, and the account's best clear (#WayBest).
+// modifier except Timed, three more for clearing within Timed's minutes, two more for a corrupted Waystone (all
+// doubled, and the Fortune cache picked, when <cache> isn't 0 because the share used a charge), a Waystone back 70%
+// of the time, another a tier higher a third of the time after the boss or the Rift's guardian, and the account's
+// best clear (#WayBest).
 function	script	F_WayChest	{
 	.@finds = 'WayMods;
 	if ('WayTimed) {
@@ -319,6 +376,8 @@ function	script	F_WayChest	{
 			mes "^0000FFBeat the clock:^000000 three more finds.";
 		}
 	}
+	if ('WayCorrupt)
+		.@finds += 2;
 	.@finds *= 1 + (getarg(0) > 0);
 	for (.@d = 0; .@d < .@finds; .@d++) {
 		.@r = rand(100);
@@ -394,8 +453,8 @@ function	script	F_WayKill	{
 }
 
 // F_WayAtlas: the Star Atlas's Waystone menu. It opens a Waystone from the bag, a plain Tier 1 for free, or sells a
-// plain Waystone, and sends the player (with their party) in. A run already open can be gone back into, or closed
-// while nobody is inside and it hasn't begun.
+// plain Waystone, and sends the player (with their party) in. It also works a Waystone from the bag (S_Work). A run
+// already open can be gone back into, or closed while nobody is inside and it hasn't begun.
 function	script	F_WayAtlas	{
 	mes "[Star Atlas]";
 	if (!callfunc("F_ParagonReady")) {
@@ -454,72 +513,30 @@ function	script	F_WayAtlas	{
 	next;
 	.@entry = -1;
 	.@mods = 0;
-	switch (select("Use a Waystone from my bag:Open a plain Tier 1 Waystone (free):Buy a Waystone:" + callsub(S_Toggle)
-		+ ":Never mind")) {
+	switch (select("Use a Waystone from my bag:Work a Waystone from my bag:Open a plain Tier 1 Waystone (free):" +
+		"Buy a Waystone:" + callsub(S_Toggle) + ":Never mind")) {
 	case 1:
-		getinventorylist;
-		.@n = 0;
-		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-			.@t = callsub(S_Tier, @inventorylist_id[.@i]);
-			if (!.@t)
-				continue;
-			.@pick[.@n] = .@i;
-			.@n++;
-			.@k = 0;
-			while (.@k < 4 && getd("@inventorylist_option_id" + (.@k + 2) + "[" + .@i + "]"))
-				.@k++;
-			.@menu$ += "Tier " + .@t + ": " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" +
-				.@k + " modifier" + (.@k == 1 ? "" : "s") + "):";
-		}
-		mes "[Star Atlas]";
-		if (!.@n) {
-			mes "You aren't carrying any Waystones. Elites and bosses on Act 5's maps and in Act 4's and Act 5's " +
-				"Memory Rifts drop them, and a Waystone run usually gives one back.";
-			close;
-		}
-		.@c = select(.@menu$ + "Never mind") - 1;
-		if (.@c == .@n)
-			close;
-		.@entry = .@pick[.@c];
+		.@entry = callsub(S_Pick);
+		.@mods = callsub(S_Show, .@entry, .@mod, .@val, .@extra);
+		.@sig$ = callsub(S_Sig, .@entry);
 		.@tier = callsub(S_Tier, @inventorylist_id[.@entry]);
 		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
-		mes "Tier " + .@tier + ", " + $@WayName$[.@way] + ".";
-		for (.@k = 0; .@k < 4; .@k++) {
-			.@opt = getd("@inventorylist_option_id" + (.@k + 2) + "[" + .@entry + "]");
-			if (!.@opt)
-				break;
-			.@mod[.@k] = .@opt - $@WayModOpt;
-			.@val[.@k] = getd("@inventorylist_option_value" + (.@k + 2) + "[" + .@entry + "]");
-			mes "^CC3333" + callfunc("F_WayModText", .@mod[.@k], .@val[.@k]) + "^000000";
-		}
-		.@mods = .@k;
 		next;
 		if (select("Open it:Not now") == 2)
 			close;
-		// The Waystone must still be where the list found it.
-		.@idx = @inventorylist_idx[.@entry];
-		.@item = @inventorylist_id[.@entry];
-		.@opt = @inventorylist_option_id1[.@entry];
-		getinventorylist;
-		.@found = 0;
-		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-			if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@item)
-				.@found = @inventorylist_option_id1[.@i] == .@opt;
-		}
-		if (!.@found) {
-			mes "[Star Atlas]";
-			mes "That Waystone isn't in your bag anymore.";
-			close;
-		}
+		.@idx = @inventorylist_idx[callsub(S_Still, .@sig$)];
 		break;
 	case 2:
+		callsub S_Work;
+		end;
+	case 3:
 		.@tier = 1;
 		mes "[Star Atlas]";
 		mes "Which memory?";
 		next;
 		.@way = callsub(S_Map);
 		break;
-	case 3:
+	case 4:
 		mes "[Star Atlas]";
 		.@top = min(#WayBest + 1, 5);
 		mes "I sell plain Waystones, with no modifiers, up to one tier past your account's best clear. You have " +
@@ -548,7 +565,7 @@ function	script	F_WayAtlas	{
 		callfunc "F_WayGive", .@t, .@way, 0;
 		mes "Here's your Tier " + .@t + " Waystone to " + $@WayName$[.@way] + ". Bring it back when you're ready.";
 		close;
-	case 4:
+	case 5:
 		callsub S_Save;
 	default:
 		close;
@@ -557,6 +574,8 @@ function	script	F_WayAtlas	{
 	if (.@entry >= 0)
 		delitemidx .@idx, 1;
 	setinstancevar 'WayTier, .@tier, .@id;
+	setinstancevar 'WayCat, .@extra[0], .@id;
+	setinstancevar 'WayCorrupt, .@extra[1], .@id;
 	setinstancevar 'WayMods, .@mods, .@id;
 	for (.@k = 0; .@k < .@mods; .@k++) {
 		setinstancevar 'WayMod[.@k], .@mod[.@k], .@id;
@@ -564,6 +583,275 @@ function	script	F_WayAtlas	{
 	}
 	callsub S_Enter, .@way, .@id;
 	end;
+
+// S_Pick: the player's pick of the Waystones in their bag, as its entry in the getinventorylist it runs.
+S_Pick:
+	getinventorylist;
+	.@n = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@t = callsub(S_Tier, @inventorylist_id[.@i]);
+		if (!.@t)
+			continue;
+		.@pick[.@n] = .@i;
+		.@n++;
+		.@k = callfunc("F_WayRead", .@i, .@mod, .@val, .@extra);
+		.@menu$ += "Tier " + .@t + ": " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" + .@k +
+			" modifier" + (.@k == 1 ? "" : "s") + (.@extra[0] ? ", a catalyst" : "") +
+			(.@extra[1] ? ", corrupted" : "") + "):";
+	}
+	mes "[Star Atlas]";
+	if (!.@n) {
+		mes "You aren't carrying any Waystones. Elites and bosses on Act 5's maps and in Act 4's and Act 5's " +
+			"Memory Rifts drop them, and a Waystone run usually gives one back.";
+		close;
+	}
+	.@c = select(.@menu$ + "Never mind") - 1;
+	if (.@c == .@n)
+		close;
+	return .@pick[.@c];
+
+// S_Show <entry>, <modifiers>, <values>, <state>: tells the Waystone at the entry in the last getinventorylist: its
+// tier, map, modifiers, catalyst and corruption. It reads it into the arrays as F_WayRead does, and returns how many
+// modifiers it has.
+S_Show:
+	.@e = getarg(0);
+	.@k = callfunc("F_WayRead", .@e, getarg(1), getarg(2), getarg(3));
+	.@cat = getelementofarray(getarg(3), 0);
+	mes "Tier " + callsub(S_Tier, @inventorylist_id[.@e]) + ", " +
+		$@WayName$[@inventorylist_option_id1[.@e] - $@WayMapOpt + 1] +
+		(getelementofarray(getarg(3), 1) ? ", ^990099corrupted^000000" : "") + ".";
+	for (.@i = 0; .@i < .@k; .@i++)
+		mes "^CC3333" + callfunc("F_WayModText", getelementofarray(getarg(1), .@i), getelementofarray(getarg(2), .@i)) +
+			"^000000";
+	if (.@cat)
+		mes "^0000FF" + callfunc("F_WayCatText", .@cat) + "^000000";
+	return .@k;
+
+// S_Sig <entry>: the item at the entry in the last getinventorylist, with its place in the bag and its options, as a
+// string, so S_Still can find it again.
+S_Sig:
+	.@s$ = @inventorylist_idx[getarg(0)] + ":" + @inventorylist_id[getarg(0)];
+	for (.@o = 1; .@o <= 5; .@o++)
+		.@s$ += ":" + getd("@inventorylist_option_id" + .@o + "[" + getarg(0) + "]") + "=" +
+			getd("@inventorylist_option_value" + .@o + "[" + getarg(0) + "]");
+	return .@s$;
+
+// S_Still <signature>: the entry, in a new getinventorylist, of the Waystone S_Sig described, which must still be in
+// the bag as it was.
+S_Still:
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++)
+		if (callsub(S_Sig, .@i) == getarg(0))
+			return .@i;
+	mes "[Star Atlas]";
+	mes "That Waystone isn't in your bag anymore.";
+	close;
+
+// S_Work: works a Waystone from the bag, as the Artisan works gear (crafting.txt). Awakening Shards (two for each
+// tier), a Growth Shard and an Ascension Shard add its first, its second, and its third or fourth modifier; a Turmoil
+// Shard rerolls its modifiers and a Radiant Shard their values. A catalyst takes a slot of its own, or replaces the
+// one there. A Corruption Shard is final: the Waystone is marked corrupted, with two more finds in its chest, and
+// either rises a tier (30%), falls one (15%), gets two modifiers other than Timed at half again their highest roll
+// (35%, adding modifiers if it has fewer and there's room; also when the tier can't change), or nothing more. Shards
+// and catalysts come from the bag or Kafra storage (F_Have, F_Take).
+S_Work:
+	.@entry = callsub(S_Pick);
+	.@mods = callsub(S_Show, .@entry, .@mod, .@val, .@extra);
+	.@sig$ = callsub(S_Sig, .@entry);
+	.@tier = callsub(S_Tier, @inventorylist_id[.@entry]);
+	.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
+	.@cat = .@extra[0];
+	if (.@extra[1]) {
+		mes "It's corrupted, so nothing I do will change it now. Open its memory as it is.";
+		close;
+	}
+	.@free = 4 - .@mods - (.@cat > 0);
+	next;
+	setarray .@shard, 60001, 60002, 60003, 60004, 60005, 60007;
+	setarray .@cost, 2 * .@tier, 1, 1, 1, 1, 1;
+	setarray .@does$, "add a first modifier", "add a second modifier", "add a third or fourth modifier",
+		"reroll its modifiers", "reroll modifier values", "corrupt it";
+	for (.@i = 0; .@i < 6; .@i++)
+		.@menu$ += (.@cost[.@i] > 1 ? .@cost[.@i] + " " + getitemname(.@shard[.@i]) + "s" : getitemname(.@shard[.@i]))
+			+ ": " + .@does$[.@i] + " (you have " + F_Have(.@shard[.@i]) + "):";
+	mes "[Star Atlas]";
+	mes "Shards work a Waystone much as they work gear. I take them from your bag or your Kafra storage.";
+	.@c = select(.@menu$ + "A catalyst: steer its monsters:Never mind") - 1;
+	if (.@c == 7)
+		close;
+	mes "[Star Atlas]";
+	switch (.@c) {
+	case 0:
+		.@ok = .@mods == 0;
+		.@rule$ = "a Waystone with no modifiers";
+		break;
+	case 1:
+		.@ok = .@mods == 1;
+		.@rule$ = "a Waystone with exactly 1 modifier";
+		break;
+	case 2:
+		.@ok = .@mods == 2 || .@mods == 3;
+		.@rule$ = "a Waystone with 2 or 3 modifiers";
+		break;
+	case 3:
+	case 4:
+		.@ok = .@mods > 0;
+		.@rule$ = "a Waystone with modifiers";
+		break;
+	default:
+		.@ok = 1;
+	}
+	if (!.@ok) {
+		mes getitemname(.@shard[.@c]) + "s only work on " + .@rule$ + ".";
+		close;
+	}
+	if (.@c < 3 && !.@free) {
+		mes "It has no room for another modifier: its catalyst holds the last slot.";
+		close;
+	}
+	if (.@c == 6) {
+		if (!.@free && !.@cat) {
+			mes "Its four slots are full of modifiers, so there's no room for a catalyst.";
+			close;
+		}
+		.@menu$ = "";
+		.@held = 0;
+		.@kinds = getarraysize($@WayCatOpt) - 1;
+		for (.@k = 1; .@k <= .@kinds; .@k++) {
+			.@n = F_Have(60185 + .@k);
+			if (.@n)
+				.@menu$ += getitemname(60185 + .@k) + " (you have " + .@n + ")";
+			.@held += .@n;
+			.@menu$ += ":";
+		}
+		if (!.@held) {
+			mes "You don't have any catalysts. Monsters drop their race's or their element's catalyst.";
+			close;
+		}
+		mes "A catalyst steers this memory's monsters: about a third of them are of its race or element, and those " +
+			"are all kinds that drop cards." + (.@cat ? " It replaces the catalyst this Waystone holds now." : "");
+		next;
+		.@pick = select(.@menu$ + "Never mind");
+		if (.@pick > .@kinds)
+			close;
+		.@take = 60185 + .@pick;
+		mes "[Star Atlas]";
+		if (.@pick == .@cat) {
+			mes "It already holds that catalyst.";
+			close;
+		}
+	} else {
+		.@take = .@shard[.@c];
+		if (F_Have(.@take) < .@cost[.@c]) {
+			mes "You need " + .@cost[.@c] + " " + getitemname(.@take) + (.@cost[.@c] > 1 ? "s" : "") + ".";
+			close;
+		}
+	}
+	if (.@c == 5) {
+		mes "Corruption is final: no shard works a corrupted Waystone. Its chest holds two more finds, and the " +
+			"corruption may also raise it a tier, lower it one, or push two modifiers past their highest roll.";
+		next;
+		if (select("Corrupt it:Not now") == 2)
+			close;
+		mes "[Star Atlas]";
+	}
+	.@idx = @inventorylist_idx[callsub(S_Still, .@sig$)];
+	F_Take(.@take, .@c == 6 ? 1 : .@cost[.@c]);
+	switch (.@c) {
+	case 0:
+	case 1:
+	case 2:
+		.@mod[.@mods] = callsub(S_NewMod, .@mod, .@mods, true);
+		.@val[.@mods] = rand($@WayModLow[.@mod[.@mods]], $@WayModHigh[.@mod[.@mods]]);
+		.@mods++;
+		.@done$ = "It has " + .@mods + " modifier" + (.@mods == 1 ? "" : "s") + " now.";
+		break;
+	case 3:
+		callfunc "F_WayRoll", .@way, .@mods, .@rid, .@rval, .@rpar;
+		for (.@k = 0; .@k < .@mods; .@k++) {
+			.@mod[.@k] = .@rid[.@k + 1] - $@WayModOpt;
+			.@val[.@k] = .@rval[.@k + 1];
+		}
+		.@done$ = "It has new modifiers.";
+		break;
+	case 4:
+		for (.@k = 0; .@k < .@mods; .@k++)
+			.@val[.@k] = rand($@WayModLow[.@mod[.@k]], $@WayModHigh[.@mod[.@k]]);
+		.@done$ = "Its modifiers have new values.";
+		break;
+	case 5:
+		.@corrupt = 1;
+		.@r = rand(100);
+		if (.@r < 30 && .@tier < 5) {
+			.@tier++;
+			.@done$ = "The corruption raised it to Tier " + .@tier + ".";
+		} else if (.@r >= 30 && .@r < 45 && .@tier > 1) {
+			.@tier--;
+			.@done$ = "The corruption lowered it to Tier " + .@tier + ".";
+		} else if (.@r < 80) {
+			// Timed's value is a time limit, so raising it would make the run easier.
+			.@n = 0;
+			for (.@k = 0; .@k < .@mods; .@k++) {
+				if (.@mod[.@k] != 7) {
+					.@raise[.@n] = .@k;
+					.@n++;
+				}
+			}
+			while (.@n < 2 && .@mods + (.@cat > 0) < 4) {
+				.@mod[.@mods] = callsub(S_NewMod, .@mod, .@mods, false);
+				.@raise[.@n] = .@mods;
+				.@n++;
+				.@mods++;
+			}
+			for (.@i = 0; .@i < 2; .@i++) {
+				.@j = .@i + rand(.@n - .@i);
+				.@k = .@raise[.@j];
+				.@raise[.@j] = .@raise[.@i];
+				.@val[.@k] = $@WayModHigh[.@mod[.@k]] * 3 / 2;
+			}
+			.@done$ = "The corruption pushed two of its modifiers past their highest roll.";
+		} else
+			.@done$ = "The corruption left only its mark.";
+		break;
+	case 6:
+		.@cat = .@pick;
+		.@done$ = "It holds the " + getitemname(.@take) + " now.";
+	}
+	.@opt[0] = $@WayMapOpt - 1 + .@way;
+	.@ov[0] = 1 + .@corrupt;
+	.@par[0] = 0;
+	for (.@k = 0; .@k < .@mods; .@k++) {
+		.@opt[.@k + 1] = $@WayModOpt + .@mod[.@k];
+		.@ov[.@k + 1] = .@val[.@k];
+		.@par[.@k + 1] = 0;
+	}
+	if (.@cat) {
+		.@opt[.@mods + 1] = $@WayCatOpt[.@cat];
+		.@ov[.@mods + 1] = 1;
+		.@par[.@mods + 1] = 0;
+	}
+	delitemidx .@idx, 1;
+	getitem3 $@WayItem[.@tier], 1, 1, 0, 0, 0, 0, 0, 0, .@opt, .@ov, .@par;
+	specialeffect2 .@corrupt ? EF_CURSEATTACK : EF_REFINEOK;
+	mes .@done$ + " Take a look.";
+	close;
+
+// S_NewMod <modifiers>, <count>, <timed>: a random modifier that isn't among the first <count> of <modifiers>, and
+// isn't Timed (the last) unless <timed>.
+S_NewMod:
+	.@kinds = getarraysize($@WayModLow) - !getarg(2);
+	.@n = 0;
+	for (.@m = 0; .@m < .@kinds; .@m++) {
+		.@has = 0;
+		for (.@k = 0; .@k < getarg(1); .@k++)
+			if (getelementofarray(getarg(0), .@k) == .@m)
+				.@has = 1;
+		if (!.@has) {
+			.@left[.@n] = .@m;
+			.@n++;
+		}
+	}
+	return .@left[rand(.@n)];
 
 // S_Charges: the line that shows the account's Fortune charges (fortune.txt).
 S_Charges:

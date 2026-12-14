@@ -9,6 +9,27 @@
 OnInit:
 	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen";
 	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon";
+	setarray $@WayCatOpt[1], 147, 151, 153, 154, 155, 156, 175, 239, 240, 241, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85;
+	setarray $@WayCatMob1, 31392, 31039, 1671, 31037, 31386, 31036, 2016, 1268, 1673, 31374;
+	setarray $@WayCatMob2, 31379, 31380, 31363, 31366, 31361, 31356, 31359, 31352, 31360, 1864;
+	setarray $@WayCatMob3, 1992, 1986, 1989, 31387, 31382, 31035, 31383, 31373, 31027, 1319;
+	setarray $@WayCatMob4, 31348, 31298, 31268, 31282, 31260, 31259, 1780, 1368, 1410, 1497;
+	setarray $@WayCatMob5, 1987, 1994, 1999, 1305, 31289, 1300, 31015, 31288, 31286, 31287;
+	setarray $@WayCatMob6, 31355, 31320, 31321, 31306, 31313, 31315, 31305, 31304, 1206, 1216;
+	setarray $@WayCatMob7, 31046, 31047, 31043, 31042, 1634, 31038, 1635, 31034, 1370, 31378;
+	setarray $@WayCatMob8, 31049, 31051, 31048, 31050, 1639, 1637, 31385, 31369, 1636, 1638;
+	setarray $@WayCatMob9, 31045, 31044, 31393, 31026, 1371;
+	setarray $@WayCatMob10, 31041, 31390, 31040, 31389, 2013, 1716, 1714, 1717, 1384, 1385;
+	setarray $@WayCatMob11, 1148, 1668, 1390, 1735, 1736, 1202, 1769, 1676, 1201, 1622;
+	setarray $@WayCatMob12, 31048, 31039, 31387, 31038, 31385, 1671, 31037, 31386, 1636, 2016;
+	setarray $@WayCatMob13, 1986, 1989, 31389, 2013, 1672, 1678, 31024, 31348, 1316, 1717;
+	setarray $@WayCatMob14, 31046, 31040, 1634, 1673, 31029, 31374, 31373, 31375, 31027, 31367;
+	setarray $@WayCatMob15, 1994, 31050, 31044, 31382, 31035, 31036, 31383, 31034, 1638, 1677;
+	setarray $@WayCatMob16, 1987, 31047, 31041, 1635, 1999, 1305, 31306, 31015, 31288, 31290;
+	setarray $@WayCatMob17, 1992, 31049, 31045, 31393, 31390, 1637, 31026, 1371, 1655, 1246;
+	setarray $@WayCatMob18, 31043, 31042, 31392, 1370, 31378, 1974, 31369, 1268, 31368, 1867;
+	setarray $@WayCatMob19, 31051, 1639, 31380, 31025, 31360, 31269, 1657, 1869, 1693, 1587;
+	setarray $@WayCatMob20, 31379, 31366, 31361, 31352, 1864, 31347, 31353, 31023, 31349, 1098;
 	end;
 }
 

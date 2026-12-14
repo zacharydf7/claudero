@@ -8,6 +8,10 @@ official ones. It writes:
   framework's number after # still ends in the relic's or brazier's digit
 - db/import/instance_db.yml's Waystone entries, between their markers
 - the client's text for the map options (127 to 138, in addrandomoptionnametable.lub), "Map: <name>"
+- $@WayCatOpt, the catalysts' options in the catalyst items' order (60186 to 60205), and $@WayCatMob1 to
+  $@WayCatMob20, the monsters each catalyst brings into a run: the strongest that spawn regularly in the world and
+  the acts, of its race or element, that drop a card and aren't bosses; and the catalyst options' client text,
+  "Catalyst: <race> race" or "Catalyst: <element> element"
 
 Rerun it after changing WAYSTONES or the areas' spawns, from anywhere:
 python deploy/waystones.py
@@ -18,6 +22,8 @@ import sys
 import zlib
 from collections import deque
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
@@ -34,11 +40,27 @@ FIRST_INSTANCE = 110
 REACH = 70
 # A monster with at least this many on the map, in lines of two or more, is a regular one; fewer is a rare.
 REGULAR = 5
+OPTION_DB = ROOT / 'db/import/item_randomopt_db.yml'
 NAME_TABLE = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/addrandomoptionnametable.lub'
 # The client entries the map options reuse (IDs 127 to 138), in the maps' order
 MAP_OPTIONS = ['RACE_IGNORE_DEF_PERCENT_' + race for race in
                ('NOTHING', 'UNDEAD', 'ANIMAL', 'PLANT', 'INSECT', 'FISHS', 'DEVIL', 'HUMAN', 'ANGEL', 'DRAGON')]
 MAP_OPTIONS += ['RACE_IGNORE_MDEF_PERCENT_NOTHING', 'RACE_IGNORE_MDEF_PERCENT_UNDEAD']
+# The catalysts, in their items' order: the client entry each one's option reuses (its ID in
+# db/import/item_randomopt_db.yml), the mob_db field and value it picks monsters by, and its name in the client's text.
+CATALYSTS = [(option, 'Race', race, shown) for option, race, shown in (
+    ('CLASS_DAMAGE_NORMAL_TARGET', 'Formless', 'Formless'), ('CLASS_MDAMAGE_NORMAL', 'Undead', 'Undead'),
+    ('CLASS_IGNORE_DEF_PERCENT_NORMAL', 'Brute', 'Brute'), ('CLASS_IGNORE_DEF_PERCENT_BOSS', 'Plant', 'Plant'),
+    ('CLASS_IGNORE_MDEF_PERCENT_NORMAL', 'Insect', 'Insect'), ('CLASS_IGNORE_MDEF_PERCENT_BOSS', 'Fish', 'Fish'),
+    ('WEAPON_ATTR_NOTHING', 'Demon', 'Demon'), ('ADDEXPPERCENT_KILLRACE_HUMAN', 'Demihuman', 'Demi-Human'),
+    ('ADDEXPPERCENT_KILLRACE_ANGEL', 'Angel', 'Angel'), ('ADDEXPPERCENT_KILLRACE_DRAGON', 'Dragon', 'Dragon'))]
+CATALYSTS += [('BODY_ATTR_' + option, 'Element', element, shown) for option, element, shown in (
+    ('NOTHING', 'Neutral', 'Neutral'), ('WATER', 'Water', 'Water'), ('GROUND', 'Earth', 'Earth'),
+    ('FIRE', 'Fire', 'Fire'), ('WIND', 'Wind', 'Wind'), ('POISON', 'Poison', 'Poison'), ('SAINT', 'Holy', 'Holy'),
+    ('DARKNESS', 'Dark', 'Shadow'), ('TELEKINESIS', 'Ghost', 'Ghost'), ('UNDEAD', 'Undead', 'Undead'))]
+# The most monsters a catalyst can bring, and the fewest it may have
+CATALYST_POOL = 10
+CATALYST_LEAST = 4
 INSTANCE_BEGIN = '  # --- Waystone maps, written by deploy/waystones.py ---'
 INSTANCE_END = '  # --- End of Waystone maps ---'
 
@@ -90,16 +112,43 @@ def spread(candidates, chosen, count):
     return picked
 
 
-def spawns(mobs):
-    """{map: [(monster, count)]} from the official spawn files and npc/custom/'s act scripts."""
-    found = {}
+def spawn_lines(mobs, acts):
+    """The SPAWN matches in the official spawn files and the act scripts in npc/custom/ that <acts> matches."""
     files = [ROOT / path for path in bestiary.loaded_files('npc/pre-re/scripts_main.conf', set())
-             if not path.startswith('npc/custom/')] + sorted((ROOT / 'npc/custom').glob('act[45]*.txt'))
+             if not path.startswith('npc/custom/')] + sorted((ROOT / 'npc/custom').glob(acts))
     for path in files:
         for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
             if (m := bestiary.SPAWN.match(line)) and int(m[2]) in mobs:
-                found.setdefault(m[1], []).append((int(m[2]), int(m[3])))
+                yield m
+
+
+def spawns(mobs):
+    """{map: [(monster, count)]} from the official spawn files and Act 4's and Act 5's scripts."""
+    found = {}
+    for m in spawn_lines(mobs, 'act[45]*.txt'):
+        found.setdefault(m[1], []).append((int(m[2]), int(m[3])))
     return found
+
+
+def catalyst_pools(mobs):
+    """Each catalyst's monsters (CATALYSTS' order), strongest first: those of its race or element that spawn regularly
+    in the world or an act, drop a card and aren't bosses."""
+    cards = {item['AegisName'] for db in ('db/pre-re/item_db_etc.yml', 'db/import/item_db.yml')
+             for item in yaml.safe_load((ROOT / db).read_text(encoding='utf-8'))['Body'] if item.get('Type') == 'Card'}
+    total = {}
+    for m in spawn_lines(mobs, 'act*.txt'):
+        if int(m[3]) > 1 and not bestiary.is_rare(m):
+            total[int(m[2])] = total.get(int(m[2]), 0) + int(m[3])
+    fit = [mob for mob, count in total.items() if count >= REGULAR and not bestiary.is_boss(mobs[mob])
+           and mobs[mob].get('BaseExp', 0) > 0 and any(d['Item'] in cards for d in mobs[mob].get('Drops', []))]
+    defaults = {'Race': 'Formless', 'Element': 'Neutral'}
+    pools = []
+    for _option, field, value, shown in CATALYSTS:
+        pool = sorted((mob for mob in fit if mobs[mob].get(field, defaults[field]) == value),
+                      key=lambda mob: (-mobs[mob].get('Level', 1), mob))[:CATALYST_POOL]
+        assert len(pool) >= CATALYST_LEAST, f'too few monsters for the {shown} catalyst'
+        pools.append(pool)
+    return pools
 
 
 def strength(mob):
@@ -173,6 +222,10 @@ def main():
                       f'      X: {door[0]}',
                       f'      Y: {door[1]}']
 
+    pools = catalyst_pools(mobs)
+    options = {name: int(i) for i, name in re.findall(r'- Id: (\d+)\s+Option: (\w+)',
+                                                       OPTION_DB.read_text(encoding='utf-8'))}
+    catalyst_ids = {option: options[option] for option, *_ in CATALYSTS}
     OUT.write_text('\n'.join([
         '//===== Waystone maps =========================================',
         '//= Written by deploy/waystones.py: the Star Atlas\'s Waystone maps (npc/custom/waystones.txt), with their',
@@ -185,6 +238,8 @@ def main():
         'OnInit:',
         f'\tsetarray $@WayMap$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in names)};',
         f'\tsetarray $@WayName$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in shown)};',
+        f'\tsetarray $@WayCatOpt[1], {", ".join(str(catalyst_ids[option]) for option, *_ in CATALYSTS)};',
+        *(f'\tsetarray $@WayCatMob{k}, {", ".join(map(str, pool))};' for k, pool in enumerate(pools, 1)),
         '\tend;',
         '}',
         '',
@@ -211,6 +266,10 @@ def main():
     for option, name in zip(MAP_OPTIONS, shown):
         table, count = re.subn(rb'(\[EnumVAR\.' + option.encode() + rb'\[1\]\] = ")[^"]*"',
                                lambda m: m[1] + f'Map: {name}"'.encode(), table)
+        assert count == 1, option
+    for option, field, _value, name in CATALYSTS:
+        table, count = re.subn(rb'(\[EnumVAR\.' + option.encode() + rb'\[1\]\] = ")[^"]*"',
+                               lambda m: m[1] + f'Catalyst: {name} {field.lower()}"'.encode(), table)
         assert count == 1, option
     NAME_TABLE.write_bytes(table)
     print(f'{len(WAYSTONES)} Waystone maps')
