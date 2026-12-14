@@ -81,7 +81,7 @@ and exciting to see.
   makes up the rest, ATK% on weapons (MATK% on staves and magic weapons), Max HP% on armor and all stats on accessories.
   One with more than twice the next tier's floor belongs a tier up, and deploy/test_uniques.py flags it. Set pieces have
   no bonus floor: their strength is the set. A kill rolls once for each tier its monster's level allows, from about one
-  Tier 1 unique in 2,000 kills to one Tier 4 in 100,000. Elites have far better odds at every tier, mini-bosses from
+  Tier 1 unique in 10,000 kills to one Tier 4 in 100,000. Elites have far better odds at every tier, mini-bosses from
   Tier 2 and MVPs from Tier 3. Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at
   1.5 times the chance. More uniques in a tier share its drops rather than adding to them.
   A tier's chance doubles after twice its expected kills without a unique, and one drops for sure at three times. At
@@ -1172,16 +1172,16 @@ to the next, so a new player always knows where to go and never has to look up a
   each with a winter or holiday twist: the Icicle Shiv, a dagger that freezes; the Yetiwool Coat, which bristles when
   hit; the Fireside Shawl, which shares its warmth with the party; the Sleighrunner Boots, whose bells cast Increase AGI
   on the party; the Mistletoe Ring, stronger in a party; and the Gingersnap Cap, which bakes Gingerbread Cookies. Each
-  regular monster drops one or two of them, each 1% of the time for each player; the rare monsters drop two, each 5% of
-  the time, and the Blizzard Knight and Krampus one each, 10% of the time. Santa gives one for his second and third
+  regular monster drops one or two of them, each 0.2% of the time for each player; the rare monsters drop two, each 1.6%
+  of the time, and the Blizzard Knight and Krampus one each, 10% of the time. Santa gives one for his second and third
   quests (once per account) and for 40 candy canes, and the Christmas album set gives the cap when full and the ring
   when complete. The Christmas Present, the event's own gift box, holds only the event's things: mostly materials,
-  treats or candy canes, 3% of the time one of its uniques and 1% a card. Some event monsters drop it now and then,
+  treats or candy canes, 1% of the time one of its uniques and 1% a card. Some event monsters drop it now and then,
   elites on the event's maps always do, Santa sells it for 5 candy canes and puts one in each daily present, and the
   Christmas album set's full tier adds it to every monster's drops. On the event's maps, the extra loot every kill rolls
   is the event's own too: treats and materials in place of potions, shards and gear, and one of its uniques in
-  place of the act uniques, 0.1% of the time (5% from elites, 15% from the Blizzard Knight and 30% from Krampus). The
-  Map Stars chests there hold materials, treats, candy canes and a Christmas Present, and sometimes a unique (5%) or a
+  place of the act uniques, 0.02% of the time (1% from elites, 5% from the Blizzard Knight and 30% from Krampus). The
+  Map Stars chests there hold materials, treats, candy canes and a Christmas Present, and sometimes a unique (2%) or a
   card (1%); only the keys that open them are the server's usual ones. Zeny coins drop there as on every other map,
   and every future event's monsters will drop them too (#55).
 

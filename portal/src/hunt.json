@@ -34823,7 +34823,7 @@
     {
      "name": "Hill Wolf",
      "level": 20,
-     "chance": 0.3,
+     "chance": 0.06,
      "boss": false,
      "places": [
       {
@@ -36268,7 +36268,7 @@
     {
      "name": "Lost Woodsman",
      "level": 19,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36291,7 +36291,7 @@
     {
      "name": "Weeping Maiden",
      "level": 25,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36314,7 +36314,7 @@
     {
      "name": "Jack-o'-Lurker",
      "level": 26,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36329,7 +36329,7 @@
     {
      "name": "Pumpkin Wraith",
      "level": 23,
-     "chance": 0.3,
+     "chance": 0.06,
      "boss": false,
      "places": [
       {
@@ -36352,7 +36352,7 @@
     {
      "name": "Ghost Wolf",
      "level": 22,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36375,7 +36375,7 @@
     {
      "name": "Night Mare",
      "level": 27,
-     "chance": 2.0,
+     "chance": 0.7,
      "boss": false,
      "places": [
       {
@@ -36458,7 +36458,7 @@
     {
      "name": "Thornback Beetle",
      "level": 6,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36481,7 +36481,7 @@
     {
      "name": "Roadside Cutpurse",
      "level": 8,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36504,7 +36504,7 @@
     {
      "name": "Grove Monkey",
      "level": 10,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36527,7 +36527,7 @@
     {
      "name": "Lucky Hare",
      "level": 10,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -36550,7 +36550,7 @@
     {
      "name": "Old Tusker",
      "level": 14,
-     "chance": 4.0,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -36596,7 +36596,7 @@
     {
      "name": "Capspore",
      "level": 12,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36619,7 +36619,7 @@
     {
      "name": "Nutthief",
      "level": 13,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36642,7 +36642,7 @@
     {
      "name": "Shriekroot",
      "level": 15,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36665,7 +36665,7 @@
     {
      "name": "Pearl Snail",
      "level": 16,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -36688,7 +36688,7 @@
     {
      "name": "Bloodwing",
      "level": 18,
-     "chance": 4.0,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -36734,7 +36734,7 @@
     {
      "name": "Brood Soldier",
      "level": 17,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36757,7 +36757,7 @@
     {
      "name": "Dead Delver",
      "level": 18,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36780,7 +36780,7 @@
     {
      "name": "Carrion Fly",
      "level": 20,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36803,7 +36803,7 @@
     {
      "name": "Amber Egg Sac",
      "level": 18,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -36826,7 +36826,7 @@
     {
      "name": "Delver Foreman",
      "level": 20,
-     "chance": 4.0,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -36872,7 +36872,7 @@
     {
      "name": "Cairn Golem",
      "level": 24,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36895,7 +36895,7 @@
     {
      "name": "Crag Condor",
      "level": 21,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -36918,7 +36918,7 @@
     {
      "name": "Poacher Chief",
      "level": 23,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -36941,7 +36941,7 @@
     {
      "name": "Old Greyback",
      "level": 24,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -36979,7 +36979,7 @@
     {
      "name": "Wicked Snowman",
      "level": 46,
-     "chance": 5.0,
+     "chance": 1.6,
      "boss": false,
      "places": [
       {
@@ -36994,7 +36994,7 @@
     {
      "name": "Frostback Yeti",
      "level": 44,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37008,7 +37008,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -37040,7 +37040,7 @@
     {
      "name": "Wicked Snowman",
      "level": 46,
-     "chance": 5.0,
+     "chance": 1.6,
      "boss": false,
      "places": [
       {
@@ -37055,7 +37055,7 @@
     {
      "name": "Frostback Yeti",
      "level": 44,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37069,7 +37069,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -37101,7 +37101,7 @@
     {
      "name": "Snowdrop Jelly",
      "level": 40,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37116,7 +37116,7 @@
     {
      "name": "Clockwork Doll",
      "level": 49,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37130,7 +37130,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -37177,7 +37177,7 @@
     {
      "name": "Present Thief",
      "level": 42,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37192,7 +37192,7 @@
     {
      "name": "Toy Soldier",
      "level": 48,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37206,7 +37206,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -37238,7 +37238,7 @@
     {
      "name": "Patchwork Bear",
      "level": 48,
-     "chance": 5.0,
+     "chance": 1.6,
      "boss": false,
      "places": [
       {
@@ -37253,7 +37253,7 @@
     {
      "name": "Jack-in-the-Box",
      "level": 46,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37273,7 +37273,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -37305,7 +37305,7 @@
     {
      "name": "Patchwork Bear",
      "level": 48,
-     "chance": 5.0,
+     "chance": 1.6,
      "boss": false,
      "places": [
       {
@@ -37320,7 +37320,7 @@
     {
      "name": "Gingerbread Man",
      "level": 43,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37335,7 +37335,7 @@
     {
      "name": "Frosted Cookie",
      "level": 45,
-     "chance": 1.0,
+     "chance": 0.2,
      "boss": false,
      "places": [
       {
@@ -37349,7 +37349,7 @@
     }
    ],
    "event": {
-    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP",
+    "text": "Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP",
     "places": [
      {
       "map": "xm_toy01",
@@ -37381,7 +37381,7 @@
     {
      "name": "Tomb Hopper",
      "level": 29,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37410,7 +37410,7 @@
     {
      "name": "Funeral Puppet",
      "level": 30,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37439,7 +37439,7 @@
     {
      "name": "Moon Fox",
      "level": 33,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37462,7 +37462,7 @@
     {
      "name": "Deadeye Warden",
      "level": 31,
-     "chance": 4.0,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -37485,7 +37485,7 @@
     {
      "name": "Moon Hermit",
      "level": 32,
-     "chance": 4.0,
+     "chance": 1.4,
      "boss": false,
      "places": [
       {
@@ -37531,7 +37531,7 @@
     {
      "name": "Dune Crawler",
      "level": 33,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37554,7 +37554,7 @@
     {
      "name": "Sunscale Lizard",
      "level": 34,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37577,7 +37577,7 @@
     {
      "name": "Glass Scorpion",
      "level": 36,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37600,7 +37600,7 @@
     {
      "name": "Old Sunback",
      "level": 39,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -37623,7 +37623,7 @@
     {
      "name": "Gilded Scarab",
      "level": 38,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -37669,7 +37669,7 @@
     {
      "name": "Embalmer's Acolyte",
      "level": 35,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37692,7 +37692,7 @@
     {
      "name": "Jackal Warden",
      "level": 36,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37715,7 +37715,7 @@
     {
      "name": "Asp Matron",
      "level": 38,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37738,7 +37738,7 @@
     {
      "name": "Sun Priest",
      "level": 39,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37761,7 +37761,7 @@
     {
      "name": "Jackal Lord",
      "level": 40,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -37784,7 +37784,7 @@
     {
      "name": "Tomb Guardian",
      "level": 39,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -37807,7 +37807,7 @@
     {
      "name": "Crypt Ghoul",
      "level": 40,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37830,7 +37830,7 @@
     {
      "name": "Shellback Beetle",
      "level": 39,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37853,7 +37853,7 @@
     {
      "name": "Cliff Hornet",
      "level": 39,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37876,7 +37876,7 @@
     {
      "name": "Canyon Strider",
      "level": 41,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37899,7 +37899,7 @@
     {
      "name": "Ridge Mantis",
      "level": 42,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -37922,7 +37922,7 @@
     {
      "name": "Scythe Matriarch",
      "level": 42,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -37945,7 +37945,7 @@
     {
      "name": "Chirring Elder",
      "level": 41,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -37991,7 +37991,7 @@
     {
      "name": "Burrow Roller",
      "level": 43,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38020,7 +38020,7 @@
     {
      "name": "Hive Drone",
      "level": 43,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38043,7 +38043,7 @@
     {
      "name": "Glowback Beetle",
      "level": 45,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38072,7 +38072,7 @@
     {
      "name": "Chitin Thief",
      "level": 45,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38095,7 +38095,7 @@
     {
      "name": "Hive Soldier",
      "level": 46,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38118,7 +38118,7 @@
     {
      "name": "Crimson Moth",
      "level": 45,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38141,7 +38141,7 @@
     {
      "name": "Broodmaw",
      "level": 47,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38164,7 +38164,7 @@
     {
      "name": "Gravel Viper",
      "level": 41,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38187,7 +38187,7 @@
     {
      "name": "Gale Hound",
      "level": 42,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38210,7 +38210,7 @@
     {
      "name": "Thornwhip Vine",
      "level": 44,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38233,7 +38233,7 @@
     {
      "name": "Sky Drake",
      "level": 45,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38256,7 +38256,7 @@
     {
      "name": "Old Galefang",
      "level": 44,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38279,7 +38279,7 @@
     {
      "name": "Tempest Drake",
      "level": 46,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38325,7 +38325,7 @@
     {
      "name": "Mire Toad",
      "level": 45,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38348,7 +38348,7 @@
     {
      "name": "Shore Crab",
      "level": 46,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38371,7 +38371,7 @@
     {
      "name": "Mirage Mote",
      "level": 46,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38394,7 +38394,7 @@
     {
      "name": "Date Thief",
      "level": 47,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38417,7 +38417,7 @@
     {
      "name": "Miasma Cloud",
      "level": 48,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38440,7 +38440,7 @@
     {
      "name": "Grand Toad",
      "level": 47,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38463,7 +38463,7 @@
     {
      "name": "Oasis Leviathan",
      "level": 49,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38486,7 +38486,7 @@
     {
      "name": "Tomb Legionnaire",
      "level": 47,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38509,7 +38509,7 @@
     {
      "name": "Bone Archer",
      "level": 48,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38532,7 +38532,7 @@
     {
      "name": "Obelisk Golem",
      "level": 49,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38555,7 +38555,7 @@
     {
      "name": "Tomb Charger",
      "level": 50,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38578,7 +38578,7 @@
     {
      "name": "Tomb Champion",
      "level": 50,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38601,7 +38601,7 @@
     {
      "name": "Tomb Hierophant",
      "level": 51,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38647,7 +38647,7 @@
     {
      "name": "Cinder Scorpion",
      "level": 50,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38676,7 +38676,7 @@
     {
      "name": "Furnace Hound",
      "level": 50,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38699,7 +38699,7 @@
     {
      "name": "Sun Djinn",
      "level": 51,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38728,7 +38728,7 @@
     {
      "name": "Ash Drake",
      "level": 52,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38757,7 +38757,7 @@
     {
      "name": "Molten Salamander",
      "level": 53,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38780,7 +38780,7 @@
     {
      "name": "Ember Wyrm",
      "level": 54,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -38803,7 +38803,7 @@
     {
      "name": "Sun Courtier",
      "level": 54,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38826,7 +38826,7 @@
     {
      "name": "Gilded Sentinel",
      "level": 55,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38849,7 +38849,7 @@
     {
      "name": "Royal Mummy",
      "level": 56,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38872,7 +38872,7 @@
     {
      "name": "Gilded Mimic",
      "level": 54,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38895,7 +38895,7 @@
     {
      "name": "Vine Iguana",
      "level": 57,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38918,7 +38918,7 @@
     {
      "name": "Leafcat Stalker",
      "level": 57,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38941,7 +38941,7 @@
     {
      "name": "Quillback",
      "level": 58,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38964,7 +38964,7 @@
     {
      "name": "Canopy Beetle",
      "level": 58,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -38987,7 +38987,7 @@
     {
      "name": "Thornrose",
      "level": 59,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39010,7 +39010,7 @@
     {
      "name": "Mandrake Shrieker",
      "level": 59,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39033,7 +39033,7 @@
     {
      "name": "Bramble Bear",
      "level": 60,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39056,7 +39056,7 @@
     {
      "name": "Root Weevil",
      "level": 58,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39079,7 +39079,7 @@
     {
      "name": "Rootborer",
      "level": 59,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39102,7 +39102,7 @@
     {
      "name": "Rot Nymph",
      "level": 61,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39131,7 +39131,7 @@
     {
      "name": "Lost Digger",
      "level": 62,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39154,7 +39154,7 @@
     {
      "name": "Root Gnome",
      "level": 62,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39177,7 +39177,7 @@
     {
      "name": "Elder Rootworm",
      "level": 63,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -39200,7 +39200,7 @@
     {
      "name": "Grave Collector",
      "level": 64,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -39223,7 +39223,7 @@
     {
      "name": "Wootan Warrior",
      "level": 61,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39246,7 +39246,7 @@
     {
      "name": "Wootan Hunter",
      "level": 60,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39269,7 +39269,7 @@
     {
      "name": "Canopy Ape",
      "level": 59,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39292,7 +39292,7 @@
     {
      "name": "Jungle Viper",
      "level": 60,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39315,7 +39315,7 @@
     {
      "name": "Vine Orc",
      "level": 61,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39338,7 +39338,7 @@
     {
      "name": "Mudback Bear",
      "level": 62,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39361,7 +39361,7 @@
     {
      "name": "War Totem",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39384,7 +39384,7 @@
     {
      "name": "Silk Moth",
      "level": 61,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39407,7 +39407,7 @@
     {
      "name": "Blood Gnat",
      "level": 61,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39430,7 +39430,7 @@
     {
      "name": "Webwood Weaver",
      "level": 62,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39453,7 +39453,7 @@
     {
      "name": "Webwood Centipede",
      "level": 62,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39476,7 +39476,7 @@
     {
      "name": "Webbed Treant",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39499,7 +39499,7 @@
     {
      "name": "Lichenback Tortoise",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39522,7 +39522,7 @@
     {
      "name": "Silk Matriarch",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39545,7 +39545,7 @@
     {
      "name": "Grotto Spider",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39568,7 +39568,7 @@
     {
      "name": "Brood Crawler",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39591,7 +39591,7 @@
     {
      "name": "Silkfly",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39614,7 +39614,7 @@
     {
      "name": "Grotto Centipede",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39637,7 +39637,7 @@
     {
      "name": "Grotto Hornet",
      "level": 65,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39660,7 +39660,7 @@
     {
      "name": "Venom Spore",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39683,7 +39683,7 @@
     {
      "name": "Pitcher Trap",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39706,7 +39706,7 @@
     {
      "name": "Temple Warden",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39729,7 +39729,7 @@
     {
      "name": "Ruin Raider",
      "level": 65,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39752,7 +39752,7 @@
     {
      "name": "Rubble Crawler",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39775,7 +39775,7 @@
     {
      "name": "Mossy Colossus",
      "level": 68,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39798,7 +39798,7 @@
     {
      "name": "Vine Dryad",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39821,7 +39821,7 @@
     {
      "name": "Vine-Choked Statue",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39844,7 +39844,7 @@
     {
      "name": "Lost Temple Blade",
      "level": 68,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39929,7 +39929,7 @@
     {
      "name": "Wrecker Cutthroat",
      "level": 65,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39952,7 +39952,7 @@
     {
      "name": "Bull Seal",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39975,7 +39975,7 @@
     {
      "name": "Rockpool Star",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -39998,7 +39998,7 @@
     {
      "name": "Barnacle Crawler",
      "level": 64,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40021,7 +40021,7 @@
     {
      "name": "Tidewrack Lurker",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40044,7 +40044,7 @@
     {
      "name": "Wreck Gull",
      "level": 63,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40067,7 +40067,7 @@
     {
      "name": "Beacon Keeper",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40090,7 +40090,7 @@
     {
      "name": "Smuggler Lookout",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40113,7 +40113,7 @@
     {
      "name": "Powder Imp",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40136,7 +40136,7 @@
     {
      "name": "Cove Otter",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40159,7 +40159,7 @@
     {
      "name": "Bilge Clam",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40182,7 +40182,7 @@
     {
      "name": "Smugglers' Mine",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40205,7 +40205,7 @@
     {
      "name": "Grotto Pike",
      "level": 66,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40228,7 +40228,7 @@
     {
      "name": "Drowned Smuggler",
      "level": 69,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40251,7 +40251,7 @@
     {
      "name": "Drowned Pilgrim",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40274,7 +40274,7 @@
     {
      "name": "Hymnless Acolyte",
      "level": 68,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40297,7 +40297,7 @@
     {
      "name": "Bonefin",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40320,7 +40320,7 @@
     {
      "name": "Saltmarsh Toad",
      "level": 67,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40343,7 +40343,7 @@
     {
      "name": "Brine Whelp",
      "level": 68,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40366,7 +40366,7 @@
     {
      "name": "Drowned Gunner",
      "level": 68,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40389,7 +40389,7 @@
     {
      "name": "Faithless Templar",
      "level": 70,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40412,7 +40412,7 @@
     {
      "name": "Drowned Chorister",
      "level": 69,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40441,7 +40441,7 @@
     {
      "name": "Bell-Bound Penitent",
      "level": 69,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40464,7 +40464,7 @@
     {
      "name": "Ossuary Hopper",
      "level": 69,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40493,7 +40493,7 @@
     {
      "name": "Abyssal Deacon",
      "level": 70,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40516,7 +40516,7 @@
     {
      "name": "Reliquary Doll",
      "level": 70,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40539,7 +40539,7 @@
     {
      "name": "Belfry Gremlin",
      "level": 71,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -40562,7 +40562,7 @@
     {
      "name": "Font Devourer",
      "level": 72,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -40585,7 +40585,7 @@
     {
      "name": "Shell Vanguard",
      "level": 71,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40608,7 +40608,7 @@
     {
      "name": "Coral Bulwark",
      "level": 71,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40631,7 +40631,7 @@
     {
      "name": "Knight of the Deep",
      "level": 72,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40654,7 +40654,7 @@
     {
      "name": "Tide Elemental",
      "level": 72,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40677,7 +40677,7 @@
     {
      "name": "Heath Butcher",
      "level": 75,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40700,7 +40700,7 @@
     {
      "name": "Grave Robber",
      "level": 73,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40723,7 +40723,7 @@
     {
      "name": "Hanged Man",
      "level": 74,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40746,7 +40746,7 @@
     {
      "name": "Lantern Lad",
      "level": 73,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40769,7 +40769,7 @@
     {
      "name": "Gallows Tree",
      "level": 74,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40792,7 +40792,7 @@
     {
      "name": "Gallows Shroud",
      "level": 75,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -40815,7 +40815,7 @@
     {
      "name": "Barrow King",
      "level": 76,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -40838,7 +40838,7 @@
     {
      "name": "Weeping Widow",
      "level": 76,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40861,7 +40861,7 @@
     {
      "name": "River Wraith",
      "level": 77,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40884,7 +40884,7 @@
     {
      "name": "Grief Willow",
      "level": 75,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40907,7 +40907,7 @@
     {
      "name": "Mire Pilgrim",
      "level": 76,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40930,7 +40930,7 @@
     {
      "name": "Lady of Sorrows",
      "level": 78,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -40953,7 +40953,7 @@
     {
      "name": "Barghest",
      "level": 77,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -40976,7 +40976,7 @@
     {
      "name": "Will-o'-the-Mire",
      "level": 78,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -40999,7 +40999,7 @@
     {
      "name": "Drowned Dead",
      "level": 78,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41022,7 +41022,7 @@
     {
      "name": "Shore Ghoul",
      "level": 77,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41045,7 +41045,7 @@
     {
      "name": "Wailing Wife",
      "level": 78,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41068,7 +41068,7 @@
     {
      "name": "Shellback Crawler",
      "level": 77,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41091,7 +41091,7 @@
     {
      "name": "Salt Wight",
      "level": 79,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41114,7 +41114,7 @@
     {
      "name": "Inkmaw",
      "level": 79,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41137,7 +41137,7 @@
     {
      "name": "Drowned Bosun",
      "level": 80,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41160,7 +41160,7 @@
     {
      "name": "Charred Monk",
      "level": 79,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41183,7 +41183,7 @@
     {
      "name": "Cinder Nun",
      "level": 78,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41206,7 +41206,7 @@
     {
      "name": "Flagellant",
      "level": 80,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41235,7 +41235,7 @@
     {
      "name": "Soot Gargoyle",
      "level": 80,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41258,7 +41258,7 @@
     {
      "name": "Relic Keeper",
      "level": 81,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41281,7 +41281,7 @@
     {
      "name": "Pyre Abbot",
      "level": 82,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41304,7 +41304,7 @@
     {
      "name": "Bellwarden",
      "level": 82,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41327,7 +41327,7 @@
     {
      "name": "Damned Sellsword",
      "level": 81,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41362,7 +41362,7 @@
     {
      "name": "Gate Hound",
      "level": 80,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41391,7 +41391,7 @@
     {
      "name": "Hell's Jester",
      "level": 82,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41414,7 +41414,7 @@
     {
      "name": "Ash Duelist",
      "level": 84,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41437,7 +41437,7 @@
     {
      "name": "Iron Turnkey",
      "level": 83,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41460,7 +41460,7 @@
     {
      "name": "Painted Duchess",
      "level": 84,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41483,7 +41483,7 @@
     {
      "name": "Pyre Executioner",
      "level": 85,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41506,7 +41506,7 @@
     {
      "name": "Hellfire Mule",
      "level": 80,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41529,7 +41529,7 @@
     {
      "name": "Forge Bull",
      "level": 81,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41552,7 +41552,7 @@
     {
      "name": "Slag Construct",
      "level": 82,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41575,7 +41575,7 @@
     {
      "name": "Magma Sprite",
      "level": 81,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41598,7 +41598,7 @@
     {
      "name": "Slagforged Colossus",
      "level": 83,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41621,7 +41621,7 @@
     {
      "name": "Magma Matriarch",
      "level": 84,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41644,7 +41644,7 @@
     {
      "name": "Wailing Matron",
      "level": 85,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41667,7 +41667,7 @@
     {
      "name": "Throne Guard",
      "level": 85,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41690,7 +41690,7 @@
     {
      "name": "Grief Shade",
      "level": 84,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41713,7 +41713,7 @@
     {
      "name": "Pale Chamberlain",
      "level": 86,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41736,7 +41736,7 @@
     {
      "name": "Storm Harpy",
      "level": 87,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41759,7 +41759,7 @@
     {
      "name": "Thundergoat",
      "level": 88,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41788,7 +41788,7 @@
     {
      "name": "Cliffhoof",
      "level": 89,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41811,7 +41811,7 @@
     {
      "name": "Thunderbeak",
      "level": 88,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41834,7 +41834,7 @@
     {
      "name": "Thunderhead Owl",
      "level": 88,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41857,7 +41857,7 @@
     {
      "name": "Squall Strider",
      "level": 89,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -41880,7 +41880,7 @@
     {
      "name": "Frost Troll",
      "level": 89,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41915,7 +41915,7 @@
     {
      "name": "Hoarfrost Wraith",
      "level": 90,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41950,7 +41950,7 @@
     {
      "name": "Rime Giant",
      "level": 91,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -41979,7 +41979,7 @@
     {
      "name": "Frost Hag",
      "level": 90,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42002,7 +42002,7 @@
     {
      "name": "Rime Mammoth",
      "level": 91,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42031,7 +42031,7 @@
     {
      "name": "Frostvein Mineral",
      "level": 90,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42054,7 +42054,7 @@
     {
      "name": "Rimemane Prowler",
      "level": 91,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42077,7 +42077,7 @@
     {
      "name": "Fimbul Shade",
      "level": 93,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42100,7 +42100,7 @@
     {
      "name": "Roost Drake",
      "level": 92,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42129,7 +42129,7 @@
     {
      "name": "Venom Wyrm",
      "level": 93,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42158,7 +42158,7 @@
     {
      "name": "Roost Wyrmling",
      "level": 91,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42181,7 +42181,7 @@
     {
      "name": "Goldscale Drake",
      "level": 93,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42204,7 +42204,7 @@
     {
      "name": "Greenscale Broodmother",
      "level": 93,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42227,7 +42227,7 @@
     {
      "name": "Thrice-Crowned Wyrm",
      "level": 95,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42250,7 +42250,7 @@
     {
      "name": "Einherjar Thrall",
      "level": 93,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42279,7 +42279,7 @@
     {
      "name": "Shieldmaiden",
      "level": 94,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42314,7 +42314,7 @@
     {
      "name": "Storm Spirit",
      "level": 95,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42343,7 +42343,7 @@
     {
      "name": "Runeblade",
      "level": 92,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42372,7 +42372,7 @@
     {
      "name": "Temple Herald",
      "level": 94,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42401,7 +42401,7 @@
     {
      "name": "Valhall Warden",
      "level": 94,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42424,7 +42424,7 @@
     {
      "name": "Fallen Valkyrie",
      "level": 95,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42447,7 +42447,7 @@
     {
      "name": "Hlidskjalf Watcher",
      "level": 96,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {
@@ -42470,7 +42470,7 @@
     {
      "name": "Einherjar Assassin",
      "level": 96,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42493,7 +42493,7 @@
     {
      "name": "Einherjar Smith",
      "level": 96,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42516,7 +42516,7 @@
     {
      "name": "Einherjar Archer",
      "level": 96,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42539,7 +42539,7 @@
     {
      "name": "Einherjar Priestess",
      "level": 97,
-     "chance": 0.5,
+     "chance": 0.1,
      "boss": false,
      "places": [
       {
@@ -42562,7 +42562,7 @@
     {
      "name": "Einherjar Warlord",
      "level": 98,
-     "chance": 6.0,
+     "chance": 2.0,
      "boss": false,
      "places": [
       {

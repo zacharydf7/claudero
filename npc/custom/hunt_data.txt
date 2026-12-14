@@ -4808,7 +4808,7 @@ OnInit:
 		"Pack Leader, 20%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61177$,
 		"Tier 1 Wayfarer unique",
-		"Hill Wolf, 0.3%, in Wolfrun Hills (Act 1, power 398).";
+		"Hill Wolf, 0.06%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61178$,
 		"Tier 2 Veteran unique",
 		"Moonlit Lady, 20%, in Moonlit Hollows F4 (Act 1, power 679).";
@@ -4944,20 +4944,20 @@ OnInit:
 		"Hollow King, 10%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61211$,
 		"Tier 1 Wayfarer unique",
-		"Lost Woodsman, 0.5%, in Haunted Woods (Act 1, power 487).";
+		"Lost Woodsman, 0.1%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61212$,
 		"Tier 1 Wayfarer unique",
-		"Weeping Maiden, 0.5%, in Haunted Woods (Act 1, power 487).";
+		"Weeping Maiden, 0.1%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61213$,
 		"Tier 1 Wayfarer unique",
-		"Jack-o'-Lurker, 0.5%, in Haunted Woods (Act 1, power 487).",
-		"Pumpkin Wraith, 0.3%, in Haunted Woods (Act 1, power 487).";
+		"Jack-o'-Lurker, 0.1%, in Haunted Woods (Act 1, power 487).",
+		"Pumpkin Wraith, 0.06%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61214$,
 		"Tier 1 Wayfarer unique",
-		"Ghost Wolf, 0.5%, in Haunted Woods (Act 1, power 487).";
+		"Ghost Wolf, 0.1%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61215$,
 		"Tier 1 Wayfarer unique",
-		"Night Mare, 2%, in Haunted Woods (Act 1, power 487).";
+		"Night Mare, 0.7%, in Haunted Woods (Act 1, power 487).";
 	setarray $@Hunt_61216$,
 		"Tier 1 Wayfarer unique",
 		"Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods' materials.";
@@ -4972,421 +4972,421 @@ OnInit:
 		"Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods' materials.";
 	setarray $@Hunt_61220$,
 		"Tier 1 Wayfarer unique",
-		"Thornback Beetle, 0.5%, in Greenwood Road (Act 1, power 202).";
+		"Thornback Beetle, 0.1%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61221$,
 		"Tier 1 Wayfarer unique",
-		"Roadside Cutpurse, 0.5%, in Greenwood Road (Act 1, power 202).";
+		"Roadside Cutpurse, 0.1%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61222$,
 		"Tier 1 Wayfarer unique",
-		"Grove Monkey, 0.5%, in Greenwood Road (Act 1, power 202).";
+		"Grove Monkey, 0.1%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61223$,
 		"Tier 1 Wayfarer unique",
-		"Lucky Hare, 6%, in Greenwood Road (Act 1, power 202).";
+		"Lucky Hare, 2%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61224$,
 		"Tier 1 Wayfarer unique",
-		"Old Tusker, 4%, in Greenwood Road (Act 1, power 202).";
+		"Old Tusker, 1.4%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61225$,
 		"Tier 1 Wayfarer unique",
 		"Briar Matron, 10%, in Greenwood Road (Act 1, power 202).";
 	setarray $@Hunt_61226$,
 		"Tier 1 Wayfarer unique",
-		"Capspore, 0.5%, in Spore Hollow (Act 1, power 249).";
+		"Capspore, 0.1%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61227$,
 		"Tier 1 Wayfarer unique",
-		"Nutthief, 0.5%, in Spore Hollow (Act 1, power 249).";
+		"Nutthief, 0.1%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61228$,
 		"Tier 1 Wayfarer unique",
-		"Shriekroot, 0.5%, in Spore Hollow (Act 1, power 249).";
+		"Shriekroot, 0.1%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61229$,
 		"Tier 1 Wayfarer unique",
-		"Pearl Snail, 6%, in Spore Hollow (Act 1, power 249).";
+		"Pearl Snail, 2%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61230$,
 		"Tier 1 Wayfarer unique",
-		"Bloodwing, 4%, in Spore Hollow (Act 1, power 249).";
+		"Bloodwing, 1.4%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61231$,
 		"Tier 1 Wayfarer unique",
 		"Glowfly Queen, 10%, in Spore Hollow (Act 1, power 249).";
 	setarray $@Hunt_61232$,
 		"Tier 1 Wayfarer unique",
-		"Brood Soldier, 0.5%, in Rotwood Den (Act 1, power 307).";
+		"Brood Soldier, 0.1%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61233$,
 		"Tier 1 Wayfarer unique",
-		"Dead Delver, 0.5%, in Rotwood Den (Act 1, power 307).";
+		"Dead Delver, 0.1%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61234$,
 		"Tier 1 Wayfarer unique",
-		"Carrion Fly, 0.5%, in Rotwood Den (Act 1, power 307).";
+		"Carrion Fly, 0.1%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61235$,
 		"Tier 1 Wayfarer unique",
-		"Amber Egg Sac, 6%, in Rotwood Den (Act 1, power 307).";
+		"Amber Egg Sac, 2%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61236$,
 		"Tier 1 Wayfarer unique",
-		"Delver Foreman, 4%, in Rotwood Den (Act 1, power 307).";
+		"Delver Foreman, 1.4%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61237$,
 		"Tier 1 Wayfarer unique",
 		"Brood Queen, 10%, in Rotwood Den (Act 1, power 307).";
 	setarray $@Hunt_61238$,
 		"Tier 1 Wayfarer unique",
-		"Cairn Golem, 0.5%, in Wolfrun Hills (Act 1, power 398).";
+		"Cairn Golem, 0.1%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61239$,
 		"Tier 1 Wayfarer unique",
-		"Crag Condor, 0.5%, in Wolfrun Hills (Act 1, power 398).";
+		"Crag Condor, 0.1%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61240$,
 		"Tier 1 Wayfarer unique",
-		"Poacher Chief, 6%, in Wolfrun Hills (Act 1, power 398).";
+		"Poacher Chief, 2%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61241$,
 		"Tier 1 Wayfarer unique",
-		"Old Greyback, 6%, in Wolfrun Hills (Act 1, power 398).";
+		"Old Greyback, 2%, in Wolfrun Hills (Act 1, power 398).";
 	setarray $@Hunt_61242$,
 		"Tier 2 Veteran unique",
 		"Blizzard Knight, 10%, in Lutie Snowfield (power 795).",
-		"Wicked Snowman, 5%, in Lutie Snowfield (power 795).",
-		"Frostback Yeti, 1%, in Lutie Snowfield (power 795).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP.";
+		"Wicked Snowman, 1.6%, in Lutie Snowfield (power 795).",
+		"Frostback Yeti, 0.2%, in Lutie Snowfield (power 795).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
 	setarray $@Hunt_61243$,
 		"Tier 2 Veteran unique",
-		"Wicked Snowman, 5%, in Lutie Snowfield (power 795).",
-		"Frostback Yeti, 1%, in Lutie Snowfield (power 795).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP.";
+		"Wicked Snowman, 1.6%, in Lutie Snowfield (power 795).",
+		"Frostback Yeti, 0.2%, in Lutie Snowfield (power 795).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
 	setarray $@Hunt_61244$,
 		"Tier 2 Veteran unique",
-		"Snowdrop Jelly, 1%, in Lutie Snowfield (power 795).",
-		"Clockwork Doll, 1%, in Toy Factory F2 (power 922).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP.";
+		"Snowdrop Jelly, 0.2%, in Lutie Snowfield (power 795).",
+		"Clockwork Doll, 0.2%, in Toy Factory F2 (power 922).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
 	setarray $@Hunt_61245$,
 		"Tier 2 Veteran unique",
 		"Krampus, 10%, in Toy Factory F2 (power 922).",
-		"Present Thief, 1%, in Lutie Snowfield (power 795).",
-		"Toy Soldier, 1%, in Toy Factory F2 (power 922).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP.";
+		"Present Thief, 0.2%, in Lutie Snowfield (power 795).",
+		"Toy Soldier, 0.2%, in Toy Factory F2 (power 922).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
 	setarray $@Hunt_61246$,
 		"Tier 3 Heroic unique",
-		"Patchwork Bear, 5%, in Toy Factory F1 (power 758).",
-		"Jack-in-the-Box, 1%, in Toy Factory F1 (power 758), Toy Factory F2 (power 922).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP.";
+		"Patchwork Bear, 1.6%, in Toy Factory F1 (power 758).",
+		"Jack-in-the-Box, 0.2%, in Toy Factory F1 (power 758), Toy Factory F2 (power 922).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
 	setarray $@Hunt_61247$,
 		"Tier 2 Veteran unique",
-		"Patchwork Bear, 5%, in Toy Factory F1 (power 758).",
-		"Gingerbread Man, 1%, in Toy Factory F1 (power 758).",
-		"Frosted Cookie, 1%, in Toy Factory F1 (power 758).",
-		"Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an elite, 15% from a boss and 30% from an MVP.";
+		"Patchwork Bear, 1.6%, in Toy Factory F1 (power 758).",
+		"Gingerbread Man, 0.2%, in Toy Factory F1 (power 758).",
+		"Frosted Cookie, 0.2%, in Toy Factory F1 (power 758).",
+		"Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an elite, 5% from a boss and 30% from an MVP.";
 	setarray $@Hunt_61248$,
 		"Tier 1 Wayfarer unique",
-		"Tomb Hopper, 0.5%, in Moonlit Hollows F2 (Act 1, power 518), Moonlit Hollows F3 (Act 1, power 546).";
+		"Tomb Hopper, 0.1%, in Moonlit Hollows F2 (Act 1, power 518), Moonlit Hollows F3 (Act 1, power 546).";
 	setarray $@Hunt_61249$,
 		"Tier 2 Veteran unique",
-		"Funeral Puppet, 0.5%, in Moonlit Hollows F2 (Act 1, power 518), Moonlit Hollows F3 (Act 1, power 546).";
+		"Funeral Puppet, 0.1%, in Moonlit Hollows F2 (Act 1, power 518), Moonlit Hollows F3 (Act 1, power 546).";
 	setarray $@Hunt_61250$,
 		"Tier 2 Veteran unique",
-		"Moon Fox, 0.5%, in Moonlit Hollows F4 (Act 1, power 679).";
+		"Moon Fox, 0.1%, in Moonlit Hollows F4 (Act 1, power 679).";
 	setarray $@Hunt_61251$,
 		"Tier 2 Veteran unique",
-		"Deadeye Warden, 4%, in Moonlit Hollows F2 (Act 1, power 518).";
+		"Deadeye Warden, 1.4%, in Moonlit Hollows F2 (Act 1, power 518).";
 	setarray $@Hunt_61252$,
 		"Tier 2 Veteran unique",
-		"Moon Hermit, 4%, in Moonlit Hollows F3 (Act 1, power 546).";
+		"Moon Hermit, 1.4%, in Moonlit Hollows F3 (Act 1, power 546).";
 	setarray $@Hunt_61253$,
 		"Tier 2 Veteran unique",
 		"Crypt Warden, 10%, in Moonlit Hollows F3 (Act 1, power 546).";
 	setarray $@Hunt_61254$,
 		"Tier 2 Veteran unique",
-		"Dune Crawler, 0.5%, in Sunscorch Flats (Act 2, power 631).";
+		"Dune Crawler, 0.1%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61255$,
 		"Tier 2 Veteran unique",
-		"Sunscale Lizard, 0.5%, in Sunscorch Flats (Act 2, power 631).";
+		"Sunscale Lizard, 0.1%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61256$,
 		"Tier 2 Veteran unique",
-		"Glass Scorpion, 0.5%, in Sunscorch Flats (Act 2, power 631).";
+		"Glass Scorpion, 0.1%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61257$,
 		"Tier 2 Veteran unique",
-		"Old Sunback, 6%, in Sunscorch Flats (Act 2, power 631).";
+		"Old Sunback, 2%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61258$,
 		"Tier 2 Veteran unique",
-		"Gilded Scarab, 6%, in Sunscorch Flats (Act 2, power 631).";
+		"Gilded Scarab, 2%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61259$,
 		"Tier 2 Veteran unique",
 		"Dune Wyrm, 10%, in Sunscorch Flats (Act 2, power 631).";
 	setarray $@Hunt_61260$,
 		"Tier 2 Veteran unique",
-		"Embalmer's Acolyte, 0.5%, in Embalmer's Crypt (Act 2, power 935).";
+		"Embalmer's Acolyte, 0.1%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61261$,
 		"Tier 2 Veteran unique",
-		"Jackal Warden, 0.5%, in Embalmer's Crypt (Act 2, power 935).";
+		"Jackal Warden, 0.1%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61262$,
 		"Tier 2 Veteran unique",
-		"Asp Matron, 0.5%, in Embalmer's Crypt (Act 2, power 935).";
+		"Asp Matron, 0.1%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61263$,
 		"Tier 2 Veteran unique",
-		"Sun Priest, 0.5%, in Embalmer's Crypt (Act 2, power 935).";
+		"Sun Priest, 0.1%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61264$,
 		"Tier 2 Veteran unique",
-		"Jackal Lord, 6%, in Embalmer's Crypt (Act 2, power 935).";
+		"Jackal Lord, 2%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61265$,
 		"Tier 2 Veteran unique",
-		"Tomb Guardian, 6%, in Embalmer's Crypt (Act 2, power 935).";
+		"Tomb Guardian, 2%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61266$,
 		"Tier 2 Veteran unique",
-		"Crypt Ghoul, 0.5%, in Embalmer's Crypt (Act 2, power 935).";
+		"Crypt Ghoul, 0.1%, in Embalmer's Crypt (Act 2, power 935).";
 	setarray $@Hunt_61267$,
 		"Tier 2 Veteran unique",
-		"Shellback Beetle, 0.5%, in Chittering Canyon (Act 2, power 714).";
+		"Shellback Beetle, 0.1%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61268$,
 		"Tier 2 Veteran unique",
-		"Cliff Hornet, 0.5%, in Chittering Canyon (Act 2, power 714).";
+		"Cliff Hornet, 0.1%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61269$,
 		"Tier 2 Veteran unique",
-		"Canyon Strider, 0.5%, in Chittering Canyon (Act 2, power 714).";
+		"Canyon Strider, 0.1%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61270$,
 		"Tier 2 Veteran unique",
-		"Ridge Mantis, 0.5%, in Chittering Canyon (Act 2, power 714).";
+		"Ridge Mantis, 0.1%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61271$,
 		"Tier 2 Veteran unique",
-		"Scythe Matriarch, 6%, in Chittering Canyon (Act 2, power 714).";
+		"Scythe Matriarch, 2%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61272$,
 		"Tier 2 Veteran unique",
-		"Chirring Elder, 6%, in Chittering Canyon (Act 2, power 714).";
+		"Chirring Elder, 2%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61273$,
 		"Tier 2 Veteran unique",
 		"Canyon Chimera, 10%, in Chittering Canyon (Act 2, power 714).";
 	setarray $@Hunt_61274$,
 		"Tier 2 Veteran unique",
-		"Burrow Roller, 0.5%, in The Burrow F1 (Act 2, power 836), The Burrow F2 (Act 2, power 836).";
+		"Burrow Roller, 0.1%, in The Burrow F1 (Act 2, power 836), The Burrow F2 (Act 2, power 836).";
 	setarray $@Hunt_61275$,
 		"Tier 2 Veteran unique",
-		"Hive Drone, 0.5%, in The Burrow F1 (Act 2, power 836).";
+		"Hive Drone, 0.1%, in The Burrow F1 (Act 2, power 836).";
 	setarray $@Hunt_61276$,
 		"Tier 3 Heroic unique",
-		"Glowback Beetle, 0.5%, in The Burrow F1 (Act 2, power 836), The Burrow F2 (Act 2, power 836).";
+		"Glowback Beetle, 0.1%, in The Burrow F1 (Act 2, power 836), The Burrow F2 (Act 2, power 836).";
 	setarray $@Hunt_61277$,
 		"Tier 3 Heroic unique",
-		"Chitin Thief, 0.5%, in The Burrow F2 (Act 2, power 836).";
+		"Chitin Thief, 0.1%, in The Burrow F2 (Act 2, power 836).";
 	setarray $@Hunt_61278$,
 		"Tier 3 Heroic unique",
-		"Hive Soldier, 0.5%, in The Burrow F2 (Act 2, power 836).";
+		"Hive Soldier, 0.1%, in The Burrow F2 (Act 2, power 836).";
 	setarray $@Hunt_61279$,
 		"Tier 3 Heroic unique",
-		"Crimson Moth, 6%, in The Burrow F1 (Act 2, power 836).";
+		"Crimson Moth, 2%, in The Burrow F1 (Act 2, power 836).";
 	setarray $@Hunt_61280$,
 		"Tier 3 Heroic unique",
-		"Broodmaw, 6%, in The Burrow F2 (Act 2, power 836).";
+		"Broodmaw, 2%, in The Burrow F2 (Act 2, power 836).";
 	setarray $@Hunt_61281$,
 		"Tier 2 Veteran unique",
-		"Gravel Viper, 0.5%, in Windswept Wastes (Act 2, power 770).";
+		"Gravel Viper, 0.1%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61282$,
 		"Tier 2 Veteran unique",
-		"Gale Hound, 0.5%, in Windswept Wastes (Act 2, power 770).";
+		"Gale Hound, 0.1%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61283$,
 		"Tier 2 Veteran unique",
-		"Thornwhip Vine, 0.5%, in Windswept Wastes (Act 2, power 770).";
+		"Thornwhip Vine, 0.1%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61284$,
 		"Tier 3 Heroic unique",
-		"Sky Drake, 0.5%, in Windswept Wastes (Act 2, power 770).";
+		"Sky Drake, 0.1%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61285$,
 		"Tier 2 Veteran unique",
-		"Old Galefang, 6%, in Windswept Wastes (Act 2, power 770).";
+		"Old Galefang, 2%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61286$,
 		"Tier 3 Heroic unique",
-		"Tempest Drake, 6%, in Windswept Wastes (Act 2, power 770).";
+		"Tempest Drake, 2%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61287$,
 		"Tier 3 Heroic unique",
 		"Gale Serpent, 10%, in Windswept Wastes (Act 2, power 770).";
 	setarray $@Hunt_61288$,
 		"Tier 3 Heroic unique",
-		"Mire Toad, 0.5%, in Mirage Oasis (Act 2, power 789).";
+		"Mire Toad, 0.1%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61289$,
 		"Tier 3 Heroic unique",
-		"Shore Crab, 0.5%, in Mirage Oasis (Act 2, power 789).";
+		"Shore Crab, 0.1%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61290$,
 		"Tier 3 Heroic unique",
-		"Mirage Mote, 0.5%, in Mirage Oasis (Act 2, power 789).";
+		"Mirage Mote, 0.1%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61291$,
 		"Tier 3 Heroic unique",
-		"Date Thief, 0.5%, in Mirage Oasis (Act 2, power 789).";
+		"Date Thief, 0.1%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61292$,
 		"Tier 3 Heroic unique",
-		"Miasma Cloud, 0.5%, in Mirage Oasis (Act 2, power 789).";
+		"Miasma Cloud, 0.1%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61293$,
 		"Tier 3 Heroic unique",
-		"Grand Toad, 6%, in Mirage Oasis (Act 2, power 789).";
+		"Grand Toad, 2%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61294$,
 		"Tier 3 Heroic unique",
-		"Oasis Leviathan, 6%, in Mirage Oasis (Act 2, power 789).";
+		"Oasis Leviathan, 2%, in Mirage Oasis (Act 2, power 789).";
 	setarray $@Hunt_61295$,
 		"Tier 3 Heroic unique",
-		"Tomb Legionnaire, 0.5%, in Valley of Kings (Act 2, power 814).";
+		"Tomb Legionnaire, 0.1%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61296$,
 		"Tier 3 Heroic unique",
-		"Bone Archer, 0.5%, in Valley of Kings (Act 2, power 814).";
+		"Bone Archer, 0.1%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61297$,
 		"Tier 3 Heroic unique",
-		"Obelisk Golem, 0.5%, in Valley of Kings (Act 2, power 814).";
+		"Obelisk Golem, 0.1%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61298$,
 		"Tier 3 Heroic unique",
-		"Tomb Charger, 0.5%, in Valley of Kings (Act 2, power 814).";
+		"Tomb Charger, 0.1%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61299$,
 		"Tier 3 Heroic unique",
-		"Tomb Champion, 6%, in Valley of Kings (Act 2, power 814).";
+		"Tomb Champion, 2%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61300$,
 		"Tier 3 Heroic unique",
-		"Tomb Hierophant, 6%, in Valley of Kings (Act 2, power 814).";
+		"Tomb Hierophant, 2%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61301$,
 		"Tier 3 Heroic unique",
 		"Pharaoh's Shade, 10%, in Valley of Kings (Act 2, power 814).";
 	setarray $@Hunt_61302$,
 		"Tier 3 Heroic unique",
-		"Cinder Scorpion, 0.5%, in Sun King's Descent F1 (Act 2, power 739), Sun King's Descent F2 (Act 2, power 842).";
+		"Cinder Scorpion, 0.1%, in Sun King's Descent F1 (Act 2, power 739), Sun King's Descent F2 (Act 2, power 842).";
 	setarray $@Hunt_61303$,
 		"Tier 3 Heroic unique",
-		"Furnace Hound, 0.5%, in Sun King's Descent F1 (Act 2, power 739).";
+		"Furnace Hound, 0.1%, in Sun King's Descent F1 (Act 2, power 739).";
 	setarray $@Hunt_61304$,
 		"Tier 3 Heroic unique",
-		"Sun Djinn, 0.5%, in Sun King's Descent F2 (Act 2, power 842), Sun King's Descent F3 (Act 2, power 854).";
+		"Sun Djinn, 0.1%, in Sun King's Descent F2 (Act 2, power 842), Sun King's Descent F3 (Act 2, power 854).";
 	setarray $@Hunt_61305$,
 		"Tier 3 Heroic unique",
-		"Ash Drake, 0.5%, in Sun King's Descent F2 (Act 2, power 842), Sun King's Descent F3 (Act 2, power 854).";
+		"Ash Drake, 0.1%, in Sun King's Descent F2 (Act 2, power 842), Sun King's Descent F3 (Act 2, power 854).";
 	setarray $@Hunt_61306$,
 		"Tier 3 Heroic unique",
-		"Molten Salamander, 6%, in Sun King's Descent F2 (Act 2, power 842).";
+		"Molten Salamander, 2%, in Sun King's Descent F2 (Act 2, power 842).";
 	setarray $@Hunt_61307$,
 		"Tier 3 Heroic unique",
-		"Ember Wyrm, 6%, in Sun King's Descent F3 (Act 2, power 854).";
+		"Ember Wyrm, 2%, in Sun King's Descent F3 (Act 2, power 854).";
 	setarray $@Hunt_61308$,
 		"Tier 3 Heroic unique",
-		"Sun Courtier, 0.5%, in Sun King's Sanctum (Act 2, power 1015).";
+		"Sun Courtier, 0.1%, in Sun King's Sanctum (Act 2, power 1015).";
 	setarray $@Hunt_61309$,
 		"Tier 3 Heroic unique",
-		"Gilded Sentinel, 0.5%, in Sun King's Sanctum (Act 2, power 1015).";
+		"Gilded Sentinel, 0.1%, in Sun King's Sanctum (Act 2, power 1015).";
 	setarray $@Hunt_61310$,
 		"Tier 3 Heroic unique",
-		"Royal Mummy, 0.5%, in Sun King's Sanctum (Act 2, power 1015).";
+		"Royal Mummy, 0.1%, in Sun King's Sanctum (Act 2, power 1015).";
 	setarray $@Hunt_61311$,
 		"Tier 3 Heroic unique",
-		"Gilded Mimic, 0.5%, in Sun King's Sanctum (Act 2, power 1015).";
+		"Gilded Mimic, 0.1%, in Sun King's Sanctum (Act 2, power 1015).";
 	setarray $@Hunt_61312$,
 		"Tier 4 Legendary unique",
-		"Vine Iguana, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Vine Iguana, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61313$,
 		"Tier 3 Heroic unique",
-		"Leafcat Stalker, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Leafcat Stalker, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61314$,
 		"Tier 3 Heroic unique",
-		"Quillback, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Quillback, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61315$,
 		"Tier 4 Legendary unique",
-		"Canopy Beetle, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Canopy Beetle, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61316$,
 		"Tier 4 Legendary unique",
-		"Thornrose, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Thornrose, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61317$,
 		"Tier 3 Heroic unique",
-		"Mandrake Shrieker, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Mandrake Shrieker, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61318$,
 		"Tier 4 Legendary unique",
-		"Bramble Bear, 0.5%, in Strangler's Path (Act 3, power 981).";
+		"Bramble Bear, 0.1%, in Strangler's Path (Act 3, power 981).";
 	setarray $@Hunt_61319$,
 		"Tier 4 Legendary unique",
-		"Root Weevil, 0.5%, in The Rootdeep F1 (Act 3, power 923).";
+		"Root Weevil, 0.1%, in The Rootdeep F1 (Act 3, power 923).";
 	setarray $@Hunt_61320$,
 		"Tier 3 Heroic unique",
-		"Rootborer, 0.5%, in The Rootdeep F1 (Act 3, power 923).";
+		"Rootborer, 0.1%, in The Rootdeep F1 (Act 3, power 923).";
 	setarray $@Hunt_61321$,
 		"Tier 4 Legendary unique",
-		"Rot Nymph, 0.5%, in The Rootdeep F1 (Act 3, power 923), The Rootdeep F2 (Act 3, power 980).";
+		"Rot Nymph, 0.1%, in The Rootdeep F1 (Act 3, power 923), The Rootdeep F2 (Act 3, power 980).";
 	setarray $@Hunt_61322$,
 		"Tier 4 Legendary unique",
-		"Lost Digger, 0.5%, in The Rootdeep F2 (Act 3, power 980).";
+		"Lost Digger, 0.1%, in The Rootdeep F2 (Act 3, power 980).";
 	setarray $@Hunt_61323$,
 		"Tier 4 Legendary unique",
-		"Root Gnome, 0.5%, in The Rootdeep F2 (Act 3, power 980).";
+		"Root Gnome, 0.1%, in The Rootdeep F2 (Act 3, power 980).";
 	setarray $@Hunt_61324$,
 		"Tier 4 Legendary unique",
-		"Elder Rootworm, 6%, in The Rootdeep F1 (Act 3, power 923).";
+		"Elder Rootworm, 2%, in The Rootdeep F1 (Act 3, power 923).";
 	setarray $@Hunt_61325$,
 		"Tier 4 Legendary unique",
-		"Grave Collector, 6%, in The Rootdeep F2 (Act 3, power 980).";
+		"Grave Collector, 2%, in The Rootdeep F2 (Act 3, power 980).";
 	setarray $@Hunt_61326$,
 		"Tier 4 Legendary unique",
-		"Wootan Warrior, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"Wootan Warrior, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61327$,
 		"Tier 4 Legendary unique",
-		"Wootan Hunter, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"Wootan Hunter, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61328$,
 		"Tier 4 Legendary unique",
-		"Canopy Ape, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"Canopy Ape, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61329$,
 		"Tier 4 Legendary unique",
-		"Jungle Viper, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"Jungle Viper, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61330$,
 		"Tier 4 Legendary unique",
-		"Vine Orc, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"Vine Orc, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61331$,
 		"Tier 4 Legendary unique",
-		"Mudback Bear, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"Mudback Bear, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61332$,
 		"Tier 4 Legendary unique",
-		"War Totem, 0.5%, in Deep Jungle (Act 3, power 952).";
+		"War Totem, 0.1%, in Deep Jungle (Act 3, power 952).";
 	setarray $@Hunt_61333$,
 		"Tier 4 Legendary unique",
-		"Silk Moth, 0.5%, in Webwood (Act 3, power 1023).";
+		"Silk Moth, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61334$,
 		"Tier 4 Legendary unique",
-		"Blood Gnat, 0.5%, in Webwood (Act 3, power 1023).";
+		"Blood Gnat, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61335$,
 		"Tier 4 Legendary unique",
-		"Webwood Weaver, 0.5%, in Webwood (Act 3, power 1023).";
+		"Webwood Weaver, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61336$,
 		"Tier 4 Legendary unique",
-		"Webwood Centipede, 0.5%, in Webwood (Act 3, power 1023).";
+		"Webwood Centipede, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61337$,
 		"Tier 4 Legendary unique",
-		"Webbed Treant, 0.5%, in Webwood (Act 3, power 1023).";
+		"Webbed Treant, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61338$,
 		"Tier 4 Legendary unique",
-		"Lichenback Tortoise, 0.5%, in Webwood (Act 3, power 1023).";
+		"Lichenback Tortoise, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61339$,
 		"Tier 4 Legendary unique",
-		"Silk Matriarch, 0.5%, in Webwood (Act 3, power 1023).";
+		"Silk Matriarch, 0.1%, in Webwood (Act 3, power 1023).";
 	setarray $@Hunt_61340$,
 		"Tier 4 Legendary unique",
-		"Grotto Spider, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Grotto Spider, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61341$,
 		"Tier 4 Legendary unique",
-		"Brood Crawler, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Brood Crawler, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61342$,
 		"Tier 4 Legendary unique",
-		"Silkfly, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Silkfly, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61343$,
 		"Tier 4 Legendary unique",
-		"Grotto Centipede, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Grotto Centipede, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61344$,
 		"Tier 4 Legendary unique",
-		"Grotto Hornet, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Grotto Hornet, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61345$,
 		"Tier 4 Legendary unique",
-		"Venom Spore, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Venom Spore, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61346$,
 		"Tier 4 Legendary unique",
-		"Pitcher Trap, 0.5%, in Spider Grotto (Act 3, power 1098).";
+		"Pitcher Trap, 0.1%, in Spider Grotto (Act 3, power 1098).";
 	setarray $@Hunt_61347$,
 		"Tier 4 Legendary unique",
-		"Temple Warden, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Temple Warden, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61348$,
 		"Tier 4 Legendary unique",
-		"Ruin Raider, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Ruin Raider, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61349$,
 		"Tier 4 Legendary unique",
-		"Rubble Crawler, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Rubble Crawler, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61350$,
 		"Tier 4 Legendary unique",
-		"Mossy Colossus, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Mossy Colossus, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61351$,
 		"Tier 4 Legendary unique",
-		"Vine Dryad, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Vine Dryad, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61352$,
 		"Tier 4 Legendary unique",
-		"Vine-Choked Statue, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Vine-Choked Statue, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61353$,
 		"Tier 4 Legendary unique",
-		"Lost Temple Blade, 0.5%, in Overgrown Ruins (Act 3, power 1445).";
+		"Lost Temple Blade, 0.1%, in Overgrown Ruins (Act 3, power 1445).";
 	setarray $@Hunt_61354$,
 		"Tier 2 Veteran unique",
 		"Any monster of level 30 to 60.",
@@ -5394,334 +5394,334 @@ OnInit:
 		"Also in the Cash Shop for 200 Marks.";
 	setarray $@Hunt_61355$,
 		"Tier 4 Legendary unique",
-		"Wrecker Cutthroat, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Wrecker Cutthroat, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61356$,
 		"Tier 4 Legendary unique",
-		"Bull Seal, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Bull Seal, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61357$,
 		"Tier 4 Legendary unique",
-		"Rockpool Star, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Rockpool Star, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61358$,
 		"Tier 4 Legendary unique",
-		"Barnacle Crawler, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Barnacle Crawler, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61359$,
 		"Tier 4 Legendary unique",
-		"Tidewrack Lurker, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Tidewrack Lurker, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61360$,
 		"Tier 4 Legendary unique",
-		"Wreck Gull, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Wreck Gull, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61361$,
 		"Tier 4 Legendary unique",
-		"Beacon Keeper, 0.5%, in Wreckers' Coast (Act 3, power 1151).";
+		"Beacon Keeper, 0.1%, in Wreckers' Coast (Act 3, power 1151).";
 	setarray $@Hunt_61362$,
 		"Tier 4 Legendary unique",
-		"Smuggler Lookout, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Smuggler Lookout, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61363$,
 		"Tier 4 Legendary unique",
-		"Powder Imp, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Powder Imp, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61364$,
 		"Tier 4 Legendary unique",
-		"Cove Otter, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Cove Otter, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61365$,
 		"Tier 4 Legendary unique",
-		"Bilge Clam, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Bilge Clam, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61366$,
 		"Tier 4 Legendary unique",
-		"Smugglers' Mine, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Smugglers' Mine, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61367$,
 		"Tier 4 Legendary unique",
-		"Grotto Pike, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Grotto Pike, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61368$,
 		"Tier 4 Legendary unique",
-		"Drowned Smuggler, 0.5%, in Smugglers' Cove (Act 3, power 1131).";
+		"Drowned Smuggler, 0.1%, in Smugglers' Cove (Act 3, power 1131).";
 	setarray $@Hunt_61369$,
 		"Tier 4 Legendary unique",
-		"Drowned Pilgrim, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Drowned Pilgrim, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61370$,
 		"Tier 4 Legendary unique",
-		"Hymnless Acolyte, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Hymnless Acolyte, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61371$,
 		"Tier 4 Legendary unique",
-		"Bonefin, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Bonefin, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61372$,
 		"Tier 4 Legendary unique",
-		"Saltmarsh Toad, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Saltmarsh Toad, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61373$,
 		"Tier 4 Legendary unique",
-		"Brine Whelp, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Brine Whelp, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61374$,
 		"Tier 4 Legendary unique",
-		"Drowned Gunner, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Drowned Gunner, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61375$,
 		"Tier 4 Legendary unique",
-		"Faithless Templar, 0.5%, in Drowned Isle (Act 3, power 1337).";
+		"Faithless Templar, 0.1%, in Drowned Isle (Act 3, power 1337).";
 	setarray $@Hunt_61376$,
 		"Tier 4 Legendary unique",
-		"Drowned Chorister, 0.5%, in Drowned Temple F1 (Act 3, power 1192), Drowned Temple F2 (Act 3, power 1276).";
+		"Drowned Chorister, 0.1%, in Drowned Temple F1 (Act 3, power 1192), Drowned Temple F2 (Act 3, power 1276).";
 	setarray $@Hunt_61377$,
 		"Tier 4 Legendary unique",
-		"Bell-Bound Penitent, 0.5%, in Drowned Temple F1 (Act 3, power 1192).";
+		"Bell-Bound Penitent, 0.1%, in Drowned Temple F1 (Act 3, power 1192).";
 	setarray $@Hunt_61378$,
 		"Tier 4 Legendary unique",
-		"Ossuary Hopper, 0.5%, in Drowned Temple F1 (Act 3, power 1192), Drowned Temple F2 (Act 3, power 1276).";
+		"Ossuary Hopper, 0.1%, in Drowned Temple F1 (Act 3, power 1192), Drowned Temple F2 (Act 3, power 1276).";
 	setarray $@Hunt_61379$,
 		"Tier 4 Legendary unique",
-		"Abyssal Deacon, 0.5%, in Drowned Temple F2 (Act 3, power 1276).";
+		"Abyssal Deacon, 0.1%, in Drowned Temple F2 (Act 3, power 1276).";
 	setarray $@Hunt_61380$,
 		"Tier 4 Legendary unique",
-		"Reliquary Doll, 0.5%, in Drowned Temple F2 (Act 3, power 1276).";
+		"Reliquary Doll, 0.1%, in Drowned Temple F2 (Act 3, power 1276).";
 	setarray $@Hunt_61381$,
 		"Tier 4 Legendary unique",
-		"Belfry Gremlin, 6%, in Drowned Temple F1 (Act 3, power 1192).";
+		"Belfry Gremlin, 2%, in Drowned Temple F1 (Act 3, power 1192).";
 	setarray $@Hunt_61382$,
 		"Tier 4 Legendary unique",
-		"Font Devourer, 6%, in Drowned Temple F2 (Act 3, power 1276).";
+		"Font Devourer, 2%, in Drowned Temple F2 (Act 3, power 1276).";
 	setarray $@Hunt_61383$,
 		"Tier 4 Legendary unique",
-		"Shell Vanguard, 0.5%, in Tyrant's Throne (Act 3, power 1221).";
+		"Shell Vanguard, 0.1%, in Tyrant's Throne (Act 3, power 1221).";
 	setarray $@Hunt_61384$,
 		"Tier 4 Legendary unique",
-		"Coral Bulwark, 0.5%, in Tyrant's Throne (Act 3, power 1221).";
+		"Coral Bulwark, 0.1%, in Tyrant's Throne (Act 3, power 1221).";
 	setarray $@Hunt_61385$,
 		"Tier 4 Legendary unique",
-		"Knight of the Deep, 0.5%, in Tyrant's Throne (Act 3, power 1221).";
+		"Knight of the Deep, 0.1%, in Tyrant's Throne (Act 3, power 1221).";
 	setarray $@Hunt_61386$,
 		"Tier 4 Legendary unique",
-		"Tide Elemental, 0.5%, in Tyrant's Throne (Act 3, power 1221).";
+		"Tide Elemental, 0.1%, in Tyrant's Throne (Act 3, power 1221).";
 	setarray $@Hunt_61387$,
 		"Tier 4 Legendary unique",
-		"Heath Butcher, 0.5%, in Gallows Heath (Act 4, power 1564).";
+		"Heath Butcher, 0.1%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61388$,
 		"Tier 4 Legendary unique",
-		"Grave Robber, 0.5%, in Gallows Heath (Act 4, power 1564).";
+		"Grave Robber, 0.1%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61389$,
 		"Tier 4 Legendary unique",
-		"Hanged Man, 0.5%, in Gallows Heath (Act 4, power 1564).";
+		"Hanged Man, 0.1%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61390$,
 		"Tier 4 Legendary unique",
-		"Lantern Lad, 0.5%, in Gallows Heath (Act 4, power 1564).";
+		"Lantern Lad, 0.1%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61391$,
 		"Tier 4 Legendary unique",
-		"Gallows Tree, 0.5%, in Gallows Heath (Act 4, power 1564).";
+		"Gallows Tree, 0.1%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61392$,
 		"Tier 4 Legendary unique",
-		"Gallows Shroud, 6%, in Gallows Heath (Act 4, power 1564).";
+		"Gallows Shroud, 2%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61393$,
 		"Tier 4 Legendary unique",
-		"Barrow King, 6%, in Gallows Heath (Act 4, power 1564).";
+		"Barrow King, 2%, in Gallows Heath (Act 4, power 1564).";
 	setarray $@Hunt_61394$,
 		"Tier 4 Legendary unique",
-		"Weeping Widow, 0.5%, in Weeping Fields (Act 4, power 1917).";
+		"Weeping Widow, 0.1%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61395$,
 		"Tier 4 Legendary unique",
-		"River Wraith, 0.5%, in Weeping Fields (Act 4, power 1917).";
+		"River Wraith, 0.1%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61396$,
 		"Tier 4 Legendary unique",
-		"Grief Willow, 0.5%, in Weeping Fields (Act 4, power 1917).";
+		"Grief Willow, 0.1%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61397$,
 		"Tier 4 Legendary unique",
-		"Mire Pilgrim, 0.5%, in Weeping Fields (Act 4, power 1917).";
+		"Mire Pilgrim, 0.1%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61398$,
 		"Tier 4 Legendary unique",
-		"Lady of Sorrows, 0.5%, in Weeping Fields (Act 4, power 1917).";
+		"Lady of Sorrows, 0.1%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61399$,
 		"Tier 4 Legendary unique",
-		"Barghest, 6%, in Weeping Fields (Act 4, power 1917).";
+		"Barghest, 2%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61400$,
 		"Tier 4 Legendary unique",
-		"Will-o'-the-Mire, 6%, in Weeping Fields (Act 4, power 1917).";
+		"Will-o'-the-Mire, 2%, in Weeping Fields (Act 4, power 1917).";
 	setarray $@Hunt_61401$,
 		"Tier 4 Legendary unique",
-		"Drowned Dead, 0.5%, in Nameless Shore (Act 4, power 1917).";
+		"Drowned Dead, 0.1%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61402$,
 		"Tier 4 Legendary unique",
-		"Shore Ghoul, 0.5%, in Nameless Shore (Act 4, power 1917).";
+		"Shore Ghoul, 0.1%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61403$,
 		"Tier 4 Legendary unique",
-		"Wailing Wife, 0.5%, in Nameless Shore (Act 4, power 1917).";
+		"Wailing Wife, 0.1%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61404$,
 		"Tier 4 Legendary unique",
-		"Shellback Crawler, 0.5%, in Nameless Shore (Act 4, power 1917).";
+		"Shellback Crawler, 0.1%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61405$,
 		"Tier 4 Legendary unique",
-		"Salt Wight, 0.5%, in Nameless Shore (Act 4, power 1917).";
+		"Salt Wight, 0.1%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61406$,
 		"Tier 4 Legendary unique",
-		"Inkmaw, 6%, in Nameless Shore (Act 4, power 1917).";
+		"Inkmaw, 2%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61407$,
 		"Tier 4 Legendary unique",
-		"Drowned Bosun, 6%, in Nameless Shore (Act 4, power 1917).";
+		"Drowned Bosun, 2%, in Nameless Shore (Act 4, power 1917).";
 	setarray $@Hunt_61408$,
 		"Tier 4 Legendary unique",
-		"Charred Monk, 0.5%, in Ashen Cathedral F1 (Act 4, power 1637).";
+		"Charred Monk, 0.1%, in Ashen Cathedral F1 (Act 4, power 1637).";
 	setarray $@Hunt_61409$,
 		"Tier 4 Legendary unique",
-		"Cinder Nun, 0.5%, in Ashen Cathedral F1 (Act 4, power 1637).";
+		"Cinder Nun, 0.1%, in Ashen Cathedral F1 (Act 4, power 1637).";
 	setarray $@Hunt_61410$,
 		"Tier 4 Legendary unique",
-		"Flagellant, 0.5%, in Ashen Cathedral F1 (Act 4, power 1637), Ashen Cathedral F2 (Act 4, power 1637).";
+		"Flagellant, 0.1%, in Ashen Cathedral F1 (Act 4, power 1637), Ashen Cathedral F2 (Act 4, power 1637).";
 	setarray $@Hunt_61411$,
 		"Tier 4 Legendary unique",
-		"Soot Gargoyle, 0.5%, in Ashen Cathedral F2 (Act 4, power 1637).";
+		"Soot Gargoyle, 0.1%, in Ashen Cathedral F2 (Act 4, power 1637).";
 	setarray $@Hunt_61412$,
 		"Tier 4 Legendary unique",
-		"Relic Keeper, 0.5%, in Ashen Cathedral F2 (Act 4, power 1637).";
+		"Relic Keeper, 0.1%, in Ashen Cathedral F2 (Act 4, power 1637).";
 	setarray $@Hunt_61413$,
 		"Tier 4 Legendary unique",
-		"Pyre Abbot, 6%, in Ashen Cathedral F1 (Act 4, power 1637).";
+		"Pyre Abbot, 2%, in Ashen Cathedral F1 (Act 4, power 1637).";
 	setarray $@Hunt_61414$,
 		"Tier 4 Legendary unique",
-		"Bellwarden, 6%, in Ashen Cathedral F2 (Act 4, power 1637).";
+		"Bellwarden, 2%, in Ashen Cathedral F2 (Act 4, power 1637).";
 	setarray $@Hunt_61415$,
 		"Tier 4 Legendary unique",
-		"Damned Sellsword, 0.5%, in Damned City F3 (Act 4, power 1655), Damned City F1 (Act 4, power 1665), Damned City F2 (Act 4, power 1665).";
+		"Damned Sellsword, 0.1%, in Damned City F3 (Act 4, power 1655), Damned City F1 (Act 4, power 1665), Damned City F2 (Act 4, power 1665).";
 	setarray $@Hunt_61416$,
 		"Tier 4 Legendary unique",
-		"Gate Hound, 0.5%, in Damned City F3 (Act 4, power 1655), Damned City F1 (Act 4, power 1665).";
+		"Gate Hound, 0.1%, in Damned City F3 (Act 4, power 1655), Damned City F1 (Act 4, power 1665).";
 	setarray $@Hunt_61417$,
 		"Tier 4 Legendary unique",
-		"Hell's Jester, 0.5%, in Damned City F2 (Act 4, power 1665).";
+		"Hell's Jester, 0.1%, in Damned City F2 (Act 4, power 1665).";
 	setarray $@Hunt_61418$,
 		"Tier 4 Legendary unique",
-		"Ash Duelist, 0.5%, in Damned City F3 (Act 4, power 1655).";
+		"Ash Duelist, 0.1%, in Damned City F3 (Act 4, power 1655).";
 	setarray $@Hunt_61419$,
 		"Tier 4 Legendary unique",
-		"Iron Turnkey, 6%, in Damned City F1 (Act 4, power 1665).";
+		"Iron Turnkey, 2%, in Damned City F1 (Act 4, power 1665).";
 	setarray $@Hunt_61420$,
 		"Tier 4 Legendary unique",
-		"Painted Duchess, 6%, in Damned City F2 (Act 4, power 1665).";
+		"Painted Duchess, 2%, in Damned City F2 (Act 4, power 1665).";
 	setarray $@Hunt_61421$,
 		"Tier 4 Legendary unique",
-		"Pyre Executioner, 6%, in Damned City F3 (Act 4, power 1655).";
+		"Pyre Executioner, 2%, in Damned City F3 (Act 4, power 1655).";
 	setarray $@Hunt_61422$,
 		"Tier 4 Legendary unique",
-		"Hellfire Mule, 0.5%, in Burning Deep F1 (Act 4, power 1579).";
+		"Hellfire Mule, 0.1%, in Burning Deep F1 (Act 4, power 1579).";
 	setarray $@Hunt_61423$,
 		"Tier 4 Legendary unique",
-		"Forge Bull, 0.5%, in Burning Deep F1 (Act 4, power 1579).";
+		"Forge Bull, 0.1%, in Burning Deep F1 (Act 4, power 1579).";
 	setarray $@Hunt_61424$,
 		"Tier 4 Legendary unique",
-		"Slag Construct, 0.5%, in Burning Deep F2 (Act 4, power 1943).";
+		"Slag Construct, 0.1%, in Burning Deep F2 (Act 4, power 1943).";
 	setarray $@Hunt_61425$,
 		"Tier 4 Legendary unique",
-		"Magma Sprite, 0.5%, in Burning Deep F2 (Act 4, power 1943).";
+		"Magma Sprite, 0.1%, in Burning Deep F2 (Act 4, power 1943).";
 	setarray $@Hunt_61426$,
 		"Tier 4 Legendary unique",
-		"Slagforged Colossus, 6%, in Burning Deep F1 (Act 4, power 1579).";
+		"Slagforged Colossus, 2%, in Burning Deep F1 (Act 4, power 1579).";
 	setarray $@Hunt_61427$,
 		"Tier 4 Legendary unique",
-		"Magma Matriarch, 6%, in Burning Deep F2 (Act 4, power 1943).";
+		"Magma Matriarch, 2%, in Burning Deep F2 (Act 4, power 1943).";
 	setarray $@Hunt_61428$,
 		"Tier 4 Legendary unique",
-		"Wailing Matron, 0.5%, in Pale Throne (Act 4, power 2003).";
+		"Wailing Matron, 0.1%, in Pale Throne (Act 4, power 2003).";
 	setarray $@Hunt_61429$,
 		"Tier 4 Legendary unique",
-		"Throne Guard, 0.5%, in Pale Throne (Act 4, power 2003).";
+		"Throne Guard, 0.1%, in Pale Throne (Act 4, power 2003).";
 	setarray $@Hunt_61430$,
 		"Tier 4 Legendary unique",
-		"Grief Shade, 0.5%, in Pale Throne (Act 4, power 2003).";
+		"Grief Shade, 0.1%, in Pale Throne (Act 4, power 2003).";
 	setarray $@Hunt_61431$,
 		"Tier 4 Legendary unique",
-		"Pale Chamberlain, 6%, in Pale Throne (Act 4, power 2003).";
+		"Pale Chamberlain, 2%, in Pale Throne (Act 4, power 2003).";
 	setarray $@Hunt_61432$,
 		"Tier 4 Legendary unique",
-		"Storm Harpy, 0.5%, in Windscar Heights (Act 5, power 1827).";
+		"Storm Harpy, 0.1%, in Windscar Heights (Act 5, power 1827).";
 	setarray $@Hunt_61433$,
 		"Tier 4 Legendary unique",
-		"Thundergoat, 0.5%, in Windscar Heights (Act 5, power 1827), Cloudbreak Ridge (Act 5, power 1837).";
+		"Thundergoat, 0.1%, in Windscar Heights (Act 5, power 1827), Cloudbreak Ridge (Act 5, power 1837).";
 	setarray $@Hunt_61434$,
 		"Tier 4 Legendary unique",
-		"Cliffhoof, 0.5%, in Cloudbreak Ridge (Act 5, power 1837).";
+		"Cliffhoof, 0.1%, in Cloudbreak Ridge (Act 5, power 1837).";
 	setarray $@Hunt_61435$,
 		"Tier 4 Legendary unique",
-		"Thunderbeak, 0.5%, in Cloudbreak Ridge (Act 5, power 1837).";
+		"Thunderbeak, 0.1%, in Cloudbreak Ridge (Act 5, power 1837).";
 	setarray $@Hunt_61436$,
 		"Tier 4 Legendary unique",
-		"Thunderhead Owl, 6%, in Windscar Heights (Act 5, power 1827).";
+		"Thunderhead Owl, 2%, in Windscar Heights (Act 5, power 1827).";
 	setarray $@Hunt_61437$,
 		"Tier 4 Legendary unique",
-		"Squall Strider, 6%, in Cloudbreak Ridge (Act 5, power 1837).";
+		"Squall Strider, 2%, in Cloudbreak Ridge (Act 5, power 1837).";
 	setarray $@Hunt_61438$,
 		"Tier 4 Legendary unique",
-		"Frost Troll, 0.5%, in Rimeholt F1 (Act 5, power 1922), Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
+		"Frost Troll, 0.1%, in Rimeholt F1 (Act 5, power 1922), Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
 	setarray $@Hunt_61439$,
 		"Tier 4 Legendary unique",
-		"Hoarfrost Wraith, 0.5%, in Rimeholt F1 (Act 5, power 1922), Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
+		"Hoarfrost Wraith, 0.1%, in Rimeholt F1 (Act 5, power 1922), Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
 	setarray $@Hunt_61440$,
 		"Tier 4 Legendary unique",
-		"Rime Giant, 0.5%, in Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
+		"Rime Giant, 0.1%, in Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
 	setarray $@Hunt_61441$,
 		"Tier 4 Legendary unique",
-		"Frost Hag, 0.5%, in Rimeholt F1 (Act 5, power 1922).";
+		"Frost Hag, 0.1%, in Rimeholt F1 (Act 5, power 1922).";
 	setarray $@Hunt_61442$,
 		"Tier 4 Legendary unique",
-		"Rime Mammoth, 0.5%, in Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
+		"Rime Mammoth, 0.1%, in Rimeholt F2 (Act 5, power 2081), Rimeholt F3 (Act 5, power 2081).";
 	setarray $@Hunt_61443$,
 		"Tier 4 Legendary unique",
-		"Frostvein Mineral, 6%, in Rimeholt F1 (Act 5, power 1922).";
+		"Frostvein Mineral, 2%, in Rimeholt F1 (Act 5, power 1922).";
 	setarray $@Hunt_61444$,
 		"Tier 4 Legendary unique",
-		"Rimemane Prowler, 6%, in Rimeholt F2 (Act 5, power 2081).";
+		"Rimemane Prowler, 2%, in Rimeholt F2 (Act 5, power 2081).";
 	setarray $@Hunt_61445$,
 		"Tier 4 Legendary unique",
-		"Fimbul Shade, 6%, in Rimeholt F3 (Act 5, power 2081).";
+		"Fimbul Shade, 2%, in Rimeholt F3 (Act 5, power 2081).";
 	setarray $@Hunt_61446$,
 		"Tier 4 Legendary unique",
-		"Roost Drake, 0.5%, in Wyrm's Roost F1 (Act 5, power 2121), Wyrm's Roost F2 (Act 5, power 2121).";
+		"Roost Drake, 0.1%, in Wyrm's Roost F1 (Act 5, power 2121), Wyrm's Roost F2 (Act 5, power 2121).";
 	setarray $@Hunt_61447$,
 		"Tier 4 Legendary unique",
-		"Venom Wyrm, 0.5%, in Wyrm's Roost F1 (Act 5, power 2121), Wyrm's Roost F2 (Act 5, power 2121).";
+		"Venom Wyrm, 0.1%, in Wyrm's Roost F1 (Act 5, power 2121), Wyrm's Roost F2 (Act 5, power 2121).";
 	setarray $@Hunt_61448$,
 		"Tier 4 Legendary unique",
-		"Roost Wyrmling, 0.5%, in Wyrm's Roost F1 (Act 5, power 2121).";
+		"Roost Wyrmling, 0.1%, in Wyrm's Roost F1 (Act 5, power 2121).";
 	setarray $@Hunt_61449$,
 		"Tier 4 Legendary unique",
-		"Goldscale Drake, 0.5%, in Wyrm's Roost F2 (Act 5, power 2121).";
+		"Goldscale Drake, 0.1%, in Wyrm's Roost F2 (Act 5, power 2121).";
 	setarray $@Hunt_61450$,
 		"Tier 4 Legendary unique",
-		"Greenscale Broodmother, 6%, in Wyrm's Roost F1 (Act 5, power 2121).";
+		"Greenscale Broodmother, 2%, in Wyrm's Roost F1 (Act 5, power 2121).";
 	setarray $@Hunt_61451$,
 		"Tier 4 Legendary unique",
-		"Thrice-Crowned Wyrm, 6%, in Wyrm's Roost F2 (Act 5, power 2121).";
+		"Thrice-Crowned Wyrm, 2%, in Wyrm's Roost F2 (Act 5, power 2121).";
 	setarray $@Hunt_61452$,
 		"Tier 4 Legendary unique",
-		"Einherjar Thrall, 0.5%, in Allfather's Temple F1 (Act 5, power 2346), Allfather's Temple F2 (Act 5, power 2346).";
+		"Einherjar Thrall, 0.1%, in Allfather's Temple F1 (Act 5, power 2346), Allfather's Temple F2 (Act 5, power 2346).";
 	setarray $@Hunt_61453$,
 		"Tier 4 Legendary unique",
-		"Shieldmaiden, 0.5%, in Allfather's Temple F1 (Act 5, power 2346), Allfather's Temple F2 (Act 5, power 2346), Allfather's Temple F3 (Act 5, power 2355).";
+		"Shieldmaiden, 0.1%, in Allfather's Temple F1 (Act 5, power 2346), Allfather's Temple F2 (Act 5, power 2346), Allfather's Temple F3 (Act 5, power 2355).";
 	setarray $@Hunt_61454$,
 		"Tier 4 Legendary unique",
-		"Storm Spirit, 0.5%, in Allfather's Temple F2 (Act 5, power 2346), Allfather's Temple F3 (Act 5, power 2355).";
+		"Storm Spirit, 0.1%, in Allfather's Temple F2 (Act 5, power 2346), Allfather's Temple F3 (Act 5, power 2355).";
 	setarray $@Hunt_61455$,
 		"Tier 4 Legendary unique",
-		"Runeblade, 0.5%, in Allfather's Temple F1 (Act 5, power 2346), Allfather's Temple F2 (Act 5, power 2346).";
+		"Runeblade, 0.1%, in Allfather's Temple F1 (Act 5, power 2346), Allfather's Temple F2 (Act 5, power 2346).";
 	setarray $@Hunt_61456$,
 		"Tier 4 Legendary unique",
-		"Temple Herald, 0.5%, in Allfather's Temple F2 (Act 5, power 2346), Allfather's Temple F3 (Act 5, power 2355).";
+		"Temple Herald, 0.1%, in Allfather's Temple F2 (Act 5, power 2346), Allfather's Temple F3 (Act 5, power 2355).";
 	setarray $@Hunt_61457$,
 		"Tier 4 Legendary unique",
-		"Valhall Warden, 6%, in Allfather's Temple F1 (Act 5, power 2346).";
+		"Valhall Warden, 2%, in Allfather's Temple F1 (Act 5, power 2346).";
 	setarray $@Hunt_61458$,
 		"Tier 4 Legendary unique",
-		"Fallen Valkyrie, 6%, in Allfather's Temple F2 (Act 5, power 2346).";
+		"Fallen Valkyrie, 2%, in Allfather's Temple F2 (Act 5, power 2346).";
 	setarray $@Hunt_61459$,
 		"Tier 4 Legendary unique",
-		"Hlidskjalf Watcher, 6%, in Allfather's Temple F3 (Act 5, power 2355).";
+		"Hlidskjalf Watcher, 2%, in Allfather's Temple F3 (Act 5, power 2355).";
 	setarray $@Hunt_61460$,
 		"Tier 4 Legendary unique",
-		"Einherjar Assassin, 0.5%, in Einherjar Forge (Act 5, power 2475).";
+		"Einherjar Assassin, 0.1%, in Einherjar Forge (Act 5, power 2475).";
 	setarray $@Hunt_61461$,
 		"Tier 4 Legendary unique",
-		"Einherjar Smith, 0.5%, in Einherjar Forge (Act 5, power 2475).";
+		"Einherjar Smith, 0.1%, in Einherjar Forge (Act 5, power 2475).";
 	setarray $@Hunt_61462$,
 		"Tier 4 Legendary unique",
-		"Einherjar Archer, 0.5%, in Einherjar Forge (Act 5, power 2475).";
+		"Einherjar Archer, 0.1%, in Einherjar Forge (Act 5, power 2475).";
 	setarray $@Hunt_61463$,
 		"Tier 4 Legendary unique",
-		"Einherjar Priestess, 0.5%, in Einherjar Forge (Act 5, power 2475).";
+		"Einherjar Priestess, 0.1%, in Einherjar Forge (Act 5, power 2475).";
 	setarray $@Hunt_61464$,
 		"Tier 4 Legendary unique",
-		"Einherjar Warlord, 6%, in Einherjar Forge (Act 5, power 2475).";
+		"Einherjar Warlord, 2%, in Einherjar Forge (Act 5, power 2475).";
 	setarray $@Hunt_61465$,
 		"Tier 1 Wayfarer unique",
 		"Poring King, 8%, in the Poring King's Feast (Act 1).";

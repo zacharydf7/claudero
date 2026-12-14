@@ -409,10 +409,10 @@ OnInit:
 	setarray .ChaseName$, "", "Wayfarer", "Veteran", "Heroic", "Legendary";
 	setarray .ChaseColor, 0, 0x40C040, 0x4A90FF, 0xB070FF, 0xFF9020;	// green, blue, purple and orange
 	setarray .ChaseMax, 0, 40, 60, 80, 999;	// the highest monster level that rolls each tier
-	// Chances out of 1000000 per kill: about one Tier 1 unique in 2000 kills of the monsters that roll it, one Tier 2
-	// in 5000, one Tier 3 in 20000 and one Tier 4 in 100000.
-	setarray .ChaseChance, 0, 500, 200, 50, 10;
-	setarray .EliteChase, 0, 50000, 20000, 5000, 1000;
+	// Chances out of 1000000 per kill: about one Tier 1 unique in 10000 kills of the monsters that roll it, one Tier 2
+	// in 12500, one Tier 3 in 20000 and one Tier 4 in 100000.
+	setarray .ChaseChance, 0, 100, 80, 50, 10;
+	setarray .EliteChase, 0, 5000, 5000, 5000, 1000;
 	setarray .BossChase, 0, 0, 150000, 80000, 30000;	// mini-bosses: monsters immune to status effects, but not MVPs
 	setarray .MvpChase, 0, 0, 0, 300000, 100000;
 	.SetRate = 150;	// percent of a tier's chance, for its set pieces

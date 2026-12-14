@@ -57,14 +57,14 @@ like gear's: Faint, Glowing, Bright and Blazing.
 
 Uniques come in four tiers. Each tier rolls once per kill, but only on monsters in its level range:
 
-- **Tier 1, Wayfarer** (green): monsters of level 1 to 40, about one kill in 2,000.
-- **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 5,000.
+- **Tier 1, Wayfarer** (green): monsters of level 1 to 40, about one kill in 10,000.
+- **Tier 2, Veteran** (blue): monsters of level 30 to 60, about one kill in 12,500.
 - **Tier 3, Heroic** (purple): monsters of level 45 to 80, about one kill in 20,000.
 - **Tier 4, Legendary** (orange): monsters of level 60 and up, about one kill in 100,000.
 
-Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll 5%,
-2%, 0.5% and 0.1% for the four tiers. Mini-bosses roll 15% for Tier 2, 8% for Tier 3 and 3% for Tier 4, and MVPs 30% for
-Tier 3 and 10% for Tier 4.
+Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
+0.5% for each of the first three tiers and 0.1% for Tier 4. Mini-bosses roll 15% for Tier 2, 8% for Tier 3 and 3%
+for Tier 4, and MVPs 30% for Tier 3 and 10% for Tier 4.
 
 Set items roll separately, at one and a half times their tier's unique chance. When you find either, a message in the
 tier's color tells you, and only you. Six times in ten, it's picked from those your job can wear. A unique drops
@@ -78,7 +78,7 @@ account.
 ### Bad-luck protection
 
 Your account keeps count for each tier. If no unique of a tier has dropped for you in twice the kills its normal chance
-would take, the chance doubles, and at three times one drops for certain. For Tier 1, that's 4,000 and 6,000 kills of
+would take, the chance doubles, and at three times one drops for certain. For Tier 1, that's 20,000 and 30,000 kills of
 monsters that roll it. Finding a unique of the tier starts the count over.
 
 ### Exclusive uniques

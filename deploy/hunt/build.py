@@ -54,7 +54,7 @@ GAME_MAPS = 3
 GAME_MONSTERS = 3
 # Exclusive uniques that a script gives instead of a drop list. A monster and map with the chance out of 10000 (the
 # Hill Wolves' bow, F_A1BowKill in act1.txt), or what to do and where (the Woods Hermit, haunted_woods.txt).
-SCRIPT_DROPS = {61177: (31153, 30, 'a1_fild03')}
+SCRIPT_DROPS = {61177: (31153, 6, 'a1_fild03')}
 # A monster, its instance's map and the instance's name (the Ventures' bosses, npc/custom/ventures.txt and
 # labyrinth.txt).
 INSTANCE_MOBS = {31430: ('a1_feast', "the Poring King's Feast"), 31438: ('a4_mines', 'the Forgotten Mines'),
@@ -85,8 +85,8 @@ CRAFTED.update({
     61500: ("The Spirit of the Abbey leaves it only in an Empowered run of the Fallen Monastery: 1% of the time at"
             " Tier 1, up to 3% at Tier 5", 'a5_abbey')})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
-EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.1% of the time, 5% from an"
-              " elite, 15% from a boss and 30% from an MVP")
+EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.02% of the time, 1% from an"
+              " elite, 5% from a boss and 30% from an MVP")
 # The middle word of the battle settings that scale a drop list's rates, by item type (conf/battle/drops.conf).
 RATE_KINDS = {'Healing': 'heal', 'Usable': 'use', 'Cash': 'use', 'Weapon': 'equip', 'Armor': 'equip',
               'PetArmor': 'equip', 'Card': 'card'}

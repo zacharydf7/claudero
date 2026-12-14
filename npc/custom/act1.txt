@@ -258,7 +258,7 @@ OnPCLoadMapEvent:
 function	script	F_A1BowKill	{
 	if (getarg(0) != 31153 || strcharinfo(3) != "a1_fild03")
 		return;
-	.@chance = 30;	// out of 10000
+	.@chance = 6;	// out of 10000
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		if (rand(10000) >= .@chance)
 			continue;

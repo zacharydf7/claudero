@@ -2028,7 +2028,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gravecloth_Coat
-        Rate: 25
+        Rate: 5
   - Id: 31078
     AegisName: A2_ROYAL_MUMMY
     Name: Royal Mummy
@@ -2080,7 +2080,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Royal_Funeral_Beads
-        Rate: 25
+        Rate: 5
   - Id: 31079
     AegisName: A2_GILDED_MIMIC
     Name: Gilded Mimic
@@ -2132,7 +2132,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Snapjaw_Knuckles
-        Rate: 25
+        Rate: 5
   # Act 2's bosses (npc/custom/act2.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
   # The Embalmer, the Ancient Mummy in charge of the crypt off Sunscorch Flats: raises Mummies (mob_skill_db.txt).
   - Id: 31003
@@ -2838,7 +2838,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Tomb_Seal
-        Rate: 25
+        Rate: 5
   - Id: 31067
     AegisName: A1_DROWNED_PRISONER
     Name: Drowned Prisoner
@@ -2931,7 +2931,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Puppeteers_Strings
-        Rate: 25
+        Rate: 5
   - Id: 31069
     AegisName: A1_MOONSTONE_SENTINEL
     Name: Moonstone Sentinel
@@ -3117,7 +3117,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Foxfur_Wrap
-        Rate: 25
+        Rate: 5
   - Id: 31073
     AegisName: A1_FOXFIRE
     Name: Foxfire
@@ -3215,7 +3215,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wootan_War_Axe
-        Rate: 25
+        Rate: 5
   - Id: 31014
     AegisName: A3_WOOTAN_HUNTER
     Name: Wootan Hunter
@@ -3265,7 +3265,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wootan_Hunting_Crossbow
-        Rate: 25
+        Rate: 5
   - Id: 31015
     AegisName: A3_GROTTO_SPIDER
     Name: Grotto Spider
@@ -3315,7 +3315,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Grottoweave_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31016
     AegisName: A3_DROWNED_PIRATE
     Name: Drowned Pirate
@@ -3642,7 +3642,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gibbet_Wood_Guard
-        Rate: 25
+        Rate: 5
   - Id: 31023
     AegisName: A4_HEADLESS_KNIGHT
     Name: Headless Knight
@@ -4235,7 +4235,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Harpy_Feather_Hood
-        Rate: 25
+        Rate: 5
   - Id: 31035
     AegisName: A5_THUNDERGOAT
     Name: Thundergoat
@@ -4285,7 +4285,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ramhorn_Knuckles
-        Rate: 25
+        Rate: 5
   - Id: 31036
     AegisName: A5_GALE_SPIRIT
     Name: Gale Spirit
@@ -4383,7 +4383,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Troll_Knuckle_Chain
-        Rate: 25
+        Rate: 5
   - Id: 31038
     AegisName: A5_HOARFROST_WRAITH
     Name: Hoarfrost Wraith
@@ -4427,7 +4427,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hoarfrost_Shroud
-        Rate: 25
+        Rate: 5
   - Id: 31039
     AegisName: A5_RIME_GIANT
     Name: Rime Giant
@@ -4475,7 +4475,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Rimehide_Coat
-        Rate: 25
+        Rate: 5
   - Id: 31040
     AegisName: A5_ROOST_DRAKE
     Name: Roost Drake
@@ -4525,7 +4525,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Drakeflame_Greatsword
-        Rate: 25
+        Rate: 5
   - Id: 31041
     AegisName: A5_VENOM_WYRM
     Name: Venom Wyrm
@@ -4575,7 +4575,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Venomscale_Bow
-        Rate: 25
+        Rate: 5
   - Id: 31042
     AegisName: A5_EINHERJAR_THRALL
     Name: Einherjar Thrall
@@ -4623,7 +4623,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thralls_Iron_Collar
-        Rate: 25
+        Rate: 5
   - Id: 31043
     AegisName: A5_SHIELDMAIDEN
     Name: Shieldmaiden
@@ -4673,7 +4673,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Shieldmaidens_Rim
-        Rate: 25
+        Rate: 5
   - Id: 31044
     AegisName: A5_STORM_SPIRIT
     Name: Storm Spirit
@@ -4723,7 +4723,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Stormwoven_Robe
-        Rate: 25
+        Rate: 5
   - Id: 31045
     AegisName: A5_VALKYRIE_SENTINEL
     Name: Valkyrie Sentinel
@@ -4865,7 +4865,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Einherjar_Shadowfang
-        Rate: 25
+        Rate: 5
   - Id: 31048
     AegisName: A5_EINHERJAR_SMITH
     Name: Einherjar Smith
@@ -4917,7 +4917,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Heartcoal_Maul
-        Rate: 25
+        Rate: 5
   - Id: 31049
     AegisName: A5_EINHERJAR_PRIESTESS
     Name: Einherjar Priestess
@@ -4969,7 +4969,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Priestesss_Vigil_Robe
-        Rate: 25
+        Rate: 5
   - Id: 31050
     AegisName: A5_EINHERJAR_ARCHER
     Name: Einherjar Archer
@@ -5021,7 +5021,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Einherjar_Arbalest
-        Rate: 25
+        Rate: 5
   - Id: 31051
     AegisName: A5_EINHERJAR_SORCERESS
     Name: Einherjar Sorceress
@@ -5250,7 +5250,7 @@ Body:
   # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
   # 40-50 for a party of two, each borrowing its original's sprite (mob_avail.yml). They drop the event's own things
   # (item_db.yml): Candy Canes, a card of their own, materials for the Workshop Elf, a few of her treats and one or two
-  # of the event's uniques (deploy/uniques/spec.py), each 1% of the time. Some drop the event's Christmas Present now
+  # of the event's uniques (deploy/uniques/spec.py), each 0.2% of the time. Some drop the event's Christmas Present now
   # and then, in place of the originals' gift boxes.
   - Id: 31056
     AegisName: XM_SNOWDROP_JELLY
@@ -5290,7 +5290,7 @@ Body:
       - Item: Frost_Tonic
         Rate: 100
       - Item: Fireside_Shawl
-        Rate: 50
+        Rate: 10
       - Item: Snowdrop_Jelly_Card
         Rate: 2
         StealProtected: true
@@ -5332,7 +5332,7 @@ Body:
       - Item: Hot_Cocoa
         Rate: 100
       - Item: Sleighrunner_Boots
-        Rate: 50
+        Rate: 10
       - Item: Christmas_Present
         Rate: 10
       - Item: Present_Thief_Card
@@ -5376,7 +5376,7 @@ Body:
       - Item: Gingerbread_Cookie
         Rate: 150
       - Item: Gingersnap_Cap
-        Rate: 50
+        Rate: 10
       - Item: Gingerbread_Man_Card
         Rate: 2
         StealProtected: true
@@ -5418,9 +5418,9 @@ Body:
       - Item: Frost_Tonic
         Rate: 100
       - Item: Yetiwool_Coat
-        Rate: 50
+        Rate: 10
       - Item: Icicle_Shiv
-        Rate: 50
+        Rate: 10
       - Item: Frostback_Yeti_Card
         Rate: 2
         StealProtected: true
@@ -5464,7 +5464,7 @@ Body:
       - Item: Gingerbread_Cookie
         Rate: 100
       - Item: Gingersnap_Cap
-        Rate: 50
+        Rate: 10
       - Item: Christmas_Present
         Rate: 5
       - Item: Frosted_Cookie_Card
@@ -5508,7 +5508,7 @@ Body:
       - Item: Stolen_Ribbon
         Rate: 1000
       - Item: Mistletoe_Ring
-        Rate: 50
+        Rate: 10
       - Item: Christmas_Present
         Rate: 20
       - Item: Jack_In_The_Box_Card
@@ -5552,7 +5552,7 @@ Body:
       - Item: Hot_Cocoa
         Rate: 100
       - Item: Sleighrunner_Boots
-        Rate: 50
+        Rate: 10
       - Item: Toy_Soldier_Card
         Rate: 2
         StealProtected: true
@@ -5594,7 +5594,7 @@ Body:
       - Item: Hot_Cocoa
         Rate: 150
       - Item: Fireside_Shawl
-        Rate: 50
+        Rate: 10
       - Item: Clockwork_Doll_Card
         Rate: 2
         StealProtected: true
@@ -5715,7 +5715,7 @@ Body:
         StealProtected: true
   # The event's rare monsters, on Lutie's snowfield and the Toy Factory's first floor: tougher than the regulars but not
   # bosses (spawns in npc/custom/christmas.txt). Each always drops two Candy Canes and a few materials, two of
-  # the event's uniques 5% of the time each, and its card 10% of the time.
+  # the event's uniques 1.6% of the time each, and its card 10% of the time.
   - Id: 31166
     AegisName: XM_WICKED_SNOWMAN
     Name: Wicked Snowman
@@ -5762,9 +5762,9 @@ Body:
       - Item: Frost_Tonic
         Rate: 1000
       - Item: Icicle_Shiv
-        Rate: 250
+        Rate: 80
       - Item: Yetiwool_Coat
-        Rate: 250
+        Rate: 80
       - Item: Wicked_Snowman_Card
         Rate: 100
         StealProtected: true
@@ -5814,9 +5814,9 @@ Body:
       - Item: Gingerbread_Cookie
         Rate: 1000
       - Item: Gingersnap_Cap
-        Rate: 250
+        Rate: 80
       - Item: Mistletoe_Ring
-        Rate: 250
+        Rate: 80
       - Item: Patchwork_Bear_Card
         Rate: 100
         StealProtected: true
@@ -5966,7 +5966,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Deadeyes_Longbow
-        Rate: 200
+        Rate: 70
   - Id: 31171
     AegisName: A1_MOON_HERMIT
     Name: Moon Hermit
@@ -6016,7 +6016,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Moon_Hermits_Staff
-        Rate: 200
+        Rate: 70
   - Id: 31172
     AegisName: A1_CRYPT_WARDEN
     Name: Crypt Warden
@@ -6334,7 +6334,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gravediggers_Spade
-        Rate: 25
+        Rate: 5
       - Item: Hollow_Tonic
         Rate: 100
   - Id: 31101
@@ -6470,7 +6470,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ghost_Wolf_Treads
-        Rate: 25
+        Rate: 5
       - Item: Spirit_Ward
         Rate: 100
   - Id: 31104
@@ -6518,7 +6518,7 @@ Body:
       - Item: Pumpkin_Pie
         Rate: 300
       - Item: Jacks_Grin
-        Rate: 15
+        Rate: 3
   - Id: 31105
     AegisName: A1_HOLLOW_ELDER
     Name: Hollow Elder
@@ -6610,7 +6610,7 @@ Body:
       - Item: Wraith_Thread
         Rate: 500
       - Item: Weeping_Veil
-        Rate: 25
+        Rate: 5
       - Item: Hollow_Tonic
         Rate: 150
   - Id: 31107
@@ -6658,7 +6658,7 @@ Body:
       - Item: Cracked_Lantern_Glass
         Rate: 500
       - Item: Jacks_Grin
-        Rate: 25
+        Rate: 5
       - Item: Pumpkin_Pie
         Rate: 200
   - Id: 31108
@@ -6800,7 +6800,7 @@ Body:
       - Item: Night_Mares_Mane
         Rate: 2000
       - Item: Night_Mares_Horseshoe
-        Rate: 100
+        Rate: 35
   - Id: 31111
     AegisName: A1_FOREST_WRAITH
     Name: Forest Wraith
@@ -7347,7 +7347,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thornback_Shell
-        Rate: 25
+        Rate: 5
   - Id: 31123
     AegisName: A1_NETTLE_WASP
     Name: Nettle Wasp
@@ -7439,7 +7439,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Cutpurses_Knife
-        Rate: 25
+        Rate: 5
   - Id: 31125
     AegisName: A1_BURROW_MOLE
     Name: Burrow Mole
@@ -7531,7 +7531,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Greenwood_Bow
-        Rate: 25
+        Rate: 5
   - Id: 31127
     AegisName: A1_BRIAR_SPIDER
     Name: Briar Spider
@@ -7630,7 +7630,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Lucky_Hares_Foot
-        Rate: 300
+        Rate: 100
   - Id: 31129
     AegisName: A1_OLD_TUSKER
     Name: Old Tusker
@@ -7678,7 +7678,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Tuskhide_Guard
-        Rate: 200
+        Rate: 70
   - Id: 31130
     AegisName: A1_BRIAR_MATRON
     Name: Briar Matron
@@ -7780,7 +7780,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sporecap_Hat
-        Rate: 25
+        Rate: 5
       - Item: Puffcap_Dust
         Rate: 1000
   - Id: 31132
@@ -7916,7 +7916,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Nutcracker
-        Rate: 25
+        Rate: 5
       - Item: Mossy_Pebble
         Rate: 800
   - Id: 31135
@@ -8054,7 +8054,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Shriekroot_Staff
-        Rate: 25
+        Rate: 5
       - Item: Shriekroot_Fiber
         Rate: 1500
   - Id: 31138
@@ -8195,7 +8195,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hollow_Pearl
-        Rate: 300
+        Rate: 100
   - Id: 31141
     AegisName: A1_BLOODWING
     Name: Bloodwing
@@ -8245,7 +8245,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bloodwing_Cloak
-        Rate: 200
+        Rate: 70
   - Id: 31142
     AegisName: A1_GLOWFLY_QUEEN
     Name: Glowfly Queen
@@ -8446,7 +8446,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Soldiers_Mandible
-        Rate: 25
+        Rate: 5
       - Item: Brood_Chitin
         Rate: 1500
   - Id: 31146
@@ -8546,7 +8546,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Delvers_Helm
-        Rate: 25
+        Rate: 5
       - Item: Lamp_Oil
         Rate: 1500
   - Id: 31148
@@ -8644,7 +8644,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Carrion_Treads
-        Rate: 25
+        Rate: 5
       - Item: Carrion_Wing
         Rate: 1500
   # Rotwood Den's rare monsters and boss (npc/custom/act1.txt). The Amber Egg Sac carries treasure, cannot move and only
@@ -8700,7 +8700,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Amber_Charm
-        Rate: 300
+        Rate: 100
   - Id: 31151
     AegisName: A1_DELVER_FOREMAN
     Name: Delver Foreman
@@ -8752,7 +8752,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Foremans_Axe
-        Rate: 200
+        Rate: 70
   - Id: 31152
     AegisName: A1_BROOD_QUEEN
     Name: Brood Queen
@@ -9044,7 +9044,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Updraft_Mantle
-        Rate: 25
+        Rate: 5
       - Item: Condor_Plume
         Rate: 1500
   - Id: 31158
@@ -9142,7 +9142,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Waymarker_Buckler
-        Rate: 25
+        Rate: 5
       - Item: Cairn_Shard
         Rate: 1500
   # Wolfrun Hills' rare monsters (npc/custom/act1.txt); the Pack Leader is the hills' boss. The Poacher Chief drugs
@@ -9197,7 +9197,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Poachers_Skinner
-        Rate: 300
+        Rate: 100
   - Id: 31161
     AegisName: A1_OLD_GREYBACK
     Name: Old Greyback
@@ -9249,7 +9249,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Greyback_Hide
-        Rate: 300
+        Rate: 100
   # Sunscorch Flats (npc/custom/act2.txt): its own monsters for levels 33 to 38, the creatures of the open
   # desert and the Kobolds who scavenge it (mob_avail.yml, mob_skill_db.txt), each with its own card. They
   # keep the drops of the official monsters they look like, which the Hatter and the Well Digger use.
@@ -9304,7 +9304,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Dunewalker_Wraps
-        Rate: 25
+        Rate: 5
   - Id: 31174
     AegisName: A2_SUNSCALE_LIZARD
     Name: Sunscale Lizard
@@ -9356,7 +9356,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sunscale_Guard
-        Rate: 25
+        Rate: 5
   - Id: 31175
     AegisName: A2_SCRAPPER_KOBOLD
     Name: Scrapper Kobold
@@ -9502,7 +9502,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Glass_Stinger
-        Rate: 25
+        Rate: 5
   - Id: 31178
     AegisName: A2_HEAT_SHIMMER
     Name: Heat Shimmer
@@ -9685,7 +9685,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sunbacks_Mane
-        Rate: 300
+        Rate: 100
   - Id: 31182
     AegisName: A2_GILDED_SCARAB
     Name: Gilded Scarab
@@ -9727,7 +9727,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gilded_Carapace
-        Rate: 300
+        Rate: 100
   - Id: 31183
     AegisName: A2_DUNE_WYRM
     Name: Dune Wyrm
@@ -9825,7 +9825,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Myrrh_Soaked_Biretta
-        Rate: 25
+        Rate: 5
   - Id: 31185
     AegisName: A2_JACKAL_WARDEN
     Name: Jackal Warden
@@ -9875,7 +9875,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Jackal_Hide_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31186
     AegisName: A2_ASP_MATRON
     Name: Asp Matron
@@ -9923,7 +9923,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Coiled_Asp_Necklace
-        Rate: 25
+        Rate: 5
   - Id: 31187
     AegisName: A2_SUN_PRIEST
     Name: Sun Priest
@@ -9973,7 +9973,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sun_Priests_Wand
-        Rate: 25
+        Rate: 5
   # The Embalmer's Crypt's rare monsters (npc/custom/act2.txt). The Jackal Lord strikes with darkness and
   # calls Jackal Wardens at half HP; the Tomb Guardian bashes and swings Magnum Break (mob_skill_db.txt).
   - Id: 31188
@@ -10019,7 +10019,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Jackal_Lords_Morning_Star
-        Rate: 300
+        Rate: 100
   - Id: 31189
     AegisName: A2_TOMB_GUARDIAN
     Name: Tomb Guardian
@@ -10063,7 +10063,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Guardians_Falchion
-        Rate: 300
+        Rate: 100
   # Chittering Canyon (npc/custom/act2.txt): its own monsters for levels 38 to 43, the insects, cacti and
   # beasts of the canyon (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31190
@@ -10211,7 +10211,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hornet_Wing_Muffler
-        Rate: 25
+        Rate: 5
   - Id: 31193
     AegisName: A2_SHELLBACK_BEETLE
     Name: Shellback Beetle
@@ -10259,7 +10259,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Shellback_Buckler
-        Rate: 25
+        Rate: 5
   - Id: 31194
     AegisName: A2_DUSTWING
     Name: Dustwing
@@ -10353,7 +10353,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Striders_Shoes
-        Rate: 25
+        Rate: 5
   - Id: 31196
     AegisName: A2_RIDGE_MANTIS
     Name: Ridge Mantis
@@ -10403,7 +10403,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Mantis_Claw
-        Rate: 25
+        Rate: 5
   - Id: 31197
     AegisName: A2_CANYON_BRUTE
     Name: Canyon Brute
@@ -10499,7 +10499,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Matriarchs_Carapace_Ring
-        Rate: 300
+        Rate: 100
   - Id: 31199
     AegisName: A2_CHIRRING_ELDER
     Name: Chirring Elder
@@ -10543,7 +10543,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Cricket_Song_Circlet
-        Rate: 300
+        Rate: 100
   - Id: 31200
     AegisName: A2_CANYON_CHIMERA
     Name: Canyon Chimera
@@ -10640,7 +10640,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Rolled_Shell_Guard
-        Rate: 25
+        Rate: 5
   - Id: 31202
     AegisName: A2_HIVE_DRONE
     Name: Hive Drone
@@ -10690,7 +10690,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Drone_Wing_Hood
-        Rate: 25
+        Rate: 5
   - Id: 31203
     AegisName: A2_BROOD_PUPA
     Name: Brood Pupa
@@ -10787,7 +10787,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Glowback_Goggles
-        Rate: 25
+        Rate: 5
   - Id: 31205
     AegisName: A2_CHITIN_THIEF
     Name: Chitin Thief
@@ -10837,7 +10837,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thiefs_Chitin_Damascus
-        Rate: 25
+        Rate: 5
   - Id: 31206
     AegisName: A2_HIVE_SOLDIER
     Name: Hive Soldier
@@ -10887,7 +10887,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hive_Soldiers_Pike
-        Rate: 25
+        Rate: 5
   - Id: 31207
     AegisName: A2_IRONCLAW_SCORPION
     Name: Ironclaw Scorpion
@@ -10982,7 +10982,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Crimson_Moths_Robe
-        Rate: 300
+        Rate: 100
   - Id: 31209
     AegisName: A2_BROODMAW
     Name: Broodmaw
@@ -11026,7 +11026,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Broodmaw_Fang_Clip
-        Rate: 300
+        Rate: 100
   # The Windswept Wastes (npc/custom/act2.txt): its own monsters for levels 41 to 46, the creatures of the windy
   # hills (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31210
@@ -11078,7 +11078,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Viperskin_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31211
     AegisName: A2_DUNE_RUNNER
     Name: Dune Runner
@@ -11172,7 +11172,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gale_Hound_Collar
-        Rate: 25
+        Rate: 5
   - Id: 31213
     AegisName: A2_SCRUB_DRAKE
     Name: Scrub Drake
@@ -11270,7 +11270,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thornwood_Bow
-        Rate: 25
+        Rate: 5
   - Id: 31215
     AegisName: A2_SKY_DRAKE
     Name: Sky Drake
@@ -11320,7 +11320,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Skyscale_Muffler
-        Rate: 25
+        Rate: 5
   - Id: 31216
     AegisName: A2_HOWLING_SHADE
     Name: Howling Shade
@@ -11464,7 +11464,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Galefang_Ring
-        Rate: 300
+        Rate: 100
   - Id: 31219
     AegisName: A2_TEMPEST_DRAKE
     Name: Tempest Drake
@@ -11508,7 +11508,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Tempest_Scale_Coat
-        Rate: 300
+        Rate: 100
   - Id: 31220
     AegisName: A2_GALE_SERPENT
     Name: Gale Serpent
@@ -11607,7 +11607,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Toadskin_Sandals
-        Rate: 25
+        Rate: 5
   - Id: 31222
     AegisName: A2_OASIS_SUNDEW
     Name: Oasis Sundew
@@ -11703,7 +11703,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Crabshell_Buckler
-        Rate: 25
+        Rate: 5
   - Id: 31224
     AegisName: A2_MIRAGE_MOTE
     Name: Mirage Mote
@@ -11753,7 +11753,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Mirage_Earring
-        Rate: 25
+        Rate: 5
   - Id: 31225
     AegisName: A2_DATE_THIEF
     Name: Date Thief
@@ -11801,7 +11801,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Date_Thiefs_Hood
-        Rate: 25
+        Rate: 5
   - Id: 31226
     AegisName: A2_MIASMA_CLOUD
     Name: Miasma Cloud
@@ -11851,7 +11851,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Miasma_Mask
-        Rate: 25
+        Rate: 5
   - Id: 31227
     AegisName: A2_REED_SIREN
     Name: Reed Siren
@@ -11994,7 +11994,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bullfrog_Hide
-        Rate: 300
+        Rate: 100
   - Id: 31230
     AegisName: A2_OASIS_LEVIATHAN
     Name: Oasis Leviathan
@@ -12038,7 +12038,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Leviathans_Trident
-        Rate: 300
+        Rate: 100
   # The Valley of Kings (npc/custom/act2.txt): its own monsters for levels 47 to 52, the dead and the
   # guardians of its royal tombs (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31231
@@ -12090,7 +12090,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gravebone_Gloves
-        Rate: 25
+        Rate: 5
   - Id: 31232
     AegisName: A2_BONE_ARCHER
     Name: Bone Archer
@@ -12138,7 +12138,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bonestring_Bow
-        Rate: 25
+        Rate: 5
   - Id: 31233
     AegisName: A2_BURIAL_DOLL
     Name: Burial Doll
@@ -12236,7 +12236,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Obelisk_Brooch
-        Rate: 25
+        Rate: 5
   - Id: 31235
     AegisName: A2_TOMB_WRAITH
     Name: Tomb Wraith
@@ -12334,7 +12334,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Chargers_Horseshoes
-        Rate: 25
+        Rate: 5
   - Id: 31237
     AegisName: A2_GORGON
     Name: Gorgon
@@ -12476,7 +12476,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Champions_Flamberge
-        Rate: 300
+        Rate: 100
   - Id: 31240
     AegisName: A2_TOMB_HIEROPHANT
     Name: Tomb Hierophant
@@ -12520,7 +12520,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hierophants_Rod
-        Rate: 300
+        Rate: 100
   - Id: 31241
     AegisName: A2_PHARAOHS_SHADE
     Name: Pharaoh's Shade
@@ -12667,7 +12667,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Cinder_Stinger
-        Rate: 25
+        Rate: 5
   - Id: 31244
     AegisName: A2_FURNACE_HOUND
     Name: Furnace Hound
@@ -12717,7 +12717,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hound_Hide_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31245
     AegisName: A2_SUN_DJINN
     Name: Sun Djinn
@@ -12767,7 +12767,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Djinns_Earring
-        Rate: 25
+        Rate: 5
   - Id: 31246
     AegisName: A2_ASH_DRAKE
     Name: Ash Drake
@@ -12817,7 +12817,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ashscale_Guard
-        Rate: 25
+        Rate: 5
   - Id: 31247
     AegisName: A2_PYRE_SPIRIT
     Name: Pyre Spirit
@@ -13006,7 +13006,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Salamander_Muffler
-        Rate: 300
+        Rate: 100
   - Id: 31251
     AegisName: A2_EMBER_WYRM
     Name: Ember Wyrm
@@ -13052,7 +13052,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wyrmfang_Lance
-        Rate: 300
+        Rate: 100
   # The Sun King's Sanctum (npc/custom/act2.txt): its own monsters for levels 53 to 56, the Sun King's court
   # (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31252
@@ -13106,7 +13106,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Courtiers_Ribbon
-        Rate: 25
+        Rate: 5
   - Id: 31253
     AegisName: A2_GILDED_SENTINEL
     Name: Gilded Sentinel
@@ -13156,7 +13156,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sentinels_Gilded_Mail
-        Rate: 25
+        Rate: 5
   # Strangler's Path (npc/custom/act3.txt): its own monsters for levels 57 to 60, the creatures at the
   # jungle's edge (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31254
@@ -13208,7 +13208,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Vinescale_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31255
     AegisName: A3_LEAFCAT_STALKER
     Name: Leafcat Stalker
@@ -13256,7 +13256,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Stalkers_Stiletto
-        Rate: 25
+        Rate: 5
   - Id: 31256
     AegisName: A3_QUILLBACK
     Name: Quillback
@@ -13306,7 +13306,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Quillshot_Bow
-        Rate: 25
+        Rate: 5
   - Id: 31257
     AegisName: A3_CANOPY_BEETLE
     Name: Canopy Beetle
@@ -13356,7 +13356,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Carapace_Buckler
-        Rate: 25
+        Rate: 5
   - Id: 31258
     AegisName: A3_THORNROSE
     Name: Thornrose
@@ -13406,7 +13406,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thornrose_Ring
-        Rate: 25
+        Rate: 5
   - Id: 31259
     AegisName: A3_MANDRAKE_SHRIEKER
     Name: Mandrake Shrieker
@@ -13456,7 +13456,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Shrieking_Root_Necklace
-        Rate: 25
+        Rate: 5
   - Id: 31260
     AegisName: A3_STRANGLER_VINE
     Name: Strangler Vine
@@ -13552,7 +13552,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bramblehide_Manteau
-        Rate: 25
+        Rate: 5
   # The Rootdeep (npc/custom/act3.txt): its own monsters for levels 58 to 64, the things that live and rot
   # among the jungle's roots (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31262
@@ -13602,7 +13602,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Weevil_Shell_Sandals
-        Rate: 25
+        Rate: 5
   - Id: 31263
     AegisName: A3_ROOTBORER
     Name: Rootborer
@@ -13648,7 +13648,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Borer_Fist
-        Rate: 25
+        Rate: 5
   - Id: 31264
     AegisName: A3_BLINDROOT_MOLE
     Name: Blindroot Mole
@@ -13740,7 +13740,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Nymphs_Moldering_Robe
-        Rate: 25
+        Rate: 5
   - Id: 31266
     AegisName: A3_LOST_DIGGER
     Name: Lost Digger
@@ -13788,7 +13788,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Diggers_Work_Gloves
-        Rate: 25
+        Rate: 5
   - Id: 31267
     AegisName: A3_ROOT_GNOME
     Name: Root Gnome
@@ -13832,7 +13832,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gnomes_Pointed_Cap
-        Rate: 25
+        Rate: 5
   - Id: 31268
     AegisName: A3_BLOODROOT
     Name: Bloodroot
@@ -13967,7 +13967,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Rootworms_Trident
-        Rate: 300
+        Rate: 100
   - Id: 31271
     AegisName: A3_GRAVE_COLLECTOR
     Name: Grave Collector
@@ -14013,7 +14013,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Collectors_Gas_Mask
-        Rate: 300
+        Rate: 100
   # The Deep Jungle (npc/custom/act3.txt): its own monsters for levels 59 to 63, the creatures of the jungle's
   # heart that live beside the Wootans (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31272
@@ -14065,7 +14065,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ape_Tail_Belt
-        Rate: 25
+        Rate: 5
   - Id: 31273
     AegisName: A3_JUNGLE_VIPER
     Name: Jungle Viper
@@ -14111,7 +14111,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Viperfang_Gladius
-        Rate: 25
+        Rate: 5
   - Id: 31274
     AegisName: A3_VINE_ORC
     Name: Vine Orc
@@ -14159,7 +14159,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Vinebound_Morning_Star
-        Rate: 25
+        Rate: 5
   - Id: 31275
     AegisName: A3_MUDBACK_BEAR
     Name: Mudback Bear
@@ -14205,7 +14205,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Mudback_Hide_Coat
-        Rate: 25
+        Rate: 5
   - Id: 31276
     AegisName: A3_BOG_HYDRA
     Name: Bog Hydra
@@ -14297,7 +14297,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Totem_War_Paint
-        Rate: 25
+        Rate: 5
   # The Webwood (npc/custom/act3.txt): its own monsters for levels 61 to 64, the moths, spiders and worse
   # that live among the silk (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31278
@@ -14347,7 +14347,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Silkmoth_Cap
-        Rate: 25
+        Rate: 5
   - Id: 31279
     AegisName: A3_BLOOD_GNAT
     Name: Blood Gnat
@@ -14393,7 +14393,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gnats_Proboscis
-        Rate: 25
+        Rate: 5
   - Id: 31280
     AegisName: A3_WEBWOOD_WEAVER
     Name: Webwood Weaver
@@ -14441,7 +14441,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Weavers_Silk_Muffler
-        Rate: 25
+        Rate: 5
   - Id: 31281
     AegisName: A3_WEBWOOD_CENTIPEDE
     Name: Webwood Centipede
@@ -14489,7 +14489,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hundred_Leg_Jur
-        Rate: 25
+        Rate: 5
   - Id: 31282
     AegisName: A3_WEBBED_TREANT
     Name: Webbed Treant
@@ -14535,7 +14535,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Webbed_Bark_Guard
-        Rate: 25
+        Rate: 5
   - Id: 31283
     AegisName: A3_LICHENBACK_TORTOISE
     Name: Lichenback Tortoise
@@ -14583,7 +14583,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Lichenback_Shell_Mail
-        Rate: 25
+        Rate: 5
   - Id: 31284
     AegisName: A3_SILK_MATRIARCH
     Name: Silk Matriarch
@@ -14629,7 +14629,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Silkstring_Bow
-        Rate: 25
+        Rate: 5
   - Id: 31285
     AegisName: A3_COCOON_IMP
     Name: Cocoon Imp
@@ -14723,7 +14723,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Broodcrawler_Pike
-        Rate: 25
+        Rate: 5
   - Id: 31287
     AegisName: A3_SILKFLY
     Name: Silkfly
@@ -14771,7 +14771,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Silkfly_Wingclip
-        Rate: 25
+        Rate: 5
   - Id: 31288
     AegisName: A3_GROTTO_CENTIPEDE
     Name: Grotto Centipede
@@ -14819,7 +14819,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Centipede_Knuckles
-        Rate: 25
+        Rate: 5
   - Id: 31289
     AegisName: A3_GROTTO_HORNET
     Name: Grotto Hornet
@@ -14867,7 +14867,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hornet_Sting_Sword
-        Rate: 25
+        Rate: 5
   - Id: 31290
     AegisName: A3_VENOM_SPORE
     Name: Venom Spore
@@ -14911,7 +14911,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sporecloud_Wand
-        Rate: 25
+        Rate: 5
   - Id: 31291
     AegisName: A3_SPIDER_EGG_SAC
     Name: Spider Egg Sac
@@ -15000,7 +15000,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Pitcher_Vine_Robe
-        Rate: 25
+        Rate: 5
   - Id: 31293
     AegisName: A3_GROTTO_MIASMA
     Name: Grotto Miasma
@@ -15094,7 +15094,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wardens_Temple_Helm
-        Rate: 25
+        Rate: 5
   - Id: 31295
     AegisName: A3_RUIN_RAIDER
     Name: Ruin Raider
@@ -15140,7 +15140,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Raiders_Hatchet
-        Rate: 25
+        Rate: 5
   - Id: 31296
     AegisName: A3_RUBBLE_CRAWLER
     Name: Rubble Crawler
@@ -15188,7 +15188,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bedrock_Bracer
-        Rate: 25
+        Rate: 5
   - Id: 31297
     AegisName: A3_MOSSY_COLOSSUS
     Name: Mossy Colossus
@@ -15236,7 +15236,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Colossus_Moss_Shield
-        Rate: 25
+        Rate: 5
   - Id: 31298
     AegisName: A3_VINE_DRYAD
     Name: Vine Dryad
@@ -15284,7 +15284,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Dryads_Vine_Whip
-        Rate: 25
+        Rate: 5
   - Id: 31299
     AegisName: A3_VINE_STATUE
     Name: Vine-Choked Statue
@@ -15332,7 +15332,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Statue_Eye_Brooch
-        Rate: 25
+        Rate: 5
   - Id: 31300
     AegisName: A3_LOST_TEMPLE_BLADE
     Name: Lost Temple Blade
@@ -15378,7 +15378,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Lost_Temple_Katana
-        Rate: 25
+        Rate: 5
   - Id: 31301
     AegisName: A3_CURSED_SCRIPTURE
     Name: Cursed Scripture
@@ -15472,7 +15472,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Cutthroats_Knife
-        Rate: 25
+        Rate: 5
   - Id: 31303
     AegisName: A3_BULL_SEAL
     Name: Bull Seal
@@ -15520,7 +15520,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Seal_Hide_Coat
-        Rate: 25
+        Rate: 5
   - Id: 31304
     AegisName: A3_ROCKPOOL_STAR
     Name: Rockpool Star
@@ -15568,7 +15568,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Rockpool_Sandals
-        Rate: 25
+        Rate: 5
   - Id: 31305
     AegisName: A3_BARNACLE_CRAWLER
     Name: Barnacle Crawler
@@ -15616,7 +15616,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Barnacle_Buckler
-        Rate: 25
+        Rate: 5
   - Id: 31306
     AegisName: A3_TIDEWRACK_LURKER
     Name: Tidewrack Lurker
@@ -15664,7 +15664,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Tidewrack_Hood
-        Rate: 25
+        Rate: 5
   - Id: 31307
     AegisName: A3_WRECK_GULL
     Name: Wreck Gull
@@ -15710,7 +15710,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gull_Feather_Cap
-        Rate: 25
+        Rate: 5
   - Id: 31308
     AegisName: A3_BEACON_KEEPER
     Name: Beacon Keeper
@@ -15758,7 +15758,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Beacon_Keepers_Rod
-        Rate: 25
+        Rate: 5
   - Id: 31309
     AegisName: A3_DRIFT_KRAKEN
     Name: Drift Kraken
@@ -15854,7 +15854,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Lookouts_Longbow
-        Rate: 25
+        Rate: 5
   - Id: 31311
     AegisName: A3_POWDER_IMP
     Name: Powder Imp
@@ -15902,7 +15902,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Powder_Burnt_Clip
-        Rate: 25
+        Rate: 5
   - Id: 31312
     AegisName: A3_COVE_OTTER
     Name: Cove Otter
@@ -15950,7 +15950,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Otterskin_Muffler
-        Rate: 25
+        Rate: 5
   - Id: 31313
     AegisName: A3_BILGE_CLAM
     Name: Bilge Clam
@@ -15996,7 +15996,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Clamshell_Guard
-        Rate: 25
+        Rate: 5
   - Id: 31314
     AegisName: A3_SMUGGLERS_MINE
     Name: Smugglers' Mine
@@ -16042,7 +16042,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Mine_Plate_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31315
     AegisName: A3_GROTTO_PIKE
     Name: Grotto Pike
@@ -16090,7 +16090,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Pike_Tooth_Pike
-        Rate: 25
+        Rate: 5
   - Id: 31316
     AegisName: A3_DROWNED_SMUGGLER
     Name: Drowned Smuggler
@@ -16138,7 +16138,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Drowned_Smugglers_Saber
-        Rate: 25
+        Rate: 5
   - Id: 31317
     AegisName: A3_CARGO_BRUTE
     Name: Cargo Brute
@@ -16234,7 +16234,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Pilgrims_Sodden_Robe
-        Rate: 25
+        Rate: 5
   - Id: 31319
     AegisName: A3_HYMNLESS_ACOLYTE
     Name: Hymnless Acolyte
@@ -16282,7 +16282,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hymnless_Censer
-        Rate: 25
+        Rate: 5
   - Id: 31320
     AegisName: A3_BONEFIN
     Name: Bonefin
@@ -16328,7 +16328,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bonefin_Katar
-        Rate: 25
+        Rate: 5
   - Id: 31321
     AegisName: A3_SALTMARSH_TOAD
     Name: Saltmarsh Toad
@@ -16374,7 +16374,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Toadstone_Ring
-        Rate: 25
+        Rate: 5
   - Id: 31322
     AegisName: A3_BRINE_WHELP
     Name: Brine Whelp
@@ -16422,7 +16422,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Whelp_Pelt_Manteau
-        Rate: 25
+        Rate: 5
   - Id: 31323
     AegisName: A3_DROWNED_GUNNER
     Name: Drowned Gunner
@@ -16470,7 +16470,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Drowned_Gunners_Firelock
-        Rate: 25
+        Rate: 5
   - Id: 31324
     AegisName: A3_FAITHLESS_TEMPLAR
     Name: Faithless Templar
@@ -16518,7 +16518,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Oathbreakers_Claymore
-        Rate: 25
+        Rate: 5
   - Id: 31325
     AegisName: A3_TYRANTS_HOUND
     Name: Tyrant's Hound
@@ -16613,7 +16613,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Choristers_Hymnbook
-        Rate: 25
+        Rate: 5
   - Id: 31327
     AegisName: A3_BELLBOUND_PENITENT
     Name: Bell-Bound Penitent
@@ -16661,7 +16661,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bell_Bound_Rosary
-        Rate: 25
+        Rate: 5
   - Id: 31328
     AegisName: A3_OSSUARY_HOPPER
     Name: Ossuary Hopper
@@ -16707,7 +16707,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ossuary_Sabatons
-        Rate: 25
+        Rate: 5
   - Id: 31329
     AegisName: A3_FONT_HORROR
     Name: Font Horror
@@ -16801,7 +16801,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Abyssal_Stole
-        Rate: 25
+        Rate: 5
   - Id: 31331
     AegisName: A3_RELIQUARY_DOLL
     Name: Reliquary Doll
@@ -16849,7 +16849,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Reliquary_Stiletto
-        Rate: 25
+        Rate: 5
   - Id: 31332
     AegisName: A3_TIDEBOUND_KNIGHT
     Name: Tidebound Knight
@@ -16990,7 +16990,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Belfry_Clapper
-        Rate: 300
+        Rate: 100
   - Id: 31335
     AegisName: A3_FONT_DEVOURER
     Name: Font Devourer
@@ -17036,7 +17036,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Font_Stone_Buckler
-        Rate: 300
+        Rate: 100
   # The Tyrant's Throne (npc/custom/act3.txt): its own monsters for levels 70 to 72, the Drowned Tyrant's
   # court (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31336
@@ -17086,7 +17086,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Riptide_Katar
-        Rate: 25
+        Rate: 5
   - Id: 31337
     AegisName: A3_CORAL_BULWARK
     Name: Coral Bulwark
@@ -17134,7 +17134,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Coral_Grown_Plate
-        Rate: 25
+        Rate: 5
   - Id: 31338
     AegisName: A3_DEEP_KNIGHT
     Name: Knight of the Deep
@@ -17182,7 +17182,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Deepsworn_Broadsword
-        Rate: 25
+        Rate: 5
   - Id: 31339
     AegisName: A3_TIDE_ELEMENTAL
     Name: Tide Elemental
@@ -17230,7 +17230,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Undertow_Rod
-        Rate: 25
+        Rate: 5
   # Gallows Heath (npc/custom/act4.txt): its own monsters for levels 73 to 76, the heath's butchers, grave robbers,
   # hanged men and lantern lads and a rarer witch and nightmare (mob_avail.yml, mob_skill_db.txt), each with its own
   # card. They share the heath with the Gallows Trees and Headless Knights.
@@ -17281,7 +17281,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Heath_Butchers_Cleaver
-        Rate: 25
+        Rate: 5
   - Id: 31341
     AegisName: A4_GRAVE_ROBBER
     Name: Grave Robber
@@ -17329,7 +17329,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Grave_Robbers_Gloves
-        Rate: 25
+        Rate: 5
   - Id: 31342
     AegisName: A4_HANGED_MAN
     Name: Hanged Man
@@ -17375,7 +17375,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hanged_Mans_Shoes
-        Rate: 25
+        Rate: 5
   - Id: 31343
     AegisName: A4_LANTERN_LAD
     Name: Lantern Lad
@@ -17423,7 +17423,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Wickstaff
-        Rate: 25
+        Rate: 5
   - Id: 31344
     AegisName: A4_GALLOWS_WITCH
     Name: Gallows Witch
@@ -17565,7 +17565,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Widows_Mourning_Veil
-        Rate: 25
+        Rate: 5
   - Id: 31347
     AegisName: A4_RIVER_WRAITH
     Name: River Wraith
@@ -17613,7 +17613,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Riverbed_Pendant
-        Rate: 25
+        Rate: 5
   - Id: 31348
     AegisName: A4_GRIEF_WILLOW
     Name: Grief Willow
@@ -17659,7 +17659,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Willow_Bark_Mail
-        Rate: 25
+        Rate: 5
   - Id: 31349
     AegisName: A4_MIRE_PILGRIM
     Name: Mire Pilgrim
@@ -17705,7 +17705,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Pilgrims_Morning_Star
-        Rate: 25
+        Rate: 5
   - Id: 31350
     AegisName: A4_LADY_OF_SORROWS
     Name: Lady of Sorrows
@@ -17753,7 +17753,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sorrowing_Stiletto
-        Rate: 25
+        Rate: 5
   - Id: 31351
     AegisName: A4_FERRYMANS_SHADE
     Name: Ferryman's Shade
@@ -17848,7 +17848,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Drowned_Mans_Boots
-        Rate: 25
+        Rate: 5
   - Id: 31353
     AegisName: A4_SHORE_GHOUL
     Name: Shore Ghoul
@@ -17894,7 +17894,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ghouls_Talons
-        Rate: 25
+        Rate: 5
   - Id: 31354
     AegisName: A4_WAILING_WIFE
     Name: Wailing Wife
@@ -17940,7 +17940,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Keening_Rod
-        Rate: 25
+        Rate: 5
   - Id: 31355
     AegisName: A4_SHELLBACK_CRAWLER
     Name: Shellback Crawler
@@ -17988,7 +17988,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Crawlers_Carapace
-        Rate: 25
+        Rate: 5
   - Id: 31356
     AegisName: A4_SALT_WIGHT
     Name: Salt Wight
@@ -18036,7 +18036,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Salt_Crusted_Cloak
-        Rate: 25
+        Rate: 5
   - Id: 31357
     AegisName: A4_TIDE_REVENANT
     Name: Tide Revenant
@@ -18180,7 +18180,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Cinderfist_Wraps
-        Rate: 25
+        Rate: 5
   - Id: 31360
     AegisName: A4_CINDER_NUN
     Name: Cinder Nun
@@ -18226,7 +18226,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ashen_Psalter
-        Rate: 25
+        Rate: 5
   - Id: 31361
     AegisName: A4_FLAGELLANT
     Name: Flagellant
@@ -18274,7 +18274,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Penitents_Hair_Shirt
-        Rate: 25
+        Rate: 5
   - Id: 31362
     AegisName: A4_SOOT_GARGOYLE
     Name: Soot Gargoyle
@@ -18322,7 +18322,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sootwing_Cloak
-        Rate: 25
+        Rate: 5
   - Id: 31363
     AegisName: A4_RELIC_KEEPER
     Name: Relic Keeper
@@ -18370,7 +18370,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Reliquary_Shield
-        Rate: 25
+        Rate: 5
   - Id: 31364
     AegisName: A4_CENSER_BEARER
     Name: Censer Bearer
@@ -18513,7 +18513,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Sellswords_Greatblade
-        Rate: 25
+        Rate: 5
   - Id: 31367
     AegisName: A4_GATE_HOUND
     Name: Gate Hound
@@ -18561,7 +18561,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Gatechain_Collar
-        Rate: 25
+        Rate: 5
   - Id: 31368
     AegisName: A4_HELLS_JESTER
     Name: Hell's Jester
@@ -18609,7 +18609,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Jesters_Cap
-        Rate: 25
+        Rate: 5
   - Id: 31369
     AegisName: A4_ASH_DUELIST
     Name: Ash Duelist
@@ -18655,7 +18655,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Ash_Duelists_Dirk
-        Rate: 25
+        Rate: 5
   - Id: 31370
     AegisName: A4_BLOOD_COUNTESS
     Name: Blood Countess
@@ -18799,7 +18799,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hellfire_Horseshoes
-        Rate: 25
+        Rate: 5
   - Id: 31373
     AegisName: A4_FORGE_BULL
     Name: Forge Bull
@@ -18847,7 +18847,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bullhorn_Lance
-        Rate: 25
+        Rate: 5
   - Id: 31374
     AegisName: A4_SLAG_CONSTRUCT
     Name: Slag Construct
@@ -18895,7 +18895,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Slagplate_Hauberk
-        Rate: 25
+        Rate: 5
   - Id: 31375
     AegisName: A4_MAGMA_SPRITE
     Name: Magma Sprite
@@ -18943,7 +18943,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Magmaheart_Wand
-        Rate: 25
+        Rate: 5
   - Id: 31376
     AegisName: A4_PYRE_KNIGHT
     Name: Pyre Knight
@@ -19087,7 +19087,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Matrons_Jet_Brooch
-        Rate: 25
+        Rate: 5
   - Id: 31379
     AegisName: A4_THRONE_GUARD
     Name: Throne Guard
@@ -19137,7 +19137,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Throne_Guards_Saber
-        Rate: 25
+        Rate: 5
   - Id: 31380
     AegisName: A4_GRIEF_SHADE
     Name: Grief Shade
@@ -19185,7 +19185,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Griefwoven_Mantle
-        Rate: 25
+        Rate: 5
   - Id: 31381
     AegisName: A4_DESPAIR
     Name: Despair
@@ -19284,7 +19284,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Cliffhoof_Sandals
-        Rate: 25
+        Rate: 5
   - Id: 31383
     AegisName: A5_THUNDERBEAK
     Name: Thunderbeak
@@ -19334,7 +19334,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thunderbeak_Fiddle
-        Rate: 25
+        Rate: 5
   - Id: 31384
     AegisName: A5_STORM_EYE
     Name: Storm Eye
@@ -19432,7 +19432,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hagthorn_Staff
-        Rate: 25
+        Rate: 5
   - Id: 31386
     AegisName: A5_RIME_SHARD
     Name: Rime Shard
@@ -19526,7 +19526,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Tuskbreaker_Trident
-        Rate: 25
+        Rate: 5
   - Id: 31388
     AegisName: A5_SNOW_MAIDEN
     Name: Snow Maiden
@@ -19625,7 +19625,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hatchling_Tooth_Dirk
-        Rate: 25
+        Rate: 5
   - Id: 31390
     AegisName: A5_GOLDSCALE_DRAKE
     Name: Goldscale Drake
@@ -19675,7 +19675,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Goldscale_Buckler
-        Rate: 25
+        Rate: 5
   - Id: 31391
     AegisName: A5_ROOST_TYRANT
     Name: Roost Tyrant
@@ -19777,7 +19777,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Runeblade_Edge
-        Rate: 25
+        Rate: 5
   - Id: 31393
     AegisName: A5_TEMPLE_HERALD
     Name: Temple Herald
@@ -19827,7 +19827,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Heralds_Plumed_Helm
-        Rate: 25
+        Rate: 5
   - Id: 31394
     AegisName: A5_GREEDWOLF
     Name: Greedwolf
@@ -19924,7 +19924,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Shroud_of_the_Hanged
-        Rate: 300
+        Rate: 100
   - Id: 31400
     AegisName: A4_BARROW_KING
     Name: Barrow King
@@ -19970,7 +19970,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Barrow_Kings_Greatsword
-        Rate: 300
+        Rate: 100
   # The Weeping Fields' rare monsters (npc/custom/act4.txt). The Barghest strikes with shadow, curses and
   # calls River Wraiths at half HP; the Will-o'-the-Mire blinds, strikes with water and calls Mire
   # Pilgrims at half HP (mob_skill_db.txt).
@@ -20019,7 +20019,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Barghest_Fang
-        Rate: 300
+        Rate: 100
   - Id: 31402
     AegisName: A4_MIRE_LANTERN
     Name: Will-o'-the-Mire
@@ -20065,7 +20065,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Mirelight_Bow
-        Rate: 300
+        Rate: 100
   # The Nameless Shore's rare monsters (npc/custom/act4.txt). The Inkmaw blinds, poisons and calls Shellback
   # Crawlers at half HP; the Drowned Bosun strikes with water, stuns and calls Drowned Dead at half HP
   # (mob_skill_db.txt).
@@ -20114,7 +20114,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Inkwake_Bow
-        Rate: 300
+        Rate: 100
   - Id: 31404
     AegisName: A4_DROWNED_BOSUN
     Name: Drowned Bosun
@@ -20160,7 +20160,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bosuns_Cutlass
-        Rate: 300
+        Rate: 100
   # The Ashen Cathedral's rare monsters (npc/custom/act4.txt). The Pyre Abbot strikes with fire, casts Fire Ball and
   # calls Charred Monks at half HP; the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP
   # (mob_skill_db.txt).
@@ -20209,7 +20209,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Pyre_Abbots_Vestment
-        Rate: 300
+        Rate: 100
   - Id: 31406
     AegisName: A4_BELLWARDEN
     Name: Bellwarden
@@ -20254,7 +20254,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bellwardens_Maul
-        Rate: 300
+        Rate: 100
   # The Damned City's rare monsters (npc/custom/act4.txt). The Iron Turnkey stuns, provokes and calls Gate Hounds
   # at half HP; the Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; the
   # Pyre Executioner strikes with fire, lands critical slashes and calls Ash Duelists at half HP (mob_skill_db.txt).
@@ -20303,7 +20303,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Turnkeys_Gauntlets
-        Rate: 300
+        Rate: 100
   - Id: 31408
     AegisName: A4_PAINTED_DUCHESS
     Name: Painted Duchess
@@ -20349,7 +20349,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Duchesss_Painted_Wand
-        Rate: 300
+        Rate: 100
   - Id: 31409
     AegisName: A4_PYRE_EXECUTIONER
     Name: Pyre Executioner
@@ -20395,7 +20395,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Executioners_Axe
-        Rate: 300
+        Rate: 100
   # The Burning Deep's rare monsters (npc/custom/act4.txt). The Slagforged Colossus strikes with fire, stuns and calls
   # Forge Bulls at half HP; the Magma Matriarch strikes with fire, casts Fire Ball and calls Magma Sprites at half HP
   # (mob_skill_db.txt).
@@ -20444,7 +20444,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Slagforged_Bulwark
-        Rate: 300
+        Rate: 100
   - Id: 31411
     AegisName: A4_MAGMA_MATRIARCH
     Name: Magma Matriarch
@@ -20490,7 +20490,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Serpentfire_Bow
-        Rate: 300
+        Rate: 100
   # The Pale Throne's rare monster (npc/custom/act4.txt): the Pale Chamberlain strikes with shadow, drains blood and
   # calls Grief Shades at half HP (mob_skill_db.txt).
   - Id: 31412
@@ -20538,7 +20538,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Chamberlains_Katar
-        Rate: 300
+        Rate: 100
   # The rare monsters of Windscar Heights and Cloudbreak Ridge (npc/custom/act5.txt). The Thunderhead Owl strikes with
   # wind, casts Thunderstorm and calls Storm Harpies at half HP; the Squall Strider strikes with wind, stuns and calls
   # Cliffhoofs at half HP (mob_skill_db.txt).
@@ -20587,7 +20587,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thunderhead_Monocle
-        Rate: 300
+        Rate: 100
   - Id: 31414
     AegisName: A5_SQUALL_STRIDER
     Name: Squall Strider
@@ -20633,7 +20633,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Squallcleaver
-        Rate: 300
+        Rate: 100
   # The rare monsters of Rimeholt (npc/custom/act5.txt). The Frostvein Mineral strikes with water, casts Frost Diver
   # and calls Rime Shards at half HP; the Rimemane Prowler strikes with water, makes its target bleed and calls Rime
   # Mammoths at half HP; the Fimbul Shade strikes with water, casts Storm Gust and calls Rime Giants at half HP
@@ -20683,7 +20683,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Frostvein_Earring
-        Rate: 300
+        Rate: 100
   - Id: 31416
     AegisName: A5_RIMEMANE_PROWLER
     Name: Rimemane Prowler
@@ -20729,7 +20729,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Rimemane_Jamadhar
-        Rate: 300
+        Rate: 100
   - Id: 31417
     AegisName: A5_FIMBUL_SHADE
     Name: Fimbul Shade
@@ -20775,7 +20775,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Fimbulwinter_Circlet
-        Rate: 300
+        Rate: 100
   # The rare monsters of the Wyrm's Roost (npc/custom/act5.txt). The Greenscale Broodmother strikes with earth,
   # breathes acid and calls Roost Wyrmlings at half HP; the Thrice-Crowned Wyrm breathes fire, ice and lightning and
   # calls Goldscale Drakes at half HP (mob_skill_db.txt).
@@ -20824,7 +20824,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Broodmothers_Mantle
-        Rate: 300
+        Rate: 100
   - Id: 31419
     AegisName: A5_THRICE_CROWNED_WYRM
     Name: Thrice-Crowned Wyrm
@@ -20870,7 +20870,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Thrice_Crowned_Sallet
-        Rate: 300
+        Rate: 100
   # The rare monsters of the Allfather's Temple (npc/custom/act5.txt). The Valhall Warden strikes with holy power, heals
   # itself and calls Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and
   # calls Runeblades at half HP; the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple
@@ -20920,7 +20920,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Valhall_Gauntlets
-        Rate: 300
+        Rate: 100
   - Id: 31421
     AegisName: A5_FALLEN_VALKYRIE
     Name: Fallen Valkyrie
@@ -20966,7 +20966,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Fallen_Valkyries_Lance
-        Rate: 300
+        Rate: 100
   - Id: 31422
     AegisName: A5_HLIDSKJALF_WATCHER
     Name: Hlidskjalf Watcher
@@ -21012,7 +21012,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Hlidskjalf_Raven_Cape
-        Rate: 300
+        Rate: 100
   # The rare monster of the Einherjar Forge (npc/custom/act5.txt). The Einherjar Warlord strikes with fire, stuns and
   # calls Einherjar Knights at half HP (mob_skill_db.txt).
   - Id: 31423
@@ -21060,7 +21060,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Warlords_Claymore
-        Rate: 300
+        Rate: 100
   # The Nightmare guardian (npc/custom/waystones.txt, F_WayGuardian): the boss at the end of the Waystones' Nightmare
   # band, faced at the Star Atlas with a Tier 5 Waystone. The run raises it to the tier's level (F_WayScale). It
   # puts its foes to sleep and makes them see things, strikes with shadow and breathes darkness (mob_skill_db.txt);
