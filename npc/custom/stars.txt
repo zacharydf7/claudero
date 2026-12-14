@@ -8,9 +8,11 @@
 //= Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering the map (every star it
 //= has) adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a Conqueror star), and mastering every map of
 //= an act (or Lutie) gives 5,000 and 2% more on all of them.
-//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Only a kill on another star
-//= map ends it, by starting a new streak there (StreakMap$ and StreakKills). F_DropBonus keeps the stars' and the
-//= streak's bonus for the player's current map in @DropBonus, for the map server (mob_getdroprate) and loot.txt.
+//= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a
+//= streak on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and
+//= StreakLast (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted
+//= longest ago. F_DropBonus keeps the stars' and the streak's bonus for the player's current map in @DropBonus, for
+//= the map server (mob_getdroprate) and loot.txt.
 //= @stars shows the map's stars, and @drops what raises the player's drops there.
 //= Chests: one on each field and two on each dungeon floor, hidden at one of a few spots, chosen again at midnight.
 //= A chest takes a key of its tier (Bronze, Silver or Gold, by its monsters' levels), and each refills
@@ -47,6 +49,8 @@ OnInit:
 	$@StarRegionDrop = 2;
 	$@StreakStep = 50;		// kills for each 1% of a hunting streak
 	$@StreakMax = 15;		// the most a hunting streak gives, in percent
+	$@StreakMaps = 5;		// how many maps' streaks a character keeps at once
+	$@StreakHold = 3600;	// seconds a map's streak lasts after the last kill there
 	$@CardLuckMax = 200;	// the most card luck gives, in percent, for @drops; must match card_luck_max in mob.cpp
 	bindatcmd "stars", strnpcinfo(3) + "::OnCommand";
 	bindatcmd "drops", strnpcinfo(3) + "::OnDrops";
@@ -113,13 +117,33 @@ OnDrops:
 		dispbottom "  Stars: none, this map has no stars.";
 	else
 		dispbottom "  Stars: " + callfunc("F_StarSummary", .@i);
-	.@streak = callfunc("F_Streak");
+	.@s = callfunc("F_StreakAt", strcharinfo(3));
+	.@streak = 0;
+	if (.@s >= 0) {
+		.@kills = StreakKills[.@s];
+		.@streak = min(.@kills / $@StreakStep, $@StreakMax);
+	}
 	if (.@streak)
-		dispbottom "  Hunting streak: +" + .@streak + "% (" + StreakKills + " kills here"
+		dispbottom "  Hunting streak: +" + .@streak + "% (" + .@kills + " kills here"
 			+ (.@streak < $@StreakMax ? ", +1% more at " + (.@streak + 1) * $@StreakStep : ", the most") + ")";
 	else if (.@i >= 0)
 		dispbottom "  Hunting streak: +0% (+1% for every " + $@StreakStep + " kills on this map, up to " + $@StreakMax
 			+ "%)";
+	// The streaks kept on other maps, while they last.
+	.@now = gettimetick(2);
+	for (.@s = 0; .@s < $@StreakMaps; .@s++) {
+		.@left = StreakLast[.@s] + $@StreakHold - .@now;
+		if (StreakMap$[.@s] == "" || StreakMap$[.@s] == strcharinfo(3) || .@left < 0 || StreakKills[.@s] < $@StreakStep)
+			continue;
+		.@at = callfunc("F_StarAt", StreakMap$[.@s]);
+		.@name$ = StreakMap$[.@s];
+		if (.@at >= 0)
+			.@name$ = $@StarNames$[.@at];
+		.@kept$ = .@kept$ + (.@kept$ == "" ? "" : ", ") + .@name$ + " +" + StreakKills[.@s] / $@StreakStep + "% ("
+			+ (.@left + 59) / 60 + " min left)";
+	}
+	if (.@kept$ != "")
+		dispbottom "  Streaks kept elsewhere: " + .@kept$;
 	dispbottom "  Bestiary: +" + $@BestDrop[2] + "% to the drops of each monster you've studied, up to +"
 		+ $@BestDrop[getarraysize($@BestDrop) - 1] + "% at Mastery IV (@bestiary)";
 	dispbottom "  Card luck: each kill that misses a card raises its chance for your account, up to triple; "
@@ -233,15 +257,23 @@ function	script	F_StarKill	{
 			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
 		}
 		callfunc "F_StarCheck", .@i;
-		if (StreakMap$ != .@map$) {
-			StreakMap$ = .@map$;
-			StreakKills = 0;
+		.@s = callfunc("F_StreakAt", .@map$);
+		if (.@s < 0) {
+			// A new streak: a free slot or a lapsed one, else the one hunted longest ago.
+			.@s = 0;
+			for (.@j = 1; .@j < $@StreakMaps; .@j++)
+				if (StreakLast[.@j] < StreakLast[.@s])
+					.@s = .@j;
+			StreakMap$[.@s] = .@map$;
+			StreakKills[.@s] = 0;
 		}
-		if (StreakKills < $@StreakMax * $@StreakStep) {
-			StreakKills++;
-			if (StreakKills % $@StreakStep == 0)
-				dispbottom "Hunting streak: " + StreakKills + " kills, +" + (StreakKills / $@StreakStep)
-					+ "% drops in " + $@StarNames$[.@i] + ".";
+		StreakLast[.@s] = gettimetick(2);
+		.@kills = StreakKills[.@s];
+		if (.@kills < $@StreakMax * $@StreakStep) {
+			StreakKills[.@s] = ++.@kills;
+			if (.@kills % $@StreakStep == 0)
+				dispbottom "Hunting streak: " + .@kills + " kills, +" + .@kills / $@StreakStep + "% drops in "
+					+ $@StarNames$[.@i] + ".";
 		}
 		callfunc "F_DropBonus";
 	}
@@ -250,14 +282,29 @@ function	script	F_StarKill	{
 
 // F_Streak: the attached player's hunting-streak bonus on the map they're on, in percent.
 function	script	F_Streak	{
-	if (StreakMap$ != strcharinfo(3))
+	.@s = callfunc("F_StreakAt", strcharinfo(3));
+	if (.@s < 0)
 		return 0;
-	return min(StreakKills / $@StreakStep, $@StreakMax);
+	.@kills = StreakKills[.@s];
+	return min(.@kills / $@StreakStep, $@StreakMax);
+}
+
+// F_StreakAt <map>: the attached player's streak slot for <map>, or -1 if they have none there or it has lapsed. The
+// one streak a character kept before #102 is slot 0, and its hour starts the first time this looks at it.
+function	script	F_StreakAt	{
+	.@now = gettimetick(2);
+	if (StreakMap$ != "" && !StreakLast)
+		StreakLast = .@now;
+	for (.@s = 0; .@s < $@StreakMaps; .@s++)
+		if (StreakMap$[.@s] == getarg(0) && .@now - StreakLast[.@s] <= $@StreakHold)
+			return .@s;
+	return -1;
 }
 
 // F_DropBonus {<recount>}: sets @DropBonus to the attached player's stars' and hunting streak's bonus on the map
-// they're on, and @DropBonusMap$ to the map. The stars' part (@StarBonus) is counted again on a new map, or when
-// <recount> is set, as after a star is earned.
+// they're on, and @DropBonusMap$ to the map. A streak that lapses while the player stays on its map (an hour without a
+// kill there) still counts for the next kill's drops, which are rolled before that kill's hook counts again. The stars'
+// part (@StarBonus) is counted again on a new map, or when <recount> is set, as after a star is earned.
 function	script	F_DropBonus	{
 	if (getarg(0, 0) || @DropBonusMap$ != strcharinfo(3)) {
 		@DropBonusMap$ = strcharinfo(3);

@@ -1345,16 +1345,16 @@ in depth; a few starting points:
   (each of its bosses once). Each star raises every drop on its map by 4%, cards included (Conqueror 8%), and mastering
   the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
   gives 5,000 and another 2% on all of them. A hunting streak adds 1% to a map's drops for every 50 kills there, up to
-  15%, and only a kill on another star map ends it, by starting a new one there. Each field
-  hides one treasure chest and each dungeon floor two, each at one of three or four spots (picked by
-  deploy/stars/build.py) chosen again at midnight. A chest needs a Bronze, Silver or Gold Key, depending on its
-  monsters' levels, and gives potions, the map's materials (but not the official refine ores), its act's Tempering
-  Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills once a day per account. Keys drop from any
-  monster, more from elites, and always a Gold Key from an MVP. The Star Atlas in the
-  Guild Hall shows every map's stars and trades three keys for one of the next tier; @stars shows the map you're on, and
-  @drops everything that raises your drops there. Card luck: each kill that misses a card raises its chance for the
-  account, doubling it after as many misses as the card takes on average and tripling it, the most it goes, after twice
-  that; the card dropping resets it (#CardLuck, in mob.cpp).
+  15%. A character keeps a streak on up to five maps at once, each for an hour after its last kill there (#102), so
+  hunting elsewhere while a boss respawns doesn't lose it. Each field hides one treasure chest and each dungeon floor
+  two, each at one of three or four spots (picked by deploy/stars/build.py) chosen again at midnight. A chest needs a
+  Bronze, Silver or Gold Key, depending on its monsters' levels, and gives potions, the map's materials (but not the
+  official refine ores), its act's Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or a card, and refills
+  once a day per account. Keys drop from any monster, more from elites, and always a Gold Key from an MVP. The Star
+  Atlas in the Guild Hall shows every map's stars and trades three keys for one of the next tier; @stars shows the map
+  you're on, and @drops everything that raises your drops there. Card luck: each kill that misses a card raises its
+  chance for the account, doubling it after as many misses as the card takes on average and tripling it, the most it
+  goes, after twice that; the card dropping resets it (#CardLuck, in mob.cpp).
 - Expeditions (npc/custom/expeditions.txt): an account keeps a crew of up to 12 NPC adventurers at the Expedition
   Table in the Guild Hall, starting with one Novice, and sends crews of 1 to 3 on 2, 6, 12 or 24-hour missions to the
   act regions it has reached. Success depends on the crew's levels against the region's, how many suit the region by
