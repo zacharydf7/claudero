@@ -71,6 +71,8 @@ export type JournalTab = "bestiary" | "stars";
 export interface JournalView {
   tab: JournalTab;
   act: number | null;
+  /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, if any. */
+  area: string | null;
   /** On the Map Stars tab: every map, the maps not mastered yet, or those in one list across the acts, ordered by the
    * star closest to earned. */
   show: JournalShow;
@@ -81,7 +83,15 @@ export const JOURNAL_SHOWS: { show: JournalShow; label: string }[] = [{ show: "a
   { show: "open", label: "Not mastered" }, { show: "closest", label: "Closest to a star" }];
 
 const journalHref = (view: JournalView) => `/journal?tab=${view.tab}${view.act === null ? "" : `&act=${view.act}`}${
-  view.tab === "stars" && view.show !== "all" ? `&show=${view.show}` : ""}`;
+  view.tab === "stars" && view.show !== "all" ? `&show=${view.show}` : ""}${
+  view.tab === "bestiary" && view.area ? `&area=${view.area}` : ""}`;
+
+/** The act areas that have monsters in the bestiary, with their act, map and name. */
+export function bestiaryAreas(bestiary: Bestiary, database: Database, act: number | null) {
+  return database.acts.filter((a) => act === null || a.act === act).flatMap((a) => a.areas
+    .filter(([map]) => bestiary.monsters.some((monster) => monster.maps.includes(map)))
+    .map(([map, name]) => ({ act: a.act, map, name })));
+}
 
 /** Whether a monster spawns in the act, or for act 0, in none of the acts. */
 function inAct(monster: BestiaryMonster, database: Database, act: number) {
@@ -108,7 +118,8 @@ function filters(view: JournalView, extra: [number, string]) {
   const choices: [number | null, string][] = [[null, "All"], [1, "Act 1"], [2, "Act 2"], [3, "Act 3"], [4, "Act 4"],
     [5, "Act 5"], extra];
   return html`<nav class="journal-filters" aria-label="Act">${choices.map(([act, label]) => html`<a
-    href="${journalHref({ ...view, act })}"${act === view.act ? raw(' class="here" aria-current="page"') : ""}>${label
+    href="${journalHref({ ...view, act, area: null })}"${act === view.act
+      ? raw(' class="here" aria-current="page"') : ""}>${label
     }</a>`)}</nav>`;
 }
 
@@ -160,21 +171,25 @@ function bestiarySummary(bestiary: Bestiary, record: JournalRecord) {
 }
 
 /** Each act area's regular monsters at Mastery IV, toward Devoted, with its badge once earned. */
-function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord, act: number | null) {
+function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
+  const { act } = view;
   const top = bestiary.tierNames.length - 1;
-  const areas = database.acts.filter((a) => act === null || a.act === act).flatMap((a) => a.areas.map(([map, name]) => {
-    const regular = bestiary.monsters.filter((monster) => monster.kind === "normal" && monster.maps.includes(map));
-    const done = regular.filter((monster) =>
-      bestiaryTier(bestiary, "normal", record.kills.get(monster.id) ?? 0).tier === top);
-    return { act: a.act, map, name, done: done.length, needed: regular.length };
-  })).filter((area) => area.needed);
+  const areas = bestiaryAreas(bestiary, database, act).filter((area) => !view.area || area.map === view.area)
+    .map((area) => {
+      const regular = bestiary.monsters.filter((monster) => monster.kind === "normal"
+        && monster.maps.includes(area.map));
+      const done = regular.filter((monster) =>
+        bestiaryTier(bestiary, "normal", record.kills.get(monster.id) ?? 0).tier === top);
+      return { ...area, done: done.length, needed: regular.length };
+    }).filter((area) => area.needed);
   if (!areas.length) return "";
   return html`<section class="card">
     <h2>Areas</h2>
     <p class="muted">An area turns Devoted once every regular monster there reaches Mastery IV, which raises the cap on
       your hunting streaks there. Get its bosses and rare spawns to Mastery IV too and it turns Exalted.</p>
     <ul class="areas">${areas.map((area) => html`<li>
-      <div class="row"><span>${act === null ? `Act ${area.act}: ` : ""}${area.name}</span>
+      <div class="row"><a href="${journalHref({ ...view, act: area.act, area: area.map })}">${act === null
+        ? `Act ${area.act}: ` : ""}${area.name}</a>
         ${devotedBadge(record.devoted.get(area.map))}</div>
       ${meter(area.done, area.needed, `${area.done} of ${area.needed} at Mastery IV`)}
       <div class="muted">${area.done} of ${area.needed} at Mastery IV</div>
@@ -202,13 +217,18 @@ function monsterTile(bestiary: Bestiary, monster: BestiaryMonster, info: DbMonst
 }
 
 function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
-  const shown = bestiary.monsters.filter((monster) => view.act === null || inAct(monster, database, view.act))
+  const shown = bestiary.monsters.filter((monster) => view.area ? monster.maps.includes(view.area)
+    : view.act === null || inAct(monster, database, view.act))
     .map((monster) => ({ monster, info: database.monster.get(monster.id) }))
     .sort((a, b) => (a.info?.level ?? 0) - (b.info?.level ?? 0)
       || (a.info?.name ?? "").localeCompare(b.info?.name ?? ""));
   return html`${bestiarySummary(bestiary, record)}
     ${filters(view, [0, "Elsewhere"])}
-    ${view.act === 0 ? "" : areasCard(bestiary, database, record, view.act)}
+    ${view.act ? html`<nav class="journal-filters" aria-label="Area">${[{ map: null, name: "Whole act" },
+      ...bestiaryAreas(bestiary, database, view.act)].map(({ map, name }) => html`<a
+      href="${journalHref({ ...view, area: map })}"${map === view.area
+        ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
+    ${view.act === 0 ? "" : areasCard(bestiary, database, record, view)}
     <section class="card">
       <h2>Monsters</h2>
       <p class="muted">Kills by any character on your account count here. From Studied on, each tier gives more of the

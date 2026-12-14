@@ -18,7 +18,7 @@ import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
 import type { JournalData } from "./journal.ts";
-import { JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
+import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -260,7 +260,8 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show, and in what order.
+  // outside the acts, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show, and in what order, and `area`
+  // one area of the act for the Bestiary.
   app.get("/journal", async (c) => {
     const { accountId } = me(c);
     const tab = c.req.query("tab") === "stars" ? "stars" : "bestiary";
@@ -268,8 +269,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
     const [record, streaks] = await Promise.all([store.accountJournal(accountId), store.accountStreaks(accountId)]);
     const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
-    return page(c, "Journal", journalPage(journal, database, record, streaks,
-      { tab, act: acts.includes(act) ? act : null, show }, now()));
+    const chosen = acts.includes(act) ? act : null;
+    const area = chosen === null ? null
+      : bestiaryAreas(journal.bestiary, database, chosen).find((a) => a.map === c.req.query("area"))?.map ?? null;
+    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show }, now()));
   });
 
   app.get("/characters", async (c) => {

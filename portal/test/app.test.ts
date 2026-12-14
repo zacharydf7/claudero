@@ -74,7 +74,7 @@ const ADVENTURES: AdventureData = {
 const GAME_JOURNAL = loadJournal();
 const JOURNAL: JournalData = {
   bestiary: { ...GAME_JOURNAL.bestiary, monsters: [{ id: 1002, kind: "normal", maps: ["a1_rift3", "a1_fild01"] },
-    { id: 1063, kind: "rare", maps: [] }] },
+    { id: 1063, kind: "rare", maps: [] }, { id: 1004, kind: "normal", maps: ["a1_den"] }] },
   stars: { ...GAME_JOURNAL.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
     monsters: [1002], bosses: [1063] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
     monsters: [], bosses: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
@@ -1040,7 +1040,8 @@ test("journal_ShouldShowEachMonstersTierAndTheAreasProgress_WhenGivenKills", asy
   const body = await (await get("/journal", await signIn())).text();
   assert.match(body, /<a href="\/database\/monsters\/1002">[^]*?Poring[^]*?Mastery IV<\/span>/);
   assert.match(body, /<a href="\/database\/monsters\/1063" class="unseen">[^]*?Undiscovered · Rare/);
-  assert.match(body, /Greenwood Road<\/span>\s*<span class="badge">Devoted<\/span>[^]*?1 of 1 at Mastery IV/);
+  assert.match(body, /<a href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01">Act 1: Greenwood Road<\/a>/);
+  assert.match(body, /Greenwood Road<\/a>\s*<span class="badge">Devoted<\/span>[^]*?1 of 1 at Mastery IV/);
 });
 
 // The game also counts monsters the bestiary doesn't list, such as summons.
@@ -1048,10 +1049,30 @@ test("journal_ShouldShowTheGamesOwnCounts_WhenGivenItsCounters", async () => {
   const { get, signIn, store } = setup();
   store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1]]), found: 49, mastered: 100 });
   const body = await (await get("/journal", await signIn())).text();
-  assert.match(body, /<strong>49 of 2<\/strong> discovered/);
+  assert.match(body, /<strong>49 of 3<\/strong> discovered/);
   assert.match(body, /<strong>100<\/strong> mastered/);
   assert.match(body, /<strong>\+2%<\/strong> damage against all monsters/);
   assert.match(body, /<strong>1 more<\/strong> to discover:\s*50 discovered pays 25 Marks/);
+});
+
+test("journal_ShouldListOnlyTheAreasMonsters_WhenGivenAnArea", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/journal?act=1&area=a1_fild01", await signIn())).text();
+  assert.match(body,
+    /<a\s+href="\/journal\?tab=bestiary&amp;act=1&amp;area=a1_fild01" class="here" aria-current="page">Greenwood Road/);
+  assert.match(body, /\/database\/monsters\/1002/);
+  const den = await (await get("/journal?act=1&area=a1_den", await signIn())).text();
+  assert.match(den, /\/database\/monsters\/1004/);
+  assert.doesNotMatch(den, /\/database\/monsters\/1002/);
+});
+
+test("journal_ShouldIgnoreTheArea_WhenGivenOneOutsideTheActOrWithoutMonsters", async () => {
+  const { get, signIn } = setup();
+  for (const area of ["prt_fild08", "a1_camp"]) {
+    const body = await (await get(`/journal?act=1&area=${area}`, await signIn())).text();
+    assert.match(body, /<a\s+href="\/journal\?tab=bestiary&amp;act=1" class="here" aria-current="page">Whole act/);
+    assert.match(body, /\/database\/monsters\/1002/);
+  }
 });
 
 test("journal_ShouldListOnlyMonstersOutsideTheActs_WhenGivenActZero", async () => {
