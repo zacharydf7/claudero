@@ -21772,3 +21772,180 @@ Body:
         Rate: 800
       - Item: Spindle_of_Memories
         Rate: 800
+  - Id: 31441
+    AegisName: VEN_HOARD_DRAKE
+    Name: Hoard Drake
+    Level: 88
+    Hp: 30000
+    BaseExp: 7400
+    JobExp: 5200
+    Attack: 1300
+    Attack2: 1800
+    Defense: 50
+    MagicDefense: 30
+    Str: 110
+    Agi: 60
+    Vit: 80
+    Int: 30
+    Dex: 85
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1120
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 3000
+      - Item: Dragon_Canine
+        Rate: 2500
+      - Item: Boody_Red
+        Rate: 1500
+      - Item: Elunium
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 60
+  - Id: 31442
+    AegisName: VEN_HOARD_WYRM
+    Name: Hoard Wyrm
+    Level: 88
+    Hp: 26000
+    BaseExp: 7400
+    JobExp: 5200
+    Attack: 1100
+    Attack2: 1500
+    Defense: 40
+    MagicDefense: 50
+    Str: 60
+    Agi: 55
+    Vit: 60
+    Int: 110
+    Dex: 95
+    Luk: 40
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 672
+    ClientAttackMotion: 560
+    DamageMotion: 432
+    Ai: 05
+    Drops:
+      - Item: Dragon_Scale
+        Rate: 3000
+      - Item: Dragon_Train
+        Rate: 2000
+      - Item: Yellow_Live
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 60
+  - Id: 31443
+    AegisName: VEN_HOARD_WARDEN
+    Name: Hoard Warden
+    Level: 92
+    Hp: 90000
+    BaseExp: 18000
+    JobExp: 12600
+    Attack: 2000
+    Attack2: 2800
+    Defense: 70
+    MagicDefense: 40
+    Str: 130
+    Agi: 70
+    Vit: 110
+    Int: 50
+    Dex: 100
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 900
+    AttackMotion: 672
+    ClientAttackMotion: 560
+    DamageMotion: 432
+    Ai: 21
+    Drops:
+      - Item: Dragon's_Skin
+        Rate: 3000
+      - Item: Dragon_Scale
+        Rate: 4000
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Violet_Box
+        Rate: 100
+  - Id: 31444
+    AegisName: VEN_NIDHOGGURS_SHADOW
+    Name: Nidhoggur's Shadow
+    Level: 95
+    Hp: 320000
+    BaseExp: 90000
+    JobExp: 63000
+    MvpExp: 45000
+    Attack: 2400
+    Attack2: 3600
+    Defense: 75
+    MagicDefense: 70
+    Str: 120
+    Agi: 80
+    Vit: 100
+    Int: 130
+    Dex: 130
+    Luk: 60
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 150
+    AttackDelay: 1596
+    AttackMotion: 1620
+    ClientAttackMotion: 1350
+    DamageMotion: 864
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Yggdrasilberry
+        Rate: 3000
+    Drops:
+      - Item: Dragon's_Skin
+        Rate: 5000
+      - Item: Dragon_Canine
+        Rate: 5000
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Card_Album
+        Rate: 75
+      - Item: Hoardscale_Mail
+        Rate: 800
+      - Item: Wyrmfire_Ring
+        Rate: 800
+      - Item: Shadowwing_Mantle
+        Rate: 800

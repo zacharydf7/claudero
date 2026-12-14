@@ -3430,9 +3430,40 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(13, 11, 22), (14, 11, 22), (24, 11, 22)],
         kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_SOULSTRIKE", 10, .@x, .@y, 4, 4, killedgid;',
         exclusive=True),
+    # The Dragon's Hoard (npc/custom/ventures.txt): Nidhoggur's Shadow drops the mail, the ring and the mantle. Their
+    # Hoard lines are in its script (HoardPile).
+    Unique(61476, 'Hoardscale Mail', 2399, 99, [], 'Every scale was a coin once.', [
+        ('VIT +4, Max HP +12%', 'bonus bVit,4; bonus bMaxHPrate,12;'),
+        ('Damage taken from Dragon monsters and Fire attacks -15%',
+         'bonus2 bSubRace,RC_Dragon,15; bonus2 bSubEle,Ele_Fire,15;'),
+        ('Damage taken from monsters -5%', 'bonus2 bSubRace,RC_All,5;'),
+        ('When hit, 8% chance for the scales to harden for 5 seconds: DEF +20 and MDEF +10',
+         'autobonus2 "{ bonus bDef,20; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_STEELBODY; }";'),
+        ("In the Dragon's Hoard, treasure you open raises the dragon's Wrath by 1 less", None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True),
+    Unique(61477, 'Wyrmfire Ring', 2610, 99, [], "Warm to the touch, and warmer when you're greedy.", [
+        ('STR +4, INT +4, DEX +2', 'bonus bStr,4; bonus bInt,4; bonus bDex,2;'),
+        ('ATK +10%, MATK +10%', 'bonus bAtkRate,10; bonus bMatkRate,10;'),
+        ('Damage against Dragon monsters +15%',
+         'bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;'),
+        ('Kills have a 15% chance to breathe dragonfire, casting Fire Bolt Lv 10 on up to 4 monsters nearby', None),
+    ], [(13, 11, 22), (14, 11, 22), (24, 11, 22)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBOLT", 10, .@x, .@y, 4, 4, killedgid;',
+        exclusive=True),
+    Unique(61478, 'Shadowwing Mantle', 2553, 99, [], "Cut from the dark under a dragon's wing.", [
+        ('AGI +4, FLEE +15', 'bonus bAgi,4; bonus bFlee,15;'),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Damage taken from Dragon monsters and Dark attacks -12%',
+         'bonus2 bSubRace,RC_Dragon,12; bonus2 bSubEle,Ele_Dark,12;'),
+        ('Kills have a 20% chance to cast Increase AGI Lv 10 on yourself', None),
+        ("In the Dragon's Hoard, treasure opens in 1 second instead of 3", None),
+    ], [(4, 12, 24), (22, 30, 60), (1, 900, 1800)],
+        kill='if (rand(100) < 20)\n\tuniquecast "AL_INCAGI", 10, getcharid(3);', exclusive=True),
     # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
-    # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick and the Memory Eater's veil. Every
-    # Labyrinth run is at a tier, so the Memory Eater can leave its veil in any run.
+    # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick, the Memory Eater's veil and the
+    # Shadow's heart. Every Labyrinth and Hoard run is at a tier, so their bosses can leave theirs in any run.
     Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
         ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
         ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
@@ -3462,6 +3493,15 @@ for (.@i = 0; .@i < .@n; .@i++)
          'bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;'),
     ], [(9, 12, 24), (22, 30, 60), (21, 10, 16)],
         kill='callfunc "F_UniqueCharge", 61475, 8, 20, "Devour";', exclusive=True),
+    Unique(61479, "Nidhoggur's Hoardheart", 2602, 99, [],
+           "The dragon's heart was never in its chest. It was in the gold.", [
+        ('All stats +3, Max HP +10%', 'bonus bAllStats,3; bonus bMaxHPrate,10;'),
+        ('Damage against all monsters +6%', 'bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;'),
+        ('Damage taken from Dragon monsters -15%', 'bonus2 bSubRace,RC_Dragon,15;'),
+        ('Kills add to your hoard: damage against Boss monsters +3% for 20 seconds, stacking up to 10 times',
+         'bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;'),
+    ], [(9, 12, 24), (13, 11, 22), (14, 11, 22)],
+        kill='callfunc "F_UniqueCharge", 61479, 10, 20, "Hoard";', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

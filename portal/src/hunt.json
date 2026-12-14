@@ -42806,6 +42806,90 @@
    }
   },
   {
+   "id": 61476,
+   "name": "Hoardscale Mail",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Nidhoggur's Shadow",
+     "level": 95,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "dra_hoard",
+       "name": "the Dragon's Hoard",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61477,
+   "name": "Wyrmfire Ring",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Nidhoggur's Shadow",
+     "level": 95,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "dra_hoard",
+       "name": "the Dragon's Hoard",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61478,
+   "name": "Shadowwing Mantle",
+   "kind": "unique",
+   "tier": 4,
+   "monsters": [
+    {
+     "name": "Nidhoggur's Shadow",
+     "level": 95,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "dra_hoard",
+       "name": "the Dragon's Hoard",
+       "act": null,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61479,
+   "name": "Nidhoggur's Hoardheart",
+   "kind": "unique",
+   "tier": 4,
+   "crafted": {
+    "text": "Nidhoggur's Shadow leaves it in the Dragon's Hoard: 1% of the time at Tier 1, up to 3% at Tier 5",
+    "place": {
+     "map": "dra_hoard",
+     "name": "the Dragon's Hoard",
+     "act": null,
+     "power": null
+    }
+   }
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

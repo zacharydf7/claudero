@@ -3950,4 +3950,8 @@ lab_f3.rsw#gefenia04.rsw#
 lab_f3.gat#gefenia04.gat#
 lab_f3.gnd#gefenia04.gnd#
 유저인터페이스\map\lab_f3.bmp#유저인터페이스\map\gefenia04.bmp#
+dra_hoard.rsw#2@nyd.rsw#
+dra_hoard.gat#2@nyd.gat#
+dra_hoard.gnd#2@nyd.gnd#
+유저인터페이스\map\dra_hoard.bmp#유저인터페이스\map\2@nyd.bmp#
 // --- End of custom maps ---

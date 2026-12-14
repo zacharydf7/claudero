@@ -597,6 +597,16 @@ OnNPCKillEvent:
 		if (rand(100) < 15)
 			callfunc "F_UniqueAreaCast", "MG_SOULSTRIKE", 10, .@x, .@y, 4, 4, killedgid;
 	}
+	// Wyrmfire Ring
+	if (isequipped(61477)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 10, .@x, .@y, 4, 4, killedgid;
+	}
+	// Shadowwing Mantle
+	if (isequipped(61478)) {
+		if (rand(100) < 20)
+			uniquecast "AL_INCAGI", 10, getcharid(3);
+	}
 	// Poring King's Crown
 	if (isequipped(61470)) {
 		callfunc "F_UniqueCharge", 61470, 10, 20, "Feast";
@@ -609,6 +619,10 @@ OnNPCKillEvent:
 	// Memory Eater's Veil
 	if (isequipped(61475)) {
 		callfunc "F_UniqueCharge", 61475, 8, 20, "Devour";
+	}
+	// Nidhoggur's Hoardheart
+	if (isequipped(61479)) {
+		callfunc "F_UniqueCharge", 61479, 10, 20, "Hoard";
 	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
@@ -879,7 +893,7 @@ OnWraithBlink:
 
 OnInit:
 	// The Labyrinth's Favors (labyrinth.txt) use 9105, 9108, 9110 and 9118, which aren't items.
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 61475, 9105, 9108, 9110, 9118;
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 61475, 61479, 9105, 9108, 9110, 9118;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 5 10 22 10 20 1 150 300";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 5 10";
@@ -1337,9 +1351,13 @@ OnInit:
 	.Rolls$[61472] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61473] = "4 12 24 22 30 60 1 900 1800";
 	.Rolls$[61474] = "13 11 22 14 11 22 24 11 22";
+	.Rolls$[61476] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61477] = "13 11 22 14 11 22 24 11 22";
+	.Rolls$[61478] = "4 12 24 22 30 60 1 900 1800";
 	.Rolls$[61470] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61471] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61475] = "9 12 24 22 30 60 21 10 16";
+	.Rolls$[61479] = "9 12 24 13 11 22 14 11 22";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";

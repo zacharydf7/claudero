@@ -21304,6 +21304,86 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61476
+    AegisName: Hoardscale_Mail
+    Name: Hoardscale Mail
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 10
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Dragon,15; bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_All,5;
+      autobonus2 "{ bonus bDef,20; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61477
+    AegisName: Wyrmfire_Ring
+    Name: Wyrmfire Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4; bonus bDex,2;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61478
+    AegisName: Shadowwing_Mantle
+    Name: Shadowwing Mantle
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 5
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bMdef,5;
+      bonus bAgi,4; bonus bFlee,15;
+      bonus bMaxHPrate,10;
+      bonus bSpeedRate,10;
+      bonus2 bSubRace,RC_Dragon,12; bonus2 bSubEle,Ele_Dark,12;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61470
     AegisName: Poring_Kings_Crown
     Name: Poring King's Crown
@@ -21400,6 +21480,31 @@ Body:
       bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
       bonus2 bSubRace,RC_All,2*@charge61475;
       bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61479
+    AegisName: Nidhoggurs_Hoardheart
+    Name: Nidhoggur's Hoardheart
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,10;
+      bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -55965,6 +56070,142 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684762
+    AegisName: Hoardscale_Mail_S2
+    Original: Hoardscale_Mail
+    Name: Hoardscale Mail
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Dragon,15; bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_All,5;
+      autobonus2 "{ bonus bDef,20; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684763
+    AegisName: Hoardscale_Mail_S3
+    Original: Hoardscale_Mail
+    Name: Hoardscale Mail
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Dragon,15; bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_All,5;
+      autobonus2 "{ bonus bDef,20; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684771
+    AegisName: Wyrmfire_Ring_S1
+    Original: Wyrmfire_Ring
+    Name: Wyrmfire Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4; bonus bDex,2;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684772
+    AegisName: Wyrmfire_Ring_S2
+    Original: Wyrmfire_Ring
+    Name: Wyrmfire Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4; bonus bDex,2;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684782
+    AegisName: Shadowwing_Mantle_S2
+    Original: Shadowwing_Mantle
+    Name: Shadowwing Mantle
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bMdef,5;
+      bonus bAgi,4; bonus bFlee,15;
+      bonus bMaxHPrate,10;
+      bonus bSpeedRate,10;
+      bonus2 bSubRace,RC_Dragon,12; bonus2 bSubEle,Ele_Dark,12;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 684701
     AegisName: Poring_Kings_Crown_S1
     Original: Poring_Kings_Crown
@@ -56132,6 +56373,60 @@ Body:
       bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
       bonus2 bSubRace,RC_All,2*@charge61475;
       bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684791
+    AegisName: Nidhoggurs_Hoardheart_S1
+    Original: Nidhoggurs_Hoardheart
+    Name: Nidhoggur's Hoardheart
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,10;
+      bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684792
+    AegisName: Nidhoggurs_Hoardheart_S2
+    Original: Nidhoggurs_Hoardheart
+    Name: Nidhoggur's Hoardheart
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,10;
+      bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -90001,6 +90296,147 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614762
+    AegisName: Hoardscale_Mail_S2_Old
+    AliasName: Hoardscale_Mail_S2
+    Original: Hoardscale_Mail
+    Name: Hoardscale Mail
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Dragon,15; bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_All,5;
+      autobonus2 "{ bonus bDef,20; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614763
+    AegisName: Hoardscale_Mail_S3_Old
+    AliasName: Hoardscale_Mail_S3
+    Original: Hoardscale_Mail
+    Name: Hoardscale Mail
+    Type: Armor
+    Buy: 20
+    Weight: 500
+    Defense: 10
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,4; bonus bMaxHPrate,12;
+      bonus2 bSubRace,RC_Dragon,15; bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_All,5;
+      autobonus2 "{ bonus bDef,20; bonus bMdef,10; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STEELBODY; }";
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614771
+    AegisName: Wyrmfire_Ring_S1_Old
+    AliasName: Wyrmfire_Ring_S1
+    Original: Wyrmfire_Ring
+    Name: Wyrmfire Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4; bonus bDex,2;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614772
+    AegisName: Wyrmfire_Ring_S2_Old
+    AliasName: Wyrmfire_Ring_S2
+    Original: Wyrmfire_Ring
+    Name: Wyrmfire Ring
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4; bonus bDex,2;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Dragon,15;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614782
+    AegisName: Shadowwing_Mantle_S2_Old
+    AliasName: Shadowwing_Mantle_S2
+    Original: Shadowwing_Mantle
+    Name: Shadowwing Mantle
+    Type: Armor
+    Buy: 20
+    Weight: 1000
+    Defense: 5
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Classes:
+      Upper: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,1;
+      bonus bMdef,5;
+      bonus bAgi,4; bonus bFlee,15;
+      bonus bMaxHPrate,10;
+      bonus bSpeedRate,10;
+      bonus2 bSubRace,RC_Dragon,12; bonus2 bSubEle,Ele_Dark,12;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 614701
     AegisName: Poring_Kings_Crown_S1_Old
     AliasName: Poring_Kings_Crown_S1
@@ -90173,6 +90609,62 @@ Body:
       bonus2 bAddRace,RC_All,8; bonus2 bMagicAddRace,RC_All,8;
       bonus2 bSubRace,RC_All,2*@charge61475;
       bonus5 bAutoSpellWhenHit,"PR_KYRIE",10,80,BF_WEAPON|BF_MAGIC,0;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614791
+    AegisName: Nidhoggurs_Hoardheart_S1_Old
+    AliasName: Nidhoggurs_Hoardheart_S1
+    Original: Nidhoggurs_Hoardheart
+    Name: Nidhoggur's Hoardheart
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,10;
+      bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614792
+    AegisName: Nidhoggurs_Hoardheart_S2_Old
+    AliasName: Nidhoggurs_Hoardheart_S2
+    Original: Nidhoggurs_Hoardheart
+    Name: Nidhoggur's Hoardheart
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3; bonus bMaxHPrate,10;
+      bonus2 bAddRace,RC_All,6; bonus2 bMagicAddRace,RC_All,6;
+      bonus2 bSubRace,RC_Dragon,15;
+      bonus2 bAddClass,Class_Boss,3*@charge61479; bonus2 bMagicAddClass,Class_Boss,3*@charge61479;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

@@ -366,9 +366,9 @@ function	script	F_DeepSetup	{
 // F_DeepUnmark: takes the run's marks off the mini-map of everyone inside.
 function	script	F_DeepUnmark	{
 	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
-	// A Venture (ventures.txt) has no relics or braziers, and marks its own spots with 30 to 39.
+	// A Venture (ventures.txt) has no relics or braziers, and marks its own spots with 30 to 49.
 	if ('Venture) {
-		for (.@i = 30; .@i < 40; .@i++)
+		for (.@i = 30; .@i < 50; .@i++)
 			viewpointmap instance_mapname('Map$), 2, 0, 0, .@i, 0;
 		return;
 	}
@@ -646,10 +646,10 @@ function	script	F_DeepBoss	{
 		if ('WayTier)
 			callfunc "F_WayBrief";
 		next;
-		// A Venture (ventures.txt) plays its story if anyone inside hasn't cleared it yet, unless whoever begins skips
-		// it.
+		// A Venture (ventures.txt) with scenes plays its story if anyone inside hasn't cleared it yet, unless whoever
+		// begins skips it.
 		if ('Venture)
-			.@story = callfunc("F_VenStory");
+			.@story = callfunc("F_VenStory") && getarraysize('Scene$);
 		.@pick = select("Begin:Wait for the others:Go back to " + 'Home$ +
 			(.@story ? ":Skip the story and begin" : ""));
 		switch (.@pick) {
@@ -913,10 +913,11 @@ OnInstanceInit:
 	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2). A
 	// charged share needs a third piece of gear (the cache, of the top tier) and room for its doubled draws and the
 	// cache's shards. A Venture's first clear on the account (ventures.txt) adds one of its uniques and its gift, its
-	// first full Empowered clear another unique, and a Venture that pays a haul of its own ('Payout$) adds the haul.
+	// first full Empowered clear another unique (not for a Venture whose runs all have a tier, 'StarTier), and a
+	// Venture that pays a haul of its own ('Payout$) adds the haul.
 	.@m = 1 + 2 * .@fortune;
 	.@first = 'Venture && !getd("#Ven" + 'Venture + "Clears");
-	.@empfirst = 'Venture && 'WayTier && !'Partial && !getd("#Ven" + 'Venture + "Emp");
+	.@empfirst = 'Venture && 'WayTier && !'StarTier && !'Partial && !getd("#Ven" + 'Venture + "Emp");
 	.@heavy = callfunc("F_SideGear", 0, true);
 	if (.@fortune) {
 		.@top = callfunc("F_SideGear", 0, true, 0, true);

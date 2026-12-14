@@ -191,6 +191,12 @@ LABYRINTH = [
 ]
 CLONES += [(name, source, shown, None) for name, source, shown, _ in LABYRINTH]
 
+# The Dragon's Hoard (npc/custom/ventures.txt), last for the same reason: Nidhoggur's Nest's second floor, its tunnels
+# and the nest above them.
+CLONES += [
+    ("dra_hoard", "2@nyd", "The Dragon's Hoard", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

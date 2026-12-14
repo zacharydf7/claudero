@@ -213,3 +213,11 @@ Body:
       lab_f2: true
       lab_f3: true
   # --- End of the Labyrinth ---
+  - Id: 133
+    Name: The Dragon's Hoard
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: dra_hoard
+      X: 200
+      Y: 12

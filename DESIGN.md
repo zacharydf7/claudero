@@ -522,6 +522,17 @@ to the next, so a new player always knows where to go and never has to look up a
   floor's boss is the Labyrinth's own, the Memory Eater, which drops the Coat of Many Doors, Wayfinder's Boots and the
   Spindle of Memories and sometimes leaves its chase unique, the Memory Eater's Veil. Its five stars (the Warden lists
   them) give the title Threadwalker, its statue in the Guild Hall and the Costume Evil Wings at the Hatter.
+  The fourth is the Dragon's Hoard (npc/custom/ventures.txt), opened by the Hoard Seeker beside the Warden at a
+  Waystone tier from 1 to 5, on a copy of Nidhoggur's Nest's second floor. Twelve treasure piles and four gilded
+  hoards, each guarded by dragonkin, go into the party's take, which every share of the chest pays in full: zeny,
+  shards and Shard Dust for the piles, and gear, Gold Keys, Old Violet Boxes, Radiant and Socket Shards and sometimes
+  a Waystone for the gilded hoards. The chest's EXP and zeny grow with the take too. Each piece raises the dragon's
+  Wrath (5, or 12 for a gilded hoard), as does every 20 seconds inside, and dragonkin hunt the party at 25, 50 and 75.
+  The leader can take the hoard out from the guide at the entrance at any time, which ends the run early. At 100
+  Nidhoggur's Shadow wakes in the nest with 3% more HP for every piece taken, the ledges up to it open and dragonkin
+  flood the tunnels: the party flees with the take, or beats the Shadow for the full clear and twice the take. The
+  Shadow drops Hoardscale Mail, the Wyrmfire Ring and the Shadowwing Mantle and sometimes leaves Nidhoggur's
+  Hoardheart.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

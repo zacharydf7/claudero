@@ -17,10 +17,11 @@
 //=   own.
 //= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the
 //=   clear, the second the Venture's secret, the third its optional objective, the fourth a full Empowered clear (at
-//=   'StarTier or above, for a Venture whose runs all have a tier, such as the Labyrinth in labyrinth.txt) and the
-//=   fifth its challenge. A run marks the ones it earned in 'StarSecret, 'StarBonus and 'StarChallenge, and the
-//=   chest awards them to everyone who takes a share. All five give the Venture's title (F_VenTitle), announced to
-//=   the server, its boss's statue in the Guild Hall (hall.txt) and its costume at the Hatter (hatter.txt).
+//=   'StarTier or above, for a Venture whose runs all have a tier, such as the Labyrinth in labyrinth.txt and the
+//=   Dragon's Hoard) and the fifth its challenge. A run marks the ones it earned in 'StarSecret, 'StarBonus and
+//=   'StarChallenge, and the chest awards them to everyone who takes a share. All five give the Venture's title
+//=   (F_VenTitle), announced to the server, its boss's statue in the Guild Hall (hall.txt) and its costume at the
+//=   Hatter (hatter.txt).
 //= Each Venture's guide is named <name>#<200 + venture>, and F_VenSetup defines its run. Monsters that carry the
 //= run's event label get the usual kill rewards (F_VenSpawned).
 //============================================================
@@ -147,6 +148,40 @@ function	script	F_VenSetup	{
 		'Chase = 61471;	// Mine Tyrant's Pick
 		'ForemanId = 31439;	// Pit Foreman, beside the Tyrant in an Empowered run
 		'Payout$ = "F_MinePayout";
+		break;
+	case 4:
+		// The Dragon's Hoard (the endgame, always at a Waystone tier): treasure in the tunnels under Nidhoggur's nest,
+		// whose Wrath rises as it's taken. One stage, F_HoardRun.
+		'Map$ = "dra_hoard";
+		'Name$ = "the Dragon's Hoard";
+		'Tier = 5;
+		'Daily$ = "V4Hoard";
+		'ExitMap$ = "guild_hall";
+		'ExitX = 250;
+		'ExitY = 49;
+		'Home$ = "the Guild Hall";
+		'GuideShort$ = "Ragna";
+		'Chest$ = "Hoard Chest#204";
+		setarray 'Stages$, "F_HoardRun";
+		'Goal$[0] = "Take what you can from the hoard, and get out before the dragon wakes!";
+		'Brief$[0] = "The hoard's all through these tunnels: twelve piles and four gilded hoards, and dragonkin " +
+			"guarding every one. Everything you open goes into the take, and everyone who takes a share from the " +
+			"chest gets all of it. But every coin you lift makes the dragon angrier, and so does every moment you " +
+			"linger. When its Wrath is full, Nidhoggur's Shadow wakes up. The take is only ours once we're out: come " +
+			"back to me when you want to leave.";
+		setarray 'Mobs, 31441, 31442;	// Hoard Drake and Hoard Wyrm
+		'WardenId = 31443;	// Hoard Warden
+		'BossId = 31444;	// Nidhoggur's Shadow
+		'BossX = 201;
+		'BossY = 322;
+		'Done$ = "We made it! Take your share from the chest. It'll send you back to the Guild Hall.";
+		'ChestText$ = "Coins, shard dust and a few finds, with your share of the take.";
+		'RewardPotion = 60012;	// Large Health Potion
+		'FirstGift = 616;	// Old Card Album
+		setarray 'Uniques, 61476, 61477, 61478;
+		'Chase = 61479;	// Nidhoggur's Hoardheart
+		'Payout$ = "F_HoardPayout";
+		'StarTier = 5;
 		break;
 	}
 	setarray 'ObjPool$, 'Stages$[0];
@@ -312,6 +347,9 @@ function	script	F_VenStarText	{
 		setarray .@text$[1], "Find the Labyrinth's secret.", "Win an Elite room on every floor.", "Beat it at Tier 5.",
 			"Beat it without anyone falling out or leaving.";
 		break;
+	case 4:
+		.@text$[3] = "Beat Nidhoggur's Shadow at Tier 5.";
+		break;
 	}
 	// A Venture that doesn't say otherwise: the fourth star is a full Empowered clear.
 	if (getarg(1) == 3 && .@text$[3] == "")
@@ -395,7 +433,7 @@ function	script	F_VenTime	{
 }
 
 // The objectives the Ventures share, with the guide's actions (see instances.txt) and each stage's text in 'Goal$ and
-// 'Brief$. Their mini-map marks use 30 to 39.
+// 'Brief$. Their mini-map marks use 30 to 49.
 
 // Packs: packs of monsters to clear ('PackMob, 'PackN of them for one player, more for a party) around 'PackX,
 // 'PackY, each marked until it's gone and announced by its name ('PackName$). 'PackGid holds every pack's monster IDs
@@ -1094,3 +1132,398 @@ a4_mines,102,50,4	duplicate(MineDrill)	Old Drill#202	4_STEELBOX
 a4_mines,96,54,4	duplicate(MineVein)	Ore Vein#2020	4_ENERGY_WHITE
 a4_mines,108,54,4	duplicate(MineVein)	Crystal Vein#2021	4_ENERGY_BLUE
 a4_mines,102,44,4	duplicate(MineVein)	Relic Vein#2022	4_ENERGY_YELLOW
+
+//===== The Dragon's Hoard ===================================
+
+// The run (F_HoardRun): sixteen pieces of treasure in the tunnels ('Opened, by pile: 0 to 11 the treasure piles, 12 to
+// 15 the gilded hoards) go into the take ('Piles and 'Gilded), which every share of the chest pays (F_HoardPayout).
+// Each raises the dragon's Wrath ('Wrath, 0 to 100), and so does time; at 25, 50 and 75 ('WrathStep) dragonkin come
+// hunting. At 100 Nidhoggur's Shadow wakes in the nest ('Woke), the ledges between the tunnels and the nest open, and
+// dragonkin flood the tunnels while it lives.
+
+// F_HoardPile <pile>: the name of a pile's NPC. The last two digits of the number after its # are the pile.
+function	script	F_HoardPile	{
+	return (getarg(0) < 12 ? "Treasure Pile" : "Gilded Hoard") + "#204" + (getarg(0) < 10 ? "0" : "") + getarg(0);
+}
+
+// F_HoardReward: the chest's EXP and zeny for the take so far. 'RewardFull holds all of them (F_WayStart's), and the
+// chest pays a 24th of them for each pile and three for each gilded hoard, so all of them for the whole hoard, and all
+// of them once the Shadow falls ('Slain).
+function	script	F_HoardReward	{
+	.@part = 'Slain ? 24 : 'Piles + 3 * 'Gilded;
+	'RewardExp = 'RewardFull[0] / 24 * .@part;
+	'RewardJobExp = 'RewardFull[1] / 24 * .@part;
+	'RewardZeny = 'RewardFull[2] / 24 * .@part;
+	return;
+}
+
+// callfunc("F_HoardHunt", <size>{, <warden>}): dragonkin come hunting, <size> of them around each player in the
+// tunnels, and a Hoard Warden with each pack when <warden> is true. None come while the map holds 40 more of the
+// run's monsters than the guards it started with ('Guards), for one player (more for a party). Returns how many came.
+function	script	F_HoardHunt	{
+	.@map$ = instance_mapname('Map$);
+	.@cap = 'Guards + 40 * 'Mult / 10;
+	.@n = getmapunits(BL_PC, .@map$, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (mobcount(.@map$, 'Guide$ + "::OnRunMobDead") >= .@cap)
+			return .@came;
+		getmapxy(.@m$, .@x, .@y, BL_PC, .@gid[.@i]);
+		if (.@y >= 250)	// in the nest
+			continue;
+		for (.@j = 0; .@j < getarg(0); .@j++) {
+			areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 1,
+				'Guide$ + "::OnRunMobDead";
+			callfunc "F_VenSpawned", 1;
+			.@came++;
+		}
+		if (getarg(1, false)) {
+			areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 'WardenId, 1, 'Guide$ + "::OnRunMobDead";
+			callfunc "F_VenSpawned", 1;
+			.@came++;
+		}
+	}
+	return .@came;
+}
+
+// F_HoardWake: full Wrath. Nidhoggur's Shadow ('BossId) wakes in the nest, its HP grown with the party ('BossMult) and
+// by 3% for every piece of treasure taken, since greed feeds it, and the ledges open. Call it only from the guide.
+function	script	F_HoardWake	{
+	'Woke = 1;
+	monster instance_mapname('Map$), 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
+	'Boss = $@mobid[0];
+	callfunc "F_VenSpawned", 1;
+	getunitdata 'Boss, .@b;
+	.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10 * (100 + 3 * ('Piles + 'Gilded)) / 100;
+	setunitdata 'Boss, UMOB_MAXHP, .@hp;
+	setunitdata 'Boss, UMOB_HP, .@hp;
+	enablenpc instance_npcname("Nest Ledge#204");
+	enablenpc instance_npcname("Tunnel Ledge#204");
+	instance_announce 0, "The tunnels shake. Nidhoggur's Shadow wakes, and every piece of treasure you took has made "
+		+ "it stronger!", bc_map, "0xFF6666";
+	instance_announce 0, 'GuideShort$ + ": Run back to me with the take, or climb to the nest at the north end and " +
+		"fight it! Beat it, and its own hoard doubles the take.", bc_map, "0xFFFF00";
+	callfunc 'ObjFunc$, "mark";
+	return;
+}
+
+// The run. Whoever begins it is its leader ('Leader), who takes the hoard out from the guide whenever they like, or
+// anyone once the leader has left. Taking it out brings everyone inside back to the chest, and ends the run early
+// ('Partial). Beating the Shadow is the full clear, and doubles the take ('Slain). It calls dragonkin at 75%, 50% and
+// 25% of its HP.
+function	script	F_HoardRun	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	if (.@do$ == "brief") {
+		mes 'Brief$[0];
+		if ('State == 1)
+			mes "^777777(The take: " + 'Piles + " of 12 piles and " + 'Gilded + " of 4 gilded hoards. Wrath: " +
+				'Wrath + "%.)^000000";
+	} else if (.@do$ == "goal")
+		return 'Goal$[0];
+	else if (.@do$ == "start") {
+		'Leader = getcharid(0);
+		'LeaderName$ = strcharinfo(0);
+		setarray 'RewardFull, 'RewardExp, 'RewardJobExp, 'RewardZeny;
+		callfunc "F_HoardReward";
+		// The guards: three dragonkin at each pile, and four and a Hoard Warden at each gilded hoard (more dragonkin
+		// for a party).
+		for (.@i = 0; .@i < 16; .@i++) {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname(callfunc("F_HoardPile", .@i)));
+			.@size = (.@i < 12 ? 3 : 4) * 'Mult / 10;
+			for (.@j = 0; .@j < .@size; .@j++) {
+				areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 1,
+					'Guide$ + "::OnRunMobDead";
+				callfunc "F_VenSpawned", 1;
+			}
+			'Guards += .@size;
+			if (.@i >= 12) {
+				areamonster .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 'WardenId, 1,
+					'Guide$ + "::OnRunMobDead";
+				callfunc "F_VenSpawned", 1;
+				'Guards++;
+			}
+		}
+	} else if (.@do$ == "mark") {
+		for (.@i = 0; .@i < 16; .@i++) {
+			if ('Opened[.@i])
+				continue;
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname(callfunc("F_HoardPile", .@i)));
+			viewpointmap .@map$, 1, .@x, .@y, 30 + .@i, .@i < 12 ? 0xFFFF00 : 0xFF8800;
+		}
+		if ('Woke) {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname("Nest Ledge#204"));
+			viewpointmap .@map$, 1, .@x, .@y, 1, 0xFF0000;
+		}
+	} else if (.@do$ == "talk") {
+		getmapxy(.@m$, .@x, .@y, BL_PC, 'LeaderName$);
+		if (getcharid(0) != 'Leader && .@m$ == .@map$)
+			return 0;
+		mes "The take so far: " + 'Piles + " of 12 piles and " + 'Gilded + " of 4 gilded hoards. Wrath: " + 'Wrath +
+			"%." + ('Woke ? " The Shadow's awake: we can still run for it." : "");
+		next;
+		if (select("Take the hoard out:Something else") == 2) {
+			clear;
+			mes "[" + strnpcinfo(1) + "]";
+			return 0;
+		}
+		mes "[" + strnpcinfo(1) + "]";
+		if (!('Piles + 'Gilded)) {
+			mes "We haven't taken anything yet! Open a pile first.";
+			close;
+		}
+		mes "Take it out now? Everyone inside comes back here with you, the run ends, and each of you takes a share.";
+		next;
+		if (select("Take it out:Not yet") == 2)
+			close;
+		close2;
+		// Someone else may have ended the run while this dialog was open.
+		if ('State != 1)
+			end;
+		'Partial = 1;
+		getmapxy(.@m$, .@gx, .@gy, BL_NPC, 'Guide$);
+		.@n = getmapunits(BL_PC, .@map$, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			unitwarp .@gid[.@i], .@map$, .@gx - 3, .@gy - 2;
+		instance_announce 0, strcharinfo(0) + " takes the hoard out" + ('Woke ? ", right from under the Shadow's nose!"
+			: "!"), bc_map, "0x66CCFF";
+		callfunc "F_DeepClear", .@gx, .@gy;
+		end;
+	} else if (.@do$ == "dead") {
+		// A kill event can run late (the killer had a dialog open), and the dragonkin die too: only the Shadow's
+		// death counts.
+		if (!'Woke || 'Slain || callfunc("F_VenAlive", 'Boss))
+			return 0;
+		'Slain = 1;
+		callfunc "F_HoardReward";
+		instance_announce 0, 'GuideShort$ + ": The Shadow's down! Its own hoard is ours too: the take is doubled!",
+			bc_map, "0x66CCFF";
+		callfunc "F_VenChase", 'BossX, 'BossY;
+		callfunc "F_DeepClear", 'BossX, 'BossY;
+	} else if (.@do$ == "tick") {
+		'HoardTick++;
+		if (!'Woke) {
+			if ('HoardTick % 10 == 0)
+				'Wrath = min('Wrath + 1, 100);
+			if ('WrathStep < 3 && 'Wrath >= 25 * ('WrathStep + 1)) {
+				'WrathStep++;
+				.@came = callfunc("F_HoardHunt", 2 + 'WrathStep, 'WrathStep == 3);
+				instance_announce 0, "The dragon stirs in its sleep." + (.@came ? " Dragonkin come hunting!" : "") +
+					" (Wrath: " + 'Wrath + "%)", bc_map, "0xFF9900";
+			}
+			if ('Wrath >= 100)
+				callfunc "F_HoardWake";
+			return 0;
+		}
+		if ('HoardTick % 8 == 0)
+			callfunc "F_HoardHunt", 2;
+		if (!unitexists('Boss))
+			return 0;
+		getunitdata 'Boss, .@b;
+		if ('Calls < 3 && .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP] <= 75 - 25 * 'Calls) {
+			'Calls++;
+			unittalk 'Boss, getmonsterinfo('BossId, MOB_NAME) + " : Thieves! Kin, to me!";
+			for (.@j = 0; .@j < (2 + 'Calls) * 'Mult / 10; .@j++) {
+				areamonster .@map$, .@b[UMOB_X] - 6, .@b[UMOB_Y] - 6, .@b[UMOB_X] + 6, .@b[UMOB_Y] + 6, "--ja--",
+					'Mobs[rand(getarraysize('Mobs))], 1, 'Guide$ + "::OnRunMobDead";
+				callfunc "F_VenSpawned", 1;
+			}
+		}
+	}
+	return 0;
+}
+
+// F_HoardPayout {<items>, <amounts>}: gives the attached player their share of the take, doubled once the Shadow has
+// fallen, or, given the chest's room check lists (items and amounts), adds the take to them instead. Each pile gives
+// 30,000 zeny, two Growth Shards and ten Shard Dust, and an Ascension Shard for every three. Each gilded hoard gives
+// 100,000 zeny, a piece of gear with three bonuses, a Gold Key and an Old Violet Box, a Radiant Shard and a Socket
+// Shard for every two, and a Waystone of the run's tier one time in three.
+function	script	F_HoardPayout	{
+	.@m = 'Slain ? 2 : 1;
+	.@p = 'Piles * .@m;
+	.@g = 'Gilded * .@m;
+	if (getargcount()) {
+		setarray .@id, 60002, 60006, 60003, callfunc("F_SideGear", 0, true), 60024, 617, 60005, 60008,
+			$@WayItem['WayTier];
+		setarray .@amount, 2 * .@p, 10 * .@p, .@p / 3, .@g, .@g, .@g, .@g / 2, .@g / 2, .@g;
+		.@n = getarraysize(getarg(0));
+		for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+			if (.@amount[.@i]) {	// checkweight2 takes no zero
+				set getelementofarray(getarg(0), .@n), .@id[.@i];
+				set getelementofarray(getarg(1), .@n), .@amount[.@i];
+				.@n++;
+			}
+		}
+		return;
+	}
+	if (!(.@p + .@g))
+		return;
+	mes "^0000FFThe take:^000000 " + 'Piles + " pile" + ('Piles == 1 ? "" : "s") + " and " + 'Gilded +
+		" gilded hoard" + ('Gilded == 1 ? "" : "s") + ('Slain ? ", doubled by the Shadow's own hoard" : "") + ".";
+	Zeny += 30000 * .@p + 100000 * .@g;
+	if (.@p) {
+		getitem 60002, 2 * .@p;	// Growth Shards
+		getitem 60006, 10 * .@p;	// Shard Dust
+		if (.@p >= 3)
+			getitem 60003, .@p / 3;	// Ascension Shards
+	}
+	if (!.@g)
+		return;
+	getitem 60024, .@g;	// Gold Keys
+	getitem 617, .@g;	// Old Violet Boxes
+	if (.@g >= 2) {
+		getitem 60005, .@g / 2;	// Radiant Shards
+		getitem 60008, .@g / 2;	// Socket Shards
+	}
+	for (.@i = 0; .@i < .@g; .@i++) {
+		callfunc "F_SideGear", 3;
+		if (rand(3) == 0)
+			callfunc "F_WayGive", 'WayTier, 0, rand(3);
+	}
+	return;
+}
+
+// The treasure, shown for the run (F_HoardRun): the last two digits of the number after the # are the pile. Opening
+// one takes three seconds (one in a Shadowwing Mantle), and raises the Wrath by 5, or 12 for a gilded hoard (one less
+// in Hoardscale Mail).
+-	script	HoardPile	-1,{
+	.@i = atoi(strnpcinfo(2)) % 100;
+	.@gilded = .@i >= 12;
+	if ('Opened[.@i]) {
+		mes "Picked clean.";
+		close;
+	}
+	if (.@gilded)
+		mes "A gilded hoard: crowns, armor and gold, heaped higher than your head.";
+	else
+		mes "Coins, cups and loose gems, piled where the dragon dropped them.";
+	if ('State != 1)
+		close;
+	.@wrath = (.@gilded ? 12 : 5) - isequipped(61476);
+	mes "^777777(Taking it raises the dragon's Wrath by " + .@wrath + ". Wrath: " + 'Wrath + "%.)^000000";
+	next;
+	if (select("Take it:Leave it") == 2)
+		close;
+	close2;
+	progressbar "ffff00", isequipped(61478) ? 1 : 3;
+	// Someone else may have taken it while this dialog was open, or the run may be over.
+	if ('State != 1 || 'Opened[.@i])
+		end;
+	'Opened[.@i] = 1;
+	if (.@gilded)
+		'Gilded++;
+	else
+		'Piles++;
+	if (!'Woke)
+		'Wrath = min('Wrath + .@wrath, 100);
+	callfunc "F_HoardReward";
+	disablenpc instance_npcname(strnpcinfo(0));
+	viewpointmap instance_mapname('Map$), 2, 0, 0, 30 + .@i, 0;
+	instance_announce 0, strcharinfo(0) + " takes " + (.@gilded ? "a gilded hoard" : "a treasure pile") +
+		"! (The take: " + 'Piles + " pile" + ('Piles == 1 ? "" : "s") + " and " + 'Gilded + " gilded hoard" +
+		('Gilded == 1 ? "" : "s") + ". Wrath: " + 'Wrath + "%)", bc_map, "0xFFCC00";
+	end;
+}
+
+// No way into the nest but the ledges, and no way out but the guide, as on the official map.
+dra_hoard	mapflag	noteleport
+dra_hoard	mapflag	monster_noteleport
+dra_hoard	mapflag	noreturn
+dra_hoard	mapflag	nomemo
+dra_hoard	mapflag	nosave	SavePoint
+dra_hoard	mapflag	nobranch
+
+// The ledges between the tunnels and the nest, open once the Shadow wakes (F_HoardWake).
+dra_hoard,190,184,0	script	Nest Ledge#204	WARPNPC,1,1,{
+	end;
+OnTouch:
+	warp instance_mapname('Map$), 198, 259;
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+dra_hoard,198,253,0	script	Tunnel Ledge#204	WARPNPC,1,1,{
+	end;
+OnTouch:
+	warp instance_mapname('Map$), 190, 179;
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+// The Hoard Seeker, beside the Labyrinth Warden, sends a character who could open Waystones into the Dragon's Hoard, at
+// a Waystone tier up to one past the account's best, or back into the party's run while it's going.
+guild_hall,250,51,4	script	Hoard Seeker	4_M_SAGE_A,{
+	mes "[Hoard Seeker]";
+	if (!callfunc("F_ParagonReady") || !(#WayOpen || checkquest(90404) == 2)) {
+		mes "Under Nidhoggur's nest lies the richest hoard in the world, and the dragon that sleeps on it is far " +
+			"stronger than anything in the five acts. Come back once you can open Waystones at the Star Atlas.";
+		close;
+	}
+	.@id = instance_id(getcharid(1) ? IM_PARTY : IM_CHAR);
+	if (.@id > 0) {
+		if (getinstancevar('Venture, .@id) == 4 && getinstancevar('State, .@id) == 1) {
+			mes "Your run is still going. Go back in?";
+			next;
+			if (select("Go back in:Not now") == 2)
+				close;
+			if (instance_enter("The Dragon's Hoard", -1, -1, getcharid(0), .@id) != IE_OK) {
+				mes "[Hoard Seeker]";
+				mes "Something's blocking the way in. Try again in a moment.";
+				close;
+			}
+			end;
+		}
+	}
+	mes "Under Nidhoggur's nest lies the richest hoard in the world. Ragna knows the way into the tunnels. Take what " +
+		"you can carry, and get out before the dragon wakes.";
+	.@best = #Ven4Emp;
+	mes "^777777(Your bonus rewards left today: " + callfunc("F_DeepBonusLeft", "V4Hoard", 1) + "." +
+		(.@best ? " Your account's best clear here: Tier " + .@best + "." : "") + ")^000000";
+	next;
+	if (select("Go in:Not now") == 2)
+		close;
+	mes "[Hoard Seeker]";
+	mes "It's as hard as a Waystone of the same tier. Take the whole hoard or beat the Shadow, and the chest pays " +
+		"like one too, on top of the take. Which tier?";
+	next;
+	.@tier = callfunc("F_WayTierMenu");
+	if (!.@tier)
+		close;
+	.@id = callfunc("F_DeepOpen", "dra_hoard", "The Dragon's Hoard", "Hoard Seeker");
+	if (!getinstancevar('State, .@id)) {
+		if (getmapusers(instance_mapname("dra_hoard", .@id))) {
+			mes "[Hoard Seeker]";
+			mes "Your party is already inside, at the tier it was opened with.";
+			next;
+		} else
+			setinstancevar 'WayTier, .@tier, .@id;
+	}
+	if (instance_enter("The Dragon's Hoard", -1, -1, getcharid(0), .@id) != IE_OK) {
+		mes "[Hoard Seeker]";
+		mes "Something's blocking the way in. Try again in a moment.";
+		close;
+	}
+	end;
+}
+
+dra_hoard,203,13,4	duplicate(DeepGuide)	Delver Ragna#204	4_F_JOB_KNIGHT
+dra_hoard,197,13,4	duplicate(DeepChest)	Hoard Chest#204	4_TREASURE_BOX
+dra_hoard,16,179,4	duplicate(HoardPile)	Treasure Pile#20400	4_ENERGY_YELLOW
+dra_hoard,383,179,4	duplicate(HoardPile)	Treasure Pile#20401	4_ENERGY_YELLOW
+dra_hoard,30,10,4	duplicate(HoardPile)	Treasure Pile#20402	4_ENERGY_YELLOW
+dra_hoard,367,11,4	duplicate(HoardPile)	Treasure Pile#20403	4_ENERGY_YELLOW
+dra_hoard,286,104,4	duplicate(HoardPile)	Treasure Pile#20404	4_ENERGY_YELLOW
+dra_hoard,113,94,4	duplicate(HoardPile)	Treasure Pile#20405	4_ENERGY_YELLOW
+dra_hoard,16,94,4	duplicate(HoardPile)	Treasure Pile#20406	4_ENERGY_YELLOW
+dra_hoard,383,94,4	duplicate(HoardPile)	Treasure Pile#20407	4_ENERGY_YELLOW
+dra_hoard,115,10,4	duplicate(HoardPile)	Treasure Pile#20408	4_ENERGY_YELLOW
+dra_hoard,283,19,4	duplicate(HoardPile)	Treasure Pile#20409	4_ENERGY_YELLOW
+dra_hoard,329,59,4	duplicate(HoardPile)	Treasure Pile#20410	4_ENERGY_YELLOW
+dra_hoard,64,131,4	duplicate(HoardPile)	Treasure Pile#20411	4_ENERGY_YELLOW
+dra_hoard,206,91,4	duplicate(HoardPile)	Gilded Hoard#20412	4_TREASURE_BOX
+dra_hoard,246,153,4	duplicate(HoardPile)	Gilded Hoard#20413	4_TREASURE_BOX
+dra_hoard,102,179,4	duplicate(HoardPile)	Gilded Hoard#20414	4_TREASURE_BOX
+dra_hoard,305,179,4	duplicate(HoardPile)	Gilded Hoard#20415	4_TREASURE_BOX

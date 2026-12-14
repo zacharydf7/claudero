@@ -1094,3 +1094,11 @@ Body:
     Sprite: PITMAN
   - Mob: VEN_MEMORY_EATER
     Sprite: THANATOS
+  - Mob: VEN_HOARD_DRAKE
+    Sprite: FERUS
+  - Mob: VEN_HOARD_WYRM
+    Sprite: ACIDUS_
+  - Mob: VEN_HOARD_WARDEN
+    Sprite: HYDRO
+  - Mob: VEN_NIDHOGGURS_SHADOW
+    Sprite: S_NYDHOG

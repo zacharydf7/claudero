@@ -511,10 +511,14 @@ adding the next Venture is mostly data.
     dragonkin pour into the tunnels every 15 seconds while it lives. The party flees to the guide, or climbs up and
     fights it. Its rule: greed feeds it, so every pile taken gives it 3% more HP. It calls dragonkin at 75%, 50% and
     25%. Beating it doubles the take and is the full clear, with the chest in the nest.
-  - **Builds.** The first: the map, the run, Wrath, the take, the Shadow and the chest. The second: the Shadow's
-    uniques and chase unique, the stars, the secret and mastery (title, statue and costume). Vault Waystones, the
-    rare find the catalog promises, come with the Vault Waystones themselves (ENDGAME, section 7), and the gilded
-    hoards will hold them then.
+  - **The Shadow's uniques**, 8% each: Hoardscale Mail (treasure raises Wrath by 1 less), the Wyrmfire Ring
+    (dragonfire on kills) and the Shadowwing Mantle (treasure opens in a second). An account's first clear gives an
+    Old Card Album and one of the three, and the Shadow can leave its chase unique, Nidhoggur's Hoardheart (stacking
+    damage against bosses on kills), 1% of the time at Tier 1, up to 3% at Tier 5.
+  - **Builds.** The first (live 2026-12-14): the map, the run, Wrath, the take, the Shadow, the chest and the
+    uniques, which come first so no account's first-clear unique is missed. The second: the stars, the secret and
+    mastery (title, statue and costume). Vault Waystones, the rare find the catalog promises, come with the Vault
+    Waystones themselves (ENDGAME, section 7), and the gilded hoards will hold them then.
 - **The Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.
