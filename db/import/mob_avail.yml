@@ -1078,3 +1078,5 @@ Body:
     Sprite: MASTERING
   - Mob: VEN_KINGLET_ALLY
     Sprite: MASTERING
+  - Mob: VEN_APPLE_THIEF
+    Sprite: MARIN

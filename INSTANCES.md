@@ -409,6 +409,11 @@ playable on its own.
 records (clears and best time per account) and the Poring King's Feast at its own levels (npc/custom/ventures.txt).
 It differs from section 10 for now: whoever begins can skip the story, there's no replay option or ending scene yet,
 and the first clear gives the Venture's gift (the Feast's Poring Egg) and a piece of gear until its uniques exist.
+Stars are in for every star but the Empowered one: the Feast's secret is the Apple Thief in a crate on the west
+road, its optional objective is smashing every clutch within three minutes, and its challenge is beating the King
+before he eats a kinglet. Each star gives 300 Legacy XP once; mastery's title, trophy and cosmetic wait for
+Empowered, since the fourth star needs it. Venture stars are kept apart from the maps' stars for now; they join
+the account's totals when the Atlas tree counts them.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

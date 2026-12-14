@@ -1577,3 +1577,4 @@
 31430,Poring King@NPC_WATERATTACK,attack,184,3,1000,0,4000,yes,target,always,0,,,,,,,
 31430,Poring King@NPC_SPLASHATTACK,attack,174,1,500,0,5000,yes,target,always,0,,,,,,,
 31430,Poring King@NPC_STUNATTACK,attack,179,2,300,0,8000,yes,target,always,0,,,,,,,
+31433,Apple Thief@NPC_WATERATTACK,attack,184,1,500,0,5000,yes,target,always,0,,,,,,,

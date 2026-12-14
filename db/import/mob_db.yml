@@ -21411,3 +21411,44 @@ Body:
     ClientAttackMotion: 288
     DamageMotion: 480
     Ai: 04
+  # The Apple Thief: the Feast's secret, hiding in an apple crate on Mossbrook's west road (npc/custom/ventures.txt).
+  # The script raises its HP with the party.
+  - Id: 31433
+    AegisName: VEN_APPLE_THIEF
+    Name: Apple Thief
+    Level: 24
+    Hp: 4000
+    BaseExp: 600
+    JobExp: 450
+    Attack: 80
+    Attack2: 110
+    Defense: 8
+    MagicDefense: 12
+    Str: 20
+    Agi: 30
+    Vit: 25
+    Int: 15
+    Dex: 40
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Apple
+        Rate: 10000
+      - Item: Apple_Juice
+        Rate: 5000
+      - Item: Bronze_Chest_Key
+        Rate: 3000
+      - Item: Old_Blue_Box
+        Rate: 500

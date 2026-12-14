@@ -10,6 +10,10 @@
 //=   begins can skip them. Later runs go straight from stage to stage.
 //= - Records: each account's clears ("#Ven<venture>Clears") and best time ("#Ven<venture>Best", in seconds), and a
 //=   gift on its first clear.
+//= - Stars ("#Ven<venture>Stars", a bit each): five per Venture, each earned once for 300 Legacy XP. The first is the
+//=   clear, the second the Venture's secret, the third its optional objective, the fourth an Empowered clear in the
+//=   Nightmare band (when Empowered Ventures open) and the fifth its challenge. A run marks the ones it earned in
+//=   'StarSecret, 'StarBonus and 'StarChallenge, and the chest awards them to everyone who takes a share.
 //= Each Venture's guide is named <name>#<200 + venture>, and F_VenSetup defines its run. Monsters that carry the
 //= run's event label get the usual kill rewards (F_VenSpawned).
 //============================================================
@@ -53,6 +57,11 @@ function	script	F_VenSetup	{
 		// Stage 2: the clutches
 		'NestMob = 31429;	// Poring Clutch
 		'NestNoun$ = "clutch";
+		// The optional objective: smash them all in time.
+		'NestBonus = 180;
+		'BonusGoal$ = "If every clutch is gone within 3 minutes, the harvest is saved!";
+		'BonusWon$ = "The harvest is saved!";
+		'BonusLost$ = "Too late for the harvest, but the clutches still have to go!";
 		setarray 'NestX, 160, 230, 175, 90;
 		setarray 'NestY, 128, 150, 190, 180;
 		setarray 'HatchMob, 31426, 31427, 31428;
@@ -61,6 +70,8 @@ function	script	F_VenSetup	{
 		'BossX = 150;
 		'BossY = 220;
 		'KingletId = 31431;	// Poring Kinglet
+		// The secret: the Apple Thief, hiding in the apple crate on the west road.
+		'ThiefId = 31433;
 		'Done$ = "Mossbrook is saved! Take your share from the chest where the King fell. It'll send you back to " +
 			"Hunter's Rest.";
 		'ChestText$ = "Coins, shard dust and a few finds, rescued from the Porings' hoard.";
@@ -147,6 +158,46 @@ function	script	F_VenRecord	{
 		getitem 'FirstGift, 1;
 		callfunc "F_SideGear", 2;
 	}
+	.@had = getd(.@key$ + "Stars");
+	.@got = .@had | 1 | ('StarSecret << 1) | ('StarBonus << 2) | ('StarChallenge << 4);
+	if (.@got == .@had)
+		return;
+	setd .@key$ + "Stars", .@got;
+	for (.@s = 0; .@s < 5; .@s++) {
+		if (.@got & ~.@had & 1 << .@s) {
+			mes "^0000FFStar earned:^000000 " + callfunc("F_VenStarText", 'Venture, .@s);
+			.@new++;
+		}
+	}
+	specialeffect2 EF_ANGEL2;
+	callfunc "F_LegacyAddXP", 300 * .@new, "Venture stars";
+	return;
+}
+
+// F_VenStarText <venture>, <star>: what a Venture's star (0 to 4) asks for.
+function	script	F_VenStarText	{
+	switch (getarg(1)) {
+	case 0:
+		return "Clear it.";
+	case 3:
+		return "Clear it Empowered in the Nightmare band (when Empowered Ventures open).";
+	}
+	switch (getarg(0)) {
+	case 1:
+		setarray .@text$[1], "Find Mossbrook's secret.", "Save the harvest: smash every clutch within 3 minutes.";
+		.@text$[4] = "Beat the Poring King without letting him eat a single kinglet.";
+		break;
+	}
+	return .@text$[getarg(1)];
+}
+
+// F_VenStars <venture>: lists a Venture's stars, the ones the attached player's account has earned in green. An
+// account that cleared it before stars came in has its clear star from its next clear, but it shows here already.
+function	script	F_VenStars	{
+	.@got = getd("#Ven" + getarg(0) + "Stars") | (getd("#Ven" + getarg(0) + "Clears") > 0);
+	mes "Stars: " + callfunc("F_BitCount", .@got) + " of 5";
+	for (.@s = 0; .@s < 5; .@s++)
+		mes (.@got & 1 << .@s ? "^008800" : "^777777") + callfunc("F_VenStarText", getarg(0), .@s) + "^000000";
 	return;
 }
 
@@ -213,7 +264,8 @@ function	script	F_VenPacks	{
 // Nests: monsters that don't move ('NestMob at 'NestX, 'NestY, called 'NestNoun$), and that hatch monsters
 // ('HatchMob) around themselves every six seconds while they last: one each for one player, more for a party, up to
 // four live hatchlings per nest. Each nest is marked until it's destroyed. 'Nest holds the nests' IDs, 'NestDown marks
-// the ones destroyed and 'Hatch holds the live hatchlings' IDs.
+// the ones destroyed and 'Hatch holds the live hatchlings' IDs. With 'NestBonus, destroying them all within that many
+// seconds is the Venture's optional objective ('StarBonus), announced with 'BonusGoal$, 'BonusWon$ and 'BonusLost$.
 function	script	F_VenNests	{
 	.@do$ = getarg(0);
 	.@map$ = instance_mapname('Map$);
@@ -233,6 +285,9 @@ function	script	F_VenNests	{
 			setunitdata 'Nest[.@i], UMOB_HP, .@hp;
 		}
 		'NestTick = 0;
+		'NestStart = gettimetick(2);
+		if ('NestBonus)
+			instance_announce 0, 'GuideShort$ + ": " + 'BonusGoal$, bc_map, "0x66CCFF";
 	} else if (.@do$ == "mark") {
 		for (.@i = 0; .@i < .@count; .@i++)
 			if (callfunc("F_VenAlive", 'Nest[.@i]))
@@ -252,12 +307,21 @@ function	script	F_VenNests	{
 		if (!.@broken)
 			return 0;
 		.@left = mobcount(.@map$, 'Guide$ + "::OnRunMobDead");
-		if (.@left)
+		if (.@left) {
 			instance_announce 0, "A " + 'NestNoun$ + " breaks! " + .@left + " to go.", bc_map, "0xFFFF00";
-		else
-			callfunc "F_DeepClear", .@x, .@y;
+			return 0;
+		}
+		if ('NestBonus && gettimetick(2) - 'NestStart <= 'NestBonus) {
+			'StarBonus = 1;
+			instance_announce 0, 'GuideShort$ + ": " + 'BonusWon$, bc_map, "0x66CCFF";
+		}
+		callfunc "F_DeepClear", .@x, .@y;
 	} else if (.@do$ == "tick") {
 		'NestTick++;
+		if ('NestBonus && !'BonusOver && gettimetick(2) - 'NestStart > 'NestBonus) {
+			'BonusOver = 1;
+			instance_announce 0, 'GuideShort$ + ": " + 'BonusLost$, bc_map, "0xFF6666";
+		}
 		if ('NestTick % 3)
 			return 0;
 		// Keep only the hatchlings still alive, then hatch more at each nest left.
@@ -291,7 +355,8 @@ function	script	F_VenNests	{
 // The Poring King ('BossId at 'BossX, 'BossY): his HP grows with the party ('BossMult), and at 75%, 50% and 25% of
 // it he splits off kinglets ('KingletId) around him, three, four and then five for one player (more for a party).
 // They don't fight back: they waddle back to him, and he eats each one that reaches him, which heals him by a
-// twentieth of his HP. Only the King carries the run's event label. 'Kin holds the live kinglets' IDs.
+// twentieth of his HP. Only the King carries the run's event label. 'Kin holds the live kinglets' IDs. Beating him
+// before he eats any is the Feast's challenge ('StarChallenge).
 function	script	F_FeastKing	{
 	.@do$ = getarg(0);
 	.@map$ = instance_mapname('Map$);
@@ -307,6 +372,7 @@ function	script	F_FeastKing	{
 		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
 		setunitdata 'Boss, UMOB_MAXHP, .@hp;
 		setunitdata 'Boss, UMOB_HP, .@hp;
+		'StarChallenge = 1;
 	} else if (.@do$ == "mark")
 		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
 	else if (.@do$ == "dead") {
@@ -357,6 +423,7 @@ function	script	F_FeastKing	{
 				.@b[UMOB_HP] = min(.@b[UMOB_HP] + .@b[UMOB_MAXHP] / 20, .@b[UMOB_MAXHP]);
 				setunitdata 'Boss, UMOB_HP, .@b[UMOB_HP];
 				unittalk 'Boss, .@name$ + " : *Gulp!*";
+				'StarChallenge = 0;
 				continue;
 			}
 			unitwalk .@k, .@b[UMOB_X], .@b[UMOB_Y];
@@ -398,9 +465,51 @@ a1_camp,92,131,4	script	Farmer Hetty	4_F_FRUIT,{
 		callfunc("F_DeepBonusLeft", "V1Feast", 1) + "." +
 		(.@best ? " Your best time: " + callfunc("F_VenTime", .@best) + "." : "") + ")^000000";
 	next;
-	if (select("Go to Mossbrook:Not now") == 2)
+	while (select("Go to Mossbrook:Mossbrook's stars:Not now") == 2) {
+		mes "[Farmer Hetty]";
+		callfunc "F_VenStars", 1;
+		if (!(#Ven1Stars & 2))
+			mes "And if you're out on the west road, have a look at my apple crate. Something's been getting " +
+				"into it every night.";
+		next;
+	}
+	if (@menu == 3)
 		close;
 	callfunc "F_DeepEnter", "a1_feast", "Poring King's Feast", "Farmer Hetty";
+	end;
+}
+
+// The apple crate at the end of Mossbrook's west road, the Feast's secret: opened while a stage is on, it lets out
+// the Apple Thief ('ThiefId), and beating it earns the secret's star ('StarSecret). It's back in the crate if it
+// vanished between stages.
+a1_feast,18,140,4	script	Apple Crate#201	4_WOODBOX,{
+	if ('StarSecret || callfunc("F_VenAlive", 'Thief)) {
+		mes "Nothing in here now but apple cores.";
+		close;
+	}
+	if ('State != 1) {
+		mes "An apple crate, gnawed through on one side. Something rustles inside.";
+		close;
+	}
+	mes "Something inside is munching. You lift the lid...";
+	close2;
+	// The dialog can stay open: another player may have let it out, or the run may be over.
+	if ('State != 1 || 'StarSecret || callfunc("F_VenAlive", 'Thief))
+		end;
+	monster instance_mapname('Map$), 22, 140, "--ja--", 'ThiefId, 1, strnpcinfo(3) + "::OnThiefDead";
+	'Thief = $@mobid[0];
+	callfunc "F_VenSpawned", 1;
+	getunitdata 'Thief, .@u;
+	.@hp = .@u[UMOB_MAXHP] * 'BossMult / 10;
+	setunitdata 'Thief, UMOB_MAXHP, .@hp;
+	setunitdata 'Thief, UMOB_HP, .@hp;
+	unittalk 'Thief, getmonsterinfo('ThiefId, MOB_NAME) + " : Mine! All mine!";
+	end;
+
+OnThiefDead:
+	'StarSecret = 1;
+	instance_announce 0, 'GuideShort$ + ": So that's who's been eating our apples! (Mossbrook's secret found)", bc_map,
+		"0x66CCFF";
 	end;
 }
 
