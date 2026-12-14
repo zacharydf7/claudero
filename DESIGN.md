@@ -1360,7 +1360,8 @@ in depth; a few starting points:
   the map adds 10% more. Mastering a map gives 1,000 Legacy XP (2,000 with a boss), and mastering every map of an act
   gives 5,000 and another 2% on all of them. A hunting streak adds 1% to a map's drops for every 50 kills there, up to
   15% (25% where the account is Devoted). A character keeps a streak on up to five maps at once, each for an hour after
-  its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it. Each field hides one treasure
+  its last kill there (#102), so hunting elsewhere while a boss respawns doesn't lose it; the hour doesn't run while the
+  character is logged out (#109). Each field hides one treasure
   chest and each dungeon floor two, each at one of three or four spots (picked by deploy/stars/build.py) chosen again at
   midnight. A chest needs a Bronze, Silver or Gold Key, depending on its monsters' levels, and gives potions, the map's
   materials (but not the official refine ores), its act's Tempering Stone, Shard Dust (#73) and sometimes gear, boxes or

@@ -11,6 +11,7 @@
 //= Hunting streak: every 50 kills on one star map add 1% to its drops, up to 15% at 750. Each character keeps a streak
 //= on up to 5 maps at once (#102), each for an hour after its last kill there: StreakMap$, StreakKills and StreakLast
 //= (the time of that kill) hold them, by slot. A kill on a new map takes a free slot, else the one hunted longest ago.
+//= The hour doesn't run while the character is logged out (#109): StreakOff holds when it logged out.
 //= The cap is 25% on an act area the account has made Devoted in the bestiary (#99). F_DropBonus keeps the stars' and
 //= the streak's bonus for the player's current map in @DropBonus, for the map server (mob_getdroprate) and loot.txt.
 //= @stars shows the map's stars, and @drops what raises the player's drops there.
@@ -86,6 +87,23 @@ OnPCLoadMapEvent:
 		end;
 	callfunc "F_StarCheck", .@i;
 	dispbottom $@StarNames$[.@i] + ": " + callfunc("F_StarSummary", .@i) + ". @stars shows what's left.";
+	end;
+
+// Logging back in moves each streak's last kill on by the time away, so the streaks pick up where they left off. A
+// login that quits before loading fires only the logout event, so StreakOff keeps the first logout's time.
+OnPCLogoutEvent:
+	if (!StreakOff)
+		StreakOff = gettimetick(2);
+	end;
+
+OnPCLoginEvent:
+	if (!StreakOff)
+		end;
+	.@away = gettimetick(2) - StreakOff;
+	for (.@s = 0; .@s < $@StreakMaps; .@s++)
+		if (StreakLast[.@s])
+			StreakLast[.@s] += .@away;
+	StreakOff = 0;
 	end;
 
 OnCommand:

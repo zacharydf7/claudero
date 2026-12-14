@@ -1168,12 +1168,29 @@ test("journal_ShouldListTheMapsNearestAStarFirstAcrossTheActs_WhenGivenClosestTo
 test("journal_ShouldCountDownOnlyTheStreaksStillRunning_WhenGivenStreaks", async () => {
   const { get, signIn, store } = setup();
   const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);
-  store.streaks.set(2000000, [{ name: "Suyin", map: "a1_camp", kills: 120, last: ago(600) },
-    { name: "Brambleback", map: "a1_fild01", kills: 300, last: ago(4000) }]);
+  store.streaks.set(2000000, [
+    { name: "Suyin", map: "a1_camp", kills: 120, last: ago(600), loggedOut: null, online: true },
+    { name: "Brambleback", map: "a1_fild01", kills: 300, last: ago(4000), loggedOut: null, online: false }]);
   const body = await (await get("/journal", await signIn())).text();
   assert.match(body, /<strong>Suyin<\/strong>\s*<span>Hunter&#39;s Rest<\/span>\s*<span>120 kills, \+2% drops<\/span>/);
   assert.match(body, /<span class="countdown muted" data-expires="\d+">lapses in (49|50):\d\d/);
   assert.doesNotMatch(body, /Brambleback/);
+});
+
+// Suyin logged out 10 minutes after the last kill, a day ago, so 50 minutes stay paused; Brambleback had used up the
+// hour before logging out, and Kestrel has logged back in since its last save, so it counts down from its 20 minutes.
+test("journal_ShouldHoldTheTimeLeft_WhenGivenStreaksOfLoggedOutCharacters", async () => {
+  const { get, signIn, store } = setup();
+  const now = Date.now();
+  const ago = (seconds: number) => new Date(now - seconds * 1000);
+  store.streaks.set(2000000, [
+    { name: "Suyin", map: "a1_camp", kills: 120, last: ago(86400 + 600), loggedOut: ago(86400), online: false },
+    { name: "Brambleback", map: "a1_fild01", kills: 300, last: ago(9000), loggedOut: ago(5000), online: false },
+    { name: "Kestrel", map: "a1_fild02", kills: 50, last: ago(7200), loggedOut: ago(7200 - 2400), online: true }]);
+  const body = await (await get("/journal", await signIn())).text();
+  assert.match(body, /<strong>Suyin<\/strong>[^]*?<span class="muted">50:00 left, paused while logged out<\/span>/);
+  assert.doesNotMatch(body, /Brambleback/);
+  assert.match(body, /<strong>Kestrel<\/strong>[^]*?<span class="countdown muted" data-expires="\d+">lapses in 20:00/);
 });
 
 test("hall_ShouldShowEachBuildingsLevelProgressAndBonuses_WhenGivenAHall", async () => {

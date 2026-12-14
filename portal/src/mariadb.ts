@@ -319,13 +319,15 @@ export class MariaDbStore implements Store {
 
   async accountStreaks(accountId: number): Promise<Streak[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT c.name, m.value AS map, k.value AS kills, l.value AS last FROM `char` c "
+      "SELECT c.name, c.online, m.value AS map, k.value AS kills, l.value AS last, o.value AS off FROM `char` c "
       + "JOIN char_reg_str m ON m.char_id = c.char_id AND m.`key` = 'StreakMap$' "
       + "JOIN char_reg_num l ON l.char_id = c.char_id AND l.`key` = 'StreakLast' AND l.`index` = m.`index` "
       + "LEFT JOIN char_reg_num k ON k.char_id = c.char_id AND k.`key` = 'StreakKills' AND k.`index` = m.`index` "
+      + "LEFT JOIN char_reg_num o ON o.char_id = c.char_id AND o.`key` = 'StreakOff' AND o.`index` = 0 "
       + "WHERE c.account_id = ? ORDER BY l.value DESC", [accountId]);
     return rows.map((row) => ({ name: row.name, map: row.map, kills: Number(row.kills ?? 0),
-      last: new Date(Number(row.last) * 1000) }));
+      last: new Date(Number(row.last) * 1000), loggedOut: row.off ? new Date(Number(row.off) * 1000) : null,
+      online: Number(row.online) > 0 }));
   }
 
   // npc/custom/webrequests.txt creates web_request and applies its rows.

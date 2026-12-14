@@ -124,25 +124,32 @@ function filters(view: JournalView, extra: [number, string]) {
     }</a>`)}</nav>`;
 }
 
-/** The hunting streaks still running, each with its bonus and a countdown to when it lapses. */
+/**
+ * The hunting streaks still running, each with its bonus and the time it has left: a countdown, or a fixed time while
+ * its character is logged out. A character that logged in since its last save counts down from what it had left.
+ */
 function streaksCard(stars: Stars, streaks: Streak[], record: JournalRecord, database: Database, nowSeconds: number) {
-  const running = streaks.map((streak) => ({ ...streak, expires: streak.last.getTime() / 1000 + stars.streakHold }))
-    .filter((streak) => streak.expires > nowSeconds).sort((a, b) => a.expires - b.expires);
+  const running = streaks.map((streak) => {
+    const until = streak.loggedOut ? streak.loggedOut.getTime() / 1000 : nowSeconds;
+    return { ...streak, left: Math.floor(streak.last.getTime() / 1000 + stars.streakHold - until),
+      paused: streak.loggedOut !== null && !streak.online };
+  }).filter((streak) => streak.left > 0).sort((a, b) => a.left - b.left);
   return html`<section class="card">
     <h2>Hunting streaks</h2>
     ${running.length ? html`<ul class="streaks">${running.map((streak) => {
       const bonus = streakBonus(stars, streak.kills, (record.devoted.get(streak.map) ?? 0) > 0);
-      const left = Math.floor(streak.expires - nowSeconds);
+      const left = `${Math.floor(streak.left / 60)}:${String(streak.left % 60).padStart(2, "0")}`;
       return html`<li><strong>${streak.name}</strong>
         <span>${database.mapNames[streak.map] ?? streak.map}</span>
         <span>${count(streak.kills)} kills, +${bonus}% drops</span>
-        <span class="countdown muted" data-expires="${streak.expires * 1000}">lapses in ${Math.floor(left / 60)}:${
-          String(left % 60).padStart(2, "0")}</span></li>`;
+        ${streak.paused ? html`<span class="muted">${left} left, paused while logged out</span>`
+          : html`<span class="countdown muted" data-expires="${(nowSeconds + streak.left) * 1000}">lapses in ${
+            left}</span>`}</li>`;
     })}</ul>
     <p class="muted">Times count from each character's last save, so a character hunting now may have more time
       left.</p>`
       : html`<p class="muted">No streaks running. Hunt on a map with stars to start one: it lasts an hour after your
-        last kill there.</p>`}
+        last kill there, not counting time logged out.</p>`}
   </section>`;
 }
 

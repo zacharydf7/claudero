@@ -71,8 +71,11 @@ export interface Streak {
   name: string;
   map: string;
   kills: number;
-  /** When the character last killed there; the streak lapses an hour later. */
+  /** When the character last killed there; the streak lapses an hour later, not counting time logged out. */
   last: Date;
+  /** When the character logged out, until its next login moves `last` on by the time away; null otherwise. */
+  loggedOut: Date | null;
+  online: boolean;
 }
 
 /** An account's Waystone records (npc/custom/waystones.txt), under the name of its highest-Paragon character. */
