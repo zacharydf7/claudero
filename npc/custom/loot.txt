@@ -113,8 +113,12 @@ OnNPCKillEvent:
 	.@y = .@unit[UMOB_Y];
 	if (.@x == 0 && .@y == 0)
 		end;
-	// A Waystone run (waystones.txt) raises its monsters' level, and their loot goes by it.
-	.@level = max(.@level, .@unit[UMOB_LEVEL]);
+	// A Waystone run (waystones.txt) raises its monsters' level, and their loot goes by it. A level past 150 is a bad
+	// reading (#95): it's logged and ignored.
+	if (.@unit[UMOB_LEVEL] > 150)
+		logmes "Loot: monster " + .@mob + " (unit " + killedgid + ") read back at level " + .@unit[UMOB_LEVEL];
+	else
+		.@level = max(.@level, .@unit[UMOB_LEVEL]);
 	// The killer and each member of their party on the map roll it all for themselves, as personal loot
 	// (personal_loot_time in conf/import/battle_conf.txt), each with their own Item Find and Zeny Find.
 	.@n = callfunc("F_PartyHere", .@aids);
@@ -197,10 +201,16 @@ S_Roll:
 		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
 	}
 
-	// Coinsplitter doubles the chance of coins.
-	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1))
-		makeitem .ZenyItem, (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100, "this", .@x, .@y, false,
-			.@owner;
+	// Coinsplitter doubles the chance of coins. A pile below 1 or past 30,000 (MAX_AMOUNT) can't be picked up or wraps
+	// negative, so it isn't dropped (#95).
+	if (rand(10000) < .ZenyChance * .@boost * (isequipped(61042) ? 2 : 1)) {
+		.@coins = (rand(.@level * 3, .@level * 6) + 5) * (100 + .@zenyfind) / 100;
+		if (.@coins < 1 || .@coins > 5000)
+			logmes "Loot: " + .@coins + " zeny from monster " + .@mob + " at level " + .@level + " with Zeny Find "
+				+ .@zenyfind;
+		if (.@coins >= 1 && .@coins <= 30000)
+			makeitem .ZenyItem, .@coins, "this", .@x, .@y, false, .@owner;
+	}
 
 	// Besides the coins, which every event's monsters drop too (#55), the Christmas event's hunting maps (christmas.txt)
 	// give only the event's own loot (F_XmasLoot) and chest keys.
