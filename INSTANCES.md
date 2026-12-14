@@ -1,0 +1,467 @@
+# Handcrafted instances
+
+A design proposal for a catalog of handcrafted, repeatable instances, written from the instance brainstorming brief
+(#93, December 2026). Nothing in it is built yet. It reviews what the server already has, takes a position on each
+idea in the brief (keep, change, merge, defer or drop), and ends with a phased roadmap. It sits beside ENDGAME.md:
+Waystones are the endgame's generated runs, and this catalog is the handcrafted half. Names are placeholders unless
+they already exist in the game. Section 18 maps each of the brief's 20 questions to the section that answers it, and
+section 19 lists the decisions the owners still need to make.
+
+## 1. The short version
+
+- **Two halves, one engine.** Waystones (ENDGAME.md, live since phase 1) give endless generated runs. **Ventures**
+  (placeholder name) are the handcrafted half: a known place, a story, stages in a set order, a boss with its own
+  mechanics and a reward pool you can name. Both run on the instance framework in instances.txt, so every Venture
+  gets party scaling, chests, mini-map marks, the daily bonus and the tier scaling for free.
+- **One Venture per act, then a catalog at 99.** Each act's pass adds one Venture at the act's levels, from Act 2
+  on, with Act 1 getting a pilot. Level 99 gets its own catalog of six to eight. That's about a dozen Ventures over the
+  roadmap, not dozens: each one has to be worth replaying.
+- **Every leveling Venture stays useful at 99.** Each has an **Empowered** version that runs at a Waystone tier
+  (1 to 15), with an extra stage or boss phase per band and an endgame-only chase drop.
+- **Story once, then Adventure.** The account's first clear plays the full story. Later runs skip the dialog and
+  start at the first fight.
+- **Rewards you can name.** Each Venture has a reward identity, two to four uniques of its own and an end-of-run
+  choice that steers the chest, which is target farming without a trading economy.
+- **Mastery uses Map Stars.** Each Venture gets five stars, counted with the maps' stars, rather than a new system.
+- **Three framework additions:** a stage sequencer (a run as an ordered list of stages), scene helpers (scripted
+  dialog and events), and four new objectives (Escort, Defend, Extract and Choice).
+- **First milestone:** the framework additions, the Poring King's Feast (Act 1 pilot) and the Forgotten Mines
+  (extraction and defense), both with Empowered versions.
+
+## 2. What we already have
+
+The act instances (instances.txt) and Waystones (waystones.txt) already provide most of what a Venture needs:
+
+- **Runs:** an instance per player or party, a guide NPC, safe exits, give-up, and a run that closes five minutes
+  after its last player leaves. No lockouts and no time limits.
+- **Objectives as plug-ins:** Hold the Line (waves at a ward), Relic Hunt, the Braziers, the Boss and the Rift. Each
+  is a function the guide calls with an action ("start", "dead", "tick" and so on).
+- **Boss phases** at HP thresholds, with calls for help and a speed-up below 25%.
+- **Party scaling:** each player past the first adds 50% to monster counts and boss HP, set when the run starts.
+- **Chests:** one share per player, the daily bonus key (three bonus rolls a day per act), the act's materials.
+- **Tier scaling:** F_WayScale raises any spawned monster to a Waystone tier's level, attack, HIT, FLEE and HP, and
+  the eight Waystone modifiers apply on top. The kill rewards (loot, uniques, the kill hooks) reach every run monster
+  through UMOB_KILLEVENT.
+- **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map
+  Stars, the Bestiary, Legacy, Paragon, the mercenaries and the Guild Hall.
+
+What's missing for handcrafted content: runs with more than one stage, scripted scenes, allies and escorts, choices
+that change the run, and a way to find all of it.
+
+## 3. Handcrafted and generated (question 7)
+
+The two halves split the work rather than compete:
+
+| | Waystones | Ventures |
+|---|---|---|
+| Place | Any of many maps, picked by the item | One authored map or a few in sequence |
+| Structure | One objective, random | Stages in order, some picked from a small pool |
+| Boss | The map's boss or an MVP | A boss made for it, with phases and a mechanic |
+| Story | None | First clear per account |
+| Rewards | High-tier random gear, the map's own uniques | Its own uniques and a steerable reward identity |
+| Replay value | Endless variety, tiers, crafting the item | Mastery stars, Empowered tiers, its chase drop |
+| Entry | A Waystone, at the Star Atlas | An NPC near the act's camp, free |
+
+They feed each other: Empowered Ventures use Waystone tiers and modifiers, a Venture's chest can drop Waystones,
+and both pay Paragon XP and fill the Ledger when it exists. A player who wants a session with a shape picks a
+Venture. One who wants to grind a tier or a map picks a Waystone.
+
+## 4. Official instances: what to borrow (questions 1 and 3)
+
+We borrow ideas, not scripts. The official ones assume renewal monsters, renewal stats and party compositions we
+don't have. The client already has every official instance map, renewal ones included, and the server's map cache has
+them too, so any of them can be copied for a Venture at no client cost.
+
+| Official instance | The idea worth keeping | Fits pre-renewal? |
+|---|---|---|
+| Old Glast Heim | A familiar place gone wrong; normal and hard modes with different bosses | Yes, as a Shattered Timeline |
+| Horror Toy Factory | A theme carried by every monster, and a boss that chases you | Yes, as the Cursed Carnival's look |
+| Faceworm Nest | Boss phases with eggs that hatch if ignored | Yes: Nests objective plus boss phases |
+| Geffen Magic Tournament | Rounds against named opponents, with coins between rounds | Yes, as the Tournament of Champions |
+| Geffen Night Arena | A wave arena with rising rounds | Already covered by the Proving Hall (ENDGAME) |
+| Sarah's Memory | Story told in short scenes between fights | Yes: scene helpers |
+| Sarah and Fenrir | A two-part story across instances | Later, as a story chain |
+| Airship Assault | Stages on a moving ship, boarding, an engine to protect | Yes, as the Airship Heist |
+| Charleston Crisis | Destroy machines while they keep spawning | Yes: Nests with a different look |
+| Central Laboratory, Wolfchev's Laboratory | Experiments and mutations, choices that change the fight | Yes, as the Living Laboratory |
+| Ghost Palace | Rescue and protect, then a boss | Yes: Rescue and Escort |
+| Nightmarish Jitterbug | Survival in a shrinking space | Yes, as a stage type (the Wake) |
+| Hazy Forest | Navigation and finding your way | Partly: mazes are slow in RO's camera, so keep them short |
+| Nidhoggur's Nest | A dragon's lair with stages before the dragon | Yes, as the Dragon's Hoard (the maps are pre-renewal) |
+| Bakonawa Extermination | A timed boss that surfaces and dives | Yes, as the Sunken Temple's guardian |
+| Sky Fortress, Constellation Tower | Floors that climb | Covered by the World Root (ENDGAME) |
+| EDDA instances | Short themed runs with weekly rewards | Yes: the Venture catalog's pacing and Omens |
+
+What translates best: story in short scenes, stages that change what you do, bosses that summon or split, things to
+destroy or defend, and choices. What doesn't: renewal stat checks, mechanics that need four specific classes, and
+long walking puzzles.
+
+## 5. Assets we can reuse (question 2)
+
+- **Maps.** All official instance maps are in the client and the map cache (Old Glast Heim, the Toy Factory, the
+  Faceworm Nest, the Geffen arenas, Sarah's Memory, the Airship, Charleston, the Central Laboratory, Bakonawa Lake,
+  the memorial dungeons of Payon and Geffen, Nidhoggur's Nest, the Endless Tower and more), as are the War of
+  Emperium castles. deploy/maps.py can copy any of them under a new name, as it does for the rifts and Waystones.
+- **Monsters.** Every official sprite is in the client. Renewal monsters get pre-renewal clones with our stats, as
+  customize-freely already allows. The Biolab's job-sprite monsters (Seyren, Eremes, Howard and the rest) give
+  class-looking opponents without new sprites.
+- **Scripts.** The official instance scripts (npc/re/instances) aren't loaded on pre-renewal, but they are worth
+  reading for how each mechanic was done: spawn timing, NPC movement, phase triggers.
+- **Effects.** Every client effect (specialeffect, misceffect and skill animations cast by a hidden unit) is
+  available for telegraphs and set pieces.
+- **Our own systems.** Elite modifiers, the Waystone modifiers, the act materials and shards, uniques with their
+  tiers, the Hatter's cosmetics and the Guild Hall's trophies.
+
+## 6. Encounter formats that work in RO (questions 8 and 17)
+
+**Practical, with what we have or small additions:**
+
+- **Waves and defense:** Hold the Line already works. Defending a structure is the same with an HP bar on an object
+  (a stationary monster on our side doesn't exist, so the structure is an NPC whose HP drops while enemies stand next
+  to it).
+- **Nests and machines:** stationary monsters that spawn others until destroyed (Faceworm eggs, Charleston machines).
+- **Escort:** an NPC walks a path with unitwalk and stops while enemies are near it. Its HP is a script value that
+  drops with the enemies around it, so it works without monsters being able to target NPCs.
+- **Rescue and allies:** the summon command gives a player a temporary monster that fights for them, which is enough
+  for freed captives and soldiers.
+- **Extraction and push-your-luck:** stay for more or leave with what you have, as a menu at the exit.
+- **Choices:** the party leader picks from a menu (a mutation, a path, a vein), and the run sets its stages from it.
+- **Gauntlets and duels:** opponents one at a time in an arena, with a short break between them.
+- **Telegraphs:** an effect on the ground, then damage a second later to anyone still in the area. It plays well at
+  RO's pace if the warning is long enough (a second or more) and the area is big and readable.
+- **Survival:** hold out for a set time while the safe area shrinks (cells blocked step by step) or the dark closes in.
+- **Doppelgangers:** the clone command copies a character into a monster with their skills. It needs testing, as
+  ENDGAME's Mirror says.
+
+**Hard or not worth it:** precise dodging (the client's movement is click-based and laggy), physics and pushing,
+large crowds (keep a run under about 150 live monsters), puzzles that need everyone at once, and anything a small
+party can't do.
+
+**Renewal's pace without renewal (question 17):** dense packs that die fast, short walks between stages, bosses that
+change phase visibly (an effect, a size change, a shout), set pieces made from the client's big effects (meteor
+showers, lightning, quakes), chests that burst into drops, and timers that reward speed without demanding it. None of
+it needs renewal's stats.
+
+## 7. The catalog (question 4)
+
+Each Venture is a short list of stages, one or two mechanics of its own and one boss. Levels follow DESIGN.md's acts.
+Lengths are for a geared solo player at the Venture's level.
+
+### Leveling Ventures (one per act)
+
+**The Poring King's Feast** (Act 1 pilot, levels 15 to 25, about 10 minutes). A Poring infestation near Hunter's
+Rest. Stage 1: clear three Poring families (Porings, Drops and Poporings) from a village copy. Stage 2: destroy the
+feeding grounds (Nests) while Porings keep coming. Stage 3: the Poring King, a giant Poring that splits into smaller
+copies at 75%, 50% and 25% HP, and eats any copy left alive to heal. It teaches stages, Nests and a boss with a rule.
+Rewards: Act 1 leveling gear, introductory materials, a Poring pet egg, two accessories of its own. Empowered: the
+King's copies each carry an element, and he eats faster.
+
+**The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes). Escort a Caravan Master's wagon through a desert
+copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
+acts) and proves the Escort objective. Stops along the way: a sandstorm survival stage, a raider camp to burn
+(Nests), and the cult's champion at the oasis. Rewards: Act 2 gear, desert materials and travel gear (movement
+speed, weight). Empowered: the wagon has less HP and the ambushes include elites.
+
+**The Sunken Temple** (Act 3, levels 62 to 70, about 15 minutes). A drowned temple on a copy of Bakonawa Lake.
+Activate three mechanisms (Braziers with a new look), break corrupted crystals that shield the boss, find an optional
+treasure chamber behind a hidden switch, then fight the lake's guardian, a pre-renewal clone of Bakonawa that dives
+(becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and aquatic
+cards. Empowered: the crystals regrow if not broken in time.
+
+**The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes). A collapsed mine on a copy of an official
+mine map. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or relics), then
+choose to leave with the haul or go one level deeper. Every level deeper raises a collapse meter: more and stronger
+monsters, and if it fills, the party is thrown out with half the haul. Five levels, and the fifth has the Mine
+Tyrant. Rewards follow the veins: ore gives Tempering Stones, crystal gives shards and Shard Dust, relics give gear
+bases with good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter
+rises faster and the deepest level adds an elite foreman.
+
+**The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes). A copy of St. Capitolina Abbey, taken by
+corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike at five (a long telegraph);
+breaking the spirit orbs around them stops it. Three masters guard the cloister, one at a time, and the Spirit of the
+Abbey waits at the altar. It's the class-themed Venture the brief asks for: Monk, Champion, Priest and High Priest
+uniques drop here more often. Empowered: the masters fight together, and the Spirit gains a resurrection phase.
+
+### Endgame Ventures (level 99, Paragon)
+
+**The Dragon's Hoard** (about 15 to 30 minutes). Nidhoggur's Nest, whose maps are pre-renewal and already in the
+client. Each chest opened raises the dragon's Wrath. At thresholds dragonkin arrive, and at full Wrath Nidhoggur's
+shadow wakes and must be fought or fled. The party can leave at any time with what they've taken. Rewards: rare
+treasure, the richest chests in the catalog, and Vault Waystones as a rare find. It's the brief's treasure extraction,
+on the best map for it.
+
+**The Tournament of Champions** (about 20 minutes). A Geffen arena copy and a bracket of eight opponents built from
+the Biolab's job-sprite monsters and custom clones: each fights like its class (a Sniper kites and traps, a High
+Priest heals and casts Magnus Exorcismus, a Champion combos). The player picks the next opponent from two each round.
+At higher tiers, opponents use our uniques' mechanics (an opponent with Tenfold Fury, one with Last Rite).
+Rewards: class-specific uniques for the opponent beaten in the final, and mastery stars per class beaten.
+
+**The Living Laboratory** (about 20 minutes). A copy of the Central Laboratory. Before each of three wings, the party
+picks one of two mutations: the monsters gain something (regeneration, splitting, poison clouds) and the chest gains
+something matching. The final experiment depends on the mutations picked (three possible bosses). Rewards:
+Corruption Shards, experimental uniques with strong upsides and a real cost.
+
+**The Siege of Prontera** (about 25 minutes). A War of Emperium castle copy. Break the invaders' siege engines
+(Nests), hold the gates (Defend), rescue soldiers who then fight beside you (Rescue, with summon), and defeat the
+invading commanders before they reach the Emperium. This moves ENDGAME's Sieges (phase 5) into the catalog, as a
+Venture with a story. Rewards: defensive gear, Guild Hall trophies and soldier-themed uniques.
+
+**The Shattered Timeline** (a family of short Ventures, about 10 minutes each). Familiar places gone wrong, on the
+official alternate maps: Old Glast Heim for a Glast Heim that fell differently, the Payon and Geffen memorial
+dungeons for a fallen Payon and a corrupted Geffen. Each has a familiar MVP reworked with new abilities (the Dark
+Lord, Moonlight Flower, Doppelganger). The player picks a timeline by its reward table. New timelines are cheap to add,
+since each is one map and one boss.
+
+**The Cursed Carnival** (about 15 minutes). A haunted carnival on the Toy Factory maps. Each run draws three of six
+attractions: a shell game of chests (prize or Mimic), a shooting gallery (kill the targets before time runs out), a
+hall of mirrors (doppelgangers), a survival ring, a strongman (one elite), and a maze. Then the Carnival Master.
+Rewards: charms, autocast gear and costumes (sewn at the Hatter, as cosmetics are). Its random attractions make it
+the most replayable Venture, so it belongs at 99, where people replay.
+
+### What happens to the brief's other ideas
+
+- **The Mimic's Vault** merges into Vault Waystones (ENDGAME, section 7) and the Carnival's shell game. A separate
+  instance would repeat both.
+- **The Celestial Observatory** (choose an element, get its monsters and rewards) is what Waystone catalysts already
+  do. Deferred as a Venture: catalysts cover it first.
+- **The Hall of Fallen Heroes** becomes the class-themed rung of ENDGAME's pinnacle ladder (section 8), built with
+  the Tournament's class opponents. It's a pinnacle, not a catalog entry.
+- **The Airship Heist** (a new idea, after Airship Assault): board a sky pirate ship and fight across its decks to the
+  captain. It's a strong second Venture for Act 3 or Act 4 once the first five are in.
+- **The Wake** (a new idea, after Nightmarish Jitterbug): a survival stage in the dark, where light comes only from
+  braziers you keep lit. It's a stage type for any Venture, not a Venture of its own.
+- **The Quarry** (a new idea): track three roaming elite beasts through a map by their tracks and kills. It's the
+  framework's Commanders objective with a story, usable in any Venture.
+
+## 8. Placement along the campaign (questions 5 and 6)
+
+| Act | Levels | Venture | Unlocked by |
+|---|---|---|---|
+| Act 1 | 15-25 | The Poring King's Feast | Reaching Wolfrun Hills |
+| Act 2 | 45-52 | The Last Caravan | Reaching the Mirage Oasis |
+| Act 3 | 62-70 | The Sunken Temple | Reaching the Rootdeep |
+| Act 4 | 76-84 | The Forgotten Mines | The act's middle area |
+| Act 5 | 90-99 | The Fallen Monastery | The act's middle area |
+| 99 | Paragon | The six endgame Ventures | Beating Act 5 with a Paragon character |
+
+- **Entrances** stand near each act's camp hub, in the small themed groups NPC placement asks for, not beside the
+  instance guide. The 99 catalog's entrances are in the Guild Hall, beside the Star Atlas.
+- **One per act at first.** A second Venture per act (the Carnival, the Airship) comes only after the first round
+  has been played and tuned.
+- **Staying relevant at 99:** every leveling Venture has an Empowered version (section 9). Its own uniques keep
+  dropping, an Empowered clear adds endgame loot like a Waystone of the same tier, and each Venture gets one
+  Empowered-only chase unique that fits its identity (the Poring King's crown, the Mine Tyrant's pick). So the Act 1
+  pilot is still worth a run at 99, which is what the brief asks for.
+
+## 9. Difficulty, power and parties (question 11)
+
+- **Normal** is the Venture at its own levels, fixed. It's the version a leveling character plays.
+- **Empowered** is the same Venture at a Waystone tier (1 to 15), using F_WayScale. The tiers unlock with the
+  account's Waystone progress, so there's one difficulty ladder for the whole endgame, not a second one.
+- **Each band changes how it plays,** as the brief prefers to bigger numbers alone:
+  - Nightmare (tiers 1 to 5): one extra stage or more elite packs, written for that Venture.
+  - Hell (tiers 6 to 10): a new boss phase and an optional boss.
+  - Inferno (tiers 11 to 15): an affliction on the map and the Empowered chase drop at its best rate.
+- **Modifiers:** an Empowered Venture can take Waystone modifiers from a Waystone item used at its entrance, so the
+  modifier list, the option names and their rewards are shared.
+- **Recommended power** comes from the existing power score: the Venture's level for Normal, the tier's
+  recommendation for Empowered, shown at the entrance and on the Adventure Board.
+- **Parties** scale as every run already does: +50% monsters and boss HP per extra player, monster damage
+  unchanged. Escorts and structures get more HP with the party too. Every stage must be doable alone, and no stage
+  may need a particular class.
+- **No adaptive scaling:** fixed difficulty, chosen by the player, as ENDGAME's scaling rules say.
+
+## 10. Story and Adventure
+
+- **Story:** the account's first clear of a Venture plays its scenes: the guide's introduction, short scenes
+  between stages (npctalk, emotions, NPCs walking with unitwalk, instance_announce) and an ending. It explains the
+  Venture's mechanic once, in play.
+- **Adventure:** every later run, on any character of the account, skips the scenes and the long dialog, and goes
+  straight from the entrance to the first stage. A menu choice at the entrance replays the story for anyone who
+  wants it.
+- **First-clear reward:** the account's first Normal clear gives a one-time reward (a unique of the Venture's pool at
+  the character's tier, or a set of materials), and the first clear in each Empowered band gives one too.
+- **Party with mixed progress:** if anyone in the party hasn't seen the story, it plays, with an option for the leader
+  to skip it once everyone agrees.
+
+## 11. Rewards and target farming (questions 12, 13 and 16)
+
+**Reward identity.** Each Venture is known for something, and its chest leans that way:
+
+| Venture | Known for |
+|---|---|
+| The Poring King's Feast | Leveling gear, pets, early accessories |
+| The Last Caravan | Desert gear, travel gear (speed and weight), Act 2 materials |
+| The Sunken Temple | Water gear, resistance, aquatic cards |
+| The Forgotten Mines | Tempering Stones, shards, gear bases |
+| The Fallen Monastery | Monk, Champion, Priest and High Priest uniques |
+| The Dragon's Hoard | Rare treasure, Vault Waystones |
+| The Tournament of Champions | Class-specific uniques |
+| The Living Laboratory | Corruption Shards, experimental uniques |
+| The Siege of Prontera | Defensive gear, Guild Hall trophies |
+| The Shattered Timeline | The reworked MVPs' gear and cards |
+| The Cursed Carnival | Charms, autocast gear, costumes |
+
+**Target farming,** without a trading economy:
+
+- **Own uniques.** Each Venture has two to four uniques that drop only there (and the Empowered chase unique). They
+  join the hunt planner, so @hunt and the portal say where to go.
+- **Choices steer the chest.** The Mines' veins, the Tournament's final opponent, the Laboratory's mutations and the
+  Timeline picked each decide part of what drops. The player chooses the target, and the roll stays random.
+- **Raised chances, not exclusivity** for everything else: a Venture can raise an item's chance while it stays
+  obtainable elsewhere, as the brief asks.
+- **The Codex** (ENDGAME, phase 3) can track a Venture's unique like any other, when it exists.
+
+**Paragon and account power (question 12).** Empowered clears pay Paragon XP like a Waystone of the same tier. Their
+first clears per band count toward Honors when Honors exist, and their mastery stars count toward the Atlas tree.
+Normal clears at 99 pay a little Paragon XP, like any act map.
+
+**Builds (question 16).** ENDGAME's immunity rule holds: no required monster is immune to an element. Each
+Venture mixes objectives so no single build is shut out, and the Adventure Board says what each one favors (crowds,
+single targets, moving). Bosses with untargetable phases send adds, so builds that can't hit the boss still have
+something to do.
+
+## 12. Daily and weekly bonuses (question 14)
+
+- **Leveling Ventures:** each character's first clear a day of each Venture adds a bonus roll, like the act
+  instances' daily rolls. One a day is enough, since there's one Venture per act.
+- **Empowered Ventures** use Fortune charges (ENDGAME, section 9), shared with Waystones and the rest of the endgame,
+  so the account decides where its bonuses go. No separate daily list.
+- **Featured Venture:** each Monday's Omens add a featured Venture whose chest pays 50% more for the week.
+- **No lockouts.** After the bonus, a Venture pays its normal rewards for as long as anyone wants to run it.
+
+## 13. Mastery (question 15)
+
+An extension of Map Stars, not a new system. Each Venture has five stars:
+
+1. Clear it.
+2. Find its secret (a hidden room, an optional boss, a switch).
+3. Finish its optional objective (save every soldier, leave the Mines at level five, break every crystal).
+4. Clear it Empowered in the Nightmare band.
+5. A challenge written for it (the Feast without letting the King eat, the Caravan without the wagon dropping below
+   half HP).
+
+Stars count with the maps' stars toward the account's totals and the Atlas tree. Full stars on a Venture give a title
+(once titles have their client patch), a Guild Hall trophy and a cosmetic at the Hatter. Mastery rewards doing
+something once, never grinding the same thing a hundred times.
+
+## 14. The Adventure Board
+
+The brief's discovery questions (what fits my character, where's my item, what's featured, what's quick) get one
+answer in three places:
+
+- **The portal:** an Adventures page listing every Venture with its level, recommended power, length, reward identity,
+  its own uniques, this week's featured one, and the account's stars and records. It sits beside the hunt planner and
+  reads the same data.
+- **@adventure:** the same list in short, filtered to what fits the character.
+- **A Board NPC** in each camp and the Guild Hall, with the same list as a menu and the way to each entrance.
+
+## 15. Framework additions (questions 9 and 10)
+
+To keep each new Venture cheap, the framework grows once and every Venture uses it:
+
+- **Stage sequencer.** A run is a list of stages, each an objective with its parameters (where, which monsters, how
+  many). Finishing a stage starts the next, with an optional scene between. Stages can be drawn from a pool (the
+  Carnival's three of six). An instance can have several maps (instance_db supports this) for runs that move.
+- **Scene helpers.** Short functions for the scenes: an NPC speaks, walks, emotes or appears; an effect plays; the
+  run waits a moment. Scenes are skipped in Adventure.
+- **New objectives:** Escort (an NPC on a path, HP from enemies nearby), Defend (an NPC structure with HP), Extract
+  (leave now or go deeper, with a risk meter) and Choice (the leader picks; the run records it for later stages and
+  the chest). Nests, Rescue and Commanders, already planned in ENDGAME, come in as Ventures need them.
+- **Allies:** summon for rescued captives and soldiers, and mercenaries as they are today.
+- **Records and stars:** each Venture's clears, best times, stars and first clears per band, in the tables the portal
+  reads.
+- **A Venture is mostly data:** its stages, monsters, texts and reward table, plus one or two functions for its own
+  mechanic and its boss. That is how the catalog grows without each Venture costing as much as the first.
+
+## 16. Technical limits that shape the design (question 18)
+
+- **Monsters can't attack NPCs,** so escorts and structures take damage from a script that counts enemies near them.
+- **Allies are limited** to summoned monsters, mercenaries and homunculi. There are no friendly NPC fighters, so
+  "soldiers fighting beside you" means summons.
+- **Kill events:** monsters spawned with an objective's event label run the kill rewards only through UMOB_KILLEVENT
+  (built for Waystones). Every Venture monster sets it.
+- **One timer per NPC** and a two-second tick in the guide: mechanics that need tighter timing use sleep in their own
+  script, and telegraphs give a second or more of warning.
+- **No new windows:** NPC menus, the quest window, announcements and the portal carry all information.
+- **Client files:** copying an official map for an instance needs no client patch. A new permanent map would.
+- **Crowds:** keep a run under about 150 live monsters and spawn in packs, as Hold the Line already does.
+- **Clones:** the clone command's AI is basic, so doppelgangers are a seasoning (the Carnival's mirrors), not a
+  whole Venture.
+
+## 17. Roadmap (questions 19 and 20)
+
+The order between these phases, ENDGAME's phases and the act passes is the owners' call (section 19). Each phase is
+playable on its own.
+
+### Phase A: the framework and two Ventures
+
+- The stage sequencer, scene helpers, Story and Adventure, and the Defend, Extract and Choice objectives.
+- **The Poring King's Feast** (Act 1 pilot): cheap to build, proves stages, scenes, Nests and a split boss, and gives
+  a leveling Venture that every new character meets.
+- **The Forgotten Mines** (Act 4): proves Defend, Extract and Choice, and the reward choice as target farming.
+- Both with Empowered versions, and Venture stars.
+
+**Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
+adding the next Venture is mostly data.
+
+### Phase B: the endgame's first Ventures
+
+- **The Dragon's Hoard** and **the Tournament of Champions.**
+- The Adventure Board (portal page, @adventure, the Board NPC).
+- Featured Ventures in the Omens, once the Omens exist.
+
+### Phase C: the rest of the act Ventures
+
+- **The Last Caravan** (with Escort), **the Sunken Temple** and **the Fallen Monastery**, each built with its act's
+  pass where possible.
+- **The Living Laboratory.**
+
+### Phase D: the big set pieces
+
+- **The Siege of Prontera** (with Rescue and allies).
+- **The Shattered Timeline** family, starting with Old Glast Heim.
+- **The Cursed Carnival.**
+
+### Later
+
+- Second Ventures per act (the Airship Heist first), the Hall of Fallen Heroes as a pinnacle, a story chain across
+  Ventures (after Sarah and Fenrir), and more timelines.
+
+## 18. Where each question is answered
+
+1. Official inspiration: section 4.
+2. Reusable maps, monsters, scripts and assets: section 5.
+3. Concepts that translate well: section 4.
+4. Original concepts: section 7.
+5. Distribution through leveling and endgame: section 8.
+6. Keeping leveling instances relevant: sections 8 and 9 (Empowered).
+7. Complementing Waystones: section 3.
+8. Practical mechanics: section 6.
+9. Variety without complexity: section 15 ("A Venture is mostly data") and section 7's merges.
+10. Reusable infrastructure: section 15.
+11. Difficulty, power and party scaling: section 9.
+12. Paragon and account-wide power: section 11.
+13. Target farming: section 11.
+14. Daily and weekly bonuses: section 12.
+15. Mastery: section 13.
+16. Builds across instances: section 11.
+17. Renewal's pace: section 6.
+18. Technical limits: section 16.
+19. The first instances: section 17, phase A.
+20. A phased roadmap: section 17.
+
+## 19. Decisions for the owners
+
+Each has a recommendation; silence means going with it.
+
+1. **When does phase A start?** Recommended: after ENDGAME's phase 1 is finished, alternating with the act passes as
+   phase 1 does now. From Act 2 on, each act's Venture is built as part of that act's pass.
+2. **The pilot pair:** the Poring King's Feast and the Forgotten Mines? Recommended: yes. One is cheap and early, the
+   other tests the hardest new objectives.
+3. **Story once per account, or once per character?** Recommended: once per account, with a replay option.
+4. **Leveling Ventures' daily bonus:** one bonus roll per character per Venture a day? Recommended: yes.
+5. **The merges:** the Mimic's Vault into Vault Waystones and the Carnival, the Celestial Observatory into catalysts,
+   the Hall of Fallen Heroes into the pinnacle ladder? Recommended: yes.
+6. **The Siege earlier:** move ENDGAME's Sieges from phase 5 into this catalog's phase D? Recommended: yes.
+7. **Name:** "Ventures" is a placeholder, as are the new Ventures' names. Keep or replace.
