@@ -31,8 +31,35 @@ unlocks with Threads, the Labyrinth's account currency, at the Labyrinth Warden.
 
 ## Unlocked with Threads
 
-To be written with the Warden's unlocks: a stronger Favor or two per family, and the cursed bargains (a big Favor
-paired with a curse, such as monsters with 50% more HP or Resolve draining twice as fast).
+The Labyrinth Warden trades Threads for these, one per family. Once traded, each joins the altars, Shops and Bargains
+of every run on the account.
+
+| Family | Favor | Rank 1 (Greater: half again) | Threads |
+|---|---|---|---|
+| Fire | Phoenix | Once a floor, when your Resolve breaks, it comes back at 20 instead of casting you out | 60 |
+| Crits | Sharpened Instinct | Critical +2 and critical damage +6% for each other Crits Favor you hold | 60 |
+| Summons | Pack Leader | Allies you call have 50% more HP and 15% more ATK, and one more can fight at once | 60 |
+| Kill chains | Rampage | ASPD +1% for 15 seconds on each kill, stacking up to 10 times | 60 |
+| Defense | Thornhide | Reflects 10% of the melee damage you take | 60 |
+
+## Shops and Bargains
+
+A **Shop** room's merchant sells each player any of three Favors, at a rank each, for 20 Threads apiece, and a draught
+of 30 Resolve for 10. A **Bargain** room's dark altar offers each player two pacts, or neither; each pact brings a
+curse that lasts the rest of the run, and a curse taken twice counts twice.
+
+| Pact | Gives | Curses | Threads to unlock |
+|---|---|---|---|
+| Pact of Blood | A Favor two ranks at once | One | From the start |
+| Pact of Gold | An extra share of Threads from the run's later caches and chests | One | 80 |
+| Pact of Ruin | A Favor three ranks at once | Two different ones | 120 |
+
+| Curse | Effect |
+|---|---|
+| Brittle | Max HP -15% |
+| Fraying | Resolve drains 50% faster |
+| Exposed | Damage taken +15% |
+| Dulled | Damage dealt -15% |
 
 ## Ideas
 

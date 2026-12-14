@@ -5,10 +5,13 @@
 //= deploy/labyrinth.py), each a copy of an act area with that area's monsters, raised to the tier (F_WayScale).
 //= - A floor has a start, four rooms and its boss's room. In each place, doors (LabDoor) say what's behind them, and
 //=   the party's leader picks one: everyone inside goes there together. Fight and Elite rooms end at an altar where
-//=   each player picks a Favor (Greater after an Elite), a Treasure room at a cache and a Rest room at a spring.
+//=   each player picks a Favor (Greater after an Elite), a Treasure room at a cache, a Rest room at a spring, a Shop
+//=   at a merchant who sells Favors for Threads, and a Bargain at a dark altar that trades a big Favor for a curse
+//=   (LabCurse) that lasts the run.
 //= - Favors (FAVORS.md) last for the run and work only inside it: OnPCStatCalcEvent gives the stat ones and F_LabKill
 //=   (a kill hook, killhook.txt) the ones that act on kills. A pick adds 2 points to a Favor, a Greater pick 3, up to
 //=   9; each Favor's value grows with its points. Characters keep their run in LabRun and their Favors in LabFav.
+//=   The Warden trades Threads for five more Favors and two more pacts, for the whole account (#LabUnlock).
 //= - Resolve (LabRes, in tenths): 100 at the start. A player loses 5 for each tenth of their Max HP they lose, and
 //=   healing doesn't give it back. At 0, or on death, they fall out of the run (F_LabFall), keeping what the floors'
 //=   bosses paid them. The run goes on while anyone is still in, and if the party's leader is out, anyone left picks
@@ -26,9 +29,24 @@
 OnInit:
 	// The Favors, by number (LabFav): their names, and their families for the altar's text.
 	setarray .FavName$, "Firebrand", "Pyre", "Cinder Skin", "Keen Eye", "Lethal Edge", "Bloodied", "Pack Call",
-		"Spirit Ward", "Frenzy", "Feast", "Quickening", "Stoneskin", "Vigor", "Steadfast", "Second Wind";
+		"Spirit Ward", "Frenzy", "Feast", "Quickening", "Stoneskin", "Vigor", "Steadfast", "Second Wind", "Phoenix",
+		"Sharpened Instinct", "Pack Leader", "Rampage", "Thornhide";
 	setarray .FavFamily$, "Fire", "Fire", "Fire", "Crits", "Crits", "Crits", "Summons", "Summons", "Kill chains",
-		"Kill chains", "Kill chains", "Defense", "Defense", "Defense", "Defense";
+		"Kill chains", "Kill chains", "Defense", "Defense", "Defense", "Defense", "Fire", "Crits", "Summons",
+		"Kill chains", "Defense";
+	// The curses a bargain brings (LabCurse), and the pacts (S_Bargain).
+	setarray .CurseName$, "Brittle", "Fraying", "Exposed", "Dulled";
+	setarray .CurseText$, "Max HP -15%", "Resolve drains 50% faster", "Damage taken +15%",
+		"Damage dealt -15%";
+	setarray .PactName$, "", "Pact of Blood", "Pact of Gold", "Pact of Ruin";
+	// What the Warden trades, by #LabUnlock bit: the Favor each bit unlocks (-1 for a pact), and its Threads. Accounts
+	// keep their bits, so a bit never changes meaning: a new unlock takes the next free bit.
+	setarray .UnlockFavor, 15, 16, 17, 18, 19, -1, -1;
+	setarray .UnlockCost, 60, 60, 60, 60, 60, 80, 120;
+	.GoldBit = 5;
+	.RuinBit = 6;
+	.Favors = getarraysize(.FavName$);
+	.Unlocks = getarraysize(.UnlockCost);
 	end;
 
 // The Favors' stat bonuses, inside the run only. F_LabFall recalculates when a player leaves it.
@@ -57,6 +75,24 @@ OnPCStatCalcEvent:
 		bonus2 bSubRace, RC_All, 6 * LabFav[11];
 	if (LabFav[12])
 		bonus bMaxHPrate, 10 * LabFav[12];
+	if (LabFav[16]) {
+		.@others = (LabFav[3] > 0) + (LabFav[4] > 0) + (LabFav[5] > 0);
+		bonus bCritical, LabFav[16] * .@others;
+		bonus bCritAtkRate, 3 * LabFav[16] * .@others;
+	}
+	if (LabFav[18])
+		bonus bAspdRate, @charge9118 * LabFav[18] / 2;
+	if (LabFav[19])
+		bonus bShortWeaponDamageReturn, 5 * LabFav[19];
+	// The curses, each as many times as it was taken. Fraying is in F_LabResolve.
+	if (LabCurse[0])
+		bonus bMaxHPrate, -15 * LabCurse[0];
+	if (LabCurse[2])
+		bonus2 bSubRace, RC_All, -15 * LabCurse[2];
+	if (LabCurse[3]) {
+		bonus2 bAddRace, RC_All, -15 * LabCurse[3];
+		bonus2 bMagicAddRace, RC_All, -15 * LabCurse[3];
+	}
 	end;
 
 // A death inside the run: the player is out of it at once, and sent back once they've hit the ground.
@@ -94,7 +130,12 @@ function	script	F_LabJoin	{
 		LabKills = 0;
 		LabClaim = 0;
 		LabOfferAt = 0;
+		LabBoughtAt = 0;
+		LabDealAt = 0;
+		LabGold = 0;
+		LabPhoenix = 0;
 		deletearray LabFav;
+		deletearray LabCurse;
 	}
 	LabHp = Hp;
 	return;
@@ -106,13 +147,23 @@ function	script	F_LabResolve	{
 	if (!callfunc("F_LabIn"))
 		return;
 	.@hp = Hp;
+	// A lower Max HP (Brittle) cuts HP to it, and that isn't a wound.
+	if (LabHp > MaxHp)
+		LabHp = MaxHp;
 	if (.@hp > 0 && .@hp < LabHp) {
-		// 5 Resolve, in tenths, for each tenth of Max HP; Steadfast slows it, by 15% a point up to 80%.
-		.@drain = (LabHp - .@hp) * 500 / MaxHp * (100 - min(80, 15 * LabFav[13])) / 100;
+		// 5 Resolve, in tenths, for each tenth of Max HP; Steadfast slows it, by 15% a point up to 80%, and each
+		// Fraying curse speeds it up by half.
+		.@drain = (LabHp - .@hp) * 500 / MaxHp * (100 - min(80, 15 * LabFav[13])) / 100 * (2 + LabCurse[1]) / 2;
 		.@was = LabRes / 100;
 		LabRes = max(0, LabRes - .@drain);
 		if (LabRes <= 0) {
 			LabHp = .@hp;
+			if (LabFav[15] && LabPhoenix != 'Floor) {
+				LabPhoenix = 'Floor;
+				LabRes = 100 * LabFav[15];
+				dispbottom "Phoenix: your Resolve burns back to " + callfunc("F_LabTenths", LabRes) + ".", 0xFFAA00;
+				return;
+			}
 			callfunc "F_LabFall", "Your Resolve breaks, and the Labyrinth casts you out.";
 			return;
 		}
@@ -184,6 +235,15 @@ function	script	F_LabFavText	{
 	case 12: return "Max HP +" + (10 * .@p) + "%.";
 	case 13: return "Resolve drains " + min(80, 15 * .@p) + "% more slowly.";
 	case 14: return "Each kill restores " + callfunc("F_LabTenths", 5 * .@p) + " Resolve.";
+	case 15: return "Once a floor, when your Resolve breaks, it comes back at " + (10 * .@p) + " instead of casting "
+		+ "you out.";
+	case 16: return "Critical +" + .@p + " and critical damage +" + (3 * .@p) + "% for each other Crits Favor you "
+		+ "hold.";
+	case 17: return "Allies you call have " + (25 * .@p) + "% more HP and " + callfunc("F_LabTenths", 75 * .@p)
+		+ "% more ATK, and " + (.@p / 2) + " more can fight at once.";
+	case 18: return "ASPD +" + callfunc("F_LabTenths", 5 * .@p) + "% for 15 seconds on each kill, stacking up to 10 "
+		+ "times.";
+	case 19: return "Reflects " + (5 * .@p) + "% of the melee damage you take.";
 	}
 	return "";
 }
@@ -209,27 +269,32 @@ function	script	F_LabKill	{
 		callfunc "F_UniqueCharge", 9110, 10, 15, "Quickening";
 	if (LabFav[14])
 		LabRes = min(1000, LabRes + 5 * LabFav[14]);
+	if (LabFav[18])
+		callfunc "F_UniqueCharge", 9118, 10, 15, "Rampage";
 	return;
 }
 
 // F_LabAlly <monster>, <milliseconds>: calls an ally for the attached player (F_UniqueSummon, at most three at a
-// time), raised to the run's level with half the player's Max HP.
+// time), raised to the run's level with half the player's Max HP. Pack Leader (LabFav[17]) adds to all three.
 function	script	F_LabAlly	{
-	.@gid = callfunc("F_UniqueSummon", "@LabAllies", 3, getarg(0), getarg(1));
+	.@lead = LabFav[17];
+	.@gid = callfunc("F_UniqueSummon", "@LabAllies", 3 + .@lead / 2, getarg(0), getarg(1));
 	if (!.@gid)
 		return;
 	.@lv = getinstancevar('WayLevel, LabRun);
+	.@hp = MaxHp / 2 * (4 + .@lead) / 4;
+	.@atk = $@RefAtk[.@lv] * (40 + 3 * .@lead) / 40;
 	setunitdata .@gid, UMOB_LEVEL, .@lv;
-	setunitdata .@gid, UMOB_MAXHP, MaxHp / 2;
-	setunitdata .@gid, UMOB_HP, MaxHp / 2;
-	setunitdata .@gid, UMOB_ATKMIN, min(65535, $@RefAtk[.@lv]);
-	setunitdata .@gid, UMOB_ATKMAX, min(65535, $@RefAtk[.@lv] * 13 / 10);
+	setunitdata .@gid, UMOB_MAXHP, .@hp;
+	setunitdata .@gid, UMOB_HP, .@hp;
+	setunitdata .@gid, UMOB_ATKMIN, min(65535, .@atk);
+	setunitdata .@gid, UMOB_ATKMAX, min(65535, .@atk * 13 / 10);
 	return;
 }
 
 // F_LabDoors: shows the doors out of the current place ('Place): the boss's after the fourth room, the stairs (or
 // nothing, on the last floor) after the boss, and otherwise two or three different rooms. 'Offer holds each door's
-// room kind: 1 Fight, 2 Elite, 3 Treasure, 4 Rest, 5 the boss, 6 the stairs.
+// room kind: 1 Fight, 2 Elite, 3 Treasure, 4 Rest, 5 the boss, 6 the stairs, 7 Shop, 8 Bargain.
 function	script	F_LabDoors	{
 	deletearray 'Offer;
 	if ('Place == 5) {
@@ -238,12 +303,12 @@ function	script	F_LabDoors	{
 	} else if ('Rooms == 4)
 		'Offer[0] = 5;
 	else {
-		setarray .@kinds, 1, 2, 3, 4;
-		setarray .@weight, 40, 25, 15, 20;
+		setarray .@kinds, 1, 2, 3, 4, 7, 8;
+		setarray .@weight, 35, 22, 13, 15, 8, 7;
 		.@n = 2 + rand(2);
 		for (.@k = 0; .@k < .@n; .@k++) {
 			.@total = 0;
-			for (.@i = 0; .@i < 4; .@i++)
+			for (.@i = 0; .@i < 6; .@i++)
 				.@total += .@weight[.@i];
 			.@roll = rand(.@total);
 			.@i = 0;
@@ -255,8 +320,9 @@ function	script	F_LabDoors	{
 			.@weight[.@i] = 0;	// each kind once
 		}
 	}
-	setarray .@label$, "", "Fight", "Elite", "Treasure", "Rest", "Boss", "Stairs down";
-	setarray .@look, 0, 4_ENERGY_RED, 4_ENERGY_BLACK, 4_ENERGY_YELLOW, 4_ENERGY_BLUE, 4_ENERGY_RED, 4_ENERGY_WHITE;
+	setarray .@label$, "", "Fight", "Elite", "Treasure", "Rest", "Boss", "Stairs down", "Shop", "Bargain";
+	setarray .@look, 0, 4_ENERGY_RED, 4_ENERGY_BLACK, 4_ENERGY_YELLOW, 4_ENERGY_BLUE, 4_ENERGY_RED, 4_ENERGY_WHITE,
+		4_ENERGY_YELLOW, 4_ENERGY_BLACK;
 	for (.@k = 0; .@k < 3; .@k++) {
 		.@npc$ = instance_npcname("Door#" + (300 + 'Floor) + .@k);
 		if (!'Offer[.@k]) {
@@ -272,15 +338,54 @@ function	script	F_LabDoors	{
 }
 
 // F_LabFeature <kind>: puts the current place's feature out: 1 an altar of Favors, 2 a spring, 3 a cache, 4 the
-// floor's chest. Each player can use it once ('Serial, LabClaim).
+// floor's chest, 5 a merchant, 6 a dark altar. Each player can use it once ('Serial, LabClaim), and the merchant once
+// for each of its wares.
 function	script	F_LabFeature	{
 	'Feature = getarg(0);
-	setarray .@label$, "", "Altar of Favors", "Spring", "Cache", "Floor Chest";
-	setarray .@look, 0, 4_ENERGY_YELLOW, 4_ENERGY_BLUE, 4_TREASURE_BOX, 4_TREASURE_BOX;
+	setarray .@label$, "", "Altar of Favors", "Spring", "Cache", "Floor Chest", "Merchant", "Dark Altar";
+	setarray .@look, 0, 4_ENERGY_YELLOW, 4_ENERGY_BLUE, 4_TREASURE_BOX, 4_TREASURE_BOX, 4_M_HUMERCHANT,
+		4_M_NFDEADMAN2;
 	.@npc$ = instance_npcname("Altar#" + (300 + 'Floor));
 	movenpc .@npc$, 'FeatX['Place], 'FeatY['Place];
 	setnpcdisplay .@npc$, .@label$['Feature], .@look['Feature];
 	enablenpc .@npc$;
+	return;
+}
+
+// callfunc("F_LabPool", <array>): fills the array with the Favors the attached player can still be offered: under
+// the cap, and unlocked for the account if the Warden trades them. Returns how many.
+function	script	F_LabPool	{
+	.@n = 0;
+	.@bits = getvariableofnpc(.Unlocks, "Labyrinth");
+	for (.@i = 0; .@i < getvariableofnpc(.Favors, "Labyrinth"); .@i++) {
+		if (LabFav[.@i] >= 9)
+			continue;
+		.@locked = false;
+		for (.@b = 0; .@b < .@bits; .@b++)
+			if (getelementofarray(getvariableofnpc(.UnlockFavor, "Labyrinth"), .@b) == .@i)
+				.@locked = !(#LabUnlock & (1 << .@b));
+		if (.@locked)
+			continue;
+		set getelementofarray(getarg(0), .@n), .@i;
+		.@n++;
+	}
+	return .@n;
+}
+
+// F_LabOffers: draws three different Favors for the attached player at this place (LabOffer, each stored 1 more, so 0
+// means none), unless they already have this place's ('Serial, LabOfferAt).
+function	script	F_LabOffers	{
+	if (LabOfferAt == 'Serial)
+		return;
+	deletearray LabOffer;
+	.@n = callfunc("F_LabPool", .@pool);
+	for (.@k = 0; .@k < 3 && .@n; .@k++) {
+		.@r = rand(.@n);
+		LabOffer[.@k] = .@pool[.@r] + 1;
+		deletearray .@pool[.@r], 1;
+		.@n--;
+	}
+	LabOfferAt = 'Serial;
 	return;
 }
 
@@ -339,9 +444,19 @@ function	script	F_LabGo	{
 	'Step = 1;
 	'Wave = 0;
 	instance_warpall instance_mapname('Map$), 'RoomX['Place], 'RoomY['Place], instance_id();
-	if (.@kind == 4) {
-		instance_announce 0, "A quiet room, with a spring. Drink, and take a breath.", bc_map, "0xFFFF00";
-		callfunc "F_LabFeature", 2;
+	// The rooms without a fight: their feature, and the doors on, at once.
+	if (.@kind == 4 || .@kind == 7 || .@kind == 8) {
+		if (.@kind == 4) {
+			instance_announce 0, "A quiet room, with a spring. Drink, and take a breath.", bc_map, "0xFFFF00";
+			callfunc "F_LabFeature", 2;
+		} else if (.@kind == 7) {
+			instance_announce 0, "A merchant waits here, selling Favors and Resolve for Threads.", bc_map, "0xFFFF00";
+			callfunc "F_LabFeature", 5;
+		} else {
+			instance_announce 0, "A dark altar waits here. Its bargains are strong, and they cost you.", bc_map,
+				"0xFFFF00";
+			callfunc "F_LabFeature", 6;
+		}
 		callfunc "F_LabDoors";
 		return;
 	}
@@ -407,8 +522,8 @@ function	script	F_LabBossDown	{
 	if ('State == 0) {
 		if (strnpcinfo(2) != "301")
 			end;
-		mes "Three floors, each a memory of somewhere you've fought. Behind every door is a fight, a treasure or a "
-			+ "rest, and your leader chooses which. Win a fight and the Labyrinth grants each of you a Favor.";
+		mes "Three floors, each a memory of somewhere you've fought. Behind every door is a fight, a treasure, a rest "
+			+ "or a trade, and your leader chooses which. Win a fight and the Labyrinth grants each of you a Favor.";
 		mes "^777777(Tier " + 'WayTier + ": monsters at level " + callfunc("F_WayLevel", 'WayTier) + ".)^000000";
 		next;
 		mes "[Thread Keeper]";
@@ -432,10 +547,15 @@ function	script	F_LabBossDown	{
 	}
 	mes "Floor " + 'Floor + ", " + ('Place == 0 ? "at the start" : "room " + 'Rooms + " of 4") + ". Your Resolve: "
 		+ callfunc("F_LabTenths", LabRes) + " of 100.";
-	for (.@i = 0; .@i < 15; .@i++)
+	for (.@i = 0; .@i < getvariableofnpc(.Favors, "Labyrinth"); .@i++)
 		if (LabFav[.@i])
 			mes "^0000FF" + getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@i) + ":^000000 "
 				+ callfunc("F_LabFavText", .@i, LabFav[.@i]);
+	for (.@c = 0; .@c < 4; .@c++)
+		if (LabCurse[.@c])
+			mes "^FF0000" + getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c)
+				+ (LabCurse[.@c] > 1 ? " x" + LabCurse[.@c] : "") + ":^000000 "
+				+ getelementofarray(getvariableofnpc(.CurseText$, "Labyrinth"), .@c) + ".";
 	next;
 	if (select("Carry on:Leave the Labyrinth") == 1)
 		close;
@@ -548,7 +668,9 @@ OnInstanceInit:
 		"An elite fight: two waves of monsters, the first led by a champion, then a Greater Favor for each of you.",
 		"Treasure: a cache behind a few guards, with Threads and a find for each of you.",
 		"A rest: a spring that gives back 30 Resolve and heals you, once each.",
-		"The floor's boss. Beat it, and the floor's chest opens.", "The stairs to the next floor.";
+		"The floor's boss. Beat it, and the floor's chest opens.", "The stairs to the next floor.",
+		"A shop: a merchant who sells Favors and Resolve for Threads.",
+		"A bargain: a big Favor, paid for with a curse that lasts the run.";
 	mes "[" + strnpcinfo(1) + "]";
 	mes .@text$[.@kind];
 	if (!callfunc("F_LabMayChoose")) {
@@ -615,7 +737,7 @@ OnInstanceInit:
 			close;
 		}
 		LabClaim = 'Serial;
-		.@threads = 3 + 'WayTier;
+		.@threads = (3 + 'WayTier) * (1 + LabGold);
 		#LabThreads += .@threads;
 		getitem 60001, 3 * 'WayTier;	// Awakening Shards
 		callfunc "F_SideGear", 1;
@@ -624,6 +746,12 @@ OnInstanceInit:
 	case 4:
 		callsub S_Chest;
 		break;
+	case 5:
+		callsub S_Shop;
+		break;
+	case 6:
+		callsub S_Bargain;
+		break;
 	}
 	close;
 
@@ -631,18 +759,7 @@ OnInstanceInit:
 // each is Greater.
 S_Altar:
 	.@add = 'Kind == 2 ? 3 : 2;
-	if (LabOfferAt != 'Serial) {
-		deletearray LabOffer;
-		for (.@i = 0; .@i < 15; .@i++)
-			if (LabFav[.@i] < 9)
-				.@pool[getarraysize(.@pool)] = .@i;
-		for (.@k = 0; .@k < 3 && getarraysize(.@pool); .@k++) {
-			.@r = rand(getarraysize(.@pool));
-			LabOffer[.@k] = .@pool[.@r] + 1;	// 1 more than the Favor, so 0 means none
-			deletearray .@pool[.@r], 1;
-		}
-		LabOfferAt = 'Serial;
-	}
+	callfunc "F_LabOffers";
 	mes "Choose " + (.@add == 3 ? "a Greater Favor" : "a Favor") + " for the rest of the run:";
 	.@menu$ = "";
 	for (.@k = 0; .@k < 3; .@k++) {
@@ -669,6 +786,131 @@ S_Altar:
 	mes getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f) + " is yours.";
 	return;
 
+// S_Shop: the merchant sells each player any of three Favors (a rank each, 20 Threads) and a draught of 30 Resolve
+// (10 Threads), each once (LabBought, bits 0 to 3).
+S_Shop:
+	callfunc "F_LabOffers";
+	if (LabBoughtAt != 'Serial) {
+		LabBoughtAt = 'Serial;
+		LabBought = 0;
+	}
+	while (true) {
+		mes "Threads buy what the Labyrinth gives. You have " + #LabThreads + ".";
+		.@menu$ = "";
+		for (.@k = 0; .@k < 3; .@k++) {
+			if (!LabOffer[.@k] || LabBought & (1 << .@k)) {
+				.@menu$ += ":";
+				continue;
+			}
+			.@f = LabOffer[.@k] - 1;
+			.@name$ = getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f);
+			mes "^0000FF" + .@name$ + "^000000" + (LabFav[.@f] ? " (stronger)" : "") + ": "
+				+ callfunc("F_LabFavText", .@f, min(9, LabFav[.@f] + 2));
+			.@menu$ += .@name$ + " - 20 Threads:";
+		}
+		.@menu$ += (LabBought & 8) ? ":" : "A draught of 30 Resolve - 10 Threads:";
+		next;
+		.@k = select(.@menu$ + "Leave") - 1;
+		if (.@k >= 4 || LabBoughtAt != 'Serial || LabOfferAt != 'Serial)
+			return;
+		.@cost = .@k == 3 ? 10 : 20;
+		mes "[" + strnpcinfo(1) + "]";
+		if (#LabThreads < .@cost) {
+			mes "That's " + .@cost + " Threads, and you have " + #LabThreads + ".";
+			next;
+			mes "[" + strnpcinfo(1) + "]";
+			continue;
+		}
+		#LabThreads -= .@cost;
+		LabBought |= 1 << .@k;
+		if (.@k == 3) {
+			LabRes = min(1000, LabRes + 300);
+			mes "It tastes of iron. Your Resolve: " + callfunc("F_LabTenths", LabRes) + " of 100.";
+		} else {
+			.@f = LabOffer[.@k] - 1;
+			LabFav[.@f] = min(9, LabFav[.@f] + 2);
+			recalculatestat;
+			mes getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f) + " is yours.";
+		}
+		next;
+		mes "[" + strnpcinfo(1) + "]";
+	}
+	return;
+
+// S_Bargain: two bargains for each player, or neither, the same each time they look until they take one. A Pact of
+// Blood raises a Favor two ranks, a Pact of Gold multiplies the run's Threads from then on, and a Pact of Ruin raises
+// a Favor three ranks; each brings a curse for the rest of the run, and Ruin two. Gold and Ruin are unlocked with
+// Threads. LabDealFav is stored 1 more, so 0 means none.
+S_Bargain:
+	if (LabDealAt != 'Serial) {
+		setarray .@kinds, 1;
+		if (#LabUnlock & (1 << getvariableofnpc(.GoldBit, "Labyrinth")))
+			.@kinds[getarraysize(.@kinds)] = 2;
+		if (#LabUnlock & (1 << getvariableofnpc(.RuinBit, "Labyrinth")))
+			.@kinds[getarraysize(.@kinds)] = 3;
+		.@n = callfunc("F_LabPool", .@pool);
+		for (.@d = 0; .@d < 2; .@d++) {
+			LabDealKind[.@d] = .@kinds[rand(getarraysize(.@kinds))];
+			LabDealFav[.@d] = 0;
+			if (.@n)
+				LabDealFav[.@d] = .@pool[rand(.@n)] + 1;
+			LabDealCurse[.@d] = rand(4);
+			LabDealCurse2[.@d] = (LabDealCurse[.@d] + 1 + rand(3)) % 4;	// a different one
+		}
+		LabDealAt = 'Serial;
+	}
+	mes "\"Power, for a price. Choose, or walk away.\"";
+	.@menu$ = "";
+	for (.@d = 0; .@d < 2; .@d++) {
+		.@kind = LabDealKind[.@d];
+		if (.@kind == 2) {
+			.@gain$ = "From now on, this run's caches and chests pay an extra share of Threads.";
+			.@what$ = "more Threads";
+		} else if (LabDealFav[.@d]) {
+			.@f = LabDealFav[.@d] - 1;
+			.@what$ = getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@f);
+			.@gain$ = .@what$ + ", " + (.@kind == 3 ? "three" : "two") + " ranks at once: "
+				+ callfunc("F_LabFavText", .@f, min(9, LabFav[.@f] + (.@kind == 3 ? 6 : 4)));
+		} else {
+			.@menu$ += ":";
+			continue;
+		}
+		.@c = LabDealCurse[.@d];
+		.@cursed$ = getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c);
+		.@curse$ = .@cursed$ + " (" + getelementofarray(getvariableofnpc(.CurseText$, "Labyrinth"), .@c) + ")";
+		if (.@kind == 3) {
+			.@c = LabDealCurse2[.@d];
+			.@cursed$ += ", " + getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c);
+			.@curse$ += " and " + getelementofarray(getvariableofnpc(.CurseName$, "Labyrinth"), .@c) + " ("
+				+ getelementofarray(getvariableofnpc(.CurseText$, "Labyrinth"), .@c) + ")";
+		}
+		.@pact$ = getelementofarray(getvariableofnpc(.PactName$, "Labyrinth"), .@kind);
+		mes "^0000FF" + .@pact$ + ":^000000 " + .@gain$ + " ^FF0000Curse: " + .@curse$ + ".^000000";
+		.@menu$ += .@pact$ + " - " + .@what$ + " (" + .@cursed$ + "):";
+	}
+	next;
+	.@d = select(.@menu$ + "Walk away") - 1;
+	if (.@d >= 2 || LabClaim == 'Serial || LabDealAt != 'Serial)
+		return;
+	LabClaim = 'Serial;
+	.@kind = LabDealKind[.@d];
+	if (.@kind == 2)
+		LabGold++;
+	else {
+		.@f = LabDealFav[.@d] - 1;
+		LabFav[.@f] = min(9, LabFav[.@f] + (.@kind == 3 ? 6 : 4));
+	}
+	.@c = LabDealCurse[.@d];
+	LabCurse[.@c] += 1;
+	if (.@kind == 3) {
+		.@c = LabDealCurse2[.@d];
+		LabCurse[.@c] += 1;
+	}
+	recalculatestat;
+	mes "[" + strnpcinfo(1) + "]";
+	mes "\"Done. It will cost you, and it will be worth it.\"";
+	return;
+
 // S_Chest: the floor's share: EXP like a Waystone of the tier (F_WayStart's), zeny, gear, shards and Threads. The
 // last floor's adds a better find, and sends the player back to the Guild Hall.
 S_Chest:
@@ -683,7 +925,7 @@ S_Chest:
 		close;
 	}
 	LabClaim = 'Serial;
-	.@threads = 5 * 'Floor + 2 * 'WayTier;
+	.@threads = (5 * 'Floor + 2 * 'WayTier) * (1 + LabGold);
 	#LabThreads += .@threads;
 	getexp 'RewardExp, 'RewardJobExp;
 	Zeny += 'RewardZeny;
@@ -692,8 +934,8 @@ S_Chest:
 	callfunc "F_SideGear", 1 + .@last + ('WayTier >= 3);
 	if (callfunc("F_ParagonReady"))
 		callfunc "F_ParagonSettle";
-	mes "Coins, shards, a find and " + .@threads + " Threads for your account (" + #LabThreads + " now). The "
-		+ "Warden will trade Threads for new Favors soon.";
+	mes "Coins, shards, a find and " + .@threads + " Threads for your account (" + #LabThreads + " now). Spend them "
+		+ "in a Shop, or with the Warden.";
 	if (!.@last)
 		return;
 	mes "^0000FFYou've beaten the Labyrinth. You'll be back in the Guild Hall in a moment.^000000";
@@ -743,8 +985,13 @@ guild_hall,251,48,4	script	Labyrinth Warden	4_M_SAGE_C,{
 	mes "Three floors of memories, a door to choose at every turn, and Favors that last as long as your nerve does. "
 		+ "Your account has " + #LabThreads + " Threads.";
 	next;
-	if (select("Go in:Not now") == 2)
+	.@do = select("Go in:Trade Threads:Not now");
+	if (.@do == 3)
 		close;
+	if (.@do == 2) {
+		callsub S_Trade;
+		end;
+	}
 	mes "[Labyrinth Warden]";
 	mes "It's as hard as a Waystone of the same tier, and each floor's chest pays like one. Which tier?";
 	next;
@@ -766,4 +1013,58 @@ guild_hall,251,48,4	script	Labyrinth Warden	4_M_SAGE_C,{
 		close;
 	}
 	end;
+
+// S_Trade: Threads for the Favors and pacts that join every run on the account after (#LabUnlock).
+S_Trade:
+	mes "[Labyrinth Warden]";
+	.@unlocks = getvariableofnpc(.Unlocks, "Labyrinth");
+	if (#LabUnlock == (1 << .@unlocks) - 1) {
+		mes "You've traded for all I have to give.";
+		close;
+	}
+	mes "Spend Threads, and the Labyrinth remembers more: new Favors at its altars and in its shops, and darker "
+		+ "bargains. Your account has " + #LabThreads + " Threads.";
+	next;
+	.@menu$ = "";
+	for (.@u = 0; .@u < .@unlocks; .@u++) {
+		if (#LabUnlock & (1 << .@u)) {
+			.@menu$ += ":";
+			continue;
+		}
+		.@fav = getelementofarray(getvariableofnpc(.UnlockFavor, "Labyrinth"), .@u);
+		if (.@fav >= 0)
+			.@name$ = getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@fav);
+		else if (.@u == getvariableofnpc(.GoldBit, "Labyrinth"))
+			.@name$ = "Pact of Gold";
+		else
+			.@name$ = "Pact of Ruin";
+		.@menu$ += .@name$ + " - " + getelementofarray(getvariableofnpc(.UnlockCost, "Labyrinth"), .@u) + " Threads:";
+	}
+	.@u = select(.@menu$ + "Never mind") - 1;
+	if (.@u >= .@unlocks)
+		close;
+	.@cost = getelementofarray(getvariableofnpc(.UnlockCost, "Labyrinth"), .@u);
+	mes "[Labyrinth Warden]";
+	.@fav = getelementofarray(getvariableofnpc(.UnlockFavor, "Labyrinth"), .@u);
+	if (.@fav >= 0)
+		mes "^0000FF" + getelementofarray(getvariableofnpc(.FavName$, "Labyrinth"), .@fav) + "^000000 ("
+			+ getelementofarray(getvariableofnpc(.FavFamily$, "Labyrinth"), .@fav) + "), at its first rank: "
+			+ callfunc("F_LabFavText", .@fav, 2);
+	else if (.@u == getvariableofnpc(.GoldBit, "Labyrinth"))
+		mes "^0000FFPact of Gold^000000, at a Bargain's altar: for a curse, the caches and chests left in that run pay "
+			+ "an extra share of Threads.";
+	else
+		mes "^0000FFPact of Ruin^000000, at a Bargain's altar: a Favor three ranks up at once, for two curses.";
+	if (#LabThreads < .@cost) {
+		mes "That's " + .@cost + " Threads, and your account has " + #LabThreads + ".";
+		close;
+	}
+	next;
+	if (select("Trade " + .@cost + " Threads:Not now") == 2)
+		close;
+	#LabThreads -= .@cost;
+	#LabUnlock |= 1 << .@u;
+	mes "[Labyrinth Warden]";
+	mes "Done. From now on, the Labyrinth offers it to every character on your account.";
+	close;
 }

@@ -480,8 +480,8 @@ adding the next Venture is mostly data.
   - **Favors** are listed in FAVORS.md. They apply only inside the run, through the same stat recalculation the Guild
     Hall's trophies use, and the kill hooks give the ones that act on kills.
   - **Builds.** The first (live 2026-12-14) has the Warden, the three floors and their bosses, Fight, Elite, Treasure
-    and Rest rooms, Resolve, the bank and the starting Favors. The second adds Threads unlocks, Shops and Bargains. The third adds the
-    uniques, the stars and mastery.
+    and Rest rooms, Resolve, the bank and the starting Favors. The second (live 2026-12-14) adds Threads unlocks,
+    Shops and Bargains. The third adds the uniques, the stars and mastery.
 - **The Dragon's Hoard** and **the Tournament of Champions.**
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.

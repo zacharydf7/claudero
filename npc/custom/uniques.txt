@@ -864,8 +864,8 @@ OnWraithBlink:
 // End of skill uniques' labels.
 
 OnInit:
-	// The Labyrinth's Favors (labyrinth.txt) use 9105, 9108 and 9110, which aren't items.
-	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 9105, 9108, 9110;
+	// The Labyrinth's Favors (labyrinth.txt) use 9105, 9108, 9110 and 9118, which aren't items.
+	setarray .ChargeIds, 61004, 61015, 61034, 61068, 61075, 61091, 61096, 61470, 9105, 9108, 9110, 9118;
 	// .Rolls$[<unique>] = "<option> <min> <max> ...", random option IDs from db/import/item_randomopt_db.yml.
 	.Rolls$[61001] = "4 5 10 22 10 20 1 150 300";
 	.Rolls$[61002] = "244 40 60 243 80 120 8 5 10";
