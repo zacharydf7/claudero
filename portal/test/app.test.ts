@@ -104,11 +104,12 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     publicOrigin: ORIGIN,
     limiter: new FailedLoginLimiter(3, 60_000),
   });
-  const post = (path: string, fields: Record<string, string>, cookie = "", origin = ORIGIN) =>
+  const post = (path: string, fields: Record<string, string>, cookie = "", origin = ORIGIN,
+    headers: Record<string, string> = {}) =>
     app.request(ORIGIN + path, {
       method: "POST",
       body: new URLSearchParams(fields),
-      headers: { "content-type": "application/x-www-form-urlencoded", origin, cookie },
+      headers: { "content-type": "application/x-www-form-urlencoded", origin, cookie, ...headers },
     });
   const upload = (path: string, form: FormData, cookie: string) =>
     app.request(ORIGIN + path, { method: "POST", body: form, headers: { origin: ORIGIN, cookie } });
@@ -615,14 +616,20 @@ test("paragon_ShouldShowYourCharactersXpAndBoard_WhenSignedIn", async () => {
       ranks: [] }),
   ];
   const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /Mine<\/h2>\s*<span class="muted">Lord Knight, Paragon level 3 of 50, power 2100</);
+  assert.match(body, /<h1>Paragon Board<\/h1>/);
+  assert.doesNotMatch(body, /class="strip"/);
+  assert.match(body, /Mine<\/h2>\s*<span class="facts">Lord Knight, Paragon level 3 of 50, power 2100</);
+  assert.match(body, /<span class="pill">Rested XP: 120<\/span>/);
   assert.match(body, /Paragon XP toward level 4: 7 of 14\s+\(50%\)\. Rested: the next 120 Paragon XP from kills/);
-  assert.match(body, /<strong>1<\/strong> point to spend, 2 of 3 spent\./);
-  assert.match(body, /<div>STR \+1<\/div>\s*<div class="muted">1 \/ 1<\/div>/);
-  assert.match(body, /<div>ATK \+1<\/div>\s*<div class="muted">1 \/ 20<\/div>/);
-  assert.match(body, /<div>Damage against every size \+1% per point<\/div>\s*<div class="muted">0 \/ 2<\/div>/);
-  // One free point: a +1 button on each node with room, none on the full STR node.
-  assert.equal(body.match(/action="\/paragon\/7\/spend"/g)?.length, 4);
+  assert.match(body,
+    /<strong class="free">1<\/strong> <span class="free-word">point<\/span> to\s+spend, <span class="spent">2<\/span> of 3/);
+  assert.match(body, /Might\s*<small class="path-points">\(2 points\)<\/small>/);
+  assert.match(body, /<div class="node-label">STR \+1<\/div>\s*<div class="node-count">1 \/ 1<\/div>/);
+  assert.match(body, /<div class="node-label">ATK \+1<\/div>\s*<div class="node-count">1 \/ 20<\/div>/);
+  assert.match(body,
+    /<div class="node-label">Damage against every size \+1% per point<\/div>\s*<div class="node-count">0 \/ 2<\/div>/);
+  // One free point: a +1 button on each node with room, none on the full STR node, and the +N buttons hidden.
+  assert.equal(body.match(/action="\/paragon\/7\/spend">/g)?.length, 4);
   assert.doesNotMatch(body, /paragon\/7\/spend">\s*<input type="hidden" name="node" value="0"/);
   // Level 50 starts at 1775 XP.
   assert.match(body, /At the level cap\. Paragon XP keeps banking for when the cap rises: 125 so\s+far\./);
@@ -639,13 +646,15 @@ test("paragon_ShouldShowTheLevelItsXpReached_WhenGivenUnsettledXp", async () => 
       ranks: [], charId: 8 }),
   ];
   const body = await (await get("/paragon", await signIn())).text();
-  assert.match(body, /Fresh<\/h2>\s*<span class="muted">Lord Knight, Paragon level 0 of 50</);
+  assert.match(body, /Fresh<\/h2>\s*<span class="facts">Lord Knight, Paragon level 0 of 50</);
   assert.match(body, /Paragon XP toward level 1: 5 of 11\s+\(45%\)\./);
   assert.match(body, /High Wizard, Paragon level 2 of 50</);
   assert.match(body, /Paragon XP toward level 3: 7 of 13\s+\(53%\)\./);
-  assert.match(body, /<strong>2<\/strong> points to spend, 0 of 2 spent\./);
-  assert.match(body, /<input type="hidden" name="node" value="1"><input type="hidden" name="points" value="2">/);
-  assert.doesNotMatch(body, /Reset/);
+  assert.match(body,
+    /<strong class="free">2<\/strong> <span class="free-word">points<\/span> to\s+spend, <span class="spent">0<\/span> of 2/);
+  assert.match(body,
+    /spend">\s*<input type="hidden" name="node" value="1"><input type="hidden" name="points" value="2">/);
+  assert.doesNotMatch(body, /Reset Points/);
 });
 
 test("paragonSpend_ShouldQueueRequestAndReloadUntilApplied_WhenGivenOwnOnlineCharacter", async () => {
@@ -661,16 +670,64 @@ test("paragonSpend_ShouldQueueRequestAndReloadUntilApplied_WhenGivenOwnOnlineCha
   assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
     [[you, 7, "ParagonSpend", "1,2"]]);
   const waiting = await (await get("/paragon", cookie)).text();
-  assert.match(waiting, /<meta http-equiv="refresh" content="3">/);
+  assert.match(waiting, /<noscript><meta http-equiv="refresh" content="3"><\/noscript>/);
+  assert.match(waiting, /data-waiting="1"/);
   assert.match(waiting, /Sent: the game applies it in a few seconds\./);
 
   // The page reloads a few seconds more while the game saves the character, then stops.
   Object.assign(store.requests[0], { state: "done", message: "Spent 2 points: ATK +2.", doneAt: new Date() });
   const applied = await (await get("/paragon", cookie)).text();
-  assert.match(applied, /<li class="notice">Spent 2 points: ATK \+2\./);
+  assert.match(applied, /<li class="notice" data-id="1">Spent 2 points: ATK \+2\./);
   assert.match(applied, /<meta http-equiv="refresh" content="3">/);
   store.requests[0].doneAt = new Date(Date.now() - 10_000);
   assert.doesNotMatch(await (await get("/paragon", cookie)).text(), /http-equiv="refresh"/);
+});
+
+test("paragonCard_ShouldSayWhetherTheGameIsStillApplyingAChange_WhenGivenOwnCharacter", async () => {
+  const { get, post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [
+    atParagon({ accountId: you, name: "Mine", classId: 4008, level: 3, xp: 43, rested: 0, power: null, ranks: [],
+      charId: 7, online: true }),
+    atParagon({ accountId: you + 1, name: "Theirs", classId: 4008, level: 3, xp: 43, rested: 0, power: null,
+      ranks: [], charId: 9, online: true }),
+  ];
+  const cookie = await signIn();
+  await post("/paragon/7/spend", { node: "1", points: "2" }, cookie);
+
+  const waiting = await get("/paragon/7/card", cookie);
+  assert.equal(waiting.status, 200);
+  const card = await waiting.text();
+  assert.match(card, /^<section class="pchar" id="c7"[^>]*data-waiting="1"/);
+  assert.doesNotMatch(card, /<html|<style/);
+  assert.match(card, /<details class="log">\s*<summary>Recent changes<\/summary>/);
+
+  Object.assign(store.requests[0], { state: "done", message: "Spent 2 points: ATK +2.",
+    doneAt: new Date(Date.now() - 10_000) });
+  const saved = await (await get("/paragon/7/card", cookie)).text();
+  assert.match(saved, /data-waiting="0"/);
+  assert.match(saved, /<li class="notice" data-id="1">Spent 2 points: ATK \+2\./);
+  assert.equal((await get("/paragon/9/card", cookie)).status, 404);
+});
+
+test("paragonSpend_ShouldAnswerWithoutAPage_WhenSentByThePageScript", async () => {
+  const { post, signIn, store } = setup();
+  store.paragon = [atParagon({ accountId: store.accounts[0].accountId, name: "Eager", classId: 4008, level: 30,
+    xp: 800, rested: 0, power: null, ranks: [], charId: 7 })];
+  const cookie = await signIn();
+  const send = (form: Record<string, string>) => post("/paragon/7/spend", form, cookie, undefined, { "X-Fetch": "1" });
+
+  const sent = await send({ node: "1", points: "1" });
+  assert.equal(sent.status, 204);
+  assert.equal(store.requests.length, 1);
+  const invalid = await send({ node: "9", points: "1" });
+  assert.equal(invalid.status, 400);
+  assert.equal(await invalid.text(), "That isn't a node on the board.");
+  for (let i = 0; i < 4; i++) await send({ node: "1", points: "1" });
+  const full = await send({ node: "1", points: "1" });
+  assert.equal(full.status, 400);
+  assert.equal(await full.text(), "Eager has 5 changes waiting for the game. Try again once they're applied.");
+  assert.equal(store.requests.length, 5);
 });
 
 test("paragonSpend_ShouldWaitForLoginWithoutReloading_WhenGivenOfflineCharacter", async () => {

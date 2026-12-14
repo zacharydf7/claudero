@@ -1,0 +1,388 @@
+import { html, raw } from "hono/html";
+import { jobName } from "./jobs.ts";
+import { nodeIcon } from "./icons.ts";
+import {
+  FREE_RESETS, nodeText, paragonLevel, paragonNeed, paragonTotal, resetCost, type ParagonData,
+} from "./paragon.ts";
+import type { OwnParagonCharacter, WebRequest } from "./store.ts";
+import { classIcon, count, powerText, REACHING_PARAGON, time } from "./views.ts";
+
+/** How many of a character's latest requests its board's log lists. */
+const REQUESTS_SHOWN = 3;
+
+const STYLE = `
+  @font-face { font-family: "Marcellus"; src: url(/static/fonts/Marcellus-Regular.ttf) format("truetype");
+    font-display: swap; }
+  .paragon { --serif: "Marcellus", Georgia, serif; --parchment: #fdf8f1; --parchment-edge: #e6d5b5;
+    --navy: #1d2f5e; --button: #3d76d1; }
+  @media (prefers-color-scheme: dark) { .paragon { --parchment: #161d2e; --parchment-edge: #3a3f52;
+    --navy: #c9d7ff; --button: #4f86e0; } }
+  .page-head { position: relative; height: 170px; overflow: hidden; border-bottom: 2px solid var(--gold);
+    background: linear-gradient(180deg, #7fb2e5 0, #b9d8f4 60%, #dcecf8 100%); }
+  .page-head img { position: absolute; bottom: 0; height: 100%; }
+  .page-head .art-left { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+    mask-image: linear-gradient(90deg, #000 70%, transparent); }
+  .page-head .art-right { right: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+    mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .page-head .inner { position: relative; max-width: 1480px; margin: 0 auto; padding: 1.4rem 1rem 0 15rem; }
+  .page-head h1 { margin: 0; font: 2.6rem/1.1 var(--serif, Georgia, serif); color: #fff;
+    text-shadow: 0 2px 0 #1d2f5e, 0 0 8px rgb(20 40 90 / 70%), 0 0 2px #1d2f5e; }
+  .page-head p { margin: .5rem 0 0; max-width: 27rem; color: #fff; font-size: 1rem;
+    text-shadow: 0 1px 2px rgb(20 40 90 / 90%), 0 0 6px rgb(20 40 90 / 60%); }
+  main:has(.paragon-layout) { max-width: 1480px; }
+  .paragon-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .side-nav { display: flex; flex-direction: column; gap: .6rem; }
+  .side-nav a { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; border-radius: 8px;
+    font: 1.05rem var(--serif); color: var(--navy); text-decoration: none; background: var(--parchment);
+    border: 1px solid var(--parchment-edge); box-shadow: 0 1px 3px rgb(60 40 10 / 12%); }
+  .side-nav a:hover { border-color: var(--gold); }
+  .side-nav a.here { color: #fff; background: linear-gradient(180deg, #3d5a92, #2a4275); border-color: var(--gold); }
+  .side-nav .class-icon { margin: 0; }
+  .side-art { margin-top: .4rem; border-radius: 10px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg,
+    transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
+  .side-art img { display: block; width: 100%; height: auto; }
+  .paragon-main { position: relative; margin-top: -3.5rem; background: var(--parchment);
+    border: 1px solid var(--parchment-edge); border-radius: 12px;
+    padding: 1rem; box-shadow: 0 4px 14px rgb(60 40 10 / 12%); }
+  .paragon h2, .paragon h3 { font-family: var(--serif); font-weight: 400; color: var(--navy); }
+  .intro { display: grid; grid-template-columns: 200px minmax(0, 1fr) 300px; gap: 1rem; align-items: center;
+    padding: .75rem 1rem; margin-bottom: 1rem; border: 1px solid var(--parchment-edge); border-radius: 10px;
+    background: linear-gradient(90deg, #fbf1df, var(--parchment) 40%, var(--parchment)); }
+  .intro h2 { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.5rem;
+    padding-bottom: .35rem; border-bottom: 1px solid var(--parchment-edge); }
+  .intro p { margin: 0; font-size: .92rem; }
+  .intro .chibis { width: 100%; height: auto; mix-blend-mode: multiply; }
+  .intro .crystal { width: 100%; height: auto; border-radius: 6px; -webkit-mask-image: linear-gradient(90deg,
+    transparent, #000 25%); mask-image: linear-gradient(90deg, transparent, #000 25%); }
+  @media (prefers-color-scheme: dark) { .intro { background: var(--parchment); }
+    .intro .chibis { mix-blend-mode: normal; } }
+  .pchar { padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--parchment-edge); border-radius: 10px;
+    background: var(--card); scroll-margin-top: 5rem; }
+  .pchar-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+  .pchar-head h2 { margin: 0; font-size: 1.35rem; }
+  .pchar-head .facts { color: var(--muted); font-size: .9rem; margin-right: auto; }
+  .online-dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #2fa84f;
+    vertical-align: middle; margin-left: .2rem; }
+  .pill { font-weight: 500; color: var(--text); border-color: var(--parchment-edge); background: var(--parchment);
+    padding: .2rem .65rem; font-size: .82rem; }
+  .bar { height: 7px; border-radius: 4px; background: var(--raised); overflow: hidden; margin: .7rem 0 .4rem; }
+  .bar span { display: block; height: 100%; background: linear-gradient(90deg, #2c62bd, #4f8ee6); }
+  .points-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; min-height: 2.3rem;
+    margin: .5rem 0 .9rem; }
+  .points-row p { margin: 0 auto 0 0; }
+  details.reset { position: relative; }
+  details.reset summary { list-style: none; cursor: pointer; padding: .35rem .85rem; border-radius: 6px;
+    border: 1px solid var(--parchment-edge); background: var(--parchment); color: var(--navy); font-weight: 600; }
+  details.reset summary::-webkit-details-marker { display: none; }
+  details.reset .pop { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 5; width: 18rem; padding: .75rem;
+    border: 1px solid var(--parchment-edge); border-radius: 8px; background: var(--card);
+    box-shadow: 0 6px 18px rgb(30 40 70 / 22%); }
+  details.reset .pop p { margin: 0 0 .6rem; font-size: .88rem; }
+  .paths { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+  @media (max-width: 1000px) { .paths { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .path { border: 1px solid var(--parchment-edge); border-radius: 10px; background: var(--parchment);
+    overflow: hidden; }
+  .path h3 { display: flex; align-items: center; gap: .45rem; margin: 0; padding: .45rem .55rem; font-size: 1.12rem;
+    border-bottom: 1px solid var(--parchment-edge); }
+  .path h3 img { width: 30px; height: 30px; object-fit: contain; mix-blend-mode: multiply; }
+  .path h3 small { font: .78rem system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+  .path.might h3 { background: linear-gradient(90deg, #f6d9cf, transparent 70%); }
+  .path.sorcery h3 { background: linear-gradient(90deg, #e6dcf3, transparent 70%); }
+  .path.precision h3 { background: linear-gradient(90deg, #f7e3cc, transparent 70%); }
+  .path.bulwark h3 { background: linear-gradient(90deg, #f3e6c4, transparent 70%); }
+  .path.flow h3 { background: linear-gradient(90deg, #d8e7f6, transparent 70%); }
+  @media (prefers-color-scheme: dark) { .path h3 { background: none !important; }
+    .path h3 img { mix-blend-mode: normal; border-radius: 6px; } }
+  .node { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: .5rem; align-items: center;
+    padding: .5rem .55rem; border-bottom: 1px solid var(--parchment-edge); font-size: .82rem; }
+  .node:last-child { border-bottom: 0; }
+  .node .node-icon { width: 24px; height: 24px; color: var(--muted); }
+  .node.taken .node-icon { color: var(--accent); }
+  .node.full { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+  .node.full .node-icon { color: var(--gold); }
+  .node-count { color: var(--muted); }
+  .node-buttons { display: flex; gap: .25rem; }
+  .node-buttons form { margin: 0; }
+  .paragon button.small, .paragon .pop button { background: linear-gradient(180deg, #4c86de, #2f63bd); color: #fff;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%); }
+  .paragon button.small { min-width: 1.9rem; padding: .15rem .4rem; font-size: .8rem; }
+  .pchar.waiting .node-buttons button { cursor: progress; }
+  details.log { margin-top: .9rem; font-size: .88rem; }
+  details.log summary { cursor: pointer; color: var(--muted); }
+  details.log ul { list-style: none; padding: 0; margin: .4rem 0 0; }
+  .toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; max-width: 22rem; padding: .7rem 1rem;
+    border-radius: 8px; border-left: 4px solid var(--up); background: var(--card); color: var(--text);
+    box-shadow: 0 8px 24px rgb(20 30 60 / 28%); }
+  .toast.bad { border-left-color: var(--down); }
+  .toast:empty { opacity: 0; pointer-events: none; }
+  @media (max-width: 900px) { .paragon-layout { grid-template-columns: 1fr; }
+    .side-nav { flex-direction: row; flex-wrap: wrap; } .side-art { display: none; }
+    .intro { grid-template-columns: 1fr; } .intro .chibis, .intro .crystal { display: none; }
+    .page-head .inner { padding-left: 1rem; } .page-head .art-left { display: none; }
+    .page-head .art-right { opacity: .4; } .paragon-main { margin-top: 0; } }
+`;
+
+// The board's buttons send their form in the background, so a click changes the board at once: the node's count,
+// its path's total and the points to spend. The character's card is then fetched again: the corner notice says what
+// the game did as soon as it applies the change, and the card is swapped in once the game has saved it. Without
+// scripts, the forms post as usual.
+const SCRIPT = `(() => {
+  const toast = document.querySelector(".toast");
+  let hide;
+  const say = (text, bad) => {
+    toast.textContent = text;
+    toast.className = bad ? "toast bad" : "toast";
+    clearTimeout(hide);
+    hide = setTimeout(() => { toast.textContent = ""; }, 7000);
+  };
+  const plural = (n, word) => n === 1 ? word : word + "s";
+  const settle = (card) => {
+    const free = Number(card.dataset.free);
+    const level = Number(card.dataset.level);
+    card.querySelector(".free").textContent = free;
+    card.querySelector(".free-word").textContent = plural(free, "point");
+    card.querySelector(".spent").textContent = level - free;
+    card.querySelectorAll(".path").forEach((path) => {
+      const points = [...path.querySelectorAll(".node")].reduce((sum, node) => sum + Number(node.dataset.points), 0);
+      path.querySelector(".path-points").textContent = "(" + points + " " + plural(points, "point") + ")";
+    });
+    card.querySelectorAll(".node").forEach((node) => {
+      const points = Number(node.dataset.points);
+      const room = Number(node.dataset.max) - points;
+      const step = Number(node.dataset.step);
+      node.querySelector(".node-label").textContent = points
+        ? node.dataset.text.replace("%d", points * step) : node.dataset.text.replace("%d", step) + " per point";
+      node.querySelector(".node-count").textContent = points + " / " + node.dataset.max;
+      node.classList.toggle("taken", points > 0);
+      node.classList.toggle("full", room === 0);
+      const [one, many] = node.querySelectorAll("form");
+      const most = Math.min(free, room);
+      one.hidden = most < 1;
+      many.hidden = most < 2;
+      many.elements.points.value = most;
+      many.querySelector("button").textContent = "+" + most;
+      many.querySelector("button").setAttribute("aria-label",
+        "Spend " + most + " points on " + node.dataset.text.replace("%d", step) + " per point");
+    });
+  };
+  const sending = new Map();
+  const clicks = new Map();
+  const watching = new Set();
+  const watch = async (id) => {
+    if (watching.has(id)) return;
+    watching.add(id);
+    // The game's answers already on the card are old news.
+    const told = new Set([...document.querySelectorAll("#c" + id + " details.log li:not(.muted)")]
+      .map((li) => li.dataset.id));
+    for (;;) {
+      await new Promise((done) => setTimeout(done, 1500));
+      if (sending.get(id)) continue;
+      const click = clicks.get(id);
+      let response;
+      try { response = await fetch("/paragon/" + id + "/card"); } catch { continue; }
+      if (!response.ok || response.redirected) {
+        location.reload();
+        return;
+      }
+      const fresh = document.createElement("template");
+      fresh.innerHTML = await response.text();
+      // A click while the card was on its way makes it out of date.
+      if (clicks.get(id) !== click) continue;
+      // The log lists the newest first: of the answers that are news, a refusal matters most.
+      const news = [...fresh.content.querySelectorAll("details.log li:not(.muted)")]
+        .filter((li) => !told.has(li.dataset.id));
+      news.forEach((li) => told.add(li.dataset.id));
+      const shown = news.find((li) => li.classList.contains("error")) || news[0];
+      if (shown) say(shown.firstChild.textContent.trim(), shown.classList.contains("error"));
+      // The card says itself whether the game still has to apply or save a change.
+      const card = fresh.content.firstElementChild;
+      if (card.dataset.waiting === "1") continue;
+      document.getElementById("c" + id).replaceWith(card);
+      localTimes(card);
+      break;
+    }
+    watching.delete(id);
+  };
+  document.addEventListener("submit", async (event) => {
+    const form = event.target;
+    const card = form.closest(".pchar");
+    if (!card) return;
+    event.preventDefault();
+    const id = card.dataset.char;
+    clicks.set(id, (clicks.get(id) || 0) + 1);
+    if (form.classList.contains("spend")) {
+      const node = form.closest(".node");
+      const points = Number(form.elements.points.value);
+      node.dataset.points = Number(node.dataset.points) + points;
+      card.dataset.free = Number(card.dataset.free) - points;
+    } else {
+      card.querySelectorAll(".node").forEach((node) => { node.dataset.points = 0; });
+      card.dataset.free = card.dataset.level;
+      form.closest("details").open = false;
+    }
+    settle(card);
+    card.classList.add("waiting");
+    sending.set(id, (sending.get(id) || 0) + 1);
+    let response = null;
+    try {
+      response = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)),
+        headers: { "X-Fetch": "1" } });
+    } catch {}
+    sending.set(id, sending.get(id) - 1);
+    const sent = response && response.status === 204;
+    if (sent) {
+      say(card.dataset.online === "1" ? "Sent: the game applies it in a few seconds."
+        : "Sent: the game applies it when " + card.dataset.name + " logs in.");
+    } else {
+      say(response && response.status === 400 ? await response.text() : "That didn't go through. Try again.", true);
+    }
+    if (!sent || card.dataset.online === "1") watch(id);
+  });
+  document.querySelectorAll(".pchar[data-waiting='1']").forEach((card) => watch(card.dataset.char));
+})();`;
+
+/** A request's line in its character's log: what the game did with it, or that it's waiting. */
+function requestLine(request: WebRequest, online: boolean, name: string) {
+  if (request.state === "pending") {
+    return html`<li class="muted" data-id="${request.id}">${online ? "Sent: the game applies it in a few seconds." : `Sent: the game applies
+      it when ${name} logs in.`}</li>`;
+  }
+  const state = request.state === "done" ? "notice" : "error";
+  return html`<li class="${state}" data-id="${request.id}">${request.message}
+    <span class="muted">${time(request.createdAt)}</span></li>`;
+}
+
+/** A node's row: its icon, text and count, and its +1 and +N buttons, hidden while they can't be used. */
+function paragonNode(c: OwnParagonCharacter, data: ParagonData, index: number, free: number) {
+  const node = data.nodes[index];
+  const points = c.ranks[index] ?? 0;
+  const most = Math.min(free, node.max - points);
+  const spend = (amount: number, shown: boolean) => html`<form class="spend" method="post"
+      action="/paragon/${c.charId}/spend"${shown ? "" : raw(" hidden")}>
+      <input type="hidden" name="node" value="${index}"><input type="hidden" name="points" value="${amount}">
+      <button class="small" type="submit"
+        aria-label="${`Spend ${amount} ${amount === 1 ? "point" : "points"} on ${nodeText(node, 1)} per point`}"
+        >+${amount}</button>
+    </form>`;
+  return html`<div class="node${points ? " taken" : ""}${points === node.max ? " full" : ""}" data-text="${node.text}"
+    data-step="${node.step}" data-max="${node.max}" data-points="${points}">
+    ${nodeIcon(node.text)}
+    <div>
+      <div class="node-label">${points ? nodeText(node, points) : `${nodeText(node, 1)} per point`}</div>
+      <div class="node-count">${points} / ${node.max}</div>
+    </div>
+    <div class="node-buttons">${spend(1, most >= 1)}${spend(Math.max(most, 2), most >= 2)}</div>
+  </div>`;
+}
+
+/**
+ * A character's card: its XP, points and board, its reset, and its latest requests. `waiting` says the game still
+ * has to apply or save one of them, and the page's script fetches the card again until it hasn't.
+ */
+export function paragonCard(c: OwnParagonCharacter, data: ParagonData, requests: WebRequest[], marks: number,
+  nowSeconds: number, waiting: boolean) {
+  const level = paragonLevel(data, c.level, c.xp);
+  const spent = c.ranks.reduce((sum, points) => sum + points, 0);
+  const free = Math.max(0, level - spent);
+  const into = c.xp - paragonTotal(data, level);
+  const need = paragonNeed(data, level + 1);
+  const percent = Math.floor(into * 100 / need);
+  const perPath = data.nodes.length / data.paths.length;
+  const cost = resetCost(c, nowSeconds);
+  const shown = requests.slice(0, REQUESTS_SHOWN);
+  return html`<section class="pchar" id="c${c.charId}" data-char="${c.charId}" data-name="${c.name}"
+    data-online="${c.online ? 1 : 0}" data-level="${level}" data-free="${free}" data-waiting="${waiting ? 1 : 0}">
+    <div class="pchar-head">
+      <h2>${classIcon(c.classId)}${c.name}</h2>
+      <span class="facts">${jobName(c.classId)}, Paragon level ${level} of ${data.cap}${powerText(c.power)}${
+        c.online ? html`, online <span class="online-dot" aria-hidden="true"></span>` : ""}</span>
+      ${c.rested > 0 ? html`<span class="pill">Rested XP: ${count(c.rested)}</span>` : ""}
+    </div>
+    ${level < data.cap
+      ? html`<div class="bar" role="img" aria-label="${percent}% of the way to level ${level + 1}">
+          <span style="width: ${Math.min(100, percent)}%"></span></div>
+        <p class="muted" style="margin: 0;">Paragon XP toward level ${level + 1}: ${count(into)} of ${count(need)}
+          (${percent}%).${c.rested > 0
+            ? ` Rested: the next ${count(c.rested)} Paragon XP from kills counts double.` : ""}</p>`
+      : html`<p class="muted">At the level cap. Paragon XP keeps banking for when the cap rises: ${count(into)} so
+          far.</p>`}
+    <div class="points-row">
+      <p><strong class="free">${free}</strong> <span class="free-word">${free === 1 ? "point" : "points"}</span> to
+        spend, <span class="spent">${spent}</span> of ${level} spent.</p>
+      ${spent
+        ? html`<details class="reset">
+            <summary>Reset Points</summary>
+            <div class="pop">
+              <p>${cost
+                ? `Resetting gives back every point for ${cost} Marks. You have ${count(marks)}.`
+                : `Resetting gives back every point. It's free ${FREE_RESETS - c.resets} more
+                  ${FREE_RESETS - c.resets === 1 ? "time" : "times"}, then it costs Marks.`}</p>
+              <form class="reset" method="post" action="/paragon/${c.charId}/reset">
+                <input type="hidden" name="cost" value="${cost}">
+                <button type="submit"${cost > marks ? raw(" disabled") : ""}>Reset ${c.name}'s points</button>
+              </form>
+            </div>
+          </details>`
+        : ""}
+    </div>
+    <div class="paths">${data.paths.map((path, p) => {
+      const inPath = c.ranks.slice(perPath * p, perPath * (p + 1)).reduce((sum, points) => sum + (points ?? 0), 0);
+      // Each path's header takes its color and its icon in static/paragon from its name.
+      return html`<div class="path ${path.toLowerCase()}">
+        <h3><img src="/static/paragon/${path.toLowerCase()}.png" alt="">${path}
+          <small class="path-points">(${inPath} ${inPath === 1 ? "point" : "points"})</small></h3>
+        ${Array.from({ length: perPath }, (_, i) => paragonNode(c, data, perPath * p + i, free))}
+      </div>`;
+    })}</div>
+    ${shown.length
+      ? html`<details class="log">
+          <summary>Recent changes</summary>
+          <ul class="requests">${shown.map((r) => requestLine(r, c.online, c.name))}</ul>
+        </details>`
+      : ""}
+  </section>`;
+}
+
+/** The Paragon page's header band: its title over the mockup's art. */
+export const PARAGON_HEAD = html`<div class="page-head paragon">
+  <img class="art-left" src="/static/paragon/head-left.jpg" alt="">
+  <img class="art-right" src="/static/paragon/head-right.jpg" alt="">
+  <div class="inner">
+    <h1>Paragon Board</h1>
+    <p>Advance beyond level 99. Earn Paragon XP, unlock gradual bonuses and strengthen all of your characters.</p>
+  </div>
+</div>`;
+
+/**
+ * The account's characters at Paragon, each with its board. `requests` holds the account's latest requests,
+ * `waiting` the characters whose cards the page keeps fetching, and `error` explains a request the site refused.
+ */
+export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData, requests: WebRequest[],
+  marks: number, nowSeconds: number, waiting: Set<number>, error: string | null = null) {
+  return html`<style>${raw(STYLE)}</style>
+  <div class="paragon paragon-layout">
+    <nav class="side-nav" aria-label="Paragon">
+      <a class="here" href="#top">Paragon Board</a>
+      ${characters.map((c) => html`<a href="#c${c.charId}">${classIcon(c.classId)}${c.name}</a>`)}
+      <a href="#how">How It Works</a>
+      <div class="side-art" aria-hidden="true"><img src="/static/paragon/side.jpg" alt=""></div>
+    </nav>
+    <div class="paragon-main" id="top">
+      <section class="intro" id="how">
+        <h2><img src="/static/paragon/emblem.png" alt="" width="51" height="26">Your Paragon</h2>
+        <img class="chibis" src="/static/paragon/chibis.jpg" alt="">
+        <p>${REACHING_PARAGON} From then on base EXP banks as Paragon XP, and each Paragon level gives a point to spend
+          on the Paragon board's five paths. Spend points here or with @paragon in the game. Rested XP on this page is
+          from each character's last login.</p>
+        <img class="crystal" src="/static/paragon/crystal.jpg" alt="">
+      </section>
+      ${error ? html`<p class="error">${error}</p>` : ""}
+      ${characters.length
+        ? characters.map((c) => paragonCard(c, data, requests.filter((r) => r.charId === c.charId), marks,
+          nowSeconds, waiting.has(c.charId)))
+        : html`<p class="muted">None of your characters has reached Paragon yet.</p>`}
+    </div>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script>${raw(SCRIPT)}</script>`;
+}
