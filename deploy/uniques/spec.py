@@ -3552,10 +3552,35 @@ uniquecast "PR_KYRIE", 10, getcharid(3);''', exclusive=True),
 	break;
 @satchel = gettimetick(0) + 3000;
 uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
+    # The Last Caravan (npc/custom/ventures.txt): Ashur the Sunbrand drops the boots, the mantle and the charm.
+    Unique(61489, "Caravaneer's Boots", 2405, 52, [], 'Worn thin by a thousand miles of sand, and still walking.', [
+        ('AGI +2, FLEE +8', 'bonus bAgi,2; bonus bFlee,8;'),
+        ('Movement speed +10%', 'bonus bSpeedRate,10;'),
+        ('Weight limit +500', 'bonus bAddMaxWeight,5000;'),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Kills have a 15% chance to catch a tailwind for 5 seconds: movement speed +25% and FLEE +15', None),
+    ], [(4, 9, 18), (22, 22, 44), (1, 550, 1100)],
+        kill='if (rand(100) < 15)\n\tbonus_script "{ bonus bSpeedRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;',
+        exclusive=True),
+    Unique(61490, 'Sunbrand Mantle', 2505, 52, [], "Ashur's colors. The sun is stitched in, and it still burns.", [
+        ('Max HP +5%, MDEF +3', 'bonus bMaxHPrate,5; bonus bMdef,3;'),
+        ('Damage taken from Fire attacks -15%', 'bonus2 bSubEle,Ele_Fire,15;'),
+        ('Damage taken from Demi-Human monsters -10%', 'bonus2 bSubRace,RC_DemiHuman,10;'),
+        ('When hit, 8% chance to flare like the sun, casting Fire Ball Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,80;'),
+    ], [(1, 550, 1100), (21, 8, 12), (22, 22, 44)], exclusive=True),
+    Unique(61491, 'Camel-Bell Charm', 2605, 52, [], 'It rang at every oasis. Now it rings whenever trouble comes.', [
+        ('VIT +2, Max HP +8%', 'bonus bVit,2; bonus bMaxHPrate,8;'),
+        ('Weight limit +800', 'bonus bAddMaxWeight,8000;'),
+        ('HP recovered from healing items +15%', 'bonus bAddItemHealRate,15;'),
+        ('All stats +2', 'bonus bAllStats,2;'),
+        ('When hit, 8% chance to ring the bell, casting Quagmire Lv 5 where the attacker stands',
+         'bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;'),
+    ], [(5, 9, 18), (1, 550, 1100), (11, 40, 80)], exclusive=True),
     # The Ventures' chase uniques, which only an Empowered run's boss leaves behind (F_VenChase in
     # npc/custom/ventures.txt): the Poring King's crown, the Mine Tyrant's pick, the Memory Eater's veil, the Shadow's
-    # heart and the Champion's Laurel. Every Labyrinth, Hoard and Tournament run is at a tier, so their bosses can
-    # leave theirs in any run.
+    # heart, the Champion's Laurel and Ashur's spear. Every Labyrinth, Hoard and Tournament run is at a tier, so their
+    # bosses can leave theirs in any run.
     Unique(61470, "Poring King's Crown", 2235, 99, [], 'Heavy with jewels, and sticky with everything he ever ate.', [
         ('VIT +4, Max HP +10%', 'bonus bVit,4; bonus bMaxHPrate,10;'),
         ('HP recovered from healing items +30%', 'bonus bAddItemHealRate,30;'),
@@ -3602,6 +3627,16 @@ uniquecastpos "AM_DEMONSTRATION", 5, @skillx, @skilly;''', exclusive=True),
          'bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;'),
     ], [(9, 12, 24), (13, 11, 22), (14, 11, 22)],
         kill='callfunc "F_UniqueCharge", 61488, 10, 20, "Crowd";', exclusive=True),
+    Unique(61492, "Ashur's Sunbrand", 1410, 99, [],
+           'It was forged to close the desert road, and it still burns like a torch.', [
+        ('STR +4, ATK +20', 'bonus bStr,4; bonus bBaseAtk,20;'),
+        ('Fire property attacks', 'bonus bAtkEle,Ele_Fire;'),
+        ('Damage against Demi-Human and Earth monsters +12%',
+         'bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;'),
+        ('Attacks have an 8% chance to cast Brandish Spear Lv 10', 'bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;'),
+        ('Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times', 'bonus bAtkRate,2*@charge61492;'),
+    ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='callfunc "F_UniqueCharge", 61492, 10, 20, "Brand";', exclusive=True, stats={'Attack': 220}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

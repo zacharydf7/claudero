@@ -547,6 +547,18 @@ to the next, so a new player always knows where to go and never has to look up a
   the Masked Challenger in the north stands, who fights with every class's signature in turn and adds a quarter to
   the purse's zeny, and its five stars give the title Grand Champion, the Masked Challenger's statue and the Costume
   Emperor's Laurel Crown.
+  The sixth is the Last Caravan (npc/custom/ventures.txt), opened by Merchant Zafir in the Act 2 camp once the
+  account has reached the Mirage Oasis, on a copy of a Sograt Desert field for levels 45 to 52. The party
+  escorts a pack camel with five crates to the oasis in three legs: the camel walks only while a player is near it
+  and no monster is, and ambushes spring at set places along the road. Beaten to its knees, the camel loses a crate
+  (never the last) and gets back up at half HP. Between the legs a sandstorm blinds and wears down anyone more than
+  six cells from the camel while Dust Wraiths ride in, and at the raiders' camp four wagons send raiders until they're
+  smashed. At the oasis Ashur the Sunbrand sends zealots for the camel at 75%, 50% and 25% of his HP, each burning
+  away a fifth of its HP if it reaches it. The chest adds Act 2 materials, Shard Dust and gear for each crate
+  delivered. Ashur drops the Caravaneer's Boots, the Sunbrand Mantle and the Camel-Bell Charm, and Empowered (the
+  camel with two-thirds of its HP, a Raider Captain in every ambush) sometimes leaves Ashur's Sunbrand. Its secret is
+  the wreck east of the road, whose strongbox adds a sixth crate, and its five stars give the title Dunewarden,
+  Ashur's statue and the Costume Hat of the Sun God.
   The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
   account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside

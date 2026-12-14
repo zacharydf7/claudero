@@ -583,7 +583,7 @@ adding the next Venture is mostly data.
 ### Phase C: the rest of the act Ventures
 
 - **The Last Caravan** first, the Escort Venture (Act 2, levels 45 to 52, about 15 minutes).
-  - **How it plays.** Merchant Hadi stands beside the Caravan Master in Dunewatch and sends players out once the
+  - **How it plays.** Merchant Zafir stands beside the Caravan Master in Dunewatch and sends players out once the
     account has reached the Mirage Oasis. The map is a copy of the Sograt Desert's long field (moc_fild12): a road
     from the south gate across open sand and through two ridges to an oasis at the north end. Caravan Master Odile
     leads the last caravan that dares the crossing, a pack camel carrying five crates, and walks beside it. A run is
@@ -615,8 +615,8 @@ adding the next Venture is mostly data.
     strongbox adds a sixth crate to the cargo); every crate delivered; a full Empowered clear; and the challenge, the
     camel never below half HP. All five give the title Dunewarden, Ashur's statue in the Guild Hall and a desert
     costume at the Hatter.
-  - **Builds.** The first: the map, the run (Escort, the sandstorm, the camp and Ashur), the chest and the uniques.
-    The second: the stars, the secret and mastery.
+  - **Builds.** One (live 2026-12-14): the map, the run (Escort, the sandstorm, the camp and Ashur), the chest, the
+    uniques, the stars, the secret and mastery.
 - **The Sunken Temple** and **the Fallen Monastery** next, each built with its act's pass where possible.
 - **The Living Laboratory.**
 

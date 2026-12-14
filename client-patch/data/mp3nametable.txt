@@ -1873,4 +1873,5 @@ lab_f2.rsw#bgm\\105.mp3#
 lab_f3.rsw#bgm\\44.mp3#
 dra_hoard.rsw#bgm\\130.mp3#
 tou_ring.rsw#bgm\\103.mp3#
+a2_caravan.rsw#bgm\\37.mp3#
 // --- End of custom maps ---

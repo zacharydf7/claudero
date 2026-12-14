@@ -234,6 +234,54 @@
     "Win the final at Tier 5.",
     "Win all five bouts with at least a minute left in each."
    ]
+  },
+  {
+   "id": 6,
+   "name": "The Last Caravan",
+   "npc": "Merchant Zafir",
+   "map": "a2_camp",
+   "x": 359,
+   "y": 212,
+   "place": "Dunewatch",
+   "act": 2,
+   "levels": [
+    45,
+    52
+   ],
+   "waypoint": {
+    "var": "#A2Waypoints",
+    "bit": 7,
+    "name": "the Mirage Oasis"
+   },
+   "power": 970,
+   "length": "About 15 minutes",
+   "knownFor": "Act 2 leveling, a share of the cargo for every crate delivered, and Ashur's uniques",
+   "style": "Guarding a moving target",
+   "uniques": [
+    {
+     "id": 61489,
+     "name": "Caravaneer's Boots"
+    },
+    {
+     "id": 61490,
+     "name": "Sunbrand Mantle"
+    },
+    {
+     "id": 61491,
+     "name": "Camel-Bell Charm"
+    }
+   ],
+   "chase": {
+    "id": 61492,
+    "name": "Ashur's Sunbrand"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Caravan's secret.",
+    "Deliver every crate to the oasis.",
+    "Clear it Empowered, all the way through.",
+    "Beat Ashur without the camel ever dropping below half its strength."
+   ]
   }
  ]
 }

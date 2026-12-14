@@ -229,3 +229,11 @@ Body:
       Map: tou_ring
       X: 96
       Y: 48
+  - Id: 135
+    Name: The Last Caravan
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a2_caravan
+      X: 215
+      Y: 47

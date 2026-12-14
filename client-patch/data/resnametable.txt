@@ -3958,4 +3958,8 @@ tou_ring.rsw#1@ge_st.rsw#
 tou_ring.gat#1@ge_st.gat#
 tou_ring.gnd#1@ge_st.gnd#
 유저인터페이스\map\tou_ring.bmp#유저인터페이스\map\1@ge_st.bmp#
+a2_caravan.rsw#moc_fild12.rsw#
+a2_caravan.gat#moc_fild12.gat#
+a2_caravan.gnd#moc_fild12.gnd#
+유저인터페이스\map\a2_caravan.bmp#유저인터페이스\map\moc_fild12.bmp#
 // --- End of custom maps ---

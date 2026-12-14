@@ -1726,4 +1726,5 @@ lab_f2.rsw#The Labyrinth F2#
 lab_f3.rsw#The Labyrinth F3#
 dra_hoard.rsw#The Dragon's Hoard#
 tou_ring.rsw#The Tournament of Champions#
+a2_caravan.rsw#The Caravan Road#
 // --- End of custom maps ---

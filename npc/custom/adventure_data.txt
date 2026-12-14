@@ -7,7 +7,7 @@
 	end;
 
 OnInit:
-	$@AdvCount = 5;
+	$@AdvCount = 6;
 	// The Poring King's Feast
 	$@AdvName$[1] = "The Poring King's Feast";
 	$@AdvNpc$[1] = "Farmer Hetty";
@@ -93,5 +93,22 @@ OnInit:
 	$@AdvStyle$[5] = "Single targets";
 	$@AdvUniques$[5] = "Caddoc's Pennant, Ysolde's Aegis, Orrin's Stormglass, Farshot's Quiver, Vesper's Shroud, Agathe's Rosary, Kai's Wraps, Sabine's Satchel";
 	$@AdvChase$[5] = "Champion's Laurel";
+	// The Last Caravan
+	$@AdvName$[6] = "The Last Caravan";
+	$@AdvNpc$[6] = "Merchant Zafir";
+	$@AdvMap$[6] = "a2_camp";
+	$@AdvX[6] = 359;
+	$@AdvY[6] = 212;
+	$@AdvPlace$[6] = "Dunewatch";
+	$@AdvLow[6] = 45;
+	$@AdvHigh[6] = 52;
+	$@AdvWayVar$[6] = "#A2Waypoints";
+	$@AdvWayBit[6] = 7;
+	$@AdvWayName$[6] = "the Mirage Oasis";
+	$@AdvLength$[6] = "About 15 minutes";
+	$@AdvKnown$[6] = "Act 2 leveling, a share of the cargo for every crate delivered, and Ashur's uniques";
+	$@AdvStyle$[6] = "Guarding a moving target";
+	$@AdvUniques$[6] = "Caravaneer's Boots, Sunbrand Mantle, Camel-Bell Charm";
+	$@AdvChase$[6] = "Ashur's Sunbrand";
 	end;
 }

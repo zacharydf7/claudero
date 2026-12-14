@@ -243,6 +243,78 @@ function	script	F_VenSetup	{
 		'Payout$ = "F_TourPayout";
 		'StarTier = 5;
 		break;
+	case 6:
+		// The Last Caravan (Act 2, levels 45 to 52): Caravan Master Odile's pack camel carries the season's last
+		// caravan up the Sograt Desert to the oasis, while the Sun King's cult and the desert raiders try to take it.
+		// Six stages: three legs of the road (F_CarRoad), the sandstorm (F_CarStorm), the raiders' camp (F_CarCamp)
+		// and Ashur the Sunbrand at the oasis (F_CarAshur).
+		'Map$ = "a2_caravan";
+		'Name$ = "the Last Caravan";
+		'Tier = 2;
+		'Daily$ = "V6Caravan";
+		'ExitMap$ = "a2_camp";
+		'ExitX = 358;
+		'ExitY = 210;
+		'Home$ = "Dunewatch";
+		'GuideShort$ = "Odile";
+		'Chest$ = "Cargo Chest#206";
+		'Camel$ = "Pack Camel#206";
+		setarray 'Stages$, "F_CarRoad", "F_CarStorm", "F_CarRoad", "F_CarCamp", "F_CarRoad", "F_CarAshur";
+		setarray 'Scene$, "", "F_CarStormComes", "", "F_CarCampAhead", "", "F_CarAshurWaits";
+		setarray 'Goal$, "Guard the camel up the road!", "Stay close to the camel until the sandstorm passes!",
+			"Guard the camel through the ridge!", "Smash the raiders' four wagons!", "Guard the camel to the oasis!",
+			"Defeat Ashur the Sunbrand!";
+		setarray 'Brief$,
+			"Zafir sent you? Good. This is the last caravan of the season, and the Sun King's cult wants it badly: " +
+			"five crates on one camel, bound for the oasis in the north. She only walks with a guard close by, and " +
+			"she stops whenever anything hostile is near. Anything that gets next to her hurts her, and if she goes " +
+			"down, a crate breaks open in the sand. Keep them off her.",
+			"Stay close to the camel: out in the open, the sand will flay you and blind you. And watch the wind: " +
+			"things ride in on it. Keep them away from her.",
+			"The road goes north through the ridge. It's a perfect spot for an ambush, so stay sharp.",
+			"The raiders' camp is right across the road. Those wagons are from the caravans they took before ours, " +
+			"and raiders keep pouring out of them. Smash all four and we can get through. She'll wait here.",
+			"Nearly there. The oasis is just past the lake. Keep her moving.",
+			"Ashur the Sunbrand, the Sun King's champion. He'll send his zealots running at the camel: cut them " +
+			"down before they reach her, or each one burns away a fifth of her strength.";
+		// The road: its waypoints, ten cells or so apart ('RoadX, 'RoadY), the last one of each leg ('RoadEnd), and
+		// the waypoints where an ambush waits ('AmbushAt), each springing from two spots beside the road ('AmbushX,
+		// 'AmbushY, two by two).
+		setarray 'RoadX, 215, 214, 214, 212, 202, 198, 198, 197, 197, 197, 197, 197, 197, 193, 193, 183, 174, 166,
+			157, 157, 158, 160, 170, 180, 190, 200, 210, 220, 230, 240, 245, 245, 247, 249, 257, 252, 242, 242, 233,
+			227, 217;
+		setarray 'RoadY, 42, 52, 62, 72, 82, 92, 102, 112, 122, 132, 142, 152, 162, 172, 182, 192, 202, 212, 222,
+			232, 242, 252, 256, 256, 261, 261, 260, 260, 260, 259, 269, 279, 289, 299, 308, 318, 328, 338, 348, 358,
+			367;
+		setarray 'RoadEnd, 9, 29, 40;
+		setarray 'AmbushAt, 3, 7, 13, 18, 24, 34, 38;
+		setarray 'AmbushX, 203, 221, 187, 207, 183, 203, 148, 166, 188, 192, 253, 267, 245, 222;
+		setarray 'AmbushY, 67, 77, 112, 112, 170, 174, 218, 226, 271, 251, 315, 306, 345, 353;
+		setarray 'AmbushMob, 31463, 31464, 31465;	// Sun Cultist, Dune Raider and Raider Archer
+		'CaptainId = 31470;	// Raider Captain, with each ambush in an Empowered run
+		'StormId = 31466;	// Dust Wraith
+		// The raiders' camp, across the road past the ridge
+		'NestMob = 31467;	// Raider Wagon
+		'NestNoun$ = "wagon";
+		setarray 'NestX, 257, 265, 277, 272;
+		setarray 'NestY, 278, 291, 301, 312;
+		setarray 'HatchMob, 31464, 31465;
+		// Ashur, at the oasis
+		'BossId = 31468;	// Ashur the Sunbrand
+		'BossX = 198;
+		'BossY = 368;
+		'ZealotId = 31469;	// Sun Zealot
+		'Done$ = "We made it! Take your share of the cargo from the chest. It'll send you back to Dunewatch.";
+		'ChestText$ = "Coins, shard dust and a few finds, with your share of the cargo.";
+		'RewardExp = 75000;
+		'RewardJobExp = 52000;
+		'RewardZeny = 15000;
+		'RewardPotion = 60011;	// Medium Health Potion
+		'FirstGift = 9010;	// Baby Desert Wolf Egg
+		setarray 'Uniques, 61489, 61490, 61491;
+		'Chase = 61492;	// Ashur's Sunbrand
+		'Payout$ = "F_CarPayout";
+		break;
 	}
 	setarray 'ObjPool$, 'Stages$[0];
 	return;
@@ -389,7 +461,8 @@ function	script	F_VenRecord	{
 
 // F_VenTitle <venture>: the title that all five of a Venture's stars give.
 function	script	F_VenTitle	{
-	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker", "Hoardbreaker", "Grand Champion";
+	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker", "Hoardbreaker", "Grand Champion",
+		"Dunewarden";
 	return .@title$[getarg(0)];
 }
 
@@ -418,6 +491,10 @@ function	script	F_VenStarText	{
 		setarray .@text$[1], "Find the Tournament's secret.", "Beat each of the eight champions in a final, over " +
 			"as many runs as it takes.", "Win the final at Tier 5.", "Win all five bouts with at least a minute left " +
 			"in each.";
+		break;
+	case 6:
+		setarray .@text$[1], "Find the Caravan's secret.", "Deliver every crate to the oasis.";
+		.@text$[4] = "Beat Ashur without the camel ever dropping below half its strength.";
 		break;
 	}
 	// A Venture that doesn't say otherwise: the fourth star is a full Empowered clear.
@@ -2064,3 +2141,446 @@ guild_hall,247,51,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 
 tou_ring,90,48,6	duplicate(DeepGuide)	Announcer Liesl#205	4_F_TELEPORTER
 tou_ring,90,46,6	duplicate(DeepChest)	Purse Chest#205	4_TREASURE_BOX
+
+//===== The Last Caravan =====================================
+
+// The caravan: Odile's pack camel ('Camel$), with its HP ('CarHP of 'CarMax, more for a party and a third less in an
+// Empowered run) and its crates ('Crates: five, and a sixth once the wreck's strongbox is found). On each leg of the
+// road it walks from waypoint to waypoint ('CarWay, the next one) to the leg's last ('LegEnd), but only with a guard
+// within ten cells and nothing hostile within six (F_CarMove). Every tick, each monster within two cells of it wears
+// it down (F_CarTick); at 0 HP it kneels for five ticks ('Kneel) and loses a crate ('Lost), unless it's down to its
+// last. Odile walks a step behind it. Its stars: every crate delivered ('StarBonus) and the camel never below half HP
+// (the challenge, lost once it's 'Bruised).
+
+// F_CarMove: walks the camel on toward its next waypoint, or stops it when it can't go on. Reaching a waypoint springs
+// the ambush waiting there (F_CarAmbush). A walk that reaches its waypoint calls this from the camel (OnWalked), and
+// the guide's tick calls it too, to start or stop the camel, and to send it again if something stopped it on the way
+// ('CarAtX, 'CarAtY: where it stood at the last call).
+function	script	F_CarMove	{
+	if ('State != 1 || 'ObjFunc$ != "F_CarRoad")
+		return;
+	.@map$ = instance_mapname('Map$);
+	.@camel$ = instance_npcname('Camel$);
+	.@gid = getnpcid(0, .@camel$);
+	getmapxy(.@m$, .@x, .@y, BL_NPC, .@camel$);
+	if ('CarWay <= 'LegEnd && distance(.@x, .@y, 'RoadX['CarWay], 'RoadY['CarWay]) <= 1) {
+		.@ambush = inarray('AmbushAt, 'CarWay);
+		'CarWay++;
+		'CarMoving = 0;
+		if (.@ambush >= 0)
+			callfunc "F_CarAmbush", .@ambush;
+	}
+	.@guards = getareaunits(BL_PC, .@map$, .@x - 10, .@y - 10, .@x + 10, .@y + 10);
+	.@foes = getareaunits(BL_MOB, .@map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6);
+	if ('Kneel || 'CarWay > 'LegEnd || !.@guards || .@foes) {
+		if ('CarMoving)
+			unitstopwalk .@gid, USW_FORCE_STOP;
+		'CarMoving = 0;
+		return;
+	}
+	if ('CarMoving && (.@x != 'CarAtX || .@y != 'CarAtY)) {
+		'CarAtX = .@x;
+		'CarAtY = .@y;
+		return;
+	}
+	'CarAtX = .@x;
+	'CarAtY = .@y;
+	unitstopwalk .@gid, USW_FORCE_STOP;
+	unitwalk .@gid, 'RoadX['CarWay], 'RoadY['CarWay], .@camel$ + "::OnWalked";
+	'CarMoving = 1;
+	return;
+}
+
+// F_CarAmbush <ambush>: Sun Cultists, Dune Raiders and Raider Archers ('AmbushMob) spring up at both of the ambush's
+// spots and rush the camel: two from each for one player, more for a party, and a Raider Captain ('CaptainId) with
+// them in an Empowered run.
+function	script	F_CarAmbush	{
+	.@map$ = instance_mapname('Map$);
+	getmapxy(.@m$, .@cx, .@cy, BL_NPC, instance_npcname('Camel$));
+	instance_announce 0, 'GuideShort$ + ": Ambush! Keep them off the camel!", bc_map, "0xFF6666";
+	for (.@s = 0; .@s < 2; .@s++) {
+		.@x = 'AmbushX[getarg(0) * 2 + .@s];
+		.@y = 'AmbushY[getarg(0) * 2 + .@s];
+		.@n = 2 * 'Mult / 10 + ('WayTier && !.@s);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@mob = 'AmbushMob[rand(getarraysize('AmbushMob))];
+			if ('WayTier && !.@s && !.@i)
+				.@mob = 'CaptainId;
+			areamonster .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", .@mob, 1, 'Guide$ + "::OnRunMobDead";
+			callfunc "F_VenSpawned", 1;
+			unitwalk $@mobid[0], .@cx, .@cy;
+		}
+	}
+	return;
+}
+
+// F_CarTick: the caravan's share of every tick, in each of the Caravan's stages. Odile walks to where the camel stood
+// at the last tick, and the monsters beside the camel wear it down (F_CarHurt). A kneeling camel takes no harm, and
+// gets back up at half HP.
+function	script	F_CarTick	{
+	.@map$ = instance_mapname('Map$);
+	.@camel$ = instance_npcname('Camel$);
+	getmapxy(.@m$, .@x, .@y, BL_NPC, .@camel$);
+	getmapxy(.@m$, .@gx, .@gy, BL_NPC, 'Guide$);
+	if ('CarLastX && distance(.@gx, .@gy, .@x, .@y) > 3) {
+		.@gid = getnpcid(0, 'Guide$);
+		unitstopwalk .@gid, USW_FORCE_STOP;
+		unitwalk .@gid, 'CarLastX, 'CarLastY;
+	}
+	'CarLastX = .@x;
+	'CarLastY = .@y;
+	'CarTicks++;
+	if ('CarTicks % 3 == 0)
+		viewpointmap .@map$, 1, .@x, .@y, 49, 0x00FF00;
+	if ('Kneel) {
+		'Kneel--;
+		if ('Kneel)
+			return;
+		'CarHP = 'CarMax / 2;
+		npctalk "*Grunt*", .@camel$;
+		instance_announce 0, 'GuideShort$ + ": Up you get! She's back on her feet.", bc_map, "0x66CCFF";
+		return;
+	}
+	'CarHP -= getareaunits(BL_MOB, .@map$, .@x - 2, .@y - 2, .@x + 2, .@y + 2) * 40;
+	callfunc "F_CarHurt";
+	return;
+}
+
+// F_CarHurt: after the camel takes harm. Below half HP the Caravan's challenge is lost ('Bruised), and at 0 the camel
+// kneels and loses a crate, unless it's down to its last.
+function	script	F_CarHurt	{
+	if ('CarHP * 2 < 'CarMax && !'Bruised) {
+		'Bruised = 1;
+		instance_announce 0, 'GuideShort$ + ": She's hurt! Keep them off her!", bc_map, "0xFF6666";
+	}
+	if ('CarHP > 0)
+		return;
+	'CarHP = 0;
+	'Kneel = 5;
+	if ('CarMoving)
+		unitstopwalk getnpcid(0, instance_npcname('Camel$)), USW_FORCE_STOP;
+	'CarMoving = 0;
+	if ('Crates > 1) {
+		'Crates--;
+		'Lost++;
+		instance_announce 0, "The camel stumbles, and a crate breaks open in the sand! " + 'Crates + " left.", bc_map,
+			"0xFF6666";
+	} else
+		instance_announce 0, "The camel goes down! It'll be a moment before she can get up.", bc_map, "0xFF6666";
+	return;
+}
+
+// F_CarMark: marks the camel on the mini-map.
+function	script	F_CarMark	{
+	getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Camel$));
+	viewpointmap instance_mapname('Map$), 1, .@x, .@y, 49, 0x00FF00;
+	return;
+}
+
+// Escort: a leg of the road, done when the camel walks past its last waypoint. The first leg readies the caravan.
+function	script	F_CarRoad	{
+	.@do$ = getarg(0);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		'Leg++;
+		'LegEnd = 'RoadEnd['Leg - 1];
+		if ('Leg == 1) {
+			'CarMax = 4000 * 'BossMult * ('WayTier ? 2 : 3) / 30;
+			'CarHP = 'CarMax;
+			'Crates = 5;
+			'CarWay = 1;
+		}
+		callfunc "F_CarMove";
+	} else if (.@do$ == "mark") {
+		callfunc "F_CarMark";
+		viewpointmap instance_mapname('Map$), 1, 'RoadX['LegEnd], 'RoadY['LegEnd], 48, 0xFFFF00;
+	} else if (.@do$ == "tick") {
+		callfunc "F_CarTick";
+		if ('CarWay > 'LegEnd) {
+			getmapxy(.@m$, .@x, .@y, BL_NPC, instance_npcname('Camel$));
+			callfunc "F_DeepClear", .@x, .@y;
+			return 0;
+		}
+		callfunc "F_CarMove";
+	}
+	return 0;
+}
+
+// The sandstorm: 45 ticks (90 seconds) with the caravan halted. Every tick, everyone more than six cells from the
+// camel loses 3% of their Max HP and is blinded, and every five ticks Dust Wraiths ('StormId) ride in on the wind and
+// rush the camel: two for one player, more for a party.
+function	script	F_CarStorm	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	.@camel$ = instance_npcname('Camel$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start")
+		'StormLeft = 45;
+	else if (.@do$ == "mark")
+		callfunc "F_CarMark";
+	else if (.@do$ == "tick") {
+		callfunc "F_CarTick";
+		getmapxy(.@m$, .@x, .@y, BL_NPC, .@camel$);
+		specialeffect EF_SANDWIND, AREA, .@camel$;
+		.@n = getmapunits(BL_PC, .@map$, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy(.@m$, .@px, .@py, BL_PC, .@gid[.@i]);
+			if (distance(.@px, .@py, .@x, .@y) <= 6)
+				continue;
+			attachrid .@gid[.@i];
+			if (Hp) {
+				percentheal -3, 0;
+				sc_start SC_BLIND, 4000, 0;
+				specialeffect2 EF_SANDWIND;
+			}
+			detachrid;
+		}
+		'StormLeft--;
+		if ('StormLeft <= 0) {
+			instance_announce 0, "The sandstorm blows itself out.", bc_map, "0x00FF00";
+			callfunc "F_DeepClear", .@x, .@y;
+			return 0;
+		}
+		if ('StormLeft % 15 == 0)
+			instance_announce 0, "The storm rages on: " + 'StormLeft * 2 + " seconds to go.", bc_map, "0xFFFF00";
+		if ('StormLeft % 5)
+			return 0;
+		setarray .@dx, 12, 8, 0, -8, -12, -8, 0, 8;
+		setarray .@dy, 0, 8, 12, 8, 0, -8, -12, -8;
+		for (.@i = 0; .@i < 2 * 'Mult / 10; .@i++) {
+			.@d = rand(8);
+			areamonster .@map$, .@x + .@dx[.@d] - 2, .@y + .@dy[.@d] - 2, .@x + .@dx[.@d] + 2, .@y + .@dy[.@d] + 2,
+				"--ja--", 'StormId, 1, 'Guide$ + "::OnRunMobDead";
+			callfunc "F_VenSpawned", 1;
+			unitwalk $@mobid[0], .@x, .@y;
+		}
+	}
+	return 0;
+}
+
+// The raiders' camp: the Nests objective (F_VenNests) with the raiders' wagons, while the caravan waits at the camp's
+// edge and still takes its ticks.
+function	script	F_CarCamp	{
+	if (getarg(0) == "tick")
+		callfunc "F_CarTick";
+	else if (getarg(0) == "mark")
+		callfunc "F_CarMark";
+	return callfunc("F_VenNests", getarg(0));
+}
+
+// Ashur the Sunbrand ('BossId at 'BossX, 'BossY), at the oasis: his HP grows with the party ('BossMult), and at 75%,
+// 50% and 25% of it he sends zealots ('ZealotId) running at the camel, three, four and then five for one player (more
+// for a party). They don't fight: each one that reaches the camel burns away a fifth of its Max HP. 'Zeal holds the
+// live zealots' IDs. Beating him with every crate still aboard is the Caravan's optional objective ('StarBonus), and
+// with the camel never below half HP its challenge ('StarChallenge).
+function	script	F_CarAshur	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	.@camel$ = instance_npcname('Camel$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		monster .@map$, 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead";
+		'Boss = $@mobid[0];
+		callfunc "F_VenSpawned", 1;
+		getunitdata 'Boss, .@b;
+		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
+		setunitdata 'Boss, UMOB_MAXHP, .@hp;
+		setunitdata 'Boss, UMOB_HP, .@hp;
+	} else if (.@do$ == "mark") {
+		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
+		callfunc "F_CarMark";
+	} else if (.@do$ == "dead") {
+		// A kill event can run late (the killer had a dialog open), after its own stage: only Ashur's death counts.
+		if (callfunc("F_VenAlive", 'Boss))
+			return 0;
+		'StarBonus = !'Lost;
+		'StarChallenge = !'Bruised;
+		.@x = 'BossX;
+		.@y = 'BossY;
+		if (playerattached())
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+		callfunc "F_VenChase", .@x, .@y;
+		callfunc "F_DeepClear", .@x, .@y;
+	} else if (.@do$ == "tick") {
+		callfunc "F_CarTick";
+		if (!unitexists('Boss))
+			return 0;
+		getunitdata 'Boss, .@b;
+		getmapxy(.@m$, .@cx, .@cy, BL_NPC, .@camel$);
+		if ('Calls < 3 && .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP] <= 75 - 25 * 'Calls) {
+			'Calls++;
+			unittalk 'Boss, getmonsterinfo('BossId, MOB_NAME) + " : For the Sun King! Burn it all!";
+			instance_announce 0, 'GuideShort$ + ": Zealots! Cut them down before they reach her!", bc_map,
+				"0xFF6666";
+			// Empowered, they'd pay a Waystone's EXP top-up (F_WayKill) at the tier's level: a quiet label stops it.
+			.@quiet$ = 'WayTier ? 'Guide$ + "::OnNoReward" : "";
+			.@n = getarraysize('Zeal);
+			for (.@i = 0; .@i < (2 + 'Calls) * 'Mult / 10; .@i++) {
+				areamonster .@map$, .@b[UMOB_X] - 4, .@b[UMOB_Y] - 4, .@b[UMOB_X] + 4, .@b[UMOB_Y] + 4, "--ja--",
+					'ZealotId, 1, .@quiet$;
+				setunitdata $@mobid[0], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+				if ('WayTier) {
+					callfunc "F_WayScale", 1;
+					setunitdata $@mobid[0], UMOB_KILLEVENT, 0;	// with .@quiet$, no kill rewards
+				}
+				'Zeal[.@n] = $@mobid[0];
+				.@n++;
+			}
+		}
+		// The zealots run for the camel, and each one that reaches it goes up in flames.
+		.@n = 0;
+		for (.@i = 0; .@i < getarraysize('Zeal); .@i++) {
+			.@z = 'Zeal[.@i];
+			if (!callfunc("F_VenAlive", .@z))
+				continue;
+			getunitdata .@z, .@u;
+			if (distance(.@u[UMOB_X], .@u[UMOB_Y], .@cx, .@cy) <= 2) {
+				removemonster .@z;	// burned up: no drops, experience or kill rewards
+				specialeffect EF_FIREPILLARBOMB, AREA, .@camel$;
+				if (!'Kneel) {	// a kneeling camel takes no harm
+					'CarHP -= 'CarMax / 5;
+					callfunc "F_CarHurt";
+				}
+				continue;
+			}
+			unitstopwalk .@z, USW_FORCE_STOP;
+			unitwalk .@z, .@cx, .@cy;
+			'Zeal[.@n] = .@z;
+			.@n++;
+		}
+		deletearray 'Zeal[.@n], getarraysize('Zeal) - .@n;
+	}
+	return 0;
+}
+
+// F_CarPayout{ <IDs>, <amounts> }: a share of the cargo for each crate delivered ('Crates): four of an Act 2 material
+// (60075 to 60101, which all weigh the same) and ten Shard Dust a crate, and a piece of gear with two bonuses for every
+// two crates. With the arrays, it only adds what it would give to them, for the chest's room check, and rolls the
+// materials (@CarMat) that the payout right after it gives.
+function	script	F_CarPayout	{
+	.@gear = 'Crates / 2;
+	if (getargcount()) {
+		setarray .@id, 60006, callfunc("F_SideGear", 0, true);
+		setarray .@amount, 10 * 'Crates, .@gear;
+		deletearray @CarMat;
+		for (.@i = 0; .@i < 'Crates; .@i++) {
+			@CarMat[.@i] = 60075 + rand(27);	// one of Act 2's materials
+			.@id[getarraysize(.@id)] = @CarMat[.@i];
+			.@amount[getarraysize(.@amount)] = 4;
+		}
+		.@n = getarraysize(getarg(0));
+		for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+			if (.@amount[.@i]) {	// checkweight2 takes no zero
+				set getelementofarray(getarg(0), .@n), .@id[.@i];
+				set getelementofarray(getarg(1), .@n), .@amount[.@i];
+				.@n++;
+			}
+		}
+		return;
+	}
+	mes "^0000FFThe cargo:^000000 " + 'Crates + " crate" + ('Crates > 1 ? "s" : "") + " delivered.";
+	for (.@i = 0; .@i < 'Crates; .@i++)
+		getitem @CarMat[.@i], 4;
+	getitem 60006, 10 * 'Crates;	// Shard Dust
+	for (.@i = 0; .@i < .@gear; .@i++)
+		callfunc "F_SideGear", 2;
+	return;
+}
+
+// The scenes before the sandstorm, the raiders' camp and Ashur.
+function	script	F_CarStormComes	{
+	callfunc "F_VenSay", "Odile: That's the first of them. Wait... look south.";
+	callfunc "F_VenSay", "A brown wall rises over the dunes and rolls toward the road, roaring.";
+	callfunc "F_VenSay", "Odile: Sandstorm! Everyone to the camel, now! Out in the open, it'll flay you alive.";
+	return;
+}
+
+function	script	F_CarCampAhead	{
+	callfunc "F_VenSay", "Odile: Through the ridge at last. But that smoke on the road ahead...";
+	callfunc "F_VenSay", "Tents and cookfires sprawl across the road, and among them stand four wagons.";
+	callfunc "F_VenSay", "Odile: Those wagons are from the caravans the raiders took! Smash them, or the raiders " +
+		"will keep coming.";
+	return;
+}
+
+function	script	F_CarAshurWaits	{
+	callfunc "F_VenSay", "Odile: There's the oasis! We're almost...";
+	callfunc "F_VenSay", "A man in gilded armor stands at the water's edge, his spear burning like a torch.";
+	callfunc "F_VenSay", "Ashur the Sunbrand: The Sun King's road is closed, caravan master. Turn back, or burn.";
+	callfunc "F_VenSay", "Odile: That's Ashur, his champion. Don't let his zealots reach my camel!";
+	return;
+}
+
+// The pack camel: it shows how the caravan's doing, and its walks end here (F_CarMove).
+-	script	CaravanCamel	-1,{
+	if (!'CarMax) {
+		mes "A pack camel, loaded with crates and chewing slowly. It looks at you as if it knows the road better " +
+			"than you do.";
+		close;
+	}
+	mes "The pack camel is " + ('Kneel ? "kneeling in the sand" : "at " + 'CarHP * 100 / 'CarMax +
+		"% of its strength") + ", with " + 'Crates + " crate" + ('Crates > 1 ? "s" : "") + " on its back.";
+	close;
+
+OnWalked:
+	callfunc "F_CarMove";
+	end;
+
+OnInstanceInit:
+	npcspeed 240;
+	end;
+}
+
+// Merchant Zafir, beside the Caravan Master in Dunewatch, sends players out with the Last Caravan once the account has
+// reached the Mirage Oasis (its waypoint, bit 7 of #A2Waypoints).
+a2_camp,359,212,4	script	Merchant Zafir	1_M_MERCHANT,{
+	mes "[Merchant Zafir]";
+	if (!(#A2Waypoints & (1 << 7))) {
+		mes "My last caravan of the season leaves for the oasis soon, and I need guards who know the desert. Find " +
+			"your way to the Mirage Oasis first, and then come back to me.";
+		close;
+	}
+	mes "My last caravan of the season leaves for the oasis today: five crates on Odile's camel, and every one of " +
+		"them is promised. The Sun King's cult has taken every caravan since the spring.";
+	mes "Get it there, and you'll have a share of the cargo for every crate that arrives.";
+	callfunc "F_VenOffer", 6, "Merchant Zafir", "Guard the caravan:The Caravan's stars:Not now", 45, 52, "a2_caravan",
+		"The Last Caravan", "V6Caravan", "Tamsin's caravan, the one before ours, never made it. They say its wreck " +
+		"is still out there, east of the road.";
+	end;
+}
+
+// The wreck of Tamsin's caravan, east of the road: the Caravan's secret. While a run is on, its strongbox adds a sixth
+// crate to the cargo ('StarSecret).
+a2_caravan,240,102,4	script	Wrecked Wagon#206	4_EP18_WAGON,{
+	if ('StarSecret) {
+		mes "The wreck's strongbox is empty now. Its crate rides on Odile's camel.";
+		close;
+	}
+	mes "A wagon lies on its side, half buried in the sand. Whoever drove it is long gone, but the strongbox " +
+		"under its seat is still locked.";
+	if ('State != 1 && 'State != 4)
+		close;
+	next;
+	if (select("Break it open:Leave it") == 2)
+		close;
+	if ('StarSecret || ('State != 1 && 'State != 4))	// someone else opened it, or the run ended, meanwhile
+		close;
+	'StarSecret = 1;
+	'Crates++;
+	instance_announce 0, 'GuideShort$ + ": That's from Tamsin's caravan! Bring it along: one more crate for the " +
+		"oasis. (The Caravan's secret found)", bc_map, "0x66CCFF";
+	close;
+}
+
+a2_caravan,212,45,4	duplicate(DeepGuide)	Caravan Master Odile#206	4_F_DESERT
+a2_caravan,218,45,4	duplicate(DeepChest)	Cargo Chest#206	4_TREASURE_BOX
+a2_caravan,215,42,0	duplicate(CaravanCamel)	Pack Camel#206	4_DST_CAMEL

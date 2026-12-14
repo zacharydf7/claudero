@@ -5563,6 +5563,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61489] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Caravaneer's Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Worn thin by a thousand miles of sand, and still walking.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Movement speed +10%^000000", "^C47A00Weight limit +500^000000", "^C47A00Max HP +10%^000000", "^C47A00Kills have a 15% chance to catch a tailwind for 5 seconds: movement speed +25% and FLEE +15^000000", "^C47A00AGI +9~18^000000", "^C47A00FLEE +22~44^000000", "^C47A00Max HP +550~1100^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61490] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunbrand Mantle",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Ashur's colors. The sun is stitched in, and it still burns.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Damage taken from Demi-Human monsters -10%^000000", "^C47A00When hit, 8% chance to flare like the sun, casting Fire Ball Lv 5 on the attacker^000000", "^C47A00Max HP +550~1100^000000", "^C47A00MDEF +8~12^000000", "^C47A00FLEE +22~44^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61491] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Camel-Bell Charm",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It rang at every oasis. Now it rings whenever trouble comes.", "^C47A00VIT +2, Max HP +8%^000000", "^C47A00Weight limit +800^000000", "^C47A00HP recovered from healing items +15%^000000", "^C47A00All stats +2^000000", "^C47A00When hit, 8% chance to ring the bell, casting Quagmire Lv 5 where the attacker stands^000000", "^C47A00VIT +9~18^000000", "^C47A00Max HP +550~1100^000000", "^C47A00Natural HP recovery +40~80%^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61470] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "Çï¸§",
@@ -5616,6 +5649,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven for the last champion standing, and rewoven often.", "^C47A00All stats +3, Max HP +8%, Max SP +8%^000000", "^C47A00Damage against Demi-Human monsters +12%^000000", "^C47A00Kills rouse the crowd: damage against all monsters +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00Max HP +12~24%^000000", "^C47A00ATK +11~22%^000000", "^C47A00MATK +11~22%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 0,
 		ClassNum = 19,
+		costume = false
+	},
+	[61492] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "Àðº§¸°",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashur's Sunbrand",
+		identifiedResourceName = "·£½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 0,
+		ClassNum = 52,
 		costume = false
 	},
 	[61192] = {
@@ -10343,6 +10387,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Tournament of Champions.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
 		slotCount = 0,
 		ClassNum = 261,
+		costume = true
+	},
+	[60219] = {
+		unidentifiedDisplayName = "Costume Hat of the Sun God",
+		unidentifiedResourceName = "ÅÂ¾ç½ÅÀÇ¸ðÀÚ",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Last Caravan.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Hat of the Sun God",
+		identifiedResourceName = "ÅÂ¾ç½ÅÀÇ¸ðÀÚ",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Last Caravan.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 138,
 		costume = true
 	},
 	[60146] = {
@@ -20852,6 +20907,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[684891] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Caravaneer's Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Worn thin by a thousand miles of sand, and still walking.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Movement speed +10%^000000", "^C47A00Weight limit +500^000000", "^C47A00Max HP +10%^000000", "^C47A00Kills have a 15% chance to catch a tailwind for 5 seconds: movement speed +25% and FLEE +15^000000", "^C47A00AGI +9~18^000000", "^C47A00FLEE +22~44^000000", "^C47A00Max HP +550~1100^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684892] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "½´Áî",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Caravaneer's Boots",
+		identifiedResourceName = "ºÎÃ÷",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Worn thin by a thousand miles of sand, and still walking.", "^C47A00AGI +2, FLEE +8^000000", "^C47A00Movement speed +10%^000000", "^C47A00Weight limit +500^000000", "^C47A00Max HP +10%^000000", "^C47A00Kills have a 15% chance to catch a tailwind for 5 seconds: movement speed +25% and FLEE +15^000000", "^C47A00AGI +9~18^000000", "^C47A00FLEE +22~44^000000", "^C47A00Max HP +550~1100^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC Swordman, Archer, Merchant, Thief Classes, Taekwon Boy/Girl, Taekwon Master, and Gunslinger^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684901] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunbrand Mantle",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Ashur's colors. The sun is stitched in, and it still burns.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Damage taken from Demi-Human monsters -10%^000000", "^C47A00When hit, 8% chance to flare like the sun, casting Fire Ball Lv 5 on the attacker^000000", "^C47A00Max HP +550~1100^000000", "^C47A00MDEF +8~12^000000", "^C47A00FLEE +22~44^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684902] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "ÈÄµå",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunbrand Mantle",
+		identifiedResourceName = "¸ÁÅä",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "Ashur's colors. The sun is stitched in, and it still burns.", "^C47A00Max HP +5%, MDEF +3^000000", "^C47A00Damage taken from Fire attacks -15%^000000", "^C47A00Damage taken from Demi-Human monsters -10%^000000", "^C47A00When hit, 8% chance to flare like the sun, casting Fire Ball Lv 5 on the attacker^000000", "^C47A00Max HP +550~1100^000000", "^C47A00MDEF +8~12^000000", "^C47A00FLEE +22~44^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 4^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC Swordman, Merchant, Thief Classes, and Taekwon Boy/Girl, Taekwon Master^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[684911] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Camel-Bell Charm",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It rang at every oasis. Now it rings whenever trouble comes.", "^C47A00VIT +2, Max HP +8%^000000", "^C47A00Weight limit +800^000000", "^C47A00HP recovered from healing items +15%^000000", "^C47A00All stats +2^000000", "^C47A00When hit, 8% chance to ring the bell, casting Quagmire Lv 5 where the attacker stands^000000", "^C47A00VIT +9~18^000000", "^C47A00Max HP +550~1100^000000", "^C47A00Natural HP recovery +40~80%^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[684912] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "¸µ",
+		unidentifiedDescriptionName = { "An unidentified ^8A2BC2Tier 3 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Camel-Bell Charm",
+		identifiedResourceName = "ºê·ÎÄ¡",
+		identifiedDescriptionName = { "^8A2BC2Tier 3 Heroic Unique^000000", "It rang at every oasis. Now it rings whenever trouble comes.", "^C47A00VIT +2, Max HP +8%^000000", "^C47A00Weight limit +800^000000", "^C47A00HP recovered from healing items +15%^000000", "^C47A00All stats +2^000000", "^C47A00When hit, 8% chance to ring the bell, casting Quagmire Lv 5 where the attacker stands^000000", "^C47A00VIT +9~18^000000", "^C47A00Max HP +550~1100^000000", "^C47A00Natural HP recovery +40~80%^000000", "AGI +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 52^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[684701] = {
 		unidentifiedDisplayName = "Unique Helmet",
 		unidentifiedResourceName = "Çï¸§",
@@ -20949,6 +21070,50 @@ tbl_custom = {
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "Woven for the last champion standing, and rewoven often.", "^C47A00All stats +3, Max HP +8%, Max SP +8%^000000", "^C47A00Damage against Demi-Human monsters +12%^000000", "^C47A00Kills rouse the crowd: damage against all monsters +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00Max HP +12~24%^000000", "^C47A00ATK +11~22%^000000", "^C47A00MATK +11~22%^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 6^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 19,
+		costume = false
+	},
+	[684921] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "Àðº§¸°",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashur's Sunbrand",
+		identifiedResourceName = "·£½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 1,
+		ClassNum = 52,
+		costume = false
+	},
+	[684922] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "Àðº§¸°",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashur's Sunbrand",
+		identifiedResourceName = "·£½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 2,
+		ClassNum = 52,
+		costume = false
+	},
+	[684923] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "Àðº§¸°",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashur's Sunbrand",
+		identifiedResourceName = "·£½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 3,
+		ClassNum = 52,
+		costume = false
+	},
+	[684924] = {
+		unidentifiedDisplayName = "Unique Spear",
+		unidentifiedResourceName = "Àðº§¸°",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashur's Sunbrand",
+		identifiedResourceName = "·£½º",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was forged to close the desert road, and it still burns like a torch.", "^C47A00STR +4, ATK +20^000000", "^C47A00Fire property attacks^000000", "^C47A00Damage against Demi-Human and Earth monsters +12%^000000", "^C47A00Attacks have an 8% chance to cast Brandish Spear Lv 10^000000", "^C47A00Kills brand the sand: ATK +2% for 20 seconds, stacking up to 10 times^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00AGI +12~24^000000", "Class:^6666CC Two-Handed Spear^000000", "Attack:^CC0000 220^000000", "Weight:^009900 250^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 99^000000", "Jobs:^6666CC Swordman^000000" },
+		slotCount = 4,
+		ClassNum = 52,
 		costume = false
 	},
 	[681921] = {

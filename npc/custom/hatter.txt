@@ -243,7 +243,7 @@ OnInit:
 	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150,
 		60151;
 	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
-	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218;
+	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218, 60219;
 	end;
 }
 

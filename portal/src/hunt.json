@@ -43089,6 +43089,90 @@
    }
   },
   {
+   "id": 61489,
+   "name": "Caravaneer's Boots",
+   "kind": "unique",
+   "tier": 3,
+   "monsters": [
+    {
+     "name": "Ashur the Sunbrand",
+     "level": 53,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a2_caravan",
+       "name": "the Last Caravan",
+       "act": 2,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61490,
+   "name": "Sunbrand Mantle",
+   "kind": "unique",
+   "tier": 3,
+   "monsters": [
+    {
+     "name": "Ashur the Sunbrand",
+     "level": 53,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a2_caravan",
+       "name": "the Last Caravan",
+       "act": 2,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61491,
+   "name": "Camel-Bell Charm",
+   "kind": "unique",
+   "tier": 3,
+   "monsters": [
+    {
+     "name": "Ashur the Sunbrand",
+     "level": 53,
+     "chance": 8.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a2_caravan",
+       "name": "the Last Caravan",
+       "act": 2,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61492,
+   "name": "Ashur's Sunbrand",
+   "kind": "unique",
+   "tier": 4,
+   "crafted": {
+    "text": "Ashur the Sunbrand leaves it only in an Empowered run of the Last Caravan: 1% of the time at Tier 1, up to 3% at Tier 5",
+    "place": {
+     "map": "a2_caravan",
+     "name": "the Last Caravan",
+     "act": 2,
+     "power": null
+    }
+   }
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

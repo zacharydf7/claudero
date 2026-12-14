@@ -2927,6 +2927,23 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  - Id: 60219
+    AegisName: C_Helm_Of_Sun_Caravan
+    Name: Costume Hat of the Sun God
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 138
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act, and the Warding Seal that saves an
   # item from breaking. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
   # pillar of light, a color no other crafting or refining item uses (#68).
@@ -21649,6 +21666,104 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61489
+    AegisName: Caravaneers_Boots
+    Name: Caravaneer's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus bSpeedRate,10;
+      bonus bAddMaxWeight,5000;
+      bonus bMaxHPrate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61490
+    AegisName: Sunbrand_Mantle
+    Name: Sunbrand Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61491
+    AegisName: Camel_Bell_Charm
+    Name: Camel-Bell Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2; bonus bMaxHPrate,8;
+      bonus bAddMaxWeight,8000;
+      bonus bAddItemHealRate,15;
+      bonus bAllStats,2;
+      bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61470
     AegisName: Poring_Kings_Crown
     Name: Poring King's Crown
@@ -21797,6 +21912,35 @@ Body:
       bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
       bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
       bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61492
+    AegisName: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -56992,6 +57136,214 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684891
+    AegisName: Caravaneers_Boots_S1
+    Original: Caravaneers_Boots
+    Name: Caravaneer's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus bSpeedRate,10;
+      bonus bAddMaxWeight,5000;
+      bonus bMaxHPrate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684892
+    AegisName: Caravaneers_Boots_S2
+    Original: Caravaneers_Boots
+    Name: Caravaneer's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus bSpeedRate,10;
+      bonus bAddMaxWeight,5000;
+      bonus bMaxHPrate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684901
+    AegisName: Sunbrand_Mantle_S1
+    Original: Sunbrand_Mantle
+    Name: Sunbrand Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684902
+    AegisName: Sunbrand_Mantle_S2
+    Original: Sunbrand_Mantle
+    Name: Sunbrand Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684911
+    AegisName: Camel_Bell_Charm_S1
+    Original: Camel_Bell_Charm
+    Name: Camel-Bell Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2; bonus bMaxHPrate,8;
+      bonus bAddMaxWeight,8000;
+      bonus bAddItemHealRate,15;
+      bonus bAllStats,2;
+      bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684912
+    AegisName: Camel_Bell_Charm_S2
+    Original: Camel_Bell_Charm
+    Name: Camel-Bell Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2; bonus bMaxHPrate,8;
+      bonus bAddMaxWeight,8000;
+      bonus bAddItemHealRate,15;
+      bonus bAllStats,2;
+      bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 684701
     AegisName: Poring_Kings_Crown_S1
     Original: Poring_Kings_Crown
@@ -57271,6 +57623,130 @@ Body:
       bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
       bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
       bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684921
+    AegisName: Ashurs_Sunbrand_S1
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684922
+    AegisName: Ashurs_Sunbrand_S2
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684923
+    AegisName: Ashurs_Sunbrand_S3
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 684924
+    AegisName: Ashurs_Sunbrand_S4
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -91791,6 +92267,220 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614891
+    AegisName: Caravaneers_Boots_S1_Old
+    AliasName: Caravaneers_Boots_S1
+    Original: Caravaneers_Boots
+    Name: Caravaneer's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus bSpeedRate,10;
+      bonus bAddMaxWeight,5000;
+      bonus bMaxHPrate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614892
+    AegisName: Caravaneers_Boots_S2_Old
+    AliasName: Caravaneers_Boots_S2
+    Original: Caravaneers_Boots
+    Name: Caravaneer's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,8;
+      bonus bSpeedRate,10;
+      bonus bAddMaxWeight,5000;
+      bonus bMaxHPrate,10;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614901
+    AegisName: Sunbrand_Mantle_S1_Old
+    AliasName: Sunbrand_Mantle_S1
+    Original: Sunbrand_Mantle
+    Name: Sunbrand Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614902
+    AegisName: Sunbrand_Mantle_S2_Old
+    AliasName: Sunbrand_Mantle_S2
+    Original: Sunbrand_Mantle
+    Name: Sunbrand Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 4
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,5; bonus bMdef,3;
+      bonus2 bSubEle,Ele_Fire,15;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus3 bAutoSpellWhenHit,"MG_FIREBALL",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614911
+    AegisName: Camel_Bell_Charm_S1_Old
+    AliasName: Camel_Bell_Charm_S1
+    Original: Camel_Bell_Charm
+    Name: Camel-Bell Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2; bonus bMaxHPrate,8;
+      bonus bAddMaxWeight,8000;
+      bonus bAddItemHealRate,15;
+      bonus bAllStats,2;
+      bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614912
+    AegisName: Camel_Bell_Charm_S2_Old
+    AliasName: Camel_Bell_Charm_S2
+    Original: Camel_Bell_Charm
+    Name: Camel-Bell Charm
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 52
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2;
+      bonus bVit,2; bonus bMaxHPrate,8;
+      bonus bAddMaxWeight,8000;
+      bonus bAddItemHealRate,15;
+      bonus bAllStats,2;
+      bonus3 bAutoSpellWhenHit,"WZ_QUAGMIRE",5,80;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 614701
     AegisName: Poring_Kings_Crown_S1_Old
     AliasName: Poring_Kings_Crown_S1
@@ -92079,6 +92769,134 @@ Body:
       bonus bAllStats,3; bonus bMaxHPrate,8; bonus bMaxSPrate,8;
       bonus2 bAddRace,RC_DemiHuman,12; bonus2 bMagicAddRace,RC_DemiHuman,12;
       bonus2 bAddRace,RC_All,2*@charge61488; bonus2 bMagicAddRace,RC_All,2*@charge61488;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614921
+    AegisName: Ashurs_Sunbrand_S1_Old
+    AliasName: Ashurs_Sunbrand_S1
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614922
+    AegisName: Ashurs_Sunbrand_S2_Old
+    AliasName: Ashurs_Sunbrand_S2
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614923
+    AegisName: Ashurs_Sunbrand_S3_Old
+    AliasName: Ashurs_Sunbrand_S3
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
+    OnEquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 614924
+    AegisName: Ashurs_Sunbrand_S4_Old
+    AliasName: Ashurs_Sunbrand_S4
+    Original: Ashurs_Sunbrand
+    Name: Ashur's Sunbrand
+    Type: Weapon
+    SubType: 2hSpear
+    Buy: 60000
+    Weight: 2500
+    Attack: 220
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bBaseAtk,20;
+      bonus bAtkEle,Ele_Fire;
+      bonus2 bAddRace,RC_DemiHuman,12; bonus2 bAddEle,Ele_Earth,12;
+      bonus3 bAutoSpell,"KN_BRANDISHSPEAR",10,80;
+      bonus bAtkRate,2*@charge61492;
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

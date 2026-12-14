@@ -22702,3 +22702,323 @@ Body:
         Rate: 3000
       - Item: Yggdrasilberry
         Rate: 3000
+  # The Last Caravan (npc/custom/ventures.txt): the Sun King's cultists and the desert raiders who ambush the
+  # caravan, the Dust Wraiths of the sandstorm, the raiders' wagons at their camp (nests), and Ashur the
+  # Sunbrand at the oasis with the zealots he sends at the camel. A Raider Captain joins each ambush in an
+  # Empowered run.
+  - Id: 31463
+    AegisName: VEN_SUN_CULTIST
+    Name: Sun Cultist
+    Level: 47
+    Hp: 3400
+    BaseExp: 1020
+    JobExp: 760
+    Attack: 330
+    Attack2: 410
+    Defense: 8
+    MagicDefense: 20
+    Str: 30
+    Agi: 24
+    Vit: 28
+    Int: 30
+    Dex: 55
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1300
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Burning_Heart
+        Rate: 2000
+      - Item: Yellow_Herb
+        Rate: 800
+      - Item: Scarlet_Jewel
+        Rate: 50
+      - Item: Royal_Resin
+        Rate: 1200
+  - Id: 31464
+    AegisName: VEN_DUNE_RAIDER
+    Name: Dune Raider
+    Level: 48
+    Hp: 3600
+    BaseExp: 1080
+    JobExp: 800
+    Attack: 360
+    Attack2: 440
+    Defense: 10
+    MagicDefense: 10
+    Str: 40
+    Agi: 45
+    Vit: 24
+    Int: 10
+    Dex: 50
+    Luk: 30
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 500
+    DamageMotion: 400
+    Ai: 04
+    Drops:
+      - Item: Cyfar
+        Rate: 2500
+      - Item: Brigan
+        Rate: 1500
+      - Item: Green_Herb
+        Rate: 800
+      - Item: Zargon
+        Rate: 300
+      - Item: Glass_Barb
+        Rate: 1200
+  - Id: 31465
+    AegisName: VEN_RAIDER_ARCHER
+    Name: Raider Archer
+    Level: 47
+    Hp: 3000
+    BaseExp: 1000
+    JobExp: 740
+    Attack: 300
+    Attack2: 380
+    Defense: 6
+    MagicDefense: 10
+    Str: 20
+    Agi: 40
+    Vit: 20
+    Int: 15
+    Dex: 70
+    Luk: 25
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 05
+    Drops:
+      - Item: Feather
+        Rate: 3000
+      - Item: Cyfar
+        Rate: 1500
+      - Item: Green_Herb
+        Rate: 800
+      - Item: Canyon_Spine
+        Rate: 1200
+  - Id: 31466
+    AegisName: VEN_DUST_WRAITH
+    Name: Dust Wraith
+    Level: 48
+    Hp: 2600
+    BaseExp: 900
+    JobExp: 660
+    Attack: 320
+    Attack2: 400
+    Defense: 5
+    MagicDefense: 30
+    Str: 20
+    Agi: 50
+    Vit: 20
+    Int: 40
+    Dex: 50
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    DamageMotion: 400
+    Ai: 04
+    Drops:
+      - Item: Rough_Wind
+        Rate: 400
+      - Item: Wind_Of_Verdure
+        Rate: 800
+      - Item: Whirlwind_Grit
+        Rate: 1500
+      - Item: Gale_Wisp
+        Rate: 1200
+  # The raiders' camp: wagons taken from earlier caravans, each sending raiders out until it's smashed.
+  - Id: 31467
+    AegisName: VEN_RAIDER_WAGON
+    Name: Raider Wagon
+    Level: 48
+    Hp: 6000
+    BaseExp: 1400
+    JobExp: 1000
+    Attack: 1
+    Attack2: 2
+    Defense: 25
+    MagicDefense: 15
+    Str: 1
+    Agi: 1
+    Vit: 50
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1001
+    AttackMotion: 1
+    DamageMotion: 1
+    Ai: 06
+    Drops:
+      - Item: Wooden_Block
+        Rate: 4000
+      - Item: Iron
+        Rate: 1500
+      - Item: Steel
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 80
+      - Item: Gilt_Rivet
+        Rate: 1500
+  # Ashur the Sunbrand: his HP grows with the party (the script sets it), and at 75%, 50% and 25% of it he
+  # sends zealots running at the camel.
+  - Id: 31468
+    AegisName: VEN_ASHUR
+    Name: Ashur the Sunbrand
+    Level: 53
+    Hp: 50000
+    BaseExp: 6000
+    JobExp: 4200
+    Attack: 450
+    Attack2: 600
+    Defense: 30
+    MagicDefense: 30
+    Str: 80
+    Agi: 50
+    Vit: 70
+    Int: 40
+    Dex: 80
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 400
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Burning_Heart
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Elunium
+        Rate: 2500
+      - Item: Old_Blue_Box
+        Rate: 3000
+      - Item: Old_Violet_Box
+        Rate: 400
+      - Item: Caravaneers_Boots
+        Rate: 800
+      - Item: Sunbrand_Mantle
+        Rate: 800
+      - Item: Camel_Bell_Charm
+        Rate: 800
+  - Id: 31469
+    AegisName: VEN_SUN_ZEALOT
+    Name: Sun Zealot
+    Level: 45
+    Hp: 1500
+    BaseExp: 300
+    JobExp: 220
+    Attack: 1
+    Attack2: 2
+    Defense: 5
+    MagicDefense: 5
+    Str: 10
+    Agi: 30
+    Vit: 10
+    Int: 10
+    Dex: 30
+    Luk: 10
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 250
+    AttackDelay: 1500
+    AttackMotion: 600
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Burning_Heart
+        Rate: 500
+  - Id: 31470
+    AegisName: VEN_RAIDER_CAPTAIN
+    Name: Raider Captain
+    Level: 52
+    Hp: 12000
+    BaseExp: 3000
+    JobExp: 2200
+    Attack: 480
+    Attack2: 600
+    Defense: 20
+    MagicDefense: 15
+    Str: 60
+    Agi: 50
+    Vit: 40
+    Int: 20
+    Dex: 70
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 400
+    Ai: 04
+    Drops:
+      - Item: Cyfar
+        Rate: 4000
+      - Item: Zargon
+        Rate: 1500
+      - Item: Old_Blue_Box
+        Rate: 1500
+      - Item: Gilt_Rivet
+        Rate: 3000
+      - Item: Gold
+        Rate: 100

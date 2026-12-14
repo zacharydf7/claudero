@@ -612,6 +612,11 @@ OnNPCKillEvent:
 		if (rand(100) < 20)
 			uniquecast "AS_CLOAKING", 10, getcharid(3);
 	}
+	// Caravaneer's Boots
+	if (isequipped(61489)) {
+		if (rand(100) < 15)
+			bonus_script "{ bonus bSpeedRate,25; bonus bFlee,15; }", 5, 1|8|1024, 1;
+	}
 	// Poring King's Crown
 	if (isequipped(61470)) {
 		callfunc "F_UniqueCharge", 61470, 10, 20, "Feast";
@@ -632,6 +637,10 @@ OnNPCKillEvent:
 	// Champion's Laurel
 	if (isequipped(61488)) {
 		callfunc "F_UniqueCharge", 61488, 10, 20, "Crowd";
+	}
+	// Ashur's Sunbrand
+	if (isequipped(61492)) {
+		callfunc "F_UniqueCharge", 61492, 10, 20, "Brand";
 	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
@@ -1371,11 +1380,15 @@ OnInit:
 	.Rolls$[61485] = "6 12 24 168 22 44 12 55 110";
 	.Rolls$[61486] = "3 12 24 16 10 15 164 35 70";
 	.Rolls$[61487] = "5 12 24 6 12 24 1 900 1800";
+	.Rolls$[61489] = "4 9 18 22 22 44 1 550 1100";
+	.Rolls$[61490] = "1 550 1100 21 8 12 22 22 44";
+	.Rolls$[61491] = "5 9 18 1 550 1100 11 40 80";
 	.Rolls$[61470] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61471] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61475] = "9 12 24 22 30 60 21 10 16";
 	.Rolls$[61479] = "9 12 24 13 11 22 14 11 22";
 	.Rolls$[61488] = "9 12 24 13 11 22 14 11 22";
+	.Rolls$[61492] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";

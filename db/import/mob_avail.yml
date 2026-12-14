@@ -1236,3 +1236,47 @@ Body:
     HeadTop: Goggle
   - Mob: VEN_TOUR_MASKED
     Sprite: DOPPELGANGER
+  - Mob: VEN_SUN_CULTIST
+    Sprite: MARDUK
+  - Mob: VEN_DUNE_RAIDER
+    Sprite: JOB_ROGUE
+    Sex: Male
+    HairStyle: 4
+    HairColor: 5
+    ClothColor: 3
+    Weapon: Dagger
+    HeadTop: Bandana
+  - Mob: VEN_RAIDER_ARCHER
+    Sprite: JOB_ARCHER
+    Sex: Female
+    HairStyle: 9
+    HairColor: 5
+    ClothColor: 3
+    Weapon: Bow
+    HeadTop: Bandana
+  - Mob: VEN_DUST_WRAITH
+    Sprite: WIND_GHOST
+  - Mob: VEN_RAIDER_WAGON
+    Sprite: 4_EP18_WAGON
+  - Mob: VEN_ASHUR
+    Sprite: JOB_CRUSADER
+    Sex: Male
+    HairStyle: 12
+    HairColor: 1
+    ClothColor: 2
+    Weapon: Spear
+    HeadTop: Helm
+  - Mob: VEN_SUN_ZEALOT
+    Sprite: JOB_ACOLYTE
+    Sex: Male
+    HairStyle: 2
+    HairColor: 1
+    ClothColor: 2
+  - Mob: VEN_RAIDER_CAPTAIN
+    Sprite: JOB_ROGUE
+    Sex: Male
+    HairStyle: 7
+    HairColor: 0
+    ClothColor: 1
+    Weapon: Damascus
+    HeadTop: Pirate_Bandana

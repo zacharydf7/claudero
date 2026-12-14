@@ -202,6 +202,12 @@ CLONES += [
     ("tou_ring", "1@ge_st", "The Tournament of Champions", None),
 ]
 
+# The Last Caravan (npc/custom/ventures.txt), last for the same reason: the Sograt Desert's long field, from its south
+# gate to the oasis in the north.
+CLONES += [
+    ("a2_caravan", "moc_fild12", "The Caravan Road", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

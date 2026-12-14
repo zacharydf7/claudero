@@ -37,9 +37,12 @@ ENTRANCES = {
         'Treasure: zeny, Gold Keys, Old Violet Boxes, and Radiant and Socket Shards', 'Moving fast, then one boss'),
     5: ('Tournament Herald', 'About 20 minutes', 'Class uniques: the final champion leaves the one for its class',
         'Single targets'),
+    6: ('Merchant Zafir', 'About 15 minutes',
+        "Act 2 leveling, a share of the cargo for every crate delivered, and Ashur's uniques",
+        'Guarding a moving target'),
 }
 # By Venture number: the name of the waypoint its entrance asks for, when it asks for one.
-WAYPOINTS = {1: 'Wolfrun Hills', 2: 'the Burning Deep'}
+WAYPOINTS = {1: 'Wolfrun Hills', 2: 'the Burning Deep', 6: 'the Mirage Oasis'}
 # Places whose mapnametable name reads wrong after "in".
 PLACE_NAMES = {'guild_hall': 'the Guild Hall'}
 
