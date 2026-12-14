@@ -1,13 +1,14 @@
 import { html, raw } from "hono/html";
 import type { IssueWithComments } from "./digest.ts";
 import { formatSize, type DownloadFile } from "./downloads.ts";
+import type { AdventureData, Venture } from "./adventures.ts";
 import type { HuntData, HuntItem, HuntPlace } from "./hunt.ts";
 import { isImage, MAX_FILE_MB, MAX_FILES, type Attachment } from "./files.ts";
 import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } from "./issues.ts";
 import { jobName } from "./jobs.ts";
 import { nodeText, paragonLevel, paragonNeed, paragonTotal, type ParagonData } from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
-import type { OnlineCharacter, ParagonCharacter, WaystoneRecord } from "./store.ts";
+import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord } from "./store.ts";
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
@@ -111,6 +112,7 @@ export function layout(serverName: string, title: string, userid: string | null,
     ${userid
       ? html`<a href="/updates">Updates</a>
         <a href="/hunt">Hunt</a>
+        <a href="/adventures">Adventures</a>
         <a href="/records">Records</a>
         <a href="/paragon">Paragon</a>
         <a href="/download">Download</a>
@@ -431,6 +433,60 @@ export function huntPage(data: HuntData, search: string, found: HuntItem[]) {
           shorter version.</p>`}
   </div>
   ${found.slice(0, HUNT_RESULTS).map((item) => huntItem(item, data.tiers))}`;
+}
+
+/** A time in seconds as minutes and seconds (4:07), as the game shows it. */
+function runTime(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function ventureRecord(record: VentureRecord | undefined) {
+  if (!record?.clears) return "Your account hasn't cleared it yet.";
+  return [`Your account has cleared it ${record.clears === 1 ? "once" : `${count(record.clears)} times`}`,
+    record.bestTime ? `best time ${runTime(record.bestTime)}` : "",
+    record.bestTier ? `best Empowered clear at Tier ${record.bestTier}` : ""].filter(Boolean).join(", ") + ".";
+}
+
+function ventureCard(venture: Venture, record: VentureRecord | undefined) {
+  // As the game's star list (F_VenStars): a clear from before stars came in counts as the first.
+  const earned = (record?.stars ?? 0) | (record?.clears ? 1 : 0);
+  const starCount = venture.stars.filter((_, i) => earned & (1 << i)).length;
+  const unique = (item: { name: string }) =>
+    html`<a href="/hunt?q=${encodeURIComponent(item.name)}">${item.name}</a>`;
+  return html`<div class="card">
+    <h2>${venture.name}</h2>
+    <p>Opened by <strong>${venture.npc}</strong> in ${venture.place}${
+      venture.act === null ? "" : ` (Act ${venture.act})`}.
+      ${venture.waypoint ? `${venture.npc} offers it once you've found ${venture.waypoint.name}.` : ""}
+      ${venture.levels
+        ? `Levels ${venture.levels[0]} to ${venture.levels[1]}, recommended power ${venture.power}. At Paragon, once
+          you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 5.`
+        : `Paragon only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as hard as
+          a Waystone of the same tier.`}</p>
+    <ul class="files">
+      <li>Length: ${venture.length.toLowerCase()}</li>
+      <li>Known for: ${venture.knownFor}</li>
+      <li>Play style: ${venture.style.toLowerCase()}</li>
+      <li>Its own uniques: ${venture.uniques.map(unique).reduce((list, link, i, all) =>
+        html`${list}${i === 0 ? "" : i === all.length - 1 ? " and " : ", "}${link}`, html``)}, and ${
+        unique(venture.chase)} from an Empowered run's boss</li>
+    </ul>
+    <h3>Stars: ${starCount} of 5</h3>
+    <ul class="files">${venture.stars.map((text, i) => html`<li>${earned & (1 << i)
+      ? html`<strong>${text}</strong> (earned)` : text}</li>`)}</ul>
+    <p class="muted">${ventureRecord(record)}</p>
+  </div>`;
+}
+
+export function adventuresPage(data: AdventureData, records: VentureRecord[]) {
+  return html`<div class="card">
+    <h1>Adventures</h1>
+    <p class="muted">Ventures are runs with a story, a boss of their own and five stars each. All five stars give a
+      title, a statue in the Guild Hall and a costume at the Hatter. In the game, @adventure lists the ones your
+      character can run now, and the Adventure Boards in every camp and in the Guild Hall list them all with your
+      stars.</p>
+  </div>
+  ${data.ventures.map((venture) => ventureCard(venture, records.find((r) => r.venture === venture.id)))}`;
 }
 
 const REACHING_PARAGON = "A character reaches Paragon at base level 99 on a transcendent second class, or at base " +

@@ -577,7 +577,7 @@ adding the next Venture is mostly data.
     the Guild Hall, with the same list as a menu. Picking one shows its details and, when its entrance is on the same
     map, marks it on the minimap.
   - **The featured Venture** waits for the Omens (section 12), so the page and the board leave it out until then.
-  - **Builds.** One: the list, the page, @adventure and the boards.
+  - **Builds.** One (live 2026-12-14): the list, the page, @adventure and the boards.
 - Featured Ventures in the Omens, once the Omens exist.
 
 ### Phase C: the rest of the act Ventures

@@ -2,6 +2,7 @@ import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
+import type { AdventureData } from "./adventures.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
   passwordProblem, sessionIsValid, SESSION_MAX_AGE_SECONDS, useridProblem,
@@ -15,8 +16,8 @@ import type { Probe } from "./probe.ts";
 import type { Account, Store } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, boardPage, downloadPage, huntPage, issuePage, layout, loginPage, messagePage, newAccountPage,
-  newIssuePage, paragonPage, recordsPage, updatesPage,
+  accountPage, adventuresPage, boardPage, downloadPage, huntPage, issuePage, layout, loginPage, messagePage,
+  newAccountPage, newIssuePage, paragonPage, recordsPage, updatesPage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -28,6 +29,8 @@ export interface AppOptions {
   readUpdates: ReadUpdates;
   /** The hunt planner's items, from hunt.json. */
   hunt: HuntData;
+  /** The Ventures, from adventures.json. */
+  adventures: AdventureData;
   /** The Paragon board, from paragon.json. */
   paragon: ParagonData;
   serverName: string;
@@ -47,7 +50,7 @@ const SESSION_COOKIE = "session";
 const RECORDS_SHOWN = 50;
 
 export function createApp(options: AppOptions): Hono<Env> {
-  const { store, probe, listDownloads, readUpdates, hunt, paragon, serverName, secret } = options;
+  const { store, probe, listDownloads, readUpdates, hunt, adventures, paragon, serverName, secret } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
   const app = new Hono<Env>();
@@ -118,6 +121,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     const search = (c.req.query("q") ?? "").trim();
     return page(c, "Hunt", huntPage(hunt, search, searchHunt(hunt, search)));
   });
+
+  app.get("/adventures", async (c) =>
+    page(c, "Adventures", adventuresPage(adventures, await store.accountVentures(c.get("account").accountId))));
 
   app.get("/records", async (c) => {
     // The ladder lists characters whose XP has reached Paragon level 1, whatever level the game has stored yet.

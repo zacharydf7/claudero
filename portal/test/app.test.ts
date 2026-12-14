@@ -3,6 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import type { AdventureData } from "../src/adventures.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import type { HuntData } from "../src/hunt.ts";
@@ -24,6 +25,23 @@ const HUNT: HuntData = {
   ],
 };
 
+const ADVENTURES: AdventureData = {
+  ventures: [
+    { id: 1, name: "The Poring King's Feast", npc: "Farmer Hetty", map: "a1_camp", x: 92, y: 131,
+      place: "Hunter's Rest", act: 1, levels: [15, 25], power: 400,
+      waypoint: { var: "#A1Waypoints", bit: 2, name: "Wolfrun Hills" }, length: "About 10 minutes",
+      knownFor: "Act 1 leveling", style: "Crowds, then one boss",
+      uniques: [{ id: 61465, name: "Poring King's Signet" }, { id: 61466, name: "Clutch-Shell Brooch" }],
+      chase: { id: 61470, name: "Poring King's Crown" },
+      stars: ["Clear it.", "Find Mossbrook's secret.", "Save the harvest.", "Clear it Empowered.", "Beat the King."] },
+    { id: 5, name: "The Tournament of Champions", npc: "Tournament Herald", map: "guild_hall", x: 247, y: 51,
+      place: "the Guild Hall", act: null, levels: null, power: null, waypoint: null, length: "About 20 minutes",
+      knownFor: "Class uniques", style: "Single targets", uniques: [{ id: 61480, name: "Caddoc's Pennant" }],
+      chase: { id: 61488, name: "Champion's Laurel" },
+      stars: ["Clear it.", "Find the secret.", "Beat all eight.", "Win at Tier 5.", "Win with time left."] },
+  ],
+};
+
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
   cap: 50, base: 100, paths: ["Might"],
@@ -41,6 +59,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder")) {
     listDownloads: async () => [{ name: "client.zip", size: 4.6 * 1024 ** 3, modifiedAt: new Date(Date.UTC(2026, 11, 9)) }],
     readUpdates: updatesReader(updatesDirectory),
     hunt: HUNT,
+    adventures: ADVENTURES,
     paragon: PARAGON,
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -348,6 +367,31 @@ test("hunt_ShouldSayNothingMatches_WhenGivenAnUnknownName", async () => {
 test("hunt_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   const { get } = setup();
   const response = await get("/hunt?q=club");
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/login");
+});
+
+test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  // Stars has the secret only: a clear from before stars came in still counts as the first.
+  store.ventures = [{ accountId: 2000000, venture: 1, stars: 2, clears: 3, bestTime: 247, bestTier: 2 },
+    { accountId: 1, venture: 5, stars: 31, clears: 9, bestTime: 0, bestTier: 5 }];
+  const body = await (await get("/adventures", await signIn())).text();
+  assert.match(body, /Opened by <strong>Farmer Hetty<\/strong> in Hunter&#39;s Rest \(Act 1\)\./);
+  assert.match(body, /Farmer Hetty offers it once you&#39;ve found Wolfrun Hills\./);
+  assert.match(body, /Levels 15 to 25, recommended power 400\./);
+  assert.match(body, /<a href="\/hunt\?q=Poring%20King&#39;s%20Signet">Poring King&#39;s Signet<\/a> and/);
+  assert.match(body, /<h3>Stars: 2 of 5<\/h3>/);
+  assert.match(body, /<li><strong>Find Mossbrook&#39;s secret\.<\/strong> \(earned\)<\/li>/);
+  assert.match(body, /cleared it 3 times, best time 4:07, best Empowered clear at Tier 2\./);
+  assert.match(body, /Opened by <strong>Tournament Herald<\/strong> in the Guild Hall\./);
+  assert.match(body, /<h3>Stars: 0 of 5<\/h3>/);
+  assert.match(body, /Your account hasn&#39;t cleared it yet\./);
+});
+
+test("adventures_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  const response = await get("/adventures");
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), "/login");
 });

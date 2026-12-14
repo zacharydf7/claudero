@@ -1,0 +1,97 @@
+//===== Adventure data =======================================
+//= Written by deploy/adventure/build.py: for @adventure and the Adventure Boards (adventure.txt), each
+//= Venture's entrance and what it's like, by its number. Don't edit it; rerun the script.
+//============================================================
+
+-	script	Adventure Data	-1,{
+	end;
+
+OnInit:
+	$@AdvCount = 5;
+	// The Poring King's Feast
+	$@AdvName$[1] = "The Poring King's Feast";
+	$@AdvNpc$[1] = "Farmer Hetty";
+	$@AdvMap$[1] = "a1_camp";
+	$@AdvX[1] = 92;
+	$@AdvY[1] = 131;
+	$@AdvPlace$[1] = "Hunter's Rest";
+	$@AdvLow[1] = 15;
+	$@AdvHigh[1] = 25;
+	$@AdvWayVar$[1] = "#A1Waypoints";
+	$@AdvWayBit[1] = 2;
+	$@AdvWayName$[1] = "Wolfrun Hills";
+	$@AdvLength$[1] = "About 10 minutes";
+	$@AdvKnown$[1] = "Act 1 leveling, and the Poring King's uniques";
+	$@AdvStyle$[1] = "Crowds, then one boss";
+	$@AdvUniques$[1] = "Poring King's Signet, Clutch-Shell Brooch";
+	$@AdvChase$[1] = "Poring King's Crown";
+	// The Forgotten Mines
+	$@AdvName$[2] = "The Forgotten Mines";
+	$@AdvNpc$[2] = "Prospector Wyn";
+	$@AdvMap$[2] = "a4_camp";
+	$@AdvX[2] = 214;
+	$@AdvY[2] = 184;
+	$@AdvPlace$[2] = "Lanternhold";
+	$@AdvLow[2] = 76;
+	$@AdvHigh[2] = 84;
+	$@AdvWayVar$[2] = "#A4Waypoints";
+	$@AdvWayBit[2] = 7;
+	$@AdvWayName$[2] = "the Burning Deep";
+	$@AdvLength$[2] = "About 15 to 25 minutes";
+	$@AdvKnown$[2] = "Tempering Stones, shards or gear bases, by the vein you mine";
+	$@AdvStyle$[2] = "Holding a spot against crowds";
+	$@AdvUniques$[2] = "Deepdelver's Lamp, Seamfinder Ring, Cave-In Shroud";
+	$@AdvChase$[2] = "Mine Tyrant's Pick";
+	// The Labyrinth
+	$@AdvName$[3] = "The Labyrinth";
+	$@AdvNpc$[3] = "Labyrinth Warden";
+	$@AdvMap$[3] = "guild_hall";
+	$@AdvX[3] = 251;
+	$@AdvY[3] = 48;
+	$@AdvPlace$[3] = "the Guild Hall";
+	$@AdvLow[3] = 0;
+	$@AdvHigh[3] = 0;
+	$@AdvWayVar$[3] = "";
+	$@AdvWayBit[3] = 0;
+	$@AdvWayName$[3] = "";
+	$@AdvLength$[3] = "About 20 to 30 minutes";
+	$@AdvKnown$[3] = "Paragon XP, Threads and gear, with Favors for the run";
+	$@AdvStyle$[3] = "A bit of everything, room by room";
+	$@AdvUniques$[3] = "Coat of Many Doors, Wayfinder's Boots, Spindle of Memories";
+	$@AdvChase$[3] = "Memory Eater's Veil";
+	// The Dragon's Hoard
+	$@AdvName$[4] = "The Dragon's Hoard";
+	$@AdvNpc$[4] = "Hoard Seeker";
+	$@AdvMap$[4] = "guild_hall";
+	$@AdvX[4] = 250;
+	$@AdvY[4] = 51;
+	$@AdvPlace$[4] = "the Guild Hall";
+	$@AdvLow[4] = 0;
+	$@AdvHigh[4] = 0;
+	$@AdvWayVar$[4] = "";
+	$@AdvWayBit[4] = 0;
+	$@AdvWayName$[4] = "";
+	$@AdvLength$[4] = "About 15 to 30 minutes";
+	$@AdvKnown$[4] = "Treasure: zeny, Gold Keys, Old Violet Boxes, and Radiant and Socket Shards";
+	$@AdvStyle$[4] = "Moving fast, then one boss";
+	$@AdvUniques$[4] = "Hoardscale Mail, Wyrmfire Ring, Shadowwing Mantle";
+	$@AdvChase$[4] = "Nidhoggur's Hoardheart";
+	// The Tournament of Champions
+	$@AdvName$[5] = "The Tournament of Champions";
+	$@AdvNpc$[5] = "Tournament Herald";
+	$@AdvMap$[5] = "guild_hall";
+	$@AdvX[5] = 247;
+	$@AdvY[5] = 51;
+	$@AdvPlace$[5] = "the Guild Hall";
+	$@AdvLow[5] = 0;
+	$@AdvHigh[5] = 0;
+	$@AdvWayVar$[5] = "";
+	$@AdvWayBit[5] = 0;
+	$@AdvWayName$[5] = "";
+	$@AdvLength$[5] = "About 20 minutes";
+	$@AdvKnown$[5] = "Class uniques: the final champion leaves the one for its class";
+	$@AdvStyle$[5] = "Single targets";
+	$@AdvUniques$[5] = "Caddoc's Pennant, Ysolde's Aegis, Orrin's Stormglass, Farshot's Quiver, Vesper's Shroud, Agathe's Rosary, Kai's Wraps, Sabine's Satchel";
+	$@AdvChase$[5] = "Champion's Laurel";
+	end;
+}

@@ -1,5 +1,6 @@
 import { serve } from "@hono/node-server";
 import { setTimeout as sleep } from "node:timers/promises";
+import { loadAdventures } from "./adventures.ts";
 import { createApp } from "./app.ts";
 import { directoryListing } from "./downloads.ts";
 import { loadHunt } from "./hunt.ts";
@@ -31,6 +32,7 @@ const app = createApp({
   listDownloads: directoryListing(process.env.DOWNLOADS_DIR ?? "/downloads"),
   readUpdates: updatesReader(process.env.UPDATES_DIR ?? "/updates"),
   hunt: loadHunt(),
+  adventures: loadAdventures(),
   paragon: loadParagon(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,

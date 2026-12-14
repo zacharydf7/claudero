@@ -46,6 +46,18 @@ export interface WaystoneRecord {
   guardianKills: number;
 }
 
+/** An account's records in a Venture, from its account variables (npc/custom/ventures.txt). */
+export interface VentureRecord {
+  venture: number;
+  /** A bit for each star earned, from the first (the clear). */
+  stars: number;
+  clears: number;
+  /** The best Normal run's time in seconds, or 0 for none. */
+  bestTime: number;
+  /** The best Empowered tier cleared, or 0 for none. */
+  bestTier: number;
+}
+
 export type Author = { accountId: number | null; name: string };
 
 export interface Store {
@@ -70,4 +82,6 @@ export interface Store {
   accountParagon(accountId: number): Promise<ParagonCharacter[]>;
   /** The players' accounts that have cleared a Waystone, best tier first, then most guardian kills, at most `limit`. */
   waystoneRecords(limit: number): Promise<WaystoneRecord[]>;
+  /** The account's records in each Venture it has any in, by Venture number. */
+  accountVentures(accountId: number): Promise<VentureRecord[]>;
 }

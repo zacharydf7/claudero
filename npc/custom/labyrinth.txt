@@ -1025,7 +1025,7 @@ OnInstanceInit:
 // The Labyrinth's entrance.
 guild_hall,251,48,4	script	Labyrinth Warden	4_M_SAGE_C,{
 	mes "[Labyrinth Warden]";
-	if (!callfunc("F_ParagonReady") || !(#WayOpen || checkquest(90404) == 2)) {
+	if (!callfunc("F_VenEmpReady")) {
 		mes "The Labyrinth is a maze of memories, and what waits inside is far stronger than anything in the five "
 			+ "acts. Come back once you can open Waystones at the Star Atlas.";
 		close;

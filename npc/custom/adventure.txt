@@ -1,0 +1,117 @@
+//===== rAthena Script =======================================
+//= Adventure Board (#93, INSTANCES.md section 14)
+//===== Description: =========================================
+//= The way to find a Venture. @adventure lists the ones the character can run now, with where to go and the
+//= account's stars, and the rest with what opens them. The Adventure Boards, beside each camp's Hall Porter and the
+//= Guild Hall's Venture entrances, list them all: picking one shows what it's like and the account's stars, and marks
+//= its entrance on the minimap when it's on the same map. The list is adventure_data.txt (deploy/adventure/build.py),
+//= and the portal's Adventures page shows the same in full.
+//============================================================
+
+// F_AdvFound <venture>: whether the attached player's account has found the waypoint the Venture's entrance asks
+// for, if it asks for one.
+function	script	F_AdvFound	{
+	.@v = getarg(0);
+	if ($@AdvWayVar$[.@v] == "")
+		return 1;
+	return getd($@AdvWayVar$[.@v]) & 1 << $@AdvWayBit[.@v];
+}
+
+// F_AdvOpen <venture>: whether the attached character can run the Venture now, as its entrance offers it (F_VenOffer):
+// once the account has found the entrance's waypoint, a Normal run from its lowest level and an Empowered one once
+// the character could open Waystones.
+function	script	F_AdvOpen	{
+	.@v = getarg(0);
+	return callfunc("F_AdvFound", .@v) && (($@AdvLow[.@v] && BaseLevel >= $@AdvLow[.@v]) ||
+		callfunc("F_VenEmpReady"));
+}
+
+// F_AdvOpens$ <venture>: what opens the Venture, for a character who can't run it yet.
+function	script	F_AdvOpens$	{
+	.@v = getarg(0);
+	.@when$ = $@AdvLow[.@v] ? "from level " + $@AdvLow[.@v] : "once you can open Waystones at the Star Atlas";
+	if (!callfunc("F_AdvFound", .@v))
+		.@when$ += ", once you've found " + $@AdvWayName$[.@v];
+	return .@when$;
+}
+
+// F_AdvStarCount <venture>: how many of the Venture's five stars the attached player's account has.
+function	script	F_AdvStarCount	{
+	return callfunc("F_BitCount", callfunc("F_VenGot", getarg(0)));
+}
+
+// F_AdvDetails <venture>: what the Venture is like, as dialog lines, with the account's stars.
+function	script	F_AdvDetails	{
+	.@v = getarg(0);
+	mes "^0055AA" + $@AdvName$[.@v] + "^000000";
+	mes "Opened by " + $@AdvNpc$[.@v] + " in " + $@AdvPlace$[.@v] + ".";
+	if ($@AdvLow[.@v]) {
+		mes "Levels " + $@AdvLow[.@v] + " to " + $@AdvHigh[.@v] + ". " + callfunc("F_PowerLine", $@AdvLow[.@v],
+			$@AdvHigh[.@v]);
+		mes "At Paragon, once you can open Waystones, you can also run it Empowered at Waystone tiers 1 to 5.";
+	} else
+		mes "Paragon only: once you can open Waystones, you can run it at Waystone tiers 1 to 5. Each tier is as " +
+			"hard as a Waystone of the same tier.";
+	mes "^777777Length:^000000 " + $@AdvLength$[.@v] + ".";
+	mes "^777777Known for:^000000 " + $@AdvKnown$[.@v] + ".";
+	mes "^777777Play style:^000000 " + $@AdvStyle$[.@v] + ".";
+	mes "^777777Its own uniques:^000000 " + $@AdvUniques$[.@v] + ", and " + $@AdvChase$[.@v] +
+		" from an Empowered run's boss.";
+	if (!callfunc("F_AdvOpen", .@v))
+		mes "^777777You can run it " + callfunc("F_AdvOpens$", .@v) + ".^000000";
+	callfunc "F_VenStars", .@v;
+	return;
+}
+
+-	script	Adventures	-1,{
+	end;
+
+OnInit:
+	bindatcmd "adventure", strnpcinfo(3) + "::OnCommand";
+	end;
+
+OnCommand:
+	mes "[Adventures]";
+	for (.@v = 1; .@v <= $@AdvCount; .@v++) {
+		if (callfunc("F_AdvOpen", .@v))
+			mes "^0055AA" + $@AdvName$[.@v] + "^000000: " + $@AdvNpc$[.@v] + ", in " + $@AdvPlace$[.@v] +
+				". Stars: " + callfunc("F_AdvStarCount", .@v) + " of 5.";
+		else
+			.@later$[getarraysize(.@later$)] = "^777777" + $@AdvName$[.@v] + ": " + callfunc("F_AdvOpens$", .@v) +
+				".^000000";
+	}
+	if (getarraysize(.@later$) == $@AdvCount)
+		mes "No Venture is open to you yet.";
+	for (.@i = 0; .@i < getarraysize(.@later$); .@i++)
+		mes .@later$[.@i];
+	mes "The Adventure Boards in every camp and the Guild Hall say more about each, and so does the portal's " +
+		"Adventures page.";
+	close;
+}
+
+// The boards: one in each camp (its act after the #) and one in the Guild Hall (#0).
+-	script	AdventureBoard	-1,{
+	mes "[Adventure Board]";
+	mes "Ventures: runs with a story, a boss of their own and five stars to earn. Pick one to read more.";
+	next;
+	for (.@v = 1; .@v <= $@AdvCount; .@v++)
+		.@menu$ += $@AdvName$[.@v] + ":";
+	while (select(.@menu$ + "Close") <= $@AdvCount) {
+		.@v = @menu;
+		mes "[Adventure Board]";
+		callfunc "F_AdvDetails", .@v;
+		if ($@AdvMap$[.@v] == strnpcinfo(4)) {
+			viewpoint 1, $@AdvX[.@v], $@AdvY[.@v], 1, 0xFFFF00;
+			mes "^777777(" + $@AdvNpc$[.@v] + " is marked on your minimap.)^000000";
+		}
+		next;
+	}
+	close;
+}
+
+a1_camp,57,137,4	duplicate(AdventureBoard)	Adventure Board#1	4_BULLETIN_BOARD2
+a2_camp,332,213,4	duplicate(AdventureBoard)	Adventure Board#2	4_BULLETIN_BOARD2
+a3_camp,130,82,4	duplicate(AdventureBoard)	Adventure Board#3	4_BULLETIN_BOARD2
+a4_camp,200,182,4	duplicate(AdventureBoard)	Adventure Board#4	4_BULLETIN_BOARD2
+a5_camp,108,158,4	duplicate(AdventureBoard)	Adventure Board#5	4_BULLETIN_BOARD2
+guild_hall,253,49,4	duplicate(AdventureBoard)	Adventure Board#0	4_BULLETIN_BOARD2

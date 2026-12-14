@@ -547,6 +547,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the Masked Challenger in the north stands, who fights with every class's signature in turn and adds a quarter to
   the purse's zeny, and its five stars give the title Grand Champion, the Masked Challenger's statue and the Costume
   Emperor's Laurel Crown.
+  The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
+  each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
+  account's stars, clears and best times), @adventure (the Ventures the character can run now) and a board beside
+  the Hall Porter in each camp and beside the Venture entrances in the Guild Hall.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

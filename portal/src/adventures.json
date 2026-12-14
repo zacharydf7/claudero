@@ -1,0 +1,239 @@
+{
+ "ventures": [
+  {
+   "id": 1,
+   "name": "The Poring King's Feast",
+   "npc": "Farmer Hetty",
+   "map": "a1_camp",
+   "x": 92,
+   "y": 131,
+   "place": "Hunter's Rest",
+   "act": 1,
+   "levels": [
+    15,
+    25
+   ],
+   "waypoint": {
+    "var": "#A1Waypoints",
+    "bit": 2,
+    "name": "Wolfrun Hills"
+   },
+   "power": 400,
+   "length": "About 10 minutes",
+   "knownFor": "Act 1 leveling, and the Poring King's uniques",
+   "style": "Crowds, then one boss",
+   "uniques": [
+    {
+     "id": 61465,
+     "name": "Poring King's Signet"
+    },
+    {
+     "id": 61466,
+     "name": "Clutch-Shell Brooch"
+    }
+   ],
+   "chase": {
+    "id": 61470,
+    "name": "Poring King's Crown"
+   },
+   "stars": [
+    "Clear it.",
+    "Find Mossbrook's secret.",
+    "Save the harvest: smash every clutch within 3 minutes.",
+    "Clear it Empowered, all the way through.",
+    "Beat the Poring King without letting him eat a single kinglet."
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The Forgotten Mines",
+   "npc": "Prospector Wyn",
+   "map": "a4_camp",
+   "x": 214,
+   "y": 184,
+   "place": "Lanternhold",
+   "act": 4,
+   "levels": [
+    76,
+    84
+   ],
+   "waypoint": {
+    "var": "#A4Waypoints",
+    "bit": 7,
+    "name": "the Burning Deep"
+   },
+   "power": 1600,
+   "length": "About 15 to 25 minutes",
+   "knownFor": "Tempering Stones, shards or gear bases, by the vein you mine",
+   "style": "Holding a spot against crowds",
+   "uniques": [
+    {
+     "id": 61467,
+     "name": "Deepdelver's Lamp"
+    },
+    {
+     "id": 61468,
+     "name": "Seamfinder Ring"
+    },
+    {
+     "id": 61469,
+     "name": "Cave-In Shroud"
+    }
+   ],
+   "chase": {
+    "id": 61471,
+    "name": "Mine Tyrant's Pick"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Mines' secret.",
+    "Beat the Mine Tyrant at the bottom of the Mines.",
+    "Clear it Empowered, all the way through.",
+    "Beat the Mine Tyrant without a drill ever jamming."
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The Labyrinth",
+   "npc": "Labyrinth Warden",
+   "map": "guild_hall",
+   "x": 251,
+   "y": 48,
+   "place": "the Guild Hall",
+   "act": null,
+   "levels": null,
+   "waypoint": null,
+   "power": null,
+   "length": "About 20 to 30 minutes",
+   "knownFor": "Paragon XP, Threads and gear, with Favors for the run",
+   "style": "A bit of everything, room by room",
+   "uniques": [
+    {
+     "id": 61472,
+     "name": "Coat of Many Doors"
+    },
+    {
+     "id": 61473,
+     "name": "Wayfinder's Boots"
+    },
+    {
+     "id": 61474,
+     "name": "Spindle of Memories"
+    }
+   ],
+   "chase": {
+    "id": 61475,
+    "name": "Memory Eater's Veil"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Labyrinth's secret.",
+    "Win an Elite room on every floor.",
+    "Beat it at Tier 5.",
+    "Beat it without anyone falling out or leaving."
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The Dragon's Hoard",
+   "npc": "Hoard Seeker",
+   "map": "guild_hall",
+   "x": 250,
+   "y": 51,
+   "place": "the Guild Hall",
+   "act": null,
+   "levels": null,
+   "waypoint": null,
+   "power": null,
+   "length": "About 15 to 30 minutes",
+   "knownFor": "Treasure: zeny, Gold Keys, Old Violet Boxes, and Radiant and Socket Shards",
+   "style": "Moving fast, then one boss",
+   "uniques": [
+    {
+     "id": 61476,
+     "name": "Hoardscale Mail"
+    },
+    {
+     "id": 61477,
+     "name": "Wyrmfire Ring"
+    },
+    {
+     "id": 61478,
+     "name": "Shadowwing Mantle"
+    }
+   ],
+   "chase": {
+    "id": 61479,
+    "name": "Nidhoggur's Hoardheart"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Hoard's secret.",
+    "Leave no treasure behind: take all sixteen pieces.",
+    "Beat Nidhoggur's Shadow at Tier 5.",
+    "Beat the Shadow within 3 minutes of it waking."
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The Tournament of Champions",
+   "npc": "Tournament Herald",
+   "map": "guild_hall",
+   "x": 247,
+   "y": 51,
+   "place": "the Guild Hall",
+   "act": null,
+   "levels": null,
+   "waypoint": null,
+   "power": null,
+   "length": "About 20 minutes",
+   "knownFor": "Class uniques: the final champion leaves the one for its class",
+   "style": "Single targets",
+   "uniques": [
+    {
+     "id": 61480,
+     "name": "Caddoc's Pennant"
+    },
+    {
+     "id": 61481,
+     "name": "Ysolde's Aegis"
+    },
+    {
+     "id": 61482,
+     "name": "Orrin's Stormglass"
+    },
+    {
+     "id": 61483,
+     "name": "Farshot's Quiver"
+    },
+    {
+     "id": 61484,
+     "name": "Vesper's Shroud"
+    },
+    {
+     "id": 61485,
+     "name": "Agathe's Rosary"
+    },
+    {
+     "id": 61486,
+     "name": "Kai's Wraps"
+    },
+    {
+     "id": 61487,
+     "name": "Sabine's Satchel"
+    }
+   ],
+   "chase": {
+    "id": 61488,
+    "name": "Champion's Laurel"
+   },
+   "stars": [
+    "Clear it.",
+    "Find the Tournament's secret.",
+    "Beat each of the eight champions in a final, over as many runs as it takes.",
+    "Win the final at Tier 5.",
+    "Win all five bouts with at least a minute left in each."
+   ]
+  }
+ ]
+}

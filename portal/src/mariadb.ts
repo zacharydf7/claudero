@@ -3,7 +3,9 @@ import type { IssueWithComments } from "./digest.ts";
 import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
-import type { Account, Author, OnlineCharacter, ParagonCharacter, Store, WaystoneRecord } from "./store.ts";
+import type {
+  Account, Author, OnlineCharacter, ParagonCharacter, Store, VentureRecord, WaystoneRecord,
+} from "./store.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
 const SCHEMA = [
@@ -276,6 +278,22 @@ export class MariaDbStore implements Store {
       for (const rank of ranks.filter((r) => r.char_id === charId)) character.ranks[rank.index] = Number(rank.value);
       return character;
     });
+  }
+
+  async accountVentures(accountId: number): Promise<VentureRecord[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 AND `key` LIKE '#Ven%'", [accountId]);
+    const fields = { Stars: "stars", Clears: "clears", Best: "bestTime", Emp: "bestTier" } as const;
+    const records = new Map<number, VentureRecord>();
+    for (const row of rows) {
+      const match = /^#Ven(\d+)(Stars|Clears|Best|Emp)$/.exec(row.key);
+      if (!match) continue;
+      const venture = Number(match[1]);
+      const record = records.get(venture) ?? { venture, stars: 0, clears: 0, bestTime: 0, bestTier: 0 };
+      record[fields[match[2] as keyof typeof fields]] = Number(row.value);
+      records.set(venture, record);
+    }
+    return [...records.values()].sort((a, b) => a.venture - b.venture);
   }
 
   async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {

@@ -426,10 +426,22 @@ function	script	F_VenStarText	{
 	return .@text$[getarg(1)];
 }
 
-// F_VenStars <venture>: lists a Venture's stars, the ones the attached player's account has earned in green. An
-// account that cleared it before stars came in has its clear star from its next clear, but it shows here already.
+// F_VenGot <venture>: the stars the attached player's account has earned in a Venture, a bit each. An account that
+// cleared it before stars came in has its clear star from its next clear, but it counts here already.
+function	script	F_VenGot	{
+	return getd("#Ven" + getarg(0) + "Stars") | (getd("#Ven" + getarg(0) + "Clears") > 0);
+}
+
+// F_VenEmpReady: whether the attached character could run a Venture Empowered: at Paragon, and able to open Waystones
+// at the Star Atlas (Act 5 beaten, or the Atlas opened).
+function	script	F_VenEmpReady	{
+	return callfunc("F_ParagonReady") && (#WayOpen || checkquest(90404) == 2);
+}
+
+// F_VenStars <venture>: lists a Venture's stars, the ones the attached player's account has earned (F_VenGot) in
+// green.
 function	script	F_VenStars	{
-	.@got = getd("#Ven" + getarg(0) + "Stars") | (getd("#Ven" + getarg(0) + "Clears") > 0);
+	.@got = callfunc("F_VenGot", getarg(0));
 	mes "Stars: " + callfunc("F_BitCount", .@got) + " of 5";
 	for (.@s = 0; .@s < 5; .@s++)
 		mes (.@got & 1 << .@s ? "^008800" : "^777777") + callfunc("F_VenStarText", getarg(0), .@s) + "^000000";
@@ -454,7 +466,7 @@ function	script	F_VenOffer	{
 		callfunc("F_DeepBonusLeft", getarg(7), 1) + "." +
 		(.@best ? " Your best time: " + callfunc("F_VenTime", .@best) + "." : "") + ")^000000";
 	next;
-	.@emp = callfunc("F_ParagonReady") && (#WayOpen || checkquest(90404) == 2);
+	.@emp = callfunc("F_VenEmpReady");
 	while (select(getarg(2) + (.@emp ? ":Go in Empowered" : "")) == 2) {
 		mes "[" + getarg(1) + "]";
 		callfunc "F_VenStars", .@v;
@@ -1573,7 +1585,7 @@ OnInstanceInit:
 // a Waystone tier up to one past the account's best, or back into the party's run while it's going.
 guild_hall,250,51,4	script	Hoard Seeker	4_M_SAGE_A,{
 	mes "[Hoard Seeker]";
-	if (!callfunc("F_ParagonReady") || !(#WayOpen || checkquest(90404) == 2)) {
+	if (!callfunc("F_VenEmpReady")) {
 		mes "Under Nidhoggur's nest lies the richest hoard in the world, and the dragon that sleeps on it is far " +
 			"stronger than anything in the five acts. Come back once you can open Waystones at the Star Atlas.";
 		close;
@@ -1990,7 +2002,7 @@ tou_ring	mapflag	nobranch
 // Champions, at a Waystone tier up to one past the account's best, or back into the party's run while it's going.
 guild_hall,247,51,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 	mes "[Tournament Herald]";
-	if (!callfunc("F_ParagonReady") || !(#WayOpen || checkquest(90404) == 2)) {
+	if (!callfunc("F_VenEmpReady")) {
 		mes "The Tournament of Champions is for the best fighters alive, and its champions are stronger than " +
 			"anything in the five acts. Come back once you can open Waystones at the Star Atlas.";
 		close;

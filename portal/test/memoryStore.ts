@@ -1,7 +1,9 @@
 import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
-import type { Account, Author, OnlineCharacter, ParagonCharacter, Store, WaystoneRecord } from "../src/store.ts";
+import type {
+  Account, Author, OnlineCharacter, ParagonCharacter, Store, VentureRecord, WaystoneRecord,
+} from "../src/store.ts";
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -14,6 +16,8 @@ export class MemoryStore implements Store {
   paragon: (ParagonCharacter & { accountId: number })[] = [];
   /** The players' Waystone records, in any order. */
   waystones: WaystoneRecord[] = [];
+  /** Accounts' Venture records, in any order. */
+  ventures: (VentureRecord & { accountId: number })[] = [];
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -114,6 +118,11 @@ export class MemoryStore implements Store {
 
   async accountParagon(accountId: number) {
     return this.byParagon().filter((c) => c.accountId === accountId).map(({ accountId: _, ...character }) => character);
+  }
+
+  async accountVentures(accountId: number) {
+    return this.ventures.filter((r) => r.accountId === accountId).sort((a, b) => a.venture - b.venture)
+      .map(({ accountId: _, ...record }) => record);
   }
 
   async waystoneRecords(limit: number) {
