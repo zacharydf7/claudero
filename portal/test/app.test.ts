@@ -136,8 +136,8 @@ test("home_ShouldWelcomeVisitorsWithPublicPagesAndOnlineCount_WhenNotSignedIn", 
   assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
   assert.match(body, /<a class="card tile" href="\/hunt">/);
   assert.match(body, /1 character is online\./);
-  // Of the scene's monsters, the fixture knows only Poring and Lunatic, both drawn with Poring's sprite.
-  assert.equal(body.match(/<img src="\/img\/monster\/1002\.png"/g)?.length, 2);
+  assert.match(body, /<section class="banner">\s*<img src="\/static\/hero-1916\.jpg"/);
+  assert.doesNotMatch(body, /class="strip"/);
   assert.doesNotMatch(body, /Secretive/);
   assert.doesNotMatch(body, /href="\/board"/);
 });
@@ -153,7 +153,7 @@ test("home_ShouldShowReleasesAndOpenBoardItems_WhenSignedIn", async () => {
     await post("/issues/2/comments", { body: "Live", status: "done" }, cookie);
 
     const body = await (await get("/", cookie)).text();
-    assert.match(body, /Welcome back, zach/);
+    assert.match(body, /Welcome back, <span>zach<\/span>/);
     assert.match(body, /<div>Add the Monastery<\/div>/);
     assert.match(body, /<a href="\/issues\/1">Poring bites<\/a>/);
     assert.doesNotMatch(body, /Long done/);
@@ -431,6 +431,19 @@ test("upload_ShouldBeRefused_WhenGivenUnsupportedFileOrTooLargeBody", async () =
   const huge = new File([new Uint8Array(30 * 1024 * 1024)], "huge.png");
   assert.equal((await upload("/issues", multipart({ kind: "bug", title: "x" }, [huge]), cookie)).status, 413);
   assert.equal(store.issues.length, 0);
+});
+
+test("static_ShouldServeTheSitePicturesForADay_WhenGivenTheirPath", async () => {
+  const { get } = setup();
+  const response = await get("/static/hero-960.jpg");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "image/jpeg");
+  assert.equal(response.headers.get("cache-control"), "public, max-age=86400");
+});
+
+test("layout_ShouldShowTheArtStrip_WhenGivenAPageOtherThanHome", async () => {
+  const { get } = setup();
+  assert.match(await (await get("/guide")).text(), /<div class="strip" aria-hidden="true"><\/div>\s*<main>/);
 });
 
 test("hunt_ShouldShowWhereEachMatchDrops_WhenGivenPartOfAName", async () => {

@@ -19,17 +19,34 @@ import type {
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
-  :root { color-scheme: light dark; --bg: #edf3fb; --sky: #bcd8f8; --card: #fffdf8; --raised: #f7f2e8;
+  :root { color-scheme: light dark; --bg: #eef4f1; --sky: #b9d9f6; --leaf: #3f7d32; --arcane: #6d45c2;
+    --card: #fffdf8; --raised: #f7f2e8;
     --text: #1d2433; --muted: #5b6476; --line: #e2dccf; --accent: #2a62c4; --accent-text: #fff; --soft: #e2ebfa;
     --heading: #1c4597; --gold: #b07812; --bar-top: #2a5bb5; --bar-bottom: #1d4490; --bug: #c2410c; --feature: #6d28d9;
     --up: #15803d; --down: #b91c1c; --shadow: 0 1px 3px rgb(40 60 100 / 12%); }
   @media (prefers-color-scheme: dark) { :root { --bg: #0d1220; --sky: #1b2c4f; --card: #151b2b; --raised: #1c2335;
-    --text: #e6e9f0; --muted: #9aa3b6; --line: #29314a; --accent: #86adff; --accent-text: #0d1220; --soft: #1f2c4d;
+    --leaf: #7cc46a; --arcane: #b9a0f5; --text: #e6e9f0; --muted: #9aa3b6; --line: #29314a; --accent: #86adff;
+    --accent-text: #0d1220; --soft: #1f2c4d;
     --heading: #b5cbff; --gold: #f0c060; --bar-top: #243a66; --bar-bottom: #18284a; --bug: #fb923c;
     --feature: #c4b5fd; --up: #4ade80; --down: #f87171; --shadow: none; } }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, sans-serif; color: var(--text);
     background: linear-gradient(180deg, var(--sky) 0, var(--bg) 420px) no-repeat, var(--bg); }
+  .strip { height: 140px; background: url(/static/hero-1916.jpg) 50% 15% / cover;
+    border-bottom: 2px solid var(--gold); }
+  @media (max-width: 960px) { .strip { background-image: url(/static/hero-960.jpg); } }
+  .strip + main { margin-top: 1.25rem; }
+  .banner { position: relative; overflow: hidden; margin-bottom: 1rem; border: 2px solid var(--gold);
+    border-radius: 12px; box-shadow: 0 6px 18px rgb(30 50 90 / 25%); background: #1b2c4f; }
+  .banner img { display: block; width: 100%; height: auto; }
+  .banner-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 5rem 1.5rem 1.25rem; color: #fff;
+    background: linear-gradient(180deg, transparent, rgb(10 22 52 / 82%) 35%); }
+  .banner h1 { margin: 0 0 .35rem; font-size: 2rem; color: #fff; text-shadow: 0 2px 6px rgb(0 0 0 / 60%); }
+  .banner h1 span { color: #ffd76a; }
+  .banner .lead { margin: 0 0 .85rem; color: #e8eefc; }
+  .banner .button { background: #ffd76a; color: #2b2410; }
+  @media (max-width: 700px) { .banner-text { position: static; padding: 1rem 1.25rem; background: #1b2c4f; }
+    .banner h1 { font-size: 1.5rem; } }
   a { color: var(--accent); }
   .topbar { position: sticky; top: 0; z-index: 10; color: #fff;
     background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom)); border-bottom: 2px solid var(--gold); }
@@ -65,6 +82,8 @@ const STYLE = `
   main { max-width: 1100px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
   h1 { font-size: 1.4rem; margin: 0 0 .75rem; letter-spacing: -.01em; color: var(--heading); }
   h2 { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--heading); }
+  .card > h2:first-child { padding-bottom: .3rem; border-bottom: 2px solid color-mix(in srgb, var(--leaf) 35%,
+    transparent); }
   h3 { font-size: .95rem; margin: .75rem 0 .35rem; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem;
     margin-bottom: 1rem; box-shadow: var(--shadow); }
@@ -73,16 +92,10 @@ const STYLE = `
   .grid > .card { margin-bottom: 0; }
   a.tile { display: grid; grid-template-columns: 56px 1fr; gap: 0 .85rem; align-items: start; align-content: start;
     color: inherit; text-decoration: none; }
-  a.tile:hover { border-color: var(--gold); }
+  a.tile:hover { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--arcane) 18%, transparent); }
   .tile .tile-icon { grid-row: span 2; width: 56px; height: 56px; border-radius: 12px; background: var(--raised);
     border: 1px solid var(--line); display: grid; place-items: center; }
   .tile .tile-icon img { width: 48px; height: 48px; image-rendering: pixelated; }
-  .scene { position: relative; height: 150px; margin: 1rem -1.5rem -1.25rem; overflow: hidden;
-    border-radius: 0 0 10px 10px; background: linear-gradient(180deg, transparent 0, transparent 68%, #86c56c 68%,
-    #5e9e4c 100%); }
-  .scene img { position: absolute; bottom: 22px; transform: translateX(-50%); image-rendering: pixelated; }
-  @media (prefers-color-scheme: dark) { .scene { background: linear-gradient(180deg, transparent 0, transparent 68%,
-    #2f5a36 68%, #1f3d26 100%); } }
   a.card.character { display: block; color: inherit; text-decoration: none; }
   a.card.character:hover { border-color: var(--gold); }
   a.card.character h2 { color: var(--accent); }
@@ -96,9 +109,6 @@ const STYLE = `
     image-rendering: pixelated; }
   a.tile h2 { color: var(--accent); }
   .tile p { margin: 0; color: var(--muted); }
-  .hero { padding: 1.5rem 1.5rem 1.25rem; background: linear-gradient(180deg, var(--card) 0, var(--soft) 55%,
-    var(--sky) 100%); }
-  .hero h1 { font-size: 1.75rem; }
   .row { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
   .muted { color: var(--muted); font-size: .875rem; }
   .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
@@ -228,7 +238,10 @@ const NAV: { href: string; label: string; signedIn: boolean }[] = [
 const EMBLEM = html`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
   d="M12 1.5 21 7v10l-9 5.5L3 17V7l9-5.5Zm0 4L7 8.6v6.8l5 3.1 5-3.1V8.6l-5-3.1Z"/></svg>`;
 
-/** The page around `content`. `path` marks the section the page belongs to in the top bar. */
+/**
+ * The page around `content`. `path` marks the section the page belongs to in the top bar, and whether the
+ * page gets the art strip (every page but home).
+ */
 export function layout(serverName: string, title: string, userid: string | null, content: unknown, path: string,
   refreshSeconds: number) {
   // Board items live under /issues.
@@ -264,6 +277,7 @@ export function layout(serverName: string, title: string, userid: string | null,
         : html`<a class="button" href="/login">Sign in</a>`}
     </div>
   </div></header>
+  ${path === "/" ? "" : html`<div class="strip" aria-hidden="true"></div>`}
   <main>${content}</main>
   <script>${raw(LOCAL_TIME_SCRIPT)}${raw(PASTE_SCRIPT)}</script>
 </body>
@@ -314,27 +328,21 @@ export function classIcon(classId: number) {
   return html`<img class="class-icon" src="/img/class/${classId}.png" alt="" width="20" height="20">`;
 }
 
-// The home page's scene: each act's boss among monsters from the acts, left to right, by monster ID and where its
-// feet stand (% of the width).
-const SCENE: [number, number][] = [[1002, 5], [1063, 11], [31001, 19], [1113, 28], [31006, 37], [1031, 46],
-  [31021, 55], [1007, 64], [31033, 73], [1090, 82], [31055, 92]];
-
-function scene(database: Database) {
-  return html`<div class="scene" aria-hidden="true">${SCENE.map(([id, x]) => {
-    const picture = database.monster.get(id)?.picture;
-    return picture ? html`<img src="/img/monster/${picture}.png" alt="" style="left: ${x}%">` : "";
-  })}</div>`;
+/** The home page's banner: the site's art, with the page's heading and anything else over its foot. */
+function banner(content: unknown) {
+  return html`<section class="banner">
+    <img src="/static/hero-1916.jpg" srcset="/static/hero-960.jpg 960w, /static/hero-1916.jpg 1916w"
+      sizes="(max-width: 1100px) 100vw, 1100px" width="1916" height="821" alt="">
+    <div class="banner-text">${content}</div>
+  </section>`;
 }
 
 /** The front page for a visitor who isn't signed in: what's open to everyone, and the server's state. */
 export function welcomePage(serverName: string, servers: ServerState[], onlineCount: number, database: Database) {
-  return html`<div class="card hero">
-    <h1>${serverName}</h1>
+  return html`${banner(html`<h1>${serverName}</h1>
     <p class="lead">A pre-renewal server with five story acts, Ventures and a Paragon endgame. Sign in with your game
       account to see your characters, the request board and the downloads.</p>
-    <a class="button" href="/login">Sign in</a>
-    ${scene(database)}
-  </div>
+    <a class="button" href="/login">Sign in</a>`)}
   <div class="grid">
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops, and how strong you need to be there.",
       database.item.get(616))}
@@ -354,10 +362,7 @@ const HOME_ISSUES = 5;
 export function homePage(userid: string, servers: ServerState[], online: OnlineCharacter[], updates: Updates,
   issues: Issue[], database: Database) {
   const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
-  return html`<div class="card hero">
-    <h1 style="margin: 0;">Welcome back, ${userid}</h1>
-    ${scene(database)}
-  </div>
+  return html`${banner(html`<h1 style="margin: 0;">Welcome back, <span>${userid}</span></h1>`)}
   <div class="grid">
     ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", database.item.get(1000))}
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", database.item.get(616))}

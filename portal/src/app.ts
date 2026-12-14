@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
@@ -96,6 +98,11 @@ export function createApp(options: AppOptions): Hono<Env> {
       httpOnly: true, secure: true, sameSite: "Lax", path: "/", maxAge: SESSION_MAX_AGE_SECONDS,
     });
 
+  // The site's own pictures, in src/static.
+  app.use("/static/*", async (c, next) => {
+    await next();
+    if (c.res.ok) c.header("Cache-Control", "public, max-age=86400");
+  }, serveStatic({ root: fileURLToPath(new URL(".", import.meta.url)) }));
   app.use(csrf(options.publicOrigin ? { origin: options.publicOrigin } : undefined));
 
   app.get("/healthz", (c) => c.text("ok"));
