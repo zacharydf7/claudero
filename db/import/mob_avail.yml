@@ -1063,3 +1063,16 @@ Body:
     Sprite: NIGHTMARE_TERROR
   - Mob: WAY_NIGHTMARE_SHARD
     Sprite: CRYSTAL_4
+  # The Poring King's Feast (mob_db.yml).
+  - Mob: VEN_GORGING_PORING
+    Sprite: PORING
+  - Mob: VEN_GORGING_DROPS
+    Sprite: DROPS
+  - Mob: VEN_GORGING_POPORING
+    Sprite: POPORING
+  - Mob: VEN_PORING_CLUTCH
+    Sprite: PECOPECO_EGG
+  - Mob: VEN_PORING_KING
+    Sprite: MASTERING
+  - Mob: VEN_PORING_KINGLET
+    Sprite: MASTERING

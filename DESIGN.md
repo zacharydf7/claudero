@@ -478,6 +478,15 @@ to the next, so a new player always knows where to go and never has to look up a
   of the character's tier. There's no lockout, and no time limit (#82): a run lasts until it's won, and an instance
   closes five minutes after its last player leaves. A run that can't be won anymore (say a relic carrier left) can be
   given up at the guide, and the next visit starts a fresh one.
+- Ventures (npc/custom/ventures.txt, INSTANCES.md, #93) are handcrafted runs on the same framework: a known place,
+  stages in a set order with short scenes between them, and a boss with a rule of its own. The story plays while
+  anyone inside hasn't cleared the Venture yet, and whoever begins can skip it. Each account keeps its clears and best
+  time, gets a gift on its first clear, and each character has one bonus roll a day. The first is the Poring King's
+  Feast (Act 1, levels 15 to 25): Farmer Hetty in Hunter's Rest sends players to Mossbrook, a village overrun by
+  Porings, once the account has found Wolfrun Hills' waypoint. Players clear three Poring families, smash four
+  clutches that keep hatching more, then fight the Poring King, who splits off kinglets at 75%, 50% and 25% HP and
+  heals by eating the ones that waddle back to him. The first clear gives a Poring Egg, which clutches drop now and
+  then too.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

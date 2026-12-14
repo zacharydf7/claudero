@@ -211,7 +211,6 @@ function	script	F_WayStart	{
 	'RewardExp = 5000000 * ('WayTier + 1) * (10 + 'WayMods) / 10;
 	'RewardJobExp = 'RewardExp * 7 / 10;
 	'RewardZeny = 60000 + 20000 * 'WayTier;
-	'StartTick = gettimetick(2);
 	return;
 }
 

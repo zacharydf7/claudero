@@ -3930,4 +3930,8 @@ ws_geffen.rsw#gef_dun01.rsw#
 ws_geffen.gat#gef_dun01.gat#
 ws_geffen.gnd#gef_dun01.gnd#
 유저인터페이스\map\ws_geffen.bmp#유저인터페이스\map\gef_dun01.bmp#
+a1_feast.rsw#payon.rsw#
+a1_feast.gat#payon.gat#
+a1_feast.gnd#payon.gnd#
+유저인터페이스\map\a1_feast.bmp#유저인터페이스\map\payon.bmp#
 // --- End of custom maps ---

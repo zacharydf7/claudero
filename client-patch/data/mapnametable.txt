@@ -1719,4 +1719,5 @@ ws_clock.rsw#Waystone: Clock Tower#
 ws_pyramid.rsw#Waystone: Pyramid#
 ws_ship.rsw#Waystone: Sunken Ship#
 ws_geffen.rsw#Waystone: Geffen Dungeon#
+a1_feast.rsw#Mossbrook#
 // --- End of custom maps ---

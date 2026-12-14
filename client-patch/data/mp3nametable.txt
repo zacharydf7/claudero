@@ -1866,4 +1866,5 @@ ws_clock.rsw#bgm\\60.mp3#
 ws_pyramid.rsw#bgm\\22.mp3#
 ws_ship.rsw#bgm\\17.mp3#
 ws_geffen.rsw#bgm\\21.mp3#
+a1_feast.rsw#bgm\\14.mp3#
 // --- End of custom maps ---

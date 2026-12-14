@@ -174,6 +174,12 @@ WAYSTONES = [
 ]
 CLONES += [(name, source, shown, None) for name, source, shown, _ in WAYSTONES]
 
+# The Ventures' maps (npc/custom/ventures.txt, INSTANCES.md), after the Waystone maps for the same reason: the Poring
+# King's Feast takes place in a village overrun by Porings near Hunter's Rest.
+CLONES += [
+    ("a1_feast", "payon", "Mossbrook", None),
+]
+
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"
 MINIMAP = "유저인터페이스\\map\\{}.bmp"

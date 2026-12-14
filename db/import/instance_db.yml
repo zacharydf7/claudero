@@ -182,3 +182,13 @@ Body:
       X: 153
       Y: 151
   # --- End of Waystone maps ---
+  # The Ventures (npc/custom/ventures.txt), like the acts' instances: no time limit, emptied after five minutes with
+  # nobody inside.
+  - Id: 130
+    Name: Poring King's Feast
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a1_feast
+      X: 121
+      Y: 50

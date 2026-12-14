@@ -21134,3 +21134,245 @@ Body:
     AttackMotion: 288
     DamageMotion: 288
     Ai: 06
+  # The Poring King's Feast (npc/custom/ventures.txt): the Poring families gorging on Mossbrook's harvest, the
+  # clutches that hatch more of them, and the Poring King, who splits into kinglets and eats the ones that reach him.
+  - Id: 31426
+    AegisName: VEN_GORGING_PORING
+    Name: Gorging Poring
+    Level: 17
+    Hp: 520
+    BaseExp: 85
+    JobExp: 66
+    Attack: 38
+    Attack2: 48
+    Defense: 5
+    MagicDefense: 8
+    Str: 10
+    Agi: 15
+    Vit: 15
+    Int: 5
+    Dex: 25
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1872
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Jellopy
+        Rate: 6000
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Apple
+        Rate: 1500
+      - Item: Red_Herb
+        Rate: 500
+      - Item: Apple_Juice
+        Rate: 200
+      - Item: Poring_Doll
+        Rate: 20
+  - Id: 31427
+    AegisName: VEN_GORGING_DROPS
+    Name: Gorging Drops
+    Level: 19
+    Hp: 600
+    BaseExp: 98
+    JobExp: 76
+    Attack: 44
+    Attack2: 56
+    Defense: 5
+    MagicDefense: 8
+    Str: 12
+    Agi: 18
+    Vit: 15
+    Int: 5
+    Dex: 28
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Fire
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1372
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Jellopy
+        Rate: 6000
+      - Item: Sticky_Mucus
+        Rate: 1500
+      - Item: Strawberry
+        Rate: 1200
+      - Item: Yellow_Herb
+        Rate: 300
+      - Item: Empty_Bottle
+        Rate: 1500
+  - Id: 31428
+    AegisName: VEN_GORGING_POPORING
+    Name: Gorging Poporing
+    Level: 21
+    Hp: 760
+    BaseExp: 118
+    JobExp: 90
+    Attack: 52
+    Attack2: 66
+    Defense: 6
+    MagicDefense: 10
+    Str: 15
+    Agi: 20
+    Vit: 18
+    Int: 10
+    Dex: 30
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 1672
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Jellopy
+        Rate: 6000
+      - Item: Sticky_Mucus
+        Rate: 2000
+      - Item: Grape
+        Rate: 1000
+      - Item: Garlet
+        Rate: 800
+      - Item: Yellow_Herb
+        Rate: 400
+  # A clutch of Poring eggs: it doesn't move or fight, and hatches Porings while it lasts.
+  - Id: 31429
+    AegisName: VEN_PORING_CLUTCH
+    Name: Poring Clutch
+    Level: 20
+    Hp: 2400
+    BaseExp: 150
+    JobExp: 110
+    Attack: 1
+    Attack2: 2
+    Defense: 20
+    MagicDefense: 20
+    Luk: 20
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1001
+    AttackMotion: 1
+    DamageMotion: 1
+    Ai: 06
+    Drops:
+      - Item: Jellopy
+        Rate: 5000
+      - Item: Shell
+        Rate: 3000
+      - Item: Empty_Bottle
+        Rate: 2000
+      - Item: Poring_Egg
+        Rate: 150
+  # The Poring King: his HP grows with the party (the script sets it), and at 75%, 50% and 25% of it he splits into
+  # kinglets.
+  - Id: 31430
+    AegisName: VEN_PORING_KING
+    Name: Poring King
+    Level: 26
+    Hp: 14000
+    BaseExp: 1400
+    JobExp: 1000
+    Attack: 120
+    Attack2: 160
+    Defense: 10
+    MagicDefense: 20
+    Str: 30
+    Agi: 25
+    Vit: 50
+    Int: 30
+    Dex: 45
+    Luk: 40
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Jellopy
+        Rate: 10000
+      - Item: Sticky_Mucus
+        Rate: 5000
+      - Item: Royal_Jelly
+        Rate: 1500
+      - Item: Elunium
+        Rate: 150
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Crown
+        Rate: 50
+  # The kinglets the Poring King splits into. The script stops them fighting and walks them back to him.
+  - Id: 31431
+    AegisName: VEN_PORING_KINGLET
+    Name: Poring Kinglet
+    Level: 18
+    Hp: 260
+    BaseExp: 40
+    JobExp: 30
+    Attack: 30
+    Attack2: 40
+    Defense: 5
+    MagicDefense: 5
+    Str: 10
+    Agi: 15
+    Vit: 10
+    Int: 5
+    Dex: 20
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 500
+    AttackDelay: 1072
+    AttackMotion: 672
+    ClientAttackMotion: 288
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Jellopy
+        Rate: 3000
+      - Item: Apple
+        Rate: 1000

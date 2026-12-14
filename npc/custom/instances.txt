@@ -43,10 +43,11 @@
 //= who asks back to camp, before, during or after the run.
 //============================================================
 
-// F_DeepBonusLeft "<daily key>": how many of today's bonus rolls the character has left in a kind of run, whose
-// character variables are <key>Day and <key>Clears. The acts' keys are A<act>Deep.
+// F_DeepBonusLeft "<daily key>"{, <rolls>}: how many of today's bonus rolls the character has left in a kind of run,
+// whose character variables are <key>Day and <key>Clears. The acts' keys are A<act>Deep. A kind of run has three
+// rolls a day unless <rolls> says otherwise.
 function	script	F_DeepBonusLeft	{
-	.@daily = 3;
+	.@daily = getarg(1, 3);
 	if (getd(getarg(0) + "Day") != gettime(DT_YYYYMMDD))
 		return .@daily;
 	return max(.@daily - getd(getarg(0) + "Clears"), 0);
@@ -75,12 +76,13 @@ function	script	F_DeepOpen	{
 			mes "You or your party have a Waystone open at the Star Atlas. Go in from there, or close it there first.";
 			close;
 		}
-		if (.@other$ != .@map$ && .@state == 1) {
+		// 1 and 4 (between a Venture's stages) are runs in progress, 2 and 3 runs won or given up.
+		if (.@other$ != .@map$ && (.@state == 1 || .@state == 4)) {
 			mes "[" + getarg(2) + "]";
 			mes "You or your party have a run going somewhere else. Finish it, or let it close once everyone has left.";
 			close;
 		}
-		if (.@other$ != .@map$ || .@state >= 2) {
+		if (.@other$ != .@map$ || .@state == 2 || .@state == 3) {
 			if (getmapusers(instance_mapname(.@other$, .@id))) {
 				mes "[" + getarg(2) + "]";
 				mes "Someone in your party is still inside. Wait for them to come out.";
@@ -364,6 +366,12 @@ function	script	F_DeepSetup	{
 // F_DeepUnmark: takes the run's marks off the mini-map of everyone inside.
 function	script	F_DeepUnmark	{
 	viewpointmap instance_mapname('Map$), 2, 0, 0, 1, 0;
+	// A Venture (ventures.txt) has no relics or braziers, and marks its own spots with 30 to 39.
+	if ('Venture) {
+		for (.@i = 30; .@i < 40; .@i++)
+			viewpointmap instance_mapname('Map$), 2, 0, 0, .@i, 0;
+		return;
+	}
 	for (.@i = 0; .@i < 10; .@i++)
 		donpcevent instance_npcname('Relic$ + .@i) + "::OnUnmark";
 	for (.@i = 0; .@i < 4; .@i++)
@@ -372,8 +380,13 @@ function	script	F_DeepUnmark	{
 }
 
 // F_DeepClear <x>, <y>: the run is won, and the chest moves to the first open cell beside that spot (it stays by the
-// entrance if none is open). Call it only from the guide, whose timer it stops and whose name it announces with.
+// entrance if none is open). Call it only from the guide, whose timer it stops and whose name it announces with. A
+// Venture with stages left goes on to its next stage instead (F_VenNext in ventures.txt).
 function	script	F_DeepClear	{
+	if ('Stage + 1 < getarraysize('Stages$)) {
+		callfunc "F_VenNext";
+		return;
+	}
 	stopnpctimer;
 	'State = 2;
 	'ClearTick = gettimetick(2);
@@ -622,8 +635,9 @@ function	script	F_DeepBoss	{
 }
 
 // The guide runs its instance: the run's objective ('ObjFunc$) and the monsters' events. Each instance map places
-// its own duplicate, named <name>#<act> for the acts and <name>#<100 + map> for the Waystone maps (waystones.txt),
-// whose guide also tells the run's tier and modifiers (F_WayBrief).
+// its own duplicate, named <name>#<act> for the acts, <name>#<100 + map> for the Waystone maps (waystones.txt), whose
+// guide also tells the run's tier and modifiers (F_WayBrief), and <name>#<200 + venture> for the Ventures
+// (ventures.txt).
 -	script	DeepGuide	-1,{
 	mes "[" + strnpcinfo(1) + "]";
 	switch ('State) {
@@ -632,7 +646,13 @@ function	script	F_DeepBoss	{
 		if ('WayTier)
 			callfunc "F_WayBrief";
 		next;
-		switch (select("Begin:Wait for the others:Go back to " + 'Home$)) {
+		// A Venture (ventures.txt) plays its story if anyone inside hasn't cleared it yet, unless whoever begins skips
+		// it.
+		if ('Venture)
+			.@story = callfunc("F_VenStory");
+		.@pick = select("Begin:Wait for the others:Go back to " + 'Home$ +
+			(.@story ? ":Skip the story and begin" : ""));
+		switch (.@pick) {
 		case 2:
 			close;
 		case 3:
@@ -643,6 +663,7 @@ function	script	F_DeepBoss	{
 			mes "Someone already started. Go!";
 			close;
 		}
+		'Story = .@story && .@pick == 1;
 		close2;
 		callsub S_Start;
 		end;
@@ -662,6 +683,9 @@ function	script	F_DeepBoss	{
 		close;
 	case 2:
 		mes 'Done$;
+		break;
+	case 4:
+		mes "Catch your breath. The next part is about to start.";
 		break;
 	default:
 		mes "We gave this one up. Head back to " + 'Home$ + ", and the next run starts fresh.";
@@ -697,6 +721,7 @@ S_GiveUp:
 // share of the party scaling, which a Waystone's modifiers (F_WayStart) can leave apart from the monster counts.
 S_Start:
 	'State = 1;
+	'StartTick = gettimetick(2);
 	'Mult = 10 + 5 * (min(getmapusers(instance_mapname('Map$)), 6) - 1);	// tenths
 	'BossMult = 'Mult;
 	if ('WayTier)
@@ -726,7 +751,9 @@ OnTimer2000:
 
 OnInstanceInit:
 	.@tag = atoi(strnpcinfo(2));
-	if (.@tag > 100)
+	if (.@tag > 200)
+		callfunc "F_VenSetup", .@tag - 200;
+	else if (.@tag > 100)
 		callfunc "F_WaySetup", .@tag - 100;
 	else
 		callfunc "F_DeepSetup", .@tag;
@@ -881,15 +908,16 @@ OnInstanceInit:
 	// Room for the most the chest can give at once: the heaviest unique, two of the heaviest gear it could roll (a draw
 	// and the bonus), and four draws' worth of every stack (checkweight takes no zero, so one potion past Act 2). A
 	// charged share needs a third piece of gear (the cache, of the top tier) and room for its doubled draws and the
-	// cache's shards.
+	// cache's shards. A Venture's first clear on the account (ventures.txt) adds a piece of gear and its gift.
 	.@m = 1 + 2 * .@fortune;
+	.@first = 'Venture && !getd("#Ven" + 'Venture + "Clears");
 	.@heavy = callfunc("F_SideGear", 0, true);
 	if (.@fortune) {
 		.@top = callfunc("F_SideGear", 0, true, 0, true);
 		if (getiteminfo(.@top, ITEMINFO_WEIGHT) > getiteminfo(.@heavy, ITEMINFO_WEIGHT))
 			.@heavy = .@top;
 	}
-	if (!checkweight(callfunc("F_QuestRoom", true), 1, .@heavy, 2 + .@fortune,
+	if (!checkweight(callfunc("F_QuestRoom", true), 1, .@heavy, 2 + .@fortune + .@first,
 		'RewardPotion, ('Tier <= 2) ? 12 : 1, 60006, 40, 60001, 20 * .@m, 60002, (4 * 'Tier + 4) * .@m,
 		60003, 5 * .@m, 60004, 5 * .@m, 60005, 5 * .@m, 60007, 4 * .@m, 60008, 5 * .@m, 60186, 4 * .@m,
 		.@lower, 4 * .@m, .@stone, 4 * .@m, 60056, 4 * .@m, 60022, 4 * .@m, 60023, 4 * .@m, 60024, 4 * .@m)
@@ -900,7 +928,7 @@ OnInstanceInit:
 	if (.@fortune)
 		.@cache = callfunc("F_FortunePick");
 	'Got[getcharid(0)] = 1;
-	.@bonus = callfunc("F_DeepBonusLeft", 'Daily$);
+	.@bonus = callfunc("F_DeepBonusLeft", 'Daily$, 'Venture ? 1 : 3);	// one a day for a Venture
 	.@today = gettime(DT_YYYYMMDD);
 	if (getd('Daily$ + "Day") != .@today) {
 		setd 'Daily$ + "Day", .@today;
@@ -960,6 +988,8 @@ OnInstanceInit:
 	}
 	if ('WayTier)
 		callfunc "F_WayChest", .@cache;
+	if ('Venture)
+		callfunc "F_VenRecord", .@first;
 	mes "^0000FFYou'll be back in " + 'Home$ + " in a moment.^000000";
 	close2;
 	sleep2 3000;

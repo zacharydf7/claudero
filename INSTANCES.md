@@ -1,8 +1,9 @@
 # Handcrafted instances
 
 A design proposal for a catalog of handcrafted, repeatable instances, written from the instance brainstorming brief
-(#93, December 2026). Nothing in it is built yet. It reviews what the server already has, takes a position on each
-idea in the brief (keep, change, merge, defer or drop), and ends with a phased roadmap. It sits beside ENDGAME.md:
+(#93, December 2026). Phase A has begun: the stage framework and the Poring King's Feast are live (section 17). It
+reviews what the server already has, takes a position on each idea in the brief (keep, change, merge, defer or drop),
+and ends with a phased roadmap. It sits beside ENDGAME.md:
 Waystones are the endgame's generated runs, and this catalog is the handcrafted half. Names are placeholders unless
 they already exist in the game. Section 18 maps each of the brief's 20 questions to the section that answers it, and
 section 19 lists the decisions the owners still need to make.
@@ -149,12 +150,13 @@ Lengths are for a geared solo player at the Venture's level.
 
 ### Leveling Ventures (one per act)
 
-**The Poring King's Feast** (Act 1 pilot, levels 15 to 25, about 10 minutes). A Poring infestation near Hunter's
-Rest. Stage 1: clear three Poring families (Porings, Drops and Poporings) from a village copy. Stage 2: destroy the
-feeding grounds (Nests) while Porings keep coming. Stage 3: the Poring King, a giant Poring that splits into smaller
-copies at 75%, 50% and 25% HP, and eats any copy left alive to heal. It teaches stages, Nests and a boss with a rule.
-Rewards: Act 1 leveling gear, introductory materials, a Poring pet egg, two accessories of its own. Empowered: the
-King's copies each carry an element, and he eats faster.
+**The Poring King's Feast** (Act 1 pilot, levels 15 to 25, about 10 minutes; live). Porings have overrun Mossbrook,
+a village near Hunter's Rest (a copy of Payon). Stage 1: clear three Poring families (Porings, Drops and Poporings)
+from three parts of the village. Stage 2: smash four Poring clutches (Nests) while they keep hatching Porings.
+Stage 3: the Poring King, a giant crowned Poring that splits off kinglets at 75%, 50% and 25% HP; they waddle back to
+him, and each one he eats heals him by 5% of his HP. It teaches stages, Nests and a boss with a rule. Rewards: the
+act instances' chest at Act 1, a Poring Egg on the account's first clear and now and then from a clutch; two
+accessories of its own come later. Empowered: the King's copies each carry an element, and he eats faster.
 
 **The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes). Escort a Caravan Master's wagon through a desert
 copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
@@ -401,6 +403,11 @@ playable on its own.
   a leveling Venture that every new character meets.
 - **The Forgotten Mines** (Act 4): proves Defend, Extract and Choice, and the reward choice as target farming.
 - Both with Empowered versions, and Venture stars.
+
+**Built so far:** the stage sequencer, scenes between stages, Story and Adventure, the Packs and Nests objectives,
+records (clears and best time per account) and the Poring King's Feast at its own levels (npc/custom/ventures.txt).
+It differs from section 10 for now: whoever begins can skip the story, there's no replay option or ending scene yet,
+and the first clear gives the Venture's gift (the Feast's Poring Egg) and a piece of gear until its uniques exist.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

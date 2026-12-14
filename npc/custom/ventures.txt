@@ -1,0 +1,408 @@
+//===== rAthena Script =======================================
+//= Ventures (#93, INSTANCES.md)
+//===== Description: =========================================
+//= Ventures are handcrafted instance runs: a known place, a short story, stages in a set order and a boss with a rule
+//= of its own. They run on the act instances' framework (instances.txt): the guide (DeepGuide) runs each stage as an
+//= objective, with the same actions, and the chest (DeepChest) pays out the act's rewards. On top of it:
+//= - Stages: 'Stages$ lists a Venture's objectives in order. When one is won, F_DeepClear starts the next
+//=   (F_VenNext) instead of opening the chest, after the stage's scene ('Scene$) or a short pause.
+//= - Story and Adventure: the scenes play only while someone inside hasn't cleared the Venture yet, and whoever
+//=   begins can skip them. Later runs go straight from stage to stage.
+//= - Records: each account's clears ("#Ven<venture>Clears") and best time ("#Ven<venture>Best", in seconds), and a
+//=   gift on its first clear.
+//= Each Venture's guide is named <name>#<200 + venture>, and F_VenSetup defines its run. Monsters that carry the
+//= run's event label get the usual kill rewards (F_VenSpawned).
+//============================================================
+
+// F_VenSetup <venture>: defines a Venture's run in its instance variables, like F_DeepSetup does for the acts (see
+// there for the variables they share). 'Goal$ and 'Brief$ hold each stage's text, by the stage's place in 'Stages$,
+// and 'Scene$ names the function that plays before each stage in a story run ("" for none). 'FirstGift is the item an
+// account gets on its first clear.
+function	script	F_VenSetup	{
+	'Venture = getarg(0);
+	switch ('Venture) {
+	case 1:
+		// The Poring King's Feast (Act 1, levels 15 to 25): Porings have overrun Mossbrook, a village near Hunter's
+		// Rest.
+		'Map$ = "a1_feast";
+		'Tier = 1;
+		'Daily$ = "V1Feast";
+		'ExitMap$ = "a1_camp";
+		'ExitX = 92;
+		'ExitY = 128;
+		'Home$ = "Hunter's Rest";
+		'GuideShort$ = "Bram";
+		'Chest$ = "Feast Chest#201";
+		setarray 'Stages$, "F_VenPacks", "F_VenNests", "F_FeastKing";
+		setarray 'Scene$, "", "F_FeastClutches", "F_FeastKingComes";
+		setarray 'Goal$, "Clear out the three Poring families!", "Smash the four Poring clutches!",
+			"Defeat the Poring King!";
+		setarray 'Brief$,
+			"Porings! They came down from the hills, and they're eating everything in Mossbrook. Three families " +
+			"of them have taken the village: Porings in the south fields, Drops at the east market and Poporings by " +
+			"the west houses. Clear them out!",
+			"They've laid clutches all over the village, and every one keeps hatching more. Smash them all.",
+			"The Poring King has been eating our harvest. When he splits, kill the kinglets before they get back " +
+			"to him: every one he eats heals him.";
+		// Stage 1: the families
+		setarray 'PackMob, 31426, 31427, 31428;	// Gorging Poring, Drops and Poporing
+		setarray 'PackN, 8, 8, 8;
+		setarray 'PackX, 150, 200, 100;
+		setarray 'PackY, 64, 104, 150;
+		setarray 'PackName$, "Porings", "Drops", "Poporings";
+		// Stage 2: the clutches
+		'NestMob = 31429;	// Poring Clutch
+		'NestNoun$ = "clutch";
+		setarray 'NestX, 160, 230, 175, 90;
+		setarray 'NestY, 128, 150, 190, 180;
+		setarray 'HatchMob, 31426, 31427, 31428;
+		// Stage 3: the King
+		'BossId = 31430;	// Poring King
+		'BossX = 150;
+		'BossY = 220;
+		'KingletId = 31431;	// Poring Kinglet
+		'Done$ = "Mossbrook is saved! Take your share from the chest where the King fell. It'll send you back to " +
+			"Hunter's Rest.";
+		'ChestText$ = "Coins, shard dust and a few finds, rescued from the Porings' hoard.";
+		'RewardExp = 3000;
+		'RewardJobExp = 2200;
+		'RewardZeny = 3000;
+		'RewardPotion = 60011;	// Medium Health Potion
+		'FirstGift = 9001;	// Poring Egg
+		break;
+	}
+	setarray 'ObjPool$, 'Stages$[0];
+	return;
+}
+
+// F_VenStory: whether anyone inside the run hasn't cleared its Venture yet, so the story plays.
+function	script	F_VenStory	{
+	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@gid);
+	for (.@i = 0; .@i < .@n; .@i++)
+		if (!getvar(getd("#Ven" + 'Venture + "Clears"), convertpcinfo(.@gid[.@i], CPC_CHAR)))
+			return 1;
+	return 0;
+}
+
+// F_VenNext: a stage is won, and the next one starts after its scene, or a short pause when there's none or the
+// story was skipped. The monsters left melt away. Call it only from the guide (F_DeepClear does).
+function	script	F_VenNext	{
+	'State = 4;
+	callfunc "F_DeepUnmark";
+	killmonster instance_mapname('Map$), "All";
+	'Stage++;
+	'ObjFunc$ = 'Stages$['Stage];
+	if ('Story && 'Scene$['Stage] != "")
+		callfunc 'Scene$['Stage];
+	else {
+		instance_announce 0, strnpcinfo(1) + ": Good work! Get ready for the next part.", bc_map, "0x00FF00";
+		sleep 3000;
+	}
+	'State = 1;
+	callfunc 'ObjFunc$, "init";
+	callfunc 'ObjFunc$, "start";
+	instance_announce 0, strnpcinfo(1) + ": " + callfunc('ObjFunc$, "goal"), bc_map, "0xFFFF00";
+	callfunc 'ObjFunc$, "mark";
+	initnpctimer;
+	return;
+}
+
+// F_VenSay "<line>": a line of a scene, announced to everyone inside, and the time to read it.
+function	script	F_VenSay	{
+	instance_announce 0, getarg(0), bc_map, "0xFFFF00";
+	sleep 3500;
+	return;
+}
+
+// F_VenSpawned <count>: the <count> monsters just spawned ($@mobid) with the run's event label get the usual kill
+// rewards (loot, uniques and the kill hooks) through UMOB_KILLEVENT.
+function	script	F_VenSpawned	{
+	for (.@i = 0; .@i < getarg(0); .@i++)
+		setunitdata $@mobid[.@i], UMOB_KILLEVENT, 1;
+	return;
+}
+
+// F_VenAlive <id>: whether the monster with that ID is alive. A monster's death event runs before it's gone, so this
+// checks its HP as well.
+function	script	F_VenAlive	{
+	if (!unitexists(getarg(0)))
+		return 0;
+	getunitdata getarg(0), .@u;
+	return .@u[UMOB_HP] > 0;
+}
+
+// F_VenRecord <first>: counts the attached player's clear for their account, keeps its best time and, on <first>
+// (the account's first clear), gives the Venture's gift and a better piece of gear. The chest calls it.
+function	script	F_VenRecord	{
+	.@key$ = "#Ven" + 'Venture;
+	setd .@key$ + "Clears", getd(.@key$ + "Clears") + 1;
+	.@time = 'ClearTick - 'StartTick;
+	.@best = getd(.@key$ + "Best");
+	if (!.@best || .@time < .@best)
+		setd .@key$ + "Best", .@time;
+	mes "^0000FFTime:^000000 " + callfunc("F_VenTime", .@time) + (.@best && .@time >= .@best ? ", best " +
+		callfunc("F_VenTime", .@best) : ", your best yet") + ".";
+	if (getarg(0)) {
+		mes "^0000FFFirst clear:^000000 a gift for your account's first win here.";
+		getitem 'FirstGift, 1;
+		callfunc "F_SideGear", 2;
+	}
+	return;
+}
+
+// F_VenTime <seconds>: a time as minutes and seconds (4:07).
+function	script	F_VenTime	{
+	.@s = getarg(0) % 60;
+	return getarg(0) / 60 + ":" + (.@s < 10 ? "0" : "") + .@s;
+}
+
+// The objectives the Ventures share, with the guide's actions (see instances.txt) and each stage's text in 'Goal$ and
+// 'Brief$. Their mini-map marks use 30 to 39.
+
+// Packs: packs of monsters to clear ('PackMob, 'PackN of them for one player, more for a party) around 'PackX,
+// 'PackY, each marked until it's gone and announced by its name ('PackName$). 'PackGid holds every pack's monster IDs
+// in turn, each pack's from 'PackAt on, 'PackSize of them, and 'PackDone marks the packs cleared. A kill event can run
+// late (the killer had a dialog open), so each pack counts its own monsters left rather than trusting the event.
+function	script	F_VenPacks	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		.@n = 0;
+		for (.@i = 0; .@i < getarraysize('PackMob); .@i++) {
+			'PackAt[.@i] = .@n;
+			'PackSize[.@i] = 'PackN[.@i] * 'Mult / 10;
+			areamonster .@map$, 'PackX[.@i] - 5, 'PackY[.@i] - 5, 'PackX[.@i] + 5, 'PackY[.@i] + 5, "--ja--",
+				'PackMob[.@i], 'PackSize[.@i], 'Guide$ + "::OnRunMobDead";
+			callfunc "F_VenSpawned", 'PackSize[.@i];
+			for (.@j = 0; .@j < 'PackSize[.@i]; .@j++) {
+				'PackGid[.@n] = $@mobid[.@j];
+				.@n++;
+			}
+		}
+	} else if (.@do$ == "mark") {
+		for (.@i = 0; .@i < getarraysize('PackMob); .@i++)
+			if (!'PackDone[.@i])
+				viewpointmap .@map$, 1, 'PackX[.@i], 'PackY[.@i], 30 + .@i, 0xFFFF00;
+	} else if (.@do$ == "dead") {
+		.@x = 'PackX[0];
+		.@y = 'PackY[0];
+		if (playerattached())
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+		for (.@i = 0; .@i < getarraysize('PackMob); .@i++) {
+			if ('PackDone[.@i])
+				continue;
+			.@alive = 0;
+			for (.@j = 'PackAt[.@i]; .@j < 'PackAt[.@i] + 'PackSize[.@i]; .@j++)
+				.@alive += callfunc("F_VenAlive", 'PackGid[.@j]);
+			if (.@alive)
+				continue;
+			'PackDone[.@i] = 1;
+			viewpointmap .@map$, 2, 0, 0, 30 + .@i, 0;
+			instance_announce 0, "The " + 'PackName$[.@i] + " are gone!", bc_map, "0xFFFF00";
+		}
+		if (!mobcount(.@map$, 'Guide$ + "::OnRunMobDead"))
+			callfunc "F_DeepClear", .@x, .@y;
+	}
+	return 0;
+}
+
+// Nests: monsters that don't move ('NestMob at 'NestX, 'NestY, called 'NestNoun$), and that hatch monsters
+// ('HatchMob) around themselves every six seconds while they last: one each for one player, more for a party, up to
+// four live hatchlings per nest. Each nest is marked until it's destroyed. 'Nest holds the nests' IDs, 'NestDown marks
+// the ones destroyed and 'Hatch holds the live hatchlings' IDs.
+function	script	F_VenNests	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	.@count = getarraysize('NestX);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		for (.@i = 0; .@i < .@count; .@i++) {
+			monster .@map$, 'NestX[.@i], 'NestY[.@i], "--ja--", 'NestMob, 1, 'Guide$ + "::OnRunMobDead";
+			'Nest[.@i] = $@mobid[0];
+			callfunc "F_VenSpawned", 1;
+			getunitdata 'Nest[.@i], .@u;
+			.@hp = .@u[UMOB_MAXHP] * 'BossMult / 10;
+			setunitdata 'Nest[.@i], UMOB_MAXHP, .@hp;
+			setunitdata 'Nest[.@i], UMOB_HP, .@hp;
+		}
+		'NestTick = 0;
+	} else if (.@do$ == "mark") {
+		for (.@i = 0; .@i < .@count; .@i++)
+			if (callfunc("F_VenAlive", 'Nest[.@i]))
+				viewpointmap .@map$, 1, 'NestX[.@i], 'NestY[.@i], 30 + .@i, 0xFF8800;
+	} else if (.@do$ == "dead") {
+		// A kill event can run late (the killer had a dialog open), even after its own stage: only a nest newly
+		// destroyed counts.
+		for (.@i = 0; .@i < .@count; .@i++) {
+			if ('NestDown[.@i] || callfunc("F_VenAlive", 'Nest[.@i]))
+				continue;
+			'NestDown[.@i] = 1;
+			viewpointmap .@map$, 2, 0, 0, 30 + .@i, 0;
+			.@x = 'NestX[.@i];
+			.@y = 'NestY[.@i];
+			.@broken = 1;
+		}
+		if (!.@broken)
+			return 0;
+		.@left = mobcount(.@map$, 'Guide$ + "::OnRunMobDead");
+		if (.@left)
+			instance_announce 0, "A " + 'NestNoun$ + " breaks! " + .@left + " to go.", bc_map, "0xFFFF00";
+		else
+			callfunc "F_DeepClear", .@x, .@y;
+	} else if (.@do$ == "tick") {
+		'NestTick++;
+		if ('NestTick % 3)
+			return 0;
+		// Keep only the hatchlings still alive, then hatch more at each nest left.
+		.@n = 0;
+		for (.@i = 0; .@i < getarraysize('Hatch); .@i++) {
+			if (callfunc("F_VenAlive", 'Hatch[.@i])) {
+				'Hatch[.@n] = 'Hatch[.@i];
+				.@n++;
+			}
+		}
+		deletearray 'Hatch[.@n], getarraysize('Hatch) - .@n;
+		for (.@i = 0; .@i < .@count; .@i++)
+			.@alive += callfunc("F_VenAlive", 'Nest[.@i]);
+		.@cap = .@alive * 4 * 'Mult / 10;
+		for (.@i = 0; .@i < .@count; .@i++) {
+			if (!callfunc("F_VenAlive", 'Nest[.@i]))
+				continue;
+			for (.@j = 0; .@j < 'Mult / 10 && .@n < .@cap; .@j++) {
+				areamonster .@map$, 'NestX[.@i] - 3, 'NestY[.@i] - 3, 'NestX[.@i] + 3, 'NestY[.@i] + 3, "--ja--",
+					'HatchMob[rand(getarraysize('HatchMob))], 1;
+				'Hatch[.@n] = $@mobid[0];
+				.@n++;
+			}
+		}
+	}
+	return 0;
+}
+
+//===== The Poring King's Feast ==============================
+
+// The Poring King ('BossId at 'BossX, 'BossY): his HP grows with the party ('BossMult), and at 75%, 50% and 25% of
+// it he splits off kinglets ('KingletId) around him, three, four and then five for one player (more for a party).
+// They don't fight back: they waddle back to him, and he eats each one that reaches him, which heals him by a
+// twentieth of his HP. Only the King carries the run's event label. 'Kin holds the live kinglets' IDs.
+function	script	F_FeastKing	{
+	.@do$ = getarg(0);
+	.@map$ = instance_mapname('Map$);
+	if (.@do$ == "brief")
+		mes 'Brief$['Stage];
+	else if (.@do$ == "goal")
+		return 'Goal$['Stage];
+	else if (.@do$ == "start") {
+		monster .@map$, 'BossX, 'BossY, "--ja--", 'BossId, 1, 'Guide$ + "::OnRunMobDead", Size_Large;
+		'Boss = $@mobid[0];
+		callfunc "F_VenSpawned", 1;
+		getunitdata 'Boss, .@b;
+		.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
+		setunitdata 'Boss, UMOB_MAXHP, .@hp;
+		setunitdata 'Boss, UMOB_HP, .@hp;
+	} else if (.@do$ == "mark")
+		viewpointmap .@map$, 1, 'BossX, 'BossY, 1, 0xFF0000;
+	else if (.@do$ == "dead") {
+		// A kill event can run late (the killer had a dialog open), after its own stage: only the King's death counts.
+		if (callfunc("F_VenAlive", 'Boss))
+			return 0;
+		.@x = 'BossX;
+		.@y = 'BossY;
+		if (playerattached())
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+		callfunc "F_DeepClear", .@x, .@y;
+	} else if (.@do$ == "tick") {
+		if (!unitexists('Boss))
+			return 0;
+		getunitdata 'Boss, .@b;
+		.@name$ = getmonsterinfo('BossId, MOB_NAME);
+		if ('Splits < 3 && .@b[UMOB_HP] * 100 / .@b[UMOB_MAXHP] <= 75 - 25 * 'Splits) {
+			'Splits++;
+			unittalk 'Boss, .@name$ + " : My little ones, to me!";
+			instance_announce 0, "The Poring King splits! Kill the kinglets before they get back to him.", bc_map,
+				"0xFF6666";
+			// In a ring nine cells out, or anywhere near him where the ring is blocked.
+			setarray .@dx, 9, 6, 0, -6, -9, -6, 0, 6;
+			setarray .@dy, 0, 6, 9, 6, 0, -6, -9, -6;
+			.@n = getarraysize('Kin);
+			for (.@i = 0; .@i < (2 + 'Splits) * 'Mult / 10; .@i++) {
+				.@x = .@b[UMOB_X] + .@dx[.@i % 8];
+				.@y = .@b[UMOB_Y] + .@dy[.@i % 8];
+				if (checkcell(.@map$, .@x, .@y, cell_chkpass))
+					monster .@map$, .@x, .@y, "--ja--", 'KingletId, 1;
+				else
+					areamonster .@map$, .@b[UMOB_X] - 9, .@b[UMOB_Y] - 9, .@b[UMOB_X] + 9, .@b[UMOB_Y] + 9, "--ja--",
+						'KingletId, 1;
+				setunitdata $@mobid[0], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+				'Kin[.@n] = $@mobid[0];
+				.@n++;
+			}
+		}
+		// The kinglets walk back to the King, who eats the ones beside him.
+		.@n = 0;
+		for (.@i = 0; .@i < getarraysize('Kin); .@i++) {
+			.@k = 'Kin[.@i];
+			if (!callfunc("F_VenAlive", .@k))
+				continue;
+			getunitdata .@k, .@u;
+			if (distance(.@u[UMOB_X], .@u[UMOB_Y], .@b[UMOB_X], .@b[UMOB_Y]) <= 2) {
+				removemonster .@k;	// eaten: no drops, experience or kill rewards
+				.@b[UMOB_HP] = min(.@b[UMOB_HP] + .@b[UMOB_MAXHP] / 20, .@b[UMOB_MAXHP]);
+				setunitdata 'Boss, UMOB_HP, .@b[UMOB_HP];
+				unittalk 'Boss, .@name$ + " : *Gulp!*";
+				continue;
+			}
+			unitwalk .@k, .@b[UMOB_X], .@b[UMOB_Y];
+			'Kin[.@n] = .@k;
+			.@n++;
+		}
+		deletearray 'Kin[.@n], getarraysize('Kin) - .@n;
+	}
+	return 0;
+}
+
+// The scenes before the clutches and before the King.
+function	script	F_FeastClutches	{
+	callfunc "F_VenSay", "Bram: You did it! But listen... that squelching. They've laid clutches all over Mossbrook!";
+	callfunc "F_VenSay", "Bram: Smash every one before they hatch a whole new army.";
+	return;
+}
+
+function	script	F_FeastKingComes	{
+	callfunc "F_VenSay", "Bram: The clutches are gone! But who's been feeding all of them?";
+	callfunc "F_VenSay", "The ground shakes. Something huge rolls out of the old palace to the north...";
+	callfunc "F_VenSay", "Bram: The Poring King! When he splits, don't let the little ones get back to him!";
+	return;
+}
+
+// Farmer Hetty, by the road out of Hunter's Rest, sends players to Mossbrook once the account has found the way
+// past Wolfrun Hills (its waypoint, bit 2 of #A1Waypoints).
+a1_camp,92,131,4	script	Farmer Hetty	4_F_FRUIT,{
+	mes "[Farmer Hetty]";
+	if (!(#A1Waypoints & (1 << 2))) {
+		mes "Porings have overrun Mossbrook, my village down the road past Wolfrun Hills. Find your way out to the " +
+			"hills first, and then come back to me.";
+		close;
+	}
+	mes "Porings have overrun Mossbrook, my village down the road! My Bram stayed behind to keep an eye on them.";
+	mes "Will you go and help him clear them out? Alone or with your party, it's up to you.";
+	.@best = #Ven1Best;
+	mes "^777777(" + callfunc("F_PowerLine", 15, 25) + " Your bonus rewards left today: " +
+		callfunc("F_DeepBonusLeft", "V1Feast", 1) + "." +
+		(.@best ? " Your best time: " + callfunc("F_VenTime", .@best) + "." : "") + ")^000000";
+	next;
+	if (select("Go to Mossbrook:Not now") == 2)
+		close;
+	callfunc "F_DeepEnter", "a1_feast", "Poring King's Feast", "Farmer Hetty";
+	end;
+}
+
+a1_feast,124,53,4	duplicate(DeepGuide)	Farmer Bram#201	4_M_ORIENT02
+a1_feast,122,55,4	duplicate(DeepChest)	Feast Chest#201	4_TREASURE_BOX
