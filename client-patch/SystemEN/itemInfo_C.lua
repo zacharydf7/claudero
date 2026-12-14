@@ -10334,6 +10334,17 @@ tbl_custom = {
 		ClassNum = 452,
 		costume = true
 	},
+	[60218] = {
+		unidentifiedDisplayName = "Costume Emperor's Laurel Crown",
+		unidentifiedResourceName = "월계관",
+		unidentifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Tournament of Champions.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Emperor's Laurel Crown",
+		identifiedResourceName = "월계관",
+		identifiedDescriptionName = { "A costume the Hatter sews for those who've earned all five stars in the Tournament of Champions.", "Shows over your headgear without taking its place. It stays with your account: it can go in storage, but it can't be traded.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 261,
+		costume = true
+	},
 	[60146] = {
 		unidentifiedDisplayName = "Black Crepe",
 		unidentifiedResourceName = "검은천조각",

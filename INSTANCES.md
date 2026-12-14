@@ -547,15 +547,19 @@ adding the next Venture is mostly data.
     3% at Tier 5. An account's first clear gives an Old Card Album and the final champion's unique, or one of the
     eight if time runs out before the final (a run that wins a bout and runs out of time counts as a clear, as
     leaving the Mines early does).
-  - **Stars**, listed at the Herald: the clear; the secret (a Masked Challenger in the stands takes on whoever
-    talks to it between bouts, fighting with every class's skills in turn, and beating it adds a quarter to the
-    purse); every one of the eight beaten in a final, across runs; the final won at Tier 5; and all five bouts won
-    with a minute to spare. All five give a title, a statue in the Guild Hall and a costume at the Hatter.
-  - **Signatures.** At Tier 4 and 5 the final champion gains a signature after our mythics and uniques: the
-    Champion throws ten spheres at once (Tenfold Fury), the Assassin Cross's Soul Destroyer strikes twice (Last
-    Rite), and each of the others gets one of its own.
+  - **Stars**, listed at the Herald: the clear; the secret (between bouts, anyone can call the Masked Challenger
+    down from the north stands for a 3-minute bout of its own that isn't one of the five; it fights with each class's
+    signature in turn, beating it adds a quarter to the purse's zeny, and running out of time only sends it away);
+    every one of the eight beaten in a final, across runs; the final won at Tier 5; and all five bouts won with a
+    minute to spare in each. All five give the title Grand Champion, the Masked Challenger's statue in the Guild Hall
+    and the Costume Emperor's Laurel Crown at the Hatter.
+  - **Signatures.** At Tier 4 and 5 the final champion uses its class's signature every 6 seconds, at once and from
+    anywhere in the ring, after our mythics and uniques: Spiral Pierce, Grand Cross and Meteor Storm with no cast
+    time; Focused Arrow Strike, Soul Destroyer (Last Rite), Finger Offensive (Tenfold Fury) and Acid Demonstration
+    twice in a row; and for the High Priest, a tenth of its HP back with Kyrie Eleison.
   - **Builds.** The first (live 2026-12-14): the map, the run, the eight champions, the chest and the nine uniques,
-    so no account's first-clear unique is missed. The second: the stars, the secret, the signatures and mastery.
+    so no account's first-clear unique is missed. The second (live 2026-12-14): the stars, the secret, the
+    signatures and mastery.
 - The Adventure Board (portal page, @adventure, the Board NPC).
 - Featured Ventures in the Omens, once the Omens exist.
 

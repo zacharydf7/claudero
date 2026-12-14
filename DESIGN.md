@@ -543,7 +543,10 @@ to the next, so a new player always knows where to go and never has to look up a
   Radiant and Socket Shards and a Waystone). The final champion drops its class's unique (Caddoc's Pennant, Ysolde's
   Aegis, Orrin's Stormglass, Farshot's Quiver, Vesper's Shroud, Agathe's Rosary, Kai's Wraps or Sabine's Satchel),
   which an account's first clear also gives (one of the eight if time runs out first), and sometimes leaves the
-  Champion's Laurel.
+  Champion's Laurel. At Tier 4 and 5 the final champion uses its class's signature every few seconds. Its secret is
+  the Masked Challenger in the north stands, who fights with every class's signature in turn and adds a quarter to
+  the purse's zeny, and its five stars give the title Grand Champion, the Masked Challenger's statue and the Costume
+  Emperor's Laurel Crown.
 - Every camp has a Camp Cook (npc/custom/meals.txt) selling hour-long meals made from the act's common drops plus
   zeny, as a zeny sink. A stew raises every stat and a broth resists every element, Neutral included; a feast gives
   +40% experience and drops and also takes two Eluniums or Oridecons. Later cooks add one dish each (#64): HIT, FLEE

@@ -22666,3 +22666,39 @@ Body:
         Rate: 75
       - Item: Sabines_Satchel
         Rate: 800
+  - Id: 31462
+    AegisName: VEN_TOUR_MASKED
+    Name: Masked Challenger
+    Level: 95
+    Hp: 220000
+    BaseExp: 70000
+    JobExp: 49000
+    Attack: 1500
+    Attack2: 2100
+    Defense: 45
+    MagicDefense: 45
+    Str: 110
+    Agi: 100
+    Vit: 90
+    Int: 110
+    Dex: 130
+    Luk: 60
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 750
+    ClientAttackMotion: 750
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Old_Violet_Box
+        Rate: 3000
+      - Item: Yggdrasilberry
+        Rate: 3000

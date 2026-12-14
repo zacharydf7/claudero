@@ -219,6 +219,21 @@ function	script	F_VenSetup	{
 		'RingY = 48;
 		'GateX = 124;	// the champions' gate, on the east side
 		'GateY = 48;
+		// The final champions' signatures at Tier 4 and 5 (F_TourSig), by class: the skill and level, where it's
+		// aimed ('SigOn: 0 at the foe, 1 on itself, 2 at the foe's feet) and whether it strikes twice. The High
+		// Priest's, a heal and Kyrie Eleison, is the script's own.
+		setarray 'SigSkill$, "LK_SPIRALPIERCE", "CR_GRANDCROSS", "WZ_METEOR", "SN_SHARPSHOOTING", "ASC_BREAKER", "",
+			"MO_FINGEROFFENSIVE", "CR_ACIDDEMONSTRATION";
+		setarray 'SigLv, 5, 10, 10, 5, 10, 0, 5, 10;
+		setarray 'SigOn, 0, 1, 2, 0, 0, 1, 0, 0;
+		setarray 'SigTwice, 0, 0, 0, 1, 1, 0, 1, 1;
+		setarray 'SigText$, "Spiral Pierce, with no wind-up", "Grand Cross, with no wind-up", "Meteor Storm, with " +
+			"no wind-up", "Focused Arrow Strike, twice in a row", "Soul Destroyer, twice in a row", "a heal and " +
+			"Kyrie Eleison", "Finger Offensive, twice in a row", "Acid Demonstration, twice in a row";
+		// The secret: the Masked Challenger in the north stands ('MaskedId), who fights with every class's
+		// signature in turn.
+		'MaskedId = 31462;
+		'BossId = 'MaskedId;	// for the Guild Hall's statue (F_VenRecord)
 		'Done$ = "And that's the tournament! Take your purse from the chest. It'll send you back to the Guild Hall.";
 		'ChestText$ = "Coins, shard dust and a few finds, with the purse you won.";
 		'RewardPotion = 60012;	// Large Health Potion
@@ -344,7 +359,10 @@ function	script	F_VenRecord	{
 	.@had = getd(.@key$ + "Stars");
 	// The fourth star: a full Empowered clear, at 'StarTier or above when the Venture sets it.
 	.@emp = !'Partial && 'WayTier >= max(1, 'StarTier);
-	.@got = .@had | 1 | ('StarSecret << 1) | ('StarBonus << 2) | (.@emp << 3) | ('StarChallenge << 4);
+	// A Venture can earn the third star for one player rather than the run (@VenBonus, set by its payout).
+	.@bonus = 'StarBonus | @VenBonus;
+	@VenBonus = 0;
+	.@got = .@had | 1 | ('StarSecret << 1) | (.@bonus << 2) | (.@emp << 3) | ('StarChallenge << 4);
 	if (.@got == .@had)
 		return;
 	setd .@key$ + "Stars", .@got;
@@ -371,7 +389,7 @@ function	script	F_VenRecord	{
 
 // F_VenTitle <venture>: the title that all five of a Venture's stars give.
 function	script	F_VenTitle	{
-	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker", "Hoardbreaker";
+	setarray .@title$[1], "Feastbreaker", "Deepdelver", "Threadwalker", "Hoardbreaker", "Grand Champion";
 	return .@title$[getarg(0)];
 }
 
@@ -395,6 +413,11 @@ function	script	F_VenStarText	{
 	case 4:
 		setarray .@text$[1], "Find the Hoard's secret.", "Leave no treasure behind: take all sixteen pieces.",
 			"Beat Nidhoggur's Shadow at Tier 5.", "Beat the Shadow within 3 minutes of it waking.";
+		break;
+	case 5:
+		setarray .@text$[1], "Find the Tournament's secret.", "Beat each of the eight champions in a final, over " +
+			"as many runs as it takes.", "Win the final at Tier 5.", "Win all five bouts with at least a minute left " +
+			"in each.";
 		break;
 	}
 	// A Venture that doesn't say otherwise: the fourth star is a full Empowered clear.
@@ -1672,6 +1695,31 @@ function	script	F_TourName	{
 	return;
 }
 
+// F_TourSig <unit>, <class>: the unit uses that class's signature ('SigSkill$) on whoever it's fighting, at once and
+// from anywhere in the ring. Returns 1 if it did.
+function	script	F_TourSig	{
+	.@gid = getarg(0);
+	.@c = getarg(1);
+	if (!callfunc("F_VenAlive", .@gid))	// its kill event can run late (the killer had a dialog open)
+		return 0;
+	getunitdata .@gid, .@u;
+	if (.@c == 5) {	// the High Priest's: a tenth of its HP back, and Kyrie Eleison
+		setunitdata .@gid, UMOB_HP, min(.@u[UMOB_HP] + .@u[UMOB_MAXHP] / 10, .@u[UMOB_MAXHP]);
+		unitskilluseid .@gid, "PR_KYRIE", 10, .@gid, -30, 0, 0, 1;
+		return 1;
+	}
+	.@t = .@u[UMOB_TARGETID];
+	if (!.@t)
+		return 0;
+	if ('SigOn[.@c] == 2) {
+		if (getmapxy(.@m$, .@x, .@y, BL_PC, .@t))	// a target that isn't a player has no feet to aim at here
+			return 0;
+		unitskillusepos .@gid, 'SigSkill$[.@c], 'SigLv[.@c], .@x, .@y, -30, 0, 0, 1;
+	} else
+		unitskilluseid .@gid, 'SigSkill$[.@c], 'SigLv[.@c], 'SigOn[.@c] ? .@gid : .@t, -30, 0, 0, 1;
+	return 1;
+}
+
 // F_TourBout <class>: the champion of that class comes in through the east gate, for a bout of 3 minutes. Call it
 // only from the guide.
 function	script	F_TourBout	{
@@ -1679,6 +1727,8 @@ function	script	F_TourBout	{
 	'Fighting = 1;
 	'BoutEnd = gettimetick(2) + 180;
 	'Warned = 0;
+	'SigTick = 0;
+	'Echo = 0;
 	.@final = 'Won == 4;
 	.@id = .@final ? 'FinalId['Foe] : 'ChampId['Foe];
 	monster instance_mapname('Map$), 'GateX, 'GateY, "--ja--", .@id, 1, 'Guide$ + "::OnRunMobDead";
@@ -1690,6 +1740,9 @@ function	script	F_TourBout	{
 	setunitdata 'Champ, UMOB_HP, .@hp;
 	instance_announce 0, (.@final ? "The final: " : "Bout " + ('Won + 1) + ": ") + getmonsterinfo(.@id, MOB_NAME) +
 		" the " + 'ChampClass$['Foe] + " enters the ring! 3 minutes on the clock.", bc_map, "0xFF9900";
+	if (.@final && 'WayTier >= 4)
+		instance_announce 0, 'GuideShort$ + ": At this tier, " + getmonsterinfo(.@id, MOB_NAME) + " brings out a " +
+			"signature move every few seconds: " + 'SigText$['Foe] + "!", bc_map, "0xFF9900";
 	return;
 }
 
@@ -1701,7 +1754,7 @@ function	script	F_TourRun	{
 	if (.@do$ == "brief") {
 		mes 'Brief$[0];
 		if ('State == 1)
-			mes "^777777(Bouts won: " + 'Won + " of 5." + ('Fighting ? " Time left in this bout: " +
+			mes "^777777(Bouts won: " + 'Won + " of 5." + ('Fighting || 'Masked ? " Time left in this bout: " +
 				callfunc("F_VenTime", max(0, 'BoutEnd - gettimetick(2))) + "." : "") + ")^000000";
 	} else if (.@do$ == "goal")
 		return 'Goal$[0];
@@ -1712,7 +1765,7 @@ function	script	F_TourRun	{
 		callfunc "F_TourReward";
 		callfunc "F_TourOffer";
 	} else if (.@do$ == "talk") {
-		if ('Fighting)
+		if ('Fighting || 'Masked)
 			return 0;
 		getmapxy(.@m$, .@x, .@y, BL_PC, 'LeaderName$);
 		if (getcharid(0) != 'Leader && .@m$ == .@map$) {
@@ -1742,7 +1795,7 @@ function	script	F_TourRun	{
 		.@won = 'Won;
 		close2;
 		// Someone else may have picked while this dialog was open, or the run may be over.
-		if ('State != 1 || 'Fighting || 'Won != .@won)
+		if ('State != 1 || 'Fighting || 'Masked || 'Won != .@won)
 			end;
 		callfunc "F_TourBout", .@c;
 		end;
@@ -1753,6 +1806,8 @@ function	script	F_TourRun	{
 		'Fighting = 0;
 		'Faced |= 1 << 'Foe;
 		'Won++;
+		if ('BoutEnd - gettimetick(2) < 60)
+			'Slow = 1;	// a bout won with under a minute left costs the challenge's star
 		callfunc "F_TourReward";
 		.@name$ = getmonsterinfo('ChampId['Foe], MOB_NAME);
 		if ('Won < 5) {
@@ -1765,12 +1820,13 @@ function	script	F_TourRun	{
 		.@u = 'Uniques['Foe];
 		deletearray 'Uniques;
 		'Uniques[0] = .@u;
+		'StarChallenge = !'Slow;
 		instance_announce 0, 'GuideShort$ + ": " + .@name$ + " falls, and the crowd goes wild! You've won the " +
 			"tournament!", bc_map, "0x66CCFF";
 		callfunc "F_VenChase", 'RingX, 'RingY;
 		callfunc "F_DeepClear", 'RingX, 'RingY;
 	} else if (.@do$ == "tick") {
-		if (!'Fighting) {
+		if (!'Fighting && !'Masked) {
 			if (!'Named)
 				callfunc "F_TourName";
 			return 0;
@@ -1782,6 +1838,32 @@ function	script	F_TourRun	{
 				instance_announce 0, 'GuideShort$ + ": " + (90 - 30 * 'Warned) + " seconds left!", bc_map,
 					"0xFF9900";
 			}
+			// The Masked Challenger uses the next class's signature every 20 seconds, and at Tier 4 and up the
+			// final's champion uses its own every 6. One that strikes twice ('SigTwice) strikes again on the next
+			// tick ('Echo, the class plus one).
+			.@gid = 'Masked ? 'Masked : 'Champ;
+			if ('Masked || 'Won == 4 && 'WayTier >= 4) {
+				'SigTick++;
+				if ('Echo) {
+					callfunc "F_TourSig", .@gid, 'Echo - 1;
+					'Echo = 0;
+				} else if ('SigTick % ('Masked ? 10 : 3) == 0) {
+					.@c = 'Masked ? ('SigTick / 10 - 1) % 8 : 'Foe;
+					if ('Masked && callfunc("F_VenAlive", 'Masked))
+						unittalk 'Masked, getmonsterinfo('MaskedId, MOB_NAME) + " : " + 'ChampClass$[.@c] + " style!";
+					if (callfunc("F_TourSig", .@gid, .@c) && 'SigTwice[.@c])
+						'Echo = .@c + 1;
+				}
+			}
+			return 0;
+		}
+		if ('Masked) {
+			// Time's up for the Masked Challenger's bout: it's back to the stands, and the run goes on.
+			'Masked = 0;
+			killmonster .@map$, "All";
+			'Named = 0;
+			instance_announce 0, 'GuideShort$ + ": Time! The Masked Challenger leaps back into the stands and is " +
+				"gone. On with the tournament!", bc_map, "0xFF9900";
 			return 0;
 		}
 		// Time's up: the champion wins the bout, and the run ends with the purse for the bouts won, if any.
@@ -1809,7 +1891,8 @@ function	script	F_TourRun	{
 // F_TourPayout {<items>, <amounts>}: gives the attached player their share of the purse, or, given the chest's room
 // check lists (items and amounts), adds the purse to them instead. Each bout won gives 40,000 zeny, three Growth
 // Shards, ten Shard Dust and an Ascension Shard. Winning the final adds 100,000 zeny, a piece of gear with three
-// bonuses, a Gold Key, a Radiant Shard, a Socket Shard and a Waystone of the run's tier.
+// bonuses, a Gold Key, a Radiant Shard, a Socket Shard and a Waystone of the run's tier. Beating the Masked Challenger
+// adds a quarter to the zeny.
 function	script	F_TourPayout	{
 	.@w = 'Won;
 	.@f = 'Won == 5;
@@ -1830,20 +1913,69 @@ function	script	F_TourPayout	{
 		return;
 	mes "^0000FFThe purse:^000000 " + (.@f ? "all 5 bouts won, the final included." : .@w + " bout" + (.@w == 1 ?
 		"" : "s") + " won.");
-	Zeny += 40000 * .@w + 100000 * .@f;
+	Zeny += (40000 * .@w + 100000 * .@f) * (4 + 'StarSecret) / 4;
+	if ('StarSecret)
+		mes "^0000FFThe Masked Challenger's wager:^000000 a quarter more zeny.";
 	getitem 60002, 3 * .@w;	// Growth Shards
 	getitem 60006, 10 * .@w;	// Shard Dust
 	getitem 60003, .@w;	// Ascension Shards
 	if (!.@f)
 		return;
-	// The champions the account has beaten in a final, for the stars.
+	// The champions the account has beaten in a final: all eight earn the third star (F_VenRecord).
 	#Ven5Finals = #Ven5Finals | 1 << 'Foe;
+	@VenBonus = #Ven5Finals == 255;
 	callfunc "F_SideGear", 3;
 	getitem 60024, 1;	// Gold Key
 	getitem 60005, 1;	// Radiant Shard
 	getitem 60008, 1;	// Socket Shard
 	callfunc "F_WayGive", 'WayTier, 0, rand(3);
 	return;
+}
+
+// The Masked Challenger in the north stands, the Tournament's secret: between bouts, anyone can call it down for a
+// bout of its own, 3 minutes long (F_TourRun's tick), in which it fights with every class's signature in turn.
+// Beating it earns the secret's star ('StarSecret) and a quarter more zeny in the purse; running out of time only
+// sends it away, and the run goes on.
+tou_ring,104,59,4	script	Masked Challenger#205	1046,{
+	mes "[Masked Challenger]";
+	if ('State != 1 || 'Fighting || 'Masked || 'MaskedDone) {
+		mes "...";
+		close;
+	}
+	mes "\"One champion at a time? Dull. I fight like all eight of them. Care to make a wager?\"";
+	mes "^777777(A bout of its own, 3 minutes on the clock. It isn't one of your five, and running out of time " +
+		"doesn't end the run.)^000000";
+	next;
+	if (select("Take the wager:Not now") == 2)
+		close;
+	close2;
+	// Someone else may have taken it up or picked a champion while this dialog was open, or the run may be over.
+	if ('State != 1 || 'Fighting || 'Masked || 'MaskedDone)
+		end;
+	'MaskedDone = 1;
+	'BoutEnd = gettimetick(2) + 180;
+	'Warned = 0;
+	'SigTick = 0;
+	'Echo = 0;
+	hideonnpc instance_npcname(strnpcinfo(0));	// not disablenpc: a disabled NPC's OnMaskedDead wouldn't run
+	monster instance_mapname('Map$), 104, 57, "--ja--", 'MaskedId, 1, strnpcinfo(3) + "::OnMaskedDead";
+	'Masked = $@mobid[0];
+	callfunc "F_VenSpawned", 1;
+	getunitdata 'Masked, .@u;
+	.@hp = .@u[UMOB_MAXHP] * 'BossMult / 10;
+	setunitdata 'Masked, UMOB_MAXHP, .@hp;
+	setunitdata 'Masked, UMOB_HP, .@hp;
+	instance_announce 0, 'GuideShort$ + ": What's this? The Masked Challenger leaps down from the stands! 3 minutes " +
+		"on the clock.", bc_map, "0xFF9900";
+	end;
+
+OnMaskedDead:
+	'Masked = 0;
+	'StarSecret = 1;
+	'Named = 0;	// the guide names the next champions again
+	instance_announce 0, 'GuideShort$ + ": The Masked Challenger is down, and the wager's yours: a quarter more zeny " +
+		"in the purse! (The Tournament's secret found)", bc_map, "0x66CCFF";
+	end;
 }
 
 // No way out of the ring but the guide.
@@ -1885,7 +2017,14 @@ guild_hall,247,51,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 	mes "^777777(Your bonus rewards left today: " + callfunc("F_DeepBonusLeft", "V5Tourney", 1) + "." +
 		(.@best ? " Your account's best clear here: Tier " + .@best + "." : "") + ")^000000";
 	next;
-	if (select("Go in:Not now") == 2)
+	while (select("Go in:Stars:Not now") == 2) {
+		mes "[Tournament Herald]";
+		callfunc "F_VenStars", 5;
+		if (!(#Ven5Stars & 2))
+			mes "They say a masked fighter watches every bout from the north stands, and never cheers.";
+		next;
+	}
+	if (@menu == 3)
 		close;
 	mes "[Tournament Herald]";
 	mes "It's as hard as a Waystone of the same tier. Win the final, and the chest pays like one too, on top of the " +

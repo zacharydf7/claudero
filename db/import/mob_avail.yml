@@ -1234,3 +1234,5 @@ Body:
     ClothColor: 4
     Weapon: Guillotine
     HeadTop: Goggle
+  - Mob: VEN_TOUR_MASKED
+    Sprite: DOPPELGANGER
