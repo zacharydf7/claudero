@@ -652,7 +652,44 @@ adding the next Venture is mostly data.
     the challenge, Bakonawa beaten before its third dive. All five give the title Moonkeeper, Bakonawa's statue in
     the Guild Hall and the Costume Shark Hat at the Hatter.
   - **Builds.** One (live 2026-12-14): the map, the run, the chest, the uniques, the stars, the secret and mastery.
-- **The Fallen Monastery** next, built with Act 5's pass where possible.
+- **The Fallen Monastery** next, the class-themed Venture (Act 5, levels 90 to 99, about 20 minutes).
+  - **How it plays.** Brother Anselm, a monk who escaped, stands beside the Caravan Master in Skyreach and sends
+    players out once the account has reached Rimeholt. The map is a copy of St. Capitolina Abbey's grounds (prt_monk),
+    the Monk guild's mountain monastery: a path up from the south gate, a court of pillars, and side courts around the
+    abbey hall. Act 4's Ashen Cathedral already uses the Nameless Island abbey, so this Venture takes St. Capitolina
+    instead. The abbey's masters fell to the Valkyrie Queen's crusade and now guard its relic for her. A run is three
+    stages: the cloister, the three masters and the Spirit of the Abbey.
+  - **The cloister.** Fallen Monks and Fallen Acolytes, custom monsters in the Monk's and Priest's job sprites, hold
+    the pillared court and the side courts (the Packs objective). A Fallen Monk gathers a spirit sphere every six
+    seconds, shown as a Spirit Orb floating beside it, up to five. At five it announces Asura Strike and casts it
+    three seconds later at the nearest player. Breaking an orb takes a sphere away.
+  - **The masters.** Three masters wait in the court, one at a time, each called by a bell:
+    - The Master of the Fist combos and gathers orbs twice as fast.
+    - The Master of Litanies lays Magnus Exorcismus where players stand and heals the acolytes around it.
+    - The Master of the Bell casts Assumptio on itself, raises Safety Walls and marks a player with Lex Aeterna
+      before a heavy blow.
+  - **The Spirit of the Abbey.** It waits at the altar inside the hall, Neutral 1 under the immunity rule (Ghost
+    would cut physical damage to a quarter). At two thirds and one third of its HP it calls an echo of one of the
+    masters.
+  - **The secret.** Three bells hang around the courts, and a scripture in the hall names the order to ring them.
+    Ringing them in that order opens the reliquary behind the altar, which adds a second unique roll to every share
+    of the chest.
+  - **The chest.** The act's chest at Act 5, four each of three Act 5 materials, and a piece of gear. Once #96's
+    phase 2 adds the Spiritual family of Masterwork bases, the gear is one of those. An account's first clear gives a
+    Sohee's pet egg and one of the uniques.
+  - **The uniques.** Three that the Spirit drops, 8% each (#96 asked for two or three here, with the Spiritual family
+    as the Venture's main reward): the First Master's Knuckles (Monk and Champion knuckles: a chance on attack to
+    gather a spirit sphere), the Litany Vestment (armor: a chance when hit to cast Kyrie Eleison on its wearer) and
+    the Abbot's Rosary (an accessory for Priests and High Priests: more healing and SP). The chase unique is the
+    Tolling Bell, a mace that marks its target with Lex Aeterna, which only an Empowered Spirit leaves (1% of the
+    time at Tier 1, up to 3% at Tier 5).
+  - **Empowered.** The masters fight together, and the Spirit rises once more at a third of its HP after its first
+    death.
+  - **Stars:** the clear; the secret (the reliquary); no Asura Strike landed by any monk; a full Empowered clear; and
+    the challenge, the Spirit beaten within five minutes of the first bell. All five give the title Abbot, the
+    Spirit's statue in the Guild Hall and a costume at the Hatter.
+  - **Builds.** Two: the map, the cloister, the masters, the Spirit and the chest first; then the uniques, the
+    stars, the secret and mastery.
 - **The Living Laboratory.**
 
 ### Phase D: the big set pieces
