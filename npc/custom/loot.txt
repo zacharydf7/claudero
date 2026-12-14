@@ -122,6 +122,8 @@ OnNPCKillEvent:
 	// The killer and each member of their party on the map roll it all for themselves, as personal loot
 	// (personal_loot_time in conf/import/battle_conf.txt), each with their own Item Find and Zeny Find.
 	.@n = callfunc("F_PartyHere", .@aids);
+	if (.@level > 150)	// #95 diagnostic
+		logmes "Loot: level " + .@level + " for monster " + .@mob + " before the roll, unit " + .@unit[UMOB_LEVEL];
 	// A whole party's rolls can take more jumps than one script run allows.
 	freeloop(1);
 	for (.@m = 0; .@m < .@n; .@m++) {
@@ -137,6 +139,9 @@ OnNPCKillEvent:
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
+	if (.@level > 150)	// #95 diagnostic
+		logmes "Loot: the roll got " + getarg(0) + ", " + getarg(1) + ", " + getarg(2) + ", " + getarg(3) + ", "
+			+ getarg(4) + ", " + getarg(5) + ", " + getarg(6);
 	.@x = getarg(2);
 	.@y = getarg(3);
 	.@elite = getarg(4);
