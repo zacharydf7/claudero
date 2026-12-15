@@ -57,7 +57,7 @@ export interface WebRequest {
   id: number;
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards"
-    | "Salvage" | "SalvageOne" | "Craft";
+    | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp" | "SkillUp";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -133,6 +133,8 @@ export interface AccountCharacter {
   maxSp: number;
   statusPoints: number;
   skillPoints: number;
+  /** The job level it changed to its second class at, as the game records it (jobchange_level), or 0. */
+  changeLevel: number;
   /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
   playMinutes: number;
   look: CharacterLook;

@@ -4,9 +4,9 @@ import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
-import { jobBonus, type SkillData, skillTrees, statCost } from "./skills.ts";
-import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress } from "./store.ts";
-import { classIcon, count, earnedStars, huntPlace, waystoneText } from "./views.ts";
+import { jobBonus, openTrees, type SkillData, skillTrees, statCost } from "./skills.ts";
+import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress, WebRequest } from "./store.ts";
+import { classIcon, count, earnedStars, huntPlace, requestLog, waystoneText } from "./views.ts";
 
 /** What the account has done, for the Characters page: each part shows once there's something in it. */
 export type AccountProgress = {
@@ -168,40 +168,101 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
 
 const STAT_NAMES = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];
 
+/** The stat raises a Raise button offers. */
+export const STAT_STEPS = [1, 10];
+
 /** Each stat with the job level's bonus to it and what raising it costs, and the status points left. */
 function statsCard(character: AccountCharacter, data: SkillData) {
   const bonus = jobBonus(data, character.classId, character.jobLevel);
   const cap = data.jobs[character.classId]?.statCap;
+  // The game raises a stat as far as the points and the cap allow, so a step needs only the first point affordable.
+  const raise = (value: number, i: number) => value < (cap ?? 0) && character.statusPoints >= statCost(value)
+    ? html`<form method="post" action="/characters/${character.charId}/stat" class="raise">
+      <input type="hidden" name="stat" value="${i}">${STAT_STEPS.map((step) => html`<button type="submit"
+        name="amount" value="${step}" aria-label="Raise ${STAT_NAMES[i]} by ${step}">+${step}</button>`)}</form>`
+    : "";
   return html`<div class="card">
     <h2>Stats</h2>
-    <table class="data"><thead><tr><th>Stat</th><th>Base</th><th>Job bonus</th><th>To raise by 1</th></tr></thead>
-      <tbody>${character.stats.map((value, i) => html`<tr><td>${STAT_NAMES[i]}</td><td>${value}</td>
+    <table class="data"><thead><tr><th>Stat</th><th>Base</th><th>Job bonus</th><th>To raise by 1</th><th></th></tr>
+      </thead><tbody>${character.stats.map((value, i) => html`<tr><td>${STAT_NAMES[i]}</td><td>${value}</td>
         <td>${bonus[i] ? `+${bonus[i]}` : ""}</td><td>${cap !== undefined && value >= cap ? `Maxed at ${cap}`
-          : `${statCost(value)} status points`}</td></tr>`)}</tbody></table>
+          : `${statCost(value)} status points`}</td><td>${raise(value, i)}</td></tr>`)}</tbody></table>
     <p>${count(character.statusPoints)} status point${character.statusPoints === 1 ? "" : "s"} left to spend.</p>
     <p class="muted">The job bonus is what job level ${character.jobLevel} adds. Gear and card bonuses aren't shown:
       the game works them out only while the character is online.</p>
   </div>`;
 }
 
-/** The character's skill trees, each skill with its level, and the skill points left. */
+/** The character's skill trees, each skill with its level and a button that raises it when it can be, and the skill
+ * points left. */
 function skillsCard(character: AccountCharacter, data: SkillData, learned: Map<number, number>) {
-  const { trees, other } = skillTrees(data, character.classId, learned);
-  const table = (skills: { name: string; level: number; max?: number }[]) => html`<table class="data"><thead><tr>
-    <th>Skill</th><th>Level</th></tr></thead><tbody>${skills.map((skill) => html`<tr${skill.level ? ""
-      : raw(' class="muted"')}><td>${skill.name}</td><td>${skill.level}${skill.max ? ` of ${skill.max}` : ""}</td>
-    </tr>`)}</tbody></table>`;
+  const { trees, other } = skillTrees(data, character, learned);
+  const { open, needed } = openTrees(data, character, learned);
+  type Row = { id: number; name: string; level: number; max?: number; missing?: string[]; raisable?: boolean };
+  const action = (skill: Row) => skill.raisable
+    ? html`<form method="post" action="/characters/${character.charId}/skill" class="raise">
+      <input type="hidden" name="skill" value="${skill.id}"><button type="submit"
+        aria-label="Raise ${skill.name} by 1">+1</button></form>`
+    : !skill.level && skill.missing?.length ? `Needs ${skill.missing.join(", ")}` : "";
+  const table = (skills: Row[]) => html`<table class="data"><thead><tr><th>Skill</th><th>Level</th><th></th></tr>
+    </thead><tbody>${skills.map((skill) => html`<tr${skill.level ? "" : raw(' class="muted"')}><td>${skill.name}</td>
+      <td>${skill.level}${skill.max ? ` of ${skill.max}` : ""}</td><td>${action(skill)}</td></tr>`)}</tbody></table>`;
+  const earlier = trees.slice(0, open).map((tree) => jobName(tree.classId)).join(" and ");
   return html`<div class="card">
     <h2>Skills</h2>
     <p>${count(character.skillPoints)} skill point${character.skillPoints === 1 ? "" : "s"} left to spend.</p>
+    ${needed && character.skillPoints ? html`<p class="muted">As in game, the next ${count(needed)}
+      point${needed === 1 ? "" : "s"} can go only to ${earlier} skills, and the other trees open after that.</p>` : ""}
     ${trees.map((tree) => html`<h3>${jobName(tree.classId)}</h3>${table(tree.skills)}`)}
     ${other.length ? html`<h3>Other skills</h3>${table(other)}` : ""}
   </div>`;
 }
 
-/** A character's facts, stats, skills, equipment, inventory and cart. */
+/** What each reset, by its number, resets. */
+const RESETS = ["", "stats", "skills", "stats and skills"];
+
+/** The Job Master's price for `character` to reset its stats (1), skills (2) or both (3). */
+export function resetPrice(data: SkillData, character: AccountCharacter, pick: number) {
+  return data.resetCost * character.baseLevel * (pick === 3 ? 2 : 1);
+}
+
+function resetCard(character: AccountCharacter, data: SkillData) {
+  const price = resetPrice(data, character, 1);
+  return html`<div class="card" id="reset">
+    <h2>Reset training</h2>
+    <p>Like the Job Master, this resets ${character.name}'s stats, skills or both, so the points can be spent
+      again. Points from quests come back too, and quest skills and bonuses stay. At base level
+      ${character.baseLevel}, a stat or skill reset costs ${count(price)} zeny, and resetting both costs
+      ${count(2 * price)}. ${character.name} has ${count(character.zeny)} zeny.</p>
+    <form method="post" action="/characters/${character.charId}/reset" class="actions">${[1, 2, 3].map((pick) =>
+      html`<button type="submit" name="pick" value="${pick}">Reset ${RESETS[pick]}</button>`)}</form>
+  </div>`;
+}
+
+/** The page that asks before a reset takes the character's zeny. */
+export function resetConfirmPage(data: SkillData, character: AccountCharacter, pick: number) {
+  return html`<div class="card"><h2>Reset ${character.name}'s ${RESETS[pick]}?</h2>
+    <p>This takes ${count(resetPrice(data, character, pick))} zeny from ${character.name} and gives back every
+      ${["", "status point", "skill point", "status and skill point"][pick]} it has spent, to spend again.</p>
+    <form method="post" action="/characters/${character.charId}/reset" class="actions">
+      <input type="hidden" name="pick" value="${pick}"><input type="hidden" name="price"
+        value="${resetPrice(data, character, pick)}"><input type="hidden" name="confirm" value="1">
+      <button type="submit">Reset</button> <a href="/characters/${character.charId}#reset">Never mind</a></form>
+  </div>`;
+}
+
+function requestText(data: SkillData, request: WebRequest) {
+  const [first, second] = request.arg.split(",").map(Number);
+  return request.kind === "StatUp" ? `Raise ${STAT_NAMES[first]} by ${second}`
+    : request.kind === "SkillUp" ? `Raise ${data.skills[first] ?? `Skill ${first}`} by 1`
+    : `Reset ${RESETS[first]} for ${count(second)} zeny`;
+}
+
+/** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
+ * inventory and cart, and the refusal of a change just sent (`error`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
-  database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData) {
+  database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
+  error: string | null) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -217,8 +278,12 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
     <p class="muted">${character.playMinutes ? "Time played counts active time since launch on Dec 9, 2026, estimated "
       + "through Dec 13. " : ""}Everything here is as the game last saved it.</p>
   </div>
+  ${error || requests.length ? html`<div class="card" id="requests">${error ? html`<p class="error">${error}</p>` : ""}
+    ${requestLog("Sent to the game", requests, (request) => requestText(skills, request), character.online,
+      `Waiting for ${character.name} to log in.`, `/characters/${character.charId}/cancel`)}</div>` : ""}
   ${statsCard(character, skills)}
   ${skillsCard(character, skills, learned)}
+  ${resetCard(character, skills)}
   <div class="card">
     <h2>Equipment</h2>
     ${equipped.length ? html`<table class="data"><thead><tr><th>Slot</th><th></th><th>Item</th></tr></thead><tbody>

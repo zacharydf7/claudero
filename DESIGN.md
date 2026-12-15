@@ -1268,6 +1268,9 @@ in depth; a few starting points:
   portal can't change a character the map server holds, so it adds a row to web_request, and
   npc/custom/webrequests.txt applies it within seconds (or at the character's next login), checks it as @paragon
   would, and saves the character with savechar so the page shows the change at once.
+- The portal's character page (#123) draws the character as the select screen does and shows its stats and skill
+  trees. Through web_request too, it raises stats and skills as the status and skill windows do (the custom skillup
+  script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Guild Hall opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
   dungeons from the Memory Rifts), for a character with Paragon who has beaten Act 5. A Waystone is one item per tier

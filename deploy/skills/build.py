@@ -2,13 +2,19 @@
 It reads:
 - src/common/mmo.hpp: each job's class ID (enum e_job), to match the databases' job names to the game's class IDs;
 - db/pre-re/skill_tree.yml and db/import/skill_tree.yml: each job's skill trees, its own and those it inherits, with
-  each skill's max level, a skill going to the job's own tree before an inherited one and to the last parent that
-  passes it on (pc.cpp's SkillTreeDatabase::loadingFinished);
-- db/pre-re/skill_db.yml and db/import/skill_db.yml: each skill's name;
+  each skill's max level and what learning it needs (other skills' levels and a job level), a skill going to the
+  job's own tree before an inherited one and to the last parent that passes it on (pc.cpp's
+  SkillTreeDatabase::loadingFinished);
+- db/pre-re/skill_db.yml and db/import/skill_db.yml: each skill's name, which skills a character's spent skill
+  points leave out (quest skills, and wedding skills other than the Soul Linker's spirits, as pc.cpp's
+  pc_calc_skillpoint counts), and which no skill point can teach from level 0 (quest, wedding and spirit skills, as
+  pc_calc_skilltree has it);
+- db/pre-re/job_exp.yml and db/import/job_exp.yml: each job's max job level;
 - db/pre-re/job_stats.yml and db/import/job_stats.yml: the stats each job level adds (the job bonus);
 - conf/battle/player.conf and conf/import/battle_conf.txt: the highest a stat can be raised to, for baby,
   transcendent and other classes (as pc.cpp's job database load sets it; no job in job_stats.yml sets its own
-  MaxStats).
+  MaxStats), and whether quest skills are learned with skill points like the others (quest_skill_learn);
+- npc/custom/jobmaster.txt: the Job Master's price for a stat or skill reset, per base level (.ResetCost).
 
 Rerun it after changing any of those, from anywhere: python deploy/skills/build.py
 """
@@ -44,39 +50,57 @@ def body(*files):
 def render():
     ids = class_ids((ROOT / 'src/common/mmo.hpp').read_text(encoding='utf-8'))
     job_id = lambda name: ids[ALIASES.get(name.upper(), name.upper())]
-    names = {entry['Name']: (entry['Id'], entry.get('Description', entry['Name']))
-             for entry in body(ROOT / 'db/pre-re/skill_db.yml', ROOT / 'db/import/skill_db.yml')}
-    # Each job's own tree: each skill's max level (0 takes away an inherited one) and whether the job passes it on. An
-    # entry that leaves out Exclude keeps the earlier value.
+    skill_db = body(ROOT / 'db/pre-re/skill_db.yml', ROOT / 'db/import/skill_db.yml')
+    names = {entry['Name']: (entry['Id'], entry.get('Description', entry['Name'])) for entry in skill_db}
+    settings = ''.join((ROOT / path).read_text(encoding='utf-8') for path in ('conf/battle/player.conf',
+                                                                             'conf/import/battle_conf.txt'))
+    # The import's setting, read last, wins.
+    setting = lambda key: re.findall(r'^%s:\s*(\w+)' % key, settings, re.M)[-1]
+    quests_apart = setting('quest_skill_learn') not in ('yes', 'on', '1')
+    flags = {entry['Id']: entry.get('Flags') or {} for entry in skill_db}
+    unspent = sorted(skill for skill, flag in flags.items() if quests_apart and flag.get('IsQuest')
+                     or flag.get('IsWedding') and not flag.get('IsSpirit'))
+    unlearnable = sorted(skill for skill, flag in flags.items() if quests_apart and flag.get('IsQuest')
+                         or flag.get('IsWedding') or flag.get('IsSpirit'))
+    # Each job's own tree: each skill's max level (0 takes away an inherited one), whether the job passes it on, the
+    # skill levels it needs and the job level. An entry that leaves out Exclude, Requires or JobLevel keeps the earlier
+    # value, and a required level of 0 takes that requirement away.
     own = {}
     inherits = {}
     for entry in body(ROOT / 'db/pre-re/skill_tree.yml', ROOT / 'db/import/skill_tree.yml'):
         tree = own.setdefault(entry['Job'], {})
         for skill in entry.get('Tree') or []:
-            passed = not skill['Exclude'] if 'Exclude' in skill else tree.get(skill['Name'], (0, True))[1]
-            tree[skill['Name']] = (skill['MaxLevel'], passed)
+            level, passed, needs, job_level = tree.get(skill['Name'], (0, True, {}, 0))
+            needs = dict(needs, **{need['Name']: need['Level'] for need in skill.get('Requires') or []})
+            tree[skill['Name']] = (skill['MaxLevel'], not skill['Exclude'] if 'Exclude' in skill else passed,
+                                   {name: lv for name, lv in needs.items() if lv}, skill.get('JobLevel', job_level))
         inherits.setdefault(entry['Job'], {}).update(entry.get('Inherit') or {})
-    settings = ''.join((ROOT / path).read_text(encoding='utf-8') for path in ('conf/battle/player.conf',
-                                                                             'conf/import/battle_conf.txt'))
-    # The import's setting, read last, wins.
-    cap = lambda key: int(re.findall(r'^%s:\s*(\d+)' % key, settings, re.M)[-1])
+    cap = lambda key: int(setting(key))
+    # A tree's skill as [skill, max level, [[skill it needs, level]...], job level].
+    node = lambda tree, skill: [names[skill][0], tree[skill][0], [[names[need][0], level] for need, level
+                                                                  in tree[skill][2].items()], tree[skill][3]]
     jobs = {}
     for job, tree in own.items():
         # A skill goes in the job's own tree if that lists it (at level 0, taking it away), else in the last parent's
         # that passes it on.
         taken = set(tree)
-        trees = [[job_id(job), [[names[skill][0], level] for skill, (level, _) in tree.items() if level]]]
+        trees = [[job_id(job), [node(tree, skill) for skill, (level, *_) in tree.items() if level]]]
         for parent in reversed([parent for parent, on in inherits[job].items() if on]):
             # A parent's level 0 takes the skill away from earlier parents too.
-            passed_on = [skill for skill, (_, on) in own[parent].items() if on]
-            trees.insert(0, [job_id(parent), [[names[skill][0], own[parent][skill][0]] for skill in passed_on
+            passed_on = [skill for skill, (_, on, *_) in own[parent].items() if on]
+            trees.insert(0, [job_id(parent), [node(own[parent], skill) for skill in passed_on
                                               if skill not in taken and own[parent][skill][0]]])
             taken.update(passed_on)
         # Babies first, as pc.cpp's job database load checks them; the pre-renewal transcendent classes are 4001 to
         # 4022.
         stat_cap = cap('max_baby_parameter') if job.startswith(('Baby', 'Super_Baby')) \
             else cap('max_trans_parameter') if 4001 <= job_id(job) <= 4022 else cap('max_parameter')
-        jobs[job_id(job)] = {'trees': [t for t in trees if t[1]], 'bonus': [], 'statCap': stat_cap}
+        jobs[job_id(job)] = {'trees': [t for t in trees if t[1]], 'bonus': [], 'statCap': stat_cap,
+                             'maxJobLevel': 0}
+    for entry in body(ROOT / 'db/pre-re/job_exp.yml', ROOT / 'db/import/job_exp.yml'):
+        for job, on in entry['Jobs'].items():
+            if on and 'MaxJobLevel' in entry and job_id(job) in jobs:
+                jobs[job_id(job)]['maxJobLevel'] = entry['MaxJobLevel']
     for entry in body(ROOT / 'db/pre-re/job_stats.yml', ROOT / 'db/import/job_stats.yml'):
         if 'BonusStats' not in entry:
             continue
@@ -87,6 +111,10 @@ def render():
                 jobs[job_id(job)]['bonus'] = bonus
     data = {
         'skills': dict(sorted(names.values())),
+        'unspent': unspent,
+        'unlearnable': unlearnable,
+        'resetCost': int(re.search(r'^\s*\.ResetCost = (\d+);', (ROOT / 'npc/custom/jobmaster.txt')
+                                   .read_text(encoding='utf-8'), re.M)[1]),
         'jobs': jobs,
     }
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'

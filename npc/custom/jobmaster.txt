@@ -16,6 +16,94 @@
 //= 2.0 Added 4th class [Lemongrass]
 //============================================================
 
+// callfunc("F_ResetTraining", <1 stats, 2 skills, 3 both>): resets the attached character's stats, skills or both for
+// the Job Master's price (.ResetCost zeny per base level for each), so the points can be spent again, and returns the
+// zeny taken, or -1 if the character can't pay. The Job Master and the portal (F_WebReset) both use it.
+function	script	F_ResetTraining	{
+	.@each = getvariableofnpc(.ResetCost, "Job Master") * BaseLevel;
+	.@cost = .@each * (1 + (getarg(0) == 3));
+	if (Zeny < .@cost)
+		return -1;
+	if (getarg(0) != 2) {
+		resetstatus;
+		// resetstatus gives back only the level's stat points, so F_QuestPoints adds the quests' again.
+		QuestStatPoints = 0;
+		callfunc "F_QuestPoints";
+	}
+	if (getarg(0) != 1) {
+		.@points = SkillPoint;
+		resetskill;
+		// A ranked Taekwon keeps every skill (pc_resetskill), so that part is free.
+		if (SkillPoint == .@points)
+			.@cost -= .@each;
+	}
+	Zeny -= .@cost;
+	return .@cost;
+}
+
+// The character page's requests (#123, npc/custom/webrequests.txt).
+// F_WebReset "<1 stats, 2 skills, 3 both>,<the price the page showed>".
+function	script	F_WebReset	{
+	explode .@arg$, getarg(0), ",";
+	.@pick = atoi(.@arg$[0]);
+	if (.@pick < 1 || .@pick > 3)
+		return "The game doesn't know that reset.";
+	.@cost = getvariableofnpc(.ResetCost, "Job Master") * BaseLevel * (1 + (.@pick == 3));
+	if (.@cost != atoi(.@arg$[1]))
+		return "The reset costs " + callfunc("F_InsertComma", .@cost) + " zeny now. Check the page and try again.";
+	.@paid = callfunc("F_ResetTraining", .@pick);
+	if (.@paid < 0)
+		return "Not enough zeny: the reset costs " + callfunc("F_InsertComma", .@cost) + ".";
+	@web_ok = 1;
+	if (!.@paid)
+		return "No skill points came back, so nothing was charged.";
+	setarray .@what$, "", "Stats", "Skills", "Stats and skills";
+	return .@what$[.@pick] + " reset for " + callfunc("F_InsertComma", .@paid) + " zeny.";
+}
+
+// F_WebStatUp "<0 STR to 5 LUK>,<points>": raises the stat as the status window's button does, as far as the
+// character's status points and the stat's cap allow.
+function	script	F_WebStatUp	{
+	explode .@arg$, getarg(0), ",";
+	.@stat = atoi(.@arg$[0]);
+	.@amount = atoi(.@arg$[1]);
+	if (.@stat < 0 || .@stat > 5 || .@amount < 1 || .@amount > 99)
+		return "The game doesn't know that stat.";
+	setarray .@names$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
+	for (.@raised = 0; .@raised < .@amount; .@raised++) {
+		.@points = StatusPoint;
+		statusup bStr + .@stat;
+		if (StatusPoint == .@points)
+			break;
+	}
+	if (!.@raised) {
+		if (StatusPoint < needed_status_point(bStr + .@stat, 1))
+			return "Not enough status points to raise " + .@names$[.@stat] + ".";
+		return .@names$[.@stat] + " is already as high as it goes.";
+	}
+	@web_ok = 1;
+	return .@names$[.@stat] + " raised by " + .@raised + " to " + readparam(bStr + .@stat)
+		+ (.@raised < .@amount ? ", as far as it could go." : ".");
+}
+
+// F_WebSkillUp "<skill id>": raises the skill by one level as the skill window's button does, if the character's
+// skill points and skill tree allow.
+function	script	F_WebSkillUp	{
+	.@id = atoi(getarg(0));
+	// Guild and homunculus skills, from 8001 on, are raised elsewhere.
+	if (.@id < 1 || .@id > 8000)
+		return "The game doesn't know that skill.";
+	.@before = getskilllv(.@id);
+	skillup .@id;
+	if (getskilllv(.@id) == .@before) {
+		if (!SkillPoint)
+			return "No skill points left.";
+		return "Can't raise that skill: it's at its highest level or not unlocked yet.";
+	}
+	@web_ok = 1;
+	return "Raised to level " + getskilllv(.@id) + ".";
+}
+
 a1_camp,66,142,4	script	Job Master	123,{
 function Get_Job_Equip;
 function Reset_Menu;
@@ -530,24 +618,10 @@ function	Reset_Menu	{
 	if (.@pick == 3)
 		.@cost *= 2;
 	mes .NPCName$;
-	if (Zeny < .@cost) {
+	if (callfunc("F_ResetTraining", .@pick) < 0) {
 		mes "That's " + callfunc("F_InsertComma", .@cost) + " zeny, and you don't have enough.";
 		close;
 	}
-	if (.@pick != 2) {
-		resetstatus;
-		// resetstatus gives back only the level's stat points, so F_QuestPoints adds the quests' again.
-		QuestStatPoints = 0;
-		callfunc "F_QuestPoints";
-	}
-	if (.@pick != 1) {
-		.@points = SkillPoint;
-		resetskill;
-		// A ranked Taekwon keeps every skill (pc_resetskill), so that part is free.
-		if (SkillPoint == .@points)
-			.@cost -= .ResetCost * BaseLevel;
-	}
-	Zeny -= .@cost;
 	specialeffect2 EF_ANGEL2;
 	mes "Done. Spend your points again as you like.";
 	close;

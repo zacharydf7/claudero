@@ -1548,7 +1548,7 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
-  statusPoints: 3, skillPoints: 0, playMinutes: 3192,
+  statusPoints: 3, skillPoints: 0, changeLevel: 0, playMinutes: 3192,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
@@ -1617,9 +1617,113 @@ test("character_ShouldShowStatsWithJobBonusAndSkillsByTree_WhenTheCharacterIsThe
   assert.match(body, /3 status points left to spend/);
   assert.match(body, /0 skill points left to spend/);
   assert.match(body, /<h3>Novice<\/h3>[^]*<h3>Magician<\/h3>[^]*<h3>Wizard<\/h3>[^]*<h3>High Wizard<\/h3>/);
-  assert.match(body, /<tr><td>Fire Bolt<\/td><td>10 of 10<\/td>/);
-  assert.match(body, /<tr class="muted"><td>Cold Bolt<\/td><td>0 of 10<\/td>/);
-  assert.match(body, /<h3>Other skills<\/h3>[^]*<td>Skill 5000<\/td><td>1<\/td>/);
+  assert.match(body, /<tr><td>Fire Bolt<\/td>\s*<td>10 of 10<\/td>/);
+  assert.match(body, /<tr class="muted"><td>Cold Bolt<\/td>\s*<td>0 of 10<\/td>/);
+  assert.match(body, /<h3>Other skills<\/h3>[^]*<td>Skill 5000<\/td>\s*<td>1<\/td>/);
+});
+
+test("character_ShouldOfferRaisesOnlyWhereTheGameAllowsThem_WhenGivenPointsToSpend", async () => {
+  const { get, signIn, store } = setup();
+  // Suyin has spent the novice's 9 points and the Magician's 49, and has 2 skill points and 3 status points left.
+  store.characters = [{ ...CHARACTER, accountId: 2000000, skillPoints: 2 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10], [5000, 39]]));
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.match(body, /aria-label="Raise STR by 1">\+1<\/button>/);
+  assert.doesNotMatch(body, /Raise INT by/);
+  assert.match(body, /aria-label="Raise Cold Bolt by 1"/);
+  assert.doesNotMatch(body, /Raise Fire Bolt by/);
+  // Call Baby is a wedding skill, which no skill point teaches.
+  assert.doesNotMatch(body, /Raise Call Baby by/);
+  assert.match(body, /<td>Fire Pillar<\/td>\s*<td>0 of 10<\/td><td>Needs Fire Wall 1<\/td>/);
+  assert.match(body, /a stat or skill reset costs 49,500 zeny, and resetting both costs\s*99,000/);
+});
+
+test("character_ShouldTellWhereTheNextPointsMustGo_WhenEarlierClassPointsRemain", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, skillPoints: 2 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10]]));
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.match(body, /the next 39\s*points can go only to Novice and Magician skills/);
+  assert.doesNotMatch(body, /Raise Fire Wall by/);
+});
+
+test("character_ShouldSendStatAndSkillRaisesToTheGame_WhenGivenAllowedOnes", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false, skillPoints: 2 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10], [5000, 39]]));
+  const stat = await post("/characters/150000/stat", { stat: "0", amount: "10" }, cookie);
+  assert.equal(stat.status, 302);
+  assert.equal(stat.headers.get("location"), "/characters/150000#requests");
+  await post("/characters/150000/skill", { skill: "14" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]),
+    [[150000, "StatUp", "0,10"], [150000, "SkillUp", "14"]]);
+  const body = await (await get("/characters/150000", cookie)).text();
+  assert.match(body, /Raise STR by 10<\/span>\s*<span class="muted">Waiting for Suyin to log in\./);
+  assert.match(body, /Raise Cold Bolt by 1<\/span>/);
+});
+
+test("character_ShouldRefuseTheRaise_WhenGivenAStepOrSkillThePageDoesntOffer", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, skillPoints: 2 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10], [5000, 39]]));
+  const stat = await post("/characters/150000/stat", { stat: "0", amount: "7" }, cookie);
+  assert.equal(stat.status, 400);
+  assert.match(await stat.text(), /That stat change isn&#39;t valid/);
+  const skill = await post("/characters/150000/skill", { skill: "19" }, cookie);
+  assert.equal(skill.status, 400);
+  assert.match(await skill.text(), /That skill can&#39;t be raised now/);
+  assert.equal(store.requests.length, 0);
+});
+
+test("character_ShouldAskThenSendTheResetAtThePriceShown_WhenGivenAReset", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const ask = await post("/characters/150000/reset", { pick: "3" }, cookie);
+  assert.match(await ask.text(), /Reset Suyin's stats and skills\?[^]*This takes 99,000 zeny/);
+  assert.equal(store.requests.length, 0);
+  assert.match(await (await post("/characters/150000/reset", { pick: "3" }, cookie)).text(),
+    /<input type="hidden" name="price"\s*value="99000">/);
+  const sent = await post("/characters/150000/reset", { pick: "3", price: "99000", confirm: "1" }, cookie);
+  assert.equal(sent.status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Reset", "3,99000"]]);
+});
+
+test("character_ShouldRefuseTheReset_WhenThePriceChangedSinceThePageAsked", async () => {
+  const { post, signIn, store } = setup();
+  // Suyin leveled from 98 to 99 while the page asked at 98's price.
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const response = await post("/characters/150000/reset", { pick: "1", price: "49000", confirm: "1" },
+    await signIn());
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /That reset costs 49,500 zeny now\./);
+  assert.equal(store.requests.length, 0);
+});
+
+test("character_ShouldRefuseTheReset_WhenTheCharacterCantPay", async () => {
+  const { post, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, zeny: 1000 }];
+  const response = await post("/characters/150000/reset", { pick: "1", price: "49500", confirm: "1" },
+    await signIn());
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /That reset costs 49,500 zeny, and Suyin has 1,000\./);
+  assert.equal(store.requests.length, 0);
+});
+
+test("character_ShouldTakeBackAWaitingChangeOnlyWhileOffline_WhenAsked", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  await post("/characters/150000/stat", { stat: "1", amount: "1" }, cookie);
+  assert.match(await (await get("/characters/150000", cookie)).text(), /<meta http-equiv="refresh" content="3">/);
+  const online = await post("/characters/150000/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(online.status, 400);
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  const offline = await post("/characters/150000/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(offline.status, 302);
+  assert.equal(store.requests.length, 0);
 });
 
 test("characters_ShouldDrawEachCharacterAsOnTheSelectScreen_WhenSignedIn", async () => {

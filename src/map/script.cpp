@@ -10054,6 +10054,18 @@ BUILDIN_FUNC(statusup2)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#123): skillup <skill id>{,<char id>}; spends a skill point on the skill as the skill window's button does,
+// only if the character's skill tree lets it.
+BUILDIN_FUNC(skillup) {
+	map_session_data* sd;
+
+	if (!script_charid2sd(3, sd))
+		return SCRIPT_CMD_FAILURE;
+
+	pc_skillup(sd, script_getnum(st, 2));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /**
 * traitstatusup <stat>{,<char_id>};
 **/
@@ -28292,6 +28304,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(downrefitem,"i??"),
 	BUILDIN_DEF(statusup,"i?"),
 	BUILDIN_DEF(statusup2,"ii?"),
+	BUILDIN_DEF(skillup,"i?"),
 	BUILDIN_DEF(traitstatusup,"i?"),
 	BUILDIN_DEF(traitstatusup2,"ii?"),
 	BUILDIN_DEF(bonus,"i?"),

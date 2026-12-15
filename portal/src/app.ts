@@ -4,7 +4,9 @@ import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
-import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
+import {
+  characterPage, charactersPage, resetConfirmPage, resetPrice, STAT_STEPS, storagePage,
+} from "./accountViews.ts";
 import { albumCards, cardRank } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
@@ -41,12 +43,12 @@ import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
-import type { SkillData } from "./skills.ts";
+import { type SkillData, skillTrees } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, adventuresPage, boardPage, downloadPage, guideIndexPage, guidePage, homePage, huntPage, issuePage,
-  layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage,
+  accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage, huntPage,
+  issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage,
 } from "./views.ts";
 
 export interface AppOptions {
@@ -116,6 +118,8 @@ const PENDING_REFRESH_SECONDS = 3;
 /** The requests the Paragon page sends, shows and takes back. A character's other requests, such as shard trades,
  * are left to their own pages. */
 const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
+/** The requests the character page sends, shows and takes back. */
+const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
 const SAVING_SECONDS = 5;
 
@@ -424,14 +428,99 @@ export function createApp(options: AppOptions): Hono<Env> {
       database, looks));
   });
 
-  app.get("/characters/:char", async (c) => {
+  // The account's character the path names, if it has it.
+  const pathCharacter = async (c: Context<Env>) => (await store.accountCharacters(me(c).accountId))
+    .find((ch) => ch.charId === Number(c.req.param("char")));
+
+  // A character's page, after a refused change with its `error`. An online character's page reloads while a change
+  // sent from it waits for the game or has just been applied.
+  const showCharacter = async (c: Context<Env>, error: string | null = null) => {
     const { accountId } = me(c);
-    const charId = Number(c.req.param("char"));
-    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const character = await pathCharacter(c);
     if (!character) return notFound(c);
-    const [inventory, cart, learned] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
-      store.characterItems(accountId, charId, "cart"), store.characterSkills(accountId, charId)]);
-    return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks));
+    const { charId } = character;
+    const [inventory, cart, learned, all] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
+      store.characterItems(accountId, charId, "cart"), store.characterSkills(accountId, charId),
+      store.webRequests(accountId, REQUESTS_READ)]);
+    const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
+    const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
+      requests, error), error ? 400 : 200, reload);
+  };
+
+  app.get("/characters/:char", (c) => showCharacter(c));
+
+  // Sends a stat, skill or reset change for the character, unless it already has MAX_PENDING waiting.
+  const sendTraining = async (c: Context<Env>, character: AccountCharacter, kind: WebRequest["kind"], arg: string) => {
+    const { accountId } = me(c);
+    const pending = (await store.webRequests(accountId, REQUESTS_READ)).filter((r) => TRAINING_KINDS.includes(r.kind)
+      && r.charId === character.charId && r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showCharacter(c, `${character.name} has ${pending} changes waiting for the game. Take some back, or try `
+        + "again once they're applied.");
+    }
+    await store.addWebRequest(accountId, character.charId, kind, arg);
+    return c.redirect(`/characters/${character.charId}#requests`);
+  };
+
+  // A stat's Raise button: the game raises it as the status window does, as far as the points and the cap allow.
+  app.post("/characters/:char/stat", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const form = await c.req.parseBody();
+    const [stat, amount] = [form.stat, form.amount].map(wholeNumber);
+    if (stat === null || stat > 5 || amount === null || !STAT_STEPS.includes(amount)) {
+      return showCharacter(c, "That stat change isn't valid. Reload the page and try again.");
+    }
+    return sendTraining(c, character, "StatUp", `${stat},${amount}`);
+  });
+
+  // A skill's Raise button: the game raises it as the skill window does.
+  app.post("/characters/:char/skill", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const id = wholeNumber((await c.req.parseBody()).skill);
+    const learned = await store.characterSkills(me(c).accountId, character.charId);
+    const skill = skillTrees(skills, character, learned).trees.flatMap((tree) => tree.skills)
+      .find((s) => s.id === id);
+    if (!skill?.raisable) return showCharacter(c, "That skill can't be raised now. Reload the page and try again.");
+    return sendTraining(c, character, "SkillUp", String(skill.id));
+  });
+
+  // A Reset button: first a page that asks, then the game resets as the Job Master does, for the price the page
+  // showed.
+  app.post("/characters/:char/reset", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const form = await c.req.parseBody();
+    const pick = wholeNumber(form.pick);
+    if (pick === null || pick < 1 || pick > 3) {
+      return showCharacter(c, "That reset isn't valid. Reload the page and try again.");
+    }
+    const price = resetPrice(skills, character, pick);
+    if (character.zeny < price) {
+      return showCharacter(c, `That reset costs ${count(price)} zeny, and ${character.name} has `
+        + `${count(character.zeny)}.`);
+    }
+    if (form.confirm !== "1") return page(c, "Reset", resetConfirmPage(skills, character, pick));
+    if (wholeNumber(form.price) !== price) {
+      return showCharacter(c, `That reset costs ${count(price)} zeny now. Check the price and try again.`);
+    }
+    return sendTraining(c, character, "Reset", `${pick},${price}`);
+  });
+
+  app.post("/characters/:char/cancel", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    if (character.online) {
+      return showCharacter(c, `${character.name} is online, so the game is already applying that change and it `
+        + "can't be taken back.");
+    }
+    const id = wholeNumber((await c.req.parseBody()).request);
+    if (id === null || !await store.cancelWebRequests(me(c).accountId, character.charId, id, TRAINING_KINDS)) {
+      return showCharacter(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect(`/characters/${character.charId}#requests`);
   });
 
   // One act's quests for one of the account's characters (chosenCharacter). Without an act, the act that character is

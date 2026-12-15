@@ -21,8 +21,8 @@ class SkillsTests(unittest.TestCase):
         # Novice's Trick Dead (NV_TRICKDEAD, 143) is only for Novices.
         novice = dict(self.DATA['jobs']['0']['trees'])[0]
         swordman_novice = dict(self.DATA['jobs']['1']['trees'])[0]
-        self.assertIn([143, 1], novice)
-        self.assertNotIn([143, 1], swordman_novice)
+        self.assertIn(143, [skill for skill, *_ in novice])
+        self.assertNotIn(143, [skill for skill, *_ in swordman_novice])
 
     def test_render_should_give_each_job_its_bonus_and_cap_when_given_job_stats(self):
         self.assertEqual(self.DATA['jobs']['23']['trees'][-1][0], 23)
@@ -33,11 +33,35 @@ class SkillsTests(unittest.TestCase):
     def test_render_should_list_each_skill_in_one_tree_only_when_a_job_relists_an_inherited_skill(self):
         # High Priest's own tree lists Priest's Slow Poison (PR_SLOWPOISON, 71) again.
         trees = dict(self.DATA['jobs']['4009']['trees'])
-        self.assertIn(71, [skill for skill, _ in trees[4009]])
-        self.assertNotIn(71, [skill for skill, _ in trees[8]])
+        self.assertIn(71, [skill for skill, *_ in trees[4009]])
+        self.assertNotIn(71, [skill for skill, *_ in trees[8]])
         for job in self.DATA['jobs'].values():
-            skill_ids = [skill for _, tree in job['trees'] for skill, _ in tree]
+            skill_ids = [skill for _, tree in job['trees'] for skill, *_ in tree]
             self.assertEqual(len(skill_ids), len(set(skill_ids)))
+
+    def test_render_should_give_each_skill_what_learning_it_needs_when_given_requirements(self):
+        # Lord Knight inherits Knight's Pierce (KN_PIERCE, 56), which needs Spear Mastery (KN_SPEARMASTERY, 55) at 1,
+        # and its own Berserk (LK_BERSERK, 359) needs job level 50.
+        trees = {tree: {skill[0]: skill for skill in skills} for tree, skills in self.DATA['jobs']['4008']['trees']}
+        self.assertEqual(trees[7][56], [56, 10, [[55, 1]], 0])
+        self.assertEqual(trees[4008][359], [359, 1, [], 50])
+
+    def test_render_should_leave_quest_skills_out_of_spent_points_when_given_skill_flags(self):
+        # First Aid (NV_FIRSTAID, 142) is a quest skill; Bash (SM_BASH, 5) isn't.
+        self.assertIn(142, self.DATA['unspent'])
+        self.assertNotIn(5, self.DATA['unspent'])
+
+    def test_render_should_list_the_skills_no_point_teaches_when_given_skill_flags(self):
+        # Call Baby (WE_CALLBABY, 410) is a wedding skill, One-Hand Quicken (KN_ONEHAND, 495) a spirit skill and First
+        # Aid (142) a quest skill; Bash (5) is learned with points.
+        self.assertTrue({410, 495, 142} <= set(self.DATA['unlearnable']))
+        self.assertNotIn(5, self.DATA['unlearnable'])
+
+    def test_render_should_give_the_job_masters_reset_price_when_given_jobmaster_txt(self):
+        self.assertEqual(self.DATA['resetCost'], 500)
+
+    def test_render_should_give_each_job_its_max_job_level_when_given_job_exp(self):
+        self.assertEqual([self.DATA['jobs'][job]['maxJobLevel'] for job in ('0', '1', '7', '23')], [10, 50, 50, 99])
 
     def test_render_should_match_skills_json_when_called(self):
         self.assertEqual(skills.OUT.read_text(encoding='utf-8'), skills.render(),

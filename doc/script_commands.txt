@@ -6477,6 +6477,14 @@ specified amount permanently. The amount can be negative. See 'statusup'.
 	statusup2 bVit,-1;
 ---------------------------------------
 
+*skillup <skill id>{,<char_id>};
+
+Custom: spends one of the character's skill points on the given skill, as the skill window's button does. Nothing
+happens if the character has no skill points, the skill is at its highest level, or the skill tree doesn't let the
+character learn it yet. The portal's character page sends these (npc/custom/jobmaster.txt, F_WebSkillUp).
+
+---------------------------------------
+
 *traitstatusup <stat>{,<char_id>};
 
 This command will change a specified trait stat of the invoking character up by one
