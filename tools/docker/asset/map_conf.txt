@@ -1,4 +1,4 @@
-// ClaudeRO map-server overrides (mounted into conf/import/map_conf.txt)
+// EvermoreRO map-server overrides (mounted into conf/import/map_conf.txt)
 
 // How the map-server reaches the char-server (docker service name)
 char_ip: char

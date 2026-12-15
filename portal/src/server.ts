@@ -58,7 +58,7 @@ const app = createApp({
   skills: loadSkills(),
   looks: loadLooks(),
   guides: loadGuides(),
-  serverName: process.env.SERVER_NAME || "ClaudeRO",
+  serverName: process.env.SERVER_NAME || "EvermoreRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,
 });

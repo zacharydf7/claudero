@@ -1,4 +1,4 @@
-// ClaudeRO login-server overrides (conf/import/login_conf.txt)
+// EvermoreRO login-server overrides (conf/import/login_conf.txt)
 
 // Allow players to self-register from the login screen.
 // To create an account, type a NEW username, then a password ending in "_M"

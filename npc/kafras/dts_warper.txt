@@ -1111,7 +1111,7 @@ alberta,114,70,6	duplicate(VotingStaffCCE)	Cool Event Staff#alb	874
 aldebaran,138,102,6	duplicate(VotingStaffCCE)	Cool Event Staff#alde	874
 lighthalzen,154,60,6	duplicate(VotingStaffCCE)	Cool Event Staff#lhz	874
 
-// ClaudeRO (#88): the election's server-wide announcements are removed. The vote still runs and switches the
+// EvermoreRO (#88): the election's server-wide announcements are removed. The vote still runs and switches the
 // provider; these two stay so the vote's donpcevent calls still find them.
 einbroch,248,71,0	script	Scrutiny Association#6	-1,{
 OnEnable:

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="euc-kr" ?>
 <clientinfo>
-	<desc>ClaudeRO - Pre-Renewal</desc>
+	<desc>EvermoreRO - Pre-Renewal</desc>
 	<servicetype>america</servicetype>
 	<servertype>primary</servertype>
 	<usetls>false</usetls>
 	<connection>
-		<display>ClaudeRO</display>
+		<display>EvermoreRO</display>
 		<!-- Local play on this PC. For friends, change to your LAN/public IP
 		     AND set the same IP in tools/docker/asset/char_conf.txt + map_conf.txt -->
 		<address>127.0.0.1</address>

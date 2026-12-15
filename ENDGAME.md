@@ -57,7 +57,7 @@ out at Act 5's level, and nothing asks for a mythic's power. That gap is the sta
 
 ### Identity
 
-ClaudeRO's endgame should feel like Diablo 2's endless hunt, with modern target farming and none of the MMO
+EvermoreRO's endgame should feel like Diablo 2's endless hunt, with modern target farming and none of the MMO
 obligations. Three tests decide whether a feature fits:
 
 1. **Does it give a solo player a reason to log in today?** A feature that needs other players online, a market or

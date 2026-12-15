@@ -1,4 +1,4 @@
-# ClaudeRO — Pre-Renewal rAthena Server (Docker)
+# EvermoreRO — Pre-Renewal rAthena Server (Docker)
 
 A pre-renewal Ragnarok Online private server built on [rAthena](https://github.com/rathena/rathena),
 running fully in Docker (3 game servers + MariaDB).
@@ -9,7 +9,7 @@ running fully in Docker (3 game servers + MariaDB).
 |--------------------|----------------------------------------------------|
 | Emulator           | rAthena (latest)                                   |
 | Mode               | **Pre-Renewal** (`#define PRERE` in `src/config/renewal.hpp`) |
-| Server name        | `ClaudeRO` (`tools/docker/asset/char_conf.txt`)    |
+| Server name        | `EvermoreRO` (`tools/docker/asset/char_conf.txt`)  |
 | Self-registration  | Enabled (`conf/import/login_conf.txt`)             |
 | Rates              | 5x EXP / 3x drop (`conf/import/battle_conf.txt`)   |
 | DB                 | MariaDB, db/user/pass = `ragnarok`                 |

@@ -1,4 +1,4 @@
-# Connecting a Client to ClaudeRO
+# Connecting a Client to EvermoreRO
 
 The server is running. To log in you need three things assembled into one folder:
 
@@ -11,7 +11,7 @@ The server is running. To log in you need three things assembled into one folder
 
 ### 1. Get the full game data
 Download a **kRO Full Client** (the standard community one is *"kRO Full Client –
-includes BGM & RSU"*). Extract it to a folder, e.g. `C:\ClaudeRO-Client\`.
+includes BGM & RSU"*). Extract it to a folder, e.g. `C:\EvermoreRO-Client\`.
 - Source: rAthena → **Client Releases** forum (free account needed to download).
 - This is data only and works with any matching Ragexe.
 
@@ -33,7 +33,7 @@ server info, skips the official login/SSO, and allows custom data.
 
 ### 3. Drop in the config + translation
 Copy this folder's **`clientinfo.xml`** into the client's **`data\`** folder:
-`C:\ClaudeRO-Client\data\clientinfo.xml`
+`C:\EvermoreRO-Client\data\clientinfo.xml`
 (If your exe looks for `sclientinfo.xml`, copy it under that name too.)
 
 For English text/sprites, also extract **zackdreaver/ROenglishRE**

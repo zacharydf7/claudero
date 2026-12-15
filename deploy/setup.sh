@@ -14,7 +14,7 @@ if [ ! -f deploy/.env ]; then
 PUBLIC_IP=$public_ip
 PORTAL_HOST=${public_ip//./-}.sslip.io
 # Shown on the game's server list and the portal (at most 20 characters).
-SERVER_NAME=ClaudeRO
+SERVER_NAME=EvermoreRO
 DB_PASSWORD=$(random 32)
 DB_ROOT_PASSWORD=$(random 32)
 # The account the char and map servers use to log in to the login server.

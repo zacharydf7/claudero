@@ -1,4 +1,4 @@
-// ClaudeRO battle/rate overrides (conf/import/battle_conf.txt)
+// EvermoreRO battle/rate overrides (conf/import/battle_conf.txt)
 // Values are in percent: 100 = 1x (official), 500 = 5x, etc.
 // This file overrides the defaults in conf/battle/*.conf.
 
