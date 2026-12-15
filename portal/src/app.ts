@@ -11,6 +11,7 @@ import { runningEvents, type EventsData } from "./events.ts";
 import { eventsPage } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database } from "./database.ts";
+import type { ItemUses } from "./items.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
@@ -46,6 +47,8 @@ export interface AppOptions {
   hunt: HuntData;
   /** The Database pages' items, monsters and maps, from database.json. */
   database: Database;
+  /** What uses each item and where it comes from, from items.json. */
+  itemUses: ItemUses;
   /** The Ventures, from adventures.json. */
   adventures: AdventureData;
   /** The Paragon board, from paragon.json. */
@@ -92,8 +95,8 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, hall, acts, events, guides,
-    serverName, secret,
+    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
+    guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -195,7 +198,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!item) return page(c, "Not found", messagePage("Not found", "There's no item with that ID."), 404);
     const account = c.get("account");
     const holdings = account ? await store.itemHoldings(account.accountId, item.id) : null;
-    return page(c, item.name, itemPage(database, item, hunt.items.some((hunted) => hunted.id === item.id), holdings));
+    const hunted = hunt.items.some((entry) => entry.id === item.id);
+    return page(c, item.name, itemPage(database, itemUses, item, hunted, holdings));
   });
 
   app.get("/database/monsters/:id", (c) => {

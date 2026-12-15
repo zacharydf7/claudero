@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
+import type { ItemRow, ItemUses } from "./items.ts";
 import type { ItemHolding } from "./store.ts";
 import { riftDate, riftState, type RiftState } from "./rifts.ts";
 import { count, huntPlace, time } from "./views.ts";
@@ -165,17 +166,66 @@ function holdingsLine(holdings: ItemHolding[]) {
     <span class="muted">Counts are as the game last saved them.</span></p>`;
 }
 
+/** A row's other items, zeny and Marks, as "50 Fluff, 20 Cobweb and 20,000 zeny". */
+function costList(db: Database, row: ItemRow) {
+  const parts = [...(row.cost ?? []).map(([id, amount]) => {
+    const item = db.item.get(id);
+    return html`${count(amount)} ${item ? itemLink(item) : `item ${id}`}`;
+  }), ...row.zeny ? [html`${count(row.zeny)} zeny`] : [], ...row.marks ? [html`${count(row.marks)} Marks`] : []];
+  return parts.map((part, i) => html`${i === 0 ? "" : i === parts.length - 1 ? " and " : ", "}${part}`);
+}
+
+function rowFor(db: Database, row: ItemRow) {
+  const item = row.item === undefined ? undefined : db.item.get(row.item);
+  const what = item ? itemLink(item) : row.name;
+  return html`${row.how}${what ? html`: ${what}` : ""}`;
+}
+
+const rowWhere = (row: ItemRow) =>
+  html`${row.where}${row.note ? html`<br><span class="muted">${row.note}</span>` : ""}`;
+
+/** What in the game asks for the item: quests, crafting, trades and donations. */
+function usedFor(db: Database, rows: ItemRow[]) {
+  return html`<div class="card">
+    <h2>Used for</h2>
+    ${rows.length ? html`<table class="data">
+        <thead><tr><th>For</th><th>Takes</th><th>Where</th></tr></thead>
+        <tbody>${rows.map((row) => {
+          const others = costList(db, row);
+          return html`<tr><td>${rowFor(db, row)}</td><td>${row.amount === undefined ? "—" : count(row.amount)}${
+            others.length ? html`, with ${others}` : ""}</td><td>${rowWhere(row)}</td></tr>`;
+        })}</tbody></table>`
+      : html`<p class="muted">No quest, crafting job or trade asks for it.</p>`}
+  </div>`;
+}
+
+/** Where the item comes from besides the monsters' drop lists: quests, shops, crafting and extra loot. */
+function obtainedFrom(db: Database, rows: ItemRow[]) {
+  return html`<div class="card">
+    <h2>Obtained from</h2>
+    <table class="data">
+      <thead><tr><th>From</th><th>Gives</th><th>Costs</th><th>Where</th></tr></thead>
+      <tbody>${rows.map((row) => {
+        const costs = costList(db, row);
+        return html`<tr><td>${rowFor(db, row)}</td><td>${count(row.amount ?? 1)}</td><td>${costs.length ? costs
+          : "—"}</td><td>${rowWhere(row)}</td></tr>`;
+      })}</tbody></table>
+  </div>`;
+}
+
 /**
- * An item's page. `hunted` when the hunt planner knows it, which links there; `holdings` says where the signed-in
- * account keeps it, and is null for a visitor.
+ * An item's page, with what uses it and where it comes from (`uses`). `hunted` when the hunt planner knows it, which
+ * links there; `holdings` says where the signed-in account keeps it, and is null for a visitor.
  */
-export function itemPage(db: Database, item: DbItem, hunted: boolean, holdings: ItemHolding[] | null) {
+export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boolean,
+  holdings: ItemHolding[] | null) {
   const drops: [number, number, string | null][] = [
     ...(item.drops ?? []).map(([id, chance]): [number, number, null] => [id, chance, null]), ...item.questDrops ?? []];
   const droppers = drops.flatMap(([id, chance, quest]) => {
     const monster = db.monster.get(id);
     return monster ? [{ monster, chance, quest }] : [];
   });
+  const sources = uses.sources[item.id] ?? [];
   return html`<div class="card">
     <div class="db-head">
       ${item.picture ? html`<img class="db-picture" src="/img/picture/${item.picture}.webp" alt="">` : itemIcon(item)}
@@ -205,7 +255,9 @@ export function itemPage(db: Database, item: DbItem, hunted: boolean, holdings: 
             ? html` <span class="muted">only while on the quest <em>${quest}</em></span>` : ""}</td></tr>`)}
         </tbody></table>`
       : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
-  </div>`;
+  </div>
+  ${sources.length ? obtainedFrom(db, sources) : ""}
+  ${usedFor(db, uses.uses[item.id] ?? [])}`;
 }
 
 export function monsterPage(db: Database, monster: DbMonster) {

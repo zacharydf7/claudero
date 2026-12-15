@@ -6,6 +6,7 @@ import { createApp } from "./app.ts";
 import { directoryListing } from "./downloads.ts";
 import { loadDatabase } from "./database.ts";
 import { loadHunt } from "./hunt.ts";
+import { loadItemUses } from "./items.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 import { loadActs } from "./acts.ts";
 import { loadEvents } from "./events.ts";
@@ -39,6 +40,7 @@ const app = createApp({
   readUpdates: updatesReader(process.env.UPDATES_DIR ?? "/updates"),
   hunt: loadHunt(),
   database: loadDatabase(),
+  itemUses: loadItemUses(),
   adventures: loadAdventures(),
   paragon: loadParagon(),
   journal: loadJournal(),

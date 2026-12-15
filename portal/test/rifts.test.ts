@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { listedRespawns } from "../src/actsViews.ts";
 import { indexDatabase, type DbMap, type DbMonster } from "../src/database.ts";
 import { itemPage, mapPage, monsterPage } from "../src/databaseViews.ts";
+import type { ItemUses } from "../src/items.ts";
 import { riftDate, riftState } from "../src/rifts.ts";
 
 const maps = (act: number, n: number) => Array.from({ length: n }, (_, i) => `a${act}_rift${i}`);
@@ -13,6 +14,7 @@ const DB = indexDatabase({ items: [], monsters: [], maps: [], options: {}, mapNa
 // Tuesday, December 15, 2026: the week from Monday the 14th opens Act 1's maps 0 to 4 and 20 to 24, and Act 3's 5 to
 // 14.
 const NOW = Date.UTC(2026, 11, 15, 12);
+const NO_USES: ItemUses = { uses: {}, sources: {} };
 
 test("riftState_ShouldSayUntilTheNextMonday_WhenGivenAMapOpenOnlyThisWeek", () => {
   assert.deepEqual(riftState(DB, "a1_rift0", NOW), { act: 1, open: "now", until: new Date(Date.UTC(2026, 11, 21)) });
@@ -54,7 +56,7 @@ function riftDb(maps: [string, number][]) {
 test("riftPills_ShouldSayWhenTheRiftOpens_WhenGivenAMonsterOnlyInClosedRifts", (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const { db, monster, place } = riftDb([["a1_rift5", 4], ["a1_rift15", 4]]);
-  assert.match(String(itemPage(db, db.item.get(909)!, false, null)),
+  assert.match(String(itemPage(db, NO_USES, db.item.get(909)!, false, null)),
     /Lunatic<\/a> <span class="pill muted">Rift opens Dec 21<\/span>/);
   assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill muted">Opens Dec 21<\/span>/);
   assert.match(String(mapPage(db, place)),
@@ -64,7 +66,7 @@ test("riftPills_ShouldSayWhenTheRiftOpens_WhenGivenAMonsterOnlyInClosedRifts", (
 test("riftPills_ShouldSayOpenAndUntilWhen_WhenGivenAMonsterInAnOpenRift", (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const { db, monster, place } = riftDb([["a1_rift0", 4], ["a1_rift5", 4]]);
-  assert.match(String(itemPage(db, db.item.get(909)!, false, null)),
+  assert.match(String(itemPage(db, NO_USES, db.item.get(909)!, false, null)),
     /Lunatic<\/a> <span class="pill up">In an open rift<\/span>/);
   assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill up">Open this week<\/span>/);
   assert.match(String(mapPage(db, place)),

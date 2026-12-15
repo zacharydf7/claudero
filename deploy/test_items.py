@@ -1,0 +1,81 @@
+"""Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location('items_build', Path(__file__).resolve().parent / 'items' / 'build.py')
+items = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(items)
+
+
+class ItemUseTests(unittest.TestCase):
+    DATA = json.loads(items.OUT.read_text(encoding='utf-8'))
+
+    def rows(self, kind, item):
+        return self.DATA[kind].get(str(item), [])
+
+    def test_array_should_read_strings_numbers_and_a_start_index_when_given_setarray_lines(self):
+        body = 'setarray .Mats$, "1,2", // a note\n\t"3,4";\nsetarray .Cost[2], 5, -6;'
+        self.assertEqual(items.array(body, 'Mats$'), ['1,2', '3,4'])
+        self.assertEqual(items.array(body, 'Cost'), [None, None, 5, -6])
+
+    def test_places_should_say_every_camp_when_given_all_five_camps_and_another_map(self):
+        maps = ['a1_camp', 'a2_camp', 'a3_camp', 'a4_camp', 'a5_camp', 'xm_town']
+        self.assertEqual(items.places({'xm_town': 'Lutie'}, maps), 'Every camp, Lutie')
+
+    def test_trade_should_add_a_use_for_each_item_it_takes_and_a_source_for_what_it_gives_when_called(self):
+        tables = items.Tables()
+        tables.trade('Hatter', 'Act 1 camp', [[919, 30], [914, 50]], 5147, zeny=20000)
+        self.assertEqual(tables.uses[919], [{'how': 'Hatter', 'where': 'Act 1 camp', 'item': 5147, 'amount': 30,
+                                             'cost': [[914, 50]], 'zeny': 20000}])
+        self.assertEqual(tables.sources[5147], [{'how': 'Hatter', 'where': 'Act 1 camp',
+                                                 'cost': [[919, 30], [914, 50]], 'zeny': 20000}])
+
+    def test_written_file_should_list_the_hatters_hat_both_ways_when_given_the_baseball_cap(self):
+        self.assertIn({'how': 'Hatter', 'where': 'Act 1 camp', 'cost': [[919, 30], [914, 50], [1025, 20]],
+                       'zeny': 20000}, self.rows('sources', 5147))
+        self.assertIn({'how': 'Hatter', 'where': 'Every camp', 'item': 60137, 'amount': 1,
+                       'note': 'turns the hat into its costume'}, self.rows('uses', 5147))
+
+    def test_written_file_should_list_quest_hand_ins_and_rewards_when_given_quest_items(self):
+        self.assertIn({'how': 'Quest', 'where': "Camp Cook, Hunter's Rest", 'name': 'Spoiled Rations', 'amount': 10},
+                      self.rows('uses', 6249))
+        self.assertIn({'how': 'Quest', 'where': "Camp Elder, Hunter's Rest", 'name': 'The Road Out', 'amount': 10},
+                      self.rows('sources', 60010))
+
+    def test_written_file_should_leave_exclusive_uniques_out_of_monster_loot_when_given_a_bosss_unique(self):
+        self.assertFalse(any(r['how'] == 'Monsters' for r in self.rows('sources', 61173)))
+        self.assertTrue(any(r['how'] == 'Monsters' for r in self.rows('sources', 61001)))
+
+    def test_written_file_should_leave_out_shops_a_script_fills_when_given_the_armorys_arrow(self):
+        self.assertEqual([r['name'] for r in self.rows('sources', 1750) if r['how'] == 'Shop'], ['Tool Dealer'])
+
+    def test_article_should_say_a_before_one_when_given_a_one_handed_sword(self):
+        self.assertEqual([items.article(n) for n in ('one-handed sword', 'accessory', 'dagger')], ['a', 'an', 'a'])
+
+    def test_written_file_should_list_each_bountys_rewards_when_given_its_shards(self):
+        self.assertIn({'how': 'Quest', 'where': "Bounty Board, Hunter's Rest", 'name': 'Wanted: Elites', 'amount': 2,
+                       'note': 'each bounty after the first'}, self.rows('sources', 60001))
+        self.assertIn({'how': 'Quest', 'where': "Bounty Board, Hunter's Rest", 'name': 'Wanted: Elites',
+                       'note': 'the first bounty only'}, self.rows('sources', 60004))
+
+    def test_written_file_should_list_the_star_keys_both_ways_when_given_the_gold_key(self):
+        self.assertIn({'how': 'Star Atlas', 'where': 'Star Atlas, Guild Hall', 'cost': [[60023, 3]]},
+                      self.rows('sources', 60024))
+        self.assertIn('Treasure Chest', [r['how'] for r in self.rows('uses', 60024)])
+
+    def test_written_file_should_list_monsters_of_its_race_when_given_a_catalyst(self):
+        self.assertIn({'how': 'Monsters', 'where': 'Any map', 'note': '0.3% from any Formless monster, far more from '
+                       'bosses'}, self.rows('sources', 60186))
+
+    def test_written_file_should_name_the_trial_and_the_quivers_rank_when_given_armory_ammunition(self):
+        self.assertEqual(self.rows('sources', 1752)[0]['note'], 'from Marksman rank 2 after the Ember Hunt trial')
+        self.assertEqual(self.rows('sources', 12004)[0]['note'], 'from Marksman rank 2')
+
+    def test_written_file_should_match_the_scripts_when_called(self):
+        self.assertEqual(items.OUT.read_text(encoding='utf-8'), items.render(), 'rerun python deploy/items/build.py')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -10,6 +10,7 @@ import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
+import type { ItemUses } from "../src/items.ts";
 import { loadHall, type HallData } from "../src/hall.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
@@ -55,6 +56,13 @@ const DATABASE = indexDatabase({
     waypoints: ["a1_camp", "a1_den"], rifts: ["a1_rift3"] }],
   riftWeekly: 10,
 });
+
+const ITEM_USES: ItemUses = {
+  uses: { 909: [{ how: "Hatter", where: "Act 1 camp", item: 1201, amount: 30, cost: [[4001, 2]], zeny: 20000 },
+    { how: "Guild Hall", where: "Quartermaster, Guild Hall", name: "Alchemy Lab", note: "worth 1 Supply each" }] },
+  sources: { 1201: [{ how: "Hatter", where: "Act 1 camp", cost: [[909, 30], [4001, 2]], zeny: 20000 },
+    { how: "Quest", where: "Camp Elder, Hunter's Rest", name: "The Road Out", amount: 2 }] },
+};
 
 const QUEST: ActQuest = { id: 90001, title: "The Road Out", kind: "main", daily: false, giver: "Camp Elder",
   place: "Hunter's Rest", area: "Greenwood Road", description: "Defeat 20 monsters on Greenwood Road.",
@@ -151,6 +159,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     readUpdates: updatesReader(updatesDirectory),
     hunt: HUNT,
     database: DATABASE,
+    itemUses: ITEM_USES,
     adventures: ADVENTURES,
     paragon,
     journal: JOURNAL,
@@ -609,6 +618,25 @@ test("databaseItem_ShouldListMonstersThatDropItOnAQuest_WhenGivenAQuestDrop", as
   const body = await (await get("/database/items/909")).text();
   assert.match(body, /Lunatic<\/a><\/td><td>1<\/td><td>30% <span class="muted">only while on the quest <em>Spoiled/);
   assert.doesNotMatch(body, /No monster on the server's maps/);
+});
+
+test("databaseItem_ShouldListWhatAsksForIt_WhenGivenAnItemThatHasUses", async () => {
+  const { get } = setup();
+  const body = await (await get("/database/items/909")).text();
+  assert.match(body, /<h2>Used for<\/h2>[^]*?Hatter: <a href="\/database\/items\/1201">Knife<\/a><\/td><td>30, with 2/);
+  assert.match(body, /Poring Card<\/a> and 20,000 zeny<\/td><td>Act 1 camp<\/td>/);
+  assert.match(body,
+    /Guild Hall: Alchemy Lab<\/td><td>—<\/td><td>Quartermaster, Guild Hall<br><span class="muted">worth 1 Supply/);
+  assert.doesNotMatch(body, /Obtained from/);
+});
+
+test("databaseItem_ShouldListWhereItComesFrom_WhenGivenAnItemWithSources", async () => {
+  const { get } = setup();
+  const body = await (await get("/database/items/1201")).text();
+  assert.match(body,
+    /<h2>Obtained from<\/h2>[^]*?<td>Hatter<\/td><td>1<\/td><td>30 <a href="\/database\/items\/909">Jellopy<\/a>, 2/);
+  assert.match(body, /Quest: The Road Out<\/td><td>2<\/td><td>—<\/td><td>Camp Elder, Hunter&#39;s Rest<\/td>/);
+  assert.match(body, /No quest, crafting job or trade asks for it\./);
 });
 
 test("databaseItem_ShouldSayWhereTheAccountKeepsIt_WhenSignedIn", async () => {
