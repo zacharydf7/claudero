@@ -356,15 +356,24 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const [characters, atParagon, record, numbers, bestiary, ventures] = await Promise.all([
       store.accountCharacters(accountId), store.accountParagon(accountId), store.accountHall(accountId),
-      store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#Mastery", "#Honor"]),
+      store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#Mastery", "#Honor", "#CollUN", "#CollSN",
+        "#CollCN", "#CollSets", "#MarkXP"]),
       store.accountJournal(accountId), store.accountVentures(accountId)]);
     const character = chosenCharacter(c, characters);
+    const [quests, own] = await Promise.all([
+      character ? store.characterQuests(accountId, character.charId) : [],
+      character ? store.characterNumbers(accountId, character.charId, ["JobTrained", "JobTrainedCls"])
+        : new Map<string, number>()]);
     const first = (key: string) => numbers.get(key)?.[0] ?? 0;
     return page(c, "Bonuses", bonusesPage(bonuses, paragon, hall, { characters, character,
       paragon: atParagon.find((ch) => ch.charId === character?.charId) ?? null,
       legacy: { level: first("#LegacyLv"), xp: first("#LegacyXP") }, mastery: numbers.get("#Mastery") ?? [],
       honors: numbers.get("#Honor") ?? [], hall: record,
-      trophies: trophiesHave(hall, bestiary.kills, ventures).filter(Boolean).length }));
+      trophies: trophiesHave(hall, bestiary.kills, ventures).filter(Boolean).length,
+      collections: { uniques: first("#CollUN"), setItems: first("#CollSN"), cards: first("#CollCN"),
+        sets: first("#CollSets") },
+      marksmanXp: first("#MarkXP"), quests: new Set(quests.filter((q) => q.state === 2).map((q) => q.questId)),
+      training: { trained: own.get("JobTrained") ?? 0, cls: own.get("JobTrainedCls") ?? 0 } }));
   });
 
   // One character's card, for the page's script.

@@ -1936,15 +1936,24 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   store.paragon = [atParagon({ accountId: you, charId: 150000, name: "Suyin", classId: 4010, level: 3, xp: 0,
     rested: 0, power: null, ranks: [1] })];
   store.accountNumberVars.set(you, new Map([["#LegacyLv", [12]], ["#LegacyXP", [100]], ["#Mastery", [2]],
-    ["#Honor", [0, 1]]]));
+    ["#Honor", [0, 1]], ["#CollUN", [10]], ["#CollCN", [25]], ["#CollSets", [1]], ["#MarkXP", [8000]]]));
+  // Suyin finished The Silted Well and left Swordman at job level 50.
+  store.quests.set(150000, [{ questId: 92001, state: 2, counts: [] }]);
+  store.numbers.set(150000, new Map([["JobTrained", 1], ["JobTrainedCls", 1]]));
   // The Forge's first level gives STR +1.
   store.halls.set(you, { levels: [1, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] });
   const mine = await (await get("/bonuses", cookie)).text();
-  assert.match(mine, /STR \+3<\/strong><\/td>\s*<td>Legacy \+1, Guild Hall \+1, Suyin&#39;s Paragon board \+1</);
+  assert.match(mine, new RegExp("STR \\+11</strong></td>\\s*<td>Legacy \\+1, Guild Hall \\+1, Collections \\+1, "
+    + "Suyin&#39;s full training \\+7, Suyin&#39;s Paragon board \\+1<"));
   assert.match(mine, /Damage against bosses \+6%<\/strong><\/td>\s*<td>Legacy \+1%, Suyin&#39;s Honors \+5%</);
-  assert.match(mine, /Max HP \+7%<\/strong><\/td>\s*<td>Legacy \+1%, Class Mastery \+6%</);
+  assert.match(mine, new RegExp("Max HP \\+13%</strong></td>\\s*<td>Legacy \\+1%, Class Mastery \\+6%, "
+    + "Suyin&#39;s quests \\+3%, Suyin&#39;s full training \\+3%<"));
+  assert.match(mine, /Ranged damage \+2%<\/strong><\/td>\s*<td>Marksman \(ranged weapons\) \+2%</);
+  assert.match(mine, /<strong>Rank 3, Sharpshooter<\/strong>/);
+  assert.match(mine, /Suyin left Swordman fully trained: STR \+7/);
   assert.match(mine, /<strong>Level 12<\/strong>/);
   const bo = await (await get("/bonuses?char=150001", cookie)).text();
   assert.match(bo, /Damage against bosses \+1%<\/strong><\/td>\s*<td>Legacy \+1%</);
   assert.match(bo, /Bo isn&#39;t at Paragon yet/);
+  assert.match(bo, /Bo hasn&#39;t left a first class fully trained/);
 });

@@ -29,6 +29,26 @@ class BonusesTests(unittest.TestCase):
     def test_render_should_read_each_honor_when_given_honors_data_txt(self):
         self.assertEqual(self.DATA['honors'][0]['name'], "Nightmare's Bane")
 
+    def test_render_should_read_the_collectors_log_when_given_collections_txt(self):
+        collections = self.DATA['collections']
+        self.assertEqual(collections['sets'], 14)
+        self.assertGreater(collections['uniques'], 0)
+        self.assertGreater(collections['setItems'], collections['sets'])
+
+    def test_render_should_read_each_lasting_quest_reward_when_given_boons_txt(self):
+        self.assertIn({'quest': 92001, 'title': 'The Silted Well', 'reward': 'Max HP +3%'}, self.DATA['boons'])
+        self.assertIn({'quest': 93008, 'title': 'The Drowned Hymns', 'reward': '5 stat points'}, self.DATA['boons'])
+
+    def test_render_should_read_each_first_class_when_given_training_txt(self):
+        training = self.DATA['training']
+        self.assertEqual([line['name'] for line in training],
+                         ['Swordman', 'Mage', 'Archer', 'Acolyte', 'Merchant', 'Thief', 'Taekwon'])
+        self.assertEqual(training[0], {'name': 'Swordman', 'stats': [7, 2, 4, 0, 3, 2], 'bonus': 'Max HP +3%'})
+
+    def test_render_should_read_each_marksman_rank_when_given_armory_txt(self):
+        self.assertEqual(self.DATA['marksman']['need'][:2], [0, 2000])
+        self.assertEqual(len(self.DATA['marksman']['titles']), len(self.DATA['marksman']['need']))
+
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(bonuses.OUT.read_text(encoding='utf-8'), bonuses.render(),
                          'portal/src/bonuses.json is stale: run python deploy/bonuses/build.py')

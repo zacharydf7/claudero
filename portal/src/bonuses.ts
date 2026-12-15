@@ -12,6 +12,15 @@ export interface BonusData {
   mastery: { names: string[]; order: number[]; bonuses: string[]; per: number[]; perks: string[] };
   /** Each Honor (honors_data.txt), which works only on a character at Paragon. */
   honors: { id: number; name: string; bonus: string; how: string }[];
+  /** How many uniques and set items the Collector logs (collections.txt), and the sets the set items make up. */
+  collections: { uniques: number; setItems: number; sets: number };
+  /** Each quest whose reward lasts (boons.txt), a bonus or stat points, for the character that finished it. */
+  boons: { quest: number; title: string; reward: string }[];
+  /** Full training (training.txt): each first class from Swordman (EAJ_SWORDMAN, 1), with its job bonus stats from
+   * STR to LUK and its flavor bonus. */
+  training: { name: string; stats: number[]; bonus: string }[];
+  /** Marksman ranks from 1 (armory.txt): the Marksman XP each needs and its title. */
+  marksman: { need: number[]; titles: string[] };
 }
 
 export function loadBonuses(): BonusData {
@@ -36,10 +45,11 @@ const SAME_AS: Record<string, string> = {
   "damage taken": "Damage taken from monsters",
   "experience from monsters": "EXP",
 };
+const STATS = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];
 // Bonuses that raise several others, by the name the totals give them: "All stats +n" (bAllStats) each stat, the
 // Guild Hall's potion healing both HP and SP from healing items (hall.txt), and HP and SP regen each regen.
 const SPREAD: Record<string, string[]> = {
-  "All stats": ["STR", "AGI", "VIT", "INT", "DEX", "LUK"],
+  "All stats": STATS,
   "Potion healing": ["HP from healing items", "SP from healing items"],
   "HP and SP regen": ["HP regen", "SP regen"],
 };
@@ -189,3 +199,39 @@ export const trophyBonus = (data: HallData, trophies: number) => Math.floor(trop
 export const hallBonuses = (data: HallData, levels: number[], trophies: number) =>
   [...levels.flatMap((level, building) => bonusesAt(data, building, level)),
     `Damage against bosses +${trophyBonus(data, trophies)}%`];
+
+/** What the Collector has logged for the account: #CollUN, #CollSN, #CollCN and #CollSets. */
+export interface CollectionCounts {
+  uniques: number;
+  setItems: number;
+  cards: number;
+  sets: number;
+}
+
+/** The Collector's bonuses (collections.txt's OnPCStatCalcEvent, and loot.txt's Item Find): All stats +1 for every 10
+ * uniques, ATK and MATK +1% for every 25 cards, and Item Find +3% for each full set. */
+export const collectionBonuses = ({ uniques, cards, sets }: CollectionCounts) => [
+  `All stats +${Math.floor(uniques / 10)}`, `ATK +${Math.floor(cards / 25)}%`, `MATK +${Math.floor(cards / 25)}%`,
+  `Item Find +${3 * sets}%`];
+
+/** The lasting rewards of the quests a character has finished (`done`, by quest ID). */
+export const boonRewards = (data: BonusData, done: Set<number>) =>
+  data.boons.filter((boon) => done.has(boon.quest)).map((boon) => boon.reward);
+
+/** What full training gives a character (training.txt's OnPCStatCalcEvent): its first class's (`cls`) job bonus stats,
+ * and its flavor bonus once for each first class left at job level 50 (a bit each in `trained`, JobTrained). */
+export function trainingBonuses(data: BonusData, trained: number, cls: number) {
+  const line = data.training[cls - 1];
+  if (!trained || !line) return [];
+  const times = (trained & 1) + ((trained & 2) >> 1);
+  return [...line.stats.flatMap((n, i) => (n ? [`${STATS[i]} +${n}`] : [])),
+    line.bonus.replace(/\d+/, (n) => String(Number(n) * times))];
+}
+
+/** The Marksman rank, 1 to 5, at the account's Marksman XP (F_MarkRank). */
+export const marksmanRank = (data: BonusData, xp: number) => data.marksman.need.filter((need) => xp >= need).length;
+
+/** What a Marksman rank gives with a ranged weapon in hand (armory.txt's OnPCStatCalcEvent): ranged damage +1% a rank
+ * past the first, and HIT +5 from rank 4. */
+export const marksmanBonuses = (rank: number) =>
+  [...(rank >= 2 ? [`Ranged damage +${rank - 1}%`] : []), ...(rank >= 4 ? ["HIT +5"] : [])];

@@ -1,7 +1,8 @@
 import { html, raw } from "hono/html";
 import {
-  bonusText, bonusTotals, hallBonuses, LEGACY_LAST, legacyBonuses, legacyNeed, legacyNext, masteryBonuses,
-  masteryLines, paragonBonuses, signed, trophyBonus, type BonusData, type BonusSource,
+  bonusText, bonusTotals, boonRewards, collectionBonuses, hallBonuses, LEGACY_LAST, legacyBonuses, legacyNeed,
+  legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed, trainingBonuses,
+  trophyBonus, type BonusData, type BonusSource, type CollectionCounts,
 } from "./bonuses.ts";
 import { bonusesAt, levelText, MAX_LEVEL, type HallData } from "./hall.ts";
 import { JOURNAL_STYLE, meter } from "./journalViews.ts";
@@ -31,6 +32,14 @@ export interface BonusesView {
   hall: HallRecord;
   /** The Guild Hall trophies the account has. */
   trophies: number;
+  collections: CollectionCounts;
+  /** #MarkXP: the account's Marksman XP. */
+  marksmanXp: number;
+  /** The quests the picked character has finished, by ID. */
+  quests: Set<number>;
+  /** The picked character's full training: JobTrained (a bit for each first class left at job level 50) and
+   * JobTrainedCls (that class). */
+  training: { trained: number; cls: number };
 }
 
 /** The sources the totals add up: the account's systems, then the character's own, named for the character. */
@@ -39,7 +48,14 @@ function sources(data: BonusData, paragon: ParagonData, hall: HallData, view: Bo
     { name: "Legacy", texts: legacyBonuses(data, view.legacy.level) },
     { name: "Class Mastery", texts: masteryBonuses(data, view.mastery) },
     { name: "Guild Hall", texts: hallBonuses(hall, view.hall.levels, view.trophies) },
+    { name: "Collections", texts: collectionBonuses(view.collections) },
+    { name: "Marksman (ranged weapons)", texts: marksmanBonuses(marksmanRank(data, view.marksmanXp)) },
   ];
+  if (view.character) {
+    found.push({ name: `${view.character.name}'s quests`, texts: boonRewards(data, view.quests) });
+    found.push({ name: `${view.character.name}'s full training`,
+      texts: trainingBonuses(data, view.training.trained, view.training.cls) });
+  }
   if (view.character && view.paragon) {
     found.push({ name: `${view.character.name}'s Honors`,
       texts: data.honors.filter((honor) => view.honors[honor.id]).map((honor) => honor.bonus) });
@@ -53,13 +69,13 @@ function totalsCard(data: BonusData, paragon: ParagonData, hall: HallData, view:
   const totals = bonusTotals(sources(data, paragon, hall, view));
   return html`<section class="card" id="totals"><h2>Totals</h2>
     <p class="muted">What your progress adds on top of gear and cards, as the game last saved it.
-      ${view.character && view.paragon ? `Sources named for ${view.character.name} count only for `
+      ${view.character ? `Sources named for ${view.character.name} count only for `
         + `${view.character.name}.` : ""}</p>
     ${totals.length ? html`<table class="data"><thead><tr><th>Bonus</th><th>From</th></tr></thead><tbody>
       ${totals.map((total) => html`<tr><td><strong>${bonusText(total)}</strong></td>
         <td>${total.parts.map((part) => `${part.name} ${signed(part.amount, total.percent)}`).join(", ")}</td></tr>`)}
       </tbody></table>`
-      : html`<p class="muted">None yet: Legacy levels, Class Mastery and the Guild Hall all add to this.</p>`}
+      : html`<p class="muted">None yet: every card below adds to this as you progress.</p>`}
   </section>`;
 }
 
@@ -149,12 +165,72 @@ function hallCard(hall: HallData, record: HallRecord, trophies: number) {
   </section>`;
 }
 
+/** The Collector's log: uniques, set items and cards, each with its bonus and the next step. */
+function collectionsCard(data: BonusData, counts: CollectionCounts) {
+  const [stats, atk, , find] = collectionBonuses(counts);
+  const nextUniques = (Math.floor(counts.uniques / 10) + 1) * 10;
+  const nextCards = (Math.floor(counts.cards / 25) + 1) * 25;
+  return html`<section class="card"><h3>Collections</h3>
+    <p class="muted">The Collector in each camp logs every unique, set item and card your account finds.</p>
+    <ul><li><strong>Uniques</strong>, ${count(counts.uniques)} of ${count(data.collections.uniques)}: ${stats}${
+      nextUniques <= data.collections.uniques ? `, +1 more at ${count(nextUniques)}` : ""}</li>
+      <li><strong>Set items</strong>, ${counts.setItems} of ${data.collections.setItems}, with ${counts.sets} of
+        ${data.collections.sets} sets full: ${find}, +3% for each full set</li>
+      <li><strong>Cards</strong>, ${count(counts.cards)}: ${atk.replace("ATK", "ATK and MATK")}, +1% more at
+        ${count(nextCards)}</li></ul>
+  </section>`;
+}
+
+/** Marksman: the rank, the XP to the next and what the rank gives with a ranged weapon. */
+function marksmanCard(data: BonusData, xp: number) {
+  const rank = marksmanRank(data, xp);
+  const next = data.marksman.need[rank];
+  const bonuses = marksmanBonuses(rank);
+  return html`<section class="card"><h3>Marksman</h3>
+    <div><strong>Rank ${rank}, ${data.marksman.titles[rank - 1]}</strong>, for the whole account</div>
+    ${next === undefined ? html`<div class="muted">${count(xp)} Marksman XP, the highest rank.</div>`
+      : html`${meter(xp, next, `${count(xp)} of ${count(next)} Marksman XP`)}
+        <div class="muted">${count(xp)} / ${count(next)} Marksman XP to ${data.marksman.titles[rank]}</div>`}
+    <p>${bonuses.length ? `With a bow, instrument, whip or gun in hand, or any weapon for a Ninja: ${bonuses.join(
+      " and ")}.` : "From rank 2, a bow, instrument, whip or gun in hand (or any weapon, for a Ninja) gives ranged "
+      + "damage +1% a rank, and HIT +5 from rank 4."} Marksman XP comes from kills with a ranged weapon, the
+      Armory's trials and act materials donated at the Armory.</p>
+  </section>`;
+}
+
+/** The picked character's quest rewards that last: each done, or still to do. */
+function questsCard(data: BonusData, view: BonusesView) {
+  const name = view.character?.name;
+  return html`<section class="card"><h3>Quest rewards</h3>
+    <p class="muted">${name ? `Rewards that last, for ${name}, who keeps them through job changes and rebirth.`
+      : "Make a character to see its quest rewards."}</p>
+    <ul>${data.boons.map((boon) => html`<li${view.quests.has(boon.quest) ? "" : raw(' class="left"')}><strong>
+      ${boon.title}</strong>: ${boon.reward}${view.quests.has(boon.quest) ? "" : ", not done yet"}</li>`)}</ul>
+  </section>`;
+}
+
+/** The picked character's full training: what it keeps, or how to earn it. */
+function trainingCard(data: BonusData, view: BonusesView) {
+  const name = view.character?.name;
+  const { trained, cls } = view.training;
+  const bonuses = trainingBonuses(data, trained, cls);
+  const how = "A character that leaves its first class at job level 50 keeps that class's job bonus stats for good, "
+    + "plus a bonus that suits the class, such as Max HP +3% for a Swordman. Leaving the transcendent first class at "
+    + "job level 50 adds that bonus again.";
+  return html`<section class="card"><h3>Full training</h3>
+    <p>${name && bonuses.length ? `${name} left ${data.training[cls - 1].name} fully trained${trained === 3
+      ? " both times" : ""}: ${bonuses.join(", ")}.` : name ? `${name} hasn't left a first class fully trained.`
+      : "Make a character to see its full training."}</p>
+    <p class="muted">${how}</p>
+  </section>`;
+}
+
 /** The Bonuses page: a character picker, the totals and a card for each system. */
 export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallData, view: BonusesView) {
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     <section class="card">
-      <p>Most of these bonuses are for the whole account. The Paragon board is each character's own, and Honors,
-        though the account earns them, work only on characters at Paragon.
+      <p>Most of these bonuses are for the whole account. Quest rewards, full training and the Paragon board are
+        each character's own, and Honors, though the account earns them, work only on characters at Paragon.
         ${view.characters.length > 1 ? "Pick a character to see its own." : ""}</p>
       ${view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${view.characters.map((ch) =>
         html`<a href="/bonuses?char=${ch.charId}"${ch.charId === view.character?.charId
@@ -162,5 +238,7 @@ export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallDat
     </section>
     ${totalsCard(data, paragon, hall, view)}
     <div class="bonus-grid">${legacyCard(data, view.legacy)}${masteryCard(data, view.mastery)}
-      ${honorsCard(data, view)}${paragonCard(paragon, view)}${hallCard(hall, view.hall, view.trophies)}</div>`;
+      ${honorsCard(data, view)}${paragonCard(paragon, view)}${hallCard(hall, view.hall, view.trophies)}
+      ${collectionsCard(data, view.collections)}${marksmanCard(data, view.marksmanXp)}${questsCard(data, view)}
+      ${trainingCard(data, view)}</div>`;
 }

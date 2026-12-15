@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  bonusTotals, hallBonuses, legacyBonuses, legacyNeed, legacyNext, legacyReward, loadBonuses, masteryBonuses,
-  masteryLines, parseBonus,
+  bonusTotals, boonRewards, collectionBonuses, hallBonuses, legacyBonuses, legacyNeed, legacyNext, legacyReward,
+  loadBonuses, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, parseBonus, trainingBonuses,
 } from "../src/bonuses.ts";
 import { loadHall } from "../src/hall.ts";
 
@@ -88,4 +88,36 @@ test("masteryLines_ShouldGiveEachLinesBonusInTheKeepersOrder_WhenGivenRanks", ()
   assert.equal(lines[6].name, "Dancer");
   assert.equal(lines[6].bonus, "SP cost of skills -6%");
   assert.equal(lines[1].bonus, null);
+});
+
+test("collectionBonuses_ShouldGiveEachStepsBonus_WhenGivenTheCollectorsCounts", () => {
+  assert.deepEqual(collectionBonuses({ uniques: 29, setItems: 7, cards: 50, sets: 2 }),
+    ["All stats +2", "ATK +2%", "MATK +2%", "Item Find +6%"]);
+});
+
+test("boonRewards_ShouldListOnlyTheFinishedQuests_WhenGivenQuestIds", () => {
+  assert.deepEqual(boonRewards(DATA, new Set([92001, 93008, 90001])), ["Max HP +3%", "5 stat points"]);
+});
+
+test("trainingBonuses_ShouldGiveNothing_WhenNotTrained", () => {
+  assert.deepEqual(trainingBonuses(DATA, 0, 1), []);
+});
+
+test("trainingBonuses_ShouldGiveStatsAndFlavorOnce_WhenGivenOneFirstClass", () => {
+  assert.deepEqual(trainingBonuses(DATA, 1, 6),
+    ["STR +4", "AGI +4", "VIT +2", "INT +1", "DEX +4", "LUK +3", "FLEE +5"]);
+});
+
+test("trainingBonuses_ShouldDoubleOnlyTheFlavorBonus_WhenGivenBothFirstClasses", () => {
+  assert.deepEqual(trainingBonuses(DATA, 3, 1), ["STR +7", "AGI +2", "VIT +4", "DEX +3", "LUK +2", "Max HP +6%"]);
+});
+
+test("marksmanRank_ShouldFollowTheXpEachRankNeeds_WhenGivenMarksmanXp", () => {
+  assert.deepEqual([0, 1999, 2000, 25000, 60000, 999999].map((xp) => marksmanRank(DATA, xp)), [1, 1, 2, 4, 5, 5]);
+});
+
+test("marksmanBonuses_ShouldAddRangedDamageFromRank2AndHitFromRank4_WhenGivenARank", () => {
+  assert.deepEqual(marksmanBonuses(1), []);
+  assert.deepEqual(marksmanBonuses(3), ["Ranged damage +2%"]);
+  assert.deepEqual(marksmanBonuses(4), ["Ranged damage +3%", "HIT +5"]);
 });
