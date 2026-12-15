@@ -134,8 +134,8 @@ const JOURNAL: JournalData = {
 const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus: 1, refineBonus: 1,
   levels: [0, 1, 2, 3, 4].map(() => Array.from({ length: 20 }, (_, i) => [[i % 2, 1]] as [number, number][])),
   trophyStep: 2, materials: [[4001, 0, 5], [909, 4, 1]], weekly: [909],
-  trophies: [{ mob: 1002, venture: 0, where: "on Greenwood Road" },
-    { mob: 1063, venture: 1, where: "for all five stars in the Poring King's Feast" }] };
+  trophies: [{ mob: 1002, venture: 0, where: "on Greenwood Road", race: "Plant", pct: 1 },
+    { mob: 1063, venture: 1, where: "for all five stars in the Poring King's Feast", race: "Brute", pct: 2 }] };
 
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
 // only catalyst (Formless).
@@ -1960,4 +1960,29 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   assert.match(bo, /Damage against bosses \+1%<\/strong><\/td>\s*<td>Legacy \+1%</);
   assert.match(bo, /Bo isn&#39;t at Paragon yet/);
   assert.match(bo, /Bo hasn&#39;t left a first class fully trained/);
+});
+
+test("bonuses_ShouldListPlaceBoundBonusesApartAndTotalTrophyRaces_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  const you = store.accounts[0].accountId;
+  store.characters = [{ ...CHARACTER, accountId: you }];
+  // 1002 is at Mastery IV and gives the Plant trophy; 100 monsters mastered; Greenwood Road is Devoted, with its
+  // Hunter star; Suyin killed 300 there and logged out 10 minutes later, 50 minutes of streak left. Her Spore Hollow
+  // streak has lapsed, and Kestrel's is another character's.
+  store.journals.set(you, { ...journalRecord([]), kills: new Map([[1002, 1000]]), mastered: 100,
+    devoted: new Map([["a1_fild01", 1]]),
+    stars: new Map([["a1_fild01", { kills: 500, elites: 0, chests: 0, got: 1 }]]) });
+  const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);
+  store.streaks.set(you, [{ name: "Suyin", map: "a1_fild01", kills: 300, last: ago(7200), loggedOut: ago(6600),
+    online: false }, { name: "Suyin", map: "a1_fild02", kills: 80, last: ago(7200), loggedOut: null, online: false },
+  { name: "Kestrel", map: "a1_fild02", kills: 50, last: ago(60), loggedOut: null, online: true }]);
+  const body = await (await get("/bonuses", cookie)).text();
+  assert.match(body, /Damage against all monsters \+2%<\/strong><\/td>\s*<td>Bestiary \+2%</);
+  assert.match(body, /Damage against Plants \+1%<\/strong><\/td>\s*<td>Guild Hall \+1%</);
+  assert.match(body, /<strong>Mastery IV<\/strong>, 1 monster: its drops \+50%, damage to it \+5%/);
+  assert.match(body, /<strong>Act 1<\/strong>,\s*1 of \d+ stars, 0 of 2 maps mastered: drops up to \+4% on its/);
+  assert.match(body,
+    /<strong>Greenwood Road<\/strong>,\s*300 kills: drops \+6%, 50 minutes\s*left, paused while logged out/);
+  assert.doesNotMatch(body, /Spore Hollow<\/strong>,\s*\d+ kills?:/);
 });

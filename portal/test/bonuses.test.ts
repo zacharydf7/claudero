@@ -56,11 +56,14 @@ test("masteryBonuses_ShouldAddOnlyThePlainPerks_WhenGivenThirdRanks", () => {
   assert.deepEqual(masteryBonuses(DATA, ranks), ["Max HP +6%", "movement speed +10%", "ASPD +6%"]);
 });
 
-test("hallBonuses_ShouldAddTheTrophyRoom_WhenGivenTrophies", () => {
-  const hall = loadHall();
-  // A step of trophies gives damage against bosses +1%; the Forge's first level gives STR +1.
-  assert.deepEqual(hallBonuses(hall, [1, 0, 0, 0, 0], hall.trophyStep * 2 + 1),
-    ["+1 STR", "Damage against bosses +2%"]);
+test("hallBonuses_ShouldAddTheTrophyRoomsBossAndRaceBonuses_WhenGivenTrophies", () => {
+  // Every two trophies give damage against bosses +1%, and each its boss's race; the Forge's first level gives STR +1.
+  const hall = { ...loadHall(), trophyStep: 2, trophies: [
+    { mob: 1, venture: 0, where: "", race: "Brute", pct: 1 }, { mob: 2, venture: 0, where: "", race: "Demon", pct: 2 },
+    { mob: 3, venture: 0, where: "", race: "Brute", pct: 1 },
+    { mob: 4, venture: 0, where: "", race: "Fish", pct: 1 }] };
+  assert.deepEqual(hallBonuses(hall, [1, 0, 0, 0, 0], [true, true, true, false]),
+    ["+1 STR", "Damage against bosses +1%", "Damage against Brutes +2%", "Damage against Demons +2%"]);
 });
 
 test("legacyNeed_ShouldGrowWithTheLevelUntil100_WhenGivenALevel", () => {

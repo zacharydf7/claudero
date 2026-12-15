@@ -64,7 +64,7 @@ const tick = () => countdowns.forEach(el => {
 tick();
 setInterval(tick, 1000);`;
 
-const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie"];
+export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie"];
 
 export type JournalTab = "bestiary" | "stars";
 

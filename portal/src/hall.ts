@@ -17,9 +17,10 @@ export interface HallData {
   levels: [number, number][][][];
   /** Trophies for each +1% damage against all bosses. */
   trophyStep: number;
-  /** The trophy room's bosses, each with where it's found. A Venture's boss (`venture` > 0) counts once the account
-   * has all five of its Venture's stars, the others once the account has killed it. */
-  trophies: { mob: number; venture: number; where: string }[];
+  /** The trophy room's bosses, each with where it's found, its race and the damage against that race it gives. A
+   * Venture's boss (`venture` > 0) counts once the account has all five of its Venture's stars, the others once the
+   * account has killed it. */
+  trophies: { mob: number; venture: number; where: string; race: string; pct: number }[];
   /** [item, building, Supplies for one] for each material. */
   materials: [number, number, number][];
   /** The materials the weekly request picks from, in the game's order. */

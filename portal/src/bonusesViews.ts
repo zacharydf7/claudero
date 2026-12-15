@@ -1,14 +1,17 @@
 import { html, raw } from "hono/html";
 import { albumBonuses, SIZES } from "./album.ts";
 import {
-  bonusText, bonusTotals, boonRewards, collectionBonuses, hallBonuses, LEGACY_LAST, legacyBonuses, legacyNeed,
-  legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed, trainingBonuses,
-  trophyBonus, type BonusData, type BonusSource, type CollectionCounts,
+  bestiaryBonus, bonusText, bonusTotals, boonRewards, collectionBonuses, hallBonuses, LEGACY_LAST, legacyBonuses,
+  legacyNeed, legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed,
+  trainingBonuses, trophyBonus, trophyRaces, type BonusData, type BonusSource, type CollectionCounts,
 } from "./bonuses.ts";
 import { bonusesAt, levelText, MAX_LEVEL, type HallData } from "./hall.ts";
-import { JOURNAL_STYLE, meter } from "./journalViews.ts";
+import {
+  bestiaryTier, mapStars, streakBonus, streakLeft, type JournalData, type JournalRecord,
+} from "./journal.ts";
+import { JOURNAL_STYLE, meter, REGION_NAMES } from "./journalViews.ts";
 import { paragonLevel, type ParagonData } from "./paragon.ts";
-import type { AccountCharacter, HallRecord, OwnParagonCharacter } from "./store.ts";
+import type { AccountCharacter, HallRecord, OwnParagonCharacter, Streak } from "./store.ts";
 import { count } from "./views.ts";
 
 const STYLE = `
@@ -32,8 +35,13 @@ export interface BonusesView {
   /** #Honor: each Honor earned, by ID. */
   honors: number[];
   hall: HallRecord;
-  /** The Guild Hall trophies the account has. */
-  trophies: number;
+  /** Whether the account has each of the Guild Hall's trophies. */
+  trophies: boolean[];
+  /** The account's bestiary and Map Stars, and its characters' hunting streaks as of their last saves. */
+  journal: JournalRecord;
+  streaks: Streak[];
+  /** The time, in Unix seconds, for the streaks' time left. */
+  now: number;
   collections: CollectionCounts;
   /** #MarkXP: the account's Marksman XP. */
   marksmanXp: number;
@@ -54,6 +62,7 @@ function sources(data: BonusData, paragon: ParagonData, hall: HallData, view: Bo
     { name: "Legacy", texts: legacyBonuses(data, view.legacy.level) },
     { name: "Class Mastery", texts: masteryBonuses(data, view.mastery) },
     { name: "Guild Hall", texts: hallBonuses(hall, view.hall.levels, view.trophies) },
+    { name: "Bestiary", texts: [bestiaryBonus(view.journal.mastered)] },
     { name: "Collections", texts: collectionBonuses(view.collections) },
     { name: "Marksman (ranged weapons)", texts: marksmanBonuses(marksmanRank(data, view.marksmanXp)) },
     { name: "Card album", texts: albumBonuses(data.album, view.album.held, view.album.rank, view.december).texts },
@@ -155,8 +164,10 @@ function paragonCard(paragon: ParagonData, view: BonusesView) {
 }
 
 /** The Guild Hall: each building's level, bonuses so far and next level, and the trophy room. */
-function hallCard(hall: HallData, record: HallRecord, trophies: number) {
+function hallCard(hall: HallData, record: HallRecord, have: boolean[]) {
+  const trophies = have.filter(Boolean).length;
   const nextStep = (trophyBonus(hall, trophies) + 1) * hall.trophyStep;
+  const races = trophyRaces(hall, have);
   return html`<section class="card"><h3>Guild Hall</h3>
     <ul>${hall.names.map((name, b) => {
       const level = record.levels[b];
@@ -166,8 +177,9 @@ function hallCard(hall: HallData, record: HallRecord, trophies: number) {
           ? `. Next: ${levelText(hall, b, level + 1)}` : ""}</li>`;
     })}
       <li><strong>Trophies</strong>, ${trophies} of ${hall.trophies.length}: damage against bosses
-        +${trophyBonus(hall, trophies)}%${nextStep <= hall.trophies.length ? `, +1% more at ${nextStep}` : ""},
-        on top of each trophy's own bonus against its boss's race</li></ul>
+        +${trophyBonus(hall, trophies)}%${nextStep <= hall.trophies.length ? `, +1% more at ${nextStep}` : ""}. Each
+        trophy also adds damage against its boss's race, +2% for an MVP and +1% for any other boss${races.length
+          ? `: ${races.map(({ race, pct }) => `${race} +${pct}%`).join(", ")}` : ""}</li></ul>
     <p><a href="/hall">Donate on the Guild Hall page</a></p>
   </section>`;
 }
@@ -277,8 +289,87 @@ function albumCard(data: BonusData, view: BonusesView) {
   </section>`;
 }
 
+/** The bestiary's tiers, each with what it gives against its monster, and the Devoted and Exalted areas. */
+function bestiaryCard(journal: JournalData, record: JournalRecord) {
+  const { bestiary, stars } = journal;
+  const counts = bestiary.tierNames.map(() => 0);
+  for (const monster of bestiary.monsters) {
+    counts[bestiaryTier(bestiary, monster.kind, record.kills.get(monster.id) ?? 0).tier]++;
+  }
+  const { drop, damage, defense, exp } = bestiary.bonuses;
+  const perks = (t: number) => [drop[t] ? `its drops +${drop[t]}%` : "", damage[t] ? `damage to it +${damage[t]}%` : "",
+    defense[t] ? `damage from it -${defense[t]}%` : "", exp[t] ? `EXP from it +${exp[t]}%` : ""].filter(Boolean);
+  const devoted = [...record.devoted.values()].filter((v) => v >= 1).length;
+  const exalted = [...record.devoted.values()].filter((v) => v >= 2).length;
+  return html`<section class="card"><h3>Bestiary</h3>
+    <p class="muted">What you get against a monster once your account's kills of it reach each tier.</p>
+    <ul>${bestiary.tierNames.slice(1).map((name, i) => html`<li${counts[i + 1] ? "" : raw(' class="left"')}>
+      <strong>${name}</strong>, ${count(counts[i + 1])} monster${counts[i + 1] === 1 ? "" : "s"}${perks(i + 1).length
+        ? `: ${perks(i + 1).join(", ")}` : ""}</li>`)}
+      <li${devoted ? "" : raw(' class="left"')}><strong>Devoted areas</strong>, ${devoted} (${exalted} Exalted): their
+        elites come twice as often, their rare spawns return in half the time, and hunting streaks there reach
+        +${stars.streakMaxDevoted}%</li></ul>
+    <p><a href="/journal?tab=bestiary">See each monster in the Journal</a></p>
+  </section>`;
+}
+
+/** Map Stars: in each region, the maps mastered, the stars earned and the drops they add on its maps. */
+function starsCard(journal: JournalData, record: JournalRecord) {
+  const { stars } = journal;
+  const regions = REGION_NAMES.map((name, region) => {
+    const maps = stars.maps.filter((map) => map.region === region).map((map) => mapStars(stars, map,
+      record.stars.get(map.map), record.kills, (record.regions >> region & 1) === 1));
+    const drops = maps.map((map) => map.drops);
+    return { name, maps, earned: maps.reduce((sum, map) => sum + map.stars.filter((s) => s.earned).length, 0),
+      total: maps.reduce((sum, map) => sum + map.stars.length, 0), mastered: maps.filter((map) => map.mastered).length,
+      low: Math.min(...drops), high: Math.max(...drops) };
+  }).filter((region) => region.maps.length);
+  return html`<section class="card"><h3>Map Stars</h3>
+    <p class="muted">Each star raises every drop on its map by ${stars.drop}% (Conqueror ${stars.drop
+      + stars.conquerorDrop}%). Mastering the map adds ${stars.masteredDrop}%, and mastering every map of a region adds
+      ${stars.regionDrop}% more on all of them.</p>
+    <ul>${regions.map((region) => html`<li${region.earned ? "" : raw(' class="left"')}><strong>${region.name}</strong>,
+      ${region.earned} of ${region.total} stars, ${region.mastered} of ${region.maps.length} maps mastered: ${
+        region.high ? `drops ${region.low === region.high ? "+" : "up to +"}${region.high}% on its maps`
+          : "no drop bonus yet"}</li>`)}</ul>
+    <p><a href="/journal?tab=stars">See each map in the Journal</a></p>
+  </section>`;
+}
+
+/** The picked character's hunting streaks still running, each with its drop bonus and the minutes it has left. */
+function streaksCard(journal: JournalData, view: BonusesView) {
+  const { stars } = journal;
+  const name = view.character?.name;
+  const running = view.streaks.filter((streak) => streak.name === name)
+    .map((streak) => ({ ...streak, left: streakLeft(stars, streak, view.now) })).filter((streak) => streak.left > 0);
+  return html`<section class="card"><h3>Hunting streaks</h3>
+    <p class="muted">Every ${stars.streakStep} kills on one star map add 1% to its drops, up to ${stars.streakMax}%
+      (${stars.streakMaxDevoted}% on a Devoted area), for an hour of play after the last kill there.</p>
+    ${running.length ? html`<ul>${running.map((streak) => {
+      const minutes = Math.ceil(streak.left / 60);
+      return html`<li><strong>${stars.maps.find((map) => map.map === streak.map)?.name ?? streak.map}</strong>,
+        ${count(streak.kills)} kill${streak.kills === 1 ? "" : "s"}: drops +${streakBonus(stars, streak.kills,
+          (view.journal.devoted.get(streak.map) ?? 0) > 0)}%, ${minutes} minute${minutes === 1 ? "" : "s"}
+        left${streak.loggedOut && !streak.online ? ", paused while logged out" : ""}</li>`;
+    })}</ul>`
+      : html`<p>${name ? `${name} has no hunting streak running.`
+        : "Make a character to see its hunting streaks."}</p>`}
+  </section>`;
+}
+
+/** The bonuses that work only on certain maps or against certain monsters, apart from the totals. */
+function placesSection(journal: JournalData, view: BonusesView) {
+  return html`<section class="card" id="places"><h2>Only on certain maps or monsters</h2>
+    <p class="muted">These aren't in the totals, since each works only where its card says. Labyrinth Favors aren't
+      listed: they work only inside a run.</p>
+    <div class="bonus-grid">${bestiaryCard(journal, view.journal)}${starsCard(journal, view.journal)}
+      ${streaksCard(journal, view)}</div>
+  </section>`;
+}
+
 /** The Bonuses page: a character picker, the totals and a card for each system. */
-export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallData, view: BonusesView) {
+export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallData, journal: JournalData,
+  view: BonusesView) {
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     <section class="card">
       <p>Most of these bonuses are for the whole account. Quest rewards, full training and the Paragon board are
@@ -292,5 +383,6 @@ export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallDat
     <div class="bonus-grid">${legacyCard(data, view.legacy)}${masteryCard(data, view.mastery)}
       ${honorsCard(data, view)}${paragonCard(paragon, view)}${hallCard(hall, view.hall, view.trophies)}
       ${collectionsCard(data, view.collections)}${marksmanCard(data, view.marksmanXp)}${questsCard(data, view)}
-      ${trainingCard(data, view)}${albumCard(data, view)}</div>`;
+      ${trainingCard(data, view)}${albumCard(data, view)}</div>
+    ${placesSection(journal, view)}`;
 }

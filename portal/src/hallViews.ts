@@ -88,14 +88,13 @@ function trophyCard(data: HallData, database: Database, have: boolean[]) {
       <strong>+${Math.floor(earned / data.trophyStep)}%</strong> so far.</p>
     <ul class="bestiary">${data.trophies.map((trophy, i) => {
       const info = database.monster.get(trophy.mob);
-      const bonus = info ? `+${info.kind === "mvp" ? 2 : 1}% damage against ${info.race} monsters` : "";
       return html`<li><a href="/database/monsters/${trophy.mob}"${have[i] ? "" : raw(' class="unseen"')}>
         <span class="ring" style="--p: ${have[i] ? 100 : 0}; --ring: var(--gold)"><span>${info?.picture
           ? html`<img src="/img/monster/${info.picture}.png" alt="" loading="lazy">` : ""}</span></span>
         <span class="name">${info?.name ?? `Monster ${trophy.mob}`}</span>
         <span class="tier">${have[i] ? "Earned" : "Not yet"}</span>
         <span class="muted">${trophy.where[0].toUpperCase()}${trophy.where.slice(1)}</span>
-        ${bonus ? html`<span class="muted">${bonus}</span>` : ""}
+        <span class="muted">+${trophy.pct}% damage against ${trophy.race} monsters</span>
       </a></li>`;
     })}</ul>
   </section>`;

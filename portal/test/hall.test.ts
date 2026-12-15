@@ -9,7 +9,8 @@ const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, b
 const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"],
   levels: [0, 1, 2, 3, 4].map(() => [[[0, 1]], [[1, 2], [0, 1]], [[1, 3]]]),
   materials: [[1002, 0, 5], [909, 4, 1], [938, 2, 25]], weekly: [909, 938],
-  trophies: [{ mob: 31002, venture: 0, where: "" }, { mob: 31430, venture: 1, where: "" }] };
+  trophies: [{ mob: 31002, venture: 0, where: "", race: "Brute", pct: 1 },
+    { mob: 31430, venture: 1, where: "", race: "Demon", pct: 2 }] };
 
 test("weeklyMaterial_ShouldPickTheGamesMaterialAndEndOnMonday_WhenGivenAThursday", () => {
   // Thursday 2026-12-24 is in week 2973, counting from Monday 1969-12-29, and 2973 * 7919 is odd.

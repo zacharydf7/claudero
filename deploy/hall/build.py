@@ -10,7 +10,7 @@ drops on the act maps count, since those maps are always open and most of the Me
 monsters' drops don't count either, since they respawn too seldom to farm.
 
 The same tables go to portal/src/hall.json for the portal's Guild Hall page, with the buildings' names, costs and
-levels' bonuses and the trophy room's bosses, read from hall.txt.
+levels' bonuses and the trophy room's bosses, read from hall.txt, with each boss's race and the damage against it.
 
 Rerun it after changing spawns, monsters' drops or BUILDINGS, from anywhere:
 python deploy/hall/build.py
@@ -165,6 +165,11 @@ def main():
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     data = hall_tables(HALL.read_text(encoding='utf-8'))
+    # Each trophy's boss's race, and the damage against that race it gives: 2% for an MVP, else 1% (F_TrophyPct).
+    for trophy in data['trophies']:
+        mob = mobs[trophy['mob']]
+        trophy['race'] = mob.get('Race', 'Formless')
+        trophy['pct'] = 2 if mob.get('MvpExp', 0) > 0 else 1
     data['materials'] = [[item, building.get(item, STOREHOUSE), worth(best[item])] for item in ids]
     data['weekly'] = weekly
     JSON_OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
