@@ -540,6 +540,9 @@ int32 hom_levelup(homun_data *hd)
 	growth_int-=growth_int%10;
 	growth_luk-=growth_luk%10;
 
+	// The growth message shows what the level-up changes in its status, as homunculus_growth_rate counts the gains.
+	const status_data before = hd->base_status;
+
 	hom.max_hp += growth_max_hp;
 	hom.max_sp += growth_max_sp;
 	hom.str += growth_str;
@@ -558,12 +561,13 @@ int32 hom_levelup(homun_data *hd)
 	clif_homskillinfoblock( *hd );
 
 	if ( hd->master && battle_config.homunculus_show_growth ) {
+		const status_data &after = hd->base_status;
 		char output[256] ;
 		sprintf(output,
-			"Growth: hp:%d sp:%d str(%.2f) agi(%.2f) vit(%.2f) int(%.2f) dex(%.2f) luk(%.2f) ",
-			growth_max_hp, growth_max_sp,
-			growth_str/10.0, growth_agi/10.0, growth_vit/10.0,
-			growth_int/10.0, growth_dex/10.0, growth_luk/10.0);
+			"Growth: hp:%d sp:%d str(%d) agi(%d) vit(%d) int(%d) dex(%d) luk(%d) ",
+			static_cast<int32>(after.max_hp - before.max_hp), static_cast<int32>(after.max_sp - before.max_sp),
+			after.str - before.str, after.agi - before.agi, after.vit - before.vit,
+			after.int_ - before.int_, after.dex - before.dex, after.luk - before.luk);
 		clif_messagecolor(hd->master, color_table[COLOR_LIGHT_GREEN], output, false, SELF);
 	}
 	return 1;
@@ -1147,7 +1151,8 @@ bool hom_call(map_session_data *sd)
 		clif_homunculus_updatestatus(*sd, SP_HP);
 		clif_homunculus_updatestatus(*sd, SP_SP);
 		clif_homskillinfoblock( *hd );
-		status_calc_bl(hd, { SCB_SPEED });
+		// In full, for the share of its owner's status, which may have changed while it rested.
+		status_calc_homunculus(hd, SCO_NONE);
 		hom_save(hd);
 	} else
 		//Warp him to master.
@@ -1327,6 +1332,8 @@ int32 hom_ressurect(map_session_data* sd, unsigned char per, int16 x, int16 y)
 	sc_start(sd, sd, SC_HOMUN_TIME, 100, 1, skill_get_time(AM_CALLHOMUN, 1));
 #endif
 
+	// For the share of its owner's status, which may have changed while it was dead.
+	status_calc_homunculus(hd, SCO_NONE);
 	return status_revive(hd, per, 0);
 }
 

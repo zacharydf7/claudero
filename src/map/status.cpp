@@ -5189,6 +5189,18 @@ int32 status_calc_mercenary_(s_mercenary_data *md, uint8 opt)
 }
 
 /**
+ * A homunculus stat with what it has gained since it was made, from level-ups and evolution, counted
+ * homunculus_growth_rate percent. The stat as saved keeps the official gains.
+ * @param saved: The stat as saved
+ * @param born: The stat it was made with, in the same units
+ * @return The stat to use
+ */
+static int32 status_hom_grown(int32 saved, int32 born)
+{
+	return born + (saved - born) * battle_config.homunculus_growth_rate / 100;
+}
+
+/**
  * Calculates Homunculus data
  * @param hd: Homunculus object
  * @param opt: Whether it is first calc or not (0 on level up or status)
@@ -5201,12 +5213,14 @@ int32 status_calc_homunculus_(homun_data *hd, uint8 opt)
 	int32 skill_lv;
 	int32 amotion;
 
-	status->str = hom.str / 10;
-	status->agi = hom.agi / 10;
-	status->vit = hom.vit / 10;
-	status->dex = hom.dex / 10;
-	status->int_ = hom.int_ / 10;
-	status->luk = hom.luk / 10;
+	const s_hom_stats &born = hd->homunculusDB->base;
+
+	status->str = status_hom_grown(hom.str, born.str * 10) / 10;
+	status->agi = status_hom_grown(hom.agi, born.agi * 10) / 10;
+	status->vit = status_hom_grown(hom.vit, born.vit * 10) / 10;
+	status->dex = status_hom_grown(hom.dex, born.dex * 10) / 10;
+	status->int_ = status_hom_grown(hom.int_, born.int_ * 10) / 10;
+	status->luk = status_hom_grown(hom.luk, born.luk * 10) / 10;
 
 	APPLY_HOMUN_LEVEL_STATWEIGHT();
 
@@ -5247,8 +5261,8 @@ int32 status_calc_homunculus_(homun_data *hd, uint8 opt)
 	status->amotion = cap_value(amotion, MAX_ASPD_NOPC/AMOTION_DIVIDER_NOPC, MIN_ASPD/AMOTION_DIVIDER_NOPC);
 	status->adelay = AMOTION_DIVIDER_NOPC * status->amotion; //It seems adelay = amotion for Homunculus.
 
-	status->max_hp = hom.max_hp;
-	status->max_sp = hom.max_sp;
+	status->max_hp = status_hom_grown(hom.max_hp, born.HP);
+	status->max_sp = status_hom_grown(hom.max_sp, born.SP);
 
 	hom_calc_skilltree(hd);
 
@@ -5306,6 +5320,23 @@ int32 status_calc_homunculus_(homun_data *hd, uint8 opt)
 #endif
 
 	status_calc_misc(hd, status, hom.level);
+
+	// A share of its owner's base status (stats, gear, passive skills, Paragon and scripted bonuses; status changes that
+	// raise stats directly, such as Blessing, don't count), so it keeps up as its owner grows (homunculus_owner_share).
+	// Its MATK share is added in status_calc_bl_main, which works pre-renewal MATK out again from INT.
+	if (hd->master && battle_config.homunculus_owner_share > 0) {
+		const status_data &owner = hd->master->base_status;
+		const int32 share = battle_config.homunculus_owner_share;
+
+		status->max_hp += owner.max_hp * share / 100;
+		status->batk += (owner.batk + owner.rhw.atk + owner.rhw.atk2 + owner.lhw.atk + owner.lhw.atk2) * share / 100;
+		status->def = cap_value(status->def + owner.def * share / 100, 0, 99);
+		status->def2 += owner.def2 * share / 100;
+		status->mdef = cap_value(status->mdef + owner.mdef * share / 100, 0, 99);
+		status->mdef2 += owner.mdef2 * share / 100;
+		status->hit += owner.hit * share / 100;
+		status->flee += owner.flee * share / 100;
+	}
 
 	status_cpy(&hd->battle_status, status);
 	return 1;
@@ -6402,6 +6433,19 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 			}
 		}
 
+		// A homunculus's share of its owner's base MATK (homunculus_owner_share, see status_calc_homunculus_).
+		if (bl.type == BL_HOM) {
+			const map_session_data* master = reinterpret_cast<homun_data&>(bl).master;
+
+			if (master != nullptr) {
+				// Flat MATK bonuses (bMatk) aren't in the owner's base status: add them as its own battle MATK does.
+				const int32 flat = (master->bonus.ematk + master->bonus.ematk_hidden) * master->matk_rate / 100;
+
+				matk_min += (master->base_status.matk_min + flat) * battle_config.homunculus_owner_share / 100;
+				matk_max += (master->base_status.matk_max + flat) * battle_config.homunculus_owner_share / 100;
+			}
+		}
+
 		// Apply Recognized Spell buff - custom support (renewal status change)
 		// Also update homunculus MATK, hom Min Matk is always the same as Max Matk
 		if ((bl.type == BL_HOM && battle_config.hom_setting&HOMSET_SAME_MATK) || (sc && sc->getSCE(SC_RECOGNIZEDSPELL))) {
@@ -6838,6 +6882,9 @@ void status_calc_bl_(block_list* bl, std::bitset<SCB_MAX> flag, uint8 opt)
 		if (b_status.ap != status->ap)
 			clif_updatestatus(*sd, SP_AP);
 #endif
+		// Its homunculus takes a share of its base status (homunculus_owner_share), so recalculate it too.
+		if (flag[SCB_BASE] && battle_config.homunculus_owner_share > 0 && hom_is_active(sd->hd))
+			status_calc_homunculus(sd->hd, SCO_NONE);
 	} else if( bl->type == BL_HOM ) {
 		TBL_HOM* hd = BL_CAST(BL_HOM, bl);
 

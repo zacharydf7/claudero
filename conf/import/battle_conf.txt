@@ -110,6 +110,14 @@ skip_teleport_lv1_menu: yes
 // of the owner's), and feeding it gives twice the official intimacy (#140).
 homunculus_exp_gain: 25
 homunculus_friendly_rate: 200
+// A homunculus also gets this percent of its owner's max HP, ATK, MATK, DEF, MDEF, HIT and FLEE from stats, gear,
+// passive skills, Paragon and scripted bonuses (status changes that raise stats directly, such as Blessing, don't
+// count), so it keeps up as its owner grows (src/map/status.cpp). A status change's Max HP, such as Apple of Idun's,
+// counts only if the owner's stats are worked out again in full while it lasts, and then until the next time.
+homunculus_owner_share: 20
+// What a homunculus has gained in stats, Max HP and Max SP since it was made (level-ups and evolution) counts this
+// percent, so its own levels matter more. It applies to existing homunculi too: their saved stats are unchanged.
+homunculus_growth_rate: 200
 
 // --- Attack speed ---
 // Fastest attack speed: 195 is 10 attacks a second, twice as fast as the official 190 (#51). Highest allowed 199.
