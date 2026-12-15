@@ -879,7 +879,7 @@ OnInit:
 	// tier .MasterworkShare percent of the time.
 	.MasterworkShare = 10;
 	// Masterwork bases, written by deploy/masterwork/build.py.
-	setarray .Masterworks, 67000, 67001, 67002, 67003, 67004, 67005, 67006, 67007, 67008;
+	setarray .Masterworks, 67000, 67001, 67002, 67003, 67004, 67005, 67006, 67007, 67008, 67009, 67010, 67011, 67012, 67013, 67014;
 	// End of Masterwork bases.
 	// .TierBases holds .Bases grouped by tier: tier t's are the .TierCount[t] starting at .TierFirst[t].
 	// .TierMasterworks, .MwCount and .MwFirst hold .Masterworks the same way.

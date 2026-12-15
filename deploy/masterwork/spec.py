@@ -7,8 +7,11 @@ Each entry: id, AegisName, name, slot (a key of build.py's SLOTS), look (the off
 then its three layers, each bonus a (script, client line) pair:
 - inherent: what always applies;
 - requires: the base stat its steps read (a bStr-style name, or None), and the steps as (base stat, [bonuses]);
-- refine: the steps as (refine level, [bonuses]).
+- refine: the steps as (refine level, [bonuses]), empty for an accessory, which can't be refined.
 A step's bonuses apply once the character's base stat (without gear or buffs), or the item's refine, reaches it.
+
+PAIRS lists the pair bonuses: (piece, accessory, [bonuses]). The bonuses apply while both are worn. They go in the
+piece's script rather than the accessory's, so wearing the accessory in both slots doesn't count them twice.
 """
 
 MASTERWORKS = [
@@ -88,4 +91,60 @@ MASTERWORKS = [
      [(5, [('bonus bCastrate,-6;', 'Cast time -6%')]),
       (7, [('bonus bMatkRate,6;', 'MATK +6%')]),
       (9, [('bonus bDelayrate,-8;', 'After-cast delay -8%')])]),
+    (67009, 'MW_Forgeheart_Ring', 'Forgeheart Ring', 'accessory', 2601, 4, 0, 100, 60,
+     'Still warm from the forge that named it.',
+     [('bonus bStr,6;', 'STR +6'), ('bonus bBaseAtk,40;', 'ATK +40')],
+     ('bStr', [(50, [('bonus bBaseAtk,20;', 'ATK +20')]),
+               (70, [('bonus bBaseAtk,20;', 'ATK +20')]),
+               (90, [('bonus bAtkRate,4;', 'ATK +4%')])]),
+     []),
+    (67010, 'MW_Galeband_Earring', 'Galeband Earring', 'accessory', 2602, 4, 0, 100, 60,
+     'Light enough to forget, until the wind picks up.',
+     [('bonus bAgi,6;', 'AGI +6'), ('bonus bFlee,15;', 'FLEE +15'), ('bonus bAspdRate,2;', 'ASPD +2%')],
+     ('bAgi', [(50, [('bonus bFlee,10;', 'FLEE +10')]),
+               (70, [('bonus bAspdRate,3;', 'ASPD +3%')]),
+               (90, [('bonus bAspdRate,3;', 'ASPD +3%'), ('bonus bFlee2,2;', 'Perfect Dodge +2')])]),
+     []),
+    (67011, 'MW_Bulwark_Brooch', 'Bulwark Brooch', 'accessory', 2605, 4, 0, 100, 60,
+     'Pinned over the heart, where it does the most good.',
+     [('bonus bVit,6;', 'VIT +6'), ('bonus bMaxHPrate,8;', 'Max HP +8%')],
+     ('bVit', [(50, [('bonus bMaxHPrate,4;', 'Max HP +4%')]),
+               (70, [('bonus bDef,3;', 'DEF +3')]),
+               (90, [('bonus2 bSubRace,RC_All,4;', 'Damage taken from all monsters -4%')])]),
+     []),
+    (67012, 'MW_Scholar_Rosary', "Scholar's Rosary", 'accessory', 2608, 4, 0, 100, 60,
+     'Every bead a formula, worn smooth by counting.',
+     [('bonus bInt,6;', 'INT +6'), ('bonus bMatkRate,4;', 'MATK +4%')],
+     ('bInt', [(50, [('bonus bMaxSP,150;', 'Max SP +150')]),
+               (70, [('bonus bCastrate,-5;', 'Cast time -5%')]),
+               (90, [('bonus bMatkRate,5;', 'MATK +5%')])]),
+     []),
+    (67013, 'MW_Marksman_Glove', "Marksman's Glove", 'accessory', 2604, 4, 0, 100, 60,
+     'Cut away at two fingertips, for a better feel of the string.',
+     [('bonus bDex,6;', 'DEX +6'), ('bonus bHit,20;', 'HIT +20'),
+      ('bonus bLongAtkRate,3;', 'Ranged physical damage +3%')],
+     ('bDex', [(50, [('bonus bHit,15;', 'HIT +15')]),
+               (70, [('bonus bLongAtkRate,4;', 'Ranged physical damage +4%')]),
+               (90, [('bonus bLongAtkRate,5;', 'Ranged physical damage +5%')])]),
+     []),
+    (67014, 'MW_Gambler_Clip', "Gambler's Clip", 'accessory', 2607, 4, 0, 100, 60,
+     'Clipped on for luck. It seems to work.',
+     [('bonus bLuk,6;', 'LUK +6'), ('bonus bCritical,6;', 'Critical +6'),
+      ('bonus bCritAtkRate,10;', 'Critical damage +10%')],
+     ('bLuk', [(50, [('bonus bCritical,4;', 'Critical +4')]),
+               (70, [('bonus bCritAtkRate,10;', 'Critical damage +10%')]),
+               (90, [('bonus bCritAtkRate,12;', 'Critical damage +12%'), ('bonus bFlee2,2;', 'Perfect Dodge +2')])]),
+     []),
+]
+
+PAIRS = [
+    (67000, 67009, [('bonus bShortAtkRate,5;', 'Melee physical damage +5%')]),
+    (67001, 67010, [('bonus bAspdRate,3;', 'ASPD +3%'), ('bonus bFlee2,2;', 'Perfect Dodge +2')]),
+    (67002, 67011, [('bonus bMaxHPrate,5;', 'Max HP +5%')]),
+    (67006, 67011, [('bonus2 bSubEle,Ele_Neutral,4;', 'Damage taken from Neutral attacks -4%')]),
+    (67003, 67012, [('bonus bDelayrate,-4;', 'After-cast delay -4%')]),
+    (67008, 67012, [('bonus bCastrate,-4;', 'Cast time -4%')]),
+    (67004, 67013, [('bonus bLongAtkRate,4;', 'Ranged physical damage +4%')]),
+    (67007, 67013, [('bonus bLongAtkDef,5;', 'Damage taken from ranged attacks -5%')]),
+    (67005, 67014, [('bonus bCritAtkRate,8;', 'Critical damage +8%')]),
 ]

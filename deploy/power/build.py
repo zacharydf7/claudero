@@ -23,6 +23,7 @@ _spec = importlib.util.spec_from_file_location('masterwork_spec', ROOT / 'deploy
 masterwork_spec = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(masterwork_spec)
 MASTERWORKS = masterwork_spec.MASTERWORKS
+PAIRS = masterwork_spec.PAIRS
 NPC = ROOT / 'npc/custom/power.txt'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
 POWER_START = '\t// Power values, written by deploy/power/build.py.\n'
@@ -167,6 +168,12 @@ def step_powers(steps, unknown):
                      for at, bonuses in steps)
 
 
+def pair_powers(piece, unknown):
+    """A Masterwork piece's pair bonuses as "<accessory>, <power>" pairs for a setarray."""
+    return ', '.join('%d, %d' % (accessory, round(script_power(' '.join(s for s, _ in bonuses), unknown)))
+                     for p, accessory, bonuses in PAIRS if p == piece)
+
+
 def options():
     """Two dicts by option id: power per 100 points of the option's value, and a flat power for options with no value
     (weapon element)."""
@@ -208,7 +215,10 @@ def main():
             if requires:
                 steps += ['\t.MwStat[%d] = %s;\n' % (i, requires[0]),
                           '\tsetarray .MwStats%d, %s;\n' % (i, step_powers(requires[1], unknown))]
-            steps.append('\tsetarray .MwRefines%d, %s;\n' % (i, step_powers(refine, unknown)))
+            if refine:
+                steps.append('\tsetarray .MwRefines%d, %s;\n' % (i, step_powers(refine, unknown)))
+            if any(piece == i for piece, _, _ in PAIRS):
+                steps.append('\tsetarray .MwPairs%d, %s;\n' % (i, pair_powers(i, unknown)))
         else:
             p = script_power(item.get('Script'), unknown)
         if kind == 'Card':

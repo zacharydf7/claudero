@@ -116,7 +116,11 @@ and exciting to see.
   flicker as other gear changes) and steps at refine +5, +7 and +9. Refining raises only their DEF and turns on their
   refine steps. A tier with Masterworks drops one in place of a plain base 10% of the time. The Salvager takes them
   only one at a time, for twice the dust. The first family fills the gaps in the plain bases: six Tier 3 boots, one
-  for each stat, and three Tier 4 garments with refine steps only.
+  for each stat, and three Tier 4 garments with refine steps only. Six Tier 4 accessories, one for each stat, fill the
+  Tier 4 accessory gap and pair with those pieces: wearing an accessory with its partner adds a small pair bonus,
+  worth less than one good bonus of the tier so a well-rolled piece can still beat a pair. The VIT, INT and DEX
+  accessories pair with a garment as well as their stat's boots. Accessories can't be refined, so they have no refine
+  steps.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.

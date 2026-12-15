@@ -27060,7 +27060,8 @@ Body:
     EquipLevelMin: 65
 
   # Masterwork bases: gear bases with fixed properties (#96), written by deploy/masterwork/build.py.
-  # Their steps read the base stat (readparam) and the item's own refine (getrefine).
+  # Their steps read the base stat (readparam) and the item's own refine (getrefine), and their pair
+  # bonuses check for the partner accessory (isequipped).
   - Id: 67000
     AegisName: MW_Ironstride_Boots
     Name: Ironstride Boots
@@ -27086,6 +27087,7 @@ Body:
       if (.@refine >= 5) { bonus bStr,2; }
       if (.@refine >= 7) { bonus bMaxHPrate,4; }
       if (.@refine >= 9) { bonus bBaseAtk,20; }
+      if (isequipped(67009)) { bonus bShortAtkRate,5; }
   - Id: 67001
     AegisName: MW_Windstep_Boots
     Name: Windstep Boots
@@ -27111,6 +27113,7 @@ Body:
       if (.@refine >= 5) { bonus bAgi,2; }
       if (.@refine >= 7) { bonus bFlee,10; }
       if (.@refine >= 9) { bonus bAspdRate,3; }
+      if (isequipped(67010)) { bonus bAspdRate,3; bonus bFlee2,2; }
   - Id: 67002
     AegisName: MW_Stonefoot_Boots
     Name: Stonefoot Boots
@@ -27136,6 +27139,7 @@ Body:
       if (.@refine >= 5) { bonus bVit,2; }
       if (.@refine >= 7) { bonus bMaxHPrate,5; }
       if (.@refine >= 9) { bonus2 bSubEle,Ele_Neutral,5; }
+      if (isequipped(67011)) { bonus bMaxHPrate,5; }
   - Id: 67003
     AegisName: MW_Sagewalk_Boots
     Name: Sagewalk Boots
@@ -27161,6 +27165,7 @@ Body:
       if (.@refine >= 5) { bonus bInt,2; }
       if (.@refine >= 7) { bonus bMaxSPrate,5; }
       if (.@refine >= 9) { bonus bDelayrate,-5; }
+      if (isequipped(67012)) { bonus bDelayrate,-4; }
   - Id: 67004
     AegisName: MW_Keeneye_Boots
     Name: Keeneye Boots
@@ -27186,6 +27191,7 @@ Body:
       if (.@refine >= 5) { bonus bDex,2; }
       if (.@refine >= 7) { bonus bHit,10; }
       if (.@refine >= 9) { bonus bLongAtkRate,4; }
+      if (isequipped(67013)) { bonus bLongAtkRate,4; }
   - Id: 67005
     AegisName: MW_Dicewalk_Boots
     Name: Dicewalk Boots
@@ -27211,6 +27217,7 @@ Body:
       if (.@refine >= 5) { bonus bLuk,2; }
       if (.@refine >= 7) { bonus bCritical,4; }
       if (.@refine >= 9) { bonus bCritAtkRate,8; }
+      if (isequipped(67014)) { bonus bCritAtkRate,8; }
   - Id: 67006
     AegisName: MW_Wardweave_Mantle
     Name: Wardweave Mantle
@@ -27232,6 +27239,7 @@ Body:
       if (.@refine >= 5) { bonus2 bSubEle,Ele_Neutral,6; }
       if (.@refine >= 7) { bonus bMaxHPrate,5; }
       if (.@refine >= 9) { bonus2 bSubRace,RC_All,6; }
+      if (isequipped(67011)) { bonus2 bSubEle,Ele_Neutral,4; }
   - Id: 67007
     AegisName: MW_Hawkfeather_Cloak
     Name: Hawkfeather Cloak
@@ -27253,6 +27261,7 @@ Body:
       if (.@refine >= 5) { bonus bHit,15; }
       if (.@refine >= 7) { bonus bLongAtkRate,4; }
       if (.@refine >= 9) { bonus bLongAtkDef,10; }
+      if (isequipped(67013)) { bonus bLongAtkDef,5; }
   - Id: 67008
     AegisName: MW_Spiritweave_Mantle
     Name: Spiritweave Mantle
@@ -27274,6 +27283,130 @@ Body:
       if (.@refine >= 5) { bonus bCastrate,-6; }
       if (.@refine >= 7) { bonus bMatkRate,6; }
       if (.@refine >= 9) { bonus bDelayrate,-8; }
+      if (isequipped(67012)) { bonus bCastrate,-4; }
+  - Id: 67009
+    AegisName: MW_Forgeheart_Ring
+    Name: Forgeheart Ring
+    Type: Armor
+    Buy: 50000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Script: |
+      bonus bStr,6;
+      bonus bBaseAtk,40;
+      .@stat = readparam(bStr);
+      if (.@stat >= 50) { bonus bBaseAtk,20; }
+      if (.@stat >= 70) { bonus bBaseAtk,20; }
+      if (.@stat >= 90) { bonus bAtkRate,4; }
+  - Id: 67010
+    AegisName: MW_Galeband_Earring
+    Name: Galeband Earring
+    Type: Armor
+    Buy: 50000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Script: |
+      bonus bAgi,6;
+      bonus bFlee,15;
+      bonus bAspdRate,2;
+      .@stat = readparam(bAgi);
+      if (.@stat >= 50) { bonus bFlee,10; }
+      if (.@stat >= 70) { bonus bAspdRate,3; }
+      if (.@stat >= 90) { bonus bAspdRate,3; bonus bFlee2,2; }
+  - Id: 67011
+    AegisName: MW_Bulwark_Brooch
+    Name: Bulwark Brooch
+    Type: Armor
+    Buy: 50000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Script: |
+      bonus bVit,6;
+      bonus bMaxHPrate,8;
+      .@stat = readparam(bVit);
+      if (.@stat >= 50) { bonus bMaxHPrate,4; }
+      if (.@stat >= 70) { bonus bDef,3; }
+      if (.@stat >= 90) { bonus2 bSubRace,RC_All,4; }
+  - Id: 67012
+    AegisName: MW_Scholar_Rosary
+    Name: Scholar's Rosary
+    Type: Armor
+    Buy: 50000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Script: |
+      bonus bInt,6;
+      bonus bMatkRate,4;
+      .@stat = readparam(bInt);
+      if (.@stat >= 50) { bonus bMaxSP,150; }
+      if (.@stat >= 70) { bonus bCastrate,-5; }
+      if (.@stat >= 90) { bonus bMatkRate,5; }
+  - Id: 67013
+    AegisName: MW_Marksman_Glove
+    Name: Marksman's Glove
+    Type: Armor
+    Buy: 50000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Script: |
+      bonus bDex,6;
+      bonus bHit,20;
+      bonus bLongAtkRate,3;
+      .@stat = readparam(bDex);
+      if (.@stat >= 50) { bonus bHit,15; }
+      if (.@stat >= 70) { bonus bLongAtkRate,4; }
+      if (.@stat >= 90) { bonus bLongAtkRate,5; }
+  - Id: 67014
+    AegisName: MW_Gambler_Clip
+    Name: Gambler's Clip
+    Type: Armor
+    Buy: 50000
+    Weight: 100
+    Defense: 0
+    Jobs:
+      All: true
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 60
+    Script: |
+      bonus bLuk,6;
+      bonus bCritical,6;
+      bonus bCritAtkRate,10;
+      .@stat = readparam(bLuk);
+      if (.@stat >= 50) { bonus bCritical,4; }
+      if (.@stat >= 70) { bonus bCritAtkRate,10; }
+      if (.@stat >= 90) { bonus bCritAtkRate,12; bonus bFlee2,2; }
   # End of Masterwork bases.
 
   # Fused armor: the Card Fuser's armor recipes (npc/custom/fusion.txt), written by deploy/fusion/build.py.

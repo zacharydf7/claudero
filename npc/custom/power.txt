@@ -2530,6 +2530,12 @@ OnInit:
 	.Item[67006] = 96;
 	.Item[67007] = 78;
 	.Item[67008] = 70;
+	.Item[67009] = 70;
+	.Item[67010] = 64;
+	.Item[67011] = 62;
+	.Item[67012] = 50;
+	.Item[67013] = 62;
+	.Item[67014] = 50;
 	.Scale[61001] = 70;
 	.Scale[61003] = 32;
 	.Scale[61004] = 60;
@@ -4132,24 +4138,45 @@ OnInit:
 	.MwStat[67000] = bStr;
 	setarray .MwStats67000, 50, 20, 70, 20, 90, 25;
 	setarray .MwRefines67000, 5, 10, 7, 16, 9, 20;
+	setarray .MwPairs67000, 67009, 20;
 	.MwStat[67001] = bAgi;
 	setarray .MwStats67001, 50, 15, 70, 18, 90, 36;
 	setarray .MwRefines67001, 5, 10, 7, 15, 9, 18;
+	setarray .MwPairs67001, 67010, 26;
 	.MwStat[67002] = bVit;
 	setarray .MwStats67002, 50, 20, 70, 9, 90, 20;
 	setarray .MwRefines67002, 5, 10, 7, 20, 9, 15;
+	setarray .MwPairs67002, 67011, 20;
 	.MwStat[67003] = bInt;
 	setarray .MwStats67003, 50, 15, 70, 20, 90, 25;
 	setarray .MwRefines67003, 5, 10, 7, 10, 9, 15;
+	setarray .MwPairs67003, 67012, 12;
 	.MwStat[67004] = bDex;
 	setarray .MwStats67004, 50, 10, 70, 16, 90, 32;
 	setarray .MwRefines67004, 5, 10, 7, 10, 9, 16;
+	setarray .MwPairs67004, 67013, 16;
 	.MwStat[67005] = bLuk;
 	setarray .MwStats67005, 50, 8, 70, 16, 90, 28;
 	setarray .MwRefines67005, 5, 6, 7, 8, 9, 16;
+	setarray .MwPairs67005, 67014, 16;
 	setarray .MwRefines67006, 5, 18, 7, 20, 9, 24;
+	setarray .MwPairs67006, 67011, 12;
 	setarray .MwRefines67007, 5, 15, 7, 16, 9, 20;
+	setarray .MwPairs67007, 67013, 10;
 	setarray .MwRefines67008, 5, 24, 7, 30, 9, 24;
+	setarray .MwPairs67008, 67012, 16;
+	.MwStat[67009] = bStr;
+	setarray .MwStats67009, 50, 20, 70, 20, 90, 20;
+	.MwStat[67010] = bAgi;
+	setarray .MwStats67010, 50, 15, 70, 18, 90, 26;
+	.MwStat[67011] = bVit;
+	setarray .MwStats67011, 50, 16, 70, 24, 90, 16;
+	.MwStat[67012] = bInt;
+	setarray .MwStats67012, 50, 15, 70, 20, 90, 25;
+	.MwStat[67013] = bDex;
+	setarray .MwStats67013, 50, 15, 70, 16, 90, 20;
+	.MwStat[67014] = bLuk;
+	setarray .MwStats67014, 50, 8, 70, 20, 90, 32;
 	// End of power values.
 	end;
 
@@ -4261,7 +4288,8 @@ function	script	F_HitWarning	{
 
 // callfunc("F_MwPower", <item>, <refine>): the power of the Masterwork <item>'s steps (#96) that are active: those the
 // attached character's base stat (.MwStat and .MwStats<item>) or the item's <refine> (.MwRefines<item>) reaches. Each
-// array holds pairs of the level a step needs and its power.
+// array holds pairs of the level a step needs and its power. Its pair bonuses (.MwPairs<item>, pairs of an accessory
+// and the bonus's power) count while the character wears that accessory.
 function	script	F_MwPower	{
 	.@stat = getelementofarray(getvariableofnpc(.MwStat, "Power"), getarg(0));
 	if (.@stat)
@@ -4275,12 +4303,17 @@ function	script	F_MwPower	{
 				.@p += getelementofarray(getvariableofnpc(getd(.@name$[.@k] + getarg(0)), "Power"), .@i + 1);
 		}
 	}
+	.@n = getarraysize(getvariableofnpc(getd(".MwPairs" + getarg(0)), "Power"));
+	for (.@i = 0; .@i < .@n; .@i += 2) {
+		if (isequipped(getelementofarray(getvariableofnpc(getd(".MwPairs" + getarg(0)), "Power"), .@i)))
+			.@p += getelementofarray(getvariableofnpc(getd(".MwPairs" + getarg(0)), "Power"), .@i + 1);
+	}
 	return .@p;
 }
 
 // F_GearScores: @power_slot$ gets a line for each slot the attached character wears, with its gear score: the piece's
-// value (OnInit, written by deploy/power/build.py), its refine, its active Masterwork steps, its cards and its rolled
-// bonuses.
+// value (OnInit, written by deploy/power/build.py), its refine, its active Masterwork steps and pair bonuses, its cards
+// and its rolled bonuses.
 function	script	F_GearScores	{
 	deletearray @power_slot$;
 	// F_WornParts (refiner.txt) lists an item worn in several slots once; charms take one slot each.

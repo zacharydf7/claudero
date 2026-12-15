@@ -28,16 +28,19 @@ class MasterworkTests(unittest.TestCase):
         text = (ROOT / 'npc/custom/power.txt').read_text(encoding='utf-8').replace('\r\n', '\n')
         for item_id, *_, requires, refine in masterwork.MASTERWORKS:
             with self.subTest(item_id=item_id):
-                lines = ['\tsetarray .MwRefines%d, %s;\n' % (item_id, power.step_powers(refine, {}))]
+                lines = ['\tsetarray .MwRefines%d, %s;\n' % (item_id, power.step_powers(refine, {}))] if refine else []
+                if any(piece == item_id for piece, _, _ in masterwork.PAIRS):
+                    lines.append('\tsetarray .MwPairs%d, %s;\n' % (item_id, power.pair_powers(item_id, {})))
                 if requires:
                     lines.append('\tsetarray .MwStats%d, %s;\n' % (item_id, power.step_powers(requires[1], {})))
                 for line in lines:
                     self.assertIn(line, text, 'rerun python deploy/power/build.py')
 
     def test_power_should_weigh_every_masterwork_bonus_when_called(self):
-        # Power scores each step on its own, so every bonus in one has to be a plain bonus with a weight.
+        # Power scores each step and pair bonus on its own, so every bonus in one has to be a plain bonus with a weight.
         for item_id, *_, inherent, requires, refine in masterwork.MASTERWORKS:
             steps = [bonuses for _, bonuses in (requires[1] if requires else []) + refine]
+            steps += [bonuses for piece, _, bonuses in masterwork.PAIRS if piece == item_id]
             for script, _ in inherent + [bonus for bonuses in steps for bonus in bonuses]:
                 with self.subTest(item_id=item_id, script=script):
                     statement = script.rstrip(';')

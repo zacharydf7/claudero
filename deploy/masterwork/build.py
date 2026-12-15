@@ -1,5 +1,5 @@
 """Writes the Masterwork bases in spec.py's MASTERWORKS into the server and client:
-- db/import/item_db.yml: the items, between DB_START and DB_END, with their steps in the item script;
+- db/import/item_db.yml: the items, between DB_START and DB_END, with their steps and pair bonuses in the item script;
 - client-patch/SystemEN/itemInfo_C.lua: their client entries, between INFO_START and INFO_END;
 - npc/custom/loot.txt: their IDs in .Masterworks, between NPC_START and NPC_END, which F_LootGear drops in place of a
   plain base of the same tier now and then.
@@ -20,6 +20,8 @@ _spec = importlib.util.spec_from_file_location('masterwork_spec', Path(__file__)
 masterwork_spec = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(masterwork_spec)
 MASTERWORKS = masterwork_spec.MASTERWORKS
+PAIRS = masterwork_spec.PAIRS
+NAMES = {masterwork[0]: masterwork[2] for masterwork in MASTERWORKS}
 
 ITEM_DB = ROOT / 'db/import/item_db.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
@@ -35,6 +37,7 @@ NPC_END = '\t// End of Masterwork bases.\n'
 SLOTS = {
     'shoes': ('Shoes', 'Footgear', 'Masterwork Shoes'),
     'garment': ('Garment', 'Garment', 'Masterwork Garment'),
+    'accessory': ('Both_Accessory', 'Accessory', 'Masterwork Accessory'),
 }
 # Shop price by tier: F_ItemTier (bonuses.txt) reads the tier from it.
 PRICE = {3: 30000, 4: 50000}
@@ -42,32 +45,43 @@ STAT_NAMES = {'bStr': 'STR', 'bAgi': 'AGI', 'bVit': 'VIT', 'bInt': 'INT', 'bDex'
 COLOR = '^1C6EA4'
 
 
-def script_lines(inherent, requires, refine):
-    """The item script: the inherent bonuses, then each step behind its check."""
+def script_lines(item_id, inherent, requires, refine):
+    """The item script: the inherent bonuses, then each step and pair bonus behind its check."""
     lines = [script for script, _ in inherent]
     if requires:
         stat, steps = requires
         lines.append('.@stat = readparam(%s);' % stat)
         lines += ['if (.@stat >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in steps]
-    lines.append('.@refine = getrefine();')
-    lines += ['if (.@refine >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in refine]
+    if refine:
+        lines.append('.@refine = getrefine();')
+        lines += ['if (.@refine >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in refine]
+    lines += ['if (isequipped(%d)) { %s }' % (accessory, ' '.join(s for s, _ in bonuses))
+              for piece, accessory, bonuses in PAIRS if piece == item_id]
     return lines
+
+
+def pair_lines(item_id):
+    """The description's line for each item <item_id> pairs with."""
+    return ['^777777Worn with %s:^000000 %s' % (NAMES[accessory if piece == item_id else piece],
+                                                ', '.join(line for _, line in bonuses))
+            for piece, accessory, bonuses in PAIRS if item_id in (piece, accessory)]
 
 
 def item_db_block():
     out = ['', '  # Masterwork bases: gear bases with fixed properties (#96), written by deploy/masterwork/build.py.',
-           '  # Their steps read the base stat (readparam) and the item\'s own refine (getrefine).']
+           '  # Their steps read the base stat (readparam) and the item\'s own refine (getrefine), and their pair',
+           '  # bonuses check for the partner accessory (isequipped).']
     for (item_id, aegis, name, slot, _, tier, defense, weight, level, _,
          inherent, requires, refine) in MASTERWORKS:
         out += ['  - Id: %d' % item_id, '    AegisName: %s' % aegis, '    Name: %s' % name, '    Type: Armor',
                 '    Buy: %d' % PRICE[tier], '    Weight: %d' % weight, '    Defense: %d' % defense, '    Jobs:',
                 '      All: true', '    Locations:', '      %s: true' % SLOTS[slot][0], '    ArmorLevel: 1',
-                '    EquipLevelMin: %d' % level, '    Refineable: true', '    Script: |']
-        out += ['      ' + line for line in script_lines(inherent, requires, refine)]
+                '    EquipLevelMin: %d' % level] + (['    Refineable: true'] if refine else []) + ['    Script: |']
+        out += ['      ' + line for line in script_lines(item_id, inherent, requires, refine)]
     return '\n'.join(out) + DB_END
 
 
-def description(tier, flavor, inherent, requires, refine, slot, defense, weight, level):
+def description(item_id, tier, flavor, inherent, requires, refine, slot, defense, weight, level):
     lines = ['%sTier %d Masterwork^000000' % (COLOR, tier), flavor]
     lines += ['^C47A00%s^000000' % line for _, line in inherent]
     if requires:
@@ -75,6 +89,7 @@ def description(tier, flavor, inherent, requires, refine, slot, defense, weight,
         lines += ['^777777Base %s %d:^000000 %s' % (STAT_NAMES[stat], at, ', '.join(l for _, l in bonuses))
                   for at, bonuses in steps]
     lines += ['^777777Refine +%d:^000000 %s' % (at, ', '.join(l for _, l in bonuses)) for at, bonuses in refine]
+    lines += pair_lines(item_id)
     lines += ['Class:^6666CC %s^000000' % SLOTS[slot][1], 'Defense:^0000FF %d^000000' % defense,
               'Weight:^009900 %d^000000' % (weight // 10), 'Level Requirement:^009900 %d^000000' % level,
               'Jobs:^6666CC All^000000']
@@ -96,7 +111,7 @@ def item_info_block(official):
                 '\t\tidentifiedDisplayName = "%s",\r\n' % name,
                 '\t\tidentifiedResourceName = %s,\r\n' % resource,
                 '\t\tidentifiedDescriptionName = { %s },\r\n'
-                % description(tier, flavor, inherent, requires, refine, slot, defense, weight, level),
+                % description(item_id, tier, flavor, inherent, requires, refine, slot, defense, weight, level),
                 '\t\tslotCount = 0,\r\n',
                 '\t\tClassNum = 0,\r\n',
                 '\t\tcostume = false\r\n',
@@ -120,6 +135,10 @@ def main():
     ids = [masterwork[0] for masterwork in MASTERWORKS]
     assert len(ids) == len(set(ids)), 'an ID is in MASTERWORKS twice'
     assert all(67000 <= i < 68000 for i in ids), 'Masterwork IDs are 67000-67999'
+    slots = {masterwork[0]: masterwork[3] for masterwork in MASTERWORKS}
+    for piece, accessory, _ in PAIRS:
+        assert slots[piece] != 'accessory' and slots[accessory] == 'accessory', \
+            'a pair is a piece and an accessory: %d, %d' % (piece, accessory)
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
 
     text = ITEM_DB.read_text(encoding='utf-8')
