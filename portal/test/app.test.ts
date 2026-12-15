@@ -744,6 +744,32 @@ test("crafting_ShouldCountTheAccountsMaterialsAndHeldCatalystsOnly_WhenSignedIn"
   assert.match(body, /Knife<\/a><\/td>\s*<td>1<\/td>\s*<td>1 in Suyin's cart<\/td>/);
 });
 
+test("crafting_ShouldAskToSignInForTheArsenal_WhenSignedOut", async () => {
+  const { get } = setup();
+  assert.match(await (await get("/crafting")).text(), /to see\s+each of your characters' gear/);
+});
+
+test("crafting_ShouldShowTheChosenCharactersWornGearAndNextSteps_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
+    accountId: 2000000, online: false }];
+  // A +4 Knife with one bonus, and a costume, which the Artisan leaves out.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 4, options: [[1, 100]] },
+    { ...STACK, equip: 0x400 }]);
+  const body = await (await get("/crafting?pool=2&tier=3", await signIn())).text();
+  assert.match(body, /<a href="\/crafting\?char=150001&amp;pool=2&amp;tier=3#arsenal">Kestrel<\/a>/);
+  assert.match(body, /<input type="hidden" name="char" value="150000">/);
+  assert.match(body,
+    /<p class="muted">Weapon<\/p>\s*<h3><span class="db-icon"><\/span> \+4 <a href="\/database\/items\/1201">/);
+  assert.match(body, /Tier 1 · Magic · 0 of 3 card slots filled/);
+  // Max HP's tier 1 drop range is 150 to 300, so shards reach 375.
+  assert.match(body, /<li>MaxHP \+100 <span class="muted">\(shards: up to 375\)<\/span><\/li>/);
+  assert.match(body, /<li>Refining to \+5: 75% chance, with a /);
+  assert.doesNotMatch(body, /Costume/);
+  assert.match(await (await get("/crafting?char=150001", await signIn())).text(),
+    /Kestrel isn't wearing anything the Artisan works on\./);
+});
+
 test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
   const { get, signIn, store } = setup();
   // Every building at level 20: ten +1% levels each, so +50%.

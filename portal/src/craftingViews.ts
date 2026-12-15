@@ -1,18 +1,28 @@
 import { html, raw } from "hono/html";
-import { optionText } from "./accountViews.ts";
+import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftedRange, dropRange, materialIds, POOLS, poolShares, type AffixFamily, type CraftingData,
+  craftedRange, dropRange, materialIds, POOLS, poolShares, reviewGear, type AffixFamily, type CraftingData,
+  type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
-import type { ItemHolding } from "./store.ts";
+import { JOURNAL_STYLE } from "./journalViews.ts";
+import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
 import { count } from "./views.ts";
 
 const STYLE = `
   .picker { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     align-items: end; margin-bottom: 1rem; }
   .picker label { margin: 0 0 .25rem; }
+  .arsenal { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .arsenal section { border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; }
+  .arsenal h3 { margin: 0; font-size: 1rem; }
+  .arsenal p { margin: 0; }
+  .arsenal ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
 `;
+
+// Ammunition and costumes (rAthena's EQP_ bits), which the Artisan's menu leaves out.
+const NOT_CRAFTED = 0x8000 | 0x400 | 0x800 | 0x1000 | 0x2000;
 
 /** The gear, tier and catalyst the bonus table shows: an item ID, "offering" for the offering of zeny, or null. */
 export interface CraftingPick {
@@ -56,8 +66,9 @@ const rangeCell = (family: AffixFamily, tier: number, range: [number, number]) =
 const changed = (share: number, withCatalyst: number) => html`<td class="${withCatalyst > share ? "up"
   : withCatalyst < share ? "down" : ""}">${percent(withCatalyst)}</td>`;
 
-/** The bonuses a kind of gear rolls at a tier, with a catalyst's effect on the odds when one is picked. */
-function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick) {
+/** The bonuses a kind of gear rolls at a tier, with a catalyst's effect on the odds when one is picked. The form keeps
+ * the Arsenal's character, `charId`. */
+function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charId: number | null) {
   const group = pick.catalyst === "offering" ? data.offering.options
     : data.catalysts.find(([id]) => id === pick.catalyst)?.[1] ?? [];
   const { families, options } = poolShares(data, pick.pool, group);
@@ -70,6 +81,7 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick) {
       from its shop price and sets the ranges. Monsters' drops roll in the drop range; shards roll from its middle to a
       quarter past its top. Later bonuses roll the same way among the ones the item doesn't have yet.</p>
     <form class="picker" method="get" action="/crafting#bonuses">
+      ${charId === null ? "" : html`<input type="hidden" name="char" value="${charId}">`}
       <div><label for="pool">Gear</label><select id="pool" name="pool">${POOLS.map((name, pool) =>
         option(pool, name, pool === pick.pool))}</select></div>
       <div><label for="tier">Tier</label><select id="tier" name="tier">${[1, 2, 3, 4].map((tier) =>
@@ -102,6 +114,91 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick) {
       </tr>`)}</tbody></table></div>`;
 }
 
+/** The chosen character's arsenal: the account's characters to pick from (`characters`) and what `character` wears. */
+export interface ArsenalView {
+  characters: AccountCharacter[];
+  character: AccountCharacter | null;
+  inventory: ItemStack[];
+}
+
+const pickQuery = (pick: CraftingPick) =>
+  `pool=${pick.pool}&tier=${pick.tier}${pick.catalyst === null ? "" : `&catalyst=${pick.catalyst}`}`;
+
+/** The refine level's chance as the Refiner rolls it, with the Guild Hall's bonus. */
+const refineOdds = (data: CraftingData, level: number, hallBonus: number) =>
+  level <= data.refine.safe ? "Always" : `${Math.min(100, data.refine.chance[level] + hallBonus)}%`;
+
+/** What the Artisan can do next for a worn item, in the shard menu's order. */
+export function nextSteps(data: CraftingData, db: Database, stack: ItemStack, review: GearReview, hallBonus: number) {
+  const name = (id: number) => db.item.get(id)?.name ?? `item ${id}`;
+  // The Artificer's shards, in its menu's order: Awakening, Growth, Ascension, Turmoil, Radiant, Corruption, Socket.
+  const shard = (index: number) => name(data.materials.shards[index]);
+  const steps: string[] = [];
+  const held = review.bonuses.length;
+  if (review.corruption) steps.push("It's corrupted, so no shard or Essence will change it again.");
+  else if (review.fixed) {
+    steps.push(`Its power is set, so most shards won't take to it: a ${shard(5)} still works${review.unique
+      ? `, and a ${shard(4)} rerolls its bonuses within their ranges` : ""}.`);
+  } else if (held === 0) steps.push(`${shard(0)}: adds its first bonus.`);
+  else if (held === 1) steps.push(`${shard(1)}: adds a second bonus.`);
+  else if (held < 4) steps.push(`${shard(2)}: adds a ${held === 2 ? "third" : "fourth"} bonus.`);
+  else {
+    steps.push(`It has all 4 bonuses: a ${shard(3)} swaps one for a new one, and a ${shard(4)} rerolls every value.`);
+  }
+  if (!review.corruption && review.canSocket) steps.push(`A ${shard(6)} opens another card slot.`);
+  if (db.item.get(stack.itemId)?.refineable && stack.refine < data.refine.chance.length - 1) {
+    const level = stack.refine + 1;
+    const odds = refineOdds(data, level, hallBonus);
+    const stone = name(data.materials.stones[data.refine.stoneTier[level]]);
+    steps.push(`Refining to +${level}: ${odds === "Always" ? "always works" : `${odds} chance`}, with a ${stone} and `
+      + `${count(data.refine.fee * level * level)} zeny.`);
+  }
+  return steps;
+}
+
+/** A worn item's card: its tier, rarity, card slots, bonuses (each with the best shards give) and next steps. */
+function gearCard(data: CraftingData, db: Database, stack: ItemStack, hallBonus: number) {
+  const item = db.item.get(stack.itemId);
+  const review = reviewGear(data, db, stack);
+  const held = review.bonuses.length;
+  const about = [review.fixed ? "Set power" : `Tier ${review.tier}`,
+    review.fixed ? null : held === 0 ? "Normal" : held <= 2 ? "Magic" : "Rare",
+    item?.slots ? `${slotCards(stack).length} of ${item.slots} card slots filled` : null].filter(Boolean).join(" · ");
+  return html`<section>
+    <p class="muted">${slotName(stack.equip)}</p>
+    <h3>${item ? itemIcon(item) : ""} ${stack.refine ? `+${stack.refine} ` : ""}${item ? itemLink(item)
+      : `Item ${stack.itemId}`}</h3>
+    <p class="muted">${about}</p>
+    ${held || review.corruption ? html`<ul>${review.bonuses.map(({ option, value, best }) => html`<li>${optionText(db,
+      option, value)}${best === null ? "" : html` <span class="muted">(shards: up to ${count(best)})</span>`}</li>`)}
+      ${review.corruption ? html`<li class="down">${optionText(db, ...review.corruption)}</li>` : ""}</ul>` : ""}
+    <ul>${nextSteps(data, db, stack, review, hallBonus).map((step) => html`<li>${step}</li>`)}</ul>
+  </section>`;
+}
+
+/** The chosen character's worn gear, each piece with what the Artisan can do next; a sign-in prompt for a visitor. */
+function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsenal: ArsenalView | null,
+  hallBonus: number) {
+  if (!arsenal) {
+    return html`<div class="card" id="arsenal"><h2>Arsenal</h2><p class="muted"><a href="/login">Sign in</a> to see
+      each of your characters' gear and what the Artisan can do for it next.</p></div>`;
+  }
+  const { characters, character, inventory } = arsenal;
+  const worn = inventory.filter((stack) => stack.equip & ~NOT_CRAFTED)
+    .sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
+  return html`<div class="card" id="arsenal"><h2>Arsenal</h2>
+    ${characters.length ? html`<nav class="journal-filters" aria-label="Character">${characters.map((ch) =>
+      html`<a href="${`/crafting?char=${ch.charId}&${pickQuery(pick)}#arsenal`}"${ch.charId === character?.charId
+        ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
+      : html`<p class="muted">Make a character in the game to see its gear here.</p>`}
+    ${character ? worn.length
+      ? html`<p class="muted">What ${character.name} wears, as the game last saved it. Next to each bonus, "shards: up
+          to" is the best value a shard can roll for it at the item's tier.</p>
+        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, hallBonus))}</div>`
+      : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
+  </div>`;
+}
+
 /** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stone and fee. */
 function refiningCard(data: CraftingData, db: Database, hallBonus: number | null) {
   const { chance, stoneTier, fee, safe } = data.refine;
@@ -112,25 +209,27 @@ function refiningCard(data: CraftingData, db: Database, hallBonus: number | null
         : hallBonus ? `Your Guild Hall adds ${hallBonus}% to each chance, as shown.` : ""} On a unique or mythic, each
       level also adds a tenth of every bonus.</p>
     <table class="data"><thead><tr><th>Level</th><th>Chance</th><th>Tempering Stone</th><th>Fee</th></tr></thead>
-      <tbody>${chance.slice(1).map((base, i) => {
+      <tbody>${chance.slice(1).map((_, i) => {
         const level = i + 1;
         const stone = db.item.get(data.materials.stones[stoneTier[level]]);
-        const odds = level <= safe ? "Always" : `${Math.min(100, base + (hallBonus ?? 0))}%`;
+        const odds = refineOdds(data, level, hallBonus ?? 0);
         return html`<tr><td>+${level}</td><td>${odds}</td>
           <td>${stone ? itemLink(stone) : ""}</td><td>${count(fee * level * level)} zeny</td></tr>`;
       })}</tbody></table></div>`;
 }
 
 /**
- * The crafting hub: the account's materials (`holdings`, null for a visitor), the bonuses the picked gear rolls, and
- * the refining odds with the account's Guild Hall refine bonus (`hallBonus`, null for a visitor).
+ * The crafting hub: the account's materials (`holdings`), a character's arsenal (`arsenal`), the bonuses the picked
+ * gear rolls, and the refining odds with the account's Guild Hall refine bonus (`hallBonus`); the account's parts are
+ * null for a visitor.
  */
 export function craftingPage(data: CraftingData, db: Database, pick: CraftingPick, holdings: ItemHolding[] | null,
-  hallBonus: number | null) {
-  return html`<style>${raw(STYLE)}</style>
+  arsenal: ArsenalView | null, hallBonus: number | null) {
+  return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
     ${materialsCard(data, db, holdings)}
-    ${bonusesCard(data, db, pick)}
+    ${arsenalCard(data, db, pick, arsenal, hallBonus ?? 0)}
+    ${bonusesCard(data, db, pick, arsenal?.character?.charId ?? null)}
     ${refiningCard(data, db, hallBonus)}`;
 }

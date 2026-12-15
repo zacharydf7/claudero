@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import type { Database } from "./database.ts";
+import type { ItemStack } from "./store.ts";
 
 /** A family of bonuses as bonuses.txt adds it. */
 export interface AffixFamily {
@@ -27,10 +29,52 @@ export interface CraftingData {
   /** By target level 0 to 10: the chance and the Tempering Stone (an index into materials.stones). Each try costs
    * `fee` times the square of the target level; up to `safe` it always works. */
   refine: { chance: number[]; stoneTier: number[]; fee: number; safe: number };
+  /** The [first, last] item IDs whose power is set (uniques, set items, fused items, mythics and Waystones). */
+  fixedPower: [number, number][];
+  /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
+  corruptions: [number, number];
+  /** The [first, last] IDs of the uniques, whose bonuses a Radiant Shard rerolls within their ranges. */
+  uniques: [number, number];
+  /** The items a Socket Shard gives another card slot. */
+  socketable: number[];
+  /** [copy, original] for each item copied from another, such as a unique with more card slots. */
+  originals: [number, number][];
 }
 
 export function loadCrafting(): CraftingData {
   return JSON.parse(readFileSync(new URL("./crafting.json", import.meta.url), "utf8"));
+}
+
+/** A worn item as the Artisan sees it. */
+export interface GearReview {
+  /** Its power is set (F_FixedPower), so most shards won't take to it. */
+  fixed: boolean;
+  /** It's a unique, or a copy of one. */
+  unique: boolean;
+  /** The item's tier from its original's shop price; null when its power is set. */
+  tier: number | null;
+  /** Its bonuses, each with the best value shards give at its tier (null when that isn't known or it has none). */
+  bonuses: { option: number; value: number; best: number | null }[];
+  /** The corruption's [option, value], when it has one. */
+  corruption: [number, number] | null;
+  canSocket: boolean;
+}
+
+const within = (id: number, [first, last]: [number, number]) => id >= first && id <= last;
+
+/** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt). */
+export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): GearReview {
+  const original = data.originals.find(([copy]) => copy === stack.itemId)?.[1] ?? stack.itemId;
+  const fixed = data.fixedPower.some((range) => within(original, range));
+  const tier = fixed ? null : 1 + data.tierPrices.filter((price) => (db.item.get(original)?.buy ?? 0) >= price).length;
+  const corruption = stack.options.find(([option]) => within(option, data.corruptions)) ?? null;
+  const bonuses = stack.options.filter(([option]) => !within(option, data.corruptions)).map(([option, value]) => {
+    const family = data.families.find((f) => f.options.includes(option));
+    const best = tier && family && dropRange(family, tier)[1] ? craftedRange(family, tier)[1] : null;
+    return { option, value, best };
+  });
+  return { fixed, unique: within(original, data.uniques), tier, bonuses, corruption,
+    canSocket: data.socketable.includes(stack.itemId) };
 }
 
 /** The pools bonuses roll from, by F_AffixPool's numbers. */

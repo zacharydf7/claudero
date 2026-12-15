@@ -1,10 +1,15 @@
 """Writes portal/src/crafting.json for the portal's Crafting page (#117): the materials the Artisan, the Refiner and
 their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
-offering of zeny and the refining table. It reads:
+offering of zeny, the refining table, the items whose power is set, the corruptions, the items a Socket Shard takes
+and the original of each copied item. It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier) and F_ItemTier's shop prices;
-- npc/custom/crafting.txt: the Artificer's shards and offering, the Salvager's Shard Dust and the Essences;
-- npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal.
+- npc/custom/crafting.txt: the Artificer's shards and offering, the Salvager's Shard Dust, the Essences, the item
+  ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with
+  F_RollUnique;
+- npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
+- npc/custom/sockets.txt: the items the Socket Shard gives another slot;
+- the item databases (deploy/hunt/build.py's item_table): each copy's Original, as the game's originalitem() follows it.
 A catalyst's group is built in a loop in crafting.txt's OnInit, which catalyst_groups() follows: it stops with an
 error when the loop changes.
 
@@ -42,6 +47,8 @@ def _module(name, path):
 # The items builder, for its setarray reader and its NPC splitter
 items_build = _module('items_build', 'deploy/items/build.py')
 array, bodies = items_build.array, items_build.bodies
+# The hunt planner's builder, for its item table
+hunt_build = _module('hunt_build', 'deploy/hunt/build.py')
 
 
 def numbers(text):
@@ -98,8 +105,30 @@ def catalyst_groups():
     return groups
 
 
+def id_ranges(body, function):
+    """The [low, high] ID ranges (inclusive) a function's `getarg(0) >= <low> && getarg(0) < <end>` tests accept."""
+    code = re.search(r'function\tscript\t%s\t\{(.*?)\n\}' % function, body, re.S)[1]
+    return [[int(low), int(end) - (op == '<')]
+            for low, op, end in re.findall(r'getarg\(0\) >= (\d+) && getarg\(0\) (<=?) (\d+)', code)]
+
+
+def originals():
+    """[copy, original] for each item made as a copy of another (its Original), following copies of copies."""
+    items, by_aegis = hunt_build.item_table()
+    found = []
+    for item_id, item in sorted(items.items()):
+        original = item_id
+        while items[original].get('Original'):
+            original = by_aegis[items[original]['Original']]
+        if original != item_id:
+            found.append([item_id, original])
+    return found
+
+
 def render():
     crafting = bodies('crafting.txt')
+    script = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
+    sockets = bodies('sockets.txt')['Sockets']
     refiner = bodies('refiner.txt')['Refiner#camp']
     salvager, essences = crafting['Salvager#camp'], crafting['Essences#camp']
     artificer = crafting['Artificer#camp']
@@ -116,6 +145,12 @@ def render():
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
+        'fixedPower': id_ranges(script, 'F_FixedPower'),
+        'corruptions': id_ranges(script, 'F_IsCorrupted')[0],
+        'uniques': [int(n) - i for i, n in enumerate(
+            re.search(r'if \(\.@item >= (\d+) && \.@item < (\d+)\)\s*callfunc "F_RollUnique"', script).groups())],
+        'socketable': array(sockets, 'From'),
+        'originals': originals(),
     }
     return json.dumps(data, separators=(',', ':')) + '\n'
 

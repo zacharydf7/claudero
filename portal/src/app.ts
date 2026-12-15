@@ -267,7 +267,7 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // The bonus table's gear, tier and catalyst come from the query, each falling back to the first. Signed in, the page
-  // also counts the account's materials and its Guild Hall's refine bonus.
+  // also counts the account's materials and its Guild Hall's refine bonus, and shows a character's gear (?char=).
   app.get("/crafting", async (c) => {
     const account = c.get("account");
     const pool = wholeNumber(c.req.query("pool")) ?? 0;
@@ -276,12 +276,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     const catalyst = asked === "offering" ? "offering" as const
       : crafting.catalysts.find(([id]) => String(id) === asked)?.[0] ?? null;
     const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 4 ? tier : 1, catalyst };
-    const [holdings, record] = account
-      ? await Promise.all([store.itemHoldings(account.accountId, materialIds(crafting)),
-        store.accountHall(account.accountId)])
-      : [null, null];
-    return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      record ? hallBonus(hall, record.levels, hall.refineBonus) : null));
+    if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null));
+    const [holdings, record, characters] = await Promise.all([
+      store.itemHoldings(account.accountId, materialIds(crafting)), store.accountHall(account.accountId),
+      store.accountCharacters(account.accountId)]);
+    const character = chosenCharacter(c, characters);
+    const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
+    return page(c, "Crafting", craftingPage(crafting, database, pick, holdings, { characters, character, inventory },
+      hallBonus(hall, record.levels, hall.refineBonus)));
   });
 
   // Everything below requires a signed-in account.

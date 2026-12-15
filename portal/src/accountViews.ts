@@ -87,7 +87,7 @@ export function slotName(equip: number) {
   return names.join(" and ") || "Equipped";
 }
 
-const slotOrder = (equip: number) => SLOTS.findIndex(([bit]) => equip & bit);
+export const slotOrder = (equip: number) => SLOTS.findIndex(([bit]) => equip & bit);
 
 /** An item's icon cell. */
 function stackIcon(database: Database, stack: ItemStack) {

@@ -31,6 +31,15 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['refine']['chance'][5], 75)
         self.assertEqual(self.DATA['materials']['seal'], 60056)
 
+    def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):
+        self.assertEqual(self.DATA['fixedPower'], [[61000, 63999], [66000, 66999], [60209, 60213]])
+        self.assertEqual(self.DATA['corruptions'], [245, 256])
+        self.assertEqual(self.DATA['uniques'], [61000, 61999])
+        self.assertEqual(self.DATA['socketable'][0], 2201)
+        # A unique's 2-slot copy (Stepless Sandals) and its copy made from the old 1-slot copy both lead to the unique.
+        self.assertIn([610011, 61001], self.DATA['originals'])
+        self.assertIn([680012, 61001], self.DATA['originals'])
+
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(crafting.OUT.read_text(encoding='utf-8'), crafting.render(),
                          'portal/src/crafting.json is stale: run python deploy/crafting/build.py')
