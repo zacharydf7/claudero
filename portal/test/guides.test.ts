@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { loadActs } from "../src/acts.ts";
 import { loadAdventures } from "../src/adventures.ts";
-import { LEGACY_LAST, legacyNeed, loadBonuses } from "../src/bonuses.ts";
+import { LEGACY_LAST, legacyNeed, loadBonuses, trainingBonuses } from "../src/bonuses.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
@@ -27,8 +28,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "camp", "loot", "stars", "crafting", "album", "legacy", "mastery", "armory", "paragon",
-      "guild-hall", "expeditions", "ventures", "waystones", "rifts", "christmas"]);
+    ["getting-started", "camp", "loot", "stars", "crafting", "album", "legacy", "mastery", "lasting", "armory",
+      "paragon", "guild-hall", "expeditions", "ventures", "waystones", "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -148,6 +149,27 @@ test("masteryGuide_ShouldListEveryClassAsTheGameDoes_WhenGivenItsMasteryData", (
     assert.ok(text.includes(`**${names[line]}:** ${bonus} at each of ranks 1 and 2. Rank 3: ${perks[line]}.`),
       names[line]);
   }
+});
+
+test("lastingGuide_ShouldMatchTheGamesBonuses_WhenGivenItsTrainingQuestAndHonorData", () => {
+  const data = loadBonuses();
+  const { training, boons, honors } = data;
+  const text = readFileSync(new URL("../src/guides/lasting.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  training.forEach(({ name }, i) => {
+    const gains = trainingBonuses(data, 1, i + 1);
+    const line = `**${name}:** ${gains.slice(0, -2).join(", ")} and ${gains.at(-2)}, and ${gains.at(-1)}.`;
+    assert.ok(text.includes(line), name);
+  });
+  const quests = loadActs().acts.flatMap(({ act, quests }) => quests.map((quest) => ({ ...quest, act })));
+  for (const { quest, title, reward } of boons) {
+    const { giver, act } = quests.find((q) => q.id === quest)!;
+    const entry = text.split(`**${title}** (`)[1]?.split(" - ")[0] ?? "";
+    assert.ok(entry.startsWith(`the ${giver} `) && entry.includes(`, Act ${act}): ${reward}.`), title);
+  }
+  for (const { name, bonus, how } of honors) assert.ok(text.includes(`**${name}:** ${bonus}. ${how}.`), name);
+  const entries = (heading: string) => text.split(`## ${heading} `)[1].split(" ## ")[0].match(/- \*\*/g)?.length;
+  assert.deepEqual([entries("Full training"), entries("Side quests"), entries("Honors")],
+    [training.length, boons.length, honors.length]);
 });
 
 test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
