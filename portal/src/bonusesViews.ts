@@ -1,4 +1,5 @@
 import { html, raw } from "hono/html";
+import { albumBonuses, SIZES } from "./album.ts";
 import {
   bonusText, bonusTotals, boonRewards, collectionBonuses, hallBonuses, LEGACY_LAST, legacyBonuses, legacyNeed,
   legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed, trainingBonuses,
@@ -15,6 +16,7 @@ const STYLE = `
   .bonus-grid .card { margin: 0; }
   .bonus-grid ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
   .bonus-grid li.left { color: var(--muted); }
+  .bonus-grid .wide { grid-column: 1 / -1; }
 `;
 
 /** What the Bonuses page shows: the account's lasting progress, and the picked character's own. */
@@ -40,6 +42,10 @@ export interface BonusesView {
   /** The picked character's full training: JobTrained (a bit for each first class left at job level 50) and
    * JobTrainedCls (that class). */
   training: { trained: number; cls: number };
+  /** The cards in the account's album, and each one's album rank. */
+  album: { held: Set<number>; rank: (card: number) => number };
+  /** Whether it's December, when the Christmas set's bonuses double. */
+  december: boolean;
 }
 
 /** The sources the totals add up: the account's systems, then the character's own, named for the character. */
@@ -50,6 +56,7 @@ function sources(data: BonusData, paragon: ParagonData, hall: HallData, view: Bo
     { name: "Guild Hall", texts: hallBonuses(hall, view.hall.levels, view.trophies) },
     { name: "Collections", texts: collectionBonuses(view.collections) },
     { name: "Marksman (ranged weapons)", texts: marksmanBonuses(marksmanRank(data, view.marksmanXp)) },
+    { name: "Card album", texts: albumBonuses(data.album, view.album.held, view.album.rank, view.december).texts },
   ];
   if (view.character) {
     found.push({ name: `${view.character.name}'s quests`, texts: boonRewards(data, view.quests) });
@@ -225,6 +232,51 @@ function trainingCard(data: BonusData, view: BonusesView) {
   </section>`;
 }
 
+/** The card album: each act's sets, the Christmas set, the bonuses of every card and each card's own. */
+function albumCard(data: BonusData, view: BonusesView) {
+  const album = data.album;
+  const { held, rank } = view.album;
+  const { stages, elements, sizes, mvps, christmas, own } = albumBonuses(album, held, rank, view.december);
+  const has = (cards: number[]) => cards.filter((card) => held.has(card)).length;
+  const full = (s: number) => stages[s] >= 4;
+  const xmas = album.sets[0];
+  return html`<section class="card wide"><h3>Card album</h3>
+    <div><strong>${count(held.size)} card${held.size === 1 ? "" : "s"}</strong> in your album, for the whole
+      account</div>
+    <p class="muted">The Album Keeper in each camp binds monster cards into your album for good. An act's set
+      gives its bonus once all its regular cards are in, and half again with its boss cards; an act gives its own once
+      every one of its sets is full. The Christmas set's bonuses build up as its cards come in.</p>
+    <ul>${album.acts.map((act, a) => {
+      const sets = album.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act === a + 1);
+      const done = sets.filter(({ s }) => full(s)).length;
+      return html`<li${done === sets.length ? "" : raw(' class="left"')}><strong>${act.name}</strong>, ${done} of
+        ${sets.length} sets full: ${act.bonuses.join(", ")} and the title ${act.title}
+        <details><summary>Its sets</summary><ul>${sets.map(({ set, s }) => html`<li${full(s) ? ""
+          : raw(' class="left"')}><strong>${set.name}</strong>, ${has(set.regular)} of ${set.regular.length}
+          cards${set.bosses.length ? `, ${has(set.bosses)} of ${set.bosses.length} boss card${set.bosses.length === 1
+            ? "" : "s"}` : ""}: ${set.full}${set.complete ? ` (${set.complete} with the boss cards)` : ""}</li>`)}
+        </ul></details></li>`;
+    })}
+      <li${christmas.length ? "" : raw(' class="left"')}><strong>${xmas.name}</strong>, ${has(xmas.regular)} of
+        ${xmas.regular.length} cards, ${has(xmas.bosses)} of ${xmas.bosses.length} boss cards: ${christmas.length
+          ? `${christmas.join(", ")}${view.december ? ", the amounts doubled in December" : ""}` : "nothing yet"}</li>
+      <li><strong>Elements</strong>, +${album.elementBonus}% damage against each element you have a card of:
+        ${elements.length ? elements.join(", ") : "none yet"}</li>
+      <li><strong>Sizes</strong>, +${album.sizeBonus}% damage against monsters of a size once ${album.sizeCards} of
+        its cards are in: ${SIZES.map((size, z) => `${sizes[z]} ${size}`).join(", ")}</li>
+      <li><strong>MVP cards</strong>, ${mvps}: All stats +${Math.floor(mvps / album.mvpCards)}, +1 for every
+        ${album.mvpCards}</li>
+      <li><strong>Card count</strong>, ${count(held.size)}: EXP and Item Find +${Math.floor(held.size / album.step)}%,
+        +1% for every ${album.step} cards</li>
+    </ul>
+    <details><summary>Each card's own bonus, added up (${own.length})</summary>
+      ${own.length ? html`<ul>${own.map((text) => html`<li>${text}</li>`)}</ul>` : html`<p class="muted">None
+        yet.</p>`}
+      <p class="muted">Spare copies rank a card up to 3, raising its bonus. EXP and Item Find from cards stop at
+        +${album.cap}% each.</p></details>
+  </section>`;
+}
+
 /** The Bonuses page: a character picker, the totals and a card for each system. */
 export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallData, view: BonusesView) {
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
@@ -240,5 +292,5 @@ export function bonusesPage(data: BonusData, paragon: ParagonData, hall: HallDat
     <div class="bonus-grid">${legacyCard(data, view.legacy)}${masteryCard(data, view.mastery)}
       ${honorsCard(data, view)}${paragonCard(paragon, view)}${hallCard(hall, view.hall, view.trophies)}
       ${collectionsCard(data, view.collections)}${marksmanCard(data, view.marksmanXp)}${questsCard(data, view)}
-      ${trainingCard(data, view)}</div>`;
+      ${trainingCard(data, view)}${albumCard(data, view)}</div>`;
 }

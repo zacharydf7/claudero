@@ -5,6 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
+import { albumCards, cardRank } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import {
@@ -15,7 +16,7 @@ import { corruptConfirmPage, craftingPage, pullConfirmPage, refineConfirmPage, s
   "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
-import { runningEvents, type EventsData } from "./events.ts";
+import { CALENDAR, eventState, runningEvents, type EventsData } from "./events.ts";
 import { eventsPage } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database, type DbMonster } from "./database.ts";
@@ -357,7 +358,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const [characters, atParagon, record, numbers, bestiary, ventures] = await Promise.all([
       store.accountCharacters(accountId), store.accountParagon(accountId), store.accountHall(accountId),
       store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#Mastery", "#Honor", "#CollUN", "#CollSN",
-        "#CollCN", "#CollSets", "#MarkXP"]),
+        "#CollCN", "#CollSets", "#MarkXP", "#AlbC", "#AlbSpare"]),
       store.accountJournal(accountId), store.accountVentures(accountId)]);
     const character = chosenCharacter(c, characters);
     const [quests, own] = await Promise.all([
@@ -373,7 +374,10 @@ export function createApp(options: AppOptions): Hono<Env> {
       collections: { uniques: first("#CollUN"), setItems: first("#CollSN"), cards: first("#CollCN"),
         sets: first("#CollSets") },
       marksmanXp: first("#MarkXP"), quests: new Set(quests.filter((q) => q.state === 2).map((q) => q.questId)),
-      training: { trained: own.get("JobTrained") ?? 0, cls: own.get("JobTrainedCls") ?? 0 } }));
+      training: { trained: own.get("JobTrained") ?? 0, cls: own.get("JobTrainedCls") ?? 0 },
+      album: { held: albumCards(bonuses.album, numbers.get("#AlbC") ?? [], events.cardRanges),
+        rank: (card) => cardRank(bonuses.album, numbers.get("#AlbSpare") ?? [], events.cardRanges, card) },
+      december: eventState(CALENDAR.christmas.month, now()).running }));
   });
 
   // One character's card, for the page's script.

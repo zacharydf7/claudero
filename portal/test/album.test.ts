@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  albumBonuses, albumCards, cardRank, christmasBonuses, ownBonuses, setStage, type AlbumData,
+} from "../src/album.ts";
+
+// A Christmas set, an act of two sets (one with a boss card) and four kinds of card bonus.
+const ALBUM: AlbumData = {
+  sets: [
+    { act: 0, name: "Christmas", title: "Santa's Helper", regular: [1, 2, 3, 4], bosses: [5] },
+    { act: 1, name: "Road", title: "Roadwarden", regular: [11, 12, 13, 14], bosses: [15],
+      full: "+4% damage against Insects", complete: "+6% damage against Insects" },
+    { act: 1, name: "Den", title: "Broodbane", regular: [21, 22], bosses: [], full: "+20% resistance to Poison" },
+  ],
+  acts: [{ name: "Greenwood", title: "Warden", bonuses: ["EXP +5%", "Max HP +3%"] }],
+  // 11 and 12 are Fire, small and medium; 15 is a Dark MVP card; the rest are small.
+  cards: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 11: 3, 12: 13, 13: 1, 14: 1, 15: 37, 21: 0, 22: 0 },
+  kinds: [{ div: 1, less: false, group: 0, text: "STR", unit: "" },
+    { div: 100, less: false, group: 0, text: "Poison resistance", unit: "%" },
+    { div: 1, less: false, group: 1, text: "EXP from Brutes", unit: "%" },
+    { div: 1, less: true, group: 0, text: "Damage from Insects", unit: "%" }],
+  own: { 11: [[0, 1, 2, 3], [1, 150, 300, 450]], 12: [[2, 20, 25, 30]], 13: [[2, 10, 12, 15], [3, 3, 6, 9]] },
+  elements: ["Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead"],
+  elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3],
+};
+
+test("setStage_ShouldCountQuartersAndTheBossCards_WhenGivenCards", () => {
+  assert.equal(setStage(ALBUM.sets[1], new Set([11])), 1);
+  assert.equal(setStage(ALBUM.sets[1], new Set([11, 12, 13, 14])), 4);
+  assert.equal(setStage(ALBUM.sets[1], new Set([11, 12, 13, 14, 15])), 5);
+  assert.equal(setStage(ALBUM.sets[2], new Set([21, 22])), 4);
+});
+
+test("christmasBonuses_ShouldGiveHalfEarlyAndDoubleInDecember_WhenGivenAStage", () => {
+  assert.deepEqual(christmasBonuses(0, true), []);
+  assert.deepEqual(christmasBonuses(1, false), ["Damage against Demi-Humans +5%", "Damage against Formless +5%"]);
+  assert.deepEqual(christmasBonuses(3, false), ["Damage against Demi-Humans +10%", "Damage against Formless +10%",
+    "a 0.5% chance on each kill of a Christmas Present", "HP from healing items +10%", "SP from healing items +10%"]);
+  assert.deepEqual(christmasBonuses(4, false), ["Damage against Demi-Humans +10%", "Damage against Formless +10%",
+    "a 1% chance on each kill of a Christmas Present", "HP from healing items +20%", "SP from healing items +20%"]);
+  assert.deepEqual(christmasBonuses(5, true), ["Damage against Demi-Humans +20%", "Damage against Formless +20%",
+    "a 2% chance on each kill of a Christmas Present", "HP from healing items +40%", "SP from healing items +40%",
+    "immunity to Freezing"]);
+});
+
+test("ownBonuses_ShouldAddEachKindAtItsRankAndCapExp_WhenGivenCards", () => {
+  const rank = (card: number) => (card === 11 ? 2 : 1);
+  assert.deepEqual(ownBonuses(ALBUM, new Set([11, 12, 13]), rank),
+    ["STR +2", "Poison resistance +3%", "EXP from Brutes +25%", "Damage from Insects -3%"]);
+  assert.deepEqual(ownBonuses(ALBUM, new Set([11]), () => 1), ["STR +1", "Poison resistance +1.5%"]);
+});
+
+// The game's two card ID ranges (album.txt's $@CardFirst and $@CardLast): 4801 is bit 800 and 32001 bit 999.
+const RANGES: [number, number][] = [[4001, 4999], [32001, 32999]];
+
+test("cardRank_ShouldCountSparesByCardBit_WhenGivenSpares", () => {
+  const spares = Object.assign(Array(1000).fill(0), { 800: 1, 999: 3 });
+  assert.deepEqual([4802, 4801, 32001].map((card) => cardRank(ALBUM, spares, RANGES, card)), [1, 2, 3]);
+});
+
+test("albumCards_ShouldSkipCardsTheAlbumNoLongerTakes_WhenGivenAlbumBits", () => {
+  // Bits 25 to 27 of word 25 hold 4801, 4802 and 4803; the album takes only the first two.
+  const words = [...Array(25).fill(0), 0b111 << 25];
+  assert.deepEqual([...albumCards({ ...ALBUM, cards: { 4801: 0, 4802: 0 } }, words, RANGES)], [4801, 4802]);
+});
+
+test("albumBonuses_ShouldGiveTheSetsActsAndEveryCardsBonuses_WhenGivenAFullAct", () => {
+  const { texts, mvps, elements, sizes } = albumBonuses(ALBUM, new Set([11, 12, 13, 14, 15, 21, 22]), () => 1, false);
+  assert.equal(mvps, 1);
+  assert.deepEqual(elements, ["Neutral", "Water", "Fire", "Dark"]);
+  assert.deepEqual(sizes, [6, 1, 0]);
+  assert.deepEqual(texts, ["+6% damage against Insects", "+20% resistance to Poison", "EXP +5%", "Max HP +3%",
+    "Damage against the Neutral element +3%", "Damage against the Water element +3%",
+    "Damage against the Fire element +3%", "Damage against the Dark element +3%", "Damage against small monsters +5%",
+    "All stats +1", "EXP +3%", "Item Find +3%", "STR +1", "Poison resistance +1.5%", "EXP from Brutes +25%",
+    "Damage from Insects -3%"]);
+});

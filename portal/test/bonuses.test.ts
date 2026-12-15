@@ -17,6 +17,17 @@ test("parseBonus_ShouldReadEitherWording_WhenGivenAnAmountBeforeOrAfterTheName",
   assert.equal(parseBonus("Weapon can't break"), null);
 });
 
+test("parseBonus_ShouldReadDecimalsAndStatusResistances_WhenGivenTheAlbumsWordings", () => {
+  assert.deepEqual(parseBonus("Poison resistance +1.5%"), { label: "Poison resistance", percent: true, amount: 1.5 });
+  assert.deepEqual(parseBonus("+20% resistance to Poison"), { label: "Poison resistance", percent: true, amount: 20 });
+  assert.deepEqual(parseBonus("HP recovery +3%"), { label: "HP regen", percent: true, amount: 3 });
+});
+
+test("bonusTotals_ShouldRoundToTheHundredth_WhenGivenDecimals", () => {
+  assert.deepEqual(bonusTotals([{ name: "A", texts: ["Weight limit +0.1", "Weight limit +0.2"] }]).map((t) => t.amount),
+    [0.3]);
+});
+
 test("bonusTotals_ShouldSumEachBonusAndCreditEachSource_WhenGivenSources", () => {
   assert.deepEqual(bonusTotals([{ name: "A", texts: ["STR +2", "Max HP +3%", "the title Legend"] },
     { name: "B", texts: ["+1 STR", "STR +1", "Max HP +1", "LUK +0"] }]), [

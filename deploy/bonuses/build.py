@@ -10,7 +10,10 @@ It reads:
 - npc/custom/boons.txt and db/import/quest_db.yml: the quests whose reward is a lasting bonus or stat points, with
   their titles;
 - npc/custom/training.txt: each first class's job bonus stats and the bonus in its flavor, for full training;
-- npc/custom/armory.txt: the Marksman XP and title of each rank.
+- npc/custom/armory.txt: the Marksman XP and title of each rank;
+- npc/custom/album.txt, album_sets.txt, album_cards.txt and album_bonuses.txt: the card album's sets with their cards
+  and bonuses, the acts' bonuses, each card's element, size and MVP mark, each card's own bonus at each rank, and the
+  settings of the element, size, MVP and card count bonuses.
 
 Rerun it after changing any of those tables, from anywhere: python deploy/bonuses/build.py
 """
@@ -68,6 +71,48 @@ def training(script):
             for (stats, name), bonus in zip(rows, flavor)]
 
 
+def album_sets(script):
+    """Each set an F_AlbSet call adds: its act (0 for the Christmas set), name, title, regular cards and boss cards."""
+    found = []
+    for act, name, title, regular, cards in re.findall(
+            r'callfunc "F_AlbSet", (\d+), "([^"]*)", "([^"]*)", (\d+), \d+, \d+, ([\d,\s]+);', script):
+        cards = [int(card) for card in cards.split(',')]
+        found.append({'act': int(act), 'name': name, 'title': title, 'regular': cards[:int(regular)],
+                      'bosses': cards[int(regular):]})
+    return found
+
+
+def album(base, sets_script, cards_script, bonuses_script):
+    """The card album (album.txt), for the account's album bonuses (its OnPCStatCalcEvent and F_AlbRecount)."""
+    sets = album_sets(base) + album_sets(sets_script)
+    # The area sets' bonuses (album_sets.txt), from the second set on: when full, and with the boss cards too.
+    for kind, key, suffix in (('Full', 'full', ''), ('Complete', 'complete', ' instead')):
+        for i, text in re.findall(r'\$@Alb%s\$\[\.@first \+ (\d+)\] = "([^"]*)%s\.";' % (kind, suffix), sets_script):
+            sets[int(i) + 1][key] = text
+    acts = zip(texts(sets_script, '$@AlbActName$[1]'), texts(sets_script, '$@AlbActTitle$[1]'),
+               texts(sets_script, '$@AlbActText$[1]'))
+    kinds = [{'div': int(div), 'less': less == '1', 'group': int(group), 'text': text, 'unit': unit}
+             for div, less, group, text, unit in re.findall(
+                 r'callsub S_Kind, \d+, \w+, [\w-]+, (\d+), (\d), (\d), "([^"]*)", "([^"]*)";', bonuses_script)]
+    own = {}
+    for card, values in re.findall(r'callsub S_Card, (\d+), ([-\d,\s]+);', bonuses_script):
+        values = [int(v) for v in values.split(',')]
+        own[card] = [values[i:i + 4] for i in range(0, len(values), 4)]
+    def setting(name):
+        return int(re.search(r'\$@%s = (\d+);' % name, base)[1])
+    return {
+        'sets': sets,
+        'acts': [{'name': name, 'title': title, 'bonuses': re.split(r', | and ', text.rstrip('.'))}
+                 for name, title, text in acts],
+        # Each card the album takes: its monster's element + 10 * its size, + 30 if an MVP drops it.
+        'cards': {card: int(v) - 1 for card, v in re.findall(r'\$@AlbCard\[(\d+)\] = (\d+);', cards_script)},
+        'kinds': kinds, 'own': own, 'elements': texts(base, '$@AlbElement$'),
+        'elementBonus': setting('AlbElementBonus'), 'sizeBonus': setting('AlbSizeBonus'),
+        'sizeCards': setting('AlbSizeCards'), 'mvpCards': setting('AlbMvpCards'), 'step': setting('AlbStep'),
+        'cap': setting('AlbBonCap'), 'rankSpares': numbers(base, '$@AlbRankSpares'),
+    }
+
+
 def render():
     legacy = (CUSTOM / 'legacy.txt').read_text(encoding='utf-8')
     mastery = (CUSTOM / 'mastery.txt').read_text(encoding='utf-8')
@@ -91,6 +136,8 @@ def render():
         'training': training((CUSTOM / 'training.txt').read_text(encoding='utf-8')),
         # From rank 1: the Marksman XP each rank needs and its title.
         'marksman': {'need': numbers(armory, '$@MarkNeed')[1:], 'titles': texts(armory, '.Title$')[1:]},
+        'album': album(*[(CUSTOM / name).read_text(encoding='utf-8') for name in
+                         ('album.txt', 'album_sets.txt', 'album_cards.txt', 'album_bonuses.txt')]),
     }
     lines = data['mastery']
     assert len(lines['names']) == len(lines['bonuses']) == len(lines['per']) == len(lines['perks']), \

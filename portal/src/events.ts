@@ -50,15 +50,18 @@ export function runningEvents(data: EventsData, now: number) {
   });
 }
 
-/** Whether the account's card album (the words of #AlbC, by index) holds `card`. */
-export function albumHas(words: number[], ranges: [number, number][], card: number) {
+/** A monster card's bit in the album's bit fields (F_CardBit): the cards of `ranges` in order, or -1 for none. */
+export function cardBit(ranges: [number, number][], card: number) {
   let bit = 0;
   for (const [first, last] of ranges) {
-    if (card >= first && card <= last) {
-      bit += card - first;
-      return ((words[Math.floor(bit / 31)] ?? 0) & (1 << (bit % 31))) !== 0;
-    }
+    if (card >= first && card <= last) return bit + card - first;
     bit += last - first + 1;
   }
-  return false;
+  return -1;
+}
+
+/** Whether the account's card album (the words of #AlbC, by index) holds `card`. */
+export function albumHas(words: number[], ranges: [number, number][], card: number) {
+  const bit = cardBit(ranges, card);
+  return bit >= 0 && ((words[Math.floor(bit / 31)] ?? 0) & (1 << (bit % 31))) !== 0;
 }

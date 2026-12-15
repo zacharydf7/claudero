@@ -49,6 +49,22 @@ class BonusesTests(unittest.TestCase):
         self.assertEqual(self.DATA['marksman']['need'][:2], [0, 2000])
         self.assertEqual(len(self.DATA['marksman']['titles']), len(self.DATA['marksman']['need']))
 
+    def test_render_should_read_every_set_with_its_bonuses_when_given_the_album_scripts(self):
+        album = self.DATA['album']
+        self.assertEqual(album['sets'][0]['name'], 'Christmas')
+        greenwood = album['sets'][1]
+        self.assertEqual((greenwood['name'], greenwood['full'], greenwood['complete']),
+                         ('Greenwood Road', '+4% damage against Insects', '+6% damage against Insects'))
+        self.assertTrue(all('full' in s for s in album['sets'][1:]), 'every area set needs its bonus')
+        self.assertEqual(album['acts'][3]['bonuses'],
+                         ['EXP +5%', '-5% damage from Demons', '-5% damage from the Undead'])
+
+    def test_render_should_read_each_cards_own_bonus_when_given_album_bonuses_txt(self):
+        album = self.DATA['album']
+        self.assertEqual(set(album['own']), set(album['cards']))
+        self.assertEqual(album['kinds'][0], {'div': 1, 'less': False, 'group': 0, 'text': 'STR', 'unit': ''})
+        self.assertEqual(album['rankSpares'], [0, 1, 3])
+
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(bonuses.OUT.read_text(encoding='utf-8'), bonuses.render(),
                          'portal/src/bonuses.json is stale: run python deploy/bonuses/build.py')

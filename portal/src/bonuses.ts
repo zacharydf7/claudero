@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import type { AlbumData } from "./album.ts";
 import { bonusesAt, type HallData } from "./hall.ts";
 import { nodeText, type ParagonData } from "./paragon.ts";
 
@@ -21,6 +22,7 @@ export interface BonusData {
   training: { name: string; stats: number[]; bonus: string }[];
   /** Marksman ranks from 1 (armory.txt): the Marksman XP each needs and its title. */
   marksman: { need: number[]; titles: string[] };
+  album: AlbumData;
 }
 
 export function loadBonuses(): BonusData {
@@ -34,9 +36,12 @@ export interface Bonus {
   amount: number;
 }
 
-// Most systems word a bonus "STR +3" or "Cast time -3%"; the Guild Hall words it "+3 STR" or "-3% cast time".
-const TRAILING = /^(.+?) ([+-])(\d+)(%?)$/;
-const LEADING = /^([+-])(\d+)(%?) (.+)$/;
+// Most systems word a bonus "STR +3" or "Cast time -3%"; the Guild Hall and the album's sets word it "+3 STR" or
+// "-3% cast time". The album's card bonuses can be in tenths or hundredths.
+const TRAILING = /^(.+?) ([+-])(\d+(?:\.\d+)?)(%?)$/;
+const LEADING = /^([+-])(\d+(?:\.\d+)?)(%?) (.+)$/;
+// A status resistance, as the album's sets word it ("resistance to Poison"), under the card bonuses' name.
+const RESISTANCE = /^resistance to (\w+)$/i;
 // The same bonus, worded differently by different systems, under the name the totals give it.
 const SAME_AS: Record<string, string> = {
   "damage and magic damage against boss monsters": "Damage against bosses",
@@ -44,6 +49,12 @@ const SAME_AS: Record<string, string> = {
   "ranged physical damage": "Ranged damage",
   "damage taken": "Damage taken from monsters",
   "experience from monsters": "EXP",
+  "hp recovery": "HP regen",
+  "sp recovery": "SP regen",
+  "healing skills": "Healing done",
+  "cast delay": "After-cast delay",
+  "damage against the undead": "Damage against Undead",
+  "damage from the undead": "Damage from Undead",
 };
 const STATS = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];
 // Bonuses that raise several others, by the name the totals give them: "All stats +n" (bAllStats) each stat, the
@@ -60,7 +71,9 @@ export function parseBonus(text: string): Bonus | null {
   const leading = trailing ? null : LEADING.exec(text);
   if (!trailing && !leading) return null;
   const [name, sign, amount, percent] = trailing ? trailing.slice(1) : [leading![4], ...leading!.slice(1, 4)];
-  const label = SAME_AS[name.toLowerCase()] ?? name[0].toUpperCase() + name.slice(1);
+  const resistance = RESISTANCE.exec(name);
+  const label = SAME_AS[name.toLowerCase()] ?? (resistance ? `${resistance[1]} resistance`
+    : name[0].toUpperCase() + name.slice(1));
   return { label, percent: percent === "%", amount: (sign === "-" ? -1 : 1) * Number(amount) };
 }
 
@@ -82,6 +95,9 @@ export interface BonusTotal extends Bonus {
   parts: { name: string; amount: number }[];
 }
 
+// Sums to the hundredth, the finest step a card bonus has, so that 0.1 + 0.2 shows as 0.3.
+const add = (a: number, b: number) => Math.round((a + b) * 100) / 100;
+
 /** Every source's bonuses that have an amount, summed by what they raise, with SPREAD's in each they raise. */
 export function bonusTotals(sources: BonusSource[]): BonusTotal[] {
   const totals = new Map<string, BonusTotal>();
@@ -91,9 +107,9 @@ export function bonusTotals(sources: BonusSource[]): BonusTotal[] {
     for (const bonus of bonuses) {
       const key = `${bonus.label.toLowerCase()}${bonus.percent ? "%" : ""}`;
       const total = totals.get(key) ?? { ...bonus, amount: 0, parts: [] };
-      total.amount += bonus.amount;
+      total.amount = add(total.amount, bonus.amount);
       const part = total.parts.find((p) => p.name === name);
-      if (part) part.amount += bonus.amount;
+      if (part) part.amount = add(part.amount, bonus.amount);
       else total.parts.push({ name, amount: bonus.amount });
       totals.set(key, total);
     }
