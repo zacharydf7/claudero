@@ -11,6 +11,7 @@ import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 import { loadActs } from "./acts.ts";
 import { loadEvents } from "./events.ts";
 import { loadObtainable } from "./obtainable.ts";
+import { loadBonuses } from "./bonuses.ts";
 import { loadCrafting } from "./crafting.ts";
 import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
@@ -51,6 +52,7 @@ const app = createApp({
   events: loadEvents(),
   obtainable: loadObtainable(),
   crafting: loadCrafting(),
+  bonuses: loadBonuses(),
   guides: loadGuides(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,

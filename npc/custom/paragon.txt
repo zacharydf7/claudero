@@ -43,7 +43,7 @@ OnInit:
 		"STR +%d", "ATK +%d", "Damage against every size +%d%%", "Critical damage +%d%%", "ATK +%d%%",
 		"INT +%d", "MATK +%d", "MATK +%d%%", "Cast time -%d%%", "Magic damage against every race +%d%%",
 		"DEX +%d", "HIT +%d", "Critical +%d", "Ranged damage +%d%%", "ASPD +%d%%",
-		"VIT +%d", "Max HP +%d", "DEF +%d", "MDEF +%d", "Damage taken from every element -%d%%",
+		"VIT +%d", "Max HP +%d", "DEF +%d", "MDEF +%d", "Resistance to every element +%d%%",
 		"Max SP +%d%%", "SP cost -%d%%", "After-cast delay -%d%%", "SP regen +%d%%",
 		"HP from healing items +%d%%";
 	// What each point adds, and how many points each node takes.

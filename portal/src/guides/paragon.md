@@ -30,7 +30,7 @@ The board has five paths of five nodes. Each point you spend on a node adds the 
 - **Might:** STR +1, ATK up to +20, damage against every size up to +2%, critical damage up to +10%, ATK up to +2%.
 - **Sorcery:** INT +1, MATK up to +20, MATK up to +2%, cast time up to -3%, magic damage against every race up to +2%.
 - **Precision:** DEX +1, HIT up to +20, Critical up to +10, ranged damage up to +3%, ASPD +1%.
-- **Bulwark:** VIT +1, Max HP up to +600, DEF +1, MDEF up to +2, damage taken from every element up to -2%.
+- **Bulwark:** VIT +1, Max HP up to +600, DEF +1, MDEF up to +2, resistance to every element up to +2%.
 - **Flow:** Max SP up to +10%, SP cost up to -10%, after-cast delay up to -3%, SP regen up to +50%, HP from healing
   items up to +20%.
 

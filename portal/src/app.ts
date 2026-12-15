@@ -5,6 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
+import type { BonusData } from "./bonuses.ts";
+import { bonusesPage } from "./bonusesViews.ts";
 import {
   craftChoices, fusionRecipe, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
   salvageYield, shardTrade, type CraftingData,
@@ -73,6 +75,8 @@ export interface AppOptions {
   obtainable: Obtainable;
   /** The crafting hub's materials, bonus families and refining table, from crafting.json. */
   crafting: CraftingData;
+  /** The texts of the account's lasting bonuses, from bonuses.json. */
+  bonuses: BonusData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -111,7 +115,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, crafting, guides, serverName, secret,
+    obtainable, crafting, bonuses, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -346,6 +350,22 @@ export function createApp(options: AppOptions): Hono<Env> {
   };
 
   app.get("/paragon", (c) => showParagon(c));
+
+  // The Bonuses page for the character ?char= asks for, else one in the game, else the first.
+  app.get("/bonuses", async (c) => {
+    const { accountId } = me(c);
+    const [characters, atParagon, record, numbers, bestiary, ventures] = await Promise.all([
+      store.accountCharacters(accountId), store.accountParagon(accountId), store.accountHall(accountId),
+      store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#Mastery", "#Honor"]),
+      store.accountJournal(accountId), store.accountVentures(accountId)]);
+    const character = chosenCharacter(c, characters);
+    const first = (key: string) => numbers.get(key)?.[0] ?? 0;
+    return page(c, "Bonuses", bonusesPage(bonuses, paragon, hall, { characters, character,
+      paragon: atParagon.find((ch) => ch.charId === character?.charId) ?? null,
+      legacy: { level: first("#LegacyLv"), xp: first("#LegacyXP") }, mastery: numbers.get("#Mastery") ?? [],
+      honors: numbers.get("#Honor") ?? [], hall: record,
+      trophies: trophiesHave(hall, bestiary.kills, ventures).filter(Boolean).length }));
+  });
 
   // One character's card, for the page's script.
   app.get("/paragon/:char/card", async (c) => {

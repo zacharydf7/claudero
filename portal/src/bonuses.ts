@@ -1,0 +1,191 @@
+import { readFileSync } from "node:fs";
+import { bonusesAt, type HallData } from "./hall.ts";
+import { nodeText, type ParagonData } from "./paragon.ts";
+
+/** deploy/bonuses/build.py writes it to bonuses.json from the scripts that grant the account's lasting bonuses. */
+export interface BonusData {
+  /** Legacy (legacy.txt): the cycle's bonus at each level's last digit from 1 ("%s" is the stat levels 2 and 8
+   * raise, in `stats`' order), and the milestone at every tenth level up to 100. */
+  legacy: { slots: string[]; stats: string[]; milestones: string[] };
+  /** Class Mastery (mastery.txt), by #Mastery index: each line's name, what each of its first two ranks gives (%d is
+   * the amount, `per` a rank) and its third rank's perk; `order` is the Keeper's order of the indexes. */
+  mastery: { names: string[]; order: number[]; bonuses: string[]; per: number[]; perks: string[] };
+  /** Each Honor (honors_data.txt), which works only on a character at Paragon. */
+  honors: { id: number; name: string; bonus: string; how: string }[];
+}
+
+export function loadBonuses(): BonusData {
+  return JSON.parse(readFileSync(new URL("./bonuses.json", import.meta.url), "utf8")) as BonusData;
+}
+
+/** A bonus as the totals add it up: what it raises, whether in percent, and by how much (negative for a cut). */
+export interface Bonus {
+  label: string;
+  percent: boolean;
+  amount: number;
+}
+
+// Most systems word a bonus "STR +3" or "Cast time -3%"; the Guild Hall words it "+3 STR" or "-3% cast time".
+const TRAILING = /^(.+?) ([+-])(\d+)(%?)$/;
+const LEADING = /^([+-])(\d+)(%?) (.+)$/;
+// The same bonus, worded differently by different systems, under the name the totals give it.
+const SAME_AS: Record<string, string> = {
+  "damage and magic damage against boss monsters": "Damage against bosses",
+  "sp cost of skills": "SP cost",
+  "ranged physical damage": "Ranged damage",
+  "damage taken": "Damage taken from monsters",
+  "experience from monsters": "EXP",
+};
+// Bonuses that raise several others, by the name the totals give them: "All stats +n" (bAllStats) each stat, the
+// Guild Hall's potion healing both HP and SP from healing items (hall.txt), and HP and SP regen each regen.
+const SPREAD: Record<string, string[]> = {
+  "All stats": ["STR", "AGI", "VIT", "INT", "DEX", "LUK"],
+  "Potion healing": ["HP from healing items", "SP from healing items"],
+  "HP and SP regen": ["HP regen", "SP regen"],
+};
+
+/** The bonus a text such as "STR +3" or "+3% ATK" gives, or null for one with no amount, such as a skill. */
+export function parseBonus(text: string): Bonus | null {
+  const trailing = TRAILING.exec(text);
+  const leading = trailing ? null : LEADING.exec(text);
+  if (!trailing && !leading) return null;
+  const [name, sign, amount, percent] = trailing ? trailing.slice(1) : [leading![4], ...leading!.slice(1, 4)];
+  const label = SAME_AS[name.toLowerCase()] ?? name[0].toUpperCase() + name.slice(1);
+  return { label, percent: percent === "%", amount: (sign === "-" ? -1 : 1) * Number(amount) };
+}
+
+/** An amount with its sign, such as "+3" or "-3%". */
+export const signed = (amount: number, percent: boolean) => `${amount < 0 ? "-" : "+"}${Math.abs(amount)}${percent
+  ? "%" : ""}`;
+
+/** A bonus as text, such as "STR +3" or "Cast time -3%". */
+export const bonusText = ({ label, percent, amount }: Bonus) => `${label} ${signed(amount, percent)}`;
+
+/** A system's bonuses, as texts, under the name the totals credit them to. */
+export interface BonusSource {
+  name: string;
+  texts: string[];
+}
+
+/** One bonus summed over every source, with each source's share, in the order the sources first give them. */
+export interface BonusTotal extends Bonus {
+  parts: { name: string; amount: number }[];
+}
+
+/** Every source's bonuses that have an amount, summed by what they raise, with SPREAD's in each they raise. */
+export function bonusTotals(sources: BonusSource[]): BonusTotal[] {
+  const totals = new Map<string, BonusTotal>();
+  for (const { name, texts } of sources) {
+    const bonuses = texts.flatMap((text) => parseBonus(text) ?? []).filter((bonus) => bonus.amount !== 0)
+      .flatMap((bonus) => (SPREAD[bonus.label] ?? [bonus.label]).map((label) => ({ ...bonus, label })));
+    for (const bonus of bonuses) {
+      const key = `${bonus.label.toLowerCase()}${bonus.percent ? "%" : ""}`;
+      const total = totals.get(key) ?? { ...bonus, amount: 0, parts: [] };
+      total.amount += bonus.amount;
+      const part = total.parts.find((p) => p.name === name);
+      if (part) part.amount += bonus.amount;
+      else total.parts.push({ name, amount: bonus.amount });
+      totals.set(key, total);
+    }
+  }
+  return [...totals.values()].filter((total) => total.amount !== 0);
+}
+
+/** The Legacy level past which no level gives a bonus (F_LegacyReward). */
+export const LEGACY_LAST = 200;
+
+/** The Legacy XP from the level before to `level`: 500 * level^1.5 up to 100, and 500,000 after (F_LegacyNeed). */
+export function legacyNeed(level: number) {
+  const lv = Math.min(level, 100);
+  return 5 * lv * Math.floor(Math.sqrt(lv * 10000));
+}
+
+/** The bonus Legacy level `level` gives, or "" for none (F_LegacyReward). */
+export function legacyReward(data: BonusData, level: number) {
+  const { slots, stats, milestones } = data.legacy;
+  if (level > 100) {
+    const over = level - 100;
+    if (over > 100 || over % 10) return "";
+    return (over / 10) % 2 ? "EXP +1%" : "Item Find +1%";
+  }
+  if (level % 10 === 0) return milestones[level / 10 - 1];
+  const slot = level % 10;
+  const cycle = Math.floor(level / 10);
+  if (slot === 7) return cycle % 2 ? "HP and SP regen +1%" : "Movement speed +1%";
+  if (slot !== 2 && slot !== 8) return slots[slot];
+  // The stat a level raises follows the points the levels before it gave.
+  return slots[slot].replace("%s", stats[(cycle * 2 + (slot === 8 ? 1 : 0)) % 6]);
+}
+
+/** The next Legacy level after `level` that gives a bonus, with the bonus, or null when every bonus is earned. */
+export function legacyNext(data: BonusData, level: number) {
+  for (let next = level + 1; next <= LEGACY_LAST; next++) {
+    const reward = legacyReward(data, next);
+    if (reward) return { level: next, reward };
+  }
+  return null;
+}
+
+/**
+ * Every bonus Legacy level `level` gives the account, as the Legacy Keeper lists them (legacy.txt's
+ * OnPCStatCalcEvent and F_Legacy), with the milestones those don't fold in; none at level 0.
+ */
+export function legacyBonuses(data: BonusData, level: number) {
+  if (level <= 0) return [];
+  const lv = Math.min(level, 100);
+  // How many times the cycle has given the bonus of a level's last digit (F_LegacySlot).
+  const n = (slot: number) => Math.floor(lv / 10) + (lv % 10 >= slot ? 1 : 0);
+  const points = n(2) + n(8);
+  const stats = data.legacy.stats.slice(0, Math.min(6, points))
+    .map((stat, i) => `${stat} +${Math.floor(points / 6) + (i < points % 6 ? 1 : 0)}`);
+  const texts = [`EXP +${n(1) + Math.min(5, Math.floor((level - lv + 10) / 20))}%`, ...stats, `Max HP +${n(3)}%`,
+    `Max SP +${n(6)}%`, `Item Find +${n(4) + (level >= 50 ? 5 : 0) + Math.min(5, Math.floor((level - lv) / 20))}%`,
+    `Damage against bosses +${n(5) + (lv >= 90 ? 5 : 0)}%`, `Movement speed +${Math.floor((n(7) + 1) / 2)}%`,
+    `HP and SP regen +${Math.floor(n(7) / 2) + (lv >= 60 ? 5 : 0)}%`, `Healing received from skills +${n(9)}%`];
+  // The milestones at 50 (Item Find), 60 (regen) and 90 (damage against bosses) are in the sums above.
+  const milestones = data.legacy.milestones.slice(0, Math.floor(lv / 10))
+    .filter((_, i) => i !== 4 && i !== 5 && i !== 8).flatMap((text) => text.split(" and "));
+  return [...texts.filter((text) => parseBonus(text)?.amount !== 0), ...milestones];
+}
+
+/** A Class Mastery line as the Mastery Keeper shows it: its rank (0 to 3), what its ranks give and its perk. */
+export interface MasteryLine {
+  name: string;
+  rank: number;
+  /** What its first two ranks give at this rank, or null at rank 0. */
+  bonus: string | null;
+  /** Its third rank's perk, and what the first two ranks give at most. */
+  perk: string;
+  most: string;
+}
+
+/** Each Class Mastery line in the Keeper's order, at the account's `ranks` (#Mastery). */
+export function masteryLines(data: BonusData, ranks: number[]): MasteryLine[] {
+  const { names, order, bonuses, per, perks } = data.mastery;
+  return order.map((i) => {
+    const rank = ranks[i] ?? 0;
+    return { name: names[i], rank, bonus: rank ? bonuses[i].replace("%d", String(per[i] * Math.min(rank, 2))) : null,
+      perk: perks[i], most: bonuses[i].replace("%d", String(per[i] * 2)) };
+  });
+}
+
+// The lines whose third rank's perk is a plain bonus (mastery.txt's OnPCStatCalcEvent); the others' are skills,
+// effects on kill and a revival.
+const PLAIN_PERKS = ["Knight", "Super Novice"];
+
+/** Every Class Mastery bonus at the account's `ranks`, with the third-rank perks that are plain bonuses. */
+export const masteryBonuses = (data: BonusData, ranks: number[]) => masteryLines(data, ranks).flatMap((line) =>
+  [...(line.bonus ? [line.bonus] : []), ...(line.rank >= 3 && PLAIN_PERKS.includes(line.name) ? [line.perk] : [])]);
+
+/** The Paragon board's bonuses at a character's points on each node (`ranks`). */
+export const paragonBonuses = (data: ParagonData, ranks: number[]) =>
+  data.nodes.flatMap((node, i) => (ranks[i] ? [nodeText(node, ranks[i])] : []));
+
+/** The trophy room's damage against bosses at `trophies` trophies: +1% a step (hall.txt). */
+export const trophyBonus = (data: HallData, trophies: number) => Math.floor(trophies / data.trophyStep);
+
+/** Every Guild Hall building's bonuses so far at the account's `levels`, and the trophy room's at `trophies`. Each
+ * trophy's damage against its boss's race works only against those monsters, so it isn't here. */
+export const hallBonuses = (data: HallData, levels: number[], trophies: number) =>
+  [...levels.flatMap((level, building) => bonusesAt(data, building, level)),
+    `Damage against bosses +${trophyBonus(data, trophies)}%`];

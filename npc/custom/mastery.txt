@@ -59,7 +59,7 @@ OnInit:
 	setarray .Order, 0, 1, 2, 3, 4, 5, 17, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16;
 	setarray .Bonus$, "Max HP +%d%%", "Damage taken -%d%%", "MATK +%d%%", "Cast time -%d%%",
 		"Ranged physical damage +%d%%", "After-cast delay -%d%%", "Healing received from skills +%d%%", "ASPD +%d%%",
-		"ATK +%d%%", "HP from healing items +%d%%", "Critical +%d", "Item Find +%d%%", "Damage against bosses +%d%%",
+		"ATK +%d%%", "HP from healing items +%d%%", "Critical +%d", "Item Find +%d%%", "Physical damage against bosses +%d%%",
 		"Max SP +%d%%", "Critical damage +%d%%", "FLEE +%d", "All stats +%d", "SP cost of skills -%d%%";
 	setarray .Per, 3, 3, 3, 3, 3, 3, 5, 3, 3, 5, 3, 5, 3, 3, 5, 5, 2, 3;
 	setarray .Perk$, "movement speed +10%", "can't be knocked back", "the Energy Coat skill",

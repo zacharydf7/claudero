@@ -123,7 +123,7 @@ function accountTabs(here: "characters" | "storage") {
   const tab = (href: string, label: string, name: typeof here) =>
     html`<a href="${href}"${name === here ? html` class="here" aria-current="page"` : ""}>${label}</a>`;
   return html`<nav class="tabs" aria-label="Account">${tab("/characters", "Characters", "characters")}${tab("/storage",
-    "Storage", "storage")}</nav>`;
+    "Storage", "storage")}<a href="/bonuses">Bonuses</a></nav>`;
 }
 
 function where(database: Database, map: string) {

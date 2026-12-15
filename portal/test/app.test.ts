@@ -8,6 +8,7 @@ import type { AdventureData } from "../src/adventures.ts";
 import type { EventsData } from "../src/events.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
+import { loadBonuses } from "../src/bonuses.ts";
 import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
 import type { ItemUses } from "../src/items.ts";
@@ -187,6 +188,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     events: EVENTS,
     obtainable: OBTAINABLE,
     crafting: CRAFTING,
+    bonuses: loadBonuses(),
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -280,14 +282,14 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
-test("layout_ShouldListBoardEventsUpdatesAndDownloadUnderMore_WhenSignedIn", async () => {
+test("layout_ShouldListBoardBonusesEventsUpdatesAndDownloadUnderMore_WhenSignedIn", async () => {
   const { get, signIn } = setup();
   const cookie = await signIn();
   const body = await (await get("/updates", cookie)).text();
   const more = body.match(/<details class="drop more">[^]*?<\/details>/)?.[0] ?? "";
   assert.match(more, /<summary class="here">More<\/summary>/);
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"/g)].map((link) => link[1]),
-    ["/board", "/events", "/updates", "/download"]);
+    ["/board", "/bonuses", "/events", "/updates", "/download"]);
   assert.match(more, /<a href="\/updates" aria-current="page">Updates<\/a>/);
 });
 
@@ -1923,4 +1925,26 @@ test("home_ShouldShowABannerForEachRunningEvent_WhenSignedIn", async () => {
     const body = await (await get("/", await signIn())).text();
     assert.equal(/<strong>Christmas<\/strong> is on until Dec 31\./.test(body), shown);
   }
+});
+
+test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  const you = store.accounts[0].accountId;
+  store.characters = [{ ...CHARACTER, accountId: you }, { ...CHARACTER, accountId: you, charId: 150001, name: "Bo" }];
+  // Suyin is at Paragon with a point in STR +1, and the account has Nightmare's Bane.
+  store.paragon = [atParagon({ accountId: you, charId: 150000, name: "Suyin", classId: 4010, level: 3, xp: 0,
+    rested: 0, power: null, ranks: [1] })];
+  store.accountNumberVars.set(you, new Map([["#LegacyLv", [12]], ["#LegacyXP", [100]], ["#Mastery", [2]],
+    ["#Honor", [0, 1]]]));
+  // The Forge's first level gives STR +1.
+  store.halls.set(you, { levels: [1, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] });
+  const mine = await (await get("/bonuses", cookie)).text();
+  assert.match(mine, /STR \+3<\/strong><\/td>\s*<td>Legacy \+1, Guild Hall \+1, Suyin&#39;s Paragon board \+1</);
+  assert.match(mine, /Damage against bosses \+6%<\/strong><\/td>\s*<td>Legacy \+1%, Suyin&#39;s Honors \+5%</);
+  assert.match(mine, /Max HP \+7%<\/strong><\/td>\s*<td>Legacy \+1%, Class Mastery \+6%</);
+  assert.match(mine, /<strong>Level 12<\/strong>/);
+  const bo = await (await get("/bonuses?char=150001", cookie)).text();
+  assert.match(bo, /Damage against bosses \+1%<\/strong><\/td>\s*<td>Legacy \+1%</);
+  assert.match(bo, /Bo isn&#39;t at Paragon yet/);
 });
