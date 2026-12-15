@@ -35,7 +35,7 @@ class ItemUseTests(unittest.TestCase):
     def test_written_file_should_list_the_hatters_hat_both_ways_when_given_the_baseball_cap(self):
         self.assertIn({'how': 'Hatter', 'where': 'Act 1 camp', 'cost': [[919, 30], [914, 50], [1025, 20]],
                        'zeny': 20000}, self.rows('sources', 5147))
-        self.assertIn({'how': 'Hatter', 'where': 'Every camp', 'item': 60137, 'amount': 1,
+        self.assertIn({'how': 'Hatter', 'where': 'Every camp', 'item': 60137, 'amount': 1, 'zeny': 20000,
                        'note': 'turns the hat into its costume'}, self.rows('uses', 5147))
 
     def test_written_file_should_list_quest_hand_ins_and_rewards_when_given_quest_items(self):

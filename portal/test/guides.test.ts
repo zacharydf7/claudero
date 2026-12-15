@@ -178,12 +178,14 @@ test("hatterGuide_ShouldMatchTheGamesHatter_WhenGivenItsHatsAndEarnedCostumes", 
   const text = readFileSync(new URL("../src/guides/hatter.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const section = (heading: string) => text.split(`${heading} `)[1].split(" ## ")[0];
   const name = (id: number | string) => db.item.get(Number(id))!.name;
+  const costumeZeny = new Map<string, number>();
   let hats = 0;
   let earned = 0;
   for (const [id, rows] of Object.entries(loadItemUses().sources)) {
     for (const { how, where, cost, zeny, note } of rows) {
-      if (how !== "Hatter" || (cost && !zeny)) continue;
-      if (zeny) {
+      if (how !== "Hatter") continue;
+      if (note === "turns the hat into its costume") costumeZeny.set(name(cost![0][0]), zeny!);
+      else if (zeny) {
         // A hat: only its act's Hatter sews it.
         const mats = cost!.map(([item, amount]) => `${amount} ${name(item)}`);
         const line = `**${name(id)}:** ${mats.slice(0, -1).join(", ")} and ${mats.at(-1)}, plus `
@@ -201,6 +203,10 @@ test("hatterGuide_ShouldMatchTheGamesHatter_WhenGivenItsHatsAndEarnedCostumes", 
   }
   const entries = (heading: string) => section(heading).match(/- \*\*/g)?.length;
   assert.deepEqual([entries("## Hats"), entries("## Earned costumes")], [hats, earned]);
+  // The costume prices the guide quotes: "20,000 for the Baseball Cap's costume".
+  const quoted = [...section("## Costumes").matchAll(/([\d,]+) for the ([^']+)'/g)];
+  assert.ok(quoted.length);
+  for (const [, zeny, hat] of quoted) assert.equal(zeny, costumeZeny.get(hat)?.toLocaleString("en-US"), hat);
 });
 
 test("marksGuide_ShouldMatchTheGamesPrices_WhenGivenTheCashShopAndShardBroker", () => {

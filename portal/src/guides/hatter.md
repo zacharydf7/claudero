@@ -50,6 +50,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 Pick **Make a costume of a hat** and give the Hatter one of the hats above to get its costume, such as the Costume
 Baseball Cap. A costume shows over whatever you wear on your head, so you can keep the look while wearing better
 headgear, but it has none of the hat's bonuses. The hat goes into the costume and you can't get it back.
+Sewing the costume costs the same zeny as sewing the hat: 20,000 for the Baseball Cap's costume and 200,000 for the
+Angel Wing Ears'.
 
 Only a plain hat will do: one that isn't refined and has no cards or crafted bonuses, so nothing you put into a hat is
 lost. Any camp's Hatter makes a costume of any of these hats.

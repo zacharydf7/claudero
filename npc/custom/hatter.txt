@@ -1,11 +1,11 @@
 //===== Hatter ===============================================
 //= The Hatter, who stands beside the Artisan in every camp (below), sews favorite headgear from monster drops plus
 //= zeny, the way the classic headgear quests work (#29 on the request board), and turns a plain hat into its costume
-//= (L_Costume), which shows over the wearer's real headgear. Each act's Hatter sews only that act's hats (#66). Each
-//= hat is one entry in OnInit, so adding a hat means adding an entry and its .Costume, a quest in
-//= db/import/quest_db.yml and its text in deploy/client/quests.lua, and the costume item in db/import/item_db.yml with
-//= its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat puts it in the quest log, and @hats lists the
-//= tracked hats' materials against what the player has.
+//= (L_Costume), which shows over the wearer's real headgear, for the hat's zeny again (#139). Each act's Hatter sews
+//= only that act's hats (#66). Each hat is one entry in OnInit, so adding a hat means adding an entry and its
+//= .Costume, a quest in db/import/quest_db.yml and its text in deploy/client/quests.lua, and the costume item in
+//= db/import/item_db.yml with its entry in client-patch/SystemEN/itemInfo_C.lua. Tracking a hat puts it in the quest
+//= log, and @hats lists the tracked hats' materials against what the player has.
 //= The hats' own bonuses are in db/import/item_db.yml and their descriptions in client-patch/SystemEN/itemInfo_C.lua.
 //= The Hatter also changes a character's hairstyle, hair color and outfit color for free (L_Look, #62), showing each
 //= choice on the player before they keep it, and sews a Venture's costume free for an account with all five of its
@@ -145,8 +145,10 @@ L_Costume:
 	.@i = select(.@menu$ + "Never mind") - 1;
 	if (.@i == .@count)
 		close;
+	.@zeny = .Zeny[.@i];
 	mes "[Hatter]";
-	mes "Your " + getitemname(.Hats[.@i]) + " will go into the costume, and you can't have it back. Go ahead?";
+	mes "Your " + getitemname(.Hats[.@i]) + " will go into the costume, and you can't have it back. The sewing costs "
+		+ callfunc("F_InsertComma", .@zeny) + " zeny (you have " + callfunc("F_InsertComma", Zeny) + "). Go ahead?";
 	next;
 	if (select("Make the costume:Never mind") == 2)
 		close;
@@ -155,11 +157,16 @@ L_Costume:
 		mes "Where did it go? Come back when you have it.";
 		close;
 	}
+	if (Zeny < .@zeny) {
+		mes "You're short of zeny. Bring " + callfunc("F_InsertComma", .@zeny) + " and I'll sew it.";
+		close;
+	}
 	if (!checkweight(.Costume[.@i], 1)) {
 		mes "You couldn't carry it. Make room in your pack first.";
 		close;
 	}
 	delitem3 .Hats[.@i], 1, 1, 0, 0, 0, 0, 0, 0, .@none, .@none, .@none;
+	Zeny -= .@zeny;
 	getitem .Costume[.@i], 1;
 	mes "There. Wear it over anything you like.";
 	close;
