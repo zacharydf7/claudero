@@ -16,7 +16,7 @@ import {
 } from "./crafting.ts";
 import { corruptConfirmPage, craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage } from
   "./craftingViews.ts";
-import type { ActsData } from "./acts.ts";
+import type { ActRespawn, ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { CALENDAR, eventState, runningEvents, type EventsData } from "./events.ts";
 import { eventsPage } from "./eventsViews.ts";
@@ -260,6 +260,12 @@ export function createApp(options: AppOptions): Hono<Env> {
       askedMap: c.req.query("map") ?? null, shrineEnd, nowSeconds: now() });
   };
 
+  // The acts' and events' slow spawns that `match`, with the timers of their dead monsters.
+  const slowSpawns = async (match: (spawn: ActRespawn) => boolean) => {
+    const spawns = [...acts.acts.flatMap((a) => a.respawns), ...events.events.flatMap((e) => e.respawns)].filter(match);
+    return { spawns, timers: await store.respawnTimers([...new Set(spawns.map((s) => s.map))]) };
+  };
+
   // Signed in, a monster's page also shows the account's kills and drops of it, and a character's chances.
   app.get("/database/monsters/:id", async (c) => {
     const monster = database.monster.get(Number(c.req.param("id")));
@@ -267,13 +273,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     const account = c.get("account");
     return page(c, monster.name, monsterPage(database, monster,
       account ? await accountMonster(c, account.accountId, monster) : null,
-      obtainable.seen("monsters", monster.id, now())));
+      obtainable.seen("monsters", monster.id, now()), await slowSpawns((spawn) => spawn.mob === monster.id)));
   });
 
-  app.get("/database/maps/:map", (c) => {
+  app.get("/database/maps/:map", async (c) => {
     const place = database.place.get(c.req.param("map"));
     if (!place) return page(c, "Not found", messagePage("Not found", "No monsters spawn on a map by that name."), 404);
-    return page(c, place.name, mapPage(database, place));
+    return page(c, place.name, mapPage(database, place, await slowSpawns((spawn) => spawn.map === place.map)));
   });
 
   app.get("/adventures", async (c) => {

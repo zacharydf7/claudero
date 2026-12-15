@@ -4,6 +4,7 @@ import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import { bitCount } from "./journal.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
+import { RESPAWN_SCRIPT, respawnStatus, waitText } from "./respawnViews.ts";
 import { riftState } from "./rifts.ts";
 import type { AccountCharacter, ActProgress, CharacterQuest, ItemStack, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
@@ -16,16 +17,6 @@ export const ACTS_STYLE = `
   .quests ul { margin: .2rem 0 0; padding-left: 1.1rem; }
   @media (max-width: 640px) { .quests > li { grid-template-columns: 1fr; } }
 `;
-
-// Each respawn timer counts down to when its monster is back.
-export const RESPAWN_SCRIPT = `const timers = document.querySelectorAll("[data-back]");
-const show = () => timers.forEach(el => {
-  const left = Math.max(0, Math.floor((Number(el.dataset.back) - Date.now()) / 1000));
-  const h = Math.floor(left / 3600), m = Math.floor(left / 60) % 60, s = String(left % 60).padStart(2, "0");
-  el.textContent = !left ? "any moment now" : "in " + (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + s;
-});
-show();
-setInterval(show, 1000);`;
 
 /** The character whose quests a quest list shows, and what the list needs of its data. */
 export interface QuestView {
@@ -86,27 +77,11 @@ export function questList(quests: ActQuest[], view: QuestView, database: Databas
     ${view.character ? statusCell(quest, statusOf(quest, view), database) : ""}</li>`)}</ul>`;
 }
 
-// How long a spawn takes to come back, in hours from 3 hours on: "20–30 min", "4–4.5 hours".
-function waitText(shortest: number, longest: number) {
-  const hours = shortest >= 180;
-  const [low, high] = [shortest, longest].map((minutes) => hours ? Math.round(minutes / 6) / 10 : minutes);
-  return `${low === high ? low : `${low}–${high}`} ${hours ? "hours" : "min"}`;
-}
-
 export function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[], database: Database) {
-  const dead = timers.filter((timer) => timer.map === spawn.map && timer.mobId === spawn.mob);
   const monster = database.monster.get(spawn.mob);
-  const [shortest, longest] = spawn.minutes;
-  const left = dead.length ? Math.max(0, Math.floor((dead[0].respawnAt.getTime() - Date.now()) / 1000)) : 0;
-  const [h, m, s] = [Math.floor(left / 3600), Math.floor(left / 60) % 60, String(left % 60).padStart(2, "0")];
-  const status = !dead.length
-    ? html`<span class="up">${spawn.amount > 1 ? `All ${spawn.amount} alive` : "Alive"}</span>`
-    : html`${spawn.amount > 1 ? `${Math.max(0, spawn.amount - dead.length)} of ${spawn.amount} alive, next back `
-      : "Back "}<span class="countdown" data-back="${dead[0].respawnAt.getTime()}">${!left ? "any moment now"
-      : `in ${h ? `${h}:${String(m).padStart(2, "0")}` : m}:${s}`}</span>`;
   return html`<tr>${act ? html`<td>${act}</td>` : ""}<td>${monster ? monsterLink(monster) : `Monster ${spawn.mob}`}</td>
     <td><a href="/database/maps/${spawn.map}">${spawn.place}</a></td>
-    <td class="muted">${waitText(shortest, longest)}</td><td>${status}</td></tr>`;
+    <td class="muted">${waitText(spawn)}</td><td>${respawnStatus(spawn, timers)}</td></tr>`;
 }
 
 /** The slow spawns the Respawns card lists: those on the act's own maps, and on its Memory Rift's while open. */

@@ -54,7 +54,6 @@ export const JOURNAL_STYLE = `
   ul.streaks li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: .4rem 0;
     border-top: 1px solid var(--line); }
   ul.streaks li:first-child { border-top: 0; }
-  .countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
   .album-cards { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .85rem; }
   .album-cards li { display: flex; justify-content: space-between; gap: .5rem; padding: .15rem 0; }
   .album-cards li.missing a { color: var(--muted); }

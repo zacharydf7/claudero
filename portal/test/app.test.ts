@@ -52,9 +52,11 @@ const DATABASE = indexDatabase({
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
   ],
-  monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], rolls: [], maps: [] }],
+  monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], rolls: [],
+    maps: [["a1_fild02", 5]] }],
   maps: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150, monsters: [[1002, 70]],
-    minimap: "prt_fild08" }, { map: "a1_feast", name: "the Poring King's Feast", act: 1, power: null,
+    minimap: "prt_fild08" }, { map: "a1_fild02", name: "Wolfrun Hills", act: 1, power: 120, monsters: [[1063, 5]] },
+    { map: "a1_feast", name: "the Poring King's Feast", act: 1, power: null,
     monsters: [[1063, 0]] }],
   options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%", 97: "ATK +%d%% against Formless monster" },
   mapNames: { a1_camp: "Hunter's Rest" },
@@ -1099,6 +1101,23 @@ test("databaseMap_ShouldListItsMonsters_WhenGivenAMapName", async () => {
   assert.match(body, /<img class="db-minimap" src="\/img\/map\/prt_fild08.webp"/);
   assert.match(body, /monsters\/1002">Poring<\/a><\/td><td>1<\/td><td>Water 1<\/td>\s*<td>70<\/td>/);
   assert.match(body, /<p>Act 1's Memory Rift always opens onto it\.<\/p>/);
+});
+
+test("databaseMap_ShouldSayWhenASlowSpawnIsBack_WhenGivenRespawnTimers", async () => {
+  const { get, store } = setup();
+  const back = new Date(Date.now() + 754_500);
+  store.respawns = [{ map: "a1_fild02", mobId: 1063, respawnAt: back }];
+  const map = await (await get("/database/maps/a1_fild02")).text();
+  assert.match(map, /<th>How many<\/th><th>Comes back in<\/th><th>Now<\/th>/);
+  // 2 of the 5 Lunatics there are the slow spawn's.
+  assert.match(map, new RegExp(`Lunatic</a></td>[^]*?<td>5</td><td class="muted">20 min \\(2 of them\\)</td>\\s*`
+    + `<td>1 of 2 alive, next back <span class="countdown" data-back="${back.getTime()}">in 12:3[34]</span></td>`));
+  const monster = await (await get("/database/monsters/1063")).text();
+  assert.match(monster, new RegExp(`Wolfrun Hills \\(Act 1, power 120\\)</a>: 5 at a time · 2 of them come back in 20 `
+    + `min ·\\s*1 of 2 alive, next back <span class="countdown" data-back="${back.getTime()}">`));
+  assert.match(monster, /<script>const timers = document\.querySelectorAll/);
+  const rift = await (await get("/database/maps/a1_rift3")).text();
+  assert.doesNotMatch(rift, /Comes back in|querySelectorAll\("\[data-back\]"\)/);
 });
 
 test("database_ShouldCountMonstersOrSayInstance_WhenGivenMapsKind", async () => {

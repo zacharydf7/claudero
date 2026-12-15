@@ -1,10 +1,11 @@
 import { html, raw } from "hono/html";
 import { heldAmount } from "./acts.ts";
-import { ACTS_STYLE, questList, RESPAWN_SCRIPT, respawnRow, statusOf, type QuestView } from "./actsViews.ts";
+import { ACTS_STYLE, questList, respawnRow, statusOf, type QuestView } from "./actsViews.ts";
 import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import { albumHas, CALENDAR, eventState, type EventData, type EventsData } from "./events.ts";
 import { JOURNAL_STYLE, meter, percent } from "./journalViews.ts";
+import { RESPAWN_SCRIPT } from "./respawnViews.ts";
 import { riftDate } from "./rifts.ts";
 import type { AccountCharacter, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";

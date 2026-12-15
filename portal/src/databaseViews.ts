@@ -5,6 +5,7 @@ import type { ItemRow, ItemUses } from "./items.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
 import { SHOWN, type ObtainableKind, type Seen } from "./obtainable.ts";
 import type { ItemHolding } from "./store.ts";
+import { NO_SLOW_SPAWNS, RESPAWN_SCRIPT, respawnStatus, waitText, type SlowSpawns } from "./respawnViews.ts";
 import { riftDate, riftState, type RiftState } from "./rifts.ts";
 import { count, huntPlace, time } from "./views.ts";
 
@@ -371,8 +372,10 @@ function alsoFoundCard(db: Database, you: MonsterYou) {
   </div>` : "";
 }
 
-/** A monster's page. Signed in, it also shows the account's kills, a character's chances and the account's drops. */
-export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | null = null, seen: Seen = SHOWN) {
+/** A monster's page. Signed in, it also shows the account's kills, a character's chances and the account's drops.
+ * Each of its `slow` spawns shows how long it takes to come back and whether it's alive now. */
+export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | null = null, seen: Seen = SHOWN,
+  slow: SlowSpawns = NO_SLOW_SPAWNS) {
   const drops = monster.drops.flatMap(([id, chance, prize], i) => {
     const item = db.item.get(id);
     return item ? [{ item, chance, prize: prize === 1, row: you?.rows[i] }] : [];
@@ -380,7 +383,7 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
   const chances = Boolean(you?.bonuses);
   const places = monster.maps.flatMap(([map, n]) => {
     const place = db.place.get(map);
-    return place ? [{ place, n }] : [];
+    return place ? [{ place, n, spawn: slow.spawns.find((s) => s.map === map && s.mob === monster.id) }] : [];
   });
   return html`${you ? html`<style>${raw(JOURNAL_STYLE)}</style>` : ""}${entrySearch("monsters")}<div class="card">
     <div class="db-head">
@@ -417,9 +420,12 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
   ${you ? alsoFoundCard(db, you) : ""}
   <div class="card">
     <h2>Spawns</h2>
-    ${places.length ? html`<ul class="files">${places.map(({ place, n }) => html`<li>${mapLink(place)}${
-        n ? `: ${n} at a time` : ", spawned by the instance"}${riftPill(db, place.map)}</li>`)}</ul>`
+    ${places.length ? html`<ul class="files">${places.map(({ place, n, spawn }) => html`<li>${mapLink(place)}${
+        n ? `: ${n} at a time` : ", spawned by the instance"}${spawn ? html` · ${spawn.amount < n
+          ? `${spawn.amount} of them ${spawn.amount > 1 ? "come" : "comes"}` : "comes"} back in ${waitText(spawn)} ·
+        ${respawnStatus(spawn, slow.timers)}` : ""}${riftPill(db, place.map)}</li>`)}</ul>`
       : html`<p class="muted">It doesn't spawn on the server's maps.</p>`}
+    ${places.some(({ spawn }) => spawn) ? html`<script>${raw(RESPAWN_SCRIPT)}</script>` : ""}
   </div>`;
 }
 
@@ -433,11 +439,14 @@ function riftLine(db: Database, map: string) {
   return html`<p>Act ${state.act}'s Memory Rift ${when}.</p>`;
 }
 
-export function mapPage(db: Database, place: DbMap) {
+/** A map's page: its monsters, each of its `slow` spawns with how long it takes to come back and whether it's alive
+ * now. */
+export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_SPAWNS) {
   const monsters = place.monsters.flatMap(([id, n]) => {
     const monster = db.monster.get(id);
-    return monster ? [{ monster, n }] : [];
+    return monster ? [{ monster, n, spawn: slow.spawns.find((s) => s.map === place.map && s.mob === id) }] : [];
   });
+  const timed = monsters.some(({ spawn }) => spawn);
   return html`${entrySearch("maps")}<div class="card">
     <div class="db-head">
       ${place.minimap ? html`<img class="db-minimap" src="/img/map/${place.minimap}.webp" alt="">` : ""}
@@ -452,11 +461,15 @@ export function mapPage(db: Database, place: DbMap) {
   <div class="card">
     <h2>Monsters</h2>
     <table class="data">
-      <thead><tr><th></th><th>Monster</th><th>Level</th><th>Element</th><th>How many</th></tr></thead>
-      <tbody>${monsters.map(({ monster, n }) => html`<tr><td class="pic">${monsterPicture(monster, "small")}</td>
+      <thead><tr><th></th><th>Monster</th><th>Level</th><th>Element</th><th>How many</th>${timed
+        ? html`<th>Comes back in</th><th>Now</th>` : ""}</tr></thead>
+      <tbody>${monsters.map(({ monster, n, spawn }) => html`<tr><td class="pic">${monsterPicture(monster, "small")}</td>
         <td>${monsterLink(monster)}${monster.kind === "normal" ? "" : html` <span class="muted">(${
           KINDS[monster.kind]})</span>`}</td><td>${monster.level}</td><td>${element(monster)}</td>
-        <td>${n || "The instance's boss"}</td></tr>`)}</tbody>
+        <td>${n || "The instance's boss"}</td>${!timed ? "" : spawn ? html`<td class="muted">${waitText(spawn)}${
+          spawn.amount < n ? ` (${spawn.amount} of them)` : ""}</td>
+        <td>${respawnStatus(spawn, slow.timers)}</td>` : html`<td></td><td></td>`}</tr>`)}</tbody>
     </table>
+    ${timed ? html`<script>${raw(RESPAWN_SCRIPT)}</script>` : ""}
   </div>`;
 }
