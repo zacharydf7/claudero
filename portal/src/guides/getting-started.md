@@ -48,3 +48,5 @@ the next time your power is recalculated, such as when you enter an area, level 
 
 - `@act`: your progress in the act you're in, or `@act 2` for another act.
 - `@power`: your power, what it's made of, and a gear score for each worn piece to compare them.
+
+The [Commands guide](/guide/commands) lists every command the server adds.

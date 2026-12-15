@@ -1,0 +1,59 @@
+# Commands
+
+Every command the server adds for players, in one place. Type them in the chat box; they work anywhere unless noted.
+
+## Your progress
+
+- `@act`: your progress in the act you're in: waypoints found, map stars, monsters in your bestiary, and main and side
+  quests done. Type `@act 2` for another act.
+- `@power`: your power, what it's made of, and a gear score for each worn piece. The
+  [Getting started guide](/guide/getting-started) explains how it compares with each area's recommended power.
+- `@playtime`: the active time played on each of your characters and on the whole account. Time doesn't count once
+  you've been idle for 5 minutes, or while your shop stays open after you log out.
+- `@paragon`: your Paragon level, XP and bonuses, and the board to spend points on. See the
+  [Paragon guide](/guide/paragon).
+- `@legacy`: your Legacy level, its bonuses and milestones, and how to earn Legacy XP. See the
+  [Legacy guide](/guide/legacy).
+- `@honors`: every Honor, with the bonuses from the ones your account has earned and how to earn the rest. See the
+  [Lasting bonuses guide](/guide/lasting).
+- `@hats`: the hats you're tracking, with the materials and zeny each takes and how many you have. See the
+  [Hatter guide](/guide/hatter).
+
+## Hunting and loot
+
+- `@hunt <name>`: where a unique, set piece or card drops, its tier, and the recommended power there. Type part of its
+  name, such as `@hunt poring card`. The site's [Hunt planner](/hunt) shows the same in full: the monsters or level
+  range it drops from, and the places to hunt it.
+- `@stars`: the stars of the map you're on and what's left to earn. See the
+  [Map stars and bestiary guide](/guide/stars).
+- `@showexp`: turns on or off a chat line after each kill with the base and job experience gained.
+- `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
+- `@bestiary`: the monsters your account has killed, and what each one's bestiary tier shows and gives.
+- `@adventure`: the Ventures you can run now and where to find them. See the [Ventures guide](/guide/ventures).
+- `@arealoot`: picking up an item also picks up the loot within 3 cells of it. This turns that off or back on.
+- `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time.
+- `@magnify`: identifies everything you carry, using a Magnifier for each item and paying zeny for any you're short
+  of.
+
+## Items and storage
+
+- `@locker`: opens the Gear Locker, 600 slots shared by your account's characters, separate from your Kafra storage.
+  It won't open during the War of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
+- `@storagesort`: picks the order your storage opens in: by kind and then A to Z, A to Z only, or by item number. It
+  applies to the whole account.
+- `@refined`: your worn gear's bonuses at their refined values, which the item descriptions don't show.
+- `@autotrade`: with your shop open, logs you out and leaves the shop open until it sells out or you log back in on
+  any of the account's characters. It works in the camps and the Guild Hall, and the shop stays open through server
+  restarts.
+
+## The Guild Hall
+
+- `@hall`: takes you to your Guild Hall, though not while you're dead or from maps you can't teleport out of.
+  See the [Guild Hall guide](/guide/guild-hall).
+- `@crew`: your Expedition crew, the missions under way and any recruits waiting for you. See the
+  [Expeditions guide](/guide/expeditions).
+
+## The server
+
+- `@rates`: the server's experience and drop rates.
+- `@commands`: every command you can use.
