@@ -36,7 +36,8 @@ const HUNT: HuntData = {
 const PORING = { id: 1002, name: "Poring", level: 1, hp: 50, sp: 0, exp: 2, jobExp: 1,
   attack: [7, 10] as [number, number], defense: 0, magicDefense: 5, stats: [1, 1, 1, 0, 6, 30], range: 1, element: "Water", elementLevel: 1, race: "Plant",
   size: "Medium", kind: "normal" as const, speed: 400, picture: 1002,
-  drops: [[4001, 0.1], [909, 100]] as [number, number][], maps: [["a1_rift3", 70]] as [string, number][] };
+  drops: [[4001, 0.1], [909, 100]] as [number, number][], rolls: [[4001, 10], [909, 10000]] as [number, number][],
+  maps: [["a1_rift3", 70]] as [string, number][] };
 const DATABASE = indexDatabase({
   items: [
     { id: 4001, name: "Poring Card", type: "Card", weight: 1, icon: 4001,
@@ -46,7 +47,7 @@ const DATABASE = indexDatabase({
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
   ],
-  monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], maps: [] }],
+  monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], rolls: [], maps: [] }],
   maps: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150, monsters: [[1002, 70]],
     minimap: "prt_fild08" }, { map: "a1_feast", name: "the Poring King's Feast", act: 1, power: null,
     monsters: [[1063, 0]] }],
@@ -671,6 +672,30 @@ test("databaseMonster_ShouldListDropsAndMaps_WhenGivenAnId", async () => {
   assert.match(body, /<a href="\/database\/items\/909">Jellopy<\/a><\/td><td>100%<\/td>/);
   assert.match(body, /<a href="\/database\/maps\/a1_rift3">Memory Rift: El Mes Plateau \(Act 1, power 150\)<\/a>/);
   assert.match(body, /<\/a>: 70 at a time <span class="pill up">Always open<\/span><\/li>/);
+});
+
+test("databaseMonster_ShouldShowTheAccountsKillsChancesAndDrops_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
+    online: false, accountId: 2000000 }];
+  store.monsterVars.set(2000000, [{ key: "#BestSlain", index: 1002, value: 1234 },
+    { key: "#Drop_1002", index: 909, value: 40 }, { key: "#DropX_1002", index: 909, value: 380000 },
+    { key: "#CardLuck", index: 4001, value: 1000 }, { key: "#Loot_1002", index: 1201, value: 2 }]);
+  store.characterArrayVars.set(150000, new Map([["DropFind", [0, 0, 0, 10]]]));
+  const body = await (await get("/database/monsters/1002", await signIn())).text();
+  assert.match(body, /<h2>Your hunting<\/h2>\s*<p>You've defeated <strong>1,234<\/strong>\./);
+  assert.match(body, /<a href="\/database\/monsters\/1002\?char=150001&amp;map=a1_rift3">Kestrel<\/a>/);
+  assert.match(body, /Item Find from Suyin's gear: <strong>\+10%<\/strong>/);
+  // The card: 0.1%, raised by Suyin's 10% Item Find against Plants, then doubled by 100% card luck (1,000 misses at
+  // 0.1%).
+  assert.match(body, /Poring Card<\/a><\/td><td>0.1%<\/td>\s*<td>0.22%[^<]*<span class="muted">\(\+100% card luck\)/);
+  assert.match(body, /<td>40 <span class="muted">\(about 38 expected\)<\/span><\/td>/);
+  assert.match(body, /<h2>Also found<\/h2>[^]*?Knife<\/a><\/td>\s*<td>2<\/td>/);
+});
+
+test("databaseMonster_ShouldLeaveOutTheAccountsPart_WhenSignedOut", async () => {
+  const body = await (await setup().get("/database/monsters/1002")).text();
+  assert.doesNotMatch(body, /Your hunting|Your chance|Dropped for you|Also found/);
 });
 
 test("databaseMap_ShouldListItsMonsters_WhenGivenAMapName", async () => {

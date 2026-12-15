@@ -1,6 +1,8 @@
-import { html } from "hono/html";
+import { html, raw } from "hono/html";
 import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
+import { alsoFound, DROPS_COUNTED_FROM, type DropRow, type MonsterYou } from "./drops.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
+import { JOURNAL_STYLE } from "./journalViews.ts";
 import type { ItemHolding } from "./store.ts";
 import { riftDate, riftState, type RiftState } from "./rifts.ts";
 import { count, huntPlace, time } from "./views.ts";
@@ -260,16 +262,100 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boo
   ${usedFor(db, uses.uses[item.id] ?? [])}`;
 }
 
-export function monsterPage(db: Database, monster: DbMonster) {
-  const drops = monster.drops.flatMap(([id, chance, prize]) => {
+const monsterHref = (id: number, charId: number | undefined, map: string | null) => {
+  const query = new URLSearchParams();
+  if (charId) query.set("char", String(charId));
+  if (map) query.set("map", map);
+  return `/database/monsters/${id}${query.size ? `?${query}` : ""}`;
+};
+
+const chanceText = (chance: number) => `${Math.round(chance * 10000) / 100}%`;
+const minutesText = (seconds: number) => `${Math.ceil(seconds / 60)} min`;
+const expectedText = (expected: number) => expected < 10 ? String(Math.round(expected * 10) / 10)
+  : count(Math.round(expected));
+
+// What raises the chosen character's chances at the monster's drops on the chosen map.
+function bonusList(db: Database, you: MonsterYou) {
+  const bonuses = you.bonuses!;
+  const name = you.character!.name;
+  const place = you.map ? db.mapNames[you.map] ?? you.map : null;
+  const { streak, shrine } = bonuses;
+  return html`<ul>
+    <li>Item Find from ${name}'s gear: <strong>+${bonuses.itemFind}%</strong></li>
+    <li>Bestiary (${you.tier}): <strong>+${bonuses.bestiary}%</strong></li>
+    ${place ? html`<li>Map Stars on ${place}: <strong>+${bonuses.stars}%</strong></li>` : ""}
+    ${streak ? html`<li>Hunting streak on ${place} (${count(streak.kills)} kills): <strong>+${streak.percent}%</strong>,
+      ${streak.paused ? `${minutesText(streak.left)} left, paused while ${name} is logged out`
+        : `about ${minutesText(streak.left)} left`}</li>` : ""}
+    ${shrine ? html`<li>The Shrine of Plenty's blessing: <strong>+${shrine.percent}%</strong>,
+      ${minutesText(shrine.left)} left</li>` : ""}
+    <li>Card luck, on each card's row: it grows with each kill that misses the card, up to ${1 + you.cardLuckMax / 100}
+      times its chance, and resets when the card drops.</li>
+  </ul>`;
+}
+
+// The signed-in account's kills of the monster, and what raises a character's chances at its drops on one map.
+function yourHunting(db: Database, monster: DbMonster, you: MonsterYou) {
+  const charId = you.character?.charId;
+  const maps = monster.maps.map(([map]) => map);
+  const name = you.character?.name;
+  return html`<div class="card">
+    <h2>Your hunting</h2>
+    <p>${you.slain ? html`You've defeated <strong>${count(you.slain)}</strong>.` : "You haven't defeated one yet."}
+      Bestiary: ${you.tier}.</p>
+    ${you.characters.length > 1 ? html`<nav class="journal-filters" aria-label="Character">${you.characters.map((ch) =>
+      html`<a href="${monsterHref(monster.id, ch.charId, you.map)}"${ch.charId === charId
+        ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>` : ""}
+    ${maps.length > 1 ? html`<nav class="journal-filters" aria-label="Map">${maps.map((map) =>
+      html`<a href="${monsterHref(monster.id, charId, map)}"${map === you.map
+        ? raw(' class="here" aria-current="page"') : ""}>${db.mapNames[map] ?? map}</a>`)}</nav>` : ""}
+    ${you.bonuses ? html`<p>What raises ${name}'s chances${you.map ? ` on ${db.mapNames[you.map] ?? you.map}` : ""},
+      added together:</p>
+      ${bonusList(db, you)}
+      <p class="muted">Item Find and streaks are as of ${name}'s last save. Not counted: a Camp Cook meal, Bubble Gum,
+        the Haunted Woods' Witching Hour and an elite's higher drop rates. Bonuses can't raise a chance past
+        ${you.dropCap / 100}%, unless the drop's listed chance is already higher. Item Find from Legacy, the card album,
+        the Storehouse, mastery and collections isn't in the list above: it raises only this monster's exclusive
+        uniques (their chances on this page include it) and the extra loot every kill rolls.</p>`
+      : html`<p class="muted">Make a character in the game to see your chances here.</p>`}
+  </div>`;
+}
+
+function droppedCell(row: DropRow) {
+  return html`${count(row.dropped)}${!row.expected ? "" : html` <span class="muted">(about ${
+    expectedText(row.expected)} expected)</span>`}`;
+}
+
+// The extra loot that dropped for the account from the monster.
+function alsoFoundCard(db: Database, you: MonsterYou) {
+  const found = alsoFound(you.record).flatMap(([id, amount]) => {
     const item = db.item.get(id);
-    return item ? [{ item, chance, prize: prize === 1 }] : [];
+    return item ? [{ item, amount }] : [];
   });
+  return found.length ? html`<div class="card">
+    <h2>Also found</h2>
+    <p class="muted">What dropped for you since ${DROPS_COUNTED_FROM} from the extra loot every kill rolls besides the
+      drop list, such as shards, keys and uniques. An item on the drop list can drop this way too, and only those
+      extra drops count here.</p>
+    <table class="data">
+      <thead><tr><th></th><th>Item</th><th>Dropped for you</th></tr></thead>
+      <tbody>${found.map(({ item, amount }) => html`<tr><td class="pic">${itemIcon(item)}</td><td>${itemLink(item)}</td>
+        <td>${count(amount)}</td></tr>`)}</tbody></table>
+  </div>` : "";
+}
+
+/** A monster's page. Signed in, it also shows the account's kills, a character's chances and the account's drops. */
+export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | null = null) {
+  const drops = monster.drops.flatMap(([id, chance, prize], i) => {
+    const item = db.item.get(id);
+    return item ? [{ item, chance, prize: prize === 1, row: you?.rows[i] }] : [];
+  });
+  const chances = Boolean(you?.bonuses);
   const places = monster.maps.flatMap(([map, n]) => {
     const place = db.place.get(map);
     return place ? [{ place, n }] : [];
   });
-  return html`<div class="card">
+  return html`${you ? html`<style>${raw(JOURNAL_STYLE)}</style>` : ""}<div class="card">
     <div class="db-head">
       ${monsterPicture(monster, "large")}
       <div>
@@ -284,15 +370,23 @@ export function monsterPage(db: Database, monster: DbMonster) {
       </div>
     </div>
   </div>
+  ${you ? yourHunting(db, monster, you) : ""}
   <div class="card">
     <h2>Drops</h2>
     ${drops.length ? html`<table class="data">
-        <thead><tr><th></th><th>Item</th><th>Chance</th></tr></thead>
-        <tbody>${drops.map(({ item, chance, prize }) => html`<tr><td class="pic">${itemIcon(item)}</td>
+        <thead><tr><th></th><th>Item</th><th>Chance</th>${chances ? html`<th>Your chance</th>` : ""}${you
+          ? html`<th>Dropped for you</th>` : ""}</tr></thead>
+        <tbody>${drops.map(({ item, chance, prize, row }) => html`<tr><td class="pic">${itemIcon(item)}</td>
           <td>${itemLink(item)}${prize ? html` <span class="muted">(MVP prize)</span>` : ""}</td><td>${chance}%</td>
-          </tr>`)}</tbody></table>`
+          ${chances && row?.chance != null ? html`<td>${chanceText(row.chance)}${row.luck
+            ? html` <span class="muted">(+${row.luck}% card luck)</span>` : ""}</td>` : ""}
+          ${you && row ? html`<td>${droppedCell(row)}</td>` : ""}</tr>`)}</tbody></table>
+        ${you ? html`<p class="muted">“Dropped for you” counts drops for every character on the account since
+          ${DROPS_COUNTED_FROM}. The expected number uses the same kills and the chances you had at each. An MVP prize
+          goes to the MVP and gets no bonus.</p>` : ""}`
       : html`<p class="muted">It has nothing on its drop list.</p>`}
   </div>
+  ${you ? alsoFoundCard(db, you) : ""}
   <div class="card">
     <h2>Spawns</h2>
     ${places.length ? html`<ul class="files">${places.map(({ place, n }) => html`<li>${mapLink(place)}${

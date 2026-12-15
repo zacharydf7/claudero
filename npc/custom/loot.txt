@@ -129,8 +129,12 @@ OnNPCKillEvent:
 	freeloop(1);
 	for (.@m = 0; .@m < .@n; .@m++) {
 		attachrid .@aids[.@m];
+		// makeitem counts what it drops as the monster's extra loot while @DropMob names it, for the portal's monster
+		// pages (#119).
+		@DropMob = .@mob;
 		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
 			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE];
+		@DropMob = 0;
 	}
 	attachrid .@aids[0];
 	end;
@@ -170,6 +174,10 @@ S_Roll:
 		+ callfunc("F_AlbumFind") + callfunc("F_LegacyFind") + callfunc("F_HallFind")
 		+ (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
 	@LastKill = .@mob;	// for @drops (stars.txt)
+	// The portal's monster pages (#125) read this Item Find, without the stars' and streak's, from LootFind.
+	.@lootfind = .@itemfind - (@DropBonusMap$ == strcharinfo(3) ? @DropBonus : 0);
+	if (LootFind != .@lootfind)
+		LootFind = .@lootfind;
 	.@findboost = .@boost * (100 + .@itemfind) / 100;	// percent
 	.@shardboost = .@findboost * (100 + callfunc("F_EquippedBonus", 238)) / 100;
 
@@ -195,13 +203,24 @@ S_Roll:
 		.@unique = $@MobDrop_item[.@d];
 		.@chance = $@MobDrop_rate[.@d] * .@boost / 100 * (100 + .@itemfind + .@bestdrop + .@dropbonus) / 100
 			* .@waymult;
-		if (!.Exclusive[.@unique] || rand(10000) >= .@chance)
+		if (!.Exclusive[.@unique])
+			continue;
+		// The portal's monster pages (#119) count it on its drop list's row, as mob.cpp counts the list's other items:
+		// the chance of each roll added up (#DropX_), and the drops under the unique's own ID, whatever its sockets,
+		// rather than with the extra loot (#Loot_, which makeitem3 adds to while @DropMob is set).
+		.@expect$ = "#DropX_" + .@mob + "[" + .@unique + "]";
+		setd .@expect$, getd(.@expect$) + min(10000, .@chance);
+		if (rand(10000) >= .@chance)
 			continue;
 		deletearray .@uid;
 		deletearray .@uvalue;
 		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+		@DropMob = 0;
 		makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue,
 			.@uparam, true, .@owner, max(1, .@chance);
+		@DropMob = .@mob;
+		.@got$ = "#Drop_" + .@mob + "[" + .@unique + "]";
+		setd .@got$, getd(.@got$) + 1;
 		callfunc "F_ChaseFound", .@unique, .ExclusiveTier[.@unique], false;
 	}
 

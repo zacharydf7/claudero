@@ -8169,6 +8169,20 @@ BUILDIN_FUNC(grouprandomitem) {
 }
 
 /**
+ * Counts an item that the loot script (npc/custom/loot.txt) drops for the attached player as extra loot of the monster
+ * whose loot it's rolling, which it keeps in @DropMob, for the portal's monster pages (#119).
+ */
+static void script_count_loot(script_state* st, t_itemid nameid, int32 amount)
+{
+	static const int32 drop_mob = add_str("@DropMob");
+	map_session_data* sd = map_id2sd(st->rid);
+	if (sd == nullptr)
+		return;
+	if (int64 mob_id = pc_readreg(sd, drop_mob); mob_id > 0)
+		mob_count_drop(*sd, "#Loot_", static_cast<uint16>(mob_id), nameid, amount);
+}
+
+/**
 * makeitem <item id>,<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>}};
 * makeitem "<item name>",<amount>,"<map name>",<X>,<Y>{,<canShowEffect>{,<owner char id>}};
 */
@@ -8233,8 +8247,9 @@ BUILDIN_FUNC(makeitem) {
 		item_tmp.identify = itemdb_isidentified(nameid);
 
 	// An owner makes it personal loot (personal_loot_time), as with a party member's own monster drops.
-	map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect, DIR_MAX, BL_NUL,
-		drop_rate);
+	if (map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect, DIR_MAX,
+		BL_NUL, drop_rate))
+		script_count_loot(st, nameid, amount);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -8362,8 +8377,9 @@ BUILDIN_FUNC(makeitem2) {
 				drop_rate = script_getnum(st, 16);
 		}
 
-		map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect, DIR_MAX,
-			BL_NUL, drop_rate);
+		if (map_addflooritem(&item_tmp, amount, m, x, y, owner, 0, 0, owner != 0 ? 4|8 : 4, 0, canShowEffect, DIR_MAX,
+			BL_NUL, drop_rate))
+			script_count_loot(st, nameid, amount);
 	}
 	else
 		return SCRIPT_CMD_FAILURE;

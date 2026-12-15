@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import type { Streak } from "./store.ts";
 
 /** A monster the bestiary lists (npc/custom/bestiary_spawns.txt), with the maps it spawns on. */
 export interface BestiaryMonster {
@@ -53,6 +54,11 @@ export interface Stars {
   streakMax: number;
   streakMaxDevoted: number;
   streakHold: number;
+  /** For the monster pages' chances: the most card luck adds, in percent, the Shrine of Plenty's drop blessing, in
+   * percent, and the cap on a drop's chance out of 10000 (unless it starts higher). */
+  cardLuckMax: number;
+  shrineDrop: number;
+  dropCap: number;
   maps: StarMap[];
 }
 
@@ -159,6 +165,15 @@ export function mapStars(data: Stars, map: StarMap, progress: StarProgress | und
   const drops = data.drop * earned + (conqueror ? data.conquerorDrop : 0) + (mastered ? data.masteredDrop : 0)
     + (regionMastered ? data.regionDrop : 0);
   return { stars, mastered, drops };
+}
+
+/**
+ * The seconds a hunting streak has left, from its character's last save: it counts down while the character plays and
+ * holds still while it's logged out.
+ */
+export function streakLeft(data: Stars, streak: Streak, nowSeconds: number) {
+  const until = streak.loggedOut ? streak.loggedOut.getTime() / 1000 : nowSeconds;
+  return Math.floor(streak.last.getTime() / 1000 + data.streakHold - until);
 }
 
 /** A hunting streak's drop bonus, in percent, from its kills: capped higher on an act area the account made Devoted. */

@@ -9,7 +9,8 @@ const BESTIARY: Bestiary = { tiers: [1, 25, 100, 250, 500, 1000], bossTiers: [1,
   bonuses: { drop: [], damage: [], defense: [], exp: [] }, foundAt: [], foundMarks: [], monsters: [] };
 // Each number different, so a mix-up shows.
 const STARS: Stars = { elites: 10, bestiary: 50, drop: 4, conquerorDrop: 5, masteredDrop: 10, regionDrop: 2,
-  streakStep: 50, streakMax: 15, streakMaxDevoted: 25, streakHold: 3600, maps: [] };
+  streakStep: 50, streakMax: 15, streakMaxDevoted: 25, streakHold: 3600, cardLuckMax: 200, shrineDrop: 10,
+  dropCap: 9000, maps: [] };
 const ROAD: StarMap = { map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 2,
   monsters: [1002, 1007], bosses: [1063] };
 

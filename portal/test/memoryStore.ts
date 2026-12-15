@@ -6,7 +6,8 @@ import type {
   OwnParagonCharacter, RespawnTimer, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
-import { journalRecord, type JournalRecord } from "../src/journal.ts";
+import { monsterRecord } from "../src/drops.ts";
+import { journalRecord, type AccountVariable, type JournalRecord } from "../src/journal.ts";
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -31,7 +32,14 @@ export class MemoryStore implements Store {
   /** Characters' quest logs and number variables, by character id. */
   quests = new Map<number, CharacterQuest[]>();
   numbers = new Map<number, Map<string, number>>();
+  /** Characters' number variables by index, by character id. */
+  characterArrayVars = new Map<number, Map<string, number[]>>();
   accountNumberVars = new Map<number, Map<string, number[]>>();
+  /** Accounts' monster variables (#Drop_, #DropX_, #DropM_ and #Loot_<monster>, #BestSlain and #CardLuck), by account
+   * id. */
+  monsterVars = new Map<number, AccountVariable[]>();
+  /** Permanent global number variables, by name without the $. */
+  serverNumbers = new Map<string, number>();
   respawns: RespawnTimer[] = [];
   /** Items in characters' inventories and carts, by character id. */
   inventories = new Map<number, ItemStack[]>();
@@ -213,6 +221,20 @@ export class MemoryStore implements Store {
   async characterNumbers(accountId: number, charId: number, keys: string[]) {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return new Map();
     return new Map([...this.numbers.get(charId) ?? []].filter(([key]) => keys.includes(key)));
+  }
+
+  async characterArrays(accountId: number, charId: number, keys: string[]) {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return new Map();
+    return new Map([...this.characterArrayVars.get(charId) ?? []].filter(([key]) => keys.includes(key)));
+  }
+
+  async monsterRecord(accountId: number, monsterId: number, cards: number[]) {
+    return monsterRecord(monsterId, (this.monsterVars.get(accountId) ?? [])
+      .filter((v) => v.key !== "#CardLuck" || cards.includes(v.index)));
+  }
+
+  async serverNumber(name: string) {
+    return this.serverNumbers.get(name) ?? 0;
   }
 
   async itemHoldings(accountId: number, itemId: number) {

@@ -51,6 +51,11 @@ export type DbMonster = {
   speed: number;
   /** [item ID, chance in percent], plus a 1 for an MVP prize: likeliest first, the MVP prizes last. */
   drops: ([number, number] | [number, number, 1])[];
+  /** Each roll of its regular drops: [item ID, rate out of 10000], plus a 1 for an exclusive unique, which loot.txt
+   * rolls instead of the map server. */
+  rolls: ([number, number] | [number, number, 1])[];
+  /** Its class (Boss, Guardian and so on), when it isn't Normal. */
+  class?: string;
   /** [map, how many] for each map it spawns on, most first; 0 for an instance's boss, which its script spawns. */
   maps: [string, number][];
   /** The monster whose picture it shows, under /img. */

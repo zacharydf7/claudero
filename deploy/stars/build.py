@@ -8,7 +8,9 @@ second chest hides in the farthest parts of the floor.
 The picks are seeded by the map's name, so rerunning gives the same spots until the map or its NPCs change.
 
 The maps and what their stars need go to portal/src/stars.json too, for the portal's Journal, with the stars' goals,
-drop bonuses and hunting streaks' numbers from stars.txt.
+drop bonuses and hunting streaks' numbers from stars.txt. For the monster pages' chances (#125), it also writes the
+most card luck gives (stars.txt), the Shrine of Plenty's drop blessing (shrine.txt) and the cap on a drop's chance
+(the battle settings).
 
 Rerun it after adding spawns or act areas, from anywhere:
 python deploy/stars/build.py
@@ -31,6 +33,10 @@ from maps import read_cache  # noqa: E402
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
 bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
+# deploy/hunt/build.py, for the battle settings
+_spec = importlib.util.spec_from_file_location('hunt_build', ROOT / 'deploy/hunt/build.py')
+hunt_build = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(hunt_build)
 
 OUT = ROOT / 'npc/custom/stars_maps.txt'
 JSON_OUT = ROOT / 'portal/src/stars.json'
@@ -184,7 +190,10 @@ def main():
         ('elites', 'StarElites'), ('bestiary', 'StarBestiary'), ('drop', 'StarDrop'),
         ('conquerorDrop', 'StarConquerorDrop'), ('masteredDrop', 'StarMasteredDrop'), ('regionDrop', 'StarRegionDrop'),
         ('streakStep', 'StreakStep'), ('streakMax', 'StreakMax'), ('streakMaxDevoted', 'StreakMaxDevoted'),
-        ('streakHold', 'StreakHold'))}
+        ('streakHold', 'StreakHold'), ('cardLuckMax', 'CardLuckMax'))}
+    shrine = (ROOT / 'npc/custom/shrine.txt').read_text(encoding='utf-8')
+    data['shrineDrop'] = int(re.search(r'\t\.Bonus = (\d+);', shrine)[1])
+    data['dropCap'] = hunt_build.battle_settings()['drop_rate_cap']
     data['maps'] = [{'map': name, 'name': title, 'region': region, 'hunt': hunt, 'chests': len(spot_sets),
                      'monsters': normal, 'bosses': bosses}
                     for name, title, region, hunt, tier, normal, bosses, spot_sets in rows]

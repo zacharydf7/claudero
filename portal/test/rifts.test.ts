@@ -46,7 +46,7 @@ test("riftDate_ShouldShowTheMonthAndDayInUtc_WhenGivenADate", () => {
 function riftDb(maps: [string, number][]) {
   const monster: DbMonster = { id: 1063, name: "Lunatic", level: 3, hp: 1, sp: 0, exp: 1, jobExp: 1, attack: [1, 2],
     defense: 0, magicDefense: 0, stats: [1, 1, 1, 1, 1, 1], range: 1, element: "Neutral", elementLevel: 1,
-    race: "Brute", size: "Small", kind: "normal", speed: 200, drops: [[909, 50]], maps };
+    race: "Brute", size: "Small", kind: "normal", speed: 200, drops: [[909, 50]], rolls: [[909, 5000]], maps };
   const place: DbMap = { map: maps[0][0], name: "Memory Rift: Payon Forest", act: 1, power: 100, monsters: [[1063, 4]] };
   const db = indexDatabase({ ...DB, monsters: [monster], maps: [place],
     items: [{ id: 909, name: "Jellopy", type: "Etc", weight: 1, description: [], drops: [[1063, 50]] }] });

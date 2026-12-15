@@ -9,6 +9,8 @@
   alike share the picture named after the first of them. deploy/database/publish.sh uploads them to the server.
 
 Drop chances are scaled by the battle settings and places come from the hunt planner's tables (deploy/hunt/build.py).
+Each monster's rolls keep its regular drops one roll each, with the rate out of 10000 and a 1 for the exclusive uniques
+loot.txt rolls, which the monster pages work out each player's chances from (#125).
 It needs the game client, with the server's patch, for the pictures and descriptions:
 python deploy/database/build.py [client folder, default c:/Games/ClaudeRO]
 """
@@ -168,6 +170,8 @@ def main():
     place = hunt.place_finder()
     settings = hunt.battle_settings()
     info = item_info()
+    # The exclusive uniques on monsters' drop lists, which loot.txt rolls instead of the map server.
+    exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', hunt.LOOT.read_text(encoding='utf-8'))}
 
     mob_maps = defaultdict(lambda: defaultdict(int))   # monster ID: {map: amount}
     for map_name, lines in spawns.items():
@@ -197,10 +201,12 @@ def main():
                  'range': mob.get('AttackRange', 0), 'element': mob.get('Element', 'Neutral'),
                  'elementLevel': mob.get('ElementLevel', 1), 'race': mob.get('Race', 'Formless'),
                  'size': mob.get('Size', 'Small'), 'kind': 'mvp' if mvp else 'boss' if bestiary.is_boss(mob) else
-                 'normal', 'speed': mob.get('WalkSpeed', 150), 'drops': [],
+                 'normal', 'speed': mob.get('WalkSpeed', 150), 'drops': [], 'rolls': [],
                  'maps': sorted(([m, n] for m, n in mob_maps.get(mob_id, {}).items()), key=lambda p: (-p[1], p[0]))}
         if has_picture:
             entry['picture'] = look
+        if mob.get('Class', 'Normal') != 'Normal':
+            entry['class'] = mob['Class']
         # A drop list can name an item more than once, each rolled apart: one row with the chance of getting at least
         # one, for each item and whether it's an MVP prize.
         rolls = defaultdict(float)   # (item ID, MVP prize): chance
@@ -210,6 +216,8 @@ def main():
                 if item_id is not None:
                     rate = hunt.drop_rate(drop.get('Rate', 1), items[item_id], mob, prize, settings)
                     rolls[item_id, prize] = 1 - (1 - rolls[item_id, prize]) * (1 - rate / 10000)
+                    if not prize:
+                        entry['rolls'].append([item_id, rate] + ([1] if item_id in exclusive else []))
         entry['drops'] = [[item_id, percent(p)] + ([1] if prize else []) for (item_id, prize), p in rolls.items()]
         if mob_id in mob_maps:
             for item_id in {item_id for item_id, _ in rolls}:

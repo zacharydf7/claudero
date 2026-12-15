@@ -5076,6 +5076,27 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 	return 0;
 }
 
+/**
+ * Keeps the player's Item Find for monsters' own drops (mob_getdroprate) in the character variable DropFind, for the
+ * portal's monster pages (#125): DropFind[<race>] for each monster race and DropFind[20 + <class>] for each monster
+ * class, each with the bonus for every race or class added. A monster's is its race's plus its class's.
+ */
+static void status_save_drop_find(map_session_data& sd)
+{
+	if (!sd.vars_ok)
+		return;
+	static const int32 drop_find = add_str("DropFind");
+	auto save = [&](uint32 index, int32 value) {
+		int64 reg = reference_uid(drop_find, index);
+		if (pc_readglobalreg(&sd, reg) != value)
+			pc_setglobalreg(&sd, reg, value);
+	};
+	for (int32 race = RC_FORMLESS; race <= RC_DRAGON; race++)
+		save(race, sd.indexed_bonus.dropaddrace[race] + sd.indexed_bonus.dropaddrace[RC_ALL]);
+	for (int32 class_ : { CLASS_NORMAL, CLASS_BOSS, CLASS_GUARDIAN, CLASS_BATTLEFIELD, CLASS_EVENT })
+		save(20 + class_, sd.indexed_bonus.dropaddclass[class_] + sd.indexed_bonus.dropaddclass[CLASS_ALL]);
+}
+
 /// Intermediate function since C++ does not have a try-finally syntax
 int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
 	// Save the old script the player was attached to
@@ -5083,6 +5104,7 @@ int32 status_calc_pc_( map_session_data* sd, uint8 opt ){
 
 	// Store the return value of the original function
 	int32 ret = status_calc_pc_sub( sd, opt );
+	status_save_drop_find(*sd);
 
 	// If an old script is present
 	if( previous_st ){

@@ -618,6 +618,7 @@ bool mob_has_spawn(uint16 mob_id);
 
 int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base_rate, int32 drop_modifier,
 	mob_data* md = nullptr, int32 factor = 1, int32 luck = 0);
+void mob_count_drop(map_session_data& sd, const char* name, uint16 mob_id, t_itemid nameid, int32 value);
 
 // MvP Tomb System
 int32 mvptomb_setdelayspawn(npc_data *nd);

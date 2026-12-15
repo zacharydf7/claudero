@@ -10,7 +10,8 @@ import { actsPage, listedRespawns } from "./actsViews.ts";
 import { runningEvents, type EventsData } from "./events.ts";
 import { eventsPage } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
-import { searchByName, type Database } from "./database.ts";
+import { searchByName, type Database, type DbMonster } from "./database.ts";
+import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
@@ -202,10 +203,35 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, item.name, itemPage(database, itemUses, item, hunted, holdings));
   });
 
-  app.get("/database/monsters/:id", (c) => {
+  const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
+
+  // The account's character a page asks for with ?char=, else one in the game, else the first.
+  const chosenCharacter = (c: Context<Env>, characters: AccountCharacter[]) => {
+    const asked = wholeNumber(c.req.query("char"));
+    return characters.find((ch) => ch.charId === asked) ?? characters.find((ch) => ch.online) ?? characters[0] ?? null;
+  };
+
+  // The account's kills and drops of a monster, and one character's chances at its drops on the ?map= asked for.
+  const accountMonster = async (c: Context<Env>, accountId: number, monster: DbMonster) => {
+    const cards = monster.drops.map(([id]) => id).filter((id) => database.item.get(id)?.type === "Card");
+    const [characters, journalRecord, record, streaks, shrineEnd] = await Promise.all([
+      store.accountCharacters(accountId), store.accountJournal(accountId), store.monsterRecord(accountId, monster.id,
+        cards), store.accountStreaks(accountId), store.serverNumber("ShrineDropEnd")]);
+    const character = chosenCharacter(c, characters);
+    const finds = character ? await store.characterArrays(accountId, character.charId, ["DropFind", "LootFind"])
+      : new Map<string, number[]>();
+    return monsterYou(database, monster, { journal, journalRecord, record, streaks, characters, character,
+      dropFind: finds.get("DropFind") ?? [], lootFind: finds.get("LootFind")?.[0] ?? 0,
+      askedMap: c.req.query("map") ?? null, shrineEnd, nowSeconds: now() });
+  };
+
+  // Signed in, a monster's page also shows the account's kills and drops of it, and a character's chances.
+  app.get("/database/monsters/:id", async (c) => {
     const monster = database.monster.get(Number(c.req.param("id")));
     if (!monster) return page(c, "Not found", messagePage("Not found", "There's no monster with that ID."), 404);
-    return page(c, monster.name, monsterPage(database, monster));
+    const account = c.get("account");
+    return page(c, monster.name, monsterPage(database, monster,
+      account ? await accountMonster(c, account.accountId, monster) : null));
   });
 
   app.get("/database/maps/:map", (c) => {
@@ -319,14 +345,6 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.characterItems(accountId, charId, "cart")]);
     return page(c, character.name, characterPage(character, inventory, cart, database));
   });
-
-  const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
-
-  // The account's character a page asks for with ?char=, else one in the game, else the first.
-  const chosenCharacter = (c: Context<Env>, characters: AccountCharacter[]) => {
-    const asked = wholeNumber(c.req.query("char"));
-    return characters.find((ch) => ch.charId === asked) ?? characters.find((ch) => ch.online) ?? characters[0] ?? null;
-  };
 
   // One act's quests for one of the account's characters (chosenCharacter). Without an act, the act that character is
   // in, else Act 1.

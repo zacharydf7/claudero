@@ -78,6 +78,22 @@ export interface Streak {
   online: boolean;
 }
 
+/** An account's own record of one monster, from its account variables (#119). */
+export interface MonsterRecord {
+  /** Every kill of it, from #BestSlain (npc/custom/bestiary.txt), or 0 before the first one it counted. */
+  slain: number;
+  /** How many of each item on its drop list dropped for the account (#Drop_<monster>, mob.cpp and loot.txt). */
+  drops: Map<number, number>;
+  /** How many of each to expect from the same rolls: each roll's chance added up (#DropX_<monster>). */
+  expected: Map<number, number>;
+  /** How many of each MVP prize went to the account (#DropM_<monster>, mob.cpp). */
+  prizes: Map<number, number>;
+  /** How many of each item dropped for the account as the extra loot every kill rolls (#Loot_<monster>, loot.txt). */
+  loot: Map<number, number>;
+  /** For each of its cards asked about, the misses card luck counts (#CardLuck, mob.cpp). */
+  cardLuck: Map<number, number>;
+}
+
 /** An account's Waystone records (npc/custom/waystones.txt), under the name of its highest-Paragon character. */
 export interface WaystoneRecord {
   name: string;
@@ -236,6 +252,13 @@ export interface Store {
   characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>>;
   /** The account's number variables among `keys` that are set, each as its values by index (0 where unset). */
   accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>>;
+  /** The character's number variables among `keys` that are set, each as its values by index (0 where unset), if the
+   * character is the account's. */
+  characterArrays(accountId: number, charId: number, keys: string[]): Promise<Map<string, number[]>>;
+  /** The account's record of the monster, with the card luck of each card in `cards`. */
+  monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord>;
+  /** A permanent global number variable's value ($<name>, in mapreg), as the map server last saved it, or 0. */
+  serverNumber(name: string): Promise<number>;
   /** Where the account has an item: storage, then the Storehouse tabs, then its characters in select-screen order. */
   itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]>;
   /** The dead monsters from slow spawns on `maps`, the soonest back first. */

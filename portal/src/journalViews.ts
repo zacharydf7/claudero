@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import type { Database, DbMonster } from "./database.ts";
 import {
-  bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, type Bestiary, type BestiaryMonster,
+  bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary, type BestiaryMonster,
   type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
 import type { Streak } from "./store.ts";
@@ -130,11 +130,9 @@ function filters(view: JournalView, extra: [number, string]) {
  * its character is logged out. A character that logged in since its last save counts down from what it had left.
  */
 function streaksCard(stars: Stars, streaks: Streak[], record: JournalRecord, database: Database, nowSeconds: number) {
-  const running = streaks.map((streak) => {
-    const until = streak.loggedOut ? streak.loggedOut.getTime() / 1000 : nowSeconds;
-    return { ...streak, left: Math.floor(streak.last.getTime() / 1000 + stars.streakHold - until),
-      paused: streak.loggedOut !== null && !streak.online };
-  }).filter((streak) => streak.left > 0).sort((a, b) => a.left - b.left);
+  const running = streaks.map((streak) => ({ ...streak, left: streakLeft(stars, streak, nowSeconds),
+    paused: streak.loggedOut !== null && !streak.online }))
+    .filter((streak) => streak.left > 0).sort((a, b) => a.left - b.left);
   return html`<section class="card">
     <h2>Hunting streaks</h2>
     ${running.length ? html`<ul class="streaks">${running.map((streak) => {

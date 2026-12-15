@@ -206,7 +206,8 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
     image-rendering: pixelated; }
   .row { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
   .muted { color: var(--muted); font-size: .875rem; }
-  .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
+  .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor;
+    white-space: nowrap; }
   .bug { color: var(--bug); } .feature { color: var(--feature); }
   .up { color: var(--up); } .down { color: var(--down); }
   .error { color: var(--down); font-weight: 600; } .notice { color: var(--up); font-weight: 600; }

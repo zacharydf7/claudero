@@ -5,9 +5,10 @@ import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  OwnParagonCharacter, ParagonCharacter, RespawnTimer, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord,
-  WebRequest,
+  MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, Store, Streak, VentureRecord, WaystoneProgress,
+  WaystoneRecord, WebRequest,
 } from "./store.ts";
+import { monsterRecord } from "./drops.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
@@ -124,6 +125,18 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   options: [0, 1, 2, 3, 4].filter((i) => row[`option_id${i}`])
     .map((i) => [row[`option_id${i}`], row[`option_val${i}`]] as [number, number]),
 });
+
+// Number variables' rows, as each variable's values by index, with 0 where an index is unset.
+function byIndex(rows: RowDataPacket[]) {
+  const found = new Map<string, number[]>();
+  for (const row of rows) {
+    const values = found.get(row.key) ?? [];
+    while (values.length < row.index) values.push(0);
+    values[row.index] = Number(row.value);
+    found.set(row.key, values);
+  }
+  return found;
+}
 
 async function insertFiles(connection: PoolConnection, issueId: number, commentId: number | null, files: NewFile[]) {
   for (const file of files) {
@@ -427,14 +440,30 @@ export class MariaDbStore implements Store {
   async accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN (?)", [accountId, keys]);
-    const found = new Map<string, number[]>();
-    for (const row of rows) {
-      const values = found.get(row.key) ?? [];
-      while (values.length < row.index) values.push(0);
-      values[row.index] = Number(row.value);
-      found.set(row.key, values);
-    }
-    return found;
+    return byIndex(rows);
+  }
+
+  async characterArrays(accountId: number, charId: number, keys: string[]): Promise<Map<string, number[]>> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT r.`key`, r.`index`, r.value FROM char_reg_num r JOIN `char` c ON c.char_id = r.char_id "
+      + "WHERE r.char_id = ? AND c.account_id = ? AND r.`key` IN (?)", [charId, accountId, keys]);
+    return byIndex(rows);
+  }
+
+  async monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN (?, ?, ?, ?) "
+      + "OR (`key` = '#BestSlain' AND `index` = ?) OR (`key` = '#CardLuck' AND `index` IN (?)))",
+      [accountId, `#Drop_${monsterId}`, `#DropX_${monsterId}`, `#DropM_${monsterId}`, `#Loot_${monsterId}`, monsterId,
+        cards.length ? cards : [0]]);
+    return monsterRecord(monsterId, rows.map((row) => ({ key: row.key, index: Number(row.index),
+      value: Number(row.value) })));
+  }
+
+  async serverNumber(name: string): Promise<number> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT value FROM mapreg WHERE varname = ? AND `index` = 0", [`$${name}`]);
+    return rows[0] ? Number(rows[0].value) || 0 : 0;
   }
 
   async itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]> {

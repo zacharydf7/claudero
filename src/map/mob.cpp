@@ -3102,6 +3102,22 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 }
 
 /**
+ * Adds to one of the counts of a monster's drops that the portal's monster pages show for the player's account
+ * (#119), the account variable <name><monster>[<item>]: #Drop_ counts the drops from its drop list, #DropX_ adds up
+ * the chance of each roll for them out of 10000 (the drops to expect), #DropM_ counts its MVP prizes, and #Loot_
+ * counts the extra loot the loot script drops for it (script.cpp).
+ */
+void mob_count_drop(map_session_data& sd, const char* name, uint16 mob_id, t_itemid nameid, int32 value)
+{
+	if (!sd.vars_ok)
+		return;
+	char key[32];
+	safesnprintf(key, sizeof(key), "%s%hu", name, mob_id);
+	int64 reg = reference_uid(add_str(key), nameid);
+	pc_setaccountreg(&sd, reg, pc_readaccountreg(&sd, reg) + value);
+}
+
+/**
  * Get modified drop rate
  * @param src: Source object
  * @param mob: Monster data
@@ -3702,7 +3718,13 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					luck);
 
 				// attempt to drop the item
-				if (rnd() % 10000 >= drop_rate) {
+				bool dropped = rnd() % 10000 < drop_rate;
+				if (owner_sd != nullptr) {
+					mob_count_drop(*owner_sd, "#DropX_", md->mob_id, entry->nameid, drop_rate);
+					if (dropped)
+						mob_count_drop(*owner_sd, "#Drop_", md->mob_id, entry->nameid, 1);
+				}
+				if (!dropped) {
 					if (luck_reg != 0 && misses * entry->rate < card_luck_max * 100)
 						pc_setaccountreg(owner_sd, luck_reg, misses + 1);
 					continue;
@@ -3890,6 +3912,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				item.identify= itemdb_isidentified(item.nameid);
 				clif_mvp_item(mvp_sd,item.nameid);
 				log_mvp_nameid = item.nameid;
+				mob_count_drop(*mvp_sd, "#DropM_", md->mob_id, item.nameid, 1);
 
 				//A Rare MVP Drop Global Announce by Lupus
 				if(temp<=battle_config.rare_drop_announce) {

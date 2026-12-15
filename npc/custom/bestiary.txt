@@ -92,6 +92,11 @@ function	script	F_BestKill	{
 		.@n = callfunc("F_PartyHere", .@here);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@here[.@i];
+		// Every kill, for the portal's monster pages (#119), starting from the bestiary's count: #BestKill stops at the
+		// last tier.
+		if (!#BestSlain[.@mob])
+			#BestSlain[.@mob] = #BestKill[.@mob];
+		#BestSlain[.@mob]++;
 		callfunc "F_BestCount", .@mob;
 		if (isequipped(61195))
 			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
