@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadAdventures } from "../src/adventures.ts";
-import { loadBonuses } from "../src/bonuses.ts";
+import { LEGACY_LAST, legacyNeed, loadBonuses } from "../src/bonuses.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
@@ -24,7 +24,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "crafting", "album", "paragon", "guild-hall", "ventures", "waystones", "christmas"]);
+    ["getting-started", "loot", "crafting", "album", "legacy", "paragon", "guild-hall", "ventures", "waystones",
+      "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -80,6 +81,19 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
   assert.match(text, new RegExp(`stop at ${album.cap}% each`));
   const [, rank2, rank3] = album.rankSpares;
   assert.match(text, new RegExp(`${rank2} spare takes the card to rank 2, and ${rank3 - rank2} more to rank 3`));
+});
+
+test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
+  const { slots, stats, milestones } = loadBonuses().legacy;
+  const text = readFileSync(new URL("../src/guides/legacy.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const xp = (level: number) => legacyNeed(level).toLocaleString("en-US");
+  assert.ok(text.includes(`${xp(1)} for level 1, ${xp(10)} for level 10, ${xp(50)} for level 50 and ${xp(100)} for `
+    + `level 100 and every level after it.`));
+  for (const slot of [1, 3, 4, 5, 6, 9]) assert.ok(text.includes(`**${slot}:** ${slots[slot]}.`), slots[slot]);
+  assert.ok(text.includes(`in the order ${stats.join(", ")} and around again`));
+  milestones.forEach((milestone, i) => assert.ok(text.includes(`**Level ${i * 10 + 10}:** ${milestone}.`), milestone));
+  assert.ok(text.includes(`from 110 to ${LEGACY_LAST} adds`));
+  assert.ok(text.includes(`Levels past ${LEGACY_LAST} add nothing`));
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
