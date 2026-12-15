@@ -129,6 +129,4 @@ out whole. A safe pull costs four times as much and always works.
 
 ## Selling shards for Marks
 
-**Sell shards for Marks** pays Awakening 1, Growth 3, Ascension 8, Turmoil 4, Radiant 25, Corruption 30 and Socket 6,
-counting your Kafra storage. Marks are shared by your account's characters, and buy things in the Cash Shop or a gamble
-with the Gambler. The Cash Shop sells shards for more, so trading back and forth loses Marks.
+**Sell shards for Marks** buys your shards, counting your Kafra storage; see the [Marks guide](/guide/marks).

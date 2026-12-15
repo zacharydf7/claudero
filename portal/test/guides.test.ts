@@ -28,8 +28,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "camp", "loot", "stars", "crafting", "hatter", "album", "legacy", "mastery", "lasting",
-      "armory", "paragon", "guild-hall", "expeditions", "ventures", "waystones", "rifts", "christmas"]);
+    ["getting-started", "camp", "loot", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery",
+      "lasting", "armory", "paragon", "guild-hall", "expeditions", "ventures", "waystones", "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -200,6 +200,39 @@ test("hatterGuide_ShouldMatchTheGamesHatter_WhenGivenItsHatsAndEarnedCostumes", 
   }
   const entries = (heading: string) => section(heading).match(/- \*\*/g)?.length;
   assert.deepEqual([entries("## Hats"), entries("## Earned costumes")], [hats, earned]);
+});
+
+test("marksGuide_ShouldMatchTheGamesPrices_WhenGivenTheCashShopAndShardBroker", () => {
+  const db = loadDatabase();
+  const { uses, sources } = loadItemUses();
+  const text = readFileSync(new URL("../src/guides/marks.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const section = (heading: string) => text.split(`${heading} `)[1].split(/ #+ /)[0];
+  // What the guide says each item costs: "- **A, B and C:** 2 Marks each." gives each of A, B and C 2.
+  const prices = new Map<string, number>();
+  for (const [, names, marks] of `${section("### Shards")} ${section("### Consumables")}`
+    .matchAll(/- \*\*([^*]+):\*\* (\d+) Marks/g)) {
+    for (const name of names.split(/, | and /)) prices.set(name, Number(marks));
+  }
+  const shop = Object.entries(sources).flatMap(([id, rows]) => rows.filter((row) => row.how === "Cash Shop")
+    .map((row) => ({ id: Number(id), marks: row.marks! })));
+  const range = (first: number) => {
+    const marks = shop.filter(({ id }) => id >= first && id < first + 1000).map((item) => item.marks);
+    return `from ${Math.min(...marks)} to ${Math.max(...marks)} Marks`;
+  };
+  assert.ok(text.includes(`uniques, ${range(61000)}.`));
+  assert.ok(text.includes(`**Set Items:** ${range(62000)},`));
+  const others = shop.filter(({ id }) => id < 61000 || id >= 63000);
+  for (const { id, marks } of others) assert.equal(prices.get(db.item.get(id)!.name), marks, db.item.get(id)!.name);
+  assert.equal(prices.size, others.length);
+  const selling = section("## Selling shards");
+  let bought = 0;
+  for (const [id, rows] of Object.entries(uses)) {
+    const pays = rows.find((row) => row.how === "Shard Broker")?.name;
+    if (!pays) continue;
+    assert.ok(selling.includes(`**${db.item.get(Number(id))!.name}:** ${pays}.`), id);
+    bought++;
+  }
+  assert.equal(selling.match(/- \*\*/g)?.length, bought);
 });
 
 test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
