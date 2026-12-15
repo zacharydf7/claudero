@@ -706,22 +706,23 @@ export function corruptConfirmPage(data: CraftingData, db: Database, character: 
       <a href="${benchLink(character.charId, stack, String(data.materials.shards[5]))}">Never mind</a></form></div>`;
 }
 
-/** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stone and fee. */
+/** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stones and fee. */
 function refiningCard(data: CraftingData, db: Database, hallBonus: number | null) {
-  const { chance, stoneTier, fee, safe } = data.refine;
+  const { chance, stoneTier, stoneCount, fee, safe } = data.refine;
   return html`<section id="refining"><h2 class="visually-hidden">Refining</h2>
     <p>Up to +${safe} always works, and the Artisan can take an item there in one go. Past that, a failure breaks the
       item, unless you risk a Warding Seal: then the seal is used up and the item keeps its level. ${hallBonus === null
         ? "Your Guild Hall's refine bonus adds to each chance."
         : hallBonus ? `Your Guild Hall adds ${hallBonus}% to each chance, as shown.` : ""} On a unique or mythic, each
       level also adds a tenth of every bonus.</p>
-    <table class="data"><thead><tr><th>Level</th><th>Chance</th><th>Tempering Stone</th><th>Fee</th></tr></thead>
+    <table class="data"><thead><tr><th>Level</th><th>Chance</th><th>Tempering Stones</th><th>Fee</th></tr></thead>
       <tbody>${chance.slice(1).map((_, i) => {
         const level = i + 1;
         const stone = db.item.get(data.materials.stones[stoneTier[level]]);
         const odds = refineOdds(data, level, hallBonus ?? 0);
         return html`<tr><td>+${level}</td><td>${odds}</td>
-          <td>${stone ? itemLink(stone) : ""}</td><td>${count(fee * level * level)} zeny</td></tr>`;
+          <td>${stone ? html`${stoneCount[level]} × ${itemLink(stone)}` : ""}</td>
+          <td>${count(fee * level * level)} zeny</td></tr>`;
       })}</tbody></table></section>`;
 }
 

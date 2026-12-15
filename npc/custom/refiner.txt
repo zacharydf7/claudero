@@ -2,12 +2,13 @@
 //= Replaces the official refiners, which are hidden, with a Refiner in each one's place, and refines for the Artisan
 //= (crafting.txt) in every camp. Gear goes up to +10, and each level adds the usual ATK or DEF and, on a unique or
 //= mythic, 10% of every bonus it has (F_RefineScales, bonuses.txt).
-//= Each try costs one Tempering Stone of the tier for the level it aims at, plus zeny that grows with that level. Up
-//= to +4 it can't fail, so the Refiner offers to take an item there in one go, with the player paying for every level
-//= at once. Past that a failure breaks the item, unless the player chose to risk a Warding Seal on it: then the seal
-//= is used up and the item keeps its level. The Guild Hall's refine bonus (@HallRefine, hall.txt) adds to the
-//= chance. Stones and seals drop from monsters (loot.txt), and the Refiner trades Shard Dust for stones. It also
-//= counts and takes stones and seals from Kafra storage, after the inventory (F_Have and F_Take, fetch.txt).
+//= Each try costs Tempering Stones of the tier for the level it aims at, as many as .StoneCount gives, plus zeny
+//= that grows with that level (#142). Up to +4 it can't fail, so the Refiner offers to take an item there in one
+//= go, with the player paying for every level at once. Past that a failure breaks the item, unless the player chose
+//= to risk a Warding Seal on it: then the seal is used up and the item keeps its level. The Guild Hall's refine
+//= bonus (@HallRefine, hall.txt) adds to the chance. Stones and seals drop from monsters (loot.txt), and the Refiner
+//= trades Shard Dust for stones. It also counts and takes stones and seals from Kafra storage, after the inventory
+//= (F_Have and F_Take, fetch.txt).
 //= A Whitesmith's Weapon Refine opens the same refine anywhere (src/map/skills/merchant/upgradeweapon.cpp), for the
 //= weapons they're holding only and up to the skill's level, with no zeny and half a percent more chance for each
 //= job level past 50, as the official skill gives.
@@ -132,6 +133,7 @@ function	script	F_WebRefine	{
 	.@sealid = getvariableofnpc(.Seal, .@npc$);
 	copyarray .@chance, getvariableofnpc(.Chance, .@npc$), getarraysize(getvariableofnpc(.Chance, .@npc$));
 	copyarray .@tier, getvariableofnpc(.StoneTier, .@npc$), getarraysize(getvariableofnpc(.StoneTier, .@npc$));
+	copyarray .@count, getvariableofnpc(.StoneCount, .@npc$), getarraysize(getvariableofnpc(.StoneCount, .@npc$));
 	copyarray .@stones, getvariableofnpc(.Stones, .@npc$), getarraysize(getvariableofnpc(.Stones, .@npc$));
 	if (.@lv >= .@max)
 		return "Your " + .@name$ + " is +" + .@max + ". That's as far as it goes.";
@@ -142,7 +144,7 @@ function	script	F_WebRefine	{
 		if (.@lv + 1 >= .@safe)
 			return "Only gear at +" + (.@safe - 2) + " or lower goes to +" + .@safe + " in one go.";
 		for (.@l = .@lv + 1; .@l <= .@safe; .@l++) {
-			.@need[.@tier[.@l]]++;
+			.@need[.@tier[.@l]] += .@count[.@l];
 			.@all += .@fee * .@l * .@l;
 		}
 		for (.@t = 0; .@t < getarraysize(.@stones); .@t++) {
@@ -166,17 +168,18 @@ function	script	F_WebRefine	{
 	}
 	.@next = .@lv + 1;
 	.@stone = .@stones[.@tier[.@next]];
+	.@n = .@count[.@next];
 	.@cost = .@fee * .@next * .@next;
 	// A scalar for min(), which would read the rest of an array given an element.
 	.@odds = .@chance[.@next] + @HallRefine;
 	.@odds = min(100, .@odds);
-	if (F_Have(.@stone) < 1 || Zeny < .@cost)
-		return "You need one " + getitemname(.@stone) + " and " + callfunc("F_InsertComma", .@cost)
-			+ " zeny to take the " + .@name$ + " to +" + .@next + ".";
+	if (F_Have(.@stone) < .@n || Zeny < .@cost)
+		return "You need " + (.@n == 1 ? "one " + getitemname(.@stone) : .@n + " " + getitemname(.@stone) + "s")
+			+ " and " + callfunc("F_InsertComma", .@cost) + " zeny to take the " + .@name$ + " to +" + .@next + ".";
 	.@seal = .@seal && .@odds < 100;
 	if (.@seal && F_Have(.@sealid) < 1)
 		return "You have no " + getitemname(.@sealid) + ", so nothing was refined or used.";
-	F_Take(.@stone, 1);
+	F_Take(.@stone, .@n);
 	Zeny -= .@cost;
 	@web_ok = 1;
 	if (rand(100) < .@odds) {
@@ -266,7 +269,7 @@ L_Pick:
 	.@safe = min(.Safe, .@max);
 	if (.@lv + 1 < .@safe) {
 		for (.@l = .@lv + 1; .@l <= .@safe; .@l++) {
-			.@need[.StoneTier[.@l]]++;
+			.@need[.StoneTier[.@l]] += .StoneCount[.@l];
 			.@all += .@ws ? 0 : .Fee * .@l * .@l;
 		}
 		for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
@@ -313,6 +316,8 @@ L_Pick:
 L_One:
 	.@next = .@lv + 1;
 	.@stone = .Stones[.StoneTier[.@next]];
+	.@n = .StoneCount[.@next];
+	.@stones$ = .@n == 1 ? "one " + getitemname(.@stone) : .@n + " " + getitemname(.@stone) + "s";
 	.@fee = .Fee * .@next * .@next;
 	.@chance = .Chance[.@next] + @HallRefine;
 	if (.@ws) {
@@ -321,7 +326,7 @@ L_One:
 	}
 	.@chance = min(100, .@chance);
 	mes .@npc$;
-	mes "Taking the +" + .@lv + " " + .@name$ + " to +" + .@next + " costs one " + getitemname(.@stone)
+	mes "Taking the +" + .@lv + " " + .@name$ + " to +" + .@next + " costs " + .@stones$
 		+ (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny" : "") + ", and works " + .@chance
 		+ "% of the time.";
 	if (.@chance < 100) {
@@ -342,10 +347,9 @@ L_One:
 		}
 	} else if (select("Refine:Never mind") == 2)
 		close;
-	if (F_Have(.@stone) < 1 || Zeny < .@fee) {
+	if (F_Have(.@stone) < .@n || Zeny < .@fee) {
 		mes .@npc$;
-		mes "That takes one " + getitemname(.@stone) + (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny"
-			: "") + ".";
+		mes "That takes " + .@stones$ + (.@fee ? " and " + callfunc("F_InsertComma", .@fee) + " zeny" : "") + ".";
 		close;
 	}
 	// The item could have been swapped or refined elsewhere while the menus were open.
@@ -354,7 +358,7 @@ L_One:
 		mes "Your gear changed while you were choosing, so nothing was refined or used.";
 		close;
 	}
-	F_Take(.@stone, 1);
+	F_Take(.@stone, .@n);
 	Zeny -= .@fee;
 	if (rand(100) < .@chance) {
 		successrefitem .@part;
@@ -389,15 +393,15 @@ OnWeaponRefine:
 
 L_Help:
 	mes .@npc$;
-	mes "Each try takes one Tempering Stone and some zeny. Which stone depends on the level you're aiming for:";
+	mes "Each try takes Tempering Stones and some zeny.";
+	mes "Which stone, and how many, depend on the level you're aiming for:";
 	for (.@t = 0; .@t < getarraysize(.Stones); .@t++) {
-		deletearray .@lvs;
+		.@lvs$ = "";
 		for (.@l = 1; .@l <= .Max; .@l++) {
 			if (.StoneTier[.@l] == .@t)
-				.@lvs[getarraysize(.@lvs)] = .@l;
+				.@lvs$ += (.@lvs$ == "" ? "" : ", ") + .StoneCount[.@l] + " for +" + .@l;
 		}
-		mes "- " + getitemname(.Stones[.@t]) + ": +" + .@lvs[0]
-			+ (getarraysize(.@lvs) > 1 ? " to +" + .@lvs[getarraysize(.@lvs) - 1] : "");
+		mes "- " + getitemname(.Stones[.@t]) + ": " + .@lvs$;
 	}
 	next;
 	mes .@npc$;
@@ -424,10 +428,11 @@ L_Trade:
 OnInit:
 	.Max = 10;
 	.Safe = 4;
-	.Fee = 500;	// zeny, times the square of the level aimed at: 500 for +1, 12,500 for +5, 50,000 for +10
-	// By the level aimed at: the chance in percent, and the tier of stone it takes (0 is .Stones[0]).
+	.Fee = 1000;	// zeny, times the square of the level aimed at: 1,000 for +1, 25,000 for +5, 100,000 for +10 (#142)
+	// By the level aimed at: the chance in percent, the tier of stone it takes (0 is .Stones[0]) and how many (#142).
 	setarray .Chance, 0, 100, 100, 100, 100, 75, 65, 55, 45, 35, 25;
 	setarray .StoneTier, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 4;
+	setarray .StoneCount, 0, 1, 2, 3, 4, 2, 3, 3, 4, 4, 5;
 	// Rough, plain, Fine, Flawless and Divine Tempering Stones, one tier for each act, and what each costs in Shard
 	// Dust.
 	setarray .Stones, 60051, 60052, 60053, 60054, 60055;

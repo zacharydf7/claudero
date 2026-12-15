@@ -762,7 +762,7 @@ test("crafting_ShouldAskToSignInAndShowTheTables_WhenSignedOut", async () => {
     /Weapon element <span class="muted">\(one per item\)<\/span><\/td>\s*<td>[\d.]+%<\/td>\s*<td>—<\/td>\s*<td>—</);
   assert.match(body, /Your Guild Hall&#39;s refine bonus adds to each chance\./);
   assert.match(body, /<td>\+4<\/td><td>Always<\/td>/);
-  assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td><\/td><td>12,500 zeny<\/td>/);
+  assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td><\/td>\s*<td>25,000 zeny<\/td>/);
   assert.doesNotMatch(body, /<th>With /);
 });
 

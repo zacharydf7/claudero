@@ -192,6 +192,7 @@ def render():
         'lockPrices': array(re.search(r'function\tscript\tF_LockPrice\t\{(.*?)\n\}', script, re.S)[1],
                             '@lockprice')[1:],
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
+                   'stoneCount': array(refiner, 'StoneCount'),
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
         'fixedPower': id_ranges(script, 'F_FixedPower'),

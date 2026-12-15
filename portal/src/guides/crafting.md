@@ -99,14 +99,14 @@ Radiant.
 ## Refining
 
 **Refine gear** goes up to +10, and Refiners in the towns do the same. Each level adds the usual ATK or DEF. Each try
-costs 500 zeny times the square of the level you're aiming for (12,500 for +5, 50,000 for +10), plus a Tempering Stone
-for that level:
+costs 1,000 zeny times the square of the level you're aiming for (25,000 for +5, 100,000 for +10), plus Tempering
+Stones for that level:
 
-- **Rough Tempering Stone:** +1 to +4.
-- **Tempering Stone:** +5 and +6.
-- **Fine Tempering Stone:** +7 and +8.
-- **Flawless Tempering Stone:** +9.
-- **Divine Tempering Stone:** +10.
+- **Rough Tempering Stone:** 1 for +1, 2 for +2, 3 for +3 and 4 for +4.
+- **Tempering Stone:** 2 for +5 and 3 for +6.
+- **Fine Tempering Stone:** 3 for +7 and 4 for +8.
+- **Flawless Tempering Stone:** 4 for +9.
+- **Divine Tempering Stone:** 5 for +10.
 
 Up to +4 it always works, and the Artisan can take an item there in one go. After that the chances are 75% for +5, 65%
 for +6, 55% for +7, 45% for +8, 35% for +9 and 25% for +10, and your Guild Hall's refine bonus adds to each. A failure

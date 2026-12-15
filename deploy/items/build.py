@@ -264,12 +264,13 @@ def artisan(tables):
         tables.uses[essence].append(row('Essence Crafter', EVERY_CAMP, name=f'a bonus for {into}', amount=1))
 
     refiner = npcs['Refiner#camp']
-    stones, tiers = array(refiner, 'Stones'), array(refiner, 'StoneTier')
+    stones, tiers, counts = array(refiner, 'Stones'), array(refiner, 'StoneTier'), array(refiner, 'StoneCount')
     for tier, (stone, price) in enumerate(zip(stones, array(refiner, 'DustPrice'))):
-        levels = [level for level, t in enumerate(tiers) if t == tier and level > 0]
-        name = (f'refining to +{levels[0]} through +{levels[-1]}' if len(levels) > 2
-                else 'refining to ' + ' and '.join(f'+{level}' for level in levels))
-        tables.uses[stone].append(row('Refiner', EVERY_CAMP, name=name, amount=1))
+        # A row for each level, since each takes its own number of stones (#142).
+        for level, t in enumerate(tiers):
+            if t == tier and level > 0:
+                tables.uses[stone].append(row('Refiner', EVERY_CAMP, name=f'refining to +{level}',
+                                              amount=counts[level]))
         tables.trade('Refiner', EVERY_CAMP, [[dust, price]], stone)
     seal = int(re.search(r'\.Seal = (\d+);', refiner)[1])
     tables.uses[seal].append(row('Refiner', EVERY_CAMP, name='keeping a failed refine from breaking the item',

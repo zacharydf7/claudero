@@ -83,9 +83,10 @@ test("shardTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmoun
 });
 
 test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {
-  // The real table: up to +4 can't fail with tier 0 stones, +5 takes a tier 1 stone at 75%, and +10 is the top.
-  assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [3], zeny: 500 * (4 + 9 + 16), chance: 100 });
-  assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 1], zeny: 500 * 25, chance: 85 });
+  // The real table: up to +4 can't fail with 2, 3 and 4 tier 0 stones, +5 takes 2 tier 1 stones at 75%, and +10 is
+  // the top.
+  assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [9], zeny: 1000 * (4 + 9 + 16), chance: 100 });
+  assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 2], zeny: 1000 * 25, chance: 85 });
   assert.equal(refineTry(DATA, 9, false, 90)?.chance, 100);
 });
 

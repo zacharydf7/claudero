@@ -29,9 +29,9 @@ export interface CraftingData {
   offering: { options: number[]; prices: number[] };
   /** The bonus lock's price at tiers 1 to 4, doubled for each lock already on the item (F_LockPrice). */
   lockPrices: number[];
-  /** By target level 0 to 10: the chance and the Tempering Stone (an index into materials.stones). Each try costs
-   * `fee` times the square of the target level; up to `safe` it always works. */
-  refine: { chance: number[]; stoneTier: number[]; fee: number; safe: number };
+  /** By target level 0 to 10: the chance, the Tempering Stone (an index into materials.stones) and how many a try
+   * takes. Each try costs `fee` times the square of the target level; up to `safe` it always works. */
+  refine: { chance: number[]; stoneTier: number[]; stoneCount: number[]; fee: number; safe: number };
   /** The [first, last] item IDs whose power is set (uniques, set items, fused items, mythics and Waystones). */
   fixedPower: [number, number][];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
@@ -253,13 +253,13 @@ export function pullCost(data: CraftingData, db: Database, stack: ItemStack, bas
  * can't.
  */
 export function refineTry(data: CraftingData, level: number, go: boolean, hallBonus: number) {
-  const { chance, stoneTier, fee, safe } = data.refine;
+  const { chance, stoneTier, stoneCount, fee, safe } = data.refine;
   if (level >= chance.length - 1 || (go && level + 1 >= safe)) return null;
   const to = go ? safe : level + 1;
   const stones: number[] = [];
   let zeny = 0;
   for (let l = level + 1; l <= to; l++) {
-    stones[stoneTier[l]] = (stones[stoneTier[l]] ?? 0) + 1;
+    stones[stoneTier[l]] = (stones[stoneTier[l]] ?? 0) + stoneCount[l];
     zeny += fee * l * l;
   }
   return { to, stones, zeny, chance: Math.min(100, chance[to] + hallBonus) };
