@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  craftedRange, loadCrafting, poolShares, reviewGear, shardTrade, type AffixFamily, type CraftingData,
+  craftedRange, loadCrafting, poolShares, refineTry, reviewGear, shardTrade, type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -18,7 +18,7 @@ const DB = indexDatabase({ items: [
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, broken: false,
-  cards: [0, 0, 0, 0], options: [] as [number, number][] };
+  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0" };
 
 const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`);
 
@@ -79,4 +79,16 @@ test("shardTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmoun
   assert.equal(shardTrade(DATA, "ShardBuy", shard, 0), null);
   assert.equal(shardTrade(DATA, "ShardBuy", shard, DATA.tradeMost + 1), null);
   assert.notEqual(shardTrade(DATA, "ShardBuy", shard, DATA.tradeMost), null);
+});
+
+test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () => {
+  // The real table: up to +4 can't fail with tier 0 stones, +5 takes a tier 1 stone at 75%, and +10 is the top.
+  assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [3], zeny: 500 * (4 + 9 + 16), chance: 100 });
+  assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 1], zeny: 500 * 25, chance: 85 });
+  assert.equal(refineTry(DATA, 9, false, 90)?.chance, 100);
+});
+
+test("refineTry_ShouldRefuse_WhenGivenTheTopLevelOrAOneGoTryTooCloseToTheSafeLevel", () => {
+  assert.equal(refineTry(DATA, 10, false, 0), null);
+  assert.equal(refineTry(DATA, 3, true, 0), null);
 });

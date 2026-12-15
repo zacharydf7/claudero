@@ -5,8 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
-import { isTrade, materialIds, POOLS, shardTrade, type CraftingData } from "./crafting.ts";
-import { craftingPage } from "./craftingViews.ts";
+import { isCrafting, isTrade, materialIds, POOLS, refineTry, shardTrade, type CraftingData } from "./crafting.ts";
+import { craftingPage, refineConfirmPage } from "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { runningEvents, type EventsData } from "./events.ts";
@@ -269,10 +269,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, guide.title, guidePage(guide));
   });
 
-  // The crafting page, after a refused trade with its `error`. The bonus table's gear, tier and catalyst come from the
-  // query, each falling back to the first. Signed in, the page also counts the account's materials and its Guild Hall's
-  // refine bonus, and shows a character's gear and shard trades (`charId`, else ?char=). While that character is online
-  // and a trade is settling, the page reloads until the game has saved it.
+  // The crafting page, after a refused request with its `error`. The bonus table's gear, tier and catalyst come from
+  // the query, each falling back to the first. Signed in, the page also counts the account's materials and its Guild
+  // Hall's refine bonus, and shows a character's gear and crafting requests (`charId`, else ?char=). While that
+  // character is online and a request is settling, the page reloads until the game has saved it.
   const showCrafting = async (c: Context<Env>, charId: number | null = null, error: string | null = null) => {
     const account = c.get("account");
     const pool = wholeNumber(c.req.query("pool")) ?? 0;
@@ -287,11 +287,12 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
-    const trades = requests.filter((r) => isTrade(r.kind) && r.charId === character?.charId);
+    const mine = requests.filter((r) => isCrafting(r.kind) && r.charId === character?.charId);
     // A refused post's page stays put, since reloading it would post again.
-    const reload = !error && character?.online && trades.some(settling) ? PENDING_REFRESH_SECONDS : 0;
+    const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, trades }, hallBonus(hall, record.levels, hall.refineBonus), reload, error),
+      { characters, character, inventory, requests: mine }, hallBonus(hall, record.levels, hall.refineBonus), reload,
+      error),
     error ? 400 : 200, reload);
   };
 
@@ -548,6 +549,19 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect("/hall#donate");
   });
 
+  // Sends a crafting request for the character, unless the account already has MAX_PENDING waiting.
+  const sendCrafting = async (c: Context<Env>, accountId: number, charId: number, kind: WebRequest["kind"],
+    arg: string) => {
+    const pending = (await store.webRequests(accountId, REQUESTS_READ))
+      .filter((r) => isCrafting(r.kind) && r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showCrafting(c, charId, `You have ${pending} crafting requests waiting for the game. Take some back, or `
+        + "try again once they're applied.");
+    }
+    await store.addWebRequest(accountId, charId, kind, arg);
+    return c.redirect(`/crafting?char=${charId}#requests`);
+  };
+
   // A Trade button: the game trades the character's Shard Dust for shards, or its shards up the line.
   app.post("/crafting/trade", async (c) => {
     const { accountId } = me(c);
@@ -560,31 +574,48 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!character || !kind || shard === null || amount === null || !shardTrade(crafting, kind, shard, amount)) {
       return showCrafting(c, charId, "That trade isn't valid. Reload the page and try again.");
     }
-    const pending = (await store.webRequests(accountId, REQUESTS_READ))
-      .filter((r) => isTrade(r.kind) && r.state === "pending").length;
-    if (pending >= MAX_PENDING) {
-      return showCrafting(c, charId, `You have ${pending} trades waiting for the game. Take some back, or try again `
-        + "once they're made.");
-    }
-    await store.addWebRequest(accountId, character.charId, kind, `${shard},${amount}`);
-    return c.redirect(`/crafting?char=${character.charId}#trade`);
+    return sendCrafting(c, accountId, character.charId, kind, `${shard},${amount}`);
   });
 
-  // Takes back a waiting trade. While its character is online, the game makes trades within seconds.
+  // A Refine button on a worn item: the game refines it as the Refiner does. A try that can destroy the item, with no
+  // Warding Seal risked on it, first shows a page that asks.
+  app.post("/crafting/refine", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, slots, item, level] = [form.char, form.slots, form.item, form.level].map(wholeNumber);
+    const seal = form.seal === "1";
+    const go = form.go === "1";
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
+      s.equip !== 0 && s.equip === slots && s.itemId === item && s.refine === level && s.uniqueId === form.uid);
+    const refine = stack && database.item.get(stack.itemId)?.refineable ? refineTry(crafting, stack.refine, go,
+      hallBonus(hall, (await store.accountHall(accountId)).levels, hall.refineBonus)) : null;
+    if (!character || !stack || !refine) {
+      return showCrafting(c, charId, "That refine isn't valid. Reload the page and try again.");
+    }
+    if (refine.chance < 100 && !seal && form.confirm !== "1") {
+      return page(c, "Crafting", refineConfirmPage(crafting, database, character, stack, refine));
+    }
+    return sendCrafting(c, accountId, character.charId, "Refine",
+      `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`);
+  });
+
+  // Takes back a waiting crafting request. While its character is online, the game applies them within seconds.
   app.post("/crafting/cancel", async (c) => {
     const { accountId } = me(c);
     const id = wholeNumber((await c.req.parseBody()).request);
-    const trade = (await store.webRequests(accountId, REQUESTS_READ)).find((r) => r.id === id && isTrade(r.kind));
-    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === trade?.charId);
+    const request = (await store.webRequests(accountId, REQUESTS_READ))
+      .find((r) => r.id === id && isCrafting(r.kind));
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === request?.charId);
     if (character?.online) {
-      return showCrafting(c, character.charId, `${character.name} is online, so the game is already making that trade `
-        + "and it can't be taken back.");
+      return showCrafting(c, character.charId, `${character.name} is online, so the game is already applying that `
+        + "request and it can't be taken back.");
     }
-    if (!trade || !await store.cancelWebRequests(accountId, trade.charId, trade.id, [trade.kind])) {
-      return showCrafting(c, trade?.charId ?? null, "That trade isn't waiting anymore. Reload the page to see where "
-        + "it stands.");
+    if (!request || !await store.cancelWebRequests(accountId, request.charId, request.id, [request.kind])) {
+      return showCrafting(c, request?.charId ?? null, "That request isn't waiting anymore. Reload the page to see "
+        + "where it stands.");
     }
-    return c.redirect(`/crafting?char=${trade.charId}#trade`);
+    return c.redirect(`/crafting?char=${request.charId}#requests`);
   });
 
   app.get("/board", async (c) =>

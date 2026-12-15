@@ -124,6 +124,7 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   cards: [row.card0, row.card1, row.card2, row.card3],
   options: [0, 1, 2, 3, 4].filter((i) => row[`option_id${i}`])
     .map((i) => [row[`option_id${i}`], row[`option_val${i}`]] as [number, number]),
+  uniqueId: row.unique_text,
 });
 
 // Number variables' rows, as each variable's values by index, with 0 where an index is unset.
@@ -409,7 +410,8 @@ export class MariaDbStore implements Store {
 
   async characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      `SELECT i.* FROM ${where === "cart" ? "cart_inventory" : "inventory"} i `
+      `SELECT i.*, CAST(i.unique_id AS CHAR) AS unique_text FROM ${where === "cart" ? "cart_inventory" : "inventory"} `
+      + "i "
       + "JOIN `char` c ON c.char_id = i.char_id WHERE i.char_id = ? AND c.account_id = ? ORDER BY i.id",
       [charId, accountId]);
     return rows.map(toItemStack);
@@ -417,8 +419,8 @@ export class MariaDbStore implements Store {
 
   async storageItems(accountId: number, tab = 0): Promise<ItemStack[]> {
     const table = STORAGE_TABLES[tab];
-    const [rows] = await this.pool.query<RowDataPacket[]>(`SELECT * FROM ${table} WHERE account_id = ? ORDER BY id`,
-      [accountId]);
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      `SELECT *, CAST(unique_id AS CHAR) AS unique_text FROM ${table} WHERE account_id = ? ORDER BY id`, [accountId]);
     return rows.map(toItemStack);
   }
 

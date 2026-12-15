@@ -4,7 +4,7 @@ import { optionText, slotCards, slotName } from "../src/accountViews.ts";
 import { indexDatabase } from "../src/database.ts";
 
 const STACK = { itemId: 1201, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
-  options: [] as [number, number][] };
+  options: [] as [number, number][], uniqueId: "0" };
 
 test("slotName_ShouldSayBothHands_WhenGivenATwoHandedWeapon", () => {
   assert.equal(slotName(0x22), "Both hands");

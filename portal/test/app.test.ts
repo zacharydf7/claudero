@@ -779,7 +779,7 @@ test("crafting_ShouldQueueATradeForTheChosenCharacter_WhenGivenATrade", async ()
   const response = await post("/crafting/trade", { char: "150000", kind: "ShardBuy", shard: "909", amount: "3" },
     cookie);
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/crafting?char=150000#trade");
+  assert.equal(response.headers.get("location"), "/crafting?char=150000#requests");
   assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
     [[2000000, 150000, "ShardBuy", "909,3"]]);
   const body = await (await get("/crafting", cookie)).text();
@@ -823,6 +823,53 @@ test("crafting_ShouldKeepTheTradeAndReloadUntilItsSaved_WhenItsCharacterIsOnline
   const body = await (await get("/crafting", cookie)).text();
   assert.doesNotMatch(body, /location\.reload/);
   assert.match(body, /<span class="notice">10 Shard Dust for 1 Jellopy\.<\/span>/);
+});
+
+test("crafting_ShouldSendARefineToTheSafeLevel_WhenGivenAnItemThatCantFail", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 1 }]);
+  const response = await post("/crafting/refine",
+    { char: "150000", slots: "2", item: "1201", level: "1", uid: "0", go: "1" }, cookie);
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/crafting?char=150000#requests");
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "Refine", "2,1201,1,0,1,0"]]);
+  assert.match(await (await get("/crafting", cookie)).text(),
+    /Refine the \+1 Knife to \+4 in one go<\/span>\s*<span class="muted">Waiting for Suyin to log in\./);
+});
+
+test("crafting_ShouldAskBeforeARefineThatCanDestroyTheItem_WhenGivenNoSeal", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 4 }]);
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /<input type="checkbox" name="seal" value="1"> Use a/);
+  assert.match(card, /<button type="submit">Refine to \+5<\/button>/);
+  assert.doesNotMatch(card, /in one\s+go<\/button>/);
+  const fields = { char: "150000", slots: "2", item: "1201", level: "4", uid: "0" };
+  const asked = await post("/crafting/refine", fields, cookie);
+  assert.equal(asked.status, 200);
+  assert.match(await asked.text(),
+    /Taking Suyin's \+4 Knife to \+5 works 75% of the time\. If it\s+fails, the Knife is destroyed\./);
+  assert.equal(store.requests.length, 0);
+  await post("/crafting/refine", { ...fields, confirm: "1" }, cookie);
+  await post("/crafting/refine", { ...fields, seal: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,4,0,0,0", "2,1201,4,1,0,0"]);
+});
+
+test("crafting_ShouldRefuseTheRefine_WhenGivenALevelOrUniqueIdTheWornItemDoesntHave", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 4, uniqueId: "77" }]);
+  for (const [level, uid] of [["3", "77"], ["4", "78"]]) {
+    const response = await post("/crafting/refine", { char: "150000", slots: "2", item: "1201", level, uid }, cookie);
+    assert.equal(response.status, 400);
+    assert.match(await response.text(), /That refine isn&#39;t valid/);
+  }
+  assert.equal(store.requests.length, 0);
 });
 
 test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
@@ -1374,7 +1421,7 @@ const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
   statusPoints: 3, skillPoints: 0, playMinutes: 3192 };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
-  options: [] as [number, number][] };
+  options: [] as [number, number][], uniqueId: "0" };
 
 test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();

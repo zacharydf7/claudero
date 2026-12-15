@@ -56,7 +56,7 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp";
+  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -149,6 +149,8 @@ export interface ItemStack {
   cards: number[];
   /** [random option ID, value] for each random option it rolled. */
   options: [number, number][];
+  /** Its unique ID, as text since it can pass 2^53; starting items all share 0. */
+  uniqueId: string;
 }
 
 /** Some of an item that an account owns, and where it is. */

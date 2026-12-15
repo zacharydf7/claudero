@@ -15,7 +15,7 @@ const DB = indexDatabase({ items: [
   named(2220, "Cap", true), named(2601, "Ring"),
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 const CAP = { itemId: 2220, amount: 1, equip: 0x100, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
-  options: [] as [number, number][] };
+  options: [] as [number, number][], uniqueId: "0" };
 const REVIEW: GearReview = { fixed: false, unique: false, tier: 1, bonuses: [], corruption: null, canSocket: false };
 const bonuses = (n: number) => Array.from({ length: n }, (_, i) => ({ option: i + 1, value: 1, best: null }));
 const ring = (review: Partial<GearReview>) =>
@@ -47,6 +47,6 @@ test("nextSteps_ShouldOfferNothingButRefining_WhenGivenACorruptedItem", () => {
 test("nextSteps_ShouldGiveTheNextRefinesOddsStoneAndFee_WhenGivenARefinableItem", () => {
   const refine = (refine: number, hallBonus: number) => nextSteps(DATA, DB, { ...CAP, refine }, REVIEW, hallBonus)[1];
   assert.equal(refine(4, 0), "Refining to +5: 75% chance, with a Tempering Stone and 12,500 zeny.");
-  assert.equal(refine(4, 30), "Refining to +5: 100% chance, with a Tempering Stone and 12,500 zeny.");
+  assert.equal(refine(4, 30), "Refining to +5: always works, with a Tempering Stone and 12,500 zeny.");
   assert.equal(refine(10, 0), undefined);
 });

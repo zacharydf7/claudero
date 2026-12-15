@@ -84,6 +84,111 @@ function	script	F_RefinedBonuses	{
 	close;
 }
 
+// F_WebRefine "<slots>,<item>,<level>,<seal>,<go>,<unique ID>": refines the attached player's worn <item> at +<level>,
+// worn in <slots> (the inventory's equip bits), as the Refiner does: one level, risking a Warding Seal on it when
+// <seal> is 1, or with <go> 1 straight to .Safe. It takes the stones from the bag and then Kafra storage (F_Have,
+// F_Take) and the zeny from the character. For the portal (webrequests.txt), which sends the gear as the player saw
+// it, so anything changed since is refused. Weapon Refine isn't offered there.
+function	script	F_WebRefine	{
+	explode(.@arg$, getarg(0), ",");
+	.@slots = atoi(.@arg$[0]);
+	.@id = atoi(.@arg$[1]);
+	.@lv = atoi(.@arg$[2]);
+	.@seal = atoi(.@arg$[3]);
+	.@go = atoi(.@arg$[4]);
+	.@uid$ = .@arg$[5];
+	// The first slot the item covers, as F_WornParts lists it. EQI_ACC_L is 0, so it's left out of .@eqi's size.
+	setarray .@eqp, EQP_HEAD_TOP, EQP_HEAD_MID, EQP_HEAD_LOW, EQP_ARMOR, EQP_HAND_R, EQP_HAND_L, EQP_GARMENT,
+		EQP_SHOES, EQP_ACC_L, EQP_ACC_R;
+	setarray .@eqi, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
+		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	.@part = -1;
+	for (.@i = 0; .@i < getarraysize(.@eqp); .@i++) {
+		if (.@slots & .@eqp[.@i]) {
+			.@part = .@eqi[.@i];
+			break;
+		}
+	}
+	if (.@part < 0)
+		return "The Refiner doesn't work on that.";
+	// An empty slot reads as item -1, so it fails here too. Another copy of the item at the same level, worn since,
+	// has another unique ID.
+	.@changed$ = "Your gear changed since you sent this, so nothing was refined or used.";
+	if (getequipid(.@part) != .@id || getequiprefinerycnt(.@part) != .@lv)
+		return .@changed$;
+	if (getequipuniqueid(.@part) != .@uid$)
+		return .@changed$;
+	.@name$ = getitemname(.@id);
+	if (!getequipisenableref(.@part))
+		return "Your " + .@name$ + " can't be refined.";
+	.@npc$ = "Refiner#camp";
+	.@max = getvariableofnpc(.Max, .@npc$);
+	.@safe = getvariableofnpc(.Safe, .@npc$);
+	.@fee = getvariableofnpc(.Fee, .@npc$);
+	.@sealid = getvariableofnpc(.Seal, .@npc$);
+	copyarray .@chance, getvariableofnpc(.Chance, .@npc$), getarraysize(getvariableofnpc(.Chance, .@npc$));
+	copyarray .@tier, getvariableofnpc(.StoneTier, .@npc$), getarraysize(getvariableofnpc(.StoneTier, .@npc$));
+	copyarray .@stones, getvariableofnpc(.Stones, .@npc$), getarraysize(getvariableofnpc(.Stones, .@npc$));
+	if (.@lv >= .@max)
+		return "Your " + .@name$ + " is +" + .@max + ". That's as far as it goes.";
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(.@stones[0]) < 0)
+		return "Close your Kafra storage in the game, then refine again.";
+	if (.@go) {
+		if (.@lv + 1 >= .@safe)
+			return "Only gear at +" + (.@safe - 2) + " or lower goes to +" + .@safe + " in one go.";
+		for (.@l = .@lv + 1; .@l <= .@safe; .@l++) {
+			.@need[.@tier[.@l]]++;
+			.@all += .@fee * .@l * .@l;
+		}
+		for (.@t = 0; .@t < getarraysize(.@stones); .@t++) {
+			if (!.@need[.@t])
+				continue;
+			.@cost$ += (.@cost$ == "" ? "" : ", ") + .@need[.@t] + " " + getitemname(.@stones[.@t])
+				+ (.@need[.@t] > 1 ? "s" : "");
+			.@short += F_Have(.@stones[.@t]) < .@need[.@t];
+		}
+		.@cost$ += " and " + callfunc("F_InsertComma", .@all) + " zeny";
+		if (.@short || Zeny < .@all)
+			return "You need " + .@cost$ + " to take the " + .@name$ + " to +" + .@safe + ".";
+		for (.@t = 0; .@t < getarraysize(.@stones); .@t++) {
+			if (.@need[.@t])
+				F_Take(.@stones[.@t], .@need[.@t]);
+		}
+		Zeny -= .@all;
+		successrefitem .@part, .@safe - .@lv;
+		@web_ok = 1;
+		return "Done: the " + .@name$ + " is +" + .@safe + ".";
+	}
+	.@next = .@lv + 1;
+	.@stone = .@stones[.@tier[.@next]];
+	.@cost = .@fee * .@next * .@next;
+	// A scalar for min(), which would read the rest of an array given an element.
+	.@odds = .@chance[.@next] + @HallRefine;
+	.@odds = min(100, .@odds);
+	if (F_Have(.@stone) < 1 || Zeny < .@cost)
+		return "You need one " + getitemname(.@stone) + " and " + callfunc("F_InsertComma", .@cost)
+			+ " zeny to take the " + .@name$ + " to +" + .@next + ".";
+	.@seal = .@seal && .@odds < 100;
+	if (.@seal && F_Have(.@sealid) < 1)
+		return "You have no " + getitemname(.@sealid) + ", so nothing was refined or used.";
+	F_Take(.@stone, 1);
+	Zeny -= .@cost;
+	@web_ok = 1;
+	if (rand(100) < .@odds) {
+		successrefitem .@part;
+		if (.@next == .@max)
+			announce strcharinfo(0) + " refined their " + .@name$ + " to +" + .@max + "!", bc_all, 0xFFD040;
+		return "Done: the " + .@name$ + " is +" + .@next + ".";
+	}
+	if (.@seal) {
+		F_Take(.@sealid, 1);
+		return "It failed, but the seal held. The " + .@name$ + " is still +" + .@lv + ".";
+	}
+	failedrefitem .@part;
+	return "It failed, and the " + .@name$ + " broke.";
+}
+
 -	script	Refiner#camp	-1,{
 OnTalk:
 	// Refiner#camp itself is only reached through the Artisan; the town Refiners are its duplicates.

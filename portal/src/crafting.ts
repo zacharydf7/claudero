@@ -86,6 +86,28 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
 /** Whether a web request's kind is a shard trade. */
 export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
 
+/** Whether a web request's kind is one the Crafting page sends: a shard trade or a refine. */
+export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine";
+
+/**
+ * Refining an item at +`level` as F_WebRefine does: one level, or with `go` every level up to the safe level in one
+ * go. Gives the level it reaches, how many stones of each tier (an index into materials.stones) and how much zeny it
+ * takes, and its chance with the Guild Hall's `hallBonus` (100 for a try that can't fail), or null when the Refiner
+ * can't.
+ */
+export function refineTry(data: CraftingData, level: number, go: boolean, hallBonus: number) {
+  const { chance, stoneTier, fee, safe } = data.refine;
+  if (level >= chance.length - 1 || (go && level + 1 >= safe)) return null;
+  const to = go ? safe : level + 1;
+  const stones: number[] = [];
+  let zeny = 0;
+  for (let l = level + 1; l <= to; l++) {
+    stones[stoneTier[l]] = (stones[stoneTier[l]] ?? 0) + 1;
+    zeny += fee * l * l;
+  }
+  return { to, stones, zeny, chance: Math.min(100, chance[to] + hallBonus) };
+}
+
 /**
  * A trade on the portal (F_WebShardBuy, F_WebShardUp): `amount` of `shard` for Shard Dust, or `amount` of the shard
  * after `shard` in the Shard Exchange's line for some of `shard`. Gives the shard it gets, the item it gives and how
