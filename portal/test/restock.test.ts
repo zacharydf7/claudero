@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { indexDatabase } from "../src/database.ts";
-import { MAX_RESTOCK, restockChange, restockChoices } from "../src/restock.ts";
+import { MAX_RESTOCK, restockChange, restockChoices, restockPurchases } from "../src/restock.ts";
 
 const item = (id: number, name: string, type: string) => ({ id, name, type, weight: 1, description: [] });
 const DATABASE = indexDatabase({ items: [item(501, "Red Potion", "Healing"), item(601, "Fly Wing", "Delayconsume"),
-  item(717, "Blue Gemstone", "Etc"), item(1201, "Knife", "Weapon")], monsters: [], maps: [], options: {}, mapNames: {},
-  acts: [], riftWeekly: 10 });
+  item(717, "Blue Gemstone", "Etc"), item(1201, "Knife", "Weapon"), item(60010, "Health Potion", "Healing")],
+  monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 10 });
 const STACK = { itemId: 501, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 const LIST = [{ itemId: 501, amount: 50 }, { itemId: 601, amount: 10 }];
@@ -56,4 +56,14 @@ test("restockChoices_ShouldOfferUnlistedStackableItems_WhenGivenTheBagAndStorage
   const choices = restockChoices(DATABASE, [{ itemId: 501, amount: 50 }], [STACK, { ...STACK, itemId: 1201 }],
     [{ ...STACK, itemId: 717 }, { ...STACK, itemId: 601 }]);
   assert.deepEqual(choices.map((choice) => choice.name), ["Blue Gemstone", "Fly Wing"]);
+});
+
+test("restockPurchases_ShouldListWhatTheToolDealerSellsAtItsPrice_WhenGivenAList", () => {
+  // Another shop sells Red Potions, but the Tool Dealer doesn't.
+  const shop = (name: string, zeny: number) => [{ how: "Shop", where: "Every camp", name, zeny }];
+  const uses = { uses: {}, sources: { 501: shop("Armory", 50), 601: shop("Tool Dealer", 60),
+    60010: shop("Tool Dealer", 45) } };
+  const list = [{ itemId: 501, amount: 5 }, { itemId: 601, amount: 10 }, { itemId: 60010, amount: 20 }];
+  assert.deepEqual(restockPurchases(DATABASE, uses, list).map(({ item, price }) => [item.id, price]),
+    [[601, 60], [60010, 45]]);
 });

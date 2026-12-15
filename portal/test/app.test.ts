@@ -1883,6 +1883,25 @@ test("character_ShouldShowTheRestockListWithStorageCounts_WhenItHasOne", async (
   assert.doesNotMatch(body, /<option value="(909|1201)"/);
 });
 
+test("character_ShouldShowAndSendTheToolDealerSetting_WhenGivenTheRestockCard", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
+  store.restocks.set(150000, [{ itemId: 909, amount: 50 }]);
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /name="buy" value="1"> Buy what storage lacks[^]*With this on, Restock buys/);
+  store.numbers.set(150000, new Map([["RestockBuy", 1]]));
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /name="buy" value="1" checked>[^]*The Tool Dealer sells nothing on this list\./);
+  const off = await post("/characters/150000/restock", { do: "buy" }, cookie);
+  assert.equal(off.headers.get("location"), "/characters/150000#requests");
+  await post("/characters/150000/restock", { do: "buy", buy: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]),
+    [[150000, "RestockBuy", "0"], [150000, "RestockBuy", "1"]]);
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /Turn off buying from the Tool Dealer<\/span>\s*<span class="muted">Waiting for Suyin/);
+});
+
 test("character_ShouldCountTheLockersRestockTakesFrom_WhenTheAccountHasLockers", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];

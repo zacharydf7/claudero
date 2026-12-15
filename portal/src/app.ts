@@ -47,7 +47,7 @@ import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
-import { RESTOCK_KINDS, restockChange, restockShown, restockSources } from "./restock.ts";
+import { RESTOCK_KINDS, restockChange, restockPurchases, restockShown, restockSources } from "./restock.ts";
 import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
@@ -126,7 +126,7 @@ const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
 /** The requests the Storage page sends, shows and takes back. */
 const LOCKER_REQUESTS: WebRequest["kind"][] = ["LockerBuy", "LockerGrow", "LockerName", "LockerKinds"];
 /** The requests the character page sends, shows and takes back. */
-const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan"];
+const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan", "RestockBuy"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
 const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
@@ -521,17 +521,19 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { charId } = character;
-    const [inventory, cart, learned, all, restock, storage, lockers] = await Promise.all([
+    const [inventory, cart, learned, all, restock, storage, lockers, numbers] = await Promise.all([
       store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
       store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
-      store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId)]);
+      store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId),
+      store.characterNumbers(accountId, charId, ["RestockBuy"])]);
     const inLockers = await Promise.all(lockers.filter((locker) => locker.kinds & RESTOCK_KINDS)
       .map(async (locker) => ({ kinds: locker.kinds, stored: await store.storageItems(accountId, locker.id) })));
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
     const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
-      requests, error, restock, restockSources(database, storage, inLockers), c.req.query("skills")), error ? 400 : 200,
-      reload);
+      requests, error, restock, restockSources(database, storage, inLockers),
+      numbers.get("RestockBuy") === 1 ? restockPurchases(database, itemUses, restock) : null, c.req.query("skills")),
+      error ? 400 : 200, reload);
   };
 
   app.get("/characters/:char", (c) => showCharacter(c));
@@ -631,9 +633,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!character) return notFound(c);
     const { accountId } = me(c);
     const { charId } = character;
+    const form = await c.req.parseBody();
+    // RestockBuy is a character variable, which the game keeps in memory while the character is online.
+    if (form.do === "buy") return sendTraining(c, character, "RestockBuy", form.buy === "1" ? "1" : "0");
     const [list, inventory] = await Promise.all([store.restockList(accountId, charId),
       store.characterItems(accountId, charId, "inventory")]);
-    const form = await c.req.parseBody();
     const changed = restockChange(database, list, inventory, character.name, form);
     if (typeof changed === "string") return showCharacter(c, changed);
     if (form.do === "copy" && (form.confirm !== "1" || form.shown !== restockShown(changed))) {

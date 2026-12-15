@@ -49,7 +49,8 @@ Every command the server adds for players, in one place. Type them in the chat b
   locker takes their kind, supplies and the items on your Restock list go there too, keeping as many as your Restock
   list asks for. Mark an item as a favorite to keep it in your bag.
 - `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
-  from your Kafra storage. Set up the list at a camp Kafra or on your character's page.
+  from your Kafra storage. With Tool Dealer buying on, it then buys whatever you're still missing from the Tool
+  Dealer's stock, at its prices. Set up the list and turn buying on at a camp Kafra or on your character's page.
 - `@storagesort`: picks the order your storage opens in: by kind and then A to Z, A to Z only, or by item number. It
   applies to the whole account.
 - `@refined`: your worn gear's bonuses at their refined values, which the item descriptions don't show.

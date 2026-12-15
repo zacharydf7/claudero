@@ -340,8 +340,9 @@ to the next, so a new player always knows where to go and never has to look up a
   bought locker whose rules take its kind, then gear to the Gear Locker and everything else to Kafra storage. It
   leaves equipped gear, favorites and chest keys, and leaves supplies and the items on the character's Restock list
   (up to their amounts) unless a locker takes their kind. Restock (@restock, or a camp Kafra) tops each Restock item
-  back up to its amount from the lockers that take its kind, then Kafra storage. Players set the list in game from what they carry, or item by item on their character's portal page
-  (npc/custom/stash.txt).
+  back up to its amount from the lockers that take its kind, then Kafra storage, and with the character's opt-in
+  setting buys what's still short from the Tool Dealer's stock at its prices. Players set the list in game from what
+  they carry, or item by item on their character's portal page (npc/custom/stash.txt).
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

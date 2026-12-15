@@ -1,4 +1,5 @@
-import type { Database } from "./database.ts";
+import type { Database, DbItem } from "./database.ts";
+import type { ItemUses } from "./items.ts";
 import type { ItemStack, RestockEntry } from "./store.ts";
 
 /** The item types that don't stack, which Restock lists leave out, as npc/custom/stash.txt does. */
@@ -23,6 +24,19 @@ export function carriedSupplies(database: Database, inventory: ItemStack[]): Res
   }
   return [...amounts].sort(([a], [b]) => a - b)
     .map(([itemId, amount]) => ({ itemId, amount: Math.min(amount, MAX_RESTOCK_AMOUNT) }));
+}
+
+/** An item Restock buys from the Tool Dealer, and its price there. */
+export type RestockPurchase = { item: DbItem; price: number };
+
+/** The items on a Restock list that Restock buys from the Tool Dealer when storage lacks them, each with the Tool
+ * Dealer's price (its Shop row in items.json). */
+export function restockPurchases(database: Database, uses: ItemUses, list: RestockEntry[]): RestockPurchase[] {
+  return list.flatMap((entry) => {
+    const price = uses.sources[entry.itemId]?.find((row) => row.how === "Shop" && row.name === "Tool Dealer")?.zeny;
+    const item = database.item.get(entry.itemId);
+    return item && price ? [{ item, price }] : [];
+  });
 }
 
 /** The bits of LOCKER_KINDS that items that stack can have: Cards, Supplies, and Materials and loot. */

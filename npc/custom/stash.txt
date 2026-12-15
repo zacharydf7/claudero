@@ -2,8 +2,8 @@
 //= In towns and camps (maps with the town mapflag), Quick Stash puts the bag's loot away in one go and Restock tops
 //= up the supplies each character keeps on hand from the lockers (lockers.txt) and Kafra storage (#150). The camp
 //= Kafras, @stash and @restock use them, and the portal's character pages edit the Restock list in the `restock`
-//= table. The engine commands they use (loadstorage, storeitem, restockitem and savestorage) are in
-//= src/map/script.cpp.
+//= table. With a character's RestockBuy on, Restock buys what storage lacks from the Tool Dealer. The engine commands
+//= they use (loadstorage, storeitem, restockitem and savestorage) are in src/map/script.cpp.
 //============================================================
 
 -	script	Quick Stash	-1,{
@@ -15,6 +15,13 @@ OnInit:
 	// What each character keeps on hand: Restock tops each item up to its amount.
 	query_sql "CREATE TABLE IF NOT EXISTS `restock` (`char_id` INT UNSIGNED NOT NULL, `nameid` INT UNSIGNED NOT NULL, " +
 		"`amount` SMALLINT UNSIGNED NOT NULL, PRIMARY KEY (`char_id`, `nameid`))";
+	// What Restock buys with RestockBuy on: the Tool Dealer's stock (Tool Dealer#camp in starter_camp.txt) and its
+	// prices, -1 for the item's own. Scripts can't read a shop's stock, so deploy/test_restock.py checks these
+	// against it.
+	setarray $@RestockShop, 611, 1750, 60010, 60011, 60012, 60013, 60014, 60015, 506, 645, 656, 601, 602, 1065, 2239,
+		7142, 537, 910, 911, 912, 713, 1093, 1092, 7134, 7144, 7127, 7128, 7129, 7130, 7131, 7132, 7133, 7434;
+	setarray $@RestockPrice, -1, -1, 50, 550, 1200, 500, 1500, 3000, -1, -1, -1, -1, -1, -1, -1, 85000, -1, -1, -1,
+		-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1;
 	end;
 
 // @stash: Quick Stash (F_QuickStash).
@@ -182,8 +189,10 @@ function	script	F_Restock	{
 				return "Restock only works in towns and camps.";
 			if (.@loaded < 0)
 				return "Close your storage, trade or shop first.";
-			if (!.@loaded)
+			if (!.@loaded) {
+				.@quiet$[getarraysize(.@quiet$)] = getd("#LockerName" + .@stor + "$");
 				continue;
+			}
 		}
 		for (.@i = 0; .@i < getarraysize(.@ids); .@i++) {
 			if (!.@need[.@i] || (.@stor && !(.@mask & (1 << .@kinds[.@i]))))
@@ -194,6 +203,36 @@ function	script	F_Restock	{
 			.@need[.@i] -= .@got;
 			.@took[.@i] += .@got;
 		}
+	}
+	// With RestockBuy on, the Tool Dealer's stock fills what's still short, at its prices, as far as the zeny, the
+	// weight limit and the bag's room allow, unless a locker didn't answer and may hold it. Each check is its own
+	// statement, since script conditions don't stop early and $@RestockPrice[-1] would end the script.
+	for (.@i = 0; RestockBuy && !getarraysize(.@quiet$) && .@i < getarraysize(.@ids); .@i++) {
+		if (!.@need[.@i])
+			continue;
+		.@s = inarray($@RestockShop, .@ids[.@i]);
+		if (.@s < 0)
+			continue;
+		.@price = $@RestockPrice[.@s];
+		if (.@price < 0)
+			.@price = getiteminfo(.@ids[.@i], ITEMINFO_BUY);
+		if (.@price <= 0)
+			continue;
+		// min() given an array element reads the rest of the array too, so copy it to a scalar first.
+		.@n = .@need[.@i];
+		.@n = min(.@n, Zeny / .@price);
+		.@weight = getiteminfo(.@ids[.@i], ITEMINFO_WEIGHT);
+		if (.@weight > 0)
+			.@n = min(.@n, (MaxWeight - Weight) / .@weight);
+		if (.@n < 1)
+			continue;
+		if (!checkweight(.@ids[.@i], .@n))
+			continue;
+		Zeny -= .@n * .@price;
+		getitem .@ids[.@i], .@n;
+		.@need[.@i] -= .@n;
+		.@bought$[getarraysize(.@bought$)] = getitemname(.@ids[.@i]) + " x" + .@n;
+		.@spent += .@n * .@price;
 	}
 	for (.@i = 0; .@i < getarraysize(.@ids); .@i++) {
 		if (.@took[.@i])
@@ -206,11 +245,18 @@ function	script	F_Restock	{
 	.@from$ = getarraysize(.@sources) > 1 ? "your lockers and storage" : "storage";
 	if (getarraysize(.@took$))
 		.@msg$ = "Took " + implode(.@took$, ", ") + " from " + .@from$ + ".";
-	else if (!getarraysize(.@short$))
+	if (getarraysize(.@bought$))
+		.@msg$ += (.@msg$ == "" ? "" : " ") + "Bought " + implode(.@bought$, ", ") + " from the Tool Dealer for " +
+			callfunc("F_InsertComma", .@spent) + " zeny.";
+	if (.@msg$ == "" && !getarraysize(.@short$))
 		return "You already carry everything on your Restock list.";
 	if (getarraysize(.@short$))
-		.@msg$ += (getarraysize(.@took$) ? " " : "") + "Still short of " + implode(.@short$, ", ") + ": " + .@from$ +
-			" ran out, or your bag is full or too heavy.";
+		.@msg$ += (.@msg$ == "" ? "" : " ") + "Still short of " + implode(.@short$, ", ") + ": " + .@from$ +
+			(RestockBuy ? " ran out, the Tool Dealer doesn't sell them, you can't afford them," : " ran out,") +
+			" or your bag is full or too heavy.";
+	if (getarraysize(.@quiet$))
+		.@msg$ += " No answer from " + implode(.@quiet$, " or ") +
+			(RestockBuy ? ", so Restock skipped the Tool Dealer" : "") + ". Try again in a moment.";
 	return .@msg$;
 }
 
@@ -223,9 +269,10 @@ function	script	F_StashMenu	{
 		"Restock list. Each item goes to the first locker you've set to take its kind. Other gear goes to your Gear " +
 		"Locker and the rest to storage. If a locker takes their kind, supplies and Restock items go there too, " +
 		"keeping as many as your list asks for. Restock then refills the items on your list from your lockers and " +
-		"storage.";
-	.@pick = select("Quick Stash:Restock:Both:Set my Restock list to what I carry:Show my Restock list:Never mind");
-	if (.@pick == 6)
+		"storage. If you turn buying on, it also buys what's still missing from the Tool Dealer at its prices.";
+	.@pick = select("Quick Stash:Restock:Both:Set my Restock list to what I carry:Show my Restock list:" +
+		(RestockBuy ? "Turn off buying from the Tool Dealer" : "Turn on buying from the Tool Dealer") + ":Never mind");
+	if (.@pick == 7)
 		return 0;
 	next;
 	mes getarg(0);
@@ -286,6 +333,25 @@ function	script	F_StashMenu	{
 			mes "- " + getitemname(.@ids[.@i]) + " x" + .@amounts[.@i];
 		mes "You can change it on your character's page on the website.";
 		break;
+	case 6:
+		RestockBuy = !RestockBuy;
+		mes callfunc("F_RestockBuyText");
+		break;
 	}
 	return 1;
+}
+
+// F_RestockBuyText: what the attached character's RestockBuy setting now does.
+function	script	F_RestockBuyText	{
+	if (RestockBuy)
+		return "Restock now buys what your lockers and storage lack from the Tool Dealer, at its prices.";
+	return "Restock no longer buys from the Tool Dealer.";
+}
+
+// F_WebRestockBuy <0 or 1>: the website's checkbox on the Restock card (npc/custom/webrequests.txt applies it). Turns
+// the attached character's Tool Dealer buying off or on.
+function	script	F_WebRestockBuy	{
+	RestockBuy = getarg(0) == "1";
+	@web_ok = 1;
+	return callfunc("F_RestockBuyText");
 }

@@ -9,7 +9,7 @@ import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPla
   TREE_COLUMNS } from "./skills.ts";
 import { GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_KINDS, LOCKER_MARKS, LOCKER_MOST,
   lockerDefaultName, nextLocker } from "./lockers.ts";
-import { MAX_RESTOCK_AMOUNT, restockChoices, restockShown } from "./restock.ts";
+import { MAX_RESTOCK_AMOUNT, restockChoices, type RestockPurchase, restockShown } from "./restock.ts";
 import type {
   AccountCharacter, ActProgress, ItemStack, Locker, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
 } from "./store.ts";
@@ -347,13 +347,16 @@ function requestText(data: SkillData, request: WebRequest) {
   return request.kind === "StatUp" ? `Raise ${STAT_NAMES[first]} by ${second}`
     : request.kind === "SkillUp" ? `Raise ${data.skills[first] ?? `Skill ${first}`} by 1`
     : request.kind === "SkillPlan" ? learnText(data, request.arg)
+    : request.kind === "RestockBuy"
+      ? (first ? "Turn on buying from the Tool Dealer" : "Turn off buying from the Tool Dealer")
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
-/** The character's Restock list, with forms to change it, and how many of each item `storage` holds: the stacks
- * Restock can take from. */
+/** The character's Restock list, with forms to change it, how many of each item `storage` holds (the stacks Restock
+ * can take from), and what Restock buys from the Tool Dealer when storage lacks it (`purchases`, null while that's
+ * off). */
 function restockCard(character: AccountCharacter, database: Database, list: RestockEntry[], inventory: ItemStack[],
-  storage: ItemStack[]) {
+  storage: ItemStack[], purchases: RestockPurchase[] | null) {
   const stored = new Map<number, number>();
   for (const stack of storage) stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
   const action = `/characters/${character.charId}/restock`;
@@ -390,6 +393,13 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
       ${amountInput("amount", 1, 1, "How many to keep")}
       <button type="submit">Add</button>
     </form>` : ""}
+    <form method="post" action="${action}" class="checks">
+      <input type="hidden" name="do" value="buy">
+      <label><input type="checkbox" name="buy" value="1"${purchases ? raw(" checked") : ""}> Buy what storage lacks from
+        the Tool Dealer</label>
+      ${buyingText(purchases)}
+      <button type="submit">Save</button>
+    </form>
     <form method="post" action="${action}" class="row">
       <input type="hidden" name="do" value="copy">
       <button type="submit">Copy what ${character.name} carries</button>
@@ -399,12 +409,25 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
   </div>`;
 }
 
+/** What Restock's Tool Dealer buying does: what it buys (`purchases`), or null while it's off. */
+function buyingText(purchases: RestockPurchase[] | null) {
+  if (!purchases) {
+    return html`<p class="muted">With this on, Restock buys what your lockers and storage lack, at the Tool Dealer's
+      prices, with the zeny the character carries.</p>`;
+  }
+  if (!purchases.length) return html`<p class="muted">The Tool Dealer sells nothing on this list.</p>`;
+  return html`<p class="muted">When your lockers and storage run short, Restock buys these from the Tool Dealer:
+    ${purchases.map(({ item, price }, i) => html`${i ? ", " : ""}${item.name} (${count(price)} zeny each)`)}.</p>`;
+}
+
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
- * inventory, Restock list (`restock`, with the stacks in `storage` it can take from) and cart, the refusal of a change just sent
+ * inventory, Restock list (`restock`, with the stacks in `storage` it can take from, and `restockBuys`, what it buys
+ * from the Tool Dealer, null while that's off) and cart, the refusal of a change just sent
  * (`error`), and the skills tab to show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
-  error: string | null, restock: RestockEntry[], storage: ItemStack[], skillView?: string) {
+  error: string | null, restock: RestockEntry[], storage: ItemStack[], restockBuys: RestockPurchase[] | null,
+  skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -438,7 +461,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
     <h2>Inventory</h2>
     ${carried.length ? stackTable(database, carried) : html`<p class="muted">The inventory is empty.</p>`}
   </div>
-  ${restockCard(character, database, restock, inventory, storage)}
+  ${restockCard(character, database, restock, inventory, storage, restockBuys)}
   ${shown(cart).length ? html`<div class="card"><h2>Cart</h2>${stackTable(database, shown(cart))}</div>` : ""}`;
 }
 
@@ -516,7 +539,7 @@ function lockerCard(view: StorageView, locker: Locker) {
       <button type="submit">Rename</button>
     </form>
     <h3>What Quick Stash puts here</h3>
-    <form method="post" action="/storage/locker" class="kinds">${fields("kinds")}
+    <form method="post" action="/storage/locker" class="checks">${fields("kinds")}
       ${LOCKER_KINDS.map((kind, k) => {
         // Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first.
         const first = view.lockers.find((other) => other.id < locker.id && other.kinds & (1 << k))?.name;
