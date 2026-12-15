@@ -128,8 +128,8 @@ and exciting to see.
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.
   Magnifiers drop more often than gear, so finds can be identified in the field.
 - Every HP potion Alchemists don't brew heals half again as much as the official one, the Light and Novice Potions and
-  the server's own Health Potions included: an Orange Potion heals 158 to 218 HP, and a Health Potion 68 to 98, a Medium one 263
-  to 353 and a Large one 488 to 608. Herbs, food and Mana Potions are unchanged.
+  the server's own Health Potions included: an Orange Potion heals 158 to 218 HP, and a Health Potion 68 to 98, a
+  Medium one 263 to 353 and a Large one 488 to 608. Herbs, food and Mana Potions are unchanged.
 - The potions Alchemists brew heal about two thirds more than the server's own Health and Mana Potions of the same
   weight, so brewing is worth it (#140): a Red Potion heals 115 to 165 HP at weight 2, Yellow 440 to 590 at 3, White
   815 to 1015 at 4 and a Blue Potion 120 to 170 SP at 4. The Condensed (Slim) Red, Yellow and White Potions heal as
