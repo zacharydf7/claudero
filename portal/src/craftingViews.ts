@@ -6,8 +6,8 @@ import {
   type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
-import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
-import { JOURNAL_STYLE } from "./journalViews.ts";
+import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
+import { JOURNAL_STYLE, meter } from "./journalViews.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
@@ -15,19 +15,53 @@ const STYLE = `
   .picker { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     align-items: end; margin-bottom: 1rem; }
   .picker label { margin: 0 0 .25rem; }
-  .arsenal { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-  .arsenal section { border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; }
-  .arsenal h3 { margin: 0; font-size: 1rem; }
-  .arsenal p { margin: 0; }
-  .arsenal ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
   form.gear-act { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 0; }
-  form.gear-act label { display: flex; gap: .4rem; align-items: center; margin: 0; font-weight: 400;
-    flex-basis: 100%; }
-  form.gear-act input[type=checkbox] { width: auto; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; }
   ul.carried { list-style: none; margin: .5rem 0 0; padding: 0; }
   ul.carried li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .3rem 0;
     border-top: 1px solid var(--line); }
   ul.carried form { margin: 0; }
+  ul.pouch { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 .5rem; padding: 0; }
+  ul.pouch li { display: flex; flex-direction: column; align-items: center; gap: .1rem; min-width: 6rem; flex: 1;
+    max-width: 8rem; padding: .4rem .3rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised);
+    font-size: .8rem; text-align: center; line-height: 1.2; }
+  ul.pouch strong { font-size: 1rem; }
+  input.switch { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .pane { display: none; }
+  .bench { display: grid; gap: 1rem; grid-template-columns: minmax(200px, 17rem) 1fr; align-items: start; }
+  .bench h3, .bench h4 { margin: 0 0 .4rem; }
+  .bench h4 { margin-top: .8rem; font-size: .95rem; }
+  .bench-list ul { list-style: none; margin: 0; padding: 0; }
+  .bench-list label, .tiles label { display: flex; gap: .5rem; align-items: center; margin: 0 0 .35rem;
+    padding: .4rem .55rem; border: 1px solid var(--line); border-radius: 8px; font-weight: 400; cursor: pointer;
+    background: var(--card); }
+  .bench-list label > span { display: flex; flex-direction: column; }
+  .bench-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  .bench-item, .bench-jobs { border: 1px solid var(--line); border-radius: 8px; padding: .7rem .9rem; }
+  .bench-title { display: flex; gap: .6rem; align-items: center; }
+  .bench-title .db-icon { width: 48px; height: 48px; image-rendering: pixelated; }
+  p.tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 0; }
+  .tag { font-size: .75rem; padding: .05rem .55rem; border-radius: 999px; background: var(--soft);
+    color: var(--heading); white-space: nowrap; }
+  ul.bonus-list, ul.bench-cards, ul.spend { list-style: none; margin: 0; padding: 0; }
+  ul.bonus-list li { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; padding: .35rem 0;
+    border-top: 1px solid var(--line); }
+  ul.bonus-list .meter { grid-column: 1 / -1; }
+  ul.bench-cards li { padding: .25rem 0; border-top: 1px solid var(--line); }
+  .tiles { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    margin-bottom: .6rem; }
+  .tiles label { margin: 0; }
+  form.job { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  form.job > label, form.job > select, form.job > table { flex-basis: 100%; margin: 0; }
+  form.job label.check { display: flex; gap: .4rem; align-items: center; font-weight: 400; }
+  form.job input[type=checkbox] { width: auto; }
+  table.review { border-collapse: collapse; background: var(--raised); border-radius: 8px; }
+  table.review th, table.review td { padding: .3rem .6rem; vertical-align: top; text-align: left; }
+  table.review th { color: var(--muted); font-weight: 400; white-space: nowrap; }
+  .tab-strip { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .tab-strip label { justify-content: center; }
+  @media (max-width: 1000px) { .bench, .bench-cols { grid-template-columns: 1fr; } }
 `;
 
 // Ammunition and costumes (rAthena's EQP_ bits), which the Artisan's menu leaves out.
@@ -47,22 +81,26 @@ const itemName = (db: Database, id: number) => db.item.get(id)?.name ?? `item ${
 /** "a" or "an" before `name`. */
 const article = (name: string) => (/^[aeiou]/i.test(name) ? "an" : "a");
 
-/** Each material with how many the account has and where; catalysts only once it has some. */
+/** The material pouch: each material with how many the account has, and where on request; catalysts only once it
+ * has some. */
 function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[] | null) {
   if (!holdings) {
-    return html`<div class="card"><h2>Your materials</h2><p class="muted"><a href="/login">Sign in</a> to see how many
+    return html`<div class="card"><h2>Material pouch</h2><p class="muted"><a href="/login">Sign in</a> to see how many
       shards, catalysts, stones and Essences you have, and where.</p></div>`;
   }
   const held = (id: number) => holdings.filter((holding) => holding.itemId === id);
   const total = (id: number) => held(id).reduce((sum, holding) => sum + holding.amount, 0);
   const items = materialIds(data).filter((id) => total(id) > 0 || !data.catalysts.some(([catalyst]) => catalyst === id))
     .flatMap((id) => db.item.get(id) ?? []);
-  return html`<div class="card"><h2>Your materials</h2>
+  return html`<div class="card"><h2>Material pouch</h2>
+    <ul class="pouch">${items.map((item) => html`<li>${itemIcon(item)}<span>${item.name}</span>
+      <strong>${count(total(item.id))}</strong></li>`)}</ul>
+    <details><summary>Where they are</summary>
     <p class="muted">Counts are as the game last saved them. Catalysts show once you have one.</p>
     <table class="data"><thead><tr><th></th><th>Material</th><th>You have</th><th>Where</th></tr></thead>
       <tbody>${items.map((item) => html`<tr><td class="pic">${itemIcon(item)}</td><td>${itemLink(item)}</td>
         <td>${total(item.id) ? count(total(item.id)) : html`<span class="muted">None</span>`}</td>
-        <td>${holdingPlaces(held(item.id))}</td></tr>`)}</tbody></table></div>`;
+        <td>${holdingPlaces(held(item.id))}</td></tr>`)}</tbody></table></details></div>`;
 }
 
 const tierText = (data: CraftingData, tier: number) => {
@@ -90,11 +128,11 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
     : `the ${db.item.get(pick.catalyst)?.name ?? "catalyst"}`;
   const option = (value: string | number, label: string, selected: boolean) =>
     html`<option value="${value}"${selected ? " selected" : ""}>${label}</option>`;
-  return html`<div class="card" id="bonuses"><h2>Bonuses by gear</h2>
+  return html`<section id="bonuses"><h2 class="visually-hidden">Bonuses by gear</h2>
     <p>The bonuses each kind of gear rolls, and how likely each is as an item's first bonus. A base item's tier comes
       from its shop price and sets the ranges. Monsters' drops roll in the drop range; shards roll from its middle to a
       quarter past its top. Later bonuses roll the same way among the ones the item doesn't have yet.</p>
-    <form class="picker" method="get" action="/crafting#bonuses">
+    <form class="picker" method="get" action="/crafting#more"><input type="hidden" name="tab" value="bonuses">
       ${charId === null ? "" : html`<input type="hidden" name="char" value="${charId}">`}
       <div><label for="pool">Gear</label><select id="pool" name="pool">${POOLS.map((name, pool) =>
         option(pool, name, pool === pick.pool))}</select></div>
@@ -125,7 +163,7 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
         <td>${percent(share)}</td>${options.length ? changed(share, withCatalyst) : ""}
         ${rangeCell(family, pick.tier, dropRange(family, pick.tier))}
         ${rangeCell(family, pick.tier, craftedRange(family, pick.tier))}
-      </tr>`)}</tbody></table></div>`;
+      </tr>`)}</tbody></table></section>`;
 }
 
 /**
@@ -146,31 +184,82 @@ const pickQuery = (pick: CraftingPick) =>
 const refineOdds = (data: CraftingData, level: number, hallBonus: number) =>
   level <= data.refine.safe ? "Always" : `${Math.min(100, data.refine.chance[level] + hallBonus)}%`;
 
-/** What the Artisan can do next for a worn item, in the shard menu's order. */
-export function nextSteps(data: CraftingData, db: Database, stack: ItemStack, review: GearReview, hallBonus: number) {
-  const name = (id: number) => itemName(db, id);
-  // The Artificer's shards, in its menu's order: Awakening, Growth, Ascension, Turmoil, Radiant, Corruption, Socket.
-  const shard = (index: number) => name(data.materials.shards[index]);
-  const steps: string[] = [];
-  const held = review.bonuses.length;
-  if (review.corruption) steps.push("It's corrupted, so no shard or Essence will change it again.");
-  else if (review.fixed) {
-    steps.push(`Its power is set, so most shards won't take to it: a ${shard(5)} still works${review.unique
-      ? `, and a ${shard(4)} rerolls its bonuses within their ranges` : ""}.`);
-  } else if (held === 0) steps.push(`${shard(0)}: adds its first bonus.`);
-  else if (held === 1) steps.push(`${shard(1)}: adds a second bonus.`);
-  else if (held < 4) steps.push(`${shard(2)}: adds a ${held === 2 ? "third" : "fourth"} bonus.`);
-  else {
-    steps.push(`It has all 4 bonuses: a ${shard(3)} swaps one for a new one, and a ${shard(4)} rerolls every value.`);
-  }
-  if (!review.corruption && review.canSocket) steps.push(`A ${shard(6)} opens another card slot.`);
-  const refine = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus) : null;
-  if (refine) {
-    steps.push(`Refining to +${refine.to}: ${refine.chance === 100 ? "always works" : `${refine.chance}% chance`}, `
-      + `with ${refineCost(data, db, refine)}.`);
-  }
-  return steps;
+/** Which worn item the workbench opens on (its equip slot bits), which of its jobs, and which tab under it shows:
+ * the page's gear, job and tab query, each falling back to the first. */
+export interface BenchView {
+  gear: number | null;
+  job: string | null;
+  tab: string | null;
 }
+
+/** A link back to a worn item's job on the workbench. */
+const benchLink = (charId: number, stack: ItemStack, job: string) =>
+  `/crafting?char=${charId}&gear=${stack.equip}&job=${job}#arsenal`;
+
+/** CSS that shows each radio's pane while it's checked and marks the radio's label. No shared rule can pair a radio
+ * with its pane, so each gets its own: radio `id` pairs with the label for it and the element `<id>-pane`. */
+const switchRules = (ids: string[]) => ids.map((id) => `#${id}:checked ~ * #${id}-pane { display: block; }
+  #${id}:checked ~ * label[for="${id}"] { border-color: var(--accent); background: var(--soft); }
+  #${id}:focus-visible ~ * label[for="${id}"] { outline: 2px solid var(--accent); }`).join("\n");
+
+/** A radio in `group` that shows its pane (switchRules), checked when `on`. */
+const switchInput = (group: string, id: string, on: boolean) =>
+  html`<input type="radio" class="switch" name="${group}" id="${id}"${on ? raw(" checked") : ""}>`;
+
+const rarity = (held: number) => (held === 0 ? "Normal" : held <= 2 ? "Magic" : "Rare");
+
+/** How close a worn item's bonuses come, on average, to the best a shard rolls at its tier, as a word; null when no
+ * bonus has a best to compare with. */
+export function bonusQuality(review: GearReview) {
+  const rated = review.bonuses.flatMap(({ value, best }) => (best ? [Math.min(1, value / best)] : []));
+  if (!rated.length) return null;
+  const share = rated.reduce((sum, part) => sum + part, 0) / rated.length;
+  return share >= 0.9 ? "Excellent" : share >= 0.7 ? "Good" : share >= 0.4 ? "Fair" : "Low";
+}
+
+/** A worn item's name with its refine. */
+const wornName = (db: Database, stack: ItemStack) =>
+  `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}`;
+
+/** The workbench's item column: a worn item's tags, its bonuses against the best a shard rolls, its cards and facts. */
+function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: GearReview) {
+  const item = db.item.get(stack.itemId);
+  const quality = bonusQuality(review);
+  const tags = [review.fixed ? "Set power" : `Tier ${review.tier}`, slotName(stack.equip),
+    review.fixed ? null : rarity(review.bonuses.length)].filter(Boolean);
+  const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
+  const slots = item?.slots ?? 0;
+  return html`<section class="bench-item">
+    <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
+      ? itemLink(item) : `Item ${stack.itemId}`}</h3>
+      <p class="tags">${tags.map((tag) => html`<span class="tag">${tag}</span>`)}</p></div></div>
+    <div class="row"><h4>Current bonuses</h4>${quality ? html`<span class="tag">Bonus quality: ${quality}</span>` : ""}
+    </div>
+    ${review.bonuses.length || review.corruption ? html`<ul class="bonus-list">${review.bonuses.map(({ option, value,
+      best }) => html`<li><span>${optionText(db, option, value)}</span>${best === null ? "" : html`<span
+        class="muted">${count(value)} of up to ${count(best)}</span>${meter(value, best,
+        `${count(value)} of the ${count(best)} a shard can roll`)}`}</li>`)}
+      ${review.corruption ? html`<li class="down">${optionText(db, ...review.corruption)}</li>` : ""}</ul>`
+      : html`<p class="muted">No bonuses yet.</p>`}
+    ${slots ? html`<h4>Card slots (${cards.length} of ${slots})</h4><ul class="bench-cards">${cards.map((card) =>
+      html`<li>${itemIcon(card)} ${itemLink(card)}</li>`)}${Array.from({ length: Math.max(0, slots - cards.length) },
+      () => html`<li class="muted">Empty slot</li>`)}</ul>` : ""}
+    ${facts([["Refine limit", item?.refineable ? `+${data.refine.chance.length - 1}` : "Can't be refined"],
+      ["Weight", item ? count(item.weight) : undefined]])}
+  </section>`;
+}
+
+/** One material a job takes: its icon and name, and the account's count before and after, or that it's short. */
+function spend(db: Database, id: number, n: number, have: number) {
+  const item = db.item.get(id);
+  return html`<li>${item ? itemIcon(item) : ""} ${itemName(db, id)} ×${n} ${have < n
+    ? html`<span class="down">(you have ${count(have)})</span>`
+    : html`<span class="muted">(${count(have)} → ${count(have - n)})</span>`}</li>`;
+}
+
+/** A job's review: each row's name and what it says. */
+const reviewTable = (rows: [string, unknown][]) => html`<table class="review"><tbody>${rows.map(([name, value]) =>
+  html`<tr><th scope="row">${name}</th><td>${value}</td></tr>`)}</tbody></table>`;
 
 /** The stones and zeny a refine try takes, as text. */
 function refineCost(data: CraftingData, db: Database, { stones, zeny }: { stones: number[]; zeny: number }) {
@@ -186,15 +275,22 @@ const refineFields = (charId: number, stack: ItemStack) => html`<input type="hid
   <input type="hidden" name="slots" value="${stack.equip}"><input type="hidden" name="item" value="${stack.itemId}">
   <input type="hidden" name="level" value="${stack.refine}"><input type="hidden" name="uid" value="${stack.uniqueId}">`;
 
-/** A worn item's Refine buttons: one level, with a Warding Seal to risk when it can fail, and to the safe level in
- * one go when it's two or more short of it. */
-function refineForm(data: CraftingData, db: Database, stack: ItemStack, charId: number, hallBonus: number) {
-  const one = refineTry(data, stack.refine, false, hallBonus);
-  if (!db.item.get(stack.itemId)?.refineable || !one) return "";
+/** The refine job: one level's review, with a Warding Seal to risk when it can fail, and a button to the safe level in
+ * one go when it's two or more short of it. `one` is the one-level try. `have` counts the account's stones and
+ * seals. */
+function refineJob(data: CraftingData, db: Database, stack: ItemStack, charId: number, have: (id: number) => number,
+  one: NonNullable<ReturnType<typeof refineTry>>, hallBonus: number) {
   const go = refineTry(data, stack.refine, true, hallBonus);
-  return html`<form method="post" action="/crafting/refine" class="gear-act">${refineFields(charId, stack)}
-    ${one.chance < 100 ? html`<label><input type="checkbox" name="seal" value="1"> Use a
-      ${itemName(db, data.materials.seal)} if it fails</label>` : ""}
+  const seal = itemName(db, data.materials.seal);
+  const stones = one.stones.flatMap((n, tier) => (n ? [spend(db, data.materials.stones[tier], n,
+    have(data.materials.stones[tier]))] : []));
+  return html`<form method="post" action="/crafting/refine" class="job">${refineFields(charId, stack)}
+    ${reviewTable([["Target", wornName(db, stack)], ["Takes", html`<ul class="spend">${stones}</ul>`],
+      ["Zeny", `${count(one.zeny)} zeny`], ["Chance", one.chance === 100 ? "Always works" : `${one.chance}%`],
+      ["Outcome", one.chance === 100 ? `It goes to +${one.to}.` : `It goes to +${one.to}. If it fails, it's destroyed,
+        unless you risk a ${seal}: then the seal is used up and it stays +${stack.refine}.`]])}
+    ${one.chance < 100 ? html`<label class="check"><input type="checkbox" name="seal" value="1"> Use a
+      ${seal} if it fails <span class="muted">(you have ${count(have(data.materials.seal))})</span></label>` : ""}
     <button type="submit">Refine to +${one.to}</button>
     ${go ? html`<button type="submit" name="go" value="1">To +${go.to} in one go</button>
       <span class="muted">${refineCost(data, db, go)}</span>` : ""}</form>`;
@@ -207,12 +303,15 @@ const pullFields = (charId: number, stack: ItemStack, quick: number) => html`<in
   value="${stack.itemId}"><input type="hidden" name="uid" value="${stack.uniqueId}"><input type="hidden" name="quick"
   value="${quick}">`;
 
-/** A worn item's buttons that pull its cards out, safe or quick, each with its fee at the character's level. */
-function pullForm(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter) {
-  const cost = pullCost(data, db, stack, character.baseLevel);
-  if (!cost) return "";
-  return html`<form method="post" action="/crafting/pull" class="gear-act">
+/** The card pull job: what each pull costs and risks at the character's level, and a button for each. */
+function pullJob(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  cost: NonNullable<ReturnType<typeof pullCost>>) {
+  return html`<form method="post" action="/crafting/pull" class="job">
     ${pullFields(character.charId, stack, cost.quick)}
+    ${reviewTable([["Target", wornName(db, stack)], ["Cards", slotCards(stack).map((card) => itemName(db, card))
+      .join(", ")], ["Safe pull", `${count(cost.safe)} zeny, always works`], ["Quick pull", `${count(cost.quick)} zeny.
+      ${data.fusion.crumble}% of the time the cards crumble, and ${data.fusion.break}% of the time the item is
+      destroyed, though the cards come out whole.`]])}
     <button type="submit" name="safe" value="1">Pull ${cost.count === 1 ? "its card" : `its ${cost.count} cards`}
       safely</button> <span class="muted">${count(cost.safe)} zeny</span>
     <button type="submit">Quick pull</button> <span class="muted">${count(cost.quick)} zeny</span></form>`;
@@ -228,85 +327,162 @@ const craftFields = (charId: number, stack: ItemStack, choices: CraftChoices) =>
   value="${stack.options.flat().join(",")}"><input type="hidden" name="lockPrice" value="${choices.lockPrice ?? ""}">
   <input type="hidden" name="offerPrice" value="${choices.offering ?? ""}">`;
 
-/**
- * A worn item's shard buttons, one for each shard that works on it now, and the bonus lock and catalyst to pick first
- * when they apply. `have` counts a shard or catalyst in `character`'s bag and Kafra storage.
- */
-function craftForm(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  have: (id: number) => number) {
-  const choices = craftChoices(data, db, stack, have);
-  if (!choices?.shards.length) return "";
-  const id = `craft-${stack.equip}`;
-  return html`<form method="post" action="/crafting/craft" class="gear-act">${craftFields(character.charId, stack,
-    choices)}
-    ${choices.lockPrice === null ? "" : html`<label for="${id}-lock">Lock a bonus so a
-      ${itemName(db, data.materials.shards[3])} or ${itemName(db, data.materials.shards[4])} leaves it alone
-      (${count(choices.lockPrice)} zeny)</label><select id="${id}-lock"
-      name="lock"><option value="-1">No lock</option>${stack.options.map(([option, value], i) =>
-        html`<option value="${i}">The ${ORDINALS[i]} bonus: ${optionText(db, option, value)}</option>`)}</select>`}
-    ${choices.catalysts.length || choices.offering !== null ? html`<label for="${id}-catalyst">Catalyst, for a shard
-      that adds or swaps a bonus</label><select id="${id}-catalyst" name="catalyst">
-      <option value="-1">No catalyst</option>${choices.catalysts.map((i) => html`<option value="${i}">${itemName(db,
-        data.catalysts[i][0])} (you have ${count(have(data.catalysts[i][0]))})</option>`)}${choices.offering === null
-        ? "" : html`<option value="${data.catalysts.length}">An offering of ${count(choices.offering)} zeny</option>`}
-      </select>` : ""}
-    ${choices.shards.map((shard) => {
-      const name = itemName(db, shard);
-      return html`<button type="submit" name="shard" value="${shard}"${have(shard) ? "" : raw(" disabled")}>Use
-        ${article(name)} ${name}</button> <span class="muted">${count(have(shard))} in the bag and storage</span>`;
-    })}</form>`;
-}
-
-/** A worn item's card: its tier, rarity, card slots, bonuses (each with the best shards give), next steps and the
- * forms that work on it. */
-function gearCard(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  have: (id: number) => number, hallBonus: number) {
-  const item = db.item.get(stack.itemId);
-  const review = reviewGear(data, db, stack);
+/** What a shard does to a worn item, for its review. */
+export function shardOutcome(data: CraftingData, shard: number, review: GearReview) {
+  const [awakening, growth, ascension, turmoil, radiant, corruption] = data.materials.shards;
   const held = review.bonuses.length;
-  const about = [review.fixed ? "Set power" : `Tier ${review.tier}`,
-    review.fixed ? null : held === 0 ? "Normal" : held <= 2 ? "Magic" : "Rare",
-    item?.slots ? `${slotCards(stack).length} of ${item.slots} card slots filled` : null].filter(Boolean).join(" · ");
-  return html`<section>
-    <p class="muted">${slotName(stack.equip)}</p>
-    <h3>${item ? itemIcon(item) : ""} ${stack.refine ? `+${stack.refine} ` : ""}${item ? itemLink(item)
-      : `Item ${stack.itemId}`}</h3>
-    <p class="muted">${about}</p>
-    ${held || review.corruption ? html`<ul>${review.bonuses.map(({ option, value, best }) => html`<li>${optionText(db,
-      option, value)}${best === null ? "" : html` <span class="muted">(shards: up to ${count(best)})</span>`}</li>`)}
-      ${review.corruption ? html`<li class="down">${optionText(db, ...review.corruption)}</li>` : ""}</ul>` : ""}
-    <ul>${nextSteps(data, db, stack, review, hallBonus).map((step) => html`<li>${step}</li>`)}</ul>
-    ${refineForm(data, db, stack, character.charId, hallBonus)}
-    ${pullForm(data, db, stack, character)}
-    ${craftForm(data, db, stack, character, have)}
-  </section>`;
+  if (shard === awakening) return "Adds the item's first bonus.";
+  if (shard === growth) return "Adds a second bonus.";
+  if (shard === ascension) return `Adds a ${held === 2 ? "third" : "fourth"} bonus.`;
+  if (shard === turmoil) return "Takes away one bonus at random and adds a new one. A locked bonus stays.";
+  if (shard === radiant) {
+    return review.unique ? "Rerolls its bonuses within their ranges."
+      : "Rerolls the value of every bonus but keeps the bonuses themselves. A locked bonus keeps its value.";
+  }
+  if (shard === corruption) {
+    return "It might come out stronger than any shard could make it, come out cursed, or not change at all. "
+      + "Whatever happens, no shard or Essence will ever change it again.";
+  }
+  return "Opens another card slot.";
 }
 
 /**
- * The chosen character's worn gear, each piece with what the Artisan can do next, counting materials in `holdings`;
- * a sign-in prompt for a visitor.
+ * A shard's job on a worn item: the bonus lock and the catalyst to pick first when the shard takes them, its review
+ * and its button. `have` counts a shard or catalyst in `character`'s bag and Kafra storage.
+ */
+function shardJob(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  have: (id: number) => number, choices: CraftChoices, review: GearReview, shard: number) {
+  const [awakening, growth, ascension, turmoil, radiant, corruption] = data.materials.shards;
+  const id = `craft-${stack.equip}-${shard}`;
+  const lockPrice = shard === turmoil || shard === radiant ? choices.lockPrice : null;
+  const catalyst = [awakening, growth, ascension, turmoil].includes(shard)
+    && (choices.catalysts.length > 0 || choices.offering !== null);
+  const zeny = [lockPrice === null ? null : `${count(lockPrice)} zeny if you lock a bonus`,
+    catalyst && choices.offering !== null ? `${count(choices.offering)} zeny if you make an offering` : null]
+    .filter(Boolean);
+  const name = itemName(db, shard);
+  return html`<form method="post" action="/crafting/craft" class="job">${craftFields(character.charId, stack, choices)}
+    ${lockPrice === null ? "" : html`<label for="${id}-lock">Lock a bonus so the ${name} leaves it alone
+      (${count(lockPrice)} zeny)</label><select id="${id}-lock" name="lock"><option value="-1">No lock</option>
+      ${stack.options.map(([option, value], i) => html`<option value="${i}">The ${ORDINALS[i]} bonus:
+        ${optionText(db, option, value)}</option>`)}</select>`}
+    ${catalyst ? html`<label for="${id}-catalyst">Catalyst (optional)</label><select id="${id}-catalyst"
+      name="catalyst"><option value="-1">No catalyst</option>${choices.catalysts.map((i) => html`<option
+        value="${i}">${itemName(db, data.catalysts[i][0])} (you have ${count(have(data.catalysts[i][0]))})</option>`)}
+      ${choices.offering === null ? "" : html`<option value="${data.catalysts.length}">An offering of
+        ${count(choices.offering)} zeny</option>`}</select>` : ""}
+    ${reviewTable([["Target", wornName(db, stack)], ["Takes", html`<ul class="spend">${spend(db, shard, 1,
+      have(shard))}</ul>${catalyst ? html`<span class="muted">A catalyst you pick is used up too.</span>` : ""}`],
+      ["Zeny", zeny.length ? zeny.join("; ") : "None"],
+      ["Chance", shard === corruption ? "A gamble" : "Always works"], ["Outcome", shardOutcome(data, shard, review)]])}
+    <button type="submit" name="shard" value="${shard}"${have(shard) ? "" : raw(" disabled")}>Use ${article(name)}
+      ${name}</button></form>`;
+}
+
+/** A job the workbench offers for a worn item: its key in the page's query, its tile's words and icon, and its pane. */
+interface Job {
+  key: string;
+  label: string;
+  icon: number;
+  pane: unknown;
+}
+
+/** Every job the Artisan can do for a worn item now: each shard that takes to it, a refine and a card pull. */
+function jobs(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  have: (id: number) => number, review: GearReview, hallBonus: number): Job[] {
+  const choices = craftChoices(data, db, stack, have);
+  const list: Job[] = (choices?.shards ?? []).map((shard) => ({ key: String(shard), label: `Use ${itemName(db, shard)}`,
+    icon: shard, pane: shardJob(data, db, stack, character, have, choices!, review, shard) }));
+  const one = db.item.get(stack.itemId)?.refineable ? refineTry(data, stack.refine, false, hallBonus) : null;
+  if (one) {
+    list.push({ key: "refine", label: `Refine to +${one.to}`,
+      icon: data.materials.stones[data.refine.stoneTier[one.to]],
+      pane: refineJob(data, db, stack, character.charId, have, one, hallBonus) });
+  }
+  const cost = pullCost(data, db, stack, character.baseLevel);
+  if (cost) {
+    list.push({ key: "pull", label: cost.count === 1 ? "Pull its card" : "Pull its cards", icon: slotCards(stack)[0],
+      pane: pullJob(data, db, stack, character, cost) });
+  }
+  return list;
+}
+
+/** A worn item's pane on the workbench: the item, and its jobs as tiles with the one picked (`job`, else the first)
+ * showing. Gives the pane and its jobs' radio IDs. */
+function benchPane(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  have: (id: number) => number, hallBonus: number, job: string | null) {
+  const review = reviewGear(data, db, stack);
+  const list = jobs(data, db, stack, character, have, review, hallBonus);
+  const group = `job-${stack.equip}`;
+  const on = list.find(({ key }) => key === job) ?? list[0];
+  const icon = (id: number) => {
+    const item = db.item.get(id);
+    return item ? itemIcon(item) : "";
+  };
+  return {
+    ids: list.map(({ key }) => `${group}-${key}`),
+    pane: html`<div class="pane" id="gear-${stack.equip}-pane"><div class="bench-cols">${itemPane(data, db, stack,
+      review)}
+      <section class="bench-jobs"><h3>Choose a job</h3>
+        ${list.length ? html`${list.map((j) => switchInput(group, `${group}-${j.key}`, j === on))}
+          <div class="tiles">${list.map((j) => html`<label for="${group}-${j.key}">${icon(j.icon)}
+            ${j.label}</label>`)}</div>
+          <div class="job-panes">${list.map((j) => html`<div class="pane" id="${group}-${j.key}-pane">${j.pane}</div>`)}
+          </div>`
+          : html`<p class="muted">The Artisan can't do anything more for this item.</p>`}
+        ${review.corruption ? html`<p class="muted">It's corrupted, so no shard or Essence will change it again.</p>`
+          : review.fixed ? html`<p class="muted">Its power is set, so most shards won't take to it.</p>` : ""}
+      </section></div></div>`,
+  };
+}
+
+/**
+ * The workbench: the account's characters to pick from, the chosen one's worn gear as a list, and the piece picked
+ * (`view`) with what the Artisan can do for it, counting materials in `holdings`; a sign-in prompt for a visitor.
  */
 function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsenal: ArsenalView | null,
-  holdings: ItemHolding[], hallBonus: number) {
+  holdings: ItemHolding[], hallBonus: number, view: BenchView) {
   if (!arsenal) {
-    return html`<div class="card" id="arsenal"><h2>Arsenal</h2><p class="muted"><a href="/login">Sign in</a> to see
+    return html`<div class="card" id="arsenal"><h2>Workbench</h2><p class="muted"><a href="/login">Sign in</a> to see
       each of your characters' gear and what the Artisan can do for it next.</p></div>`;
   }
   const { characters, character, inventory } = arsenal;
   const worn = inventory.filter((stack) => stack.equip & ~NOT_CRAFTED)
     .sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
-  return html`<div class="card" id="arsenal"><h2>Arsenal</h2>
+  const on = worn.find((stack) => stack.equip === view.gear) ?? worn[0];
+  const have = character ? haveIn(holdings, character) : () => 0;
+  const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, have, hallBonus,
+    stack === on ? view.job : null)) : [];
+  const ids = [...worn.map((stack) => `gear-${stack.equip}`), ...panes.flatMap((pane) => pane.ids)];
+  return html`<div class="card" id="arsenal"><h2>Workbench</h2>
     ${characters.length ? html`<nav class="journal-filters" aria-label="Character">${characters.map((ch) =>
       html`<a href="${`/crafting?char=${ch.charId}&${pickQuery(pick)}#arsenal`}"${ch.charId === character?.charId
         ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
       : html`<p class="muted">Make a character in the game to see its gear here.</p>`}
     ${character ? worn.length
-      ? html`<p class="muted">What ${character.name} wears, as the game last saved it. Next to each bonus, "shards: up
-          to" is the best value a shard can roll for it at the item's tier.</p>
-        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character, haveIn(holdings, character),
-          hallBonus))}</div>`
+      ? html`<style>${raw(switchRules(ids))}</style>
+        <p class="muted">What ${character.name} wears, as the game last saved it. Pick a piece, then a job.</p>
+        <div class="bench">${worn.map((stack) => switchInput("gear", `gear-${stack.equip}`, stack === on))}
+          <div class="bench-list"><h3>Equipment</h3><ul>${worn.map((stack) => {
+            const item = db.item.get(stack.itemId);
+            const review = reviewGear(data, db, stack);
+            return html`<li><label for="gear-${stack.equip}">${item ? itemIcon(item) : ""}<span><strong>${wornName(db,
+              stack)}</strong><span class="muted">${slotName(stack.equip)} · ${review.fixed ? "Set power"
+              : `Tier ${review.tier}`}</span></span></label></li>`;
+          })}</ul></div>
+          <div class="bench-panes">${panes.map((pane) => pane.pane)}</div></div>`
       : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
   </div>`;
+}
+
+/** The tabs under the workbench, each [key, label, content], with the one picked (`tab`, else the first) showing. */
+function tabsCard(tabs: [string, string, unknown][], tab: string | null) {
+  const on = tabs.find(([key]) => key === tab) ?? tabs[0];
+  return html`<div class="card" id="more"><style>${raw(switchRules(tabs.map(([key]) => `tab-${key}`)))}</style>
+    ${tabs.map((t) => switchInput("tab", `tab-${t[0]}`, t === on))}
+    <div class="tiles tab-strip">${tabs.map(([key, label]) => html`<label for="tab-${key}">${label}</label>`)}</div>
+    <div class="tab-panes">${tabs.map(([key, , content]) => html`<div class="pane" id="tab-${key}-pane">${content}
+      </div>`)}</div></div>`;
 }
 
 /**
@@ -367,7 +543,7 @@ function tradeCard(data: CraftingData, db: Database, character: AccountCharacter
     <div><label for="${kind}-amount">How many to get</label><input id="${kind}-amount" name="amount" type="number"
       min="1" max="${data.tradeMost}" value="1" required></div>
     <div><button type="submit">Trade</button></div></form>`;
-  return html`<div class="card" id="trade"><h2>Trade shards</h2>
+  return html`<section id="trade"><h2 class="visually-hidden">Trade shards</h2>
     <p>The Artisan trades Shard Dust for shards, and ${cost} of a shard for one of the next kind up. Trades sent from
       here use ${character.name}'s bag: the game makes each within seconds while ${character.name} is online, or when
       ${character.name} next logs in. It takes the dust or shards from the bag first, then from Kafra storage, and puts
@@ -376,7 +552,7 @@ function tradeCard(data: CraftingData, db: Database, character: AccountCharacter
       html`<option value="${id}">${name(id)}: ${count(price)} dust each</option>`))}
     ${form("ShardUp", "Trade up", line.slice(0, -1).map((id, i) =>
       html`<option value="${id}">${cost} ${name(id)}s for 1 ${name(line[i + 1])}</option>`))}
-  </div>`;
+  </section>`;
 }
 
 /** The Salvager's bulk choices: the most bonuses an item may have, and the choice's words. */
@@ -414,7 +590,7 @@ function salvageCard(data: CraftingData, db: Database, character: AccountCharact
   });
   const form = (pick: SalvagePick, button: string) => html`<form method="post" action="/crafting/salvage"
     class="gear-act">${salvageFields(character.charId, pick)}<button type="submit">${button}</button>`;
-  return html`<div class="card" id="salvage"><h2>Salvage</h2>
+  return html`<section id="salvage"><h2 class="visually-hidden">Salvage</h2>
     <p>The Artisan turns gear and charms dropped by monsters into Shard Dust. Each item gives its tier times (1 + its
       number of bonuses). A Masterwork gives twice that, but only when salvaged on its own, never in bulk. Anything
       worn, marked as a favorite, refined, carded or rented is left alone. Each salvage asks first, since salvaged
@@ -426,7 +602,7 @@ function salvageCard(data: CraftingData, db: Database, character: AccountCharact
         html`<li><span>${salvageText(db, pick.stack)}: ${count(pick.dust)} dust</span>${form(pick, "Salvage")}</form>
         </li>`)}</ul></details>`
       : html`<p class="muted">Nothing ${character.name} carries can be salvaged.</p>`}
-  </div>`;
+  </section>`;
 }
 
 /**
@@ -442,7 +618,7 @@ export function salvageConfirmPage(db: Database, character: AccountCharacter, pi
     <form method="post" action="/crafting/salvage" class="actions">${salvageFields(character.charId, pick)}
       <input type="hidden" name="confirm" value="1">
       <button type="submit">Salvage</button>
-      <a href="${`/crafting?char=${character.charId}#salvage`}">Never mind</a></form></div>`;
+      <a href="${`/crafting?char=${character.charId}&tab=salvage#more`}">Never mind</a></form></div>`;
 }
 
 /**
@@ -454,7 +630,7 @@ function fusionCard(data: CraftingData, db: Database, character: AccountCharacte
     const recipe = fusionRecipe(data, db, stack);
     return recipe ? [{ stack, recipe }] : [];
   });
-  return html`<div class="card" id="fusion"><h2>Card fusion</h2>
+  return html`<section id="fusion"><h2 class="visually-hidden">Card fusion</h2>
     <p>Socket a recipe's cards into a plain weapon or piece of armor (no bonuses) in order, starting from its first
       slot, and leave its other slots empty. Carry it rather than wear it, and it can fuse into the recipe's item,
       keeping its refine.</p>
@@ -470,7 +646,7 @@ function fusionCard(data: CraftingData, db: Database, character: AccountCharacte
     <details><summary>The recipes</summary><ul>${data.fusion.recipes.map((recipe) => html`<li>
       ${itemName(db, recipe.item)}: ${recipe.cards.filter(Boolean).map((card) => itemName(db, card)).join(", ")} in
       ${article(recipe.familyName)} ${recipe.familyName}</li>`)}</ul></details>
-  </div>`;
+  </section>`;
 }
 
 /**
@@ -488,7 +664,7 @@ export function pullConfirmPage(data: CraftingData, db: Database, character: Acc
       <input type="hidden" name="confirm" value="1">
       <button type="submit">Quick pull</button>
       <button type="submit" name="safe" value="1">Safe pull</button>
-      <a href="${`/crafting?char=${character.charId}#arsenal`}">Never mind</a></form></div>`;
+      <a href="${benchLink(character.charId, stack, "pull")}">Never mind</a></form></div>`;
 }
 
 /**
@@ -507,7 +683,7 @@ export function refineConfirmPage(data: CraftingData, db: Database, character: A
       <input type="hidden" name="confirm" value="1">
       <button type="submit">Refine without a seal</button>
       <button type="submit" name="seal" value="1">Risk a ${seal}</button>
-      <a href="${`/crafting?char=${character.charId}#arsenal`}">Never mind</a></form></div>`;
+      <a href="${benchLink(character.charId, stack, "refine")}">Never mind</a></form></div>`;
 }
 
 /**
@@ -524,13 +700,13 @@ export function corruptConfirmPage(data: CraftingData, db: Database, character: 
     <form method="post" action="/crafting/craft" class="actions">${craftFields(character.charId, stack, choices)}
       <input type="hidden" name="confirm" value="1">
       <button type="submit" name="shard" value="${data.materials.shards[5]}">Use ${article(shard)} ${shard}</button>
-      <a href="${`/crafting?char=${character.charId}#arsenal`}">Never mind</a></form></div>`;
+      <a href="${benchLink(character.charId, stack, String(data.materials.shards[5]))}">Never mind</a></form></div>`;
 }
 
 /** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stone and fee. */
 function refiningCard(data: CraftingData, db: Database, hallBonus: number | null) {
   const { chance, stoneTier, fee, safe } = data.refine;
-  return html`<div class="card" id="refining"><h2>Refining</h2>
+  return html`<section id="refining"><h2 class="visually-hidden">Refining</h2>
     <p>Up to +${safe} always works, and the Artisan can take an item there in one go. Past that, a failure breaks the
       item, unless you risk a Warding Seal: then the seal is used up and the item keeps its level. ${hallBonus === null
         ? "Your Guild Hall's refine bonus adds to each chance."
@@ -543,30 +719,35 @@ function refiningCard(data: CraftingData, db: Database, hallBonus: number | null
         const odds = refineOdds(data, level, hallBonus ?? 0);
         return html`<tr><td>+${level}</td><td>${odds}</td>
           <td>${stone ? itemLink(stone) : ""}</td><td>${count(fee * level * level)} zeny</td></tr>`;
-      })}</tbody></table></div>`;
+      })}</tbody></table></section>`;
 }
 
 /**
- * The crafting hub: the account's materials (`holdings`), a character's arsenal, crafting requests and shard trades
- * (`arsenal`), the bonuses the picked gear rolls, and the refining odds with the account's Guild Hall refine bonus
- * (`hallBonus`); the account's parts are null for a visitor. `error` says why a request was refused. With
- * `reloadSeconds`, the page reloads itself after that long, to show a request once the game has applied and saved it.
+ * The crafting hub: the account's material pouch (`holdings`), the workbench with a character's gear, its crafting
+ * requests (`arsenal`), and tabs for shard trades, fusion, salvage, the bonuses the picked gear rolls and the refining
+ * odds with the account's Guild Hall refine bonus (`hallBonus`); the account's parts are null for a visitor. `view`
+ * picks the workbench's item and job and the open tab. `error` says why a request was refused. With `reloadSeconds`,
+ * the page reloads itself after that long, to show a request once the game has applied and saved it.
  */
 export function craftingPage(data: CraftingData, db: Database, pick: CraftingPick, holdings: ItemHolding[] | null,
-  arsenal: ArsenalView | null, hallBonus: number | null, reloadSeconds = 0, error: string | null = null) {
+  arsenal: ArsenalView | null, hallBonus: number | null, view: BenchView, reloadSeconds = 0,
+  error: string | null = null) {
+  const character = arsenal?.character;
+  const tabs: [string, string, unknown][] = [
+    ...character ? [["trade", "Trade shards", tradeCard(data, db, character)] as [string, string, unknown],
+      ["fusion", "Card fusion", fusionCard(data, db, character, arsenal!.inventory)] as [string, string, unknown],
+      ["salvage", "Salvage", salvageCard(data, db, character, arsenal!.inventory)] as [string, string, unknown]] : [],
+    ["bonuses", "Bonuses by gear", bonusesCard(data, db, pick, character?.charId ?? null)],
+    ["refining", "Refining", refiningCard(data, db, hallBonus)]];
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
     ${materialsCard(data, db, holdings)}
-    ${arsenalCard(data, db, pick, arsenal, holdings ?? [], hallBonus ?? 0)}
-    ${arsenal?.character && arsenal.requests.length ? html`<div class="card" id="requests">${requestLog(
-      "Sent to the game", arsenal.requests, (request) => requestText(data, db, request), arsenal.character.online,
-      `Waiting for ${arsenal.character.name} to log in.`, "/crafting/cancel")}</div>` : ""}
-    ${arsenal?.character ? tradeCard(data, db, arsenal.character) : ""}
-    ${arsenal?.character ? fusionCard(data, db, arsenal.character, arsenal.inventory) : ""}
-    ${arsenal?.character ? salvageCard(data, db, arsenal.character, arsenal.inventory) : ""}
-    ${bonusesCard(data, db, pick, arsenal?.character?.charId ?? null)}
-    ${refiningCard(data, db, hallBonus)}
+    ${arsenalCard(data, db, pick, arsenal, holdings ?? [], hallBonus ?? 0, view)}
+    ${character && arsenal.requests.length ? html`<div class="card" id="requests">${requestLog(
+      "Crafting activity", arsenal.requests, (request) => requestText(data, db, request), character.online,
+      `Waiting for ${character.name} to log in.`, "/crafting/cancel")}</div>` : ""}
+    ${tabsCard(tabs, view.tab)}
     ${reloadSeconds ? html`<script>setTimeout(() => location.reload(), ${reloadSeconds * 1000});</script>` : ""}`;
 }

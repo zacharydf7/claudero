@@ -371,7 +371,8 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     icon: "M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3"
       + "s8-1.3 8-3" },
   { href: "/crafting", label: "Crafting", signedIn: false,
-    about: "Your crafting materials, the bonuses each kind of gear rolls and the odds of refining.",
+    about: "Your materials, a workbench for crafting, refining and socketing your gear, and the bonus and refining "
+      + "tables.",
     icon: "M14 4l6 6-3 3-6-6 3-3Zm-3 3L4 14v6h6l7-7" },
   { href: "/guide", label: "Guide", signedIn: false,
     about: "How the server's own systems work, from your first camp on.",

@@ -787,7 +787,7 @@ test("crafting_ShouldAskToSignInForTheArsenal_WhenSignedOut", async () => {
   assert.match(await (await get("/crafting")).text(), /to see\s+each of your characters' gear/);
 });
 
-test("crafting_ShouldShowTheChosenCharactersWornGearAndNextSteps_WhenSignedIn", async () => {
+test("crafting_ShouldShowTheChosenCharactersWornGearAndItsJobs_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
     accountId: 2000000, online: false }];
@@ -798,14 +798,48 @@ test("crafting_ShouldShowTheChosenCharactersWornGearAndNextSteps_WhenSignedIn", 
   assert.match(body, /<a href="\/crafting\?char=150001&amp;pool=2&amp;tier=3#arsenal">Kestrel<\/a>/);
   assert.match(body, /<input type="hidden" name="char" value="150000">/);
   assert.match(body,
-    /<p class="muted">Weapon<\/p>\s*<h3><span class="db-icon"><\/span> \+4 <a href="\/database\/items\/1201">/);
-  assert.match(body, /Tier 1 · Magic · 0 of 3 card slots filled/);
+    /<label for="gear-2"><span class="db-icon"><\/span><span><strong>\+4 Knife<\/strong><span\s+class="muted">Weapon · Tier 1/);
+  assert.match(body, /<h3>\+4 <a href="\/database\/items\/1201">/);
+  assert.match(body, /<span class="tag">Tier 1<\/span><span class="tag">Weapon<\/span><span class="tag">Magic<\/span>/);
   // Max HP's tier 1 drop range is 150 to 300, so shards reach 375.
-  assert.match(body, /<li>MaxHP \+100 <span class="muted">\(shards: up to 375\)<\/span><\/li>/);
-  assert.match(body, /<li>Refining to \+5: 75% chance, with a /);
+  assert.match(body, /<span>MaxHP \+100<\/span><span\s+class="muted">100 of up to 375<\/span>/);
+  assert.match(body, /<h4>Card slots \(0 of 3\)<\/h4>/);
+  assert.match(body, /Refine to \+5<\/label>/);
+  assert.match(body, /<th scope="row">Chance<\/th><td>75%<\/td>/);
   assert.doesNotMatch(body, /Costume/);
   assert.match(await (await get("/crafting?char=150001", await signIn())).text(),
     /Kestrel isn't wearing anything the Artisan works on\./);
+});
+
+test("crafting_ShouldOpenTheGearJobAndTabTheQueryNames_WhenGivenThem", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // A +4 Knife and a Guard: each item's first job and the first tab open unless the query picks others.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 4 },
+    { ...STACK, itemId: 2101, equip: 32 }]);
+  let body = await (await get("/crafting", cookie)).text();
+  assert.match(body, /id="gear-2" checked>/);
+  assert.match(body, /id="tab-trade" checked>/);
+  assert.doesNotMatch(body, /id="job-2-refine" checked>/);
+  body = await (await get("/crafting?gear=2&job=refine&tab=refining", cookie)).text();
+  assert.match(body, /id="job-2-refine" checked>/);
+  assert.match(body, /id="tab-refining" checked>/);
+  assert.doesNotMatch(body, /id="tab-trade" checked>/);
+  assert.match(body, /#gear-32:checked ~ \* #gear-32-pane \{ display: block; \}/);
+  body = await (await get("/crafting?gear=32", cookie)).text();
+  assert.match(body, /id="gear-32" checked>/);
+  assert.doesNotMatch(body, /id="gear-2" checked>/);
+});
+
+test("crafting_ShouldSayWhyNoShardTakes_WhenGivenACorruptedItem", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, options: [[CRAFTING.corruptions[0], 5]] }]);
+  const body = await (await get("/crafting", await signIn())).text();
+  assert.match(body, /It's corrupted, so no shard or Essence will change it again\./);
+  assert.doesNotMatch(body, /id="job-2-\d+"/);
+  assert.match(body, /id="job-2-refine" checked>/);
 });
 
 test("crafting_ShouldQueueATradeForTheChosenCharacter_WhenGivenATrade", async () => {
@@ -815,7 +849,7 @@ test("crafting_ShouldQueueATradeForTheChosenCharacter_WhenGivenATrade", async ()
   const response = await post("/crafting/trade", { char: "150000", kind: "ShardBuy", shard: "909", amount: "3" },
     cookie);
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/crafting?char=150000#requests");
+  assert.equal(response.headers.get("location"), "/crafting?char=150000&tab=trade#requests");
   assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
     [[2000000, 150000, "ShardBuy", "909,3"]]);
   const body = await (await get("/crafting", cookie)).text();
@@ -869,7 +903,7 @@ test("crafting_ShouldSendARefineToTheSafeLevel_WhenGivenAnItemThatCantFail", asy
   const response = await post("/crafting/refine",
     { char: "150000", slots: "2", item: "1201", level: "1", uid: "0", go: "1" }, cookie);
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "/crafting?char=150000#requests");
+  assert.equal(response.headers.get("location"), "/crafting?char=150000&gear=2&job=refine#requests");
   assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "Refine", "2,1201,1,0,1,0"]]);
   assert.match(await (await get("/crafting", cookie)).text(),
     /Refine the \+1 Knife to \+4 in one go<\/span>\s*<span class="muted">Waiting for Suyin to log in\./);
@@ -915,9 +949,11 @@ test("crafting_ShouldListACarriedItemThatFusesAndSendItsFusion_WhenGivenAMatchin
   store.inventories.set(150000, [{ ...STACK, itemId: 1201, cards: [4001, 4001, 0, 0] }]);
   assert.match(await (await get("/crafting", cookie)).text(), /<span>Knife: becomes\s+Jellopy<\/span>/);
   const fields = { char: "150000", item: "1201", refine: "0", card1: "4001", card2: "4001", card3: "0" };
-  assert.equal((await post("/crafting/fuse", { ...fields, card2: "0" }, cookie)).status, 400);
+  const refused = await post("/crafting/fuse", { ...fields, card2: "0" }, cookie);
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /id="tab-fusion" checked>/);
   const response = await post("/crafting/fuse", fields, cookie);
-  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/crafting?char=150000&tab=fusion#requests");
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Fuse", "1201,4001,4001,0,0"]]);
   assert.match(await (await get("/crafting", cookie)).text(), /Fuse the Knife into Jellopy<\/span>/);
 });
@@ -936,10 +972,13 @@ test("crafting_ShouldAskBeforeAQuickPullAndSendASafeOne_WhenGivenWornGearWithCar
   assert.equal(asked.status, 200);
   assert.match(await asked.text(), /15% of the\s+time the cards crumble, and 10% of the time the Knife is destroyed/);
   assert.equal(store.requests.length, 0);
-  assert.equal((await post("/crafting/pull", { ...fields, uid: "6", safe: "1" }, cookie)).status, 400);
+  const refused = await post("/crafting/pull", { ...fields, uid: "6", safe: "1" }, cookie);
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /id="job-2-pull" checked>/);
   const stale = await post("/crafting/pull", { ...fields, quick: "40000", safe: "1" }, cookie);
   assert.match(await stale.text(), /That pull&#39;s fee changed since the page was shown/);
-  await post("/crafting/pull", { ...fields, safe: "1" }, cookie);
+  assert.equal((await post("/crafting/pull", { ...fields, safe: "1" }, cookie)).headers.get("location"),
+    "/crafting?char=150000&gear=2&job=pull#requests");
   await post("/crafting/pull", { ...fields, confirm: "1" }, cookie);
   assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,5,1,196020", "2,1201,5,0,49005"]);
 });
@@ -952,16 +991,19 @@ test("crafting_ShouldSendAShardCraftWithThePricesShown_WhenGivenWornGear", async
   store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, uniqueId: "77" }, { ...STACK, amount: 3 }]);
   store.storages.set(2000000, [{ ...STACK, amount: 2 }]);
   const card = await (await get("/crafting", cookie)).text();
-  assert.match(card, /Use\s+a Jellopy<\/button> <span class="muted">5 in the bag and storage<\/span>/);
+  assert.match(card, /Use a\s+Jellopy<\/button>/);
+  assert.match(card, /Jellopy ×1 <span class="muted">\(5 → 4\)<\/span>/);
   const offerPrice = /name="offerPrice"\s+value="(\d*)"/.exec(card)?.[1] ?? "missing";
   const fields = { char: "150000", slots: "2", item: "1201", uid: "77", options: "", lockPrice: "", offerPrice,
     shard: "909" };
   assert.match(await (await post("/crafting/craft", { ...fields, offerPrice: "1" }, cookie)).text(),
     /Suyin&#39;s gear or its prices changed since the page was shown/);
-  assert.match(await (await post("/crafting/craft", { ...fields, lock: "0" }, cookie)).text(),
-    /A lock only works with a Turmoil or Radiant Shard/);
+  const locked = await (await post("/crafting/craft", { ...fields, lock: "0" }, cookie)).text();
+  assert.match(locked, /A lock only works with a Turmoil or Radiant Shard/);
+  assert.match(locked, /id="job-2-909" checked>/);
   assert.equal(store.requests.length, 0);
-  assert.equal((await post("/crafting/craft", fields, cookie)).status, 302);
+  assert.equal((await post("/crafting/craft", fields, cookie)).headers.get("location"),
+    "/crafting?char=150000&gear=2&job=909#requests");
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Craft", "2,1201,77,909,-1,-1,0"]]);
   assert.match(await (await get("/crafting", cookie)).text(), /Use a Jellopy on the Knife<\/span>/);
 });
@@ -990,6 +1032,7 @@ test("crafting_ShouldAskBeforeCorruptingAndSendAUniqueReroll_WhenGivenAUnique", 
   const card = await (await get("/crafting", cookie)).text();
   assert.match(card, /name="shard" value="60005"/);
   assert.match(card, /name="shard" value="60007"/);
+  assert.match(card, /Its power is set, so most shards won't take to it\./);
   const fields = { char: "150000", slots: "64", item: "61001", uid: "78", options: "4,10,22,12,1,300", lockPrice: "",
     offerPrice: "" };
   const asked = await post("/crafting/craft", { ...fields, shard: "60007" }, cookie);
@@ -1017,9 +1060,11 @@ test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", asyn
   assert.match(await (await post("/crafting/salvage", bulk, cookie)).text(),
     /Salvaging takes these 2 items from Suyin's\s+bag for 4 Shard Dust/);
   assert.equal(store.requests.length, 0);
-  assert.match(await (await post("/crafting/salvage", { ...bulk, dust: "3", confirm: "1" }, cookie)).text(),
-    /The items that salvage takes changed since the page was shown/);
-  await post("/crafting/salvage", { ...bulk, confirm: "1" }, cookie);
+  const stale = await (await post("/crafting/salvage", { ...bulk, dust: "3", confirm: "1" }, cookie)).text();
+  assert.match(stale, /The items that salvage takes changed since the page was shown/);
+  assert.match(stale, /id="tab-salvage" checked>/);
+  assert.equal((await post("/crafting/salvage", { ...bulk, confirm: "1" }, cookie)).headers.get("location"),
+    "/crafting?char=150000&tab=salvage#requests");
   await post("/crafting/salvage", { char: "150000", item: "1201", options: "1,5,2,3", confirm: "1" }, cookie);
   assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Salvage", "2,2,4"], ["SalvageOne", "1201,1,5,2,3"]]);
   const log = await (await get("/crafting", cookie)).text();

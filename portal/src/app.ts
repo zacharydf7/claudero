@@ -14,8 +14,9 @@ import {
   craftChoices, fusionRecipe, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
   salvageYield, shardTrade, type CraftingData,
 } from "./crafting.ts";
-import { corruptConfirmPage, craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage } from
-  "./craftingViews.ts";
+import {
+  corruptConfirmPage, craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage, type BenchView,
+} from "./craftingViews.ts";
 import type { ActRespawn, ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { CALENDAR, eventState, runningEvents, type EventsData } from "./events.ts";
@@ -298,18 +299,22 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // The crafting page, after a refused request with its `error`. The bonus table's gear, tier and catalyst come from
-  // the query, each falling back to the first. Signed in, the page also counts the account's materials and its Guild
-  // Hall's refine bonus, and shows a character's gear and crafting requests (`charId`, else ?char=). While that
-  // character is online and a request is settling, the page reloads until the game has saved it.
-  const showCrafting = async (c: Context<Env>, charId: number | null = null, error: string | null = null) => {
+  // the query, each falling back to the first, and so do the workbench's item, job and tab unless `back` gives them.
+  // Signed in, the page also counts the account's materials and its Guild Hall's refine bonus, and shows a
+  // character's gear and crafting requests (`charId`, else ?char=). While that character is online and a request is
+  // settling, the page reloads until the game has saved it.
+  const showCrafting = async (c: Context<Env>, charId: number | null = null, error: string | null = null,
+    back: Partial<BenchView> = {}) => {
     const account = c.get("account");
+    const view = { gear: wholeNumber(c.req.query("gear")), job: c.req.query("job") ?? null,
+      tab: c.req.query("tab") ?? null, ...back };
     const pool = wholeNumber(c.req.query("pool")) ?? 0;
     const tier = wholeNumber(c.req.query("tier")) ?? 1;
     const asked = c.req.query("catalyst");
     const catalyst = asked === "offering" ? "offering" as const
       : crafting.catalysts.find(([id]) => String(id) === asked)?.[0] ?? null;
     const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 4 ? tier : 1, catalyst };
-    if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null));
+    if (!account) return page(c, "Crafting", craftingPage(crafting, database, pick, null, null, null, view));
     const [holdings, record, characters, requests] = await Promise.all([
       store.itemHoldings(account.accountId, materialIds(crafting)), store.accountHall(account.accountId),
       store.accountCharacters(account.accountId), store.webRequests(account.accountId, REQUESTS_READ)]);
@@ -319,8 +324,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine }, hallBonus(hall, record.levels, hall.refineBonus), reload,
-      error),
+      { characters, character, inventory, requests: mine }, hallBonus(hall, record.levels, hall.refineBonus), view,
+      reload, error),
     error ? 400 : 200, reload);
   };
 
@@ -776,17 +781,20 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect("/hall#donate");
   });
 
-  // Sends a crafting request for the character, unless the account already has MAX_PENDING waiting.
+  // Sends a crafting request for the character, unless the account already has MAX_PENDING waiting, and goes back to
+  // the workbench's item and job or the tab it came from (`back`).
   const sendCrafting = async (c: Context<Env>, accountId: number, charId: number, kind: WebRequest["kind"],
-    arg: string) => {
+    arg: string, back: Partial<BenchView>) => {
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => isCrafting(r.kind) && r.state === "pending").length;
     if (pending >= MAX_PENDING) {
       return showCrafting(c, charId, `You have ${pending} crafting requests waiting for the game. Take some back, or `
-        + "try again once they're applied.");
+        + "try again once they're applied.", back);
     }
     await store.addWebRequest(accountId, charId, kind, arg);
-    return c.redirect(`/crafting?char=${charId}#requests`);
+    const query = Object.entries(back).flatMap(([name, value]) => (value === null ? [] : [`&${name}=${value}`]))
+      .join("");
+    return c.redirect(`/crafting?char=${charId}${query}#requests`);
   };
 
   // A Trade button: the game trades the character's Shard Dust for shards, or its shards up the line.
@@ -799,9 +807,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     const kind = typeof form.kind === "string" && isTrade(form.kind) ? form.kind : null;
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
     if (!character || !kind || shard === null || amount === null || !shardTrade(crafting, kind, shard, amount)) {
-      return showCrafting(c, charId, "That trade isn't valid. Reload the page and try again.");
+      return showCrafting(c, charId, "That trade isn't valid. Reload the page and try again.", { tab: "trade" });
     }
-    return sendCrafting(c, accountId, character.charId, kind, `${shard},${amount}`);
+    return sendCrafting(c, accountId, character.charId, kind, `${shard},${amount}`, { tab: "trade" });
   });
 
   // A Refine button on a worn item: the game refines it as the Refiner does. A try that can destroy the item, with no
@@ -817,14 +825,15 @@ export function createApp(options: AppOptions): Hono<Env> {
       s.equip !== 0 && s.equip === slots && s.itemId === item && s.refine === level && s.uniqueId === form.uid);
     const refine = stack && database.item.get(stack.itemId)?.refineable ? refineTry(crafting, stack.refine, go,
       hallBonus(hall, (await store.accountHall(accountId)).levels, hall.refineBonus)) : null;
+    const back = { gear: slots, job: "refine" };
     if (!character || !stack || !refine) {
-      return showCrafting(c, charId, "That refine isn't valid. Reload the page and try again.");
+      return showCrafting(c, charId, "That refine isn't valid. Reload the page and try again.", back);
     }
     if (refine.chance < 100 && !seal && form.confirm !== "1") {
       return page(c, "Crafting", refineConfirmPage(crafting, database, character, stack, refine));
     }
     return sendCrafting(c, accountId, character.charId, "Refine",
-      `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`);
+      `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`, back);
   });
 
   // A Fuse button on a carried item: the game fuses the first carried item alike in base, refine and cards.
@@ -837,9 +846,11 @@ export function createApp(options: AppOptions): Hono<Env> {
     const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
       s.itemId === item && s.refine === refine && s.cards[0] === card1 && s.cards[1] === card2 && s.cards[2] === card3
       && fusionRecipe(crafting, database, s));
-    if (!character || !stack) return showCrafting(c, charId, "That fusion isn't valid. Reload the page and try again.");
+    if (!character || !stack) {
+      return showCrafting(c, charId, "That fusion isn't valid. Reload the page and try again.", { tab: "fusion" });
+    }
     return sendCrafting(c, accountId, character.charId, "Fuse",
-      `${stack.itemId},${stack.cards.slice(0, 3).join(",")},${stack.refine}`);
+      `${stack.itemId},${stack.cards.slice(0, 3).join(",")},${stack.refine}`, { tab: "fusion" });
   });
 
   // A card pull button on a worn item. A quick pull, which can crumble the cards or destroy the item, first shows a
@@ -853,18 +864,19 @@ export function createApp(options: AppOptions): Hono<Env> {
     const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
       s.equip !== 0 && s.equip === slots && s.itemId === item && s.uniqueId === form.uid);
     const cost = character && stack ? pullCost(crafting, database, stack, character.baseLevel) : null;
+    const back = { gear: slots, job: "pull" };
     if (!character || !stack || !cost) {
-      return showCrafting(c, charId, "That card pull isn't valid. Reload the page and try again.");
+      return showCrafting(c, charId, "That card pull isn't valid. Reload the page and try again.", back);
     }
     if (form.quick !== String(cost.quick)) {
       return showCrafting(c, charId, "That pull's fee changed since the page was shown. Check the new fee and try "
-        + "again.");
+        + "again.", back);
     }
     if (!safe && form.confirm !== "1") {
       return page(c, "Crafting", pullConfirmPage(crafting, database, character, stack, cost));
     }
     return sendCrafting(c, accountId, character.charId, "PullCards",
-      `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`);
+      `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`, back);
   });
 
   // A shard button on a worn item: any of the Artificer's shards, with the bonus lock and catalyst picked beside it.
@@ -883,33 +895,36 @@ export function createApp(options: AppOptions): Hono<Env> {
     const stack = inventory.find((s) => s.equip !== 0 && s.equip === slots && s.itemId === item
       && s.uniqueId === form.uid);
     const choices = character && stack ? craftChoices(crafting, database, stack, haveIn(holdings, character)) : null;
+    const back = { gear: slots, job: String(shard) };
     if (!character || !stack || !choices || shard === null || !choices.shards.includes(shard) || lock === null
       || catalyst === null) {
-      return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.");
+      return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.", back);
     }
     if (stack.options.flat().join(",") !== form.options || String(choices.lockPrice ?? "") !== form.lockPrice
       || String(choices.offering ?? "") !== form.offerPrice) {
       return showCrafting(c, charId, `${character.name}'s gear or its prices changed since the page was shown. Check `
-        + "them and try again.");
+        + "them and try again.", back);
     }
     const [awakening, growth, ascension, turmoil, radiant, corruption] = crafting.materials.shards;
     const offering = crafting.catalysts.length;
     if (lock >= 0 && (choices.lockPrice === null || lock >= stack.options.length
       || (shard !== turmoil && shard !== radiant))) {
-      return showCrafting(c, charId, "A lock only works with a Turmoil or Radiant Shard. Pick No lock for the others.");
+      return showCrafting(c, charId, "A lock only works with a Turmoil or Radiant Shard. Pick No lock for the others.",
+        back);
     }
     if (catalyst >= 0 && ![awakening, growth, ascension, turmoil].includes(shard)) {
-      return showCrafting(c, charId, "Only a shard that adds or swaps a bonus takes a catalyst.");
+      return showCrafting(c, charId, "Only a shard that adds or swaps a bonus takes a catalyst.", back);
     }
     if (catalyst >= 0 && !(catalyst === offering ? choices.offering !== null : choices.catalysts.includes(catalyst))) {
-      return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.");
+      return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.", back);
     }
     if (shard === corruption && form.confirm !== "1") {
       return page(c, "Crafting", corruptConfirmPage(crafting, database, character, stack, choices));
     }
     const zeny = (lock >= 0 ? choices.lockPrice ?? 0 : 0) + (catalyst === offering ? choices.offering ?? 0 : 0);
     return sendCrafting(c, accountId, character.charId, "Craft",
-      [stack.equip, stack.itemId, stack.uniqueId, shard, lock, catalyst, zeny, ...stack.options.flat()].join(","));
+      [stack.equip, stack.itemId, stack.uniqueId, shard, lock, catalyst, zeny, ...stack.options.flat()].join(","),
+      back);
   });
 
   // A salvage button: everything carried with at most some bonuses, or one item. A salvage can't be undone, so it
@@ -924,16 +939,19 @@ export function createApp(options: AppOptions): Hono<Env> {
     const stack = inventory.find((s) => s.itemId === item && s.options.flat().join(",") === form.options
       && salvageYield(crafting, database, s));
     const pick = all?.stacks.length ? all : stack ? { stack, dust: salvageYield(crafting, database, stack) } : null;
-    if (!character || !pick) return showCrafting(c, charId, "That salvage isn't valid. Reload the page and try again.");
+    const back = { tab: "salvage" };
+    if (!character || !pick) {
+      return showCrafting(c, charId, "That salvage isn't valid. Reload the page and try again.", back);
+    }
     if ("most" in pick && (pick.stacks.length !== wholeNumber(form.items) || pick.dust !== wholeNumber(form.dust))) {
       return showCrafting(c, charId, "The items that salvage takes changed since the page was shown. Check the new "
-        + "list and try again.");
+        + "list and try again.", back);
     }
     if (form.confirm !== "1") return page(c, "Crafting", salvageConfirmPage(database, character, pick));
     return "most" in pick
-      ? sendCrafting(c, accountId, character.charId, "Salvage", `${pick.most},${pick.stacks.length},${pick.dust}`)
+      ? sendCrafting(c, accountId, character.charId, "Salvage", `${pick.most},${pick.stacks.length},${pick.dust}`, back)
       : sendCrafting(c, accountId, character.charId, "SalvageOne",
-        [pick.stack.itemId, ...pick.stack.options.flat()].join(","));
+        [pick.stack.itemId, ...pick.stack.options.flat()].join(","), back);
   });
 
   // Takes back a waiting crafting request. While its character is online, the game applies them within seconds.
