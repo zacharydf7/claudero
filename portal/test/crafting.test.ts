@@ -191,17 +191,32 @@ const both = (id: number) => (id === 909 || id === 910 ? 1 : 0);
 
 test("craftChoices_ShouldOfferAwakeningAndTheOpenGroups_WhenGivenANormalItem", () => {
   assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, both),
-    { shards: [60001], lockPrice: null, catalysts: [0], offering: 100 });
+    { shards: [60001, 60007], lockPrice: null, catalysts: [0], offering: 100 });
   assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, WORN_KNIFE, () => 0)?.catalysts, []);
 });
 
 test("craftChoices_ShouldDoubleTheLockAndCloseHeldGroups_WhenGivenAnItemWithTwoBonusesAndALock", () => {
   // The Knife is tier 1, and one lock is on it already.
   assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[1, 5], [3, 2]], locks: 1 }, both),
-    { shards: [60003, 60004, 60005], lockPrice: 10000, catalysts: [], offering: null });
+    { shards: [60003, 60004, 60005, 60007], lockPrice: 10000, catalysts: [], offering: null });
 });
 
-test("craftChoices_ShouldGiveNothing_WhenGivenASetPowerOrCorruptedItem", () => {
-  assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, itemId: 61001 }, both), null);
+test("craftChoices_ShouldOfferASocketButNoCorruption_WhenGivenSocketableArmorWithFiveBonuses", () => {
+  const options: [number, number][] = [[1, 5], [3, 2], [4, 1], [5, 1], [6, 1]];
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...STACK, equip: 0x10, options }, both)?.shards,
+    [60004, 60005, 60008]);
+});
+
+test("craftChoices_ShouldOfferARadiantShardUntilEveryRollIsAtItsTop_WhenGivenAUnique", () => {
+  // Stepless Sandals roll options 4 (5 to 10), 22 (10 to 20) and 1 (150 to 300); its 2-slot copy rolls the same.
+  const sandals = { ...STACK, itemId: 680012, equip: 0x40,
+    options: [[4, 10], [22, 12], [1, 300]] as [number, number][] };
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, sandals, both),
+    { shards: [60005, 60007], lockPrice: null, catalysts: [], offering: null });
+  assert.deepEqual(craftChoices(CRAFT_DATA, POOL_DB, { ...sandals, options: [[4, 10], [22, 20], [1, 300]] }, both)
+    ?.shards, [60007]);
+});
+
+test("craftChoices_ShouldGiveNothing_WhenGivenACorruptedItem", () => {
   assert.equal(craftChoices(CRAFT_DATA, POOL_DB, { ...WORN_KNIFE, options: [[245, 1]] }, both), null);
 });

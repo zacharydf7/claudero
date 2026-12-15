@@ -9,7 +9,8 @@ import {
   craftChoices, fusionRecipe, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
   salvageYield, shardTrade, type CraftingData,
 } from "./crafting.ts";
-import { craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage } from "./craftingViews.ts";
+import { corruptConfirmPage, craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage } from
+  "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { runningEvents, type EventsData } from "./events.ts";
@@ -643,9 +644,9 @@ export function createApp(options: AppOptions): Hono<Env> {
       `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`);
   });
 
-  // A shard button on a worn item: an Awakening, Growth, Ascension, Turmoil or Radiant Shard, with the bonus lock and
-  // catalyst picked beside it. The form carries the item's bonuses and the prices it showed, so a change since is
-  // refused.
+  // A shard button on a worn item: any of the Artificer's shards, with the bonus lock and catalyst picked beside it.
+  // The form carries the item's bonuses and the prices it showed, so a change since is refused. A Corruption Shard
+  // can't be undone, so it first shows a page that asks.
   app.post("/crafting/craft", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody();
@@ -668,17 +669,20 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showCrafting(c, charId, `${character.name}'s gear or its prices changed since the page was shown. Check `
         + "them and try again.");
     }
-    const [, , , turmoil, radiant] = crafting.materials.shards;
+    const [awakening, growth, ascension, turmoil, radiant, corruption] = crafting.materials.shards;
     const offering = crafting.catalysts.length;
     if (lock >= 0 && (choices.lockPrice === null || lock >= stack.options.length
       || (shard !== turmoil && shard !== radiant))) {
       return showCrafting(c, charId, "A lock only works with a Turmoil or Radiant Shard. Pick No lock for the others.");
     }
-    if (catalyst >= 0 && shard === radiant) {
-      return showCrafting(c, charId, "A Radiant Shard only rerolls values, so it takes no catalyst.");
+    if (catalyst >= 0 && ![awakening, growth, ascension, turmoil].includes(shard)) {
+      return showCrafting(c, charId, "Only a shard that adds or swaps a bonus takes a catalyst.");
     }
     if (catalyst >= 0 && !(catalyst === offering ? choices.offering !== null : choices.catalysts.includes(catalyst))) {
       return showCrafting(c, charId, "That craft isn't valid. Reload the page and try again.");
+    }
+    if (shard === corruption && form.confirm !== "1") {
+      return page(c, "Crafting", corruptConfirmPage(crafting, database, character, stack, choices));
     }
     const zeny = (lock >= 0 ? choices.lockPrice ?? 0 : 0) + (catalyst === offering ? choices.offering ?? 0 : 0);
     return sendCrafting(c, accountId, character.charId, "Craft",

@@ -139,8 +139,8 @@ const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
 // only catalyst (Formless).
 const CRAFTING: CraftingData = { ...loadCrafting(),
-  // Jellopy plays the Awakening Shard; the Growth, Ascension, Turmoil and Radiant Shards keep their own IDs.
-  materials: { shards: [909, 60002, 60003, 60004, 60005], dust: 4001, essences: [], stones: [], seal: 0 },
+  // Jellopy plays the Awakening Shard; the other shards keep their own IDs.
+  materials: { shards: [909, 60002, 60003, 60004, 60005, 60007, 60008], dust: 4001, essences: [], stones: [], seal: 0 },
   catalysts: [[1201, [97, 107, 87]]],
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
   dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 },
@@ -943,9 +943,33 @@ test("crafting_ShouldSendTheLockAndOfferingPricesTogether_WhenGivenATurmoilCraft
   const fields = { char: "150000", slots: "2", item: "1201", uid: "77", options: "1,5,9,3", lockPrice: "5000",
     offerPrice: "10000" };
   assert.match(await (await post("/crafting/craft", { ...fields, shard: "60005", catalyst: "1" }, cookie)).text(),
-    /A Radiant Shard only rerolls values, so it takes no catalyst/);
+    /Only a shard that adds or swaps a bonus takes a catalyst/);
   await post("/crafting/craft", { ...fields, shard: "60004", lock: "0", catalyst: "1" }, cookie);
   assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,77,60004,0,1,15000,1,5,9,3"]);
+});
+
+test("crafting_ShouldAskBeforeCorruptingAndSendAUniqueReroll_WhenGivenAUnique", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // The Stepless Sandals (unique 61001) can still roll their second bonus higher; their power is set, so no prices.
+  store.inventories.set(150000, [{ ...STACK, itemId: 61001, equip: 64, uniqueId: "78",
+    options: [[4, 10], [22, 12], [1, 300]] }]);
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /name="shard" value="60005"/);
+  assert.match(card, /name="shard" value="60007"/);
+  const fields = { char: "150000", slots: "64", item: "61001", uid: "78", options: "4,10,22,12,1,300", lockPrice: "",
+    offerPrice: "" };
+  const asked = await post("/crafting/craft", { ...fields, shard: "60007" }, cookie);
+  assert.equal(asked.status, 200);
+  assert.match(await asked.text(), /Corruption is a gamble/);
+  assert.match(await (await post("/crafting/craft", { ...fields, shard: "60004" }, cookie)).text(),
+    /That craft isn&#39;t valid/);
+  assert.equal(store.requests.length, 0);
+  await post("/crafting/craft", { ...fields, shard: "60007", confirm: "1" }, cookie);
+  await post("/crafting/craft", { ...fields, shard: "60005" }, cookie);
+  assert.deepEqual(store.requests.map((r) => r.arg),
+    ["64,61001,78,60007,-1,-1,0,4,10,22,12,1,300", "64,61001,78,60005,-1,-1,0,4,10,22,12,1,300"]);
 });
 
 test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", async () => {

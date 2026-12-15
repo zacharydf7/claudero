@@ -56,6 +56,7 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['fixedPower'], [[61000, 63999], [66000, 66999], [60209, 60213]])
         self.assertEqual(self.DATA['corruptions'], [245, 256])
         self.assertEqual(self.DATA['uniques'], [61000, 61999])
+        self.assertEqual(self.DATA['uniqueRolls']['61001'], [[4, 10], [22, 20], [1, 300]])
         self.assertEqual(self.DATA['socketable'][0], 2201)
         # A unique's 2-slot copy (Stepless Sandals) and its copy made from the old 1-slot copy both lead to the unique.
         self.assertIn([610011, 61001], self.DATA['originals'])

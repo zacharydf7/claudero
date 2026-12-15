@@ -38,6 +38,8 @@ export interface CraftingData {
   corruptions: [number, number];
   /** The [first, last] IDs of the uniques, whose bonuses a Radiant Shard rerolls within their ranges. */
   uniques: [number, number];
+  /** Each unique's rolled bonuses as [option, top of its range], in slot order, keyed by the unique's ID. */
+  uniqueRolls: Record<string, [number, number][]>;
   /** The items a Socket Shard gives another card slot. */
   socketable: number[];
   /** [copy, original] for each item copied from another, such as a unique with more card slots. */
@@ -87,13 +89,16 @@ export interface GearReview {
 
 const within = (id: number, [first, last]: [number, number]) => id >= first && id <= last;
 
+/** The item a copy was made from, such as a unique with more card slots (originalitem); else the item itself. */
+const originalOf = (data: CraftingData, id: number) => data.originals.find(([copy]) => copy === id)?.[1] ?? id;
+
 /** An item's tier from its shop price (F_ItemTier). */
 const itemTier = (data: CraftingData, db: Database, id: number) =>
   1 + data.tierPrices.filter((price) => (db.item.get(id)?.buy ?? 0) >= price).length;
 
 /** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt). */
 export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): GearReview {
-  const original = data.originals.find(([copy]) => copy === stack.itemId)?.[1] ?? stack.itemId;
+  const original = originalOf(data, stack.itemId);
   const fixed = data.fixedPower.some((range) => within(original, range));
   const tier = fixed ? null : itemTier(data, db, original);
   const corruption = stack.options.find(([option]) => within(option, data.corruptions)) ?? null;
@@ -144,10 +149,11 @@ export function groupOpen(data: CraftingData, pool: number, held: number[], grou
   });
 }
 
-/** What the Artificer can do with shards to a worn item (crafting.txt), when its power isn't set and it isn't
- * corrupted. */
+/** What the Artificer can do with shards to a worn item that isn't corrupted (crafting.txt). */
 export interface CraftChoices {
-  /** The Awakening, Growth, Ascension, Turmoil and Radiant Shards that work on it now (F_CraftRule). */
+  /** The shards that work on it now: the Awakening, Growth, Ascension, Turmoil and Radiant Shards F_CraftRule allows
+   * when its power isn't set, or a Radiant Shard on a unique that can still raise a bonus (F_RerollUnique); then a
+   * Corruption Shard when it has room for one, and a Socket Shard when it can take another card slot. */
   shards: number[];
   /** A bonus lock's price, when it has 2 or more bonuses for a Turmoil or Radiant Shard to leave one alone; else
    * null. */
@@ -167,11 +173,21 @@ export const haveIn = (holdings: ItemHolding[], character: AccountCharacter) => 
 export function craftChoices(data: CraftingData, db: Database, stack: ItemStack, have: (id: number) => number):
   CraftChoices | null {
   const review = reviewGear(data, db, stack);
-  if (review.fixed || review.corruption) return null;
+  if (review.corruption) return null;
   const count = stack.options.length;
-  const [awakening, growth, ascension, turmoil, radiant] = data.materials.shards;
+  const [awakening, growth, ascension, turmoil, radiant, corruption, socket] = data.materials.shards;
+  // Corruption takes the fifth option slot, which items made before bonuses were capped at 4 can fill.
+  const special = [[corruption, count < 5], [socket, review.canSocket]];
+  if (review.fixed) {
+    const original = originalOf(data, stack.itemId);
+    const rolls = data.uniqueRolls[original] ?? [];
+    const raises = rolls.some(([option, top], i) => stack.options[i]?.[0] !== option || stack.options[i][1] < top);
+    return { shards: [[radiant, raises], ...special].flatMap(([shard, works]) => (works ? [Number(shard)] : [])),
+      lockPrice: null, catalysts: [], offering: null };
+  }
   const shards = [[awakening, count === 0], [growth, count === 1], [ascension, count === 2 || count === 3],
-    [turmoil, count >= 1], [radiant, count >= 1]].flatMap(([shard, works]) => (works ? [Number(shard)] : []));
+    [turmoil, count >= 1], [radiant, count >= 1], ...special]
+    .flatMap(([shard, works]) => (works ? [Number(shard)] : []));
   const tier = itemTier(data, db, stack.itemId);
   const pool = affixPool(db, stack.itemId);
   const held = stack.options.map(([option]) => option);
@@ -189,7 +205,7 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
  */
 export function fusionRecipe(data: CraftingData, db: Database, stack: ItemStack) {
   const item = db.item.get(stack.itemId);
-  const original = data.originals.find(([copy]) => copy === stack.itemId)?.[1] ?? stack.itemId;
+  const original = originalOf(data, stack.itemId);
   if (!item || stack.equip || (item.type !== "Weapon" && item.type !== "Armor") || stack.options.length
     || stack.cards[3] || data.fixedPower.some((range) => within(original, range))) return null;
   // Both_Accessory is the database's name for both accessory slots.

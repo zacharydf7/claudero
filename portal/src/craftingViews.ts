@@ -2,7 +2,8 @@ import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialIds, POOLS, poolShares, pullCost,
-  refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData, type GearReview,
+  refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftChoices, type CraftingData,
+  type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -219,6 +220,14 @@ function pullForm(data: CraftingData, db: Database, stack: ItemStack, character:
 
 const ORDINALS = ["1st", "2nd", "3rd", "4th", "5th"];
 
+/** The hidden fields for a shard spent on a worn item: its character, slots, item, unique ID and bonuses, and the lock
+ * and offering prices shown. */
+const craftFields = (charId: number, stack: ItemStack, choices: CraftChoices) => html`<input type="hidden" name="char"
+  value="${charId}"><input type="hidden" name="slots" value="${stack.equip}"><input type="hidden" name="item"
+  value="${stack.itemId}"><input type="hidden" name="uid" value="${stack.uniqueId}"><input type="hidden" name="options"
+  value="${stack.options.flat().join(",")}"><input type="hidden" name="lockPrice" value="${choices.lockPrice ?? ""}">
+  <input type="hidden" name="offerPrice" value="${choices.offering ?? ""}">`;
+
 /**
  * A worn item's shard buttons, one for each shard that works on it now with how many `character`'s bag holds, and
  * the bonus lock and catalyst to pick first when they apply. `have` counts a catalyst in the bag and Kafra storage.
@@ -229,19 +238,15 @@ function craftForm(data: CraftingData, db: Database, stack: ItemStack, character
   if (!choices?.shards.length) return "";
   const bag = (id: number) => inventory.filter((s) => s.itemId === id && !s.equip).reduce((n, s) => n + s.amount, 0);
   const id = `craft-${stack.equip}`;
-  return html`<form method="post" action="/crafting/craft" class="gear-act">
-    <input type="hidden" name="char" value="${character.charId}"><input type="hidden" name="slots"
-      value="${stack.equip}"><input type="hidden" name="item" value="${stack.itemId}"><input type="hidden" name="uid"
-      value="${stack.uniqueId}"><input type="hidden" name="options" value="${stack.options.flat().join(",")}">
-    <input type="hidden" name="lockPrice" value="${choices.lockPrice ?? ""}"><input type="hidden" name="offerPrice"
-      value="${choices.offering ?? ""}">
+  return html`<form method="post" action="/crafting/craft" class="gear-act">${craftFields(character.charId, stack,
+    choices)}
     ${choices.lockPrice === null ? "" : html`<label for="${id}-lock">Lock a bonus so a
       ${itemName(db, data.materials.shards[3])} or ${itemName(db, data.materials.shards[4])} leaves it alone
       (${count(choices.lockPrice)} zeny)</label><select id="${id}-lock"
       name="lock"><option value="-1">No lock</option>${stack.options.map(([option, value], i) =>
         html`<option value="${i}">The ${ORDINALS[i]} bonus: ${optionText(db, option, value)}</option>`)}</select>`}
-    ${choices.catalysts.length || choices.offering !== null ? html`<label for="${id}-catalyst">Catalyst, for any
-      shard but a ${itemName(db, data.materials.shards[4])}</label><select id="${id}-catalyst" name="catalyst">
+    ${choices.catalysts.length || choices.offering !== null ? html`<label for="${id}-catalyst">Catalyst, for a shard
+      that adds or swaps a bonus</label><select id="${id}-catalyst" name="catalyst">
       <option value="-1">No catalyst</option>${choices.catalysts.map((i) => html`<option value="${i}">${itemName(db,
         data.catalysts[i][0])} (you have ${count(have(data.catalysts[i][0]))})</option>`)}${choices.offering === null
         ? "" : html`<option value="${data.catalysts.length}">An offering of ${count(choices.offering)} zeny</option>`}
@@ -503,6 +508,23 @@ export function refineConfirmPage(data: CraftingData, db: Database, character: A
       <input type="hidden" name="confirm" value="1">
       <button type="submit">Refine without a seal</button>
       <button type="submit" name="seal" value="1">Risk a ${seal}</button>
+      <a href="${`/crafting?char=${character.charId}#arsenal`}">Never mind</a></form></div>`;
+}
+
+/**
+ * The page that asks before a Corruption Shard, which no shard can undo: `stack`, worn by `character`, with the
+ * choices it was shown.
+ */
+export function corruptConfirmPage(data: CraftingData, db: Database, character: AccountCharacter, stack: ItemStack,
+  choices: CraftChoices) {
+  const name = itemName(db, stack.itemId);
+  const shard = itemName(db, data.materials.shards[5]);
+  return html`<div class="card"><h2>Corrupt the ${name}?</h2>
+    <p>Corruption is a gamble. ${character.name}'s ${name} might come out stronger than any shard could make it, come
+      out cursed, or not change at all, and whatever happens, no shard or Essence will ever change it again.</p>
+    <form method="post" action="/crafting/craft" class="actions">${craftFields(character.charId, stack, choices)}
+      <input type="hidden" name="confirm" value="1">
+      <button type="submit" name="shard" value="${data.materials.shards[5]}">Use ${article(shard)} ${shard}</button>
       <a href="${`/crafting?char=${character.charId}#arsenal`}">Never mind</a></form></div>`;
 }
 

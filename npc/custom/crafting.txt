@@ -223,26 +223,7 @@ L_Socket:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
-	.@refine = getequiprefinerycnt(.@slot);
-	for (.@i = 0; .@i < 4; .@i++)
-		.@card[.@i] = getequipcardid(.@slot, .@i);
-	for (.@i = 0; .@i < 5; .@i++) {
-		.@option[.@i] = getequiprandomoption(.@slot, .@i, ROA_ID);
-		.@optionvalue[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
-		.@optionparam[.@i] = getequiprandomoption(.@slot, .@i, ROA_PARAM);
-	}
-	// equip takes an item ID, so it can only put the new piece on when there's no other piece like it to pick.
-	.@alone = countitem(.@next) == 0;
-	delitem 60008, 1;
-	delequip .@slot;
-	// getitem3 refuses an option array that was never set.
-	if (getarraysize(.@option))
-		getitem3 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3], .@option, .@optionvalue,
-			.@optionparam;
-	else
-		getitem2 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3];
-	if (.@alone)
-		equip .@next;
+	.@alone = callfunc("F_SocketApply", .@slot, .@next);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
 	mes "Done. It has " + getitemslots(.@next) + (getitemslots(.@next) == 1 ? " slot" : " slots") + " now"
@@ -284,26 +265,10 @@ L_Special:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
-	// A reroll can't raise a bonus already at the top of its range, so the shard isn't spent when all of them are.
-	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base), " ");
-	.@count = getarraysize(.@range$) / 3;
-	for (.@i = 0; .@i < .@count; .@i++) {
-		if (getequiprandomoption(.@slot, .@i, ROA_ID) == atoi(.@range$[.@i * 3])
-			&& getequiprandomoption(.@slot, .@i, ROA_VALUE) >= atoi(.@range$[.@i * 3 + 2]))
-			.@maxed++;
-	}
-	if (.@maxed == .@count) {
+	if (!callfunc("F_RerollUnique", .@slot, .@base)) {
 		mes "[Artisan]";
 		mes "Its bonuses are as high as they go. A " + getitemname(60005) + " can't do any more for it.";
 		close;
-	}
-	delitem 60005, 1;
-	.@count = callfunc("F_RollUnique", .@base, .@id, .@value);
-	for (.@i = 0; .@i < .@count; .@i++) {
-		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i]
-			&& getequiprandomoption(.@slot, .@i, ROA_VALUE) > .@value[.@i])
-			.@value[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
-		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
 	}
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
@@ -440,11 +405,69 @@ function	script	F_CraftApply	{
 	return .@count;
 }
 
-// F_WebCraft "<slots>,<item>,<unique ID>,<shard>,<lock>,<catalyst>,<zeny>{,<option>,<value>...}": spends an
-// Awakening, Growth, Ascension, Turmoil or Radiant Shard on the attached player's worn <item> in <slots> (the
-// inventory's equip bits), as the Artificer does (F_CraftApply, which says what <lock> and <catalyst> mean). For the
-// portal (webrequests.txt), which sends the gear, its bonuses in slot order and the <zeny> the lock and offering cost
-// as the player saw them, so anything changed since is refused.
+// callfunc("F_SocketApply", <slot>, <next>): takes a Socket Shard from the attached player and swaps the item worn at
+// <slot> (an EQI_ constant) for <next>, its version with one more card slot (F_NextSocket), keeping its refine, cards
+// and bonuses. Returns whether <next> went back on: equip takes an item ID, so it can only put the new piece on when
+// there's no other piece like it to pick.
+function	script	F_SocketApply	{
+	.@slot = getarg(0);
+	.@next = getarg(1);
+	.@refine = getequiprefinerycnt(.@slot);
+	for (.@i = 0; .@i < 4; .@i++)
+		.@card[.@i] = getequipcardid(.@slot, .@i);
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@option[.@i] = getequiprandomoption(.@slot, .@i, ROA_ID);
+		.@optionvalue[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
+		.@optionparam[.@i] = getequiprandomoption(.@slot, .@i, ROA_PARAM);
+	}
+	.@alone = countitem(.@next) == 0;
+	delitem 60008, 1;
+	delequip .@slot;
+	// getitem3 refuses an option array that was never set.
+	if (getarraysize(.@option))
+		getitem3 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3], .@option, .@optionvalue,
+			.@optionparam;
+	else
+		getitem2 .@next, 1, 1, .@refine, 0, .@card[0], .@card[1], .@card[2], .@card[3];
+	if (.@alone)
+		equip .@next;
+	return .@alone;
+}
+
+// callfunc("F_RerollUnique", <slot>, <unique>): spends a Radiant Shard of the attached player's on rerolling the
+// rolled bonuses of the unique worn at <slot> (an EQI_ constant), <unique> being its original (uniques.txt), each
+// keeping the higher of its old and new value. Returns 0, spending nothing, when every bonus is already at the top of
+// its range, since a reroll can't raise any of them; else 1.
+function	script	F_RerollUnique	{
+	.@slot = getarg(0);
+	.@base = getarg(1);
+	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base), " ");
+	.@count = getarraysize(.@range$) / 3;
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == atoi(.@range$[.@i * 3])
+			&& getequiprandomoption(.@slot, .@i, ROA_VALUE) >= atoi(.@range$[.@i * 3 + 2]))
+			.@maxed++;
+	}
+	if (.@maxed == .@count)
+		return 0;
+	delitem 60005, 1;
+	.@count = callfunc("F_RollUnique", .@base, .@id, .@value);
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i]
+			&& getequiprandomoption(.@slot, .@i, ROA_VALUE) > .@value[.@i])
+			.@value[.@i] = getequiprandomoption(.@slot, .@i, ROA_VALUE);
+		setrandomoption(.@slot, .@i, .@id[.@i], .@value[.@i], 0);
+	}
+	return 1;
+}
+
+// F_WebCraft "<slots>,<item>,<unique ID>,<shard>,<lock>,<catalyst>,<zeny>{,<option>,<value>...}": spends a shard on
+// the attached player's worn <item> in <slots> (the inventory's equip bits), as the Artificer does: an Awakening,
+// Growth, Ascension, Turmoil or Radiant Shard on gear whose power isn't set (F_CraftApply, which says what <lock> and
+// <catalyst> mean), a Radiant Shard on a unique (F_RerollUnique), or a Corruption or Socket Shard (F_Corrupt,
+// F_SocketApply), those last three with no lock, catalyst or zeny. For the portal (webrequests.txt), which sends the
+// gear, its bonuses in slot order and the <zeny> the lock and offering cost as the player saw them, so anything
+// changed since is refused.
 function	script	F_WebCraft	{
 	// Checking the catalyst's group and rolling a bonus take more loop steps than the runaway-loop guard allows.
 	freeloop(1);
@@ -465,7 +488,9 @@ function	script	F_WebCraft	{
 			.@slot = .@shadowSlot[.@i];
 	}
 	.@offering = getarraysize(getvariableofnpc(.CatalystItem, "Artificer#camp"));
-	if (.@slot < 0 || .@shard < 60001 || .@shard > 60005 || .@catalyst < -1 || .@catalyst > .@offering)
+	// 60006 is Shard Dust.
+	if (.@slot < 0 || .@shard < 60001 || .@shard > 60008 || .@shard == 60006 || .@catalyst < -1
+		|| .@catalyst > .@offering)
 		return "The Artisan doesn't work that way.";
 	// An empty slot reads as item -1. getequipuniqueid fails on an empty slot, so it gets its own check.
 	.@changed$ = "Your gear changed since you sent this, so nothing was used.";
@@ -489,9 +514,49 @@ function	script	F_WebCraft	{
 	}
 	if (.@j - 7 != .@sent)
 		return .@changed$;
-	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))
-		|| callfunc("F_FixedPower", originalitem(.@item)))
-		return "The site can't use shards on your " + getitemname(.@item) + ", so nothing was used.";
+	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID)))
+		return "Your " + getitemname(.@item) + " is corrupted, so no shard will change it now. Nothing was used.";
+	.@base = originalitem(.@item);
+	.@fixed = callfunc("F_FixedPower", .@base);
+	if (.@shard == 60007 || .@shard == 60008 || .@fixed) {
+		if (.@lock != -1 || .@catalyst != -1 || .@zeny)
+			return "The Artisan doesn't work that way.";
+		// Only a unique's rolled bonuses (uniques.txt) take a Radiant Shard once its power is set.
+		if (.@shard != 60007 && .@shard != 60008
+			&& (.@shard != 60005 || getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), .@base) == ""))
+			return getitemname(.@shard) + "s don't work on your " + getitemname(.@item) + ", since its power is set. "
+				+ "Nothing was used.";
+		// Corruption takes the fifth option slot (F_Corrupt), which items made before bonuses were capped at 4 can fill.
+		if (.@shard == 60007 && getequiprandomoption(.@slot, 4, ROA_ID))
+			return "Your " + getitemname(.@item) + " has no room left for corruption, so nothing was used.";
+		.@next = callfunc("F_NextSocket", .@item);
+		if (.@shard == 60008 && !.@next)
+			return "Your " + getitemname(.@item) + " can't take another card slot, so nothing was used.";
+		if (countitem(.@shard) < 1)
+			return "There's no " + getitemname(.@shard) + " in " + strcharinfo(0) + "'s bag, so nothing was used.";
+		.@saved$ = " The site shows the change once the game saves " + strcharinfo(0) + ", within a few minutes.";
+		if (.@shard == 60008) {
+			.@on = callfunc("F_SocketApply", .@slot, .@next);
+			@web_ok = 1;
+			return "Done: your " + getitemname(.@next) + " has " + getitemslots(.@next)
+				+ (getitemslots(.@next) == 1 ? " card slot now" : " card slots now")
+				+ (.@on ? "." : ", and it's in " + strcharinfo(0) + "'s bag, so put it back on in the game.")
+				+ .@saved$;
+		}
+		if (.@shard == 60005) {
+			if (!callfunc("F_RerollUnique", .@slot, .@base))
+				return "The bonuses on your " + getitemname(.@item) + " are as high as they go, so nothing was used.";
+			@web_ok = 1;
+			return "Done: your " + getitemname(.@item) + "'s bonuses were rerolled, each keeping the higher of its old "
+				+ "and new values." + .@saved$;
+		}
+		delitem 60007, 1;
+		.@outcome = callfunc("F_Corrupt", .@slot);
+		@web_ok = 1;
+		setarray .@what$, "nothing else changed", "something dark woke in it: a new bonus no shard gives",
+			"every bonus grew past its range", "its bonuses twisted into new ones", "it came out cursed";
+		return "Done: your " + getitemname(.@item) + " is corrupted, and " + .@what$[.@outcome] + "." + .@saved$;
+	}
 	.@count = getarraysize(.@id);
 	.@rule$ = callfunc("F_CraftRule", .@shard, .@count);
 	if (.@rule$ != "")

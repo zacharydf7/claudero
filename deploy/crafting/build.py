@@ -1,8 +1,9 @@
 """Writes portal/src/crafting.json for the portal's Crafting page (#117): the materials the Artisan, the Refiner and
 their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
-offering of zeny, the bonus lock's price, the refining table, the items whose power is set, the corruptions, the items a
-Socket Shard takes, the original of each copied item, the shards the Artisan trades for dust or trades up, with the most
-one portal trade asks for, the Card Fuser's recipes and card-pulling fee and chances, and the items the Salvager takes.
+offering of zeny, the bonus lock's price, the refining table, the items whose power is set, the corruptions, the top of
+each unique's rolled bonuses, the items a Socket Shard takes, the original of each copied item, the shards the Artisan
+trades for dust or trades up, with the most one portal trade asks for, the Card Fuser's recipes and card-pulling fee and
+chances, and the items the Salvager takes.
 It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier) and F_ItemTier's shop prices;
@@ -12,6 +13,7 @@ It reads:
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
 - npc/custom/fusion.txt: the Card Fuser's recipes, with each weapon type and equipment slot named as the portal's item
   database names it (FAMILY_NAMES), and its card-pulling fee and chances;
+- npc/custom/uniques.txt: each unique's rolled bonuses (.Rolls$), whose tops a Radiant Shard can't reroll past;
 - npc/custom/sockets.txt: the items the Socket Shard gives another slot;
 - npc/custom/loot.txt: the loot's gear bases, charms and Masterworks, which the Salvager takes (F_SalvageYield);
 - the item databases (deploy/hunt/build.py's item_table): each copy's Original, as the game's originalitem() follows it.
@@ -162,6 +164,14 @@ def salvage():
     return {'bases': array(loot, 'Bases') + charms, 'masterworks': array(loot, 'Masterworks')}
 
 
+def unique_rolls():
+    """Each unique's rolled bonuses as [option, top of its range], in its option slots' order (uniques.txt's
+    .Rolls$, "<option> <min> <max> ...")."""
+    uniques = (CUSTOM / 'uniques.txt').read_text(encoding='utf-8')
+    return {int(unique): [[option, top] for option, _, top in zip(*[iter(numbers(rolls))] * 3, strict=True)]
+            for unique, rolls in re.findall(r'\.Rolls\$\[(\d+)\] = "([\d ]+)";', uniques)}
+
+
 def render():
     crafting = bodies('crafting.txt')
     script = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
@@ -186,6 +196,7 @@ def render():
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
         'fixedPower': id_ranges(script, 'F_FixedPower'),
         'corruptions': id_ranges(script, 'F_IsCorrupted')[0],
+        'uniqueRolls': unique_rolls(),
         'uniques': [int(n) - i for i, n in enumerate(
             re.search(r'if \(\.@item >= (\d+) && \.@item < (\d+)\)\s*callfunc "F_RollUnique"', script).groups())],
         'socketable': array(sockets, 'From'),
