@@ -336,8 +336,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     // A refused post's page stays put, since reloading it would post again.
     const reload = !error && character?.online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
-      { characters, character, inventory, requests: mine }, hallBonus(hall, record.levels, hall.refineBonus), view,
-      reload, error),
+      { characters, character, inventory, requests: mine, looks }, hallBonus(hall, record.levels, hall.refineBonus),
+      view, reload, error),
     error ? 400 : 200, reload);
   };
 

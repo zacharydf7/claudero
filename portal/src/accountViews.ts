@@ -147,7 +147,7 @@ const FEET_Y = 150;
 
 /** A character drawn as on the character select screen, or nothing if the site has no picture of its class. Screen
  * readers skip it, since the name beside it says whose it is. */
-function lookPicture(looks: LooksData, character: AccountCharacter) {
+export function lookPicture(looks: LooksData, character: AccountCharacter) {
   const pieces = lookPieces(looks, character.classId, character.look);
   return pieces.length ? html`<div class="look" aria-hidden="true">${pieces.map((piece) =>
     html`<img src="${piece.src}" alt="" style="left: ${FEET_X + piece.left}px; top: ${FEET_Y + piece.top}px">`)}

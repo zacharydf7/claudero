@@ -861,6 +861,26 @@ test("crafting_ShouldOpenTheGearJobAndTabTheQueryNames_WhenGivenThem", async () 
   assert.doesNotMatch(body, /id="gear-2" checked>/);
 });
 
+test("crafting_ShouldPlaceTheWornGearAroundTheCharacter_WhenGivenThePaperDoll", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // A +4 Knife held in both hands and a helm worn as upper and middle headgear: each fills two of the doll's slots.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 0x22, refine: 4 },
+    { ...STACK, itemId: 2101, equip: 0x300 }]);
+  const body = await (await get("/crafting", await signIn())).text();
+  // The list shows first; the doll is a second view of the same picks.
+  assert.match(body, /id="equip-list" checked>/);
+  assert.match(body, /id="equip-doll">/);
+  assert.match(body, /<label for="equip-list">List<\/label><label\s+for="equip-doll">Paper doll<\/label>/);
+  const doll = body.slice(body.indexOf(`id="equip-doll-pane"`), body.indexOf(`<div class="bench-panes">`));
+  assert.match(doll, /<div><div class="look" aria-hidden="true"><img src="\/img\/look\/body\/F4010_1.png"/);
+  assert.deepEqual([...doll.matchAll(/(?:label for="(gear-\d+)"|class="slot") title="([^"]+)"/g)]
+    .map((m) => `${m[1] ?? "empty"} ${m[2]}`), ["gear-768 Upper headgear: item 2101",
+    "gear-768 Middle headgear: item 2101", "empty Lower headgear: nothing", "gear-34 Weapon: +4 Knife",
+    "empty Accessory: nothing", "empty Garment: nothing", "empty Body: nothing", "gear-34 Shield: +4 Knife",
+    "empty Footgear: nothing", "empty Accessory: nothing"]);
+});
+
 test("crafting_ShouldSayWhyNoShardTakes_WhenGivenACorruptedItem", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];

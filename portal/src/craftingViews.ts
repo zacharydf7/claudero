@@ -1,5 +1,5 @@
 import { html, raw } from "hono/html";
-import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
+import { lookPicture, optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
   ownEffects, pullCost, refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, shardTrade,
@@ -8,6 +8,7 @@ import {
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { JOURNAL_STYLE, meter } from "./journalViews.ts";
+import type { LooksData } from "./looks.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
@@ -62,8 +63,30 @@ const STYLE = `
   table.review th { color: var(--muted); font-weight: 400; white-space: nowrap; }
   .tab-strip { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .tab-strip label { justify-content: center; }
+  .tab-strip.equip-strip { grid-template-columns: 1fr 1fr; }
+  .doll { display: grid; grid-template-columns: auto 140px auto; gap: .5rem; align-items: center;
+    justify-content: center; }
+  .doll ul { display: grid; gap: .35rem; }
+  .doll .look { float: none; margin: 0; }
+  .doll label, .doll .slot { width: 3rem; height: 3rem; margin: 0; padding: 0; justify-content: center;
+    display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; }
+  .doll .slot { border-style: dashed; color: var(--muted); }
   @media (max-width: 1000px) { .bench, .bench-cols { grid-template-columns: 1fr; } }
 `;
+
+// The paper doll's slots (rAthena's EQP_ bits), down its left side and then its right, around the character as the
+// game's equipment window places them.
+const DOLL_SIDES = [[0x100, 0x200, 0x1, 0x2, 0x8], [0x4, 0x10, 0x20, 0x40, 0x80]];
+
+// Keeps the List or Paper doll view picked across the page's reloads, which every job sends: the server never sees
+// the switch. Without scripts the page opens on the list.
+const EQUIP_VIEW_SCRIPT = `(() => {
+  const doll = document.getElementById("equip-doll");
+  if (localStorage.getItem("equipView") === doll.id) doll.checked = true;
+  for (const id of ["equip-list", "equip-doll"]) {
+    document.getElementById(id).addEventListener("change", () => localStorage.setItem("equipView", id));
+  }
+})();`;
 
 // Ammunition and costumes (rAthena's EQP_ bits), which the Artisan's menu leaves out.
 const NOT_CRAFTED = 0x8000 | 0x400 | 0x800 | 0x1000 | 0x2000;
@@ -180,6 +203,8 @@ export interface ArsenalView {
   character: AccountCharacter | null;
   inventory: ItemStack[];
   requests: WebRequest[];
+  /** The site's character pictures, for the paper doll. */
+  looks: LooksData;
 }
 
 const pickQuery = (pick: CraftingPick) =>
@@ -465,8 +490,9 @@ function benchPane(data: CraftingData, db: Database, stack: ItemStack, character
 }
 
 /**
- * The workbench: the account's characters to pick from, the chosen one's worn gear as a list, and the piece picked
- * (`view`) with what the Artisan can do for it, counting materials in `holdings`; a sign-in prompt for a visitor.
+ * The workbench: the account's characters to pick from, the chosen one's worn gear as a list or a paper doll, and the
+ * piece picked (`view`) with what the Artisan can do for it, counting materials in `holdings`; a sign-in prompt for a
+ * visitor.
  */
 function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsenal: ArsenalView | null,
   holdings: ItemHolding[], hallBonus: number, view: BenchView) {
@@ -481,7 +507,17 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
   const have = character ? haveIn(holdings, character) : () => 0;
   const panes = character ? worn.map((stack) => benchPane(data, db, stack, character, have, hallBonus,
     stack === on ? view.job : null)) : [];
-  const ids = [...worn.map((stack) => `gear-${stack.equip}`), ...panes.flatMap((pane) => pane.ids)];
+  const ids = ["equip-list", "equip-doll", ...worn.map((stack) => `gear-${stack.equip}`),
+    ...panes.flatMap((pane) => pane.ids)];
+  // A doll slot picks what's worn there, as the list does; an item that fills two slots shows in both.
+  const dollSlot = (bit: number) => {
+    const stack = worn.find((s) => s.equip & bit);
+    const item = stack && db.item.get(stack.itemId);
+    const text = `${slotName(bit)}: ${stack ? wornName(db, stack) : "nothing"}`;
+    return html`<li>${stack ? html`<label for="gear-${stack.equip}" title="${text}">${item ? itemIcon(item) : ""}<span
+      class="visually-hidden">${text}</span></label>` : html`<span class="slot" title="${text}"><span
+      class="visually-hidden">${text}</span></span>`}</li>`;
+  };
   return html`<div class="card" id="arsenal"><h2>Workbench</h2>
     ${characters.length ? html`<nav class="journal-filters" aria-label="Character">${characters.map((ch) =>
       html`<a href="${`/crafting?char=${ch.charId}&${pickQuery(pick)}#arsenal`}"${ch.charId === character?.charId
@@ -490,15 +526,23 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     ${character ? worn.length
       ? html`<style>${raw(switchRules(ids))}</style>
         <p class="muted">What ${character.name} wears, as the game last saved it. Pick a piece, then a job.</p>
-        <div class="bench">${worn.map((stack) => switchInput("gear", `gear-${stack.equip}`, stack === on))}
-          <div class="bench-list"><h3>Equipment</h3><ul>${worn.map((stack) => {
+        <div class="bench">${switchInput("equip", "equip-list", true)}${switchInput("equip", "equip-doll", false)}
+          ${worn.map((stack) => switchInput("gear", `gear-${stack.equip}`, stack === on))}
+          <div class="bench-list"><h3>Equipment</h3>
+            <div class="tiles tab-strip equip-strip"><label for="equip-list">List</label><label
+              for="equip-doll">Paper doll</label></div>
+            <ul class="pane" id="equip-list-pane">${worn.map((stack) => {
             const item = db.item.get(stack.itemId);
             const review = reviewGear(data, db, stack);
             return html`<li><label for="gear-${stack.equip}">${item ? itemIcon(item) : ""}<span><strong>${wornName(db,
               stack)}</strong><span class="muted">${slotName(stack.equip)} · ${review.fixed ? "Set power"
               : `Tier ${review.tier}`}</span></span></label></li>`;
-          })}</ul></div>
-          <div class="bench-panes">${panes.map((pane) => pane.pane)}</div></div>`
+          })}</ul>
+            <div class="pane" id="equip-doll-pane"><div class="doll">${DOLL_SIDES.map((side, i) => html`${i
+              ? html`<div>${lookPicture(arsenal.looks, character)}</div>` : ""}<ul>${side.map(dollSlot)}</ul>`)}</div>
+            </div></div>
+          <div class="bench-panes">${panes.map((pane) => pane.pane)}</div></div>
+        <script>${raw(EQUIP_VIEW_SCRIPT)}</script>`
       : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
   </div>`;
 }
