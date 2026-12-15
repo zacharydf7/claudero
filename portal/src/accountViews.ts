@@ -3,8 +3,9 @@ import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
+import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
-import { jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
+import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
 import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress, WebRequest } from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, requestLog, waystoneText } from "./views.ts";
@@ -148,9 +149,22 @@ function lookPicture(looks: LooksData, character: AccountCharacter) {
   </div>` : "";
 }
 
+/** How far the character is through its base and job levels, as the game's percent with a bar under each; nothing
+ * for a level that's its class's highest. */
+function expMeters(data: SkillData, character: AccountCharacter) {
+  const rows: [string, number, number | null][] = [
+    ["Base", character.baseExp, expNeeded(data, character.classId, "baseExp", character.baseLevel)],
+    ["Job", character.jobExp, expNeeded(data, character.classId, "jobExp", character.jobLevel)]];
+  return rows.map(([name, exp, needed]) => {
+    if (needed === null) return "";
+    const label = `${name} EXP ${(Math.floor(exp * 1000 / needed) / 10).toFixed(1)}%`;
+    return html`<div class="muted"><span aria-hidden="true">${label}</span>${meter(exp, needed, label)}</div>`;
+  });
+}
+
 /** The account's characters, each linking to its own page, and what the account has done. */
 export function charactersPage(characters: AccountCharacter[], progress: AccountProgress, database: Database,
-  looks: LooksData) {
+  looks: LooksData, skills: SkillData) {
   return html`<div class="card">
     ${accountTabs("characters")}
     <p class="lead">Your account's characters as the game last saved them. The game saves an online character every few
@@ -163,6 +177,7 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
     <p class="muted">${jobName(c.classId)}, level ${c.baseLevel}/${c.jobLevel}${c.power === null ? ""
       : html`<br>Power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny${c.playMinutes
       ? html`<br>${playLength(c.playMinutes)} played` : ""}</p>
+    ${expMeters(skills, c)}
   </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}
   ${progressCard(progress, database)}`;
 }
@@ -347,6 +362,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       ["Where", where(database, character.map)],
       ["Time played", character.playMinutes ? playLength(character.playMinutes) : undefined],
       ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)]])}
+    ${expMeters(skills, character)}
     <p class="muted">${character.playMinutes ? "Time played counts active time since launch on Dec 9, 2026, estimated "
       + "through Dec 13. " : ""}Everything here is as the game last saved it.</p>
   </div>

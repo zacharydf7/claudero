@@ -248,6 +248,9 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
     white-space: nowrap; }
   .bug { color: var(--bug); } .feature { color: var(--feature); }
   .up { color: var(--up); } .down { color: var(--down); }
+  .meter { height: 7px; border-radius: 4px; background: var(--raised); overflow: hidden; margin: .3rem 0; }
+  .meter span { display: block; height: 100%; background: linear-gradient(90deg, #2c62bd, #4f8ee6); }
+  .meter.full span { background: linear-gradient(90deg, #b07812, #f0c060); }
   .countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
   .error { color: var(--down); font-weight: 600; } .notice { color: var(--up); font-weight: 600; }
   ul.issues { list-style: none; margin: 0; padding: 0; }

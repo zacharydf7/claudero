@@ -16,9 +16,6 @@ export const JOURNAL_STYLE = `
   .journal-filters a { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem;
     color: var(--muted); text-decoration: none; }
   .journal-filters a.here { color: var(--accent); border-color: var(--accent); background: var(--soft); }
-  .meter { height: 7px; border-radius: 4px; background: var(--raised); overflow: hidden; margin: .3rem 0; }
-  .meter span { display: block; height: 100%; background: linear-gradient(90deg, #2c62bd, #4f8ee6); }
-  .meter.full span { background: linear-gradient(90deg, #b07812, #f0c060); }
   .summary { display: grid; gap: .5rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .summary strong { display: block; font: 1.5rem/1.2 var(--serif); color: var(--heading); }
   .badge { font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; color: #1d2433;

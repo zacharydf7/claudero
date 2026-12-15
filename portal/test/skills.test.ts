@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { jobBonus, loadSkills, openTrees, type SkillData, skillPlan, skillTrees, statCost } from "../src/skills.ts";
+import { expNeeded, jobBonus, loadSkills, openTrees, type SkillData, skillPlan, skillTrees, statCost } from "../src/skills.ts";
 
 // A first class inheriting a novice tree, and a second class with its first class's and its own: Fire Pillar needs
 // Fire Bolt 5, and Sightrasher job level 40. First Aid is a quest skill, which no skill point teaches.
@@ -11,13 +11,15 @@ const DATA: SkillData = {
   unlearnable: [142],
   resetCost: 500,
   jobs: {
-    0: { trees: [[0, [[1, 9, [], 0], [142, 1, [], 0]]]], bonus: [], statCap: 99, maxJobLevel: 10 },
+    0: { trees: [[0, [[1, 9, [], 0], [142, 1, [], 0]]]], bonus: [], statCap: 99, maxJobLevel: 10, baseExp: 0,
+      jobExp: 1 },
     2: { trees: [[0, [[1, 9, [], 0], [142, 1, [], 0]]], [2, [[19, 10, [], 0], [20, 10, [], 0]]]],
       bonus: [[2, 3], [4, 3], [6, 4]], statCap: 99, maxJobLevel: 50 },
     9: { trees: [[0, [[1, 9, [], 0], [142, 1, [], 0]]], [2, [[19, 10, [], 0], [20, 10, [], 0]]],
       [9, [[80, 10, [[19, 5]], 0], [81, 10, [], 40]]]], bonus: [], statCap: 99, maxJobLevel: 50 },
   },
   cells: {},
+  expTables: [[9, 16, 25, 999999999], [10, 18, 999999999]],
 };
 const WIZARD = { classId: 9, jobLevel: 30, skillPoints: 5, changeLevel: 0 };
 
@@ -25,6 +27,18 @@ test("jobBonus_ShouldCountEachStatTheJobLevelsSoFarAdd_WhenGivenAJobLevel", () =
   assert.deepEqual(jobBonus(DATA, 2, 1), [0, 0, 0, 0, 0, 0]);
   assert.deepEqual(jobBonus(DATA, 2, 5), [0, 0, 0, 2, 0, 0]);
   assert.deepEqual(jobBonus(DATA, 2, 50), [0, 0, 0, 2, 1, 0]);
+});
+
+test("expNeeded_ShouldGiveTheLevelsEXP_WhenBelowTheHighestLevel", () => {
+  assert.equal(expNeeded(DATA, 0, "baseExp", 1), 9);
+  assert.equal(expNeeded(DATA, 0, "baseExp", 3), 25);
+  assert.equal(expNeeded(DATA, 0, "jobExp", 2), 18);
+});
+
+test("expNeeded_ShouldGiveNull_WhenAtTheHighestLevelOrWithoutATable", () => {
+  assert.equal(expNeeded(DATA, 0, "baseExp", 4), null);
+  assert.equal(expNeeded(DATA, 0, "jobExp", 3), null);
+  assert.equal(expNeeded(DATA, 2, "baseExp", 1), null);
 });
 
 test("jobBonus_ShouldAddNothing_WhenGivenAClassWithoutData", () => {

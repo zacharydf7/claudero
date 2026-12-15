@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
-/** Each job's skill trees, job bonus, stat cap and max job level, each skill's name, and the Job Master's reset price
+/** Each job's skill trees, job bonus, stat cap, max job level and EXP tables, each skill's name, and the Job Master's
+ * reset price
  * (db/pre-re/skill_tree.yml, skill_db.yml, job_stats.yml and job_exp.yml, conf/battle/player.conf and
  * conf/import/battle_conf.txt, npc/custom/jobmaster.txt), written by deploy/skills/build.py. */
 export interface SkillData {
@@ -15,10 +16,13 @@ export interface SkillData {
   /** The zeny a stat or skill reset costs per base level, twice that for both. */
   resetCost: number;
   /** By class ID: its trees, the inherited ones first, each as [the class whose tree it is, its skills]; the stats its
-   * job levels add, as [job level, stat] with stat 0 (STR) to 5 (LUK); the highest a stat can be raised to; and its
-   * max job level. */
+   * job levels add, as [job level, stat] with stat 0 (STR) to 5 (LUK); the highest a stat can be raised to; its
+   * max job level; and its base and job EXP tables, by place in expTables (none for a class the game gives none). */
   jobs: Record<string, { trees: [number, TreeSkill[]][]; bonus: [number, number][]; statCap: number;
-    maxJobLevel: number }>;
+    maxJobLevel: number; baseExp?: number; jobExp?: number }>;
+  /** Each EXP table: the EXP each level takes to reach the next, from level 1. Its last level's entry is a stand-in,
+   * since that level is the highest. */
+  expTables: number[][];
   /** By the class ID whose tree it is, each skill's cell in the skill window's grid of TREE_COLUMNS columns, counted
    * row by row from 0 (portal/src/skilltree.json, written from the game client by deploy/skills/tree.py). */
   cells: Record<string, Record<string, number>>;
@@ -51,6 +55,13 @@ export function jobBonus(data: SkillData, classId: number, jobLevel: number) {
   const bonus = [0, 0, 0, 0, 0, 0];
   for (const [level, stat] of data.jobs[classId]?.bonus ?? []) if (level <= jobLevel) bonus[stat]++;
   return bonus;
+}
+
+/** The EXP a character's base or job level takes to reach the next, or null at its class's highest level. */
+export function expNeeded(data: SkillData, classId: number, kind: "baseExp" | "jobExp", level: number) {
+  const index = data.jobs[classId]?.[kind];
+  const table = index === undefined ? undefined : data.expTables[index];
+  return table && level < table.length ? table[level - 1] : null;
 }
 
 /** The status points that raising a stat from `value` to `value + 1` costs (pc.cpp's pre-renewal

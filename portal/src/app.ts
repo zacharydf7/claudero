@@ -501,7 +501,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       { acts, ventures, ventureCount: adventures.ventures.length,
         starCount: adventures.ventures.reduce((sum, venture) => sum + venture.stars.length, 0), waystones, marks,
         playMinutes },
-      database, looks));
+      database, looks, skills));
   });
 
   // The account's character the path names, if it has it.

@@ -63,6 +63,15 @@ class SkillsTests(unittest.TestCase):
     def test_render_should_give_each_job_its_max_job_level_when_given_job_exp(self):
         self.assertEqual([self.DATA['jobs'][job]['maxJobLevel'] for job in ('0', '1', '7', '23')], [10, 50, 50, 99])
 
+    def test_render_should_give_each_job_its_exp_tables_when_given_job_exp(self):
+        tables, novice, swordman = self.DATA['expTables'], self.DATA['jobs']['0'], self.DATA['jobs']['1']
+        # A novice's base level 1 takes 9 EXP and job level 1 takes 10; a first class's job level 1 takes 30.
+        self.assertEqual(tables[novice['baseExp']][:3], [9, 16, 25])
+        self.assertEqual(tables[novice['jobExp']][:2], [10, 18])
+        self.assertEqual(tables[swordman['jobExp']][0], 30)
+        self.assertEqual(novice['baseExp'], swordman['baseExp'])
+        self.assertEqual(len(tables), len({tuple(table) for table in tables}))
+
     def test_render_should_match_skills_json_when_called(self):
         self.assertEqual(skills.OUT.read_text(encoding='utf-8'), skills.render(),
                          'portal/src/skills.json is stale: run python deploy/skills/build.py')

@@ -9,7 +9,9 @@ It reads:
   points leave out (quest skills, and wedding skills other than the Soul Linker's spirits, as pc.cpp's
   pc_calc_skillpoint counts), and which no skill point can teach from level 0 (quest, wedding and spirit skills, as
   pc_calc_skilltree has it);
-- db/pre-re/job_exp.yml and db/import/job_exp.yml: each job's max job level;
+- db/pre-re/job_exp.yml and db/import/job_exp.yml: each job's max job level, and the EXP each base and job level
+  takes to the next (each distinct table once, in expTables). An entry's EXP list is taken whole, so an import entry
+  replaces a job's table rather than changing single levels as pc.cpp's loader does;
 - db/pre-re/job_stats.yml and db/import/job_stats.yml: the stats each job level adds (the job bonus);
 - conf/battle/player.conf and conf/import/battle_conf.txt: the highest a stat can be raised to, for baby,
   transcendent and other classes (as pc.cpp's job database load sets it; no job in job_stats.yml sets its own
@@ -97,10 +99,24 @@ def render():
             else cap('max_trans_parameter') if 4001 <= job_id(job) <= 4022 else cap('max_parameter')
         jobs[job_id(job)] = {'trees': [t for t in trees if t[1]], 'bonus': [], 'statCap': stat_cap,
                              'maxJobLevel': 0}
+    tables = []
+
+    def table(steps):
+        """The index in tables of the EXP each level takes to the next, from level 1, adding it if it's new."""
+        exp = [step['Exp'] for step in sorted(steps, key=lambda step: step['Level'])]
+        if exp not in tables:
+            tables.append(exp)
+        return tables.index(exp)
     for entry in body(ROOT / 'db/pre-re/job_exp.yml', ROOT / 'db/import/job_exp.yml'):
         for job, on in entry['Jobs'].items():
-            if on and 'MaxJobLevel' in entry and job_id(job) in jobs:
+            if not on or job_id(job) not in jobs:
+                continue
+            if 'MaxJobLevel' in entry:
                 jobs[job_id(job)]['maxJobLevel'] = entry['MaxJobLevel']
+            if 'BaseExp' in entry:
+                jobs[job_id(job)]['baseExp'] = table(entry['BaseExp'])
+            if 'JobExp' in entry:
+                jobs[job_id(job)]['jobExp'] = table(entry['JobExp'])
     for entry in body(ROOT / 'db/pre-re/job_stats.yml', ROOT / 'db/import/job_stats.yml'):
         if 'BonusStats' not in entry:
             continue
@@ -116,6 +132,7 @@ def render():
         'resetCost': int(re.search(r'^\s*\.ResetCost = (\d+);', (ROOT / 'npc/custom/jobmaster.txt')
                                    .read_text(encoding='utf-8'), re.M)[1]),
         'jobs': jobs,
+        'expTables': tables,
     }
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
 

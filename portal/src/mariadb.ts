@@ -413,7 +413,7 @@ export class MariaDbStore implements Store {
       zeny: row.zeny, map: row.last_map, online: row.online === 1, power: row.power === null ? null : Number(row.power),
       stats: [row.str, row.agi, row.vit, row.int, row.dex, row.luk], maxHp: row.max_hp, maxSp: row.max_sp,
       statusPoints: row.status_point, skillPoints: row.skill_point, changeLevel: Number(row.change_level ?? 0),
-      playMinutes: Number(row.play_minutes ?? 0),
+      playMinutes: Number(row.play_minutes ?? 0), baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
       look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
         riding: (row.option & OPTION_RIDING) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
     }));

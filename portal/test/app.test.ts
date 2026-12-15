@@ -1663,7 +1663,7 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
-  statusPoints: 3, skillPoints: 0, changeLevel: 0, playMinutes: 3192,
+  statusPoints: 3, skillPoints: 0, changeLevel: 0, playMinutes: 3192, baseExp: 0, jobExp: 0,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
@@ -1680,6 +1680,19 @@ test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => 
   assert.match(body, /1,234,567 zeny<br>2d 5h 12m played<\/p>/);
   assert.match(body, /Homebody[\s\S]*?1,234,567 zeny<\/p>/);
   assert.doesNotMatch(body, /Stranger/);
+});
+
+test("characters_ShouldShowEachLevelsEXP_WhenBelowTheHighestLevel", async () => {
+  const { get, signIn, store } = setup();
+  // A High Wizard's base level 50 takes 213,220 EXP and job level 30 takes 479,053 (db/pre-re/job_exp.yml).
+  store.characters = [{ ...CHARACTER, baseLevel: 50, jobLevel: 30, baseExp: 106610, jobExp: 431147, accountId: 2000000 },
+    { ...CHARACTER, charId: 150001, name: "Capped", accountId: 2000000 }];
+  const body = await (await get("/characters", await signIn())).text();
+  assert.match(body, /<span aria-hidden="true">Base EXP 50\.0%<\/span><div class="meter" role="img" aria-label="Base EXP 50\.0%"><span\s+style="width: 50%"><\/span><\/div><\/div>/);
+  assert.match(body, /Job EXP 89\.9%<\/span><div class="meter"/);
+  assert.doesNotMatch(body.slice(body.indexOf("Capped")), /EXP/);
+  const page = await (await get("/characters/150000", await signIn())).text();
+  assert.match(page, /Base EXP 50\.0%[\s\S]*Job EXP 89\.9%/);
 });
 
 test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () => {

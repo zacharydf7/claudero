@@ -139,6 +139,9 @@ export interface AccountCharacter {
   changeLevel: number;
   /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
   playMinutes: number;
+  /** The EXP earned toward the next base and job level. */
+  baseExp: number;
+  jobExp: number;
   look: CharacterLook;
 }
 
