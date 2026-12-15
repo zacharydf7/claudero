@@ -2,7 +2,7 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
+  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
   OwnParagonCharacter, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
@@ -27,6 +27,9 @@ export class MemoryStore implements Store {
   ventures: (VentureRecord & { accountId: number })[] = [];
   /** Characters, each with its account, in their select-screen order. */
   characters: (AccountCharacter & { accountId: number })[] = [];
+  /** Characters' quest logs and number variables, by character id. */
+  quests = new Map<number, CharacterQuest[]>();
+  numbers = new Map<number, Map<string, number>>();
   /** Items in characters' inventories and carts, by character id. */
   inventories = new Map<number, ItemStack[]>();
   carts = new Map<number, ItemStack[]>();
@@ -189,6 +192,16 @@ export class MemoryStore implements Store {
 
   async storageItems(accountId: number, tab = 0) {
     return (tab ? this.storageTabs.get(accountId)?.[tab - 1] : this.storages.get(accountId)) ?? [];
+  }
+
+  async characterQuests(accountId: number, charId: number) {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
+    return this.quests.get(charId) ?? [];
+  }
+
+  async characterNumbers(accountId: number, charId: number, keys: string[]) {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return new Map();
+    return new Map([...this.numbers.get(charId) ?? []].filter(([key]) => keys.includes(key)));
   }
 
   async itemHoldings(accountId: number, itemId: number) {

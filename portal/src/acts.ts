@@ -1,0 +1,67 @@
+import { readFileSync } from "node:fs";
+import { bitCount } from "./journal.ts";
+import type { CharacterQuest, ItemStack } from "./store.ts";
+
+/** A kill a quest counts: how many, of one monster or anything on one map (db/import/quest_db.yml). */
+export interface QuestTarget {
+  count: number;
+  mob?: number;
+  map?: string;
+}
+
+/** An act quest, from deploy/acts/build.py. */
+export interface ActQuest {
+  id: number;
+  title: string;
+  kind: "main" | "side";
+  /** The act's bounty, which can be taken again once a day. */
+  daily: boolean;
+  /** Who gives it, and where they stand. */
+  giver: string;
+  place: string;
+  /** Where it takes the player. */
+  area: string;
+  description: string;
+  targets: QuestTarget[];
+  /** [item ID, amount] for each item it takes. */
+  items: [number, number][];
+  /**
+   * What it counts in character variables, with what to call the things counted. A counter with bits set keeps one bit
+   * per thing found (A1Crates is 15 once all 4 crates are found), so its count is the number of bits.
+   */
+  counters: { var: string; count: number; label: string; bits: boolean }[];
+}
+
+export interface ActsData {
+  acts: { act: number; quests: ActQuest[] }[];
+}
+
+export function loadActs(): ActsData {
+  return JSON.parse(readFileSync(new URL("./acts.json", import.meta.url), "utf8"));
+}
+
+/** Where a character stands on a quest, with what it still needs while the quest is under way. */
+export type QuestStatus =
+  | { state: "new" }
+  | { state: "done" }
+  | { state: "active"; kills: { target: QuestTarget; done: number }[]; items: { itemId: number; have: number;
+    need: number }[]; counted: { label: string; done: number; count: number }[] };
+
+/**
+ * A character's status on a quest, from its quest log and its `numbers` (character variables, by name). Items count as
+ * the quest givers count them: in the character's inventory and the account's Kafra storage together (F_Have,
+ * npc/custom/fetch.txt).
+ */
+export function questStatus(quest: ActQuest, log: CharacterQuest | undefined, carried: ItemStack[],
+  stored: ItemStack[], numbers: Map<string, number>): QuestStatus {
+  if (!log) return { state: "new" };
+  if (log.state === 2) return { state: "done" };
+  const have = (itemId: number) => [...carried, ...stored].filter((stack) => stack.itemId === itemId)
+    .reduce((sum, stack) => sum + stack.amount, 0);
+  return { state: "active", kills: quest.targets.map((target, i) => ({ target, done: Math.min(log.counts[i] ?? 0,
+    target.count) })), items: quest.items.map(([itemId, need]) => ({ itemId, have: have(itemId), need })),
+    counted: quest.counters.map(({ var: name, count, label, bits }) => {
+      const value = numbers.get(name) ?? 0;
+      return { label, count, done: Math.min(bits ? bitCount(value) : value, count) };
+    }) };
+}

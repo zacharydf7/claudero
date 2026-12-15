@@ -145,6 +145,13 @@ export interface ItemHolding {
   equipped: number;
 }
 
+/** A quest in a character's quest log: 1 while under way, 2 once handed in, and the kills each target has counted. */
+export interface CharacterQuest {
+  questId: number;
+  state: number;
+  counts: number[];
+}
+
 /** Which of an act's areas and waypoints an account has found (npc/custom/acts.txt). */
 export interface ActProgress {
   act: number;
@@ -212,6 +219,10 @@ export interface Store {
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
   /** The items in the account's Kafra storage, or with `tab` 1 to 3, in that Storehouse storage tab. */
   storageItems(accountId: number, tab?: number): Promise<ItemStack[]>;
+  /** The quests in a character's quest log, if the character is the account's; else none. */
+  characterQuests(accountId: number, charId: number): Promise<CharacterQuest[]>;
+  /** The character's own number variables among `keys` that are set, if the character is the account's. */
+  characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>>;
   /** Where the account has an item: storage, then the Storehouse tabs, then its characters in select-screen order. */
   itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]>;
   /** The account's progress in each act it has found any area of, by act. */

@@ -1,0 +1,1385 @@
+{
+ "acts": [
+  {
+   "act": 1,
+   "quests": [
+    {
+     "id": 90001,
+     "title": "The Road Out",
+     "kind": "main",
+     "daily": false,
+     "giver": "Camp Elder",
+     "place": "Hunter's Rest",
+     "area": "Greenwood Road",
+     "description": "The Camp Elder wants the road south of Hunter's Rest made safe. Defeat 20 monsters on Greenwood Road, then return to the Camp Elder.",
+     "targets": [
+      {
+       "count": 20,
+       "map": "Greenwood Road"
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90002,
+     "title": "The Rotwood Den",
+     "kind": "main",
+     "daily": false,
+     "giver": "Camp Elder",
+     "place": "Hunter's Rest",
+     "area": "Rotwood Den",
+     "description": "Something has made a nest of the cave west of Spore Hollow. Defeat 50 monsters in the Rotwood Den, then return to the Camp Elder.",
+     "targets": [
+      {
+       "count": 50,
+       "map": "Rotwood Den"
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90003,
+     "title": "The Pack Leader",
+     "kind": "main",
+     "daily": false,
+     "giver": "Camp Elder",
+     "place": "Hunter's Rest",
+     "area": "Wolfrun Hills",
+     "description": "A huge Vagabond Wolf leads the packs of Wolfrun Hills. Find the camp hunter it killed, near the middle of the hills, to draw it out. Defeat it, then return to the Camp Elder.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31002
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90004,
+     "title": "Beneath the Woods",
+     "kind": "main",
+     "daily": false,
+     "giver": "Camp Elder",
+     "place": "Hunter's Rest",
+     "area": "Moonlit Hollows",
+     "description": "The dead in the Moonlit Hollows answer to the Moonlit Lady, deep below the third floor. Defeat her, then return to the Camp Elder.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31001
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91001,
+     "title": "Spoiled Rations",
+     "kind": "side",
+     "daily": false,
+     "giver": "Camp Cook",
+     "place": "Hunter's Rest",
+     "area": "Greenwood Road",
+     "description": "The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Hedge Piglets and Brook Toads of Greenwood Road.",
+     "targets": [],
+     "items": [
+      [
+       6249,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91002,
+     "title": "The Herbalist's Satchel",
+     "kind": "side",
+     "daily": false,
+     "giver": "Herbalist",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "The Herbalist needs spores for his remedies. Bring him 20 Mushroom Spores and 10 Poison Spores from Spore Hollow and the Rotwood Den.",
+     "targets": [],
+     "items": [
+      [
+       921,
+       20
+      ],
+      [
+       7033,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91003,
+     "title": "The Lost Caravan",
+     "kind": "side",
+     "daily": false,
+     "giver": "Caravan Hand",
+     "place": "Greenwood Road",
+     "area": "Act 1 fields",
+     "description": "A supply caravan was scattered on its way to Hunter's Rest. Find its four wrecked crates, one each in the north-east of Greenwood Road, the north-west of Spore Hollow, the north-east of Wolfrun Hills and the north-east of the Haunted Woods, then return to the Caravan Hand.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Crates",
+       "count": 4,
+       "label": "crates",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91004,
+     "title": "Thief in the Den",
+     "kind": "side",
+     "daily": false,
+     "giver": "Salvager's Apprentice",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "A thief stole the Salvager's tools and hid in the Rotwood Den. Find the stash he keeps coming back to, wait for him there and take back the Portable Toolbox. Then return to the Salvager's Apprentice.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31081
+      }
+     ],
+     "items": [
+      [
+       6076,
+       1
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91005,
+     "title": "Wanted: Elites",
+     "kind": "side",
+     "daily": true,
+     "giver": "Bounty Board",
+     "place": "Hunter's Rest",
+     "area": "Act 1",
+     "description": "The Bounty Board pays for elite monsters. Defeat 5 elites anywhere in Act 1, then return to the Bounty Board. It posts a new bounty every day.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Elites",
+       "count": 5,
+       "label": "elites",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 91006,
+     "title": "Hold the Ward Fire",
+     "kind": "side",
+     "daily": false,
+     "giver": "Ward Fire",
+     "place": "Haunted Woods",
+     "area": "Haunted Woods",
+     "description": "Light the ward fire in the Haunted Woods and keep it burning through three waves of monsters and the Grave Warden, then claim your reward at the fire.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91007,
+     "title": "The Fletcher's Order",
+     "kind": "side",
+     "daily": false,
+     "giver": "Fletcher",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Haunted Woods.",
+     "targets": [],
+     "items": [
+      [
+       920,
+       20
+      ],
+      [
+       948,
+       10
+      ],
+      [
+       907,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91008,
+     "title": "The Lost Expedition",
+     "kind": "side",
+     "daily": false,
+     "giver": "Scholar",
+     "place": "Hunter's Rest",
+     "area": "Moonlit Hollows",
+     "description": "An expedition into the Moonlit Hollows never came back. Find the journal pages on its three fallen explorers, one on each of the first three floors, and follow the last page to the expedition's cache.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Pages",
+       "count": 3,
+       "label": "pages",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 91009,
+     "title": "The Stolen Stash",
+     "kind": "side",
+     "daily": false,
+     "giver": "Forager",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Nutthieves raided the Forager's winter stash in Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager.",
+     "targets": [],
+     "items": [
+      [
+       60044,
+       5
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91010,
+     "title": "Lights Out",
+     "kind": "side",
+     "daily": false,
+     "giver": "Woodcutter",
+     "place": "Spore Hollow",
+     "area": "Spore Hollow",
+     "description": "Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 15 Glowflies and the Glowfly Queen, who keeps to the north-west of the hollow's middle, then return to the Woodcutter.",
+     "targets": [
+      {
+       "count": 15,
+       "mob": 31135
+      },
+      {
+       "count": 1,
+       "mob": 31142
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91011,
+     "title": "Cutpurses on the Road",
+     "kind": "side",
+     "daily": false,
+     "giver": "Peddler",
+     "place": "Greenwood Road",
+     "area": "Greenwood Road",
+     "description": "Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 10 Roadside Cutpurses, then return to the Peddler.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31124
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91012,
+     "title": "Silk for the Weaver",
+     "kind": "side",
+     "daily": false,
+     "giver": "Weaver",
+     "place": "Greenwood Road",
+     "area": "Greenwood Road",
+     "description": "The Weaver on Greenwood Road needs Briar Silk for her cloaks. Bring her 5 Briar Silk from the Briar Spiders.",
+     "targets": [],
+     "items": [
+      [
+       60040,
+       5
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91013,
+     "title": "Laid to Rest",
+     "kind": "side",
+     "daily": false,
+     "giver": "Old Prospector",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman, who keeps to the den's south-west workings, then return to the Old Prospector.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31147
+      },
+      {
+       "count": 1,
+       "mob": 31151
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91014,
+     "title": "Chitin for the Shieldwright",
+     "kind": "side",
+     "daily": false,
+     "giver": "Shieldwright",
+     "place": "Rotwood Den",
+     "area": "Rotwood Den",
+     "description": "The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants and Root Lurkers.",
+     "targets": [],
+     "items": [
+      [
+       60045,
+       12
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91015,
+     "title": "Poachers in the Hills",
+     "kind": "side",
+     "daily": false,
+     "giver": "Game Warden",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "Poachers have moved into Wolfrun Hills. Defeat 10 Poachers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint.",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31158
+      },
+      {
+       "count": 1,
+       "mob": 31160
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 91016,
+     "title": "Mending the Cairns",
+     "kind": "side",
+     "daily": false,
+     "giver": "Stonecutter",
+     "place": "Wolfrun Hills",
+     "area": "Wolfrun Hills",
+     "description": "The cairns that marked the safe ways through Wolfrun Hills have woken and wandered off. Bring 4 Cairn Shards from the Cairn Golems to the Stonecutter by the hills' waypoint.",
+     "targets": [],
+     "items": [
+      [
+       60048,
+       4
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 91017,
+     "title": "The Crypt Warden",
+     "kind": "side",
+     "daily": false,
+     "giver": "Scholar",
+     "place": "Hunter's Rest",
+     "area": "Moonlit Hollows F3",
+     "description": "The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the north-west halls of the Moonlit Hollows' third floor every 40 to 60 minutes. Defeat it and return to the Scholar in Hunter's Rest.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31172
+      }
+     ],
+     "items": [],
+     "counters": []
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "quests": [
+    {
+     "id": 90101,
+     "title": "The Embalmer",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sheriff",
+     "place": "Dunewatch",
+     "area": "Embalmer's Crypt",
+     "description": "Something in the crypt below Sunscorch Flats keeps wrapping the dead and sending them out. Find the Embalmer at the far end of the crypt and defeat it, then return to the Sheriff of Dunewatch.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31003
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90102,
+     "title": "The Hive Mother",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sheriff",
+     "place": "Dunewatch",
+     "area": "The Burrow F2",
+     "description": "The bugs of Chittering Canyon pour out of the Burrow. Go down to its second floor and defeat the Hive Mother, then return to the Sheriff of Dunewatch.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31004
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90103,
+     "title": "Old Sawtooth",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sheriff",
+     "place": "Dunewatch",
+     "area": "Mirage Oasis",
+     "description": "A huge old alligator has taken the Mirage Oasis, and a water carrier never came back from it. Find where he fell, by the water's west side, to draw it out. Defeat it, then return to the Sheriff of Dunewatch.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31005
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90104,
+     "title": "The Sun King",
+     "kind": "main",
+     "daily": false,
+     "giver": "Sheriff",
+     "place": "Dunewatch",
+     "area": "Sun King's Sanctum",
+     "description": "The Sun King has risen in his sanctum beneath the Valley of Kings, through the three floors of the Sun King's Descent. Defeat him, then return to the Sheriff of Dunewatch.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31006
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92001,
+     "title": "The Silted Well",
+     "kind": "side",
+     "daily": false,
+     "giver": "Well Digger",
+     "place": "Sunscorch Flats",
+     "area": "Sunscorch Flats",
+     "description": "Dunewatch's well keeps silting up. Bring the Well Digger 20 Grit from the Dune Crawlers and 15 Blue Hairs from the Kobolds of Sunscorch Flats.",
+     "targets": [],
+     "items": [
+      [
+       1056,
+       20
+      ],
+      [
+       1034,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 92002,
+     "title": "Light the Crypt",
+     "kind": "side",
+     "daily": false,
+     "giver": "Crypt Keeper",
+     "place": "Embalmer's Crypt",
+     "area": "Embalmer's Crypt",
+     "description": "The Embalmer's dead shun the light. Light all four old braziers in the Embalmer's Crypt within 15 minutes, then return to the Crypt Keeper.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Lamps",
+       "count": 4,
+       "label": "lamps",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92003,
+     "title": "The Tanner's Hides",
+     "kind": "side",
+     "daily": false,
+     "giver": "Tanner",
+     "place": "Chittering Canyon",
+     "area": "Chittering Canyon",
+     "description": "The Tanner needs hide, stem fiber and shell for her armor. Bring her 10 Animal's Skins from the Canyon Striders, 8 Tough Scalelike Stems from the Spine Cacti and 10 Solid Shells from the Canyon Chitterers or Shellback Beetles, all in Chittering Canyon.",
+     "targets": [],
+     "items": [
+      [
+       919,
+       10
+      ],
+      [
+       7012,
+       8
+      ],
+      [
+       943,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 92004,
+     "title": "The Tomb Robber",
+     "kind": "side",
+     "daily": false,
+     "giver": "Tomb Warden",
+     "place": "Valley of Kings",
+     "area": "Valley of Kings",
+     "description": "A robber looted a tomb in the Valley of Kings. Follow his trail from tomb to tomb, take back the Broken Pharaoh Emblem and return it to the Tomb Warden.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31084
+      }
+     ],
+     "items": [
+      [
+       7113,
+       1
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 92005,
+     "title": "Wanted: Elites",
+     "kind": "side",
+     "daily": true,
+     "giver": "Bounty Board",
+     "place": "Dunewatch",
+     "area": "Act 2",
+     "description": "The Bounty Board in Dunewatch pays for elite monsters. Defeat 5 elites anywhere in Act 2, then return to the Bounty Board. It posts a new bounty every day.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Elites",
+       "count": 5,
+       "label": "elites",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 92006,
+     "title": "Hold the Oasis",
+     "kind": "side",
+     "daily": false,
+     "giver": "Spring Stone",
+     "place": "Mirage Oasis",
+     "area": "Mirage Oasis",
+     "description": "Strike the spring stone at the Mirage Oasis and hold it through three waves of monsters and the Oasis Lurker, then claim your reward at the stone.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 92007,
+     "title": "The Surveyor's Cairns",
+     "kind": "side",
+     "daily": false,
+     "giver": "Cartographer",
+     "place": "Windswept Wastes",
+     "area": "Act 2 fields",
+     "description": "The Cartographer is mapping the desert. Walk up to the four survey cairns in Chittering Canyon, the Windswept Wastes, the Mirage Oasis and the Valley of Kings, then return to him.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Cairns",
+       "count": 4,
+       "label": "cairns",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 92008,
+     "title": "The Sun King's Chronicle",
+     "kind": "side",
+     "daily": false,
+     "giver": "Archivist",
+     "place": "Dunewatch",
+     "area": "Sun King's Descent",
+     "description": "The Archivist of Dunewatch wants the Sun King's story. Read the chronicle tablets on the first three floors of the Sun King's Descent and follow the last one to the king's sealed vault.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A2Tablets",
+       "count": 3,
+       "label": "tablets",
+       "bits": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "quests": [
+    {
+     "id": 90201,
+     "title": "The Rotheart",
+     "kind": "main",
+     "daily": false,
+     "giver": "Shaman",
+     "place": "Vinehaven",
+     "area": "The Rootdeep F2",
+     "description": "Something has rotted in the great tree's roots below Vinehaven. Go down through the Rootdeep and defeat the Rotheart at the far end of its second level, then return to the Shaman of Vinehaven.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31018
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90202,
+     "title": "Chief Ironhide",
+     "kind": "main",
+     "daily": false,
+     "giver": "Shaman",
+     "place": "Vinehaven",
+     "area": "Deep Jungle",
+     "description": "The Wootan tribes of the Deep Jungle follow a war chief called Ironhide. Feed their war fire at the jungle's south end to call him out. Defeat him, then return to the Shaman of Vinehaven.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31019
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90203,
+     "title": "Captain Saltbones",
+     "kind": "main",
+     "daily": false,
+     "giver": "Shaman",
+     "place": "Vinehaven",
+     "area": "Smugglers' Cove",
+     "description": "Smugglers led by Captain Saltbones, who drowned years ago and kept sailing, have taken the cove at the west end of the Wreckers' Coast. Defeat him, then return to the Shaman of Vinehaven.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31020
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90204,
+     "title": "The Drowned Tyrant",
+     "kind": "main",
+     "daily": false,
+     "giver": "Shaman",
+     "place": "Vinehaven",
+     "area": "Tyrant's Throne",
+     "description": "The Drowned Tyrant has woken in the deepest hall of the temple on the Drowned Isle. Take the ferry from the Wreckers' Coast, go down through the temple and defeat him, then return to the Shaman of Vinehaven.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31021
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93001,
+     "title": "The Antivenom",
+     "kind": "side",
+     "daily": false,
+     "giver": "Jungle Medic",
+     "place": "Strangler's Path",
+     "area": "Strangler's Path",
+     "description": "The Jungle Medic on Strangler's Path needs the makings of an antivenom. Bring 12 Sticky Poison from the Mandrake Shriekers and Strangler Vines, 8 Honey from the Leafcat Stalkers and Bramble Bears and 8 Reptile Tongues from the Vine Iguanas.",
+     "targets": [],
+     "items": [
+      [
+       7565,
+       12
+      ],
+      [
+       518,
+       8
+      ],
+      [
+       903,
+       8
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 93002,
+     "title": "The Outfitter's Order",
+     "kind": "side",
+     "daily": false,
+     "giver": "Outfitter",
+     "place": "Deep Jungle",
+     "area": "Deep Jungle",
+     "description": "The Outfitter in the Deep Jungle makes armor from Wootan gear. Bring 15 Shoulder Protectors, 15 Elastic Bands and 8 Huge Leaves from the Wootans.",
+     "targets": [],
+     "items": [
+      [
+       7196,
+       15
+      ],
+      [
+       7200,
+       15
+      ],
+      [
+       7198,
+       8
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 93003,
+     "title": "Cocoons in the Grotto",
+     "kind": "side",
+     "daily": false,
+     "giver": "Webwood Ranger",
+     "place": "Webwood",
+     "area": "Spider Grotto",
+     "description": "Four travelers hang in cocoons in the Spider Grotto. Cut all four down, then return to the Webwood Ranger. Each cocoon is guarded.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Cocoons",
+       "count": 4,
+       "label": "cocoons",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93004,
+     "title": "The Man-Eater",
+     "kind": "side",
+     "daily": false,
+     "giver": "Big-Game Hunter",
+     "place": "Overgrown Ruins",
+     "area": "Overgrown Ruins",
+     "description": "An old tiger feeds at a hunters' camp deep in the Overgrown Ruins. Lay out 5 Meat at the camp to draw it out, then bring its Tiger Skin to the Big-Game Hunter.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31086
+      }
+     ],
+     "items": [
+      [
+       1029,
+       1
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 93005,
+     "title": "Wanted: Elites",
+     "kind": "side",
+     "daily": true,
+     "giver": "Bounty Board",
+     "place": "Vinehaven",
+     "area": "Act 3",
+     "description": "The Bounty Board in Vinehaven pays for elite monsters. Defeat 5 elites anywhere in Act 3, then return to the Bounty Board. It posts a new bounty every day.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Elites",
+       "count": 5,
+       "label": "elites",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 93006,
+     "title": "Hold the Beacon",
+     "kind": "side",
+     "daily": false,
+     "giver": "Beacon",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "Light the wreckers' beacon on the Wreckers' Coast and hold it through three waves of monsters and the Tide Caller, then claim your reward at the beacon.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 93007,
+     "title": "Salvage the Wrecks",
+     "kind": "side",
+     "daily": false,
+     "giver": "Wreck Diver",
+     "place": "Wreckers' Coast",
+     "area": "Wreckers' Coast",
+     "description": "The Wreck Diver wants the nameboards of four wrecks: two on the Wreckers' Coast, one in Smugglers' Cove and one on the Drowned Isle.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Wrecks",
+       "count": 4,
+       "label": "wrecks",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 93008,
+     "title": "The Drowned Hymns",
+     "kind": "side",
+     "daily": false,
+     "giver": "Pilgrim",
+     "place": "Drowned Isle",
+     "area": "Drowned Temple",
+     "description": "The Pilgrim on the Drowned Isle wants the temple's reliquary kept safe. Read the hymn stones on the isle and on both floors of the Drowned Temple, then speak their words in order at the reliquary below the Tyrant's throne.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A3Hymns",
+       "count": 3,
+       "label": "hymns",
+       "bits": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 4,
+   "quests": [
+    {
+     "id": 90301,
+     "title": "The Headless Rider",
+     "kind": "main",
+     "daily": false,
+     "giver": "Lantern Warden",
+     "place": "Lanternhold",
+     "area": "Gallows Heath",
+     "description": "A headless rider haunts Gallows Heath, outside Lanternhold. Close the empty coffin under the old gallows to call him out. Defeat him, then return to the Lantern Warden of Lanternhold.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31030
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90302,
+     "title": "The Ash Bishop",
+     "kind": "main",
+     "daily": false,
+     "giver": "Lantern Warden",
+     "place": "Lanternhold",
+     "area": "Ashen Cathedral F2",
+     "description": "The bishop of the cathedral on the Nameless Shore still preaches to his dead congregation. Take the ferry from the Weeping Fields, go up to the cathedral's second floor and defeat the Ash Bishop, then return to the Lantern Warden of Lanternhold.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31031
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90303,
+     "title": "The Emberlord",
+     "kind": "main",
+     "daily": false,
+     "giver": "Lantern Warden",
+     "place": "Lanternhold",
+     "area": "Burning Deep F2",
+     "description": "The Emberlord feeds the fires below the Damned City. Go down into the Burning Deep from the city's first floor and defeat him at the bottom, then return to the Lantern Warden of Lanternhold.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31032
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90304,
+     "title": "The Pale King",
+     "kind": "main",
+     "daily": false,
+     "giver": "Lantern Warden",
+     "place": "Lanternhold",
+     "area": "Pale Throne",
+     "description": "The Pale King rules the dead from his throne past the Damned City. Go through the city and defeat him on the Pale Throne, then return to the Lantern Warden of Lanternhold.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31033
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94001,
+     "title": "The Hanged of the Heath",
+     "kind": "side",
+     "daily": false,
+     "giver": "Gravedigger",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Heath Butchers and 8 Hung Dolls.",
+     "targets": [],
+     "items": [
+      [
+       7218,
+       20
+      ],
+      [
+       7207,
+       12
+      ],
+      [
+       7212,
+       8
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 94002,
+     "title": "The Dullahan's Plate",
+     "kind": "side",
+     "daily": false,
+     "giver": "Bonesmith",
+     "place": "Weeping Fields",
+     "area": "Weeping Fields",
+     "description": "The Bonesmith in the Weeping Fields reforges the Headless Knights' plate. Bring 15 Helms of Dullahan, 15 Armor Pieces of Dullahan and 10 Tangled Chains from the Veiled Mourners.",
+     "targets": [],
+     "items": [
+      [
+       7209,
+       15
+      ],
+      [
+       7210,
+       15
+      ],
+      [
+       7221,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 94003,
+     "title": "Still the Dead",
+     "kind": "side",
+     "daily": false,
+     "giver": "Shore Warden",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 18 Drowned Dead and 16 Shore Ghouls, then return to the Shore Warden.",
+     "targets": [
+      {
+       "count": 18,
+       "mob": 31352
+      },
+      {
+       "count": 16,
+       "mob": 31353
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94004,
+     "title": "The Lost Soul",
+     "kind": "side",
+     "daily": false,
+     "giver": "Grieving Grandmother",
+     "place": "Damned City F2",
+     "area": "Damned City F2",
+     "description": "The Grieving Grandmother's grandson is chained behind one of the faint lights on the Damned City's second floor. Follow his crying to the right light, defeat his Soul Jailer and return to her.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31088
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94005,
+     "title": "Wanted: Elites",
+     "kind": "side",
+     "daily": true,
+     "giver": "Bounty Board",
+     "place": "Lanternhold",
+     "area": "Act 4",
+     "description": "The Bounty Board in Lanternhold pays for elite monsters. Defeat 5 elites anywhere in Act 4, then return to the Bounty Board. It posts a new bounty every day.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Elites",
+       "count": 5,
+       "label": "elites",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94006,
+     "title": "Ring the Drowned Bell",
+     "kind": "side",
+     "daily": false,
+     "giver": "Drowned Bell",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Ring the bell half sunk in the sand of the Nameless Shore and hold it through three waves of monsters and the Bellringer, then claim your reward at the bell.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94007,
+     "title": "The Lantern Road",
+     "kind": "side",
+     "daily": false,
+     "giver": "Lamplighter",
+     "place": "Lanternhold",
+     "area": "Lanternhold",
+     "description": "The Lamplighter in Lanternhold wants the road lanterns relit. Set a Burning Heart in each of the four: on Gallows Heath, in the Weeping Fields, on the Nameless Shore and on the Ashen Cathedral's first floor.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Lanterns",
+       "count": 4,
+       "label": "lanterns",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94008,
+     "title": "The Pale King's Name",
+     "kind": "side",
+     "daily": false,
+     "giver": "Chronicler",
+     "place": "Damned City F1",
+     "area": "Damned City",
+     "description": "The Chronicler wants the Pale King's forgotten name. Read the epitaph on each floor of the Damned City, then speak the whole name at the nameless tomb in the Pale Throne.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Epitaphs",
+       "count": 3,
+       "label": "epitaphs",
+       "bits": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 5,
+   "quests": [
+    {
+     "id": 90401,
+     "title": "Stormwing",
+     "kind": "main",
+     "daily": false,
+     "giver": "Skyward Seer",
+     "place": "Skyreach",
+     "area": "Cloudbreak Ridge",
+     "description": "A giant roc rules the skies over Cloudbreak Ridge, past Windscar Heights. Lift the egg from her eyrie on the ridge's high ground to call her down. Defeat her, then return to the Skyward Seer of Skyreach.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31052
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90402,
+     "title": "Rimefang",
+     "kind": "main",
+     "daily": false,
+     "giver": "Skyward Seer",
+     "place": "Skyreach",
+     "area": "Rimeholt F3",
+     "description": "A frost beast guards the way up through Rimeholt, the ice caves north of Cloudbreak Ridge. Climb to the third floor and defeat Rimefang in its great hall, then return to the Skyward Seer of Skyreach.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31053
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90403,
+     "title": "The Elder Wyrm",
+     "kind": "main",
+     "daily": false,
+     "giver": "Skyward Seer",
+     "place": "Skyreach",
+     "area": "Wyrm's Roost F2",
+     "description": "The oldest dragon on the mountain sleeps in the Wyrm's Roost, the cave below Cloudbreak Ridge. Go down to the second floor and defeat the Elder Wyrm, then return to the Skyward Seer of Skyreach.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31054
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90404,
+     "title": "The Valkyrie Queen",
+     "kind": "main",
+     "daily": false,
+     "giver": "Skyward Seer",
+     "place": "Skyreach",
+     "area": "Hall of the Slain",
+     "description": "The Valkyrie Queen chooses the slain from her hall at the top of the mountain. Climb through Rimeholt and the Allfather's Temple, cross the Einherjar Forge and defeat her in the Hall of the Slain, then return to the Skyward Seer of Skyreach.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31055
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95001,
+     "title": "The Huntmaster's Stores",
+     "kind": "side",
+     "daily": false,
+     "giver": "Huntmaster",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "The Huntmaster in Windscar Heights needs stores for Skyreach's hunters. Bring 20 Harpy Feathers and 12 Harpy Talons from the Storm Harpies and 15 Antelope Horns from the Thundergoats.",
+     "targets": [],
+     "items": [
+      [
+       7115,
+       20
+      ],
+      [
+       7116,
+       12
+      ],
+      [
+       7106,
+       15
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 95002,
+     "title": "Buried on the Ridge",
+     "kind": "side",
+     "daily": false,
+     "giver": "Mountain Guide",
+     "place": "Cloudbreak Ridge",
+     "area": "Cloudbreak Ridge",
+     "description": "An avalanche buried the Mountain Guide's four climbers on Cloudbreak Ridge. Find the snowdrifts, dig each climber out, then return to the Mountain Guide.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Climbers",
+       "count": 4,
+       "label": "climbers",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95003,
+     "title": "Rimesmith's Steel",
+     "kind": "side",
+     "daily": false,
+     "giver": "Rimesmith",
+     "place": "Rimeholt F1",
+     "area": "Rimeholt F1",
+     "description": "The Rimesmith on Rimeholt's first floor quenches steel in rime ice. Bring 15 Glacial Hearts, 15 Ice Cubics and 8 Dragon Scales from the Wyrm's Roost.",
+     "targets": [],
+     "items": [
+      [
+       7561,
+       15
+      ],
+      [
+       7066,
+       15
+      ],
+      [
+       1036,
+       8
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 95004,
+     "title": "The Frozen Runes",
+     "kind": "side",
+     "daily": false,
+     "giver": "Rune-Reader",
+     "place": "Rimeholt F3",
+     "area": "Rimeholt F3",
+     "description": "Touch the four rune stones on Rimeholt's third floor in the order of the Rune-Reader's verse: wind, ice, stone, fire. Defeat the Rune Warden that steps out of the ice, then return to the Rune-Reader.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31090
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95005,
+     "title": "Wanted: Elites",
+     "kind": "side",
+     "daily": true,
+     "giver": "Bounty Board",
+     "place": "Skyreach",
+     "area": "Act 5",
+     "description": "The Bounty Board in Skyreach pays for elite monsters. Defeat 5 elites anywhere in Act 5, then return to the Bounty Board. It posts a new bounty every day.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Elites",
+       "count": 5,
+       "label": "elites",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95006,
+     "title": "Light the Signal Fire",
+     "kind": "side",
+     "daily": false,
+     "giver": "Signal Fire",
+     "place": "Cloudbreak Ridge",
+     "area": "Cloudbreak Ridge",
+     "description": "Light the signal fire on Cloudbreak Ridge and hold it through three waves of monsters and the Sky Wolf, then claim your reward at the fire.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95007,
+     "title": "The Valkyrie's Feathers",
+     "kind": "side",
+     "daily": false,
+     "giver": "Featherwright",
+     "place": "Skyreach",
+     "area": "Skyreach",
+     "description": "The Featherwright in Skyreach wants a fallen valkyrie's golden feathers. Find the four: one on each floor of the Wyrm's Roost, one on Rimeholt's second floor and one in the Allfather's Temple.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Feathers",
+       "count": 4,
+       "label": "feathers",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95008,
+     "title": "The Allfather's Questions",
+     "kind": "side",
+     "daily": false,
+     "giver": "Skald",
+     "place": "Allfather's Temple F1",
+     "area": "Hall of the Slain",
+     "description": "The Skald wants the Allfather's hoard opened. Read the rune tablet on each floor of the Allfather's Temple, then answer the hoard's three questions in the Hall of the Slain.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Tablets",
+       "count": 3,
+       "label": "tablets",
+       "bits": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

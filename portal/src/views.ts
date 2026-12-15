@@ -114,7 +114,7 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   .site-search input:focus { width: 12rem; background-color: #1b2f66; }
   .site-search input::placeholder { color: transparent; }
   .site-search input:focus::placeholder { color: rgb(255 255 255 / 85%); }
-  @media (max-width: 1400px) { .nav-icon { display: none; } }
+  @media (max-width: 1520px) { .nav-icon { display: none; } }
   .who { display: flex; align-items: center; gap: .75rem; }
   .who form { margin: 0; }
   details.drop { position: relative; }
@@ -327,6 +327,9 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/journal", label: "Journal", signedIn: true,
     about: "Your account's bestiary and Map Stars, and the hunting streaks your characters keep.",
     icon: "M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Zm0 15a3 3 0 0 1 3-3h11M9 7h6M9 10h4" },
+  { href: "/acts", label: "Acts", signedIn: true,
+    about: "Each act's quests, where each of your characters stands on them, and the areas and waypoints you've found.",
+    icon: "M5 21V4m0 1h11l-2 4 2 4H5" },
   { href: "/hall", label: "Hall", signedIn: true, heading: "Guild Hall",
     about: "Your account's hall: its buildings and their bonuses, donations from Kafra storage, and the trophy room.",
     icon: "M4 21V9l2-1V5h2v2h2V5h4v2h2V5h2v3l2 1v12H4Zm6 0v-5a2 2 0 0 1 4 0v5" },

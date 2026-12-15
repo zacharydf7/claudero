@@ -7,6 +7,7 @@ import { directoryListing } from "./downloads.ts";
 import { loadDatabase } from "./database.ts";
 import { loadHunt } from "./hunt.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
+import { loadActs } from "./acts.ts";
 import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
 import { loadParagon } from "./paragon.ts";
@@ -41,6 +42,7 @@ const app = createApp({
   paragon: loadParagon(),
   journal: loadJournal(),
   hall: loadHall(),
+  acts: loadActs(),
   guides: loadGuides(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,

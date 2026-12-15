@@ -1,0 +1,52 @@
+"""Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import importlib.util
+import re
+import unittest
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location('acts_build', Path(__file__).resolve().parent / 'acts' / 'build.py')
+acts = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(acts)
+
+
+class ActQuestTests(unittest.TestCase):
+    SCRIPTS = acts.npcs(1)
+
+    def test_giver_should_find_every_act_quests_giver_when_given_quest_db(self):
+        db = (acts.ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8')
+        ids = {int(i) for i in re.findall(r'^  - Id: (\d+)$', db, re.M)}
+        for act in range(1, acts.ACTS + 1):
+            scripts = acts.npcs(act)
+            for qid in (i for i in [*acts.main_ids(act), *acts.side_ids(act)] if i in ids):
+                self.assertIsNotNone(acts.giver(scripts, act, qid), qid)
+
+    def test_giver_should_name_the_npc_whose_marker_waits_for_the_quest_when_given_a_side_quest(self):
+        self.assertEqual(acts.giver(self.SCRIPTS, 1, 91001), ('Camp Cook', 'a1_camp'))
+
+    def test_giver_should_name_the_acts_copy_when_given_a_quest_of_a_shared_script(self):
+        self.assertEqual(acts.giver(self.SCRIPTS, 1, 91005), ('Bounty Board', 'a1_camp'))
+        self.assertEqual(acts.giver(acts.npcs(2), 2, 92006), ('Spring Stone', 'a2_fild04'))
+
+    def test_fetch_items_should_read_each_item_the_hand_in_marker_checks_when_given_a_fetch_quest(self):
+        self.assertEqual(acts.fetch_items(self.SCRIPTS, 91007), [[920, 20], [948, 10], [907, 15]])
+
+    def test_fetch_items_should_find_none_when_given_a_kill_quest(self):
+        self.assertEqual(acts.fetch_items(self.SCRIPTS, 91011), [])
+
+    def test_counters_should_count_the_hand_in_markers_bits_when_given_a_collection_quest(self):
+        self.assertEqual(acts.counters(self.SCRIPTS, 1, 91003), [{'var': 'A1Crates', 'count': 4, 'label': 'crates',
+                                                                     'bits': True}])
+
+    def test_counters_should_match_the_bounty_boards_marker_when_given_an_acts_bounty(self):
+        script = (acts.ROOT / 'npc/custom/act1_side.txt').read_text(encoding='utf-8')
+        self.assertIn('"%s >= %d"' % acts.BOUNTY, script)
+        self.assertEqual(acts.counters(acts.npcs(2), 2, 92005), [{'var': 'A2Elites', 'count': 5, 'label': 'elites',
+                                                                             'bits': False}])
+
+    def test_written_file_should_match_the_scripts_when_called(self):
+        self.assertEqual(acts.JSON_OUT.read_text(encoding='utf-8'), acts.render(),
+                         'rerun python deploy/acts/build.py')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -3,6 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import type { ActQuest, ActsData } from "../src/acts.ts";
 import type { AdventureData } from "../src/adventures.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
@@ -52,6 +53,21 @@ const DATABASE = indexDatabase({
   acts: [{ act: 1, areas: [["a1_camp", "Hunter's Rest"], ["a1_fild01", "Greenwood Road"], ["a1_den", "Rotwood Den"]],
     waypoints: ["a1_camp", "a1_den"] }],
 });
+
+const QUEST: ActQuest = { id: 90001, title: "The Road Out", kind: "main", daily: false, giver: "Camp Elder",
+  place: "Hunter's Rest", area: "Greenwood Road", description: "Defeat 20 monsters on Greenwood Road.",
+  targets: [{ count: 20, map: "Greenwood Road" }], items: [], counters: [] };
+const ACTS: ActsData = { acts: [
+  { act: 1, quests: [QUEST,
+    { ...QUEST, id: 90003, title: "The Pack Leader", area: "Wolfrun Hills", description: "Defeat the Pack Leader.",
+      targets: [{ count: 1, mob: 1002 }] },
+    { ...QUEST, id: 91001, kind: "side", title: "Spoiled Rations", giver: "Camp Cook",
+      description: "Bring 10 Jellopies.", targets: [], items: [[909, 10]] },
+    { ...QUEST, id: 91005, kind: "side", title: "Wanted: Elites", daily: true, giver: "Bounty Board", area: "Act 1",
+      targets: [], counters: [{ var: "A1Elites", count: 5, label: "elites", bits: false }] },
+    { ...QUEST, id: 91003, kind: "side", title: "Lost Supplies", giver: "Quartermaster", targets: [],
+      counters: [{ var: "A1Crates", count: 4, label: "crates", bits: true }] }] },
+  { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" }] }] };
 
 const ADVENTURES: AdventureData = {
   ventures: [
@@ -124,6 +140,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     paragon,
     journal: JOURNAL,
     hall: HALL,
+    acts: ACTS,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -970,6 +987,73 @@ test("paragon_ShouldSayNoneYet_WhenGivenNoParagonCharacters", async () => {
   const { get, signIn } = setup();
   const body = await (await get("/paragon", await signIn())).text();
   assert.match(body, /None of your characters has reached Paragon yet\./);
+});
+
+// Suyin is in Act 1 (on a1_rift3), so the page opens there. Kills count from the quest log, and items from Suyin's
+// inventory and the account's Kafra storage together, as the quest givers count them.
+test("acts_ShouldShowWhereTheCharacterStandsOnEachQuest_WhenGivenItsQuestLog", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.quests.set(150000, [{ questId: 90001, state: 2, counts: [20, 0, 0] },
+    { questId: 90003, state: 1, counts: [0, 0, 0] }, { questId: 91001, state: 1, counts: [0, 0, 0] }]);
+  store.inventories.set(150000, [{ ...STACK, amount: 4 }]);
+  store.storages.set(2000000, [{ ...STACK, amount: 3 }]);
+  store.acts.set(2000000, [{ act: 1, reached: 0b011, waypoints: 0b01 }]);
+  const body = await (await get("/acts", await signIn())).text();
+  assert.match(body, /<a href="\/acts\?act=1&amp;char=150000" class="here" aria-current="page">Act 1<\/a>/);
+  assert.match(body, /<h2>Act 1: Hunter&#39;s Rest<\/h2>/);
+  assert.match(body, /<strong>2 \/ 3<\/strong> areas found[^]*<strong>1 \/ 2<\/strong> waypoints/);
+  assert.match(body, /<strong>1 \/ 2<\/strong> main quests done[^]*<strong>0 \/ 3<\/strong> side quests done/);
+  assert.match(body, /The Road Out<\/strong>[^]*?<span class="notice">Done<\/span>/);
+  assert.match(body, /The Pack Leader<\/strong>[^]*?Under way[^]*?<li>0 \/ 1 Poring\s*<\/li>/);
+  assert.match(body, /Spoiled Rations<\/strong>[^]*?<li>7 \/ 10\s*<a href="\/database\/items\/909">Jellopy<\/a><\/li>/);
+  assert.match(body, /Wanted: Elites<\/strong> <span class="badge">Daily<\/span>[^]*?Not started/);
+});
+
+test("acts_ShouldCountWhatTheQuestCountsInCharacterVariables_WhenGivenAQuestWithCounters", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.quests.set(150000, [{ questId: 91005, state: 1, counts: [0, 0, 0] },
+    { questId: 91003, state: 1, counts: [0, 0, 0] }]);
+  store.numbers.set(150000, new Map([["A1Elites", 3], ["A2Elites", 5], ["A1Crates", 0b1010]]));
+  const body = await (await get("/acts", await signIn())).text();
+  assert.match(body, /Wanted: Elites<\/strong>[^]*?Under way<\/strong>\s*<ul><li>3 \/ 5 elites<\/li><\/ul>/);
+  assert.match(body, /Lost Supplies<\/strong>[^]*?Under way<\/strong>\s*<ul><li>2 \/ 4 crates<\/li><\/ul>/);
+});
+
+test("acts_ShouldShowTheActAndCharacterAskedFor_WhenGivenThem", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 },
+    { ...CHARACTER, charId: 150001, name: "Kestrel", online: false, accountId: 2000000 }];
+  const body = await (await get("/acts?act=2&char=150001", await signIn())).text();
+  assert.match(body, /class="here" aria-current="page">Act 2<\/a>/);
+  assert.match(body, /<a href="\/acts\?act=2&amp;char=150001" class="here" aria-current="page">Kestrel<\/a>/);
+  assert.match(body, /The Embalmer/);
+  assert.doesNotMatch(body, /The Road Out/);
+});
+
+test("acts_ShouldShowTheAccountsOwnCharacter_WhenGivenAnotherAccountsCharacter", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 },
+    { ...CHARACTER, charId: 150002, name: "Stranger", accountId: 2000001 }];
+  store.quests.set(150002, [{ questId: 90001, state: 2, counts: [20, 0, 0] }]);
+  const body = await (await get("/acts?char=150002", await signIn())).text();
+  assert.match(body, /class="here" aria-current="page">Suyin<\/a>/);
+  assert.doesNotMatch(body, /Stranger|>Done</);
+});
+
+test("acts_ShouldListTheQuestsWithoutStatus_WhenTheAccountHasNoCharacters", async () => {
+  const { get, signIn } = setup();
+  const body = await (await get("/acts", await signIn())).text();
+  assert.match(body, /Make a character in the game/);
+  assert.match(body, /The Road Out/);
+  assert.doesNotMatch(body, /Not started|quests done/);
+});
+
+test("acts_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const response = await setup().get("/acts");
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/login");
 });
 
 test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {

@@ -5,6 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
+import type { ActsData } from "./acts.ts";
+import { actsPage } from "./actsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database } from "./database.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
@@ -50,6 +52,8 @@ export interface AppOptions {
   journal: JournalData;
   /** The Guild Hall's buildings, materials and trophies, from hall.json. */
   hall: HallData;
+  /** Each act's quests, from acts.json. */
+  acts: ActsData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -84,8 +88,8 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, hall, guides, serverName,
-    secret,
+    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, hall, acts, guides,
+    serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -307,6 +311,27 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
+
+  // One act's quests for one of the account's characters: the one asked for, else one in the game, else the first.
+  // Without an act, the act that character is in, else Act 1.
+  app.get("/acts", async (c) => {
+    const { accountId } = me(c);
+    const characters = await store.accountCharacters(accountId);
+    const asked = wholeNumber(c.req.query("char"));
+    const character = characters.find((ch) => ch.charId === asked) ?? characters.find((ch) => ch.online)
+      ?? characters[0] ?? null;
+    const inAct = Number(/^a(\d)_/.exec(character?.map ?? "")?.[1] ?? 1);
+    const act = acts.acts.find((a) => a.act === wholeNumber(c.req.query("act")))?.act
+      ?? acts.acts.find((a) => a.act === inAct)?.act ?? 1;
+    const counters = acts.acts.find((a) => a.act === act)!.quests.flatMap((quest) => quest.counters.map((n) => n.var));
+    const [log, numbers, carried, stored, progress] = await Promise.all([
+      character ? store.characterQuests(accountId, character.charId) : [],
+      character ? store.characterNumbers(accountId, character.charId, counters) : new Map<string, number>(),
+      character ? store.characterItems(accountId, character.charId, "inventory") : [],
+      store.storageItems(accountId), store.accountActs(accountId)]);
+    return page(c, "Acts",
+      actsPage(acts, database, { act, characters, character, log, numbers, carried, stored, progress }));
+  });
 
   // Kafra storage, or with ?tab= one of the storage tabs the account's Storehouse has opened.
   app.get("/storage", async (c) => {

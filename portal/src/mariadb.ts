@@ -4,7 +4,7 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
+  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
   OwnParagonCharacter, ParagonCharacter, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
@@ -398,6 +398,22 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>(`SELECT * FROM ${table} WHERE account_id = ? ORDER BY id`,
       [accountId]);
     return rows.map(toItemStack);
+  }
+
+  async characterQuests(accountId: number, charId: number): Promise<CharacterQuest[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT q.quest_id, q.state, q.count1, q.count2, q.count3 FROM quest q JOIN `char` c ON c.char_id = q.char_id "
+      + "WHERE q.char_id = ? AND c.account_id = ?", [charId, accountId]);
+    return rows.map((row) => ({ questId: row.quest_id, state: Number(row.state),
+      counts: [row.count1, row.count2, row.count3] }));
+  }
+
+  async characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>> {
+    if (!keys.length) return new Map();
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT r.`key`, r.value FROM char_reg_num r JOIN `char` c ON c.char_id = r.char_id "
+      + "WHERE r.char_id = ? AND c.account_id = ? AND r.`index` = 0 AND r.`key` IN (?)", [charId, accountId, keys]);
+    return new Map(rows.map((row) => [row.key, Number(row.value)]));
   }
 
   async itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]> {
