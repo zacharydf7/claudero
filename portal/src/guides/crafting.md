@@ -7,7 +7,7 @@ How the Artisan in every camp adds bonuses to your gear, refines and salvages it
 Every act's camp has an Artisan, and all of its gear jobs are on one menu. Most of them work on gear you're wearing, so
 put the piece on first. Salvaging and card fusion work on gear in your bag instead. Crafting shards, catalysts,
 Tempering Stones and Warding Seals drop from monsters; see the [Loot guide](/guide/loot). Hats and costumes are the
-Hatter's job.
+Hatter's job; see the [Hatter guide](/guide/hatter).
 
 ## Bonuses and rarity
 

@@ -1,0 +1,79 @@
+# The Hatter
+
+How the Hatter in every camp sews hats, turns them into costumes, changes your look and sews the costumes you earn.
+
+## Where to find the Hatter
+
+The Hatter stands beside the Artisan in every act's camp. Each camp's Hatter sews only the hats whose materials come
+from that act, but any Hatter makes costumes, changes your look and sews earned costumes.
+
+## Hats
+
+Pick **Make a hat** to see the camp's hats and what each one takes. The Hatter counts the materials in your Kafra
+storage as well as in your bag, and takes them from your bag first. The zeny comes from the character you're playing.
+
+Choose **Track it in my quest log** to keep a hat in your quest log. Type `@hats` anywhere to see every hat you're
+tracking, with the materials and zeny it takes and how many you have. A hat stops being tracked once it's sewn.
+
+Every hat also carries bonuses of its own; the site's Database shows them.
+
+### Act 1 camp
+
+- **Baseball Cap:** 30 Animal Skin, 50 Fluff and 20 Cobweb, plus 20,000 zeny.
+- **Bunny Band:** 40 Fluff, 30 Stem and 20 Raccoon Leaf, plus 15,000 zeny.
+- **Kitty Band:** 30 Yoyo Tail, 30 Fluff and 20 Animal Skin, plus 15,000 zeny.
+- **Renown Detective's Cap:** 30 Black Hair, 20 Decayed Nail and 30 Fabric, plus 40,000 zeny.
+
+### Act 2 camp
+
+- **Cowboy Hat:** 20 Horseshoe, 30 Scorpion Tail and 30 Snake Scale, plus 60,000 zeny.
+- **Panda Hat:** 50 Tough Scalelike Stem, 20 Frill and 30 Sprout, plus 60,000 zeny.
+- **Wandering Minstrel Hat:** 30 Fabric, 30 Frill and 5 Memento, plus 80,000 zeny.
+- **Romantic Leaf:** 5 Huge Leaf, 30 Soft Blade of Grass and 30 Stem, plus 60,000 zeny.
+
+### Act 3 camp
+
+- **Sakkat:** 40 Maneater Root, 10 Tengu Nose and 20 Broken Liquor Jar, plus 100,000 zeny.
+- **Pirate Bandana:** 30 Skel-Bone, 30 Cyfar and 20 Broken Liquor Jar, plus 100,000 zeny.
+- **Romantic Flower:** 5 Singing Plant, 30 Maneater Blossom and 20 Hinalle Leaflet, plus 100,000 zeny.
+
+### Act 4 camp
+
+- **Evil Wing Ears:** 10 Little Evil Wing, 30 Little Evil Horn and 30 Wing of Red Bat, plus 150,000 zeny.
+
+### Act 5 camp
+
+- **Angel Wing Ears:** 30 Harpy Feather, 20 Soft Feather and 3 Valhalla's Flower, plus 200,000 zeny.
+
+## Costumes
+
+Pick **Make a costume of a hat** and give the Hatter one of the hats above to get its costume, such as the Costume
+Baseball Cap. A costume shows over whatever you wear on your head, so you can keep the look while wearing better
+headgear, but it has none of the hat's bonuses. The hat goes into the costume and you can't get it back.
+
+Only a plain hat will do: one that isn't refined and has no cards or crafted bonuses, so nothing you put into a hat is
+lost. Any camp's Hatter makes a costume of any of these hats.
+
+## Earned costumes
+
+Pick **An earned costume** for the costumes the Hatter sews for free, once you've earned them:
+
+- **Costume Poring Hat:** all five stars in the Poring King's Feast.
+- **Costume Safety Helmet:** all five stars in the Forgotten Mines.
+- **Costume Evil Wings:** all five stars in the Labyrinth.
+- **Costume Gold Dragon Helm:** all five stars in the Dragon's Hoard.
+- **Costume Emperor's Laurel Crown:** all five stars in the Tournament of Champions.
+- **Costume Hat of the Sun God:** all five stars in the Last Caravan.
+- **Costume Shark Hat:** all five stars in the Sunken Temple.
+- **Costume Monk Hat:** all five stars in the Fallen Monastery.
+- **Costume Spare Card:** filling every card album set of all five acts.
+
+Stars and album sets count for your whole account, so any of your characters can ask for these costumes (see the
+[Ventures guide](/guide/ventures) and the [Album guide](/guide/album)). Earned costumes stay with your account: they can
+go in storage, but they can't be traded. The Hatter sews one again whenever you have none with you or in storage.
+
+## A new look
+
+Pick **Change my hairstyle or colors** to change your hairstyle (1 to 45), hair color (0 to 8) or outfit color (0 to
+11), for free. Step through them with **Next** and **Previous**, or pick a number. Each one shows on your character as
+you go. **Keep this one** keeps what you see, and **Put mine back** returns to the look you came in with.

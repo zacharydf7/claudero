@@ -28,8 +28,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "camp", "loot", "stars", "crafting", "album", "legacy", "mastery", "lasting", "armory",
-      "paragon", "guild-hall", "expeditions", "ventures", "waystones", "rifts", "christmas"]);
+    ["getting-started", "camp", "loot", "stars", "crafting", "hatter", "album", "legacy", "mastery", "lasting",
+      "armory", "paragon", "guild-hall", "expeditions", "ventures", "waystones", "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -170,6 +170,36 @@ test("lastingGuide_ShouldMatchTheGamesBonuses_WhenGivenItsTrainingQuestAndHonorD
   const entries = (heading: string) => text.split(`## ${heading} `)[1].split(" ## ")[0].match(/- \*\*/g)?.length;
   assert.deepEqual([entries("Full training"), entries("Side quests"), entries("Honors")],
     [training.length, boons.length, honors.length]);
+});
+
+test("hatterGuide_ShouldMatchTheGamesHatter_WhenGivenItsHatsAndEarnedCostumes", () => {
+  const db = loadDatabase();
+  const text = readFileSync(new URL("../src/guides/hatter.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const section = (heading: string) => text.split(`${heading} `)[1].split(" ## ")[0];
+  const name = (id: number | string) => db.item.get(Number(id))!.name;
+  let hats = 0;
+  let earned = 0;
+  for (const [id, rows] of Object.entries(loadItemUses().sources)) {
+    for (const { how, where, cost, zeny, note } of rows) {
+      if (how !== "Hatter" || (cost && !zeny)) continue;
+      if (zeny) {
+        // A hat: only its act's Hatter sews it.
+        const mats = cost!.map(([item, amount]) => `${amount} ${name(item)}`);
+        const line = `**${name(id)}:** ${mats.slice(0, -1).join(", ")} and ${mats.at(-1)}, plus `
+          + `${zeny.toLocaleString("en-US")} zeny.`;
+        assert.ok(section(`### ${where}`).split(" ### ")[0].includes(line), name(id));
+        hats++;
+      } else {
+        // An earned costume: a Venture's for its five stars, or the album's.
+        const entry = section("## Earned costumes").split(`**${name(id)}:** `)[1]?.split(" - ")[0] ?? "";
+        assert.ok(entry.includes(/stars in The (.+)$|(album set of all five acts)/.exec(note!)!.slice(1).join("")),
+          name(id));
+        earned++;
+      }
+    }
+  }
+  const entries = (heading: string) => section(heading).match(/- \*\*/g)?.length;
+  assert.deepEqual([entries("## Hats"), entries("## Earned costumes")], [hats, earned]);
 });
 
 test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
