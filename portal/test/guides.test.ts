@@ -26,8 +26,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "stars", "crafting", "album", "legacy", "paragon", "guild-hall", "ventures",
-      "waystones", "rifts", "christmas"]);
+    ["getting-started", "loot", "stars", "crafting", "album", "legacy", "mastery", "paragon", "guild-hall",
+      "ventures", "waystones", "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -136,6 +136,17 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
     + `-${defense[3]}% to -${defense[6]}% damage from it and +${exp[3]}% to +${exp[6]}% EXP`));
   const found = bestiary.foundMarks.map((marks, i) => `${marks}${i ? "" : " Marks"} at ${bestiary.foundAt[i]}`);
   assert.ok(text.includes(`**Monsters discovered:** ${list(found)}.`));
+});
+
+test("masteryGuide_ShouldListEveryClassAsTheGameDoes_WhenGivenItsMasteryData", () => {
+  const { names, order, bonuses, per, perks } = loadBonuses().mastery;
+  const text = readFileSync(new URL("../src/guides/mastery.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  assert.match(text, new RegExp(`Each of the ${names.length} classes`));
+  for (const line of order) {
+    const bonus = bonuses[line].replace("%d", String(per[line]));
+    assert.ok(text.includes(`**${names[line]}:** ${bonus} at each of ranks 1 and 2. Rank 3: ${perks[line]}.`),
+      names[line]);
+  }
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
