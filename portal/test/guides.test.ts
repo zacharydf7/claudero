@@ -6,6 +6,7 @@ import { LEGACY_LAST, legacyNeed, loadBonuses } from "../src/bonuses.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
+import { loadJournal } from "../src/journal.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
 
 test("renderMarkdown_ShouldRenderHeadingsListsAndParagraphs_WhenGivenAGuide", () => {
@@ -25,8 +26,8 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "crafting", "album", "legacy", "paragon", "guild-hall", "ventures", "waystones",
-      "rifts", "christmas"]);
+    ["getting-started", "loot", "stars", "crafting", "album", "legacy", "paragon", "guild-hall", "ventures",
+      "waystones", "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -110,6 +111,31 @@ test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const mvpMaps = acts.flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
     .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
   assert.ok(text.includes(`${mvpMaps} rift maps have one`));
+});
+
+test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", () => {
+  const { stars, bestiary } = loadJournal();
+  const text = readFileSync(new URL("../src/guides/stars.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const kills = (n: number) => n.toLocaleString("en-US");
+  const list = (values: (number | string)[]) => `${values.slice(0, -1).join(", ")} and ${values.at(-1)}`;
+  assert.ok(text.includes(`**Elite Slayer:** kill ${stars.elites} elites`));
+  assert.ok(text.includes(`reach ${stars.bestiary} bestiary kills`));
+  assert.ok(text.includes(`every drop on its map by ${stars.drop}%, and the Conqueror star by `
+    + `${stars.drop + stars.conquerorDrop}%`));
+  assert.ok(text.includes(`for ${stars.masteredDrop}% more there`));
+  assert.ok(text.includes(`adds ${stars.regionDrop}% on all`));
+  assert.ok(text.includes(`Every ${stars.streakStep} kills on one star map add 1% to its drops, up to `
+    + `${stars.streakMax}% at ${kills(stars.streakStep * stars.streakMax)} kills (${stars.streakMaxDevoted}%`));
+  assert.ok(text.includes(`each for an hour after`) && stars.streakHold === 3600);
+  assert.ok(text.includes(`**Studied** (${kills(bestiary.tiers[1])} kills)`));
+  assert.ok(text.includes(`**Mastery I to IV** (${list(bestiary.tiers.slice(2).map(kills))} kills)`));
+  assert.ok(text.includes(`same tiers: ${list(bestiary.bossTiers)}.`));
+  const { drop, damage, defense, exp } = bestiary.bonuses;
+  assert.ok(text.includes(`and +${drop[2]}% to its drops`));
+  assert.ok(text.includes(`+${drop[3]}% to +${drop[6]}% to its drops, +${damage[3]}% to +${damage[6]}% damage to it, `
+    + `-${defense[3]}% to -${defense[6]}% damage from it and +${exp[3]}% to +${exp[6]}% EXP`));
+  const found = bestiary.foundMarks.map((marks, i) => `${marks}${i ? "" : " Marks"} at ${bestiary.foundAt[i]}`);
+  assert.ok(text.includes(`**Monsters discovered:** ${list(found)}.`));
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
