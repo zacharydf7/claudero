@@ -2,7 +2,8 @@
 - deploy/generated/images/look/: each piece standing and facing south, as on the character select screen: every
   class's body in every outfit color (body/<sex><class>_<color>.png), every hairstyle in every hair color
   (head/<sex><style>_<color>.png) and every headgear an item in the server's databases shows (gear/<sex><view>.png),
-  sex being M or F. The colors go up to the battle settings' max_cloth_color and max_hair_color.
+  sex being M or F. The colors go up to the battle settings' max_cloth_color and max_hair_color; color 0 is the
+  sprite's own, as the client draws it.
   deploy/database/publish.sh uploads them with the Database pages' pictures.
 - portal/src/looks.json: where each piece sits, as its picture's left and top edges from the character's feet and its
   anchor, which a head or headgear is moved by to sit on the body's.
@@ -40,6 +41,8 @@ for high in range(4001, 4008):
 for baby in range(4023, 4045):
     BODIES[baby] = BODIES[baby - 4023]
 BODIES[4045] = BODIES[23]   # Super Baby
+# The sprite the client draws each hairstyle up to 12 with (roBrowser's HairIndexTable); later ones use their own.
+HAIR_SPRITES = {'F': [2, 2, 4, 7, 1, 5, 3, 6, 12, 10, 9, 11, 8], 'M': [2, 2, 1, 7, 5, 4, 3, 6, 8, 9, 10, 12, 11]}
 
 
 def setting(name):
@@ -110,17 +113,19 @@ def main(folder):
     for sex, word in SEXES.items():
         for class_id, body in BODIES.items():
             for color in range(setting('max_cloth_color') + 1):
-                palette = client.read('data\\palette\\몸\\%s_%s_%d.pal' % (body, word, color))
+                palette = client.read('data\\palette\\몸\\%s_%s_%d.pal' % (body, word, color)) if color else None
                 save('body', '%s%d' % (sex, class_id),
                      piece(client, 'data\\sprite\\인간족\\몸통\\%s\\%s_%s' % (word, body, word), palette),
                      '%s%d_%d' % (sex, class_id, color))
-        style = 1
-        while client.read('data\\sprite\\인간족\\머리통\\%s\\%d_%s.spr' % (word, style, word)):
+        style = 0
+        while True:
+            sprite = HAIR_SPRITES[sex][style] if style < len(HAIR_SPRITES[sex]) else style
+            path = 'data\\sprite\\인간족\\머리통\\%s\\%d_%s' % (word, sprite, word)
+            if not client.read(path + '.spr'):
+                break
             for color in range(setting('max_hair_color') + 1):
-                palette = client.read('data\\palette\\머리\\머리%d_%s_%d.pal' % (style, word, color))
-                save('head', '%s%d' % (sex, style),
-                     piece(client, 'data\\sprite\\인간족\\머리통\\%s\\%d_%s' % (word, style, word), palette),
-                     '%s%d_%d' % (sex, style, color))
+                palette = client.read('data\\palette\\머리\\머리%d_%s_%d.pal' % (sprite, word, color)) if color else None
+                save('head', '%s%d' % (sex, style), piece(client, path, palette), '%s%d_%d' % (sex, style, color))
             style += 1
         for view in headgear_views():
             if view in sprite_names:
