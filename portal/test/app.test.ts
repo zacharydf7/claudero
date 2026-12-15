@@ -1466,6 +1466,7 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   const body = await (await get("/events", await signIn())).text();
   assert.match(body, /Christmas <span class="pill up">On until Dec 31<\/span>/);
   assert.match(body, /The\s+<a href="\/guide\/christmas">Christmas guide<\/a> explains how it works\./);
+  assert.match(body, /<strong>Suyin: 40% done<\/strong> <span class="muted">2 of 5 in all,[^]*?aria-label="40% done"/);
   assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 Poring/);
   assert.match(body, /Today's present:<\/strong> <span class="up">taken<\/span>/);
   assert.match(body, /2 of 5 on Suyin and in Kafra storage,\s+to trade with Santa/);
@@ -1481,7 +1482,7 @@ test("events_ShouldShowWhenTheEventStartsAndOnlyWhatLasts_WhenItIsNotRunning", a
   const body = await (await get("/events", await signIn())).text();
   assert.match(body, /<span class="pill muted">Starts Dec 1<\/span>/);
   assert.match(body, /Christmas album set:/);
-  assert.doesNotMatch(body, /Santa's quests<\/h2>|Today's present|<h2>Respawns/);
+  assert.doesNotMatch(body, /Santa's quests<\/h2>|Today's present|<h2>Respawns|% done/);
   assert.doesNotMatch(body, /aria-label="Character"/);
 });
 

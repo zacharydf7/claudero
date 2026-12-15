@@ -75,7 +75,7 @@ function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
     <div class="muted">${quest.description}</div></div>`;
 }
 
-const statusOf = (quest: ActQuest, view: QuestView) => questStatus(quest,
+export const statusOf = (quest: ActQuest, view: QuestView) => questStatus(quest,
   view.log.find((entry) => entry.questId === quest.id), view.carried, view.stored, view.numbers);
 
 export function questList(quests: ActQuest[], view: QuestView, database: Database) {

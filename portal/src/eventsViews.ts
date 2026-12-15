@@ -1,10 +1,10 @@
 import { html, raw } from "hono/html";
 import { heldAmount } from "./acts.ts";
-import { ACTS_STYLE, questList, RESPAWN_SCRIPT, respawnRow, type QuestView } from "./actsViews.ts";
+import { ACTS_STYLE, questList, RESPAWN_SCRIPT, respawnRow, statusOf, type QuestView } from "./actsViews.ts";
 import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import { albumHas, CALENDAR, eventState, type EventData, type EventsData } from "./events.ts";
-import { JOURNAL_STYLE } from "./journalViews.ts";
+import { JOURNAL_STYLE, meter, percent } from "./journalViews.ts";
 import { riftDate } from "./rifts.ts";
 import type { AccountCharacter, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
@@ -39,11 +39,30 @@ const gameDay = (now: number) => Number(new Date(now * 1000).toISOString().slice
 
 const have = (view: EventsView, itemId: number) => heldAmount(view.carried, view.stored, itemId);
 
+/** Whether the account's album holds a card. */
+const inAlbum = (data: EventsData, view: EventsView) => (card: number) =>
+  albumHas(view.accountNumbers.get("#AlbC") ?? [], data.cardRanges, card);
+
+const albumCards = (event: EventData) => [...event.album.regular, ...event.album.boss];
+
+/** Whether the account has killed a Christmas boss, which earns its Guild Hall trophy. */
+const trophyEarned = (view: EventsView, mob: number) => Boolean(view.kills.get(mob));
+
+/** How much of Christmas the character has finished: Santa's quests, the album set's cards and the trophies. */
+function christmasCompletion(event: EventData, data: EventsData, view: EventsView, name: string) {
+  const cards = albumCards(event);
+  const done = event.quests.filter((quest) => statusOf(quest, view).state === "done").length
+    + cards.filter(inAlbum(data, view)).length + XMAS_TROPHIES.filter((mob) => trophyEarned(view, mob)).length;
+  const total = event.quests.length + cards.length + XMAS_TROPHIES.length;
+  const label = `${percent(done, total)}% done`;
+  return html`<p><strong>${name}: ${label}</strong> <span class="muted">${done} of ${total} in all, counting Santa's
+    quests plus the account's album set cards and trophies</span></p>${meter(done, total, label)}`;
+}
+
 /** The Christmas album set, card by card, with the ones the account's album holds marked. */
 function albumLine(event: EventData, data: EventsData, view: EventsView, database: Database) {
-  const words = view.accountNumbers.get("#AlbC") ?? [];
-  const held = (card: number) => albumHas(words, data.cardRanges, card);
-  const cards = [...event.album.regular, ...event.album.boss];
+  const held = inAlbum(data, view);
+  const cards = albumCards(event);
   const regular = event.album.regular.filter(held).length;
   const boss = event.album.boss.filter(held).length;
   return html`<li><strong>Christmas album set:</strong> ${regular} of ${event.album.regular.length} cards, ${boss} of
@@ -58,8 +77,9 @@ function albumLine(event: EventData, data: EventsData, view: EventsView, databas
 function trophyLine(view: EventsView, database: Database) {
   return html`<li><strong>Guild Hall trophies:</strong> ${XMAS_TROPHIES.map((mob, i) => {
     const monster = database.monster.get(mob);
+    const earned = trophyEarned(view, mob);
     return html`${i ? ", " : ""}${monster ? monsterLink(monster) : `Monster ${mob}`}
-      <span class="${view.kills.get(mob) ? "up" : "muted"}">${view.kills.get(mob) ? "earned" : "not yet"}</span>`;
+      <span class="${earned ? "up" : "muted"}">${earned ? "earned" : "not yet"}</span>`;
   })}.</li>`;
 }
 
@@ -119,6 +139,8 @@ export function eventsPage(data: EventsData, database: Database, view: EventsVie
           view.characters.map((ch) => html`<a href="${eventsHref(ch.charId)}"${ch.charId === charId
             ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
           : html`<p class="muted">Make a character in the game to follow its quests here.</p>`}
+        ${state.running && view.character && event.key === "christmas"
+          ? christmasCompletion(event, data, view, view.character.name) : ""}
       </section>
       ${event.key === "christmas" ? christmas(event, data, view, database, state.running, now) : ""}`;
     })}`;

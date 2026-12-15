@@ -100,7 +100,8 @@ function inAct(monster: BestiaryMonster, database: Database, act: number) {
   return act ? acts.includes(act) : !acts.length;
 }
 
-const percent = (done: number, needed: number) => (needed ? Math.min(100, Math.floor(done * 100 / needed)) : 100);
+export const percent = (done: number, needed: number) =>
+  (needed ? Math.min(100, Math.floor(done * 100 / needed)) : 100);
 
 /** A progress bar, gold once `full`: by default, once `done` reaches `needed`. */
 export function meter(done: number, needed: number, label: string, full = done >= needed) {
