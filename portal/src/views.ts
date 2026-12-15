@@ -164,6 +164,14 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   h2 { font: 400 1.25rem/1.3 var(--serif); margin: 0 0 .5rem; color: var(--heading); }
   .card > h2:first-child { padding-bottom: .3rem; border-bottom: 2px solid color-mix(in srgb, var(--leaf) 35%,
     transparent); }
+  /* A gold crest (the wing ornament's path, a gem and the wing's mirror) before each section card's heading; a card
+     that's a link (a character's, say) is one of a set, and goes without. */
+  .card:not(a) > h2:first-child::before { content: ""; display: inline-block; width: 2.6em; height: 1em;
+    margin-right: .5rem; vertical-align: -.1em; background: var(--gold);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 22'%3E%3Cpath id='w' \
+d='M27 13C20 13 12 10 5 2c1 4 3 7 5 9-3 0-6-1-9-3 2 4 6 7 10 8-2 1-5 1-8 0 4 3 10 4 15 3 5-1 8-3 9-6Z'/%3E%3Cuse \
+href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/%3E%3C/svg%3E")
+    center / contain no-repeat; }
   h3 { font-size: .95rem; margin: .75rem 0 .35rem; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem;
     margin-bottom: 1rem; box-shadow: var(--shadow); }

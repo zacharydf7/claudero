@@ -1,9 +1,9 @@
 import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialIds, POOLS, poolShares, pullCost,
-  refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftChoices, type CraftingData,
-  type GearReview,
+  craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
+  pullCost, refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftChoices,
+  type CraftingData, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -93,8 +93,11 @@ function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[]
   const items = materialIds(data).filter((id) => total(id) > 0 || !data.catalysts.some(([catalyst]) => catalyst === id))
     .flatMap((id) => db.item.get(id) ?? []);
   return html`<div class="card"><h2>Material pouch</h2>
-    <ul class="pouch">${items.map((item) => html`<li>${itemIcon(item)}<span>${item.name}</span>
-      <strong>${count(total(item.id))}</strong></li>`)}</ul>
+    ${materialGroups(data).map(([title, ids]) => {
+      const shown = items.filter((item) => ids.includes(item.id));
+      return shown.length ? html`<h3>${title}</h3><ul class="pouch">${shown.map((item) => html`<li>${itemIcon(item)}
+        <span>${item.name}</span><strong>${count(total(item.id))}</strong></li>`)}</ul>` : "";
+    })}
     <details><summary>Where they are</summary>
     <p class="muted">Counts are as the game last saved them. Catalysts show once you have one.</p>
     <table class="data"><thead><tr><th></th><th>Material</th><th>You have</th><th>Where</th></tr></thead>

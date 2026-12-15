@@ -285,10 +285,14 @@ export function shardTrade(data: CraftingData, kind: "ShardBuy" | "ShardUp", sha
 export const POOLS = ["Melee weapons", "Ranged weapons", "Magic weapons", "Armor", "Accessories", "Fang Charms",
   "Ward Charms", "Heart Charms", "Stride Charms", "Whisper Charms", "Star Charms"];
 
-/** Every material the crafting hub counts: shards, Shard Dust, Essences, Tempering Stones, the Warding Seal and the
- * catalysts. */
-export const materialIds = ({ materials: { shards, dust, essences, stones, seal }, catalysts }: CraftingData) =>
-  [...shards, dust, ...essences, ...stones, seal, ...catalysts.map(([id]) => id)];
+/** The materials the crafting hub counts, in the material pouch's groups: shards with Shard Dust, Essences, Tempering
+ * Stones with the Warding Seal, and the catalysts. */
+export const materialGroups = ({ materials: { shards, dust, essences, stones, seal }, catalysts }: CraftingData):
+  [string, number[]][] => [["Shards", [...shards, dust]], ["Essences", essences], ["Refining", [...stones, seal]],
+  ["Catalysts", catalysts.map(([id]) => id)]];
+
+/** Every material the crafting hub counts. */
+export const materialIds = (data: CraftingData) => materialGroups(data).flatMap(([, ids]) => ids);
 
 /** A family's range at a tier when a monster drops it. */
 export const dropRange = (family: AffixFamily, tier: number): [number, number] =>

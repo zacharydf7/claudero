@@ -777,9 +777,12 @@ test("crafting_ShouldCountTheAccountsMaterialsAndHeldCatalystsOnly_WhenSignedIn"
   assert.match(body, /Poring Card<\/a><\/td>\s*<td><span class="muted">None<\/span><\/td>/);
   assert.doesNotMatch(body, /Knife<\/a>/);
   assert.doesNotMatch(body, /refine bonus/);
+  assert.match(body, /<h3>Shards<\/h3><ul class="pouch">(?:(?!<\/ul>)[^])*<span>Jellopy<\/span>/);
+  assert.doesNotMatch(body, /<h3>Catalysts<\/h3>/);
   store.carts.set(150000, [{ ...STACK, itemId: 1201 }]);
   body = await (await get("/crafting", cookie)).text();
   assert.match(body, /Knife<\/a><\/td>\s*<td>1<\/td>\s*<td>1 in Suyin's cart<\/td>/);
+  assert.match(body, /<h3>Catalysts<\/h3><ul class="pouch">[^]*?<span>Knife<\/span>[^]*?<\/ul>/);
 });
 
 test("crafting_ShouldAskToSignInForTheArsenal_WhenSignedOut", async () => {
