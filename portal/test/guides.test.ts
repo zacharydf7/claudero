@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadAdventures } from "../src/adventures.ts";
 import { LEGACY_LAST, legacyNeed, loadBonuses } from "../src/bonuses.ts";
+import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
@@ -25,7 +26,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
     ["getting-started", "loot", "crafting", "album", "legacy", "paragon", "guild-hall", "ventures", "waystones",
-      "christmas"]);
+      "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -94,6 +95,21 @@ test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
   milestones.forEach((milestone, i) => assert.ok(text.includes(`**Level ${i * 10 + 10}:** ${milestone}.`), milestone));
   assert.ok(text.includes(`from 110 to ${LEGACY_LAST} adds`));
   assert.ok(text.includes(`Levels past ${LEGACY_LAST} add nothing`));
+});
+
+test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
+  const db = loadDatabase();
+  const { acts, riftWeekly } = db;
+  const text = readFileSync(new URL("../src/guides/rifts.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  for (const { act, rifts } of acts) assert.ok(text.includes(`**Act ${act}:** ${rifts.length} maps,`), `Act ${act}`);
+  assert.ok(text.includes(`Each rift opens ${riftWeekly} of its maps at a time and moves on to the next ${riftWeekly} `
+    + "every Monday"));
+  const always = acts.filter(({ rifts }) => rifts.length <= riftWeekly);
+  assert.deepEqual(always.map(({ act, rifts }) => `Act ${act}'s rift has only ${rifts.length}`),
+    [...text.matchAll(/Act \d's rift has only \d+/g)].map(([match]) => match));
+  const mvpMaps = acts.flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
+    .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
+  assert.ok(text.includes(`${mvpMaps} rift maps have one`));
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
