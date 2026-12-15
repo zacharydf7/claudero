@@ -663,8 +663,11 @@ function	script	F_VenStars	{
 // "<hint>": the end of a Venture's entrance talk. It shows the recommended power, today's bonus roll and the best
 // time, then <menu>'s three options: go in, the Venture's stars (with <hint> toward its secret until it's found) and
 // leave. A character who could open Waystones at the Star Atlas (Paragon, and Act 5 beaten or the Atlas opened) also
-// gets an Empowered run, at a Waystone tier up to one past the account's best Waystone clear. A run already under way
-// or that someone is already in keeps the difficulty it was opened with.
+// gets an Empowered run, at a Waystone tier up to one past the account's best Waystone clear, or at the tier of a
+// Waystone from the bag, which the run uses up for its modifiers and corruption (F_WayStart, F_WayChest). A Waystone
+// with a catalyst won't do: a Venture's stages bring their own monsters. A run already under way, that someone is
+// already in or that was opened with a Waystone ('WayBag) keeps the difficulty it was opened with, and then the
+// Waystone stays in the bag.
 function	script	F_VenOffer	{
 	.@v = getarg(0);
 	.@best = getd("#Ven" + .@v + "Best");
@@ -686,23 +689,56 @@ function	script	F_VenOffer	{
 	if (@menu == 4) {
 		mes "[" + getarg(1) + "]";
 		mes "An Empowered run is as hard as a Waystone of the same tier, and it pays like one on top of the chest. " +
-			"Which tier?";
+			"Pick a tier, or hand me one of your Waystones: the run takes its tier, its modifiers and any " +
+			"corruption, and pays for them as a Waystone run does.";
 		.@empbest = getd("#Ven" + .@v + "Emp");
 		if (.@empbest)
 			mes "^777777(Your account's best Empowered clear here: Tier " + .@empbest + ".)^000000";
 		next;
-		.@tier = callfunc("F_WayTierMenu");
-		if (!.@tier)
+		if (select("Pick a tier:Hand over a Waystone from my bag:Never mind") == 3)
 			close;
+		if (@menu == 1) {
+			.@tier = callfunc("F_WayTierMenu");
+			if (!.@tier)
+				close;
+		} else {
+			.@entry = callfunc("F_WayPick", getarg(1));
+			mes "[" + getarg(1) + "]";
+			.@mods = callfunc("F_WayShow", .@entry, .@mod, .@val, .@extra);
+			if (.@extra[0]) {
+				mes "A catalyst's monsters have no place in there. Take that one to the Star Atlas.";
+				close;
+			}
+			.@sig$ = callfunc("F_WaySig", .@entry);
+			.@tier = callfunc("F_WayTier", @inventorylist_id[.@entry]);
+			next;
+			if (select("Use it:Not now") == 2)
+				close;
+			// Checked before the run opens, since a missing Waystone ends the talk.
+			.@idx = @inventorylist_idx[callfunc("F_WayStill", .@sig$, getarg(1))];
+		}
 	}
-	// Whoever opens the run sets its difficulty. Once someone is inside, or it has begun, it keeps it.
+	// Whoever opens the run sets its difficulty. Once someone is inside, it has begun or a Waystone paid for it, it
+	// keeps it.
 	.@old = instance_id(getcharid(1) ? IM_PARTY : IM_CHAR);
 	.@id = callfunc("F_DeepOpen", getarg(5), getarg(6), getarg(1));
-	if (.@id != .@old || (!getinstancevar('State, .@id) && !getmapusers(instance_mapname(getarg(5), .@id))))
+	if (.@id != .@old || (!getinstancevar('State, .@id) && !getmapusers(instance_mapname(getarg(5), .@id)) &&
+		!getinstancevar('WayBag, .@id))) {
+		if (.@sig$ != "") {
+			delitemidx .@idx, 1;
+			setinstancevar 'WayBag, 1, .@id;
+		}
 		setinstancevar 'WayTier, .@tier, .@id;
-	else if (getinstancevar('WayTier, .@id) != .@tier) {
+		setinstancevar 'WayCorrupt, .@extra[1], .@id;
+		setinstancevar 'WayMods, .@mods, .@id;
+		for (.@k = 0; .@k < .@mods; .@k++) {
+			setinstancevar 'WayMod[.@k], .@mod[.@k], .@id;
+			setinstancevar 'WayModVal[.@k], .@val[.@k], .@id;
+		}
+	} else if (getinstancevar('WayTier, .@id) != .@tier || .@sig$ != "") {
 		mes "[" + getarg(1) + "]";
-		mes "Your run in there is already open, so you'll go in at the difficulty it was opened with.";
+		mes "Your run in there is already open, so you'll go in at the difficulty it was opened with" +
+			(.@sig$ != "" ? ", and your Waystone stays with you." : ".");
 		next;
 	}
 	if (instance_enter(getarg(6), -1, -1, getcharid(0), .@id) != IE_OK) {

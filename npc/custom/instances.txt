@@ -71,10 +71,19 @@ function	script	F_DeepOpen	{
 			close;
 		}
 		.@state = getinstancevar('State, .@id);
-		if (.@other$ != .@map$ && getinstancevar('WayTier, .@id) && !getinstancevar('Venture, .@id) && !.@state) {
-			mes "[" + getarg(2) + "]";
-			mes "You or your party have a Waystone open at the Star Atlas. Go in from there, or close it there first.";
-			close;
+		// A Waystone run that hasn't started is kept: the Atlas's own, or a Venture opened with one ('WayBag).
+		if (.@other$ != .@map$ && getinstancevar('WayTier, .@id) && !.@state) {
+			if (!getinstancevar('Venture, .@id)) {
+				mes "[" + getarg(2) + "]";
+				mes "You or your party have a Waystone open at the Star Atlas. Go in from there, or close it there " +
+					"first.";
+				close;
+			}
+			if (getinstancevar('WayBag, .@id)) {
+				mes "[" + getarg(2) + "]";
+				mes "You or your party opened a Venture with a Waystone. Go in from its entrance and finish it first.";
+				close;
+			}
 		}
 		// 1 and 4 (between a Venture's stages) are runs in progress, 2 and 3 runs won or given up.
 		if (.@other$ != .@map$ && (.@state == 1 || .@state == 4)) {

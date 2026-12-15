@@ -614,6 +614,84 @@ function	script	F_WayKill	{
 	return;
 }
 
+// callfunc("F_WayTier", <item>): the tier of a Waystone item, or 0 for any other item.
+function	script	F_WayTier	{
+	for (.@t = 1; .@t <= 5; .@t++)
+		if ($@WayItem[.@t] == getarg(0))
+			return .@t;
+	return 0;
+}
+
+// callfunc("F_WayPick", "<speaker>"): the attached player's pick of the Waystones in their bag, as its entry in the
+// getinventorylist it runs, in a dialog headed by <speaker>. The Star Atlas and the Ventures' entrances use it.
+function	script	F_WayPick	{
+	getinventorylist;
+	.@n = 0;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@t = callfunc("F_WayTier", @inventorylist_id[.@i]);
+		if (!.@t)
+			continue;
+		.@pick[.@n] = .@i;
+		.@n++;
+		.@k = callfunc("F_WayRead", .@i, .@mod, .@val, .@extra);
+		.@menu$ += "Tier " + .@t + ": " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" + .@k +
+			" modifier" + (.@k == 1 ? "" : "s") + (.@extra[0] ? ", a catalyst" : "") +
+			(.@extra[1] ? ", corrupted" : "") + "):";
+	}
+	mes "[" + getarg(0) + "]";
+	if (!.@n) {
+		mes "You aren't carrying any Waystones. Elites and bosses on Act 5's maps and in Act 4's and Act 5's " +
+			"Memory Rifts drop them, and a Waystone run usually gives one back.";
+		close;
+	}
+	.@c = select(.@menu$ + "Never mind") - 1;
+	if (.@c == .@n)
+		close;
+	return .@pick[.@c];
+}
+
+// callfunc("F_WayShow", <entry>, <modifiers>, <values>, <state>): tells the Waystone at the entry in the last
+// getinventorylist: its tier, map, modifiers, catalyst and corruption. It reads it into the arrays as F_WayRead does,
+// and returns how many modifiers it has.
+function	script	F_WayShow	{
+	.@e = getarg(0);
+	.@k = callfunc("F_WayRead", .@e, getarg(1), getarg(2), getarg(3));
+	.@cat = getelementofarray(getarg(3), 0);
+	mes "Tier " + callfunc("F_WayTier", @inventorylist_id[.@e]) + ", " +
+		$@WayName$[@inventorylist_option_id1[.@e] - $@WayMapOpt + 1] +
+		(getelementofarray(getarg(3), 1) ? ", ^990099corrupted^000000" : "") + ".";
+	for (.@i = 0; .@i < .@k; .@i++)
+		mes "^CC3333" + callfunc("F_WayModText", getelementofarray(getarg(1), .@i), getelementofarray(getarg(2), .@i)) +
+			"^000000";
+	if (.@cat)
+		mes "^0000FF" + callfunc("F_WayCatText", .@cat) + "^000000";
+	mes "^777777(" + callfunc("F_WayRec", callfunc("F_WayTier", @inventorylist_id[.@e]), getarg(1), getarg(2), .@k) +
+		")^000000";
+	return .@k;
+}
+
+// callfunc("F_WaySig", <entry>): the item at the entry in the last getinventorylist, with its place in the bag and its
+// options, as a string, so F_WayStill can find it again.
+function	script	F_WaySig	{
+	.@s$ = @inventorylist_idx[getarg(0)] + ":" + @inventorylist_id[getarg(0)];
+	for (.@o = 1; .@o <= 5; .@o++)
+		.@s$ += ":" + getd("@inventorylist_option_id" + .@o + "[" + getarg(0) + "]") + "=" +
+			getd("@inventorylist_option_value" + .@o + "[" + getarg(0) + "]");
+	return .@s$;
+}
+
+// callfunc("F_WayStill", "<signature>", "<speaker>"): the entry, in a new getinventorylist, of the Waystone F_WaySig
+// described, which must still be in the bag as it was. If it isn't, <speaker> says so and the dialog ends.
+function	script	F_WayStill	{
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++)
+		if (callfunc("F_WaySig", .@i) == getarg(0))
+			return .@i;
+	mes "[" + getarg(1) + "]";
+	mes "That Waystone isn't in your bag anymore.";
+	close;
+}
+
 // F_WayAtlas: the Star Atlas's Waystone menu. It opens a Waystone from the bag, a plain Tier 1 for free, or sells a
 // plain Waystone, and sends the player (with their party) in. It also works a Waystone from the bag (S_Work). A run
 // already open can be gone back into, or closed while nobody is inside and it hasn't begun.
@@ -678,10 +756,10 @@ function	script	F_WayAtlas	{
 	switch (select("Use a Waystone from my bag:Work a Waystone from my bag:Open a plain Tier 1 Waystone (free):" +
 		"Buy a Waystone:" + callsub(S_Toggle) + ":Never mind")) {
 	case 1:
-		.@entry = callsub(S_Pick);
-		.@mods = callsub(S_Show, .@entry, .@mod, .@val, .@extra);
-		.@sig$ = callsub(S_Sig, .@entry);
-		.@tier = callsub(S_Tier, @inventorylist_id[.@entry]);
+		.@entry = callfunc("F_WayPick", "Star Atlas");
+		.@mods = callfunc("F_WayShow", .@entry, .@mod, .@val, .@extra);
+		.@sig$ = callfunc("F_WaySig", .@entry);
+		.@tier = callfunc("F_WayTier", @inventorylist_id[.@entry]);
 		.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
 		next;
 		// A Tier 5 Waystone can also call the Nightmare guardian, once the account has cleared Tier 5.
@@ -690,7 +768,7 @@ function	script	F_WayAtlas	{
 		if (.@c == 3)
 			close;
 		.@guardian = .@c == 2;
-		.@idx = @inventorylist_idx[callsub(S_Still, .@sig$)];
+		.@idx = @inventorylist_idx[callfunc("F_WayStill", .@sig$, "Star Atlas")];
 		break;
 	case 2:
 		callsub S_Work;
@@ -753,71 +831,6 @@ function	script	F_WayAtlas	{
 	callsub S_Enter, .@way, .@id;
 	end;
 
-// S_Pick: the player's pick of the Waystones in their bag, as its entry in the getinventorylist it runs.
-S_Pick:
-	getinventorylist;
-	.@n = 0;
-	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		.@t = callsub(S_Tier, @inventorylist_id[.@i]);
-		if (!.@t)
-			continue;
-		.@pick[.@n] = .@i;
-		.@n++;
-		.@k = callfunc("F_WayRead", .@i, .@mod, .@val, .@extra);
-		.@menu$ += "Tier " + .@t + ": " + $@WayName$[@inventorylist_option_id1[.@i] - $@WayMapOpt + 1] + " (" + .@k +
-			" modifier" + (.@k == 1 ? "" : "s") + (.@extra[0] ? ", a catalyst" : "") +
-			(.@extra[1] ? ", corrupted" : "") + "):";
-	}
-	mes "[Star Atlas]";
-	if (!.@n) {
-		mes "You aren't carrying any Waystones. Elites and bosses on Act 5's maps and in Act 4's and Act 5's " +
-			"Memory Rifts drop them, and a Waystone run usually gives one back.";
-		close;
-	}
-	.@c = select(.@menu$ + "Never mind") - 1;
-	if (.@c == .@n)
-		close;
-	return .@pick[.@c];
-
-// S_Show <entry>, <modifiers>, <values>, <state>: tells the Waystone at the entry in the last getinventorylist: its
-// tier, map, modifiers, catalyst and corruption. It reads it into the arrays as F_WayRead does, and returns how many
-// modifiers it has.
-S_Show:
-	.@e = getarg(0);
-	.@k = callfunc("F_WayRead", .@e, getarg(1), getarg(2), getarg(3));
-	.@cat = getelementofarray(getarg(3), 0);
-	mes "Tier " + callsub(S_Tier, @inventorylist_id[.@e]) + ", " +
-		$@WayName$[@inventorylist_option_id1[.@e] - $@WayMapOpt + 1] +
-		(getelementofarray(getarg(3), 1) ? ", ^990099corrupted^000000" : "") + ".";
-	for (.@i = 0; .@i < .@k; .@i++)
-		mes "^CC3333" + callfunc("F_WayModText", getelementofarray(getarg(1), .@i), getelementofarray(getarg(2), .@i)) +
-			"^000000";
-	if (.@cat)
-		mes "^0000FF" + callfunc("F_WayCatText", .@cat) + "^000000";
-	mes "^777777(" + callfunc("F_WayRec", callsub(S_Tier, @inventorylist_id[.@e]), getarg(1), getarg(2), .@k) +
-		")^000000";
-	return .@k;
-
-// S_Sig <entry>: the item at the entry in the last getinventorylist, with its place in the bag and its options, as a
-// string, so S_Still can find it again.
-S_Sig:
-	.@s$ = @inventorylist_idx[getarg(0)] + ":" + @inventorylist_id[getarg(0)];
-	for (.@o = 1; .@o <= 5; .@o++)
-		.@s$ += ":" + getd("@inventorylist_option_id" + .@o + "[" + getarg(0) + "]") + "=" +
-			getd("@inventorylist_option_value" + .@o + "[" + getarg(0) + "]");
-	return .@s$;
-
-// S_Still <signature>: the entry, in a new getinventorylist, of the Waystone S_Sig described, which must still be in
-// the bag as it was.
-S_Still:
-	getinventorylist;
-	for (.@i = 0; .@i < @inventorylist_count; .@i++)
-		if (callsub(S_Sig, .@i) == getarg(0))
-			return .@i;
-	mes "[Star Atlas]";
-	mes "That Waystone isn't in your bag anymore.";
-	close;
-
 // S_Work: works a Waystone from the bag, as the Artisan works gear (crafting.txt). Awakening Shards (two for each
 // tier), a Growth Shard and an Ascension Shard add its first, its second, and its third or fourth modifier; a Turmoil
 // Shard rerolls its modifiers and a Radiant Shard their values. A catalyst takes a slot of its own, or replaces the
@@ -826,10 +839,10 @@ S_Still:
 // (35%, adding modifiers if it has fewer and there's room; also when the tier can't change), or nothing more. Shards
 // and catalysts come from the bag or Kafra storage (F_Have, F_Take).
 S_Work:
-	.@entry = callsub(S_Pick);
-	.@mods = callsub(S_Show, .@entry, .@mod, .@val, .@extra);
-	.@sig$ = callsub(S_Sig, .@entry);
-	.@tier = callsub(S_Tier, @inventorylist_id[.@entry]);
+	.@entry = callfunc("F_WayPick", "Star Atlas");
+	.@mods = callfunc("F_WayShow", .@entry, .@mod, .@val, .@extra);
+	.@sig$ = callfunc("F_WaySig", .@entry);
+	.@tier = callfunc("F_WayTier", @inventorylist_id[.@entry]);
 	.@way = @inventorylist_option_id1[.@entry] - $@WayMapOpt + 1;
 	.@cat = .@extra[0];
 	if (.@extra[1]) {
@@ -926,7 +939,7 @@ S_Work:
 			close;
 		mes "[Star Atlas]";
 	}
-	.@idx = @inventorylist_idx[callsub(S_Still, .@sig$)];
+	.@idx = @inventorylist_idx[callfunc("F_WayStill", .@sig$, "Star Atlas")];
 	F_Take(.@take, .@c == 6 ? 1 : .@cost[.@c]);
 	switch (.@c) {
 	case 0:
@@ -1043,13 +1056,6 @@ S_Save:
 		mes "Waystone chests will use your Fortune charges again, one per chest while they last: twice the finds, " +
 			"and a cache you choose.";
 	close;
-
-// S_Tier <item>: the tier of a Waystone item, or 0 for any other item.
-S_Tier:
-	for (.@t = 1; .@t <= 5; .@t++)
-		if ($@WayItem[.@t] == getarg(0))
-			return .@t;
-	return 0;
 
 // S_Map: the player's pick of the Waystone maps, from 1.
 S_Map:

@@ -443,8 +443,9 @@ keep no best time. The Feast's twist: each kinglet carries an element and hurrie
 the collapse meter rises by half again, and the Pit Foreman fights beside the Tyrant. An Empowered boss sometimes leaves
 its Venture's chase unique beside the chest, 1% of the time at Tier 1 and up to 3% at Tier 5: the Poring King's Crown
 (feasting on kills for stacking ATK and MATK) and the Mine Tyrant's Pick (ignores a quarter of DEF, Hammer Fall on
-attacks and a cave-in on kills). Still to come: the Hell and Inferno bands, with the chase uniques at their best rate
-there, and Waystone modifiers at the entrance.
+attacks and a cave-in on kills). An act Venture's entrance NPC also takes a Waystone from the bag in place of a tier:
+the run takes its tier, modifiers and corruption, and pays for them as a Waystone run does (catalysts stay at the Star
+Atlas). Still to come: the Hell and Inferno bands, with the chase uniques at their best rate there.
 
 **Done when** a new character meets the Feast in Act 1, a 99 can run both Empowered for Paragon XP and stars, and
 adding the next Venture is mostly data.

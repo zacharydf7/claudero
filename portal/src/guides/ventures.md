@@ -43,6 +43,10 @@ At Paragon, once you can open Waystones, you can also run an act's Venture Empow
 one past your account's best Waystone clear. Its monsters are raised to that tier, its chest is Act 5's with a
 Waystone's extras, and each Venture adds a twist of its own. The endgame Ventures are always run at a tier.
 
+Instead of picking a tier, you can give the NPC at an act Venture's entrance a Waystone from your bag. The run takes
+the Waystone's tier, modifiers and corruption, uses it up, and pays for them as a [Waystone run](/guide/waystones)
+does. A Waystone with a catalyst won't do, since a Venture brings its own monsters.
+
 An Empowered run's boss sometimes leaves the Venture's chase unique, which drops nowhere else: 1% of the time at Tier 1,
 up to 3% at Tier 5. Your account's first full Empowered clear of an act's Venture gives another of its uniques.
 
