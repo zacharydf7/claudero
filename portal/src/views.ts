@@ -510,7 +510,8 @@ export function welcomePage(serverName: string, servers: ServerState[], onlineCo
       "hunt")}
     ${tile("/adventures", "Adventures", "The Ventures: where to start each one, its uniques and its five stars.",
       "adventures")}
-    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
+    ${tile("/database", "Database",
+      "Every item you can get and monster you can meet: stats, drop chances and where each monster spawns.",
       "database")}
   </div></div>`;
 }
@@ -533,7 +534,8 @@ export function homePage(serverName: string, userid: string, servers: ServerStat
     ${tile("/hunt", "Hunt planner", "Where every unique, set piece and card drops.", "hunt")}
     ${tile("/adventures", "Adventures", "The Ventures with your account's stars and best times.", "adventures")}
     ${tile("/records", "Ranking", "The highest Paragon levels and best Waystone clears.", "ranking")}
-    ${tile("/database", "Database", "Every item and monster: stats, drop chances and where each monster spawns.",
+    ${tile("/database", "Database",
+      "Every item you can get and monster you can meet: stats, drop chances and where each monster spawns.",
       "database")}
   </div>
   <div class="card">

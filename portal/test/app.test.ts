@@ -14,6 +14,7 @@ import type { ItemUses } from "../src/items.ts";
 import { loadHall, type HallData } from "../src/hall.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
+import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import type { OwnParagonCharacter } from "../src/store.ts";
 import { updatesReader } from "../src/updates.ts";
@@ -88,6 +89,10 @@ const EVENTS: EventsData = { events: [{ key: "christmas",
     area: "Lutie Snowfield", targets: [{ count: 30, mob: 1002 }] }],
   respawns: [{ map: "xm_fild01", place: "Lutie Snowfield", mob: 1002, amount: 3, minutes: [5, 5] }],
   album: { regular: [4001], boss: [909] } }], cardRanges: [[4001, 4999]] };
+
+// Nothing gives the Knife or spawns the Poring, and the Lunatic and the Poring Card come only with Christmas.
+const OBTAINABLE = new Obtainable({ hidden: { monsters: [1002], items: [1201] },
+  events: { christmas: { monsters: [1063], items: [4001] } } });
 // Mid-December and early March 2027, in Unix seconds.
 const DECEMBER = Date.UTC(2026, 11, 15, 12) / 1000;
 const MARCH = Date.UTC(2027, 2, 1) / 1000;
@@ -167,6 +172,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     hall: HALL,
     acts: ACTS,
     events: EVENTS,
+    obtainable: OBTAINABLE,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -597,6 +603,41 @@ test("database_ShouldSearchMonsters_WhenGivenMonstersKind", async () => {
   const body = await (await get("/database?kind=monsters&q=lun")).text();
   assert.match(body, /<a href="\/database\/monsters\/1063">Lunatic<\/a>/);
   assert.doesNotMatch(body, /\/database\/monsters\/1002/);
+});
+
+test("database_ShouldLeaveOutWhatPlayersCantGet_WhenSearching", async () => {
+  const { get } = setup();
+  const body = await (await get("/database?q=knife")).text();
+  assert.match(body, /No items have &quot;knife&quot; in their names\./);
+  assert.doesNotMatch(body, /\/database\/items\/1201/);
+  assert.doesNotMatch(await (await get("/database?kind=monsters&q=poring")).text(), /\/database\/monsters\/1002"/);
+});
+
+test("databaseItem_ShouldSaySearchLeavesItOut_WhenNothingGivesIt", async () => {
+  const { get } = setup();
+  const response = await get("/database/items/1201");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Nothing in the game gives this item, so search leaves it out\./);
+  assert.doesNotMatch(await (await get("/database/items/909")).text(), /search leaves it out/);
+});
+
+test("database_ShouldSayWhetherAnEntrysEventIsRunning_WhenItBelongsToAnEvent", async () => {
+  const december = setup(undefined, PARAGON, () => DECEMBER);
+  assert.match(await (await december.get("/database/monsters/1063")).text(),
+    /Lunatic <span class="pill up">Christmas event running<\/span><\/h1>/);
+  assert.match(await (await december.get("/database?kind=monsters&q=lun")).text(),
+    /Lunatic<\/a> <span class="pill up">Christmas event running<\/span>/);
+  const march = setup(undefined, PARAGON, () => MARCH);
+  assert.match(await (await march.get("/database/items/4001")).text(),
+    /Poring Card <span class="pill muted">Christmas event over<\/span><\/h1>/);
+  assert.doesNotMatch(await (await march.get("/database/monsters/1002")).text(), /event over/);
+});
+
+test("databaseMonster_ShouldSaySearchLeavesItOut_WhenNothingSpawnsIt", async () => {
+  const { get } = setup();
+  assert.match(await (await get("/database/monsters/1002")).text(),
+    /This monster doesn&#39;t appear anywhere in the game, so search leaves it out\./);
+  assert.doesNotMatch(await (await get("/database/monsters/1063")).text(), /search leaves it out/);
 });
 
 test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async () => {

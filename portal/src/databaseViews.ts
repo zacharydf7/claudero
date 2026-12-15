@@ -3,6 +3,7 @@ import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
 import { alsoFound, DROPS_COUNTED_FROM, type DropRow, type MonsterYou } from "./drops.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
+import { SHOWN, type ObtainableKind, type Seen } from "./obtainable.ts";
 import type { ItemHolding } from "./store.ts";
 import { riftDate, riftState, type RiftState } from "./rifts.ts";
 import { count, huntPlace, time } from "./views.ts";
@@ -66,6 +67,16 @@ export const itemLink = (item: DbItem) => html`<a href="/database/items/${item.i
 export const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
 const mapLink = (place: DbMap) => html`<a href="/database/maps/${place.map}">${huntPlace(place)}</a>`;
 
+// An event's own monster's or item's pill: whether the event is running.
+function eventPill(seen: Seen) {
+  return seen.event ? html` <span class="pill ${seen.event.running ? "up" : "muted"}">${seen.event.name} event ${
+    seen.event.running ? "running" : "over"}</span>` : "";
+}
+
+// The note on a page search leaves out, since players can't come across what it shows.
+const hiddenNote = (seen: Seen, why: string) =>
+  seen.hidden ? html`<p class="muted">${why}, so search leaves it out.</p>` : "";
+
 // A Memory Rift map's pill: whether its act's rift opens onto it this week, or from when.
 function riftPill(db: Database, map: string) {
   const state = riftState(db, map);
@@ -109,7 +120,7 @@ export function facts(rows: [string, unknown][]) {
 
 /** The search page: a box, the kinds to search and what matched. */
 export function databasePage(db: Database, kind: DatabaseKind, search: string, found: { items?: DbItem[];
-  monsters?: DbMonster[]; maps?: DbMap[] }) {
+  monsters?: DbMonster[]; maps?: DbMap[] }, seen: (kind: ObtainableKind, id: number) => Seen) {
   const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
   return html`<div class="card">
@@ -129,17 +140,19 @@ export function databasePage(db: Database, kind: DatabaseKind, search: string, f
           ? `${count(matches)} ${label} match. Showing the first ${DATABASE_RESULTS}: type more of the name to narrow it
             down.`
           : `${count(matches)} ${matches === 1 ? label.replace(/s$/, "") + " matches" : label + " match"}.`}</p>`
-      : html`<p class="muted">Every item and monster on the server, and every map with monsters: stats, the client's
-          descriptions, this server's drop chances and where each monster spawns.</p>`}
+      : html`<p class="muted">Every item players can get, every monster they can meet and every map with monsters:
+          stats, the client's descriptions, this server's drop chances and where each monster spawns.</p>`}
   </div>
   ${found.items?.length ? html`<div class="card"><table class="data">
       <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th></tr></thead>
       <tbody>${found.items.slice(0, DATABASE_RESULTS).map((item) => html`<tr><td class="pic">${itemIcon(item)}</td>
-        <td>${itemLink(item)}</td><td>${itemType(item)}</td><td>${item.id}</td></tr>`)}</tbody></table></div>` : ""}
+        <td>${itemLink(item)}${eventPill(seen("items", item.id))}</td><td>${itemType(item)}</td><td>${item.id}</td>
+        </tr>`)}</tbody></table></div>` : ""}
   ${found.monsters?.length ? html`<div class="card"><table class="data">
       <thead><tr><th></th><th>Name</th><th>Level</th><th>Element</th><th>Race</th><th>Size</th><th></th></tr></thead>
       <tbody>${found.monsters.slice(0, DATABASE_RESULTS).map((monster) => html`<tr>
-        <td class="pic">${monsterPicture(monster, "small")}</td><td>${monsterLink(monster)}</td>
+        <td class="pic">${monsterPicture(monster, "small")}</td>
+        <td>${monsterLink(monster)}${eventPill(seen("monsters", monster.id))}</td>
         <td>${monster.level}</td>
         <td>${element(monster)}</td><td>${race(monster.race)}</td><td>${monster.size}</td>
         <td>${KINDS[monster.kind]}</td></tr>`)}</tbody></table></div>` : ""}
@@ -220,7 +233,7 @@ function obtainedFrom(db: Database, rows: ItemRow[]) {
  * links there; `holdings` says where the signed-in account keeps it, and is null for a visitor.
  */
 export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boolean,
-  holdings: ItemHolding[] | null) {
+  holdings: ItemHolding[] | null, seen: Seen = SHOWN) {
   const drops: [number, number, string | null][] = [
     ...(item.drops ?? []).map(([id, chance]): [number, number, null] => [id, chance, null]), ...item.questDrops ?? []];
   const droppers = drops.flatMap(([id, chance, quest]) => {
@@ -232,8 +245,9 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boo
     <div class="db-head">
       ${item.picture ? html`<img class="db-picture" src="/img/picture/${item.picture}.webp" alt="">` : itemIcon(item)}
       <div>
-        <h1>${item.name}${item.slots ? ` [${item.slots}]` : ""}</h1>
+        <h1>${item.name}${item.slots ? ` [${item.slots}]` : ""}${eventPill(seen)}</h1>
         <p class="muted">${itemType(item)} · ID ${item.id}</p>
+        ${hiddenNote(seen, "Nothing in the game gives this item")}
         ${facts([[item.type === "Card" ? "Goes into" : "Equips on", item.locations
           ? [...new Set(item.locations.map((l) => LOCATIONS[l] ?? l))].join(", ") : undefined],
           ["Attack", item.attack], ["Defense", item.defense], ["Weapon level", item.weaponLevel],
@@ -345,7 +359,7 @@ function alsoFoundCard(db: Database, you: MonsterYou) {
 }
 
 /** A monster's page. Signed in, it also shows the account's kills, a character's chances and the account's drops. */
-export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | null = null) {
+export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | null = null, seen: Seen = SHOWN) {
   const drops = monster.drops.flatMap(([id, chance, prize], i) => {
     const item = db.item.get(id);
     return item ? [{ item, chance, prize: prize === 1, row: you?.rows[i] }] : [];
@@ -359,9 +373,10 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
     <div class="db-head">
       ${monsterPicture(monster, "large")}
       <div>
-        <h1>${monster.name}</h1>
+        <h1>${monster.name}${eventPill(seen)}</h1>
         <p class="muted">Level ${monster.level} · ${element(monster)} · ${race(monster.race)} · ${monster.size}${
           monster.kind === "normal" ? "" : ` · ${KINDS[monster.kind]}`} · ID ${monster.id}</p>
+        ${hiddenNote(seen, "This monster doesn't appear anywhere in the game")}
         ${facts([["HP", count(monster.hp)], ["SP", count(monster.sp)], ["Base experience", count(monster.exp)],
           ["Job experience", count(monster.jobExp)], ["Attack", `${count(monster.attack[0])} to ${
             count(monster.attack[1])}`], ["Defense", monster.defense], ["Magic defense", monster.magicDefense],

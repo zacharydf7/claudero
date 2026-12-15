@@ -13,6 +13,7 @@ import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database, type DbMonster } from "./database.ts";
 import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
+import type { Obtainable } from "./obtainable.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
@@ -62,6 +63,8 @@ export interface AppOptions {
   acts: ActsData;
   /** The calendar events' quests, slow spawns and album sets, from events.json. */
   events: EventsData;
+  /** The monsters and items players can't come across, and the events' own, from obtainable.json. */
+  obtainable: Obtainable;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -97,7 +100,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    guides, serverName, secret,
+    obtainable, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -187,10 +190,13 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/database", (c) => {
     const search = (c.req.query("q") ?? "").trim();
     const kind = DATABASE_KINDS.find((k) => k.kind === c.req.query("kind"))?.kind ?? "items";
-    const found = kind === "items" ? { items: searchByName(database.items, search) }
-      : kind === "monsters" ? { monsters: searchByName(database.monsters, search) }
+    const found = kind === "items"
+      ? { items: searchByName(database.items.filter((i) => !obtainable.isHidden("items", i.id)), search) }
+      : kind === "monsters"
+      ? { monsters: searchByName(database.monsters.filter((m) => !obtainable.isHidden("monsters", m.id)), search) }
       : { maps: searchByName(database.maps, search) };
-    return page(c, "Database", databasePage(database, kind, search, found));
+    return page(c, "Database", databasePage(database, kind, search, found,
+      (seenKind, id) => obtainable.seen(seenKind, id, now())));
   });
 
   // Signed in, an item's page also says where the account keeps any of it.
@@ -200,7 +206,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const account = c.get("account");
     const holdings = account ? await store.itemHoldings(account.accountId, item.id) : null;
     const hunted = hunt.items.some((entry) => entry.id === item.id);
-    return page(c, item.name, itemPage(database, itemUses, item, hunted, holdings));
+    return page(c, item.name, itemPage(database, itemUses, item, hunted, holdings,
+      obtainable.seen("items", item.id, now())));
   });
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
@@ -231,7 +238,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!monster) return page(c, "Not found", messagePage("Not found", "There's no monster with that ID."), 404);
     const account = c.get("account");
     return page(c, monster.name, monsterPage(database, monster,
-      account ? await accountMonster(c, account.accountId, monster) : null));
+      account ? await accountMonster(c, account.accountId, monster) : null,
+      obtainable.seen("monsters", monster.id, now())));
   });
 
   app.get("/database/maps/:map", (c) => {
