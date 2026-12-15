@@ -9,6 +9,121 @@
 //= move to a better piece instead of staying locked in the first one.
 //============================================================
 
+// F_FuseMatch <entry>: the Card Fuser's recipe (an index into its .Words) that inventory entry <entry> (from the
+// attached player's getinventorylist) matches, or -1: an unworn weapon or piece of armor with no bonuses or set power,
+// of the recipe's family, with the recipe's cards in order from its first slot and the rest empty.
+function	script	F_FuseMatch	{
+	.@e = getarg(0);
+	.@id = @inventorylist_id[.@e];
+	.@type = getiteminfo(.@id, ITEMINFO_TYPE);
+	.@base = originalitem(.@id);
+	if (@inventorylist_equip[.@e] || (.@type != IT_WEAPON && .@type != IT_ARMOR) || callfunc("F_FixedPower", .@base)
+		|| @inventorylist_option_id1[.@e] || @inventorylist_option_id5[.@e] || @inventorylist_card4[.@e])
+		return -1;
+	.@armor = .@type == IT_ARMOR;
+	// A weapon's family is its type, as a bit; an armor piece's is where it's worn.
+	.@family = .@armor ? getiteminfo(.@id, ITEMINFO_LOCATIONS) : 1 << getiteminfo(.@id, ITEMINFO_SUBTYPE);
+	.@npc$ = "Card Fuser#camp";
+	.@n = getarraysize(getvariableofnpc(.Words, .@npc$));
+	copyarray .@armors, getvariableofnpc(.Armor, .@npc$), .@n;
+	copyarray .@types, getvariableofnpc(.Types, .@npc$), .@n;
+	copyarray .@card1, getvariableofnpc(.Card1, .@npc$), .@n;
+	copyarray .@card2, getvariableofnpc(.Card2, .@npc$), .@n;
+	copyarray .@card3, getvariableofnpc(.Card3, .@npc$), .@n;
+	for (.@w = 0; .@w < .@n; .@w++) {
+		if (.@armors[.@w] == .@armor && (.@types[.@w] & .@family) && @inventorylist_card1[.@e] == .@card1[.@w]
+			&& @inventorylist_card2[.@e] == .@card2[.@w] && @inventorylist_card3[.@e] == .@card3[.@w])
+			return .@w;
+	}
+	return -1;
+}
+
+// F_WebFuse "<item>,<card 1>,<card 2>,<card 3>,<refine>": fuses an <item> at +<refine> in the attached player's bag,
+// with those cards in its first three slots, into the recipe's fused item, as the Card Fuser does. Carried items alike
+// in all of these fuse alike, so the first that matches a recipe is used. For the portal (webrequests.txt).
+function	script	F_WebFuse	{
+	explode(.@arg$, getarg(0), ",");
+	.@id = atoi(.@arg$[0]);
+	.@refine = atoi(.@arg$[4]);
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_id[.@i] != .@id || @inventorylist_refine[.@i] != .@refine
+			|| @inventorylist_card1[.@i] != atoi(.@arg$[1]) || @inventorylist_card2[.@i] != atoi(.@arg$[2])
+			|| @inventorylist_card3[.@i] != atoi(.@arg$[3]))
+			continue;
+		.@w = callfunc("F_FuseMatch", .@i);
+		if (.@w < 0)
+			continue;
+		.@word = getelementofarray(getvariableofnpc(.Words, "Card Fuser#camp"), .@w);
+		delitemidx @inventorylist_idx[.@i];
+		getitem2 .@word, 1, 1, .@refine, 0, 0, 0, 0, 0;
+		announce strcharinfo(0) + " fused " + getitemname(.@word) + "!", bc_all, 0xD07A20;
+		@web_ok = 1;
+		return getitemname(.@word) + " is in your bag, fused from your " + getitemname(.@id) + ".";
+	}
+	return "No " + getitemname(.@id) + " in your bag matches a recipe with those cards, so nothing was fused.";
+}
+
+// F_WebPullCards "<slots>,<item>,<unique ID>,<safe>,<price>": pulls the cards out of the attached player's worn <item>
+// in <slots> (the inventory's equip bits), as the Card Fuser does: a safe pull when <safe> is 1, else a quick one,
+// which can crumble the cards or destroy the item. For the portal (webrequests.txt), which sends the gear and the
+// <price> as the player saw them, so anything changed since is refused: a gained level or another card changes the
+// price.
+function	script	F_WebPullCards	{
+	explode(.@arg$, getarg(0), ",");
+	.@id = atoi(.@arg$[1]);
+	.@safe = atoi(.@arg$[3]);
+	.@part = callfunc("F_SlotOf", atoi(.@arg$[0]));
+	if (.@part < 0)
+		return "The Card Fuser doesn't work on that.";
+	// An empty slot reads as item -1. getequipuniqueid fails on an empty slot, so it gets its own check.
+	.@changed$ = "Your gear changed since you sent this, so nothing was pulled or paid.";
+	if (getequipid(.@part) != .@id)
+		return .@changed$;
+	if (getequipuniqueid(.@part) != .@arg$[2])
+		return .@changed$;
+	.@name$ = getitemname(.@id);
+	.@count = getequipcardcnt(.@part);
+	if (!.@count)
+		return "Your " + .@name$ + " has no cards in it.";
+	.@npc$ = "Card Fuser#camp";
+	.@price = .@count * BaseLevel * BaseLevel * getvariableofnpc(.ExtractRate, .@npc$);
+	if (.@safe)
+		.@price *= getvariableofnpc(.SafeFactor, .@npc$);
+	if (.@price != atoi(.@arg$[4]))
+		return "That pull costs " + callfunc("F_InsertComma", .@price) + " zeny now, not the "
+			+ callfunc("F_InsertComma", atoi(.@arg$[4])) + " the site showed, so nothing was pulled or paid. The site "
+			+ "shows the new price once the game saves " + strcharinfo(0) + ", within a few minutes.";
+	if (Zeny < .@price)
+		return "That pull costs " + callfunc("F_InsertComma", .@price) + " zeny, and you have "
+			+ callfunc("F_InsertComma", Zeny) + ".";
+	// The engine hands over the cards one at a time before it replaces the item, so make sure they all fit first.
+	for (.@i = 0; .@i < getitemslots(.@id); .@i++) {
+		.@card = getequipcardid(.@part, .@i);
+		if (.@card && getiteminfo(.@card, ITEMINFO_TYPE) == IT_CARD) {
+			.@cards[getarraysize(.@cards)] = .@card;
+			.@ones[getarraysize(.@ones)] = 1;
+		}
+	}
+	if (!checkweight2(.@cards, .@ones))
+		return strcharinfo(0) + " is carrying too much to take the cards, so nothing was pulled or paid. Make some room "
+			+ "first.";
+	Zeny -= .@price;
+	@web_ok = 1;
+	.@crumble = getvariableofnpc(.CrumbleChance, .@npc$);
+	.@roll = .@safe ? 100 : rand(100);
+	if (.@roll < .@crumble) {
+		failedremovecards .@part, 1;
+		return "The cards crumbled as they came out. The " + .@name$ + " is fine, and in your bag.";
+	}
+	if (.@roll < .@crumble + getvariableofnpc(.BreakChance, .@npc$)) {
+		failedremovecards .@part, 2;
+		return "The " + .@name$ + " broke apart, but the cards came out whole and are in your bag.";
+	}
+	successremovecards .@part;
+	return "The cards are in your bag, and so is the " + .@name$ + ".";
+}
+
 -	script	Card Fuser#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
@@ -44,7 +159,7 @@ OnTalk:
 	// since an element set to 0 isn't stored and the next entry would take its place.
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		.@w = callsub(S_Match, .@i);
+		.@w = callfunc("F_FuseMatch", .@i);
 		if (.@w < 0)
 			continue;
 		.@pick[.@listed] = .@i;
@@ -62,7 +177,7 @@ OnTalk:
 		close;
 	.@id = @inventorylist_id[.@pick[.@choice]];
 	.@idx = @inventorylist_idx[.@pick[.@choice]];
-	.@w = callsub(S_Match, .@pick[.@choice]);
+	.@w = callfunc("F_FuseMatch", .@pick[.@choice]);
 	mes "[Artisan]";
 	mes "Your " + getitemname(.@id) + " and its cards will become " + getitemname(.Words[.@w]) + ". Shall I?";
 	next;
@@ -71,7 +186,7 @@ OnTalk:
 	// Check the item is still there and still matches the same recipe.
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@id && callsub(S_Match, .@i) == .@w) {
+		if (@inventorylist_idx[.@i] == .@idx && @inventorylist_id[.@i] == .@id && callfunc("F_FuseMatch", .@i) == .@w) {
 			.@refine = @inventorylist_refine[.@i];
 			delitemidx .@idx;
 			getitem2 .Words[.@w], 1, 1, .@refine, 0, 0, 0, 0, 0;
@@ -160,25 +275,6 @@ L_Extract:
 			+ "ready.";
 	}
 	close;
-
-// The recipe (index into .Words) that inventory entry <getarg(0)> (from getinventorylist) matches, or -1.
-S_Match:
-	.@e = getarg(0);
-	.@id = @inventorylist_id[.@e];
-	.@type = getiteminfo(.@id, ITEMINFO_TYPE);
-	.@base = originalitem(.@id);
-	if (@inventorylist_equip[.@e] || (.@type != IT_WEAPON && .@type != IT_ARMOR) || callfunc("F_FixedPower", .@base)
-		|| @inventorylist_option_id1[.@e] || @inventorylist_option_id5[.@e] || @inventorylist_card4[.@e])
-		return -1;
-	.@armor = .@type == IT_ARMOR;
-	// A weapon's family is its type, as a bit; an armor piece's is where it's worn.
-	.@family = .@armor ? getiteminfo(.@id, ITEMINFO_LOCATIONS) : 1 << getiteminfo(.@id, ITEMINFO_SUBTYPE);
-	for (.@w = 0; .@w < getarraysize(.Words); .@w++) {
-		if (.Armor[.@w] == .@armor && (.Types[.@w] & .@family) && @inventorylist_card1[.@e] == .Card1[.@w]
-			&& @inventorylist_card2[.@e] == .Card2[.@w] && @inventorylist_card3[.@e] == .Card3[.@w])
-			return .@w;
-	}
-	return -1;
 
 // Adds a weapon recipe: fused item, weapon types (a bit per W_* constant), family name, and two or three cards in
 // order.

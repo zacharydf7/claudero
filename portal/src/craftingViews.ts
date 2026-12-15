@@ -1,8 +1,8 @@
 import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftedRange, dropRange, isTrade, materialIds, POOLS, poolShares, refineTry, reviewGear, shardTrade,
-  type AffixFamily, type CraftingData, type GearReview,
+  craftedRange, dropRange, fusionRecipe, isTrade, materialIds, POOLS, poolShares, pullCost, refineTry, reviewGear,
+  shardTrade, type AffixFamily, type CraftingData, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -19,9 +19,14 @@ const STYLE = `
   .arsenal h3 { margin: 0; font-size: 1rem; }
   .arsenal p { margin: 0; }
   .arsenal ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
-  form.refine { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 0; }
-  form.refine label { display: flex; gap: .4rem; align-items: center; margin: 0; font-weight: 400; flex-basis: 100%; }
-  form.refine input[type=checkbox] { width: auto; }
+  form.gear-act { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 0; }
+  form.gear-act label { display: flex; gap: .4rem; align-items: center; margin: 0; font-weight: 400;
+    flex-basis: 100%; }
+  form.gear-act input[type=checkbox] { width: auto; }
+  ul.fusable { list-style: none; margin: .5rem 0 0; padding: 0; }
+  ul.fusable li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .3rem 0;
+    border-top: 1px solid var(--line); }
+  ul.fusable form { margin: 0; }
 `;
 
 // Ammunition and costumes (rAthena's EQP_ bits), which the Artisan's menu leaves out.
@@ -183,7 +188,7 @@ function refineForm(data: CraftingData, db: Database, stack: ItemStack, charId: 
   const one = refineTry(data, stack.refine, false, hallBonus);
   if (!db.item.get(stack.itemId)?.refineable || !one) return "";
   const go = refineTry(data, stack.refine, true, hallBonus);
-  return html`<form method="post" action="/crafting/refine" class="refine">${refineFields(charId, stack)}
+  return html`<form method="post" action="/crafting/refine" class="gear-act">${refineFields(charId, stack)}
     ${one.chance < 100 ? html`<label><input type="checkbox" name="seal" value="1"> Use a
       ${itemName(db, data.materials.seal)} if it fails</label>` : ""}
     <button type="submit">Refine to +${one.to}</button>
@@ -191,8 +196,27 @@ function refineForm(data: CraftingData, db: Database, stack: ItemStack, charId: 
       <span class="muted">${refineCost(data, db, go)}</span>` : ""}</form>`;
 }
 
+/** The hidden fields for a card pull: the worn item's character, slots, item and unique ID, and the quick fee shown,
+ * which also fixes the safe one. */
+const pullFields = (charId: number, stack: ItemStack, quick: number) => html`<input type="hidden" name="char"
+  value="${charId}"><input type="hidden" name="slots" value="${stack.equip}"><input type="hidden" name="item"
+  value="${stack.itemId}"><input type="hidden" name="uid" value="${stack.uniqueId}"><input type="hidden" name="quick"
+  value="${quick}">`;
+
+/** A worn item's buttons that pull its cards out, safe or quick, each with its fee at the character's level. */
+function pullForm(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter) {
+  const cost = pullCost(data, db, stack, character.baseLevel);
+  if (!cost) return "";
+  return html`<form method="post" action="/crafting/pull" class="gear-act">
+    ${pullFields(character.charId, stack, cost.quick)}
+    <button type="submit" name="safe" value="1">Pull ${cost.count === 1 ? "its card" : `its ${cost.count} cards`}
+      safely</button> <span class="muted">${count(cost.safe)} zeny</span>
+    <button type="submit">Quick pull</button> <span class="muted">${count(cost.quick)} zeny</span></form>`;
+}
+
 /** A worn item's card: its tier, rarity, card slots, bonuses (each with the best shards give) and next steps. */
-function gearCard(data: CraftingData, db: Database, stack: ItemStack, charId: number, hallBonus: number) {
+function gearCard(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
+  hallBonus: number) {
   const item = db.item.get(stack.itemId);
   const review = reviewGear(data, db, stack);
   const held = review.bonuses.length;
@@ -208,7 +232,8 @@ function gearCard(data: CraftingData, db: Database, stack: ItemStack, charId: nu
       option, value)}${best === null ? "" : html` <span class="muted">(shards: up to ${count(best)})</span>`}</li>`)}
       ${review.corruption ? html`<li class="down">${optionText(db, ...review.corruption)}</li>` : ""}</ul>` : ""}
     <ul>${nextSteps(data, db, stack, review, hallBonus).map((step) => html`<li>${step}</li>`)}</ul>
-    ${refineForm(data, db, stack, charId, hallBonus)}
+    ${refineForm(data, db, stack, character.charId, hallBonus)}
+    ${pullForm(data, db, stack, character)}
   </section>`;
 }
 
@@ -230,16 +255,28 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     ${character ? worn.length
       ? html`<p class="muted">What ${character.name} wears, as the game last saved it. Next to each bonus, "shards: up
           to" is the best value a shard can roll for it at the item's tier.</p>
-        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character.charId, hallBonus))}</div>`
+        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character, hallBonus))}</div>`
       : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
   </div>`;
 }
 
 /**
- * What a crafting request asked for, as text: a trade (arg "<shard>,<amount>", as shardTrade takes them) or a refine
- * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them).
+ * What a crafting request asked for, as text: a trade (arg "<shard>,<amount>", as shardTrade takes them), a refine
+ * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a fusion (F_WebFuse) or a card
+ * pull (F_WebPullCards).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
+  if (request.kind === "Fuse") {
+    const [item, card1, card2, card3, refine] = request.arg.split(",").map(Number);
+    const recipe = fusionRecipe(data, db, { itemId: item, amount: 1, equip: 0, identified: true, refine,
+      broken: false, cards: [card1, card2, card3, 0], options: [], uniqueId: "0" });
+    return `Fuse the ${refine ? `+${refine} ` : ""}${itemName(db, item)}`
+      + (recipe ? ` into ${itemName(db, recipe.item)}` : " with its cards");
+  }
+  if (request.kind === "PullCards") {
+    const [, item, , safe] = request.arg.split(",");
+    return `Pull the cards out of the ${itemName(db, Number(item))} with a ${safe === "1" ? "safe" : "quick"} pull`;
+  }
   if (request.kind === "Refine") {
     const [, item, level, seal, go] = request.arg.split(",").map(Number);
     return `Refine the +${level} ${itemName(db, item)} to +${go ? data.refine.safe : level + 1}`
@@ -273,6 +310,52 @@ function tradeCard(data: CraftingData, db: Database, character: AccountCharacter
     ${form("ShardUp", "Trade up", line.slice(0, -1).map((id, i) =>
       html`<option value="${id}">${cost} ${name(id)}s for 1 ${name(line[i + 1])}</option>`))}
   </div>`;
+}
+
+/**
+ * The Card fusion card: the items `character` carries that match a recipe, each with a button that fuses it, and the
+ * Card Fuser's recipes.
+ */
+function fusionCard(data: CraftingData, db: Database, character: AccountCharacter, inventory: ItemStack[]) {
+  const fusable = inventory.flatMap((stack) => {
+    const recipe = fusionRecipe(data, db, stack);
+    return recipe ? [{ stack, recipe }] : [];
+  });
+  return html`<div class="card" id="fusion"><h2>Card fusion</h2>
+    <p>Socket a recipe's cards into a plain weapon or piece of armor (no bonuses) in order, starting from its first
+      slot, and leave its other slots empty. Carry it rather than wear it, and it can fuse into the recipe's item,
+      keeping its refine.</p>
+    ${fusable.length ? html`<ul class="fusable">${fusable.map(({ stack, recipe }) => html`<li>
+      <span>${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}: becomes
+        ${itemName(db, recipe.item)}</span>
+      <form method="post" action="/crafting/fuse"><input type="hidden" name="char" value="${character.charId}">
+        <input type="hidden" name="item" value="${stack.itemId}"><input type="hidden" name="refine"
+          value="${stack.refine}">${stack.cards.slice(0, 3).map((card, i) =>
+          html`<input type="hidden" name="card${i + 1}" value="${card}">`)}
+        <button type="submit">Fuse</button></form></li>`)}</ul>`
+      : html`<p class="muted">Nothing ${character.name} carries matches a recipe yet.</p>`}
+    <details><summary>The recipes</summary><ul>${data.fusion.recipes.map((recipe) => html`<li>
+      ${itemName(db, recipe.item)}: ${recipe.cards.filter(Boolean).map((card) => itemName(db, card)).join(", ")} in
+      ${/^[aeiou]/.test(recipe.familyName) ? "an" : "a"} ${recipe.familyName}</li>`)}</ul></details>
+  </div>`;
+}
+
+/**
+ * The page that asks before a quick card pull, which can crumble the cards or destroy the item: `stack`, worn by
+ * `character`, with the fees `cost` gives. Its buttons send the quick pull, or a safe one instead.
+ */
+export function pullConfirmPage(data: CraftingData, db: Database, character: AccountCharacter, stack: ItemStack,
+  cost: { quick: number; safe: number }) {
+  const name = itemName(db, stack.itemId);
+  return html`<div class="card"><h2>Pull the cards quickly?</h2>
+    <p>A quick pull out of ${character.name}'s ${name} costs ${count(cost.quick)} zeny. ${data.fusion.crumble}% of the
+      time the cards crumble, and ${data.fusion.break}% of the time the ${name} is destroyed, though the cards come out
+      whole. A safe pull costs ${count(cost.safe)} zeny and always works.</p>
+    <form method="post" action="/crafting/pull" class="actions">${pullFields(character.charId, stack, cost.quick)}
+      <input type="hidden" name="confirm" value="1">
+      <button type="submit">Quick pull</button>
+      <button type="submit" name="safe" value="1">Safe pull</button>
+      <a href="${`/crafting?char=${character.charId}#arsenal`}">Never mind</a></form></div>`;
 }
 
 /**
@@ -331,6 +414,7 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
       "Sent to the game", arsenal.requests, (request) => requestText(data, db, request), arsenal.character.online,
       `Waiting for ${arsenal.character.name} to log in.`, "/crafting/cancel")}</div>` : ""}
     ${arsenal?.character ? tradeCard(data, db, arsenal.character) : ""}
+    ${arsenal?.character ? fusionCard(data, db, arsenal.character, arsenal.inventory) : ""}
     ${bonusesCard(data, db, pick, arsenal?.character?.charId ?? null)}
     ${refiningCard(data, db, hallBonus)}
     ${reloadSeconds ? html`<script>setTimeout(() => location.reload(), ${reloadSeconds * 1000});</script>` : ""}`;

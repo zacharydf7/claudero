@@ -56,7 +56,7 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine";
+  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";

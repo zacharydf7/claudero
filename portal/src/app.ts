@@ -5,8 +5,10 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
-import { isCrafting, isTrade, materialIds, POOLS, refineTry, shardTrade, type CraftingData } from "./crafting.ts";
-import { craftingPage, refineConfirmPage } from "./craftingViews.ts";
+import {
+  fusionRecipe, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, shardTrade, type CraftingData,
+} from "./crafting.ts";
+import { craftingPage, pullConfirmPage, refineConfirmPage } from "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { runningEvents, type EventsData } from "./events.ts";
@@ -598,6 +600,46 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     return sendCrafting(c, accountId, character.charId, "Refine",
       `${stack.equip},${stack.itemId},${stack.refine},${seal ? 1 : 0},${go ? 1 : 0},${stack.uniqueId}`);
+  });
+
+  // A Fuse button on a carried item: the game fuses the first carried item alike in base, refine and cards.
+  app.post("/crafting/fuse", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, item, refine, card1, card2, card3] =
+      [form.char, form.item, form.refine, form.card1, form.card2, form.card3].map(wholeNumber);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
+      s.itemId === item && s.refine === refine && s.cards[0] === card1 && s.cards[1] === card2 && s.cards[2] === card3
+      && fusionRecipe(crafting, database, s));
+    if (!character || !stack) return showCrafting(c, charId, "That fusion isn't valid. Reload the page and try again.");
+    return sendCrafting(c, accountId, character.charId, "Fuse",
+      `${stack.itemId},${stack.cards.slice(0, 3).join(",")},${stack.refine}`);
+  });
+
+  // A card pull button on a worn item. A quick pull, which can crumble the cards or destroy the item, first shows a
+  // page that asks.
+  app.post("/crafting/pull", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, slots, item] = [form.char, form.slots, form.item].map(wholeNumber);
+    const safe = form.safe === "1";
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const stack = character && (await store.characterItems(accountId, character.charId, "inventory")).find((s) =>
+      s.equip !== 0 && s.equip === slots && s.itemId === item && s.uniqueId === form.uid);
+    const cost = character && stack ? pullCost(crafting, database, stack, character.baseLevel) : null;
+    if (!character || !stack || !cost) {
+      return showCrafting(c, charId, "That card pull isn't valid. Reload the page and try again.");
+    }
+    if (form.quick !== String(cost.quick)) {
+      return showCrafting(c, charId, "That pull's fee changed since the page was shown. Check the new fee and try "
+        + "again.");
+    }
+    if (!safe && form.confirm !== "1") {
+      return page(c, "Crafting", pullConfirmPage(crafting, database, character, stack, cost));
+    }
+    return sendCrafting(c, accountId, character.charId, "PullCards",
+      `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`);
   });
 
   // Takes back a waiting crafting request. While its character is online, the game applies them within seconds.

@@ -34,6 +34,15 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(self.DATA['tradeUp'], {'line': [60001, 60002, 60003, 60005], 'cost': 4})
         self.assertEqual(self.DATA['tradeMost'], 30000)
 
+    def test_render_should_read_the_card_fusers_recipes_and_fees_when_given_fusion_txt(self):
+        fusion = self.DATA['fusion']
+        self.assertIn({'item': 63003, 'armor': False, 'family': ['Staff', '2hStaff'], 'familyName': 'staff',
+                       'cards': [4004, 4001, 4006]}, fusion['recipes'])
+        self.assertIn({'item': 63113, 'armor': True, 'family': ['Left_Accessory', 'Right_Accessory'],
+                       'familyName': 'accessory', 'cards': [4021, 4004, 0]}, fusion['recipes'])
+        self.assertEqual(len(fusion['recipes']), 27)
+        self.assertEqual([fusion[k] for k in ('extractRate', 'safeFactor', 'crumble', 'break')], [5, 4, 15, 10])
+
     def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):
         self.assertEqual(self.DATA['fixedPower'], [[61000, 63999], [66000, 66999], [60209, 60213]])
         self.assertEqual(self.DATA['corruptions'], [245, 256])

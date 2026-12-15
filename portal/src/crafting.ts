@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { slotCards } from "./accountViews.ts";
 import type { Database } from "./database.ts";
 import type { ItemStack } from "./store.ts";
 
@@ -45,6 +46,20 @@ export interface CraftingData {
   tradeUp: { line: number[]; cost: number };
   /** The most shards one trade on the portal asks for (F_WebTradeMost). */
   tradeMost: number;
+  /** The Card Fuser's recipes, and its fee per card (times the base level squared) and chances for pulling cards. */
+  fusion: { recipes: FusionRecipe[]; extractRate: number; safeFactor: number; crumble: number; break: number };
+}
+
+/** A fusion recipe (fusion.txt): a plain item of its family with its cards in order becomes its fused item. */
+export interface FusionRecipe {
+  item: number;
+  armor: boolean;
+  /** The weapon types, or the places armor is worn, it takes, as the item database names them. */
+  family: string[];
+  /** The family as the Card Fuser words it, such as "dagger" or "piece of body armor". */
+  familyName: string;
+  /** The cards in the first three slots, in order; 0 for none. */
+  cards: number[];
 }
 
 export function loadCrafting(): CraftingData {
@@ -86,8 +101,37 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
 /** Whether a web request's kind is a shard trade. */
 export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
 
-/** Whether a web request's kind is one the Crafting page sends: a shard trade or a refine. */
-export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine";
+/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a fusion or a card pull. */
+export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine" || kind === "Fuse"
+  || kind === "PullCards";
+
+/**
+ * The recipe a carried item matches, as F_FuseMatch checks it: an unworn weapon or piece of armor with no bonuses or
+ * set power, of the recipe's family, with the recipe's cards in order from its first slot and the rest empty.
+ */
+export function fusionRecipe(data: CraftingData, db: Database, stack: ItemStack) {
+  const item = db.item.get(stack.itemId);
+  const original = data.originals.find(([copy]) => copy === stack.itemId)?.[1] ?? stack.itemId;
+  if (!item || stack.equip || (item.type !== "Weapon" && item.type !== "Armor") || stack.options.length
+    || stack.cards[3] || data.fixedPower.some((range) => within(original, range))) return null;
+  // Both_Accessory is the database's name for both accessory slots.
+  const family = item.type === "Weapon" ? [item.sub] : (item.locations ?? [])
+    .flatMap((place) => place === "Both_Accessory" ? ["Left_Accessory", "Right_Accessory"] : [place]);
+  return data.fusion.recipes.find((recipe) => recipe.armor === (item.type === "Armor")
+    && recipe.family.some((name) => family.includes(name)) && recipe.cards.every((card, i) => stack.cards[i] === card))
+    ?? null;
+}
+
+/**
+ * What pulling the cards out of a worn item costs a character at `baseLevel` (F_WebPullCards): its card count and the
+ * quick and safe pulls' zeny, or null when it has no cards.
+ */
+export function pullCost(data: CraftingData, db: Database, stack: ItemStack, baseLevel: number) {
+  const count = slotCards(stack).filter((card) => db.item.get(card)?.type === "Card").length;
+  if (!count) return null;
+  const quick = count * baseLevel * baseLevel * data.fusion.extractRate;
+  return { count, quick, safe: quick * data.fusion.safeFactor };
+}
 
 /**
  * Refining an item at +`level` as F_WebRefine does: one level, or with `go` every level up to the safe level in one

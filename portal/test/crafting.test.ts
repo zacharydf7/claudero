@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  craftedRange, loadCrafting, poolShares, refineTry, reviewGear, shardTrade, type AffixFamily, type CraftingData,
+  craftedRange, fusionRecipe, loadCrafting, poolShares, pullCost, refineTry, reviewGear, shardTrade, type AffixFamily,
+  type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -91,4 +92,35 @@ test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () 
 test("refineTry_ShouldRefuse_WhenGivenTheTopLevelOrAOneGoTryTooCloseToTheSafeLevel", () => {
   assert.equal(refineTry(DATA, 10, false, 0), null);
   assert.equal(refineTry(DATA, 3, true, 0), null);
+});
+
+// The real recipes: Whisper is a dagger with the Poring, Drops and Lunatic Cards; the Clover Ring is an accessory with
+// two Poring Cards.
+const FUSION_DB = indexDatabase({ items: [
+  { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, weight: 1, description: [] },
+  { id: 2601, name: "Ring", type: "Armor", locations: ["Both_Accessory"], slots: 1, weight: 1, description: [] },
+  { id: 4001, name: "Poring Card", type: "Card", weight: 1, description: [] },
+  { id: 4004, name: "Drops Card", type: "Card", weight: 1, description: [] },
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+const KNIFE = { ...STACK, itemId: 1201, equip: 0, cards: [4001, 4004, 4006, 0] };
+const fused = (stack: typeof STACK) => fusionRecipe(loadCrafting(), FUSION_DB, stack)?.item ?? null;
+
+test("fusionRecipe_ShouldFindTheRecipe_WhenGivenAPlainCarriedItemWithItsCardsInOrder", () => {
+  assert.equal(fused(KNIFE), 63001);
+  assert.equal(fused({ ...KNIFE, itemId: 2601, cards: [4001, 4001, 0, 0] }), 63114);
+});
+
+test("fusionRecipe_ShouldFindNone_WhenGivenAWornItemBonusesOtherCardsOrAFourthCard", () => {
+  assert.equal(fused({ ...KNIFE, equip: 2 }), null);
+  assert.equal(fused({ ...KNIFE, options: [[1, 10]] }), null);
+  assert.equal(fused({ ...KNIFE, cards: [4004, 4001, 4006, 0] }), null);
+  assert.equal(fused({ ...KNIFE, cards: [4001, 4004, 4006, 4001] }), null);
+});
+
+test("pullCost_ShouldChargePerCardByTheBaseLevelSquared_WhenGivenWornGearWithCards", () => {
+  const { extractRate, safeFactor } = loadCrafting().fusion;
+  // Card 4006 isn't in this database, so it isn't counted as a card.
+  assert.deepEqual(pullCost(loadCrafting(), FUSION_DB, { ...KNIFE, equip: 2 }, 10),
+    { count: 2, quick: 2 * 100 * extractRate, safe: 2 * 100 * extractRate * safeFactor });
+  assert.equal(pullCost(loadCrafting(), FUSION_DB, { ...KNIFE, cards: [0, 0, 0, 0] }, 10), null);
 });

@@ -84,6 +84,21 @@ function	script	F_RefinedBonuses	{
 	close;
 }
 
+// F_SlotOf <slots>: the equipment slot (EQI_*) of a worn item that covers <slots> (the inventory's equip bits): the
+// first one it covers, as F_WornParts lists it, or -1 for slots the Refiner and the Card Fuser don't work on.
+function	script	F_SlotOf	{
+	// EQI_ACC_L is 0, so it's left out of .@eqi's size; .@eqp's sets the loop.
+	setarray .@eqp, EQP_HEAD_TOP, EQP_HEAD_MID, EQP_HEAD_LOW, EQP_ARMOR, EQP_HAND_R, EQP_HAND_L, EQP_GARMENT,
+		EQP_SHOES, EQP_ACC_L, EQP_ACC_R;
+	setarray .@eqi, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
+		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
+	for (.@i = 0; .@i < getarraysize(.@eqp); .@i++) {
+		if (getarg(0) & .@eqp[.@i])
+			return .@eqi[.@i];
+	}
+	return -1;
+}
+
 // F_WebRefine "<slots>,<item>,<level>,<seal>,<go>,<unique ID>": refines the attached player's worn <item> at +<level>,
 // worn in <slots> (the inventory's equip bits), as the Refiner does: one level, risking a Warding Seal on it when
 // <seal> is 1, or with <go> 1 straight to .Safe. It takes the stones from the bag and then Kafra storage (F_Have,
@@ -97,18 +112,7 @@ function	script	F_WebRefine	{
 	.@seal = atoi(.@arg$[3]);
 	.@go = atoi(.@arg$[4]);
 	.@uid$ = .@arg$[5];
-	// The first slot the item covers, as F_WornParts lists it. EQI_ACC_L is 0, so it's left out of .@eqi's size.
-	setarray .@eqp, EQP_HEAD_TOP, EQP_HEAD_MID, EQP_HEAD_LOW, EQP_ARMOR, EQP_HAND_R, EQP_HAND_L, EQP_GARMENT,
-		EQP_SHOES, EQP_ACC_L, EQP_ACC_R;
-	setarray .@eqi, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ARMOR, EQI_HAND_R, EQI_HAND_L, EQI_GARMENT,
-		EQI_SHOES, EQI_ACC_L, EQI_ACC_R;
-	.@part = -1;
-	for (.@i = 0; .@i < getarraysize(.@eqp); .@i++) {
-		if (.@slots & .@eqp[.@i]) {
-			.@part = .@eqi[.@i];
-			break;
-		}
-	}
+	.@part = callfunc("F_SlotOf", .@slots);
 	if (.@part < 0)
 		return "The Refiner doesn't work on that.";
 	// An empty slot reads as item -1, so it fails here too. Another copy of the item at the same level, worn since,

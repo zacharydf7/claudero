@@ -141,7 +141,10 @@ const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus
 const CRAFTING: CraftingData = { ...loadCrafting(),
   materials: { shards: [909], dust: 4001, essences: [], stones: [], seal: 0 }, catalysts: [[1201, [97, 107, 87]]],
   // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
-  dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 } };
+  dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 },
+  // A Knife with two Poring Cards fuses into Jellopy.
+  fusion: { ...loadCrafting().fusion,
+    recipes: [{ item: 909, armor: false, family: ["Dagger"], familyName: "dagger", cards: [4001, 4001, 0] }] } };
 
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
@@ -870,6 +873,42 @@ test("crafting_ShouldRefuseTheRefine_WhenGivenALevelOrUniqueIdTheWornItemDoesntH
     assert.match(await response.text(), /That refine isn&#39;t valid/);
   }
   assert.equal(store.requests.length, 0);
+});
+
+test("crafting_ShouldListACarriedItemThatFusesAndSendItsFusion_WhenGivenAMatchingItem", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, cards: [4001, 4001, 0, 0] }]);
+  assert.match(await (await get("/crafting", cookie)).text(), /<span>Knife: becomes\s+Jellopy<\/span>/);
+  const fields = { char: "150000", item: "1201", refine: "0", card1: "4001", card2: "4001", card3: "0" };
+  assert.equal((await post("/crafting/fuse", { ...fields, card2: "0" }, cookie)).status, 400);
+  const response = await post("/crafting/fuse", fields, cookie);
+  assert.equal(response.status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Fuse", "1201,4001,4001,0,0"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Fuse the Knife into Jellopy<\/span>/);
+});
+
+test("crafting_ShouldAskBeforeAQuickPullAndSendASafeOne_WhenGivenWornGearWithCards", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, cards: [4001, 0, 0, 0], uniqueId: "5" }]);
+  // One card at base level 99: 99 × 99 × 5 zeny quick, four times that safe.
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /Pull its card\s+safely<\/button> <span class="muted">196,020 zeny<\/span>/);
+  assert.match(card, /Quick pull<\/button> <span class="muted">49,005 zeny<\/span>/);
+  const fields = { char: "150000", slots: "2", item: "1201", uid: "5", quick: "49005" };
+  const asked = await post("/crafting/pull", fields, cookie);
+  assert.equal(asked.status, 200);
+  assert.match(await asked.text(), /15% of the\s+time the cards crumble, and 10% of the time the Knife is destroyed/);
+  assert.equal(store.requests.length, 0);
+  assert.equal((await post("/crafting/pull", { ...fields, uid: "6", safe: "1" }, cookie)).status, 400);
+  const stale = await post("/crafting/pull", { ...fields, quick: "40000", safe: "1" }, cookie);
+  assert.match(await stale.text(), /That pull&#39;s fee changed since the page was shown/);
+  await post("/crafting/pull", { ...fields, safe: "1" }, cookie);
+  await post("/crafting/pull", { ...fields, confirm: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,5,1,196020", "2,1201,5,0,49005"]);
 });
 
 test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
