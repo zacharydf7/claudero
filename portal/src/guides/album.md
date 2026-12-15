@@ -1,0 +1,74 @@
+# Card album
+
+Monster cards you bind into your account's album for good. Every card pays Marks and gives a small bonus, and full
+sets add bigger ones. Every character on your account gets all of it.
+
+## Registering cards
+
+An Album Keeper stands in every act's camp. Choose **Register my cards** while carrying cards your album is missing,
+and she binds one of each into your album and keeps it. Each card goes in only once, so a second copy stays with you
+as a spare (see below). If you register ten cards or fewer at once, she lists what each one added. The **Card
+bonuses** and **Other bonuses** choices show your totals.
+
+Each card pays 5 Marks, or 10 for a boss or MVP card.
+
+## Sets
+
+Every place you hunt in the five acts has a set of the cards its monsters drop: 37 sets in all. A set pays Marks as
+you fill in its regular cards:
+
+- **A quarter:** 10 Marks.
+- **Half:** 25 Marks.
+- **Three quarters:** 10 Marks.
+- **All of them:** 100 Marks, the set's title and its bonus, such as +4% damage against Insects for Greenwood Road.
+
+About half the sets also have boss cards. With those in too, the set's bonus grows by half (+6% damage against
+Insects, in Greenwood Road's case), and you get 50 Marks more. Sets also pay Legacy XP: 250 at half, 1,000 when full
+and 2,000 with their boss cards.
+
+The Album Keeper's **The sets** choice shows each set's cards, which ones you have, and what the set gives.
+
+## Acts
+
+Fill every set of an act, and the album adds the act's title, a bonus and 300 Marks:
+
+- **Act 1, Warden of the Wilds:** EXP +5% and Max HP +3%.
+- **Act 2, Dune Strider:** EXP +5% and Max SP +3%.
+- **Act 3, Jungle Stalker:** EXP +5% and FLEE +5.
+- **Act 4, Lightbringer:** EXP +5%, and 5% less damage from Demons and the Undead.
+- **Act 5, Skybreaker:** EXP +5%, and ATK and MATK +2%.
+
+Fill every set in all five acts for the title Master Archivist, and the Hatter will sew you the Costume Spare Card for
+free.
+
+The Christmas set works its own way, with bonuses at half its cards, at all of them and with its boss cards: the
+[Christmas guide](/guide/christmas) has the details.
+
+## Bonuses for every card
+
+Every card counts toward these, in a set or not. Cards found only in rifts belong to no set but still count.
+
+- **Elements:** +3% damage against each element, once you hold a card from a monster of that element.
+- **Sizes:** +5% damage against small, medium or large monsters once 10 cards of that size are in.
+- **MVP cards:** All stats +1 for every 5.
+- **Every 100 cards:** EXP and Item Find +1%.
+
+Each card also gives a small bonus of its own, about a tenth of what it does in a socket. Bonuses of the same kind add
+up, but the cards' own EXP and Item Find stop at 25% each.
+
+Once you're signed in, the site's [Bonuses](/bonuses) page shows how far along each set is, along with all your album
+bonuses and everything else that adds to your characters.
+
+## Spare cards
+
+A copy of a card your album already holds is a spare, and the Album Keeper has three uses for it:
+
+- **Rank up with spares:** 1 spare takes the card to rank 2, and 2 more to rank 3. Each rank raises the card's own
+  bonus, and each spare pays the card's Marks again.
+- **Trade spares for a new card:** 3 spares from one set trade for any regular card of that set you pick, even one
+  your album already holds. Boss, MVP and event cards can't be had this way.
+- **Salvage spare cards:** each spare breaks down into 15 Shard Dust, or 40 for a boss or MVP card. One choice breaks
+  down all your spares of cards already at rank 3.
+
+She only ever takes spares, so a first copy is never lost. Cards in your inventory's Favorites tab never count as
+spares.

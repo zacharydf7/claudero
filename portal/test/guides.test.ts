@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadAdventures } from "../src/adventures.ts";
+import { loadBonuses } from "../src/bonuses.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
@@ -23,7 +24,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "crafting", "paragon", "guild-hall", "ventures", "waystones", "christmas"]);
+    ["getting-started", "loot", "crafting", "album", "paragon", "guild-hall", "ventures", "waystones", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
@@ -59,6 +60,26 @@ test("venturesGuide_ShouldListEveryActVentureAsTheGameDoes_WhenGivenItsAdventure
   }
   assert.match(text, /There are eight Ventures/);
   assert.equal(ventures.length, 8);
+});
+
+test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
+  const album = loadBonuses().album;
+  const text = readFileSync(new URL("../src/guides/album.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const sets = album.sets.filter((set) => set.act);
+  assert.match(text, new RegExp(`${sets.length} sets in all`));
+  assert.ok(text.includes(`its bonus, such as ${sets[0].full} for ${sets[0].name}.`));
+  assert.ok(text.includes(`(${sets[0].complete}, in ${sets[0].name}'s case)`));
+  album.acts.forEach((act, a) => {
+    const line = text.split(`**Act ${a + 1}, ${act.title}:**`)[1]?.split(/\.( |$)/)[0] ?? "";
+    for (const amount of act.bonuses.join(" ").match(/\d+%?/g) ?? []) assert.ok(line.includes(amount), act.title);
+  });
+  assert.match(text, new RegExp(`\\+${album.elementBonus}% damage against each element`));
+  assert.match(text, new RegExp(`\\+${album.sizeBonus}% damage .* once ${album.sizeCards} cards of that size`));
+  assert.match(text, new RegExp(`All stats \\+1 for every ${album.mvpCards}\\.`));
+  assert.match(text, new RegExp(`Every ${album.step} cards:\\*\\* EXP and Item Find \\+1%`));
+  assert.match(text, new RegExp(`stop at ${album.cap}% each`));
+  const [, rank2, rank3] = album.rankSpares;
+  assert.match(text, new RegExp(`${rank2} spare takes the card to rank 2, and ${rank3 - rank2} more to rank 3`));
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {

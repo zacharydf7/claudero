@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 export type Guide = { slug: string; title: string; summary: string; html: string };
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
-export const GUIDE_ORDER = ["getting-started", "loot", "crafting", "paragon", "guild-hall", "ventures", "waystones",
-  "christmas"];
+export const GUIDE_ORDER = ["getting-started", "loot", "crafting", "album", "paragon", "guild-hall", "ventures",
+  "waystones", "christmas"];
 
 export function loadGuides(): Guide[] {
   return GUIDE_ORDER.map((slug) =>
