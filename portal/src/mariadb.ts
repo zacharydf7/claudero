@@ -428,6 +428,13 @@ export class MariaDbStore implements Store {
     return rows.map(toItemStack);
   }
 
+  async characterSkills(accountId: number, charId: number): Promise<Map<number, number>> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT s.id, s.lv FROM skill s JOIN `char` c ON c.char_id = s.char_id WHERE s.char_id = ? AND c.account_id = ?",
+      [charId, accountId]);
+    return new Map(rows.map((row) => [Number(row.id), Number(row.lv)]));
+  }
+
   async characterQuests(accountId: number, charId: number): Promise<CharacterQuest[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT q.quest_id, q.state, q.count1, q.count2, q.count3 FROM quest q JOIN `char` c ON c.char_id = q.char_id "

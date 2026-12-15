@@ -256,6 +256,8 @@ export interface Store {
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
   /** The items in the account's Kafra storage, or with `tab` 1 to 3, in that Storehouse storage tab. */
   storageItems(accountId: number, tab?: number): Promise<ItemStack[]>;
+  /** A character's skills with their levels, by skill ID, if the character is the account's; else none. */
+  characterSkills(accountId: number, charId: number): Promise<Map<number, number>>;
   /** The quests in a character's quest log, if the character is the account's; else none. */
   characterQuests(accountId: number, charId: number): Promise<CharacterQuest[]>;
   /** The character's own number variables among `keys` that are set, if the character is the account's. */

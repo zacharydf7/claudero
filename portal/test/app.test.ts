@@ -18,6 +18,7 @@ import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
+import { loadSkills } from "../src/skills.ts";
 import type { OwnParagonCharacter } from "../src/store.ts";
 import { updatesReader } from "../src/updates.ts";
 import { MemoryStore } from "./memoryStore.ts";
@@ -189,6 +190,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     obtainable: OBTAINABLE,
     crafting: CRAFTING,
     bonuses: loadBonuses(),
+    skills: loadSkills(),
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -1599,6 +1601,22 @@ test("character_ShouldShowEquipmentWithRefineCardsAndOptions_WhenTheCharacterIsT
   assert.match(body, /<h2>Inventory<\/h2>[\s\S]*?Jellopy<\/a><\/td><td>7<\/td>/);
   assert.match(body, /<h2>Cart<\/h2>[\s\S]*?Jellopy<\/a><\/td><td>40<\/td>/);
   assert.match(body, /<dt>Time played<\/dt><dd>2d 5h 12m<\/dd>/);
+});
+
+test("character_ShouldShowStatsWithJobBonusAndSkillsByTree_WhenTheCharacterIsTheAccounts", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // Suyin, a High Wizard at job level 70, has Fire Bolt 10 and a skill outside her trees.
+  store.skills.set(150000, new Map([[19, 10], [5000, 1]]));
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.match(body, /<td>STR<\/td><td>1<\/td>\s*<td>\+3<\/td><td>2 status points<\/td>/);
+  assert.match(body, /<td>INT<\/td><td>99<\/td>\s*<td>\+17<\/td><td>Maxed at 99<\/td>/);
+  assert.match(body, /3 status points left to spend/);
+  assert.match(body, /0 skill points left to spend/);
+  assert.match(body, /<h3>Novice<\/h3>[^]*<h3>Magician<\/h3>[^]*<h3>Wizard<\/h3>[^]*<h3>High Wizard<\/h3>/);
+  assert.match(body, /<tr><td>Fire Bolt<\/td><td>10 of 10<\/td>/);
+  assert.match(body, /<tr class="muted"><td>Cold Bolt<\/td><td>0 of 10<\/td>/);
+  assert.match(body, /<h3>Other skills<\/h3>[^]*<td>Skill 5000<\/td><td>1<\/td>/);
 });
 
 test("character_ShouldReturnNotFound_WhenTheCharacterIsAnotherAccounts", async () => {

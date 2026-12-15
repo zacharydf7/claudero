@@ -31,6 +31,7 @@ export class MemoryStore implements Store {
   characters: (AccountCharacter & { accountId: number })[] = [];
   /** Characters' quest logs and number variables, by character id. */
   quests = new Map<number, CharacterQuest[]>();
+  skills = new Map<number, Map<number, number>>();
   numbers = new Map<number, Map<string, number>>();
   /** Characters' number variables by index, by character id. */
   characterArrayVars = new Map<number, Map<string, number[]>>();
@@ -207,6 +208,11 @@ export class MemoryStore implements Store {
 
   async storageItems(accountId: number, tab = 0) {
     return (tab ? this.storageTabs.get(accountId)?.[tab - 1] : this.storages.get(accountId)) ?? [];
+  }
+
+  async characterSkills(accountId: number, charId: number) {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return new Map();
+    return this.skills.get(charId) ?? new Map();
   }
 
   async characterQuests(accountId: number, charId: number) {

@@ -40,6 +40,7 @@ import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
+import type { SkillData } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
@@ -78,6 +79,8 @@ export interface AppOptions {
   crafting: CraftingData;
   /** The texts of the account's lasting bonuses, from bonuses.json. */
   bonuses: BonusData;
+  /** Each job's skill trees, job bonus and stat cap, from skills.json. */
+  skills: SkillData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -116,7 +119,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, crafting, bonuses, guides, serverName, secret,
+    obtainable, crafting, bonuses, skills, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -423,9 +426,9 @@ export function createApp(options: AppOptions): Hono<Env> {
     const charId = Number(c.req.param("char"));
     const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
     if (!character) return notFound(c);
-    const [inventory, cart] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
-      store.characterItems(accountId, charId, "cart")]);
-    return page(c, character.name, characterPage(character, inventory, cart, database));
+    const [inventory, cart, learned] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
+      store.characterItems(accountId, charId, "cart"), store.characterSkills(accountId, charId)]);
+    return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned));
   });
 
   // One act's quests for one of the account's characters (chosenCharacter). Without an act, the act that character is

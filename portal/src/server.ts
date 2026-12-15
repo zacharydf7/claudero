@@ -17,6 +17,7 @@ import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
 import { loadParagon } from "./paragon.ts";
 import { tcpProbe } from "./probe.ts";
+import { loadSkills } from "./skills.ts";
 import { updatesReader } from "./updates.ts";
 
 const secret = process.env.PORTAL_SECRET ?? "";
@@ -53,6 +54,7 @@ const app = createApp({
   obtainable: loadObtainable(),
   crafting: loadCrafting(),
   bonuses: loadBonuses(),
+  skills: loadSkills(),
   guides: loadGuides(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,

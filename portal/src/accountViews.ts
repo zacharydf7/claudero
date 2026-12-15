@@ -1,8 +1,9 @@
-import { html } from "hono/html";
+import { html, raw } from "hono/html";
 import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
+import { jobBonus, type SkillData, skillTrees, statCost } from "./skills.ts";
 import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress } from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, waystoneText } from "./views.ts";
 
@@ -148,12 +149,44 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
   ${progressCard(progress, database)}`;
 }
 
-/** A character's stats, equipment, inventory and cart. */
+const STAT_NAMES = ["STR", "AGI", "VIT", "INT", "DEX", "LUK"];
+
+/** Each stat with the job level's bonus to it and what raising it costs, and the status points left. */
+function statsCard(character: AccountCharacter, data: SkillData) {
+  const bonus = jobBonus(data, character.classId, character.jobLevel);
+  const cap = data.jobs[character.classId]?.statCap;
+  return html`<div class="card">
+    <h2>Stats</h2>
+    <table class="data"><thead><tr><th>Stat</th><th>Base</th><th>Job bonus</th><th>To raise by 1</th></tr></thead>
+      <tbody>${character.stats.map((value, i) => html`<tr><td>${STAT_NAMES[i]}</td><td>${value}</td>
+        <td>${bonus[i] ? `+${bonus[i]}` : ""}</td><td>${cap !== undefined && value >= cap ? `Maxed at ${cap}`
+          : `${statCost(value)} status points`}</td></tr>`)}</tbody></table>
+    <p>${count(character.statusPoints)} status point${character.statusPoints === 1 ? "" : "s"} left to spend.</p>
+    <p class="muted">The job bonus is what job level ${character.jobLevel} adds. Gear and card bonuses aren't shown:
+      the game works them out only while the character is online.</p>
+  </div>`;
+}
+
+/** The character's skill trees, each skill with its level, and the skill points left. */
+function skillsCard(character: AccountCharacter, data: SkillData, learned: Map<number, number>) {
+  const { trees, other } = skillTrees(data, character.classId, learned);
+  const table = (skills: { name: string; level: number; max?: number }[]) => html`<table class="data"><thead><tr>
+    <th>Skill</th><th>Level</th></tr></thead><tbody>${skills.map((skill) => html`<tr${skill.level ? ""
+      : raw(' class="muted"')}><td>${skill.name}</td><td>${skill.level}${skill.max ? ` of ${skill.max}` : ""}</td>
+    </tr>`)}</tbody></table>`;
+  return html`<div class="card">
+    <h2>Skills</h2>
+    <p>${count(character.skillPoints)} skill point${character.skillPoints === 1 ? "" : "s"} left to spend.</p>
+    ${trees.map((tree) => html`<h3>${jobName(tree.classId)}</h3>${table(tree.skills)}`)}
+    ${other.length ? html`<h3>Other skills</h3>${table(other)}` : ""}
+  </div>`;
+}
+
+/** A character's facts, stats, skills, equipment, inventory and cart. */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
-  database: Database) {
+  database: Database, skills: SkillData, learned: Map<number, number>) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
-  const [str, agi, vit, int, dex, luk] = character.stats;
   return html`<div class="card">
     <p class="muted"><a href="/characters">Characters</a></p>
     <h1>${classIcon(character.classId)}${character.name}${character.online
@@ -162,12 +195,12 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       ["Job level", character.jobLevel], ["Power", character.power ?? undefined], ["Zeny", count(character.zeny)],
       ["Where", where(database, character.map)],
       ["Time played", character.playMinutes ? playLength(character.playMinutes) : undefined],
-      ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)],
-      ["STR", str], ["AGI", agi], ["VIT", vit], ["INT", int], ["DEX", dex], ["LUK", luk],
-      ["Status points", character.statusPoints], ["Skill points", character.skillPoints]])}
-    <p class="muted">STR to LUK are without gear bonuses.${character.playMinutes ? " Time played counts active time "
-      + "since launch on Dec 9, 2026, estimated through Dec 13." : ""} Everything here is as the game last saved it.</p>
+      ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)]])}
+    <p class="muted">${character.playMinutes ? "Time played counts active time since launch on Dec 9, 2026, estimated "
+      + "through Dec 13. " : ""}Everything here is as the game last saved it.</p>
   </div>
+  ${statsCard(character, skills)}
+  ${skillsCard(character, skills, learned)}
   <div class="card">
     <h2>Equipment</h2>
     ${equipped.length ? html`<table class="data"><thead><tr><th>Slot</th><th></th><th>Item</th></tr></thead><tbody>
