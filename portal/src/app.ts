@@ -22,7 +22,7 @@ import { actsPage, listedRespawns } from "./actsViews.ts";
 import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
 import { eventsPage } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
-import { searchByName, type Database, type DbMonster } from "./database.ts";
+import { searchByEffect, searchByName, type Database, type DbMonster } from "./database.ts";
 import { monsterYou } from "./drops.ts";
 import type { ItemUses } from "./items.ts";
 import type { Obtainable } from "./obtainable.ts";
@@ -225,8 +225,9 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/database", (c) => {
     const search = (c.req.query("q") ?? "").trim();
     const kind = DATABASE_KINDS.find((k) => k.kind === c.req.query("kind"))?.kind ?? "items";
-    const found = kind === "items"
-      ? { items: searchByName(database.items.filter((i) => !obtainable.isHidden("items", i.id)), search) }
+    const items = () => database.items.filter((i) => !obtainable.isHidden("items", i.id));
+    const found = kind === "items" && c.req.query("in") === "effects" ? { effects: searchByEffect(items(), search) }
+      : kind === "items" ? { items: searchByName(items(), search) }
       : kind === "monsters"
       ? { monsters: searchByName(database.monsters.filter((m) => !obtainable.isHidden("monsters", m.id)), search) }
       : { maps: searchByName(database.maps, search) };

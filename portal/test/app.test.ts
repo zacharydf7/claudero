@@ -627,6 +627,16 @@ test("database_ShouldListMatchingItems_WhenGivenPartOfANameWithoutSigningIn", as
   assert.match(body, /1 item matches\./);
 });
 
+test("database_ShouldListItemsWithTheLinesThatMatched_WhenSearchingEffects", async () => {
+  const { get } = setup();
+  const body = await (await get("/database?kind=items&in=effects&q=maxhp")).text();
+  assert.match(body, /<option value="effects" selected>Effects<\/option>/);
+  assert.match(body, /Poring Card<\/a>.*?<div class="muted"><mark>MaxHP<\/mark> \+100<\/div><\/td><td>Card/);
+  assert.match(body, /1 item matches\./);
+  const none = await (await get("/database?kind=items&in=effects&q=knife")).text();
+  assert.match(none, /No items have &quot;knife&quot; in their effects\./);
+});
+
 test("databaseEntry_ShouldOfferASearchOfItsKind_WhenGivenAnItemMonsterOrMap", async () => {
   const { get } = setup();
   for (const [path, kind] of [["/database/items/909", "items"], ["/database/monsters/1002", "monsters"],

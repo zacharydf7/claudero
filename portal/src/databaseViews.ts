@@ -1,5 +1,5 @@
 import { html, raw } from "hono/html";
-import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
+import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, type EffectMatch } from "./database.ts";
 import { alsoFound, DROPS_COUNTED_FROM, type DropRow, type MonsterYou } from "./drops.ts";
 import type { HuntItem } from "./hunt.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
@@ -120,35 +120,54 @@ export function facts(rows: [string, unknown][]) {
     .map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
 }
 
-/** The kinds to search, with `kind` picked, and a box holding `search`. On the search page itself the picked tab is
- * the current page and the box takes the focus; on an entry's page, neither. */
-const searchBar = (kind: DatabaseKind, search: string, searchPage: boolean) => html`<nav class="tabs"
+/** The kinds to search, with `kind` picked, and a box holding `search`; for items, a choice of searching names or
+ * effects (`byEffect`). On the search page itself the picked tab is the current page and the box takes the focus; on
+ * an entry's page, neither. */
+const searchBar = (kind: DatabaseKind, search: string, searchPage: boolean, byEffect = false) => html`<nav class="tabs"
     aria-label="What to search">${DATABASE_KINDS.map((k) => html`<a
       href="/database?kind=${k.kind}${search ? `&q=${encodeURIComponent(search)}` : ""}"${
       k.kind === kind ? html` class="here" aria-current="${searchPage ? "page" : "true"}"` : ""}>${k.label}</a>`)}</nav>
     <form method="get" action="/database" class="row">
       <input type="hidden" name="kind" value="${kind}">
-      <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;"${
+      <input name="q" value="${search}" placeholder="${kind === "items" ? "Part of a name, or whole words from an effect"
+        : "Part of a name"}" aria-label="${kind === "items" ? "Search for" : "Name"}" style="flex: 1; width: auto;"${
         searchPage ? raw(" autofocus") : ""}>
+      ${kind === "items" ? html`<select name="in" aria-label="Search in" style="width: auto;">
+        <option value="">Names</option><option value="effects"${byEffect ? raw(" selected") : ""}>Effects</option>
+      </select>` : ""}
       <button type="submit">Search</button>
     </form>`;
 
 /** The search bar atop an entry's page, set to the entry's kind. */
 const entrySearch = (kind: DatabaseKind) => html`<div class="card">${searchBar(kind, "", false)}</div>`;
 
-/** The search page: a box, the kinds to search and what matched. */
+/** A line with each match of `pattern` marked. */
+function marked(line: string, pattern: RegExp) {
+  const parts: (string | ReturnType<typeof html>)[] = [];
+  let last = 0;
+  for (const match of line.matchAll(new RegExp(pattern.source, "giu"))) {
+    parts.push(line.slice(last, match.index), html`<mark>${match[0]}</mark>`);
+    last = match.index + match[0].length;
+  }
+  parts.push(line.slice(last));
+  return parts;
+}
+
+/** The search page: a box, the kinds to search and what matched. Items found by their effects show the lines that
+ * matched. */
 export function databasePage(db: Database, kind: DatabaseKind, search: string, found: { items?: DbItem[];
-  monsters?: DbMonster[]; maps?: DbMap[] }, seen: (kind: ObtainableKind, id: number) => Seen) {
-  const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
+  effects?: EffectMatch[]; monsters?: DbMonster[]; maps?: DbMap[] }, seen: (kind: ObtainableKind, id: number) => Seen) {
+  const matches = (found.items ?? found.effects ?? found.monsters ?? found.maps ?? []).length;
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
+  const pattern = found.effects && effectPattern(search);
   return html`<div class="card">
-    ${searchBar(kind, search, true)}
+    ${searchBar(kind, search, true, !!found.effects)}
     ${search
       ? html`<p class="muted">${matches === 0
-          ? `No ${label} have "${search}" in their names.`
+          ? `No ${label} have "${search}" in their ${found.effects ? "effects" : "names"}.`
           : matches > DATABASE_RESULTS
-          ? `${count(matches)} ${label} match. Showing the first ${DATABASE_RESULTS}: type more of the name to narrow it
-            down.`
+          ? `${count(matches)} ${label} match. Showing the first ${DATABASE_RESULTS}: ${found.effects
+            ? "add more words" : "type more of the name"} to narrow it down.`
           : `${count(matches)} ${matches === 1 ? label.replace(/s$/, "") + " matches" : label + " match"}.`}</p>`
       : html`<p class="muted">Every item players can get, every monster they can meet and every map with monsters:
           stats, the client's descriptions, this server's drop chances and where each monster spawns.</p>`}
@@ -157,6 +176,13 @@ export function databasePage(db: Database, kind: DatabaseKind, search: string, f
       <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th></tr></thead>
       <tbody>${found.items.slice(0, DATABASE_RESULTS).map((item) => html`<tr><td class="pic">${itemIcon(item)}</td>
         <td>${itemLink(item)}${eventPill(seen("items", item.id))}</td><td>${itemType(item)}</td><td>${item.id}</td>
+        </tr>`)}</tbody></table></div>` : ""}
+  ${found.effects?.length && pattern ? html`<div class="card"><table class="data">
+      <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th></tr></thead>
+      <tbody>${found.effects.slice(0, DATABASE_RESULTS).map(({ item, lines }) => html`<tr>
+        <td class="pic">${itemIcon(item)}</td>
+        <td>${itemLink(item)}${eventPill(seen("items", item.id))}${lines.map((line) => html`<div class="muted">${
+          marked(line, pattern)}</div>`)}</td><td>${itemType(item)}</td><td>${item.id}</td>
         </tr>`)}</tbody></table></div>` : ""}
   ${found.monsters?.length ? html`<div class="card"><table class="data">
       <thead><tr><th></th><th>Name</th><th>Level</th><th>Element</th><th>Race</th><th>Size</th><th></th></tr></thead>

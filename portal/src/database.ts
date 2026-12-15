@@ -112,6 +112,26 @@ export function indexDatabase(data: Omit<Database, "item" | "monster" | "place">
   };
 }
 
+/** An item and the lines of its description that matched a search by effect. */
+export type EffectMatch = { item: DbItem; lines: string[] };
+
+/** A description line as plain text, without the client's color codes. */
+export const plainLine = (line: string) => line.replace(/\^[0-9a-f]{6}/gi, "");
+
+/** The search's words as one pattern that matches them as whole words, in order, ignoring case; null for no words. */
+export function effectPattern(search: string) {
+  const words = search.trim().split(/\s+/).filter(Boolean).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return words.length ? new RegExp(`(?<![\\p{L}\\p{N}])${words.join("\\s+")}(?![\\p{L}\\p{N}])`, "iu") : null;
+}
+
+/** The items whose descriptions use the search's words (effectPattern), each with the lines that do, by name. */
+export function searchByEffect(items: DbItem[], search: string): EffectMatch[] {
+  const pattern = effectPattern(search);
+  if (!pattern) return [];
+  return items.map((item) => ({ item, lines: item.description.map(plainLine).filter((line) => pattern.test(line)) }))
+    .filter((found) => found.lines.length).sort((a, b) => a.item.name.localeCompare(b.item.name));
+}
+
 /**
  * The entries whose names contain the search, ignoring case: an exact name first, then names that start with it, then
  * the rest, each group by name.
