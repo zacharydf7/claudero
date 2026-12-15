@@ -41,6 +41,9 @@ const t_tick MIN_RANDOMWALKTIME = 4000;
 // How often a monster will check for using a skill on non-berserk and non-dead states (in ms)
 const t_tick MOB_SKILL_INTERVAL = 1000;
 
+// Custom: a spawn that waits at least this long (in milliseconds) to come back has a respawn_timer row while dead (#116)
+const uint32 RESPAWN_LISTED_DELAY = 300000;
+
 //Distance that slaves should keep from their master.
 #define MOB_SLAVEDISTANCE 2
 
@@ -397,6 +400,7 @@ struct mob_data : public block_list {
 	uint32 spotted_log[DAMAGELOG_SIZE];
 	struct spawn_data *spawn; //Spawn data.
 	int32 spawn_timer; //Required for Convex Mirror
+	bool respawn_listed; // Custom: has a row in respawn_timer until it spawns again (#116)
 	int16 centerX, centerY; // Spawn center of this individual monster
 	struct s_mob_lootitem *lootitems;
 	int16 mob_id;

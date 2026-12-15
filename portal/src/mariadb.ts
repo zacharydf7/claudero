@@ -5,7 +5,8 @@ import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  OwnParagonCharacter, ParagonCharacter, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  OwnParagonCharacter, ParagonCharacter, RespawnTimer, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord,
+  WebRequest,
 } from "./store.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
 
@@ -430,6 +431,13 @@ export class MariaDbStore implements Store {
       queries.flatMap(() => [accountId, itemId]));
     return rows.filter((row) => Number(row.amount) > 0).map((row) => ({ place: row.place, tab: Number(row.tab),
       character: row.name, amount: Number(row.amount), equipped: Number(row.equipped) }));
+  }
+
+  async respawnTimers(maps: string[]): Promise<RespawnTimer[]> {
+    if (!maps.length) return [];
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT map, mob_id, respawn_at FROM respawn_timer WHERE map IN (?) ORDER BY respawn_at", [maps]);
+    return rows.map((row) => ({ map: row.map, mobId: row.mob_id, respawnAt: new Date(Number(row.respawn_at) * 1000) }));
   }
 
   async accountActs(accountId: number): Promise<ActProgress[]> {

@@ -411,6 +411,238 @@
      "items": [],
      "counters": []
     }
+   ],
+   "respawns": [
+    {
+     "map": "a1_fild01",
+     "place": "Greenwood Road",
+     "mob": 31128,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a1_fild01",
+     "place": "Greenwood Road",
+     "mob": 31129,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_fild01",
+     "place": "Greenwood Road",
+     "mob": 31130,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a1_fild02",
+     "place": "Spore Hollow",
+     "mob": 31140,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a1_fild02",
+     "place": "Spore Hollow",
+     "mob": 31141,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_fild02",
+     "place": "Spore Hollow",
+     "mob": 31142,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a1_den",
+     "place": "Rotwood Den",
+     "mob": 31150,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a1_den",
+     "place": "Rotwood Den",
+     "mob": 31151,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_den",
+     "place": "Rotwood Den",
+     "mob": 31152,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a1_fild03",
+     "place": "Wolfrun Hills",
+     "mob": 31160,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_fild03",
+     "place": "Wolfrun Hills",
+     "mob": 31161,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a1_fild03",
+     "place": "Wolfrun Hills",
+     "mob": 31002,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a1_fild04",
+     "place": "Haunted Woods",
+     "mob": 31109,
+     "amount": 1,
+     "minutes": [
+      120,
+      130
+     ]
+    },
+    {
+     "map": "a1_fild04",
+     "place": "Haunted Woods",
+     "mob": 31110,
+     "amount": 2,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_fild04",
+     "place": "Haunted Woods",
+     "mob": 31111,
+     "amount": 2,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_fild04",
+     "place": "Haunted Woods",
+     "mob": 31112,
+     "amount": 1,
+     "minutes": [
+      30,
+      45
+     ]
+    },
+    {
+     "map": "a1_fild04",
+     "place": "Haunted Woods",
+     "mob": 31113,
+     "amount": 1,
+     "minutes": [
+      60,
+      90
+     ]
+    },
+    {
+     "map": "a1_fild04",
+     "place": "Haunted Woods",
+     "mob": 31114,
+     "amount": 1,
+     "minutes": [
+      240,
+      270
+     ]
+    },
+    {
+     "map": "a1_dun01",
+     "place": "Moonlit Hollows F1",
+     "mob": 31012,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    },
+    {
+     "map": "a1_dun02",
+     "place": "Moonlit Hollows F2",
+     "mob": 31170,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_dun03",
+     "place": "Moonlit Hollows F3",
+     "mob": 31171,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a1_dun03",
+     "place": "Moonlit Hollows F3",
+     "mob": 31172,
+     "amount": 1,
+     "minutes": [
+      40,
+      60
+     ]
+    },
+    {
+     "map": "a1_dun04",
+     "place": "Moonlit Hollows F4",
+     "mob": 31001,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    }
    ]
   },
   {
@@ -650,6 +882,248 @@
        "label": "tablets",
        "bits": true
       }
+     ]
+    }
+   ],
+   "respawns": [
+    {
+     "map": "a2_fild01",
+     "place": "Sunscorch Flats",
+     "mob": 31181,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_fild01",
+     "place": "Sunscorch Flats",
+     "mob": 31182,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_fild01",
+     "place": "Sunscorch Flats",
+     "mob": 31183,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a2_crypt",
+     "place": "Embalmer's Crypt",
+     "mob": 31188,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_crypt",
+     "place": "Embalmer's Crypt",
+     "mob": 31189,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_crypt",
+     "place": "Embalmer's Crypt",
+     "mob": 31003,
+     "amount": 1,
+     "minutes": [
+      5,
+      8
+     ]
+    },
+    {
+     "map": "a2_fild02",
+     "place": "Chittering Canyon",
+     "mob": 31198,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_fild02",
+     "place": "Chittering Canyon",
+     "mob": 31199,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_fild02",
+     "place": "Chittering Canyon",
+     "mob": 31200,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a2_hive01",
+     "place": "The Burrow F1",
+     "mob": 31208,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_hive02",
+     "place": "The Burrow F2",
+     "mob": 31209,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_hive02",
+     "place": "The Burrow F2",
+     "mob": 31004,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    },
+    {
+     "map": "a2_fild03",
+     "place": "Windswept Wastes",
+     "mob": 31218,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_fild03",
+     "place": "Windswept Wastes",
+     "mob": 31219,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_fild03",
+     "place": "Windswept Wastes",
+     "mob": 31220,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a2_fild04",
+     "place": "Mirage Oasis",
+     "mob": 31229,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_fild04",
+     "place": "Mirage Oasis",
+     "mob": 31230,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_fild04",
+     "place": "Mirage Oasis",
+     "mob": 31005,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a2_fild05",
+     "place": "Valley of Kings",
+     "mob": 31239,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_fild05",
+     "place": "Valley of Kings",
+     "mob": 31240,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_fild05",
+     "place": "Valley of Kings",
+     "mob": 31241,
+     "amount": 1,
+     "minutes": [
+      45,
+      60
+     ]
+    },
+    {
+     "map": "a2_dun02",
+     "place": "Sun King's Descent F2",
+     "mob": 31250,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a2_dun03",
+     "place": "Sun King's Descent F3",
+     "mob": 31251,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a2_dun04",
+     "place": "Sun King's Sanctum",
+     "mob": 31006,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
      ]
     }
    ]
@@ -897,6 +1371,88 @@
       }
      ]
     }
+   ],
+   "respawns": [
+    {
+     "map": "a3_root01",
+     "place": "The Rootdeep F1",
+     "mob": 31270,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a3_root02",
+     "place": "The Rootdeep F2",
+     "mob": 31271,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a3_root02",
+     "place": "The Rootdeep F2",
+     "mob": 31018,
+     "amount": 1,
+     "minutes": [
+      5,
+      8
+     ]
+    },
+    {
+     "map": "a3_fild02",
+     "place": "Deep Jungle",
+     "mob": 31019,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a3_cove",
+     "place": "Smugglers' Cove",
+     "mob": 31020,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    },
+    {
+     "map": "a3_dun01",
+     "place": "Drowned Temple F1",
+     "mob": 31334,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a3_dun02",
+     "place": "Drowned Temple F2",
+     "mob": 31335,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a3_dun03",
+     "place": "Tyrant's Throne",
+     "mob": 31021,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    }
    ]
   },
   {
@@ -1139,6 +1695,188 @@
       }
      ]
     }
+   ],
+   "respawns": [
+    {
+     "map": "a4_fild01",
+     "place": "Gallows Heath",
+     "mob": 31030,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_fild01",
+     "place": "Gallows Heath",
+     "mob": 31399,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_fild01",
+     "place": "Gallows Heath",
+     "mob": 31400,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_fild02",
+     "place": "Weeping Fields",
+     "mob": 31401,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_fild02",
+     "place": "Weeping Fields",
+     "mob": 31402,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_shore",
+     "place": "Nameless Shore",
+     "mob": 31403,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_shore",
+     "place": "Nameless Shore",
+     "mob": 31404,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_abbey02",
+     "place": "Ashen Cathedral F2",
+     "mob": 31031,
+     "amount": 1,
+     "minutes": [
+      5,
+      8
+     ]
+    },
+    {
+     "map": "a4_abbey01",
+     "place": "Ashen Cathedral F1",
+     "mob": 31405,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_abbey02",
+     "place": "Ashen Cathedral F2",
+     "mob": 31406,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_dun01",
+     "place": "Damned City F1",
+     "mob": 31407,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_dun02",
+     "place": "Damned City F2",
+     "mob": 31408,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_dun03",
+     "place": "Damned City F3",
+     "mob": 31409,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_fire01",
+     "place": "Burning Deep F1",
+     "mob": 31410,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a4_fire02",
+     "place": "Burning Deep F2",
+     "mob": 31411,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_fire02",
+     "place": "Burning Deep F2",
+     "mob": 31032,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    },
+    {
+     "map": "a4_dun04",
+     "place": "Pale Throne",
+     "mob": 31412,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a4_dun04",
+     "place": "Pale Throne",
+     "mob": 31033,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    }
    ]
   },
   {
@@ -1377,6 +2115,158 @@
        "label": "tablets",
        "bits": true
       }
+     ]
+    }
+   ],
+   "respawns": [
+    {
+     "map": "a5_fild01",
+     "place": "Windscar Heights",
+     "mob": 31413,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a5_fild02",
+     "place": "Cloudbreak Ridge",
+     "mob": 31414,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a5_fild02",
+     "place": "Cloudbreak Ridge",
+     "mob": 31052,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a5_wyrm01",
+     "place": "Wyrm's Roost F1",
+     "mob": 31418,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a5_wyrm02",
+     "place": "Wyrm's Roost F2",
+     "mob": 31419,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a5_wyrm02",
+     "place": "Wyrm's Roost F2",
+     "mob": 31054,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    },
+    {
+     "map": "a5_ice01",
+     "place": "Rimeholt F1",
+     "mob": 31415,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a5_ice02",
+     "place": "Rimeholt F2",
+     "mob": 31416,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a5_ice03",
+     "place": "Rimeholt F3",
+     "mob": 31417,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a5_ice03",
+     "place": "Rimeholt F3",
+     "mob": 31053,
+     "amount": 1,
+     "minutes": [
+      5,
+      8
+     ]
+    },
+    {
+     "map": "a5_tem01",
+     "place": "Allfather's Temple F1",
+     "mob": 31420,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a5_tem02",
+     "place": "Allfather's Temple F2",
+     "mob": 31421,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a5_tem03",
+     "place": "Allfather's Temple F3",
+     "mob": 31422,
+     "amount": 1,
+     "minutes": [
+      30,
+      50
+     ]
+    },
+    {
+     "map": "a5_forge",
+     "place": "Einherjar Forge",
+     "mob": 31423,
+     "amount": 1,
+     "minutes": [
+      20,
+      30
+     ]
+    },
+    {
+     "map": "a5_dun04",
+     "place": "Hall of the Slain",
+     "mob": 31055,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
      ]
     }
    ]

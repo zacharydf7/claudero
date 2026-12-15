@@ -1122,6 +1122,17 @@ int32 mob_setdelayspawn(mob_data *md)
 	if( md->spawn_timer != INVALID_TIMER )
 		delete_timer(md->spawn_timer, mob_delayspawn);
 	md->spawn_timer = add_timer(gettick()+spawntime, mob_delayspawn, md->id, 0);
+
+	// The portal shows when each slow spawn on the world's maps comes back (#116): a row per dead one, as a Unix time.
+	// npc/custom/respawns.txt creates the table, and empties it at startup and whenever the scripts load again.
+	if (md->spawn->delay1 >= RESPAWN_LISTED_DELAY && map[md->spawn->m].instance_id == 0) {
+		if (SQL_ERROR == Sql_Query(mmysql_handle, "REPLACE INTO `respawn_timer` (`gid`, `map`, `mob_id`, `respawn_at`) "
+			"VALUES (%d, '%s', %d, %" PRIu64 ")", md->id, map[md->spawn->m].name, md->spawn->id,
+			static_cast<uint64>(time(nullptr)) + spawntime / 1000))
+			Sql_ShowDebug(mmysql_handle);
+		else
+			md->respawn_listed = true;
+	}
 	return 0;
 }
 
@@ -1378,6 +1389,11 @@ int32 mob_spawn (mob_data *md)
 	t_tick tick = gettick();
 
 	md->next_thinktime = tick;
+	if (md->respawn_listed) {
+		if (SQL_ERROR == Sql_Query(mmysql_handle, "DELETE FROM `respawn_timer` WHERE `gid` = %d", md->id))
+			Sql_ShowDebug(mmysql_handle);
+		md->respawn_listed = false;
+	}
 	if (md->prev != nullptr)
 		unit_remove_map(md,CLR_RESPAWN);
 	else

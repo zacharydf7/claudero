@@ -43,6 +43,13 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual(acts.counters(acts.npcs(2), 2, 92005), [{'var': 'A2Elites', 'count': 5, 'label': 'elites',
                                                                              'bits': False}])
 
+    def test_respawns_should_list_the_acts_slow_spawns_when_given_an_act(self):
+        found = {(r['map'], r['mob']): r for r in acts.respawns(1, {'a1_fild04': 'Haunted Wood'})}
+        self.assertEqual(found[('a1_fild04', 31114)], {'map': 'a1_fild04', 'place': 'Haunted Wood', 'mob': 31114,
+                                                       'amount': 1, 'minutes': [240, 270]})
+        self.assertEqual(found[('a1_fild04', 31110)]['amount'], 2)
+        self.assertFalse([key for key in found if '_rift' in key[0] or not key[0].startswith('a1_')])
+
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(acts.JSON_OUT.read_text(encoding='utf-8'), acts.render(),
                          'rerun python deploy/acts/build.py')

@@ -18,8 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'npc/custom/bestiary_spawns.txt'
 JSON_OUT = ROOT / 'portal/src/bestiary.json'
 SCRIPT = ROOT / 'npc/custom/bestiary.txt'
-# A spawn line's map, monster, amount and respawn delay, if it has one.
-SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),(\d+)(?:,(\d+))?')
+# A spawn line's map, monster, amount, and respawn delay and its random extra, if it has them.
+SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_|miniboss_)?monster\t[^\t]*\t(\d+),(\d+)'
+                   r'(?:,(\d+)(?:,(\d+))?)?')
 # A monster whose every spawn waits at least this long (in milliseconds) to respawn is a rare spawn.
 RARE_DELAY = 600000
 # Rare spawns that come back sooner: the Christmas event's Wicked Snowman and Patchwork Bear (christmas.txt).

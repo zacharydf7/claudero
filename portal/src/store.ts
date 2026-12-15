@@ -152,6 +152,13 @@ export interface CharacterQuest {
   counts: number[];
 }
 
+/** A dead monster from a slow spawn, and when it comes back (respawn_timer, kept by the map server's mob.cpp). */
+export interface RespawnTimer {
+  map: string;
+  mobId: number;
+  respawnAt: Date;
+}
+
 /** Which of an act's areas and waypoints an account has found (npc/custom/acts.txt). */
 export interface ActProgress {
   act: number;
@@ -225,6 +232,8 @@ export interface Store {
   characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>>;
   /** Where the account has an item: storage, then the Storehouse tabs, then its characters in select-screen order. */
   itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]>;
+  /** The dead monsters from slow spawns on `maps`, the soonest back first. */
+  respawnTimers(maps: string[]): Promise<RespawnTimer[]>;
   /** The account's progress in each act it has found any area of, by act. */
   accountActs(accountId: number): Promise<ActProgress[]>;
   accountWaystones(accountId: number): Promise<WaystoneProgress>;

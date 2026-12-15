@@ -4,7 +4,9 @@
 - deploy/client/quests.lua: each quest's description and the area its Summary names;
 - npc/custom/act<N>_quests.txt and act<N>_side.txt: who gives each quest and where they stand (the NPC whose "!"
   marker waits for the quest), the items a fetch quest takes (its "?" marker's F_Have checks) and the counters other
-  quests keep in character variables (the marker's other checks, such as A1Crates == 15).
+  quests keep in character variables (the marker's other checks, such as A1Crates == 15);
+- the spawn lines npc/scripts_custom.conf loads: each act map's slow spawns, whose respawn times the map server keeps
+  in respawn_timer (src/map/mob.cpp, #116). The Memory Rifts' maps are left out.
 Each act's bounty (Wanted: Elites) and wave event are one script for every act, so SHARED names them. The bounty is
 daily, and BOUNTY holds its counter, which its marker builds at run time.
 
@@ -36,6 +38,8 @@ SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
 DAILY = 5
 # The bounty's counter, A<act>Elites, and the elites it asks for (BountyBoard in npc/custom/act1_side.txt).
 BOUNTY = ('Elites', 5)
+# Spawns that wait at least this long to come back get a respawn_timer row while dead (RESPAWN_LISTED_DELAY, mob.hpp).
+RESPAWN_LISTED = 300000
 
 
 def main_ids(act):
@@ -117,6 +121,25 @@ def counters(scripts, act, qid):
              'label': var.removeprefix(f'A{act}').lower(), 'bits': op == '='} for var, op, count in found]
 
 
+def respawns(act, names):
+    """
+    The act's slow spawns, as {map, place, mob, amount, minutes: [shortest, longest]}, in the order the scripts load
+    them. The portal matches the map server's timers to them by map and monster, so lines with both the same add up.
+    """
+    found = {}
+    for path in bestiary.loaded_files('npc/scripts_custom.conf', set()):
+        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+            m = bestiary.SPAWN.match(line)
+            if not m or not m[1].startswith(f'a{act}_') or '_rift' in m[1] or int(m[4] or 0) < RESPAWN_LISTED:
+                continue
+            low, high = int(m[4]) // 60000, (int(m[4]) + int(m[5] or 0)) // 60000
+            entry = found.setdefault((m[1], int(m[2])), {'map': m[1], 'place': names.get(m[1], m[1]),
+                                                         'mob': int(m[2]), 'amount': 0, 'minutes': [low, high]})
+            entry['amount'] += int(m[3])
+            entry['minutes'] = [min(entry['minutes'][0], low), max(entry['minutes'][1], high)]
+    return list(found.values())
+
+
 def target(entry, names, mob_ids):
     """A kill target as the portal reads it: how many, and the monster or the map they count on."""
     found = {'count': entry['Count']}
@@ -149,7 +172,7 @@ def render():
                                'place': names.get(who[1], who[1]), 'area': summary, 'description': description,
                                'targets': [target(t, names, mob_ids) for t in db[qid].get('Targets', [])],
                                'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid)})
-        acts.append({'act': act, 'quests': quests})
+        acts.append({'act': act, 'quests': quests, 'respawns': respawns(act, names)})
     return json.dumps({'acts': acts}, indent=1, ensure_ascii=False) + '\n'
 
 

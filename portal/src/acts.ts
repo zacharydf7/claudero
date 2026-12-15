@@ -32,8 +32,18 @@ export interface ActQuest {
   counters: { var: string; count: number; label: string; bits: boolean }[];
 }
 
+/** A slow spawn on one of the act's maps: one the map server keeps respawn times for. */
+export interface ActRespawn {
+  map: string;
+  place: string;
+  mob: number;
+  amount: number;
+  /** How long it takes to come back: [shortest, longest] in minutes. */
+  minutes: [number, number];
+}
+
 export interface ActsData {
-  acts: { act: number; quests: ActQuest[] }[];
+  acts: { act: number; quests: ActQuest[]; respawns: ActRespawn[] }[];
 }
 
 export function loadActs(): ActsData {

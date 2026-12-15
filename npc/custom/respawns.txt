@@ -1,0 +1,21 @@
+//===== Respawn timers =======================================
+//= The portal's Acts page shows when each slow spawn comes back (#116). The map server adds a row to respawn_timer
+//= when a monster from a spawn that waits at least 5 minutes dies, and removes it when the monster spawns again
+//= (mob.cpp). Starting the server, or loading the scripts again, spawns every monster afresh, so the table starts
+//= empty each time. OnInterIfInit runs on every connection to the char server and after each script reload, but only
+//= a server start or a script reload has cleared $@RespawnTimers, so a reconnect alone leaves the timers be. A dry
+//= load of the scripts shares the live database but never reaches the char server, so it leaves the table alone.
+//============================================================
+
+-	script	RespawnTimers	-1,{
+	end;
+
+OnInterIfInit:
+	if ($@RespawnTimers)
+		end;
+	query_sql "CREATE TABLE IF NOT EXISTS `respawn_timer` (`gid` INT UNSIGNED NOT NULL PRIMARY KEY, " +
+		"`map` VARCHAR(16) NOT NULL, `mob_id` INT UNSIGNED NOT NULL, `respawn_at` BIGINT UNSIGNED NOT NULL)";
+	query_sql "TRUNCATE TABLE `respawn_timer`";
+	$@RespawnTimers = 1;
+	end;
+}

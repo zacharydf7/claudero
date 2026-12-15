@@ -1,10 +1,10 @@
 import { html, raw } from "hono/html";
-import { questStatus, type ActQuest, type ActsData, type QuestStatus } from "./acts.ts";
+import { questStatus, type ActQuest, type ActRespawn, type ActsData, type QuestStatus } from "./acts.ts";
 import type { Database } from "./database.ts";
-import { itemLink } from "./databaseViews.ts";
+import { itemLink, monsterLink } from "./databaseViews.ts";
 import { bitCount } from "./journal.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
-import type { AccountCharacter, ActProgress, CharacterQuest, ItemStack } from "./store.ts";
+import type { AccountCharacter, ActProgress, CharacterQuest, ItemStack, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
 
 const ACTS_STYLE = `
@@ -15,6 +15,16 @@ const ACTS_STYLE = `
   .quests ul { margin: .2rem 0 0; padding-left: 1.1rem; }
   @media (max-width: 640px) { .quests > li { grid-template-columns: 1fr; } }
 `;
+
+// Each respawn timer counts down to when its monster is back.
+const RESPAWN_SCRIPT = `const timers = document.querySelectorAll("[data-back]");
+const show = () => timers.forEach(el => {
+  const left = Math.max(0, Math.floor((Number(el.dataset.back) - Date.now()) / 1000));
+  const h = Math.floor(left / 3600), m = Math.floor(left / 60) % 60, s = String(left % 60).padStart(2, "0");
+  el.textContent = !left ? "any moment now" : "in " + (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + s;
+});
+show();
+setInterval(show, 1000);`;
 
 /** What the Acts page shows: the act, the character whose quests it shows, and that character's data. */
 export interface ActsView {
@@ -27,9 +37,14 @@ export interface ActsView {
   carried: ItemStack[];
   stored: ItemStack[];
   progress: ActProgress[];
+  /** Whether the respawn timers are every act's, rather than the act's. */
+  allActs: boolean;
+  /** The dead monsters from the slow spawns shown, the soonest back first. */
+  respawns: RespawnTimer[];
 }
 
-const actsHref = (act: number, charId: number | undefined) => `/acts?act=${act}${charId ? `&char=${charId}` : ""}`;
+const actsHref = (act: number, charId: number | undefined, allActs: boolean) =>
+  `/acts?act=${act}${charId ? `&char=${charId}` : ""}${allActs ? "&respawns=all" : ""}`;
 
 function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
   if (status.state === "new") return html`<div class="muted">Not started</div>`;
@@ -66,6 +81,45 @@ function questList(quests: ActQuest[], view: ActsView, database: Database) {
     ${view.character ? statusCell(quest, statusOf(quest, view), database) : ""}</li>`)}</ul>`;
 }
 
+// How long a spawn takes to come back, in hours from 3 hours on: "20–30 min", "4–4.5 hours".
+function waitText(shortest: number, longest: number) {
+  const hours = shortest >= 180;
+  const [low, high] = [shortest, longest].map((minutes) => hours ? Math.round(minutes / 6) / 10 : minutes);
+  return `${low === high ? low : `${low}–${high}`} ${hours ? "hours" : "min"}`;
+}
+
+function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[], database: Database) {
+  const dead = timers.filter((timer) => timer.map === spawn.map && timer.mobId === spawn.mob);
+  const monster = database.monster.get(spawn.mob);
+  const [shortest, longest] = spawn.minutes;
+  const left = dead.length ? Math.max(0, Math.floor((dead[0].respawnAt.getTime() - Date.now()) / 1000)) : 0;
+  const [h, m, s] = [Math.floor(left / 3600), Math.floor(left / 60) % 60, String(left % 60).padStart(2, "0")];
+  const status = !dead.length
+    ? html`<span class="up">${spawn.amount > 1 ? `All ${spawn.amount} alive` : "Alive"}</span>`
+    : html`${spawn.amount > 1 ? `${Math.max(0, spawn.amount - dead.length)} of ${spawn.amount} alive, next back `
+      : "Back "}<span class="countdown" data-back="${dead[0].respawnAt.getTime()}">${!left ? "any moment now"
+      : `in ${h ? `${h}:${String(m).padStart(2, "0")}` : m}:${s}`}</span>`;
+  return html`<tr>${act ? html`<td>${act}</td>` : ""}<td>${monster ? monsterLink(monster) : `Monster ${spawn.mob}`}</td>
+    <td><a href="/database/maps/${spawn.map}">${spawn.place}</a></td>
+    <td class="muted">${waitText(shortest, longest)}</td><td>${status}</td></tr>`;
+}
+
+/** The slow spawns of the act, or of every act, with when each dead one is back. */
+function respawnCard(data: ActsData, view: ActsView, database: Database) {
+  const charId = view.character?.charId;
+  const acts = view.allActs ? data.acts : data.acts.filter((a) => a.act === view.act);
+  return html`<section class="card"><h2>Respawns</h2>
+    <nav class="journal-filters" aria-label="Respawns">${[false, true].map((all) => html`<a href="${actsHref(view.act,
+      charId, all)}"${all === view.allActs ? raw(' class="here" aria-current="page"') : ""}>${all ? "All acts"
+      : `Act ${view.act}`}</a>`)}</nav>
+    <table class="data"><thead><tr>${view.allActs ? html`<th>Act</th>` : ""}<th>Monster</th><th>Where</th>
+      <th>Comes back in</th><th>Now</th></tr></thead><tbody>
+      ${acts.flatMap((a) => a.respawns.map((spawn) => respawnRow(view.allActs ? a.act : null, spawn, view.respawns,
+        database)))}</tbody></table>
+    <p class="muted">Monsters that take 5 minutes or more to come back. A server restart brings them all back.</p>
+    <script>${raw(RESPAWN_SCRIPT)}</script></section>`;
+}
+
 /** Each act's quests, with where the chosen character stands on each, and how far the account has come there. */
 export function actsPage(data: ActsData, database: Database, view: ActsView) {
   const charId = view.character?.charId;
@@ -77,12 +131,12 @@ export function actsPage(data: ActsData, database: Database, view: ActsView) {
   const main = act.quests.filter((quest) => quest.kind === "main");
   const side = act.quests.filter((quest) => quest.kind === "side");
   return html`<style>${raw(JOURNAL_STYLE)}${raw(ACTS_STYLE)}</style>
-    <nav class="tabs" aria-label="Act">${data.acts.map((a) => html`<a href="${actsHref(a.act, charId)}"${a.act
-      === view.act ? raw(' class="here" aria-current="page"') : ""}>Act ${a.act}</a>`)}</nav>
+    <nav class="tabs" aria-label="Act">${data.acts.map((a) => html`<a href="${actsHref(a.act, charId,
+      view.allActs)}"${a.act === view.act ? raw(' class="here" aria-current="page"') : ""}>Act ${a.act}</a>`)}</nav>
     <section class="card">
       <h2>Act ${view.act}${area ? `: ${area.areas[0][1]}` : ""}</h2>
       ${view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${view.characters.map((ch) =>
-        html`<a href="${actsHref(view.act, ch.charId)}"${ch.charId === charId
+        html`<a href="${actsHref(view.act, ch.charId, view.allActs)}"${ch.charId === charId
           ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
         : html`<p class="muted">Make a character in the game to follow its quests here.</p>`}
       <div class="summary">
@@ -95,5 +149,6 @@ export function actsPage(data: ActsData, database: Database, view: ActsView) {
         ?? "each character"}. Everything here is as the game last saved it.</p>
     </section>
     <section class="card"><h2>Main quests</h2>${questList(main, view, database)}</section>
-    <section class="card"><h2>Side quests</h2>${questList(side, view, database)}</section>`;
+    <section class="card"><h2>Side quests</h2>${questList(side, view, database)}</section>
+    ${respawnCard(data, view, database)}`;
 }

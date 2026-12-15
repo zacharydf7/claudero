@@ -3,7 +3,7 @@ import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  OwnParagonCharacter, Store,
+  OwnParagonCharacter, RespawnTimer, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { journalRecord, type JournalRecord } from "../src/journal.ts";
@@ -30,6 +30,7 @@ export class MemoryStore implements Store {
   /** Characters' quest logs and number variables, by character id. */
   quests = new Map<number, CharacterQuest[]>();
   numbers = new Map<number, Map<string, number>>();
+  respawns: RespawnTimer[] = [];
   /** Items in characters' inventories and carts, by character id. */
   inventories = new Map<number, ItemStack[]>();
   carts = new Map<number, ItemStack[]>();
@@ -217,6 +218,11 @@ export class MemoryStore implements Store {
           equipped: total(this.inventories.get(c.charId), true) },
         { place: "cart" as const, tab: 0, character: c.name, amount: total(this.carts.get(c.charId)), equipped: 0 }])];
     return holdings.filter((holding) => holding.amount > 0);
+  }
+
+  async respawnTimers(maps: string[]) {
+    return this.respawns.filter((timer) => maps.includes(timer.map))
+      .sort((a, b) => a.respawnAt.getTime() - b.respawnAt.getTime());
   }
 
   async accountActs(accountId: number) {

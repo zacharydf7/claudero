@@ -59,7 +59,7 @@ function monsterPicture(monster: DbMonster, size: "small" | "large") {
 }
 
 export const itemLink = (item: DbItem) => html`<a href="/database/items/${item.id}">${item.name}</a>`;
-const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
+export const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
 const mapLink = (place: DbMap) => html`<a href="/database/maps/${place.map}">${huntPlace(place)}</a>`;
 
 /**

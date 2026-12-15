@@ -324,13 +324,15 @@ export function createApp(options: AppOptions): Hono<Env> {
     const act = acts.acts.find((a) => a.act === wholeNumber(c.req.query("act")))?.act
       ?? acts.acts.find((a) => a.act === inAct)?.act ?? 1;
     const counters = acts.acts.find((a) => a.act === act)!.quests.flatMap((quest) => quest.counters.map((n) => n.var));
-    const [log, numbers, carried, stored, progress] = await Promise.all([
+    const allActs = c.req.query("respawns") === "all";
+    const spawnMaps = acts.acts.filter((a) => allActs || a.act === act).flatMap((a) => a.respawns.map((r) => r.map));
+    const [log, numbers, carried, stored, progress, respawns] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
       character ? store.characterNumbers(accountId, character.charId, counters) : new Map<string, number>(),
       character ? store.characterItems(accountId, character.charId, "inventory") : [],
-      store.storageItems(accountId), store.accountActs(accountId)]);
-    return page(c, "Acts",
-      actsPage(acts, database, { act, characters, character, log, numbers, carried, stored, progress }));
+      store.storageItems(accountId), store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)])]);
+    return page(c, "Acts", actsPage(acts, database,
+      { act, characters, character, log, numbers, carried, stored, progress, allActs, respawns }));
   });
 
   // Kafra storage, or with ?tab= one of the storage tabs the account's Storehouse has opened.

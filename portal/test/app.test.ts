@@ -66,8 +66,11 @@ const ACTS: ActsData = { acts: [
     { ...QUEST, id: 91005, kind: "side", title: "Wanted: Elites", daily: true, giver: "Bounty Board", area: "Act 1",
       targets: [], counters: [{ var: "A1Elites", count: 5, label: "elites", bits: false }] },
     { ...QUEST, id: 91003, kind: "side", title: "Lost Supplies", giver: "Quartermaster", targets: [],
-      counters: [{ var: "A1Crates", count: 4, label: "crates", bits: true }] }] },
-  { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" }] }] };
+      counters: [{ var: "A1Crates", count: 4, label: "crates", bits: true }] }],
+    respawns: [{ map: "a1_fild01", place: "Greenwood Road", mob: 1002, amount: 1, minutes: [30, 50] },
+      { map: "a1_fild02", place: "Wolfrun Hills", mob: 1063, amount: 2, minutes: [20, 20] }] },
+  { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" }],
+    respawns: [{ map: "a2_fild01", place: "Sunscorch Flats", mob: 1002, amount: 1, minutes: [240, 270] }] }] };
 
 const ADVENTURES: AdventureData = {
   ventures: [
@@ -1048,6 +1051,30 @@ test("acts_ShouldListTheQuestsWithoutStatus_WhenTheAccountHasNoCharacters", asyn
   assert.match(body, /Make a character in the game/);
   assert.match(body, /The Road Out/);
   assert.doesNotMatch(body, /Not started|quests done/);
+});
+
+test("acts_ShouldShowWhenEachDeadMonsterIsBack_WhenGivenRespawnTimers", async () => {
+  const { get, signIn, store } = setup();
+  const back = new Date(Date.now() + 754_500);
+  store.respawns = [{ map: "a1_fild02", mobId: 1063, respawnAt: back },
+    { map: "a2_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 60_000) }];
+  const body = await (await get("/acts?act=1", await signIn())).text();
+  assert.match(body, new RegExp(/Poring<\/a><\/td>\s*<td><a href="\/database\/maps\/a1_fild01">/.source
+    + /Greenwood Road<\/a><\/td>\s*<td class="muted">30–50 min<\/td><td><span class="up">Alive<\/span>/.source));
+  assert.match(body, new RegExp(`Lunatic</a></td>[^]*?20 min</td><td>1 of 2 alive, next back <span class="countdown" `
+    + `data-back="${back.getTime()}">in 12:3[34]</span>`));
+  assert.doesNotMatch(body, /Sunscorch Flats/);
+});
+
+test("acts_ShouldListEveryActsRespawns_WhenAskedForAllActs", async () => {
+  const { get, signIn, store } = setup();
+  store.respawns = [{ map: "a2_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 3_725_000) }];
+  const body = await (await get("/acts?act=1&respawns=all", await signIn())).text();
+  assert.match(body, /<a href="\/acts\?act=1&amp;respawns=all" class="here" aria-current="page">All acts<\/a>/);
+  assert.match(body, /<tr><td>1<\/td><td><a href="\/database\/monsters\/1002">Poring/);
+  assert.match(body,
+    /<td>2<\/td>[^]*?Sunscorch Flats[^]*?4–4.5 hours[^]*?Back <span class="countdown" data-back="\d+">in 1:02:0[45]<\/span>/);
+  assert.match(body, /href="\/acts\?act=2&amp;respawns=all">Act 2<\/a>/);
 });
 
 test("acts_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
