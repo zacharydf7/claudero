@@ -18,7 +18,8 @@ export interface AlbumData {
   elements: string[];
   /** The percent against each element with a card in, the percent against a size once `sizeCards` of its cards are
    * in, the cards for each All stats +1 from MVP cards, the cards for each EXP and Item Find +1%, the most EXP and the
-   * most Item Find the cards' own bonuses give, and the spares a card has taken at ranks 1, 2 and 3. */
+   * most Item Find the cards' own bonuses give, the spares a card has taken at ranks 1, 2 and 3, and the spares from
+   * one set that trade for a regular card of it. */
   elementBonus: number;
   sizeBonus: number;
   sizeCards: number;
@@ -26,6 +27,7 @@ export interface AlbumData {
   step: number;
   cap: number;
   rankSpares: number[];
+  trade: number;
 }
 
 export const SIZES = ["small", "medium", "large"];
@@ -42,11 +44,17 @@ export function setStage(set: AlbumData["sets"][number], held: Set<number>) {
 export const albumCards = (data: AlbumData, words: number[], ranges: [number, number][]) =>
   new Set(Object.keys(data.cards).map(Number).filter((card) => albumHas(words, ranges, card)));
 
-/** A card's album rank, 1 to 3, from the spares it has taken (#AlbSpare, by bit: F_AlbRank). */
-export function cardRank(data: AlbumData, spares: number[], ranges: [number, number][], card: number) {
-  const taken = spares[cardBit(ranges, card)] ?? 0;
-  return 1 + (taken >= data.rankSpares[1] ? 1 : 0) + (taken >= data.rankSpares[2] ? 1 : 0);
-}
+/** The spares a card has taken (#AlbSpare, by bit). */
+export const sparesTaken = (spares: number[], ranges: [number, number][], card: number) =>
+  spares[cardBit(ranges, card)] ?? 0;
+
+/** A card's album rank, 1 to 3, from the spares it has taken (F_AlbRank). */
+export const rankFrom = (data: AlbumData, taken: number) =>
+  1 + (taken >= data.rankSpares[1] ? 1 : 0) + (taken >= data.rankSpares[2] ? 1 : 0);
+
+/** A card's album rank, 1 to 3, from the account's #AlbSpare. */
+export const cardRank = (data: AlbumData, spares: number[], ranges: [number, number][], card: number) =>
+  rankFrom(data, sparesTaken(spares, ranges, card));
 
 /** A card bonus's text at a total `value` (F_AlbBonusText): hundredths keep a leading zero and drop a trailing one. */
 function kindText(kind: AlbumData["kinds"][number], value: number) {

@@ -1,5 +1,7 @@
 import { html, raw } from "hono/html";
+import { christmasBonuses, rankFrom, setStage, type AlbumData } from "./album.ts";
 import type { Database, DbMonster } from "./database.ts";
+import { itemLink } from "./databaseViews.ts";
 import {
   bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary, type BestiaryMonster,
   type JournalData, type JournalRecord, type StarMap, type Stars,
@@ -53,6 +55,10 @@ export const JOURNAL_STYLE = `
     border-top: 1px solid var(--line); }
   ul.streaks li:first-child { border-top: 0; }
   .countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .album-cards { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .85rem; }
+  .album-cards li { display: flex; justify-content: space-between; gap: .5rem; padding: .15rem 0; }
+  .album-cards li.missing a { color: var(--muted); }
+  .album-steps li { margin-bottom: .35rem; }
 `;
 
 // Each countdown shows the time left until its streak lapses, and says so once it has.
@@ -66,9 +72,11 @@ setInterval(tick, 1000);`;
 
 export const REGION_NAMES = ["", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Lutie"];
 
-export type JournalTab = "bestiary" | "stars";
+export const JOURNAL_TABS = ["bestiary", "stars", "album"] as const;
+export type JournalTab = (typeof JOURNAL_TABS)[number];
 
-/** What the Journal page shows: its tab, and the act it's narrowed to (0 for monsters outside the acts), if any. */
+/** What the Journal page shows: its tab, and the act it's narrowed to (0 for monsters outside the acts, or the
+ * Christmas set), if any. */
 export interface JournalView {
   tab: JournalTab;
   act: number | null;
@@ -308,18 +316,172 @@ function starsTab(data: Stars, record: JournalRecord, view: JournalView) {
     })}`;
 }
 
+/** The account's card album for the Album tab. */
+export interface AlbumView {
+  data: AlbumData;
+  /** The cards the album holds. */
+  held: Set<number>;
+  /** The spares a card has taken. */
+  taken: (card: number) => number;
+  /** The album's cards in the account's Kafra storage, by ID, with how many of each. */
+  stored: Map<number, number>;
+  december: boolean;
+}
+
+/** A set's cards: its regular ones, then its boss cards. */
+const setCards = (set: AlbumData["sets"][number]) => [...set.regular, ...set.bosses];
+
+/** What `count` spares would do for a card in the album: its rank now, and its rank after taking as many as it still
+ * can before rank 3 (F_AlbRankAfter). */
+function rankUp(album: AlbumView, card: number, count: number) {
+  const taken = album.taken(card);
+  const uses = Math.max(0, Math.min(count, album.data.rankSpares[2] - taken));
+  return { uses, rank: rankFrom(album.data, taken), after: rankFrom(album.data, taken + uses) };
+}
+
+/** The album's totals, then what the cards in Kafra storage could do there and the sets closest to full. */
+function albumSummary(album: AlbumView, database: Database) {
+  const { data, held, stored } = album;
+  const stages = data.sets.map((set) => setStage(set, held));
+  const actSets = data.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act > 0);
+  const acts = data.acts.filter((_, a) => actSets.every(({ set, s }) => set.act !== a + 1 || stages[s] >= 4));
+  const topRank = [...held].filter((card) => rankFrom(data, album.taken(card)) === 3).length;
+  const name = (card: number) => database.item.get(card)?.name ?? `Card ${card}`;
+  const fresh = [...stored.keys()].filter((card) => !held.has(card));
+  const ranking = [...stored].filter(([card]) => held.has(card)).map(([card, n]) => rankUp(album, card, n))
+    .filter(({ uses }) => uses > 0);
+  const up = ranking.filter(({ rank, after }) => after > rank).length;
+  const partway = ranking.length - up;
+  const cards = (n: number) => `${n} card${n === 1 ? "" : "s"}`;
+  // Only the act sets trade: the Christmas set's cards come only from the event.
+  const trades = actSets.map(({ set }) => ({ set, spares: setCards(set).filter((card) => held.has(card))
+    .reduce((sum, card) => sum + (stored.get(card) ?? 0), 0) })).filter(({ spares }) => spares >= data.trade);
+  const closest = actSets.filter(({ s }) => stages[s] < 4)
+    .map(({ set }) => ({ set, missing: set.regular.filter((card) => !held.has(card)) }))
+    .sort((a, b) => a.missing.length - b.missing.length).slice(0, 3);
+  const steps = [
+    fresh.length ? html`<li><strong>Register:</strong> ${cards(fresh.length)} in your
+      Kafra storage ${fresh.length === 1 ? "is" : "are"} new to your album: ${fresh.map(name).sort().join(", ")}.</li>`
+      : "",
+    ranking.length ? html`<li><strong>Rank up:</strong> spares in your Kafra storage can ${up
+      ? `rank up ${cards(up)}${partway ? `, and bring ${partway} more partway to the next rank` : ""}`
+      : `bring ${cards(partway)} partway to the next rank`}.</li>` : "",
+    trades.length ? html`<li><strong>Trade:</strong> ${data.trade} spares from one set trade for any regular card of
+      that set, and your Kafra storage has enough for ${trades.map(({ set, spares }) => `${set.name} (${spares})`)
+        .join(", ")}.</li>` : "",
+    ...closest.map(({ set, missing }) => html`<li><strong>${set.name}</strong> is ${cards(missing.length)} from full:
+      ${missing.map(name).join(", ")}.</li>`),
+  ].filter((step) => step);
+  const total = Object.keys(data.cards).length;
+  const full = actSets.filter(({ s }) => stages[s] >= 4).length;
+  return html`<section class="card">
+    <h2>Card album</h2>
+    <div class="summary">
+      <div><strong>${count(held.size)} of ${count(total)}</strong> cards in your album
+        ${meter(held.size, total, `${held.size} of ${total} cards`)}</div>
+      <div><strong>${full} of ${actSets.length}</strong> act sets full</div>
+      <div><strong>${acts.length} of ${data.acts.length}</strong> acts with every set full</div>
+      <div><strong>${count(topRank)}</strong> card${topRank === 1 ? "" : "s"} at rank 3</div>
+    </div>
+    ${steps.length ? html`<h3>Next steps</h3><ul class="album-steps">${steps}</ul>` : ""}
+    <p class="muted">The Album Keeper in each camp takes the cards you carry: withdraw them from Kafra storage
+      first.</p>
+  </section>`;
+}
+
+/** The album's cards in Kafra storage: those new to it, and spares of those it holds with what each can still do. */
+function albumStorage(album: AlbumView, database: Database) {
+  const { data, held, stored } = album;
+  const setName = new Map(data.sets.flatMap((set) => setCards(set).map((card) => [card, set.name])));
+  const entries = [...stored].map(([card, n]) => ({ card, n, item: database.item.get(card) }))
+    .sort((a, b) => (a.item?.name ?? "").localeCompare(b.item?.name ?? ""));
+  const line = ({ card, n, item }: (typeof entries)[number], note: string) => html`<li>
+    <span>${item ? itemLink(item) : `Card ${card}`} × ${n}</span><span class="muted">${note}</span></li>`;
+  const fresh = entries.filter(({ card }) => !held.has(card));
+  const spares = entries.filter(({ card }) => held.has(card));
+  const spareNote = (card: number, n: number) => {
+    const { uses, rank, after } = rankUp(album, card, n);
+    return after > rank ? `rank ${rank} to ${after} with ${uses} of them`
+      : uses ? `rank ${rank}, partway to ${rank + 1}` : `rank ${rank}`;
+  };
+  const newNote = (card: number, n: number) =>
+    `${setName.get(card) ?? "no set"}${n > 1 ? `, ${n - 1} spare${n === 2 ? "" : "s"} once it's in` : ""}`;
+  return html`<section class="card">
+    <h2>Cards in Kafra storage</h2>
+    <p class="muted">Only cards the album takes. A spare is a copy of a card your album already holds. Spares rank
+      their card up to rank 3, trade ${data.trade} at a time for any regular card of their set, or break down into
+      Shard Dust.</p>
+    <div class="stars-grid">
+      <div><h3>New to your album (${fresh.length})</h3>${fresh.length ? html`<ul class="album-cards">${fresh.map(
+        (entry) => line(entry, newNote(entry.card, entry.n)))}</ul>` : html`<p class="muted">None.</p>`}</div>
+      <div><h3>Spares (${spares.length})</h3>${spares.length ? html`<ul class="album-cards">${spares.map(
+        (entry) => line(entry, spareNote(entry.card, entry.n)))}</ul>` : html`<p class="muted">None.</p>`}</div>
+    </div>
+  </section>`;
+}
+
+/** A set's card: its stage, its bonuses, and each of its cards, held at a rank or missing, with any in storage. */
+function albumSetCard(album: AlbumView, set: AlbumData["sets"][number], database: Database) {
+  const { data, held, stored } = album;
+  const stage = setStage(set, held);
+  const have = set.regular.filter((card) => held.has(card)).length;
+  const bosses = set.bosses.filter((card) => held.has(card)).length;
+  const christmas = set.act === 0 ? christmasBonuses(stage, album.december) : [];
+  return html`<section class="card">
+    <div class="row" style="justify-content: space-between"><h3 style="margin: 0">${set.name}</h3>
+      ${stage === 5 ? html`<span class="badge exalted">Complete</span>`
+        : stage === 4 ? html`<span class="badge">Full</span>` : ""}</div>
+    <div class="muted">${have} of ${set.regular.length} cards${set.bosses.length ? `, ${bosses} of ${set.bosses.length}
+      boss card${set.bosses.length === 1 ? "" : "s"}` : ""}</div>
+    ${meter(have, set.regular.length, `${have} of ${set.regular.length} cards`)}
+    ${set.act === 0 ? html`<p class="muted" style="margin: .25rem 0">${christmas.length
+      ? `${album.december ? "Now, doubled for December" : "Now"}: ${christmas.join(", ")}.`
+      : "No bonus yet: it starts at a quarter of its cards."}</p>`
+      : html`<p class="muted" style="margin: .25rem 0">Full: ${set.full}${set.complete
+        ? `; with its boss cards: ${set.complete}` : ""}. Title: ${set.title}.</p>`}
+    <ul class="album-cards">${setCards(set).map((card) => {
+      const item = database.item.get(card);
+      const n = stored.get(card) ?? 0;
+      const boss = set.bosses.includes(card) ? "boss, " : "";
+      const status = held.has(card) ? `${boss}rank ${rankFrom(data, album.taken(card))}` : `${boss}missing`;
+      return html`<li${held.has(card) ? "" : raw(' class="missing"')}><span>${item ? itemLink(item) : `Card ${card}`
+        }</span><span class="muted">${status}${n ? `, ${n} in storage` : ""}</span></li>`;
+    })}</ul>
+  </section>`;
+}
+
+function albumTab(album: AlbumView, database: Database, view: JournalView) {
+  const { data, held } = album;
+  const acts = view.act === null ? [1, 2, 3, 4, 5, 0] : [view.act];
+  const stages = data.sets.map((set) => setStage(set, held));
+  return html`${albumSummary(album, database)}
+    ${albumStorage(album, database)}
+    ${filters(view, [0, "Christmas"])}
+    ${acts.map((act) => {
+      const sets = data.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act === act);
+      const info = data.acts[act - 1];
+      return html`<section>
+        <div class="row"><h2>${info ? `Act ${act}: ${info.name}` : "Christmas"}</h2>
+          ${info ? html`<span class="muted">${sets.filter(({ s }) => stages[s] >= 4).length} of ${sets.length} sets
+            full; all of them give ${info.bonuses.join(", ")} and the title ${info.title}</span>` : ""}</div>
+        <div class="stars-grid">${sets.map(({ set }) => albumSetCard(album, set, database))}</div>
+      </section>`;
+    })}`;
+}
+
 /**
- * The Journal: the account's bestiary and Map Stars, read from the game's records, and its characters' hunting
- * streaks as of their last saves.
+ * The Journal: the account's bestiary, Map Stars and card album, read from the game's records, and its characters'
+ * hunting streaks as of their last saves. `album` is only needed on the Album tab.
  */
 export function journalPage(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
-  view: JournalView, nowSeconds: number) {
+  view: JournalView, nowSeconds: number, album?: AlbumView) {
   const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${view.tab === name
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     ${streaksCard(journal.stars, streaks, record, database, nowSeconds)}
-    <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}</nav>
+    <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}${
+      tab("album", "Album")}</nav>
     ${view.tab === "bestiary" ? bestiaryTab(journal.bestiary, database, record, view)
-      : starsTab(journal.stars, record, view)}
+      : view.tab === "album" ? albumTab(album!, database, view) : starsTab(journal.stars, record, view)}
     <script>${raw(COUNTDOWN_SCRIPT)}</script>`;
 }

@@ -21,7 +21,7 @@ const ALBUM: AlbumData = {
     { div: 1, less: true, group: 0, text: "Damage from Insects", unit: "%" }],
   own: { 11: [[0, 1, 2, 3], [1, 150, 300, 450]], 12: [[2, 20, 25, 30]], 13: [[2, 10, 12, 15], [3, 3, 6, 9]] },
   elements: ["Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead"],
-  elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3],
+  elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3], trade: 3,
 };
 
 test("setStage_ShouldCountQuartersAndTheBossCards_WhenGivenCards", () => {

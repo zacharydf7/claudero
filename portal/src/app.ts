@@ -7,7 +7,7 @@ import { csrf } from "hono/csrf";
 import {
   characterPage, charactersPage, resetConfirmPage, resetPrice, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
-import { albumCards, cardRank } from "./album.ts";
+import { albumCards, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import {
@@ -38,7 +38,7 @@ import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
-import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
+import { bestiaryAreas, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from "./journalViews.ts";
 import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
@@ -401,19 +401,33 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
-  // outside the acts, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show, and in what order, and `area`
-  // one area of the act for the Bestiary.
+  // outside the acts or the album's Christmas set, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show,
+  // and in what order, and `area` one area of the act for the Bestiary.
   app.get("/journal", async (c) => {
     const { accountId } = me(c);
-    const tab = c.req.query("tab") === "stars" ? "stars" : "bestiary";
+    const tab = JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
-    const [record, streaks] = await Promise.all([store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    const [record, streaks, numbers, storage] = await Promise.all([store.accountJournal(accountId),
+      store.accountStreaks(accountId), tab === "album" ? store.accountNumbers(accountId, ["#AlbC", "#AlbSpare"]) : null,
+      tab === "album" ? store.storageItems(accountId) : []]);
     const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
     const chosen = acts.includes(act) ? act : null;
     const area = chosen === null ? null
       : bestiaryAreas(journal.bestiary, database, chosen).find((a) => a.map === c.req.query("area"))?.map ?? null;
-    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show }, now()));
+    let album: AlbumView | undefined;
+    if (numbers) {
+      const stored = new Map<number, number>();
+      for (const stack of storage.filter((s) => s.itemId in bonuses.album.cards)) {
+        stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
+      }
+      const spares = numbers.get("#AlbSpare") ?? [];
+      album = { data: bonuses.album, held: albumCards(bonuses.album, numbers.get("#AlbC") ?? [], events.cardRanges),
+        taken: (card) => sparesTaken(spares, events.cardRanges, card), stored,
+        december: eventState(CALENDAR.christmas.month, now()).running };
+    }
+    return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show }, now(),
+      album));
   });
 
   app.get("/characters", async (c) => {

@@ -109,7 +109,7 @@ def album(base, sets_script, cards_script, bonuses_script):
         'kinds': kinds, 'own': own, 'elements': texts(base, '$@AlbElement$'),
         'elementBonus': setting('AlbElementBonus'), 'sizeBonus': setting('AlbSizeBonus'),
         'sizeCards': setting('AlbSizeCards'), 'mvpCards': setting('AlbMvpCards'), 'step': setting('AlbStep'),
-        'cap': setting('AlbBonCap'), 'rankSpares': numbers(base, '$@AlbRankSpares'),
+        'cap': setting('AlbBonCap'), 'rankSpares': numbers(base, '$@AlbRankSpares'), 'trade': setting('AlbTrade'),
     }
 
 

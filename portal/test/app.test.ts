@@ -1929,6 +1929,36 @@ test("journal_ShouldHoldTheTimeLeft_WhenGivenStreaksOfLoggedOutCharacters", asyn
   assert.match(body, /<strong>Kestrel<\/strong>[^]*?<span class="countdown muted" data-expires="\d+">lapses in 20:00/);
 });
 
+test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbumTab", async () => {
+  const { get, signIn, store } = setup();
+  // The album holds Greenwood Road's cards 4801 and 4803 (bits 800 and 802: word 25, bits 25 and 27), each at rank 2
+  // from one spare taken.
+  const spares = Array(803).fill(0);
+  spares[800] = 1;
+  spares[802] = 1;
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(25).fill(0), (1 << 25) | (1 << 27)]],
+    ["#AlbSpare", spares]]));
+  // Five spares of 4801, which it takes two of, and one of 4803, which takes it only partway to rank 3. Then the
+  // set's card 4802 and the Poring Card, which is in no set, both new to the album.
+  store.storages.set(2000000, [{ ...STACK, itemId: 4801, amount: 5 }, { ...STACK, itemId: 4803 },
+    { ...STACK, itemId: 4802 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
+  const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
+  assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
+  assert.match(body, /<strong>2 of 817<\/strong> cards in your album/);
+  assert.match(body,
+    /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 4802, Poring Card\./);
+  assert.match(body,
+    /Rank up:<\/strong> spares in your Kafra storage can rank up 1 card, and bring 1 more partway to the next rank\./);
+  assert.match(body, /your Kafra storage has enough for Greenwood Road \(6\)\./);
+  assert.match(body, /Poring Card<\/a> × 2<\/span><span class="muted">no set, 1 spare once it&#39;s in</);
+  assert.match(body, /Card 4801 × 5<\/span><span class="muted">rank 2 to 3 with 2 of them</);
+  assert.match(body, /Card 4803 × 1<\/span><span class="muted">rank 2, partway to 3</);
+  assert.match(body, /<h2>Act 1: Greenwood<\/h2>/);
+  assert.match(body, /Card 4801<\/span><span class="muted">rank 2, 5 in storage</);
+  assert.match(body, /<li class="missing"><span>Card 4802<\/span><span class="muted">missing, 1 in storage</);
+  assert.doesNotMatch(body, /<h2>Christmas<\/h2>|Jellopy/);
+});
+
 test("hall_ShouldShowEachBuildingsLevelProgressAndBonuses_WhenGivenAHall", async () => {
   const { get, signIn, store } = setup();
   store.halls.set(2000000, { levels: [2, 0, 0, 0, 20], supplies: [100, 0, 0, 0, 0] });
