@@ -5,9 +5,12 @@ How the Artisan in every camp adds bonuses to your gear, refines and salvages it
 ## The Artisan
 
 Every act's camp has an Artisan, and all of its gear jobs are on one menu. Most of them work on gear you're wearing, so
-put the piece on first. Salvaging and card fusion work on gear in your bag instead. Crafting shards, catalysts,
-Tempering Stones and Warding Seals drop from monsters; see the [Loot guide](/guide/loot). Hats and costumes are the
-Hatter's job; see the [Hatter guide](/guide/hatter).
+put the piece on first. Salvaging and card fusion work on gear in your bag instead. The Artisan counts the shards,
+catalysts, Essences, Shard Dust, stones and seals it uses in your Kafra storage as well as your bag, and takes them from
+the bag first.
+
+Crafting shards, catalysts, Tempering Stones and Warding Seals drop from monsters; see the [Loot guide](/guide/loot).
+Hats and costumes are the Hatter's job; see the [Hatter guide](/guide/hatter).
 
 ## Bonuses and rarity
 
@@ -18,8 +21,7 @@ the best a drop rolls.
 
 ## Crafting with shards
 
-Choose **Craft with shards**, pick the worn item, then the shard. Bring the shards with you; each is used up when it
-works:
+Choose **Craft with shards**, pick the worn item, then the shard. Each shard is used up when it works:
 
 - **Awakening Shard:** adds the first bonus to a Normal item, making it Magic.
 - **Growth Shard:** adds a second bonus to an item with exactly 1.
@@ -35,7 +37,7 @@ doubles the price of the next.
 
 **Catalysts:** with an Awakening, Growth, Ascension or Turmoil Shard, you can add a catalyst, which gives the new bonus
 a one in three chance of coming from its group. The Artisan only offers groups your item can still roll, and the
-catalyst is used up whatever the bonus turns out to be. Catalysts in your Kafra storage count.
+catalyst is used up whatever the bonus turns out to be.
 
 - **Race catalysts** (Formless, Undead Race, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel and Dragon): ATK or
   MATK against that race, or resistance to it.
@@ -71,8 +73,8 @@ in body armor and shields, and 2 in anything else. The item keeps its refine, ca
 
 ## Essences
 
-Choose **Make or set Essences**. Each Essence takes 2 Growth Shards, 1 Ascension Shard and 50 Shard Dust, counting your
-Kafra storage, and adds a bonus no drop or shard rolls:
+Choose **Make or set Essences**. Each Essence takes 2 Growth Shards, 1 Ascension Shard and 50 Shard Dust, and adds a
+bonus no drop or shard rolls:
 
 - **Essence of Haste:** movement speed, in shoes.
 - **Essence of Embers, Frost or Storms:** a chance to cast Fire Bolt, Cold Bolt or Lightning Bolt when you attack, in a
@@ -92,7 +94,7 @@ included; the Artisan tells you the total first. Masterworks give twice the dust
 
 The same menu trades dust for shards: Awakening 10, Growth 30, Ascension 80, Turmoil 40, Radiant 250, Corruption 300 and
 Socket 60. **Trade shards up** turns 4 of a shard into 1 of the next one up, in the order Awakening, Growth, Ascension,
-Radiant. Both count your Kafra storage.
+Radiant.
 
 ## Refining
 
@@ -109,7 +111,7 @@ for that level:
 Up to +4 it always works, and the Artisan can take an item there in one go. After that the chances are 75% for +5, 65%
 for +6, 55% for +7, 45% for +8, 35% for +9 and 25% for +10, and your Guild Hall's refine bonus adds to each. A failure
 breaks the item, unless you choose to risk a **Warding Seal**: then the seal is used up and the item keeps its level.
-Stones and seals in your Kafra storage count, and the Artisan trades Shard Dust for stones: 8, 15, 25, 40 and 60 dust,
+The Artisan trades Shard Dust for stones: 8, 15, 25, 40 and 60 dust,
 from Rough to Divine.
 
 On a unique or mythic, each level also adds a tenth of every bonus, so +10 doubles them. Tooltips show base values, so

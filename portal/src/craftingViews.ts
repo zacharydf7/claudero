@@ -229,14 +229,13 @@ const craftFields = (charId: number, stack: ItemStack, choices: CraftChoices) =>
   <input type="hidden" name="offerPrice" value="${choices.offering ?? ""}">`;
 
 /**
- * A worn item's shard buttons, one for each shard that works on it now with how many `character`'s bag holds, and
- * the bonus lock and catalyst to pick first when they apply. `have` counts a catalyst in the bag and Kafra storage.
+ * A worn item's shard buttons, one for each shard that works on it now, and the bonus lock and catalyst to pick first
+ * when they apply. `have` counts a shard or catalyst in `character`'s bag and Kafra storage.
  */
 function craftForm(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  inventory: ItemStack[], have: (id: number) => number) {
+  have: (id: number) => number) {
   const choices = craftChoices(data, db, stack, have);
   if (!choices?.shards.length) return "";
-  const bag = (id: number) => inventory.filter((s) => s.itemId === id && !s.equip).reduce((n, s) => n + s.amount, 0);
   const id = `craft-${stack.equip}`;
   return html`<form method="post" action="/crafting/craft" class="gear-act">${craftFields(character.charId, stack,
     choices)}
@@ -253,15 +252,15 @@ function craftForm(data: CraftingData, db: Database, stack: ItemStack, character
       </select>` : ""}
     ${choices.shards.map((shard) => {
       const name = itemName(db, shard);
-      return html`<button type="submit" name="shard" value="${shard}"${bag(shard) ? "" : raw(" disabled")}>Use
-        ${article(name)} ${name}</button> <span class="muted">${count(bag(shard))} in the bag</span>`;
+      return html`<button type="submit" name="shard" value="${shard}"${have(shard) ? "" : raw(" disabled")}>Use
+        ${article(name)} ${name}</button> <span class="muted">${count(have(shard))} in the bag and storage</span>`;
     })}</form>`;
 }
 
 /** A worn item's card: its tier, rarity, card slots, bonuses (each with the best shards give), next steps and the
  * forms that work on it. */
 function gearCard(data: CraftingData, db: Database, stack: ItemStack, character: AccountCharacter,
-  inventory: ItemStack[], have: (id: number) => number, hallBonus: number) {
+  have: (id: number) => number, hallBonus: number) {
   const item = db.item.get(stack.itemId);
   const review = reviewGear(data, db, stack);
   const held = review.bonuses.length;
@@ -279,7 +278,7 @@ function gearCard(data: CraftingData, db: Database, stack: ItemStack, character:
     <ul>${nextSteps(data, db, stack, review, hallBonus).map((step) => html`<li>${step}</li>`)}</ul>
     ${refineForm(data, db, stack, character.charId, hallBonus)}
     ${pullForm(data, db, stack, character)}
-    ${craftForm(data, db, stack, character, inventory, have)}
+    ${craftForm(data, db, stack, character, have)}
   </section>`;
 }
 
@@ -304,8 +303,8 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
     ${character ? worn.length
       ? html`<p class="muted">What ${character.name} wears, as the game last saved it. Next to each bonus, "shards: up
           to" is the best value a shard can roll for it at the item's tier.</p>
-        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character, inventory,
-          haveIn(holdings, character), hallBonus))}</div>`
+        <div class="arsenal">${worn.map((stack) => gearCard(data, db, stack, character, haveIn(holdings, character),
+          hallBonus))}</div>`
       : html`<p class="muted">${character.name} isn't wearing anything the Artisan works on.</p>` : ""}
   </div>`;
 }

@@ -935,8 +935,9 @@ test("crafting_ShouldSendAShardCraftWithThePricesShown_WhenGivenWornGear", async
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   // Jellopy plays the Awakening Shard, which works on a Normal item.
   store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, uniqueId: "77" }, { ...STACK, amount: 3 }]);
+  store.storages.set(2000000, [{ ...STACK, amount: 2 }]);
   const card = await (await get("/crafting", cookie)).text();
-  assert.match(card, /Use\s+a Jellopy<\/button> <span class="muted">3 in the bag<\/span>/);
+  assert.match(card, /Use\s+a Jellopy<\/button> <span class="muted">5 in the bag and storage<\/span>/);
   const offerPrice = /name="offerPrice"\s+value="(\d*)"/.exec(card)?.[1] ?? "missing";
   const fields = { char: "150000", slots: "2", item: "1201", uid: "77", options: "", lockPrice: "", offerPrice,
     shard: "909" };

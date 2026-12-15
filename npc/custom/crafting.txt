@@ -46,7 +46,7 @@ a5_camp,105,133,2	duplicate(Artisan)	Artisan#a5	4_M_JOB_BLACKSMITH
 OnTalk:
 	mes "[Artisan]";
 	mes "Shards wake the power sleeping in gear, and what I add can outdo anything that drops. Wear the "
-		+ "piece you want me to work on, and bring the shards to spend.";
+		+ "piece you want me to work on, and have the shards to spend in your bag or Kafra storage.";
 	next;
 	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
 		EQI_HEAD_MID, EQI_HEAD_LOW, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES,
@@ -94,7 +94,7 @@ OnTalk:
 	next;
 	setarray .@shards, 60001, 60002, 60003, 60004, 60005, 60007, 60008;
 	for (.@i = 0; .@i < getarraysize(.@shards); .@i++)
-		.@shardmenu$ += getitemname(.@shards[.@i]) + " (you have " + countitem(.@shards[.@i]) + "):";
+		.@shardmenu$ += getitemname(.@shards[.@i]) + " (you have " + F_Have(.@shards[.@i]) + "):";
 	.@pick = select(.@shardmenu$ + "Never mind") - 1;
 	if (.@pick == getarraysize(.@shards))
 		close;
@@ -118,7 +118,7 @@ OnTalk:
 		mes "A " + getitemname(.@shard) + " only works on " + .@rule$ + ".";
 		close;
 	}
-	if (countitem(.@shard) < 1) {
+	if (F_Have(.@shard) < 1) {
 		mes "[Artisan]";
 		mes "You don't have a " + getitemname(.@shard) + ".";
 		close;
@@ -213,7 +213,7 @@ L_Socket:
 			+ " can't take another.";
 		close;
 	}
-	if (countitem(60008) < 1) {
+	if (F_Have(60008) < 1) {
 		mes "[Artisan]";
 		mes "You don't have a " + getitemname(60008) + ".";
 		close;
@@ -245,13 +245,13 @@ L_Special:
 		+ " A " + getitemname(60007) + " takes to anything, though.";
 	next;
 	setarray .@shards, 60005, 60008, 60007;
-	.@pick = select((.@rolled ? "Use a " + getitemname(60005) + " (you have " + countitem(60005) + ")" : "") + ":"
-		+ (.@socket ? "Use a " + getitemname(60008) + " (you have " + countitem(60008) + ")" : "")
-		+ ":Use a " + getitemname(60007) + " (you have " + countitem(60007) + "):Never mind") - 1;
+	.@pick = select((.@rolled ? "Use a " + getitemname(60005) + " (you have " + F_Have(60005) + ")" : "") + ":"
+		+ (.@socket ? "Use a " + getitemname(60008) + " (you have " + F_Have(60008) + ")" : "")
+		+ ":Use a " + getitemname(60007) + " (you have " + F_Have(60007) + "):Never mind") - 1;
 	if (.@pick == 3)
 		close;
 	.@shard = .@shards[.@pick];
-	if (countitem(.@shard) < 1) {
+	if (F_Have(.@shard) < 1) {
 		mes "[Artisan]";
 		mes "You don't have a " + getitemname(.@shard) + ".";
 		close;
@@ -277,7 +277,7 @@ L_Special:
 
 // The Corruption Shard: a warning first, since there's no going back.
 L_Corrupt:
-	if (countitem(60007) < 1) {
+	if (F_Have(60007) < 1) {
 		mes "[Artisan]";
 		mes "You don't have a " + getitemname(60007) + ".";
 		close;
@@ -293,7 +293,7 @@ L_Corrupt:
 		mes "Keep the item on while I work on it.";
 		close;
 	}
-	delitem 60007, 1;
+	F_Take(60007, 1);
 	.@outcome = callfunc("F_Corrupt", .@slot);
 	specialeffect2 .@outcome == 4 ? EF_CURSEATTACK : EF_REFINEOK;
 	mes "[Artisan]";
@@ -353,8 +353,8 @@ function	script	F_LockPrice	{
 // Radiant Shard on the attached player's item worn at <slot> (an EQI_ constant), as the Artificer does. A Turmoil Shard
 // swaps one bonus, any but the <lock>ed one (-1 for no lock), for a new one; a Radiant Shard rerolls every value but
 // the locked one's; the others add a bonus. <catalyst> is an index into the Artificer's catalysts, the offering just
-// past them, or -1 for none. Takes the shard from the bag, the catalyst from the bag and then Kafra storage (F_Take)
-// or the offering's zeny, and the lock's zeny, and returns the item's number of bonuses. Check everything first.
+// past them, or -1 for none. Takes the shard and the catalyst from the bag and then Kafra storage (F_Take), or the
+// offering's zeny, and the lock's zeny, and returns the item's number of bonuses. Check everything first.
 function	script	F_CraftApply	{
 	.@slot = getarg(0);
 	.@shard = getarg(1);
@@ -389,7 +389,7 @@ function	script	F_CraftApply	{
 				.@value[.@i] = callfunc("F_BonusValue", .@id[.@i], .@tier, .@count >= 3, 1);
 	} else
 		callfunc "F_AddBonuses", .@item, .@id, .@value, 1, 1, .@group$;
-	delitem .@shard, 1;
+	F_Take(.@shard, 1);
 	if (.@catalyst == .@offering)
 		Zeny -= getelementofarray(getvariableofnpc(.OfferPrice, "Artificer#camp"), callfunc("F_ItemTier", .@item));
 	else if (.@catalyst >= 0)
@@ -405,7 +405,8 @@ function	script	F_CraftApply	{
 	return .@count;
 }
 
-// callfunc("F_SocketApply", <slot>, <next>): takes a Socket Shard from the attached player and swaps the item worn at
+// callfunc("F_SocketApply", <slot>, <next>): takes a Socket Shard from the attached player's bag and then Kafra
+// storage (F_Take) and swaps the item worn at
 // <slot> (an EQI_ constant) for <next>, its version with one more card slot (F_NextSocket), keeping its refine, cards
 // and bonuses. Returns whether <next> went back on: equip takes an item ID, so it can only put the new piece on when
 // there's no other piece like it to pick.
@@ -421,7 +422,7 @@ function	script	F_SocketApply	{
 		.@optionparam[.@i] = getequiprandomoption(.@slot, .@i, ROA_PARAM);
 	}
 	.@alone = countitem(.@next) == 0;
-	delitem 60008, 1;
+	F_Take(60008, 1);
 	delequip .@slot;
 	// getitem3 refuses an option array that was never set.
 	if (getarraysize(.@option))
@@ -434,7 +435,8 @@ function	script	F_SocketApply	{
 	return .@alone;
 }
 
-// callfunc("F_RerollUnique", <slot>, <unique>): spends a Radiant Shard of the attached player's on rerolling the
+// callfunc("F_RerollUnique", <slot>, <unique>): spends a Radiant Shard of the attached player's, from the bag and
+// then Kafra storage (F_Take), on rerolling the
 // rolled bonuses of the unique worn at <slot> (an EQI_ constant), <unique> being its original (uniques.txt), each
 // keeping the higher of its old and new value. Returns 0, spending nothing, when every bonus is already at the top of
 // its range, since a reroll can't raise any of them; else 1.
@@ -450,7 +452,7 @@ function	script	F_RerollUnique	{
 	}
 	if (.@maxed == .@count)
 		return 0;
-	delitem 60005, 1;
+	F_Take(60005, 1);
 	.@count = callfunc("F_RollUnique", .@base, .@id, .@value);
 	for (.@i = 0; .@i < .@count; .@i++) {
 		if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@i]
@@ -532,8 +534,11 @@ function	script	F_WebCraft	{
 		.@next = callfunc("F_NextSocket", .@item);
 		if (.@shard == 60008 && !.@next)
 			return "Your " + getitemname(.@item) + " can't take another card slot, so nothing was used.";
-		if (countitem(.@shard) < 1)
-			return "There's no " + getitemname(.@shard) + " in " + strcharinfo(0) + "'s bag, so nothing was used.";
+		// The engine can't count or take from a storage window that's open.
+		if (storagecountitem(.@shard) < 0)
+			return "Close your Kafra storage in the game, then try again.";
+		if (F_Have(.@shard) < 1)
+			return "There's no " + getitemname(.@shard) + " in your bag or Kafra storage, so nothing was used.";
 		.@saved$ = " The site shows the change once the game saves " + strcharinfo(0) + ", within a few minutes.";
 		if (.@shard == 60008) {
 			.@on = callfunc("F_SocketApply", .@slot, .@next);
@@ -550,7 +555,7 @@ function	script	F_WebCraft	{
 			return "Done: your " + getitemname(.@item) + "'s bonuses were rerolled, each keeping the higher of its old "
 				+ "and new values." + .@saved$;
 		}
-		delitem 60007, 1;
+		F_Take(60007, 1);
 		.@outcome = callfunc("F_Corrupt", .@slot);
 		@web_ok = 1;
 		setarray .@what$, "nothing else changed", "something dark woke in it: a new bonus no shard gives",
@@ -591,8 +596,10 @@ function	script	F_WebCraft	{
 	if (Zeny < .@price)
 		return "That costs " + F_InsertComma(.@price) + " zeny, and " + strcharinfo(0) + " has " + F_InsertComma(Zeny)
 			+ ", so nothing was used.";
-	if (countitem(.@shard) < 1)
-		return "There's no " + getitemname(.@shard) + " in " + strcharinfo(0) + "'s bag, so nothing was used.";
+	if (storagecountitem(.@shard) < 0)
+		return "Close your Kafra storage in the game, then try again.";
+	if (F_Have(.@shard) < 1)
+		return "There's no " + getitemname(.@shard) + " in your bag or Kafra storage, so nothing was used.";
 	.@count = callfunc("F_CraftApply", .@slot, .@shard, .@lock, .@catalyst);
 	@web_ok = 1;
 	return "Done: your " + getitemname(.@item) + " took the " + getitemname(.@shard) + " and has " + .@count
@@ -1128,15 +1135,15 @@ OnTalk:
 L_Set:
 	.@n = getarraysize(.Essence);
 	for (.@i = 0; .@i < .@n; .@i++) {
-		if (countitem(.Essence[.@i])) {
-			.@menu$ += getitemname(.Essence[.@i]) + " (you have " + countitem(.Essence[.@i]) + ")";
+		if (F_Have(.Essence[.@i])) {
+			.@menu$ += getitemname(.Essence[.@i]) + " (you have " + F_Have(.Essence[.@i]) + ")";
 			.@held++;
 		}
 		.@menu$ += ":";
 	}
 	if (!.@held) {
 		mes "[Artisan]";
-		mes "You don't have an Essence with you.";
+		mes "You don't have an Essence in your bag or Kafra storage.";
 		close;
 	}
 	.@e = select(.@menu$ + "Never mind") - 1;
@@ -1205,13 +1212,13 @@ L_Set:
 	next;
 	if (select("Set it:Never mind") == 2)
 		close;
-	if (getequipid(.@slot) != .@item || countitem(.Essence[.@e]) < 1) {
+	if (getequipid(.@slot) != .@item || F_Have(.Essence[.@e]) < 1) {
 		mes "[Artisan]";
-		mes "Keep the item on, and the Essence with you, while I work.";
+		mes "Keep the item on, and the Essence in your bag or Kafra storage, while I work.";
 		close;
 	}
 	.@value = callfunc("F_BonusValue", .Option[.@e], callfunc("F_ItemTier", .@item), .@count + 1 >= 3, 1);
-	delitem .Essence[.@e], 1;
+	F_Take(.Essence[.@e], 1);
 	setrandomoption(.@slot, .@count, .Option[.@e], .@value, 0);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
