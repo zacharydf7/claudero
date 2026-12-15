@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
+import type { ItemHolding } from "./store.ts";
 import { count, huntPlace } from "./views.ts";
 
 /** How many matches a search shows. */
@@ -127,11 +128,31 @@ export function databasePage(kind: DatabaseKind, search: string, found: { items?
       </tbody></table></div>` : ""}`;
 }
 
-/** An item's page. `hunted` when the hunt planner knows it, which links there. */
-export function itemPage(db: Database, item: DbItem, hunted: boolean) {
-  const droppers = (item.drops ?? []).flatMap(([id, chance]) => {
+/** Where the account keeps an item, as "You have 5: 3 in Kafra storage, 2 on Suyin (1 equipped)". */
+function holdingsLine(holdings: ItemHolding[]) {
+  const total = holdings.reduce((sum, holding) => sum + holding.amount, 0);
+  if (!total) return html`<p class="muted">You have none.</p>`;
+  const places = holdings.map((h) => {
+    const amount = count(h.amount);
+    if (h.place === "storage") return html`${amount} in Kafra storage`;
+    if (h.place === "tab") return html`${amount} in Storehouse tab ${h.tab}`;
+    if (h.place === "cart") return html`${amount} in ${h.character}'s cart`;
+    return html`${amount} on ${h.character}${h.equipped ? ` (${count(h.equipped)} equipped)` : ""}`;
+  });
+  return html`<p><strong>You have ${count(total)}:</strong> ${places.map((place, i) => html`${i ? ", " : ""}${place}`)}.
+    <span class="muted">Counts are as the game last saved them.</span></p>`;
+}
+
+/**
+ * An item's page. `hunted` when the hunt planner knows it, which links there; `holdings` says where the signed-in
+ * account keeps it, and is null for a visitor.
+ */
+export function itemPage(db: Database, item: DbItem, hunted: boolean, holdings: ItemHolding[] | null) {
+  const drops: [number, number, string | null][] = [
+    ...(item.drops ?? []).map(([id, chance]): [number, number, null] => [id, chance, null]), ...item.questDrops ?? []];
+  const droppers = drops.flatMap(([id, chance, quest]) => {
     const monster = db.monster.get(id);
-    return monster ? [{ monster, chance }] : [];
+    return monster ? [{ monster, chance, quest }] : [];
   });
   return html`<div class="card">
     <div class="db-head">
@@ -145,6 +166,7 @@ export function itemPage(db: Database, item: DbItem, hunted: boolean) {
           ["Range", item.type === "Weapon" ? item.range : undefined], ["Required level", item.level],
           ["Weight", item.weight], ["Price", item.buy ? `${count(item.buy)} zeny` : undefined],
           ["Refinable", item.locations && item.type !== "Card" ? (item.refineable ? "Yes" : "No") : undefined]])}
+        ${holdings ? holdingsLine(holdings) : ""}
       </div>
     </div>
     ${item.description.length ? html`<div class="desc">${item.description.map(descriptionLine)}</div>` : ""}
@@ -155,8 +177,11 @@ export function itemPage(db: Database, item: DbItem, hunted: boolean) {
     <h2>Dropped by</h2>
     ${droppers.length ? html`<table class="data">
         <thead><tr><th></th><th>Monster</th><th>Level</th><th>Chance</th></tr></thead>
-        <tbody>${droppers.map(({ monster, chance }) => html`<tr><td class="pic">${monsterPicture(monster, "small")}</td>
-          <td>${monsterLink(monster)}</td><td>${monster.level}</td><td>${chance}%</td></tr>`)}</tbody></table>`
+        <tbody>${droppers.map(({ monster, chance, quest }) => html`<tr>
+          <td class="pic">${monsterPicture(monster, "small")}</td>
+          <td>${monsterLink(monster)}</td><td>${monster.level}</td><td>${chance}%${quest
+            ? html` <span class="muted">only while on the quest <em>${quest}</em></span>` : ""}</td></tr>`)}
+        </tbody></table>`
       : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
   </div>`;
 }

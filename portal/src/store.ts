@@ -133,6 +133,18 @@ export interface ItemStack {
   options: [number, number][];
 }
 
+/** Some of an item that an account owns, and where it is. */
+export interface ItemHolding {
+  place: "storage" | "tab" | "inventory" | "cart";
+  /** The Storehouse storage tab (1 to 3) when `place` is "tab", else 0. */
+  tab: number;
+  /** The character holding it, in an inventory or a cart; else null. */
+  character: string | null;
+  amount: number;
+  /** How many of them the character wears. */
+  equipped: number;
+}
+
 /** Which of an act's areas and waypoints an account has found (npc/custom/acts.txt). */
 export interface ActProgress {
   act: number;
@@ -200,6 +212,8 @@ export interface Store {
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
   /** The items in the account's Kafra storage, or with `tab` 1 to 3, in that Storehouse storage tab. */
   storageItems(accountId: number, tab?: number): Promise<ItemStack[]>;
+  /** Where the account has an item: storage, then the Storehouse tabs, then its characters in select-screen order. */
+  itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]>;
   /** The account's progress in each act it has found any area of, by act. */
   accountActs(accountId: number): Promise<ActProgress[]>;
   accountWaystones(accountId: number): Promise<WaystoneProgress>;

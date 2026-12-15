@@ -4,8 +4,8 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemStack, OnlineCharacter, OwnParagonCharacter,
-  ParagonCharacter, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
+  OwnParagonCharacter, ParagonCharacter, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
 
@@ -70,6 +70,9 @@ export function dbConfigFromEnv(env: NodeJS.ProcessEnv): DbConfig {
     database: env.DB_NAME ?? "ragnarok",
   };
 }
+
+// Kafra storage, then the Storehouse's storage tabs 1 to 3 (npc/custom/hall.txt makes them).
+const STORAGE_TABLES = ["storage", "hall_storage1", "hall_storage2", "hall_storage3"];
 
 const toAccount = (row: RowDataPacket): Account => ({
   accountId: row.account_id,
@@ -391,10 +394,26 @@ export class MariaDbStore implements Store {
   }
 
   async storageItems(accountId: number, tab = 0): Promise<ItemStack[]> {
-    const table = ["storage", "hall_storage1", "hall_storage2", "hall_storage3"][tab];
+    const table = STORAGE_TABLES[tab];
     const [rows] = await this.pool.query<RowDataPacket[]>(`SELECT * FROM ${table} WHERE account_id = ? ORDER BY id`,
       [accountId]);
     return rows.map(toItemStack);
+  }
+
+  async itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]> {
+    const kept = (table: string, tab: number) =>
+      `SELECT '${tab ? "tab" : "storage"}' AS place, ${tab} AS tab, NULL AS name, NULL AS slot, SUM(amount) AS amount, `
+      + `0 AS equipped FROM ${table} WHERE account_id = ? AND nameid = ?`;
+    const carried = (place: string, table: string) =>
+      `SELECT '${place}' AS place, 0 AS tab, c.name, c.char_num AS slot, SUM(i.amount) AS amount, `
+      + `SUM(IF(i.equip <> 0, i.amount, 0)) AS equipped FROM ${table} i JOIN \`char\` c ON c.char_id = i.char_id `
+      + "WHERE c.account_id = ? AND i.nameid = ? GROUP BY c.char_id";
+    const queries = [...STORAGE_TABLES.map(kept), carried("inventory", "inventory"), carried("cart", "cart_inventory")];
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      `${queries.join(" UNION ALL ")} ORDER BY slot, FIELD(place, 'storage', 'tab', 'inventory', 'cart'), tab`,
+      queries.flatMap(() => [accountId, itemId]));
+    return rows.filter((row) => Number(row.amount) > 0).map((row) => ({ place: row.place, tab: Number(row.tab),
+      character: row.name, amount: Number(row.amount), equipped: Number(row.equipped) }));
   }
 
   async accountActs(accountId: number): Promise<ActProgress[]> {

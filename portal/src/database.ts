@@ -24,6 +24,8 @@ export type DbItem = {
   picture?: number;
   /** [monster ID, chance in percent] for each monster that spawns somewhere and drops it, likeliest first. */
   drops?: [number, number][];
+  /** [monster ID, chance in percent, quest title] for each monster that drops it to players on that quest. */
+  questDrops?: [number, number, string][];
 };
 
 export type DbMonster = {

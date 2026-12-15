@@ -38,7 +38,8 @@ const DATABASE = indexDatabase({
   items: [
     { id: 4001, name: "Poring Card", type: "Card", weight: 1, icon: 4001,
       description: ["MaxHP ^0000FF+100^000000", "^FFFFFF_^000000", "Card of a pink blob."], drops: [[1002, 0.1]] },
-    { id: 909, name: "Jellopy", type: "Etc", weight: 1, buy: 6, description: [] },
+    { id: 909, name: "Jellopy", type: "Etc", weight: 1, buy: 6, description: [],
+      questDrops: [[1063, 30, "Spoiled Rations"]] },
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
   ],
@@ -566,6 +567,38 @@ test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async (
   assert.match(knife, /Dagger \(weapon\)/);
   assert.match(knife, /<dt>Attack<\/dt><dd>17<\/dd>/);
   assert.match(knife, /No monster on the server's maps has it on its drop list\./);
+});
+
+test("databaseItem_ShouldListMonstersThatDropItOnAQuest_WhenGivenAQuestDrop", async () => {
+  const { get } = setup();
+  const body = await (await get("/database/items/909")).text();
+  assert.match(body, /Lunatic<\/a><\/td><td>1<\/td><td>30% <span class="muted">only while on the quest <em>Spoiled/);
+  assert.doesNotMatch(body, /No monster on the server's maps/);
+});
+
+test("databaseItem_ShouldSayWhereTheAccountKeepsIt_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
+    accountId: 2000000 }, { ...CHARACTER, charId: 150002, name: "Stranger", accountId: 2000001 }];
+  store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 9 }]);
+  store.storageTabs.set(2000000, [[{ ...STACK, amount: 2 }], [], []]);
+  store.inventories.set(150000, [{ ...STACK, amount: 2 }, { ...STACK, equip: 16 }]);
+  store.carts.set(150001, [{ ...STACK, amount: 1200 }]);
+  store.inventories.set(150002, [{ ...STACK, amount: 7 }]);
+  const body = await (await get("/database/items/909", await signIn())).text();
+  assert.match(body, /<strong>You have 1,210:<\/strong> 5 in Kafra storage, 2 in Storehouse tab 1, /);
+  assert.match(body, /tab 1, 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
+  assert.doesNotMatch(body, /Stranger/);
+});
+
+test("databaseItem_ShouldSayYouHaveNone_WhenSignedInWithoutIt", async () => {
+  const { get, signIn } = setup();
+  assert.match(await (await get("/database/items/909", await signIn())).text(), /You have none\./);
+});
+
+test("databaseItem_ShouldNotSayWhatYouHave_WhenSignedOut", async () => {
+  const { get } = setup();
+  assert.doesNotMatch(await (await get("/database/items/909")).text(), /You have/);
 });
 
 test("databaseMonster_ShouldListDropsAndMaps_WhenGivenAnId", async () => {

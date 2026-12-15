@@ -2,7 +2,8 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemStack, OnlineCharacter, OwnParagonCharacter, Store,
+  Account, AccountCharacter, ActProgress, Author, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
+  OwnParagonCharacter, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { journalRecord, type JournalRecord } from "../src/journal.ts";
@@ -188,6 +189,21 @@ export class MemoryStore implements Store {
 
   async storageItems(accountId: number, tab = 0) {
     return (tab ? this.storageTabs.get(accountId)?.[tab - 1] : this.storages.get(accountId)) ?? [];
+  }
+
+  async itemHoldings(accountId: number, itemId: number) {
+    const total = (stacks: ItemStack[] | undefined, worn = false) => (stacks ?? [])
+      .filter((stack) => stack.itemId === itemId && (!worn || stack.equip))
+      .reduce((sum, stack) => sum + stack.amount, 0);
+    const holdings: ItemHolding[] = [
+      { place: "storage", tab: 0, character: null, amount: total(this.storages.get(accountId)), equipped: 0 },
+      ...[1, 2, 3].map((tab) => ({ place: "tab" as const, tab, character: null,
+        amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0 })),
+      ...this.characters.filter((c) => c.accountId === accountId).flatMap((c) => [
+        { place: "inventory" as const, tab: 0, character: c.name, amount: total(this.inventories.get(c.charId)),
+          equipped: total(this.inventories.get(c.charId), true) },
+        { place: "cart" as const, tab: 0, character: c.name, amount: total(this.carts.get(c.charId)), equipped: 0 }])];
+    return holdings.filter((holding) => holding.amount > 0);
   }
 
   async accountActs(accountId: number) {

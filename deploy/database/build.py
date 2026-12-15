@@ -101,6 +101,17 @@ def mob_looks(mobs):
     return {mob_id: by_aegis.get(shown.get(mob['AegisName']), mob_id) for mob_id, mob in mobs.items()}
 
 
+def quest_drops(mobs, by_aegis):
+    """{item ID: [[monster ID, chance, quest title]]}: what monsters drop only for players on a quest (quest_db.yml)."""
+    mob_ids = {mob['AegisName']: mob_id for mob_id, mob in mobs.items()}
+    quests = yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8'))['Body']
+    drops = defaultdict(list)
+    for quest in quests:
+        for drop in quest.get('Drops', []):
+            drops[by_aegis[drop['Item']]].append([mob_ids[drop['Mob']], percent(drop['Rate'] / 10000), quest['Title']])
+    return drops
+
+
 def minimap_names():
     """{map: the minimap the client shows for it}, following resnametable.txt for the server's copies of maps."""
     table = maps.read_table('resnametable.txt')
@@ -192,6 +203,7 @@ def main():
         monsters.append(entry)
 
     first_resource = {}
+    on_quest = quest_drops(mobs, by_aegis)
     entries = []
     for item_id, item in sorted(items.items()):
         name, resource, lines = info.get(item_id, (None, None, []))
@@ -215,6 +227,8 @@ def main():
                 entry['picture'] = look
         if item_id in drops:
             entry['drops'] = sorted(drops[item_id], key=lambda d: -d[1])
+        if item_id in on_quest:
+            entry['questDrops'] = on_quest[item_id]
         entries.append(entry)
 
     # The maps monsters spawn on, and the instances, whose bosses their scripts spawn (0 of them here).

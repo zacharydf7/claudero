@@ -180,10 +180,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, "Database", databasePage(kind, search, found));
   });
 
-  app.get("/database/items/:id", (c) => {
+  // Signed in, an item's page also says where the account keeps any of it.
+  app.get("/database/items/:id", async (c) => {
     const item = database.item.get(Number(c.req.param("id")));
     if (!item) return page(c, "Not found", messagePage("Not found", "There's no item with that ID."), 404);
-    return page(c, item.name, itemPage(database, item, hunt.items.some((hunted) => hunted.id === item.id)));
+    const account = c.get("account");
+    const holdings = account ? await store.itemHoldings(account.accountId, item.id) : null;
+    return page(c, item.name, itemPage(database, item, hunt.items.some((hunted) => hunted.id === item.id), holdings));
   });
 
   app.get("/database/monsters/:id", (c) => {
