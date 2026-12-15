@@ -23,7 +23,12 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "crafting", "paragon", "guild-hall", "ventures", "waystones"]);
+    ["getting-started", "loot", "crafting", "paragon", "guild-hall", "ventures", "waystones", "christmas"]);
+});
+
+// The Guide page shows each summary inside its guide's link, so a link in one would nest.
+test("loadGuides_ShouldLeaveLinksOutOfTheSummaries_WhenCalled", () => {
+  for (const guide of loadGuides()) assert.doesNotMatch(guide.summary, /<a /, guide.slug);
 });
 
 test("loadGuides_ShouldLeaveNoMarkdownInTheHtml_WhenCalled", () => {

@@ -113,7 +113,8 @@ export function eventsPage(data: EventsData, database: Database, view: EventsVie
         <h2>${about.name} ${state.running
           ? html`<span class="pill up">On until ${riftDate(state.last)}</span>`
           : html`<span class="pill muted">Starts ${riftDate(state.from)}</span>`}</h2>
-        <p>Levels ${about.levels[0]}–${about.levels[1]}, in ${about.where}.</p>
+        <p>Levels ${about.levels[0]}–${about.levels[1]}, in ${about.where}. The
+          <a href="/guide/${event.key}">${about.name} guide</a> explains how it works.</p>
         ${!state.running ? "" : view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${
           view.characters.map((ch) => html`<a href="${eventsHref(ch.charId)}"${ch.charId === charId
             ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { albumHas, CALENDAR, eventState, loadEvents } from "../src/events.ts";
+import { GUIDE_ORDER } from "../src/guides.ts";
 
 const at = (year: number, month: number, day: number) => Date.UTC(year, month, day) / 1000;
 
@@ -18,6 +19,11 @@ test("eventState_ShouldGiveNextYearsStart_WhenGivenATimeAfterTheEventsMonth", ()
 
 test("loadEvents_ShouldGiveOnlyEventsTheCalendarHas_WhenCalled", () => {
   assert.deepEqual(loadEvents().events.filter((event) => !CALENDAR[event.key]), []);
+});
+
+// The Events page links each event to the guide named after its key.
+test("CALENDAR_ShouldHaveAGuideForEachEvent_WhenCalled", () => {
+  assert.deepEqual(Object.keys(CALENDAR).filter((key) => !GUIDE_ORDER.includes(key)), []);
 });
 
 test("albumHas_ShouldCountBitsAcrossRanges_WhenGivenACardInALaterRange", () => {

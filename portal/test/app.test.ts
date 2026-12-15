@@ -1465,6 +1465,7 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   store.respawns = [{ map: "xm_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 90_000) }];
   const body = await (await get("/events", await signIn())).text();
   assert.match(body, /Christmas <span class="pill up">On until Dec 31<\/span>/);
+  assert.match(body, /The\s+<a href="\/guide\/christmas">Christmas guide<\/a> explains how it works\./);
   assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 Poring/);
   assert.match(body, /Today's present:<\/strong> <span class="up">taken<\/span>/);
   assert.match(body, /2 of 5 on Suyin and in Kafra storage,\s+to trade with Santa/);

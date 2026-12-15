@@ -20,7 +20,10 @@ export function loadEvents(): EventsData {
   return JSON.parse(readFileSync(new URL("./events.json", import.meta.url), "utf8"));
 }
 
-/** What the Events page says about each event: its name, the month it runs (0 for January), its levels and where. */
+/**
+ * What the Events page says about each event: its name, the month it runs (0 for January), its levels and where. Its
+ * guide in src/guides is named after its key.
+ */
 export const CALENDAR: Record<string, { name: string; month: number; levels: [number, number]; where: string }> = {
   christmas: { name: "Christmas", month: 11, levels: [40, 50],
     where: "Lutie; the Sleigh Driver in every camp rides there all December" },
