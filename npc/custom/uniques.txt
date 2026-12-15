@@ -874,8 +874,9 @@ OnLastBreath:
 OnQuaff:
 	if (isdead() || !isequipped(61200))
 		end;
-	// Biggest first: Large Health, White, Medium Health, Yellow, Orange, Health and Red Potions
-	setarray .@potions, 60012, 504, 60011, 503, 502, 60010, 501;
+	// Biggest first: White, Condensed White, Large Health, Yellow, Condensed Yellow, Medium Health, Orange, Red,
+	// Condensed Red and Health Potions
+	setarray .@potions, 504, 547, 60012, 503, 546, 60011, 502, 501, 545, 60010;
 	for (.@i = 0; .@i < getarraysize(.@potions); .@i++) {
 		if (countitem(.@potions[.@i])) {
 			delitem .@potions[.@i], 1;

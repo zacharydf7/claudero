@@ -3076,29 +3076,40 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
-  # Every HP potion heals half again as much as the official one (DESIGN.md). Their client descriptions are in
-  # tbl_override in client-patch/SystemEN/itemInfo_C.lua.
+  # Every HP potion heals half again as much as the official one (DESIGN.md). The ones Alchemists brew (Red, Yellow,
+  # White and Blue Potions and the Slim ones) heal more again and weigh less, so brewing is worth it (#140). Their
+  # client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 501
+    Weight: 20
     Script: |
-      itemheal rand(68,98),0;
+      itemheal rand(115,165),0;
   - Id: 502
     Script: |
       itemheal rand(158,218),0;
   - Id: 503
+    Weight: 30
     Script: |
-      itemheal rand(263,353),0;
+      itemheal rand(440,590),0;
   - Id: 504
+    Weight: 40
     Script: |
-      itemheal rand(488,608),0;
+      itemheal rand(815,1015),0;
+  - Id: 505
+    Weight: 40
+    Script: |
+      itemheal 0,rand(120,170);
   - Id: 545
+    Weight: 10
     Script: |
-      itemheal rand(68,98),0;
+      itemheal rand(115,165),0;
   - Id: 546
+    Weight: 10
     Script: |
-      itemheal rand(263,353),0;
+      itemheal rand(440,590),0;
   - Id: 547
+    Weight: 20
     Script: |
-      itemheal rand(488,608),0;
+      itemheal rand(815,1015),0;
   - Id: 569
     Script: |
       itemheal rand(33,50),0;
