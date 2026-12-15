@@ -91,8 +91,10 @@ OnAura:
 	.@lich = isequipped(61089);
 	if (!.@feather && !.@lute && !.@banner && !.@lich)
 		end;
-	if (.@feather && !isdead())
-		sc_start SC_INCREASEAGI, 10000, 10;
+	// Started once and kept up while worn, since each start shows "Speed has increased." It replaces a weaker
+	// Increase AGI but not another Lv 10 one, and the bandana's UnEquipScript ends it.
+	if (.@feather && !isdead() && getstatus(SC_INCREASEAGI, 1) < 10)
+		sc_start SC_INCREASEAGI, INFINITE_TICK, 10;
 	if (.@lich && !isdead())
 		sc_start SC_ENERGYCOAT, 10000, 1;
 	if (.@lute) {

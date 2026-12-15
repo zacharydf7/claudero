@@ -9052,6 +9052,9 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+    UnEquipScript: |
+      // Only the bandana starts Increase AGI with no timer, so a healer's or priest's buff is left alone.
+      if (getstatus(SC_INCREASEAGI, 5) == -1) sc_end SC_INCREASEAGI;
   - Id: 61013
     AegisName: Thornhide_Jacket
     Name: Thornhide Jacket
@@ -29991,6 +29994,9 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+    UnEquipScript: |
+      // Only the bandana starts Increase AGI with no timer, so a healer's or priest's buff is left alone.
+      if (getstatus(SC_INCREASEAGI, 5) == -1) sc_end SC_INCREASEAGI;
   - Id: 680122
     AegisName: Featherweight_Bandana_S2
     Original: Featherweight_Bandana
@@ -30010,6 +30016,9 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+    UnEquipScript: |
+      // Only the bandana starts Increase AGI with no timer, so a healer's or priest's buff is left alone.
+      if (getstatus(SC_INCREASEAGI, 5) == -1) sc_end SC_INCREASEAGI;
   - Id: 680131
     AegisName: Thornhide_Jacket_S1
     Original: Thornhide_Jacket
@@ -64747,6 +64756,9 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+    UnEquipScript: |
+      // Only the bandana starts Increase AGI with no timer, so a healer's or priest's buff is left alone.
+      if (getstatus(SC_INCREASEAGI, 5) == -1) sc_end SC_INCREASEAGI;
   - Id: 610122
     AegisName: Featherweight_Bandana_S2_Old
     AliasName: Featherweight_Bandana_S2
@@ -64767,6 +64779,9 @@ Body:
     OnEquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+    UnEquipScript: |
+      // Only the bandana starts Increase AGI with no timer, so a healer's or priest's buff is left alone.
+      if (getstatus(SC_INCREASEAGI, 5) == -1) sc_end SC_INCREASEAGI;
   - Id: 610131
     AegisName: Thornhide_Jacket_S1_Old
     AliasName: Thornhide_Jacket_S1
