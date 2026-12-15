@@ -8501,8 +8501,8 @@ int32 pc_checkjoblevelup(map_session_data *sd)
 
 /**
  * A bonus the bestiary (npc/custom/bestiary.txt) gives a player against a monster. The account's kills of it
- * (#BestKill) reach a tier on its ladder ($@BestBossTier for bosses and rare spawns, $@BestTier for the others), and
- * the bonus's array holds its value at each tier.
+ * (#BestKill) reach a tier on its ladder ($@BestEventTier for a calendar event's bosses, $@BestBossTier for other
+ * bosses and rare spawns, $@BestTier for the others), and the bonus's array holds its value at each tier.
  * @param sd: Player
  * @param mob_id: Monster
  * @param bonus: Which bonus
@@ -8520,7 +8520,8 @@ int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bo
 
 	bool boss = mapreg_readreg(reference_uid(add_str("$@BestBoss"), mob_id)) != 0
 		|| mapreg_readreg(reference_uid(add_str("$@BestRare"), mob_id)) != 0;
-	int32 ladder = add_str(boss ? "$@BestBossTier" : "$@BestTier");
+	bool event = mapreg_readreg(reference_uid(add_str("$@BestEvent"), mob_id)) != 0;
+	int32 ladder = add_str(event ? "$@BestEventTier" : boss ? "$@BestBossTier" : "$@BestTier");
 	int32 tier = 0;
 
 	// The ladder ends at its first unset (0) entry.

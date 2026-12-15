@@ -5,6 +5,7 @@ import {
 } from "../src/journal.ts";
 
 const BESTIARY: Bestiary = { tiers: [1, 25, 100, 250, 500, 1000], bossTiers: [1, 3, 10, 25, 50, 100],
+  eventTiers: [1, 2, 5, 10, 15, 25],
   tierNames: ["Undiscovered", "Discovered", "Studied", "Mastery I", "Mastery II", "Mastery III", "Mastery IV"],
   bonuses: { drop: [], damage: [], defense: [], exp: [] }, foundAt: [], foundMarks: [], monsters: [] };
 // Each number different, so a mix-up shows.
@@ -15,15 +16,21 @@ const ROAD: StarMap = { map: "a1_fild01", name: "Greenwood Road", region: 1, hun
   monsters: [1002, 1007], bosses: [1063] };
 
 test("bestiaryTier_ShouldReachEachTierAtItsKills_WhenGivenARegularMonster", () => {
-  assert.deepEqual(bestiaryTier(BESTIARY, "normal", 0), { tier: 0, next: 1 });
-  assert.deepEqual(bestiaryTier(BESTIARY, "normal", 24), { tier: 1, next: 25 });
-  assert.deepEqual(bestiaryTier(BESTIARY, "normal", 250), { tier: 4, next: 500 });
-  assert.deepEqual(bestiaryTier(BESTIARY, "normal", 5000), { tier: 6, next: null });
+  const normal = { kind: "normal" } as const;
+  assert.deepEqual(bestiaryTier(BESTIARY, normal, 0), { tier: 0, next: 1 });
+  assert.deepEqual(bestiaryTier(BESTIARY, normal, 24), { tier: 1, next: 25 });
+  assert.deepEqual(bestiaryTier(BESTIARY, normal, 250), { tier: 4, next: 500 });
+  assert.deepEqual(bestiaryTier(BESTIARY, normal, 5000), { tier: 6, next: null });
 });
 
 test("bestiaryTier_ShouldUseTheShorterSteps_WhenGivenABossOrRareSpawn", () => {
-  assert.deepEqual(bestiaryTier(BESTIARY, "boss", 10), { tier: 3, next: 25 });
-  assert.deepEqual(bestiaryTier(BESTIARY, "rare", 100), { tier: 6, next: null });
+  assert.deepEqual(bestiaryTier(BESTIARY, { kind: "boss" }, 10), { tier: 3, next: 25 });
+  assert.deepEqual(bestiaryTier(BESTIARY, { kind: "rare" }, 100), { tier: 6, next: null });
+});
+
+test("bestiaryTier_ShouldUseTheEventSteps_WhenGivenAnEventBoss", () => {
+  assert.deepEqual(bestiaryTier(BESTIARY, { kind: "boss", event: true }, 10), { tier: 4, next: 15 });
+  assert.deepEqual(bestiaryTier(BESTIARY, { kind: "boss", event: true }, 25), { tier: 6, next: null });
 });
 
 test("journalRecord_ShouldFileEachVariable_WhenGivenEveryKind", () => {

@@ -503,6 +503,7 @@ OnInit:
 	$@BestMaps$[31062] = " xm_toy02 ";
 	$@BestMaps$[31064] = " xm_fild01 ";
 	$@BestBoss[31064] = 1;
+	$@BestEvent[31064] = 1;
 	$@BestMaps$[31167] = " xm_toy01 ";
 	$@BestRare[31167] = 1;
 	$@BestMaps$[31207] = " a2_hive02 ";
@@ -557,6 +558,7 @@ OnInit:
 	$@BestMaps$[1584] = " ayo_dun02 a2_rift049 ";
 	$@BestMaps$[31065] = " xm_toy02 ";
 	$@BestBoss[31065] = 1;
+	$@BestEvent[31065] = 1;
 	$@BestMaps$[31238] = " a2_fild05 ";
 	$@BestMaps$[31241] = " a2_fild05 ";
 	$@BestBoss[31241] = 1;

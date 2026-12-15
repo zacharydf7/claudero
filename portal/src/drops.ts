@@ -69,8 +69,8 @@ export function characterStreak(journal: JournalData, record: JournalRecord, str
 
 /** The account's bestiary tier of a monster, with its drop bonus. */
 export function bestiaryDrop(journal: JournalData, record: JournalRecord, monster: DbMonster) {
-  const kind = journal.bestiary.monsters.find((m) => m.id === monster.id)?.kind ?? "normal";
-  const { tier } = bestiaryTier(journal.bestiary, kind, record.kills.get(monster.id) ?? 0);
+  const listed = journal.bestiary.monsters.find((m) => m.id === monster.id) ?? { kind: "normal" };
+  const { tier } = bestiaryTier(journal.bestiary, listed, record.kills.get(monster.id) ?? 0);
   return { bonus: journal.bestiary.bonuses.drop[tier] ?? 0, tier: journal.bestiary.tierNames[tier] || "Undiscovered" };
 }
 

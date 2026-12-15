@@ -9,13 +9,17 @@ export interface BestiaryMonster {
   /** For the filters of the monsters outside the acts: the calendar event's key, or "ventures", "instances",
    * "labyrinth" or "side" (quests), after the script that spawns it (deploy/bestiary/build.py); none for the rest. */
   group?: string;
+  /** A calendar event's boss, which takes the event's counts for each tier. */
+  event?: boolean;
 }
 
 /** The bestiary's monsters, with its tiers, bonuses and milestones from npc/custom/bestiary.txt. */
 export interface Bestiary {
-  /** The kills for each tier, Discovered to Mastery IV, and the same for bosses and rare spawns. */
+  /** The kills for each tier, Discovered to Mastery IV, and the same for bosses and rare spawns, and for a calendar
+   * event's bosses. */
   tiers: number[];
   bossTiers: number[];
+  eventTiers: number[];
   /** Each tier's name, Undiscovered first. */
   tierNames: string[];
   /** Each tier's bonuses against its monster, in percent: more of its drops, more damage to it, less from it, more
@@ -81,8 +85,8 @@ export const MASTERED_TIER = 3;
 export const MASTERED_STEP = 50;
 
 /** The tier a monster's kills reach (0 undiscovered to Mastery IV), and the kills the next tier takes, if any. */
-export function bestiaryTier(bestiary: Bestiary, kind: BestiaryMonster["kind"], kills: number) {
-  const steps = kind === "normal" ? bestiary.tiers : bestiary.bossTiers;
+export function bestiaryTier(bestiary: Bestiary, monster: Pick<BestiaryMonster, "kind" | "event">, kills: number) {
+  const steps = monster.event ? bestiary.eventTiers : monster.kind === "normal" ? bestiary.tiers : bestiary.bossTiers;
   const tier = steps.filter((needed) => kills >= needed).length;
   return { tier, next: steps[tier] ?? null };
 }

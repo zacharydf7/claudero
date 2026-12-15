@@ -294,7 +294,7 @@ function bestiaryCard(journal: JournalData, record: JournalRecord) {
   const { bestiary, stars } = journal;
   const counts = bestiary.tierNames.map(() => 0);
   for (const monster of bestiary.monsters) {
-    counts[bestiaryTier(bestiary, monster.kind, record.kills.get(monster.id) ?? 0).tier]++;
+    counts[bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier]++;
   }
   const { drop, damage, defense, exp } = bestiary.bonuses;
   const perks = (t: number) => [drop[t] ? `its drops +${drop[t]}%` : "", damage[t] ? `damage to it +${damage[t]}%` : "",

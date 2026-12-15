@@ -57,7 +57,9 @@ map. Talk to the Bestiary Keeper in any act's camp, or type `@bestiary` from any
   with each tier: +20% to +50% to its drops, +2% to +5% damage to it, -2% to -5% damage from it and +3% to +10% EXP
   from it.
 
-Bosses and rare spawns need fewer kills for the same tiers: 1, 3, 10, 25, 50 and 100.
+Bosses and rare spawns need fewer kills for the same tiers: 1, 3, 10, 25, 50 and 100. Event bosses, such as the Blizzard
+Knight and Krampus in the [Christmas event](/guide/christmas), only visit for a few weeks and need fewer still: 1, 2,
+5, 10, 15 and 25.
 
 The bestiary pays Marks as it fills:
 

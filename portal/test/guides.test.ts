@@ -133,6 +133,7 @@ test("starsGuide_ShouldMatchTheGamesStarsAndBestiary_WhenGivenItsJournalData", (
   assert.ok(text.includes(`**Studied** (${kills(bestiary.tiers[1])} kills)`));
   assert.ok(text.includes(`**Mastery I to IV** (${list(bestiary.tiers.slice(2).map(kills))} kills)`));
   assert.ok(text.includes(`same tiers: ${list(bestiary.bossTiers)}.`));
+  assert.ok(text.includes(`need fewer still: ${list(bestiary.eventTiers)}.`));
   const { drop, damage, defense, exp } = bestiary.bonuses;
   assert.ok(text.includes(`and +${drop[2]}% to its drops`));
   assert.ok(text.includes(`+${drop[3]}% to +${drop[6]}% to its drops, +${damage[3]}% to +${damage[6]}% damage to it, `

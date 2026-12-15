@@ -216,7 +216,7 @@ function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord
       const regular = bestiary.monsters.filter((monster) => monster.kind === "normal"
         && monster.maps.includes(area.map));
       const done = regular.filter((monster) =>
-        bestiaryTier(bestiary, "normal", record.kills.get(monster.id) ?? 0).tier === top);
+        bestiaryTier(bestiary, monster, record.kills.get(monster.id) ?? 0).tier === top);
       return { ...area, done: done.length, needed: regular.length };
     }).filter((area) => area.needed);
   if (!areas.length) return "";
@@ -236,7 +236,7 @@ function areasCard(bestiary: Bestiary, database: Database, record: JournalRecord
 
 /** A monster's tile: its picture in a ring that fills toward the next tier, darkened until it's discovered. */
 function monsterTile(bestiary: Bestiary, monster: BestiaryMonster, info: DbMonster | undefined, kills: number) {
-  const { tier, next } = bestiaryTier(bestiary, monster.kind, kills);
+  const { tier, next } = bestiaryTier(bestiary, monster, kills);
   const name = info?.name ?? `Monster ${monster.id}`;
   const p = next === null ? 100 : percent(kills, next);
   const { drop, damage, defense, exp } = bestiary.bonuses;
