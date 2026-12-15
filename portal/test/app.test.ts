@@ -292,9 +292,19 @@ test("layout_ShouldListBoardBonusesEventsUpdatesAndDownloadUnderMore_WhenSignedI
   const body = await (await get("/updates", cookie)).text();
   const more = body.match(/<details class="drop more">[^]*?<\/details>/)?.[0] ?? "";
   assert.match(more, /<summary class="here">More<\/summary>/);
-  assert.deepEqual([...more.matchAll(/<a href="([^"]+)"/g)].map((link) => link[1]),
-    ["/board", "/bonuses", "/events", "/updates", "/download"]);
+  // Acts, Hall and Ranking are there too, shown only when the bar is too narrow for them.
+  assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
+    ['/acts class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/board", "/bonuses", "/events",
+      "/updates", "/download"]);
   assert.match(more, /<a href="\/updates" aria-current="page">Updates<\/a>/);
+});
+
+test("layout_ShouldMarkMoreForANarrowBar_WhenGivenASqueezedSectionsPage", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  const body = await (await get("/acts", cookie)).text();
+  assert.match(body, /<summary class="squeeze-here">More<\/summary>/);
+  assert.match(body, /<a href="\/acts" class="squeeze" aria-current="page">Acts<\/a>/);
 });
 
 test("layout_ShouldLeaveOutTheMoreMenu_WhenSignedOut", async () => {

@@ -115,7 +115,15 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   .site-search input:focus { width: 12rem; background-color: #1b2f66; }
   .site-search input::placeholder { color: transparent; }
   .site-search input:focus::placeholder { color: rgb(255 255 255 / 85%); }
-  @media (max-width: 1520px) { .nav-icon { display: none; } }
+  /* The bar's links fit with their icons only from about 1660px, and below 1400px only once the squeezed ones move to
+     More. */
+  @media (max-width: 1699px) { .nav-icon { display: none; } }
+  @media (min-width: 1700px) { .topbar .inner { max-width: 1680px; } }
+  details.drop .menu a.squeeze { display: none; }
+  @media (min-width: 1221px) and (max-width: 1400px) {
+    .site-nav a.squeeze { display: none; }
+    details.drop .menu a.squeeze { display: inline; }
+    details.more summary.squeeze-here { color: #ffd76a; border-bottom-color: #ffd76a; } }
   .who { display: flex; align-items: center; gap: .75rem; }
   .who form { margin: 0; }
   details.drop { position: relative; }
@@ -197,6 +205,7 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   a.card.character:hover { border-color: var(--gold); }
   a.card.character h2 { color: var(--accent); }
   .look { position: relative; float: right; width: 140px; height: 175px; margin: 0 0 .5rem 1rem; }
+  a.card.character .look { float: none; margin: 0 auto .5rem; }
   .look img { position: absolute; image-rendering: pixelated; }
   form.raise { margin: 0; display: inline-flex; gap: .3rem; } form.raise button { padding: .1rem .55rem; }
   .guide h2 { margin-top: 1.25rem; }
@@ -333,9 +342,10 @@ function kindPill(kind: Kind) {
 /**
  * The site's sections, in the order the top bar lists them; `signedIn` ones show only to a signed-in player. `icon`
  * is a 24-unit outline path. A section's own page shows `heading` (or its label) and `about` in its header band.
+ * `more` puts a link in the More menu; `squeeze` moves it there only on a screen too narrow for the whole bar.
  */
 const NAV: { href: string; label: string; signedIn: boolean; icon: string; heading?: string; about?: string;
-  more?: boolean }[] = [
+  more?: boolean; squeeze?: boolean }[] = [
   { href: "/", label: "Home", signedIn: false, icon: "M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" },
   { href: "/hunt", label: "Hunt", signedIn: false, heading: "Hunt planner",
     about: "Look up a unique, set piece or card and see where to hunt for it.",
@@ -361,13 +371,13 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/journal", label: "Journal", signedIn: true,
     about: "Your account's bestiary and Map Stars, and the hunting streaks your characters keep.",
     icon: "M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Zm0 15a3 3 0 0 1 3-3h11M9 7h6M9 10h4" },
-  { href: "/acts", label: "Acts", signedIn: true,
+  { href: "/acts", label: "Acts", signedIn: true, squeeze: true,
     about: "Each act's quests, where each of your characters stands on them, and the areas and waypoints you've found.",
     icon: "M5 21V4m0 1h11l-2 4 2 4H5" },
-  { href: "/hall", label: "Hall", signedIn: true, heading: "Guild Hall",
+  { href: "/hall", label: "Hall", signedIn: true, squeeze: true, heading: "Guild Hall",
     about: "Your account's hall: its buildings and their bonuses, donations from Kafra storage, and the trophy room.",
     icon: "M4 21V9l2-1V5h2v2h2V5h4v2h2V5h2v3l2 1v12H4Zm6 0v-5a2 2 0 0 1 4 0v5" },
-  { href: "/records", label: "Ranking", signedIn: true,
+  { href: "/records", label: "Ranking", signedIn: true, squeeze: true,
     about: "The highest Paragon levels and the best Waystone clears on the server.",
     icon: "M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H3c0 3 2 5 4 5m10-5h4c0 3-2 5-4 5M12 14v4m-4 3h8l-1-3H9l-1 3Z" },
   { href: "/board", label: "Board", signedIn: true, more: true, heading: "Bugs and requests",
@@ -424,9 +434,13 @@ export function layout(serverName: string, title: string, userid: string | null,
       ? html`<div class="head-text"><p class="band-title">${within.label}</p>${FLOURISH}</div>` : ""}</div></div>`;
   const shown = NAV.filter((item) => userid || !item.signedIn);
   const more = shown.filter((item) => item.more);
-  const link = (item: (typeof NAV)[number]) => html`<a href="${item.href}"${here(item.href)
-    ? raw(' class="here" aria-current="page"') : ""}><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path
-    d="${item.icon}"/></svg>${item.label}</a>`;
+  const squeezed = shown.filter((item) => item.squeeze);
+  const link = (item: (typeof NAV)[number]) => {
+    const classes = [item.squeeze ? "squeeze" : "", here(item.href) ? "here" : ""].filter(Boolean).join(" ");
+    return html`<a href="${item.href}"${classes ? raw(` class="${classes}"`) : ""}${here(item.href)
+      ? raw(' aria-current="page"') : ""}><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path
+      d="${item.icon}"/></svg>${item.label}</a>`;
+  };
   return html`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -452,9 +466,11 @@ export function layout(serverName: string, title: string, userid: string | null,
     </form>
     <div class="who">
       ${more.length ? html`<nav class="more-nav" aria-label="More"><details class="drop more">
-          <summary${more.some((item) => here(item.href)) ? raw(' class="here"') : ""}>More</summary>
-          <div class="menu">${more.map((item) => html`<a href="${item.href}"${here(item.href)
-            ? raw(' aria-current="page"') : ""}>${item.label}</a>`)}</div>
+          <summary${more.some((item) => here(item.href)) ? raw(' class="here"')
+            : squeezed.some((item) => here(item.href)) ? raw(' class="squeeze-here"') : ""}>More</summary>
+          <div class="menu">${[...squeezed, ...more].map((item) => html`<a href="${item.href}"${item.squeeze
+            ? raw(' class="squeeze"') : ""}${here(item.href) ? raw(' aria-current="page"') : ""}>${item.label}</a>`)}
+          </div>
         </details></nav>` : ""}
       ${userid
         ? html`<details class="drop account">
