@@ -116,6 +116,8 @@ export interface AccountCharacter {
   maxSp: number;
   statusPoints: number;
   skillPoints: number;
+  /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
+  playMinutes: number;
 }
 
 /** A stack of items in an inventory, a cart or storage. */
@@ -205,6 +207,8 @@ export interface Store {
   accountParagon(accountId: number): Promise<OwnParagonCharacter[]>;
   /** The account's Marks (#CASHPOINTS). */
   accountMarks(accountId: number): Promise<number>;
+  /** The account's minutes of active play, deleted characters' included. */
+  accountPlayMinutes(accountId: number): Promise<number>;
   accountJournal(accountId: number): Promise<JournalRecord>;
   /** The streaks the account's characters keep, as of each character's last save, lapsed ones included. */
   accountStreaks(accountId: number): Promise<Streak[]>;

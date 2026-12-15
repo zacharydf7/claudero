@@ -314,6 +314,12 @@ export class MariaDbStore implements Store {
     return rows[0] ? Number(rows[0].value) : 0;
   }
 
+  async accountPlayMinutes(accountId: number): Promise<number> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT value FROM acc_reg_num WHERE account_id = ? AND `key` = '#PlayMinutes' AND `index` = 0", [accountId]);
+    return rows[0] ? Number(rows[0].value) : 0;
+  }
+
   async accountJournal(accountId: number): Promise<JournalRecord> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND (`key` IN ('#BestKill', '#BestFound', "
@@ -375,14 +381,15 @@ export class MariaDbStore implements Store {
 
   async accountCharacters(accountId: number): Promise<AccountCharacter[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT c.*, r.value AS power FROM `char` c "
+      "SELECT c.*, r.value AS power, p.value AS play_minutes FROM `char` c "
       + "LEFT JOIN char_reg_num r ON r.char_id = c.char_id AND r.`key` = 'Power' AND r.`index` = 0 "
+      + "LEFT JOIN char_reg_num p ON p.char_id = c.char_id AND p.`key` = 'PlayMinutes' AND p.`index` = 0 "
       + "WHERE c.account_id = ? ORDER BY c.char_num", [accountId]);
     return rows.map((row) => ({
       charId: row.char_id, name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level,
       zeny: row.zeny, map: row.last_map, online: row.online === 1, power: row.power === null ? null : Number(row.power),
       stats: [row.str, row.agi, row.vit, row.int, row.dex, row.luk], maxHp: row.max_hp, maxSp: row.max_sp,
-      statusPoints: row.status_point, skillPoints: row.skill_point,
+      statusPoints: row.status_point, skillPoints: row.skill_point, playMinutes: Number(row.play_minutes ?? 0),
     }));
   }
 

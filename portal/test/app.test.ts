@@ -1098,7 +1098,7 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
-  statusPoints: 3, skillPoints: 0 };
+  statusPoints: 3, skillPoints: 0, playMinutes: 3192 };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][] };
 
@@ -1106,12 +1106,13 @@ test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => 
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 },
     { ...CHARACTER, charId: 150001, name: "Stranger", accountId: 2000001 },
-    { ...CHARACTER, charId: 150002, name: "Homebody", map: "a1_camp", accountId: 2000000 }];
+    { ...CHARACTER, charId: 150002, name: "Homebody", map: "a1_camp", playMinutes: 0, accountId: 2000000 }];
   const body = await (await get("/characters", await signIn())).text();
   assert.match(body, /Homebody[\s\S]*?<br>Hunter&#39;s Rest<br>/);
   assert.match(body, /<a class="card character"\s+href="\/characters\/150000">/);
   assert.match(body, /High Wizard, level 99\/70, power 2450<br>Memory Rift: El Mes Plateau \(Act 1, power 150\)<br>/);
-  assert.match(body, /1,234,567 zeny/);
+  assert.match(body, /1,234,567 zeny<br>2d 5h 12m played<\/p>/);
+  assert.match(body, /Homebody[\s\S]*?1,234,567 zeny<\/p>/);
   assert.doesNotMatch(body, /Stranger/);
 });
 
@@ -1121,12 +1122,14 @@ test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () =>
   store.ventures = [{ accountId: 2000000, venture: 1, stars: 0b110, clears: 2, bestTime: 0, bestTier: 0 }];
   store.ownWaystones.set(2000000, { bestTier: 3, guardianKills: 1 });
   store.marks.set(2000000, 1500);
+  store.playMinutes.set(2000000, 125);
   const body = await (await get("/characters", await signIn())).text();
   assert.match(body, /<strong>Act 1:<\/strong> 2 of 3 areas found,\s+1 of 2 waypoints\./);
   assert.match(body, /<span class="muted">Hunter&#39;s Rest, Rotwood Den<\/span>/);
   assert.match(body, /<a href="\/adventures">Ventures<\/a>:<\/strong> 3 of 10\s+stars, 1 of 2 cleared\./);
   assert.match(body, /<strong>Waystones:<\/strong> best clear Tier 3, Nightmare guardian slain once\./);
   assert.match(body, /<strong>Marks:<\/strong> 1,500\./);
+  assert.match(body, /<strong>Time played:<\/strong> 2h 5m\./);
 });
 
 test("characters_ShouldLeaveOutTheProgressCard_WhenTheAccountHasNone", async () => {
@@ -1149,6 +1152,7 @@ test("character_ShouldShowEquipmentWithRefineCardsAndOptions_WhenTheCharacterIsT
   assert.match(body, /<li>MaxHP \+5%<\/li><li>MaxHP \+300<\/li>/);
   assert.match(body, /<h2>Inventory<\/h2>[\s\S]*?Jellopy<\/a><\/td><td>7<\/td>/);
   assert.match(body, /<h2>Cart<\/h2>[\s\S]*?Jellopy<\/a><\/td><td>40<\/td>/);
+  assert.match(body, /<dt>Time played<\/dt><dd>2d 5h 12m<\/dd>/);
 });
 
 test("character_ShouldReturnNotFound_WhenTheCharacterIsAnotherAccounts", async () => {

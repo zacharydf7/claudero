@@ -15,7 +15,14 @@ export type AccountProgress = {
   starCount: number;
   waystones: WaystoneProgress;
   marks: number;
+  playMinutes: number;
 };
+
+/** A length of time as days, hours and minutes, such as "2d 5h 12m", like the game's @playtime. */
+function playLength(minutes: number) {
+  return `${minutes >= 1440 ? `${Math.floor(minutes / 1440)}d ` : ""}${minutes >= 60
+    ? `${Math.floor(minutes / 60) % 24}h ` : ""}${minutes % 60}m`;
+}
 
 function progressCard(progress: AccountProgress, database: Database) {
   const acts = progress.acts.flatMap((p) => {
@@ -33,7 +40,11 @@ function progressCard(progress: AccountProgress, database: Database) {
       stars, ${cleared} of ${progress.ventureCount} cleared.</li>` : "",
     progress.waystones.bestTier ? html`<li><strong>Waystones:</strong> ${waystoneText(progress.waystones.bestTier,
       progress.waystones.guardianKills)}.</li>` : "",
-    progress.marks ? html`<li><strong>Marks:</strong> ${count(progress.marks)}.</li>` : ""].filter(Boolean);
+    progress.marks ? html`<li><strong>Marks:</strong> ${count(progress.marks)}.</li>` : "",
+    progress.playMinutes ? html`<li><strong>Time played:</strong> ${playLength(progress.playMinutes)}.
+      <span class="muted">Counts active time since launch on Dec 9, 2026 (estimated through Dec 13),
+      deleted characters' time included.</span></li>`
+      : ""].filter(Boolean);
   return parts.length ? html`<div class="card"><h2>Your account</h2><ul class="progress">${parts}</ul></div>` : "";
 }
 
@@ -131,7 +142,8 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
     href="/characters/${c.charId}">
     <h2>${classIcon(c.classId)}${c.name}${c.online ? html` <span class="pill up">Online</span>` : ""}</h2>
     <p class="muted">${jobName(c.classId)}, level ${c.baseLevel}/${c.jobLevel}${c.power === null ? ""
-      : `, power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny</p>
+      : `, power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny${c.playMinutes
+      ? html`<br>${playLength(c.playMinutes)} played` : ""}</p>
   </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}
   ${progressCard(progress, database)}`;
 }
@@ -148,10 +160,13 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
       ? html` <span class="pill up">Online</span>` : ""}</h1>
     ${facts([["Class", jobName(character.classId)], ["Base level", character.baseLevel],
       ["Job level", character.jobLevel], ["Power", character.power ?? undefined], ["Zeny", count(character.zeny)],
-      ["Where", where(database, character.map)], ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)],
+      ["Where", where(database, character.map)],
+      ["Time played", character.playMinutes ? playLength(character.playMinutes) : undefined],
+      ["Max HP", count(character.maxHp)], ["Max SP", count(character.maxSp)],
       ["STR", str], ["AGI", agi], ["VIT", vit], ["INT", int], ["DEX", dex], ["LUK", luk],
       ["Status points", character.statusPoints], ["Skill points", character.skillPoints]])}
-    <p class="muted">STR to LUK are without gear bonuses. Everything here is as the game last saved it.</p>
+    <p class="muted">STR to LUK are without gear bonuses.${character.playMinutes ? " Time played counts active time "
+      + "since launch on Dec 9, 2026, estimated through Dec 13." : ""} Everything here is as the game last saved it.</p>
   </div>
   <div class="card">
     <h2>Equipment</h2>

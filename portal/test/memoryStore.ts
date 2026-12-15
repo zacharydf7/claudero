@@ -19,6 +19,7 @@ export class MemoryStore implements Store {
   paragon: (OwnParagonCharacter & { accountId: number })[] = [];
   /** Accounts' Marks, by account id. */
   marks = new Map<number, number>();
+  playMinutes = new Map<number, number>();
   /** Every web request, each with its account, oldest first. */
   requests: (WebRequest & { accountId: number })[] = [];
   /** The players' Waystone records, in any order. */
@@ -150,6 +151,10 @@ export class MemoryStore implements Store {
 
   async accountMarks(accountId: number) {
     return this.marks.get(accountId) ?? 0;
+  }
+
+  async accountPlayMinutes(accountId: number) {
+    return this.playMinutes.get(accountId) ?? 0;
   }
 
   async accountJournal(accountId: number) {
