@@ -3,7 +3,8 @@ spawns in the NPC files the map server loads, plus our own (db/import/mob_db.yml
 level, with the maps each spawns on and whether it's a boss or a rare spawn (one that only spawns on a respawn
 delay of RARE_DELAY or more, or is listed in RARE_ANYWAY). A script can't list spawns itself, since monsters on maps
 nobody is on aren't spawned (dynamic_mobs). The same list goes to portal/src/bestiary.json, for the portal's Journal,
-with the tiers, bonuses and milestones from bestiary.txt.
+with the tiers, bonuses and milestones from bestiary.txt, and each monster's group for the Journal's filters of the
+monsters outside the acts (GROUPS).
 
 Rerun it after adding spawns or monsters, from anywhere:
 python deploy/bestiary/build.py
@@ -28,6 +29,12 @@ RARE_ANYWAY = {31166, 31167}
 # Copies the bestiary leaves out: the Spirit of the Abbey's first life in an Empowered run (ventures.txt, F_AbbRise),
 # which gives no kill events, so it could never be discovered.
 UNLISTED = {31486}
+# The Journal's groups of the monsters outside the acts (#134), by the script that spawns them, the first that matches;
+# a monster in none of them has no group. Each calendar event needs its own entry, keyed as in portal/src/events.ts's
+# CALENDAR, and each key here a filter in portal/src/journalViews.ts's elsewhereGroups. A script that spawns monsters
+# only on maps of its own, rather than with a spawn line, names them by ID.
+GROUPS = [('christmas', r'christmas'), ('ventures', r'ventures'), ('instances', r'instances'),
+          ('labyrinth', r'labyrinth.*'), ('side', r'act\d_side')]
 
 
 def number(script, name):
@@ -75,17 +82,25 @@ def is_boss(mob):
     return mob.get('Class') in ('Boss', 'Guardian') or mob.get('MvpExp', 0) > 0
 
 
+def group(scripts):
+    """The GROUPS key of the first group any of `scripts` (file names without .txt) belongs to, or None."""
+    return next((key for key, name in GROUPS if any(re.fullmatch(name, script) for script in scripts)), None)
+
+
 def main():
     mobs = monsters()
     ours = {mob['Id'] for mob in yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']
             if 'AegisName' in mob}   # new monsters, not changes to official ones
-    maps, rare = {}, {}
+    maps, rare, spawned_by = {}, {}, {}
+    scripts = {}
     for path in loaded_files('npc/pre-re/scripts_main.conf', set()):
-        for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
+        text = scripts[Path(path).stem] = (ROOT / path).read_text(encoding='utf-8', errors='replace')
+        for line in text.splitlines():
             m = SPAWN.match(line)
             if m and int(m[2]) in mobs:
                 maps.setdefault(int(m[2]), []).append(m[1])
                 rare.setdefault(int(m[2]), set()).add(is_rare(m))
+                spawned_by.setdefault(int(m[2]), set()).add(Path(path).stem)
     listed = [i for i in (set(maps) | ours) - UNLISTED if mobs[i].get('BaseExp', 0) > 0]
     listed.sort(key=lambda i: (mobs[i].get('Level', 1), i))
     lines = ['//===== Bestiary spawns ======================================',
@@ -107,6 +122,8 @@ def main():
             lines.append('\t$@Best%s[%d] = 1;' % (kind(i).capitalize(), i))
     lines += ['\tend;', '}', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    # The scripts that name a monster without a spawn line, by its ID.
+    naming = lambda i: {name for name, text in scripts.items() if re.search(r'(?<![\d.])%d(?!\d)' % i, text)}
     script = SCRIPT.read_text(encoding='utf-8')
     data = {
         'tiers': table(script, 'BestTier'),
@@ -116,7 +133,9 @@ def main():
         'bonuses': {key.lower(): table(script, 'Best' + key) for key in ('Drop', 'Damage', 'Defense', 'Exp')},
         'foundAt': table(script, 'BestFoundAt'),
         'foundMarks': table(script, 'BestFoundMarks'),
-        'monsters': [{'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))} for i in listed],
+        'monsters': [dict({'id': i, 'kind': kind(i), 'maps': list(dict.fromkeys(maps.get(i, [])))},
+                          **({'group': key} if (key := group(spawned_by.get(i) or naming(i))) else {}))
+                     for i in listed],
     }
     JSON_OUT.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     print('%d monsters written' % len(listed))

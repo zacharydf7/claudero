@@ -6,6 +6,9 @@ export interface BestiaryMonster {
   id: number;
   kind: "normal" | "boss" | "rare";
   maps: string[];
+  /** For the filters of the monsters outside the acts: the calendar event's key, or "ventures", "instances",
+   * "labyrinth" or "side" (quests), after the script that spawns it (deploy/bestiary/build.py); none for the rest. */
+  group?: string;
 }
 
 /** The bestiary's monsters, with its tiers, bonuses and milestones from npc/custom/bestiary.txt. */

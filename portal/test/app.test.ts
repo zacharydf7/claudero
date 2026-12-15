@@ -126,7 +126,8 @@ const ADVENTURES: AdventureData = {
 const GAME_JOURNAL = loadJournal();
 const JOURNAL: JournalData = {
   bestiary: { ...GAME_JOURNAL.bestiary, monsters: [{ id: 1002, kind: "normal", maps: ["a1_rift3", "a1_fild01"] },
-    { id: 1063, kind: "rare", maps: [] }, { id: 1004, kind: "normal", maps: ["a1_den"] }] },
+    { id: 1063, kind: "rare", maps: [] }, { id: 1004, kind: "normal", maps: ["a1_den"] },
+    { id: 1031, kind: "normal", maps: [], group: "ventures" }] },
   stars: { ...GAME_JOURNAL.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
     monsters: [1002], bosses: [1063] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
     monsters: [], bosses: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
@@ -1931,7 +1932,7 @@ test("journal_ShouldShowTheGamesOwnCounts_WhenGivenItsCounters", async () => {
   const { get, signIn, store } = setup();
   store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1]]), found: 49, mastered: 100 });
   const body = await (await get("/journal", await signIn())).text();
-  assert.match(body, /<strong>49 of 3<\/strong> discovered/);
+  assert.match(body, /<strong>49 of 4<\/strong> discovered/);
   assert.match(body, /<strong>100<\/strong> mastered/);
   assert.match(body, /<strong>\+2%<\/strong> damage against all monsters/);
   assert.match(body, /<strong>1 more<\/strong> to discover:\s*50 discovered pays 25 Marks/);
@@ -1963,6 +1964,24 @@ test("journal_ShouldListOnlyMonstersOutsideTheActs_WhenGivenActZero", async () =
   assert.match(body, /\/database\/monsters\/1063/);
   assert.doesNotMatch(body, /\/database\/monsters\/1002/);
   assert.doesNotMatch(body, /<h2>Areas<\/h2>/);
+});
+
+test("journal_ShouldNarrowTheMonstersOutsideTheActsToAGroup_WhenGivenOne", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  // Only the groups with monsters get a filter: the Memory Rifts (Poring, which is also in act 1), Ventures and Other
+  // (the rest; the fixture's database has no a1_den, so its monster is outside the acts too).
+  const all = await (await get("/journal?act=0", cookie)).text();
+  assert.match(all, /aria-label="Group"><a\s+href="\/journal\?tab=bestiary&amp;act=0"\s+class="here"[^>]*>Everything/);
+  assert.deepEqual([...all.matchAll(/act=0&amp;area=(\w+)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2]]),
+    [["rifts", "Memory Rifts"], ["ventures", "Ventures"], ["other", "Other"]]);
+  const monsters = async (area: string) => [...(await (await get(`/journal?act=0&area=${area}`, cookie)).text())
+    .matchAll(/href="\/database\/monsters\/(\d+)"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(await monsters("rifts"), [1002]);
+  assert.deepEqual(await monsters("ventures"), [1031]);
+  assert.deepEqual((await monsters("other")).sort(), [1004, 1063]);
+  // A group without monsters shows them all.
+  assert.deepEqual((await monsters("christmas")).sort(), [1004, 1031, 1063]);
 });
 
 test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", async () => {

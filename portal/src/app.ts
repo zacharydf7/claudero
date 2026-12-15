@@ -38,7 +38,8 @@ import { parseNewComment, parseNewIssue } from "./issues.ts";
 import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
-import { bestiaryAreas, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from "./journalViews.ts";
+import { bestiaryAreas, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from
+  "./journalViews.ts";
 import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
@@ -430,8 +431,8 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show,
-  // and in what order, and `area` one area of the act for the Bestiary. A refused album request shows the Album tab
-  // with its `error`.
+  // and in what order, and `area` one area of the act for the Bestiary, or one group of the monsters outside the acts.
+  // A refused album request shows the Album tab with its `error`.
   const showJournal = async (c: Context<Env>, error: string | null = null) => {
     const { accountId } = me(c);
     const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
@@ -441,8 +442,10 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined]);
     const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
     const chosen = acts.includes(act) ? act : null;
-    const area = chosen === null ? null
-      : bestiaryAreas(journal.bestiary, database, chosen).find((a) => a.map === c.req.query("area"))?.map ?? null;
+    const area = chosen === null ? null : (chosen === 0
+      ? elsewhereGroups(journal.bestiary, database).map((g) => g.key)
+      : bestiaryAreas(journal.bestiary, database, chosen).map((a) => a.map)).find((key) => key === c.req.query("area"))
+      ?? null;
     return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show }, now(),
       album), error ? 400 : 200, album?.reloadSeconds ?? 0);
   };

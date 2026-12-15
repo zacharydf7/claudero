@@ -7,6 +7,7 @@ import {
   type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
 import type { Streak, WebRequest } from "./store.ts";
+import { CALENDAR } from "./events.ts";
 import { count, requestLog } from "./views.ts";
 
 /** The Journal's styles, which the Guild Hall page shares. */
@@ -83,7 +84,8 @@ export type JournalTab = (typeof JOURNAL_TABS)[number];
 export interface JournalView {
   tab: JournalTab;
   act: number | null;
-  /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, if any. */
+  /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 the elsewhereGroups
+   * group (its key), if any. */
   area: string | null;
   /** On the Map Stars tab: every map, the maps not mastered yet, or those in one list across the acts, ordered by the
    * star closest to earned. */
@@ -103,6 +105,23 @@ export function bestiaryAreas(bestiary: Bestiary, database: Database, act: numbe
   return database.acts.filter((a) => act === null || a.act === act).flatMap((a) => a.areas
     .filter(([map]) => bestiary.monsters.some((monster) => monster.maps.includes(map)))
     .map(([map, name]) => ({ act: a.act, map, name })));
+}
+
+/** The groups of the monsters outside the acts that have monsters, each with its key and name: each calendar event's,
+ * the Memory Rifts' (whose monsters are also in their acts), then the groups deploy/bestiary/build.py tags, then the
+ * rest. */
+export function elsewhereGroups(bestiary: Bestiary, database: Database) {
+  const groups = [...Object.entries(CALENDAR).map(([key, event]) => ({ key, name: event.name })),
+    { key: "rifts", name: "Memory Rifts" }, { key: "ventures", name: "Ventures" },
+    { key: "instances", name: "Instances" }, { key: "labyrinth", name: "Labyrinth" },
+    { key: "side", name: "Side quests" }, { key: "other", name: "Other" }];
+  return groups.filter(({ key }) => bestiary.monsters.some((monster) => inGroup(monster, database, key)));
+}
+
+/** Whether a monster is in an elsewhereGroups group. */
+function inGroup(monster: BestiaryMonster, database: Database, key: string) {
+  return key === "rifts" ? database.acts.some((act) => act.rifts.some((map) => monster.maps.includes(map)))
+    : inAct(monster, database, 0) && (monster.group ?? "other") === key;
 }
 
 /** Whether a monster spawns in the act, or for act 0, in none of the acts. */
@@ -235,16 +254,20 @@ function monsterTile(bestiary: Bestiary, monster: BestiaryMonster, info: DbMonst
 }
 
 function bestiaryTab(bestiary: Bestiary, database: Database, record: JournalRecord, view: JournalView) {
-  const shown = bestiary.monsters.filter((monster) => view.area ? monster.maps.includes(view.area)
+  const shown = bestiary.monsters.filter((monster) => view.area
+    ? view.act === 0 ? inGroup(monster, database, view.area) : monster.maps.includes(view.area)
     : view.act === null || inAct(monster, database, view.act))
     .map((monster) => ({ monster, info: database.monster.get(monster.id) }))
     .sort((a, b) => (a.info?.level ?? 0) - (b.info?.level ?? 0)
       || (a.info?.name ?? "").localeCompare(b.info?.name ?? ""));
+  // An act narrows to one of its areas, and the monsters outside the acts to one of their groups.
+  const narrow = view.act === 0 ? [{ key: null, name: "Everything" }, ...elsewhereGroups(bestiary, database)]
+    : view.act ? [{ key: null, name: "Whole act" }, ...bestiaryAreas(bestiary, database, view.act)
+      .map(({ map, name }) => ({ key: map, name }))] : [];
   return html`${bestiarySummary(bestiary, record)}
     ${filters(view, [0, "Elsewhere"])}
-    ${view.act ? html`<nav class="journal-filters" aria-label="Area">${[{ map: null, name: "Whole act" },
-      ...bestiaryAreas(bestiary, database, view.act)].map(({ map, name }) => html`<a
-      href="${journalHref({ ...view, area: map })}"${map === view.area
+    ${narrow.length ? html`<nav class="journal-filters" aria-label="${view.act ? "Area" : "Group"}">${narrow.map(({ key,
+      name }) => html`<a href="${journalHref({ ...view, area: key })}"${key === view.area
         ? raw(' class="here" aria-current="page"') : ""}>${name}</a>`)}</nav>` : ""}
     ${view.act === 0 ? "" : areasCard(bestiary, database, record, view)}
     <section class="card">
