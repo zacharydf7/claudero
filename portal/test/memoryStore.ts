@@ -3,7 +3,7 @@ import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Locker,
-  OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Store,
+  OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, ServerCounts, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
@@ -298,6 +298,12 @@ export class MemoryStore implements Store {
 
   async accountHall(accountId: number) {
     return this.halls.get(accountId) ?? { levels: [0, 0, 0, 0, 0], supplies: [0, 0, 0, 0, 0] };
+  }
+
+  async serverCounts(): Promise<ServerCounts> {
+    const players = new Set(this.accounts.filter((a) => a.sex !== "S").map((a) => a.accountId));
+    return { accounts: players.size, characters: this.characters.filter((c) => players.has(c.accountId)).length,
+      ventureClears: this.ventures.filter((r) => players.has(r.accountId)).reduce((sum, r) => sum + r.clears, 0) };
   }
 
   async waystoneRecords(limit: number) {

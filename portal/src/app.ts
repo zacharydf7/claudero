@@ -11,6 +11,7 @@ import {
 import { albumCards, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
+import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
   craftChoices, fusionRecipe, haveIn, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll,
   salvageYield, shardTrade, type CraftingData,
@@ -353,6 +354,14 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/updates", async (c) => {
     const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
     return page(c, "Updates", updatesPage(updates, issues.filter((issue) => issue.status === "awaiting_feedback")));
+  });
+
+  app.get("/community", async (c) => {
+    const [updates, issues, ladder, waystones, counts] = await Promise.all([readUpdates(), store.listIssues(),
+      store.paragonLadder(COMMUNITY_PLAYERS, paragonTotal(paragon, 1)), store.waystoneRecords(COMMUNITY_PLAYERS),
+      store.serverCounts()]);
+    return page(c, "Community", communityPage({ updates, issues, events: calendarEvents(events, now()), ladder,
+      waystones, counts, now: now() }, paragon));
   });
 
   app.get("/records", async (c) => {

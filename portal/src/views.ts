@@ -376,10 +376,12 @@ function kindPill(kind: Kind) {
 /**
  * The site's sections, in the order the top bar lists them; `signedIn` ones show only to a signed-in player. `icon`
  * is a 24-unit outline path. A section's own page shows `heading` (or its label) and `about` in its header band.
- * `more` puts a link in the More menu; `squeeze` moves it there only on a screen too narrow for the whole bar.
+ * `more` puts a link in the More menu; `squeeze` moves it there only on a screen too narrow for the whole bar. A
+ * section with a `parent` has no link of its own in the bar: the parent's page links to it, and the parent's link is
+ * marked while you're on it.
  */
 const NAV: { href: string; label: string; signedIn: boolean; icon: string; heading?: string; about?: string;
-  more?: boolean; squeeze?: boolean }[] = [
+  more?: boolean; squeeze?: boolean; parent?: string }[] = [
   { href: "/", label: "Home", signedIn: false, icon: "M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" },
   { href: "/adventures", label: "Adventures", signedIn: false,
     about: "Ventures: story runs, each with its own boss and five stars to earn.",
@@ -411,22 +413,31 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/records", label: "Ranking", signedIn: true, squeeze: true,
     about: "The highest Paragon levels and the best Waystone clears on the server.",
     icon: "M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H3c0 3 2 5 4 5m10-5h4c0 3-2 5-4 5M12 14v4m-4 3h8l-1-3H9l-1 3Z" },
-  { href: "/board", label: "Board", signedIn: true, more: true, heading: "Bugs and requests",
+  { href: "/community", label: "Community", signedIn: true, more: true,
+    about: "What's happening on the server: the events, the newest releases, the board's latest activity and the top "
+      + "players.",
+    icon: "M9 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm8 1a2.5 2.5 0 1 0 0 5M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m2-5.5c2.3.3 4 2.6 4 "
+      + "5.5" },
+  { href: "/board", label: "Board", signedIn: true, parent: "/community", heading: "Bugs and requests",
     about: "Report a bug or ask for a change, and follow it until it's done.",
     icon: "M9 3h6v3H9V3Zm-3 1.5H5v16.5h14V4.5h-1M8 11h8M8 15h6" },
   { href: "/bonuses", label: "Bonuses", signedIn: true, more: true,
     about: "Every lasting bonus your progress has earned, where each comes from and what's left.",
     icon: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z" },
-  { href: "/events", label: "Events", signedIn: true, more: true,
+  { href: "/events", label: "Events", signedIn: true, parent: "/community",
     about: "The calendar events: what's on and when, and where your characters stand in each.",
     icon: "M4 6h16v15H4V6Zm0 5h16M8 3v5m8-5v5" },
-  { href: "/updates", label: "Updates", signedIn: true, more: true,
+  { href: "/updates", label: "Updates", signedIn: true, parent: "/community",
     about: "What's been released, what's being worked on and what's next.",
     icon: "M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8Zm4 11a2 2 0 0 0 4 0" },
   { href: "/download", label: "Download", signedIn: true, more: true,
     about: "The game client and its launcher, with steps to install them and fix common problems.",
     icon: "M12 3v12m-5-5 5 5 5-5M4 19h16" },
 ];
+
+/** The sections under `parent`, each with its link and the line about it, for the parent's page to link to. */
+export const childSections = (parent: string) =>
+  NAV.filter((item) => item.parent === parent).map(({ href, label, about }) => ({ href, label, about: about ?? "" }));
 
 /** A wing ornament: the left one, or the right one mirrored. */
 const wing = (right: boolean) => html`<svg class="wing${right ? " right" : ""}" viewBox="0 0 28 22" aria-hidden="true">
@@ -456,14 +467,14 @@ export function layout(serverName: string, title: string, userid: string | null,
   const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database"
     : path.startsWith("/guide/") ? "/guide"
     : path.startsWith("/characters/") || path === "/storage" ? "/characters" : path;
-  const here = (href: string) => section === href;
   const own = NAV.find((item) => item.href === path);
   const within = NAV.find((item) => item.href === section);
+  const here = (href: string) => section === href || within?.parent === href;
   const band = path === "/" ? ""
     : own ? pageHead(own.heading ?? own.label, own.about)
     : html`<div class="page-head"><div class="inner">${within
       ? html`<div class="head-text"><p class="band-title">${within.label}</p>${FLOURISH}</div>` : ""}</div></div>`;
-  const shown = NAV.filter((item) => userid || !item.signedIn);
+  const shown = NAV.filter((item) => (userid || !item.signedIn) && !item.parent);
   const more = shown.filter((item) => item.more);
   const squeezed = shown.filter((item) => item.squeeze);
   const link = (item: (typeof NAV)[number]) => {
@@ -555,7 +566,7 @@ function serverCard(servers: ServerState[], online: OnlineCharacter[] | number) 
 }
 
 /** A home page card's heading, between gold wings. */
-function homeTitle(title: string) {
+export function homeTitle(title: string) {
   return html`<div class="home-title">${wing(false)}<h2>${title}</h2>${wing(true)}</div>`;
 }
 
@@ -597,7 +608,7 @@ export function welcomePage(serverName: string, servers: ServerState[], onlineCo
 }
 
 /** The home page's card for the calendar events: each one's dates, and how many days until it starts or ends. */
-function eventsCard(events: { name: string; state: EventState }[], now: number) {
+export function eventsCard(events: { name: string; state: EventState }[], now: number) {
   const day = 24 * 60 * 60;
   return html`<div class="card">${homeTitle("Events")}<ul class="events">${events.map(({ name, state }) => {
     const until = state.running ? state.last.getTime() / 1000 + day : state.from.getTime() / 1000;
@@ -646,14 +657,14 @@ export function homePage(serverName: string, userid: string, servers: ServerStat
   <aside class="rail">${serverCard(servers, online)}${eventsCard(events, now)}</aside></div></div>`;
 }
 
-function releaseList(released: Updates["released"]) {
+export function releaseList(released: Updates["released"]) {
   return html`<ul class="issues">${released.map((release) => html`<li>
       <div>${release.subject}</div>
       <div class="muted">${time(release.date)}</div>
     </li>`)}</ul>`;
 }
 
-function issueList(issues: Issue[]) {
+export function issueList(issues: Issue[]) {
   return html`<ul class="issues">${issues.map((issue) => html`<li>
       <div class="row">
         ${kindPill(issue.kind)}
@@ -833,7 +844,7 @@ export function downloadPage(serverName: string, files: DownloadFile[]) {
   </div>`;
 }
 
-const NOTHING_RECORDED = html`<p class="muted">Nothing recorded yet.</p>`;
+export const NOTHING_RECORDED = html`<p class="muted">Nothing recorded yet.</p>`;
 
 function roadmapCard(title: string, lines: string[]) {
   return html`<div class="card">
@@ -970,26 +981,30 @@ export function recordsPage(ladder: ParagonCharacter[], waystones: WaystoneRecor
     <p class="muted" style="margin: 0;">Waystone records belong to the whole account, so each account is listed under
       its character with the most Paragon levels.</p>
   </div>
-  <div class="card">
-    <h2>Paragon</h2>
-    ${ladder.length
-      ? html`<ul class="issues">${ladder.map((c, i) => html`<li class="row">
-          <span>${i + 1}. ${classIcon(c.classId)}<strong>${c.name}</strong></span>
-          <span class="muted">${jobName(c.classId)}, Paragon level ${paragonLevel(data, c.level, c.xp)}${
-            powerText(c.power)}</span>
-        </li>`)}</ul>`
-      : html`<p class="muted">No one has a Paragon level yet. ${REACHING_PARAGON}</p>`}
-  </div>
-  <div class="card">
-    <h2>Waystones</h2>
-    ${waystones.length
-      ? html`<ul class="issues">${waystones.map((r, i) => html`<li class="row">
-          <span>${i + 1}. ${classIcon(r.classId)}<strong>${r.name}</strong></span>
-          <span class="muted">${jobName(r.classId)}, ${waystoneText(r.bestTier, r.guardianKills)}</span>
-        </li>`)}</ul>`
-      : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
-          characters at Paragon who have beaten Act 5.</p>`}
-  </div>`;
+  <div class="card"><h2>Paragon</h2>${paragonLadderList(ladder, data)}</div>
+  <div class="card"><h2>Waystones</h2>${waystoneList(waystones)}</div>`;
+}
+
+/** The Paragon ladder, top first, or a line saying no one is on it yet. */
+export function paragonLadderList(ladder: ParagonCharacter[], data: ParagonData) {
+  return ladder.length
+    ? html`<ul class="issues">${ladder.map((c, i) => html`<li class="row">
+        <span>${i + 1}. ${classIcon(c.classId)}<strong>${c.name}</strong></span>
+        <span class="muted">${jobName(c.classId)}, Paragon level ${paragonLevel(data, c.level, c.xp)}${
+          powerText(c.power)}</span>
+      </li>`)}</ul>`
+    : html`<p class="muted">No one has a Paragon level yet. ${REACHING_PARAGON}</p>`;
+}
+
+/** The best Waystone clears, best first, or a line saying no one has one yet. */
+export function waystoneList(waystones: WaystoneRecord[]) {
+  return waystones.length
+    ? html`<ul class="issues">${waystones.map((r, i) => html`<li class="row">
+        <span>${i + 1}. ${classIcon(r.classId)}<strong>${r.name}</strong></span>
+        <span class="muted">${jobName(r.classId)}, ${waystoneText(r.bestTier, r.guardianKills)}</span>
+      </li>`)}</ul>`
+    : html`<p class="muted">No one has cleared a Waystone yet. The Star Atlas in the Guild Hall opens them for
+        characters at Paragon who have beaten Act 5.</p>`;
 }
 
 export function messagePage(title: string, message: string) {

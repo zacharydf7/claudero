@@ -96,6 +96,13 @@ export interface MonsterRecord {
   cardLuck: Map<number, number>;
 }
 
+/** How many accounts and characters the players have, and how many Ventures they've cleared in all. */
+export interface ServerCounts {
+  accounts: number;
+  characters: number;
+  ventureClears: number;
+}
+
 /** An account's Waystone records (npc/custom/waystones.txt), under the name of its highest-Paragon character. */
 export interface WaystoneRecord {
   name: string;
@@ -287,6 +294,8 @@ export interface Store {
   cancelWebRequests(accountId: number, charId: number, id: number | null, kinds: WebRequest["kind"][]): Promise<number>;
   /** The players' accounts that have cleared a Waystone, best tier first, then most guardian kills, at most `limit`. */
   waystoneRecords(limit: number): Promise<WaystoneRecord[]>;
+  /** The players' totals, GM accounts left out. */
+  serverCounts(): Promise<ServerCounts>;
   /** The account's records in each Venture it has any in, by Venture number. */
   accountVentures(accountId: number): Promise<VentureRecord[]>;
   /** The account's characters, in their order on the character select screen. */

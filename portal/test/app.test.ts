@@ -294,11 +294,11 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.match(open, /<a href="\/board\?closed=1">Show closed \(1\)<\/a>/);
   assert.match(await (await get("/board?closed=1", cookie)).text(), /<a href="\/issues\/2">Long done<\/a>/);
   const item = await (await get("/issues/1", cookie)).text();
-  assert.match(item, /<a href="\/board" class="here" aria-current="page"><svg[^]*?<\/svg>Board<\/a>/);
+  assert.match(item, /<a href="\/community" class="here" aria-current="page"><svg[^]*?<\/svg>Community<\/a>/);
   assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
-test("layout_ShouldListBoardBonusesEventsUpdatesAndDownloadUnderMore_WhenSignedIn", async () => {
+test("layout_ShouldListCommunityBonusesAndDownloadUnderMore_WhenSignedIn", async () => {
   const { get, signIn } = setup();
   const cookie = await signIn();
   const body = await (await get("/updates", cookie)).text();
@@ -306,9 +306,11 @@ test("layout_ShouldListBoardBonusesEventsUpdatesAndDownloadUnderMore_WhenSignedI
   assert.match(more, /<summary class="here">More<\/summary>/);
   // Acts, Hall and Ranking are there too, shown only when the bar is too narrow for them.
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"( class="squeeze")?/g)].map((link) => link[1] + (link[2] ?? "")),
-    ['/acts class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/board", "/bonuses", "/events",
-      "/updates", "/download"]);
-  assert.match(more, /<a href="\/updates" aria-current="page">Updates<\/a>/);
+    ['/acts class="squeeze"', '/hall class="squeeze"', '/records class="squeeze"', "/community", "/bonuses",
+      "/download"]);
+  // Board, Events and Updates are reached from the Community page, which is marked while you're on one of them.
+  assert.match(more, /<a href="\/community" aria-current="page">Community<\/a>/);
+  assert.doesNotMatch(body, /<a href="\/(board|events|updates)"[^>]*><svg/);
 });
 
 test("layout_ShouldMarkMoreForANarrowBar_WhenGivenASqueezedSectionsPage", async () => {
@@ -489,7 +491,7 @@ test("updatesPage_ShouldShowReleasesRoadmapAndWaitingItems_WhenFilesExist", asyn
     await post("/issues", { kind: "feature", title: "Still open" }, cookie);
 
     const body = await (await get("/updates", cookie)).text();
-    assert.match(body, /<a href="\/updates" class="here" aria-current="page"><svg[^]*?<\/svg>Updates<\/a>/);
+    assert.match(body, /<a href="\/community" class="here" aria-current="page"><svg[^]*?<\/svg>Community<\/a>/);
     assert.match(body,
       /Add a Christmas &lt;Present&gt;<\/div>\s*<div class="muted"><time datetime="2026-12-12T04:35:26.000Z">/);
     assert.ok(body.indexOf("Add a Christmas") < body.indexOf("Fix the Act 1 camp"));
@@ -1269,6 +1271,56 @@ test("records_ShouldListParagonLevelsAndWaystoneClears_WhenGivenRecords", async 
   assert.match(body, /1\. <img[^>]*><strong>Slayer<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain 3 times/);
   assert.match(body, /2\. <img[^>]*><strong>Lucky<\/strong>[\s\S]*best clear Tier 5, Nightmare guardian slain once/);
   assert.match(body, /3\. <img[^>]*><strong>Climber<\/strong>[\s\S]*best clear Tier 3<\/span>/);
+});
+
+test("community_ShouldShowTheEventBoardTopPlayersTotalsAndLinks_WhenSignedIn", async () => {
+  const { get, post, signIn, store } = setup(undefined, undefined, () => DECEMBER);
+  const cookie = await signIn();
+  const you = store.accounts[0].accountId;
+  store.characters = [{ ...CHARACTER, accountId: you }, { ...CHARACTER, accountId: you, charId: 150001 }];
+  store.ventures = [{ accountId: you, venture: 1, stars: 0, clears: 3, bestTime: 0, bestTier: 0 },
+    { accountId: you, venture: 2, stars: 0, clears: 1234, bestTime: 0, bestTier: 0 }];
+  store.paragon = [1, 2, 3, 4].map((n) => atParagon({ accountId: you, name: `Climber${n}`, classId: 4008, level: n,
+    xp: n * 100, rested: 0, power: null, ranks: [] }));
+  store.waystones = [{ name: "Slayer", classId: 4011, bestTier: 5, guardianKills: 3 }];
+  for (let n = 1; n <= 7; n++) await post("/issues", { kind: n % 2 ? "bug" : "feature", title: `Item ${n}` }, cookie);
+  await post("/issues/7/comments", { body: "Live", status: "done" }, cookie);
+
+  const body = await (await get("/community", cookie)).text();
+  assert.match(body, /<h1>Community<\/h1>/);
+  assert.match(body, new RegExp(String.raw`<h2>Christmas</h2>\s*<p><span class="pill up">On now</span>\s*`
+    + String.raw`<span class="muted">Runs until Dec 31, for\s+levels 40 to 50\.</span>`));
+  assert.match(body, /<strong>Rewards:<\/strong> Six uniques and Krampus&#39;s Bell, four costume headgears/);
+  assert.match(body, /<a href="\/guide\/christmas">The guide<\/a>/);
+  // The six newest board items, done ones included.
+  const board = body.slice(body.indexOf("<h2>Board activity</h2>"), body.indexOf("<h2>Top players</h2>"));
+  assert.deepEqual([...board.matchAll(/<a href="\/issues\/(\d+)">/g)].map((m) => Number(m[1])), [7, 6, 5, 4, 3, 2]);
+  assert.match(board, /#7 · Done/);
+  const players = body.slice(body.indexOf("<h2>Top players</h2>"));
+  assert.deepEqual([...players.matchAll(/<strong>(Climber\d)<\/strong>/g)].map((m) => m[1]),
+    ["Climber4", "Climber3", "Climber2"]);
+  assert.match(players, /1\. <img[^>]*><strong>Slayer<\/strong>/);
+  const rail = body.slice(body.indexOf(`<aside class="rail">`));
+  for (const [label, n] of [["Accounts", "1"], ["Characters", "2"], ["Board items", "7"],
+    ["Ventures cleared", "1,237"]]) {
+    assert.ok(rail.includes(`<dt>${label}</dt><dd>${n}</dd>`), label);
+  }
+  assert.ok(rail.includes(`<strong>Christmas</strong> <span class="pill up">17 days left</span>`));
+  for (const href of ["/board", "/events", "/updates", "/records", "/guide", "/guide/commands", "/database",
+    "/download"]) {
+    assert.ok(rail.includes(`<li><a href="${href}">`), href);
+  }
+});
+
+test("community_ShouldFeatureTheNextEvent_WhenNoneIsRunning", async () => {
+  const { get, signIn } = setup(undefined, undefined, () => MARCH);
+  const body = await (await get("/community", await signIn())).text();
+  assert.match(body,
+    /<h2>Christmas<\/h2>\s*<p><span class="pill muted">Coming up<\/span>\s*<span class="muted">Starts Dec 1,/);
+  assert.match(body, /Nothing recorded yet\./);
+  assert.match(body, /Nothing on the board yet\./);
+  assert.match(body, /No one has a Paragon level yet\./);
+  assert.match(body, /No one has cleared a Waystone yet\./);
 });
 
 test("records_ShouldSayNoOneHasThemYet_WhenGivenNoRecords", async () => {

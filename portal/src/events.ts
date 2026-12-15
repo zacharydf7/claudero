@@ -21,12 +21,15 @@ export function loadEvents(): EventsData {
 }
 
 /**
- * What the Events page says about each event: its name, the month it runs (0 for January), its levels and where. Its
- * guide in src/guides is named after its key.
+ * What the Events and Community pages say about each event: its name, the month it runs (0 for January), its levels,
+ * where and its rewards. Its guide in src/guides is named after its key.
  */
-export const CALENDAR: Record<string, { name: string; month: number; levels: [number, number]; where: string }> = {
+export const CALENDAR: Record<string, { name: string; month: number; levels: [number, number]; where: string;
+  rewards: string }> = {
   christmas: { name: "Christmas", month: 11, levels: [40, 50],
-    where: "Lutie; the Sleigh Driver in every camp rides there all December" },
+    where: "Lutie; the Sleigh Driver in every camp rides there all December",
+    rewards: "Six uniques and Krampus's Bell, four costume headgears, crafted gear and treats, a card album set and "
+      + "two Guild Hall trophies" },
 };
 
 /**
@@ -42,10 +45,10 @@ export function eventState(month: number, now: number): EventState {
   return { running: false, from: new Date(Date.UTC(date.getUTCMonth() < month ? year : year + 1, month, 1)) };
 }
 
-/** Every event with its state at `now`: the running ones first, then the rest by when they start. */
+/** Every event with its key, name and state at `now`: the running ones first, then the rest by when they start. */
 export function calendarEvents(data: EventsData, now: number) {
   const order = (state: EventState) => state.running ? 0 : state.from.getTime();
-  return data.events.map(({ key }) => ({ name: CALENDAR[key].name, state: eventState(CALENDAR[key].month, now) }))
+  return data.events.map(({ key }) => ({ key, name: CALENDAR[key].name, state: eventState(CALENDAR[key].month, now) }))
     .sort((a, b) => order(a.state) - order(b.state));
 }
 

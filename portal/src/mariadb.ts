@@ -5,8 +5,8 @@ import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Locker,
-  OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, Store, Streak, VentureRecord,
-  WaystoneProgress, WaystoneRecord, WebRequest,
+  OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, ServerCounts,
+  Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
@@ -585,6 +585,16 @@ export class MariaDbStore implements Store {
       (row.key === "#HallLv" ? record.levels : record.supplies)[Number(row.index)] = Number(row.value);
     }
     return record;
+  }
+
+  async serverCounts(): Promise<ServerCounts> {
+    const players = "SELECT account_id FROM login WHERE sex <> 'S' AND group_id < ?";
+    const [[row]] = await this.pool.query<RowDataPacket[]>(
+      `SELECT (SELECT COUNT(*) FROM (${players}) p) AS accounts, `
+      + `(SELECT COUNT(*) FROM \`char\` WHERE account_id IN (${players})) AS characters, `
+      + "(SELECT COALESCE(SUM(value), 0) FROM acc_reg_num WHERE `key` REGEXP '^#Ven[0-9]+Clears$' AND `index` = 0 "
+      + `AND account_id IN (${players})) AS clears`, [GM_GROUP, GM_GROUP, GM_GROUP]);
+    return { accounts: Number(row.accounts), characters: Number(row.characters), ventureClears: Number(row.clears) };
   }
 
   async waystoneRecords(limit: number): Promise<WaystoneRecord[]> {
