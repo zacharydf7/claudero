@@ -1654,7 +1654,7 @@ test("character_ShouldShowStatsWithJobBonusAndSkillsByTree_WhenTheCharacterIsThe
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   // Suyin, a High Wizard at job level 70, has Fire Bolt 10 and a skill outside her trees.
   store.skills.set(150000, new Map([[19, 10], [5000, 1]]));
-  const body = await (await get("/characters/150000", await signIn())).text();
+  const body = await (await get("/characters/150000?skills=list", await signIn())).text();
   assert.match(body, /<td>STR<\/td><td>1<\/td>\s*<td>\+3<\/td><td>2 status points<\/td>/);
   assert.match(body, /<td>INT<\/td><td>99<\/td>\s*<td>\+17<\/td><td>Maxed at 99<\/td>/);
   assert.match(body, /3 status points left to spend/);
@@ -1670,7 +1670,7 @@ test("character_ShouldOfferRaisesOnlyWhereTheGameAllowsThem_WhenGivenPointsToSpe
   // Suyin has spent the novice's 9 points and the Magician's 49, and has 2 skill points and 3 status points left.
   store.characters = [{ ...CHARACTER, accountId: 2000000, skillPoints: 2 }];
   store.skills.set(150000, new Map([[1, 9], [19, 10], [5000, 39]]));
-  const body = await (await get("/characters/150000", await signIn())).text();
+  const body = await (await get("/characters/150000?skills=list", await signIn())).text();
   assert.match(body, /aria-label="Raise STR by 1">\+1<\/button>/);
   assert.doesNotMatch(body, /Raise INT by/);
   assert.match(body, /aria-label="Raise Cold Bolt by 1"/);
@@ -1679,6 +1679,61 @@ test("character_ShouldOfferRaisesOnlyWhereTheGameAllowsThem_WhenGivenPointsToSpe
   assert.doesNotMatch(body, /Raise Call Baby by/);
   assert.match(body, /<td>Fire Pillar<\/td>\s*<td>0 of 10<\/td><td>Needs Fire Wall 1<\/td>/);
   assert.match(body, /a stat or skill reset costs 49,500 zeny, and resetting both costs\s*99,000/);
+});
+
+test("character_ShouldShowATreesSkillsWhereTheSkillWindowDoes_WhenGivenATreeTab", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  // Suyin has spent 2 of the Magician's 49 points, so the Magician's tree is the last one open, and it opens first.
+  store.characters = [{ ...CHARACTER, accountId: 2000000, skillPoints: 2 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10]]));
+  const body = await (await get("/characters/150000", cookie)).text();
+  assert.match(body, /href="\/characters\/150000\?skills=1#skills" class="here" aria-current="page">Magician<\/a>/);
+  assert.match(body, /href="\/characters\/150000\?skills=list#skills"\s*>List<\/a>/);
+  // Fire Bolt, at its highest level, sits in the first row's sixth cell; Cold Bolt can be learned.
+  assert.match(body, /<div class="skill-node learned full locked" style="grid-row: 1; grid-column: 6"\s+title/);
+  assert.match(body, /<img src="\/img\/skill\/19\.png"[^>]*>\s*<span>Fire Bolt<\/span><span [^>]*>10 \/ 10/);
+  assert.match(body, /<a class="skill-node" style="[^"]*" href="\/characters\/150000\/learn\?skill=14"/);
+  assert.doesNotMatch(body, /aria-label="Raise Cold Bolt by 1"/);
+  // The Wizard's tree waits for the Magician's points: its skills are faded, and picking one says why.
+  const wizard = await (await get("/characters/150000?skills=2", cookie)).text();
+  assert.match(wizard, /<a class="skill-node locked"[^>]*\s+title="As in game, the next 39 points must go to the/);
+  const why = await get("/characters/150000/learn?skill=80", cookie);
+  assert.equal(why.status, 400);
+  assert.match(await why.text(), /As in game, the next 39 points must go to the earlier skill trees first\./);
+});
+
+test("character_ShouldLearnASkillWithWhatItNeeds_WhenGivenTheTreesPick", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false, skillPoints: 10 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10], [5000, 39]]));
+  const ask = await (await get("/characters/150000/learn?skill=80", cookie)).text();
+  assert.match(ask, /Learn Fire Pillar 1\?/);
+  assert.deepEqual([...ask.matchAll(/<tr><td>([^<]+)<\/td><td>(\d+)<\/td><td>(\d+)<\/td>/g)].map((m) => m.slice(1)),
+    [["Fire Ball", "0", "5"], ["Sight", "0", "1"], ["Fire Wall", "0", "1"], ["Fire Pillar", "0", "1"]]);
+  assert.match(ask, /This uses 8 of Suyin's 10 skill\s+points/);
+  // The 10 points reach Fire Pillar 3, and no further.
+  assert.match(ask, /level=3"\s*>Level 3 · 10\s*points<\/a><\/nav>/);
+  assert.equal(store.requests.length, 0);
+  const sent = await post("/characters/150000/learn", { skill: "80", level: "2" }, cookie);
+  assert.equal(sent.headers.get("location"), "/characters/150000#requests");
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["SkillPlan", "17:5,10:1,18:1,80:2"]]);
+  assert.match(await (await get("/characters/150000", cookie)).text(),
+    /Learn Fire Pillar 2 and the skills it needs<\/span>/);
+});
+
+test("character_ShouldRefuseTheLearning_WhenTheGameWouldNotAllowIt", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, skillPoints: 5 }];
+  store.skills.set(150000, new Map([[1, 9], [19, 10], [5000, 39]]));
+  const ask = await get("/characters/150000/learn?skill=80", cookie);
+  assert.equal(ask.status, 400);
+  assert.match(await ask.text(), /That takes 8 skill points, and there are 5 left\./);
+  const sent = await post("/characters/150000/learn", { skill: "19", level: "11" }, cookie);
+  assert.match(await sent.text(), /That skill can&#39;t be raised now/);
+  assert.equal(store.requests.length, 0);
 });
 
 test("character_ShouldTellWhereTheNextPointsMustGo_WhenEarlierClassPointsRemain", async () => {

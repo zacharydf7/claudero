@@ -5,7 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
-  characterPage, charactersPage, resetConfirmPage, resetPrice, STAT_STEPS, storagePage,
+  characterPage, charactersPage, learnConfirmPage, resetConfirmPage, resetPrice, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
 import { albumCards, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
@@ -43,7 +43,7 @@ import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
-import { type SkillData, skillTrees } from "./skills.ts";
+import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
@@ -119,7 +119,7 @@ const PENDING_REFRESH_SECONDS = 3;
  * are left to their own pages. */
 const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
 /** The requests the character page sends, shows and takes back. */
-const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp"];
+const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
 const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
@@ -508,7 +508,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
     const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
-      requests, error), error ? 400 : 200, reload);
+      requests, error, c.req.query("skills")), error ? 400 : 200, reload);
   };
 
   app.get("/characters/:char", (c) => showCharacter(c));
@@ -548,6 +548,35 @@ export function createApp(options: AppOptions): Hono<Env> {
       .find((s) => s.id === id);
     if (!skill?.raisable) return showCharacter(c, "That skill can't be raised now. Reload the page and try again.");
     return sendTraining(c, character, "SkillUp", String(skill.id));
+  });
+
+  // A skill in the skill tree: a page that shows the skills learning it to the level asked (the next, at first) raises,
+  // then the game raises them, as far as the points it then has allow.
+  const learning = async (c: Context<Env>, character: AccountCharacter, skillId: number | null,
+    level: number | null) => {
+    const learned = await store.characterSkills(me(c).accountId, character.charId);
+    const skill = skillTrees(skills, character, learned).trees.flatMap((tree) => tree.skills)
+      .find((s) => s.id === skillId);
+    const to = level ?? (skill?.level ?? 0) + 1;
+    return { learned, skill, to, plan: skillPlan(skills, character, learned, skillId ?? 0, to) };
+  };
+
+  app.get("/characters/:char/learn", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const { learned, skill, to, plan } = await learning(c, character, wholeNumber(c.req.query("skill")),
+      wholeNumber(c.req.query("level")));
+    if ("error" in plan) return showCharacter(c, plan.error);
+    return page(c, `Learn ${skill!.name}`, learnConfirmPage(character, skills, learned, skill!, to, plan));
+  });
+
+  app.post("/characters/:char/learn", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const form = await c.req.parseBody();
+    const { plan } = await learning(c, character, wholeNumber(form.skill), wholeNumber(form.level));
+    if (!("steps" in plan)) return showCharacter(c, plan.error);
+    return sendTraining(c, character, "SkillPlan", plan.steps.map((step) => `${step.id}:${step.to}`).join(","));
   });
 
   // A Reset button: first a page that asks, then the game resets as the Job Master does, for the price the page

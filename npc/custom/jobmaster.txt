@@ -104,6 +104,40 @@ function	script	F_WebSkillUp	{
 	return "Raised to level " + getskilllv(.@id) + ".";
 }
 
+// F_WebSkillPlan "<skill id>:<level>,...": raises each skill in turn to its level, as the skill window's button does,
+// and stops at the first one the character's skill points and skill tree don't let it raise. The portal lists the
+// skills a skill needs before it.
+function	script	F_WebSkillPlan	{
+	explode .@steps$, getarg(0), ",";
+	.@n = getarraysize(.@steps$);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		explode .@step$, .@steps$[.@i], ":";
+		.@id = atoi(.@step$[0]);
+		.@level = atoi(.@step$[1]);
+		// Guild and homunculus skills, from 8001 on, are raised elsewhere.
+		if (.@id < 1 || .@id > 8000 || .@level < 1 || .@level > 99) {
+			.@stopped$ = "the game doesn't know that skill";
+			break;
+		}
+		while (getskilllv(.@id) < .@level) {
+			.@before = getskilllv(.@id);
+			skillup .@id;
+			if (getskilllv(.@id) == .@before)
+				break;
+			.@raised++;
+		}
+		if (getskilllv(.@id) < .@level) {
+			.@stopped$ = SkillPoint ? "the next skill isn't unlocked yet" : "no skill points were left";
+			break;
+		}
+	}
+	if (!.@raised)
+		return "Nothing was raised: " + (.@stopped$ == "" ? "the skills are already at those levels" : .@stopped$) + ".";
+	@web_ok = 1;
+	return "Raised " + .@raised + " skill level" + (.@raised == 1 ? "" : "s")
+		+ (.@stopped$ == "" ? "." : ", then stopped: " + .@stopped$ + ".");
+}
+
 a1_camp,66,142,4	script	Job Master	123,{
 function Get_Job_Equip;
 function Reset_Menu;

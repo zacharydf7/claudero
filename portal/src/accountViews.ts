@@ -4,7 +4,8 @@ import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
-import { jobBonus, openTrees, type SkillData, skillTrees, statCost } from "./skills.ts";
+import { jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
+  TREE_COLUMNS } from "./skills.ts";
 import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress, WebRequest } from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, requestLog, waystoneText } from "./views.ts";
 
@@ -193,11 +194,40 @@ function statsCard(character: AccountCharacter, data: SkillData) {
   </div>`;
 }
 
-/** The character's skill trees, each skill with its level and a button that raises it when it can be, and the skill
- * points left. */
-function skillsCard(character: AccountCharacter, data: SkillData, learned: Map<number, number>) {
+/** A tree's skills where the game's skill window puts them, each with its icon and level. While the character has
+ * skill points, each skill below its highest level links to learning it with what it needs, which says why not when
+ * the game wouldn't let it; a skill it can't learn yet is faded. */
+function treeGrid(character: AccountCharacter, data: SkillData, learned: Map<number, number>, tree: SkillTree) {
+  const cells = data.cells[tree.classId] ?? {};
+  return html`<div class="skill-grid">${tree.skills.map((skill) => {
+    // A skill skilltree.json doesn't place yet goes in the grid's next free cell.
+    const cell = cells[skill.id];
+    const place = cell === undefined ? ""
+      : `grid-row: ${Math.floor(cell / TREE_COLUMNS) + 1}; grid-column: ${cell % TREE_COLUMNS + 1}`;
+    const plan = skill.level < skill.max ? skillPlan(data, character, learned, skill.id, skill.level + 1)
+      : { error: "Learned to its highest level." };
+    const kind = `skill-node${skill.level ? " learned" : ""}${skill.level === skill.max ? " full" : ""}${
+      "steps" in plan ? "" : " locked"}`;
+    const why = "error" in plan ? plan.error : skill.missing.length ? `Needs ${skill.missing.join(", ")}` : "";
+    const content = html`<img src="/img/skill/${skill.id}.png" alt="" width="24" height="24">
+      <span>${skill.name}</span><span class="skill-level">${skill.level} / ${skill.max}</span>`;
+    return character.skillPoints && skill.level < skill.max
+      ? html`<a class="${kind}" style="${place}" href="/characters/${character.charId}/learn?skill=${skill.id}"
+        title="${why}">${content}</a>`
+      : html`<div class="${kind}" style="${place}" title="${why}">${content}</div>`;
+  })}</div>`;
+}
+
+/** The character's skills, a tab for each skill tree (`view`, the tree's place from 0) and one for a list (`view`
+ * "list") with a button by each skill that raises it when it can be, and the skill points left. A tree's tab opens
+ * at first: the last one points can go to. */
+function skillsCard(character: AccountCharacter, data: SkillData, learned: Map<number, number>, view?: string) {
   const { trees, other } = skillTrees(data, character, learned);
   const { open, needed } = openTrees(data, character, learned);
+  const shown = view === "list" ? "list" : trees[Number(view)] ? Number(view) : Math.max(0, open - 1);
+  const tab = (key: number | "list", label: string) => html`<a
+    href="/characters/${character.charId}?skills=${key}#skills"${key === shown
+      ? html` class="here" aria-current="page"` : ""}>${label}</a>`;
   type Row = { id: number; name: string; level: number; max?: number; missing?: string[]; raisable?: boolean };
   const action = (skill: Row) => skill.raisable
     ? html`<form method="post" action="/characters/${character.charId}/skill" class="raise">
@@ -208,13 +238,46 @@ function skillsCard(character: AccountCharacter, data: SkillData, learned: Map<n
     </thead><tbody>${skills.map((skill) => html`<tr${skill.level ? "" : raw(' class="muted"')}><td>${skill.name}</td>
       <td>${skill.level}${skill.max ? ` of ${skill.max}` : ""}</td><td>${action(skill)}</td></tr>`)}</tbody></table>`;
   const earlier = trees.slice(0, open).map((tree) => jobName(tree.classId)).join(" and ");
-  return html`<div class="card">
+  return html`<div class="card" id="skills">
     <h2>Skills</h2>
     <p>${count(character.skillPoints)} skill point${character.skillPoints === 1 ? "" : "s"} left to spend.</p>
     ${needed && character.skillPoints ? html`<p class="muted">As in game, the next ${count(needed)}
       point${needed === 1 ? "" : "s"} can go only to ${earlier} skills, and the other trees open after that.</p>` : ""}
-    ${trees.map((tree) => html`<h3>${jobName(tree.classId)}</h3>${table(tree.skills)}`)}
-    ${other.length ? html`<h3>Other skills</h3>${table(other)}` : ""}
+    <nav class="tabs" aria-label="Skill trees">${trees.map((tree, i) => tab(i, jobName(tree.classId)))}${tab("list",
+      "List")}</nav>
+    ${shown === "list" ? html`${trees.map((tree) => html`<h3>${jobName(tree.classId)}</h3>${table(tree.skills)}`)}
+      ${other.length ? html`<h3>Other skills</h3>${table(other)}` : ""}`
+    : html`${character.skillPoints ? html`<p class="muted">Pick a skill to learn it, along with any skills it needs
+        first. Picking a faded skill says why it can't be learned yet.</p>` : ""}${treeGrid(character, data, learned,
+        trees[shown])}`}
+  </div>`;
+}
+
+/** The page that shows which skills learning a skill to a level raises before it's sent to the game, with a link for
+ * each other level the character's points reach. */
+export function learnConfirmPage(character: AccountCharacter, data: SkillData, learned: Map<number, number>,
+  skill: { id: number; name: string; level: number; max: number }, level: number,
+  plan: { steps: PlanStep[]; points: number }) {
+  const levels = [];
+  for (let to = skill.level + 1; to <= skill.max; to++) {
+    const reach = skillPlan(data, character, learned, skill.id, to);
+    if (!("steps" in reach)) break;
+    levels.push([to, reach.points]);
+  }
+  return html`<div class="card"><h2>Learn ${skill.name} ${level}?</h2>
+    ${levels.length > 1 ? html`<nav class="tabs" aria-label="Level">${levels.map(([to, points]) => html`<a
+      href="/characters/${character.charId}/learn?skill=${skill.id}&amp;level=${to}"${to === level
+        ? html` class="here" aria-current="page"` : ""}>Level ${to} · ${points}
+      point${points === 1 ? "" : "s"}</a>`)}</nav>` : ""}
+    <table class="data"><thead><tr><th>Skill</th><th>Now</th><th>After</th></tr></thead><tbody>
+      ${plan.steps.map((step) => html`<tr><td>${step.name}</td><td>${step.from}</td><td>${step.to}</td></tr>`)}
+    </tbody></table>
+    <p>This uses ${count(plan.points)} of ${character.name}'s ${count(character.skillPoints)} skill
+      point${character.skillPoints === 1 ? "" : "s"}. The game
+      raises the skills in this order${character.online ? "" : ` when ${character.name} next logs in`}.</p>
+    <form method="post" action="/characters/${character.charId}/learn" class="actions">
+      <input type="hidden" name="skill" value="${skill.id}"><input type="hidden" name="level" value="${level}">
+      <button type="submit">Learn</button> <a href="/characters/${character.charId}#skills">Never mind</a></form>
   </div>`;
 }
 
@@ -251,18 +314,27 @@ export function resetConfirmPage(data: SkillData, character: AccountCharacter, p
   </div>`;
 }
 
+/** "Learn Magnum Break 1 and the skills it needs", for a SkillPlan's "<skill>:<level>,..." with the skill it's for
+ * last. */
+function learnText(data: SkillData, arg: string) {
+  const steps = arg.split(",");
+  const [id, level] = steps[steps.length - 1].split(":").map(Number);
+  return `Learn ${data.skills[id] ?? `Skill ${id}`} ${level}${steps.length > 1 ? " and the skills it needs" : ""}`;
+}
+
 function requestText(data: SkillData, request: WebRequest) {
   const [first, second] = request.arg.split(",").map(Number);
   return request.kind === "StatUp" ? `Raise ${STAT_NAMES[first]} by ${second}`
     : request.kind === "SkillUp" ? `Raise ${data.skills[first] ?? `Skill ${first}`} by 1`
+    : request.kind === "SkillPlan" ? learnText(data, request.arg)
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
- * inventory and cart, and the refusal of a change just sent (`error`). */
+ * inventory and cart, the refusal of a change just sent (`error`), and the skills tab to show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
-  error: string | null) {
+  error: string | null, skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -282,7 +354,7 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
     ${requestLog("Sent to the game", requests, (request) => requestText(skills, request), character.online,
       `Waiting for ${character.name} to log in.`, `/characters/${character.charId}/cancel`)}</div>` : ""}
   ${statsCard(character, skills)}
-  ${skillsCard(character, skills, learned)}
+  ${skillsCard(character, skills, learned, skillView)}
   ${resetCard(character, skills)}
   <div class="card">
     <h2>Equipment</h2>

@@ -19,7 +19,13 @@ export interface SkillData {
    * max job level. */
   jobs: Record<string, { trees: [number, TreeSkill[]][]; bonus: [number, number][]; statCap: number;
     maxJobLevel: number }>;
+  /** By the class ID whose tree it is, each skill's cell in the skill window's grid of TREE_COLUMNS columns, counted
+   * row by row from 0 (portal/src/skilltree.json, written from the game client by deploy/skills/tree.py). */
+  cells: Record<string, Record<string, number>>;
 }
+
+/** The columns of the skill window's grid. */
+export const TREE_COLUMNS = 7;
 
 /** A skill in a tree: [skill, max level, [skill it needs, level][], job level it needs (0 for none)]. */
 type TreeSkill = [number, number, [number, number][], number];
@@ -36,7 +42,8 @@ export interface SkillTree {
 type Trainee = { classId: number; jobLevel: number; skillPoints: number; changeLevel: number };
 
 export function loadSkills(): SkillData {
-  return JSON.parse(readFileSync(new URL("./skills.json", import.meta.url), "utf8"));
+  const read = (file: string) => JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
+  return { ...read("./skills.json"), cells: read("./skilltree.json") };
 }
 
 /** The stats, STR to LUK, that a class's job level adds. */
@@ -91,4 +98,68 @@ export function skillTrees(data: SkillData, character: Trainee, learned: Map<num
   const inTrees = new Set(trees.flatMap((tree) => tree.skills.map((skill) => skill.id)));
   const other = [...learned].filter(([id]) => !inTrees.has(id)).map(([id, level]) => ({ id, name: name(id), level }));
   return { trees, other };
+}
+
+/** A skill a plan raises, from its level now to the level the plan takes it to. */
+export type PlanStep = { id: number; name: string; from: number; to: number };
+
+/**
+ * The skills, needs first, that learning skill `id` to `level` raises, and the skill points that takes, as the game
+ * would take them one at a time; or why the game won't, as `error`.
+ */
+export function skillPlan(data: SkillData, character: Trainee, learned: Map<number, number>, id: number,
+  level: number): { steps: PlanStep[]; points: number } | { error: string } {
+  const name = (skill: number) => data.skills[skill] ?? `Skill ${skill}`;
+  const trees = data.jobs[character.classId]?.trees ?? [];
+  const tree = new Map<number, { index: number; max: number; needs: [number, number][]; jobLevel: number }>();
+  trees.forEach(([, skills], index) => skills.forEach(([skill, max, needs, jobLevel]) => {
+    if (!tree.has(skill)) tree.set(skill, { index, max, needs, jobLevel });
+  }));
+  const target = tree.get(id);
+  if (!target || level <= (learned.get(id) ?? 0) || level > target.max) {
+    return { error: "That skill can't be raised now. Reload the page and try again." };
+  }
+  const unlearnable = new Set(data.unlearnable);
+  const steps: PlanStep[] = [];
+  const planned = new Map(learned);
+  // Raises each need first, then the skill, which keeps its first place if a later need raises it further.
+  const raise = (skill: number, to: number): string | null => {
+    const from = planned.get(skill) ?? 0;
+    if (from >= to) return null;
+    const info = tree.get(skill)!;
+    if (!from && unlearnable.has(skill)) return `${name(skill)} can't be learned with skill points.`;
+    if (character.jobLevel < info.jobLevel) return `${name(skill)} needs job level ${info.jobLevel}.`;
+    for (const [need, needed] of info.needs) {
+      const error = raise(need, needed);
+      if (error) return error;
+    }
+    const step = steps.find((s) => s.id === skill);
+    if (step) step.to = to;
+    else steps.push({ id: skill, name: name(skill), from, to });
+    planned.set(skill, to);
+    return null;
+  };
+  const error = raise(id, level);
+  if (error) return { error };
+  // The game sends each point to a later tree only once the earlier ones have theirs, so the earlier trees' skills go
+  // first. No skill needs one from a later tree, so each need stays ahead of the skills that need it.
+  steps.sort((a, b) => tree.get(a.id)!.index - tree.get(b.id)!.index);
+  const spent = new Map(learned);
+  for (const step of steps) {
+    for (let at = step.from; at < step.to; at++) {
+      if (tree.get(step.id)!.index >= openTrees(data, character, spent).open) {
+        // The points the earlier trees still need now, before this plan's own.
+        const { needed } = openTrees(data, character, learned);
+        return { error: `As in game, the next ${needed} point${needed === 1 ? "" : "s"} must go to the earlier `
+          + "skill trees first." };
+      }
+      spent.set(step.id, at + 1);
+    }
+  }
+  const points = steps.reduce((sum, step) => sum + step.to - step.from, 0);
+  if (points > character.skillPoints) {
+    return { error: `That takes ${points} skill point${points === 1 ? "" : "s"}, and there `
+      + `${character.skillPoints === 1 ? "is" : "are"} ${character.skillPoints} left.` };
+  }
+  return { steps, points };
 }

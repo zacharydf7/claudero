@@ -208,6 +208,18 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   a.card.character .look { float: none; margin: 0 auto .5rem; }
   .look img { position: absolute; image-rendering: pixelated; }
   form.raise { margin: 0; display: inline-flex; gap: .3rem; } form.raise button { padding: .1rem .55rem; }
+  /* A skill tree's grid has TREE_COLUMNS (skills.ts) columns, and scrolls sideways on a screen too narrow for them. */
+  .skill-grid { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: .4rem; overflow-x: auto;
+    padding-bottom: .25rem; }
+  .skill-node { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .4rem .25rem;
+    border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: .85rem; line-height: 1.25;
+    color: var(--text); text-decoration: none; background: var(--raised); }
+  .skill-node img { image-rendering: pixelated; }
+  .skill-node.locked:not(.learned) { opacity: .5; }
+  .skill-node.learned { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .skill-node.full { background: color-mix(in srgb, var(--gold) 12%, var(--raised)); border-color: var(--gold); }
+  a.skill-node:hover, a.skill-node:focus-visible { border-color: var(--accent); background: var(--soft); }
+  .skill-level { color: var(--muted); font-variant-numeric: tabular-nums; }
   .guide h2 { margin-top: 1.25rem; }
   .guide p, .guide ul { max-width: 75ch; }
   ul.progress { margin: 0; padding-left: 1.25rem; }

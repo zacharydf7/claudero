@@ -52,8 +52,8 @@ function	script	F_WebApply	{
 		return;
 	// The kinds a row may name, each with its function F_Web<kind>.
 	setarray .@kinds$, "ParagonSpend", "ParagonReset", "HallDonate", "ShardBuy", "ShardUp", "Refine", "Fuse", "PullCards",
-		"Salvage", "SalvageOne", "Craft", "Reset", "StatUp", "SkillUp", "AlbumRegister", "AlbumRank", "AlbumTrade",
-		"AlbumSalvage";
+		"Salvage", "SalvageOne", "Craft", "Reset", "StatUp", "SkillUp", "SkillPlan", "AlbumRegister", "AlbumRank",
+		"AlbumTrade", "AlbumSalvage";
 	@web_ok = 0;
 	if (inarray(.@kinds$, .@kind$) < 0)
 		.@msg$ = "The game doesn't know that request.";
