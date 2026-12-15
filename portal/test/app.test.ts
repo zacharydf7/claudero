@@ -1657,7 +1657,7 @@ test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => 
   const body = await (await get("/characters", await signIn())).text();
   assert.match(body, /Homebody[\s\S]*?<br>Hunter&#39;s Rest<br>/);
   assert.match(body, /<a class="card character"\s+href="\/characters\/150000">/);
-  assert.match(body, /High Wizard, level 99\/70, power 2450<br>Memory Rift: El Mes Plateau \(Act 1, power 150\)<br>/);
+  assert.match(body, /High Wizard, level 99\/70<br>Power 2450<br>Memory Rift: El Mes Plateau \(Act 1, power 150\)<br>/);
   assert.match(body, /1,234,567 zeny<br>2d 5h 12m played<\/p>/);
   assert.match(body, /Homebody[\s\S]*?1,234,567 zeny<\/p>/);
   assert.doesNotMatch(body, /Stranger/);

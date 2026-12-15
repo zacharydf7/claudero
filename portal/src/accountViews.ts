@@ -161,7 +161,7 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
     <h2>${classIcon(c.classId)}${c.name}${c.online ? html` <span class="pill up">Online</span>` : ""}</h2>
     ${lookPicture(looks, c)}
     <p class="muted">${jobName(c.classId)}, level ${c.baseLevel}/${c.jobLevel}${c.power === null ? ""
-      : `, power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny${c.playMinutes
+      : html`<br>Power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny${c.playMinutes
       ? html`<br>${playLength(c.playMinutes)} played` : ""}</p>
   </a>`)}</div>` : html`<div class="card"><p>This account has no characters yet.</p></div>`}
   ${progressCard(progress, database)}`;
