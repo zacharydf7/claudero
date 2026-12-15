@@ -1,13 +1,13 @@
 import { html, raw } from "hono/html";
-import { christmasBonuses, rankFrom, setStage, type AlbumData } from "./album.ts";
+import { christmasBonuses, rankFrom, setCards, setStage, tradeCards, tradeOffer, type AlbumData } from "./album.ts";
 import type { Database, DbMonster } from "./database.ts";
 import { itemLink } from "./databaseViews.ts";
 import {
   bestiaryTier, MASTERED_STEP, MASTERED_TIER, mapStars, streakBonus, streakLeft, type Bestiary, type BestiaryMonster,
   type JournalData, type JournalRecord, type StarMap, type Stars,
 } from "./journal.ts";
-import type { Streak } from "./store.ts";
-import { count } from "./views.ts";
+import type { Streak, WebRequest } from "./store.ts";
+import { count, requestLog } from "./views.ts";
 
 /** The Journal's styles, which the Guild Hall page shares. */
 export const JOURNAL_STYLE = `
@@ -58,6 +58,10 @@ export const JOURNAL_STYLE = `
   .album-cards { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .85rem; }
   .album-cards li { display: flex; justify-content: space-between; gap: .5rem; padding: .15rem 0; }
   .album-cards li.missing a { color: var(--muted); }
+  .album-cards form, .album-steps form { display: inline; margin: 0; }
+  .album-cards input[type=number] { width: 4.5rem; }
+  .album-trade { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .6rem 0 0;
+    font-size: .85rem; }
   .album-steps li { margin-bottom: .35rem; }
 `;
 
@@ -326,10 +330,32 @@ export interface AlbumView {
   /** The album's cards in the account's Kafra storage, by ID, with how many of each. */
   stored: Map<number, number>;
   december: boolean;
+  /** The account's latest album requests from this tab. */
+  requests: WebRequest[];
+  /** Whether one of the account's characters is online, so the game applies requests within seconds. */
+  online: boolean;
+  /** Why the last request was refused, if it was. */
+  error: string | null;
+  /** How soon the tab reloads to show a request once the game has saved it, or 0. */
+  reloadSeconds: number;
 }
 
-/** A set's cards: its regular ones, then its boss cards. */
-const setCards = (set: AlbumData["sets"][number]) => [...set.regular, ...set.bosses];
+/** A button that sends an album request with `fields`: link-styled unless `big`. */
+function albumButton(fields: Record<string, string | number>, label: string, about = "", big = false) {
+  return html`<form method="post" action="/journal/album">${Object.entries(fields).map(([name, value]) =>
+    html`<input type="hidden" name="${name}" value="${value}">`)}<button type="submit"${
+    big ? "" : raw(' class="link"')}${about ? html` aria-label="${about}"` : ""}>${label}</button></form>`;
+}
+
+/** An album request, as text. */
+function albumRequestText(database: Database, request: WebRequest) {
+  const name = (card: string) => database.item.get(Number(card))?.name ?? `Card ${card}`;
+  const [first, second] = request.arg.split(",");
+  if (request.kind === "AlbumRegister") return first ? `Register ${name(first)}` : "Register every new card";
+  if (request.kind === "AlbumRank") return first ? `Rank up ${name(first)}` : "Rank up with every spare";
+  if (request.kind === "AlbumTrade") return `Trade spares for ${name(first)}`;
+  return first === "rank3" ? "Salvage all spares of rank 3 cards" : `Salvage ${second} × ${name(first)}`;
+}
 
 /** What `count` spares would do for a card in the album: its rank now, and its rank after taking as many as it still
  * can before rank 3 (F_AlbRankAfter). */
@@ -354,28 +380,33 @@ function albumSummary(album: AlbumView, database: Database) {
   const partway = ranking.length - up;
   const cards = (n: number) => `${n} card${n === 1 ? "" : "s"}`;
   // Only the act sets trade: the Christmas set's cards come only from the event.
-  const trades = actSets.map(({ set }) => ({ set, spares: setCards(set).filter((card) => held.has(card))
-    .reduce((sum, card) => sum + (stored.get(card) ?? 0), 0) })).filter(({ spares }) => spares >= data.trade);
+  const trades = actSets.flatMap(({ set }) => {
+    const offer = tradeOffer(data, set, held, stored);
+    return offer ? [{ set, spares: offer.spares }] : [];
+  });
   const closest = actSets.filter(({ s }) => stages[s] < 4)
     .map(({ set }) => ({ set, missing: set.regular.filter((card) => !held.has(card)) }))
     .sort((a, b) => a.missing.length - b.missing.length).slice(0, 3);
   const steps = [
     fresh.length ? html`<li><strong>Register:</strong> ${cards(fresh.length)} in your
-      Kafra storage ${fresh.length === 1 ? "is" : "are"} new to your album: ${fresh.map(name).sort().join(", ")}.</li>`
+      Kafra storage ${fresh.length === 1 ? "is" : "are"} new to your album: ${fresh.map(name).sort().join(", ")}.
+      ${albumButton({ action: "register" }, fresh.length === 1 ? "Register it" : "Register them all", "", true)}</li>`
       : "",
     ranking.length ? html`<li><strong>Rank up:</strong> spares in your Kafra storage can ${up
       ? `rank up ${cards(up)}${partway ? `, and bring ${partway} more partway to the next rank` : ""}`
-      : `bring ${cards(partway)} partway to the next rank`}.</li>` : "",
+      : `bring ${cards(partway)} partway to the next rank`}.
+      ${albumButton({ action: "rank" }, "Use them", "Rank up with every spare", true)}</li>` : "",
     trades.length ? html`<li><strong>Trade:</strong> ${data.trade} spares from one set trade for any regular card of
       that set, and your Kafra storage has enough for ${trades.map(({ set, spares }) => `${set.name} (${spares})`)
-        .join(", ")}.</li>` : "",
+        .join(", ")}: pick the card you want in that set's section below.</li>` : "",
     ...closest.map(({ set, missing }) => html`<li><strong>${set.name}</strong> is ${cards(missing.length)} from full:
       ${missing.map(name).join(", ")}.</li>`),
   ].filter((step) => step);
   const total = Object.keys(data.cards).length;
   const full = actSets.filter(({ s }) => stages[s] >= 4).length;
-  return html`<section class="card">
+  return html`<section class="card" id="album">
     <h2>Card album</h2>
+    ${album.error ? html`<p class="error">${album.error}</p>` : ""}
     <div class="summary">
       <div><strong>${count(held.size)} of ${count(total)}</strong> cards in your album
         ${meter(held.size, total, `${held.size} of ${total} cards`)}</div>
@@ -384,8 +415,11 @@ function albumSummary(album: AlbumView, database: Database) {
       <div><strong>${count(topRank)}</strong> card${topRank === 1 ? "" : "s"} at rank 3</div>
     </div>
     ${steps.length ? html`<h3>Next steps</h3><ul class="album-steps">${steps}</ul>` : ""}
-    <p class="muted">The Album Keeper in each camp takes the cards you carry: withdraw them from Kafra storage
-      first.</p>
+    ${requestLog("Your album requests", album.requests, (request) => albumRequestText(database, request), album.online,
+      "Waiting for one of your characters to log in.", "/journal/album/cancel")}
+    <p class="muted">The buttons here use the cards in your Kafra storage; the Album Keeper in each camp uses the ones
+      you carry. A traded card or Shard Dust goes to the bag of whichever character is online, or the next one to log
+      in.</p>
   </section>`;
 }
 
@@ -395,8 +429,14 @@ function albumStorage(album: AlbumView, database: Database) {
   const setName = new Map(data.sets.flatMap((set) => setCards(set).map((card) => [card, set.name])));
   const entries = [...stored].map(([card, n]) => ({ card, n, item: database.item.get(card) }))
     .sort((a, b) => (a.item?.name ?? "").localeCompare(b.item?.name ?? ""));
-  const line = ({ card, n, item }: (typeof entries)[number], note: string) => html`<li>
-    <span>${item ? itemLink(item) : `Card ${card}`} × ${n}</span><span class="muted">${note}</span></li>`;
+  const line = ({ card, n, item }: (typeof entries)[number], note: string, actions: unknown) => html`<li>
+    <span>${item ? itemLink(item) : `Card ${card}`} × ${n}</span><span><span class="muted">${note}</span>
+      ${actions}</span></li>`;
+  const name = (entry: (typeof entries)[number]) => entry.item?.name ?? `Card ${entry.card}`;
+  const salvage = (entry: (typeof entries)[number]) => html`<form method="post" action="/journal/album">
+    <input type="hidden" name="action" value="salvage"><input type="hidden" name="card" value="${entry.card}">
+    <input type="number" name="count" min="1" max="${entry.n}" value="${entry.n}"
+      aria-label="Copies of ${name(entry)} to salvage"><button type="submit" class="link">Salvage</button></form>`;
   const fresh = entries.filter(({ card }) => !held.has(card));
   const spares = entries.filter(({ card }) => held.has(card));
   const spareNote = (card: number, n: number) => {
@@ -404,6 +444,8 @@ function albumStorage(album: AlbumView, database: Database) {
     return after > rank ? `rank ${rank} to ${after} with ${uses} of them`
       : uses ? `rank ${rank}, partway to ${rank + 1}` : `rank ${rank}`;
   };
+  const topSpares = spares.filter(({ card }) => rankFrom(data, album.taken(card)) === 3)
+    .reduce((sum, { n }) => sum + n, 0);
   const newNote = (card: number, n: number) =>
     `${setName.get(card) ?? "no set"}${n > 1 ? `, ${n - 1} spare${n === 2 ? "" : "s"} once it's in` : ""}`;
   return html`<section class="card">
@@ -413,10 +455,15 @@ function albumStorage(album: AlbumView, database: Database) {
       Shard Dust.</p>
     <div class="stars-grid">
       <div><h3>New to your album (${fresh.length})</h3>${fresh.length ? html`<ul class="album-cards">${fresh.map(
-        (entry) => line(entry, newNote(entry.card, entry.n)))}</ul>` : html`<p class="muted">None.</p>`}</div>
+        (entry) => line(entry, newNote(entry.card, entry.n), albumButton({ action: "register", card: entry.card },
+          "Register", `Register ${name(entry)}`)))}</ul>` : html`<p class="muted">None.</p>`}</div>
       <div><h3>Spares (${spares.length})</h3>${spares.length ? html`<ul class="album-cards">${spares.map(
-        (entry) => line(entry, spareNote(entry.card, entry.n)))}</ul>` : html`<p class="muted">None.</p>`}</div>
+        (entry) => line(entry, spareNote(entry.card, entry.n), html`${rankUp(album, entry.card, entry.n).uses
+          ? albumButton({ action: "rank", card: entry.card }, "Rank up", `Rank up ${name(entry)}`) : ""}
+          ${salvage(entry)}`))}</ul>` : html`<p class="muted">None.</p>`}</div>
     </div>
+    ${topSpares ? html`<p>${albumButton({ action: "salvage", card: "rank3" },
+      `Salvage all spares of rank 3 cards (${topSpares})`, "", true)}</p>` : ""}
   </section>`;
 }
 
@@ -447,7 +494,33 @@ function albumSetCard(album: AlbumView, set: AlbumData["sets"][number], database
       return html`<li${held.has(card) ? "" : raw(' class="missing"')}><span>${item ? itemLink(item) : `Card ${card}`
         }</span><span class="muted">${status}${n ? `, ${n} in storage` : ""}</span></li>`;
     })}</ul>
+    ${albumTrade(album, set, database)}
   </section>`;
+}
+
+/** A set's trade form, once Kafra storage holds enough of its spares: the card to get, missing ones first chosen, and
+ * the spares to pay with, chosen so they don't include it. */
+function albumTrade(album: AlbumView, set: AlbumData["sets"][number], database: Database) {
+  const { data, held, stored } = album;
+  const offer = tradeOffer(data, set, held, stored);
+  if (!offer) return "";
+  const { want, pay } = offer;
+  const options = tradeCards(data, set);
+  const spares = setCards(set).filter((card) => held.has(card) && stored.has(card));
+  const name = (card: number) => database.item.get(card)?.name ?? `Card ${card}`;
+  const selected = (yes: boolean) => (yes ? raw(" selected") : "");
+  return html`<form method="post" action="/journal/album" class="album-trade">
+    <input type="hidden" name="action" value="trade">
+    <span>Trade for</span>
+    <select name="want" aria-label="Card to get">${options.map((card) => html`<option value="${card}"${
+      selected(card === want)}>${name(card)} (${held.has(card) ? `rank ${rankFrom(data, album.taken(card))}`
+      : "missing"})</option>`)}</select>
+    <span>with</span>
+    ${Array.from({ length: data.trade }, (_, i) => html`<select name="spare${i + 1}" aria-label="Spare ${i + 1}">${
+      spares.map((card) => html`<option value="${card}"${selected(card === pay[i])}>${name(card)} ×
+        ${stored.get(card)}</option>`)}</select>`)}
+    <button type="submit">Trade</button>
+  </form>`;
 }
 
 function albumTab(album: AlbumView, database: Database, view: JournalView) {
@@ -456,6 +529,8 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
   const stages = data.sets.map((set) => setStage(set, held));
   return html`${albumSummary(album, database)}
     ${albumStorage(album, database)}
+    ${album.reloadSeconds
+      ? html`<script>setTimeout(() => location.reload(), ${album.reloadSeconds * 1000});</script>` : ""}
     ${filters(view, [0, "Christmas"])}
     ${acts.map((act) => {
       const sets = data.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act === act);

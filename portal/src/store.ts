@@ -57,7 +57,8 @@ export interface WebRequest {
   id: number;
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards"
-    | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp" | "SkillUp";
+    | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp" | "SkillUp" | "AlbumRegister" | "AlbumRank" | "AlbumTrade"
+    | "AlbumSalvage";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";

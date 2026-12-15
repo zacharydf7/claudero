@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  albumBonuses, albumCards, cardRank, christmasBonuses, ownBonuses, setStage, type AlbumData,
+  albumBonuses, albumCards, albumRequest, cardRank, christmasBonuses, ownBonuses, setStage, tradeOffer,
+  type AlbumData,
 } from "../src/album.ts";
 
 // A Christmas set, an act of two sets (one with a boss card) and four kinds of card bonus.
@@ -74,4 +75,41 @@ test("albumBonuses_ShouldGiveTheSetsActsAndEveryCardsBonuses_WhenGivenAFullAct",
     "Damage against the Fire element +3%", "Damage against the Dark element +3%", "Damage against small monsters +5%",
     "All stats +1", "EXP +3%", "Item Find +3%", "STR +1", "Poison resistance +1.5%", "EXP from Brutes +25%",
     "Damage from Insects -3%"]);
+});
+
+test("albumRequest_ShouldGiveTheGamesRequest_WhenGivenEachKindOfAlbumForm", () => {
+  assert.deepEqual(albumRequest(ALBUM, { action: "register" }), { kind: "AlbumRegister", arg: "" });
+  assert.deepEqual(albumRequest(ALBUM, { action: "register", card: "12" }), { kind: "AlbumRegister", arg: "12" });
+  assert.deepEqual(albumRequest(ALBUM, { action: "rank", card: "" }), { kind: "AlbumRank", arg: "" });
+  assert.deepEqual(albumRequest(ALBUM, { action: "trade", want: "13", spare1: "11", spare2: "11", spare3: "15" }),
+    { kind: "AlbumTrade", arg: "13,11,11,15" });
+  assert.deepEqual(albumRequest(ALBUM, { action: "salvage", card: "rank3" }), { kind: "AlbumSalvage", arg: "rank3" });
+  assert.deepEqual(albumRequest(ALBUM, { action: "salvage", card: "11", count: "4" }),
+    { kind: "AlbumSalvage", arg: "11,4" });
+});
+
+test("albumRequest_ShouldRefuseIt_WhenGivenAFormTheGameWouldNotTake", () => {
+  const trade = { action: "trade", want: "13", spare1: "11", spare2: "12", spare3: "14" };
+  for (const form of [{ action: "register", card: "99" }, { action: "rank", card: "toString" }, { action: "burn" },
+    // A boss card, a Christmas card, a spare from another set and the wanted card itself as a spare.
+    { ...trade, want: "15" }, { ...trade, want: "2", spare1: "1", spare2: "3", spare3: "4" },
+    { ...trade, spare3: "21" }, { ...trade, spare3: "13" }, { ...trade, spare3: undefined },
+    { action: "salvage", card: "11", count: "0" }, { action: "salvage", card: "11" }]) {
+    assert.equal(albumRequest(ALBUM, form), null, JSON.stringify(form));
+  }
+  // An MVP's regular card can't be had in a trade either.
+  assert.equal(albumRequest({ ...ALBUM, cards: { ...ALBUM.cards, 13: 31 } }, trade), null);
+});
+
+test("tradeOffer_ShouldPickACardTheSparesCanPayFor_WhenGivenStoredSpares", () => {
+  const road = ALBUM.sets[1];
+  // A missing card first, paid for with any of the set's spares, its boss card's too.
+  assert.deepEqual(tradeOffer(ALBUM, road, new Set([11, 12, 15]), new Map([[11, 2], [15, 1]])),
+    { want: 13, pay: [11, 11, 15], spares: 3 });
+  // With every card held, not the one whose copies are the only spares.
+  assert.deepEqual(tradeOffer(ALBUM, road, new Set([11, 12, 13, 14]), new Map([[11, 3]])),
+    { want: 12, pay: [11, 11, 11], spares: 3 });
+  assert.equal(tradeOffer(ALBUM, road, new Set([11]), new Map([[11, 2], [12, 5]])), null);
+  // The Christmas set's cards come only from the event.
+  assert.equal(tradeOffer(ALBUM, ALBUM.sets[0], new Set([1]), new Map([[1, 5]])), null);
 });

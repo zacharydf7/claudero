@@ -7,7 +7,7 @@ import { csrf } from "hono/csrf";
 import {
   characterPage, charactersPage, resetConfirmPage, resetPrice, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
-import { albumCards, cardRank, sparesTaken } from "./album.ts";
+import { albumCards, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { bonusesPage } from "./bonusesViews.ts";
 import {
@@ -120,6 +120,8 @@ const PENDING_REFRESH_SECONDS = 3;
 const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
 /** The requests the character page sends, shows and takes back. */
 const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp"];
+/** The requests the Journal's Album tab sends, shows and takes back. */
+const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
 const SAVING_SECONDS = 5;
 
@@ -400,34 +402,75 @@ export function createApp(options: AppOptions): Hono<Env> {
       waiting.has(charId)));
   });
 
+  // The account's card album for the Journal's Album tab, with the album's cards in its Kafra storage and its latest
+  // album requests, after a refused request's `error`. While a character is online and a request is settling, the tab
+  // reloads until the game has saved it; a refused post's page stays put, since reloading it would post again.
+  const loadAlbum = async (accountId: number, error: string | null): Promise<AlbumView> => {
+    const [numbers, storage, requests, characters] = await Promise.all([
+      store.accountNumbers(accountId, ["#AlbC", "#AlbSpare"]), store.storageItems(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
+    const stored = new Map<number, number>();
+    for (const stack of storage.filter((s) => s.itemId in bonuses.album.cards)) {
+      stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
+    }
+    const spares = numbers.get("#AlbSpare") ?? [];
+    const mine = requests.filter((r) => ALBUM_KINDS.includes(r.kind));
+    const online = characters.some((ch) => ch.online);
+    return { data: bonuses.album, held: albumCards(bonuses.album, numbers.get("#AlbC") ?? [], events.cardRanges),
+      taken: (card) => sparesTaken(spares, events.cardRanges, card), stored,
+      december: eventState(CALENDAR.christmas.month, now()).running, requests: mine, online, error,
+      reloadSeconds: !error && online && mine.some(settling) ? PENDING_REFRESH_SECONDS : 0 };
+  };
+
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, 6 the Map Stars of Lutie. `show` picks which Map Stars maps show,
-  // and in what order, and `area` one area of the act for the Bestiary.
-  app.get("/journal", async (c) => {
+  // and in what order, and `area` one area of the act for the Bestiary. A refused album request shows the Album tab
+  // with its `error`.
+  const showJournal = async (c: Context<Env>, error: string | null = null) => {
     const { accountId } = me(c);
-    const tab = JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
+    const tab = error ? "album" : JOURNAL_TABS.find((t) => t === c.req.query("tab")) ?? "bestiary";
     const act = Number(c.req.query("act") ?? "-1");
     const acts = tab === "stars" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5];
-    const [record, streaks, numbers, storage] = await Promise.all([store.accountJournal(accountId),
-      store.accountStreaks(accountId), tab === "album" ? store.accountNumbers(accountId, ["#AlbC", "#AlbSpare"]) : null,
-      tab === "album" ? store.storageItems(accountId) : []]);
+    const [record, streaks, album] = await Promise.all([store.accountJournal(accountId),
+      store.accountStreaks(accountId), tab === "album" ? loadAlbum(accountId, error) : undefined]);
     const show = JOURNAL_SHOWS.find((s) => s.show === c.req.query("show"))?.show ?? "all";
     const chosen = acts.includes(act) ? act : null;
     const area = chosen === null ? null
       : bestiaryAreas(journal.bestiary, database, chosen).find((a) => a.map === c.req.query("area"))?.map ?? null;
-    let album: AlbumView | undefined;
-    if (numbers) {
-      const stored = new Map<number, number>();
-      for (const stack of storage.filter((s) => s.itemId in bonuses.album.cards)) {
-        stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
-      }
-      const spares = numbers.get("#AlbSpare") ?? [];
-      album = { data: bonuses.album, held: albumCards(bonuses.album, numbers.get("#AlbC") ?? [], events.cardRanges),
-        taken: (card) => sparesTaken(spares, events.cardRanges, card), stored,
-        december: eventState(CALENDAR.christmas.month, now()).running };
-    }
     return page(c, "Journal", journalPage(journal, database, record, streaks, { tab, act: chosen, area, show }, now(),
-      album));
+      album), error ? 400 : 200, album?.reloadSeconds ?? 0);
+  };
+
+  app.get("/journal", (c) => showJournal(c));
+
+  // An Album tab button: the game registers, ranks up, trades or salvages with the cards in the account's Kafra
+  // storage.
+  app.post("/journal/album", async (c) => {
+    const { accountId } = me(c);
+    const request = albumRequest(bonuses.album, await c.req.parseBody());
+    if (!request) return showJournal(c, "That album request isn't valid. Reload the page and try again.");
+    const pending = (await store.webRequests(accountId, REQUESTS_READ))
+      .filter((r) => ALBUM_KINDS.includes(r.kind) && r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showJournal(c, `You have ${pending} album requests waiting for the game. Take some back, or try again `
+        + "once they're applied.");
+    }
+    await store.addWebRequest(accountId, 0, request.kind, request.arg);
+    return c.redirect("/journal?tab=album#album");
+  });
+
+  // Takes back a waiting album request. While a character is online, the game applies them within seconds.
+  app.post("/journal/album/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).request);
+    if ((await store.accountCharacters(accountId)).some((ch) => ch.online)) {
+      return showJournal(c, "One of your characters is online, so the game is already applying your album requests "
+        + "and they can't be taken back.");
+    }
+    if (id === null || !await store.cancelWebRequests(accountId, 0, id, ALBUM_KINDS)) {
+      return showJournal(c, "That request isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect("/journal?tab=album#album");
   });
 
   app.get("/characters", async (c) => {

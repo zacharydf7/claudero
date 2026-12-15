@@ -1,4 +1,5 @@
 import { albumHas, cardBit } from "./events.ts";
+import type { WebRequest } from "./store.ts";
 
 /** The card album (album.txt), as deploy/bonuses/build.py exports it to bonuses.json. */
 export interface AlbumData {
@@ -31,6 +32,61 @@ export interface AlbumData {
 }
 
 export const SIZES = ["small", "medium", "large"];
+
+/** A set's cards: its regular ones, then its boss cards. */
+export const setCards = (set: AlbumData["sets"][number]) => [...set.regular, ...set.bosses];
+
+/** Whether a card is an MVP's (its kind in `cards` is 30 or more). */
+export const mvpCard = (data: AlbumData, card: number) => data.cards[card] >= 30;
+
+/** The cards a set's spares trade for: its regular cards, but no MVP's, in an act's set (S_Exchange; the Christmas set
+ * is an event's, so it doesn't trade). */
+export const tradeCards = (data: AlbumData, set: AlbumData["sets"][number]) =>
+  (set.act > 0 ? set.regular.filter((card) => !mvpCard(data, card)) : []);
+
+/**
+ * A trade a set's spares in storage can make (S_Exchange), or null if they can't make one: the card to get, a missing
+ * one if there is one, and the spares that could pay for it, which never include it.
+ */
+export function tradeOffer(data: AlbumData, set: AlbumData["sets"][number], held: Set<number>,
+  stored: Map<number, number>) {
+  const spares = setCards(set).filter((card) => held.has(card))
+    .flatMap((card) => Array<number>(stored.get(card) ?? 0).fill(card));
+  const pays = (card: number) => spares.filter((spare) => spare !== card).length >= data.trade;
+  const options = tradeCards(data, set).filter(pays);
+  const want = options.find((card) => !held.has(card)) ?? options[0];
+  return want === undefined ? null : { want, pay: spares.filter((spare) => spare !== want), spares: spares.length };
+}
+
+/**
+ * The web request an Album tab form asks for (#126), or null if it isn't a valid one: register or rank up one card or
+ * every one in storage (an empty `card`), trade `trade` spares of a set for a card of it, or salvage some copies of a
+ * card or every spare of a card at rank 3. The game checks the rest, such as what storage holds.
+ */
+export function albumRequest(data: AlbumData, form: Record<string, unknown>)
+  : { kind: WebRequest["kind"]; arg: string } | null {
+  const card = (value: unknown) =>
+    (typeof value === "string" && /^\d+$/.test(value) && Object.hasOwn(data.cards, value) ? Number(value) : null);
+  if (form.action === "register" || form.action === "rank") {
+    const one = form.card === undefined || form.card === "" ? 0 : card(form.card);
+    if (one === null) return null;
+    return { kind: form.action === "register" ? "AlbumRegister" : "AlbumRank", arg: one ? String(one) : "" };
+  }
+  if (form.action === "trade") {
+    const want = card(form.want);
+    const set = data.sets.find((s) => want !== null && tradeCards(data, s).includes(want));
+    const spares = Array.from({ length: data.trade }, (_, i) => card(form[`spare${i + 1}`]));
+    if (!set || spares.some((spare) => spare === null || spare === want || !setCards(set).includes(spare))) return null;
+    return { kind: "AlbumTrade", arg: [want, ...spares].join(",") };
+  }
+  if (form.action === "salvage") {
+    if (form.card === "rank3") return { kind: "AlbumSalvage", arg: "rank3" };
+    const one = card(form.card);
+    const copies = typeof form.count === "string" && /^[1-9]\d{0,4}$/.test(form.count) ? form.count : null;
+    return one === null || copies === null ? null : { kind: "AlbumSalvage", arg: `${one},${copies}` };
+  }
+  return null;
+}
 
 /** A set's stage: 0, then 1 to 4 for each quarter of its regular cards, and 5 once its boss cards are in too
  * (F_AlbStage). */

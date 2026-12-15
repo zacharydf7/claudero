@@ -1949,14 +1949,76 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     /Register:<\/strong> 2 cards in your\s+Kafra storage are new to your album: Card 4802, Poring Card\./);
   assert.match(body,
     /Rank up:<\/strong> spares in your Kafra storage can rank up 1 card, and bring 1 more partway to the next rank\./);
-  assert.match(body, /your Kafra storage has enough for Greenwood Road \(6\)\./);
-  assert.match(body, /Poring Card<\/a> × 2<\/span><span class="muted">no set, 1 spare once it&#39;s in</);
-  assert.match(body, /Card 4801 × 5<\/span><span class="muted">rank 2 to 3 with 2 of them</);
-  assert.match(body, /Card 4803 × 1<\/span><span class="muted">rank 2, partway to 3</);
+  assert.match(body,
+    /your Kafra storage has enough for Greenwood Road \(6\): pick the card you want in that set's section below\./);
+  assert.match(body, /Poring Card<\/a> × 2<\/span><span><span class="muted">no set, 1 spare once it&#39;s in</);
+  assert.match(body, /Card 4801 × 5<\/span><span><span class="muted">rank 2 to 3 with 2 of them</);
+  assert.match(body, /Card 4803 × 1<\/span><span><span class="muted">rank 2, partway to 3</);
   assert.match(body, /<h2>Act 1: Greenwood<\/h2>/);
   assert.match(body, /Card 4801<\/span><span class="muted">rank 2, 5 in storage</);
   assert.match(body, /<li class="missing"><span>Card 4802<\/span><span class="muted">missing, 1 in storage</);
   assert.doesNotMatch(body, /<h2>Christmas<\/h2>|Jellopy/);
+  // The buttons send requests for the cards in storage, and the trade form picks a missing card to get and three spares
+  // that aren't it.
+  assert.match(body, /name="action" value="register"><button type="submit">Register them all<\/button>/);
+  assert.match(body, /name="card" value="4802"><button type="submit" class="link" aria-label="Register Card 4802">/);
+  assert.match(body, /name="card" value="4801"><button type="submit" class="link" aria-label="Rank up Card 4801">/);
+  assert.match(body, /<input type="number" name="count" min="1" max="5" value="5"\s+aria-label="Copies of Card 4801/);
+  assert.match(body, /<option value="4802" selected>Card 4802 \(missing\)<\/option>/);
+  assert.equal(body.match(/<option value="4801" selected>Card 4801 ×\s+5<\/option>/g)?.length, 3);
+});
+
+test("journal_ShouldQueueAlbumRequestsForTheWholeAccount_WhenGivenAlbumForms", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  const response = await post("/journal/album", { action: "register" }, cookie);
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/journal?tab=album#album");
+  await post("/journal/album", { action: "trade", want: "4802", spare1: "4801", spare2: "4801", spare3: "4803" },
+    cookie);
+  await post("/journal/album", { action: "salvage", card: "4801", count: "2" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]), [
+    [2000000, 0, "AlbumRegister", ""], [2000000, 0, "AlbumTrade", "4802,4801,4801,4803"],
+    [2000000, 0, "AlbumSalvage", "4801,2"]]);
+});
+
+test("journal_ShouldRefuseTheAlbumRequest_WhenGivenATradeOfSparesFromAnotherSet", async () => {
+  const { post, signIn, store } = setup();
+  const response = await post("/journal/album", { action: "trade", want: "4802", spare1: "4801", spare2: "4801",
+    spare3: "4001" }, await signIn());
+  assert.equal(response.status, 400);
+  const body = await response.text();
+  assert.match(body, /<p class="error">That album request isn&#39;t valid\./);
+  assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
+  assert.equal(store.requests.length, 0);
+});
+
+test("journal_ShouldTakeBackAWaitingAlbumRequest_WhenNoCharacterIsOnline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
+  await post("/journal/album", { action: "rank", card: "4801" }, cookie);
+  assert.match(await (await get("/journal?tab=album", cookie)).text(),
+    /Rank up Card 4801<\/span>\s*<span class="muted">Waiting for one of your characters to log in\./);
+  const response = await post("/journal/album/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(response.status, 302);
+  assert.equal(store.requests.length, 0);
+});
+
+test("journal_ShouldReloadUntilTheAlbumRequestIsSaved_WhenACharacterIsOnline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  await post("/journal/album", { action: "register" }, cookie);
+  assert.match(await (await get("/journal?tab=album", cookie)).text(),
+    /setTimeout\(\(\) => location\.reload\(\), 3000\)/);
+  assert.doesNotMatch(await (await get("/journal", cookie)).text(), /location\.reload/);
+  Object.assign(store.requests[0], { state: "done", message: "2 cards bound into your album: +10 Marks.",
+    doneAt: new Date(0) });
+  const body = await (await get("/journal?tab=album", cookie)).text();
+  assert.doesNotMatch(body, /location\.reload/);
+  assert.match(body,
+    /Register every new card<\/span>\s*<span class="notice">2 cards bound into your album: \+10 Marks\./);
 });
 
 test("hall_ShouldShowEachBuildingsLevelProgressAndBonuses_WhenGivenAHall", async () => {
