@@ -86,6 +86,7 @@ OnSetParagon:
 	end;
 
 OnPCLoginEvent:
+	ParagonGone = 0;
 	// XP banked before the board existed gets no bonuses; after that, ParagonSeen carries over between sessions.
 	if (!ParagonSeen)
 		ParagonSeen = ParagonXP;
@@ -106,9 +107,13 @@ OnPCLoginEvent:
 	ParagonOut = gettimetick(2);
 	end;
 
+// A shop left open with @autotrade logs the character out twice, at @autotrade and when the shop closes, so the first
+// logout's time stands until the next login.
 OnPCLogoutEvent:
-	if (callfunc("F_ParagonReady"))
+	if (callfunc("F_ParagonReady") && !ParagonGone) {
 		ParagonOut = gettimetick(2);
+		ParagonGone = 1;
+	}
 	end;
 
 OnPCStatCalcEvent:

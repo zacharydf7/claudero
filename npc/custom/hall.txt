@@ -9,6 +9,7 @@
 //============================================================
 
 guild_hall	mapflag	town
+guild_hall	mapflag	autotrade
 guild_hall	mapflag	nobranch
 guild_hall	mapflag	nomemo
 guild_hall	mapflag	noteleport

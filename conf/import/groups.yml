@@ -48,3 +48,6 @@ Body:
       commands: true
       # a chat line after each kill with the base and job experience gained
       showexp: true
+      # keeps an open shop open after logging out, on maps with the autotrade flag (board #136);
+      # conf/battle/feature.conf brings it back after a restart, and npc/custom/playtime.txt leaves its time out
+      autotrade: true

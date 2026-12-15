@@ -11,6 +11,7 @@
 //============================================================
 
 a1_camp	mapflag	town
+a1_camp	mapflag	autotrade
 a1_camp	mapflag	nobranch
 a1_camp	mapflag	loadevent
 a1_fild01	mapflag	loadevent

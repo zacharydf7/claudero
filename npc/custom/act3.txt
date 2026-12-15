@@ -10,6 +10,7 @@
 //============================================================
 
 a3_camp	mapflag	town
+a3_camp	mapflag	autotrade
 a3_camp	mapflag	nobranch
 a3_camp	mapflag	loadevent
 a3_fild01	mapflag	loadevent
