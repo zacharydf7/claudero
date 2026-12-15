@@ -29,12 +29,16 @@ const ORIGIN = "https://portal.test";
 const HUNT: HuntData = {
   tiers: ["", "Wayfarer", "Veteran"],
   items: [
-    { id: 61001, name: "Brawler's Club", kind: "unique", tier: 1, marks: 100,
+    { id: 61010, name: "Brawler's Club", kind: "unique", tier: 1, marks: 100,
       roll: { low: 1, high: 40, total: 3,
         places: [{ map: "a1_fild01", name: "Greenwood Road", act: 1, power: 150 }] } },
     { id: 4001, name: "Poring Card", kind: "card",
       monsters: [{ name: "Poring", level: 1, chance: 0.1, boss: false, total: 12,
         places: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150 }] }] },
+    // Dropped by a script, so it's on no monster's drop list.
+    { id: 61011, name: "Hunter's Recurve", kind: "unique", tier: 1,
+      monsters: [{ name: "Hill Wolf", level: 20, chance: 0.06, boss: false, total: 1,
+        places: [{ map: "a1_fild02", name: "Wolfrun Hills", act: 1, power: 120 }] }] },
   ],
 };
 
@@ -51,6 +55,10 @@ const DATABASE = indexDatabase({
       questDrops: [[1063, 30, "Spoiled Rations"]] },
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
+    { id: 61010, name: "Brawler's Club", type: "Weapon", sub: "Mace", attack: 30, weaponLevel: 1, level: 1, weight: 40,
+      locations: ["Right_Hand"], description: [] },
+    { id: 61011, name: "Hunter's Recurve", type: "Weapon", sub: "Bow", attack: 40, weaponLevel: 1, level: 1, weight: 50,
+      locations: ["Both_Hand"], description: [] },
   ],
   monsters: [PORING, { ...PORING, id: 1063, name: "Lunatic", race: "Brute", drops: [], rolls: [],
     maps: [["a1_fild02", 5]] }],
@@ -234,7 +242,6 @@ test("home_ShouldWelcomeVisitorsWithPublicPagesAndOnlineCount_WhenNotSignedIn", 
   assert.equal(response.status, 200);
   const body = await response.text();
   assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
-  assert.match(body, /<a class="card tile" href="\/hunt"><img class="tile-art" src="\/static\/home\/hunt\.jpg"/);
   assert.match(body, /1 character is online\./);
   assert.match(body, /^(?:(?!class="card tile")[^])*<h2>Server status<\/h2>/);
   assert.match(body, /<section class="banner">\s*<img src="\/static\/hero-1916\.jpg"/);
@@ -587,39 +594,26 @@ test("layout_ShouldNameTheSectionInTheBand_WhenGivenAPageWithinIt", async () => 
   assert.match(body, /<h1>First steps<\/h1>/);
 });
 
-test("hunt_ShouldShowWhereEachMatchDrops_WhenGivenPartOfAName", async () => {
-  const { get, signIn } = setup();
-  const body = await (await get("/hunt?q=club", await signIn())).text();
-  assert.match(body, /<h2>Brawler&#39;s Club<\/h2>/);
-  assert.match(body, /Tier 1 Wayfarer unique/);
-  assert.match(body, /Drops from any monster of level 1 to 40\./);
+test("databaseItem_ShouldSayWhereToFindIt_WhenGivenAUniqueTheHuntDataKnows", async () => {
+  const { get } = setup();
+  const body = await (await get("/database/items/61010")).text();
+  assert.match(body, /<h2>Where to find it<\/h2>\s*<p>Drops from any monster of level 1 to 40\./);
   assert.match(body, /<li>Greenwood Road \(Act 1, power 150\)<\/li>/);
   assert.match(body, /And 2 more places with stronger monsters\./);
-  assert.match(body, /Also in the Cash Shop for 100 Marks\./);
-  assert.doesNotMatch(body, /Poring Card/);
+  assert.doesNotMatch(await (await get("/database/items/4001")).text(), /Where to find it/);
+  const scripted = await (await get("/database/items/61011")).text();
+  assert.match(scripted, /<h2>Where to find it<\/h2>\s*<p>[^<]*<\/p>\s*<ul class="files"><li>\s*Hill Wolf \(level 20\): 0\.06% each kill,/);
+  assert.match(scripted, /each kill,\s*in Wolfrun Hills \(Act 1, power 120\)\s*<\/li>/);
 });
 
-test("hunt_ShouldListEachMonsterWithItsChanceAndPlaces_WhenGivenACardName", async () => {
-  const { get, signIn } = setup();
-  const body = await (await get("/hunt?q=poring", await signIn())).text();
-  assert.match(body, /<h2>Poring Card<\/h2>/);
-  assert.match(body,
-    /Poring \(level 1\): 0\.1% each kill,\s*in Memory Rift: El Mes Plateau \(Act 1, power 150\), and 11 more places/);
-});
-
-test("hunt_ShouldSayNothingMatches_WhenGivenAnUnknownName", async () => {
-  const { get, signIn } = setup();
-  const body = await (await get("/hunt?q=excalibur", await signIn())).text();
-  assert.match(body, /No unique, set piece or card has &quot;excalibur&quot; in its name\./);
-});
-
-test("hunt_ShouldBeOpenToVisitors_WhenNotSignedIn", async () => {
+test("hunt_ShouldRedirectToTheDatabase_WhenGivenAnOldHuntLink", async () => {
   const { get } = setup();
-  const response = await get("/hunt?q=club");
-  assert.equal(response.status, 200);
-  const body = await response.text();
-  assert.match(body, /<h2>Brawler&#39;s Club<\/h2>/);
-  assert.match(body, /<a class="button" href="\/login">Sign in<\/a>/);
+  const redirect = async (path: string) => (await get(path)).headers.get("location");
+  assert.equal(await redirect("/hunt?q=club"), "/database/items/61010");
+  assert.equal(await redirect("/hunt?q=Poring%20Card"), "/database/items/4001");
+  assert.equal(await redirect("/hunt?q=excalibur"), "/database?q=excalibur");
+  assert.equal(await redirect("/hunt"), "/database");
+  assert.equal((await get("/hunt")).status, 301);
 });
 
 test("database_ShouldListMatchingItems_WhenGivenPartOfANameWithoutSigningIn", async () => {
@@ -693,7 +687,6 @@ test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async (
   assert.match(card, /<br>/);
   assert.match(card,
     /monsters\/1002">Poring<\/a> <span class="pill up">In an open rift<\/span><\/td><td>1<\/td><td>0.1%<\/td>/);
-  assert.match(card, /<a href="\/hunt\?q=Poring%20Card">/);
   const knife = await (await get("/database/items/1201")).text();
   assert.match(knife, /<h1>Knife \[3\]<\/h1>/);
   assert.match(knife, /Dagger \(weapon\)/);
@@ -1204,7 +1197,7 @@ test("adventures_ShouldListEveryVentureWithTheAccountsRecords_WhenSignedIn", asy
   assert.match(body, /Opened by <strong>Farmer Hetty<\/strong> in Hunter&#39;s Rest \(Act 1\)\./);
   assert.match(body, /Farmer Hetty offers it once you&#39;ve found Wolfrun Hills\./);
   assert.match(body, /Levels 15 to 25, recommended power 400\./);
-  assert.match(body, /<a href="\/hunt\?q=Poring%20King&#39;s%20Signet">Poring King&#39;s Signet<\/a> and/);
+  assert.match(body, /<a href="\/database\/items\/61465">Poring King&#39;s Signet<\/a> and/);
   assert.match(body, /<img class="venture-boss" src="\/img\/monster\/1002\.png"/);
   assert.match(body, /<h3>Stars: 2 of 5<\/h3>/);
   assert.match(body, /<li><strong>Find Mossbrook&#39;s secret\.<\/strong> \(earned\)<\/li>/);

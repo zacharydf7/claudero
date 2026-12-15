@@ -1,6 +1,6 @@
 //===== Hunt =================================================
 //= @hunt <name>: where a unique, set piece or card drops, its tier and the recommended power there, in short, from
-//= hunt_data.txt (deploy/hunt/build.py). The portal's Hunt page shows the same in full (ENDGAME.md section 10).
+//= hunt_data.txt (deploy/hunt/build.py). Each item's page in the portal's Database shows more (ENDGAME.md section 10).
 //============================================================
 
 -	script	Hunt	-1,{
@@ -54,6 +54,6 @@ OnCommand:
 	copyarray .@lines$[0], getd("$@Hunt_" + .@item + "$[0]"), getarraysize(getd("$@Hunt_" + .@item + "$"));
 	for (.@i = 0; .@i < getarraysize(.@lines$); .@i++)
 		mes .@lines$[.@i];
-	mes "The portal's Hunt page lists every place.";
+	mes "Look it up in the portal's Database for more.";
 	close;
 }

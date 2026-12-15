@@ -14,7 +14,7 @@ text, so only the server needs them. It writes:
 
 db/mob_db.yml and db/item_db.yml load the two files before db/import's own, so a monster or item of ours with the same
 number wins; ours are left out here too, as are renewal entries whose AegisName one of ours already uses. The portal's
-Database and Hunt planner read only db/pre-re and db/import's own files, so these stay off them until content uses
+Database and hunt data read only db/pre-re and db/import's own files, so these stay off them until content uses
 one (copy it into db/import/mob_db.yml or item_db.yml then).
 
 Rerun it after updating db/re, from anywhere:

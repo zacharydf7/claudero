@@ -567,7 +567,7 @@ Ordered from the most certain to the most random. Each step narrows the search w
    so on). The portal gets a hunt planner: pick any unique, card or set item to see where it drops, its tier, the
    recommended power there, and which Waystone, catalyst or Sigil helps. An in-game command shows the same thing in
    short. This helps today's players even before the endgame exists. Built for today's sources (phase 0): the
-   portal's Hunt page and @hunt (deploy/hunt/build.py writes their data) show each item's tier, the level range or
+   portal's item pages and @hunt (deploy/hunt/build.py writes their data) show each item's tier, the level range or
    monsters it drops from with their real drop rates, and the easiest maps for it with their recommended power.
    Waystones, catalysts and Sigils join it as they're built.
 2. **Go there harder.** A map's Waystone triples that map's own uniques, and the account's Map Stars bonus for the

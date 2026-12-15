@@ -22,8 +22,8 @@ Every command the server adds for players, in one place. Type them in the chat b
 ## Hunting and loot
 
 - `@hunt <name>`: where a unique, set piece or card drops, its tier, and the recommended power there. Type part of its
-  name, such as `@hunt poring card`. The site's [Hunt planner](/hunt) shows the same in full: the monsters or level
-  range it drops from, and the places to hunt it.
+  name, such as `@hunt poring card`. The item's page in the site's [Database](/database) lists the monsters that
+  drop it or, if it drops from a level range, that range and the easiest places to hunt it.
 - `@stars`: the stars of the map you're on and what's left to earn. See the
   [Map stars and bestiary guide](/guide/stars).
 - `@showexp`: turns on or off a chat line after each kill with the base and job experience gained.

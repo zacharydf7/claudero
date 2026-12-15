@@ -1,6 +1,6 @@
 """Writes the hunt planner's data (ENDGAME.md section 10): where every unique, set piece and card drops, its tier, and
 the recommended power of each place.
-- portal/src/hunt.json: everything, for the portal's Hunt page (portal/src/hunt.ts);
+- portal/src/hunt.json: everything, for the "Where to find it" section of the portal's item pages (portal/src/hunt.ts);
 - npc/custom/hunt_data.txt: a few short lines per item, for the @hunt command (npc/custom/hunt.txt).
 
 An item drops in one or more of these ways:

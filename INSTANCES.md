@@ -354,8 +354,8 @@ The brief's discovery questions (what fits my character, where's my item, what's
 answer in three places:
 
 - **The portal:** an Adventures page listing every Venture with its level, recommended power, length, reward identity,
-  its own uniques, this week's featured one, and the account's stars and records. It sits beside the hunt planner and
-  reads the same data.
+  its own uniques, this week's featured one, and the account's stars and records. It reads the same data as the item
+  pages' "Where to find it" section.
 - **@adventure:** the same list in short, filtered to what fits the character.
 - **A Board NPC** in each camp and the Guild Hall, with the same list as a menu and the way to each entrance.
 
@@ -569,8 +569,8 @@ adding the next Venture is mostly data.
     long it takes; what it's known for and what it favors (crowds, single targets, moving); its own uniques and its
     chase unique; and its five stars. The portal reads the list as JSON, and the game as data lines, as with the hunt
     planner.
-  - **The portal's Adventures page**, beside the Hunt page: every Venture, with the account's stars (the earned ones
-    marked), clears, best time and best Empowered tier. Each unique links to its Hunt page entry.
+  - **The portal's Adventures page**: every Venture, with the account's stars (the earned ones marked), clears, best
+    time and best Empowered tier. Each unique links to its Database page.
   - **@adventure**: the Ventures the character can run now (a Normal one from its lowest level, the Empowered ones
     once it can open Waystones), each with where to go and the account's stars, and the rest in one line each with
     what opens them.

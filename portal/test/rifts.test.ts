@@ -56,7 +56,7 @@ function riftDb(maps: [string, number][]) {
 test("riftPills_ShouldSayWhenTheRiftOpens_WhenGivenAMonsterOnlyInClosedRifts", (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const { db, monster, place } = riftDb([["a1_rift5", 4], ["a1_rift15", 4]]);
-  assert.match(String(itemPage(db, NO_USES, db.item.get(909)!, false, null)),
+  assert.match(String(itemPage(db, NO_USES, db.item.get(909)!, undefined, null)),
     /Lunatic<\/a> <span class="pill muted">Rift opens Dec 21<\/span>/);
   assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill muted">Opens Dec 21<\/span>/);
   assert.match(String(mapPage(db, place)),
@@ -66,7 +66,7 @@ test("riftPills_ShouldSayWhenTheRiftOpens_WhenGivenAMonsterOnlyInClosedRifts", (
 test("riftPills_ShouldSayOpenAndUntilWhen_WhenGivenAMonsterInAnOpenRift", (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const { db, monster, place } = riftDb([["a1_rift0", 4], ["a1_rift5", 4]]);
-  assert.match(String(itemPage(db, NO_USES, db.item.get(909)!, false, null)),
+  assert.match(String(itemPage(db, NO_USES, db.item.get(909)!, undefined, null)),
     /Lunatic<\/a> <span class="pill up">In an open rift<\/span>/);
   assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill up">Open this week<\/span>/);
   assert.match(String(mapPage(db, place)),

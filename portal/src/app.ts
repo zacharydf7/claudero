@@ -49,7 +49,7 @@ import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
-  accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage, huntPage,
+  accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage,
   issuePage, layout, loginPage, messagePage, newAccountPage, newIssuePage, recordsPage, updatesPage, welcomePage,
 } from "./views.ts";
 
@@ -212,9 +212,14 @@ export function createApp(options: AppOptions): Hono<Env> {
       calendarEvents(events, now()), now()));
   });
 
+  // The hunt planner's old address: its details are on each item's database page now (#145).
   app.get("/hunt", (c) => {
     const search = (c.req.query("q") ?? "").trim();
-    return page(c, "Hunt", huntPage(hunt, search, searchByName(hunt.items, search)));
+    const found = search ? searchByName(hunt.items, search) : [];
+    const exact = found.find((entry) => entry.name.toLowerCase() === search.toLowerCase());
+    const one = exact ?? (found.length === 1 ? found[0] : undefined);
+    return c.redirect(one ? `/database/items/${one.id}` : search ? `/database?q=${encodeURIComponent(search)}`
+      : "/database", 301);
   });
 
   app.get("/database", (c) => {
@@ -235,8 +240,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!item) return page(c, "Not found", messagePage("Not found", "There's no item with that ID."), 404);
     const account = c.get("account");
     const holdings = account ? await store.itemHoldings(account.accountId, [item.id]) : null;
-    const hunted = hunt.items.some((entry) => entry.id === item.id);
-    return page(c, item.name, itemPage(database, itemUses, item, hunted, holdings,
+    const found = hunt.items.find((entry) => entry.id === item.id);
+    return page(c, item.name, itemPage(database, itemUses, item, found, holdings,
       obtainable.seen("items", item.id, now())));
   });
 

@@ -1,6 +1,7 @@
 import { html, raw } from "hono/html";
 import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
 import { alsoFound, DROPS_COUNTED_FROM, type DropRow, type MonsterYou } from "./drops.ts";
+import type { HuntItem } from "./hunt.ts";
 import type { ItemRow, ItemUses } from "./items.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
 import { SHOWN, type ObtainableKind, type Seen } from "./obtainable.ts";
@@ -243,10 +244,44 @@ function obtainedFrom(db: Database, rows: ItemRow[]) {
 }
 
 /**
- * An item's page, with what uses it and where it comes from (`uses`). `hunted` when the hunt planner knows it, which
- * links there; `holdings` says where the signed-in account keeps it, and is null for a visitor.
+ * Where to find a unique or set piece, from hunt.json: the level range it drops from and the easiest places for it,
+ * the event's maps and drop chances, and the power of the place it's crafted. Its monsters too when the page has no
+ * droppers (`dropped` false): a script drop isn't on any drop list. Nothing when it has none of these.
  */
-export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boolean,
+function whereToFind({ roll, event, crafted, monsters: hunted }: HuntItem, dropped: boolean) {
+  const monsters = dropped ? undefined : hunted;
+  if (!roll && !event && !crafted && !monsters) return "";
+  return html`<div class="card">
+    <h2>Where to find it</h2>
+    ${roll
+      ? html`<p>Drops from any monster of level ${roll.low}${roll.high >= 999 ? " and up" : ` to ${roll.high}`}.
+          ${roll.places.length ? "The easiest places for it:" : ""}</p>
+        ${roll.places.length
+          ? html`<ul class="files">${roll.places.map((place) => html`<li>${huntPlace(place)}</li>`)}</ul>`
+          : ""}
+        ${roll.total > roll.places.length
+          ? html`<p class="muted">And ${roll.total - roll.places.length} more places with stronger monsters.</p>`
+          : ""}`
+      : ""}
+    ${monsters
+      ? html`<p>It still drops from these monsters:</p>
+        <ul class="files">${monsters.map((monster) => html`<li>
+          ${monster.name} (level ${monster.level}${monster.boss ? ", boss" : ""}): ${monster.chance}% each kill,
+          ${monster.places.length ? html`in ${monster.places.map(huntPlace).join(", ")}` : "not on any hunting map"}${
+            monster.total > monster.places.length
+              ? html`, and ${monster.total - monster.places.length} more places` : ""}
+        </li>`)}</ul>`
+      : ""}
+    ${event ? html`<p>${event.text}. Event maps: ${event.places.map(huntPlace).join(", ")}.</p>` : ""}
+    ${crafted ? html`<p>${crafted.text}. Where to go: ${huntPlace(crafted.place)}.</p>` : ""}
+  </div>`;
+}
+
+/**
+ * An item's page, with what uses it and where it comes from (`uses`), and where to find it when hunt.json knows it
+ * (`found`); `holdings` says where the signed-in account keeps it, and is null for a visitor.
+ */
+export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: HuntItem | undefined,
   holdings: ItemHolding[] | null, seen: Seen = SHOWN) {
   const drops: [number, number, string | null][] = [
     ...(item.drops ?? []).map(([id, chance]): [number, number, null] => [id, chance, null]), ...item.questDrops ?? []];
@@ -272,8 +307,6 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boo
       </div>
     </div>
     ${item.description.length ? html`<div class="desc">${item.description.map(descriptionLine)}</div>` : ""}
-    ${hunted ? html`<p><a href="/hunt?q=${encodeURIComponent(item.name)}">Where it drops, in the hunt planner</a></p>`
-      : ""}
   </div>
   <div class="card">
     <h2>Dropped by</h2>
@@ -286,6 +319,7 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boo
         </tbody></table>`
       : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
   </div>
+  ${found ? whereToFind(found, droppers.length > 0) : ""}
   ${sources.length ? obtainedFrom(db, sources) : ""}
   ${usedFor(db, uses.uses[item.id] ?? [])}`;
 }
