@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   craftedRange, dropRange, fusionRecipe, isTrade, materialIds, POOLS, poolShares, pullCost, refineTry, reviewGear,
-  shardTrade, type AffixFamily, type CraftingData, type GearReview,
+  salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -23,10 +23,10 @@ const STYLE = `
   form.gear-act label { display: flex; gap: .4rem; align-items: center; margin: 0; font-weight: 400;
     flex-basis: 100%; }
   form.gear-act input[type=checkbox] { width: auto; }
-  ul.fusable { list-style: none; margin: .5rem 0 0; padding: 0; }
-  ul.fusable li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .3rem 0;
+  ul.carried { list-style: none; margin: .5rem 0 0; padding: 0; }
+  ul.carried li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .3rem 0;
     border-top: 1px solid var(--line); }
-  ul.fusable form { margin: 0; }
+  ul.carried form { margin: 0; }
 `;
 
 // Ammunition and costumes (rAthena's EQP_ bits), which the Artisan's menu leaves out.
@@ -262,14 +262,23 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
 
 /**
  * What a crafting request asked for, as text: a trade (arg "<shard>,<amount>", as shardTrade takes them), a refine
- * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a fusion (F_WebFuse) or a card
- * pull (F_WebPullCards).
+ * (arg "<slots>,<item>,<level>,<seal>,<go>,<unique ID>", as F_WebRefine takes them), a fusion (F_WebFuse), a card
+ * pull (F_WebPullCards) or a salvage (F_WebSalvage, F_WebSalvageOne).
  */
 function requestText(data: CraftingData, db: Database, request: WebRequest) {
+  if (request.kind === "Salvage") {
+    const [most, items, dust] = request.arg.split(",").map(Number);
+    return `${SALVAGE_CHOICES.find(([max]) => max === most)?.[1] ?? `Salvage everything with up to ${most} bonuses`}: `
+      + `${count(items)} ${items === 1 ? "item" : "items"} for ${count(dust)} Shard Dust`;
+  }
+  if (request.kind === "SalvageOne") {
+    const [item, ...options] = request.arg.split(",").map(Number);
+    return `Salvage the ${itemName(db, item)} (${bonusCount(options.length / 2)})`;
+  }
   if (request.kind === "Fuse") {
     const [item, card1, card2, card3, refine] = request.arg.split(",").map(Number);
     const recipe = fusionRecipe(data, db, { itemId: item, amount: 1, equip: 0, identified: true, refine,
-      broken: false, cards: [card1, card2, card3, 0], options: [], uniqueId: "0" });
+      broken: false, cards: [card1, card2, card3, 0], options: [], uniqueId: "0", favorite: false, rental: false });
     return `Fuse the ${refine ? `+${refine} ` : ""}${itemName(db, item)}`
       + (recipe ? ` into ${itemName(db, recipe.item)}` : " with its cards");
   }
@@ -312,6 +321,72 @@ function tradeCard(data: CraftingData, db: Database, character: AccountCharacter
   </div>`;
 }
 
+/** The Salvager's bulk choices: the most bonuses an item may have, and the choice's words. */
+const SALVAGE_CHOICES: [number, string][] = [[0, "Salvage all plain gear"],
+  [2, "Salvage all plain and Magic gear (up to 2 bonuses)"], [5, "Salvage all gear, Rare included"]];
+
+/** A salvage to send: everything carried with at most `most` bonuses, or one carried item, and the dust it gives. */
+export type SalvagePick = { most: number; stacks: ItemStack[]; dust: number } | { stack: ItemStack; dust: number };
+
+const bonusCount = (n: number) => (n ? `${n} ${n === 1 ? "bonus" : "bonuses"}` : "no bonuses");
+
+/** The hidden fields for a salvage: the most bonuses, with the count and dust shown, or one item by its bonuses. */
+function salvageFields(charId: number, pick: SalvagePick) {
+  const fields = "most" in pick ? { most: pick.most, items: pick.stacks.length, dust: pick.dust }
+    : { item: pick.stack.itemId, options: pick.stack.options.flat().join(",") };
+  return Object.entries({ char: charId, ...fields }).map(([name, value]) =>
+    html`<input type="hidden" name="${name}" value="${value}">`);
+}
+
+/** A carried item for salvage: its name, whether it's unidentified, and its number of bonuses. */
+const salvageText = (db: Database, stack: ItemStack) => `${itemName(db, stack.itemId)}${stack.identified ? ""
+  : " (unidentified)"}, ${bonusCount(stack.options.length)}`;
+
+/**
+ * The Salvage card: the Salvager's bulk choices for what `character` carries, each with how many items it takes and
+ * the dust they give, and each item it takes, to salvage one at a time.
+ */
+function salvageCard(data: CraftingData, db: Database, character: AccountCharacter, inventory: ItemStack[]) {
+  const bulk = SALVAGE_CHOICES
+    .map(([most, label]) => ({ label, pick: { most, ...salvageAll(data, db, inventory, most) } }))
+    .filter(({ pick }) => pick.stacks.length);
+  const single = inventory.flatMap((stack) => {
+    const dust = salvageYield(data, db, stack);
+    return dust ? [{ stack, dust }] : [];
+  });
+  const form = (pick: SalvagePick, button: string) => html`<form method="post" action="/crafting/salvage"
+    class="gear-act">${salvageFields(character.charId, pick)}<button type="submit">${button}</button>`;
+  return html`<div class="card" id="salvage"><h2>Salvage</h2>
+    <p>The Artisan turns gear and charms dropped by monsters into Shard Dust. Each item gives its tier times (1 + its
+      number of bonuses). A Masterwork gives twice that, but only when salvaged on its own, never in bulk. Anything
+      worn, marked as a favorite, refined, carded or rented is left alone. Each salvage asks first, since salvaged
+      items can't be gotten back.</p>
+    ${single.length ? html`${bulk.map(({ label, pick }) => html`${form(pick, label)} <span class="muted">
+        ${count(pick.stacks.length)} ${pick.stacks.length === 1 ? "item" : "items"}, ${count(pick.dust)} dust</span>
+        </form>`)}
+      <details><summary>One item at a time (${single.length})</summary><ul class="carried">${single.map((pick) =>
+        html`<li><span>${salvageText(db, pick.stack)}: ${count(pick.dust)} dust</span>${form(pick, "Salvage")}</form>
+        </li>`)}</ul></details>`
+      : html`<p class="muted">Nothing ${character.name} carries can be salvaged.</p>`}
+  </div>`;
+}
+
+/**
+ * The page that asks before a salvage, which can't be undone: the items `pick` takes from `character`'s bag and the
+ * dust they give. Its button sends the salvage again, confirmed.
+ */
+export function salvageConfirmPage(db: Database, character: AccountCharacter, pick: SalvagePick) {
+  const stacks = "most" in pick ? pick.stacks : [pick.stack];
+  return html`<div class="card"><h2>Salvage for Shard Dust?</h2>
+    <p>Salvaging takes ${stacks.length === 1 ? "this item" : `these ${stacks.length} items`} from ${character.name}'s
+      bag for ${count(pick.dust)} Shard Dust. There's no getting ${stacks.length === 1 ? "it" : "them"} back.</p>
+    <ul>${stacks.map((stack) => html`<li>${salvageText(db, stack)}</li>`)}</ul>
+    <form method="post" action="/crafting/salvage" class="actions">${salvageFields(character.charId, pick)}
+      <input type="hidden" name="confirm" value="1">
+      <button type="submit">Salvage</button>
+      <a href="${`/crafting?char=${character.charId}#salvage`}">Never mind</a></form></div>`;
+}
+
 /**
  * The Card fusion card: the items `character` carries that match a recipe, each with a button that fuses it, and the
  * Card Fuser's recipes.
@@ -325,7 +400,7 @@ function fusionCard(data: CraftingData, db: Database, character: AccountCharacte
     <p>Socket a recipe's cards into a plain weapon or piece of armor (no bonuses) in order, starting from its first
       slot, and leave its other slots empty. Carry it rather than wear it, and it can fuse into the recipe's item,
       keeping its refine.</p>
-    ${fusable.length ? html`<ul class="fusable">${fusable.map(({ stack, recipe }) => html`<li>
+    ${fusable.length ? html`<ul class="carried">${fusable.map(({ stack, recipe }) => html`<li>
       <span>${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}: becomes
         ${itemName(db, recipe.item)}</span>
       <form method="post" action="/crafting/fuse"><input type="hidden" name="char" value="${character.charId}">
@@ -415,6 +490,7 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
       `Waiting for ${arsenal.character.name} to log in.`, "/crafting/cancel")}</div>` : ""}
     ${arsenal?.character ? tradeCard(data, db, arsenal.character) : ""}
     ${arsenal?.character ? fusionCard(data, db, arsenal.character, arsenal.inventory) : ""}
+    ${arsenal?.character ? salvageCard(data, db, arsenal.character, arsenal.inventory) : ""}
     ${bonusesCard(data, db, pick, arsenal?.character?.charId ?? null)}
     ${refiningCard(data, db, hallBonus)}
     ${reloadSeconds ? html`<script>setTimeout(() => location.reload(), ${reloadSeconds * 1000});</script>` : ""}`;

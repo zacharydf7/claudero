@@ -911,6 +911,29 @@ test("crafting_ShouldAskBeforeAQuickPullAndSendASafeOne_WhenGivenWornGearWithCar
   assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,5,1,196020", "2,1201,5,0,49005"]);
 });
 
+test("crafting_ShouldAskBeforeSalvagingAndSendIt_WhenGivenCarriedLootGear", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // Knives are tier 1 loot gear: a plain one gives 1 Shard Dust, and one with two bonuses 3.
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201 }, { ...STACK, itemId: 1201, options: [[1, 5], [2, 3]] }]);
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /Salvage all plain gear<\/button> <span class="muted">\s+1 item, 1 dust<\/span>/);
+  assert.match(card, /Magic gear \(up to 2 bonuses\)<\/button> <span class="muted">\s+2 items, 4 dust<\/span>/);
+  const bulk = { char: "150000", most: "2", items: "2", dust: "4" };
+  assert.match(await (await post("/crafting/salvage", bulk, cookie)).text(),
+    /Salvaging takes these 2 items from Suyin's\s+bag for 4 Shard Dust/);
+  assert.equal(store.requests.length, 0);
+  assert.match(await (await post("/crafting/salvage", { ...bulk, dust: "3", confirm: "1" }, cookie)).text(),
+    /The items that salvage takes changed since the page was shown/);
+  await post("/crafting/salvage", { ...bulk, confirm: "1" }, cookie);
+  await post("/crafting/salvage", { char: "150000", item: "1201", options: "1,5,2,3", confirm: "1" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["Salvage", "2,2,4"], ["SalvageOne", "1201,1,5,2,3"]]);
+  const log = await (await get("/crafting", cookie)).text();
+  assert.match(log, /Salvage all plain and Magic gear \(up to 2 bonuses\): 2 items for 4 Shard Dust/);
+  assert.match(log, /Salvage the Knife \(2 bonuses\)/);
+});
+
 test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
   const { get, signIn, store } = setup();
   // Every building at level 20: ten +1% levels each, so +50%.
@@ -1460,7 +1483,7 @@ const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
   statusPoints: 3, skillPoints: 0, playMinutes: 3192 };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
-  options: [] as [number, number][], uniqueId: "0" };
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false };
 
 test("characters_ShouldListOnlyTheAccountsCharacters_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();

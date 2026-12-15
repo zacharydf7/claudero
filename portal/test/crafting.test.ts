@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  craftedRange, fusionRecipe, loadCrafting, poolShares, pullCost, refineTry, reviewGear, shardTrade, type AffixFamily,
-  type CraftingData,
+  craftedRange, fusionRecipe, loadCrafting, poolShares, pullCost, refineTry, reviewGear, salvageAll, salvageYield,
+  shardTrade, type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -19,7 +19,7 @@ const DB = indexDatabase({ items: [
   { id: 680012, name: "Stepless Sandals", type: "Armor", buy: 400, slots: 2, weight: 1, description: [] },
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 const STACK = { itemId: 2201, amount: 1, equip: 0x200, identified: true, refine: 0, broken: false,
-  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0" };
+  cards: [0, 0, 0, 0], options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false };
 
 const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`);
 
@@ -123,4 +123,34 @@ test("pullCost_ShouldChargePerCardByTheBaseLevelSquared_WhenGivenWornGearWithCar
   assert.deepEqual(pullCost(loadCrafting(), FUSION_DB, { ...KNIFE, equip: 2 }, 10),
     { count: 2, quick: 2 * 100 * extractRate, safe: 2 * 100 * extractRate * safeFactor });
   assert.equal(pullCost(loadCrafting(), FUSION_DB, { ...KNIFE, cards: [0, 0, 0, 0] }, 10), null);
+});
+
+// The real Salvager lists: Sunglasses are tier 1 loot gear, Ironstride Boots a tier 3 Masterwork, and Jellopy isn't
+// gear.
+const SALVAGE_DB = indexDatabase({ items: [
+  { id: 2201, name: "Sunglasses", type: "Armor", buy: 400, weight: 1, description: [] },
+  { id: 67000, name: "Ironstride Boots", type: "Armor", buy: 30000, weight: 1, description: [] },
+  { id: 909, name: "Jellopy", type: "Etc", buy: 6, weight: 1, description: [] },
+], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+const CARRIED = { ...STACK, equip: 0, options: [[1, 5], [2, 3]] as [number, number][] };
+
+test("salvageYield_ShouldGiveTheTierTimesOnePlusTheBonuses_WhenGivenCarriedLootGear", () => {
+  assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, CARRIED), 3);
+  // A Masterwork gives twice that, but never in bulk.
+  assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, { ...CARRIED, itemId: 67000 }), 3 * 2 * 3);
+  assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, { ...CARRIED, itemId: 67000 }, true), 0);
+});
+
+test("salvageYield_ShouldGiveNothing_WhenGivenWornFavoriteRefinedCardedRentedOrOtherItems", () => {
+  for (const stack of [{ ...CARRIED, equip: 0x200 }, { ...CARRIED, favorite: true }, { ...CARRIED, refine: 1 },
+    { ...CARRIED, cards: [4001, 0, 0, 0] }, { ...CARRIED, rental: true }, { ...CARRIED, itemId: 909 }]) {
+    assert.equal(salvageYield(loadCrafting(), SALVAGE_DB, stack), 0);
+  }
+});
+
+test("salvageAll_ShouldTakeItemsUpToTheBonusesButNoMasterworks_WhenGivenABag", () => {
+  const plain = { ...CARRIED, options: [] };
+  const bag = [CARRIED, plain, { ...plain, itemId: 67000 }, { ...plain, equip: 0x200 }];
+  assert.deepEqual(salvageAll(loadCrafting(), SALVAGE_DB, bag, 0), { stacks: [plain], dust: 1 });
+  assert.deepEqual(salvageAll(loadCrafting(), SALVAGE_DB, bag, 2), { stacks: [CARRIED, plain], dust: 4 });
 });

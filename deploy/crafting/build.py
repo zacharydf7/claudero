@@ -2,7 +2,8 @@
 their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
 offering of zeny, the refining table, the items whose power is set, the corruptions, the items a Socket Shard takes,
 the original of each copied item, the shards the Artisan trades for dust or trades up, with the most one portal
-trade asks for, and the Card Fuser's recipes and card-pulling fee and chances. It reads:
+trade asks for, the Card Fuser's recipes and card-pulling fee and chances, and the items the Salvager takes. It
+reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier) and F_ItemTier's shop prices;
 - npc/custom/crafting.txt: the Artificer's shards and offering, the Salvager's Shard Dust and dust prices, the Shard
@@ -13,6 +14,7 @@ trade asks for, and the Card Fuser's recipes and card-pulling fee and chances. I
 - npc/custom/fusion.txt: the Card Fuser's recipes, with each weapon type and equipment slot named as the portal's item
   database names it (FAMILY_NAMES), and its card-pulling fee and chances;
 - npc/custom/sockets.txt: the items the Socket Shard gives another slot;
+- npc/custom/loot.txt: the loot's gear bases, charms and Masterworks, which the Salvager takes (F_SalvageYield);
 - the item databases (deploy/hunt/build.py's item_table): each copy's Original, as the game's originalitem() follows it.
 A catalyst's group is built in a loop in crafting.txt's OnInit, which catalyst_groups() follows: it stops with an
 error when the loop changes.
@@ -152,6 +154,15 @@ def fusion():
             'crumble': value('CrumbleChance'), 'break': value('BreakChance')}
 
 
+def salvage():
+    """The items the Salvager takes, as F_SalvageYield reads them from Loot: its gear bases and charms (ten numbers
+    a tier from .CharmFirst, .CharmSlots of them), and its Masterworks, which give twice the dust."""
+    loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
+    first, slots = (int(re.search(r'\.%s = (\d+);' % name, loot)[1]) for name in ('CharmFirst', 'CharmSlots'))
+    charms = [first + tier * 10 + slot for tier in range(len(array(loot, 'TierMinLevel'))) for slot in range(slots)]
+    return {'bases': array(loot, 'Bases') + charms, 'masterworks': array(loot, 'Masterworks')}
+
+
 def render():
     crafting = bodies('crafting.txt')
     script = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
@@ -182,6 +193,7 @@ def render():
         'tradeUp': {'line': array(exchange, 'Line'), 'cost': int(re.search(r'\.Cost = (\d+);', exchange)[1])},
         'tradeMost': int(re.search(r'F_WebTradeMost\t\{\s*return (\d+);', script)[1]),
         'fusion': fusion(),
+        'salvage': salvage(),
         'originals': originals(),
     }
     return json.dumps(data, separators=(',', ':')) + '\n'

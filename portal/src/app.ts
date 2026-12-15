@@ -6,9 +6,10 @@ import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
 import {
-  fusionRecipe, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, shardTrade, type CraftingData,
+  fusionRecipe, isCrafting, isTrade, materialIds, POOLS, pullCost, refineTry, salvageAll, salvageYield, shardTrade,
+  type CraftingData,
 } from "./crafting.ts";
-import { craftingPage, pullConfirmPage, refineConfirmPage } from "./craftingViews.ts";
+import { craftingPage, pullConfirmPage, refineConfirmPage, salvageConfirmPage } from "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { runningEvents, type EventsData } from "./events.ts";
@@ -640,6 +641,30 @@ export function createApp(options: AppOptions): Hono<Env> {
     }
     return sendCrafting(c, accountId, character.charId, "PullCards",
       `${stack.equip},${stack.itemId},${stack.uniqueId},${safe ? 1 : 0},${safe ? cost.safe : cost.quick}`);
+  });
+
+  // A salvage button: everything carried with at most some bonuses, or one item. A salvage can't be undone, so it
+  // first shows a page that asks.
+  app.post("/crafting/salvage", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [charId, most, item] = [form.char, form.most, form.item].map(wholeNumber);
+    const character = (await store.accountCharacters(accountId)).find((ch) => ch.charId === charId);
+    const inventory = character ? await store.characterItems(accountId, character.charId, "inventory") : [];
+    const all = most === null ? null : { most, ...salvageAll(crafting, database, inventory, most) };
+    const stack = inventory.find((s) => s.itemId === item && s.options.flat().join(",") === form.options
+      && salvageYield(crafting, database, s));
+    const pick = all?.stacks.length ? all : stack ? { stack, dust: salvageYield(crafting, database, stack) } : null;
+    if (!character || !pick) return showCrafting(c, charId, "That salvage isn't valid. Reload the page and try again.");
+    if ("most" in pick && (pick.stacks.length !== wholeNumber(form.items) || pick.dust !== wholeNumber(form.dust))) {
+      return showCrafting(c, charId, "The items that salvage takes changed since the page was shown. Check the new "
+        + "list and try again.");
+    }
+    if (form.confirm !== "1") return page(c, "Crafting", salvageConfirmPage(database, character, pick));
+    return "most" in pick
+      ? sendCrafting(c, accountId, character.charId, "Salvage", `${pick.most},${pick.stacks.length},${pick.dust}`)
+      : sendCrafting(c, accountId, character.charId, "SalvageOne",
+        [pick.stack.itemId, ...pick.stack.options.flat()].join(","));
   });
 
   // Takes back a waiting crafting request. While its character is online, the game applies them within seconds.

@@ -15,7 +15,7 @@ const DB = indexDatabase({ items: [
   named(2220, "Cap", true), named(2601, "Ring"),
 ], monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
 const CAP = { itemId: 2220, amount: 1, equip: 0x100, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
-  options: [] as [number, number][], uniqueId: "0" };
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false };
 const REVIEW: GearReview = { fixed: false, unique: false, tier: 1, bonuses: [], corruption: null, canSocket: false };
 const bonuses = (n: number) => Array.from({ length: n }, (_, i) => ({ option: i + 1, value: 1, best: null }));
 const ring = (review: Partial<GearReview>) =>

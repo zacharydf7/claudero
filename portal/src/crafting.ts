@@ -48,6 +48,8 @@ export interface CraftingData {
   tradeMost: number;
   /** The Card Fuser's recipes, and its fee per card (times the base level squared) and chances for pulling cards. */
   fusion: { recipes: FusionRecipe[]; extractRate: number; safeFactor: number; crumble: number; break: number };
+  /** The items the Salvager takes: the loot's gear bases and charms, and its Masterworks, which give twice the dust. */
+  salvage: { bases: number[]; masterworks: number[] };
 }
 
 /** A fusion recipe (fusion.txt): a plain item of its family with its cards in order becomes its fused item. */
@@ -83,11 +85,15 @@ export interface GearReview {
 
 const within = (id: number, [first, last]: [number, number]) => id >= first && id <= last;
 
+/** An item's tier from its shop price (F_ItemTier). */
+const itemTier = (data: CraftingData, db: Database, id: number) =>
+  1 + data.tierPrices.filter((price) => (db.item.get(id)?.buy ?? 0) >= price).length;
+
 /** A worn item's tier, bonuses, corruption and card slots, as the Artisan's menus read them (crafting.txt). */
 export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): GearReview {
   const original = data.originals.find(([copy]) => copy === stack.itemId)?.[1] ?? stack.itemId;
   const fixed = data.fixedPower.some((range) => within(original, range));
-  const tier = fixed ? null : 1 + data.tierPrices.filter((price) => (db.item.get(original)?.buy ?? 0) >= price).length;
+  const tier = fixed ? null : itemTier(data, db, original);
   const corruption = stack.options.find(([option]) => within(option, data.corruptions)) ?? null;
   const bonuses = stack.options.filter(([option]) => !within(option, data.corruptions)).map(([option, value]) => {
     const family = data.families.find((f) => f.options.includes(option));
@@ -101,9 +107,10 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
 /** Whether a web request's kind is a shard trade. */
 export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
 
-/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a fusion or a card pull. */
+/** Whether a web request's kind is one the Crafting page sends: a shard trade, a refine, a fusion, a card pull or a
+ * salvage. */
 export const isCrafting = (kind: string) => isTrade(kind) || kind === "Refine" || kind === "Fuse"
-  || kind === "PullCards";
+  || kind === "PullCards" || kind === "Salvage" || kind === "SalvageOne";
 
 /**
  * The recipe a carried item matches, as F_FuseMatch checks it: an unworn weapon or piece of armor with no bonuses or
@@ -120,6 +127,25 @@ export function fusionRecipe(data: CraftingData, db: Database, stack: ItemStack)
   return data.fusion.recipes.find((recipe) => recipe.armor === (item.type === "Armor")
     && recipe.family.some((name) => family.includes(name)) && recipe.cards.every((card, i) => stack.cards[i] === card))
     ?? null;
+}
+
+/**
+ * The Shard Dust the Salvager gives for a carried item (F_SalvageYield): its tier times 1 plus its bonuses, twice that
+ * for a Masterwork; 0 when it isn't the loot's or is worn, a favorite, refined, carded or rented. With `bulk`, 0 for
+ * a Masterwork too, since the Salvager takes those one at a time.
+ */
+export function salvageYield(data: CraftingData, db: Database, stack: ItemStack, bulk = false) {
+  const base = data.salvage.masterworks.includes(stack.itemId) ? 2 : data.salvage.bases.includes(stack.itemId) ? 1 : 0;
+  if (!base || (bulk && base === 2) || stack.equip || stack.favorite || stack.refine || stack.cards.some(Boolean)
+    || stack.rental) return 0;
+  return itemTier(data, db, stack.itemId) * base * (1 + stack.options.length);
+}
+
+/** The carried items with at most `most` bonuses that the Salvager's bulk choices take (F_SalvageAll), and their
+ * dust. */
+export function salvageAll(data: CraftingData, db: Database, inventory: ItemStack[], most: number) {
+  const stacks = inventory.filter((stack) => salvageYield(data, db, stack, true) && stack.options.length <= most);
+  return { stacks, dust: stacks.reduce((sum, stack) => sum + salvageYield(data, db, stack, true), 0) };
 }
 
 /**

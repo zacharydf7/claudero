@@ -43,6 +43,14 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(len(fusion['recipes']), 27)
         self.assertEqual([fusion[k] for k in ('extractRate', 'safeFactor', 'crumble', 'break')], [5, 4, 15, 10])
 
+    def test_render_should_read_the_salvagers_items_when_given_loot_txt(self):
+        salvage = self.DATA['salvage']
+        self.assertEqual(salvage['bases'][:2], [1201, 1204])
+        charms = salvage['bases'][salvage['bases'].index(2627) + 1:]
+        self.assertEqual(charms[:7], [64101, 64102, 64103, 64104, 64105, 64106, 64111])
+        self.assertEqual(charms[-6:], [64131, 64132, 64133, 64134, 64135, 64136])
+        self.assertEqual(salvage['masterworks'], list(range(67000, 67009)))
+
     def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):
         self.assertEqual(self.DATA['fixedPower'], [[61000, 63999], [66000, 66999], [60209, 60213]])
         self.assertEqual(self.DATA['corruptions'], [245, 256])

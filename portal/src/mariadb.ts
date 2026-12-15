@@ -125,6 +125,9 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   options: [0, 1, 2, 3, 4].filter((i) => row[`option_id${i}`])
     .map((i) => [row[`option_id${i}`], row[`option_val${i}`]] as [number, number]),
   uniqueId: row.unique_text,
+  // Only the inventory table has a favorite column.
+  favorite: Boolean(row.favorite),
+  rental: row.expire_time !== 0,
 });
 
 // Number variables' rows, as each variable's values by index, with 0 where an index is unset.

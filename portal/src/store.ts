@@ -56,7 +56,8 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards";
+  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards"
+    | "Salvage" | "SalvageOne";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -151,6 +152,10 @@ export interface ItemStack {
   options: [number, number][];
   /** Its unique ID, as text since it can pass 2^53; starting items all share 0. */
   uniqueId: string;
+  /** Marked as a favorite in the bag, which keeps the Salvager off it. */
+  favorite: boolean;
+  /** A rental, which expires. */
+  rental: boolean;
 }
 
 /** Some of an item that an account owns, and where it is. */
