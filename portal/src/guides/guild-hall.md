@@ -66,7 +66,7 @@ and where to find the rest.
 ## Also in the hall
 
 - **Expedition Table:** sends your crew of adventurers on timed missions to the regions you've reached. Materials they
-  bring back that the hall takes go straight into its Supplies.
+  bring back that the hall takes go straight into its Supplies (see the [Expeditions guide](/guide/expeditions)).
 - **Armory:** sells the ammo your account has licensed, as in every camp.
 - **Adventure Board:** lists the Ventures, what opens them and your stars, like the [Adventures](/adventures) page.
 - **Star Atlas:** shows your account's stars on every map, trades three chest keys for one of the next tier, and opens

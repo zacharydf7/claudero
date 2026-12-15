@@ -28,7 +28,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
     ["getting-started", "loot", "stars", "crafting", "album", "legacy", "mastery", "armory", "paragon", "guild-hall",
-      "ventures", "waystones", "rifts", "christmas"]);
+      "expeditions", "ventures", "waystones", "rifts", "christmas"]);
 });
 
 // The Guide page shows each summary inside its guide's link, so a link in one would nest.
