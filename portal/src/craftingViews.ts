@@ -81,8 +81,8 @@ const itemName = (db: Database, id: number) => db.item.get(id)?.name ?? `item ${
 /** "a" or "an" before `name`. */
 const article = (name: string) => (/^[aeiou]/i.test(name) ? "an" : "a");
 
-/** The material pouch: each material with how many the account has, and where on request; catalysts only once it
- * has some. */
+/** The material pouch, folded until opened: each material with how many the account has, and where on request;
+ * catalysts only once it has some. */
 function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[] | null) {
   if (!holdings) {
     return html`<div class="card"><h2>Material pouch</h2><p class="muted"><a href="/login">Sign in</a> to see how many
@@ -93,6 +93,7 @@ function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[]
   const items = materialIds(data).filter((id) => total(id) > 0 || !data.catalysts.some(([catalyst]) => catalyst === id))
     .flatMap((id) => db.item.get(id) ?? []);
   return html`<div class="card"><h2>Material pouch</h2>
+    <details><summary>Your shards, Essences, stones and catalysts</summary>
     ${materialGroups(data).map(([title, ids]) => {
       const shown = items.filter((item) => ids.includes(item.id));
       return shown.length ? html`<h3>${title}</h3><ul class="pouch">${shown.map((item) => html`<li>${itemIcon(item)}
@@ -103,7 +104,7 @@ function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[]
     <table class="data"><thead><tr><th></th><th>Material</th><th>You have</th><th>Where</th></tr></thead>
       <tbody>${items.map((item) => html`<tr><td class="pic">${itemIcon(item)}</td><td>${itemLink(item)}</td>
         <td>${total(item.id) ? count(total(item.id)) : html`<span class="muted">None</span>`}</td>
-        <td>${holdingPlaces(held(item.id))}</td></tr>`)}</tbody></table></details></div>`;
+        <td>${holdingPlaces(held(item.id))}</td></tr>`)}</tbody></table></details></details></div>`;
 }
 
 const tierText = (data: CraftingData, tier: number) => {
@@ -729,8 +730,8 @@ function refiningCard(data: CraftingData, db: Database, hallBonus: number | null
 }
 
 /**
- * The crafting hub: the account's material pouch (`holdings`), the workbench with a character's gear, its crafting
- * requests (`arsenal`), and tabs for shard trades, fusion, salvage, the bonuses the picked gear rolls and the refining
+ * The crafting hub: the workbench with a character's gear, its crafting requests (`arsenal`), the account's material
+ * pouch (`holdings`), and tabs for shard trades, fusion, salvage, the bonuses the picked gear rolls and the refining
  * odds with the account's Guild Hall refine bonus (`hallBonus`); the account's parts are null for a visitor. `view`
  * picks the workbench's item and job and the open tab. `error` says why a request was refused. With `reloadSeconds`,
  * the page reloads itself after that long, to show a request once the game has applied and saved it.
@@ -749,11 +750,11 @@ export function craftingPage(data: CraftingData, db: Database, pick: CraftingPic
     ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
-    ${materialsCard(data, db, holdings)}
     ${arsenalCard(data, db, pick, arsenal, holdings ?? [], hallBonus ?? 0, view)}
     ${character && arsenal.requests.length ? html`<div class="card" id="requests">${requestLog(
       "Crafting activity", arsenal.requests, (request) => requestText(data, db, request), character.online,
       `Waiting for ${character.name} to log in.`, "/crafting/cancel")}</div>` : ""}
+    ${materialsCard(data, db, holdings)}
     ${tabsCard(tabs, view.tab)}
     ${reloadSeconds ? html`<script>setTimeout(() => location.reload(), ${reloadSeconds * 1000});</script>` : ""}`;
 }

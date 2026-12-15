@@ -760,6 +760,13 @@ test("crafting_ShouldAskToSignInAndShowTheTables_WhenSignedOut", async () => {
   assert.doesNotMatch(body, /<th>With /);
 });
 
+test("crafting_ShouldShowTheWorkbenchBeforeAFoldedPouch_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const body = await (await get("/crafting", await signIn())).text();
+  assert.match(body, /<h2>Workbench<\/h2>[^]*<h2>Material pouch<\/h2>\s*<details><summary>Your shards/);
+});
+
 test("crafting_ShouldCountTheAccountsMaterialsAndHeldCatalystsOnly_WhenSignedIn", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
