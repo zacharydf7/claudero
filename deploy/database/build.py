@@ -1,7 +1,8 @@
 """Writes the portal's database (its Items, Monsters and Maps pages):
 - portal/src/database.json: every item and monster in the server's databases, and every map the server spawns
   monsters on, with drops, spawns and each item's description from the client, and the client's names for the random
-  options gear rolls, for every map, and each act's areas and waypoints;
+  options gear rolls, for every map, each act's areas and waypoints, and its Memory Rift's maps in the order the weekly
+  rotation opens them;
 - deploy/generated/images/: the pictures those pages show, from the game client: item icons (item/<id>.png) and
   pictures (picture/<id>.webp), monsters (monster/<id>.png), minimaps (map/<name>.webp) and class icons
   (class/<class ID>.png). Items or monsters that look
@@ -80,7 +81,16 @@ def random_options(client):
 
 def acts():
     """Each act's areas ([map, name], in the order of their bits in #A<act>Reached) and waypoint maps (in the order of
-    their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets."""
+    their bits in #A<act>Waypoints), from the $@A<act> arrays its script (npc/custom/act<act>.txt) sets, and its Memory
+    Rift's maps in the order the weekly rotation works through them ($@RiftStart, $@RiftCount and $@RiftMaps$ in
+    npc/custom/rift_maps.txt)."""
+    rift_text = (ROOT / 'npc/custom/rift_maps.txt').read_text(encoding='utf-8')
+    rift_maps = {int(i): m for i, m in re.findall(r'\$@RiftMaps\$\[(\d+)\] = "([^"]+)"', rift_text)}
+
+    def rift_array(name):
+        return [int(n) for n in re.search(r'setarray \$@%s\[1\],([\d,\s]+);' % name, rift_text)[1].split(',')]
+    rifts = {act: [rift_maps[i] for i in range(start, start + count)]
+             for act, (start, count) in enumerate(zip(rift_array('RiftStart'), rift_array('RiftCount'), strict=True), 1)}
     entries = []
     for path in sorted((ROOT / 'npc/custom').glob('act[0-9].txt')):
         act = int(path.stem[3:])
@@ -89,8 +99,14 @@ def acts():
         def strings(name):
             return re.findall(r'"([^"]*)"', re.search(r'setarray \$@A%d%s\$,(.*?);' % (act, name), text, re.S)[1])
         areas = list(zip(strings('Maps'), strings('Names'), strict=True))
-        entries.append({'act': act, 'areas': [list(area) for area in areas], 'waypoints': strings('WaypointMaps')})
+        entries.append({'act': act, 'areas': [list(area) for area in areas], 'waypoints': strings('WaypointMaps'),
+                        'rifts': rifts[act]})
     return entries
+
+
+def rift_weekly():
+    """How many of an act's rift maps open each week (.Weekly in npc/custom/rifts.txt)."""
+    return int(re.search(r'\.Weekly = (\d+);', (ROOT / 'npc/custom/rifts.txt').read_text(encoding='utf-8'))[1])
 
 
 def mob_looks(mobs):
@@ -250,7 +266,7 @@ def main():
         save(icon, 'class', class_id, written)
 
     database = {'items': entries, 'monsters': monsters, 'maps': places, 'options': random_options(client),
-                'mapNames': map_names, 'acts': acts()}
+                'mapNames': map_names, 'acts': acts(), 'riftWeekly': rift_weekly()}
     JSON_OUT.write_text(json.dumps(database, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8',
                         newline='\n')
     print('%d items, %d monsters, %d maps, %d pictures' % (len(entries), len(monsters), len(places),

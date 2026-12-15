@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { listedRespawns } from "../src/actsViews.ts";
+import { indexDatabase, type DbMap, type DbMonster } from "../src/database.ts";
+import { itemPage, mapPage, monsterPage } from "../src/databaseViews.ts";
+import { riftDate, riftState } from "../src/rifts.ts";
+
+const maps = (act: number, n: number) => Array.from({ length: n }, (_, i) => `a${act}_rift${i}`);
+// Act 1's 25 maps open ten at a time, so no map stays open two weeks running; Act 3's 15 overlap by five each week.
+const DB = indexDatabase({ items: [], monsters: [], maps: [], options: {}, mapNames: {}, riftWeekly: 10,
+  acts: [{ act: 1, areas: [], waypoints: [], rifts: maps(1, 25) },
+    { act: 3, areas: [], waypoints: [], rifts: maps(3, 15) }, { act: 5, areas: [], waypoints: [], rifts: maps(5, 7) }] });
+// Tuesday, December 15, 2026: the week from Monday the 14th opens Act 1's maps 0 to 4 and 20 to 24, and Act 3's 5 to
+// 14.
+const NOW = Date.UTC(2026, 11, 15, 12);
+
+test("riftState_ShouldSayUntilTheNextMonday_WhenGivenAMapOpenOnlyThisWeek", () => {
+  assert.deepEqual(riftState(DB, "a1_rift0", NOW), { act: 1, open: "now", until: new Date(Date.UTC(2026, 11, 21)) });
+  assert.deepEqual(riftState(DB, "a3_rift10", NOW), { act: 3, open: "now", until: new Date(Date.UTC(2026, 11, 21)) });
+});
+
+test("riftState_ShouldSayUntilItCloses_WhenGivenAMapOpenNextWeekToo", () => {
+  assert.deepEqual(riftState(DB, "a3_rift5", NOW), { act: 3, open: "now", until: new Date(Date.UTC(2026, 11, 28)) });
+});
+
+test("riftState_ShouldSayWhenItOpens_WhenGivenAClosedMap", () => {
+  assert.deepEqual(riftState(DB, "a1_rift5", NOW), { act: 1, open: "later", from: new Date(Date.UTC(2026, 11, 21)) });
+  assert.deepEqual(riftState(DB, "a1_rift15", NOW), { act: 1, open: "later", from: new Date(Date.UTC(2026, 11, 28)) });
+});
+
+test("riftState_ShouldSayAlways_WhenGivenAnActWithNoMoreMapsThanOpenEachWeek", () => {
+  assert.deepEqual(riftState(DB, "a5_rift3", NOW), { act: 5, open: "always" });
+});
+
+test("riftState_ShouldReturnNull_WhenGivenAMapNoRiftLeadsTo", () => {
+  assert.equal(riftState(DB, "a1_fild01", NOW), null);
+});
+
+test("riftDate_ShouldShowTheMonthAndDayInUtc_WhenGivenADate", () => {
+  assert.equal(riftDate(new Date(Date.UTC(2026, 11, 21))), "Dec 21");
+});
+
+// A monster on two rift maps that drops Jellopy, and the page of the first map.
+function riftDb(maps: [string, number][]) {
+  const monster: DbMonster = { id: 1063, name: "Lunatic", level: 3, hp: 1, sp: 0, exp: 1, jobExp: 1, attack: [1, 2],
+    defense: 0, magicDefense: 0, stats: [1, 1, 1, 1, 1, 1], range: 1, element: "Neutral", elementLevel: 1,
+    race: "Brute", size: "Small", kind: "normal", speed: 200, drops: [[909, 50]], maps };
+  const place: DbMap = { map: maps[0][0], name: "Memory Rift: Payon Forest", act: 1, power: 100, monsters: [[1063, 4]] };
+  const db = indexDatabase({ ...DB, monsters: [monster], maps: [place],
+    items: [{ id: 909, name: "Jellopy", type: "Etc", weight: 1, description: [], drops: [[1063, 50]] }] });
+  return { db, monster, place };
+}
+
+test("riftPills_ShouldSayWhenTheRiftOpens_WhenGivenAMonsterOnlyInClosedRifts", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  const { db, monster, place } = riftDb([["a1_rift5", 4], ["a1_rift15", 4]]);
+  assert.match(String(itemPage(db, db.item.get(909)!, false, null)),
+    /Lunatic<\/a> <span class="pill muted">Rift opens Dec 21<\/span>/);
+  assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill muted">Opens Dec 21<\/span>/);
+  assert.match(String(mapPage(db, place)),
+    /Act 1's Memory Rift next opens onto it on <time datetime="2026-12-21T00:00:00.000Z">[^<]*<\/time>\./);
+});
+
+test("riftPills_ShouldSayOpenAndUntilWhen_WhenGivenAMonsterInAnOpenRift", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  const { db, monster, place } = riftDb([["a1_rift0", 4], ["a1_rift5", 4]]);
+  assert.match(String(itemPage(db, db.item.get(909)!, false, null)),
+    /Lunatic<\/a> <span class="pill up">In an open rift<\/span>/);
+  assert.match(String(monsterPage(db, monster)), /4 at a time <span class="pill up">Open this week<\/span>/);
+  assert.match(String(mapPage(db, place)),
+    /Act 1's Memory Rift opens onto it until <time datetime="2026-12-21T00:00:00.000Z">[^<]*<\/time>\./);
+});
+
+test("listedRespawns_ShouldLeaveOutClosedRifts_WhenGivenAnActsSlowSpawns", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  const spawn = (map: string) => ({ map, place: map, mob: 1002, amount: 1, minutes: [30, 50] as [number, number] });
+  assert.deepEqual(listedRespawns([spawn("a1_fild01"), spawn("a1_rift0"), spawn("a1_rift5")], DB).map((s) => s.map),
+    ["a1_fild01", "a1_rift0"]);
+});

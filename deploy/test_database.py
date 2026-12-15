@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import json
 import struct
 import sys
 import unittest
@@ -105,6 +106,15 @@ class ReadItemInfoTests(unittest.TestCase):
 
         self.assertEqual(info, {501: ('Red Potion', 'red', ['Say "hi"', 'Weight: 7']),
                                 502: ('Orange Potion', None, ['New'])})
+
+
+class RiftTests(unittest.TestCase):
+    def test_written_rifts_should_match_the_scripts_when_called(self):
+        # Rebuilding database.json needs the game client, so a changed rift_maps.txt can leave it behind.
+        written = json.loads(build.JSON_OUT.read_text(encoding='utf-8'))
+        self.assertEqual([act['rifts'] for act in written['acts']], [act['rifts'] for act in build.acts()],
+                         'rerun python deploy/database/build.py')
+        self.assertEqual(written['riftWeekly'], build.rift_weekly())
 
 
 if __name__ == '__main__':

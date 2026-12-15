@@ -67,12 +67,13 @@ export type DbMap = {
   minimap?: string;
 };
 
-/** An act's areas, [map, name] in the order of their bits in #A<act>Reached, and its waypoints' maps in the order of
- * their bits in #A<act>Waypoints. */
+/** An act's areas, [map, name] in the order of their bits in #A<act>Reached, its waypoints' maps in the order of
+ * their bits in #A<act>Waypoints, and its Memory Rift's maps in the order the weekly rotation opens them. */
 export type DbAct = {
   act: number;
   areas: [string, string][];
   waypoints: string[];
+  rifts: string[];
 };
 
 /** deploy/database/build.py writes it to database.json. */
@@ -85,6 +86,8 @@ export type Database = {
   /** The name the client shows for each map, by map. */
   mapNames: Record<string, string>;
   acts: DbAct[];
+  /** How many of an act's rift maps open each week. */
+  riftWeekly: number;
   item: Map<number, DbItem>;
   monster: Map<number, DbMonster>;
   place: Map<string, DbMap>;

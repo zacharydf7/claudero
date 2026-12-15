@@ -6,7 +6,7 @@ import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
 import type { ActsData } from "./acts.ts";
-import { actsPage } from "./actsViews.ts";
+import { actsPage, listedRespawns } from "./actsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database } from "./database.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
@@ -181,7 +181,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const found = kind === "items" ? { items: searchByName(database.items, search) }
       : kind === "monsters" ? { monsters: searchByName(database.monsters, search) }
       : { maps: searchByName(database.maps, search) };
-    return page(c, "Database", databasePage(kind, search, found));
+    return page(c, "Database", databasePage(database, kind, search, found));
   });
 
   // Signed in, an item's page also says where the account keeps any of it.
@@ -325,7 +325,8 @@ export function createApp(options: AppOptions): Hono<Env> {
       ?? acts.acts.find((a) => a.act === inAct)?.act ?? 1;
     const counters = acts.acts.find((a) => a.act === act)!.quests.flatMap((quest) => quest.counters.map((n) => n.var));
     const allActs = c.req.query("respawns") === "all";
-    const spawnMaps = acts.acts.filter((a) => allActs || a.act === act).flatMap((a) => a.respawns.map((r) => r.map));
+    const spawnMaps = acts.acts.filter((a) => allActs || a.act === act)
+      .flatMap((a) => listedRespawns(a.respawns, database).map((r) => r.map));
     const [log, numbers, carried, stored, progress, respawns] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [],
       character ? store.characterNumbers(accountId, character.charId, counters) : new Map<string, number>(),

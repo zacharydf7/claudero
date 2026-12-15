@@ -6,7 +6,7 @@
   marker waits for the quest), the items a fetch quest takes (its "?" marker's F_Have checks) and the counters other
   quests keep in character variables (the marker's other checks, such as A1Crates == 15);
 - the spawn lines npc/scripts_custom.conf loads: each act map's slow spawns, whose respawn times the map server keeps
-  in respawn_timer (src/map/mob.cpp, #116). The Memory Rifts' maps are left out.
+  in respawn_timer (src/map/mob.cpp, #116), its Memory Rift's maps included (the portal shows those while open).
 Each act's bounty (Wanted: Elites) and wave event are one script for every act, so SHARED names them. The bounty is
 daily, and BOUNTY holds its counter, which its marker builds at run time.
 
@@ -130,7 +130,7 @@ def respawns(act, names):
     for path in bestiary.loaded_files('npc/scripts_custom.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             m = bestiary.SPAWN.match(line)
-            if not m or not m[1].startswith(f'a{act}_') or '_rift' in m[1] or int(m[4] or 0) < RESPAWN_LISTED:
+            if not m or not m[1].startswith(f'a{act}_') or int(m[4] or 0) < RESPAWN_LISTED:
                 continue
             low, high = int(m[4]) // 60000, (int(m[4]) + int(m[5] or 0)) // 60000
             entry = found.setdefault((m[1], int(m[2])), {'map': m[1], 'place': names.get(m[1], m[1]),

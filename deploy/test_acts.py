@@ -48,7 +48,8 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual(found[('a1_fild04', 31114)], {'map': 'a1_fild04', 'place': 'Haunted Wood', 'mob': 31114,
                                                        'amount': 1, 'minutes': [240, 270]})
         self.assertEqual(found[('a1_fild04', 31110)]['amount'], 2)
-        self.assertFalse([key for key in found if '_rift' in key[0] or not key[0].startswith('a1_')])
+        self.assertEqual(found[('a1_rift119', 1120)]['minutes'], [113, 170])
+        self.assertFalse([key for key in found if not key[0].startswith('a1_')])
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(acts.JSON_OUT.read_text(encoding='utf-8'), acts.render(),

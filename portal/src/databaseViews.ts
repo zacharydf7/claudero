@@ -1,7 +1,8 @@
 import { html } from "hono/html";
 import type { Database, DbItem, DbMap, DbMonster } from "./database.ts";
 import type { ItemHolding } from "./store.ts";
-import { count, huntPlace } from "./views.ts";
+import { riftDate, riftState, type RiftState } from "./rifts.ts";
+import { count, huntPlace, time } from "./views.ts";
 
 /** How many matches a search shows. */
 export const DATABASE_RESULTS = 50;
@@ -62,6 +63,26 @@ export const itemLink = (item: DbItem) => html`<a href="/database/items/${item.i
 export const monsterLink = (monster: DbMonster) => html`<a href="/database/monsters/${monster.id}">${monster.name}</a>`;
 const mapLink = (place: DbMap) => html`<a href="/database/maps/${place.map}">${huntPlace(place)}</a>`;
 
+// A Memory Rift map's pill: whether its act's rift opens onto it this week, or from when.
+function riftPill(db: Database, map: string) {
+  const state = riftState(db, map);
+  if (!state) return "";
+  return state.open === "later" ? html` <span class="pill muted">Opens ${riftDate(state.from)}</span>`
+    : html` <span class="pill up">${state.open === "always" ? "Always open" : "Open this week"}</span>`;
+}
+
+// A monster's pill on an item's "Dropped by": whether it's in a rift open this week, or, when it lives only in rifts
+// that are all closed, when the first of them opens.
+function monsterRiftPill(db: Database, monster: DbMonster) {
+  const states = monster.maps.map(([map]) => riftState(db, map));
+  const rifts = states.filter((state): state is RiftState => state !== null);
+  if (rifts.some((state) => state.open !== "later")) return html` <span class="pill up">In an open rift</span>`;
+  if (!rifts.length || rifts.length < states.length) return "";
+  const opens = Math.min(...rifts.filter((state): state is RiftState & { open: "later" } => state.open === "later")
+    .map((state) => state.from.getTime()));
+  return html` <span class="pill muted">Rift opens ${riftDate(new Date(opens))}</span>`;
+}
+
 /**
  * One line of a client description: each ^RRGGBB code colors the text after it, and ^000000 goes back to the page's
  * own color. A line that is only a white underscore is the client's way of leaving a blank line.
@@ -84,8 +105,8 @@ export function facts(rows: [string, unknown][]) {
 }
 
 /** The search page: a box, the kinds to search and what matched. */
-export function databasePage(kind: DatabaseKind, search: string, found: { items?: DbItem[]; monsters?: DbMonster[];
-  maps?: DbMap[] }) {
+export function databasePage(db: Database, kind: DatabaseKind, search: string, found: { items?: DbItem[];
+  monsters?: DbMonster[]; maps?: DbMap[] }) {
   const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
   return html`<div class="card">
@@ -122,7 +143,8 @@ export function databasePage(kind: DatabaseKind, search: string, found: { items?
   ${found.maps?.length ? html`<div class="card"><table class="data">
       <thead><tr><th>Map</th><th>Act</th><th>Power</th><th>Monsters</th></tr></thead>
       <tbody>${found.maps.slice(0, DATABASE_RESULTS).map((place) => html`<tr>
-        <td><a href="/database/maps/${place.map}">${place.name}</a></td><td>${place.act ?? ""}</td>
+        <td><a href="/database/maps/${place.map}">${place.name}</a>${riftPill(db, place.map)}</td>
+        <td>${place.act ?? ""}</td>
         <td>${place.power ?? ""}</td><td>${place.monsters.some(([, n]) => n)
           ? count(place.monsters.reduce((sum, [, n]) => sum + n, 0)) : "Instance"}</td></tr>`)}
       </tbody></table></div>` : ""}`;
@@ -179,7 +201,7 @@ export function itemPage(db: Database, item: DbItem, hunted: boolean, holdings: 
         <thead><tr><th></th><th>Monster</th><th>Level</th><th>Chance</th></tr></thead>
         <tbody>${droppers.map(({ monster, chance, quest }) => html`<tr>
           <td class="pic">${monsterPicture(monster, "small")}</td>
-          <td>${monsterLink(monster)}</td><td>${monster.level}</td><td>${chance}%${quest
+          <td>${monsterLink(monster)}${monsterRiftPill(db, monster)}</td><td>${monster.level}</td><td>${chance}%${quest
             ? html` <span class="muted">only while on the quest <em>${quest}</em></span>` : ""}</td></tr>`)}
         </tbody></table>`
       : html`<p class="muted">No monster on the server's maps has it on its drop list.</p>`}
@@ -222,9 +244,19 @@ export function monsterPage(db: Database, monster: DbMonster) {
   <div class="card">
     <h2>Spawns</h2>
     ${places.length ? html`<ul class="files">${places.map(({ place, n }) => html`<li>${mapLink(place)}${
-        n ? `: ${n} at a time` : ", spawned by the instance"}</li>`)}</ul>`
+        n ? `: ${n} at a time` : ", spawned by the instance"}${riftPill(db, place.map)}</li>`)}</ul>`
       : html`<p class="muted">It doesn't spawn on the server's maps.</p>`}
   </div>`;
+}
+
+// Which act's Memory Rift opens onto a map, and when.
+function riftLine(db: Database, map: string) {
+  const state = riftState(db, map);
+  if (!state) return "";
+  const when = state.open === "always" ? "always opens onto it"
+    : state.open === "now" ? html`opens onto it until ${time(state.until)}`
+    : html`next opens onto it on ${time(state.from)}`;
+  return html`<p>Act ${state.act}'s Memory Rift ${when}.</p>`;
 }
 
 export function mapPage(db: Database, place: DbMap) {
@@ -239,6 +271,7 @@ export function mapPage(db: Database, place: DbMap) {
         <h1>${place.name}</h1>
         <p class="muted">${[place.act === null ? "" : `Act ${place.act}`,
           place.power === null ? "" : `recommended power ${place.power}`, place.map].filter(Boolean).join(" · ")}</p>
+        ${riftLine(db, place.map)}
       </div>
     </div>
   </div>

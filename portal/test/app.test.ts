@@ -51,7 +51,8 @@ const DATABASE = indexDatabase({
   options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%" },
   mapNames: { a1_camp: "Hunter's Rest" },
   acts: [{ act: 1, areas: [["a1_camp", "Hunter's Rest"], ["a1_fild01", "Greenwood Road"], ["a1_den", "Rotwood Den"]],
-    waypoints: ["a1_camp", "a1_den"] }],
+    waypoints: ["a1_camp", "a1_den"], rifts: ["a1_rift3"] }],
+  riftWeekly: 10,
 });
 
 const QUEST: ActQuest = { id: 90001, title: "The Road Out", kind: "main", daily: false, giver: "Camp Elder",
@@ -580,7 +581,8 @@ test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async (
   const card = await (await get("/database/items/4001")).text();
   assert.match(card, /MaxHP <span style="color: #0000ff">\+100<\/span>/);
   assert.match(card, /<br>/);
-  assert.match(card, /<a href="\/database\/monsters\/1002">Poring<\/a><\/td><td>1<\/td><td>0.1%<\/td>/);
+  assert.match(card,
+    /monsters\/1002">Poring<\/a> <span class="pill up">In an open rift<\/span><\/td><td>1<\/td><td>0.1%<\/td>/);
   assert.match(card, /<a href="\/hunt\?q=Poring%20Card">/);
   const knife = await (await get("/database/items/1201")).text();
   assert.match(knife, /<h1>Knife \[3\]<\/h1>/);
@@ -627,7 +629,7 @@ test("databaseMonster_ShouldListDropsAndMaps_WhenGivenAnId", async () => {
   assert.match(body, /<img class="db-large" src="\/img\/monster\/1002.png"/);
   assert.match(body, /<a href="\/database\/items\/909">Jellopy<\/a><\/td><td>100%<\/td>/);
   assert.match(body, /<a href="\/database\/maps\/a1_rift3">Memory Rift: El Mes Plateau \(Act 1, power 150\)<\/a>/);
-  assert.match(body, /<\/a>: 70 at a time<\/li>/);
+  assert.match(body, /<\/a>: 70 at a time <span class="pill up">Always open<\/span><\/li>/);
 });
 
 test("databaseMap_ShouldListItsMonsters_WhenGivenAMapName", async () => {
@@ -635,13 +637,15 @@ test("databaseMap_ShouldListItsMonsters_WhenGivenAMapName", async () => {
   const body = await (await get("/database/maps/a1_rift3")).text();
   assert.match(body, /<img class="db-minimap" src="\/img\/map\/prt_fild08.webp"/);
   assert.match(body, /monsters\/1002">Poring<\/a><\/td><td>1<\/td><td>Water 1<\/td>\s*<td>70<\/td>/);
+  assert.match(body, /<p>Act 1's Memory Rift always opens onto it\.<\/p>/);
 });
 
 test("database_ShouldCountMonstersOrSayInstance_WhenGivenMapsKind", async () => {
   const { get } = setup();
   const body = await (await get("/database?kind=maps&q=a")).text();
-  assert.match(body, /Plateau<\/a><\/td><td>1<\/td>\s*<td>150<\/td><td>70<\/td>/);
-  assert.match(body, /Feast<\/a><\/td><td>1<\/td>\s*<td><\/td><td>Instance<\/td>/);
+  assert.match(body,
+    /Plateau<\/a> <span class="pill up">Always open<\/span><\/td>\s*<td>1<\/td>\s*<td>150<\/td><td>70<\/td>/);
+  assert.match(body, /Feast<\/a><\/td>\s*<td>1<\/td>\s*<td><\/td><td>Instance<\/td>/);
 });
 
 test("database_ShouldReturnNotFound_WhenGivenAnUnknownIdOrMap", async () => {

@@ -4,6 +4,7 @@ import type { Database } from "./database.ts";
 import { itemLink, monsterLink } from "./databaseViews.ts";
 import { bitCount } from "./journal.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
+import { riftState } from "./rifts.ts";
 import type { AccountCharacter, ActProgress, CharacterQuest, ItemStack, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
 
@@ -104,6 +105,10 @@ function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[
     <td class="muted">${waitText(shortest, longest)}</td><td>${status}</td></tr>`;
 }
 
+/** The slow spawns the Respawns card lists: those on the act's own maps, and on its Memory Rift's while open. */
+export const listedRespawns = (respawns: ActRespawn[], database: Database) =>
+  respawns.filter((spawn) => riftState(database, spawn.map)?.open !== "later");
+
 /** The slow spawns of the act, or of every act, with when each dead one is back. */
 function respawnCard(data: ActsData, view: ActsView, database: Database) {
   const charId = view.character?.charId;
@@ -114,9 +119,10 @@ function respawnCard(data: ActsData, view: ActsView, database: Database) {
       : `Act ${view.act}`}</a>`)}</nav>
     <table class="data"><thead><tr>${view.allActs ? html`<th>Act</th>` : ""}<th>Monster</th><th>Where</th>
       <th>Comes back in</th><th>Now</th></tr></thead><tbody>
-      ${acts.flatMap((a) => a.respawns.map((spawn) => respawnRow(view.allActs ? a.act : null, spawn, view.respawns,
-        database)))}</tbody></table>
-    <p class="muted">Monsters that take 5 minutes or more to come back. A server restart brings them all back.</p>
+      ${acts.flatMap((a) => listedRespawns(a.respawns, database).map((spawn) => respawnRow(view.allActs ? a.act : null,
+        spawn, view.respawns, database)))}</tbody></table>
+    <p class="muted">Monsters that take 5 minutes or more to come back, including those on the Memory Rift maps open
+      this week. A server restart brings them all back.</p>
     <script>${raw(RESPAWN_SCRIPT)}</script></section>`;
 }
 
