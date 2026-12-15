@@ -25,7 +25,7 @@ characters.
   [Card album guide](/guide/album)).
 - **Venture stars:** 300 for each, once per account (see the [Ventures guide](/guide/ventures)).
 - **Paragon levels:** 1,000 for each (see the [Paragon guide](/guide/paragon)).
-- **Marksman ranks:** 500 for each new rank at the Armory.
+- **Marksman ranks:** 500 for each new rank at the Armory (see the [Armory guide](/guide/armory)).
 - **Expeditions:** 25 for each one that succeeds, and 500 each time an adventurer in your crew advances to a new
   class.
 

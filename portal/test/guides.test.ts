@@ -6,6 +6,7 @@ import { LEGACY_LAST, legacyNeed, loadBonuses } from "../src/bonuses.ts";
 import { loadDatabase } from "../src/database.ts";
 import { loadGuides, parseGuide, renderMarkdown } from "../src/guides.ts";
 import { loadHall, MAX_LEVEL, STOREHOUSE } from "../src/hall.ts";
+import { loadItemUses } from "../src/items.ts";
 import { loadJournal } from "../src/journal.ts";
 import { loadParagon, nodeText } from "../src/paragon.ts";
 
@@ -26,7 +27,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "loot", "stars", "crafting", "album", "legacy", "mastery", "paragon", "guild-hall",
+    ["getting-started", "loot", "stars", "crafting", "album", "legacy", "mastery", "armory", "paragon", "guild-hall",
       "ventures", "waystones", "rifts", "christmas"]);
 });
 
@@ -147,6 +148,47 @@ test("masteryGuide_ShouldListEveryClassAsTheGameDoes_WhenGivenItsMasteryData", (
     assert.ok(text.includes(`**${names[line]}:** ${bonus} at each of ranks 1 and 2. Rank 3: ${perks[line]}.`),
       names[line]);
   }
+});
+
+test("armoryGuide_ShouldMatchTheGamesArmory_WhenGivenItsRanksAndStock", () => {
+  const { need, titles } = loadBonuses().marksman;
+  const db = loadDatabase();
+  const { uses, sources } = loadItemUses();
+  const text = readFileSync(new URL("../src/guides/armory.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+  const donation = (id: number) => uses[id].find((row) => row.how === "Armory" && row.name?.endsWith(" Marksman XP"))
+    ?.name?.split(" ")[0];
+  assert.ok(text.includes(`act materials for ${donation(60038)} Marksman XP each, Awakening Shards for `
+    + `${donation(60001)} and Growth Shards for ${donation(60002)},`));
+  const list = (values: string[]) => values.length > 1 ? `${values.slice(0, -1).join(", ")} and ${values.at(-1)}`
+    : values[0];
+  titles.forEach((title, i) => assert.ok(text.includes(i ? `**${title}:** rank ${i + 1}, at ${need[i]
+    .toLocaleString("en-US")}` : `**${title}:** rank 1,`), title));
+  // The ammo the Armory sells, by what licenses it: "rank N" alone or "rank N after the X trial".
+  const ammo = new Map<string, string[]>();
+  for (const [id, rows] of Object.entries(sources)) {
+    const item = db.item.get(Number(id));
+    const note = rows.find((row) => row.how === "Armory")?.note?.replace("from Marksman ", "");
+    if (note && item?.type === "Ammo") ammo.set(note, [...ammo.get(note) ?? [], item.name]);
+  }
+  for (const [license, names] of ammo) {
+    const trial = / after the (.+) trial$/.exec(license)?.[1];
+    if (!trial) {
+      assert.ok(text.includes(`**R${license.slice(1)}:** ${list(names)}.`), license);
+      continue;
+    }
+    const line = text.split(`**${trial}** (${license.replace(/ after.*/, "")}, `)[1]?.split(" - ")[0] ?? "";
+    assert.ok(line.includes(`Licenses ${list(names)}.`), trial);
+    let brings = false;
+    for (const [id, rows] of Object.entries(uses)) {
+      const handIn = rows.find((row) => row.how === "Armory" && row.name === `the ${trial} trial`);
+      if (handIn) assert.ok(line.includes(`bring ${handIn.amount} ${db.item.get(Number(id))?.name}s.`), trial);
+      brings ||= !!handIn;
+    }
+    assert.equal(line.includes(" bring "), brings, trial);
+  }
+  // 3 ranks' ammo that needs no trial and 17 trials. This also fails if the Armory rows go missing, or if a trial
+  // leaves the game but stays in the guide.
+  assert.equal(ammo.size, 20);
 });
 
 test("paragonGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {
