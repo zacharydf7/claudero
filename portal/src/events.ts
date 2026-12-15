@@ -1,0 +1,61 @@
+import { readFileSync } from "node:fs";
+import type { ActQuest, ActRespawn } from "./acts.ts";
+
+/** A calendar event as deploy/acts/build.py reads it from the event's script. */
+export interface EventData {
+  key: string;
+  quests: ActQuest[];
+  respawns: ActRespawn[];
+  /** Its card album set's cards (npc/custom/album.txt). */
+  album: { regular: number[]; boss: number[] };
+}
+
+export interface EventsData {
+  events: EventData[];
+  /** The card album's card ranges, [first, last] each, in the order its bits number them (F_CardBit). */
+  cardRanges: [number, number][];
+}
+
+export function loadEvents(): EventsData {
+  return JSON.parse(readFileSync(new URL("./events.json", import.meta.url), "utf8"));
+}
+
+/** What the Events page says about each event: its name, the month it runs (0 for January), its levels and where. */
+export const CALENDAR: Record<string, { name: string; month: number; levels: [number, number]; where: string }> = {
+  christmas: { name: "Christmas", month: 11, levels: [40, 50],
+    where: "Lutie; the Sleigh Driver in every camp rides there all December" },
+};
+
+/**
+ * Whether an event that runs all of `month` is running at `now` (Unix seconds, in UTC like the game), with its last
+ * day, or else the day it starts.
+ */
+export type EventState = { running: true; last: Date } | { running: false; from: Date };
+
+export function eventState(month: number, now: number): EventState {
+  const date = new Date(now * 1000);
+  const year = date.getUTCFullYear();
+  if (date.getUTCMonth() === month) return { running: true, last: new Date(Date.UTC(year, month + 1, 0)) };
+  return { running: false, from: new Date(Date.UTC(date.getUTCMonth() < month ? year : year + 1, month, 1)) };
+}
+
+/** The events running at `now`, with the last day of each. */
+export function runningEvents(data: EventsData, now: number) {
+  return data.events.flatMap((event) => {
+    const state = eventState(CALENDAR[event.key].month, now);
+    return state.running ? [{ name: CALENDAR[event.key].name, last: state.last }] : [];
+  });
+}
+
+/** Whether the account's card album (the words of #AlbC, by index) holds `card`. */
+export function albumHas(words: number[], ranges: [number, number][], card: number) {
+  let bit = 0;
+  for (const [first, last] of ranges) {
+    if (card >= first && card <= last) {
+      bit += card - first;
+      return ((words[Math.floor(bit / 31)] ?? 0) & (1 << (bit % 31))) !== 0;
+    }
+    bit += last - first + 1;
+  }
+  return false;
+}

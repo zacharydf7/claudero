@@ -50,6 +50,10 @@ export function loadActs(): ActsData {
   return JSON.parse(readFileSync(new URL("./acts.json", import.meta.url), "utf8"));
 }
 
+/** How many of an item a character has as the game's quest givers count it (F_Have): in its bag and Kafra storage. */
+export const heldAmount = (carried: ItemStack[], stored: ItemStack[], itemId: number) => [...carried, ...stored]
+  .filter((stack) => stack.itemId === itemId).reduce((sum, stack) => sum + stack.amount, 0);
+
 /** Where a character stands on a quest, with what it still needs while the quest is under way. */
 export type QuestStatus =
   | { state: "new" }
@@ -66,10 +70,9 @@ export function questStatus(quest: ActQuest, log: CharacterQuest | undefined, ca
   stored: ItemStack[], numbers: Map<string, number>): QuestStatus {
   if (!log) return { state: "new" };
   if (log.state === 2) return { state: "done" };
-  const have = (itemId: number) => [...carried, ...stored].filter((stack) => stack.itemId === itemId)
-    .reduce((sum, stack) => sum + stack.amount, 0);
   return { state: "active", kills: quest.targets.map((target, i) => ({ target, done: Math.min(log.counts[i] ?? 0,
-    target.count) })), items: quest.items.map(([itemId, need]) => ({ itemId, have: have(itemId), need })),
+    target.count) })),
+    items: quest.items.map(([itemId, need]) => ({ itemId, have: heldAmount(carried, stored, itemId), need })),
     counted: quest.counters.map(({ var: name, count, label, bits }) => {
       const value = numbers.get(name) ?? 0;
       return { label, count, done: Math.min(bits ? bitCount(value) : value, count) };

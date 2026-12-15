@@ -234,6 +234,8 @@ export interface Store {
   characterQuests(accountId: number, charId: number): Promise<CharacterQuest[]>;
   /** The character's own number variables among `keys` that are set, if the character is the account's. */
   characterNumbers(accountId: number, charId: number, keys: string[]): Promise<Map<string, number>>;
+  /** The account's number variables among `keys` that are set, each as its values by index (0 where unset). */
+  accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>>;
   /** Where the account has an item: storage, then the Storehouse tabs, then its characters in select-screen order. */
   itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]>;
   /** The dead monsters from slow spawns on `maps`, the soonest back first. */

@@ -1,0 +1,124 @@
+import { html, raw } from "hono/html";
+import { heldAmount } from "./acts.ts";
+import { ACTS_STYLE, questList, RESPAWN_SCRIPT, respawnRow, type QuestView } from "./actsViews.ts";
+import type { Database } from "./database.ts";
+import { itemLink, monsterLink } from "./databaseViews.ts";
+import { albumHas, CALENDAR, eventState, type EventData, type EventsData } from "./events.ts";
+import { JOURNAL_STYLE } from "./journalViews.ts";
+import { riftDate } from "./rifts.ts";
+import type { AccountCharacter, RespawnTimer } from "./store.ts";
+import { count } from "./views.ts";
+
+// The Christmas items and bosses Santa Claus counts (npc/custom/christmas.txt): candy canes pay for his shop, five
+// Krampus Horns buy Krampus's Bell, and the two bosses each earn a Guild Hall trophy (hall.txt).
+const CANDY_CANE = 60016;
+const KRAMPUS_HORN = 60021;
+const HORNS_FOR_BELL = 5;
+const XMAS_TROPHIES = [31064, 31065];
+
+const EVENTS_STYLE = `
+  .album { columns: 2; margin: .2rem 0 .4rem; }
+  @media (max-width: 640px) { .album { columns: 1; } }
+`;
+
+/** What the Events page shows: the character whose progress it shows, its data and the account's. */
+export interface EventsView extends QuestView {
+  characters: AccountCharacter[];
+  /** The account's kills of each monster (its bestiary). */
+  kills: Map<number, number>;
+  /** The account's variables the events keep (#XmasPresent, the album's #AlbC), by name. */
+  accountNumbers: Map<string, number[]>;
+  /** The dead monsters from the events' slow spawns, the soonest back first. */
+  respawns: RespawnTimer[];
+}
+
+const eventsHref = (charId: number) => `/events?char=${charId}`;
+
+/** A Unix time's date in the game's calendar (UTC), as a number like 20261215, as gettime(DT_YYYYMMDD) gives it. */
+const gameDay = (now: number) => Number(new Date(now * 1000).toISOString().slice(0, 10).replaceAll("-", ""));
+
+const have = (view: EventsView, itemId: number) => heldAmount(view.carried, view.stored, itemId);
+
+/** The Christmas album set, card by card, with the ones the account's album holds marked. */
+function albumLine(event: EventData, data: EventsData, view: EventsView, database: Database) {
+  const words = view.accountNumbers.get("#AlbC") ?? [];
+  const held = (card: number) => albumHas(words, data.cardRanges, card);
+  const cards = [...event.album.regular, ...event.album.boss];
+  const regular = event.album.regular.filter(held).length;
+  const boss = event.album.boss.filter(held).length;
+  return html`<li><strong>Christmas album set:</strong> ${regular} of ${event.album.regular.length} cards, ${boss} of
+    ${event.album.boss.length} boss cards.
+    <ul class="album">${cards.map((card) => {
+      const item = database.item.get(card);
+      return html`<li${held(card) ? raw(' class="up"') : ""}>${item ? itemLink(item) : `Card ${card}`}${held(card)
+        ? " (in your album)" : ""}</li>`;
+    })}</ul></li>`;
+}
+
+function trophyLine(view: EventsView, database: Database) {
+  return html`<li><strong>Guild Hall trophies:</strong> ${XMAS_TROPHIES.map((mob, i) => {
+    const monster = database.monster.get(mob);
+    return html`${i ? ", " : ""}${monster ? monsterLink(monster) : `Monster ${mob}`}
+      <span class="${view.kills.get(mob) ? "up" : "muted"}">${view.kills.get(mob) ? "earned" : "not yet"}</span>`;
+  })}.</li>`;
+}
+
+/**
+ * Christmas: Santa's quests for the character, and what the account has of the event, while it runs; else what lasts.
+ */
+function christmas(event: EventData, data: EventsData, view: EventsView, database: Database, running: boolean,
+  now: number) {
+  const name = view.character?.name;
+  const taken = view.accountNumbers.get("#XmasPresent")?.[0] === gameDay(now);
+  const item = (itemId: number) => {
+    const found = database.item.get(itemId);
+    return found ? itemLink(found) : `item ${itemId}`;
+  };
+  const horns = have(view, KRAMPUS_HORN);
+  const account = running ? html`
+    <li><strong>Today's present:</strong> ${taken ? html`<span class="up">taken</span>. Santa has another tomorrow.`
+      : "waiting for you at Santa's."}</li>
+    ${name ? html`<li><strong>${item(CANDY_CANE)}:</strong> ${count(have(view, CANDY_CANE))} on ${name} and in Kafra
+      storage.</li>
+    <li><strong>${item(KRAMPUS_HORN)}:</strong> ${count(horns)} of ${HORNS_FOR_BELL} on ${name} and in Kafra storage,
+      ${horns >= HORNS_FOR_BELL ? "enough for Krampus's Bell from Santa"
+        : "to trade with Santa for Krampus's Bell"}.</li>`
+      : ""}` : "";
+  return html`
+    ${running ? html`<section class="card"><h2>Santa's quests</h2>${questList(event.quests, view, database)}</section>`
+      : ""}
+    <section class="card"><h2>Your account</h2>
+      <ul class="progress">${account}${albumLine(event, data, view, database)}${trophyLine(view, database)}</ul>
+      <p class="muted">${running ? "The present, the album and the trophies count for the whole account. "
+        : "Santa's quests and the daily present come back with the event; the album and the trophies stay. "}Everything
+        here is as the game last saved it.</p>
+    </section>
+    ${running ? html`<section class="card"><h2>Respawns</h2>
+      <table class="data"><thead><tr><th>Monster</th><th>Where</th><th>Comes back in</th><th>Now</th></tr></thead>
+        <tbody>
+        ${event.respawns.map((spawn) => respawnRow(null, spawn, view.respawns, database))}</tbody></table>
+      <p class="muted">The event's monsters that take 5 minutes or more to come back. A server restart brings them all
+        back.</p>
+      <script>${raw(RESPAWN_SCRIPT)}</script></section>` : ""}`;
+}
+
+/** Each calendar event: whether it's running and till when, or when it starts, and the chosen character's progress. */
+export function eventsPage(data: EventsData, database: Database, view: EventsView, now: number) {
+  const charId = view.character?.charId;
+  return html`<style>${raw(JOURNAL_STYLE)}${raw(ACTS_STYLE)}${raw(EVENTS_STYLE)}</style>
+    ${data.events.map((event) => {
+      const about = CALENDAR[event.key];
+      const state = eventState(about.month, now);
+      return html`<section class="card">
+        <h2>${about.name} ${state.running
+          ? html`<span class="pill up">On until ${riftDate(state.last)}</span>`
+          : html`<span class="pill muted">Starts ${riftDate(state.from)}</span>`}</h2>
+        <p>Levels ${about.levels[0]}–${about.levels[1]}, in ${about.where}.</p>
+        ${!state.running ? "" : view.characters.length ? html`<nav class="journal-filters" aria-label="Character">${
+          view.characters.map((ch) => html`<a href="${eventsHref(ch.charId)}"${ch.charId === charId
+            ? raw(' class="here" aria-current="page"') : ""}>${ch.name}</a>`)}</nav>`
+          : html`<p class="muted">Make a character in the game to follow its quests here.</p>`}
+      </section>
+      ${event.key === "christmas" ? christmas(event, data, view, database, state.running, now) : ""}`;
+    })}`;
+}

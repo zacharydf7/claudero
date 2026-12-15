@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import type { ActQuest, ActsData } from "../src/acts.ts";
 import type { AdventureData } from "../src/adventures.ts";
+import type { EventsData } from "../src/events.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { indexDatabase } from "../src/database.ts";
@@ -73,6 +74,15 @@ const ACTS: ActsData = { acts: [
   { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" }],
     respawns: [{ map: "a2_fild01", place: "Sunscorch Flats", mob: 1002, amount: 1, minutes: [240, 270] }] }] };
 
+const EVENTS: EventsData = { events: [{ key: "christmas",
+  quests: [{ ...QUEST, id: 90501, title: "The Stolen Presents", giver: "Santa Claus", place: "Lutie",
+    area: "Lutie Snowfield", targets: [{ count: 30, mob: 1002 }] }],
+  respawns: [{ map: "xm_fild01", place: "Lutie Snowfield", mob: 1002, amount: 3, minutes: [5, 5] }],
+  album: { regular: [4001], boss: [909] } }], cardRanges: [[4001, 4999]] };
+// Mid-December and early March 2027, in Unix seconds.
+const DECEMBER = Date.UTC(2026, 11, 15, 12) / 1000;
+const MARCH = Date.UTC(2027, 2, 1) / 1000;
+
 const ADVENTURES: AdventureData = {
   ventures: [
     { id: 1, name: "The Poring King's Feast", npc: "Farmer Hetty", map: "a1_camp", x: 92, y: 131,
@@ -126,7 +136,8 @@ function atParagon(fields: Omit<OwnParagonCharacter, "charId" | "online" | "rese
   return { charId: nextCharId++, online: false, resets: 0, paid: 0, week: 0, ...fields };
 }
 
-function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), paragon = PARAGON) {
+function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), paragon = PARAGON,
+  now?: () => number) {
   const store = new MemoryStore();
   store.addAccount("zach", "correct-horse");
   const probes = { count: 0 };
@@ -145,11 +156,13 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     journal: JOURNAL,
     hall: HALL,
     acts: ACTS,
+    events: EVENTS,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
     publicOrigin: ORIGIN,
     limiter: new FailedLoginLimiter(3, 60_000),
+    now,
   });
   const post = (path: string, fields: Record<string, string>, cookie = "", origin = ORIGIN,
     headers: Record<string, string> = {}) =>
@@ -237,14 +250,14 @@ test("board_ShouldHideClosedItemsUntilAsked_WhenSignedIn", async () => {
   assert.match(item, /<p class="band-title">Board<\/p>/);
 });
 
-test("layout_ShouldListBoardUpdatesAndDownloadUnderMore_WhenSignedIn", async () => {
+test("layout_ShouldListBoardEventsUpdatesAndDownloadUnderMore_WhenSignedIn", async () => {
   const { get, signIn } = setup();
   const cookie = await signIn();
   const body = await (await get("/updates", cookie)).text();
   const more = body.match(/<details class="drop more">[^]*?<\/details>/)?.[0] ?? "";
   assert.match(more, /<summary class="here">More<\/summary>/);
   assert.deepEqual([...more.matchAll(/<a href="([^"]+)"/g)].map((link) => link[1]),
-    ["/board", "/updates", "/download"]);
+    ["/board", "/events", "/updates", "/download"]);
   assert.match(more, /<a href="\/updates" aria-current="page">Updates<\/a>/);
 });
 
@@ -1435,4 +1448,46 @@ test("hall_ShouldShowEarnedTrophiesAndTheirBonus_WhenGivenAKillAndAVentureWithAl
   store.ventures[0].stars = 30;
   assert.match(await (await get("/hall", await signIn())).text(),
     /<a href="\/database\/monsters\/1063" class="unseen">[^]*?Lunatic<\/span>\s*<span class="tier">Not yet/);
+});
+
+test("events_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
+  const { get } = setup();
+  assert.equal((await get("/events")).headers.get("location"), "/login");
+});
+
+test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning", async () => {
+  const { get, signIn, store } = setup(undefined, undefined, () => DECEMBER);
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.quests.set(150000, [{ questId: 90501, state: 1, counts: [12, 0, 0] }]);
+  store.storages.set(2000000, [{ ...STACK, itemId: 60021, amount: 2 }]);
+  store.accountNumberVars.set(2000000, new Map([["#XmasPresent", [20261215]], ["#AlbC", [1]]]));
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[31064, 1]]) });
+  store.respawns = [{ map: "xm_fild01", mobId: 1002, respawnAt: new Date(Date.now() + 90_000) }];
+  const body = await (await get("/events", await signIn())).text();
+  assert.match(body, /Christmas <span class="pill up">On until Dec 31<\/span>/);
+  assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 Poring/);
+  assert.match(body, /Today's present:<\/strong> <span class="up">taken<\/span>/);
+  assert.match(body, /2 of 5 on Suyin and in Kafra storage,\s+to trade with Santa/);
+  assert.match(body, /1 of 1 cards, 0 of\s+1 boss cards\./);
+  assert.match(body, /Poring Card<\/a> \(in your album\)/);
+  assert.match(body, /Monster 31064\s+<span class="up">earned<\/span>, Monster 31065\s+<span class="muted">not yet/);
+  assert.match(body, /Lutie Snowfield<\/a><\/td>[\s\S]*?2 of 3 alive, next back/);
+});
+
+test("events_ShouldShowWhenTheEventStartsAndOnlyWhatLasts_WhenItIsNotRunning", async () => {
+  const { get, signIn, store } = setup(undefined, undefined, () => MARCH);
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const body = await (await get("/events", await signIn())).text();
+  assert.match(body, /<span class="pill muted">Starts Dec 1<\/span>/);
+  assert.match(body, /Christmas album set:/);
+  assert.doesNotMatch(body, /Santa's quests<\/h2>|Today's present|<h2>Respawns/);
+  assert.doesNotMatch(body, /aria-label="Character"/);
+});
+
+test("home_ShouldShowABannerForEachRunningEvent_WhenSignedIn", async () => {
+  for (const [now, shown] of [[DECEMBER, true], [MARCH, false]] as const) {
+    const { get, signIn } = setup(undefined, undefined, () => now);
+    const body = await (await get("/", await signIn())).text();
+    assert.equal(/<strong>Christmas<\/strong> is on until Dec 31\./.test(body), shown);
+  }
 });

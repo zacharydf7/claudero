@@ -7,6 +7,8 @@ import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
+import { runningEvents, type EventsData } from "./events.ts";
+import { eventsPage } from "./eventsViews.ts";
 import type { AdventureData } from "./adventures.ts";
 import { searchByName, type Database } from "./database.ts";
 import { DATABASE_KINDS, databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
@@ -26,7 +28,7 @@ import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
-import type { Account, Store, WebRequest } from "./store.ts";
+import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, adventuresPage, boardPage, downloadPage, guideIndexPage, guidePage, homePage, huntPage, issuePage,
@@ -54,6 +56,8 @@ export interface AppOptions {
   hall: HallData;
   /** Each act's quests, from acts.json. */
   acts: ActsData;
+  /** The calendar events' quests, slow spawns and album sets, from events.json. */
+  events: EventsData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -88,7 +92,7 @@ const SAVING_SECONDS = 5;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, hall, acts, guides,
+    store, probe, listDownloads, readUpdates, hunt, database, adventures, paragon, journal, hall, acts, events, guides,
     serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
@@ -167,7 +171,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const [servers, online] = await Promise.all([serverStates(), store.onlineCharacters()]);
     if (!account) return page(c, "Welcome", welcomePage(serverName, servers, online.length));
     const [updates, issues] = await Promise.all([readUpdates(), store.listIssues()]);
-    return page(c, "Home", homePage(serverName, account.userid, servers, online, updates, issues));
+    return page(c, "Home", homePage(serverName, account.userid, servers, online, updates, issues,
+      runningEvents(events, now())));
   });
 
   app.get("/hunt", (c) => {
@@ -313,14 +318,18 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
 
-  // One act's quests for one of the account's characters: the one asked for, else one in the game, else the first.
-  // Without an act, the act that character is in, else Act 1.
+  // The account's character a page asks for with ?char=, else one in the game, else the first.
+  const chosenCharacter = (c: Context<Env>, characters: AccountCharacter[]) => {
+    const asked = wholeNumber(c.req.query("char"));
+    return characters.find((ch) => ch.charId === asked) ?? characters.find((ch) => ch.online) ?? characters[0] ?? null;
+  };
+
+  // One act's quests for one of the account's characters (chosenCharacter). Without an act, the act that character is
+  // in, else Act 1.
   app.get("/acts", async (c) => {
     const { accountId } = me(c);
     const characters = await store.accountCharacters(accountId);
-    const asked = wholeNumber(c.req.query("char"));
-    const character = characters.find((ch) => ch.charId === asked) ?? characters.find((ch) => ch.online)
-      ?? characters[0] ?? null;
+    const character = chosenCharacter(c, characters);
     const inAct = Number(/^a(\d)_/.exec(character?.map ?? "")?.[1] ?? 1);
     const act = acts.acts.find((a) => a.act === wholeNumber(c.req.query("act")))?.act
       ?? acts.acts.find((a) => a.act === inAct)?.act ?? 1;
@@ -335,6 +344,20 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.storageItems(accountId), store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)])]);
     return page(c, "Acts", actsPage(acts, database,
       { act, characters, character, log, numbers, carried, stored, progress, allActs, respawns }));
+  });
+
+  // The calendar events, with one of the account's characters' progress (chosenCharacter) and the account's.
+  app.get("/events", async (c) => {
+    const { accountId } = me(c);
+    const characters = await store.accountCharacters(accountId);
+    const character = chosenCharacter(c, characters);
+    const [log, carried, stored, record, accountNumbers, respawns] = await Promise.all([
+      character ? store.characterQuests(accountId, character.charId) : [],
+      character ? store.characterItems(accountId, character.charId, "inventory") : [],
+      store.storageItems(accountId), store.accountJournal(accountId), store.accountNumbers(accountId, ["#XmasPresent",
+        "#AlbC"]), store.respawnTimers(events.events.flatMap((event) => event.respawns.map((r) => r.map)))]);
+    return page(c, "Events", eventsPage(events, database, { characters, character, log, numbers: new Map(), carried,
+      stored, kills: record.kills, accountNumbers, respawns }, now()));
   });
 
   // Kafra storage, or with ?tab= one of the storage tabs the account's Storehouse has opened.

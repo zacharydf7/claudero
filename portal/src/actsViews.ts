@@ -8,7 +8,7 @@ import { riftState } from "./rifts.ts";
 import type { AccountCharacter, ActProgress, CharacterQuest, ItemStack, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
 
-const ACTS_STYLE = `
+export const ACTS_STYLE = `
   .quests { list-style: none; margin: 0; padding: 0; }
   .quests > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .25rem 1.5rem;
     padding: .6rem 0; border-bottom: 1px solid var(--line); }
@@ -18,7 +18,7 @@ const ACTS_STYLE = `
 `;
 
 // Each respawn timer counts down to when its monster is back.
-const RESPAWN_SCRIPT = `const timers = document.querySelectorAll("[data-back]");
+export const RESPAWN_SCRIPT = `const timers = document.querySelectorAll("[data-back]");
 const show = () => timers.forEach(el => {
   const left = Math.max(0, Math.floor((Number(el.dataset.back) - Date.now()) / 1000));
   const h = Math.floor(left / 3600), m = Math.floor(left / 60) % 60, s = String(left % 60).padStart(2, "0");
@@ -27,16 +27,20 @@ const show = () => timers.forEach(el => {
 show();
 setInterval(show, 1000);`;
 
-/** What the Acts page shows: the act, the character whose quests it shows, and that character's data. */
-export interface ActsView {
-  act: number;
-  characters: AccountCharacter[];
+/** The character whose quests a quest list shows, and what the list needs of its data. */
+export interface QuestView {
   character: AccountCharacter | null;
   log: CharacterQuest[];
   /** The character's quest counters (character variables), by name. */
   numbers: Map<string, number>;
   carried: ItemStack[];
   stored: ItemStack[];
+}
+
+/** What the Acts page shows: the act, the character whose quests it shows, and that character's data. */
+export interface ActsView extends QuestView {
+  act: number;
+  characters: AccountCharacter[];
   progress: ActProgress[];
   /** Whether the respawn timers are every act's, rather than the act's. */
   allActs: boolean;
@@ -71,10 +75,10 @@ function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
     <div class="muted">${quest.description}</div></div>`;
 }
 
-const statusOf = (quest: ActQuest, view: ActsView) => questStatus(quest,
+const statusOf = (quest: ActQuest, view: QuestView) => questStatus(quest,
   view.log.find((entry) => entry.questId === quest.id), view.carried, view.stored, view.numbers);
 
-function questList(quests: ActQuest[], view: ActsView, database: Database) {
+export function questList(quests: ActQuest[], view: QuestView, database: Database) {
   return html`<ul class="quests">${quests.map((quest) => html`<li>
     <div><strong>${quest.title}</strong>${quest.daily ? html` <span class="badge">Daily</span>` : ""}
       <div class="muted">${quest.giver} in ${quest.place}${quest.area !== quest.place ? ` · ${quest.area}` : ""}</div>
@@ -89,7 +93,7 @@ function waitText(shortest: number, longest: number) {
   return `${low === high ? low : `${low}–${high}`} ${hours ? "hours" : "min"}`;
 }
 
-function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[], database: Database) {
+export function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[], database: Database) {
   const dead = timers.filter((timer) => timer.map === spawn.map && timer.mobId === spawn.mob);
   const monster = database.monster.get(spawn.mob);
   const [shortest, longest] = spawn.minutes;

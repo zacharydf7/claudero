@@ -10,6 +10,7 @@ import { isClosed, STATUSES, statusLabel, type Issue, type Kind, type Status } f
 import { jobName } from "./jobs.ts";
 import { paragonLevel, type ParagonData } from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
+import { riftDate } from "./rifts.ts";
 import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord } from "./store.ts";
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
@@ -339,6 +340,9 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
   { href: "/board", label: "Board", signedIn: true, more: true, heading: "Bugs and requests",
     about: "Report a bug or ask for a change, and follow it until it's done.",
     icon: "M9 3h6v3H9V3Zm-3 1.5H5v16.5h14V4.5h-1M8 11h8M8 15h6" },
+  { href: "/events", label: "Events", signedIn: true, more: true,
+    about: "The calendar events: what's on and when, and where your characters stand in each.",
+    icon: "M4 6h16v15H4V6Zm0 5h16M8 3v5m8-5v5" },
   { href: "/updates", label: "Updates", signedIn: true, more: true,
     about: "What's been released, what's being worked on and what's next.",
     icon: "M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8Zm4 11a2 2 0 0 0 4 0" },
@@ -516,10 +520,12 @@ const HOME_ISSUES = 5;
 
 /** The front page for a signed-in player: the server, the newest releases and the board's latest activity. */
 export function homePage(serverName: string, userid: string, servers: ServerState[], online: OnlineCharacter[],
-  updates: Updates, issues: Issue[]) {
+  updates: Updates, issues: Issue[], events: { name: string; last: Date }[]) {
   const active = issues.filter((issue) => !isClosed(issue.status)).slice(0, HOME_ISSUES);
   return html`<div class="home">${banner(html`Welcome back, <span>${userid}</span>`,
     html`<p class="tagline">${serverName} — A classic Ragnarok Online experience, reimagined.</p>`)}
+  ${events.map((event) => html`<div class="card"><p><strong>${event.name}</strong> is on until ${riftDate(event.last)}.
+    <a href="/events">See the event and where your characters stand</a>.</p></div>`)}
   ${serverCard(servers, online)}
   <div class="grid">
     ${tile("/paragon", "Paragon", "Your characters' Paragon levels, XP and board.", "paragon")}

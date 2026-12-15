@@ -7,6 +7,8 @@
   quests keep in character variables (the marker's other checks, such as A1Crates == 15);
 - the spawn lines npc/scripts_custom.conf loads: each act map's slow spawns, whose respawn times the map server keeps
   in respawn_timer (src/map/mob.cpp, #116), its Memory Rift's maps included (the portal shows those while open).
+It also writes portal/src/events.json, the same for each calendar event in EVENTS from its script, with its album set's
+cards and the album's card ranges from npc/custom/album.txt.
 Each act's bounty (Wanted: Elites) and wave event are one script for every act, so SHARED names them. The bounty is
 daily, and BOUNTY holds its counter, which its marker builds at run time.
 
@@ -30,6 +32,7 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 JSON_OUT = ROOT / 'portal/src/acts.json'
+EVENTS_OUT = ROOT / 'portal/src/events.json'
 ACTS = 5
 HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M)
 # Side quests that every act's copy of one script gives, by their number within the act's side quests: that script,
@@ -61,10 +64,20 @@ def lua_quests():
     return found
 
 
+# Each calendar event (portal/src/events.ts): its script in npc/custom, the range of its quests' ids, its maps' prefix
+# and its album set's name in album.txt.
+EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600), 'maps': 'xm_', 'album': 'Christmas'}}
+
+
 def npcs(act):
     """The act's quest scripts as (map, name, copied script, body) for each NPC, the map None for one with no place."""
+    return script_npcs((f'act{act}_quests.txt', f'act{act}_side.txt'))
+
+
+def script_npcs(files):
+    """The NPCs in the scripts <files> of npc/custom, as npcs gives them."""
     found = []
-    for name in (f'act{act}_quests.txt', f'act{act}_side.txt'):
+    for name in files:
         text = (ROOT / 'npc/custom' / name).read_text(encoding='utf-8')
         heads = list(HEADER.finditer(text))
         for i, head in enumerate(heads):
@@ -83,9 +96,9 @@ def statements(body, kind):
 def giver(scripts, act, qid):
     """
     The (name, map) of the NPC that gives quest <qid>: the act's copy of its SHARED script, else the one whose "!"
-    waits for it.
+    waits for it. An event's quests have no act.
     """
-    shared = SHARED.get(qid - (90 + act) * 1000)
+    shared = act and SHARED.get(qid - (90 + act) * 1000)
     tests = (lambda name, copied, body: shared and copied == shared and name.endswith(f'#a{act}'),
              lambda name, copied, body: any(f'checkquest({qid}) == -1' in s for s in statements(body, 'QTYPE_QUEST')))
     for test in tests:
@@ -121,16 +134,16 @@ def counters(scripts, act, qid):
              'label': var.removeprefix(f'A{act}').lower(), 'bits': op == '='} for var, op, count in found]
 
 
-def respawns(act, names):
+def respawns(prefix, names):
     """
-    The act's slow spawns, as {map, place, mob, amount, minutes: [shortest, longest]}, in the order the scripts load
-    them. The portal matches the map server's timers to them by map and monster, so lines with both the same add up.
+    The slow spawns on the maps whose names start with <prefix>, as {map, place, mob, amount, minutes: [shortest,
+    longest]}, in the order the scripts load them. The portal matches the map server's timers to them by map and monster, so lines with both the same add up.
     """
     found = {}
     for path in bestiary.loaded_files('npc/scripts_custom.conf', set()):
         for line in (ROOT / path).read_text(encoding='utf-8', errors='replace').splitlines():
             m = bestiary.SPAWN.match(line)
-            if not m or not m[1].startswith(f'a{act}_') or int(m[4] or 0) < RESPAWN_LISTED:
+            if not m or not m[1].startswith(prefix) or int(m[4] or 0) < RESPAWN_LISTED:
                 continue
             low, high = int(m[4]) // 60000, (int(m[4]) + int(m[5] or 0)) // 60000
             entry = found.setdefault((m[1], int(m[2])), {'map': m[1], 'place': names.get(m[1], m[1]),
@@ -150,34 +163,70 @@ def target(entry, names, mob_ids):
     return found
 
 
-def render():
-    """acts.json's text, as the scripts and quest data make it now."""
+def album_set(name):
+    """An album set's cards from its F_AlbSet call in album.txt, as {regular: [card ids], boss: [card ids]}."""
+    text = (ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+    call = re.search(r'callfunc "F_AlbSet", \d+, "%s", "[^"]*",(.*?);' % re.escape(name), text, re.S)
+    regular, _full, _complete, *cards = (int(arg) for arg in re.findall(r'\d+', call[1]))
+    return {'regular': cards[:regular], 'boss': cards[regular:]}
+
+
+def card_ranges():
+    """The album's card ranges, [first, last] each, in the order its bits number them (F_CardBit in album.txt)."""
+    text = (ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+    first, last = (re.search(r'setarray \$@Card%s, ([\d, ]+);' % which, text)[1].split(',') for which in ('First', 'Last'))
+    return [[int(a), int(b)] for a, b in zip(first, last)]
+
+
+def quest_data():
+    """What every quest needs: the quest data, the client's quest text, the maps' names and the monsters' ids."""
     db = {entry['Id']: entry for entry in yaml.safe_load((ROOT / 'db/import/quest_db.yml').read_text(
         encoding='utf-8'))['Body']}
-    text = lua_quests()
     names = {key.removesuffix('.rsw'): name for key, name in maps.read_table('mapnametable.txt').items()}
     mob_ids = {mob['AegisName']: mob_id for mob_id, mob in bestiary.monsters().items()}
+    return db, lua_quests(), names, mob_ids
+
+
+def quest(data, scripts, act, qid, kind):
+    """Quest <qid> as the portal reads it, given by an NPC in <scripts>; <act> is None for an event's."""
+    db, text, names, mob_ids = data
+    description, summary = text.get(qid, ('', ''))
+    who = giver(scripts, act, qid)
+    if not who:
+        raise SystemExit(f'No NPC gives quest {qid}: give it a "!" marker, or add its script to SHARED.')
+    return {'id': qid, 'title': db[qid]['Title'], 'kind': kind, 'daily': bool(act) and qid == (90 + act) * 1000 + DAILY,
+            'giver': who[0], 'place': names.get(who[1], who[1]), 'area': summary, 'description': description,
+            'targets': [target(t, names, mob_ids) for t in db[qid].get('Targets', [])],
+            'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid) if act else []}
+
+
+def render():
+    """acts.json's text, as the scripts and quest data make it now."""
+    data = quest_data()
     acts = []
     for act in range(1, ACTS + 1):
         scripts = npcs(act)
-        quests = []
-        for kind, ids in (('main', main_ids(act)), ('side', side_ids(act))):
-            for qid in (i for i in ids if i in db):
-                description, summary = text.get(qid, ('', ''))
-                who = giver(scripts, act, qid)
-                if not who:
-                    raise SystemExit(f'No NPC gives quest {qid}: give it a "!" marker, or add its script to SHARED.')
-                quests.append({'id': qid, 'title': db[qid]['Title'], 'kind': kind,
-                               'daily': qid == (90 + act) * 1000 + DAILY, 'giver': who[0],
-                               'place': names.get(who[1], who[1]), 'area': summary, 'description': description,
-                               'targets': [target(t, names, mob_ids) for t in db[qid].get('Targets', [])],
-                               'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid)})
-        acts.append({'act': act, 'quests': quests, 'respawns': respawns(act, names)})
+        quests = [quest(data, scripts, act, qid, kind) for kind, ids in (('main', main_ids(act)), ('side', side_ids(act)))
+                  for qid in ids if qid in data[0]]
+        acts.append({'act': act, 'quests': quests, 'respawns': respawns(f'a{act}_', data[2])})
     return json.dumps({'acts': acts}, indent=1, ensure_ascii=False) + '\n'
+
+
+def render_events():
+    """events.json's text, as the scripts and quest data make it now."""
+    data = quest_data()
+    events = []
+    for key, event in EVENTS.items():
+        scripts = script_npcs((event['script'],))
+        events.append({'key': key, 'quests': [quest(data, scripts, None, qid, 'main') for qid in event['quests']
+                                              if qid in data[0]],
+                       'respawns': respawns(event['maps'], data[2]), 'album': album_set(event['album'])})
+    return json.dumps({'events': events, 'cardRanges': card_ranges()}, indent=1, ensure_ascii=False) + '\n'
 
 
 def main():
     JSON_OUT.write_text(render(), encoding='utf-8')
+    EVENTS_OUT.write_text(render_events(), encoding='utf-8')
 
 
 if __name__ == '__main__':

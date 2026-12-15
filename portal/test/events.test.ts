@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { albumHas, CALENDAR, eventState, loadEvents } from "../src/events.ts";
+
+const at = (year: number, month: number, day: number) => Date.UTC(year, month, day) / 1000;
+
+test("eventState_ShouldGiveTheMonthsLastDay_WhenGivenATimeInTheEventsMonth", () => {
+  assert.deepEqual(eventState(11, at(2026, 11, 1)), { running: true, last: new Date(Date.UTC(2026, 11, 31)) });
+});
+
+test("eventState_ShouldGiveThisYearsStart_WhenGivenATimeBeforeTheEventsMonth", () => {
+  assert.deepEqual(eventState(11, at(2026, 10, 30)), { running: false, from: new Date(Date.UTC(2026, 11, 1)) });
+});
+
+test("eventState_ShouldGiveNextYearsStart_WhenGivenATimeAfterTheEventsMonth", () => {
+  assert.deepEqual(eventState(1, at(2027, 2, 1)), { running: false, from: new Date(Date.UTC(2028, 1, 1)) });
+});
+
+test("loadEvents_ShouldGiveOnlyEventsTheCalendarHas_WhenCalled", () => {
+  assert.deepEqual(loadEvents().events.filter((event) => !CALENDAR[event.key]), []);
+});
+
+test("albumHas_ShouldCountBitsAcrossRanges_WhenGivenACardInALaterRange", () => {
+  const ranges: [number, number][] = [[4001, 4999], [32001, 32999]];
+  // 32002 is bit 1000: word 32, bit 8.
+  const words = Object.assign(Array(33).fill(0), { 32: 1 << 8 });
+  assert.equal(albumHas(words, ranges, 32002), true);
+  assert.equal(albumHas(words, ranges, 32001), false);
+  assert.equal(albumHas(words, ranges, 5000), false);
+});

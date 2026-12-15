@@ -1,0 +1,151 @@
+{
+ "events": [
+  {
+   "key": "christmas",
+   "quests": [
+    {
+     "id": 90501,
+     "title": "The Stolen Presents",
+     "kind": "main",
+     "daily": false,
+     "giver": "Santa Claus",
+     "place": "Lutie",
+     "area": "Lutie Snowfield",
+     "description": "Present Thieves have stolen the presents from Santa's sleigh and scattered into Lutie Snowfield, south of Lutie. Defeat 30 of them, then return to Santa Claus in Lutie.",
+     "targets": [
+      {
+       "count": 30,
+       "mob": 31057
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90502,
+     "title": "The Toy Factory",
+     "kind": "main",
+     "daily": false,
+     "giver": "Santa Claus",
+     "place": "Lutie",
+     "area": "Toy Factory",
+     "description": "Something has gone wrong in the Toy Factory, north of Lutie, and its Jacks-in-the-Box have come alive. Smash 20 of them, then return to Santa Claus in Lutie.",
+     "targets": [
+      {
+       "count": 20,
+       "mob": 31061
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90503,
+     "title": "The Blizzard Knight",
+     "kind": "main",
+     "daily": false,
+     "giver": "Santa Claus",
+     "place": "Lutie",
+     "area": "Lutie Snowfield",
+     "description": "The Blizzard Knight has ridden out of the Toy Factory and roams Lutie Snowfield. Defeat him, then return to Santa Claus in Lutie.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31064
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90504,
+     "title": "Krampus",
+     "kind": "main",
+     "daily": false,
+     "giver": "Santa Claus",
+     "place": "Lutie",
+     "area": "Toy Factory F2",
+     "description": "Krampus is behind it all, and waits on the Toy Factory's second floor. Defeat him, then return to Santa Claus in Lutie.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31065
+      }
+     ],
+     "items": [],
+     "counters": []
+    }
+   ],
+   "respawns": [
+    {
+     "map": "xm_fild01",
+     "place": "Lutie Snowfield",
+     "mob": 31166,
+     "amount": 3,
+     "minutes": [
+      5,
+      5
+     ]
+    },
+    {
+     "map": "xm_fild01",
+     "place": "Lutie Snowfield",
+     "mob": 31064,
+     "amount": 1,
+     "minutes": [
+      10,
+      15
+     ]
+    },
+    {
+     "map": "xm_toy01",
+     "place": "Toy Factory F1",
+     "mob": 31167,
+     "amount": 3,
+     "minutes": [
+      5,
+      5
+     ]
+    },
+    {
+     "map": "xm_toy02",
+     "place": "Toy Factory F2",
+     "mob": 31065,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    }
+   ],
+   "album": {
+    "regular": [
+     4855,
+     4856,
+     4857,
+     4858,
+     4859,
+     4860,
+     4861,
+     4862,
+     4865,
+     4866
+    ],
+    "boss": [
+     4863,
+     4864
+    ]
+   }
+  }
+ ],
+ "cardRanges": [
+  [
+   4001,
+   4999
+  ],
+  [
+   32001,
+   32999
+  ]
+ ]
+}

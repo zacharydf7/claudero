@@ -43,16 +43,28 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual(acts.counters(acts.npcs(2), 2, 92005), [{'var': 'A2Elites', 'count': 5, 'label': 'elites',
                                                                              'bits': False}])
 
-    def test_respawns_should_list_the_acts_slow_spawns_when_given_an_act(self):
-        found = {(r['map'], r['mob']): r for r in acts.respawns(1, {'a1_fild04': 'Haunted Wood'})}
+    def test_respawns_should_list_the_acts_slow_spawns_when_given_an_acts_map_prefix(self):
+        found = {(r['map'], r['mob']): r for r in acts.respawns('a1_', {'a1_fild04': 'Haunted Wood'})}
         self.assertEqual(found[('a1_fild04', 31114)], {'map': 'a1_fild04', 'place': 'Haunted Wood', 'mob': 31114,
                                                        'amount': 1, 'minutes': [240, 270]})
         self.assertEqual(found[('a1_fild04', 31110)]['amount'], 2)
         self.assertEqual(found[('a1_rift119', 1120)]['minutes'], [113, 170])
         self.assertFalse([key for key in found if not key[0].startswith('a1_')])
 
+    def test_giver_should_name_santa_when_given_a_christmas_quest(self):
+        self.assertEqual(acts.giver(acts.script_npcs(('christmas.txt',)), None, 90504), ('Santa Claus', 'xm_town'))
+
+    def test_album_set_should_split_regular_and_boss_cards_when_given_the_christmas_set(self):
+        found = acts.album_set('Christmas')
+        self.assertEqual((len(found['regular']), found['boss']), (10, [4863, 4864]))
+
+    def test_card_ranges_should_pair_each_first_card_with_its_last_when_called(self):
+        self.assertEqual(acts.card_ranges()[0], [4001, 4999])
+
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(acts.JSON_OUT.read_text(encoding='utf-8'), acts.render(),
+                         'rerun python deploy/acts/build.py')
+        self.assertEqual(acts.EVENTS_OUT.read_text(encoding='utf-8'), acts.render_events(),
                          'rerun python deploy/acts/build.py')
 
 

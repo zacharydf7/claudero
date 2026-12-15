@@ -424,6 +424,19 @@ export class MariaDbStore implements Store {
     return new Map(rows.map((row) => [row.key, Number(row.value)]));
   }
 
+  async accountNumbers(accountId: number, keys: string[]): Promise<Map<string, number[]>> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT `key`, `index`, value FROM acc_reg_num WHERE account_id = ? AND `key` IN (?)", [accountId, keys]);
+    const found = new Map<string, number[]>();
+    for (const row of rows) {
+      const values = found.get(row.key) ?? [];
+      while (values.length < row.index) values.push(0);
+      values[row.index] = Number(row.value);
+      found.set(row.key, values);
+    }
+    return found;
+  }
+
   async itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]> {
     const kept = (table: string, tab: number) =>
       `SELECT '${tab ? "tab" : "storage"}' AS place, ${tab} AS tab, NULL AS name, NULL AS slot, SUM(amount) AS amount, `

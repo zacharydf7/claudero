@@ -8,6 +8,7 @@ import { loadDatabase } from "./database.ts";
 import { loadHunt } from "./hunt.ts";
 import { dbConfigFromEnv, MariaDbStore } from "./mariadb.ts";
 import { loadActs } from "./acts.ts";
+import { loadEvents } from "./events.ts";
 import { loadHall } from "./hall.ts";
 import { loadJournal } from "./journal.ts";
 import { loadParagon } from "./paragon.ts";
@@ -43,6 +44,7 @@ const app = createApp({
   journal: loadJournal(),
   hall: loadHall(),
   acts: loadActs(),
+  events: loadEvents(),
   guides: loadGuides(),
   serverName: process.env.SERVER_NAME || "ClaudeRO",
   secret,
