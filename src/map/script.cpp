@@ -25402,6 +25402,76 @@ BUILDIN_FUNC(openstorage2) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#150): loadstorage(<storage id>); loads one of the attached player's storages from
+// conf/import/inter_server.yml without opening its window, for storeitem. Returns 1 once it's loaded, 0 while it's on
+// its way from the char server (call it again after a sleep2), or -1 while a storage, trade or shop window is open.
+BUILDIN_FUNC(loadstorage) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 stor_id = script_getnum(st, 2);
+
+	if (stor_id == 0 || !storage_exists(stor_id)) {
+		ShowError("buildin_loadstorage: Invalid storage_id '%d'!\n", stor_id);
+		return SCRIPT_CMD_FAILURE;
+	}
+	script_pushint(st, !storage_canstash(*sd) ? -1 : storage_premiumStorage_loadquiet(*sd, stor_id));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom (#150): storeitem(<inventory index>, <amount>, <storage id>); moves an item from the attached player's bag
+// to their Kafra storage (id 0) or to the storage loadstorage loaded, without opening a window. Returns 1 when it
+// moved, 0 when the item can't be stored or doesn't fit, or -1 while a storage, trade or shop window is open. Call
+// savestorage after the last one.
+BUILDIN_FUNC(storeitem) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 stor_id = script_getnum(st, 4);
+	s_storage* stor = stor_id == 0 ? &sd->storage
+		: sd->premiumStorage.stor_id == stor_id && !pc_readreg2(sd, STORAGE_QUIET_VAR) ? &sd->premiumStorage : nullptr;
+
+	if (stor == nullptr) {
+		ShowError("buildin_storeitem: Storage '%d' isn't loaded; call loadstorage first.\n", stor_id);
+		return SCRIPT_CMD_FAILURE;
+	}
+	script_pushint(st, !storage_canstash(*sd) ? -1
+		: storage_stashitem(*sd, *stor, script_getnum(st, 2), script_getnum(st, 3)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom (#150): restockitem(<item id>, <amount>); moves up to that many of the item from the attached player's Kafra
+// storage to their bag, without opening a window, stopping when the bag is full or too heavy. Returns how many moved,
+// or -1 while a storage, trade or shop window is open. Call savestorage after the last one.
+BUILDIN_FUNC(restockitem) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 amount = script_getnum(st, 3);
+
+	script_pushint(st, !storage_canstash(*sd) ? -1
+		: amount > 0 ? storage_restockitem(*sd, script_getnum(st, 2), amount) : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom (#150): savestorage; saves the attached player's bag, cart and storages together, as closing a storage window
+// does, after storeitem or restockitem.
+BUILDIN_FUNC(savestorage) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	chrif_save(sd, CSAVE_INVENTORY | CSAVE_CART);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /**
  * Create a new channel
  * channel_create "<chname>","<alias>"{,"<password>"{<option>{,<delay>{,<color>{,<char_id>}}}}};
@@ -28810,6 +28880,10 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(needed_trait_point, "ii?"),
 	BUILDIN_DEF(jobcanentermap,"s?"),
 	BUILDIN_DEF(openstorage2,"i??"),
+	BUILDIN_DEF(loadstorage,"i"),
+	BUILDIN_DEF(storeitem,"iii"),
+	BUILDIN_DEF(restockitem,"ii"),
+	BUILDIN_DEF(savestorage,""),
 	BUILDIN_DEF(unloadnpc, "s"),
 	BUILDIN_DEF(duplicate, "ssii?????"),
 	BUILDIN_DEF(duplicate_dynamic, "s?"),

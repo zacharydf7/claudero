@@ -331,6 +331,11 @@ to the next, so a new player always knows where to go and never has to look up a
 - Each account has a Gear Locker beside its Kafra storage: 600 more slots shared by its characters. It's meant for
   gear they swap often but takes any item, and opens sorted like storage. Players open it with @locker or at a camp
   Kafra, though not during the War of Emperium or on PvP and GvG maps.
+- In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: gear to the Gear
+  Locker, everything else to Kafra storage. It leaves equipped gear, favorites, supplies, chest keys and the items on
+  the character's Restock list. Restock (@restock, or a camp Kafra) tops each Restock item back up to its amount from
+  Kafra storage. Players set the list in game from what they carry, or item by item on their character's portal page
+  (npc/custom/stash.txt).
 - Act 1 takes a character from level 1 to about 30 in two or three hours. It starts in Hunter's Rest, a camp with
   the Kafra, Healer, Job Master, shops and the Artisan, who does every gear job, in small groups around its fire, and
   leads out through Greenwood Road, Spore Hollow, Wolfrun Hills and the Haunted Woods into the Moonlit Hollows.

@@ -3437,6 +3437,8 @@ static bool intif_parse_StorageReceived(int32 fd)
 
 	if (!RFIFOB(fd, 9)) {
 		ShowError("intif_parse_StorageReceived: Failed to load! (AID: %d, type: %d)\n", account_id, type);
+		if (type == TABLE_STORAGE)
+			pc_setreg2(sd, STORAGE_QUIET_VAR, 0); // Custom (#150): so a script may ask again
 		return false;
 	}
 
@@ -3525,7 +3527,9 @@ static bool intif_parse_StorageReceived(int32 fd)
 			break;
 
 		case TABLE_STORAGE:
-			if (stor->stor_id)
+			if (stor->stor_id && pc_readreg2(sd, STORAGE_QUIET_VAR) == stor->stor_id)
+				pc_setreg2(sd, STORAGE_QUIET_VAR, 0); // Custom (#150): loaded for a script (loadstorage), so no window
+			else if (stor->stor_id)
 				storage_premiumStorage_open(sd);
 			else {
 #ifdef VIP_ENABLE

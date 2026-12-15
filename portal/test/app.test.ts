@@ -1870,6 +1870,46 @@ test("character_ShouldRefuseTheRaise_WhenGivenAStepOrSkillThePageDoesntOffer", a
   assert.equal(store.requests.length, 0);
 });
 
+test("character_ShouldShowTheRestockListWithStorageCounts_WhenItHasOne", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.restocks.set(150000, [{ itemId: 909, amount: 50 }]);
+  store.storages.set(2000000, [{ ...STACK, itemId: 909, amount: 120 }, { ...STACK, itemId: 909, amount: 30 },
+    { ...STACK, itemId: 4001, amount: 8 }, { ...STACK, itemId: 1201 }]);
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.match(body, /Jellopy<\/a><\/td>\s*<td><input type="number"\s+name="amount-909" value="50" min="0"[^>]*><\/td>\s*<td>150<\/td>/);
+  assert.match(body, /<option value="4001">Poring Card \(8 in storage\)<\/option>/);
+  assert.doesNotMatch(body, /<option value="(909|1201)"/);
+});
+
+test("character_ShouldChangeTheRestockList_WhenGivenEachForm", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 },
+    { ...CHARACTER, charId: 150001, name: "Stranger", accountId: 2000001 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 4001, amount: 12 }, { ...STACK, itemId: 1201 }]);
+  const added = await post("/characters/150000/restock", { do: "add", item: "909", amount: "40" }, cookie);
+  assert.equal(added.headers.get("location"), "/characters/150000#restock");
+  await post("/characters/150000/restock", { do: "add", item: "4001", amount: "5" }, cookie);
+  await post("/characters/150000/restock", { do: "save", "amount-909": "60", "amount-4001": "0" }, cookie);
+  assert.deepEqual(store.restocks.get(150000), [{ itemId: 909, amount: 60 }]);
+  const asked = await (await post("/characters/150000/restock", { do: "copy" }, cookie)).text();
+  assert.match(asked, /<li>Poring Card\s+x12<\/li>/);
+  assert.deepEqual(store.restocks.get(150000), [{ itemId: 909, amount: 60 }]);
+  const changed = await (await post("/characters/150000/restock", { do: "copy", confirm: "1", shown: "4001:11" },
+    cookie)).text();
+  assert.match(changed, /Suyin's bag changed since you looked/);
+  assert.deepEqual(store.restocks.get(150000), [{ itemId: 909, amount: 60 }]);
+  await post("/characters/150000/restock", { do: "copy", confirm: "1", shown: "4001:12" }, cookie);
+  assert.deepEqual(store.restocks.get(150000), [{ itemId: 4001, amount: 12 }]);
+  const refused = await post("/characters/150000/restock", { do: "add", item: "1201", amount: "1" }, cookie);
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /Only items that stack can go on a Restock list\./);
+  const stranger = await post("/characters/150001/restock", { do: "copy", confirm: "1", shown: "4001:12" }, cookie);
+  assert.equal(stranger.status, 404);
+  assert.equal(store.restocks.has(150001), false);
+});
+
 test("character_ShouldAskThenSendTheResetAtThePriceShown_WhenGivenAReset", async () => {
   const { post, signIn, store } = setup();
   const cookie = await signIn();

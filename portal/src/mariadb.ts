@@ -5,8 +5,8 @@ import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, Store, Streak, VentureRecord, WaystoneProgress,
-  WaystoneRecord, WebRequest,
+  MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, Store, Streak, VentureRecord,
+  WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
@@ -433,6 +433,27 @@ export class MariaDbStore implements Store {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       `SELECT *, CAST(unique_id AS CHAR) AS unique_text FROM ${table} WHERE account_id = ? ORDER BY id`, [accountId]);
     return rows.map(toItemStack);
+  }
+
+  // npc/custom/stash.txt creates restock.
+  async restockList(accountId: number, charId: number): Promise<RestockEntry[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT r.nameid, r.amount FROM restock r JOIN `char` c ON c.char_id = r.char_id "
+      + "WHERE r.char_id = ? AND c.account_id = ? ORDER BY r.nameid", [charId, accountId]);
+    return rows.map((row) => ({ itemId: Number(row.nameid), amount: Number(row.amount) }));
+  }
+
+  async saveRestock(accountId: number, charId: number, entries: RestockEntry[]): Promise<void> {
+    await this.transaction(async (connection) => {
+      const [owned] = await connection.query<RowDataPacket[]>(
+        "SELECT 1 FROM `char` WHERE char_id = ? AND account_id = ?", [charId, accountId]);
+      if (!owned.length) return;
+      await connection.query("DELETE FROM restock WHERE char_id = ?", [charId]);
+      if (entries.length) {
+        await connection.query("INSERT INTO restock (char_id, nameid, amount) VALUES ?",
+          [entries.map((entry) => [charId, entry.itemId, entry.amount])]);
+      }
+    });
   }
 
   async characterSkills(accountId: number, charId: number): Promise<Map<number, number>> {

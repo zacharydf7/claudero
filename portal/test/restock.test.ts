@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { indexDatabase } from "../src/database.ts";
+import { MAX_RESTOCK, restockChange, restockChoices } from "../src/restock.ts";
+
+const item = (id: number, name: string, type: string) => ({ id, name, type, weight: 1, description: [] });
+const DATABASE = indexDatabase({ items: [item(501, "Red Potion", "Healing"), item(601, "Fly Wing", "Delayconsume"),
+  item(717, "Blue Gemstone", "Etc"), item(1201, "Knife", "Weapon")], monsters: [], maps: [], options: {}, mapNames: {},
+  acts: [], riftWeekly: 10 });
+const STACK = { itemId: 501, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
+  options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
+const LIST = [{ itemId: 501, amount: 50 }, { itemId: 601, amount: 10 }];
+
+test("restockChange_ShouldSetEachAmountAndDropZeros_WhenGivenSave", () => {
+  assert.deepEqual(restockChange(DATABASE, LIST, [], "Suyin", { do: "save", "amount-501": "80", "amount-601": "0" }),
+    [{ itemId: 501, amount: 80 }]);
+});
+
+test("restockChange_ShouldRefuse_WhenGivenSaveWithAMissingOrTooLargeAmount", () => {
+  assert.match(restockChange(DATABASE, LIST, [], "Suyin", { do: "save", "amount-501": "80" }) as string,
+    /whole numbers from 0 to 30,000/);
+  const tooMany = restockChange(DATABASE, LIST, [], "Suyin", { do: "save", "amount-501": "30001", "amount-601": "1" });
+  assert.match(tooMany as string, /whole numbers/);
+});
+
+test("restockChange_ShouldAddTheItemOrChangeItsAmount_WhenGivenAdd", () => {
+  assert.deepEqual(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: "717", amount: "5" }),
+    [...LIST, { itemId: 717, amount: 5 }]);
+  assert.deepEqual(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: "501", amount: "20" }),
+    [{ itemId: 501, amount: 20 }, { itemId: 601, amount: 10 }]);
+});
+
+test("restockChange_ShouldRefuse_WhenGivenAddForGearOrAZeroAmount", () => {
+  assert.match(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: "1201", amount: "1" }) as string,
+    /Only items that stack/);
+  assert.match(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: "717", amount: "0" }) as string,
+    /whole numbers/);
+});
+
+test("restockChange_ShouldRefuse_WhenGivenAddToAFullList", () => {
+  const full = Array.from({ length: MAX_RESTOCK }, (_, i) => ({ itemId: 10000 + i, amount: 1 }));
+  assert.match(restockChange(DATABASE, full, [], "Suyin", { do: "add", item: "717", amount: "1" }) as string,
+    /at most 100 items/);
+});
+
+test("restockChange_ShouldListTheBagsStackableItems_WhenGivenCopy", () => {
+  const bag = [{ ...STACK, amount: 30 }, { ...STACK, amount: 20 }, { ...STACK, itemId: 717, amount: 3 },
+    { ...STACK, itemId: 1201 }];
+  assert.deepEqual(restockChange(DATABASE, LIST, bag, "Suyin", { do: "copy" }),
+    [{ itemId: 501, amount: 50 }, { itemId: 717, amount: 3 }]);
+  assert.equal(restockChange(DATABASE, LIST, [{ ...STACK, itemId: 1201 }], "Suyin", { do: "copy" }),
+    "Suyin isn't carrying anything that stacks.");
+});
+
+test("restockChoices_ShouldOfferUnlistedStackableItems_WhenGivenTheBagAndStorage", () => {
+  const choices = restockChoices(DATABASE, [{ itemId: 501, amount: 50 }], [STACK, { ...STACK, itemId: 1201 }],
+    [{ ...STACK, itemId: 717 }, { ...STACK, itemId: 601 }]);
+  assert.deepEqual(choices.map((choice) => choice.name), ["Blue Gemstone", "Fly Wing"]);
+});

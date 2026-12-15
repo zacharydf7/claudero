@@ -7,7 +7,10 @@ import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
-import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress, WebRequest } from "./store.ts";
+import { MAX_RESTOCK_AMOUNT, restockChoices, restockShown } from "./restock.ts";
+import type {
+  AccountCharacter, ActProgress, ItemStack, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
+} from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, requestLog, waystoneText } from "./views.ts";
 
 /** What the account has done, for the Characters page: each part shows once there's something in it. */
@@ -345,11 +348,59 @@ function requestText(data: SkillData, request: WebRequest) {
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
+/** The character's Restock list, with forms to change it, and how many of each item the account's Kafra storage
+ * holds. */
+function restockCard(character: AccountCharacter, database: Database, list: RestockEntry[], inventory: ItemStack[],
+  storage: ItemStack[]) {
+  const stored = new Map<number, number>();
+  for (const stack of storage) stored.set(stack.itemId, (stored.get(stack.itemId) ?? 0) + stack.amount);
+  const action = `/characters/${character.charId}/restock`;
+  const name = (itemId: number) => database.item.get(itemId)?.name ?? `Item ${itemId}`;
+  const amountInput = (field: string, value: number, min: number, label: string) => html`<input type="number"
+    name="${field}" value="${value}" min="${min}" max="${MAX_RESTOCK_AMOUNT}" required aria-label="${label}"
+    style="width: 7em;">`;
+  const choices = restockChoices(database, list, inventory, storage);
+  return html`<div class="card" id="restock">
+    <h2>Restock</h2>
+    <p class="muted">Restock refills each item here to its amount from your Kafra storage. Use it in a town or camp: ask
+      a camp Kafra, or type @restock. Quick Stash (also at camp Kafras, or @stash) puts your loot away and leaves these
+      items in your bag.</p>
+    ${list.length ? html`<form method="post" action="${action}">
+      <input type="hidden" name="do" value="save">
+      <table class="data"><thead><tr><th></th><th>Item</th><th>Keep</th><th>In storage</th></tr></thead><tbody>
+        ${[...list].sort((a, b) => name(a.itemId).localeCompare(name(b.itemId))).map((entry) => {
+          const item = database.item.get(entry.itemId);
+          return html`<tr><td class="pic">${item ? itemIcon(item) : ""}</td>
+            <td>${item ? itemLink(item) : name(entry.itemId)}</td>
+            <td>${amountInput(`amount-${entry.itemId}`, entry.amount, 0, `How many ${name(entry.itemId)} to keep`)}</td>
+            <td>${count(stored.get(entry.itemId) ?? 0)}</td></tr>`;
+        })}
+      </tbody></table>
+      <p class="row"><button type="submit">Save amounts</button>
+        <span class="muted">Set an amount to 0 to take that item off the list.</span></p>
+    </form>` : html`<p class="muted">${character.name}'s Restock list is empty.</p>`}
+    ${choices.length ? html`<form method="post" action="${action}" class="row">
+      <input type="hidden" name="do" value="add">
+      <select name="item" aria-label="Item to add">${choices.map((item) => html`<option value="${item.id}">${
+        item.name}${stored.has(item.id) ? ` (${count(stored.get(item.id)!)} in storage)` : ""}</option>`)}</select>
+      ${amountInput("amount", 1, 1, "How many to keep")}
+      <button type="submit">Add</button>
+    </form>` : ""}
+    <form method="post" action="${action}" class="row">
+      <input type="hidden" name="do" value="copy">
+      <button type="submit">Copy what ${character.name} carries</button>
+      <span class="muted">Replaces the list with everything that stacks in ${character.name}'s bag, as the game last
+        saved it.</span>
+    </form>
+  </div>`;
+}
+
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
- * inventory and cart, the refusal of a change just sent (`error`), and the skills tab to show (`skillView`). */
+ * inventory, Restock list (`restock`, with the account's Kafra `storage`) and cart, the refusal of a change just sent
+ * (`error`), and the skills tab to show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
-  error: string | null, skillView?: string) {
+  error: string | null, restock: RestockEntry[], storage: ItemStack[], skillView?: string) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
@@ -383,7 +434,27 @@ export function characterPage(character: AccountCharacter, inventory: ItemStack[
     <h2>Inventory</h2>
     ${carried.length ? stackTable(database, carried) : html`<p class="muted">The inventory is empty.</p>`}
   </div>
+  ${restockCard(character, database, restock, inventory, storage)}
   ${shown(cart).length ? html`<div class="card"><h2>Cart</h2>${stackTable(database, shown(cart))}</div>` : ""}`;
+}
+
+/** The page that asks before the Restock card's copy replaces the character's list with `list`, again if the bag
+ * `changed` since the page last showed it. */
+export function restockCopyPage(character: AccountCharacter, database: Database, list: RestockEntry[],
+  changed: boolean) {
+  return html`<div class="card"><h2>Replace ${character.name}'s Restock list?</h2>
+    ${changed ? html`<p class="error">${character.name}'s bag changed since you looked, so check the list again.</p>`
+      : ""}
+    <p>The list will keep these on hand, in place of what's on it now:</p>
+    <ul>${list.map((entry) => html`<li>${database.item.get(entry.itemId)?.name ?? `Item ${entry.itemId}`}
+      x${count(entry.amount)}</li>`)}</ul>
+    <p class="muted">Quick Stash leaves these items in your bag, so take any loot off the list afterward.</p>
+    <form method="post" action="/characters/${character.charId}/restock" class="actions">
+      <input type="hidden" name="do" value="copy"><input type="hidden" name="confirm" value="1">
+      <input type="hidden" name="shown" value="${restockShown(list)}">
+      <button type="submit">Replace the list</button> <a href="/characters/${character.charId}#restock">Never mind</a>
+    </form>
+  </div>`;
 }
 
 /** The account's Kafra storage, or what in it matches `search`. */

@@ -5,7 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
-  characterPage, charactersPage, learnConfirmPage, resetConfirmPage, resetPrice, STAT_STEPS, storagePage,
+  characterPage, charactersPage, learnConfirmPage, resetConfirmPage, resetPrice, restockCopyPage, STAT_STEPS,
+  storagePage,
 } from "./accountViews.ts";
 import { albumCards, albumRequest, cardRank, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
@@ -45,6 +46,7 @@ import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
+import { restockChange, restockShown } from "./restock.ts";
 import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
@@ -516,13 +518,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { charId } = character;
-    const [inventory, cart, learned, all] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
-      store.characterItems(accountId, charId, "cart"), store.characterSkills(accountId, charId),
-      store.webRequests(accountId, REQUESTS_READ)]);
+    const [inventory, cart, learned, all, restock, storage] = await Promise.all([
+      store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
+      store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
+      store.restockList(accountId, charId), store.storageItems(accountId)]);
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
     const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
-      requests, error, c.req.query("skills")), error ? 400 : 200, reload);
+      requests, error, restock, storage, c.req.query("skills")), error ? 400 : 200, reload);
   };
 
   app.get("/characters/:char", (c) => showCharacter(c));
@@ -613,6 +616,25 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showCharacter(c, `That reset costs ${count(price)} zeny now. Check the price and try again.`);
     }
     return sendTraining(c, character, "Reset", `${pick},${price}`);
+  });
+
+  // The Restock card's forms (restockChange), with a page that asks before a copy replaces the list. The game reads
+  // the list each time the character restocks.
+  app.post("/characters/:char/restock", async (c) => {
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    const { accountId } = me(c);
+    const { charId } = character;
+    const [list, inventory] = await Promise.all([store.restockList(accountId, charId),
+      store.characterItems(accountId, charId, "inventory")]);
+    const form = await c.req.parseBody();
+    const changed = restockChange(database, list, inventory, character.name, form);
+    if (typeof changed === "string") return showCharacter(c, changed);
+    if (form.do === "copy" && (form.confirm !== "1" || form.shown !== restockShown(changed))) {
+      return page(c, "Restock", restockCopyPage(character, database, changed, form.confirm === "1"));
+    }
+    await store.saveRestock(accountId, charId, changed);
+    return c.redirect(`/characters/${charId}#restock`);
   });
 
   app.post("/characters/:char/cancel", async (c) => {

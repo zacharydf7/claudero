@@ -3,7 +3,7 @@ import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  OwnParagonCharacter, RespawnTimer, Store,
+  OwnParagonCharacter, RespawnTimer, RestockEntry, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
@@ -47,6 +47,8 @@ export class MemoryStore implements Store {
   carts = new Map<number, ItemStack[]>();
   /** Items in accounts' storage, by account id. */
   storages = new Map<number, ItemStack[]>();
+  /** Characters' Restock lists, by character id. */
+  restocks = new Map<number, RestockEntry[]>();
   /** Items in accounts' Storehouse storage tabs, by account id, then tab (1 to 3) less one. */
   storageTabs = new Map<number, ItemStack[][]>();
   /** Accounts' act progress and own Waystone records, by account id. */
@@ -208,6 +210,15 @@ export class MemoryStore implements Store {
 
   async storageItems(accountId: number, tab = 0) {
     return (tab ? this.storageTabs.get(accountId)?.[tab - 1] : this.storages.get(accountId)) ?? [];
+  }
+
+  async restockList(accountId: number, charId: number) {
+    if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
+    return [...this.restocks.get(charId) ?? []].sort((a, b) => a.itemId - b.itemId);
+  }
+
+  async saveRestock(accountId: number, charId: number, entries: RestockEntry[]) {
+    if (this.characters.some((c) => c.accountId === accountId && c.charId === charId)) this.restocks.set(charId, entries);
   }
 
   async characterSkills(accountId: number, charId: number) {

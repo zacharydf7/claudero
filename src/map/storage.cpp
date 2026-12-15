@@ -277,9 +277,11 @@ static enum e_storage_add storage_canGetItem(struct s_storage *stor, int32 idx, 
  * @param stor : Storage data
  * @param item_data : item to add
  * @param amount : quantity of items
+ * @param notify : whether to tell the client, false for a storage whose window isn't open (custom, #150)
  * @return 0:success, 1:failed, 2:failed because of room or stack checks
  */
-static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struct item *it, int32 amount)
+static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struct item *it, int32 amount,
+	bool notify = true)
 {
 	struct item_data *data;
 	int32 i;
@@ -293,12 +295,14 @@ static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struc
 		return 2;
 
 	if( !itemdb_canstore(it, pc_get_group_level(sd)) ) { // Check if item is storable. [Skotlex]
-		clif_displaymessage (sd->fd, msg_txt(sd,264));
+		if (notify)
+			clif_displaymessage (sd->fd, msg_txt(sd,264));
 		return 1;
 	}
 
 	if( (it->bound > BOUND_ACCOUNT) && !pc_can_give_bounded_items(sd) ) {
-		clif_displaymessage(sd->fd, msg_txt(sd,294));
+		if (notify)
+			clif_displaymessage(sd->fd, msg_txt(sd,294));
 		return 1;
 	}
 
@@ -310,7 +314,8 @@ static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struc
 
 				stor->u.items_storage[i].amount += amount;
 				stor->dirty = true;
-				clif_storageitemadded(sd,&stor->u.items_storage[i],i,amount);
+				if (notify)
+					clif_storageitemadded(sd,&stor->u.items_storage[i],i,amount);
 
 				return 0;
 			}
@@ -330,8 +335,10 @@ static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struc
 	stor->amount++;
 	stor->u.items_storage[i].amount = amount;
 	stor->dirty = true;
-	clif_storageitemadded(sd,&stor->u.items_storage[i],i,amount);
-	clif_updatestorageamount(*sd, stor->amount, stor->max_amount);
+	if (notify) {
+		clif_storageitemadded(sd,&stor->u.items_storage[i],i,amount);
+		clif_updatestorageamount(*sd, stor->amount, stor->max_amount);
+	}
 
 	return 0;
 }
@@ -1190,14 +1197,95 @@ bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode) {
 		return 0;
 	}
 
-	if (sd->premiumStorage.stor_id != num)
+	if (sd->premiumStorage.stor_id != num) {
+		// Custom (#150): a script may have filled the storage in memory (storage_stashitem); save it before another
+		// replaces it. A window opened by the player wins over a load for a script still on its way.
+		if (sd->premiumStorage.dirty)
+			storage_premiumStorage_save(sd);
+		pc_setreg2(sd, STORAGE_QUIET_VAR, 0);
 		return intif_storage_request(sd, TABLE_STORAGE, num, mode);
-	else {
+	} else {
 		sd->premiumStorage.state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
 		sd->premiumStorage.state.get = (mode&STOR_MODE_GET) ? 1 : 0;
 		storage_premiumStorage_open(sd);
 	}
 	return 1;
+}
+
+/**
+ * Custom (#150): loads a premium storage for a script without opening its window (loadstorage).
+ * intif_parse_StorageReceived skips the window while STORAGE_QUIET_VAR names the storage.
+ * @param sd Player who has the storage
+ * @param num Storage number
+ * @return true when the storage is loaded; otherwise asks the char server for it, once, and returns false
+ **/
+bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num) {
+	int64 loading = pc_readreg2(&sd, STORAGE_QUIET_VAR);
+
+	if (sd.premiumStorage.stor_id == num && !loading)
+		return true;
+	if (loading == num)
+		return false;
+	if (sd.premiumStorage.dirty)
+		storage_premiumStorage_save(&sd);
+	if (intif_storage_request(&sd, TABLE_STORAGE, num, STOR_MODE_ALL))
+		pc_setreg2(&sd, STORAGE_QUIET_VAR, num);
+	return false;
+}
+
+/**
+ * Custom (#150): whether scripts may move items between the player's bag and a storage whose window isn't open: only
+ * when the player may open storage at all, and not while any storage window, a trade or a shop is open, whose windows
+ * would no longer match.
+ * @param sd Player
+ **/
+bool storage_canstash(const map_session_data& sd) {
+	return pc_can_give_items(&sd) && !sd.state.storage_flag && !sd.state.trading && !sd.state.vending &&
+		!sd.state.prevend && !sd.state.buyingstore && !sd.state.banking && !sd.state.callshop;
+}
+
+/**
+ * Custom (#150): moves an item from the player's bag to a storage whose window isn't open (storeitem). Call
+ * storage_canstash first.
+ * @param sd Player
+ * @param stor The player's Kafra storage, or their loaded premium storage
+ * @param index Inventory index
+ * @param amount Number to move
+ * @return true when the item moved; false when it's equipped, can't be stored or doesn't fit
+ **/
+bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32 amount) {
+	if (storage_canAddItem(&stor, index, sd.inventory.u.items_inventory, amount, MAX_INVENTORY) != STORAGE_ADD_OK
+		|| sd.inventory.u.items_inventory[index].equip)
+		return false;
+	if (storage_additem(&sd, &stor, &sd.inventory.u.items_inventory[index], amount, false) != 0)
+		return false;
+	pc_delitem(&sd, index, amount, 0, 4, LOG_TYPE_STORAGE);
+	return true;
+}
+
+/**
+ * Custom (#150): moves up to an amount of an item from the player's Kafra storage, with its window closed, to their
+ * bag (restockitem), stopping when the bag is full or too heavy. Call storage_canstash first.
+ * @param sd Player
+ * @param nameid Item to move
+ * @param amount Most to move
+ * @return how many moved
+ **/
+int32 storage_restockitem(map_session_data& sd, t_itemid nameid, int32 amount) {
+	int32 moved = 0;
+
+	for (int32 i = 0; i < ARRAYLENGTH(sd.storage.u.items_storage) && moved < amount; i++) {
+		item& it = sd.storage.u.items_storage[i];
+
+		if (it.nameid != nameid)
+			continue;
+		int32 take = std::min(amount - moved, static_cast<int32>(it.amount));
+		if (pc_additem(&sd, &it, take, LOG_TYPE_STORAGE) != ADDITEM_SUCCESS)
+			break;
+		storage_delitem(&sd, &sd.storage, i, take);
+		moved += take;
+	}
+	return moved;
 }
 
 /**

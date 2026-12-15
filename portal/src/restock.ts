@@ -1,0 +1,75 @@
+import type { Database } from "./database.ts";
+import type { ItemStack, RestockEntry } from "./store.ts";
+
+/** The item types that don't stack, which Restock lists leave out, as npc/custom/stash.txt does. */
+const UNSTACKABLE = new Set(["Armor", "Weapon", "Petegg", "Petarmor", "ShadowGear"]);
+/** The most items a Restock list holds: as many as fit in a bag. */
+export const MAX_RESTOCK = 100;
+/** The most of one item a Restock list keeps, the size of a full stack in the bag. */
+export const MAX_RESTOCK_AMOUNT = 30000;
+
+/** Whether a Restock list can keep the item: one the database knows that stacks. */
+export function restockable(database: Database, itemId: number) {
+  const item = database.item.get(itemId);
+  return !!item && !UNSTACKABLE.has(item.type);
+}
+
+/** The stackable items in a bag with how many of each it holds, by item ID: what the game's "Set my Restock list to
+ * what I carry" saves. */
+export function carriedSupplies(database: Database, inventory: ItemStack[]): RestockEntry[] {
+  const amounts = new Map<number, number>();
+  for (const stack of inventory) {
+    if (restockable(database, stack.itemId)) amounts.set(stack.itemId, (amounts.get(stack.itemId) ?? 0) + stack.amount);
+  }
+  return [...amounts].sort(([a], [b]) => a - b)
+    .map(([itemId, amount]) => ({ itemId, amount: Math.min(amount, MAX_RESTOCK_AMOUNT) }));
+}
+
+/** The items the Restock card offers to add: the stackable ones in the bag or Kafra storage that aren't on the list
+ * yet, by name. */
+export function restockChoices(database: Database, list: RestockEntry[], inventory: ItemStack[],
+  storage: ItemStack[]) {
+  const listed = new Set(list.map((entry) => entry.itemId));
+  const ids = new Set([...inventory, ...storage].map((stack) => stack.itemId)
+    .filter((id) => !listed.has(id) && restockable(database, id)));
+  return [...ids].map((id) => database.item.get(id)!).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** A Restock list as "<item ID>:<amount>,...", which the copy's confirm page sends back so the copy saves only the
+ * list it showed. */
+export const restockShown = (list: RestockEntry[]) => list.map((entry) => `${entry.itemId}:${entry.amount}`).join(",");
+
+const AMOUNT_ERROR = `Amounts are whole numbers from 1 to ${MAX_RESTOCK_AMOUNT.toLocaleString("en-US")}.`;
+
+const amountOf = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
+
+/**
+ * The Restock list after one of the Restock card's forms, or why it can't change. `form.do` picks the form: "save"
+ * sets each listed item to its amount-<item ID> field, taking off those set to 0; "add" puts `form.item` on the list
+ * at `form.amount`, or changes its amount if it's there; "copy" replaces the list with the bag's stackable items.
+ */
+export function restockChange(database: Database, list: RestockEntry[], inventory: ItemStack[], name: string,
+  form: Record<string, unknown>): RestockEntry[] | string {
+  if (form.do === "save") {
+    const amounts = list.map((entry) => ({ itemId: entry.itemId, amount: amountOf(form[`amount-${entry.itemId}`]) }));
+    if (amounts.some((entry) => entry.amount === null || entry.amount > MAX_RESTOCK_AMOUNT)) {
+      return `Amounts are whole numbers from 0 to ${MAX_RESTOCK_AMOUNT.toLocaleString("en-US")}. Set one to 0 to take `
+        + "it off the list.";
+    }
+    return amounts.filter((entry) => entry.amount) as RestockEntry[];
+  }
+  if (form.do === "add") {
+    const itemId = amountOf(form.item);
+    const amount = amountOf(form.amount);
+    if (itemId === null || !restockable(database, itemId)) return "Only items that stack can go on a Restock list.";
+    if (!amount || amount > MAX_RESTOCK_AMOUNT) return AMOUNT_ERROR;
+    const others = list.filter((entry) => entry.itemId !== itemId);
+    if (others.length >= MAX_RESTOCK) return `A Restock list holds at most ${MAX_RESTOCK} items.`;
+    return [...others, { itemId, amount }].sort((a, b) => a.itemId - b.itemId);
+  }
+  if (form.do === "copy") {
+    const carried = carriedSupplies(database, inventory);
+    return carried.length ? carried : `${name} isn't carrying anything that stacks.`;
+  }
+  return "That change isn't valid. Reload the page and try again.";
+}

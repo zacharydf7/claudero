@@ -63,6 +63,10 @@ void storage_storageclose(map_session_data *sd);
 // The account variable that holds the order storage opens in, which npc/custom/commands.txt (F_StorageSort) sets.
 #define STORAGE_SORT_VAR "#StorageSort"
 
+// Custom (#150): the character variable naming the premium storage on its way for a script (loadstorage), which loads
+// without opening its window, or 0.
+#define STORAGE_QUIET_VAR "@QuietStorage"
+
 // The orders storage can open in, the values of STORAGE_SORT_VAR.
 enum e_storage_sort : int64 {
 	STORAGE_SORT_KIND = 0, // by kind, then name
@@ -99,6 +103,11 @@ bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode);
 void storage_premiumStorage_save(map_session_data *sd);
 void storage_premiumStorage_close(map_session_data *sd);
 void storage_premiumStorage_quit(map_session_data *sd);
+// Custom (#150): Quick Stash and Restock (npc/custom/stash.txt)
+bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num);
+bool storage_canstash(const map_session_data& sd);
+bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32 amount);
+int32 storage_restockitem(map_session_data& sd, t_itemid nameid, int32 amount);
 
 int32 compare_item(struct item *a, struct item *b);
 

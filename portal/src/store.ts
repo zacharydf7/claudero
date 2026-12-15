@@ -159,6 +159,12 @@ export interface CharacterLook {
   bottom: number;
 }
 
+/** An item a character keeps on hand: Restock (npc/custom/stash.txt) tops it up to `amount` from Kafra storage. */
+export interface RestockEntry {
+  itemId: number;
+  amount: number;
+}
+
 /** A stack of items in an inventory, a cart or storage. */
 export interface ItemStack {
   itemId: number;
@@ -278,6 +284,10 @@ export interface Store {
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
   /** The items in the account's Kafra storage, or with `tab` 1 to 3, in that Storehouse storage tab. */
   storageItems(accountId: number, tab?: number): Promise<ItemStack[]>;
+  /** A character's Restock list, by item ID, if the character is the account's; else none. */
+  restockList(accountId: number, charId: number): Promise<RestockEntry[]>;
+  /** Replaces a character's Restock list, if the character is the account's. */
+  saveRestock(accountId: number, charId: number, entries: RestockEntry[]): Promise<void>;
   /** A character's skills with their levels, by skill ID, if the character is the account's; else none. */
   characterSkills(accountId: number, charId: number): Promise<Map<number, number>>;
   /** The quests in a character's quest log, if the character is the account's; else none. */
