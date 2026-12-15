@@ -118,21 +118,29 @@ export function facts(rows: [string, unknown][]) {
     .map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
 }
 
+/** The kinds to search, with `kind` picked, and a box holding `search`. On the search page itself the picked tab is
+ * the current page and the box takes the focus; on an entry's page, neither. */
+const searchBar = (kind: DatabaseKind, search: string, searchPage: boolean) => html`<nav class="tabs"
+    aria-label="What to search">${DATABASE_KINDS.map((k) => html`<a
+      href="/database?kind=${k.kind}${search ? `&q=${encodeURIComponent(search)}` : ""}"${
+      k.kind === kind ? html` class="here" aria-current="${searchPage ? "page" : "true"}"` : ""}>${k.label}</a>`)}</nav>
+    <form method="get" action="/database" class="row">
+      <input type="hidden" name="kind" value="${kind}">
+      <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;"${
+        searchPage ? raw(" autofocus") : ""}>
+      <button type="submit">Search</button>
+    </form>`;
+
+/** The search bar atop an entry's page, set to the entry's kind. */
+const entrySearch = (kind: DatabaseKind) => html`<div class="card">${searchBar(kind, "", false)}</div>`;
+
 /** The search page: a box, the kinds to search and what matched. */
 export function databasePage(db: Database, kind: DatabaseKind, search: string, found: { items?: DbItem[];
   monsters?: DbMonster[]; maps?: DbMap[] }, seen: (kind: ObtainableKind, id: number) => Seen) {
   const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
   return html`<div class="card">
-    <nav class="tabs" aria-label="What to search">${DATABASE_KINDS.map((k) => html`<a
-      href="/database?kind=${k.kind}${search ? `&q=${encodeURIComponent(search)}` : ""}"${
-      k.kind === kind ? html` class="here" aria-current="page"` : ""}>${k.label}</a>`)}</nav>
-    <form method="get" action="/database" class="row">
-      <input type="hidden" name="kind" value="${kind}">
-      <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;"
-        autofocus>
-      <button type="submit">Search</button>
-    </form>
+    ${searchBar(kind, search, true)}
     ${search
       ? html`<p class="muted">${matches === 0
           ? `No ${label} have "${search}" in their names.`
@@ -246,7 +254,7 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, hunted: boo
     return monster ? [{ monster, chance, quest }] : [];
   });
   const sources = uses.sources[item.id] ?? [];
-  return html`<div class="card">
+  return html`${entrySearch("items")}<div class="card">
     <div class="db-head">
       ${item.picture ? html`<img class="db-picture" src="/img/picture/${item.picture}.webp" alt="">` : itemIcon(item)}
       <div>
@@ -374,7 +382,7 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
     const place = db.place.get(map);
     return place ? [{ place, n }] : [];
   });
-  return html`${you ? html`<style>${raw(JOURNAL_STYLE)}</style>` : ""}<div class="card">
+  return html`${you ? html`<style>${raw(JOURNAL_STYLE)}</style>` : ""}${entrySearch("monsters")}<div class="card">
     <div class="db-head">
       ${monsterPicture(monster, "large")}
       <div>
@@ -430,7 +438,7 @@ export function mapPage(db: Database, place: DbMap) {
     const monster = db.monster.get(id);
     return monster ? [{ monster, n }] : [];
   });
-  return html`<div class="card">
+  return html`${entrySearch("maps")}<div class="card">
     <div class="db-head">
       ${place.minimap ? html`<img class="db-minimap" src="/img/map/${place.minimap}.webp" alt="">` : ""}
       <div>

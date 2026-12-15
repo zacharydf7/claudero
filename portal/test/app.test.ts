@@ -628,6 +628,18 @@ test("database_ShouldListMatchingItems_WhenGivenPartOfANameWithoutSigningIn", as
   assert.match(body, /1 item matches\./);
 });
 
+test("databaseEntry_ShouldOfferASearchOfItsKind_WhenGivenAnItemMonsterOrMap", async () => {
+  const { get } = setup();
+  for (const [path, kind] of [["/database/items/909", "items"], ["/database/monsters/1002", "monsters"],
+    ["/database/maps/a1_rift3", "maps"]]) {
+    const body = await (await get(path)).text();
+    assert.match(body, new RegExp(`<a\\s+href="/database\\?kind=${kind}" class="here" aria-current="true">`));
+    assert.match(body, new RegExp(`<form method="get" action="/database" class="row">\\s*<input type="hidden" `
+      + `name="kind" value="${kind}">\\s*<input name="q" value="" [^>]*?width: auto;">`));
+  }
+  assert.match(await (await get("/database")).text(), /<input name="q" value="" [^>]*?width: auto;" autofocus>/);
+});
+
 test("database_ShouldSearchMonsters_WhenGivenMonstersKind", async () => {
   const { get } = setup();
   const body = await (await get("/database?kind=monsters&q=lun")).text();
