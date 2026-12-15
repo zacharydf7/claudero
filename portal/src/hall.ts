@@ -11,6 +11,8 @@ export interface HallData {
   bonuses: string[];
   /** The bonus that adds the Storehouse's storage tabs. */
   tabBonus: number;
+  /** The refine success bonus (hall.txt sets @HallRefine from it). */
+  refineBonus: number;
   /** levels[building][level - 1]: that level's bonuses, as [bonus, amount]. */
   levels: [number, number][][][];
   /** Trophies for each +1% damage against all bosses. */
@@ -60,6 +62,12 @@ export function bonusesAt(data: HallData, building: number, level: number) {
     for (const [bonus, amount] of parts) totals.set(bonus, (totals.get(bonus) ?? 0) + amount);
   }
   return [...totals].sort((a, b) => a[0] - b[0]).map((bonus) => bonusText(data, bonus));
+}
+
+/** One bonus summed over every building at the account's `levels`, as hall.txt adds them up. */
+export function hallBonus(data: HallData, levels: number[], bonus: number) {
+  return levels.flatMap((level, building) => data.levels[building].slice(0, level).flat())
+    .filter(([which]) => which === bonus).reduce((sum, [, amount]) => sum + amount, 0);
 }
 
 /** How many of its storage tabs the Storehouse has opened at `level`. */

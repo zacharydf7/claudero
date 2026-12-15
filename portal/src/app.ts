@@ -5,6 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { characterPage, charactersPage, storagePage } from "./accountViews.ts";
+import { materialIds, POOLS, type CraftingData } from "./crafting.ts";
+import { craftingPage } from "./craftingViews.ts";
 import type { ActsData } from "./acts.ts";
 import { actsPage, listedRespawns } from "./actsViews.ts";
 import { runningEvents, type EventsData } from "./events.ts";
@@ -24,7 +26,7 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import type { Guide } from "./guides.ts";
 import { parseNewComment, parseNewIssue } from "./issues.ts";
-import { STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
+import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from "./hall.ts";
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
@@ -65,6 +67,8 @@ export interface AppOptions {
   events: EventsData;
   /** The monsters and items players can't come across, and the events' own, from obtainable.json. */
   obtainable: Obtainable;
+  /** The crafting hub's materials, bonus families and refining table, from crafting.json. */
+  crafting: CraftingData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -100,7 +104,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, guides, serverName, secret,
+    obtainable, crafting, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -204,7 +208,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const item = database.item.get(Number(c.req.param("id")));
     if (!item) return page(c, "Not found", messagePage("Not found", "There's no item with that ID."), 404);
     const account = c.get("account");
-    const holdings = account ? await store.itemHoldings(account.accountId, item.id) : null;
+    const holdings = account ? await store.itemHoldings(account.accountId, [item.id]) : null;
     const hunted = hunt.items.some((entry) => entry.id === item.id);
     return page(c, item.name, itemPage(database, itemUses, item, hunted, holdings,
       obtainable.seen("items", item.id, now())));
@@ -260,6 +264,24 @@ export function createApp(options: AppOptions): Hono<Env> {
     const guide = guides.find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
     return page(c, guide.title, guidePage(guide));
+  });
+
+  // The bonus table's gear, tier and catalyst come from the query, each falling back to the first. Signed in, the page
+  // also counts the account's materials and its Guild Hall's refine bonus.
+  app.get("/crafting", async (c) => {
+    const account = c.get("account");
+    const pool = wholeNumber(c.req.query("pool")) ?? 0;
+    const tier = wholeNumber(c.req.query("tier")) ?? 1;
+    const asked = c.req.query("catalyst");
+    const catalyst = asked === "offering" ? "offering" as const
+      : crafting.catalysts.find(([id]) => String(id) === asked)?.[0] ?? null;
+    const pick = { pool: pool < POOLS.length ? pool : 0, tier: tier >= 1 && tier <= 4 ? tier : 1, catalyst };
+    const [holdings, record] = account
+      ? await Promise.all([store.itemHoldings(account.accountId, materialIds(crafting)),
+        store.accountHall(account.accountId)])
+      : [null, null];
+    return page(c, "Crafting", craftingPage(crafting, database, pick, holdings,
+      record ? hallBonus(hall, record.levels, hall.refineBonus) : null));
   });
 
   // Everything below requires a signed-in account.

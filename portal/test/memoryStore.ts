@@ -237,18 +237,21 @@ export class MemoryStore implements Store {
     return this.serverNumbers.get(name) ?? 0;
   }
 
-  async itemHoldings(accountId: number, itemId: number) {
-    const total = (stacks: ItemStack[] | undefined, worn = false) => (stacks ?? [])
-      .filter((stack) => stack.itemId === itemId && (!worn || stack.equip))
-      .reduce((sum, stack) => sum + stack.amount, 0);
-    const holdings: ItemHolding[] = [
-      { place: "storage", tab: 0, character: null, amount: total(this.storages.get(accountId)), equipped: 0 },
-      ...[1, 2, 3].map((tab) => ({ place: "tab" as const, tab, character: null,
-        amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0 })),
-      ...this.characters.filter((c) => c.accountId === accountId).flatMap((c) => [
-        { place: "inventory" as const, tab: 0, character: c.name, amount: total(this.inventories.get(c.charId)),
-          equipped: total(this.inventories.get(c.charId), true) },
-        { place: "cart" as const, tab: 0, character: c.name, amount: total(this.carts.get(c.charId)), equipped: 0 }])];
+  async itemHoldings(accountId: number, itemIds: number[]) {
+    const holdings = itemIds.flatMap((itemId): ItemHolding[] => {
+      const total = (stacks: ItemStack[] | undefined, worn = false) => (stacks ?? [])
+        .filter((stack) => stack.itemId === itemId && (!worn || stack.equip))
+        .reduce((sum, stack) => sum + stack.amount, 0);
+      return [
+        { itemId, place: "storage", tab: 0, character: null, amount: total(this.storages.get(accountId)), equipped: 0 },
+        ...[1, 2, 3].map((tab) => ({ itemId, place: "tab" as const, tab, character: null,
+          amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0 })),
+        ...this.characters.filter((c) => c.accountId === accountId).flatMap((c) => [
+          { itemId, place: "inventory" as const, tab: 0, character: c.name,
+            amount: total(this.inventories.get(c.charId)), equipped: total(this.inventories.get(c.charId), true) },
+          { itemId, place: "cart" as const, tab: 0, character: c.name, amount: total(this.carts.get(c.charId)),
+            equipped: 0 }])];
+    });
     return holdings.filter((holding) => holding.amount > 0);
   }
 

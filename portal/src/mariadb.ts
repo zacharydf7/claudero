@@ -466,20 +466,21 @@ export class MariaDbStore implements Store {
     return rows[0] ? Number(rows[0].value) || 0 : 0;
   }
 
-  async itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]> {
+  async itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]> {
+    if (!itemIds.length) return [];
     const kept = (table: string, tab: number) =>
-      `SELECT '${tab ? "tab" : "storage"}' AS place, ${tab} AS tab, NULL AS name, NULL AS slot, SUM(amount) AS amount, `
-      + `0 AS equipped FROM ${table} WHERE account_id = ? AND nameid = ?`;
+      `SELECT nameid, '${tab ? "tab" : "storage"}' AS place, ${tab} AS tab, NULL AS name, NULL AS slot, `
+      + `SUM(amount) AS amount, 0 AS equipped FROM ${table} WHERE account_id = ? AND nameid IN (?) GROUP BY nameid`;
     const carried = (place: string, table: string) =>
-      `SELECT '${place}' AS place, 0 AS tab, c.name, c.char_num AS slot, SUM(i.amount) AS amount, `
+      `SELECT i.nameid, '${place}' AS place, 0 AS tab, c.name, c.char_num AS slot, SUM(i.amount) AS amount, `
       + `SUM(IF(i.equip <> 0, i.amount, 0)) AS equipped FROM ${table} i JOIN \`char\` c ON c.char_id = i.char_id `
-      + "WHERE c.account_id = ? AND i.nameid = ? GROUP BY c.char_id";
+      + "WHERE c.account_id = ? AND i.nameid IN (?) GROUP BY c.char_id, i.nameid";
     const queries = [...STORAGE_TABLES.map(kept), carried("inventory", "inventory"), carried("cart", "cart_inventory")];
     const [rows] = await this.pool.query<RowDataPacket[]>(
       `${queries.join(" UNION ALL ")} ORDER BY slot, FIELD(place, 'storage', 'tab', 'inventory', 'cart'), tab`,
-      queries.flatMap(() => [accountId, itemId]));
-    return rows.filter((row) => Number(row.amount) > 0).map((row) => ({ place: row.place, tab: Number(row.tab),
-      character: row.name, amount: Number(row.amount), equipped: Number(row.equipped) }));
+      queries.flatMap(() => [accountId, itemIds]));
+    return rows.filter((row) => Number(row.amount) > 0).map((row) => ({ itemId: Number(row.nameid), place: row.place,
+      tab: Number(row.tab), character: row.name, amount: Number(row.amount), equipped: Number(row.equipped) }));
   }
 
   async respawnTimers(maps: string[]): Promise<RespawnTimer[]> {

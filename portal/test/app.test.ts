@@ -12,6 +12,7 @@ import { indexDatabase } from "../src/database.ts";
 import { parseGuide } from "../src/guides.ts";
 import type { ItemUses } from "../src/items.ts";
 import { loadHall, type HallData } from "../src/hall.ts";
+import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { Obtainable } from "../src/obtainable.ts";
@@ -52,7 +53,7 @@ const DATABASE = indexDatabase({
   maps: [{ map: "a1_rift3", name: "Memory Rift: El Mes Plateau", act: 1, power: 150, monsters: [[1002, 70]],
     minimap: "prt_fild08" }, { map: "a1_feast", name: "the Poring King's Feast", act: 1, power: null,
     monsters: [[1063, 0]] }],
-  options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%" },
+  options: { 1: "MaxHP +%d", 9: "MaxHP +%d%%", 97: "ATK +%d%% against Formless monster" },
   mapNames: { a1_camp: "Hunter's Rest" },
   acts: [{ act: 1, areas: [["a1_camp", "Hunter's Rest"], ["a1_fild01", "Greenwood Road"], ["a1_den", "Rotwood Den"]],
     waypoints: ["a1_camp", "a1_den"], rifts: ["a1_rift3"] }],
@@ -127,13 +128,18 @@ const JOURNAL: JournalData = {
     monsters: [], bosses: [] }] },
 };
 
-// Each building's odd levels give +1 STR and its even ones +1% ATK. Poring Cards feed the Forge, Jellopies the
-// Storehouse, and Jellopy is the weekly material every week.
-const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus: 1,
+// Each building's odd levels give +1 STR and its even ones +1% ATK, which also stands in for the refine bonus. Poring
+// Cards feed the Forge, Jellopies the Storehouse, and Jellopy is the weekly material every week.
+const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus: 1, refineBonus: 1,
   levels: [0, 1, 2, 3, 4].map(() => Array.from({ length: 20 }, (_, i) => [[i % 2, 1]] as [number, number][])),
   trophyStep: 2, materials: [[4001, 0, 5], [909, 4, 1]], weekly: [909],
   trophies: [{ mob: 1002, venture: 0, where: "on Greenwood Road" },
     { mob: 1063, venture: 1, where: "for all five stars in the Poring King's Feast" }] };
+
+// The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
+// only catalyst (Formless).
+const CRAFTING: CraftingData = { ...loadCrafting(),
+  materials: { shards: [909], dust: 4001, essences: [], stones: [], seal: 0 }, catalysts: [[1201, [97, 107, 87]]] };
 
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
@@ -173,6 +179,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     acts: ACTS,
     events: EVENTS,
     obtainable: OBTAINABLE,
+    crafting: CRAFTING,
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -704,6 +711,73 @@ test("databaseItem_ShouldSayYouHaveNone_WhenSignedInWithoutIt", async () => {
 test("databaseItem_ShouldNotSayWhatYouHave_WhenSignedOut", async () => {
   const { get } = setup();
   assert.doesNotMatch(await (await get("/database/items/909")).text(), /You have/);
+});
+
+test("crafting_ShouldAskToSignInAndShowTheTables_WhenSignedOut", async () => {
+  const { get } = setup();
+  const body = await (await get("/crafting")).text();
+  assert.match(body, /<a href="\/login">Sign in<\/a> to see how many/);
+  assert.match(body, /<option value="0" selected>Melee weapons<\/option>/);
+  assert.match(body,
+    /<td>STR, AGI, VIT, INT, DEX, LUK<\/td>\s*<td>[\d.]+%<\/td>\s*<td>5 to 10<\/td>\s*<td>8 to 12<\/td>/);
+  assert.match(body,
+    /Weapon element <span class="muted">\(one per item\)<\/span><\/td>\s*<td>[\d.]+%<\/td>\s*<td>—<\/td>\s*<td>—</);
+  assert.match(body, /Your Guild Hall&#39;s refine bonus adds to each chance\./);
+  assert.match(body, /<td>\+4<\/td><td>Always<\/td>/);
+  assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td><\/td><td>12,500 zeny<\/td>/);
+  assert.doesNotMatch(body, /<th>With /);
+});
+
+test("crafting_ShouldCountTheAccountsMaterialsAndHeldCatalystsOnly_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.storages.set(2000000, [{ ...STACK, amount: 5 }]);
+  store.inventories.set(150000, [{ ...STACK, amount: 2 }]);
+  const cookie = await signIn();
+  let body = await (await get("/crafting", cookie)).text();
+  assert.match(body, /Jellopy<\/a><\/td>\s*<td>7<\/td>\s*<td>5 in Kafra storage, 2 on Suyin<\/td>/);
+  assert.match(body, /Poring Card<\/a><\/td>\s*<td><span class="muted">None<\/span><\/td>/);
+  assert.doesNotMatch(body, /Knife<\/a>/);
+  assert.doesNotMatch(body, /refine bonus/);
+  store.carts.set(150000, [{ ...STACK, itemId: 1201 }]);
+  body = await (await get("/crafting", cookie)).text();
+  assert.match(body, /Knife<\/a><\/td>\s*<td>1<\/td>\s*<td>1 in Suyin's cart<\/td>/);
+});
+
+test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
+  const { get, signIn, store } = setup();
+  // Every building at level 20: ten +1% levels each, so +50%.
+  store.halls.set(2000000, { levels: [20, 20, 20, 20, 20], supplies: [0, 0, 0, 0, 0] });
+  const body = await (await get("/crafting", await signIn())).text();
+  assert.match(body, /Your Guild Hall adds 50% to each chance, as shown\./);
+  assert.match(body, /<td>\+5<\/td><td>100%<\/td>/);
+  assert.match(body, /<td>\+10<\/td><td>75%<\/td>/);
+});
+
+test("crafting_ShouldShowTheCatalystsOptionsAndRaisedChances_WhenGivenACatalyst", async () => {
+  const { get } = setup();
+  const body = await (await get("/crafting?pool=0&tier=4&catalyst=1201")).text();
+  assert.match(body, /<option value="1201" selected>Knife<\/option>/);
+  assert.match(body, /With the Knife, one new bonus in three comes from its group/);
+  assert.match(body, /<td>ATK \+\d+ to \d+% against Formless monster<\/td>\s*<td>[\d.]+%<\/td><td class="up">/);
+  assert.match(body, /<th>With\s+the Knife<\/th>/);
+});
+
+test("crafting_ShouldSayTheArtisanWontOfferIt_WhenGivenACatalystTheGearDoesntRoll", async () => {
+  const { get } = setup();
+  const body = await (await get("/crafting?pool=7&catalyst=1201")).text();
+  assert.match(body, /This gear rolls none of the Knife's bonuses, so the Artisan won't offer it\./);
+  assert.doesNotMatch(body, /<th>With /);
+});
+
+test("crafting_ShouldPriceTheOfferingAndFallBack_WhenGivenTheOfferingOrBadValues", async () => {
+  const { get } = setup();
+  assert.match(await (await get("/crafting?pool=10&tier=2&catalyst=offering")).text(),
+    /At tier 2 the offering costs 40,000 zeny\./);
+  const body = await (await get("/crafting?pool=99&tier=9&catalyst=4001")).text();
+  assert.match(body, /<option value="0" selected>Melee weapons<\/option>/);
+  assert.match(body, /<option value="1" selected>Tier 1: under 5,000 zeny<\/option>/);
+  assert.match(body, /<option value="" selected>None<\/option>/);
 });
 
 test("databaseMonster_ShouldListDropsAndMaps_WhenGivenAnId", async () => {

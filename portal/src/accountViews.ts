@@ -69,8 +69,8 @@ export function slotCards(stack: ItemStack) {
   return NOT_CARDS.includes(stack.cards[0]) ? [] : stack.cards.filter((card) => card > 0);
 }
 
-/** A random option as the game words it, such as "MaxHP +5%". */
-export function optionText(database: Database, id: number, value: number) {
+/** A random option as the game words it, such as "MaxHP +5%", or with a range for `value`, "MaxHP +5-8%". */
+export function optionText(database: Database, id: number, value: number | string) {
   const text = database.options[id];
   return text ? text.replace("%d", String(value)).replaceAll("%%", "%") : `Bonus ${id}: ${value}`;
 }

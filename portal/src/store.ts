@@ -153,6 +153,7 @@ export interface ItemStack {
 
 /** Some of an item that an account owns, and where it is. */
 export interface ItemHolding {
+  itemId: number;
   place: "storage" | "tab" | "inventory" | "cart";
   /** The Storehouse storage tab (1 to 3) when `place` is "tab", else 0. */
   tab: number;
@@ -259,8 +260,9 @@ export interface Store {
   monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord>;
   /** A permanent global number variable's value ($<name>, in mapreg), as the map server last saved it, or 0. */
   serverNumber(name: string): Promise<number>;
-  /** Where the account has an item: storage, then the Storehouse tabs, then its characters in select-screen order. */
-  itemHoldings(accountId: number, itemId: number): Promise<ItemHolding[]>;
+  /** Where the account has any of `itemIds`: storage, then the Storehouse tabs, then its characters in select-screen
+   * order. */
+  itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]>;
   /** The dead monsters from slow spawns on `maps`, the soonest back first. */
   respawnTimers(maps: string[]): Promise<RespawnTimer[]>;
   /** The account's progress in each act it has found any area of, by act. */

@@ -170,6 +170,12 @@ export function databasePage(db: Database, kind: DatabaseKind, search: string, f
 function holdingsLine(holdings: ItemHolding[]) {
   const total = holdings.reduce((sum, holding) => sum + holding.amount, 0);
   if (!total) return html`<p class="muted">You have none.</p>`;
+  return html`<p><strong>You have ${count(total)}:</strong> ${holdingPlaces(holdings)}.
+    <span class="muted">Counts are as the game last saved them.</span></p>`;
+}
+
+/** Each place in `holdings`, as "3 in Kafra storage, 2 on Suyin (1 equipped)". */
+export function holdingPlaces(holdings: ItemHolding[]) {
   const places = holdings.map((h) => {
     const amount = count(h.amount);
     if (h.place === "storage") return html`${amount} in Kafra storage`;
@@ -177,8 +183,7 @@ function holdingsLine(holdings: ItemHolding[]) {
     if (h.place === "cart") return html`${amount} in ${h.character}'s cart`;
     return html`${amount} on ${h.character}${h.equipped ? ` (${count(h.equipped)} equipped)` : ""}`;
   });
-  return html`<p><strong>You have ${count(total)}:</strong> ${places.map((place, i) => html`${i ? ", " : ""}${place}`)}.
-    <span class="muted">Counts are as the game last saved them.</span></p>`;
+  return places.map((place, i) => html`${i ? ", " : ""}${place}`);
 }
 
 /** A row's other items, zeny and Marks, as "50 Fluff, 20 Cobweb and 20,000 zeny". */

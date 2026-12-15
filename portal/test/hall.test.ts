@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bonusesAt, donations, levelText, loadHall, storageTabs, trophiesHave, weeklyMaterial, type HallData }
-  from "../src/hall.ts";
+import {
+  bonusesAt, donations, hallBonus, levelText, loadHall, storageTabs, trophiesHave, weeklyMaterial, type HallData,
+} from "../src/hall.ts";
 
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][] };
@@ -20,6 +21,11 @@ test("weeklyMaterial_ShouldPickTheGamesMaterialAndEndOnMonday_WhenGivenAThursday
 test("bonusesAt_ShouldSumEachBonusInTheGamesOrder_WhenGivenALevel", () => {
   assert.deepEqual(bonusesAt(HALL, 0, 3), ["+2 STR", "+5% ATK"]);
   assert.equal(levelText(HALL, 0, 2), "+2% ATK, +1 STR");
+});
+
+test("hallBonus_ShouldSumTheBonusOverEveryBuildingsLevels_WhenGivenLevels", () => {
+  // Levels 1 to 3 of every building give 0, 2 and 3% ATK.
+  assert.equal(hallBonus(HALL, [3, 0, 2, 0, 1], 1), 5 + 2);
 });
 
 test("donations_ShouldHalveOtherBuildingsMaterialsRoundingUp_WhenGivenTheStorehouse", () => {
