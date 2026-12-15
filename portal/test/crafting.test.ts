@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  craftedRange, loadCrafting, poolShares, reviewGear, type AffixFamily, type CraftingData,
+  craftedRange, loadCrafting, poolShares, reviewGear, shardTrade, type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -62,4 +62,21 @@ test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUni
 test("craftedRange_ShouldRunFromTheMiddleToAQuarterPastTheTop_WhenGivenATier", () => {
   assert.deepEqual(craftedRange(family("A", [1], 1, [0, 0, 10, 20, 0, 0, 0, 0]), 2), [15, 25]);
   assert.deepEqual(craftedRange(family("A", [1], 1, [1, 2, 0, 0, 0, 0, 0, 0]), 1), [2, 3]);
+});
+
+test("shardTrade_ShouldPriceTheTrade_WhenGivenATradeTheArtisanMakes", () => {
+  const { dust } = DATA.materials;
+  const [[shard, price]] = DATA.dustPrices;
+  assert.deepEqual(shardTrade(DATA, "ShardBuy", shard, 3), { get: shard, give: dust, cost: price * 3 });
+  const [first, second] = DATA.tradeUp.line;
+  assert.deepEqual(shardTrade(DATA, "ShardUp", first, 2), { get: second, give: first, cost: DATA.tradeUp.cost * 2 });
+});
+
+test("shardTrade_ShouldRefuse_WhenGivenAnUnknownShardTheLastInTheLineOrABadAmount", () => {
+  const [[shard]] = DATA.dustPrices;
+  assert.equal(shardTrade(DATA, "ShardBuy", 909, 1), null);
+  assert.equal(shardTrade(DATA, "ShardUp", DATA.tradeUp.line.at(-1)!, 1), null);
+  assert.equal(shardTrade(DATA, "ShardBuy", shard, 0), null);
+  assert.equal(shardTrade(DATA, "ShardBuy", shard, DATA.tradeMost + 1), null);
+  assert.notEqual(shardTrade(DATA, "ShardBuy", shard, DATA.tradeMost), null);
 });

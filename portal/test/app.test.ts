@@ -139,7 +139,9 @@ const HALL: HallData = { ...loadHall(), bonuses: ["+# STR", "+#% ATK"], tabBonus
 // The real bonus families and refining table, with Jellopy as the only shard, Poring Cards as dust and Knives as the
 // only catalyst (Formless).
 const CRAFTING: CraftingData = { ...loadCrafting(),
-  materials: { shards: [909], dust: 4001, essences: [], stones: [], seal: 0 }, catalysts: [[1201, [97, 107, 87]]] };
+  materials: { shards: [909], dust: 4001, essences: [], stones: [], seal: 0 }, catalysts: [[1201, [97, 107, 87]]],
+  // Jellopy costs 10 Poring Cards (the dust), and 4 Jellopys make a Knife.
+  dustPrices: [[909, 10]], tradeUp: { line: [909, 1201], cost: 4 } };
 
 // One path, with a base small enough to count by hand: level n costs 10 + n XP.
 const PARAGON: ParagonData = {
@@ -770,6 +772,59 @@ test("crafting_ShouldShowTheChosenCharactersWornGearAndNextSteps_WhenSignedIn", 
     /Kestrel isn't wearing anything the Artisan works on\./);
 });
 
+test("crafting_ShouldQueueATradeForTheChosenCharacter_WhenGivenATrade", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  const response = await post("/crafting/trade", { char: "150000", kind: "ShardBuy", shard: "909", amount: "3" },
+    cookie);
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "/crafting?char=150000#trade");
+  assert.deepEqual(store.requests.map((r) => [r.accountId, r.charId, r.kind, r.arg]),
+    [[2000000, 150000, "ShardBuy", "909,3"]]);
+  const body = await (await get("/crafting", cookie)).text();
+  assert.match(body, /<option value="909">4 Jellopys for 1 Knife<\/option>/);
+  assert.match(body, /3 Jellopys for 30 Poring Card<\/span>\s*<span class="muted">Waiting for Suyin to log in\./);
+});
+
+test("crafting_ShouldRefuseTheTrade_WhenGivenTheLastShardOrAnotherAccountsCharacter", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, accountId: 2000001 }];
+  const last = await post("/crafting/trade", { char: "150000", kind: "ShardUp", shard: "1201", amount: "1" }, cookie);
+  assert.equal(last.status, 400);
+  assert.match(await last.text(), /That trade isn&#39;t valid/);
+  const theirs = await post("/crafting/trade", { char: "150001", kind: "ShardBuy", shard: "909", amount: "1" }, cookie);
+  assert.equal(theirs.status, 400);
+  assert.equal(store.requests.length, 0);
+});
+
+test("crafting_ShouldTakeBackAWaitingTrade_WhenItsCharacterIsOffline", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  await post("/crafting/trade", { char: "150000", kind: "ShardUp", shard: "909", amount: "2" }, cookie);
+  const response = await post("/crafting/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(response.status, 302);
+  assert.equal(store.requests.length, 0);
+});
+
+test("crafting_ShouldKeepTheTradeAndReloadUntilItsSaved_WhenItsCharacterIsOnline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  await post("/crafting/trade", { char: "150000", kind: "ShardBuy", shard: "909", amount: "1" }, cookie);
+  assert.match(await (await get("/crafting", cookie)).text(), /setTimeout\(\(\) => location\.reload\(\), 3000\)/);
+  const response = await post("/crafting/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /Suyin is online/);
+  assert.equal(store.requests.length, 1);
+  Object.assign(store.requests[0], { state: "done", message: "10 Shard Dust for 1 Jellopy.", doneAt: new Date(0) });
+  const body = await (await get("/crafting", cookie)).text();
+  assert.doesNotMatch(body, /location\.reload/);
+  assert.match(body, /<span class="notice">10 Shard Dust for 1 Jellopy\.<\/span>/);
+});
+
 test("crafting_ShouldAddTheHallsRefineBonusUpToAHundred_WhenSignedInWithAHallBonus", async () => {
   const { get, signIn, store } = setup();
   // Every building at level 20: ten +1% levels each, so +50%.
@@ -1118,6 +1173,18 @@ test("paragonCancel_ShouldTakeBackOnlyWaitingRequests_WhenGivenOwnOfflineCharact
     assert.equal(await gone.text(), "That change isn't waiting anymore. Reload the page to see where it stands.");
   }
   assert.deepEqual(ids(), [1, 4]);
+});
+
+test("paragon_ShouldLeaveTheCharactersShardTradesAlone_WhenGivenAWaitingTrade", async () => {
+  const { get, post, signIn, store } = setup();
+  const you = store.accounts[0].accountId;
+  store.paragon = [atParagon({ accountId: you, name: "Resting", classId: 4008, level: 3, xp: 43, rested: 0,
+    power: null, ranks: [], charId: 7 })];
+  await store.addWebRequest(you, 7, "ShardBuy", "909,3");
+  const cookie = await signIn();
+  assert.equal((await get("/paragon", cookie)).status, 200);
+  await post("/paragon/7/cancel", {}, cookie);
+  assert.equal(store.requests.length, 1);
 });
 
 test("paragonSpend_ShouldRefuse_WhenGivenAnotherAccountsCharacterOrNoNode", async () => {

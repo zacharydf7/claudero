@@ -39,6 +39,12 @@ export interface CraftingData {
   socketable: number[];
   /** [copy, original] for each item copied from another, such as a unique with more card slots. */
   originals: [number, number][];
+  /** [shard, price in Shard Dust] for each shard the Artisan trades dust for. */
+  dustPrices: [number, number][];
+  /** The Shard Exchange's line, each shard trading up to the next, and how many of one make one of the next. */
+  tradeUp: { line: number[]; cost: number };
+  /** The most shards one trade on the portal asks for (F_WebTradeMost). */
+  tradeMost: number;
 }
 
 export function loadCrafting(): CraftingData {
@@ -75,6 +81,25 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
   });
   return { fixed, unique: within(original, data.uniques), tier, bonuses, corruption,
     canSocket: data.socketable.includes(stack.itemId) };
+}
+
+/** Whether a web request's kind is a shard trade. */
+export const isTrade = (kind: string): kind is "ShardBuy" | "ShardUp" => kind === "ShardBuy" || kind === "ShardUp";
+
+/**
+ * A trade on the portal (F_WebShardBuy, F_WebShardUp): `amount` of `shard` for Shard Dust, or `amount` of the shard
+ * after `shard` in the Shard Exchange's line for some of `shard`. Gives the shard it gets, the item it gives and how
+ * many, or null when the Artisan doesn't make that trade.
+ */
+export function shardTrade(data: CraftingData, kind: "ShardBuy" | "ShardUp", shard: number, amount: number) {
+  if (!Number.isInteger(amount) || amount < 1 || amount > data.tradeMost) return null;
+  if (kind === "ShardBuy") {
+    const price = data.dustPrices.find(([id]) => id === shard)?.[1];
+    return price === undefined ? null : { get: shard, give: data.materials.dust, cost: price * amount };
+  }
+  const { line, cost } = data.tradeUp;
+  const step = line.indexOf(shard);
+  return step < 0 || step === line.length - 1 ? null : { get: line[step + 1], give: shard, cost: cost * amount };
 }
 
 /** The pools bonuses roll from, by F_AffixPool's numbers. */

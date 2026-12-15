@@ -30,6 +30,9 @@ class CraftingTests(unittest.TestCase):
                          {'options': [242, 243, 244, 238], 'prices': [10000, 40000, 120000, 300000]})
         self.assertEqual(self.DATA['refine']['chance'][5], 75)
         self.assertEqual(self.DATA['materials']['seal'], 60056)
+        self.assertEqual(self.DATA['dustPrices'][0], [60001, 10])
+        self.assertEqual(self.DATA['tradeUp'], {'line': [60001, 60002, 60003, 60005], 'cost': 4})
+        self.assertEqual(self.DATA['tradeMost'], 30000)
 
     def test_render_should_read_the_artisans_item_rules_when_given_the_crafting_and_socket_scripts(self):
         self.assertEqual(self.DATA['fixedPower'], [[61000, 63999], [66000, 66999], [60209, 60213]])

@@ -56,7 +56,7 @@ export interface OwnParagonCharacter extends ParagonCharacter {
 export interface WebRequest {
   id: number;
   charId: number;
-  kind: "ParagonSpend" | "ParagonReset" | "HallDonate";
+  kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -233,10 +233,10 @@ export interface Store {
   /** The account's latest requests, newest first: at most `limit`, and every one still pending besides. */
   webRequests(accountId: number, limit: number): Promise<WebRequest[]>;
   /**
-   * Takes back the character's request `id`, or all its requests when `id` is null, if the game hasn't applied it, and
-   * says how many it took back.
+   * Takes back the character's request `id`, or all its requests when `id` is null, of one of `kinds`, if the game
+   * hasn't applied it, and says how many it took back.
    */
-  cancelWebRequests(accountId: number, charId: number, id: number | null): Promise<number>;
+  cancelWebRequests(accountId: number, charId: number, id: number | null, kinds: WebRequest["kind"][]): Promise<number>;
   /** The players' accounts that have cleared a Waystone, best tier first, then most guardian kills, at most `limit`. */
   waystoneRecords(limit: number): Promise<WaystoneRecord[]>;
   /** The account's records in each Venture it has any in, by Venture number. */

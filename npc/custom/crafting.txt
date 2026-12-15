@@ -696,6 +696,69 @@ OnInit:
 	end;
 }
 
+// The most of a shard one portal trade asks for (F_WebShardBuy, F_WebShardUp), which keeps the dust or shards it
+// costs well inside the script engine's numbers.
+function	script	F_WebTradeMost	{
+	return 30000;
+}
+
+// F_WebShardBuy "<shard>,<amount>": trades the attached player's Shard Dust for <amount> of the shard at the Salvager's
+// prices, taking the dust from the bag and then Kafra storage (F_Have, F_Take) and putting the shards in the bag. For
+// the portal (webrequests.txt).
+function	script	F_WebShardBuy	{
+	explode(.@arg$, getarg(0), ",");
+	.@item = atoi(.@arg$[0]);
+	.@amount = atoi(.@arg$[1]);
+	copyarray .@shards, getvariableofnpc(.Shards, "Salvager#camp"),
+		getarraysize(getvariableofnpc(.Shards, "Salvager#camp"));
+	.@i = inarray(.@shards, .@item);
+	if (.@i < 0 || .@amount < 1 || .@amount > callfunc("F_WebTradeMost"))
+		return "The Artisan doesn't trade dust for that.";
+	.@dust = getvariableofnpc(.Dust, "Salvager#camp");
+	// The engine can't count or take from a storage window that's open.
+	if (storagecountitem(.@dust) < 0)
+		return "Close your Kafra storage in the game, then trade again.";
+	.@price = getelementofarray(getvariableofnpc(.ShardPrice, "Salvager#camp"), .@i) * .@amount;
+	if (F_Have(.@dust) < .@price)
+		return .@amount + " " + getitemname(.@item) + (.@amount == 1 ? " costs " : "s cost ") + .@price
+			+ " Shard Dust, and you have " + F_Have(.@dust) + ".";
+	if (!checkweight(.@item, .@amount))
+		return strcharinfo(0) + " can't carry that many.";
+	F_Take(.@dust, .@price);
+	getitem .@item, .@amount;
+	@web_ok = 1;
+	return .@price + " Shard Dust for " + .@amount + " " + getitemname(.@item) + (.@amount == 1 ? "" : "s") + ".";
+}
+
+// F_WebShardUp "<shard>,<amount>": trades the attached player's shards up the Shard Exchange's line for <amount> of the
+// next one, taking them from the bag and then Kafra storage (F_Have, F_Take) and putting the new ones in the bag. For
+// the portal (webrequests.txt).
+function	script	F_WebShardUp	{
+	explode(.@arg$, getarg(0), ",");
+	.@from = atoi(.@arg$[0]);
+	.@amount = atoi(.@arg$[1]);
+	copyarray .@line, getvariableofnpc(.Line, "Shard Exchange#camp"),
+		getarraysize(getvariableofnpc(.Line, "Shard Exchange#camp"));
+	.@i = inarray(.@line, .@from);
+	// The last shard in the line has nothing to trade up to.
+	if (.@i < 0 || .@i == getarraysize(.@line) - 1 || .@amount < 1 || .@amount > callfunc("F_WebTradeMost"))
+		return "The Artisan doesn't trade that up.";
+	.@to = .@line[.@i + 1];
+	if (storagecountitem(.@from) < 0)
+		return "Close your Kafra storage in the game, then trade again.";
+	.@cost = getvariableofnpc(.Cost, "Shard Exchange#camp") * .@amount;
+	if (F_Have(.@from) < .@cost)
+		return .@amount + " " + getitemname(.@to) + (.@amount == 1 ? " takes " : "s take ") + .@cost + " "
+			+ getitemname(.@from) + "s, and you have " + F_Have(.@from) + ".";
+	if (!checkweight(.@to, .@amount))
+		return strcharinfo(0) + " can't carry that many.";
+	F_Take(.@from, .@cost);
+	getitem .@to, .@amount;
+	@web_ok = 1;
+	return .@cost + " " + getitemname(.@from) + "s for " + .@amount + " " + getitemname(.@to)
+		+ (.@amount == 1 ? "" : "s") + ".";
+}
+
 // The Shard Exchange trades four of a shard for one of the next in its line, Awakening to Growth to Ascension to
 // Radiant (#73), taking them from Kafra storage too (F_Have, F_Take), so a pile of common shards becomes rarer ones.
 // At the Shard Broker's prices (marks.txt), each step is worth less than the shards it takes.

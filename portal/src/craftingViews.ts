@@ -1,14 +1,14 @@
 import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
-  craftedRange, dropRange, materialIds, POOLS, poolShares, reviewGear, type AffixFamily, type CraftingData,
-  type GearReview,
+  craftedRange, dropRange, isTrade, materialIds, POOLS, poolShares, reviewGear, shardTrade, type AffixFamily,
+  type CraftingData, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
-import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
-import { count } from "./views.ts";
+import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
+import { count, requestLog } from "./views.ts";
 
 const STYLE = `
   .picker { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -32,6 +32,8 @@ export interface CraftingPick {
 }
 
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
+
+const itemName = (db: Database, id: number) => db.item.get(id)?.name ?? `item ${id}`;
 
 /** Each material with how many the account has and where; catalysts only once it has some. */
 function materialsCard(data: CraftingData, db: Database, holdings: ItemHolding[] | null) {
@@ -114,11 +116,15 @@ function bonusesCard(data: CraftingData, db: Database, pick: CraftingPick, charI
       </tr>`)}</tbody></table></div>`;
 }
 
-/** The chosen character's arsenal: the account's characters to pick from (`characters`) and what `character` wears. */
+/**
+ * The chosen character's arsenal: the account's characters to pick from (`characters`), what `character` wears and its
+ * latest shard trades (`trades`).
+ */
 export interface ArsenalView {
   characters: AccountCharacter[];
   character: AccountCharacter | null;
   inventory: ItemStack[];
+  trades: WebRequest[];
 }
 
 const pickQuery = (pick: CraftingPick) =>
@@ -130,7 +136,7 @@ const refineOdds = (data: CraftingData, level: number, hallBonus: number) =>
 
 /** What the Artisan can do next for a worn item, in the shard menu's order. */
 export function nextSteps(data: CraftingData, db: Database, stack: ItemStack, review: GearReview, hallBonus: number) {
-  const name = (id: number) => db.item.get(id)?.name ?? `item ${id}`;
+  const name = (id: number) => itemName(db, id);
   // The Artificer's shards, in its menu's order: Awakening, Growth, Ascension, Turmoil, Radiant, Corruption, Socket.
   const shard = (index: number) => name(data.materials.shards[index]);
   const steps: string[] = [];
@@ -199,6 +205,40 @@ function arsenalCard(data: CraftingData, db: Database, pick: CraftingPick, arsen
   </div>`;
 }
 
+/** The trade a request (arg "<shard>,<amount>", as shardTrade takes them) asked for, as text. */
+function tradeText(data: CraftingData, db: Database, request: WebRequest) {
+  const [shard, amount] = request.arg.split(",").map(Number);
+  const trade = isTrade(request.kind) ? shardTrade(data, request.kind, shard, amount) : null;
+  if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;
+  return `${count(amount)} ${itemName(db, trade.get)}${amount === 1 ? "" : "s"} for ${count(trade.cost)} `
+    + `${itemName(db, trade.give)}${trade.give === data.materials.dust ? "" : "s"}`;
+}
+
+/** The Trade card: forms that trade `character`'s Shard Dust for shards and its shards up the line, and its trades. */
+function tradeCard(data: CraftingData, db: Database, character: AccountCharacter, trades: WebRequest[]) {
+  const name = (id: number) => itemName(db, id);
+  const { line, cost } = data.tradeUp;
+  const form = (kind: string, label: string, options: unknown) => html`<form method="post" action="/crafting/trade"
+    class="picker"><input type="hidden" name="char" value="${character.charId}">
+    <input type="hidden" name="kind" value="${kind}">
+    <div><label for="${kind}-shard">${label}</label><select id="${kind}-shard" name="shard">${options}</select></div>
+    <div><label for="${kind}-amount">How many to get</label><input id="${kind}-amount" name="amount" type="number"
+      min="1" max="${data.tradeMost}" value="1" required></div>
+    <div><button type="submit">Trade</button></div></form>`;
+  return html`<div class="card" id="trade"><h2>Trade shards</h2>
+    <p>The Artisan trades Shard Dust for shards, and ${cost} of a shard for one of the next kind up. Trades sent from
+      here use ${character.name}'s bag: the game makes each within seconds while ${character.name} is online, or when
+      ${character.name} next logs in. It takes the dust or shards from the bag first, then from Kafra storage, and puts
+      the new shards in the bag.</p>
+    ${form("ShardBuy", "Shard Dust for", data.dustPrices.map(([id, price]) =>
+      html`<option value="${id}">${name(id)}: ${count(price)} dust each</option>`))}
+    ${form("ShardUp", "Trade up", line.slice(0, -1).map((id, i) =>
+      html`<option value="${id}">${cost} ${name(id)}s for 1 ${name(line[i + 1])}</option>`))}
+    ${requestLog("Your trades", trades, (request) => tradeText(data, db, request), character.online,
+      `Waiting for ${character.name} to log in.`, "/crafting/cancel")}
+  </div>`;
+}
+
 /** Each refine level's chance, with the account's Guild Hall bonus added (0 for a visitor), stone and fee. */
 function refiningCard(data: CraftingData, db: Database, hallBonus: number | null) {
   const { chance, stoneTier, fee, safe } = data.refine;
@@ -219,17 +259,21 @@ function refiningCard(data: CraftingData, db: Database, hallBonus: number | null
 }
 
 /**
- * The crafting hub: the account's materials (`holdings`), a character's arsenal (`arsenal`), the bonuses the picked
- * gear rolls, and the refining odds with the account's Guild Hall refine bonus (`hallBonus`); the account's parts are
- * null for a visitor.
+ * The crafting hub: the account's materials (`holdings`), a character's arsenal and shard trades (`arsenal`), the
+ * bonuses the picked gear rolls, and the refining odds with the account's Guild Hall refine bonus (`hallBonus`); the
+ * account's parts are null for a visitor. `error` says why a trade was refused. With `reloadSeconds`, the page reloads
+ * itself after that long, to show a trade once the game has made and saved it.
  */
 export function craftingPage(data: CraftingData, db: Database, pick: CraftingPick, holdings: ItemHolding[] | null,
-  arsenal: ArsenalView | null, hallBonus: number | null) {
+  arsenal: ArsenalView | null, hallBonus: number | null, reloadSeconds = 0, error: string | null = null) {
   return html`<style>${raw(JOURNAL_STYLE)}${raw(STYLE)}</style>
+    ${error ? html`<p class="error">${error}</p>` : ""}
     <p>The Artisan in every camp does this work; the <a href="/guide/crafting">Crafting guide</a> explains each
       step.</p>
     ${materialsCard(data, db, holdings)}
     ${arsenalCard(data, db, pick, arsenal, hallBonus ?? 0)}
+    ${arsenal?.character ? tradeCard(data, db, arsenal.character, arsenal.trades) : ""}
     ${bonusesCard(data, db, pick, arsenal?.character?.charId ?? null)}
-    ${refiningCard(data, db, hallBonus)}`;
+    ${refiningCard(data, db, hallBonus)}
+    ${reloadSeconds ? html`<script>setTimeout(() => location.reload(), ${reloadSeconds * 1000});</script>` : ""}`;
 }

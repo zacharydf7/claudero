@@ -184,10 +184,10 @@ export class MemoryStore implements Store {
       .filter((r, i) => i < limit || r.state === "pending").map(({ accountId: _, ...request }) => request);
   }
 
-  async cancelWebRequests(accountId: number, charId: number, id: number | null) {
+  async cancelWebRequests(accountId: number, charId: number, id: number | null, kinds: WebRequest["kind"][]) {
     const before = this.requests.length;
     this.requests = this.requests.filter((r) => r.accountId !== accountId || r.charId !== charId
-      || r.state !== "pending" || (id !== null && r.id !== id));
+      || !kinds.includes(r.kind) || r.state !== "pending" || (id !== null && r.id !== id));
     return before - this.requests.length;
   }
 

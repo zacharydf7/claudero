@@ -6,7 +6,7 @@ import {
 } from "./hall.ts";
 import { JOURNAL_STYLE, meter } from "./journalViews.ts";
 import type { HallRecord, ItemStack, WebRequest } from "./store.ts";
-import { count, time } from "./views.ts";
+import { count, requestLog, time } from "./views.ts";
 
 const STYLE = `
   .hall-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -14,10 +14,6 @@ const STYLE = `
   .hall-grid .card { margin: 0; }
   .hall-grid ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
   .donate form { margin: 0; }
-  ul.hall-log { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .9rem; }
-  ul.hall-log li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: .3rem 0;
-    border-top: 1px solid var(--line); }
-  ul.hall-log form { margin: 0; }
 `;
 
 /** The donation that `request` (arg "<building>,<item>") asked for, as text. */
@@ -25,27 +21,6 @@ function donationText(data: HallData, database: Database, request: WebRequest) {
   const [building, item] = request.arg.split(",").map(Number);
   const what = item ? database.item.get(item)?.name ?? `item ${item}` : "every material it takes";
   return `${data.names[building] ?? "A building"}: ${what}`;
-}
-
-/**
- * The latest donations: what the game said about each, or that it's waiting. While no character is online, a waiting
- * one can be taken back.
- */
-function donationLog(data: HallData, database: Database, requests: WebRequest[], online: boolean) {
-  if (!requests.length) return "";
-  return html`<h3>Your donations</h3>
-    <ul class="hall-log">${requests.map((request) => html`<li>
-      <span>${donationText(data, database, request)}</span>
-      ${request.state === "pending"
-        ? online
-          ? html`<span class="muted">Sent: the game applies it in a few seconds.</span>`
-          : html`<span class="muted">Waiting for one of your characters to log in.</span>
-            <form method="post" action="/hall/cancel"><input type="hidden" name="request" value="${request.id}">
-              <button type="submit" class="link" aria-label="Take back ${donationText(data, database, request)}">Take
-                back</button></form>`
-        : html`<span class="${request.state === "done" ? "notice" : "error"}">${request.message}</span>
-          <span class="muted">${time(request.createdAt)}</span>`}
-    </li>`)}</ul>`;
 }
 
 /** A building's card: its level, its Supplies toward the next, that level's bonuses and every bonus so far. */
@@ -98,7 +73,8 @@ function donateCard(data: HallData, database: Database, storage: ItemStack[], we
         ${offer.length > 1 ? button(0, `Donate everything (${count(total)} Supplies)`) : ""}`
       : html`<p class="muted">Your Kafra storage has nothing the ${data.names[building]} takes.${building === STOREHOUSE
         ? "" : " The Storehouse takes every material, other buildings' at half their worth."}</p>`}
-    ${donationLog(data, database, requests, online)}
+    ${requestLog("Your donations", requests, (request) => donationText(data, database, request), online,
+      "Waiting for one of your characters to log in.", "/hall/cancel")}
   </section>`;
 }
 

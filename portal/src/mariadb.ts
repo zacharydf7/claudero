@@ -369,10 +369,11 @@ export class MariaDbStore implements Store {
       state: states[row.state] ?? "refused", message: row.message, doneAt: row.done }));
   }
 
-  async cancelWebRequests(accountId: number, charId: number, id: number | null): Promise<number> {
+  async cancelWebRequests(accountId: number, charId: number, id: number | null,
+    kinds: WebRequest["kind"][]): Promise<number> {
     const [result] = await this.pool.query<mysql.ResultSetHeader>(
-      "DELETE FROM web_request WHERE account_id = ? AND char_id = ? AND state = 0"
-      + (id === null ? "" : " AND id = ?"), id === null ? [accountId, charId] : [accountId, charId, id]);
+      "DELETE FROM web_request WHERE account_id = ? AND char_id = ? AND kind IN (?) AND state = 0"
+      + (id === null ? "" : " AND id = ?"), id === null ? [accountId, charId, kinds] : [accountId, charId, kinds, id]);
     return result.affectedRows;
   }
 

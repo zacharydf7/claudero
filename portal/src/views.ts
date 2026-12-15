@@ -11,7 +11,7 @@ import { jobName } from "./jobs.ts";
 import { paragonLevel, type ParagonData } from "./paragon.ts";
 import type { ServerState } from "./probe.ts";
 import { riftDate } from "./rifts.ts";
-import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord } from "./store.ts";
+import type { OnlineCharacter, ParagonCharacter, VentureRecord, WaystoneRecord, WebRequest } from "./store.ts";
 import { splitIssueReferences, type Updates } from "./updates.ts";
 
 const STYLE = `
@@ -224,6 +224,10 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; }
   .actions { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; }
   .timeline > div { border-top: 1px solid var(--line); padding: .75rem 0; }
+  ul.request-log { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .9rem; }
+  ul.request-log li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: .3rem 0;
+    border-top: 1px solid var(--line); }
+  ul.request-log form { margin: 0; }
   .images { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
   .images img { display: block; max-width: 240px; max-height: 180px; border: 1px solid var(--line);
     border-radius: 6px; }
@@ -274,6 +278,28 @@ const PASTE_SCRIPT = `document.querySelectorAll("textarea").forEach(area => area
 
 export function time(date: Date) {
   return html`<time datetime="${date.toISOString()}">${date.toISOString().slice(0, 16).replace("T", " ")} UTC</time>`;
+}
+
+/**
+ * The latest `requests` under `heading`: what the game said about each, or that it's waiting. While `online` is false,
+ * a waiting one shows `waiting` and can be taken back by posting its ID to `cancelAction`.
+ */
+export function requestLog(heading: string, requests: WebRequest[], describe: (request: WebRequest) => string,
+  online: boolean, waiting: string, cancelAction: string) {
+  if (!requests.length) return "";
+  return html`<h3>${heading}</h3>
+    <ul class="request-log">${requests.map((request) => html`<li>
+      <span>${describe(request)}</span>
+      ${request.state === "pending"
+        ? online
+          ? html`<span class="muted">Sent: the game applies it in a few seconds.</span>`
+          : html`<span class="muted">${waiting}</span>
+            <form method="post" action="${cancelAction}"><input type="hidden" name="request" value="${request.id}">
+              <button type="submit" class="link" aria-label="Take back ${describe(request)}">Take
+                back</button></form>`
+        : html`<span class="${request.state === "done" ? "notice" : "error"}">${request.message}</span>
+          <span class="muted">${time(request.createdAt)}</span>`}
+    </li>`)}</ul>`;
 }
 
 // Images show as thumbnails, and other files as links that download them.

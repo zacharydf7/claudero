@@ -1,10 +1,12 @@
 """Writes portal/src/crafting.json for the portal's Crafting page (#117): the materials the Artisan, the Refiner and
 their helpers use, the bonus families shards roll and their weights in each gear pool, the catalysts' groups, the
-offering of zeny, the refining table, the items whose power is set, the corruptions, the items a Socket Shard takes
-and the original of each copied item. It reads:
+offering of zeny, the refining table, the items whose power is set, the corruptions, the items a Socket Shard takes,
+the original of each copied item, and the shards the Artisan trades for dust or trades up, with the most one portal
+trade asks for. It reads:
 - npc/custom/bonuses.txt: the Affixes NPC's S_Family, S_Skill and S_Charm calls (the families, their weights in the
   eleven pools of F_AffixPool and their value range at each tier) and F_ItemTier's shop prices;
-- npc/custom/crafting.txt: the Artificer's shards and offering, the Salvager's Shard Dust, the Essences, the item
+- npc/custom/crafting.txt: the Artificer's shards and offering, the Salvager's Shard Dust and dust prices, the Shard
+  Exchange's line, F_WebTradeMost, the Essences, the item
   ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with
   F_RollUnique;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
@@ -130,7 +132,7 @@ def render():
     script = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
     sockets = bodies('sockets.txt')['Sockets']
     refiner = bodies('refiner.txt')['Refiner#camp']
-    salvager, essences = crafting['Salvager#camp'], crafting['Essences#camp']
+    salvager, essences, exchange = crafting['Salvager#camp'], crafting['Essences#camp'], crafting['Shard Exchange#camp']
     artificer = crafting['Artificer#camp']
     shards = array(artificer, '@shards')
     data = {
@@ -150,6 +152,10 @@ def render():
         'uniques': [int(n) - i for i, n in enumerate(
             re.search(r'if \(\.@item >= (\d+) && \.@item < (\d+)\)\s*callfunc "F_RollUnique"', script).groups())],
         'socketable': array(sockets, 'From'),
+        'dustPrices': [list(pair) for pair in
+                       zip(array(salvager, 'Shards'), array(salvager, 'ShardPrice'), strict=True)],
+        'tradeUp': {'line': array(exchange, 'Line'), 'cost': int(re.search(r'\.Cost = (\d+);', exchange)[1])},
+        'tradeMost': int(re.search(r'F_WebTradeMost\t\{\s*return (\d+);', script)[1]),
         'originals': originals(),
     }
     return json.dumps(data, separators=(',', ':')) + '\n'
