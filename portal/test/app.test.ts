@@ -1472,7 +1472,8 @@ test("acts_ShouldShowWhereTheCharacterStandsOnEachQuest_WhenGivenItsQuestLog", a
   assert.match(body, /<strong>2 \/ 3<\/strong> areas found[^]*<strong>1 \/ 2<\/strong> waypoints/);
   assert.match(body, /<strong>1 \/ 2<\/strong> main quests done[^]*<strong>0 \/ 3<\/strong> side quests done/);
   assert.match(body, /The Road Out<\/strong>[^]*?<span class="notice">Done<\/span>/);
-  assert.match(body, /The Pack Leader<\/strong>[^]*?Under way[^]*?<li>0 \/ 1 Poring\s*<\/li>/);
+  assert.match(body,
+    /The Pack Leader<\/strong>[^]*?Under way[^]*?<li>0 \/ 1 <a href="\/database\/monsters\/1002">Poring<\/a>\s*<\/li>/);
   assert.match(body, /Spoiled Rations<\/strong>[^]*?<li>7 \/ 10\s*<a href="\/database\/items\/909">Jellopy<\/a><\/li>/);
   assert.match(body, /Wanted: Elites<\/strong> <span class="badge">Daily<\/span>[^]*?Not started/);
 });
@@ -2140,7 +2141,7 @@ test("events_ShouldShowSantasQuestsAndTheAccountsProgress_WhenTheEventIsRunning"
   assert.match(body, /Christmas <span class="pill up">On until Dec 31<\/span>/);
   assert.match(body, /The\s+<a href="\/guide\/christmas">Christmas guide<\/a> explains how it works\./);
   assert.match(body, /<strong>Suyin: 40% done<\/strong> <span class="muted">2 of 5 in all,[^]*?aria-label="40% done"/);
-  assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 Poring/);
+  assert.match(body, /<h2>Santa's quests<\/h2>[\s\S]*?12 \/ 30 <a href="\/database\/monsters\/1002">Poring<\/a>/);
   assert.match(body, /Today's present:<\/strong> <span class="up">taken<\/span>/);
   assert.match(body, /2 of 5 on Suyin and in Kafra storage,\s+to trade with Santa/);
   assert.match(body, /1 of 1 cards, 0 of\s+1 boss cards\./);

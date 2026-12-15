@@ -58,8 +58,8 @@ function statusCell(quest: ActQuest, status: QuestStatus, database: Database) {
       ? html` <span class="muted">A new bounty is posted each day.</span>` : ""}</div>`;
   }
   const kills = status.kills.map(({ target, done }) => {
-    const what = target.mob ? database.monster.get(target.mob)?.name ?? `monster ${target.mob}`
-      : `monsters in ${target.map}`;
+    const monster = target.mob ? database.monster.get(target.mob) : undefined;
+    const what = monster ? monsterLink(monster) : target.mob ? `monster ${target.mob}` : `monsters in ${target.map}`;
     return html`<li${done >= target.count ? raw(' class="up"') : ""}>${count(done)} / ${count(target.count)} ${what}
       </li>`;
   });
