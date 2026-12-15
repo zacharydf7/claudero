@@ -73,6 +73,9 @@ export function dbConfigFromEnv(env: NodeJS.ProcessEnv): DbConfig {
   };
 }
 
+/** The bit of `char`.option the game sets while a character rides a Peco Peco (OPTION_RIDING). */
+const OPTION_RIDING = 0x20;
+
 // Kafra storage, then the Storehouse's storage tabs 1 to 3 (npc/custom/hall.txt makes them).
 const STORAGE_TABLES = ["storage", "hall_storage1", "hall_storage2", "hall_storage3"];
 
@@ -409,6 +412,8 @@ export class MariaDbStore implements Store {
       zeny: row.zeny, map: row.last_map, online: row.online === 1, power: row.power === null ? null : Number(row.power),
       stats: [row.str, row.agi, row.vit, row.int, row.dex, row.luk], maxHp: row.max_hp, maxSp: row.max_sp,
       statusPoints: row.status_point, skillPoints: row.skill_point, playMinutes: Number(row.play_minutes ?? 0),
+      look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
+        riding: (row.option & OPTION_RIDING) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
     }));
   }
 

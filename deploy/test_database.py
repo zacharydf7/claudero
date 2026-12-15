@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'database'))
-from client import first_frame, table_entries  # noqa: E402
+from client import act_standing, first_frame, sprite_frames, table_entries  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('database_build', Path(__file__).resolve().parent / 'database/build.py')
 build = importlib.util.module_from_spec(spec)
@@ -60,6 +60,58 @@ class FirstFrameTests(unittest.TestCase):
 
     def test_first_frame_should_return_none_when_given_something_else(self):
         self.assertIsNone(first_frame(b'GIF89a' + bytes(1024)))
+
+
+class SpriteFramesTests(unittest.TestCase):
+    def test_sprite_frames_should_read_every_image_in_the_given_colors_when_given_a_palette(self):
+        data = sprite((2, 0), 1, 1, [1])
+        # A second 2x1 image, put before the palette: blue, red.
+        data = data[:4] + struct.pack('<H', 2) + data[6:-1024] + struct.pack('<HH', 2, 1) + bytes([2, 1]) + data[-1024:]
+        palette = bytearray(1024)
+        palette[4:8] = bytes([0, 255, 0, 0])
+
+        images = sprite_frames(data, bytes(palette))
+
+        self.assertEqual([(kind, list(image.get_flattened_data())) for kind, image in images],
+                         [(0, [(0, 255, 0, 255)]), (0, [(0, 0, 0, 255), (0, 255, 0, 255)])])
+
+    def test_sprite_frames_should_read_true_color_images_bottom_row_first_when_given_some(self):
+        data = sprite((2, 0), 1, 1, [1])
+        # One 1x2 true-color image after the palette image, bottom row first, each pixel alpha, blue, green, red.
+        data = (data[:6] + struct.pack('<H', 1) + data[8:-1024] + struct.pack('<HH', 1, 2)
+                + bytes([255, 0, 0, 255, 128, 255, 0, 0]) + data[-1024:])
+
+        images = list(sprite_frames(data))
+
+        self.assertEqual([kind for kind, _ in images], [0, 1])
+        self.assertEqual(list(images[1][1].get_flattened_data()), [(0, 0, 255, 128), (255, 0, 0, 255)])
+
+    def test_first_frame_should_decode_only_the_first_image_when_given_a_sprite(self):
+        # A sprite claiming a true-color image it doesn't hold: its header would be read from the palette's unused
+        # first entry, as 200x200, and decoding it would fail for want of data.
+        data = sprite((2, 0), 1, 1, [1])
+        data = data[:6] + struct.pack('<H', 1) + data[8:-1024] + struct.pack('<HH', 200, 200) + data[-1020:]
+
+        self.assertEqual(list(first_frame(data).get_flattened_data()), [(255, 0, 0, 255)])
+
+
+def act(layers, anchor):
+    """A version 2.05 .act with one action of one frame: its layers, each (x, y, index, mirrored, kind, scale x,
+    scale y, RGBA tint), and its anchor."""
+    data = b'AC' + bytes([5, 2]) + struct.pack('<H', 1) + bytes(10) + struct.pack('<I', 1) + bytes(32)
+    data += struct.pack('<I', len(layers))
+    for x, y, index, mirrored, kind, scale_x, scale_y, tint in layers:
+        data += (struct.pack('<iiii', x, y, index, mirrored) + bytes(tint) + struct.pack('<ff', scale_x, scale_y)
+                 + struct.pack('<ii', 0, kind) + bytes(8))
+    return data + struct.pack('<i', -1) + struct.pack('<I', 1) + bytes(4) + struct.pack('<iii', *anchor, 0)
+
+
+class ActStandingTests(unittest.TestCase):
+    def test_act_standing_should_read_the_first_frames_layers_and_anchor_when_given_a_version_205_act(self):
+        layers = [(1, -67, -1, False, 0, 1.0, 1.0, (255, 255, 255, 255)),
+                  (3, -27, 0, True, 1, 0.5, 2.0, (255, 255, 255, 167))]
+
+        self.assertEqual(act_standing(act(layers, (1, -57))), (layers, (1, -57)))
 
 
 class TableEntriesTests(unittest.TestCase):

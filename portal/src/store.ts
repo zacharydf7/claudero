@@ -135,6 +135,21 @@ export interface AccountCharacter {
   skillPoints: number;
   /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
   playMinutes: number;
+  look: CharacterLook;
+}
+
+/** How a character looks on the character select screen, as the game last saved it. */
+export interface CharacterLook {
+  sex: "M" | "F";
+  hair: number;
+  hairColor: number;
+  clothesColor: number;
+  /** Whether it rides a Peco Peco. */
+  riding: boolean;
+  /** The headgear views shown in each slot, a costume's over the gear's, or 0. */
+  top: number;
+  middle: number;
+  bottom: number;
 }
 
 /** A stack of items in an inventory, a cart or storage. */

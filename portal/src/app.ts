@@ -37,6 +37,7 @@ import { hallBonus, STOREHOUSE, storageTabs, trophiesHave, type HallData } from 
 import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import { bestiaryAreas, JOURNAL_SHOWS, journalPage } from "./journalViews.ts";
+import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -81,6 +82,8 @@ export interface AppOptions {
   bonuses: BonusData;
   /** Each job's skill trees, job bonus and stat cap, from skills.json. */
   skills: SkillData;
+  /** Where each piece of a character's look sits, from looks.json. */
+  looks: LooksData;
   /** The player guides, from src/guides. */
   guides: Guide[];
   serverName: string;
@@ -119,7 +122,7 @@ const SAVING_SECONDS = 5;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, hall, acts, events,
-    obtainable, crafting, bonuses, skills, guides, serverName, secret,
+    obtainable, crafting, bonuses, skills, looks, guides, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const limiter = options.limiter ?? new FailedLoginLimiter();
@@ -418,7 +421,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       { acts, ventures, ventureCount: adventures.ventures.length,
         starCount: adventures.ventures.reduce((sum, venture) => sum + venture.stars.length, 0), waystones, marks,
         playMinutes },
-      database));
+      database, looks));
   });
 
   app.get("/characters/:char", async (c) => {
@@ -428,7 +431,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!character) return notFound(c);
     const [inventory, cart, learned] = await Promise.all([store.characterItems(accountId, charId, "inventory"),
       store.characterItems(accountId, charId, "cart"), store.characterSkills(accountId, charId)]);
-    return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned));
+    return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks));
   });
 
   // One act's quests for one of the account's characters (chosenCharacter). Without an act, the act that character is

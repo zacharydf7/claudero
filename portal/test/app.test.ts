@@ -16,6 +16,7 @@ import { loadHall, type HallData } from "../src/hall.ts";
 import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
+import { loadLooks } from "../src/looks.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
 import { loadSkills } from "../src/skills.ts";
@@ -191,6 +192,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     crafting: CRAFTING,
     bonuses: loadBonuses(),
     skills: loadSkills(),
+    looks: loadLooks(),
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire.")],
     serverName: "TestRO",
     secret: "x".repeat(32),
@@ -1546,7 +1548,8 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5], maxHp: 5000, maxSp: 1200,
-  statusPoints: 3, skillPoints: 0, playMinutes: 3192 };
+  statusPoints: 3, skillPoints: 0, playMinutes: 3192,
+  look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, broken: false, cards: [0, 0, 0, 0],
   options: [] as [number, number][], uniqueId: "0", favorite: false, rental: false, locks: 0 };
 
@@ -1617,6 +1620,19 @@ test("character_ShouldShowStatsWithJobBonusAndSkillsByTree_WhenTheCharacterIsThe
   assert.match(body, /<tr><td>Fire Bolt<\/td><td>10 of 10<\/td>/);
   assert.match(body, /<tr class="muted"><td>Cold Bolt<\/td><td>0 of 10<\/td>/);
   assert.match(body, /<h3>Other skills<\/h3>[^]*<td>Skill 5000<\/td><td>1<\/td>/);
+});
+
+test("characters_ShouldDrawEachCharacterAsOnTheSelectScreen_WhenSignedIn", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  const cookie = await signIn();
+  // Suyin, a female High Wizard in outfit color 1 with hairstyle 2 in color 3, wears Goggles (view 1).
+  for (const path of ["/characters", "/characters/150000"]) {
+    const body = await (await get(path, cookie)).text();
+    assert.match(body,
+      /<div class="look" aria-hidden="true"><img src="\/img\/look\/body\/F4010_1.png" alt=""/);
+    assert.match(body, /<img src="\/img\/look\/head\/F2_3.png"[^>]*><img src="\/img\/look\/gear\/F1.png"/);
+  }
 });
 
 test("character_ShouldReturnNotFound_WhenTheCharacterIsAnotherAccounts", async () => {

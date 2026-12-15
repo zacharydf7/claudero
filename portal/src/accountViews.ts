@@ -3,6 +3,7 @@ import type { Database } from "./database.ts";
 import { facts, itemIcon, itemLink } from "./databaseViews.ts";
 import { jobName } from "./jobs.ts";
 import { bitCount } from "./journal.ts";
+import { lookPieces, type LooksData } from "./looks.ts";
 import { jobBonus, type SkillData, skillTrees, statCost } from "./skills.ts";
 import type { AccountCharacter, ActProgress, ItemStack, VentureRecord, WaystoneProgress } from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, waystoneText } from "./views.ts";
@@ -132,8 +133,23 @@ function where(database: Database, map: string) {
   return place ? huntPlace(place) : database.mapNames[map] ?? map;
 }
 
+/** Where a character's feet are in its picture, which is 140 by 175 pixels: room for a Peco below them and the
+ * tallest headgear above. */
+const FEET_X = 70;
+const FEET_Y = 150;
+
+/** A character drawn as on the character select screen, or nothing if the site has no picture of its class. Screen
+ * readers skip it, since the name beside it says whose it is. */
+function lookPicture(looks: LooksData, character: AccountCharacter) {
+  const pieces = lookPieces(looks, character.classId, character.look);
+  return pieces.length ? html`<div class="look" aria-hidden="true">${pieces.map((piece) =>
+    html`<img src="${piece.src}" alt="" style="left: ${FEET_X + piece.left}px; top: ${FEET_Y + piece.top}px">`)}
+  </div>` : "";
+}
+
 /** The account's characters, each linking to its own page, and what the account has done. */
-export function charactersPage(characters: AccountCharacter[], progress: AccountProgress, database: Database) {
+export function charactersPage(characters: AccountCharacter[], progress: AccountProgress, database: Database,
+  looks: LooksData) {
   return html`<div class="card">
     ${accountTabs("characters")}
     <p class="lead">Your account's characters as the game last saved them. The game saves an online character every few
@@ -142,6 +158,7 @@ export function charactersPage(characters: AccountCharacter[], progress: Account
   ${characters.length ? html`<div class="grid">${characters.map((c) => html`<a class="card character"
     href="/characters/${c.charId}">
     <h2>${classIcon(c.classId)}${c.name}${c.online ? html` <span class="pill up">Online</span>` : ""}</h2>
+    ${lookPicture(looks, c)}
     <p class="muted">${jobName(c.classId)}, level ${c.baseLevel}/${c.jobLevel}${c.power === null ? ""
       : `, power ${c.power}`}<br>${where(database, c.map)}<br>${count(c.zeny)} zeny${c.playMinutes
       ? html`<br>${playLength(c.playMinutes)} played` : ""}</p>
@@ -184,11 +201,12 @@ function skillsCard(character: AccountCharacter, data: SkillData, learned: Map<n
 
 /** A character's facts, stats, skills, equipment, inventory and cart. */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
-  database: Database, skills: SkillData, learned: Map<number, number>) {
+  database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData) {
   const equipped = inventory.filter((stack) => stack.equip).sort((a, b) => slotOrder(a.equip) - slotOrder(b.equip));
   const carried = shown(inventory.filter((stack) => !stack.equip));
   return html`<div class="card">
     <p class="muted"><a href="/characters">Characters</a></p>
+    ${lookPicture(looks, character)}
     <h1>${classIcon(character.classId)}${character.name}${character.online
       ? html` <span class="pill up">Online</span>` : ""}</h1>
     ${facts([["Class", jobName(character.classId)], ["Base level", character.baseLevel],

@@ -196,6 +196,8 @@ d='m20 20-4-4'/%3E%3C/svg%3E") .55rem 50% / 16px no-repeat; transition: width .2
   a.card.character { display: block; color: inherit; text-decoration: none; }
   a.card.character:hover { border-color: var(--gold); }
   a.card.character h2 { color: var(--accent); }
+  .look { position: relative; float: right; width: 140px; height: 175px; margin: 0 0 .5rem 1rem; }
+  .look img { position: absolute; image-rendering: pixelated; }
   .guide h2 { margin-top: 1.25rem; }
   .guide p, .guide ul { max-width: 75ch; }
   ul.progress { margin: 0; padding-left: 1.25rem; }

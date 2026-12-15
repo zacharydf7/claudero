@@ -145,33 +145,76 @@ def table_entries(data):
     return entries
 
 
-def first_frame(data):
-    """The first palette image of a .spr sprite (versions 1.x, 2.0 and 2.1) as RGBA, index 0 transparent."""
+def sprite_frames(data, palette=None):
+    """Each image of a .spr sprite (versions 1.x, 2.0 and 2.1) as RGBA, one at a time: (0, image) for each palette
+    image, index 0 transparent, colored by `palette` (a .pal file's 256 RGBA entries) or else the sprite's own, then
+    (1, image) for each true-color image. Nothing if it isn't a sprite."""
     if data[:2] != b'SP':
-        return None
+        return
     version = (data[3], data[2])
     count = struct.unpack_from('<H', data, 4)[0]
-    if not count:
-        return None
+    true_color = struct.unpack_from('<H', data, 6)[0] if version >= (2, 0) else 0
     position = 8 if version >= (2, 0) else 6
-    width, height = struct.unpack_from('<HH', data, position)
-    position += 4
-    if version >= (2, 1):
-        size = struct.unpack_from('<H', data, position)[0]
-        packed = data[position + 2:position + 2 + size]
-        pixels = bytearray()
-        i = 0
-        while i < len(packed):
-            if packed[i] == 0:   # a run of transparent pixels
-                pixels += bytes(packed[i + 1] or 1)
-                i += 2
-            else:
-                pixels.append(packed[i])
-                i += 1
-    else:
-        pixels = data[position:position + width * height]
-    palette = data[-1024:]
+    palette = palette or data[-1024:]
     colors = [(0, 0, 0, 0)] + [tuple(palette[i * 4:i * 4 + 3]) + (255,) for i in range(1, 256)]
-    image = Image.new('RGBA', (width, height))
-    image.putdata([colors[index] for index in pixels[:width * height]])
-    return image
+    for _ in range(count):
+        width, height = struct.unpack_from('<HH', data, position)
+        position += 4
+        if version >= (2, 1):
+            size = struct.unpack_from('<H', data, position)[0]
+            packed = data[position + 2:position + 2 + size]
+            position += 2 + size
+            pixels = bytearray()
+            i = 0
+            while i < len(packed):
+                if packed[i] == 0:   # a run of transparent pixels
+                    pixels += bytes(packed[i + 1] or 1)
+                    i += 2
+                else:
+                    pixels.append(packed[i])
+                    i += 1
+        else:
+            pixels = data[position:position + width * height]
+            position += width * height
+        image = Image.new('RGBA', (width, height))
+        image.putdata([colors[index] for index in pixels[:width * height]])
+        yield 0, image
+    for _ in range(true_color):
+        # Stored bottom row first, each pixel as alpha, blue, green, red.
+        width, height = struct.unpack_from('<HH', data, position)
+        raw = data[position + 4:position + 4 + width * height * 4]
+        position += 4 + width * height * 4
+        image = Image.frombytes('RGBA', (width, height), raw, 'raw', 'ABGR')
+        yield 1, image.transpose(Image.FLIP_TOP_BOTTOM)
+
+
+def first_frame(data):
+    """The first palette image of a .spr sprite as RGBA, or None (not a sprite, or one without palette images)."""
+    return next((image for kind, image in sprite_frames(data) if kind == 0), None)
+
+
+def act_standing(data):
+    """The first frame of a .act's first action, which is the sprite standing and facing south: its layers, each
+    (x, y, image index, mirrored, image kind (0 palette, 1 true color), x scale, y scale, RGBA tint), with an index of
+    -1 for an empty layer, and its anchor (x, y), which a head or headgear is moved by to sit on the body (versions 2.0
+    to 2.5)."""
+    version = data[3] + data[2] / 100
+    position = 16 + 4 + 32      # header, the action's frame count, the frame's two unused rectangles
+    count = struct.unpack_from('<I', data, position)[0]
+    position += 4
+    layers = []
+    for _ in range(count):
+        x, y, index, mirrored = struct.unpack_from('<iiii', data, position)
+        tint = tuple(data[position + 16:position + 20])
+        # One scale for both axes before 2.04; then the angle, the kind, and from 2.05 the size.
+        scale_x, scale_y = struct.unpack_from('<ff', data, position + 20) if version >= 2.04 \
+            else struct.unpack_from('<f', data, position + 20) * 2
+        position += 24 + (4 if version >= 2.04 else 0)
+        kind = struct.unpack_from('<i', data, position + 4)[0]
+        layers.append((x, y, index, bool(mirrored), kind, scale_x, scale_y, tint))
+        position += 8 + (8 if version >= 2.05 else 0)
+    position += 4                # the frame's sound
+    anchor = (0, 0)
+    if version >= 2.03 and struct.unpack_from('<I', data, position)[0]:
+        anchor = struct.unpack_from('<ii', data, position + 8)
+    return layers, anchor
