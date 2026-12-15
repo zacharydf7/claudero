@@ -2536,6 +2536,10 @@ OnInit:
 	.Item[67012] = 50;
 	.Item[67013] = 62;
 	.Item[67014] = 50;
+	.Item[67015] = 90;
+	.Item[67016] = 55;
+	.Item[67017] = 88;
+	.Item[67018] = 74;
 	.Scale[61001] = 70;
 	.Scale[61003] = 32;
 	.Scale[61004] = 60;
@@ -4177,6 +4181,20 @@ OnInit:
 	setarray .MwStats67013, 50, 15, 70, 16, 90, 20;
 	.MwStat[67014] = bLuk;
 	setarray .MwStats67014, 50, 8, 70, 20, 90, 32;
+	.MwStat[67015] = bInt;
+	setarray .MwStats67015, 50, 9, 70, 20, 90, 40;
+	setarray .MwRefines67015, 5, 16, 7, 16, 9, 18;
+	setarray .MwPairs67015, 67016, 5, 67017, 20;
+	.MwStat[67016] = bDex;
+	setarray .MwStats67016, 50, 15, 70, 16, 90, 24;
+	setarray .MwRefines67016, 5, 15, 7, 16, 9, 16;
+	.MwStat[67017] = bVit;
+	setarray .MwStats67017, 50, 16, 70, 9, 90, 16;
+	setarray .MwRefines67017, 5, 16, 7, 20, 9, 12;
+	.MwStat[67018] = bAgi;
+	setarray .MwStats67018, 50, 18, 70, 22, 90, 28;
+	setarray .MwRefines67018, 5, 9, 7, 18, 9, 6;
+	setarray .MwPairs67018, 67016, 18;
 	// End of power values.
 	end;
 
@@ -4288,8 +4306,8 @@ function	script	F_HitWarning	{
 
 // callfunc("F_MwPower", <item>, <refine>): the power of the Masterwork <item>'s steps (#96) that are active: those the
 // attached character's base stat (.MwStat and .MwStats<item>) or the item's <refine> (.MwRefines<item>) reaches. Each
-// array holds pairs of the level a step needs and its power. Its pair bonuses (.MwPairs<item>, pairs of an accessory
-// and the bonus's power) count while the character wears that accessory.
+// array holds pairs of the level a step needs and its power. Its pair bonuses (.MwPairs<item>, pairs of a partner item
+// and the bonus's power) count while the character wears that partner.
 function	script	F_MwPower	{
 	.@stat = getelementofarray(getvariableofnpc(.MwStat, "Power"), getarg(0));
 	if (.@stat)

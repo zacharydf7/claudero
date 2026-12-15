@@ -7239,6 +7239,50 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[67015] = {
+		unidentifiedDisplayName = "Masterwork Armor",
+		unidentifiedResourceName = "실크로브",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Vesper Robe",
+		identifiedResourceName = "실크로브",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "Stitched with the evening prayer, a word to every seam.", "^C47A00INT +6^000000", "^C47A00Max SP +10%^000000", "^777777Base INT 50:^000000 Natural SP recovery +30%", "^777777Base INT 70:^000000 Cast time -5%", "^777777Base INT 90:^000000 Healing skills +10%, MATK +4%", "^777777Refine +5:^000000 MDEF +4", "^777777Refine +7:^000000 Max SP +8%", "^777777Refine +9:^000000 After-cast delay -6%", "^777777Worn with Matins Hood:^000000 SP consumption -5%", "^777777Worn with Penitent's Guard:^000000 Max HP +5%", "Class:^6666CC Armor^000000", "Defense:^0000FF 5^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[67016] = {
+		unidentifiedDisplayName = "Masterwork Headgear",
+		unidentifiedResourceName = "비레타",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Matins Hood",
+		identifiedResourceName = "비레타",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "The first bell of the day still rings in its folds.", "^C47A00DEX +5^000000", "^C47A00SP consumption -6%^000000", "^777777Base DEX 50:^000000 HIT +15", "^777777Base DEX 70:^000000 Ranged physical damage +4%", "^777777Base DEX 90:^000000 Ranged physical damage +5%, SP consumption -4%", "^777777Refine +5:^000000 Max SP +150", "^777777Refine +7:^000000 Ranged physical damage +4%", "^777777Refine +9:^000000 Damage taken from ranged attacks -8%", "^777777Worn with Vesper Robe:^000000 SP consumption -5%", "^777777Worn with Ascetic Sandals:^000000 ASPD +3%", "Class:^6666CC Headgear^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 11,
+		costume = false
+	},
+	[67017] = {
+		unidentifiedDisplayName = "Masterwork Shield",
+		unidentifiedResourceName = "버클러",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Penitent's Guard",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "Its rim is dented where it turned the abbey's own maces.", "^C47A00Max HP +6%^000000", "^C47A00Damage taken from Undead monsters -10%^000000", "^C47A00Damage taken from Demon monsters -10%^000000", "^777777Base VIT 50:^000000 Max HP +4%", "^777777Base VIT 70:^000000 Natural SP recovery +30%", "^777777Base VIT 90:^000000 Damage taken from all monsters -4%", "^777777Refine +5:^000000 MDEF +4", "^777777Refine +7:^000000 Max HP +5%", "^777777Refine +9:^000000 Damage taken from Shadow attacks -10%", "^777777Worn with Vesper Robe:^000000 Max HP +5%", "Class:^6666CC Shield^000000", "Defense:^0000FF 5^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[67018] = {
+		unidentifiedDisplayName = "Masterwork Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^1C6EA4Tier 4 Masterwork^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ascetic Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^1C6EA4Tier 4 Masterwork^000000", "Thin enough to feel the stone, tough enough to cross it.", "^C47A00STR +4^000000", "^C47A00AGI +4^000000", "^C47A00Max SP +100^000000", "^777777Base AGI 50:^000000 ASPD +3%", "^777777Base AGI 70:^000000 FLEE +15", "^777777Base AGI 90:^000000 ATK +4%, Perfect Dodge +2", "^777777Refine +5:^000000 Natural SP recovery +30%", "^777777Refine +7:^000000 ASPD +3%", "^777777Refine +9:^000000 SP consumption -6%", "^777777Worn with Matins Hood:^000000 ASPD +3%", "Class:^6666CC Footgear^000000", "Defense:^0000FF 3^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	-- End of Masterwork bases.
 	-- Fused armor, written by deploy/fusion/build.py.
 	[63101] = {

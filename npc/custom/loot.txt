@@ -876,10 +876,11 @@ OnInit:
 		2401, 2403, 2405, 2411,	// shoes
 		2601, 2602, 2603, 2604, 2605, 2607, 2608, 2609, 2612, 2613, 2627;	// accessories
 	// Masterwork bases (#96): gear bases with fixed properties of their own, dropped in place of a plain base of their
-	// tier .MasterworkShare percent of the time.
+	// tier .MasterworkShare percent of the time. Those in .MwMonastery come only from the Fallen Monastery's chest.
 	.MasterworkShare = 10;
 	// Masterwork bases, written by deploy/masterwork/build.py.
-	setarray .Masterworks, 67000, 67001, 67002, 67003, 67004, 67005, 67006, 67007, 67008, 67009, 67010, 67011, 67012, 67013, 67014;
+	setarray .Masterworks, 67000, 67001, 67002, 67003, 67004, 67005, 67006, 67007, 67008, 67009, 67010, 67011, 67012, 67013, 67014, 67015, 67016, 67017, 67018;
+	setarray .MwMonastery, 67015, 67016, 67017, 67018;
 	// End of Masterwork bases.
 	// .TierBases holds .Bases grouped by tier: tier t's are the .TierCount[t] starting at .TierFirst[t].
 	// .TierMasterworks, .MwCount and .MwFirst hold .Masterworks the same way.
@@ -896,7 +897,7 @@ OnInit:
 		.TierCount[.@tier] = getarraysize(.TierBases) - .TierFirst[.@tier];
 		.MwFirst[.@tier] = getarraysize(.TierMasterworks);
 		for (.@i = 0; .@i < getarraysize(.Masterworks); .@i++) {
-			if (callfunc("F_ItemTier", .Masterworks[.@i]) == .@tier)
+			if (callfunc("F_ItemTier", .Masterworks[.@i]) == .@tier && inarray(.MwMonastery, .Masterworks[.@i]) < 0)
 				.TierMasterworks[getarraysize(.TierMasterworks)] = .Masterworks[.@i];
 		}
 		.MwCount[.@tier] = getarraysize(.TierMasterworks) - .MwFirst[.@tier];

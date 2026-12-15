@@ -44,7 +44,8 @@ ENTRANCES = {
         "Act 3 leveling, Act 3 materials, armor with Water resistance, and Bakonawa's uniques",
         'Hitting hard between dives'),
     8: ('Brother Anselm', 'About 20 minutes',
-        "Act 5 leveling, Act 5 materials, a piece of gear, and the Spirit of the Abbey's uniques",
+        "Act 5 leveling, Act 5 materials, a piece of gear (sometimes a Masterwork found nowhere else), and the Spirit "
+        "of the Abbey's uniques",
         'Breaking spirit orbs before Asura Strike'),
 }
 # By Venture number: the name of the waypoint its entrance asks for, when it asks for one.

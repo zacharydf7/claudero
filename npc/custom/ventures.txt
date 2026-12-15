@@ -3472,12 +3472,17 @@ function	script	F_AbbRise	{
 }
 
 // F_AbbPayout{ <IDs>, <amounts> }: the abbey's thanks: four each of three Act 5 materials (60166 to 60180, which all
-// weigh the same) and a piece of gear, and with the reliquary's relic ('StarSecret), a one in ten chance at one of
-// the Monastery's uniques. With the arrays, it only adds what it would give to them, for the chest's room check, and
-// rolls the materials (@AbbMat) that the payout right after it gives.
+// weigh the same) and a piece of gear, one time in three a piece of the Spiritual family (F_AbbMasterwork), and with
+// the reliquary's relic ('StarSecret), a one in ten chance at one of the Monastery's uniques. With the arrays, it only
+// adds what it would give to them, for the chest's room check, and rolls the materials (@AbbMat) that the payout right
+// after it gives.
 function	script	F_AbbPayout	{
 	if (getargcount()) {
-		setarray .@id, callfunc("F_SideGear", 0, true), callfunc("F_QuestRoom", true);
+		// The room check takes the heavier of the two kinds of gear the payout might give.
+		.@side = callfunc("F_SideGear", 0, true);
+		.@mw = callfunc("F_AbbMasterwork", true);
+		setarray .@id, getiteminfo(.@mw, ITEMINFO_WEIGHT) > getiteminfo(.@side, ITEMINFO_WEIGHT) ? .@mw : .@side,
+			callfunc("F_QuestRoom", true);
 		setarray .@amount, 1, 'StarSecret;
 		deletearray @AbbMat;
 		for (.@i = 0; .@i < 3; .@i++) {
@@ -3499,9 +3504,31 @@ function	script	F_AbbPayout	{
 		('StarSecret ? ", and the relic's blessing." : ".");
 	for (.@i = 0; .@i < 3; .@i++)
 		getitem @AbbMat[.@i], 4;
-	callfunc "F_SideGear", 2;
+	if (rand(3))
+		callfunc "F_SideGear", 2;
+	else
+		callfunc "F_AbbMasterwork";
 	if ('StarSecret && rand(100) < 10)
 		callfunc "F_GetUnique", 'Uniques[rand(getarraysize('Uniques))];
+	return;
+}
+
+// F_AbbMasterwork{ <heaviest> }: gives the attached player a random piece of the Spiritual family, the Masterworks only
+// the Monastery gives (Loot's .MwMonastery, #96), unidentified, with two random bonuses like the chest's other gear.
+// With <heaviest> true, it gives nothing and returns the heaviest piece, for a room check.
+function	script	F_AbbMasterwork	{
+	.@n = getarraysize(getvariableofnpc(.MwMonastery, "Loot"));
+	if (getarg(0, false)) {
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@item = getelementofarray(getvariableofnpc(.MwMonastery, "Loot"), .@i);
+			if (getiteminfo(.@item, ITEMINFO_WEIGHT) > getiteminfo(.@heaviest, ITEMINFO_WEIGHT))
+				.@heaviest = .@item;
+		}
+		return .@heaviest;
+	}
+	.@item = getelementofarray(getvariableofnpc(.MwMonastery, "Loot"), rand(.@n));
+	callfunc "F_AddBonuses", .@item, .@id, .@value, 2;
+	getitem3 .@item, 1, 0, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
 	return;
 }
 

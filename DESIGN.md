@@ -120,7 +120,9 @@ and exciting to see.
   Tier 4 accessory gap and pair with those pieces: wearing an accessory with its partner adds a small pair bonus,
   worth less than one good bonus of the tier so a well-rolled piece can still beat a pair. The VIT, INT and DEX
   accessories pair with a garment as well as their stat's boots. Accessories can't be refined, so they have no refine
-  steps.
+  steps. The Spiritual family (a robe, a hood, a shield and sandals, built around SP, healing and ranged skills, with
+  pairs among themselves) is the Fallen Monastery's reward: its chest gives one in place of its piece of gear one
+  time in three, and monsters never drop it.
 - The shared pools drop the server's own Health and Mana Potions, sized by monster level, rather than official
   potions, so loot doesn't flood the market with valuable ones like Blue Potions. Potions are common: a Health
   Potion about every four kills and a Mana Potion about every eight, enough to carry a hunt without a trip to town.

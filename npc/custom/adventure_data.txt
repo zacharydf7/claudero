@@ -140,7 +140,7 @@ OnInit:
 	$@AdvWayBit[8] = 5;
 	$@AdvWayName$[8] = "Rimeholt";
 	$@AdvLength$[8] = "About 20 minutes";
-	$@AdvKnown$[8] = "Act 5 leveling, Act 5 materials, a piece of gear, and the Spirit of the Abbey's uniques";
+	$@AdvKnown$[8] = "Act 5 leveling, Act 5 materials, a piece of gear (sometimes a Masterwork found nowhere else), and the Spirit of the Abbey's uniques";
 	$@AdvStyle$[8] = "Breaking spirit orbs before Asura Strike";
 	$@AdvUniques$[8] = "First Master's Knuckles, Litany Vestment, Abbot's Rosary";
 	$@AdvChase$[8] = "Tolling Bell";

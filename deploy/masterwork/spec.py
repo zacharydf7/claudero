@@ -10,8 +10,11 @@ then its three layers, each bonus a (script, client line) pair:
 - refine: the steps as (refine level, [bonuses]), empty for an accessory, which can't be refined.
 A step's bonuses apply once the character's base stat (without gear or buffs), or the item's refine, reaches it.
 
-PAIRS lists the pair bonuses: (piece, accessory, [bonuses]). The bonuses apply while both are worn. They go in the
-piece's script rather than the accessory's, so wearing the accessory in both slots doesn't count them twice.
+PAIRS lists the pair bonuses: (piece, partner, [bonuses]). The bonuses apply while both are worn. They go in the
+piece's script, never an accessory's, so wearing an accessory partner in both slots doesn't count them twice.
+
+MONASTERY lists the Spiritual family, which only the Fallen Monastery's chest gives (F_AbbPayout in ventures.txt):
+monsters never drop it.
 """
 
 MASTERWORKS = [
@@ -135,7 +138,48 @@ MASTERWORKS = [
                (70, [('bonus bCritAtkRate,10;', 'Critical damage +10%')]),
                (90, [('bonus bCritAtkRate,12;', 'Critical damage +12%'), ('bonus bFlee2,2;', 'Perfect Dodge +2')])]),
      []),
+    (67015, 'MW_Vesper_Robe', 'Vesper Robe', 'armor', 2321, 4, 5, 400, 80,
+     'Stitched with the evening prayer, a word to every seam.',
+     [('bonus bInt,6;', 'INT +6'), ('bonus bMaxSPrate,10;', 'Max SP +10%')],
+     ('bInt', [(50, [('bonus bSPrecovRate,30;', 'Natural SP recovery +30%')]),
+               (70, [('bonus bCastrate,-5;', 'Cast time -5%')]),
+               (90, [('bonus bHealPower,10;', 'Healing skills +10%'), ('bonus bMatkRate,4;', 'MATK +4%')])]),
+     [(5, [('bonus bMdef,4;', 'MDEF +4')]),
+      (7, [('bonus bMaxSPrate,8;', 'Max SP +8%')]),
+      (9, [('bonus bDelayrate,-6;', 'After-cast delay -6%')])]),
+    (67016, 'MW_Matins_Hood', 'Matins Hood', 'head', 2216, 4, 3, 300, 80,
+     'The first bell of the day still rings in its folds.',
+     [('bonus bDex,5;', 'DEX +5'), ('bonus bUseSPrate,-6;', 'SP consumption -6%')],
+     ('bDex', [(50, [('bonus bHit,15;', 'HIT +15')]),
+               (70, [('bonus bLongAtkRate,4;', 'Ranged physical damage +4%')]),
+               (90, [('bonus bLongAtkRate,5;', 'Ranged physical damage +5%'),
+                     ('bonus bUseSPrate,-4;', 'SP consumption -4%')])]),
+     [(5, [('bonus bMaxSP,150;', 'Max SP +150')]),
+      (7, [('bonus bLongAtkRate,4;', 'Ranged physical damage +4%')]),
+      (9, [('bonus bLongAtkDef,8;', 'Damage taken from ranged attacks -8%')])]),
+    (67017, 'MW_Penitent_Guard', "Penitent's Guard", 'shield', 2104, 4, 5, 600, 80,
+     "Its rim is dented where it turned the abbey's own maces.",
+     [('bonus bMaxHPrate,6;', 'Max HP +6%'),
+      ('bonus2 bSubRace,RC_Undead,10;', 'Damage taken from Undead monsters -10%'),
+      ('bonus2 bSubRace,RC_Demon,10;', 'Damage taken from Demon monsters -10%')],
+     ('bVit', [(50, [('bonus bMaxHPrate,4;', 'Max HP +4%')]),
+               (70, [('bonus bSPrecovRate,30;', 'Natural SP recovery +30%')]),
+               (90, [('bonus2 bSubRace,RC_All,4;', 'Damage taken from all monsters -4%')])]),
+     [(5, [('bonus bMdef,4;', 'MDEF +4')]),
+      (7, [('bonus bMaxHPrate,5;', 'Max HP +5%')]),
+      (9, [('bonus2 bSubEle,Ele_Dark,10;', 'Damage taken from Shadow attacks -10%')])]),
+    (67018, 'MW_Ascetic_Sandals', 'Ascetic Sandals', 'shoes', 2401, 4, 3, 300, 80,
+     'Thin enough to feel the stone, tough enough to cross it.',
+     [('bonus bStr,4;', 'STR +4'), ('bonus bAgi,4;', 'AGI +4'), ('bonus bMaxSP,100;', 'Max SP +100')],
+     ('bAgi', [(50, [('bonus bAspdRate,3;', 'ASPD +3%')]),
+               (70, [('bonus bFlee,15;', 'FLEE +15')]),
+               (90, [('bonus bAtkRate,4;', 'ATK +4%'), ('bonus bFlee2,2;', 'Perfect Dodge +2')])]),
+     [(5, [('bonus bSPrecovRate,30;', 'Natural SP recovery +30%')]),
+      (7, [('bonus bAspdRate,3;', 'ASPD +3%')]),
+      (9, [('bonus bUseSPrate,-6;', 'SP consumption -6%')])]),
 ]
+
+MONASTERY = [67015, 67016, 67017, 67018]
 
 PAIRS = [
     (67000, 67009, [('bonus bShortAtkRate,5;', 'Melee physical damage +5%')]),
@@ -147,4 +191,7 @@ PAIRS = [
     (67004, 67013, [('bonus bLongAtkRate,4;', 'Ranged physical damage +4%')]),
     (67007, 67013, [('bonus bLongAtkDef,5;', 'Damage taken from ranged attacks -5%')]),
     (67005, 67014, [('bonus bCritAtkRate,8;', 'Critical damage +8%')]),
+    (67015, 67016, [('bonus bUseSPrate,-5;', 'SP consumption -5%')]),
+    (67015, 67017, [('bonus bMaxHPrate,5;', 'Max HP +5%')]),
+    (67018, 67016, [('bonus bAspdRate,3;', 'ASPD +3%')]),
 ]

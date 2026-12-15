@@ -2,7 +2,9 @@
 - db/import/item_db.yml: the items, between DB_START and DB_END, with their steps and pair bonuses in the item script;
 - client-patch/SystemEN/itemInfo_C.lua: their client entries, between INFO_START and INFO_END;
 - npc/custom/loot.txt: their IDs in .Masterworks, between NPC_START and NPC_END, which F_LootGear drops in place of a
-  plain base of the same tier now and then.
+  plain base of the same tier now and then, and the Fallen Monastery's Spiritual family in .MwMonastery, which it
+  leaves out.
+A headgear or shield takes its look item's sprite: its View in item_db and its ClassNum in the client.
 
 Run deploy/power/build.py after it. Run it from anywhere after changing the spec: python deploy/masterwork/build.py
 """
@@ -10,6 +12,8 @@ import importlib.util
 import re
 import sys
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
@@ -21,9 +25,11 @@ masterwork_spec = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(masterwork_spec)
 MASTERWORKS = masterwork_spec.MASTERWORKS
 PAIRS = masterwork_spec.PAIRS
+MONASTERY = masterwork_spec.MONASTERY
 NAMES = {masterwork[0]: masterwork[2] for masterwork in MASTERWORKS}
 
 ITEM_DB = ROOT / 'db/import/item_db.yml'
+EQUIP_DB = ROOT / 'db/pre-re/item_db_equip.yml'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 LOOT_NPC = ROOT / 'npc/custom/loot.txt'
 DB_START = '\n  # Masterwork bases: '
@@ -38,6 +44,9 @@ SLOTS = {
     'shoes': ('Shoes', 'Footgear', 'Masterwork Shoes'),
     'garment': ('Garment', 'Garment', 'Masterwork Garment'),
     'accessory': ('Both_Accessory', 'Accessory', 'Masterwork Accessory'),
+    'armor': ('Armor', 'Armor', 'Masterwork Armor'),
+    'head': ('Head_Top', 'Headgear', 'Masterwork Headgear'),
+    'shield': ('Left_Hand', 'Shield', 'Masterwork Shield'),
 }
 # Shop price by tier: F_ItemTier (bonuses.txt) reads the tier from it.
 PRICE = {3: 30000, 4: 50000}
@@ -55,28 +64,41 @@ def script_lines(item_id, inherent, requires, refine):
     if refine:
         lines.append('.@refine = getrefine();')
         lines += ['if (.@refine >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in refine]
-    lines += ['if (isequipped(%d)) { %s }' % (accessory, ' '.join(s for s, _ in bonuses))
-              for piece, accessory, bonuses in PAIRS if piece == item_id]
+    lines += ['if (isequipped(%d)) { %s }' % (partner, ' '.join(s for s, _ in bonuses))
+              for piece, partner, bonuses in PAIRS if piece == item_id]
     return lines
 
 
 def pair_lines(item_id):
     """The description's line for each item <item_id> pairs with."""
-    return ['^777777Worn with %s:^000000 %s' % (NAMES[accessory if piece == item_id else piece],
+    return ['^777777Worn with %s:^000000 %s' % (NAMES[partner if piece == item_id else piece],
                                                 ', '.join(line for _, line in bonuses))
-            for piece, accessory, bonuses in PAIRS if item_id in (piece, accessory)]
+            for piece, partner, bonuses in PAIRS if item_id in (piece, partner)]
+
+
+_equip = None
+
+
+def equip_db():
+    """The official equipment, by ID, for a headgear's or shield's View."""
+    global _equip
+    if _equip is None:
+        _equip = {item['Id']: item for item in yaml.safe_load(EQUIP_DB.read_text(encoding='utf-8'))['Body']}
+    return _equip
 
 
 def item_db_block():
     out = ['', '  # Masterwork bases: gear bases with fixed properties (#96), written by deploy/masterwork/build.py.',
            '  # Their steps read the base stat (readparam) and the item\'s own refine (getrefine), and their pair',
-           '  # bonuses check for the partner accessory (isequipped).']
-    for (item_id, aegis, name, slot, _, tier, defense, weight, level, _,
+           '  # bonuses check for the partner (isequipped).']
+    for (item_id, aegis, name, slot, look, tier, defense, weight, level, _,
          inherent, requires, refine) in MASTERWORKS:
+        view = equip_db()[look].get('View')
         out += ['  - Id: %d' % item_id, '    AegisName: %s' % aegis, '    Name: %s' % name, '    Type: Armor',
                 '    Buy: %d' % PRICE[tier], '    Weight: %d' % weight, '    Defense: %d' % defense, '    Jobs:',
                 '      All: true', '    Locations:', '      %s: true' % SLOTS[slot][0], '    ArmorLevel: 1',
-                '    EquipLevelMin: %d' % level] + (['    Refineable: true'] if refine else []) + ['    Script: |']
+                '    EquipLevelMin: %d' % level] + (['    Refineable: true'] if refine else []) \
+            + (['    View: %d' % view] if view else []) + ['    Script: |']
         out += ['      ' + line for line in script_lines(item_id, inherent, requires, refine)]
     return '\n'.join(out) + DB_END
 
@@ -102,6 +124,7 @@ def item_info_block(official):
          inherent, requires, refine) in MASTERWORKS:
         entry = official[official.index('[%d] = {' % look):]
         resource = re.search(r'\sidentifiedResourceName = ("[^"]*")', entry).group(1)
+        class_num = re.search(r'\sClassNum = (\d+)', entry).group(1)
         unidentified = ('"An unidentified %sTier %d Masterwork^000000 item.", '
                         '"Use a ^6666CCMagnifier^000000 to reveal it."' % (COLOR, tier))
         out += ['\t[%d] = {\r\n' % item_id,
@@ -113,7 +136,7 @@ def item_info_block(official):
                 '\t\tidentifiedDescriptionName = { %s },\r\n'
                 % description(item_id, tier, flavor, inherent, requires, refine, slot, defense, weight, level),
                 '\t\tslotCount = 0,\r\n',
-                '\t\tClassNum = 0,\r\n',
+                '\t\tClassNum = %s,\r\n' % class_num,
                 '\t\tcostume = false\r\n',
                 '\t},\r\n']
     return ''.join(out) + INFO_END
@@ -121,7 +144,8 @@ def item_info_block(official):
 
 def npc_block():
     ids = ', '.join(str(masterwork[0]) for masterwork in MASTERWORKS)
-    return NPC_START + '\tsetarray .Masterworks, %s;\n' % ids + NPC_END
+    monastery = ', '.join(str(item_id) for item_id in MONASTERY)
+    return NPC_START + '\tsetarray .Masterworks, %s;\n\tsetarray .MwMonastery, %s;\n' % (ids, monastery) + NPC_END
 
 
 def replace_between(text, start, end, block, anchor):
@@ -136,9 +160,10 @@ def main():
     assert len(ids) == len(set(ids)), 'an ID is in MASTERWORKS twice'
     assert all(67000 <= i < 68000 for i in ids), 'Masterwork IDs are 67000-67999'
     slots = {masterwork[0]: masterwork[3] for masterwork in MASTERWORKS}
-    for piece, accessory, _ in PAIRS:
-        assert slots[piece] != 'accessory' and slots[accessory] == 'accessory', \
-            'a pair is a piece and an accessory: %d, %d' % (piece, accessory)
+    for piece, partner, _ in PAIRS:
+        assert slots[piece] != 'accessory', 'a pair bonus is on an accessory: %d' % piece
+        assert partner in slots, 'a pair names an ID MASTERWORKS lacks: %d' % partner
+    assert set(MONASTERY) <= set(ids), 'MONASTERY lists an ID MASTERWORKS lacks'
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
 
     text = ITEM_DB.read_text(encoding='utf-8')

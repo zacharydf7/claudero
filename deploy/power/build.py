@@ -169,9 +169,9 @@ def step_powers(steps, unknown):
 
 
 def pair_powers(piece, unknown):
-    """A Masterwork piece's pair bonuses as "<accessory>, <power>" pairs for a setarray."""
-    return ', '.join('%d, %d' % (accessory, round(script_power(' '.join(s for s, _ in bonuses), unknown)))
-                     for p, accessory, bonuses in PAIRS if p == piece)
+    """A Masterwork piece's pair bonuses as "<partner>, <power>" pairs for a setarray."""
+    return ', '.join('%d, %d' % (partner, round(script_power(' '.join(s for s, _ in bonuses), unknown)))
+                     for p, partner, bonuses in PAIRS if p == piece)
 
 
 def options():
