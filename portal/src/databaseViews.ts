@@ -216,6 +216,9 @@ export function holdingPlaces(holdings: ItemHolding[]) {
     const amount = count(h.amount);
     if (h.place === "storage") return html`${amount} in Kafra storage`;
     if (h.place === "tab") return html`${amount} in Storehouse tab ${h.tab}`;
+    if (h.place === "locker") {
+      return h.locker ? html`${amount} in your locker "${h.locker}"` : html`${amount} in the Gear Locker`;
+    }
     if (h.place === "cart") return html`${amount} in ${h.character}'s cart`;
     return html`${amount} on ${h.character}${h.equipped ? ` (${count(h.equipped)} equipped)` : ""}`;
   });

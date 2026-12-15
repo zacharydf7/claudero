@@ -7,7 +7,8 @@
 //=   #LockerSlots<id>   its slots, 0 while it's locked (src/map/storage.cpp sizes the storage from it)
 //=   #LockerName<id>$   its name
 //=   #LockerKinds<id>   the kinds Quick Stash puts in it, a bit for each of $@LockerKind$ (F_LockerKind)
-//= The camp Kafras and @locker open them and manage them (F_LockerMenu).
+//= The camp Kafras and @locker open them and manage them (F_LockerMenu), and so does the website's Storage page, through
+//= web requests (F_WebLockerBuy and the rest, below).
 //============================================================
 
 -	script	Lockers	-1,{
@@ -138,16 +139,30 @@ function	script	F_LockerBuy	{
 	}
 	next;
 	mes getarg(0);
-	#CASHPOINTS -= $@LockerMarks;
-	setd "#LockerName" + .@id + "$", "Locker " + (.@id - $@LockerFirst + 1);
-	setd "#LockerKinds" + .@id, 0;
-	setd "#LockerSlots" + .@id, 100;
+	callfunc "F_LockerUnlock", .@id;
 	mes "Your new locker, \"Locker " + (.@id - $@LockerFirst + 1) + "\", is ready, with 100 slots. You have " +
 		callfunc("F_InsertComma", #CASHPOINTS) + " Marks left.";
 	mes "Under Manage my lockers you can rename it and choose what Quick Stash puts in it. Until then it only " +
 		"holds what you put in by hand.";
 	next;
 	return;
+}
+
+// F_LockerUnlock <storage id>: takes $@LockerMarks Marks from the attached player and unlocks that locker, with 100
+// slots, its first name and no rules.
+function	script	F_LockerUnlock	{
+	#CASHPOINTS -= $@LockerMarks;
+	setd "#LockerName" + getarg(0) + "$", "Locker " + (getarg(0) - $@LockerFirst + 1);
+	setd "#LockerKinds" + getarg(0), 0;
+	setd "#LockerSlots" + getarg(0), 100;
+	return;
+}
+
+// F_LockerNameOk <name>: whether a locker can have the name: 1 to 20 characters, without the ':' that would split the
+// menus that show it or the '^' that starts a color code.
+function	script	F_LockerNameOk	{
+	return getstrlen(getarg(0)) >= 1 && getstrlen(getarg(0)) <= 20 && strpos(getarg(0), ":") < 0 &&
+		strpos(getarg(0), "^") < 0;
 }
 
 // F_LockerManage <speaker>: renames the attached player's bought lockers, sets what Quick Stash puts in them and
@@ -199,8 +214,7 @@ function	script	F_LockerRename	{
 	mes getarg(0);
 	mes "Type a new name for " + getd("#LockerName" + getarg(1) + "$") + ", up to 20 characters.";
 	next;
-	// ':' would split the menus that show it, and '^' starts a color code.
-	if (input(.@name$, 1, 20) || strpos(.@name$, ":") >= 0 || strpos(.@name$, "^") >= 0) {
+	if (input(.@name$, 1, 20) || !callfunc("F_LockerNameOk", .@name$)) {
 		mes getarg(0);
 		mes "Names can be 1 to 20 characters long, without : or ^. The locker keeps its old name.";
 		next;
@@ -269,4 +283,85 @@ function	script	F_LockerGrow	{
 	mes getd("#LockerName" + getarg(1) + "$") + " now has " + (.@slots + 100) + " slots.";
 	next;
 	return;
+}
+
+// The website's Storage page sends these (npc/custom/webrequests.txt applies them). Each checks the request again,
+// sets @web_ok when it makes the change, and returns what the page shows.
+
+// F_WebLockerBuy <storage id>: unlocks the attached player's next locker, which must be <storage id>, for
+// $@LockerMarks Marks.
+function	script	F_WebLockerBuy	{
+	for (.@id = $@LockerFirst; .@id <= $@LockerLast && getd("#LockerSlots" + .@id); .@id++);
+	if (.@id != atoi(getarg(0)))
+		return "You have that locker already.";
+	if (#CASHPOINTS < $@LockerMarks)
+		return "A locker costs " + $@LockerMarks + " Marks, and you have " + callfunc("F_InsertComma", #CASHPOINTS) +
+			".";
+	callfunc "F_LockerUnlock", .@id;
+	@web_ok = 1;
+	return "Bought Locker " + (.@id - $@LockerFirst + 1) + ", with 100 slots. You have " +
+		callfunc("F_InsertComma", #CASHPOINTS) + " Marks left.";
+}
+
+// F_WebLockerGrow "<storage id>,<slots>": adds 100 slots to one of the attached player's bought lockers, which must
+// have <slots>, for the attached character's zeny.
+function	script	F_WebLockerGrow	{
+	explode .@arg$, getarg(0), ",";
+	.@id = atoi(.@arg$[0]);
+	.@slots = getd("#LockerSlots" + .@id);
+	if (.@id < $@LockerFirst || .@id > $@LockerLast || !.@slots)
+		return "You haven't bought that locker.";
+	.@name$ = getd("#LockerName" + .@id + "$");
+	if (.@slots != atoi(.@arg$[1]))
+		return .@name$ + " has " + .@slots + " slots now, so check the price again.";
+	if (.@slots >= $@LockerMost)
+		return .@name$ + " has " + $@LockerMost + " slots, the most a locker can have.";
+	.@cost = $@LockerGrow[.@slots / 100 - 1];
+	if (Zeny < .@cost)
+		return "Adding 100 slots costs " + callfunc("F_InsertComma", .@cost) + " zeny, and " + strcharinfo(0) +
+			" has " + callfunc("F_InsertComma", Zeny) + ".";
+	Zeny -= .@cost;
+	setd "#LockerSlots" + .@id, .@slots + 100;
+	@web_ok = 1;
+	return .@name$ + " now has " + (.@slots + 100) + " slots. " + strcharinfo(0) + " paid " +
+		callfunc("F_InsertComma", .@cost) + " zeny.";
+}
+
+// F_WebLockerName "<storage id>,<name>": renames one of the attached player's bought lockers.
+function	script	F_WebLockerName	{
+	.@comma = strpos(getarg(0), ",");
+	if (.@comma < 1)
+		return "That name isn't valid.";
+	.@id = atoi(substr(getarg(0), 0, .@comma - 1));
+	if (.@id < $@LockerFirst || .@id > $@LockerLast || !getd("#LockerSlots" + .@id))
+		return "You haven't bought that locker.";
+	// substr can't return an empty string, so a name that ends at the comma is refused before it.
+	if (.@comma == getstrlen(getarg(0)) - 1)
+		return "Names can be 1 to 20 characters long, without : or ^.";
+	.@name$ = substr(getarg(0), .@comma + 1, getstrlen(getarg(0)) - 1);
+	if (!callfunc("F_LockerNameOk", .@name$))
+		return "Names can be 1 to 20 characters long, without : or ^.";
+	setd "#LockerName" + .@id + "$", .@name$;
+	@web_ok = 1;
+	return "Locker " + (.@id - $@LockerFirst + 1) + " is now called \"" + .@name$ + "\".";
+}
+
+// F_WebLockerKinds "<storage id>,<kinds>": sets the kinds of item Quick Stash puts in one of the attached player's
+// bought lockers, a bit for each of $@LockerKind$.
+function	script	F_WebLockerKinds	{
+	explode .@arg$, getarg(0), ",";
+	.@id = atoi(.@arg$[0]);
+	.@kinds = atoi(.@arg$[1]);
+	if (.@id < $@LockerFirst || .@id > $@LockerLast || !getd("#LockerSlots" + .@id))
+		return "You haven't bought that locker.";
+	if (.@kinds < 0 || .@kinds >= (1 << getarraysize($@LockerKind$)))
+		return "Those kinds of item aren't valid.";
+	setd "#LockerKinds" + .@id, .@kinds;
+	// Built by hand, since implode warns about an empty array even where a condition skips its result.
+	for (.@k = 0; .@k < getarraysize($@LockerKind$); .@k++)
+		if (.@kinds & (1 << .@k))
+			.@takes$ += (.@takes$ == "" ? "" : ", ") + $@LockerKind$[.@k];
+	@web_ok = 1;
+	return "Quick Stash now puts " + (.@takes$ == "" ? "nothing" : .@takes$) + " in " + getd("#LockerName" + .@id + "$") +
+		".";
 }

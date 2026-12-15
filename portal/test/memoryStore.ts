@@ -2,12 +2,13 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  OwnParagonCharacter, RespawnTimer, RestockEntry, Store,
+  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Locker,
+  OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Store,
   Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
 import { journalRecord, type AccountVariable, type JournalRecord } from "../src/journal.ts";
+import { GEAR_LOCKER, LAST_LOCKER } from "../src/lockers.ts";
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -49,8 +50,11 @@ export class MemoryStore implements Store {
   storages = new Map<number, ItemStack[]>();
   /** Characters' Restock lists, by character id. */
   restocks = new Map<number, RestockEntry[]>();
-  /** Items in accounts' Storehouse storage tabs, by account id, then tab (1 to 3) less one. */
+  /** Items in accounts' other storages, by account id, then storage id less one: 1 to 3 for the Storehouse storage
+   * tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
   storageTabs = new Map<number, ItemStack[][]>();
+  /** Accounts' bought lockers, by account id. */
+  lockers = new Map<number, Locker[]>();
   /** Accounts' act progress and own Waystone records, by account id. */
   acts = new Map<number, ActProgress[]>();
   ownWaystones = new Map<number, WaystoneProgress>();
@@ -208,8 +212,12 @@ export class MemoryStore implements Store {
     return (where === "cart" ? this.carts : this.inventories).get(charId) ?? [];
   }
 
-  async storageItems(accountId: number, tab = 0) {
-    return (tab ? this.storageTabs.get(accountId)?.[tab - 1] : this.storages.get(accountId)) ?? [];
+  async storageItems(accountId: number, storage = 0) {
+    return (storage ? this.storageTabs.get(accountId)?.[storage - 1] : this.storages.get(accountId)) ?? [];
+  }
+
+  async accountLockers(accountId: number) {
+    return this.lockers.get(accountId) ?? [];
   }
 
   async restockList(accountId: number, charId: number) {
@@ -261,8 +269,11 @@ export class MemoryStore implements Store {
         .reduce((sum, stack) => sum + stack.amount, 0);
       return [
         { itemId, place: "storage", tab: 0, character: null, amount: total(this.storages.get(accountId)), equipped: 0 },
-        ...[1, 2, 3].map((tab) => ({ itemId, place: "tab" as const, tab, character: null,
-          amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0 })),
+        ...Array.from({ length: LAST_LOCKER }, (_, i) => i + 1).map((tab): ItemHolding => {
+          const locker = this.lockers.get(accountId)?.find((l) => l.id === tab)?.name;
+          return { itemId, place: tab < GEAR_LOCKER ? "tab" : "locker", tab, character: null,
+            amount: total(this.storageTabs.get(accountId)?.[tab - 1]), equipped: 0, ...locker ? { locker } : {} };
+        }),
         ...this.characters.filter((c) => c.accountId === accountId).flatMap((c) => [
           { itemId, place: "inventory" as const, tab: 0, character: c.name,
             amount: total(this.inventories.get(c.charId)), equipped: total(this.inventories.get(c.charId), true) },

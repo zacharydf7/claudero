@@ -58,8 +58,7 @@ export interface WebRequest {
   charId: number;
   kind: "ParagonSpend" | "ParagonReset" | "HallDonate" | "ShardBuy" | "ShardUp" | "Refine" | "Fuse" | "PullCards"
     | "Salvage" | "SalvageOne" | "Craft" | "Reset" | "StatUp" | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank"
-    | "AlbumTrade"
-    | "AlbumSalvage";
+    | "AlbumTrade" | "AlbumSalvage" | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -191,14 +190,26 @@ export interface ItemStack {
 /** Some of an item that an account owns, and where it is. */
 export interface ItemHolding {
   itemId: number;
-  place: "storage" | "tab" | "inventory" | "cart";
-  /** The Storehouse storage tab (1 to 3) when `place` is "tab", else 0. */
+  place: "storage" | "tab" | "locker" | "inventory" | "cart";
+  /** The Storehouse storage tab (1 to 3) when `place` is "tab", the locker's storage id (4 for the Gear Locker, 5 to
+   * 9 for a bought locker) when it's "locker", else 0. */
   tab: number;
+  /** A bought locker's name, when `place` is "locker". */
+  locker?: string;
   /** The character holding it, in an inventory or a cart; else null. */
   character: string | null;
   amount: number;
   /** How many of them the character wears. */
   equipped: number;
+}
+
+/** A locker the account bought (npc/custom/lockers.txt): its storage id (5 to 9), name and slots, and the kinds of
+ * item Quick Stash puts in it, a bit for each of LOCKER_KINDS. */
+export interface Locker {
+  id: number;
+  name: string;
+  slots: number;
+  kinds: number;
 }
 
 /** A quest in a character's quest log: 1 while under way, 2 once handed in, and the kills each target has counted. */
@@ -282,8 +293,11 @@ export interface Store {
   accountCharacters(accountId: number): Promise<AccountCharacter[]>;
   /** The items in a character's inventory or cart, if the character is the account's; else none. */
   characterItems(accountId: number, charId: number, where: "inventory" | "cart"): Promise<ItemStack[]>;
-  /** The items in the account's Kafra storage, or with `tab` 1 to 3, in that Storehouse storage tab. */
-  storageItems(accountId: number, tab?: number): Promise<ItemStack[]>;
+  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage, 1 to 3
+   * for the Storehouse storage tabs, 4 for the Gear Locker and 5 to 9 for the bought lockers. */
+  storageItems(accountId: number, storage?: number): Promise<ItemStack[]>;
+  /** The lockers the account bought, by storage id. */
+  accountLockers(accountId: number): Promise<Locker[]>;
   /** A character's Restock list, by item ID, if the character is the account's; else none. */
   restockList(accountId: number, charId: number): Promise<RestockEntry[]>;
   /** Replaces a character's Restock list, if the character is the account's. */
@@ -303,8 +317,8 @@ export interface Store {
   monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord>;
   /** A permanent global number variable's value ($<name>, in mapreg), as the map server last saved it, or 0. */
   serverNumber(name: string): Promise<number>;
-  /** Where the account has any of `itemIds`: storage, then the Storehouse tabs, then its characters in select-screen
-   * order. */
+  /** Where the account has any of `itemIds`: storage, then the Storehouse tabs, then its lockers, then its characters
+   * in select-screen order. */
   itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]>;
   /** The dead monsters from slow spawns on `maps`, the soonest back first. */
   respawnTimers(maps: string[]): Promise<RespawnTimer[]>;

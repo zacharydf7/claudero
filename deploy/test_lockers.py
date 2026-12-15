@@ -7,13 +7,18 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class LockerTests(unittest.TestCase):
-    """The bought lockers (#150) are set in three places that have to agree: their storages in
-    conf/import/inter_server.yml, the script that sells them and the engine code that sizes them."""
+    """The lockers (#150) are set in several places that have to agree: their storages in
+    conf/import/inter_server.yml, the script that sells them, the engine code that sizes them and the website's
+    Storage page."""
 
     SCRIPT = (ROOT / 'npc/custom/lockers.txt').read_text(encoding='utf-8')
+    PORTAL = (ROOT / 'portal/src/lockers.ts').read_text(encoding='utf-8')
 
     def setting(self, name):
         return int(re.search(r'\$@%s = (\d+);' % name, self.SCRIPT)[1])
+
+    def portal_setting(self, name):
+        return re.search(r'export const %s = ([^;]+);' % name, self.PORTAL)[1]
 
     def test_storages_should_match_the_script_when_given_the_inter_server_file(self):
         first, last = self.setting('LockerFirst'), self.setting('LockerLast')
@@ -29,6 +34,35 @@ class LockerTests(unittest.TestCase):
         source = (ROOT / 'src/map/storage.cpp').read_text(encoding='utf-8')
 
         self.assertIn('id < %d || id > %d' % (self.setting('LockerFirst'), self.setting('LockerLast')), source)
+
+    def test_portal_should_match_the_script_when_given_lockers_ts(self):
+        grow = re.search(r'setarray \$@LockerGrow, ([^;]+);', self.SCRIPT)[1]
+        kinds = re.search(r'setarray \$@LockerKind\$, ([^;]+);', self.SCRIPT)[1]
+        gear = re.search(r'- ID: (\d+)\n\s+Name: "Gear Locker"\n\s+Table: gear_locker\n\s+Max: (\d+)',
+                         (ROOT / 'conf/import/inter_server.yml').read_text(encoding='utf-8'))
+
+        self.assertEqual(int(self.portal_setting('FIRST_LOCKER')), self.setting('LockerFirst'))
+        self.assertEqual(int(self.portal_setting('LAST_LOCKER')), self.setting('LockerLast'))
+        self.assertEqual(int(self.portal_setting('LOCKER_MARKS')), self.setting('LockerMarks'))
+        self.assertEqual([int(n.replace('_', '')) for n in self.portal_setting('LOCKER_GROW').strip('[]').split(',')],
+                         [int(n) for n in grow.split(',')])
+        self.assertEqual(re.findall(r'"([^"]+)"', self.portal_setting('LOCKER_KINDS')), re.findall(r'"([^"]+)"', kinds))
+        self.assertEqual((int(self.portal_setting('GEAR_LOCKER')), int(self.portal_setting('GEAR_LOCKER_SLOTS'))),
+                         (int(gear[1]), int(gear[2])))
+
+    def test_web_requests_should_reach_each_locker_function_when_given_the_portals_kinds(self):
+        functions = re.findall(r'^function\tscript\tF_Web(Locker\w+)\t', self.SCRIPT, re.M)
+        allowed = re.search(r'setarray \.@kinds\$, ([^;]+);',
+                            (ROOT / 'npc/custom/webrequests.txt').read_text(encoding='utf-8'))[1]
+        sent = re.search(r'const LOCKER_REQUESTS[^=]*= \[([^\]]+)\]',
+                         (ROOT / 'portal/src/app.ts').read_text(encoding='utf-8'))[1]
+        typed = re.search(r'kind: ("[^;]+);', (ROOT / 'portal/src/store.ts').read_text(encoding='utf-8'))[1]
+
+        self.assertEqual(len(functions), 4)
+        self.assertEqual(re.findall(r'"(\w+)"', sent), functions)
+        for kind in functions:
+            self.assertIn('"%s"' % kind, allowed)
+            self.assertIn('"%s"' % kind, typed)
 
 
 if __name__ == '__main__':

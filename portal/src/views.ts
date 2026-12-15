@@ -259,6 +259,7 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   ul.issues li:first-child { border-top: 0; }
   .text { white-space: pre-wrap; overflow-wrap: anywhere; }
   label { display: block; font-weight: 600; margin: .75rem 0 .25rem; }
+  form.kinds label { display: flex; gap: .4rem; align-items: center; font-weight: 400; margin: .3rem 0; }
   input, textarea, select { width: 100%; font: inherit; padding: .45rem .6rem; border: 1px solid var(--line);
     border-radius: 6px; background: var(--bg); color: inherit; }
   textarea { min-height: 8rem; resize: vertical; }
@@ -324,19 +325,21 @@ export function time(date: Date) {
 }
 
 /**
- * The latest `requests` under `heading`: what the game said about each, or that it's waiting. While `online` is false,
- * a waiting one shows `waiting` and can be taken back by posting its ID to `cancelAction`.
+ * The latest `requests` under `heading`: what the game said about each, or that it's waiting. While `online` is false
+ * (for the whole log, or for that request), a waiting one shows `waiting` and can be taken back by posting its ID to
+ * `cancelAction`.
  */
 export function requestLog(heading: string, requests: WebRequest[], describe: (request: WebRequest) => string,
-  online: boolean, waiting: string, cancelAction: string) {
+  online: boolean | ((request: WebRequest) => boolean), waiting: string | ((request: WebRequest) => string),
+  cancelAction: string) {
   if (!requests.length) return "";
   return html`<h3>${heading}</h3>
     <ul class="request-log">${requests.map((request) => html`<li>
       <span>${describe(request)}</span>
       ${request.state === "pending"
-        ? online
+        ? (typeof online === "function" ? online(request) : online)
           ? html`<span class="muted">Sent: the game applies it in a few seconds.</span>`
-          : html`<span class="muted">${waiting}</span>
+          : html`<span class="muted">${typeof waiting === "function" ? waiting(request) : waiting}</span>
             <form method="post" action="${cancelAction}"><input type="hidden" name="request" value="${request.id}">
               <button type="submit" class="link" aria-label="Take back ${describe(request)}">Take
                 back</button></form>`

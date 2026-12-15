@@ -736,13 +736,14 @@ test("databaseItem_ShouldSayWhereTheAccountKeepsIt_WhenSignedIn", async () => {
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
     accountId: 2000000 }, { ...CHARACTER, charId: 150002, name: "Stranger", accountId: 2000001 }];
   store.storages.set(2000000, [{ ...STACK, amount: 5 }, { ...STACK, itemId: 4001, amount: 9 }]);
-  store.storageTabs.set(2000000, [[{ ...STACK, amount: 2 }], [], []]);
+  store.storageTabs.set(2000000, [[{ ...STACK, amount: 2 }], [], [], [{ ...STACK, amount: 4 }], [{ ...STACK, amount: 6 }]]);
+  store.lockers.set(2000000, [{ id: 5, name: "Loot", slots: 100, kinds: 0 }]);
   store.inventories.set(150000, [{ ...STACK, amount: 2 }, { ...STACK, equip: 16 }]);
   store.carts.set(150001, [{ ...STACK, amount: 1200 }]);
   store.inventories.set(150002, [{ ...STACK, amount: 7 }]);
   const body = await (await get("/database/items/909", await signIn())).text();
-  assert.match(body, /<strong>You have 1,210:<\/strong> 5 in Kafra storage, 2 in Storehouse tab 1, /);
-  assert.match(body, /tab 1, 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
+  assert.match(body, /<strong>You have 1,220:<\/strong> 5 in Kafra storage, 2 in Storehouse tab 1, 4 in the Gear Locker, /);
+  assert.match(body, /4 in the Gear Locker, 6 in your locker "Loot", 3 on Suyin \(1 equipped\), 1,200 in Kestrel's cart\./);
   assert.doesNotMatch(body, /Stranger/);
 });
 
@@ -1878,8 +1879,23 @@ test("character_ShouldShowTheRestockListWithStorageCounts_WhenItHasOne", async (
     { ...STACK, itemId: 4001, amount: 8 }, { ...STACK, itemId: 1201 }]);
   const body = await (await get("/characters/150000", await signIn())).text();
   assert.match(body, /Jellopy<\/a><\/td>\s*<td><input type="number"\s+name="amount-909" value="50" min="0"[^>]*><\/td>\s*<td>150<\/td>/);
-  assert.match(body, /<option value="4001">Poring Card \(8 in Kafra storage\)<\/option>/);
+  assert.match(body, /<option value="4001">Poring Card \(8 in storage\)<\/option>/);
   assert.doesNotMatch(body, /<option value="(909|1201)"/);
+});
+
+test("character_ShouldCountTheLockersRestockTakesFrom_WhenTheAccountHasLockers", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.restocks.set(150000, [{ itemId: 909, amount: 50 }]);
+  store.storages.set(2000000, [{ ...STACK, amount: 100 }]);
+  // Locker 1 takes Materials and loot, such as Jellopy; Locker 2 takes only cards, so Restock passes it by.
+  store.lockers.set(2000000, [{ id: 5, name: "Loot", slots: 100, kinds: 0b100 },
+    { id: 6, name: "Cards", slots: 100, kinds: 0b1 }]);
+  store.storageTabs.set(2000000, [[], [], [], [], [{ ...STACK, amount: 20 }],
+    [{ ...STACK, amount: 1000 }, { ...STACK, itemId: 4001, amount: 3 }]]);
+  const body = await (await get("/characters/150000", await signIn())).text();
+  assert.match(body, /name="amount-909" value="50" min="0"[^>]*><\/td>\s*<td>120<\/td>/);
+  assert.match(body, /<option value="4001">Poring Card \(3 in storage\)<\/option>/);
 });
 
 test("character_ShouldChangeTheRestockList_WhenGivenEachForm", async () => {
@@ -2020,9 +2036,106 @@ test("storage_ShouldReturnNotFound_WhenGivenATabTheStorehouseHasNotOpened", asyn
   assert.equal((await get("/storage?tab=3", cookie)).status, 404);
 });
 
-test("storage_ShouldShowNoTabs_WhenTheStorehouseHasNone", async () => {
-  const { get, signIn } = setup();
-  assert.doesNotMatch(await (await get("/storage", await signIn())).text(), /Storehouse tab|Kafra storage</);
+test("storage_ShouldShowKafraStorageAndTheLockers_WhenTheStorehouseHasNoTabs", async () => {
+  const { get, signIn, store } = setup();
+  store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 100, kinds: 0 }]);
+  const body = await (await get("/storage", await signIn())).text();
+  assert.match(body, /aria-current="page">Kafra storage<\/a><a href="\/storage\?tab=4">Gear Locker<\/a><a href="\/storage\?tab=5">Potions<\/a><a href="\/storage\?tab=new">Buy a locker<\/a><\/nav>/);
+  assert.doesNotMatch(body, /Storehouse tab/);
+});
+
+test("storage_ShouldReturnNotFound_WhenGivenALockerTheAccountHasNotBought", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 1201 }]]);
+  const gear = await get("/storage?tab=4", cookie);
+  assert.equal(gear.status, 200);
+  assert.match(await gear.text(), /Quick Stash puts gear here[^]*1 of 600 slots used/);
+  assert.equal((await get("/storage?tab=5", cookie)).status, 404);
+  assert.equal((await get("/storage?tab=gear", cookie)).status, 404);
+});
+
+test("storage_ShouldShowALockersSettings_WhenGivenItsTab", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
+    online: false, accountId: 2000000 }];
+  store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 100, kinds: 0b10 },
+    { id: 6, name: "Cards", slots: 200, kinds: 0b11 }]);
+  store.storageTabs.set(2000000, [[], [], [], [], [], [STACK, { ...STACK, itemId: 4001 }]]);
+  const body = await (await get("/storage?tab=6", await signIn())).text();
+  assert.match(body, /<h2>Cards<\/h2>[^]*2 of 200 slots used/);
+  assert.match(body, /name="kind-0" value="1" checked> Cards\s*<\/label>/);
+  assert.match(body, /name="kind-1" value="1" checked> Supplies <span class="muted">\(Potions gets them first\)<\/span>/);
+  assert.match(body, /name="kind-2" value="1"> Materials and loot/);
+  assert.match(body, /<option value="150000">Suyin\s+\(1,234,567 zeny\)<\/option><option value="150001">Kestrel/);
+  assert.match(body, /Add 100 slots for 2,000,000 zeny/);
+});
+
+test("storage_ShouldSendTheLockerChange_WhenGivenEachForm", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, online: false, accountId: 2000000 }];
+  store.lockers.set(2000000, [{ id: 5, name: "Locker 1", slots: 100, kinds: 0 }]);
+  const renamed = await post("/storage/locker", { locker: "5", do: "name", name: " Potions, mostly " }, cookie);
+  assert.equal(renamed.headers.get("location"), "/storage?tab=5#requests");
+  await post("/storage/locker", { locker: "5", do: "kinds", "kind-1": "1", "kind-5": "1" }, cookie);
+  await post("/storage/locker", { locker: "5", do: "grow", slots: "100", char: "150000" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[0, "LockerName", "5,Potions, mostly"],
+    [0, "LockerKinds", "5,34"], [150000, "LockerGrow", "5,100"]]);
+});
+
+test("storage_ShouldRefuseTheLockerChange_WhenItIsntValid", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
+    online: false, accountId: 2000000 }];
+  store.lockers.set(2000000, [{ id: 5, name: "Locker 1", slots: 200, kinds: 0 }]);
+  const refusals: [Record<string, string>, RegExp][] = [
+    [{ locker: "6", do: "name", name: "Cards" }, /You haven&#39;t bought that locker/],
+    [{ locker: "5", do: "name", name: "Cards: rare" }, /Names are 1 to 20/],
+    [{ locker: "5", do: "name", name: "x".repeat(21) }, /Names are 1 to 20/],
+    [{ locker: "5", do: "grow", slots: "100", char: "150000" }, /Locker 1 has 200 slots now/],
+    [{ locker: "5", do: "grow", slots: "200", char: "150002" }, /Pick one of your characters/],
+    [{ locker: "5", do: "grow", slots: "200", char: "150001" }, /Kestrel has 1,234,567 zeny, and 100 more slots cost 2,000,000/]];
+  for (const [form, error] of refusals) {
+    const response = await post("/storage/locker", form, cookie);
+    assert.equal(response.status, 400);
+    assert.match(await response.text(), error);
+  }
+  assert.equal(store.requests.length, 0);
+});
+
+test("storage_ShouldBuyTheNextLocker_WhenTheAccountHasTheMarks", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.lockers.set(2000000, [{ id: 5, name: "Locker 1", slots: 100, kinds: 0 }]);
+  store.marks.set(2000000, 100);
+  assert.match(await (await get("/storage?tab=new", cookie)).text(), /You need 150 more Marks\./);
+  assert.equal((await post("/storage/buy", { locker: "6" }, cookie)).status, 400);
+  store.marks.set(2000000, 300);
+  assert.match(await (await get("/storage?tab=new", cookie)).text(), /name="locker" value="6"[^]*Buy Locker 2/);
+  assert.equal((await post("/storage/buy", { locker: "5" }, cookie)).status, 400);
+  const bought = await post("/storage/buy", { locker: "6" }, cookie);
+  assert.equal(bought.headers.get("location"), "/storage?tab=new#requests");
+  assert.equal((await post("/storage/buy", { locker: "6" }, cookie)).status, 400);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[0, "LockerBuy", "6"]]);
+});
+
+test("storage_ShouldTakeBackAWaitingLockerChange_WhenItsCharacterIsOffline", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, charId: 150001, name: "Kestrel",
+    online: false, accountId: 2000000 }];
+  store.lockers.set(2000000, [{ id: 5, name: "Locker 1", slots: 100, kinds: 0 }]);
+  await store.addWebRequest(2000000, 150001, "LockerGrow", "5,100");
+  await store.addWebRequest(2000000, 0, "LockerKinds", "5,1");
+  const body = await (await get("/storage?tab=5", cookie)).text();
+  assert.match(body, /Add 100 slots to Locker 1 for 1,000,000 zeny from Kestrel<\/span>\s*<span class="muted">Waiting for Kestrel to log in\./);
+  assert.match(body, /Have Quick Stash put Cards in Locker 1<\/span>\s*<span class="muted">Sent: the game applies it/);
+  assert.equal((await post("/storage/cancel", { request: String(store.requests[1].id) }, cookie)).status, 400);
+  const response = await post("/storage/cancel", { request: String(store.requests[0].id) }, cookie);
+  assert.equal(response.status, 302);
+  assert.deepEqual(store.requests.map((r) => r.kind), ["LockerKinds"]);
 });
 
 test("accountPages_ShouldRedirectToLogin_WhenNotSignedIn", async () => {

@@ -4,12 +4,13 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, OnlineCharacter,
-  MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, Store, Streak, VentureRecord,
+  Account, AccountCharacter, ActProgress, Author, CharacterQuest, HallRecord, ItemHolding, ItemStack, Locker,
+  OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry, Store, Streak, VentureRecord,
   WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import { journalRecord, type JournalRecord } from "./journal.ts";
+import { FIRST_LOCKER, GEAR_LOCKER, LAST_LOCKER, lockerDefaultName } from "./lockers.ts";
 
 // The portal's own tables live beside rAthena's in the same database, prefixed with portal_.
 const SCHEMA = [
@@ -76,8 +77,10 @@ export function dbConfigFromEnv(env: NodeJS.ProcessEnv): DbConfig {
 /** The bit of `char`.option the game sets while a character rides a Peco Peco (OPTION_RIDING). */
 const OPTION_RIDING = 0x20;
 
-// Kafra storage, then the Storehouse's storage tabs 1 to 3 (npc/custom/hall.txt makes them).
-const STORAGE_TABLES = ["storage", "hall_storage1", "hall_storage2", "hall_storage3"];
+// By the game's storage id: Kafra storage, the Storehouse's storage tabs 1 to 3 (npc/custom/hall.txt makes them), then
+// the Gear Locker and the bought lockers (npc/custom/lockers.txt makes them).
+const STORAGE_TABLES = ["storage", "hall_storage1", "hall_storage2", "hall_storage3", "gear_locker", "locker1",
+  "locker2", "locker3", "locker4", "locker5"];
 
 const toAccount = (row: RowDataPacket): Account => ({
   accountId: row.account_id,
@@ -428,11 +431,24 @@ export class MariaDbStore implements Store {
     return rows.map(toItemStack);
   }
 
-  async storageItems(accountId: number, tab = 0): Promise<ItemStack[]> {
-    const table = STORAGE_TABLES[tab];
+  async storageItems(accountId: number, storage = 0): Promise<ItemStack[]> {
+    const table = STORAGE_TABLES[storage];
     const [rows] = await this.pool.query<RowDataPacket[]>(
       `SELECT *, CAST(unique_id AS CHAR) AS unique_text FROM ${table} WHERE account_id = ? ORDER BY id`, [accountId]);
     return rows.map(toItemStack);
+  }
+
+  async accountLockers(accountId: number): Promise<Locker[]> {
+    const ids = Array.from({ length: LAST_LOCKER - FIRST_LOCKER + 1 }, (_, i) => FIRST_LOCKER + i);
+    const [[numbers], [names]] = await Promise.all([
+      this.pool.query<RowDataPacket[]>("SELECT `key`, value FROM acc_reg_num WHERE account_id = ? AND `index` = 0 "
+        + "AND `key` IN (?)", [accountId, ids.flatMap((id) => [`#LockerSlots${id}`, `#LockerKinds${id}`])]),
+      this.pool.query<RowDataPacket[]>("SELECT `key`, value FROM acc_reg_str WHERE account_id = ? AND `index` = 0 "
+        + "AND `key` IN (?)", [accountId, ids.map((id) => `#LockerName${id}$`)])]);
+    const value = new Map<string, string>([...numbers, ...names].map((row) => [row.key, String(row.value)]));
+    return ids.filter((id) => Number(value.get(`#LockerSlots${id}`) ?? 0) > 0).map((id) => ({ id,
+      name: value.get(`#LockerName${id}$`) ?? lockerDefaultName(id), slots: Number(value.get(`#LockerSlots${id}`)),
+      kinds: Number(value.get(`#LockerKinds${id}`) ?? 0) }));
   }
 
   // npc/custom/stash.txt creates restock.
@@ -510,19 +526,24 @@ export class MariaDbStore implements Store {
 
   async itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]> {
     if (!itemIds.length) return [];
-    const kept = (table: string, tab: number) =>
-      `SELECT nameid, '${tab ? "tab" : "storage"}' AS place, ${tab} AS tab, NULL AS name, NULL AS slot, `
-      + `SUM(amount) AS amount, 0 AS equipped FROM ${table} WHERE account_id = ? AND nameid IN (?) GROUP BY nameid`;
+    const kept = (table: string, id: number) =>
+      `SELECT nameid, '${!id ? "storage" : id < GEAR_LOCKER ? "tab" : "locker"}' AS place, ${id} AS tab, NULL AS name, `
+      + `NULL AS slot, SUM(amount) AS amount, 0 AS equipped FROM ${table} WHERE account_id = ? AND nameid IN (?) `
+      + "GROUP BY nameid";
     const carried = (place: string, table: string) =>
       `SELECT i.nameid, '${place}' AS place, 0 AS tab, c.name, c.char_num AS slot, SUM(i.amount) AS amount, `
       + `SUM(IF(i.equip <> 0, i.amount, 0)) AS equipped FROM ${table} i JOIN \`char\` c ON c.char_id = i.char_id `
       + "WHERE c.account_id = ? AND i.nameid IN (?) GROUP BY c.char_id, i.nameid";
     const queries = [...STORAGE_TABLES.map(kept), carried("inventory", "inventory"), carried("cart", "cart_inventory")];
-    const [rows] = await this.pool.query<RowDataPacket[]>(
-      `${queries.join(" UNION ALL ")} ORDER BY slot, FIELD(place, 'storage', 'tab', 'inventory', 'cart'), tab`,
-      queries.flatMap(() => [accountId, itemIds]));
-    return rows.filter((row) => Number(row.amount) > 0).map((row) => ({ itemId: Number(row.nameid), place: row.place,
-      tab: Number(row.tab), character: row.name, amount: Number(row.amount), equipped: Number(row.equipped) }));
+    const [[rows], lockers] = await Promise.all([this.pool.query<RowDataPacket[]>(
+      `${queries.join(" UNION ALL ")} ORDER BY slot, FIELD(place, 'storage', 'tab', 'locker', 'inventory', 'cart'), tab`,
+      queries.flatMap(() => [accountId, itemIds])), this.accountLockers(accountId)]);
+    return rows.filter((row) => Number(row.amount) > 0).map((row) => {
+      const tab = Number(row.tab);
+      return { itemId: Number(row.nameid), place: row.place, tab, character: row.name, amount: Number(row.amount),
+        equipped: Number(row.equipped), ...row.place === "locker" && tab !== GEAR_LOCKER
+          ? { locker: lockers.find((locker) => locker.id === tab)?.name ?? lockerDefaultName(tab) } : {} };
+    });
   }
 
   async respawnTimers(maps: string[]): Promise<RespawnTimer[]> {

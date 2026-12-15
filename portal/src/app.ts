@@ -42,11 +42,12 @@ import { hallPage } from "./hallViews.ts";
 import type { JournalData } from "./journal.ts";
 import { bestiaryAreas, elsewhereGroups, JOURNAL_SHOWS, JOURNAL_TABS, journalPage, type AlbumView } from
   "./journalViews.ts";
+import { GEAR_LOCKER, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
 import type { LooksData } from "./looks.ts";
 import { paragonTotal, type ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
-import { restockChange, restockShown } from "./restock.ts";
+import { RESTOCK_KINDS, restockChange, restockShown, restockSources } from "./restock.ts";
 import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
 import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
@@ -122,6 +123,8 @@ const PENDING_REFRESH_SECONDS = 3;
 /** The requests the Paragon page sends, shows and takes back. A character's other requests, such as shard trades,
  * are left to their own pages. */
 const PARAGON_KINDS: WebRequest["kind"][] = ["ParagonSpend", "ParagonReset"];
+/** The requests the Storage page sends, shows and takes back. */
+const LOCKER_REQUESTS: WebRequest["kind"][] = ["LockerBuy", "LockerGrow", "LockerName", "LockerKinds"];
 /** The requests the character page sends, shows and takes back. */
 const TRAINING_KINDS: WebRequest["kind"][] = ["Reset", "StatUp", "SkillUp", "SkillPlan"];
 /** The requests the Journal's Album tab sends, shows and takes back. */
@@ -518,14 +521,17 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = await pathCharacter(c);
     if (!character) return notFound(c);
     const { charId } = character;
-    const [inventory, cart, learned, all, restock, storage] = await Promise.all([
+    const [inventory, cart, learned, all, restock, storage, lockers] = await Promise.all([
       store.characterItems(accountId, charId, "inventory"), store.characterItems(accountId, charId, "cart"),
       store.characterSkills(accountId, charId), store.webRequests(accountId, REQUESTS_READ),
-      store.restockList(accountId, charId), store.storageItems(accountId)]);
+      store.restockList(accountId, charId), store.storageItems(accountId), store.accountLockers(accountId)]);
+    const inLockers = await Promise.all(lockers.filter((locker) => locker.kinds & RESTOCK_KINDS)
+      .map(async (locker) => ({ kinds: locker.kinds, stored: await store.storageItems(accountId, locker.id) })));
     const requests = all.filter((r) => TRAINING_KINDS.includes(r.kind) && r.charId === charId);
     const reload = !error && character.online && requests.some(settling) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, character.name, characterPage(character, inventory, cart, database, skills, learned, looks,
-      requests, error, restock, storage, c.req.query("skills")), error ? 400 : 200, reload);
+      requests, error, restock, restockSources(database, storage, inLockers), c.req.query("skills")), error ? 400 : 200,
+      reload);
   };
 
   app.get("/characters/:char", (c) => showCharacter(c));
@@ -687,15 +693,85 @@ export function createApp(options: AppOptions): Hono<Env> {
       stored, kills: record.kills, accountNumbers, respawns }, now()));
   });
 
-  // Kafra storage, or with ?tab= one of the storage tabs the account's Storehouse has opened.
-  app.get("/storage", async (c) => {
-    const accountId = me(c).accountId;
-    const query = c.req.query("tab");
-    const tab = query === undefined ? 0 : wholeNumber(query);
-    const tabs = storageTabs(hall, (await store.accountHall(accountId)).levels[STOREHOUSE]);
-    if (tab === null || tab > tabs) return notFound(c);
-    return page(c, "Storage",
-      storagePage(await store.storageItems(accountId, tab), c.req.query("q") ?? "", database, tab, tabs));
+  // Whether the game is applying a request now: one of the account's characters is online, or the request's own
+  // character, for a request one character pays for.
+  const applyingFor = (characters: AccountCharacter[]) => (r: WebRequest) =>
+    characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
+
+  // The Storage page's tab `tab`: Kafra storage when it's undefined, else a storage id the account has (a Storehouse
+  // tab, the Gear Locker or a bought locker), or "new" to buy a locker. After a refused locker change it shows the
+  // game's `error`; while a change is settling, the page reloads until the game has saved it.
+  const showStorage = async (c: Context<Env>, tab: string | undefined, search = "", error: string | null = null) => {
+    const { accountId } = me(c);
+    const [record, lockers, all, characters, marks] = await Promise.all([store.accountHall(accountId),
+      store.accountLockers(accountId), store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId),
+      store.accountMarks(accountId)]);
+    const hallTabs = storageTabs(hall, record.levels[STOREHOUSE]);
+    const id = tab === undefined ? 0 : tab === "new" ? null : wholeNumber(tab) ?? -1;
+    if (id !== null && (id < 0 || (id > hallTabs && id !== GEAR_LOCKER && !lockers.some((one) => one.id === id)))) {
+      return notFound(c);
+    }
+    const requests = all.filter((r) => LOCKER_REQUESTS.includes(r.kind));
+    const applying = applyingFor(characters);
+    const reload = !error && requests.some((r) => applying(r) && settling(r)) ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, "Storage", storagePage({ tab: id, stored: id === null ? [] : await store.storageItems(accountId, id),
+      search, hallTabs, lockers, marks, characters, requests, applying, error }, database), error ? 400 : 200, reload);
+  };
+
+  app.get("/storage", (c) => showStorage(c, c.req.query("tab"), c.req.query("q") ?? ""));
+
+  // The Buy button: the game takes the Marks and unlocks the account's next locker.
+  app.post("/storage/buy", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).locker);
+    const [lockers, requests, marks] = await Promise.all([store.accountLockers(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId)]);
+    if (id === null || id !== nextLocker(lockers)) {
+      return showStorage(c, "new", "", "You have that locker already. Reload the page to see your lockers.");
+    }
+    if (requests.some((r) => r.kind === "LockerBuy" && r.state === "pending")) {
+      return showStorage(c, "new", "", "Your new locker is already waiting for the game.");
+    }
+    if (marks < LOCKER_MARKS) {
+      return showStorage(c, "new", "", `A locker costs ${LOCKER_MARKS} Marks, and you have ${marks.toLocaleString("en-US")}.`);
+    }
+    await store.addWebRequest(accountId, 0, "LockerBuy", String(id));
+    return c.redirect("/storage?tab=new#requests");
+  });
+
+  // A form on a bought locker's tab (lockerRequest): rename it, set what Quick Stash puts in it, or add slots.
+  app.post("/storage/locker", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const [lockers, all, characters] = await Promise.all([store.accountLockers(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
+    const locker = lockers.find((one) => one.id === wholeNumber(form.locker));
+    if (!locker) return showStorage(c, undefined, "", "You haven't bought that locker. Reload the page and try again.");
+    const pending = all.filter((r) => LOCKER_REQUESTS.includes(r.kind) && r.state === "pending");
+    if (pending.length >= MAX_PENDING) {
+      return showStorage(c, String(locker.id), "", `You have ${pending.length} locker changes waiting for the game. `
+        + "Take some back, or try again once they're applied.");
+    }
+    const request = lockerRequest(locker, form, characters, pending);
+    if (typeof request === "string") return showStorage(c, String(locker.id), "", request);
+    await store.addWebRequest(accountId, request.charId, request.kind, request.arg);
+    return c.redirect(`/storage?tab=${locker.id}#requests`);
+  });
+
+  // Takes back a waiting locker change, unless the game is already applying it.
+  app.post("/storage/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).request);
+    const [all, characters] = await Promise.all([store.webRequests(accountId, REQUESTS_READ),
+      store.accountCharacters(accountId)]);
+    const request = all.find((r) => r.id === id && LOCKER_REQUESTS.includes(r.kind) && r.state === "pending");
+    if (request && applyingFor(characters)(request)) {
+      return showStorage(c, undefined, "", "The game is already applying that change, so it can't be taken back.");
+    }
+    if (!request || !await store.cancelWebRequests(accountId, request.charId, request.id, LOCKER_REQUESTS)) {
+      return showStorage(c, undefined, "", "That change isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect("/storage#requests");
   });
 
   // The Paragon board's buttons: the page's script sends X-Fetch and gets 204, or the refusal as text; a plain form

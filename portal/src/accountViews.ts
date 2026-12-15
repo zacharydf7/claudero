@@ -7,9 +7,11 @@ import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
+import { GEAR_LOCKER, GEAR_LOCKER_SLOTS, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_KINDS, LOCKER_MARKS, LOCKER_MOST,
+  lockerDefaultName, nextLocker } from "./lockers.ts";
 import { MAX_RESTOCK_AMOUNT, restockChoices, restockShown } from "./restock.ts";
 import type {
-  AccountCharacter, ActProgress, ItemStack, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
+  AccountCharacter, ActProgress, ItemStack, Locker, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
 } from "./store.ts";
 import { classIcon, count, earnedStars, huntPlace, requestLog, waystoneText } from "./views.ts";
 
@@ -348,8 +350,8 @@ function requestText(data: SkillData, request: WebRequest) {
     : `Reset ${RESETS[first]} for ${count(second)} zeny`;
 }
 
-/** The character's Restock list, with forms to change it, and how many of each item the account's Kafra storage
- * holds. */
+/** The character's Restock list, with forms to change it, and how many of each item `storage` holds: the stacks
+ * Restock can take from. */
 function restockCard(character: AccountCharacter, database: Database, list: RestockEntry[], inventory: ItemStack[],
   storage: ItemStack[]) {
   const stored = new Map<number, number>();
@@ -365,10 +367,11 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
     <p class="muted">Restock refills each item here to its amount, first from your lockers that take it, then from your
       Kafra storage. Use it in a town or camp: ask a camp Kafra, or type @restock. Quick Stash (also at camp Kafras, or
       @stash) puts your loot away and keeps these amounts in your bag. Anything above these amounts goes to a locker
-      you've set to take its kind, or stays in your bag if none does.</p>
+      you've set to take its kind, or stays in your bag if none does. The In storage column counts your Kafra storage
+      plus the lockers Restock can take each item from.</p>
     ${list.length ? html`<form method="post" action="${action}">
       <input type="hidden" name="do" value="save">
-      <table class="data"><thead><tr><th></th><th>Item</th><th>Keep</th><th>In Kafra storage</th></tr></thead><tbody>
+      <table class="data"><thead><tr><th></th><th>Item</th><th>Keep</th><th>In storage</th></tr></thead><tbody>
         ${[...list].sort((a, b) => name(a.itemId).localeCompare(name(b.itemId))).map((entry) => {
           const item = database.item.get(entry.itemId);
           return html`<tr><td class="pic">${item ? itemIcon(item) : ""}</td>
@@ -383,7 +386,7 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
     ${choices.length ? html`<form method="post" action="${action}" class="row">
       <input type="hidden" name="do" value="add">
       <select name="item" aria-label="Item to add">${choices.map((item) => html`<option value="${item.id}">${
-        item.name}${stored.has(item.id) ? ` (${count(stored.get(item.id)!)} in Kafra storage)` : ""}</option>`)}</select>
+        item.name}${stored.has(item.id) ? ` (${count(stored.get(item.id)!)} in storage)` : ""}</option>`)}</select>
       ${amountInput("amount", 1, 1, "How many to keep")}
       <button type="submit">Add</button>
     </form>` : ""}
@@ -397,7 +400,7 @@ function restockCard(character: AccountCharacter, database: Database, list: Rest
 }
 
 /** A character's facts, the stat and skill changes sent to the game (`requests`), its stats, skills, equipment,
- * inventory, Restock list (`restock`, with the account's Kafra `storage`) and cart, the refusal of a change just sent
+ * inventory, Restock list (`restock`, with the stacks in `storage` it can take from) and cart, the refusal of a change just sent
  * (`error`), and the skills tab to show (`skillView`). */
 export function characterPage(character: AccountCharacter, inventory: ItemStack[], cart: ItemStack[],
   database: Database, skills: SkillData, learned: Map<number, number>, looks: LooksData, requests: WebRequest[],
@@ -458,33 +461,150 @@ export function restockCopyPage(character: AccountCharacter, database: Database,
   </div>`;
 }
 
-/** The account's Kafra storage, or what in it matches `search`. */
-export function storagePage(stored: ItemStack[], search: string, database: Database, tab = 0, tabs = 0) {
-  const stacks = shown(stored);
+/** What the Storage page shows. */
+export interface StorageView {
+  /** The tab: a storage id (0 for Kafra storage, 1 to 3 for the Storehouse tabs, 4 for the Gear Locker and 5 to 9 for
+   * the bought lockers), or null for buying a locker. */
+  tab: number | null;
+  /** The tab's items, and the search that filters them. */
+  stored: ItemStack[];
+  search: string;
+  /** How many storage tabs the Storehouse has opened. */
+  hallTabs: number;
+  lockers: Locker[];
+  marks: number;
+  characters: AccountCharacter[];
+  /** The locker changes sent to the game, and whether it's applying each one now. */
+  requests: WebRequest[];
+  applying: (request: WebRequest) => boolean;
+  /** Why the change just sent was refused. */
+  error: string | null;
+}
+
+/** A locker change sent to the game, as "Add 100 slots to Potions for 1,000,000 zeny from Suyin". */
+function lockerRequestText(view: StorageView, request: WebRequest) {
+  const [first, ...rest] = request.arg.split(",");
+  const id = Number(first);
+  const name = view.lockers.find((locker) => locker.id === id)?.name ?? lockerDefaultName(id);
+  if (request.kind === "LockerBuy") return `Buy ${lockerDefaultName(id)} for ${LOCKER_MARKS} Marks`;
+  if (request.kind === "LockerName") return `Rename ${lockerDefaultName(id)} to "${rest.join(",")}"`;
+  if (request.kind === "LockerGrow") {
+    const payer = view.characters.find((ch) => ch.charId === request.charId)?.name ?? "a deleted character";
+    return `Add 100 slots to ${name} for ${count(growCost(Number(rest[0])) ?? 0)} zeny from ${payer}`;
+  }
+  const kinds = LOCKER_KINDS.filter((_, k) => Number(rest[0]) & (1 << k));
+  return `Have Quick Stash put ${kinds.length ? kinds.join(", ") : "nothing"} in ${name}`;
+}
+
+/** A locker's fill, as "120 of 200 slots used" with a meter. */
+function lockerFill(used: number, slots: number) {
+  const label = `${count(used)} of ${count(slots)} slots used`;
+  return html`<div class="muted"><span aria-hidden="true">${label}</span>${meter(used, slots, label)}</div>`;
+}
+
+/** A bought locker's settings: its name, the kinds of item Quick Stash puts in it and its slots, each with a form that
+ * sends the change to the game. */
+function lockerCard(view: StorageView, locker: Locker) {
+  const fields = (what: string) => html`<input type="hidden" name="locker" value="${locker.id}">
+    <input type="hidden" name="do" value="${what}">`;
+  const cost = growCost(locker.slots);
+  return html`<div class="card" id="locker">
+    <h2>${locker.name}</h2>
+    ${lockerFill(view.stored.length, locker.slots)}
+    <form method="post" action="/storage/locker" class="row">${fields("name")}
+      <input name="name" value="${locker.name}" maxlength="20" required aria-label="Locker name" style="flex: 1; width: auto;">
+      <button type="submit">Rename</button>
+    </form>
+    <h3>What Quick Stash puts here</h3>
+    <form method="post" action="/storage/locker" class="kinds">${fields("kinds")}
+      ${LOCKER_KINDS.map((kind, k) => {
+        // Quick Stash fills lockers in order, so an earlier locker that takes this kind gets it first.
+        const first = view.lockers.find((other) => other.id < locker.id && other.kinds & (1 << k))?.name;
+        return html`<label><input type="checkbox" name="kind-${k}" value="1"${locker.kinds & (1 << k)
+          ? raw(" checked") : ""}> ${kind}${first ? html` <span class="muted">(${first} gets them first)</span>` : ""}
+          </label>`;
+      })}
+      <p class="muted">Supplies are potions, wings, ammo and other usable items. Quick Stash keeps as many as your
+        Restock list asks for and puts away the rest.</p>
+      <p class="error">Items in a locker don't count for quests, recipes, the Album or Guild Hall donations until you
+        take them out.</p>
+      <button type="submit">Save</button>
+    </form>
+    <h3>Slots</h3>
+    ${cost === null ? html`<p class="muted">${locker.name} has ${count(LOCKER_MOST)} slots, the most a locker can have.</p>`
+      : !view.characters.length ? html`<p class="muted">A character pays for more slots, so make one first.</p>`
+      : html`<form method="post" action="/storage/locker" class="row">${fields("grow")}
+          <input type="hidden" name="slots" value="${locker.slots}">
+          <select name="char" aria-label="Who pays">${view.characters.map((ch) => html`<option value="${ch.charId}">${ch.name}
+            (${count(ch.zeny)} zeny)</option>`)}</select>
+          <button type="submit">Add 100 slots for ${count(cost)} zeny</button>
+        </form>
+        <p class="muted">${count(locker.slots)} to ${count(locker.slots + 100)} slots, paid by the character you pick.
+          </p>`}
+  </div>`;
+}
+
+/** The tab that buys the account's next locker for Marks. */
+function buyCard(view: StorageView) {
+  const next = nextLocker(view.lockers);
+  if (next === null) {
+    return html`<div class="card" id="buy"><p class="muted">You have all ${LOCKER_COUNT} lockers.</p></div>`;
+  }
+  return html`<div class="card" id="buy">
+    <h2>Buy a locker</h2>
+    <p>A locker holds items for all your characters, like Kafra storage, and opens at camp Kafras or with @locker. It
+      starts with 100 slots, and you can add 100 at a time up to ${count(LOCKER_MOST)}: ${count(LOCKER_GROW[0])} zeny the
+      first time, then ${LOCKER_GROW.slice(1, -1).map(count).join(", ")} and ${count(LOCKER_GROW.at(-1)!)}. You name it and choose what Quick Stash puts in it. You can have up to ${LOCKER_COUNT}
+      lockers.</p>
+    <p>Price: <strong>${LOCKER_MARKS} Marks</strong> (you have ${count(view.marks)}).</p>
+    ${view.marks < LOCKER_MARKS ? html`<p class="muted">You need ${count(LOCKER_MARKS - view.marks)} more Marks.</p>`
+      : html`<form method="post" action="/storage/buy"><input type="hidden" name="locker" value="${next}">
+          <button type="submit">Buy ${lockerDefaultName(next)}</button></form>`}
+  </div>`;
+}
+
+/** The account's storages, each a tab: Kafra storage, the Storehouse tabs, the Gear Locker and the bought lockers,
+ * showing what in the tab matches `view.search`, plus a tab that buys another locker. */
+export function storagePage(view: StorageView, database: Database) {
+  const { tab, search, lockers } = view;
+  const locker = lockers.find((one) => one.id === tab);
+  const tabLink = (to: number | null, label: string) => {
+    const query = new URLSearchParams({ ...(to !== 0 ? { tab: to === null ? "new" : String(to) } : {}),
+      ...(search && to !== null ? { q: search } : {}) });
+    return html`<a href="/storage${query.size ? `?${query}` : ""}"${to === tab ? html` class="here" aria-current="page"`
+      : ""}>${label}</a>`;
+  };
+  const stacks = shown(view.stored);
   const wanted = search.trim().toLowerCase();
   const matching = wanted
     ? stacks.filter((stack) => database.item.get(stack.itemId)?.name.toLowerCase().includes(wanted)) : stacks;
   const stackCount = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
-  const tabLink = (n: number) => {
-    const query = new URLSearchParams({ ...(n ? { tab: String(n) } : {}), ...(search ? { q: search } : {}) });
-    return html`<a href="/storage${query.size ? `?${query}` : ""}"${n === tab ? html` class="here" aria-current="page"`
-      : ""}>${n ? `Storehouse tab ${n}` : "Kafra storage"}</a>`;
-  };
+  const place = !tab ? "your Kafra storage" : tab === GEAR_LOCKER ? "the Gear Locker" : locker?.name ?? "this tab";
+  const waiting = (request: WebRequest) => (request.charId
+    ? `Waiting for ${view.characters.find((ch) => ch.charId === request.charId)?.name ?? "that character"} to log in.`
+    : "Waiting for one of your characters to log in.");
   return html`<div class="card">
     <h1>Storage</h1>
     ${accountTabs("storage")}
-    ${tabs ? html`<nav class="tabs" aria-label="Storage">${[...Array(tabs + 1).keys()].map(tabLink)}</nav>` : ""}
-    <form method="get" action="/storage" class="row">
+    <nav class="tabs" aria-label="Storage">${tabLink(0, "Kafra storage")}${Array.from({ length: view.hallTabs },
+      (_, i) => tabLink(i + 1, `Storehouse tab ${i + 1}`))}${tabLink(GEAR_LOCKER, "Gear Locker")}${lockers.map((one) =>
+      tabLink(one.id, one.name))}${nextLocker(lockers) === null ? "" : tabLink(null, "Buy a locker")}</nav>
+    ${tab === null ? "" : html`<form method="get" action="/storage" class="row">
       ${tab ? html`<input type="hidden" name="tab" value="${tab}">` : ""}
       <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;">
       <button type="submit">Search</button>
-    </form>
+    </form>`}
   </div>
-  <div class="card">
-    ${!stacks.length ? html`<p class="muted">${tabs ? "This tab" : "Your storage"} is empty.</p>`
-      : !matching.length ? html`<p class="muted">Nothing in ${tabs ? "this tab" : "your storage"} has "${search}" in its name.</p>`
+  ${view.error || view.requests.length ? html`<div class="card" id="requests">${view.error
+    ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Locker changes", view.requests,
+      (request) => lockerRequestText(view, request), view.applying, waiting, "/storage/cancel")}</div>` : ""}
+  ${tab === null ? buyCard(view) : html`${locker ? lockerCard(view, locker) : ""}<div class="card">
+    ${tab === GEAR_LOCKER ? html`<p class="muted">Quick Stash puts gear here when none of your lockers takes it.</p>
+      ${lockerFill(view.stored.length, GEAR_LOCKER_SLOTS)}` : ""}
+    ${!stacks.length ? html`<p class="muted">${place[0].toUpperCase()}${place.slice(1)} is empty.</p>`
+      : !matching.length ? html`<p class="muted">Nothing in ${place} has "${search}" in its name.</p>`
       : html`<p class="muted">${wanted
         ? `${count(matching.length)} of ${stackCount(stacks.length)} ${matching.length === 1 ? "matches" : "match"}.`
         : `${stackCount(stacks.length)}.`}</p>${stackTable(database, matching)}`}
-  </div>`;
+  </div>`}`;
 }

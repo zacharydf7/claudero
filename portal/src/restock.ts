@@ -25,8 +25,22 @@ export function carriedSupplies(database: Database, inventory: ItemStack[]): Res
     .map(([itemId, amount]) => ({ itemId, amount: Math.min(amount, MAX_RESTOCK_AMOUNT) }));
 }
 
-/** The items the Restock card offers to add: the stackable ones in the bag or Kafra storage that aren't on the list
- * yet, by name. */
+/** The bits of LOCKER_KINDS that items that stack can have: Cards, Supplies, and Materials and loot. */
+export const RESTOCK_KINDS = 0b111;
+/** The types of the items that stack which F_LockerKind (npc/custom/lockers.txt) calls Supplies. */
+const SUPPLY_TYPES = new Set(["Healing", "Usable", "Delayconsume", "Cash", "Ammo"]);
+
+/** The stacks Restock can take from, as F_Restock (npc/custom/stash.txt) does: Kafra storage, and in each of
+ * `lockers` the items that stack of the kinds its rules take. */
+export function restockSources(database: Database, storage: ItemStack[],
+  lockers: { kinds: number; stored: ItemStack[] }[]) {
+  const kind = (type: string | undefined) => (type === "Card" ? 0 : SUPPLY_TYPES.has(type ?? "") ? 1 : 2);
+  return [...storage, ...lockers.flatMap((locker) => locker.stored.filter((stack) => restockable(database, stack.itemId)
+    && locker.kinds & (1 << kind(database.item.get(stack.itemId)?.type))))];
+}
+
+/** The items the Restock card offers to add: the stackable ones in the bag or in `storage`, the stacks Restock can take
+ * from, that aren't on the list yet, by name. */
 export function restockChoices(database: Database, list: RestockEntry[], inventory: ItemStack[],
   storage: ItemStack[]) {
   const listed = new Set(list.map((entry) => entry.itemId));
