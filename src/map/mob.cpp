@@ -3544,6 +3544,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 #else
 			if (base_exp && md->dmglog[i].flag == MDLF_HOMUN) //tmpsd[i] is null if it has no homunc.
 				hom_gainexp(tmpsd[i]->hd, base_exp);
+			// The owner's own share of a kill also gives a living, called homunculus homunculus_exp_gain percent of
+			// its base experience (#140); official pre-renewal gives it none.
+			else if (base_exp && md->dmglog[i].flag == MDLF_NORMAL && hom_is_active(tmpsd[i]->hd))
+				hom_gainexp(tmpsd[i]->hd, base_exp * battle_config.homunculus_exp_gain / 100);
 #endif
 			if(flag) {
 				if(base_exp || job_exp) {

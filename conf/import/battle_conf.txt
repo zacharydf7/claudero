@@ -104,6 +104,13 @@ cashshop_show_points: yes
 // Teleport Lv 1 teleports at once, like a Fly Wing, instead of asking "Random Area" or "Cancel".
 skip_teleport_lv1_menu: yes
 
+// --- Homunculi ---
+// A homunculus also gets 25% of the base experience for its owner's own share of a kill's damage, counted before
+// party sharing, on top of the full experience for its own share (src/map/mob.cpp; official pre-renewal gives it none
+// of the owner's), and feeding it gives twice the official intimacy (#140).
+homunculus_exp_gain: 25
+homunculus_friendly_rate: 200
+
 // --- Attack speed ---
 // Fastest attack speed: 195 is 10 attacks a second, twice as fast as the official 190 (#51). Highest allowed 199.
 max_aspd: 195
