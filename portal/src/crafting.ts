@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { slotCards } from "./accountViews.ts";
-import type { Database } from "./database.ts";
+import type { Database, DbItem } from "./database.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
 
 /** A family of bonuses as bonuses.txt adds it. */
@@ -38,6 +38,10 @@ export interface CraftingData {
     bonus: { armor: number[]; weapon: number[][]; weaponRandom: number[][] };
     /** The [first, last] item IDs whose bonuses each refine level raises by 10% (the uniques and mythics). */
     scales: [number, number][];
+    /** The rolled options whose amount that raises, and by item ID the amounts in a unique's or mythic's own bonuses
+     * that it raises (script_refine_scaled), none of which a bonus it doesn't raise also gives. */
+    options: number[];
+    amounts: Record<string, number[]>;
   };
   /** The [first, last] item IDs whose power is set (uniques, set items, fused items, mythics and Waystones). */
   fixedPower: [number, number][];
@@ -89,6 +93,8 @@ export interface GearReview {
   tier: number | null;
   /** Its bonuses, each with the best value shards give at its tier (null when that isn't known or it has none). */
   bonuses: { option: number; value: number; best: number | null }[];
+  /** The percentage its refine scales its bonuses by (refineScale), 0 when it doesn't. */
+  scale: number;
   /** The corruption's [option, value], when it has one. */
   corruption: [number, number] | null;
   canSocket: boolean;
@@ -115,7 +121,52 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
     return { option, value, best };
   });
   return { fixed, unique: within(original, data.uniques), tier, bonuses, corruption,
-    canSocket: data.socketable.includes(stack.itemId) };
+    scale: refineScale(data, stack.itemId, stack.refine), canSocket: data.socketable.includes(stack.itemId) };
+}
+
+/** The percentage refining to +`level` scales an item's bonuses by, 100 and 10 more a level on a unique or mythic
+ * (pc_refine_scale); 0 at +0 or on other gear. */
+export function refineScale(data: CraftingData, itemId: number, level: number) {
+  return level && data.refine.scales.some((range) => within(originalOf(data, itemId), range)) ? 100 + 10 * level : 0;
+}
+
+/** An amount scaled by `scale` percent and rounded half away from zero, as script_refine_scaled does. */
+export const scaleAmount = (value: number, scale: number) =>
+  Math.trunc((value * scale + (value < 0 ? -50 : 50)) / 100);
+
+/** A rolled option's value on an item whose refine scales its bonuses by `scale` percent (refineScale). */
+export const refinedOption = (data: CraftingData, scale: number, option: number, value: number) =>
+  scale && data.refine.options.includes(option) ? scaleAmount(value, scale) : value;
+
+/** A signed amount in an effect's text, such as "+80%", not part of a longer number like "-2.1" or "+20,000". */
+const AMOUNT = /([+-])(\d+)(?!\d|[.,]\d)(%?)/g;
+
+/** One piece of an effect's text: plain text, or an amount refining raises, with its refined value and the gain. */
+export type EffectPart = string | { amount: number; gain: number; percent: boolean };
+
+/**
+ * An item's own effects: its description's bonus lines, less the rolled bonuses (those with a range). On an item
+ * whose refine scales its bonuses by `scale` percent, each amount its script's bonuses give that refining raises
+ * (data.refine.amounts) comes with its refined value. Amounts only words give ("Immune"), amounts worked out as you
+ * play, and kill effects' buffs, which refining doesn't raise, stay as written.
+ */
+export function ownEffects(data: CraftingData, item: DbItem, scale: number): EffectPart[][] {
+  const raised = scale ? data.refine.amounts[originalOf(data, item.id)] ?? [] : [];
+  return item.description.filter((line) => /^\^C47A00/i.test(line) && !line.includes("~")).map((line) => {
+    const text = line.replace(/\^[0-9a-f]{6}/gi, "");
+    const parts: EffectPart[] = [];
+    let at = 0;
+    for (const match of text.matchAll(AMOUNT)) {
+      const amount = Number(match[1] + match[2]);
+      if (!raised.includes(Math.abs(amount))) continue;
+      parts.push(text.slice(at, match.index));
+      const refined = scaleAmount(amount, scale);
+      parts.push({ amount: refined, gain: refined - amount, percent: match[3] === "%" });
+      at = match.index + match[0].length;
+    }
+    parts.push(text.slice(at));
+    return parts.filter((part) => part !== "");
+  });
 }
 
 /**
@@ -133,8 +184,7 @@ export function refineGain(data: CraftingData, db: Database, itemId: number, lev
     const random = weaponRandom[item.weaponLevel! - 1][level] / 100;
     gains.push(`+${weapon[item.weaponLevel! - 1][level] / 100} ATK${random ? ` (up to ${random} more a hit)` : ""}`);
   } else gains.push(`+${armor[level] / 100} DEF`);
-  const original = originalOf(data, itemId);
-  if (data.refine.scales.some((range) => within(original, range)))
+  if (refineScale(data, itemId, level))
     gains.push(`+${level * 10}% to its own bonuses (proc and autospell chances stay the same)`);
   return gains.join(", ");
 }

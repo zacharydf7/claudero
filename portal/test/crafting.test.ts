@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  affixPool, craftChoices, craftedRange, fusionRecipe, groupOpen, loadCrafting, poolShares, pullCost, refineGain,
-  refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData,
+  affixPool, craftChoices, craftedRange, fusionRecipe, groupOpen, loadCrafting, ownEffects, poolShares, pullCost,
+  refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, scaleAmount, shardTrade,
+  type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -49,15 +50,41 @@ test("poolShares_ShouldLeaveTheSharesAlone_WhenGivenACatalystThePoolDoesntRoll",
 test("reviewGear_ShouldTierByPriceAndGiveEachBonusItsShardBest_WhenGivenLootGear", () => {
   const review = reviewGear(DATA, DB, { ...STACK, options: [[3, 12], [999, 5]] });
   assert.deepEqual({ ...review, bonuses: undefined }, { fixed: false, unique: false, tier: 1, bonuses: undefined,
-    corruption: null, canSocket: true });
+    corruption: null, scale: 0, canSocket: true });
   // B's tier 1 drop range is 10 to 20, so shards reach 25; option 999 is in no family.
   assert.deepEqual(review.bonuses, [{ option: 3, value: 12, best: 25 }, { option: 999, value: 5, best: null }]);
 });
 
 test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUnique", () => {
-  const review = reviewGear(DATA, DB, { ...STACK, itemId: 680012, options: [[3, 5], [246, 4]] });
+  const review = reviewGear(DATA, DB, { ...STACK, itemId: 680012, refine: 4, options: [[3, 5], [246, 4]] });
   assert.deepEqual(review, { fixed: true, unique: true, tier: null, bonuses: [{ option: 3, value: 5, best: null }],
-    corruption: [246, 4], canSocket: false });
+    corruption: [246, 4], scale: 140, canSocket: false });
+});
+
+test("scaleAmount_ShouldRoundHalfAwayFromZero_WhenGivenAScale", () => {
+  assert.equal(scaleAmount(8, 140), 11);
+  assert.equal(scaleAmount(5, 150), 8);
+  assert.equal(scaleAmount(-5, 150), -8);
+  assert.equal(scaleAmount(80, 140), 112);
+});
+
+test("refinedOption_ShouldRaiseOnlyOptionsRefiningScales_WhenGivenAScale", () => {
+  // STR (3) grows with refining; an autospell's chance (233) doesn't.
+  assert.equal(refinedOption(DATA, 140, 3, 8), 11);
+  assert.equal(refinedOption(DATA, 140, 233, 5), 5);
+  assert.equal(refinedOption(DATA, 0, 3, 8), 8);
+});
+
+test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {
+  const data = { ...DATA, refine: { ...DATA.refine, amounts: { 61001: [80, 2, 20] } } };
+  const item = { ...DB.item.get(680012)!, description: ["^1E9E1ETier 1 Wayfarer Unique^000000",
+    "^C47A00Mammonite damage +80%^000000", "^C47A00ATK +1 for every 20,000 Zeny you carry, up to 100^000000",
+    "^C47A00After-cast delay -2.1 seconds, STR +20, Kills have a 20% chance^000000", "^C47A00LUK +5~10^000000"] };
+  assert.deepEqual(ownEffects(data, item, 140), [
+    ["Mammonite damage ", { amount: 112, gain: 32, percent: true }],
+    ["ATK +1 for every 20,000 Zeny you carry, up to 100"],
+    ["After-cast delay -2.1 seconds, STR ", { amount: 28, gain: 8, percent: false }, ", Kills have a 20% chance"]]);
+  assert.deepEqual(ownEffects(data, item, 0)[0], ["Mammonite damage +80%"]);
 });
 
 test("craftedRange_ShouldRunFromTheMiddleToAQuarterPastTheTop_WhenGivenATier", () => {

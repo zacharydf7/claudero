@@ -56,7 +56,8 @@ const DATABASE = indexDatabase({
     { id: 1201, name: "Knife", type: "Weapon", sub: "Dagger", slots: 3, attack: 17, weaponLevel: 1, level: 1, weight: 4,
       locations: ["Right_Hand"], refineable: true, description: ["A simple knife."] },
     { id: 61010, name: "Brawler's Club", type: "Weapon", sub: "Mace", attack: 30, weaponLevel: 1, level: 1, weight: 40,
-      locations: ["Right_Hand"], description: [] },
+      locations: ["Right_Hand"],
+      description: ["^C47A00Knocks the wind out of anyone^000000", "^C47A00STR +5~10^000000"] },
     { id: 61011, name: "Hunter's Recurve", type: "Weapon", sub: "Bow", attack: 40, weaponLevel: 1, level: 1, weight: 50,
       locations: ["Both_Hand"], description: [] },
   ],
@@ -758,6 +759,17 @@ test("crafting_ShouldAskToSignInAndShowTheTables_WhenSignedOut", async () => {
   assert.match(body, /<td>\+4<\/td><td>Always<\/td>/);
   assert.match(body, /<td>\+5<\/td><td>75%<\/td>\s*<td><\/td>\s*<td>25,000 zeny<\/td>/);
   assert.doesNotMatch(body, /<th>With /);
+});
+
+test("crafting_ShouldShowRefinedBonusesAndOwnEffects_WhenGivenARefinedUnique", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, equip: 2, refine: 4, options: [[1, 100], [9, 5]] }]);
+  const body = await (await get("/crafting", await signIn())).text();
+  assert.match(body, /<span>MaxHP \+140 <span class="refined">\(\+40 from refining\)<\/span><\/span>/);
+  assert.match(body, /<span>MaxHP \+7% <span class="refined">\(\+2% from refining\)<\/span><\/span>/);
+  assert.match(body,
+    /<h4>Built-in effects<\/h4><ul class="bonus-list"><li><span>Knocks the wind out of anyone<\/span><\/li><\/ul>/);
 });
 
 test("crafting_ShouldShowTheWorkbenchBeforeAFoldedPouch_WhenSignedIn", async () => {

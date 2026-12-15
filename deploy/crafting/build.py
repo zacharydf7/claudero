@@ -13,6 +13,9 @@ It reads:
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
 - db/pre-re/refine.yml: the ATK or DEF each refine level adds (#137);
 - npc/custom/bonuses.txt's F_RefineScales: the items whose bonuses refining raises too;
+- src/map/script.cpp's script_refine_scaled and src/map/script_constants.hpp: the bonus types whose amount refining
+  raises, to tell which rolled options (db/import/item_randomopt_db.yml, and those npc/custom/loot.txt adds up with
+  F_EquippedBonus) and which of a unique's or mythic's own amounts (its item script) grow with each refine level;
 - npc/custom/fusion.txt: the Card Fuser's recipes, with each weapon type and equipment slot named as the portal's item
   database names it (FAMILY_NAMES), and its card-pulling fee and chances;
 - npc/custom/uniques.txt: each unique's rolled bonuses (.Rolls$), whose tops a Radiant Shard can't reroll past;
@@ -39,6 +42,7 @@ COMMENT = re.compile(r'^\t// (.*)$')
 ISSUE = re.compile(r' \(#\d+\)')
 SKILL = re.compile(r'callsub S_Skill, "([\d ]+)"')
 CHARM = re.compile(r'callsub S_Charm, (\d+), "([\d ]+)";')
+SCALED = re.compile(r'\bbonus(2?) (b\w+),([^;]*);')
 CATALYST_LOOP = '''\tfor (.@i = 0; .@i < 10; .@i++) {
 \t\t.CatalystItem[.@i] = 60186 + .@i;
 \t\t.Group$[.@i] = (97 + .@i) + " " + (107 + .@i) + " " + (87 + .@i);
@@ -192,6 +196,95 @@ def refine_bonuses():
             'weaponRandom': [by_level(levels, 'RandomBonus') for levels in weapons]}
 
 
+def refine_scaled_types():
+    """The bonus names (bStr and so on) whose amount refining scales, as src/map/script.cpp's script_refine_scaled
+    lists their SP_ types: (one-argument bonuses, bonus2 with the amount last, bonus2 with the amount first)."""
+    code = (ROOT / 'src/map/script.cpp').read_text(encoding='utf-8')
+    code = code[code.index('static int32 script_refine_scaled'):]
+    names = {sp: name for name, sp in re.findall(r'export_constant2\("(b\w+)",\s*(SP_\w+)\)',
+                                                 (ROOT / 'src/map/script_constants.hpp').read_text(encoding='utf-8'))}
+    def types(var):
+        listed = re.search(r'unordered_set<int32> %s = \{([^}]*)\}' % var, code)[1]
+        return {names[sp] for sp in re.findall(r'SP_\w+', listed)}
+    return types('one'), types('two'), types('two_first')
+
+
+def scaled_amount(match, scaled):
+    """The amount argument of a bonus or bonus2 call (SCALED's match) when refining scales it, else None."""
+    one, two, two_first = scaled
+    count, name, args = match[1], match[2], [arg.strip() for arg in match[3].split(',')]
+    if not count:
+        return args[0] if name in one else None
+    return args[0] if name in two_first else args[-1] if name in two else None
+
+
+NUMBER = re.compile(r'(?<![\w.])-?\d+(?![\w.])')
+
+
+def script_numbers():
+    """{item ID: the amounts of the buffs npc/custom's scripts give for it}: the numbers in the bonus_script strings
+    and bonus calls of what they run under isequipped(<ID>), such as a unique's kill effects, and of its case in
+    uniques.txt's F_UniqueEvent, which its autobonus calls. Refining never scales these: bonus_script buffs apply after
+    the engine has set the refine scale back to none."""
+    found = {}
+    def add(ids, code):
+        buffs = re.findall(r'bonus_script "([^"]*)"', code) + [m[3] for m in SCALED.finditer(code)]
+        for item_id in ids:
+            found.setdefault(item_id, set()).update(abs(int(n)) for buff in buffs for n in NUMBER.findall(buff))
+    for path in CUSTOM.glob('*.txt'):
+        text = path.read_text(encoding='utf-8', errors='replace')
+        for m in re.finditer(r'isequipped\(([\d, ]+)\)', text):
+            rest = text[m.end():text.index('\n', m.end())]
+            if rest.rstrip().endswith('{'):
+                # The block the condition opens, to its matching brace (bonus_script strings' braces pair up too).
+                start = end = m.end() + rest.rindex('{')
+                depth = 0
+                while True:
+                    depth += {'{': 1, '}': -1}.get(text[end], 0)
+                    end += 1
+                    if not depth:
+                        break
+                add(numbers(m[1].replace(',', ' ')), text[start:end])
+            else:
+                add(numbers(m[1].replace(',', ' ')), text[m.end():text.index(';', m.end())])
+    event = re.search(r'function\tscript\tF_UniqueEvent\t\{(.*?)\n\}', (CUSTOM / 'uniques.txt').read_text(
+        encoding='utf-8'), re.S)[1]
+    # Each case's code, from its labels (several can share one) to the next label.
+    for labels, code in re.findall(r'((?:\tcase \d+:[^\n]*\n)+)(.*?)(?=\tcase \d+:|\Z)', event, re.S):
+        add([int(n) for n in re.findall(r'case (\d+):', labels)], code)
+    return found
+
+
+def refine_scaling(scales):
+    """The rolled options whose amount refining raises (their script's getrandomoptinfo amount scales, or a script
+    adds them up with F_EquippedBonus, which scales the same), and for each unique or mythic the literal amounts its
+    script's bonuses give that refining raises, leaving out any that a bonus it doesn't scale, or the code scripts run
+    for the item (script_numbers), also gives."""
+    scaled = refine_scaled_types()
+    scripted = script_numbers()
+    options = []
+    for entry in yaml.safe_load((ROOT / 'db/import/item_randomopt_db.yml').read_text(encoding='utf-8'))['Body']:
+        if any('getrandomoptinfo' in (scaled_amount(m, scaled) or '') for m in SCALED.finditer(entry['Script'])):
+            options.append(entry['Id'])
+    loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
+    options += [int(n) for n in re.findall(r'callfunc\("F_EquippedBonus", (\d+)\)', loot)]
+    items, _ = hunt_build.item_table()
+    uniques = {}
+    for item_id, item in sorted(items.items()):
+        if not any(low <= item_id <= high for low, high in scales) or not item.get('Script'):
+            continue
+        amounts, others = set(), set(scripted.get(item_id, ()))
+        for m in SCALED.finditer(item['Script']):
+            amount = scaled_amount(m, scaled)
+            if amount is not None and re.fullmatch(r'-?\d+', amount):
+                amounts.add(abs(int(amount)))
+            else:
+                others.update(abs(int(n)) for n in NUMBER.findall(m[3]))
+        if amounts - others:
+            uniques[str(item_id)] = sorted(amounts - others)
+    return sorted(set(options)), uniques
+
+
 def render():
     crafting = bodies('crafting.txt')
     script = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
@@ -200,6 +293,8 @@ def render():
     salvager, essences, exchange = crafting['Salvager#camp'], crafting['Essences#camp'], crafting['Shard Exchange#camp']
     artificer = crafting['Artificer#camp']
     shards = array(artificer, '@shards')
+    scales = id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RefineScales', r'\.@id')
+    scaled_options, scaled_amounts = refine_scaling(scales)
     data = {
         'materials': {'shards': shards, 'dust': int(re.search(r'\.Dust = (\d+);', salvager)[1]),
                       'essences': array(essences, 'Essence'), 'stones': array(refiner, 'Stones'),
@@ -213,8 +308,7 @@ def render():
                             '@lockprice')[1:],
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
                    'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
-                   'scales': id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RefineScales',
-                                       r'\.@id'),
+                   'scales': scales, 'options': scaled_options, 'amounts': scaled_amounts,
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
         'fixedPower': id_ranges(script, 'F_FixedPower'),

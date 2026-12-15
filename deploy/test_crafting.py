@@ -62,6 +62,27 @@ class CraftingTests(unittest.TestCase):
         self.assertIn([610011, 61001], self.DATA['originals'])
         self.assertIn([680012, 61001], self.DATA['originals'])
 
+    def test_refine_scaled_types_should_name_every_listed_bonus_when_given_script_cpp(self):
+        one, two, two_first = crafting.refine_scaled_types()
+        # Constants written with a space after the comma (script_constants.hpp) count too.
+        self.assertIn('bAddItemSPHealRate', one)
+        self.assertIn('bDropAddRace', two)
+        self.assertEqual(two_first, {'bRegenPercentHP', 'bRegenPercentSP', 'bHPRegenRate', 'bSPRegenRate'})
+
+    def test_render_should_list_what_refining_raises_when_given_the_option_and_item_scripts(self):
+        refine = self.DATA['refine']
+        # STR scales, an autospell's chance doesn't, and Zeny Find (read by loot.txt's F_EquippedBonus) does.
+        self.assertIn(3, refine['options'])
+        self.assertNotIn(233, refine['options'])
+        self.assertIn(243, refine['options'])
+        # The Coinsplitter's Mammonite +80% scales; its Zeny-based ATK is an expression, so it isn't listed.
+        self.assertEqual(refine['amounts']['61042'], [80])
+        # Both of the Apothecary's Bandolier's +100% potion bonuses scale.
+        self.assertIn(100, refine['amounts']['61200'])
+        # The Flowstep Treads' kill effect gives ASPD +10%, FLEE +30 and cast time -15% as a bonus_script, which
+        # refining doesn't raise, so 10 is left out though its item script's FLEE +10 scales.
+        self.assertNotIn(10, refine['amounts']['61201'])
+
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(crafting.OUT.read_text(encoding='utf-8'), crafting.render(),
                          'portal/src/crafting.json is stale: run python deploy/crafting/build.py')

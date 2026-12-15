@@ -2,8 +2,8 @@ import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
-  pullCost, refineGain, refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily,
-  type CraftChoices, type CraftingData, type GearReview,
+  ownEffects, pullCost, refinedOption, refineGain, refineTry, reviewGear, salvageAll, salvageYield, shardTrade,
+  type AffixFamily, type CraftChoices, type CraftingData, type EffectPart, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -48,6 +48,7 @@ const STYLE = `
   ul.bonus-list li { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; padding: .35rem 0;
     border-top: 1px solid var(--line); }
   ul.bonus-list .meter { grid-column: 1 / -1; }
+  .refined { color: var(--muted); font-size: .85em; white-space: nowrap; }
   ul.bench-cards li { padding: .25rem 0; border-top: 1px solid var(--line); }
   .tiles { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     margin-bottom: .6rem; }
@@ -225,7 +226,24 @@ export function bonusQuality(review: GearReview) {
 const wornName = (db: Database, stack: ItemStack) =>
   `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}`;
 
-/** The workbench's item column: a worn item's tags, its bonuses against the best a shard rolls, its cards and facts. */
+/** What refining adds to an amount, after it, such as "(+3 from refining)" or "(+32% from refining)"; nothing when
+ * it adds none. */
+const refineShare = (gain: number, percent: boolean) =>
+  gain ? html` <span class="refined">(${gain > 0 ? "+" : ""}${gain}${percent ? "%" : ""} from refining)</span>` : "";
+
+/** A rolled option's text at its refined value, with what refining adds. */
+function optionLine(data: CraftingData, db: Database, review: GearReview, option: number, value: number) {
+  const refined = refinedOption(data, review.scale, option, value);
+  return html`${optionText(db, option, refined)}${refineShare(refined - value,
+    db.options[option]?.includes("%d%%") ?? false)}`;
+}
+
+/** An own effect's text (ownEffects), each amount refining raises shown refined with what refining adds. */
+const effectLine = (parts: EffectPart[]) => parts.map((part) => typeof part === "string" ? part
+  : html`${part.amount > 0 ? "+" : ""}${part.amount}${part.percent ? "%" : ""}${refineShare(part.gain, part.percent)}`);
+
+/** The workbench's item column: a worn item's tags, its bonuses against the best a shard rolls (refined, with what
+ * refining adds), its own effects, its cards and facts. */
 function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: GearReview) {
   const item = db.item.get(stack.itemId);
   const quality = bonusQuality(review);
@@ -233,6 +251,7 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     review.fixed ? null : rarity(review.bonuses.length)].filter(Boolean);
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
+  const effects = item ? ownEffects(data, item, review.scale) : [];
   return html`<section class="bench-item">
     <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
       ? itemLink(item) : `Item ${stack.itemId}`}</h3>
@@ -240,11 +259,14 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     <div class="row"><h4>Current bonuses</h4>${quality ? html`<span class="tag">Bonus quality: ${quality}</span>` : ""}
     </div>
     ${review.bonuses.length || review.corruption ? html`<ul class="bonus-list">${review.bonuses.map(({ option, value,
-      best }) => html`<li><span>${optionText(db, option, value)}</span>${best === null ? "" : html`<span
+      best }) => html`<li><span>${optionLine(data, db, review, option, value)}</span>${best === null ? "" : html`<span
         class="muted">${count(value)} of up to ${count(best)}</span>${meter(value, best,
         `${count(value)} of the ${count(best)} a shard can roll`)}`}</li>`)}
-      ${review.corruption ? html`<li class="down">${optionText(db, ...review.corruption)}</li>` : ""}</ul>`
+      ${review.corruption ? html`<li class="down">${optionLine(data, db, review, ...review.corruption)}</li>`
+        : ""}</ul>`
       : html`<p class="muted">No bonuses yet.</p>`}
+    ${effects.length ? html`<h4>Built-in effects</h4><ul class="bonus-list">${effects.map((parts) =>
+      html`<li><span>${effectLine(parts)}</span></li>`)}</ul>` : ""}
     ${slots ? html`<h4>Card slots (${cards.length} of ${slots})</h4><ul class="bench-cards">${cards.map((card) =>
       html`<li>${itemIcon(card)} ${itemLink(card)}</li>`)}${Array.from({ length: Math.max(0, slots - cards.length) },
       () => html`<li class="muted">Empty slot</li>`)}</ul>` : ""}
