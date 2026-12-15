@@ -2,8 +2,8 @@ import { html, raw } from "hono/html";
 import { optionText, slotCards, slotName, slotOrder } from "./accountViews.ts";
 import {
   craftChoices, craftedRange, dropRange, fusionRecipe, haveIn, isTrade, materialGroups, materialIds, POOLS, poolShares,
-  pullCost, refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftChoices,
-  type CraftingData, type GearReview,
+  pullCost, refineGain, refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily,
+  type CraftChoices, type CraftingData, type GearReview,
 } from "./crafting.ts";
 import type { Database } from "./database.ts";
 import { facts, holdingPlaces, itemIcon, itemLink } from "./databaseViews.ts";
@@ -247,7 +247,8 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     ${slots ? html`<h4>Card slots (${cards.length} of ${slots})</h4><ul class="bench-cards">${cards.map((card) =>
       html`<li>${itemIcon(card)} ${itemLink(card)}</li>`)}${Array.from({ length: Math.max(0, slots - cards.length) },
       () => html`<li class="muted">Empty slot</li>`)}</ul>` : ""}
-    ${facts([["Refine limit", item?.refineable ? `+${data.refine.chance.length - 1}` : "Can't be refined"],
+    ${facts([["Refine bonus", refineGain(data, db, stack.itemId, stack.refine)],
+      ["Refine limit", item?.refineable ? `+${data.refine.chance.length - 1}` : "Can't be refined"],
       ["Weight", item ? count(item.weight) : undefined]])}
   </section>`;
 }
@@ -285,13 +286,14 @@ function refineJob(data: CraftingData, db: Database, stack: ItemStack, charId: n
   one: NonNullable<ReturnType<typeof refineTry>>, hallBonus: number) {
   const go = refineTry(data, stack.refine, true, hallBonus);
   const seal = itemName(db, data.materials.seal);
+  const gain = `Its refine bonus becomes ${refineGain(data, db, stack.itemId, one.to)}.`;
   const stones = one.stones.flatMap((n, tier) => (n ? [spend(db, data.materials.stones[tier], n,
     have(data.materials.stones[tier]))] : []));
   return html`<form method="post" action="/crafting/refine" class="job">${refineFields(charId, stack)}
     ${reviewTable([["Target", wornName(db, stack)], ["Takes", html`<ul class="spend">${stones}</ul>`],
       ["Zeny", `${count(one.zeny)} zeny`], ["Chance", one.chance === 100 ? "Always works" : `${one.chance}%`],
-      ["Outcome", one.chance === 100 ? `It goes to +${one.to}.` : `It goes to +${one.to}. If it fails, it's destroyed,
-        unless you risk a ${seal}: then the seal is used up and it stays +${stack.refine}.`]])}
+      ["Outcome", one.chance === 100 ? `It goes to +${one.to}. ${gain}` : `It goes to +${one.to}. ${gain} If it fails,
+        it's destroyed, unless you risk a ${seal}: then the seal is used up and it stays +${stack.refine}.`]])}
     ${one.chance < 100 ? html`<label class="check"><input type="checkbox" name="seal" value="1"> Use a
       ${seal} if it fails <span class="muted">(you have ${count(have(data.materials.seal))})</span></label>` : ""}
     <button type="submit">Refine to +${one.to}</button>

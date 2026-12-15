@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  affixPool, craftChoices, craftedRange, fusionRecipe, groupOpen, loadCrafting, poolShares, pullCost, refineTry,
-  reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData,
+  affixPool, craftChoices, craftedRange, fusionRecipe, groupOpen, loadCrafting, poolShares, pullCost, refineGain,
+  refineTry, reviewGear, salvageAll, salvageYield, shardTrade, type AffixFamily, type CraftingData,
 } from "../src/crafting.ts";
 import { indexDatabase } from "../src/database.ts";
 
@@ -88,6 +88,23 @@ test("refineTry_ShouldCountEveryLevelsStonesAndFees_WhenGivenEachKindOfTry", () 
   assert.deepEqual(refineTry(DATA, 1, true, 0), { to: 4, stones: [9], zeny: 1000 * (4 + 9 + 16), chance: 100 });
   assert.deepEqual(refineTry(DATA, 4, false, 10), { to: 5, stones: [, 2], zeny: 1000 * 25, chance: 85 });
   assert.equal(refineTry(DATA, 9, false, 90)?.chance, 100);
+});
+
+test("refineGain_ShouldGiveTheLevelsAtkOrDefAndAUniquesShare_WhenGivenARefinedItem", () => {
+  // The real refine table; the Stepless Sandals with 2 slots are a copy of the unique 61001.
+  const item = { buy: 10, weight: 1, description: [], refineable: true as const };
+  const db = indexDatabase({ items: [{ ...item, id: 1201, name: "Knife", type: "Weapon", weaponLevel: 1 },
+    { ...item, id: 1999, name: "Blade", type: "Weapon", weaponLevel: 4 },
+    { ...item, id: 2201, name: "Sunglasses", type: "Armor" }, { ...item, id: 680012, name: "Sandals", type: "Armor" },
+    { id: 2202, name: "Glasses", type: "Armor", buy: 10, weight: 1, description: [] }],
+  monsters: [], maps: [], options: {}, mapNames: {}, acts: [], riftWeekly: 0 });
+  assert.equal(refineGain(DATA, db, 1201, 4), "+8 ATK");
+  assert.equal(refineGain(DATA, db, 1999, 5), "+35 ATK (up to 13 more a hit)");
+  assert.equal(refineGain(DATA, db, 2201, 4), "+2.8 DEF");
+  assert.equal(refineGain(DATA, db, 680012, 3),
+    "+2.1 DEF, +30% to its own bonuses (proc and autospell chances stay the same)");
+  assert.equal(refineGain(DATA, db, 2201, 0), "");
+  assert.equal(refineGain(DATA, db, 2202, 4), "");
 });
 
 test("refineTry_ShouldRefuse_WhenGivenTheTopLevelOrAOneGoTryTooCloseToTheSafeLevel", () => {

@@ -932,6 +932,16 @@ test("crafting_ShouldAskBeforeARefineThatCanDestroyTheItem_WhenGivenNoSeal", asy
   assert.deepEqual(store.requests.map((r) => r.arg), ["2,1201,4,0,0,0", "2,1201,4,1,0,0"]);
 });
 
+test("crafting_ShouldShowWhatTheRefineGivesNowAndAtTheNextLevel_WhenGivenRefinedGear", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, equip: 2, refine: 4 }]);
+  const card = await (await get("/crafting", cookie)).text();
+  assert.match(card, /<dt>Refine bonus<\/dt><dd>\+8 ATK<\/dd>/);
+  assert.match(card, /It goes to \+5\. Its refine bonus becomes \+10 ATK\./);
+});
+
 test("crafting_ShouldRefuseTheRefine_WhenGivenALevelOrUniqueIdTheWornItemDoesntHave", async () => {
   const { post, signIn, store } = setup();
   const cookie = await signIn();

@@ -31,7 +31,14 @@ export interface CraftingData {
   lockPrices: number[];
   /** By target level 0 to 10: the chance, the Tempering Stone (an index into materials.stones) and how many a try
    * takes. Each try costs `fee` times the square of the target level; up to `safe` it always works. */
-  refine: { chance: number[]; stoneTier: number[]; stoneCount: number[]; fee: number; safe: number };
+  refine: {
+    chance: number[]; stoneTier: number[]; stoneCount: number[]; fee: number; safe: number;
+    /** What refine levels 0 to 10 add, in hundredths: armor's DEF, and by weapon level 1 to 4 a weapon's ATK and the
+     * most a hit adds on top of it past refine.yml's safe level for that weapon level. */
+    bonus: { armor: number[]; weapon: number[][]; weaponRandom: number[][] };
+    /** The [first, last] item IDs whose bonuses each refine level raises by 10% (the uniques and mythics). */
+    scales: [number, number][];
+  };
   /** The [first, last] item IDs whose power is set (uniques, set items, fused items, mythics and Waystones). */
   fixedPower: [number, number][];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
@@ -109,6 +116,27 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack): 
   });
   return { fixed, unique: within(original, data.uniques), tier, bonuses, corruption,
     canSocket: data.socketable.includes(stack.itemId) };
+}
+
+/**
+ * What an item gains from being refined to +`level`, as text: ATK by its weapon level, with the most a hit adds on top
+ * past refine.yml's safe level for that weapon level, or DEF, and on a unique or mythic a tenth more of its own
+ * bonuses a level, all but proc and autospell chances (script_refine_scaled). Empty at +0 or for an item that can't be
+ * refined.
+ */
+export function refineGain(data: CraftingData, db: Database, itemId: number, level: number) {
+  const item = db.item.get(itemId);
+  if (!level || !item?.refineable) return "";
+  const { armor, weapon, weaponRandom } = data.refine.bonus;
+  const gains = [];
+  if (item.type === "Weapon") {
+    const random = weaponRandom[item.weaponLevel! - 1][level] / 100;
+    gains.push(`+${weapon[item.weaponLevel! - 1][level] / 100} ATK${random ? ` (up to ${random} more a hit)` : ""}`);
+  } else gains.push(`+${armor[level] / 100} DEF`);
+  const original = originalOf(data, itemId);
+  if (data.refine.scales.some((range) => within(original, range)))
+    gains.push(`+${level * 10}% to its own bonuses (proc and autospell chances stay the same)`);
+  return gains.join(", ");
 }
 
 /** Whether a web request's kind is a shard trade. */

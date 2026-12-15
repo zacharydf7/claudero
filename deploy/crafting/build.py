@@ -11,6 +11,8 @@ It reads:
   prices, the Shard Exchange's line, F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of
   F_IsCorrupted and the uniques' range, which F_Corrupt rerolls with F_RollUnique;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
+- db/pre-re/refine.yml: the ATK or DEF each refine level adds (#137);
+- npc/custom/bonuses.txt's F_RefineScales: the items whose bonuses refining raises too;
 - npc/custom/fusion.txt: the Card Fuser's recipes, with each weapon type and equipment slot named as the portal's item
   database names it (FAMILY_NAMES), and its card-pulling fee and chances;
 - npc/custom/uniques.txt: each unique's rolled bonuses (.Rolls$), whose tops a Radiant Shard can't reroll past;
@@ -26,6 +28,8 @@ import importlib.util
 import json
 import re
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'portal/src/crafting.json'
@@ -112,11 +116,11 @@ def catalyst_groups():
     return groups
 
 
-def id_ranges(body, function):
-    """The [low, high] ID ranges (inclusive) a function's `getarg(0) >= <low> && getarg(0) < <end>` tests accept."""
+def id_ranges(body, function, subject=r'getarg\(0\)'):
+    """The [low, high] ID ranges (inclusive) a function's `<subject> >= <low> && <subject> < <end>` tests accept."""
     code = re.search(r'function\tscript\t%s\t\{(.*?)\n\}' % function, body, re.S)[1]
     return [[int(low), int(end) - (op == '<')]
-            for low, op, end in re.findall(r'getarg\(0\) >= (\d+) && getarg\(0\) (<=?) (\d+)', code)]
+            for low, op, end in re.findall(r'%s >= (\d+) && %s (<=?) (\d+)' % (subject, subject), code)]
 
 
 def originals():
@@ -172,6 +176,22 @@ def unique_rolls():
             for unique, rolls in re.findall(r'\.Rolls\$\[(\d+)\] = "([\d ]+)";', uniques)}
 
 
+def refine_bonuses():
+    """What refining adds by refine level 0 to 10, in hundredths: 'armor' DEF, and by weapon level 1 to 4 'weapon'
+    ATK and 'weaponRandom', the most a hit adds on top of it past refine.yml's safe level for that weapon level
+    (db/pre-re/refine.yml)."""
+    groups = {group['Group']: group['Levels'] for group in
+              yaml.safe_load((ROOT / 'db/pre-re/refine.yml').read_text(encoding='utf-8'))['Body']}
+
+    def by_level(levels, key):
+        values = {row['Level']: row.get(key, 0) for row in levels['RefineLevels']}
+        return [values.get(level, 0) for level in range(11)]
+    weapons = sorted(groups['Weapon'], key=lambda levels: levels['Level'])
+    return {'armor': by_level(groups['Armor'][0], 'Bonus'),
+            'weapon': [by_level(levels, 'Bonus') for levels in weapons],
+            'weaponRandom': [by_level(levels, 'RandomBonus') for levels in weapons]}
+
+
 def render():
     crafting = bodies('crafting.txt')
     script = (CUSTOM / 'crafting.txt').read_text(encoding='utf-8')
@@ -192,7 +212,9 @@ def render():
         'lockPrices': array(re.search(r'function\tscript\tF_LockPrice\t\{(.*?)\n\}', script, re.S)[1],
                             '@lockprice')[1:],
         'refine': {'chance': array(refiner, 'Chance'), 'stoneTier': array(refiner, 'StoneTier'),
-                   'stoneCount': array(refiner, 'StoneCount'),
+                   'stoneCount': array(refiner, 'StoneCount'), 'bonus': refine_bonuses(),
+                   'scales': id_ranges((CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'), 'F_RefineScales',
+                                       r'\.@id'),
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
         'fixedPower': id_ranges(script, 'F_FixedPower'),
