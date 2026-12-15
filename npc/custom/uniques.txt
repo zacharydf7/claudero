@@ -3,7 +3,7 @@
 //= script (db/import/item_db.yml), so no two copies are quite the same. Drops and the Gambler roll them with
 //= F_RollUnique, and the Artificer's Radiant Shard rerolls them. The Cash Shop and @item make uniques with none, so
 //= they start OnRollInventory (src/map/cashshop.cpp, atcommand.cpp), which swaps each for a rolled copy. Any other
-//= unique that has none rolls them when it's first equipped: its OnEquipScript starts OnRollEquipped. When a unique's
+//= unique that has none rolls them when it's first equipped: its EquipScript starts OnRollEquipped. When a unique's
 //= ranges grow (#74), a copy rolled before rerolls each value below its new range the next time it's equipped, or at
 //= login if it's worn then.
 //=
@@ -15,6 +15,9 @@
 
 -	script	Uniques	-1,{
 OnRollEquipped:
+	// At login, OnPCLoginEvent runs this once the map has loaded.
+	if (!@uniquelogin)
+		end;
 	// The shadow gear slots hold the unique charms.
 	setarray .@slots, EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R,
 		EQI_HEAD_MID, EQI_HEAD_LOW, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES,
@@ -77,8 +80,10 @@ OnRollInventory:
 	}
 	end;
 
-// Equip scripts don't run on login, so check the equipment then too, and the inventory.
+// Equip scripts also run at login, but when the inventory loads, before the map and the saved statuses have, so the
+// equipment is checked from here instead, and the inventory too.
 OnPCLoginEvent:
+	@uniquelogin = 1;
 	addtimer 1000, "Uniques::OnRollEquipped";
 	addtimer 1000, "Uniques::OnRollInventory";
 	end;

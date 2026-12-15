@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -75,6 +76,31 @@ class ItemUseTests(unittest.TestCase):
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(items.OUT.read_text(encoding='utf-8'), items.render(), 'rerun python deploy/items/build.py')
+
+
+class ItemDbTests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def test_import_item_db_should_use_only_keys_the_server_reads_when_given_every_entry(self):
+        # The server skips a key it doesn't know without a warning, so a misspelled key is silently dropped.
+        loader = (self.ROOT / 'src/map/itemdb.cpp').read_text(encoding='utf-8')
+        parser = loader[loader.index('uint64 ItemDatabase::parseBodyNode'):]
+        parser = parser[:parser.index('void ItemDatabase::loadingFinished')]
+        parents = dict(re.findall(r'const [\w:]+& (\w+) = node\["(\w+)"\]', parser), node=None)
+        read = {}
+        for node, key in re.findall(r'nodeExists\(\s*(\w+),\s*"(\w+)"', parser):
+            read.setdefault(parents[node], set()).add(key)
+        unread, parent = set(), None
+        entries = (self.ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        for indent, key in re.findall(r'^( {4}| {6})(\w+):', entries, re.M):
+            if len(indent) == 4:
+                parent = key
+                if key not in read[None]:
+                    unread.add(key)
+            # Jobs and Classes are read by walking their children, not by name.
+            elif parent in read and parent not in ('Jobs', 'Classes') and key not in read[parent]:
+                unread.add('%s.%s' % (parent, key))
+        self.assertEqual(unread, set())
 
 
 if __name__ == '__main__':

@@ -399,7 +399,7 @@ def item_db_block(equip):
         lines = script_lines(u, base)
         bonus = unique_tier_bonus(u, base)
         item['Script'] = Literal('\n'.join(lines + ([tier_bonus_script(bonus)] if bonus else [])) + '\n')
-        item['OnEquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
+        item['EquipScript'] = Literal('deltimer "Uniques::OnRollEquipped";\naddtimer 1, "Uniques::OnRollEquipped";\n')
         dumped = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=1000)
         out += ['  ' + line for line in dumped.rstrip('\n').split('\n')]
     return DB_START + '\n'.join(out) + '\n' + DB_END
@@ -669,7 +669,7 @@ def with_tier_bonus(entry, item, level, rolls):
     line = '      %s\n' % tier_bonus_script(bonus)
     if script:
         return entry.replace(script[0], script[0] + line, 1), bonus
-    at = entry.index('    OnEquipScript:') if '    OnEquipScript:' in entry else len(entry)
+    at = entry.index('    EquipScript:') if '    EquipScript:' in entry else len(entry)
     return entry[:at] + '    Script: |\n' + line + entry[at:], bonus
 
 

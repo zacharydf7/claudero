@@ -118,7 +118,7 @@ def copies(items, chains, original, old=False):
                 if key == 'Locations':
                     item['Slots'] = slots
                 if key != 'Slots':
-                    item[key] = Literal(value) if key in ('Script', 'OnEquipScript', 'UnEquipScript') else value
+                    item[key] = Literal(value) if key in ('Script', 'EquipScript', 'UnEquipScript') else value
             name = '%s_S%d' % (items[base]['AegisName'], slots)
             head = {'Id': item_id, 'AegisName': name}
             if old:

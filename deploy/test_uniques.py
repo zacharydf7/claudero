@@ -144,11 +144,11 @@ class WithTierBonusTests(unittest.TestCase):
         self.assertEqual(uniques.with_tier_bonus(once, self.BOW, TIER4, [])[0], once)
 
     def test_with_tier_bonus_should_add_script_before_on_equip_when_given_entry_without_script(self):
-        entry = '  - Id: 61999\n    Name: Test Bow\n    OnEquipScript: |\n      end;\n'
+        entry = '  - Id: 61999\n    Name: Test Bow\n    EquipScript: |\n      end;\n'
 
         built, bonus = uniques.with_tier_bonus(entry, self.BOW, TIER4, [])
 
-        self.assertEqual(built, '  - Id: 61999\n    Name: Test Bow\n    Script: |\n      %s\n    OnEquipScript: |\n'
+        self.assertEqual(built, '  - Id: 61999\n    Name: Test Bow\n    Script: |\n      %s\n    EquipScript: |\n'
                          '      end;\n' % uniques.tier_bonus_script(bonus))
 
     def test_with_tier_bonus_should_drop_old_line_when_given_set_piece(self):
